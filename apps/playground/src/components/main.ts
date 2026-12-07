@@ -55,12 +55,14 @@ async function mounter(fw: Framework): Promise<Mounter> {
   }
 }
 
-const params = new URLSearchParams(location.search)
+// ?fw=vue or #fw=vue (the hash form survives hosts that drop query strings).
+const params = new URLSearchParams(location.hash.length > 1 ? location.hash.slice(1) : location.search)
+addEventListener('hashchange', () => location.reload())
 const fw = (FRAMEWORKS as readonly string[]).includes(params.get('fw') ?? '') ? (params.get('fw') as Framework) : 'react'
 const ext = { react: 'tsx', vue: 'vue', svelte: 'svelte', solid: 'tsx', angular: 'ts', web: 'ts' }[fw]
 
 document.getElementById('fws')!.innerHTML = FRAMEWORKS.map(
-  (f) => `<a href="?fw=${f}"${f === fw ? ' aria-current="page"' : ''}>${f === 'web' ? 'Web Components' : f[0].toUpperCase() + f.slice(1)}</a>`,
+  (f) => `<a href="#fw=${f}"${f === fw ? ' aria-current="page"' : ''}>${f === 'web' ? 'Web Components' : f[0].toUpperCase() + f.slice(1)}</a>`,
 ).join('')
 document.getElementById('count')!.textContent = `${names.length} components`
 
