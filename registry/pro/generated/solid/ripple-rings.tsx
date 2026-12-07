@@ -1,0 +1,39 @@
+// Generated from registry/pro/ripple-rings/ripple-rings.spec.mjs: edit the spec, then run `pnpm generate`.
+// A dark pool where every click drops a stone; rings spread, cross and catch the light.
+import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
+import type { JSX } from '@solidjs/web'
+import { createRippleRings } from '@uiverse/pro/ripple-rings'
+
+export interface RippleRingsProps {
+  colors?: string[]
+  speed?: number
+
+  children?: JSX.Element
+}
+
+export function RippleRings(props: RippleRingsProps) {
+  const controller = createRippleRings({
+    colors: props.colors,
+    speed: props.speed,
+  })
+  const [state, setState] = createSignal(controller.getState())
+  const unsubscribe = controller.subscribe(() => setState(controller.getState()))
+  let root!: HTMLElementTagNameMap['div']
+
+  createEffect(() => props.colors, (value) => controller.setColors(value))
+  createEffect(() => props.speed, (value) => controller.setSpeed(value))
+  onSettled(() => {
+    controller.mount(root)
+    return () => {
+      unsubscribe()
+      controller.destroy()
+    }
+  })
+
+  return (
+    <div data-slot="ripple-rings" ref={root}>
+      <canvas data-slot="ripple-rings-canvas" aria-hidden="true"></canvas>
+      <div data-slot="ripple-rings-content">{props.children}</div>
+    </div>
+  )
+}

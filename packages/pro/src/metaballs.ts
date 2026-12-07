@@ -70,46 +70,48 @@ export function createMetaballs(options: MetaballsOptions = {}): Metaballs {
       root = el
       resolve()
       const canvas = el.querySelector<HTMLCanvasElement>('[data-slot="metaballs-canvas"]')!
-      let prog: ReturnType<typeof program> | undefined
-      let quad: ReturnType<typeof fullscreen> | undefined
       const data = new Float32Array((BLOBS + 1) * 3)
-      stage = createStage(canvas, {
-        frame(scene, dt) {
-          const { gl } = scene
-          if (!prog) {
-            prog = program(gl, FULLSCREEN_VERTEX, FRAGMENT)
-            quad = fullscreen(gl, prog.program)
-          }
-          const aspect = scene.width / scene.height
-          const t = scene.time * 0.35
-          const k = 1 - Math.exp(-dt * 7)
-          pointer.x += (pointer.tx - pointer.x) * k
-          pointer.y += (pointer.ty - pointer.y) * k
-          pointer.on += (pointer.ton - pointer.on) * (1 - Math.exp(-dt * 4))
-          seeds.forEach((s, i) => {
-            let x = aspect * (0.5 + 0.34 * Math.sin(t * (0.7 + i * 0.13) + s.a))
-            let y = 0.5 + 0.3 * Math.cos(t * (0.6 + i * 0.11) + s.b)
-            // Blobs lean toward the pointer blob while it is there.
-            x += (pointer.x - x) * 0.18 * pointer.on
-            y += (pointer.y - y) * 0.18 * pointer.on
-            data.set([x, y, s.r], i * 3)
-          })
-          data.set([pointer.x, pointer.y, 0.11 * pointer.on], BLOBS * 3)
-          gl.clearColor(0, 0, 0, 0)
-          gl.clear(gl.COLOR_BUFFER_BIT)
-          gl.enable(gl.BLEND)
-          gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA)
-          prog.use()
-          gl.uniform2f(prog.uniform('size'), scene.width, scene.height)
-          gl.uniform3fv(prog.uniform('balls'), data)
-          gl.uniform3f(prog.uniform('c0'), ...palette[0])
-          gl.uniform3f(prog.uniform('c1'), ...palette[1])
-          quad!.draw()
-        },
-        destroy() {
-          quad?.destroy()
-          prog?.destroy()
-        },
+      stage = createStage(canvas, () => {
+        let prog: ReturnType<typeof program> | undefined
+        let quad: ReturnType<typeof fullscreen> | undefined
+        return {
+          frame(scene, dt) {
+            const { gl } = scene
+            if (!prog) {
+              prog = program(gl, FULLSCREEN_VERTEX, FRAGMENT)
+              quad = fullscreen(gl, prog.program)
+            }
+            const aspect = scene.width / scene.height
+            const t = scene.time * 0.35
+            const k = 1 - Math.exp(-dt * 7)
+            pointer.x += (pointer.tx - pointer.x) * k
+            pointer.y += (pointer.ty - pointer.y) * k
+            pointer.on += (pointer.ton - pointer.on) * (1 - Math.exp(-dt * 4))
+            seeds.forEach((s, i) => {
+              let x = aspect * (0.5 + 0.34 * Math.sin(t * (0.7 + i * 0.13) + s.a))
+              let y = 0.5 + 0.3 * Math.cos(t * (0.6 + i * 0.11) + s.b)
+              // Blobs lean toward the pointer blob while it is there.
+              x += (pointer.x - x) * 0.18 * pointer.on
+              y += (pointer.y - y) * 0.18 * pointer.on
+              data.set([x, y, s.r], i * 3)
+            })
+            data.set([pointer.x, pointer.y, 0.11 * pointer.on], BLOBS * 3)
+            gl.clearColor(0, 0, 0, 0)
+            gl.clear(gl.COLOR_BUFFER_BIT)
+            gl.enable(gl.BLEND)
+            gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA)
+            prog.use()
+            gl.uniform2f(prog.uniform('size'), scene.width, scene.height)
+            gl.uniform3fv(prog.uniform('balls'), data)
+            gl.uniform3f(prog.uniform('c0'), ...palette[0])
+            gl.uniform3f(prog.uniform('c1'), ...palette[1])
+            quad!.draw()
+          },
+          destroy() {
+            quad?.destroy()
+            prog?.destroy()
+          },
+        }
       })
       el.addEventListener('pointermove', onMove)
       el.addEventListener('pointerleave', onLeave)

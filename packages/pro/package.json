@@ -59,6 +59,86 @@
     "./shader-background": {
       "types": "./dist/shader-background.d.ts",
       "import": "./dist/shader-background.js"
+    },
+    "./glass-blob": {
+      "types": "./dist/glass-blob.d.ts",
+      "import": "./dist/glass-blob.js"
+    },
+    "./iridescent-knot": {
+      "types": "./dist/iridescent-knot.d.ts",
+      "import": "./dist/iridescent-knot.js"
+    },
+    "./particle-morph": {
+      "types": "./dist/particle-morph.d.ts",
+      "import": "./dist/particle-morph.js"
+    },
+    "./synth-terrain": {
+      "types": "./dist/synth-terrain.d.ts",
+      "import": "./dist/synth-terrain.js"
+    },
+    "./silk": {
+      "types": "./dist/silk.d.ts",
+      "import": "./dist/silk.js"
+    },
+    "./warp-tunnel": {
+      "types": "./dist/warp-tunnel.d.ts",
+      "import": "./dist/warp-tunnel.js"
+    },
+    "./crystal": {
+      "types": "./dist/crystal.d.ts",
+      "import": "./dist/crystal.js"
+    },
+    "./galaxy": {
+      "types": "./dist/galaxy.d.ts",
+      "import": "./dist/galaxy.js"
+    },
+    "./breathing-sphere": {
+      "types": "./dist/breathing-sphere.d.ts",
+      "import": "./dist/breathing-sphere.js"
+    },
+    "./neon-grid": {
+      "types": "./dist/neon-grid.d.ts",
+      "import": "./dist/neon-grid.js"
+    },
+    "./hologram-card": {
+      "types": "./dist/hologram-card.d.ts",
+      "import": "./dist/hologram-card.js"
+    },
+    "./gradient-mesh": {
+      "types": "./dist/gradient-mesh.d.ts",
+      "import": "./dist/gradient-mesh.js"
+    },
+    "./caustics": {
+      "types": "./dist/caustics.d.ts",
+      "import": "./dist/caustics.js"
+    },
+    "./voronoi": {
+      "types": "./dist/voronoi.d.ts",
+      "import": "./dist/voronoi.js"
+    },
+    "./plasma": {
+      "types": "./dist/plasma.d.ts",
+      "import": "./dist/plasma.js"
+    },
+    "./ink-smoke": {
+      "types": "./dist/ink-smoke.d.ts",
+      "import": "./dist/ink-smoke.js"
+    },
+    "./liquid-chrome": {
+      "types": "./dist/liquid-chrome.d.ts",
+      "import": "./dist/liquid-chrome.js"
+    },
+    "./kaleidoscope": {
+      "types": "./dist/kaleidoscope.d.ts",
+      "import": "./dist/kaleidoscope.js"
+    },
+    "./ripple-rings": {
+      "types": "./dist/ripple-rings.d.ts",
+      "import": "./dist/ripple-rings.js"
+    },
+    "./dna-helix": {
+      "types": "./dist/dna-helix.d.ts",
+      "import": "./dist/dna-helix.js"
     }
   },
   "scripts": {
@@ -66,12 +146,14 @@
     "typecheck": "tsc -p tsconfig.json"
   },
   "dependencies": {
-    "@uiverse/core": "workspace:*"
+    "@uiverse/core": "workspace:*",
+    "three": "^0.187.0"
   },
   "peerDependencies": {
     "@ui-sdk/core": "0.1.0-beta.24"
   },
   "devDependencies": {
+    "@types/three": "^0.187.0",
     "@ui-sdk/core": "0.1.0-beta.24"
   }
 }

@@ -529,3 +529,30 @@ for (const fw of FRAMEWORKS) {
     assert.deepEqual(b.errors, [])
   })
 }
+
+const THREE_SHADERS = ['glass-blob', 'iridescent-knot', 'particle-morph', 'synth-terrain', 'silk', 'warp-tunnel', 'crystal', 'galaxy', 'breathing-sphere', 'neon-grid', 'hologram-card', 'gradient-mesh', 'caustics', 'voronoi', 'plasma', 'ink-smoke', 'liquid-chrome', 'kaleidoscope', 'ripple-rings', 'dna-helix']
+
+for (const fw of FRAMEWORKS) {
+  test(`${fw}: Three.js shaders render, answer the pointer and keep moving`, async () => {
+    b.errors.length = 0
+    await b.page.setViewport({ width: 1300, height: 900 })
+    for (const c of THREE_SHADERS) {
+      await b.page.goto(b.url(`components.html?fw=${fw}&c=${c}`))
+      await b.page.waitForSelector('body[data-ready]')
+      await b.page.mouse.move(2, 2)
+      await b.page.waitForFunction((c) => Number(document.querySelector(`#${c} canvas`)?.dataset.frames ?? 0) > 3, {}, c)
+      const s1 = await sampleCanvas(`#${c} canvas`)
+      assert.ok(s1.lit > 150, `${c} draws (${s1.lit})`)
+      // Hover, then a real click: every shader answers the pointer and keeps animating.
+      const r = await box(`#${c} [data-slot=${c}]`)
+      await b.page.mouse.move(r.x + r.w * 0.7, r.y + r.h * 0.35, { steps: 6 })
+      await b.page.mouse.down()
+      await wait(350)
+      await b.page.mouse.up()
+      await wait(300)
+      const s2 = await sampleCanvas(`#${c} canvas`)
+      assert.ok(differs(s1, s2) > 20, `${c} moves (${differs(s1, s2)})`)
+    }
+    assert.deepEqual(b.errors, [])
+  })
+}

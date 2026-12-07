@@ -44,33 +44,35 @@ export function shaderBackground(slot: string, fragment: string, options: { colo
       root = el
       resolve()
       const canvas = el.querySelector<HTMLCanvasElement>(`[data-slot="${slot}"]`)!
-      let prog: ReturnType<typeof program> | undefined
-      let quad: ReturnType<typeof fullscreen> | undefined
-      stage = createStage(canvas, {
-        frame(scene, dt) {
-          const { gl } = scene
-          if (!prog) {
-            prog = program(gl, FULLSCREEN_VERTEX, fragment)
-            quad = fullscreen(gl, prog.program)
-          }
-          const k = 1 - Math.exp(-dt * 6)
-          p.x += (p.tx - p.x) * k
-          p.y += (p.ty - p.y) * k
-          p.a += (p.ta - p.a) * (1 - Math.exp(-dt * 4))
-          prog.use()
-          gl.uniform2f(prog.uniform('size'), scene.width, scene.height)
-          gl.uniform1f(prog.uniform('time'), scene.time)
-          gl.uniform2f(prog.uniform('pointer'), p.x, p.y)
-          gl.uniform1f(prog.uniform('hover'), p.a)
-          gl.uniform3f(prog.uniform('color'), ...colour)
-          gl.uniform3f(prog.uniform('bg'), ...bg)
-          quad!.draw()
-          return options.animate !== false || Math.abs(p.tx - p.x) + Math.abs(p.ty - p.y) + Math.abs(p.ta - p.a) > 0.001
-        },
-        destroy() {
-          quad?.destroy()
-          prog?.destroy()
-        },
+      stage = createStage(canvas, () => {
+        let prog: ReturnType<typeof program> | undefined
+        let quad: ReturnType<typeof fullscreen> | undefined
+        return {
+          frame(scene, dt) {
+            const { gl } = scene
+            if (!prog) {
+              prog = program(gl, FULLSCREEN_VERTEX, fragment)
+              quad = fullscreen(gl, prog.program)
+            }
+            const k = 1 - Math.exp(-dt * 6)
+            p.x += (p.tx - p.x) * k
+            p.y += (p.ty - p.y) * k
+            p.a += (p.ta - p.a) * (1 - Math.exp(-dt * 4))
+            prog.use()
+            gl.uniform2f(prog.uniform('size'), scene.width, scene.height)
+            gl.uniform1f(prog.uniform('time'), scene.time)
+            gl.uniform2f(prog.uniform('pointer'), p.x, p.y)
+            gl.uniform1f(prog.uniform('hover'), p.a)
+            gl.uniform3f(prog.uniform('color'), ...colour)
+            gl.uniform3f(prog.uniform('bg'), ...bg)
+            quad!.draw()
+            return options.animate !== false || Math.abs(p.tx - p.x) + Math.abs(p.ty - p.y) + Math.abs(p.ta - p.a) > 0.001
+          },
+          destroy() {
+            quad?.destroy()
+            prog?.destroy()
+          },
+        }
       })
       el.addEventListener('pointermove', onMove)
       el.addEventListener('pointerleave', onLeave)

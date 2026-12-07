@@ -1,0 +1,35 @@
+<script lang="ts">
+  // Generated from registry/pro/warp-tunnel/warp-tunnel.spec.mjs: edit the spec, then run `pnpm generate`.
+  // A ribbed tunnel of light rushing toward the viewer; the pointer bends it, holding goes to warp.
+  import { onMount, untrack, type Snippet } from 'svelte'
+  import { createWarpTunnel } from '@uiverse/pro/warp-tunnel'
+
+  let { colors, speed, children }: {
+    colors?: string[]
+    speed?: number
+    children?: Snippet
+  } = $props()
+
+  const controller = createWarpTunnel({
+    colors: untrack(() => colors),
+    speed: untrack(() => speed),
+  })
+  let state = $state.raw(controller.getState())
+  const unsubscribe = controller.subscribe(() => (state = controller.getState()))
+  let root: HTMLElement
+
+  $effect(() => controller.setColors(colors))
+  $effect(() => controller.setSpeed(speed))
+  onMount(() => {
+    controller.mount(root)
+    return () => {
+      unsubscribe()
+      controller.destroy()
+    }
+  })
+</script>
+
+<div data-slot="warp-tunnel" bind:this={root}>
+  <canvas data-slot="warp-tunnel-canvas" aria-hidden="true"></canvas>
+  <div data-slot="warp-tunnel-content">{@render children?.()}</div>
+</div>

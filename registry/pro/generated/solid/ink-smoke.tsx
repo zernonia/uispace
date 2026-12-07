@@ -1,0 +1,39 @@
+// Generated from registry/pro/ink-smoke/ink-smoke.spec.mjs: edit the spec, then run `pnpm generate`.
+// Coloured ink curling through water from folded noise; the pointer stirs it, holding pours more.
+import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
+import type { JSX } from '@solidjs/web'
+import { createInkSmoke } from '@uiverse/pro/ink-smoke'
+
+export interface InkSmokeProps {
+  colors?: string[]
+  speed?: number
+
+  children?: JSX.Element
+}
+
+export function InkSmoke(props: InkSmokeProps) {
+  const controller = createInkSmoke({
+    colors: props.colors,
+    speed: props.speed,
+  })
+  const [state, setState] = createSignal(controller.getState())
+  const unsubscribe = controller.subscribe(() => setState(controller.getState()))
+  let root!: HTMLElementTagNameMap['div']
+
+  createEffect(() => props.colors, (value) => controller.setColors(value))
+  createEffect(() => props.speed, (value) => controller.setSpeed(value))
+  onSettled(() => {
+    controller.mount(root)
+    return () => {
+      unsubscribe()
+      controller.destroy()
+    }
+  })
+
+  return (
+    <div data-slot="ink-smoke" ref={root}>
+      <canvas data-slot="ink-smoke-canvas" aria-hidden="true"></canvas>
+      <div data-slot="ink-smoke-content">{props.children}</div>
+    </div>
+  )
+}

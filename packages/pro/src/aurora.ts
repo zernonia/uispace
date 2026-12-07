@@ -96,31 +96,33 @@ export function createAurora(options: AuroraOptions = {}): Aurora {
       root = el
       resolvePalette()
       const canvas = el.querySelector<HTMLCanvasElement>('[data-slot="aurora-canvas"]')!
-      let prog: ReturnType<typeof program> | undefined
-      let quad: ReturnType<typeof fullscreen> | undefined
-      stage = createStage(canvas, {
-        frame(scene, dt) {
-          const { gl } = scene
-          if (!prog) {
-            prog = program(gl, FULLSCREEN_VERTEX, FRAGMENT)
-            quad = fullscreen(gl, prog.program)
-          }
-          // The pointer is followed lazily, which reads as weight.
-          const k = 1 - Math.exp(-dt * 2.5)
-          pointer.x += (pointer.tx - pointer.x) * k
-          pointer.y += (pointer.ty - pointer.y) * k
-          prog.use()
-          gl.uniform2f(prog.uniform('size'), scene.width, scene.height)
-          gl.uniform1f(prog.uniform('time'), scene.time * speed)
-          gl.uniform2f(prog.uniform('pointer'), pointer.x, pointer.y)
-          palette.forEach((c, i) => gl.uniform3f(prog!.uniform(`c${i}`), ...c))
-          quad!.draw()
-          return speed > 0 || Math.abs(pointer.tx - pointer.x) + Math.abs(pointer.ty - pointer.y) > 0.001
-        },
-        destroy() {
-          quad?.destroy()
-          prog?.destroy()
-        },
+      stage = createStage(canvas, () => {
+        let prog: ReturnType<typeof program> | undefined
+        let quad: ReturnType<typeof fullscreen> | undefined
+        return {
+          frame(scene, dt) {
+            const { gl } = scene
+            if (!prog) {
+              prog = program(gl, FULLSCREEN_VERTEX, FRAGMENT)
+              quad = fullscreen(gl, prog.program)
+            }
+            // The pointer is followed lazily, which reads as weight.
+            const k = 1 - Math.exp(-dt * 2.5)
+            pointer.x += (pointer.tx - pointer.x) * k
+            pointer.y += (pointer.ty - pointer.y) * k
+            prog.use()
+            gl.uniform2f(prog.uniform('size'), scene.width, scene.height)
+            gl.uniform1f(prog.uniform('time'), scene.time * speed)
+            gl.uniform2f(prog.uniform('pointer'), pointer.x, pointer.y)
+            palette.forEach((c, i) => gl.uniform3f(prog!.uniform(`c${i}`), ...c))
+            quad!.draw()
+            return speed > 0 || Math.abs(pointer.tx - pointer.x) + Math.abs(pointer.ty - pointer.y) > 0.001
+          },
+          destroy() {
+            quad?.destroy()
+            prog?.destroy()
+          },
+        }
       })
       el.addEventListener('pointermove', onMove)
     },

@@ -1,0 +1,39 @@
+// Generated from registry/pro/iridescent-knot/iridescent-knot.spec.mjs: edit the spec, then run `pnpm generate`.
+// A torus knot in thin-film colours, like oil on chrome; the pointer tilts it and holding winds it up.
+import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
+import type { JSX } from '@solidjs/web'
+import { createIridescentKnot } from '@uiverse/pro/iridescent-knot'
+
+export interface IridescentKnotProps {
+  colors?: string[]
+  speed?: number
+
+  children?: JSX.Element
+}
+
+export function IridescentKnot(props: IridescentKnotProps) {
+  const controller = createIridescentKnot({
+    colors: props.colors,
+    speed: props.speed,
+  })
+  const [state, setState] = createSignal(controller.getState())
+  const unsubscribe = controller.subscribe(() => setState(controller.getState()))
+  let root!: HTMLElementTagNameMap['div']
+
+  createEffect(() => props.colors, (value) => controller.setColors(value))
+  createEffect(() => props.speed, (value) => controller.setSpeed(value))
+  onSettled(() => {
+    controller.mount(root)
+    return () => {
+      unsubscribe()
+      controller.destroy()
+    }
+  })
+
+  return (
+    <div data-slot="iridescent-knot" ref={root}>
+      <canvas data-slot="iridescent-knot-canvas" aria-hidden="true"></canvas>
+      <div data-slot="iridescent-knot-content">{props.children}</div>
+    </div>
+  )
+}

@@ -138,53 +138,55 @@ export function createGlobe(options: GlobeOptions = {}): Globe {
       resolveColour()
       const canvas = el.querySelector<HTMLCanvasElement>('[data-slot="globe-canvas"]')!
       const { points, land } = sphere(2400)
-      let prog: ReturnType<typeof program> | undefined
-      let vao: WebGLVertexArrayObject | null = null
-      const buffers: WebGLBuffer[] = []
-      stage = createStage(canvas, {
-        frame(scene, dt) {
-          const { gl } = scene
-          if (!prog) {
-            prog = program(gl, VERTEX, FRAGMENT)
-            vao = gl.createVertexArray()
-            gl.bindVertexArray(vao)
-            const attr = (name: string, data: Float32Array, n: number) => {
-              const b = gl.createBuffer()!
-              buffers.push(b)
-              gl.bindBuffer(gl.ARRAY_BUFFER, b)
-              gl.bufferData(gl.ARRAY_BUFFER, data, gl.STATIC_DRAW)
-              const loc = gl.getAttribLocation(prog!.program, name)
-              gl.enableVertexAttribArray(loc)
-              gl.vertexAttribPointer(loc, n, gl.FLOAT, false, 0, 0)
+      stage = createStage(canvas, () => {
+        let prog: ReturnType<typeof program> | undefined
+        let vao: WebGLVertexArrayObject | null = null
+        const buffers: WebGLBuffer[] = []
+        return {
+          frame(scene, dt) {
+            const { gl } = scene
+            if (!prog) {
+              prog = program(gl, VERTEX, FRAGMENT)
+              vao = gl.createVertexArray()
+              gl.bindVertexArray(vao)
+              const attr = (name: string, data: Float32Array, n: number) => {
+                const b = gl.createBuffer()!
+                buffers.push(b)
+                gl.bindBuffer(gl.ARRAY_BUFFER, b)
+                gl.bufferData(gl.ARRAY_BUFFER, data, gl.STATIC_DRAW)
+                const loc = gl.getAttribLocation(prog!.program, name)
+                gl.enableVertexAttribArray(loc)
+                gl.vertexAttribPointer(loc, n, gl.FLOAT, false, 0, 0)
+              }
+              attr('position', points, 3)
+              attr('land', land, 1)
             }
-            attr('position', points, 3)
-            attr('land', land, 1)
-          }
-          if (!dragging) {
-            // A throw's spin decays back to the globe's own pace.
-            spin *= Math.exp(-dt * 1.6)
-            yaw += (speed * (Math.PI * 2) / 60 + spin) * dt
-          }
-          gl.clearColor(0, 0, 0, 0)
-          gl.clear(gl.COLOR_BUFFER_BIT)
-          gl.enable(gl.BLEND)
-          gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA)
-          prog.use()
-          gl.uniform1f(prog.uniform('yaw'), yaw)
-          gl.uniform1f(prog.uniform('pitch'), pitch)
-          gl.uniform1f(prog.uniform('radius'), Math.min(scene.width, scene.height) * 0.46)
-          gl.uniform2f(prog.uniform('size'), scene.width, scene.height)
-          gl.uniform1f(prog.uniform('dpr'), scene.dpr)
-          gl.uniform3f(prog.uniform('color'), ...colour)
-          gl.bindVertexArray(vao)
-          gl.drawArrays(gl.POINTS, 0, points.length / 3)
-          return speed !== 0 || Math.abs(spin) > 0.001 || dragging
-        },
-        destroy(scene) {
-          buffers.forEach((b) => scene.gl.deleteBuffer(b))
-          scene.gl.deleteVertexArray(vao)
-          prog?.destroy()
-        },
+            if (!dragging) {
+              // A throw's spin decays back to the globe's own pace.
+              spin *= Math.exp(-dt * 1.6)
+              yaw += (speed * (Math.PI * 2) / 60 + spin) * dt
+            }
+            gl.clearColor(0, 0, 0, 0)
+            gl.clear(gl.COLOR_BUFFER_BIT)
+            gl.enable(gl.BLEND)
+            gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA)
+            prog.use()
+            gl.uniform1f(prog.uniform('yaw'), yaw)
+            gl.uniform1f(prog.uniform('pitch'), pitch)
+            gl.uniform1f(prog.uniform('radius'), Math.min(scene.width, scene.height) * 0.46)
+            gl.uniform2f(prog.uniform('size'), scene.width, scene.height)
+            gl.uniform1f(prog.uniform('dpr'), scene.dpr)
+            gl.uniform3f(prog.uniform('color'), ...colour)
+            gl.bindVertexArray(vao)
+            gl.drawArrays(gl.POINTS, 0, points.length / 3)
+            return speed !== 0 || Math.abs(spin) > 0.001 || dragging
+          },
+          destroy(scene) {
+            buffers.forEach((b) => scene.gl.deleteBuffer(b))
+            scene.gl.deleteVertexArray(vao)
+            prog?.destroy()
+          },
+        }
       })
       el.addEventListener('pointerdown', onDown)
     },

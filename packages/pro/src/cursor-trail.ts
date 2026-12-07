@@ -53,46 +53,48 @@ export function createCursorTrail(options: { color?: string } = {}) {
       root = el
       resolve()
       const canvas = el.querySelector<HTMLCanvasElement>('[data-slot="cursor-trail-canvas"]')!
-      let prog: ReturnType<typeof program> | undefined
-      let vao: WebGLVertexArrayObject | null = null
-      let buf: WebGLBuffer | null = null
       const data = new Float32Array(LENGTH * 4 * 3)
-      stage = createStage(canvas, {
-        frame(scene) {
-          const { gl } = scene
-          if (!prog) {
-            prog = program(gl, VERTEX, FRAGMENT)
-            vao = gl.createVertexArray()
+      stage = createStage(canvas, () => {
+        let prog: ReturnType<typeof program> | undefined
+        let vao: WebGLVertexArrayObject | null = null
+        let buf: WebGLBuffer | null = null
+        return {
+          frame(scene) {
+            const { gl } = scene
+            if (!prog) {
+              prog = program(gl, VERTEX, FRAGMENT)
+              vao = gl.createVertexArray()
+              gl.bindVertexArray(vao)
+              buf = gl.createBuffer()
+              gl.bindBuffer(gl.ARRAY_BUFFER, buf)
+              const loc = gl.getAttribLocation(prog.program, 'point')
+              gl.enableVertexAttribArray(loc)
+              gl.vertexAttribPointer(loc, 3, gl.FLOAT, false, 0, 0)
+            }
+            const now = performance.now()
+            // Points live 600ms.
+            while (trail.length && now - trail[trail.length - 1].t > 600) trail.pop()
+            trail.forEach((p, i) => data.set([p.x, p.y, Math.min(1, (now - p.t) / 600)], i * 3))
+            gl.clearColor(0, 0, 0, 0)
+            gl.clear(gl.COLOR_BUFFER_BIT)
+            gl.enable(gl.BLEND)
+            gl.blendFunc(gl.ONE, gl.ONE)
+            prog.use()
+            gl.uniform2f(prog.uniform('size'), scene.width, scene.height)
+            gl.uniform1f(prog.uniform('dpr'), scene.dpr)
+            gl.uniform3f(prog.uniform('color'), ...colour)
             gl.bindVertexArray(vao)
-            buf = gl.createBuffer()
             gl.bindBuffer(gl.ARRAY_BUFFER, buf)
-            const loc = gl.getAttribLocation(prog.program, 'point')
-            gl.enableVertexAttribArray(loc)
-            gl.vertexAttribPointer(loc, 3, gl.FLOAT, false, 0, 0)
-          }
-          const now = performance.now()
-          // Points live 600ms.
-          while (trail.length && now - trail[trail.length - 1].t > 600) trail.pop()
-          trail.forEach((p, i) => data.set([p.x, p.y, Math.min(1, (now - p.t) / 600)], i * 3))
-          gl.clearColor(0, 0, 0, 0)
-          gl.clear(gl.COLOR_BUFFER_BIT)
-          gl.enable(gl.BLEND)
-          gl.blendFunc(gl.ONE, gl.ONE)
-          prog.use()
-          gl.uniform2f(prog.uniform('size'), scene.width, scene.height)
-          gl.uniform1f(prog.uniform('dpr'), scene.dpr)
-          gl.uniform3f(prog.uniform('color'), ...colour)
-          gl.bindVertexArray(vao)
-          gl.bindBuffer(gl.ARRAY_BUFFER, buf)
-          gl.bufferData(gl.ARRAY_BUFFER, data.subarray(0, trail.length * 3), gl.DYNAMIC_DRAW)
-          gl.drawArrays(gl.POINTS, 0, trail.length)
-          return trail.length > 0
-        },
-        destroy(scene) {
-          scene.gl.deleteBuffer(buf)
-          scene.gl.deleteVertexArray(vao)
-          prog?.destroy()
-        },
+            gl.bufferData(gl.ARRAY_BUFFER, data.subarray(0, trail.length * 3), gl.DYNAMIC_DRAW)
+            gl.drawArrays(gl.POINTS, 0, trail.length)
+            return trail.length > 0
+          },
+          destroy(scene) {
+            scene.gl.deleteBuffer(buf)
+            scene.gl.deleteVertexArray(vao)
+            prog?.destroy()
+          },
+        }
       })
       el.addEventListener('pointermove', onMove)
     },

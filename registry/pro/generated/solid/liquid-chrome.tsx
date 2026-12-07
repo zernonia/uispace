@@ -1,0 +1,39 @@
+// Generated from registry/pro/liquid-chrome/liquid-chrome.spec.mjs: edit the spec, then run `pnpm generate`.
+// A molten chrome surface reflecting the theme colours; the pointer dents it, holding ripples it.
+import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
+import type { JSX } from '@solidjs/web'
+import { createLiquidChrome } from '@uiverse/pro/liquid-chrome'
+
+export interface LiquidChromeProps {
+  colors?: string[]
+  speed?: number
+
+  children?: JSX.Element
+}
+
+export function LiquidChrome(props: LiquidChromeProps) {
+  const controller = createLiquidChrome({
+    colors: props.colors,
+    speed: props.speed,
+  })
+  const [state, setState] = createSignal(controller.getState())
+  const unsubscribe = controller.subscribe(() => setState(controller.getState()))
+  let root!: HTMLElementTagNameMap['div']
+
+  createEffect(() => props.colors, (value) => controller.setColors(value))
+  createEffect(() => props.speed, (value) => controller.setSpeed(value))
+  onSettled(() => {
+    controller.mount(root)
+    return () => {
+      unsubscribe()
+      controller.destroy()
+    }
+  })
+
+  return (
+    <div data-slot="liquid-chrome" ref={root}>
+      <canvas data-slot="liquid-chrome-canvas" aria-hidden="true"></canvas>
+      <div data-slot="liquid-chrome-content">{props.children}</div>
+    </div>
+  )
+}

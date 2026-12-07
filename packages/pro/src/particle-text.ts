@@ -141,79 +141,81 @@ export function createParticleText(options: ParticleTextOptions): ParticleText {
       root = el
       resolveColour()
       const canvas = el.querySelector<HTMLCanvasElement>('[data-slot="particle-text-canvas"]')!
-      let prog: ReturnType<typeof program> | undefined
-      let vao: WebGLVertexArrayObject | null = null
-      let posBuf: WebGLBuffer | null = null
-      let alphaBuf: WebGLBuffer | null = null
-      stage = createStage(canvas, {
-        resize: () => { rebuild = true },
-        frame(scene, dt) {
-          const { gl } = scene
-          if (!prog) {
-            prog = program(gl, VERTEX, FRAGMENT)
-            vao = gl.createVertexArray()
-            gl.bindVertexArray(vao)
-            posBuf = gl.createBuffer()
-            gl.bindBuffer(gl.ARRAY_BUFFER, posBuf)
-            const p = gl.getAttribLocation(prog.program, 'position')
-            gl.enableVertexAttribArray(p)
-            gl.vertexAttribPointer(p, 2, gl.FLOAT, false, 0, 0)
-            alphaBuf = gl.createBuffer()
-            gl.bindBuffer(gl.ARRAY_BUFFER, alphaBuf)
-            const a = gl.getAttribLocation(prog.program, 'alpha')
-            gl.enableVertexAttribArray(a)
-            gl.vertexAttribPointer(a, 1, gl.FLOAT, false, 0, 0)
-          }
-          if (rebuild) {
-            retarget(scene.width, scene.height, scene.dpr)
-            rebuild = false
-          }
-          // Springs toward each target, pushed out of a circle around the pointer.
-          const step = Math.min(dt, 1 / 30) || 1 / 60
-          const radius = 70 * scene.dpr
-          let moving = 0
-          for (let i = 0; i < count; i++) {
-            const ix = i * 2, iy = ix + 1
-            let ax = (tgt[ix] - pos[ix]) * 90
-            let ay = (tgt[iy] - pos[iy]) * 90
-            const dx = pos[ix] - pointer.x, dy = pos[iy] - pointer.y
-            const d2 = dx * dx + dy * dy
-            if (d2 < radius * radius) {
-              const d = Math.sqrt(d2) || 1
-              const push = (1 - d / radius) * 9000 * scene.dpr
-              ax += (dx / d) * push
-              ay += (dy / d) * push
+      stage = createStage(canvas, () => {
+        let prog: ReturnType<typeof program> | undefined
+        let vao: WebGLVertexArrayObject | null = null
+        let posBuf: WebGLBuffer | null = null
+        let alphaBuf: WebGLBuffer | null = null
+        return {
+          resize: () => { rebuild = true },
+          frame(scene, dt) {
+            const { gl } = scene
+            if (!prog) {
+              prog = program(gl, VERTEX, FRAGMENT)
+              vao = gl.createVertexArray()
+              gl.bindVertexArray(vao)
+              posBuf = gl.createBuffer()
+              gl.bindBuffer(gl.ARRAY_BUFFER, posBuf)
+              const p = gl.getAttribLocation(prog.program, 'position')
+              gl.enableVertexAttribArray(p)
+              gl.vertexAttribPointer(p, 2, gl.FLOAT, false, 0, 0)
+              alphaBuf = gl.createBuffer()
+              gl.bindBuffer(gl.ARRAY_BUFFER, alphaBuf)
+              const a = gl.getAttribLocation(prog.program, 'alpha')
+              gl.enableVertexAttribArray(a)
+              gl.vertexAttribPointer(a, 1, gl.FLOAT, false, 0, 0)
             }
-            vel[ix] = (vel[ix] + ax * step) * Math.exp(-step * 11)
-            vel[iy] = (vel[iy] + ay * step) * Math.exp(-step * 11)
-            pos[ix] += vel[ix] * step
-            pos[iy] += vel[iy] * step
-            alpha[i] += (alphaTarget[i] - alpha[i]) * (1 - Math.exp(-step * 6))
-            moving += Math.abs(vel[ix]) + Math.abs(vel[iy]) + Math.abs(alphaTarget[i] - alpha[i]) * 100
-          }
-          gl.clearColor(0, 0, 0, 0)
-          gl.clear(gl.COLOR_BUFFER_BIT)
-          gl.enable(gl.BLEND)
-          gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA)
-          prog.use()
-          gl.uniform2f(prog.uniform('size'), scene.width, scene.height)
-          gl.uniform1f(prog.uniform('pointSize'), Math.max(1.5, (options.density ?? 4) * scene.dpr * 0.85))
-          gl.uniform3f(prog.uniform('color'), ...colour)
-          gl.bindVertexArray(vao)
-          gl.bindBuffer(gl.ARRAY_BUFFER, posBuf)
-          gl.bufferData(gl.ARRAY_BUFFER, pos.subarray(0, count * 2), gl.DYNAMIC_DRAW)
-          gl.bindBuffer(gl.ARRAY_BUFFER, alphaBuf)
-          gl.bufferData(gl.ARRAY_BUFFER, alpha.subarray(0, count), gl.DYNAMIC_DRAW)
-          gl.drawArrays(gl.POINTS, 0, count)
-          // Rest once everything has settled: no frames while nothing moves.
-          return moving / Math.max(1, count) > 0.02
-        },
-        destroy(scene) {
-          scene.gl.deleteBuffer(posBuf)
-          scene.gl.deleteBuffer(alphaBuf)
-          scene.gl.deleteVertexArray(vao)
-          prog?.destroy()
-        },
+            if (rebuild) {
+              retarget(scene.width, scene.height, scene.dpr)
+              rebuild = false
+            }
+            // Springs toward each target, pushed out of a circle around the pointer.
+            const step = Math.min(dt, 1 / 30) || 1 / 60
+            const radius = 70 * scene.dpr
+            let moving = 0
+            for (let i = 0; i < count; i++) {
+              const ix = i * 2, iy = ix + 1
+              let ax = (tgt[ix] - pos[ix]) * 90
+              let ay = (tgt[iy] - pos[iy]) * 90
+              const dx = pos[ix] - pointer.x, dy = pos[iy] - pointer.y
+              const d2 = dx * dx + dy * dy
+              if (d2 < radius * radius) {
+                const d = Math.sqrt(d2) || 1
+                const push = (1 - d / radius) * 9000 * scene.dpr
+                ax += (dx / d) * push
+                ay += (dy / d) * push
+              }
+              vel[ix] = (vel[ix] + ax * step) * Math.exp(-step * 11)
+              vel[iy] = (vel[iy] + ay * step) * Math.exp(-step * 11)
+              pos[ix] += vel[ix] * step
+              pos[iy] += vel[iy] * step
+              alpha[i] += (alphaTarget[i] - alpha[i]) * (1 - Math.exp(-step * 6))
+              moving += Math.abs(vel[ix]) + Math.abs(vel[iy]) + Math.abs(alphaTarget[i] - alpha[i]) * 100
+            }
+            gl.clearColor(0, 0, 0, 0)
+            gl.clear(gl.COLOR_BUFFER_BIT)
+            gl.enable(gl.BLEND)
+            gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA)
+            prog.use()
+            gl.uniform2f(prog.uniform('size'), scene.width, scene.height)
+            gl.uniform1f(prog.uniform('pointSize'), Math.max(1.5, (options.density ?? 4) * scene.dpr * 0.85))
+            gl.uniform3f(prog.uniform('color'), ...colour)
+            gl.bindVertexArray(vao)
+            gl.bindBuffer(gl.ARRAY_BUFFER, posBuf)
+            gl.bufferData(gl.ARRAY_BUFFER, pos.subarray(0, count * 2), gl.DYNAMIC_DRAW)
+            gl.bindBuffer(gl.ARRAY_BUFFER, alphaBuf)
+            gl.bufferData(gl.ARRAY_BUFFER, alpha.subarray(0, count), gl.DYNAMIC_DRAW)
+            gl.drawArrays(gl.POINTS, 0, count)
+            // Rest once everything has settled: no frames while nothing moves.
+            return moving / Math.max(1, count) > 0.02
+          },
+          destroy(scene) {
+            scene.gl.deleteBuffer(posBuf)
+            scene.gl.deleteBuffer(alphaBuf)
+            scene.gl.deleteVertexArray(vao)
+            prog?.destroy()
+          },
+        }
       })
       el.addEventListener('pointermove', onMove)
       el.addEventListener('pointerleave', onLeave)

@@ -51,8 +51,22 @@ components: **aurora** (background of drifting colour curtains), **particle text
 in particles that scatter from the pointer and re-form into the next word), **globe**
 (dot globe you can spin), **metaballs** (liquid blobs that follow the pointer),
 **dot field** (dots that swell near the pointer; clicks send ripples), **wave lines**,
-**orb**, **halftone**, **cursor trail** and **starfield** (hold to warp). They share one runtime (`gl.ts`: DPR sizing, frames only while
-on screen, a still frame under reduced motion) and generate into `registry/pro/generated/`.
+**orb**, **halftone**, **cursor trail** and **starfield** (hold to warp).
+
+Twenty more are Three.js shader scenes (`src/three/effect.ts` owns the renderer, camera,
+theme palette, eased pointer / hover / press and disposal; each component describes only
+its scene and GLSL): **glass blob**, **iridescent knot**, **particle morph** (click for the
+next shape), **synth terrain**, **silk**, **warp tunnel**, **crystal**, **galaxy**,
+**breathing sphere**, **neon grid**, **hologram card**, **gradient mesh**, **caustics**,
+**voronoi**, **plasma**, **ink smoke**, **liquid chrome**, **kaleidoscope**, **ripple rings**
+and **DNA helix**. All take `colors` (up to three, default the theme's primary and two
+partners) and `speed`.
+
+Every Pro component shares one runtime (`gl.ts`): DPR sizing, frames only while on screen,
+a still frame under reduced motion, and ONE WebGL context for the whole page: browsers keep
+only about 16, so each component renders into a shared off-screen buffer and copies the
+frame onto its own canvas. Any number of Pro components can share a page. They generate into
+`registry/pro/generated/`.
 Both folders move to the private Pro repo before this repo goes public.
 
 ## Develop

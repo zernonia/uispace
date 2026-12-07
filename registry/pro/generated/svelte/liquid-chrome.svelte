@@ -1,0 +1,35 @@
+<script lang="ts">
+  // Generated from registry/pro/liquid-chrome/liquid-chrome.spec.mjs: edit the spec, then run `pnpm generate`.
+  // A molten chrome surface reflecting the theme colours; the pointer dents it, holding ripples it.
+  import { onMount, untrack, type Snippet } from 'svelte'
+  import { createLiquidChrome } from '@uiverse/pro/liquid-chrome'
+
+  let { colors, speed, children }: {
+    colors?: string[]
+    speed?: number
+    children?: Snippet
+  } = $props()
+
+  const controller = createLiquidChrome({
+    colors: untrack(() => colors),
+    speed: untrack(() => speed),
+  })
+  let state = $state.raw(controller.getState())
+  const unsubscribe = controller.subscribe(() => (state = controller.getState()))
+  let root: HTMLElement
+
+  $effect(() => controller.setColors(colors))
+  $effect(() => controller.setSpeed(speed))
+  onMount(() => {
+    controller.mount(root)
+    return () => {
+      unsubscribe()
+      controller.destroy()
+    }
+  })
+</script>
+
+<div data-slot="liquid-chrome" bind:this={root}>
+  <canvas data-slot="liquid-chrome-canvas" aria-hidden="true"></canvas>
+  <div data-slot="liquid-chrome-content">{@render children?.()}</div>
+</div>

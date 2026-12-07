@@ -1,0 +1,35 @@
+<script lang="ts">
+  // Generated from registry/pro/silk/silk.spec.mjs: edit the spec, then run `pnpm generate`.
+  // A sheet of silk rippling in slow folds with a sliding sheen; the pointer dents it, holding sends a wave.
+  import { onMount, untrack, type Snippet } from 'svelte'
+  import { createSilk } from '@uiverse/pro/silk'
+
+  let { colors, speed, children }: {
+    colors?: string[]
+    speed?: number
+    children?: Snippet
+  } = $props()
+
+  const controller = createSilk({
+    colors: untrack(() => colors),
+    speed: untrack(() => speed),
+  })
+  let state = $state.raw(controller.getState())
+  const unsubscribe = controller.subscribe(() => (state = controller.getState()))
+  let root: HTMLElement
+
+  $effect(() => controller.setColors(colors))
+  $effect(() => controller.setSpeed(speed))
+  onMount(() => {
+    controller.mount(root)
+    return () => {
+      unsubscribe()
+      controller.destroy()
+    }
+  })
+</script>
+
+<div data-slot="silk" bind:this={root}>
+  <canvas data-slot="silk-canvas" aria-hidden="true"></canvas>
+  <div data-slot="silk-content">{@render children?.()}</div>
+</div>

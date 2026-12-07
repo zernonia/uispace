@@ -1,0 +1,39 @@
+// Generated from registry/pro/hologram-card/hologram-card.spec.mjs: edit the spec, then run `pnpm generate`.
+// A floating holographic card with foil, scanlines and glitches; it tilts toward the pointer.
+import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
+import type { JSX } from '@solidjs/web'
+import { createHologramCard } from '@uiverse/pro/hologram-card'
+
+export interface HologramCardProps {
+  colors?: string[]
+  speed?: number
+
+  children?: JSX.Element
+}
+
+export function HologramCard(props: HologramCardProps) {
+  const controller = createHologramCard({
+    colors: props.colors,
+    speed: props.speed,
+  })
+  const [state, setState] = createSignal(controller.getState())
+  const unsubscribe = controller.subscribe(() => setState(controller.getState()))
+  let root!: HTMLElementTagNameMap['div']
+
+  createEffect(() => props.colors, (value) => controller.setColors(value))
+  createEffect(() => props.speed, (value) => controller.setSpeed(value))
+  onSettled(() => {
+    controller.mount(root)
+    return () => {
+      unsubscribe()
+      controller.destroy()
+    }
+  })
+
+  return (
+    <div data-slot="hologram-card" ref={root}>
+      <canvas data-slot="hologram-card-canvas" aria-hidden="true"></canvas>
+      <div data-slot="hologram-card-content">{props.children}</div>
+    </div>
+  )
+}

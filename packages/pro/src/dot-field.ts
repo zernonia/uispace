@@ -104,58 +104,60 @@ export function createDotField(options: DotFieldOptions = {}): DotField {
       root = el
       resolve()
       const canvas = el.querySelector<HTMLCanvasElement>('[data-slot="dot-field-canvas"]')!
-      let prog: ReturnType<typeof program> | undefined
-      let vao: WebGLVertexArrayObject | null = null
-      let buf: WebGLBuffer | null = null
-      let count = 0
-      stage = createStage(canvas, {
-        resize: () => { rebuild = true },
-        frame(scene, dt) {
-          const { gl } = scene
-          if (!prog) {
-            prog = program(gl, VERTEX, FRAGMENT)
-            vao = gl.createVertexArray()
-            buf = gl.createBuffer()
-          }
-          if (rebuild) {
-            rebuild = false
-            const gap = (options.spacing ?? 18) * scene.dpr
-            const pts: number[] = []
-            for (let y = gap / 2; y < scene.height; y += gap) for (let x = gap / 2; x < scene.width; x += gap) pts.push(x, y)
-            count = pts.length / 2
+      stage = createStage(canvas, () => {
+        let prog: ReturnType<typeof program> | undefined
+        let vao: WebGLVertexArrayObject | null = null
+        let buf: WebGLBuffer | null = null
+        let count = 0
+        return {
+          resize: () => { rebuild = true },
+          frame(scene, dt) {
+            const { gl } = scene
+            if (!prog) {
+              prog = program(gl, VERTEX, FRAGMENT)
+              vao = gl.createVertexArray()
+              buf = gl.createBuffer()
+            }
+            if (rebuild) {
+              rebuild = false
+              const gap = (options.spacing ?? 18) * scene.dpr
+              const pts: number[] = []
+              for (let y = gap / 2; y < scene.height; y += gap) for (let x = gap / 2; x < scene.width; x += gap) pts.push(x, y)
+              count = pts.length / 2
+              gl.bindVertexArray(vao)
+              gl.bindBuffer(gl.ARRAY_BUFFER, buf)
+              gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(pts), gl.STATIC_DRAW)
+              const loc = gl.getAttribLocation(prog.program, 'position')
+              gl.enableVertexAttribArray(loc)
+              gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0)
+            }
+            pointer.on += (pointer.ton - pointer.on) * (1 - Math.exp(-dt * 6))
+            let live = false
+            for (let i = 0; i < RIPPLES; i++) {
+              if (ripples[i * 4 + 3] > 0 && scene.time - ripples[i * 4 + 2] > 1.6) ripples[i * 4 + 3] = 0
+              if (ripples[i * 4 + 3] > 0) live = true
+            }
+            gl.clearColor(0, 0, 0, 0)
+            gl.clear(gl.COLOR_BUFFER_BIT)
+            gl.enable(gl.BLEND)
+            gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA)
+            prog.use()
+            gl.uniform2f(prog.uniform('size'), scene.width, scene.height)
+            gl.uniform3f(prog.uniform('pointer'), pointer.x, pointer.y, pointer.on)
+            gl.uniform4fv(prog.uniform('ripples'), ripples)
+            gl.uniform1f(prog.uniform('time'), scene.time)
+            gl.uniform1f(prog.uniform('dpr'), scene.dpr)
+            gl.uniform3f(prog.uniform('color'), ...colour)
             gl.bindVertexArray(vao)
-            gl.bindBuffer(gl.ARRAY_BUFFER, buf)
-            gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(pts), gl.STATIC_DRAW)
-            const loc = gl.getAttribLocation(prog.program, 'position')
-            gl.enableVertexAttribArray(loc)
-            gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0)
-          }
-          pointer.on += (pointer.ton - pointer.on) * (1 - Math.exp(-dt * 6))
-          let live = false
-          for (let i = 0; i < RIPPLES; i++) {
-            if (ripples[i * 4 + 3] > 0 && scene.time - ripples[i * 4 + 2] > 1.6) ripples[i * 4 + 3] = 0
-            if (ripples[i * 4 + 3] > 0) live = true
-          }
-          gl.clearColor(0, 0, 0, 0)
-          gl.clear(gl.COLOR_BUFFER_BIT)
-          gl.enable(gl.BLEND)
-          gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA)
-          prog.use()
-          gl.uniform2f(prog.uniform('size'), scene.width, scene.height)
-          gl.uniform3f(prog.uniform('pointer'), pointer.x, pointer.y, pointer.on)
-          gl.uniform4fv(prog.uniform('ripples'), ripples)
-          gl.uniform1f(prog.uniform('time'), scene.time)
-          gl.uniform1f(prog.uniform('dpr'), scene.dpr)
-          gl.uniform3f(prog.uniform('color'), ...colour)
-          gl.bindVertexArray(vao)
-          gl.drawArrays(gl.POINTS, 0, count)
-          return live || Math.abs(pointer.ton - pointer.on) > 0.002 || pointer.ton > 0
-        },
-        destroy(scene) {
-          scene.gl.deleteBuffer(buf)
-          scene.gl.deleteVertexArray(vao)
-          prog?.destroy()
-        },
+            gl.drawArrays(gl.POINTS, 0, count)
+            return live || Math.abs(pointer.ton - pointer.on) > 0.002 || pointer.ton > 0
+          },
+          destroy(scene) {
+            scene.gl.deleteBuffer(buf)
+            scene.gl.deleteVertexArray(vao)
+            prog?.destroy()
+          },
+        }
       })
       el.addEventListener('pointermove', onMove)
       el.addEventListener('pointerleave', onLeave)

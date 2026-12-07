@@ -66,51 +66,53 @@ export function createStarfield(options: { color?: string } = {}) {
       root = el
       resolve()
       const canvas = el.querySelector<HTMLCanvasElement>('[data-slot="starfield-canvas"]')!
-      let prog: ReturnType<typeof program> | undefined
-      let vao: WebGLVertexArrayObject | null = null
-      let buf: WebGLBuffer | null = null
-      stage = createStage(canvas, {
-        frame(scene, dt) {
-          const { gl } = scene
-          if (!prog) {
-            prog = program(gl, VERTEX, FRAGMENT)
-            vao = gl.createVertexArray()
+      stage = createStage(canvas, () => {
+        let prog: ReturnType<typeof program> | undefined
+        let vao: WebGLVertexArrayObject | null = null
+        let buf: WebGLBuffer | null = null
+        return {
+          frame(scene, dt) {
+            const { gl } = scene
+            if (!prog) {
+              prog = program(gl, VERTEX, FRAGMENT)
+              vao = gl.createVertexArray()
+              gl.bindVertexArray(vao)
+              buf = gl.createBuffer()
+              gl.bindBuffer(gl.ARRAY_BUFFER, buf)
+              const loc = gl.getAttribLocation(prog.program, 'star')
+              gl.enableVertexAttribArray(loc)
+              gl.vertexAttribPointer(loc, 3, gl.FLOAT, false, 0, 0)
+            }
+            warp += ((warping ? 1 : 0) - warp) * (1 - Math.exp(-dt * (warping ? 1.5 : 3)))
+            const k = 1 - Math.exp(-dt * 3)
+            steer.x += (steer.tx - steer.x) * k
+            steer.y += (steer.ty - steer.y) * k
+            const speed = 0.35 + warp * 4
+            for (let i = 0; i < COUNT; i++) {
+              stars[i * 3 + 2] -= speed * dt
+              if (stars[i * 3 + 2] < 0.1) respawn(i)
+            }
+            gl.clearColor(0, 0, 0, 0)
+            gl.clear(gl.COLOR_BUFFER_BIT)
+            gl.enable(gl.BLEND)
+            gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA)
+            prog.use()
+            gl.uniform2f(prog.uniform('size'), scene.width, scene.height)
+            gl.uniform2f(prog.uniform('steer'), steer.x, steer.y)
+            gl.uniform1f(prog.uniform('warp'), warp)
+            gl.uniform1f(prog.uniform('dpr'), scene.dpr)
+            gl.uniform3f(prog.uniform('color'), ...colour)
             gl.bindVertexArray(vao)
-            buf = gl.createBuffer()
             gl.bindBuffer(gl.ARRAY_BUFFER, buf)
-            const loc = gl.getAttribLocation(prog.program, 'star')
-            gl.enableVertexAttribArray(loc)
-            gl.vertexAttribPointer(loc, 3, gl.FLOAT, false, 0, 0)
-          }
-          warp += ((warping ? 1 : 0) - warp) * (1 - Math.exp(-dt * (warping ? 1.5 : 3)))
-          const k = 1 - Math.exp(-dt * 3)
-          steer.x += (steer.tx - steer.x) * k
-          steer.y += (steer.ty - steer.y) * k
-          const speed = 0.35 + warp * 4
-          for (let i = 0; i < COUNT; i++) {
-            stars[i * 3 + 2] -= speed * dt
-            if (stars[i * 3 + 2] < 0.1) respawn(i)
-          }
-          gl.clearColor(0, 0, 0, 0)
-          gl.clear(gl.COLOR_BUFFER_BIT)
-          gl.enable(gl.BLEND)
-          gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA)
-          prog.use()
-          gl.uniform2f(prog.uniform('size'), scene.width, scene.height)
-          gl.uniform2f(prog.uniform('steer'), steer.x, steer.y)
-          gl.uniform1f(prog.uniform('warp'), warp)
-          gl.uniform1f(prog.uniform('dpr'), scene.dpr)
-          gl.uniform3f(prog.uniform('color'), ...colour)
-          gl.bindVertexArray(vao)
-          gl.bindBuffer(gl.ARRAY_BUFFER, buf)
-          gl.bufferData(gl.ARRAY_BUFFER, stars, gl.DYNAMIC_DRAW)
-          gl.drawArrays(gl.POINTS, 0, COUNT)
-        },
-        destroy(scene) {
-          scene.gl.deleteBuffer(buf)
-          scene.gl.deleteVertexArray(vao)
-          prog?.destroy()
-        },
+            gl.bufferData(gl.ARRAY_BUFFER, stars, gl.DYNAMIC_DRAW)
+            gl.drawArrays(gl.POINTS, 0, COUNT)
+          },
+          destroy(scene) {
+            scene.gl.deleteBuffer(buf)
+            scene.gl.deleteVertexArray(vao)
+            prog?.destroy()
+          },
+        }
       })
       el.addEventListener('pointermove', onMove)
       el.addEventListener('pointerdown', onDown)
