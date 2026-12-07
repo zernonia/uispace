@@ -34,7 +34,8 @@ export async function startBrowser() {
   await page.setViewport({ width: 1340, height: 1000 })
   const errors = []
   page.on('pageerror', (e) => errors.push(String(e)))
-  page.on('console', (m) => { if (m.type() === 'error' || m.type() === 'warn') errors.push(m.text()) })
+  // GPU driver performance notes (e.g. when a test reads a WebGL canvas back) are not page errors.
+  page.on('console', (m) => { if ((m.type() === 'error' || m.type() === 'warn') && !m.text().includes('GL Driver Message')) errors.push(m.text()) })
   return {
     page,
     errors,

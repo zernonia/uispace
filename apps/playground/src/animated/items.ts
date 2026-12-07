@@ -46,3 +46,6 @@ const messages = [
 ]
 let shown = 0
 export const nextToast = () => messages[shown++ % messages.length]
+
+export const words = ['uiverse', 'motion', 'any framework']
+export const nextWord = (w: string) => words[(words.indexOf(w) + 1) % words.length]

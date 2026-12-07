@@ -1,0 +1,47 @@
+/* uiverse Pro: the shapes of the WebGL components. Layered with the theme (@layer uiverse). */
+@layer uiverse {
+  [data-slot="aurora"] {
+    position: relative;
+    isolation: isolate;
+    overflow: clip;
+    border-radius: calc(var(--ui-radius) + 6px);
+    min-height: 12rem;
+    color: white;
+  }
+
+  :is([data-slot="aurora-canvas"], [data-slot="particle-text-canvas"], [data-slot="globe-canvas"]) {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  [data-slot="aurora-canvas"] {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+  }
+
+  [data-slot="aurora-content"] {
+    position: relative;
+    padding: calc(var(--ui-spacing) * 8) calc(var(--ui-spacing) * 6);
+  }
+
+  [data-slot="particle-text"] {
+    width: 100%;
+    height: 9rem;
+    touch-action: pan-y;
+  }
+
+  [data-slot="globe"] {
+    width: min(100%, 18rem);
+    aspect-ratio: 1;
+    margin-inline: auto;
+    cursor: grab;
+    touch-action: none;
+    user-select: none;
+
+    &[data-dragging] {
+      cursor: grabbing;
+    }
+  }
+}

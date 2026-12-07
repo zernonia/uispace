@@ -74,6 +74,9 @@ importers:
       '@uiverse/core':
         specifier: workspace:*
         version: link:../../packages/core
+      '@uiverse/pro':
+        specifier: workspace:*
+        version: link:../../packages/pro
       '@uiverse/react':
         specifier: workspace:*
         version: link:../../packages/react
@@ -193,6 +196,16 @@ importers:
       animejs:
         specifier: ^5.0.0
         version: 5.0.0
+
+  packages/pro:
+    dependencies:
+      '@uiverse/core':
+        specifier: workspace:*
+        version: link:../core
+    devDependencies:
+      '@ui-sdk/core':
+        specifier: 0.1.0-beta.24
+        version: 0.1.0-beta.24
 
   packages/react:
     dependencies:

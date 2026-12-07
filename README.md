@@ -44,6 +44,15 @@ users copy for each framework:
 
 So far: **swipe deck**, **sheet** (bottom sheet with snap points), **lightbox** (photo grid that opens with a morph and drags shut), **number ticker** (digits roll to a new value), **dock** (macOS-style magnification) and **toaster** (stacked toasts; call `toast()` from `@uiverse/core/toaster`). Slots without an argument are plain content: `children`/`<slot>`/`<ng-content>`, or child elements with `slot="name"` for Web Components.
 
+## Pro (WebGL)
+
+`packages/pro` (`@uiverse/pro`, not open source) and `registry/pro/` hold the WebGL
+components: **aurora** (background of drifting colour curtains), **particle text** (a word
+in particles that scatter from the pointer and re-form into the next word) and **globe**
+(dot globe you can spin). They share one runtime (`gl.ts`: DPR sizing, frames only while
+on screen, a still frame under reduced motion) and generate into `registry/pro/generated/`.
+Both folders move to the private Pro repo before this repo goes public.
+
 ## Develop
 
 ```sh

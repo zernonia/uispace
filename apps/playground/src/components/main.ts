@@ -1,6 +1,7 @@
 // Gallery: every UI SDK component example in one framework at a time (?fw=react),
 // all styled by the single @uiverse/theme stylesheet.
 import '@uiverse/theme'
+import '@uiverse/pro/styles.css'
 import names from './names.json'
 
 type Mounter = (el: HTMLElement, mod: Record<string, any>) => Promise<unknown> | unknown
@@ -9,7 +10,9 @@ const FRAMEWORKS = ['react', 'vue', 'svelte', 'solid', 'angular', 'web'] as cons
 type Framework = (typeof FRAMEWORKS)[number]
 
 // uiverse's own components, generated from registry/*/*.spec.mjs, come first.
-const ANIMATED = ['swipe-deck', 'sheet', 'lightbox', 'number-ticker', 'dock', 'toaster']
+// Pro (WebGL) ones are marked so in the gallery.
+const PRO = ['aurora', 'particle-text', 'globe']
+const ANIMATED = [...PRO, 'swipe-deck', 'sheet', 'lightbox', 'number-ticker', 'dock', 'toaster']
 const animated: Record<Framework, Record<string, () => Promise<any>>> = {
   react: import.meta.glob('../animated/react/*.tsx'),
   vue: import.meta.glob('../animated/vue/*.vue'),
@@ -99,7 +102,7 @@ const gallery = document.getElementById('gallery')!
 const only = params.get('c')?.split(',')
 const list = [...ANIMATED, ...(names as string[])].filter((n) => !only || only.includes(n))
 gallery.innerHTML = list
-  .map((n) => `<section class="card" id="${n}" data-component="${n}"${ANIMATED.includes(n) ? ' data-uiverse' : ''}><h2>${n.replace(/-/g, ' ')}<small>${ANIMATED.includes(n) ? 'uiverse · ' : ''}${n}.${ext}</small></h2><div class="demo"><div class="frame" data-uv-plain></div></div></section>`)
+  .map((n) => `<section class="card" id="${n}" data-component="${n}"${ANIMATED.includes(n) ? ' data-uiverse' : ''}><h2>${n.replace(/-/g, ' ')}<small>${PRO.includes(n) ? 'uiverse pro · ' : ANIMATED.includes(n) ? 'uiverse · ' : ''}${n}.${ext}</small></h2><div class="demo"><div class="frame" data-uv-plain></div></div></section>`)
   .join('')
 
 const mount = await mounter(fw)

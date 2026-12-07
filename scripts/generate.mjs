@@ -2,7 +2,7 @@
 // registry/generated/<framework>/. The files are what users copy into their apps: each one
 // only renders the template and wires props, events and slots to the core controller.
 import { readdirSync, writeFileSync, mkdirSync, existsSync } from 'node:fs'
-import { join, dirname } from 'node:path'
+import { join, dirname, relative } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..')
@@ -15,7 +15,7 @@ const BOOLEAN = new Set(['disabled', 'hidden', 'checked', 'inert'])
 const indent = (s, n) => s.split('\n').map((l) => (l ? ' '.repeat(n) + l : l)).join('\n')
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
 const attrEsc = (s) => esc(s).replace(/"/g, '&quot;')
-const header = (spec) => `Generated from registry/${spec.slug}/${spec.slug}.spec.mjs: edit the spec, then run \`pnpm generate\`.`
+const header = (spec) => `Generated from ${spec.source}: edit the spec, then run \`pnpm generate\`.`
 
 /** Split element props into static attributes, bindings, events, CSS variables and the ref. */
 function parts(props) {
@@ -492,12 +492,21 @@ const tidy = (code) => code
   .replace(/\n{3,}/g, '\n\n')
 
 const EMITTERS = { react: [react, 'tsx'], vue: [vue, 'vue'], svelte: [svelte, 'svelte'], solid: [solid, 'tsx'], angular: [angular, 'ts'], web: [web, 'ts'] }
-const slugs = readdirSync(registry, { withFileTypes: true }).filter((d) => d.isDirectory() && existsSync(join(registry, d.name, `${d.name}.spec.mjs`))).map((d) => d.name)
-for (const slug of slugs) {
-  const spec = (await import(pathToFileURL(join(registry, slug, `${slug}.spec.mjs`)).href)).default
-  for (const [fw, [emit, ext]] of Object.entries(EMITTERS)) {
-    mkdirSync(join(out, fw), { recursive: true })
-    writeFileSync(join(out, fw, `${slug}.${ext}`), tidy(emit(spec)))
+// Open components live in registry/<slug>/ and generate to registry/generated/; Pro ones
+// live in registry/pro/<slug>/ and generate to registry/pro/generated/, so the whole Pro
+// folder can move to the private Pro repo in one piece.
+let total = 0
+for (const [base, target] of [[registry, out], [join(registry, 'pro'), join(registry, 'pro', 'generated')]]) {
+  if (!existsSync(base)) continue
+  const slugs = readdirSync(base, { withFileTypes: true }).filter((d) => d.isDirectory() && existsSync(join(base, d.name, `${d.name}.spec.mjs`))).map((d) => d.name)
+  for (const slug of slugs) {
+    const spec = (await import(pathToFileURL(join(base, slug, `${slug}.spec.mjs`)).href)).default
+    spec.source = relative(root, join(base, slug, `${slug}.spec.mjs`))
+    for (const [fw, [emit, ext]] of Object.entries(EMITTERS)) {
+      mkdirSync(join(target, fw), { recursive: true })
+      writeFileSync(join(target, fw, `${slug}.${ext}`), tidy(emit(spec)))
+    }
+    total++
   }
 }
-console.log(`generated ${slugs.length} component(s) × ${Object.keys(EMITTERS).length} frameworks`)
+console.log(`generated ${total} component(s) × ${Object.keys(EMITTERS).length} frameworks`)

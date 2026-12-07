@@ -242,3 +242,59 @@ for (const fw of FRAMEWORKS) {
     assert.deepEqual(b.errors, [])
   })
 }
+
+/** Snapshot of a WebGL canvas, downsampled: lit pixel count and a coarse fingerprint. */
+const sampleCanvas = (sel) => b.page.$eval(sel, (c) => {
+  const t = document.createElement('canvas')
+  t.width = t.height = 48
+  const x = t.getContext('2d')
+  x.drawImage(c, 0, 0, 48, 48)
+  const d = x.getImageData(0, 0, 48, 48).data
+  let lit = 0
+  const print = []
+  for (let i = 0; i < d.length; i += 4) {
+    if (d[i + 3] > 10) lit++
+    print.push(d[i] + d[i + 1] + d[i + 2] + d[i + 3])
+  }
+  return { lit, print, frames: Number(c.dataset.frames ?? 0) }
+})
+const differs = (a, b) => a.print.reduce((n, v, i) => n + (Math.abs(v - b.print[i]) > 24 ? 1 : 0), 0)
+
+for (const fw of FRAMEWORKS) {
+  test(`${fw}: pro WebGL components render, react to input and animate`, async () => {
+    b.errors.length = 0
+    await b.page.goto(b.url(`components.html?fw=${fw}&c=aurora,particle-text,globe`))
+    await b.page.waitForSelector('body[data-ready]')
+    await wait(900)
+
+    // Aurora: fills its box, keeps drifting, content sits on top.
+    const a1 = await sampleCanvas('#aurora [data-slot=aurora-canvas]')
+    assert.equal(a1.lit, 48 * 48, 'aurora fills its box')
+    await wait(500)
+    assert.ok(differs(a1, await sampleCanvas('#aurora [data-slot=aurora-canvas]')) > 20, 'aurora drifts')
+    assert.equal(await b.page.$eval('#aurora [data-slot=aurora-content] h3', (e) => e.textContent), 'Ship motion everywhere')
+
+    // Particle text: draws the word, the pointer scatters it, a new word re-forms.
+    const word = await sampleCanvas('#particle-text canvas')
+    assert.ok(word.lit > 60, `word drawn (${word.lit})`)
+    assert.equal(await b.page.$eval('#particle-text [data-slot=particle-text]', (e) => e.getAttribute('aria-label')), 'uiverse')
+    const [px, py] = await b.page.$eval('#particle-text canvas', (c) => { const r = c.getBoundingClientRect(); return [r.x + r.width * 0.3, r.y + r.height / 2] })
+    await b.page.mouse.move(px - 60, py)
+    await b.page.mouse.move(px, py, { steps: 6 })
+    await wait(250)
+    assert.ok(differs(word, await sampleCanvas('#particle-text canvas')) > 6, 'pointer scatters particles')
+    await b.page.mouse.move(5, 5)
+    await pressText('#particle-text', 'Next word')
+    await wait(1600)
+    assert.equal(await b.page.$eval('#particle-text [data-slot=particle-text]', (e) => e.getAttribute('aria-label')), 'motion')
+    assert.ok(differs(word, await sampleCanvas('#particle-text canvas')) > 40, 'new word formed')
+
+    // Globe: turns on its own, and a drag spins it further.
+    const g1 = await sampleCanvas('#globe canvas')
+    assert.ok(g1.lit > 100)
+    await drag(b.page, '#globe [data-slot=globe]', 160, 0, { steps: 10, stepMs: 12 })
+    await wait(120)
+    assert.ok(differs(g1, await sampleCanvas('#globe canvas')) > 30, 'drag spins the globe')
+    assert.deepEqual(b.errors, [])
+  })
+}

@@ -1,7 +1,7 @@
 // Strict-typechecks the generated React, Solid, Angular and Web Components files the way a
 // user's app would see them: copied into the playground, resolving packages from there.
 // (Vue and Svelte output is checked by their compilers when the playground builds.)
-import { cpSync, rmSync, writeFileSync, readdirSync } from 'node:fs'
+import { cpSync, rmSync, writeFileSync, readdirSync, existsSync } from 'node:fs'
 import { join, dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { execFileSync } from 'node:child_process'
@@ -26,7 +26,9 @@ const configs = {
 let failed = false
 try {
   for (const [fw, options] of Object.entries(configs)) {
-    cpSync(join(root, 'registry/generated', fw), join(check, fw), { recursive: true, filter: (f) => !f.endsWith('tsconfig.json') })
+    for (const dir of ['registry/generated', 'registry/pro/generated']) {
+      if (existsSync(join(root, dir, fw))) cpSync(join(root, dir, fw), join(check, fw), { recursive: true, filter: (f) => !f.endsWith('tsconfig.json') })
+    }
     const tsconfig = join(pg, `tsconfig.check-${fw}.json`)
     writeFileSync(tsconfig, JSON.stringify({ extends: '../../tsconfig.base.json', compilerOptions: { ...options, strict: true }, include: [`.check/${fw}`] }))
     try {
