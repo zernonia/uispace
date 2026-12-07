@@ -193,80 +193,6 @@
     font-weight: 500;
   }
 
-  [data-slot="stack"] {
-    display: grid;
-    gap: calc(var(--ui-spacing) * 1.5);
-  }
-
-  [data-slot="row"] {
-    display: flex;
-    flex-wrap: wrap;
-    gap: calc(var(--ui-spacing) * 2);
-    align-items: center;
-  }
-
-  /* Helpers the examples use around the parts: a row of controls, quiet hints, a tile. */
-  [data-slot="controls"] {
-    display: flex;
-    flex-wrap: wrap;
-    gap: calc(var(--ui-spacing) * 1.5);
-    align-items: center;
-  }
-
-  [data-slot="hint"] {
-    color: var(--ui-muted-foreground);
-    font-size: 0.8125rem;
-  }
-
-  [data-slot="files"] {
-    display: grid;
-    gap: 2px;
-    margin: 0;
-    padding: 4px;
-    list-style: none;
-    border: 1px solid var(--ui-border);
-    border-radius: calc(var(--ui-radius) + 2px);
-    background: var(--uv-raised);
-    box-shadow: var(--uv-inset), var(--uv-shadow-sm);
-
-    & > li {
-      display: flex;
-      justify-content: space-between;
-      gap: calc(var(--ui-spacing) * 4);
-      padding: calc(var(--ui-spacing) * 2) calc(var(--ui-spacing) * 3);
-      border-radius: calc(var(--ui-radius) - 2px);
-    }
-
-    & > li:hover {
-      background: var(--ui-muted);
-    }
-  }
-
-  [data-view="grid"] [data-slot="files"] {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-
-    & > li {
-      flex-direction: column;
-      gap: 2px;
-      padding: calc(var(--ui-spacing) * 3);
-    }
-  }
-
-  [data-slot="tile"] {
-    display: grid;
-    place-items: center;
-    aspect-ratio: 4 / 3;
-    border-radius: calc(var(--ui-radius) + 2px);
-    background:
-      radial-gradient(120% 90% at 20% 0%, color-mix(in oklab, var(--ui-primary) 22%, transparent), transparent 60%),
-      linear-gradient(to bottom, var(--uv-raised), var(--ui-muted));
-    box-shadow: var(--uv-inset), var(--uv-shadow-sm);
-    border: 1px solid var(--ui-border);
-    font-size: 1.5rem;
-    font-weight: 600;
-    color: var(--ui-muted-foreground);
-  }
-
   /* Timeline: a marker column with a line running to the next event. */
   [data-slot="timeline"] {
     display: grid;
@@ -489,5 +415,25 @@
     flex: 1 1 0;
     min-width: 0;
     border-radius: calc(var(--ui-radius) + 2px);
+  }
+
+  /* The colour area's canvas follows the area's rounded corners. */
+  [data-slot="color-picker-area-canvas"] {
+    border-radius: inherit;
+  }
+
+  /* Calendar header: previous and next at the edges, the month centred between them
+     (the buttons may sit inside wrapper elements, as in Web Components). */
+  [data-slot="calendar"] > [data-slot="row"]:has([data-slot="calendar-previous"]) {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-wrap: nowrap;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  /* The command search row keeps its icon beside the field. */
+  [data-slot="command"] :has(> svg):has([data-slot="command-input"]) {
+    flex-wrap: nowrap;
   }
 }

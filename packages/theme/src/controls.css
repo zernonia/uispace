@@ -177,9 +177,10 @@
       background: linear-gradient(to bottom, color-mix(in oklab, var(--ui-primary) 86%, white), var(--ui-primary));
     }
 
+    /* A thin ring with a gap reads as focus without swallowing the switch. */
     &:focus-visible {
-      outline: none;
-      box-shadow: var(--uv-well), 0 0 0 4px var(--ui-ring);
+      outline: 2px solid var(--ui-ring);
+      outline-offset: 2px;
     }
   }
 
@@ -187,7 +188,8 @@
     width: 1rem;
     height: 1rem;
     margin-inline-start: 0;
-    background: var(--uv-raised);
+    /* Light in both themes: a dark thumb vanishes into the dark track. */
+    background: light-dark(oklch(1 0 0), oklch(0.86 0.008 275));
     box-shadow: 0 1px 2px oklch(0 0 0 / 0.2), 0 2px 6px -1px oklch(0 0 0 / 0.15);
     transition:
       translate var(--uv-spring-bouncy-duration) var(--uv-spring-bouncy),
@@ -307,6 +309,8 @@
 
     &[data-orientation="vertical"] {
       align-self: start;
+      flex-shrink: 0;
+      width: max-content;
       border: 0;
     }
   }
