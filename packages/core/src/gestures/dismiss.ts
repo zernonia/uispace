@@ -8,14 +8,17 @@ import { createVelocityTracker } from '@ui-sdk/core/gesture'
 import { spring, clamp, type SpringRun } from '../physics'
 
 export function bindDragDismiss(el: HTMLElement, opts: { backdrop?: HTMLElement | null; onDismiss: () => void }) {
+  // Corners stay the size CSS gives them on screen while the photo shrinks.
+  const radius = parseFloat(getComputedStyle(el).borderTopLeftRadius) || 0
   let runs: SpringRun[] = []
   let stopDrag: (() => void) | undefined
   const reach = () => (el.parentElement?.clientHeight || 400) * 0.5
 
   const paint = (x: number, y: number) => {
     const d = clamp(Math.hypot(x, y) / reach(), 0, 1)
-    set(el, { x, y, scale: 1 - d * 0.32 })
-    el.style.borderRadius = `${8 + d * 14}px`
+    const scale = 1 - d * 0.32
+    set(el, { x, y, scale })
+    el.style.borderRadius = `${radius / scale}px`
     if (opts.backdrop) opts.backdrop.style.opacity = String(1 - d * 0.85)
   }
 

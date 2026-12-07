@@ -4,7 +4,7 @@
 // [data-slot=lightbox-photo]. Opening grows the photo out of the tile; closing (Escape,
 // the backdrop, or dragging the photo away) shrinks it back into the tile's place before
 // the tile returns. The photo lives in a fixed overlay, so no container clips the flight.
-import { animate, set } from 'animejs'
+import { animate } from 'animejs'
 import { timing } from '../motion'
 import { bindDragDismiss } from '../gestures/dismiss'
 
@@ -40,14 +40,51 @@ export interface Lightbox<T extends LightboxItem = LightboxItem> {
 }
 
 const SPRING = { type: 'spring', stiffness: 260, damping: 26 } as const
+/** The corner radius CSS gives an element, in px. */
+const radiusOf = (el: Element | null | undefined) => (el ? parseFloat(getComputedStyle(el).borderTopLeftRadius) || 0 : 0)
+const tileOf = (cell: HTMLElement | null) => cell?.querySelector('[data-slot="lightbox-tile"]')
 
-/** Transform that puts an element laid out at `base` over `to` (origin top left). */
-const over = (base: DOMRect, to: DOMRect) => ({
-  x: to.left - base.left,
-  y: to.top - base.top,
-  scaleX: to.width / base.width,
-  scaleY: to.height / base.height,
-})
+interface Box { left: number; top: number; width: number; height: number; radius: number }
+const box = (r: DOMRect, radius: number): Box => ({ left: r.left, top: r.top, width: r.width, height: r.height, radius })
+const lerp = (a: number, b: number, t: number) => a + (b - a) * t
+
+/**
+ * Put `el` (laid out at `base`) over `b`: translate and scale from the top-left corner, with
+ * the corner radius divided by the scale on each axis so it reads as `b.radius` on screen
+ * however the box is stretched.
+ */
+function place(el: HTMLElement, base: DOMRect, b: Box) {
+  const sx = b.width / base.width
+  const sy = b.height / base.height
+  el.style.transformOrigin = '0 0'
+  el.style.transform = `translate(${b.left - base.left}px, ${b.top - base.top}px) scale(${sx}, ${sy})`
+  el.style.borderRadius = `${b.radius / sx}px / ${b.radius / sy}px`
+}
+
+/**
+ * Spring `el` from box `a` to box `b`. With `early`, resolves once it is visually there (98%
+ * of the way) rather than when the spring's last fraction of a pixel settles, so whatever
+ * comes next (the tile returning) isn't held up.
+ */
+function travel(el: HTMLElement, base: DOMRect, a: Box, b: Box, early = false) {
+  return new Promise<void>((done) => {
+    const p = { t: 0 }
+    let resolved = false
+    const at = (t: number) => ({ left: lerp(a.left, b.left, t), top: lerp(a.top, b.top, t), width: lerp(a.width, b.width, t), height: lerp(a.height, b.height, t), radius: lerp(a.radius, b.radius, t) })
+    place(el, base, a)
+    animate(p, {
+      t: 1,
+      ...timing(SPRING),
+      onUpdate: () => {
+        place(el, base, at(p.t))
+        if (early && !resolved && p.t > 0.98) (resolved = true), done()
+      },
+      onComplete: () => {
+        if (!resolved) done()
+      },
+    })
+  })
+}
 
 export function createLightbox<T extends LightboxItem>(options: LightboxOptions<T>): Lightbox<T> {
   let opts = options
@@ -56,6 +93,8 @@ export function createLightbox<T extends LightboxItem>(options: LightboxOptions<
   let flush: () => unknown = () => {}
   let undrag: (() => void) | undefined
   let busy = false
+  let photoRadius = 0
+  let tileRadius = 0
   const listeners = new Set<() => void>()
 
   const commit = (next: Partial<LightboxState<T>>) => {
@@ -64,8 +103,6 @@ export function createLightbox<T extends LightboxItem>(options: LightboxOptions<
   }
   const part = (slot: string) => root?.querySelector<HTMLElement>(`[data-slot="${slot}"]`) ?? null
   const cell = (id: string) => root?.querySelector<HTMLElement>(`[data-slot="lightbox-cell"][data-id="${CSS.escape(id)}"]`) ?? null
-  const fly = (el: HTMLElement, props: Record<string, unknown>) =>
-    new Promise<void>((done) => animate(el, { ...props, ...timing(SPRING), onComplete: () => done() }))
   const onKey = (e: KeyboardEvent) => {
     if (e.key === 'Escape') void api.close()
   }
@@ -90,17 +127,21 @@ export function createLightbox<T extends LightboxItem>(options: LightboxOptions<
     async open(id) {
       const item = state.items.find((i) => i.id === id)
       const from = cell(id)?.getBoundingClientRect()
+      tileRadius = radiusOf(tileOf(cell(id)))
       if (!item || !from || state.isOpen || busy) return
       busy = true
       commit({ isOpen: true, current: item })
       await flush()
       const photo = part('lightbox-photo')
       if (photo) {
-        photo.style.transformOrigin = '0 0'
-        const start = over(photo.getBoundingClientRect(), from)
-        set(photo, { ...start, borderRadius: '12px' })
-        void fly(photo, { x: 0, y: 0, scaleX: 1, scaleY: 1, borderRadius: '8px' })
-        undrag = bindDragDismiss(photo, { backdrop: part('lightbox-backdrop'), onDismiss: () => void api.close() })
+        const base = photo.getBoundingClientRect()
+        photoRadius = radiusOf(photo)
+        void travel(photo, base, box(from, tileRadius), box(base, photoRadius)).then(() => {
+          // Hand the photo back to CSS (and the drag) at rest.
+          photo.style.transform = ''
+          photo.style.borderRadius = ''
+          if (state.isOpen && photo.isConnected) undrag = bindDragDismiss(photo, { backdrop: part('lightbox-backdrop'), onDismiss: () => void api.close() })
+        })
       }
       document.addEventListener('keydown', onKey)
       busy = false
@@ -117,15 +158,18 @@ export function createLightbox<T extends LightboxItem>(options: LightboxOptions<
       if (photo && to) {
         // Wherever the drag left it, measure its untransformed box and fly from there.
         const now = photo.getBoundingClientRect()
+        // The drag shrinks the photo but keeps its corners the same on screen.
+        const radius = photoRadius
         photo.style.transform = 'none'
+        photo.style.translate = 'none'
+        photo.style.scale = 'none'
         const base = photo.getBoundingClientRect()
-        photo.style.transform = ''
-        set(photo, { scale: 1, ...over(base, now) })
         const backdrop = part('lightbox-backdrop')
-        if (backdrop) void fly(backdrop, { opacity: 0 })
+        if (backdrop) animate(backdrop, { opacity: 0, duration: 220, ease: 'outQuad' })
         const closeButton = part('lightbox-close')
         if (closeButton) closeButton.style.opacity = '0'
-        await fly(photo, { ...over(base, to), borderRadius: '12px' })
+        // The tile is hidden while open; its cell has the same box, and CSS gives tiles one radius.
+        await travel(photo, base, box(now, radius), box(to, tileRadius), true)
       }
       commit({ isOpen: false })
       busy = false

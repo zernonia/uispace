@@ -1,8 +1,9 @@
 // Dock state, shared by every framework's Dock.
-// Items near the pointer grow (each [data-slot=dock-item] gets --dock-scale, eased by a
-// spring) and push their neighbours aside; clicking one bounces it.
+// Items near the pointer grow (each [data-slot=dock-item] gets --dock-scale) and push their
+// neighbours aside; clicking one bounces it. Sizes follow the pointer through one animation
+// frame loop that eases every item toward its target, so a moving pointer never restarts a
+// transition: the motion stays continuous however fast the pointer events arrive.
 import { animate } from 'animejs'
-import { spring, type SpringRun } from '../physics'
 
 export interface DockItem {
   id: string
@@ -40,31 +41,62 @@ export function createDock<T extends DockItem>(options: DockOptions<T>): Dock<T>
   let state: DockState<T> = { items: options.items }
   let root: HTMLElement | undefined
   const listeners = new Set<() => void>()
-  const scales = new WeakMap<HTMLElement, { value: number; run?: SpringRun }>()
+  const scales = new WeakMap<HTMLElement, number>()
+  let pointer: number | null = null
+  let frame = 0
+  let last = 0
 
   const items = () => [...(root?.querySelectorAll<HTMLElement>('[data-slot="dock-item"]') ?? [])]
-  const springTo = (el: HTMLElement, target: number) => {
-    const s = scales.get(el) ?? { value: 1 }
-    scales.set(el, s)
-    if (Math.abs(s.value - target) < 0.001 && !s.run) return
-    s.run?.stop()
-    s.run = spring(s.value, target, 0, (v) => {
-      s.value = v
-      el.style.setProperty('--dock-scale', v.toFixed(4))
-    }, { response: 0.22, damping: 0.9 })
-  }
-  const onMove = (e: PointerEvent) => {
+
+  // Targets come from where each item would sit at rest, so growing items moving under the
+  // pointer don't feed back into their own size (which makes the row shimmer).
+  const targets = () => {
+    const els = items()
     const max = opts.magnification ?? 1.7
     const reach = opts.reach ?? 150
-    for (const el of items()) {
-      const r = el.getBoundingClientRect()
-      const d = Math.abs(e.clientX - (r.left + r.width / 2))
+    if (pointer === null || !els.length) return els.map(() => 1)
+    const first = els[0].getBoundingClientRect()
+    const size = first.width / (scales.get(els[0]) ?? 1)
+    const gap = els.length > 1 ? parseFloat(getComputedStyle(root!).columnGap) || 0 : 0
+    const rowWidth = els.length * size + (els.length - 1) * gap
+    const rootBox = root!.getBoundingClientRect()
+    const start = rootBox.left + (rootBox.width - rowWidth) / 2
+    return els.map((_, i) => {
+      const d = Math.abs(pointer! - (start + i * (size + gap) + size / 2))
       // Cosine falloff: full growth under the pointer, none past `reach`.
-      const t = d >= reach ? 0 : (Math.cos((d / reach) * Math.PI) + 1) / 2
-      springTo(el, 1 + (max - 1) * t)
-    }
+      return 1 + (max - 1) * (d >= reach ? 0 : (Math.cos((d / reach) * Math.PI) + 1) / 2)
+    })
   }
-  const onLeave = () => items().forEach((el) => springTo(el, 1))
+
+  const tick = (now: number) => {
+    const dt = Math.min(64, now - (last || now))
+    last = now
+    // Critically damped ease toward the target: about 90% of the way in ~150ms.
+    const k = 1 - Math.exp(-dt / 65)
+    const els = items()
+    const goal = targets()
+    let moving = false
+    els.forEach((el, i) => {
+      const v = scales.get(el) ?? 1
+      const next = Math.abs(goal[i] - v) < 0.0005 ? goal[i] : v + (goal[i] - v) * k
+      if (next !== goal[i]) moving = true
+      scales.set(el, next)
+      el.style.setProperty('--dock-scale', next.toFixed(4))
+    })
+    frame = moving ? requestAnimationFrame(tick) : 0
+    if (!frame) last = 0
+  }
+  const run = () => {
+    if (!frame) frame = requestAnimationFrame(tick)
+  }
+  const onMove = (e: PointerEvent) => {
+    pointer = e.clientX
+    run()
+  }
+  const onLeave = () => {
+    pointer = null
+    run()
+  }
 
   return {
     getState: () => state,
@@ -93,6 +125,8 @@ export function createDock<T extends DockItem>(options: DockOptions<T>): Dock<T>
       opts.onSelect?.({ item })
     },
     destroy() {
+      cancelAnimationFrame(frame)
+      frame = 0
       root?.removeEventListener('pointermove', onMove)
       root?.removeEventListener('pointerleave', onLeave)
     },
