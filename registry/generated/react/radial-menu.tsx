@@ -1,0 +1,35 @@
+'use client'
+// Generated from registry/radial-menu/radial-menu.spec.mjs: edit the spec, then run `pnpm generate`.
+// A round button that fans its actions out in an arc, one after another.
+import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from 'react'
+import { createRadialMenu, type RadialItem } from '@uiverse/core/radial-menu'
+
+export interface RadialMenuProps {
+  items: RadialItem[]
+  onSelect?: (event: { item: RadialItem }) => void
+}
+
+export function RadialMenu(props: RadialMenuProps) {
+  const [controller] = useState(() => createRadialMenu({ items: props.items }))
+  const state = useSyncExternalStore(controller.subscribe, controller.getState, controller.getState)
+  const root = useRef<HTMLElementTagNameMap['div']>(null)
+
+  // Latest handlers on every render, so callers can pass inline functions.
+  useEffect(() => {
+    controller.setOptions({ onSelect: props.onSelect })
+  })
+  useEffect(() => controller.setItems(props.items), [controller, props.items])
+  useEffect(() => {
+    controller.mount(root.current!)
+    return () => controller.destroy()
+  }, [controller])
+
+  return (
+    <div data-slot="radial-menu" ref={root} data-open={state.open ? '' : undefined}>
+      {state.items.map((item) => (
+        <button key={item.id} type="button" data-slot="radial-menu-item" aria-label={item.label} title={item.label} tabIndex={state.open ? 0 : -1} onClick={() => controller.select(item.id)} style={{ '--angle': item.angle, '--i': item.i } as CSSProperties}>{item.icon}</button>
+      ))}
+      <button type="button" data-slot="radial-menu-trigger" aria-label="Actions" aria-expanded={state.open ? 'true' : 'false'} onClick={() => controller.toggle()}></button>
+    </div>
+  )
+}

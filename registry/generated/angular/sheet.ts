@@ -40,7 +40,7 @@ export class Sheet {
     const host: HTMLElement = inject(ElementRef).nativeElement
     effect(() => this.controller.setSnaps(this.snaps()))
     effect(() => this.controller.setSnap(this.snap()))
-    afterNextRender(() => this.controller.mount(host.querySelector('[data-slot="sheet"]')!))
+    afterNextRender(() => this.controller.mount(host.querySelector<HTMLElement>('[data-slot="sheet"]')!))
     inject(DestroyRef).onDestroy(() => {
       unsubscribe()
       this.controller.destroy()

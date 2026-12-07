@@ -13,7 +13,7 @@ export interface PillTabsProps {
 export function PillTabs(props: PillTabsProps) {
   const [controller] = useState(() => createPillTabs({ items: props.items, value: props.value }))
   const state = useSyncExternalStore(controller.subscribe, controller.getState, controller.getState)
-  const root = useRef<HTMLDivElement>(null)
+  const root = useRef<HTMLElementTagNameMap['div']>(null)
 
   // Latest handlers on every render, so callers can pass inline functions.
   useEffect(() => {

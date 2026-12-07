@@ -16,7 +16,7 @@ export function Globe(props: GlobeProps) {
   })
   const [state, setState] = createSignal(controller.getState())
   const unsubscribe = controller.subscribe(() => setState(controller.getState()))
-  let root!: HTMLDivElement
+  let root!: HTMLElementTagNameMap['div']
 
   createEffect(() => props.color, (value) => controller.setColor(value))
   createEffect(() => props.speed, (value) => controller.setSpeed(value))

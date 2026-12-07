@@ -1,0 +1,46 @@
+// Generated from registry/todo-check/todo-check.spec.mjs: edit the spec, then run `pnpm generate`.
+// A checklist: ticks draw themselves and a line sweeps through finished items.
+
+import { afterNextRender, ChangeDetectorRef, Component, contentChild, DestroyRef, ElementRef, effect, inject, input, output, signal, TemplateRef } from '@angular/core'
+import { NgTemplateOutlet } from '@angular/common'
+import { createTodoCheck, type Todo } from '@uiverse/core/todo-check'
+
+@Component({
+  selector: 'uv-todo-check',
+  imports: [NgTemplateOutlet],
+  host: { style: 'display: contents' },
+  template: `
+    <div data-slot="todo-check">
+      <ul data-slot="todo-check-list">
+        @for (item of state().items; track item.id) {
+          <li data-slot="todo-check-item" [attr.data-done]="item.done ? '' : undefined">
+            <button type="button" role="checkbox" data-slot="todo-check-box" [attr.aria-checked]="item.done ? 'true' : 'false'" [attr.aria-label]="item.label" (click)="controller.toggle(item.id)"></button>
+            <span data-slot="todo-check-label">{{ item.label }}</span>
+          </li>
+        }
+      </ul>
+      <p data-slot="todo-check-summary" aria-live="polite">{{ state().summary }}</p>
+    </div>
+  `,
+})
+export class TodoCheck {
+  readonly items = input.required<Todo[]>()
+  readonly toggle = output<{ item: Todo; done: boolean }>()
+
+  protected readonly controller = createTodoCheck({
+    items: [] as Todo[],
+    onToggle: (event) => this.toggle.emit(event),
+  })
+  protected readonly state = signal(this.controller.getState())
+
+  constructor() {
+    const unsubscribe = this.controller.subscribe(() => this.state.set(this.controller.getState()))
+    const host: HTMLElement = inject(ElementRef).nativeElement
+    effect(() => this.controller.setItems(this.items()))
+    afterNextRender(() => this.controller.mount(host.querySelector<HTMLElement>('[data-slot="todo-check"]')!))
+    inject(DestroyRef).onDestroy(() => {
+      unsubscribe()
+      this.controller.destroy()
+    })
+  }
+}

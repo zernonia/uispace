@@ -1,0 +1,40 @@
+// Generated from registry/radial-menu/radial-menu.spec.mjs: edit the spec, then run `pnpm generate`.
+// A round button that fans its actions out in an arc, one after another.
+import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
+import type { JSX } from '@solidjs/web'
+import { createRadialMenu, type RadialItem } from '@uiverse/core/radial-menu'
+
+export interface RadialMenuProps {
+  items: RadialItem[]
+  onSelect?: (event: { item: RadialItem }) => void
+}
+
+export function RadialMenu(props: RadialMenuProps) {
+  const controller = createRadialMenu({
+    items: props.items,
+    onSelect: (event) => props.onSelect?.(event),
+  })
+  const [state, setState] = createSignal(controller.getState())
+  const unsubscribe = controller.subscribe(() => setState(controller.getState()))
+  let root!: HTMLElementTagNameMap['div']
+
+  createEffect(() => props.items, (value) => controller.setItems(value))
+  onSettled(() => {
+    controller.mount(root)
+    return () => {
+      unsubscribe()
+      controller.destroy()
+    }
+  })
+
+  return (
+    <div data-slot="radial-menu" ref={root} data-open={state().open ? '' : undefined}>
+      <For each={state().items}>
+        {(item) => (
+          <button type="button" data-slot="radial-menu-item" aria-label={item.label} title={item.label} tabindex={state().open ? 0 : -1} onClick={() => controller.select(item.id)} style={{ '--angle': item.angle, '--i': item.i }}>{item.icon}</button>
+        )}
+      </For>
+      <button type="button" data-slot="radial-menu-trigger" aria-label="Actions" aria-expanded={state().open ? 'true' : 'false'} onClick={() => controller.toggle()}></button>
+    </div>
+  )
+}

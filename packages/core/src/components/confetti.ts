@@ -68,7 +68,7 @@ export function createConfetti(options: ConfettiOptions = {}): Confetti {
   }
   const api: Confetti = {
     getState: () => NONE,
-    subscribe: () => () => {},
+    subscribe: (_listener: () => void) => () => {},
     mount(el) {
       root = el
       canvas = el.querySelector<HTMLCanvasElement>('[data-slot="confetti-canvas"]')!

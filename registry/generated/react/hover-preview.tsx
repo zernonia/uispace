@@ -1,0 +1,37 @@
+'use client'
+// Generated from registry/hover-preview/hover-preview.spec.mjs: edit the spec, then run `pnpm generate`.
+// A list whose rows show a preview card that trails the pointer and leans with its speed.
+import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from 'react'
+import { createHoverPreview, type PreviewItem } from '@uiverse/core/hover-preview'
+
+export interface HoverPreviewProps {
+  items: PreviewItem[]
+}
+
+export function HoverPreview(props: HoverPreviewProps) {
+  const [controller] = useState(() => createHoverPreview({ items: props.items }))
+  const state = useSyncExternalStore(controller.subscribe, controller.getState, controller.getState)
+  const root = useRef<HTMLElementTagNameMap['div']>(null)
+
+  useEffect(() => controller.setItems(props.items), [controller, props.items])
+  useEffect(() => {
+    controller.mount(root.current!)
+    return () => controller.destroy()
+  }, [controller])
+
+  return (
+    <div data-slot="hover-preview" ref={root}>
+      <ul data-slot="hover-preview-list">
+        {state.items.map((item) => (
+          <li key={item.id} data-slot="hover-preview-item" data-id={item.id} data-active={state.active?.id === item.id ? '' : undefined}>
+            <span data-slot="hover-preview-title">{item.title}</span>
+            {item.meta ? (
+              <span data-slot="hover-preview-meta">{item.meta}</span>
+            ) : null}
+          </li>
+        ))}
+      </ul>
+      <div data-slot="hover-preview-card" aria-hidden="true" data-open={state.open ? '' : undefined} style={{ '--preview-color': state.current.color } as CSSProperties}>{state.current.title}</div>
+    </div>
+  )
+}

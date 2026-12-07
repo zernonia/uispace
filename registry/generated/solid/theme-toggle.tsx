@@ -1,0 +1,35 @@
+// Generated from registry/theme-toggle/theme-toggle.spec.mjs: edit the spec, then run `pnpm generate`.
+// A sun that turns into a moon: rays tuck in and a bite slides across.
+import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
+import type { JSX } from '@solidjs/web'
+import { createThemeToggle } from '@uiverse/core/theme-toggle'
+
+export interface ThemeToggleProps {
+  dark?: boolean
+  onChange?: (event: { dark: boolean }) => void
+}
+
+export function ThemeToggle(props: ThemeToggleProps) {
+  const controller = createThemeToggle({
+    dark: props.dark,
+    onChange: (event) => props.onChange?.(event),
+  })
+  const [state, setState] = createSignal(controller.getState())
+  const unsubscribe = controller.subscribe(() => setState(controller.getState()))
+  let root!: HTMLElementTagNameMap['button']
+
+  createEffect(() => props.dark, (value) => controller.setDark(value))
+  onSettled(() => {
+    controller.mount(root)
+    return () => {
+      unsubscribe()
+      controller.destroy()
+    }
+  })
+
+  return (
+    <button type="button" data-slot="theme-toggle" ref={root} aria-label={state().label} aria-pressed={state().dark ? 'true' : 'false'} onClick={() => controller.toggle()}>
+      <span data-slot="theme-toggle-icon" aria-hidden="true"></span>
+    </button>
+  )
+}

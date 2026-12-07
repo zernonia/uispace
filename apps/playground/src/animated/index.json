@@ -1,25 +1,45 @@
 {
   "open": [
+    "avatar-stack",
+    "compare-slider",
     "confetti",
     "coverflow",
     "dock",
+    "expanding-search",
+    "flip-clock",
+    "hover-preview",
     "lightbox",
     "magnetic",
     "marquee",
     "number-ticker",
     "pill-tabs",
+    "progress-ring",
+    "radial-menu",
+    "ripple",
+    "scramble-text",
     "sheet",
+    "shine-border",
+    "sortable-list",
     "spotlight",
+    "steps",
     "swipe-deck",
     "text-reveal",
+    "theme-toggle",
     "tilt-card",
-    "toaster"
+    "toaster",
+    "todo-check",
+    "typewriter"
   ],
   "pro": [
     "aurora",
+    "cursor-trail",
     "dot-field",
     "globe",
+    "halftone",
     "metaballs",
-    "particle-text"
+    "orb",
+    "particle-text",
+    "starfield",
+    "wave-lines"
   ]
 }

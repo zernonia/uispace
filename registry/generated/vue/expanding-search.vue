@@ -1,0 +1,30 @@
+<script setup lang="ts">
+// Generated from registry/expanding-search/expanding-search.spec.mjs: edit the spec, then run `pnpm generate`.
+// A search button that springs open into a field; Escape or leaving it empty closes it, Enter searches.
+import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
+import { createExpandingSearch } from '@uiverse/core/expanding-search'
+
+const props = defineProps<{  }>()
+const emit = defineEmits<{ query: [event: { query: string }] }>()
+
+const controller = createExpandingSearch({
+
+  onSearch: (event) => emit('query', event),
+})
+const state = shallowRef(controller.getState())
+const unsubscribe = controller.subscribe(() => (state.value = controller.getState()))
+const root = useTemplateRef<HTMLElement>('root')
+
+onMounted(() => controller.mount(root.value!))
+onBeforeUnmount(() => {
+  unsubscribe()
+  controller.destroy()
+})
+</script>
+
+<template>
+  <div data-slot="expanding-search" role="search" ref="root" :data-open="state.open ? '' : undefined">
+    <button type="button" data-slot="expanding-search-button" :aria-label="state.open ? 'Close search' : 'Search'" :aria-expanded="state.open ? 'true' : 'false'" @click="controller.toggle()"></button>
+    <input type="search" data-slot="expanding-search-input" placeholder="Search…" aria-label="Search" :tabindex="state.open ? 0 : -1" />
+  </div>
+</template>

@@ -1,0 +1,28 @@
+'use client'
+// Generated from registry/typewriter/typewriter.spec.mjs: edit the spec, then run `pnpm generate`.
+// Types a phrase, pauses, deletes it and types the next, with a blinking caret.
+import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from 'react'
+import { createTypewriter } from '@uiverse/core/typewriter'
+
+export interface TypewriterProps {
+  words: string[]
+}
+
+export function Typewriter(props: TypewriterProps) {
+  const [controller] = useState(() => createTypewriter({ words: props.words }))
+  const state = useSyncExternalStore(controller.subscribe, controller.getState, controller.getState)
+  const root = useRef<HTMLElementTagNameMap['span']>(null)
+
+  useEffect(() => controller.setWords(props.words), [controller, props.words])
+  useEffect(() => {
+    controller.mount(root.current!)
+    return () => controller.destroy()
+  }, [controller])
+
+  return (
+    <span data-slot="typewriter" ref={root} data-typing={state.typing ? '' : undefined}>
+      <span data-slot="typewriter-text">{state.text}</span>
+      <span data-slot="typewriter-caret" aria-hidden="true"></span>
+    </span>
+  )
+}

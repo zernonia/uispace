@@ -91,7 +91,7 @@ export function createAurora(options: AuroraOptions = {}): Aurora {
   return {
     // Nothing to render from: one frozen snapshot (React compares snapshots by identity).
     getState: () => NO_STATE,
-    subscribe: () => () => {},
+    subscribe: (_listener: () => void) => () => {},
     mount(el) {
       root = el
       resolvePalette()

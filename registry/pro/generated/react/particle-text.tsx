@@ -12,7 +12,7 @@ export interface ParticleTextProps {
 export function ParticleText(props: ParticleTextProps) {
   const [controller] = useState(() => createParticleText({ text: props.text, color: props.color }))
   const state = useSyncExternalStore(controller.subscribe, controller.getState, controller.getState)
-  const root = useRef<HTMLDivElement>(null)
+  const root = useRef<HTMLElementTagNameMap['div']>(null)
 
   useEffect(() => controller.setText(props.text), [controller, props.text])
   useEffect(() => controller.setColor(props.color), [controller, props.color])

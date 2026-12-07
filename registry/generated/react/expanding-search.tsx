@@ -1,0 +1,33 @@
+'use client'
+// Generated from registry/expanding-search/expanding-search.spec.mjs: edit the spec, then run `pnpm generate`.
+// A search button that springs open into a field; Escape or leaving it empty closes it, Enter searches.
+import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from 'react'
+import { createExpandingSearch } from '@uiverse/core/expanding-search'
+
+export interface ExpandingSearchProps {
+
+  onQuery?: (event: { query: string }) => void
+}
+
+export function ExpandingSearch(props: ExpandingSearchProps) {
+  const [controller] = useState(() => createExpandingSearch({  }))
+  const state = useSyncExternalStore(controller.subscribe, controller.getState, controller.getState)
+  const root = useRef<HTMLElementTagNameMap['div']>(null)
+
+  // Latest handlers on every render, so callers can pass inline functions.
+  useEffect(() => {
+    controller.setOptions({ onSearch: props.onQuery })
+  })
+
+  useEffect(() => {
+    controller.mount(root.current!)
+    return () => controller.destroy()
+  }, [controller])
+
+  return (
+    <div data-slot="expanding-search" role="search" ref={root} data-open={state.open ? '' : undefined}>
+      <button type="button" data-slot="expanding-search-button" aria-label={state.open ? 'Close search' : 'Search'} aria-expanded={state.open ? 'true' : 'false'} onClick={() => controller.toggle()}></button>
+      <input type="search" data-slot="expanding-search-input" placeholder="Search…" aria-label="Search" tabIndex={state.open ? 0 : -1} />
+    </div>
+  )
+}

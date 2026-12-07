@@ -1,0 +1,57 @@
+// Generated from registry/shine-border/shine-border.spec.mjs: edit the spec, then run `pnpm generate`.
+// A light that runs around the border of whatever is inside.
+// <uv-shine-border>: set  as properties, listen for  (the event's detail); children fill the content.
+import { createShineBorder } from '@uiverse/core/shine-border'
+import { attr, keyed, slotted, toggle } from '@uiverse/web/render'
+
+export class ShineBorderElement extends HTMLElement {
+
+  #given?: Node[]
+  #controller = createShineBorder({
+  })
+  #unsubscribe?: () => void
+
+  connectedCallback() {
+    if (this.#unsubscribe) return
+    const controller = this.#controller
+    // Children the page put inside the element fill its slots.
+    const given = (this.#given ??= [...this.childNodes])
+    let state = controller.getState()
+    let root!: HTMLElement
+    const n0 = document.createElement('div')
+    n0.setAttribute('data-slot', "shine-border")
+    root = n0
+    const n1 = document.createElement('div')
+    n1.setAttribute('data-slot', "shine-border-content")
+    const n2 = document.createElement('span')
+    n2.style.display = 'contents'
+    const n2given = slotted(given, 'default')
+    const n2render = n2given.length ? () => n2given : undefined
+    const n2fallback = n2render ? undefined : (() => {
+
+      n2.append()
+      return () => {
+      }
+    })()
+    if (n2render) n2.append(...[n2render()].flat())
+    n1.append(n2)
+    n0.append(n1)
+    const update = () => {
+      state = controller.getState()
+    }
+    update()
+    this.replaceChildren(n0)
+    this.#unsubscribe = controller.subscribe(update)
+    controller.mount(root)
+  }
+
+  disconnectedCallback() {
+    this.#unsubscribe?.()
+    this.#unsubscribe = undefined
+    this.#controller.destroy()
+  }
+}
+
+export function defineShineBorder(tag = 'uv-shine-border') {
+  if (!customElements.get(tag)) customElements.define(tag, ShineBorderElement)
+}

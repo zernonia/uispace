@@ -1,0 +1,46 @@
+// Generated from registry/hover-preview/hover-preview.spec.mjs: edit the spec, then run `pnpm generate`.
+// A list whose rows show a preview card that trails the pointer and leans with its speed.
+
+import { afterNextRender, ChangeDetectorRef, Component, contentChild, DestroyRef, ElementRef, effect, inject, input, output, signal, TemplateRef } from '@angular/core'
+import { NgTemplateOutlet } from '@angular/common'
+import { createHoverPreview, type PreviewItem } from '@uiverse/core/hover-preview'
+
+@Component({
+  selector: 'uv-hover-preview',
+  imports: [NgTemplateOutlet],
+  host: { style: 'display: contents' },
+  template: `
+    <div data-slot="hover-preview">
+      <ul data-slot="hover-preview-list">
+        @for (item of state().items; track item.id) {
+          <li data-slot="hover-preview-item" [attr.data-id]="item.id" [attr.data-active]="state().active?.id === item.id ? '' : undefined">
+            <span data-slot="hover-preview-title">{{ item.title }}</span>
+            @if (item.meta) {
+              <span data-slot="hover-preview-meta">{{ item.meta }}</span>
+            }
+          </li>
+        }
+      </ul>
+      <div data-slot="hover-preview-card" aria-hidden="true" [attr.data-open]="state().open ? '' : undefined" [style.--preview-color]="state().current.color">{{ state().current.title }}</div>
+    </div>
+  `,
+})
+export class HoverPreview {
+  readonly items = input.required<PreviewItem[]>()
+
+  protected readonly controller = createHoverPreview({
+    items: [] as PreviewItem[],
+  })
+  protected readonly state = signal(this.controller.getState())
+
+  constructor() {
+    const unsubscribe = this.controller.subscribe(() => this.state.set(this.controller.getState()))
+    const host: HTMLElement = inject(ElementRef).nativeElement
+    effect(() => this.controller.setItems(this.items()))
+    afterNextRender(() => this.controller.mount(host.querySelector<HTMLElement>('[data-slot="hover-preview"]')!))
+    inject(DestroyRef).onDestroy(() => {
+      unsubscribe()
+      this.controller.destroy()
+    })
+  }
+}

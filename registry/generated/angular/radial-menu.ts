@@ -1,0 +1,41 @@
+// Generated from registry/radial-menu/radial-menu.spec.mjs: edit the spec, then run `pnpm generate`.
+// A round button that fans its actions out in an arc, one after another.
+
+import { afterNextRender, ChangeDetectorRef, Component, contentChild, DestroyRef, ElementRef, effect, inject, input, output, signal, TemplateRef } from '@angular/core'
+import { NgTemplateOutlet } from '@angular/common'
+import { createRadialMenu, type RadialItem } from '@uiverse/core/radial-menu'
+
+@Component({
+  selector: 'uv-radial-menu',
+  imports: [NgTemplateOutlet],
+  host: { style: 'display: contents' },
+  template: `
+    <div data-slot="radial-menu" [attr.data-open]="state().open ? '' : undefined">
+      @for (item of state().items; track item.id) {
+        <button type="button" data-slot="radial-menu-item" [attr.aria-label]="item.label" [attr.title]="item.label" [attr.tabindex]="state().open ? 0 : -1" (click)="controller.select(item.id)" [style.--angle]="item.angle" [style.--i]="item.i">{{ item.icon }}</button>
+      }
+      <button type="button" data-slot="radial-menu-trigger" aria-label="Actions" [attr.aria-expanded]="state().open ? 'true' : 'false'" (click)="controller.toggle()"></button>
+    </div>
+  `,
+})
+export class RadialMenu {
+  readonly items = input.required<RadialItem[]>()
+  readonly select = output<{ item: RadialItem }>()
+
+  protected readonly controller = createRadialMenu({
+    items: [] as RadialItem[],
+    onSelect: (event) => this.select.emit(event),
+  })
+  protected readonly state = signal(this.controller.getState())
+
+  constructor() {
+    const unsubscribe = this.controller.subscribe(() => this.state.set(this.controller.getState()))
+    const host: HTMLElement = inject(ElementRef).nativeElement
+    effect(() => this.controller.setItems(this.items()))
+    afterNextRender(() => this.controller.mount(host.querySelector<HTMLElement>('[data-slot="radial-menu"]')!))
+    inject(DestroyRef).onDestroy(() => {
+      unsubscribe()
+      this.controller.destroy()
+    })
+  }
+}

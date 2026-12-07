@@ -35,6 +35,30 @@
     "./dot-field": {
       "types": "./dist/dot-field.d.ts",
       "import": "./dist/dot-field.js"
+    },
+    "./wave-lines": {
+      "types": "./dist/wave-lines.d.ts",
+      "import": "./dist/wave-lines.js"
+    },
+    "./orb": {
+      "types": "./dist/orb.d.ts",
+      "import": "./dist/orb.js"
+    },
+    "./halftone": {
+      "types": "./dist/halftone.d.ts",
+      "import": "./dist/halftone.js"
+    },
+    "./cursor-trail": {
+      "types": "./dist/cursor-trail.d.ts",
+      "import": "./dist/cursor-trail.js"
+    },
+    "./starfield": {
+      "types": "./dist/starfield.d.ts",
+      "import": "./dist/starfield.js"
+    },
+    "./shader-background": {
+      "types": "./dist/shader-background.d.ts",
+      "import": "./dist/shader-background.js"
     }
   },
   "scripts": {

@@ -31,7 +31,7 @@ export class Magnetic {
     const unsubscribe = this.controller.subscribe(() => this.state.set(this.controller.getState()))
     const host: HTMLElement = inject(ElementRef).nativeElement
     effect(() => this.controller.setStrength(this.strength()))
-    afterNextRender(() => this.controller.mount(host.querySelector('[data-slot="magnetic"]')!))
+    afterNextRender(() => this.controller.mount(host.querySelector<HTMLElement>('[data-slot="magnetic"]')!))
     inject(DestroyRef).onDestroy(() => {
       unsubscribe()
       this.controller.destroy()

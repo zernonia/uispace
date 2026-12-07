@@ -1,0 +1,38 @@
+// Generated from registry/scramble-text/scramble-text.spec.mjs: edit the spec, then run `pnpm generate`.
+// Letters churn through random glyphs and settle into the text, on show, on change and on hover.
+
+import { afterNextRender, ChangeDetectorRef, Component, contentChild, DestroyRef, ElementRef, effect, inject, input, output, signal, TemplateRef } from '@angular/core'
+import { NgTemplateOutlet } from '@angular/common'
+import { createScrambleText } from '@uiverse/core/scramble-text'
+
+@Component({
+  selector: 'uv-scramble-text',
+  imports: [NgTemplateOutlet],
+  host: { style: 'display: contents' },
+  template: `
+    <span data-slot="scramble-text" [attr.aria-label]="state().text">
+      @for (char of state().chars; track char.key) {
+        <span data-slot="scramble-text-char" aria-hidden="true" [attr.data-settled]="char.settled ? '' : undefined">{{ char.char }}</span>
+      }
+    </span>
+  `,
+})
+export class ScrambleText {
+  readonly text = input.required<string>()
+
+  protected readonly controller = createScrambleText({
+    text: undefined as unknown as string,
+  })
+  protected readonly state = signal(this.controller.getState())
+
+  constructor() {
+    const unsubscribe = this.controller.subscribe(() => this.state.set(this.controller.getState()))
+    const host: HTMLElement = inject(ElementRef).nativeElement
+    effect(() => this.controller.setText(this.text()))
+    afterNextRender(() => this.controller.mount(host.querySelector<HTMLElement>('[data-slot="scramble-text"]')!))
+    inject(DestroyRef).onDestroy(() => {
+      unsubscribe()
+      this.controller.destroy()
+    })
+  }
+}

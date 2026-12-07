@@ -16,7 +16,7 @@ export function Confetti(props: ConfettiProps) {
   })
   const [state, setState] = createSignal(controller.getState())
   const unsubscribe = controller.subscribe(() => setState(controller.getState()))
-  let root!: HTMLDivElement
+  let root!: HTMLElementTagNameMap['span']
 
   createEffect(() => props.colors, (value) => controller.setColors(value))
   onSettled(() => {

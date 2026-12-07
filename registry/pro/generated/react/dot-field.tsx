@@ -13,7 +13,7 @@ export interface DotFieldProps {
 export function DotField(props: DotFieldProps) {
   const [controller] = useState(() => createDotField({ color: props.color }))
   const state = useSyncExternalStore(controller.subscribe, controller.getState, controller.getState)
-  const root = useRef<HTMLDivElement>(null)
+  const root = useRef<HTMLElementTagNameMap['div']>(null)
 
   useEffect(() => controller.setColor(props.color), [controller, props.color])
   useEffect(() => {

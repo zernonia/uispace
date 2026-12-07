@@ -14,7 +14,7 @@ export interface AuroraProps {
 export function Aurora(props: AuroraProps) {
   const [controller] = useState(() => createAurora({ colors: props.colors, speed: props.speed }))
   const state = useSyncExternalStore(controller.subscribe, controller.getState, controller.getState)
-  const root = useRef<HTMLDivElement>(null)
+  const root = useRef<HTMLElementTagNameMap['div']>(null)
 
   useEffect(() => controller.setColors(props.colors), [controller, props.colors])
   useEffect(() => controller.setSpeed(props.speed), [controller, props.speed])

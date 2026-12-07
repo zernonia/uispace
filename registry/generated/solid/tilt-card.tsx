@@ -16,7 +16,7 @@ export function TiltCard(props: TiltCardProps) {
   })
   const [state, setState] = createSignal(controller.getState())
   const unsubscribe = controller.subscribe(() => setState(controller.getState()))
-  let root!: HTMLDivElement
+  let root!: HTMLElementTagNameMap['div']
 
   createEffect(() => props.max, (value) => controller.setMax(value))
   onSettled(() => {

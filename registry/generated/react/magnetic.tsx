@@ -13,7 +13,7 @@ export interface MagneticProps {
 export function Magnetic(props: MagneticProps) {
   const [controller] = useState(() => createMagnetic({ strength: props.strength }))
   const state = useSyncExternalStore(controller.subscribe, controller.getState, controller.getState)
-  const root = useRef<HTMLDivElement>(null)
+  const root = useRef<HTMLElementTagNameMap['span']>(null)
 
   useEffect(() => controller.setStrength(props.strength), [controller, props.strength])
   useEffect(() => {

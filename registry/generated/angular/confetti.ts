@@ -30,7 +30,7 @@ export class Confetti {
     const unsubscribe = this.controller.subscribe(() => this.state.set(this.controller.getState()))
     const host: HTMLElement = inject(ElementRef).nativeElement
     effect(() => this.controller.setColors(this.colors()))
-    afterNextRender(() => this.controller.mount(host.querySelector('[data-slot="confetti"]')!))
+    afterNextRender(() => this.controller.mount(host.querySelector<HTMLElement>('[data-slot="confetti"]')!))
     inject(DestroyRef).onDestroy(() => {
       unsubscribe()
       this.controller.destroy()

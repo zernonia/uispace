@@ -791,4 +791,843 @@
     translate: -50% -70%;
     pointer-events: none;
   }
+
+  /* Progress ring: --ring-angle is registered (at the end of this file), so it can
+     transition on a spring; the ring is a masked conic gradient behind the value. */
+  [data-slot="progress-ring"] {
+    --ring-angle: calc(var(--ring-progress, 0) * 360deg);
+    position: relative;
+    display: inline-grid;
+    place-items: center;
+    width: 7rem;
+    aspect-ratio: 1;
+    transition: --ring-angle var(--uv-spring-bouncy-duration) var(--uv-spring-bouncy);
+
+    &::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      background: conic-gradient(var(--ui-primary) var(--ring-angle), color-mix(in oklab, var(--ui-muted-foreground) 18%, transparent) 0);
+      mask: radial-gradient(farthest-side, transparent calc(100% - 0.6rem), #000 calc(100% - 0.6rem + 1px));
+    }
+  }
+
+  [data-slot="progress-ring-value"] {
+    position: relative;
+    font-size: 1.375rem;
+    font-weight: 650;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Typewriter */
+  [data-slot="typewriter"] {
+    font-size: 1.25rem;
+    font-weight: 600;
+    white-space: pre-wrap;
+  }
+
+  [data-slot="typewriter-caret"] {
+    display: inline-block;
+    width: 2px;
+    height: 1.1em;
+    margin-inline-start: 2px;
+    vertical-align: -0.15em;
+    background: var(--ui-primary);
+    animation: uv-caret 1s steps(1) infinite;
+  }
+
+  [data-slot="typewriter"][data-typing] [data-slot="typewriter-caret"] {
+    animation: none;
+  }
+
+  @keyframes uv-caret {
+    50% { opacity: 0; }
+  }
+
+  /* Scramble text */
+  [data-slot="scramble-text"] {
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    font-size: 1rem;
+    font-weight: 600;
+    white-space: pre-wrap;
+  }
+
+  [data-slot="scramble-text-char"]:not([data-settled]) {
+    color: var(--ui-primary);
+    opacity: 0.75;
+  }
+
+  /* Ripple: the layer covers the wrapped control and clips the waves to its corners. */
+  [data-slot="ripple"] {
+    position: relative;
+    display: inline-block;
+
+    & > :first-child {
+      border-radius: var(--ui-radius);
+    }
+  }
+
+  [data-slot="ripple-layer"] {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    border-radius: var(--ui-radius);
+    pointer-events: none;
+  }
+
+  [data-slot="ripple-wave"] {
+    position: absolute;
+    border-radius: 50%;
+    background: oklch(1 0 0 / 0.35);
+    translate: -50% -50%;
+    scale: 0;
+    animation: uv-ripple 500ms cubic-bezier(0.2, 0.7, 0.3, 1) forwards;
+    transition: opacity 450ms ease;
+
+    &[data-leaving] {
+      opacity: 0;
+    }
+  }
+
+  @keyframes uv-ripple {
+    to { scale: 1; }
+  }
+
+  /* Theme toggle: a sun whose rays are a box-shadow ring; the bite is a circle sliding in. */
+  [data-slot="theme-toggle"] {
+    display: inline-grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    padding: 0;
+    border: 1px solid var(--ui-border);
+    border-radius: 50%;
+    background: var(--uv-raised);
+    box-shadow: var(--uv-inset), var(--uv-shadow-sm);
+    color: var(--ui-foreground);
+    cursor: pointer;
+    transition: scale var(--uv-spring-snappy-duration) var(--uv-spring-snappy);
+
+    &:active {
+      scale: 0.92;
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--ui-ring);
+      outline-offset: 2px;
+    }
+  }
+
+  [data-slot="theme-toggle-icon"] {
+    position: relative;
+    width: 0.75rem;
+    height: 0.75rem;
+    border-radius: 50%;
+    background: currentColor;
+    /* Eight rays. */
+    box-shadow:
+      0 -0.7rem 0 -0.34rem currentColor, 0 0.7rem 0 -0.34rem currentColor, 0.7rem 0 0 -0.34rem currentColor, -0.7rem 0 0 -0.34rem currentColor,
+      0.5rem 0.5rem 0 -0.34rem currentColor, -0.5rem 0.5rem 0 -0.34rem currentColor, 0.5rem -0.5rem 0 -0.34rem currentColor, -0.5rem -0.5rem 0 -0.34rem currentColor;
+    transition:
+      box-shadow var(--uv-spring-bouncy-duration) var(--uv-spring-bouncy),
+      scale var(--uv-spring-bouncy-duration) var(--uv-spring-bouncy),
+      rotate var(--uv-spring-bouncy-duration) var(--uv-spring-bouncy);
+
+    /* The bite that turns the disc into a crescent. */
+    &::after {
+      content: "";
+      position: absolute;
+      inset: -1px;
+      border-radius: 50%;
+      background: var(--uv-raised);
+      translate: 120% -120%;
+      scale: 0.6;
+      transition: translate var(--uv-spring-bouncy-duration) var(--uv-spring-bouncy), scale var(--uv-spring-bouncy-duration) var(--uv-spring-bouncy);
+    }
+  }
+
+  [data-slot="theme-toggle"][aria-pressed="true"] [data-slot="theme-toggle-icon"] {
+    scale: 1.45;
+    rotate: -30deg;
+    box-shadow:
+      0 0 0 -0.45rem currentColor, 0 0 0 -0.45rem currentColor, 0 0 0 -0.45rem currentColor, 0 0 0 -0.45rem currentColor,
+      0 0 0 -0.45rem currentColor, 0 0 0 -0.45rem currentColor, 0 0 0 -0.45rem currentColor, 0 0 0 -0.45rem currentColor;
+
+    &::after {
+      translate: 35% -25%;
+      scale: 0.85;
+    }
+  }
+
+  /* Avatar stack: overlapping; the row fans out on hover. */
+  [data-slot="avatar-stack"] {
+    display: inline-flex;
+    align-items: center;
+  }
+
+  :is([data-slot="avatar-stack-item"], [data-slot="avatar-stack-more"]) {
+    display: grid;
+    place-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    margin-inline-start: -0.75rem;
+    border: 2px solid var(--ui-background);
+    border-radius: 50%;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    transition: margin var(--uv-spring-bouncy-duration) var(--uv-spring-bouncy), translate var(--uv-spring-snappy-duration) var(--uv-spring-snappy);
+
+    &:first-child {
+      margin-inline-start: 0;
+    }
+  }
+
+  [data-slot="avatar-stack-item"] {
+    background: linear-gradient(160deg, color-mix(in oklab, var(--avatar-color, var(--ui-primary)) 75%, white), var(--avatar-color, var(--ui-primary)));
+    color: white;
+
+    &:hover {
+      translate: 0 -4px;
+    }
+  }
+
+  [data-slot="avatar-stack-more"] {
+    background: var(--ui-muted);
+    color: var(--ui-muted-foreground);
+  }
+
+  [data-slot="avatar-stack"]:hover :is([data-slot="avatar-stack-item"], [data-slot="avatar-stack-more"]):not(:first-child) {
+    margin-inline-start: 0.25rem;
+  }
+
+  /* Shine border: a conic gradient spins behind the content, showing only in the border. */
+  @property --shine-angle {
+    syntax: "<angle>";
+    inherits: false;
+    initial-value: 0deg;
+  }
+
+  [data-slot="shine-border"] {
+    position: relative;
+    display: inline-block;
+    padding: 1.5px;
+    border-radius: calc(var(--ui-radius) + 6px);
+    background: conic-gradient(from var(--shine-angle), transparent 0 70%, var(--ui-primary) 82%, color-mix(in oklab, var(--ui-primary) 30%, white) 88%, transparent 96%), var(--ui-border);
+    animation: uv-shine 3.2s linear infinite;
+  }
+
+  [data-slot="shine-border-content"] {
+    border-radius: calc(var(--ui-radius) + 4.5px);
+    background: var(--ui-background);
+  }
+
+  @keyframes uv-shine {
+    to { --shine-angle: 360deg; }
+  }
+
+  /* Steps: the line behind the dots fills to --steps-progress. */
+  [data-slot="steps"] {
+    position: relative;
+    display: flex;
+    justify-content: space-between;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    width: min(100%, 22rem);
+  }
+
+  [data-slot="steps-line"] {
+    position: absolute;
+    top: 1rem;
+    inset-inline: 1rem;
+    height: 2px;
+    border-radius: 1px;
+    background: var(--ui-border);
+
+    &::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: var(--ui-primary);
+      transform-origin: left;
+      scale: var(--steps-progress, 0) 1;
+      transition: scale var(--uv-spring-gentle-duration) var(--uv-spring-gentle);
+    }
+  }
+
+  [data-slot="steps-item"] {
+    position: relative;
+    display: grid;
+    justify-items: center;
+    gap: 0.375rem;
+    font-size: 0.8125rem;
+    color: var(--ui-muted-foreground);
+  }
+
+  [data-slot="steps-dot"] {
+    display: grid;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+    border: 2px solid var(--ui-border);
+    border-radius: 50%;
+    background: var(--ui-background);
+    font-weight: 600;
+    transition: border-color 200ms ease, background-color 200ms ease, color 200ms ease, scale var(--uv-spring-bouncy-duration) var(--uv-spring-bouncy);
+
+    [data-status="current"] > & {
+      border-color: var(--ui-primary);
+      color: var(--ui-primary);
+      scale: 1.1;
+    }
+
+    [data-status="done"] > & {
+      border-color: var(--ui-primary);
+      background: var(--ui-primary);
+      color: transparent;
+      animation: uv-pop var(--uv-spring-bouncy-duration) var(--uv-spring-bouncy);
+    }
+
+    /* The check replaces the number once done. */
+    [data-status="done"] > &::after {
+      content: "";
+      position: absolute;
+      width: 0.4rem;
+      height: 0.7rem;
+      margin-top: -0.15rem;
+      border: solid white;
+      border-width: 0 2px 2px 0;
+      rotate: 45deg;
+    }
+  }
+
+  [data-slot="steps-item"]:is([data-status="current"], [data-status="done"]) {
+    color: var(--ui-foreground);
+  }
+
+  /* Todo check */
+  [data-slot="todo-check"] {
+    display: grid;
+    gap: calc(var(--ui-spacing) * 2);
+    width: min(100%, 18rem);
+  }
+
+  [data-slot="todo-check-list"] {
+    display: grid;
+    gap: 2px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  [data-slot="todo-check-item"] {
+    display: flex;
+    align-items: center;
+    gap: calc(var(--ui-spacing) * 3);
+    padding: calc(var(--ui-spacing) * 2) calc(var(--ui-spacing) * 1);
+  }
+
+  [data-slot="todo-check-box"] {
+    position: relative;
+    flex: none;
+    width: 1.25rem;
+    height: 1.25rem;
+    padding: 0;
+    border: 1.5px solid var(--ui-input);
+    border-radius: 0.375rem;
+    background: var(--ui-background);
+    cursor: pointer;
+    transition: background-color 180ms ease, border-color 180ms ease, scale var(--uv-spring-bouncy-duration) var(--uv-spring-bouncy);
+
+    &:active {
+      scale: 0.88;
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--ui-ring);
+      outline-offset: 2px;
+    }
+
+    /* The tick, drawn by growing its two strokes. */
+    &::after {
+      content: "";
+      position: absolute;
+      left: 0.36rem;
+      top: 0.12rem;
+      width: 0.32rem;
+      height: 0.62rem;
+      border: solid white;
+      border-width: 0 2px 2px 0;
+      rotate: 45deg;
+      clip-path: inset(100% 0 0 0);
+      transition: clip-path 240ms ease;
+    }
+
+    &[aria-checked="true"] {
+      border-color: var(--ui-primary);
+      background: var(--ui-primary);
+
+      &::after {
+        clip-path: inset(0 0 0 0);
+      }
+    }
+  }
+
+  [data-slot="todo-check-label"] {
+    position: relative;
+    transition: color 200ms ease;
+
+    /* The strike-through sweeps across. */
+    &::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 55%;
+      height: 1.5px;
+      background: currentColor;
+      transform-origin: left;
+      scale: 0 1;
+      transition: scale var(--uv-spring-gentle-duration) var(--uv-spring-gentle);
+    }
+  }
+
+  [data-slot="todo-check-item"][data-done] [data-slot="todo-check-label"] {
+    color: var(--ui-muted-foreground);
+
+    &::after {
+      scale: 1 1;
+    }
+  }
+
+  [data-slot="todo-check-summary"] {
+    margin: 0;
+    color: var(--ui-muted-foreground);
+    font-size: 0.8125rem;
+  }
+
+  /* Compare slider: the before layer is clipped to --compare. */
+  [data-slot="compare-slider"] {
+    position: relative;
+    display: grid;
+    overflow: hidden;
+    border-radius: calc(var(--ui-radius) + 4px);
+    cursor: ew-resize;
+    touch-action: pan-y;
+    user-select: none;
+
+    &:focus-visible {
+      outline: 2px solid var(--ui-ring);
+      outline-offset: 2px;
+    }
+  }
+
+  :is([data-slot="compare-slider-after"], [data-slot="compare-slider-before"]) {
+    grid-area: 1 / 1;
+  }
+
+  [data-slot="compare-slider-before"] {
+    clip-path: inset(0 calc(100% - var(--compare, 50%)) 0 0);
+  }
+
+  [data-slot="compare-slider-handle"] {
+    grid-area: 1 / 1;
+    justify-self: start;
+    width: 2px;
+    margin-inline-start: calc(var(--compare, 50%) - 1px);
+    background: white;
+    box-shadow: 0 0 8px oklch(0 0 0 / 0.4);
+
+    &::after {
+      content: "⟷";
+      position: absolute;
+      top: 50%;
+      display: grid;
+      place-items: center;
+      width: 2rem;
+      height: 2rem;
+      border-radius: 50%;
+      background: white;
+      color: oklch(0.3 0 0);
+      font-size: 0.875rem;
+      translate: calc(-50% + 1px) -50%;
+      box-shadow: 0 2px 10px oklch(0 0 0 / 0.35);
+      transition: scale var(--uv-spring-snappy-duration) var(--uv-spring-snappy);
+    }
+  }
+
+  [data-slot="compare-slider"][data-dragging] [data-slot="compare-slider-handle"]::after {
+    scale: 1.12;
+  }
+
+  /* Expanding search */
+  [data-slot="expanding-search"] {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    border: 1px solid var(--ui-border);
+    border-radius: 999px;
+    background: var(--uv-raised);
+    box-shadow: var(--uv-inset), var(--uv-shadow-sm);
+    transition: width var(--uv-spring-bouncy-duration) var(--uv-spring-bouncy);
+
+    &[data-open] {
+      width: 15rem;
+    }
+  }
+
+  [data-slot="expanding-search-button"] {
+    position: absolute;
+    left: 0;
+    z-index: 1;
+    width: 2.5rem;
+    height: 2.5rem;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: none;
+    cursor: pointer;
+
+    /* A magnifier drawn in CSS: ring plus handle. */
+    &::before {
+      content: "";
+      position: absolute;
+      left: 0.78rem;
+      top: 0.72rem;
+      width: 0.62rem;
+      height: 0.62rem;
+      border: 2px solid var(--ui-foreground);
+      border-radius: 50%;
+    }
+
+    &::after {
+      content: "";
+      position: absolute;
+      left: 1.52rem;
+      top: 1.46rem;
+      width: 2px;
+      height: 0.42rem;
+      background: var(--ui-foreground);
+      rotate: -45deg;
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--ui-ring);
+      outline-offset: 2px;
+    }
+  }
+
+  [data-slot="expanding-search-input"] {
+    width: 100%;
+    height: 100%;
+    padding: 0 1rem 0 2.5rem;
+    border: 0;
+    border-radius: inherit;
+    background: transparent;
+    color: var(--ui-foreground);
+    font: inherit;
+    outline: none;
+    opacity: 0;
+    /* Closed, the field is invisible and must not take clicks meant for the button. */
+    pointer-events: none;
+    transition: opacity 160ms ease;
+
+    [data-open] > & {
+      opacity: 1;
+      pointer-events: auto;
+      transition-delay: 90ms;
+    }
+
+    &::-webkit-search-cancel-button {
+      display: none;
+    }
+  }
+
+  /* Sortable list */
+  [data-slot="sortable-list"] {
+    display: grid;
+    gap: 6px;
+    width: min(100%, 18rem);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  [data-slot="sortable-item"] {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: calc(var(--ui-spacing) * 2);
+    padding: calc(var(--ui-spacing) * 2.5) calc(var(--ui-spacing) * 3);
+    border: 1px solid var(--ui-border);
+    border-radius: calc(var(--ui-radius) + 2px);
+    background: var(--uv-raised);
+    box-shadow: var(--uv-inset), var(--uv-shadow-sm);
+    transition: translate var(--uv-spring-snappy-duration) var(--uv-spring-snappy), box-shadow 200ms ease, scale 200ms ease;
+
+    &[data-dragging] {
+      z-index: 2;
+      transition: box-shadow 200ms ease, scale 200ms ease;
+      box-shadow: var(--uv-inset), var(--uv-shadow-lg);
+      scale: 1.03;
+    }
+  }
+
+  [data-slot="sortable-handle"] {
+    flex: none;
+    width: 1.25rem;
+    height: 1.5rem;
+    padding: 0;
+    border: 0;
+    border-radius: 4px;
+    background:
+      radial-gradient(circle, var(--ui-muted-foreground) 1.5px, transparent 2px) 0 0 / 0.5rem 0.5rem;
+    background-position: center;
+    cursor: grab;
+    touch-action: none;
+    opacity: 0.7;
+
+    &:focus-visible {
+      outline: 2px solid var(--ui-ring);
+      outline-offset: 2px;
+    }
+
+    [data-dragging] & {
+      cursor: grabbing;
+    }
+  }
+
+  /* Hover preview: the card trails the pointer at --preview-x/y, leaning by --preview-tilt. */
+  [data-slot="hover-preview"] {
+    position: relative;
+    width: min(100%, 20rem);
+  }
+
+  [data-slot="hover-preview-list"] {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  [data-slot="hover-preview-item"] {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 1rem;
+    padding: calc(var(--ui-spacing) * 3) 0;
+    border-bottom: 1px solid var(--ui-border);
+    cursor: default;
+    transition: color 160ms ease, padding 240ms var(--uv-spring-snappy);
+
+    &[data-active] {
+      padding-inline-start: 0.5rem;
+    }
+  }
+
+  [data-slot="hover-preview-title"] {
+    font-size: 1.125rem;
+    font-weight: 600;
+  }
+
+  [data-slot="hover-preview-meta"] {
+    color: var(--ui-muted-foreground);
+    font-size: 0.8125rem;
+  }
+
+  [data-slot="hover-preview"]:has([data-active]) [data-slot="hover-preview-item"]:not([data-active]) {
+    color: var(--ui-muted-foreground);
+  }
+
+  [data-slot="hover-preview-card"] {
+    position: absolute;
+    left: 0;
+    top: 0;
+    z-index: 5;
+    display: grid;
+    align-items: end;
+    width: 9rem;
+    height: 6.5rem;
+    padding: 0.75rem;
+    border-radius: 0.75rem;
+    background:
+      radial-gradient(120% 90% at 20% 0%, oklch(1 0 0 / 0.3), transparent 55%),
+      linear-gradient(160deg, color-mix(in oklab, var(--preview-color, var(--ui-primary)) 75%, white), var(--preview-color, var(--ui-primary)));
+    box-shadow: 0 18px 40px -16px oklch(0 0 0 / 0.55);
+    color: white;
+    font-weight: 600;
+    pointer-events: none;
+    translate: calc(var(--preview-x, 0px) + 1.25rem) calc(var(--preview-y, 0px) - 50%);
+    rotate: var(--preview-tilt, 0deg);
+    opacity: 0;
+    scale: 0.6;
+    transition: opacity 160ms ease, scale var(--uv-spring-bouncy-duration) var(--uv-spring-bouncy), background 200ms ease;
+
+    &[data-open] {
+      opacity: 1;
+      scale: 1;
+    }
+  }
+
+  /* Flip clock: each digit is a card of two halves; a fresh card plays its flip once. */
+  [data-slot="flip-clock"] {
+    display: inline-flex;
+    gap: 0.75rem;
+    font-size: 2.25rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    perspective: 400px;
+  }
+
+  [data-slot="flip-clock-group"] {
+    display: flex;
+    gap: 0.25rem;
+
+    & + &::before {
+      content: ":";
+      align-self: center;
+      margin-inline: -0.375rem 0.125rem;
+      color: var(--ui-muted-foreground);
+    }
+  }
+
+  [data-slot="flip-clock-digit"] {
+    position: relative;
+    display: grid;
+    width: 1em;
+    height: 1.4em;
+    line-height: 1.4em;
+    text-align: center;
+  }
+
+  :is([data-slot="flip-clock-top"], [data-slot="flip-clock-bottom"], [data-slot="flip-clock-flap-top"], [data-slot="flip-clock-flap-bottom"]) {
+    grid-area: 1 / 1;
+    overflow: hidden;
+    border-radius: 0.375rem;
+    background: linear-gradient(to bottom, var(--uv-raised), color-mix(in oklab, var(--uv-raised) 85%, var(--ui-foreground)));
+    box-shadow: var(--uv-inset), var(--uv-shadow-sm);
+    backface-visibility: hidden;
+  }
+
+  /* Top halves show the upper half of the digit, bottom halves the lower. */
+  :is([data-slot="flip-clock-top"], [data-slot="flip-clock-flap-top"]) {
+    clip-path: inset(0 0 50% 0);
+  }
+
+  :is([data-slot="flip-clock-bottom"], [data-slot="flip-clock-flap-bottom"]) {
+    clip-path: inset(50% 0 0 0);
+  }
+
+  [data-slot="flip-clock-flap-top"] {
+    transform-origin: 50% 50%;
+    animation: uv-flip-top 300ms ease-in forwards;
+  }
+
+  [data-slot="flip-clock-flap-bottom"] {
+    transform-origin: 50% 50%;
+    rotate: x 90deg;
+    animation: uv-flip-bottom 300ms 300ms ease-out forwards;
+  }
+
+  @keyframes uv-flip-top {
+    to { rotate: x -90deg; }
+  }
+
+  @keyframes uv-flip-bottom {
+    to { rotate: x 0deg; }
+  }
+
+  /* Radial menu: items sit on an arc at --angle, revealed one after another. */
+  [data-slot="radial-menu"] {
+    position: relative;
+    display: inline-grid;
+    place-items: center;
+    width: 3.25rem;
+    height: 3.25rem;
+    margin-top: 5rem;
+  }
+
+  [data-slot="radial-menu-trigger"] {
+    position: relative;
+    z-index: 2;
+    width: 3.25rem;
+    height: 3.25rem;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: linear-gradient(to bottom, color-mix(in oklab, var(--ui-primary) 86%, white), var(--ui-primary));
+    box-shadow: inset 0 1px 0 oklch(1 0 0 / 0.3), var(--uv-shadow-md);
+    cursor: pointer;
+    transition: rotate var(--uv-spring-bouncy-duration) var(--uv-spring-bouncy);
+
+    &::before, &::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 1.1rem;
+      height: 2px;
+      border-radius: 1px;
+      background: white;
+      translate: -50% -50%;
+    }
+
+    &::after {
+      rotate: 90deg;
+    }
+
+    &[aria-expanded="true"] {
+      rotate: 135deg;
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--ui-ring);
+      outline-offset: 3px;
+    }
+  }
+
+  [data-slot="radial-menu-item"] {
+    position: absolute;
+    width: 2.5rem;
+    height: 2.5rem;
+    padding: 0;
+    border: 1px solid var(--ui-border);
+    border-radius: 50%;
+    background: var(--uv-raised);
+    box-shadow: var(--uv-inset), var(--uv-shadow-sm);
+    color: var(--ui-foreground);
+    font-size: 1rem;
+    cursor: pointer;
+    /* Turn to the item's angle, step out along it, turn back so the icon stays upright. */
+    transform: rotate(var(--angle)) translateX(0) rotate(calc(var(--angle) * -1)) scale(0.4);
+    opacity: 0;
+    pointer-events: none;
+    transition: transform var(--uv-spring-bouncy-duration) var(--uv-spring-bouncy), opacity 150ms ease;
+    transition-delay: calc((3 - var(--i, 0)) * 25ms);
+
+    &:hover {
+      background: var(--ui-muted);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--ui-ring);
+      outline-offset: 2px;
+    }
+  }
+
+  [data-slot="radial-menu"][data-open] [data-slot="radial-menu-item"] {
+    transform: rotate(var(--angle)) translateX(4.5rem) rotate(calc(var(--angle) * -1)) scale(1);
+    opacity: 1;
+    pointer-events: auto;
+    transition-delay: calc(var(--i, 0) * 40ms);
+  }
+}
+
+@property --ring-angle {
+  syntax: "<angle>";
+  inherits: true;
+  initial-value: 0deg;
 }

@@ -1,0 +1,27 @@
+'use client'
+// Generated from registry/progress-ring/progress-ring.spec.mjs: edit the spec, then run `pnpm generate`.
+// A circular meter whose arc springs to the value while the number counts along.
+import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from 'react'
+import { createProgressRing } from '@uiverse/core/progress-ring'
+
+export interface ProgressRingProps {
+  value: number
+  max?: number
+}
+
+export function ProgressRing(props: ProgressRingProps) {
+  const [controller] = useState(() => createProgressRing({ value: props.value, max: props.max }))
+  const state = useSyncExternalStore(controller.subscribe, controller.getState, controller.getState)
+  const root = useRef<HTMLElementTagNameMap['div']>(null)
+
+  useEffect(() => controller.setValue(props.value), [controller, props.value])
+  useEffect(() => controller.setMax(props.max), [controller, props.max])
+  useEffect(() => {
+    controller.mount(root.current!)
+    return () => controller.destroy()
+  }, [controller])
+
+  return (
+    <div data-slot="progress-ring" role="progressbar" aria-valuemin={0} ref={root} aria-valuenow={state.value}><span data-slot="progress-ring-value">{state.label}</span></div>
+  )
+}

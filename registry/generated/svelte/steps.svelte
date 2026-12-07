@@ -1,0 +1,39 @@
+<script lang="ts">
+  // Generated from registry/steps/steps.spec.mjs: edit the spec, then run `pnpm generate`.
+  // Numbered steps; the line fills toward the current one and finished steps pop a check.
+  import { onMount, untrack, type Snippet } from 'svelte'
+  import { createSteps, type Step } from '@uiverse/core/steps'
+
+  let { items, current }: {
+    items: Step[]
+    current?: number
+  } = $props()
+
+  const controller = createSteps({
+    items: untrack(() => items),
+    current: untrack(() => current),
+  })
+  let state = $state.raw(controller.getState())
+  const unsubscribe = controller.subscribe(() => (state = controller.getState()))
+  let root: HTMLElement
+
+  $effect(() => controller.setItems(items))
+  $effect(() => controller.setCurrent(current))
+  onMount(() => {
+    controller.mount(root)
+    return () => {
+      unsubscribe()
+      controller.destroy()
+    }
+  })
+</script>
+
+<ol data-slot="steps" bind:this={root}>
+  <span data-slot="steps-line" aria-hidden="true"></span>
+  {#each state.steps as step (step.id)}
+    <li data-slot="steps-item" data-status={step.status} aria-current={step.status === 'current' ? 'step' : undefined}>
+      <span data-slot="steps-dot">{step.number}</span>
+      <span data-slot="steps-label">{step.label}</span>
+    </li>
+  {/each}
+</ol>

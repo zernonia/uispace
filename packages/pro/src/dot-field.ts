@@ -99,7 +99,7 @@ export function createDotField(options: DotFieldOptions = {}): DotField {
 
   return {
     getState: () => NONE,
-    subscribe: () => () => {},
+    subscribe: (_listener: () => void) => () => {},
     mount(el) {
       root = el
       resolve()

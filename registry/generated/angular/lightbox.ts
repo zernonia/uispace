@@ -54,7 +54,7 @@ export class Lightbox {
     const host: HTMLElement = inject(ElementRef).nativeElement
     effect(() => this.controller.setItems(this.items()))
     const changes = inject(ChangeDetectorRef)
-    afterNextRender(() => this.controller.mount(host.querySelector('[data-slot="lightbox"]')!, () => changes.detectChanges()))
+    afterNextRender(() => this.controller.mount(host.querySelector<HTMLElement>('[data-slot="lightbox"]')!, () => changes.detectChanges()))
     inject(DestroyRef).onDestroy(() => {
       unsubscribe()
       this.controller.destroy()

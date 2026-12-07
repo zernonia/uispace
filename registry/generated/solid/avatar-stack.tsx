@@ -1,0 +1,43 @@
+// Generated from registry/avatar-stack/avatar-stack.spec.mjs: edit the spec, then run `pnpm generate`.
+// Overlapping avatars that fan out on hover, with a count for the rest.
+import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
+import type { JSX } from '@solidjs/web'
+import { createAvatarStack, type Avatar } from '@uiverse/core/avatar-stack'
+
+export interface AvatarStackProps {
+  items: Avatar[]
+  max?: number
+}
+
+export function AvatarStack(props: AvatarStackProps) {
+  const controller = createAvatarStack({
+    items: props.items,
+    max: props.max,
+  })
+  const [state, setState] = createSignal(controller.getState())
+  const unsubscribe = controller.subscribe(() => setState(controller.getState()))
+  let root!: HTMLElementTagNameMap['div']
+
+  createEffect(() => props.items, (value) => controller.setItems(value))
+  createEffect(() => props.max, (value) => controller.setMax(value))
+  onSettled(() => {
+    controller.mount(root)
+    return () => {
+      unsubscribe()
+      controller.destroy()
+    }
+  })
+
+  return (
+    <div data-slot="avatar-stack" ref={root}>
+      <For each={state().shown}>
+        {(person) => (
+          <span data-slot="avatar-stack-item" role="img" title={person.name} aria-label={person.name} style={{ '--avatar-color': person.color }}>{person.initials}</span>
+        )}
+      </For>
+      <Show when={state().more > 0}>
+        <span data-slot="avatar-stack-more">{state().moreLabel}</span>
+      </Show>
+    </div>
+  )
+}

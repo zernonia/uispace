@@ -65,7 +65,7 @@ export function createNumberTicker(options: NumberTickerOptions): NumberTicker {
       listeners.add(listener)
       return () => listeners.delete(listener)
     },
-    mount() {},
+    mount(_root?: HTMLElement) {},
     setValue(next) {
       if (next === value) return
       value = next

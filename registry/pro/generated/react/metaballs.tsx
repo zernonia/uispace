@@ -13,7 +13,7 @@ export interface MetaballsProps {
 export function Metaballs(props: MetaballsProps) {
   const [controller] = useState(() => createMetaballs({ colors: props.colors }))
   const state = useSyncExternalStore(controller.subscribe, controller.getState, controller.getState)
-  const root = useRef<HTMLDivElement>(null)
+  const root = useRef<HTMLElementTagNameMap['div']>(null)
 
   useEffect(() => controller.setColors(props.colors), [controller, props.colors])
   useEffect(() => {

@@ -15,7 +15,7 @@ export interface SwipeDeckProps {
 export function SwipeDeck(props: SwipeDeckProps) {
   const [controller] = useState(() => createSwipeDeck({ items: props.items }))
   const state = useSyncExternalStore(controller.subscribe, controller.getState, controller.getState)
-  const stack = useRef<HTMLDivElement>(null)
+  const stack = useRef<HTMLElementTagNameMap['div']>(null)
 
   // Latest handlers on every render, so callers can pass inline functions.
   useEffect(() => {

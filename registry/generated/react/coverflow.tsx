@@ -12,7 +12,7 @@ export interface CoverflowProps {
 export function Coverflow(props: CoverflowProps) {
   const [controller] = useState(() => createCoverflow({ items: props.items }))
   const state = useSyncExternalStore(controller.subscribe, controller.getState, controller.getState)
-  const root = useRef<HTMLDivElement>(null)
+  const root = useRef<HTMLElementTagNameMap['div']>(null)
 
   // Latest handlers on every render, so callers can pass inline functions.
   useEffect(() => {

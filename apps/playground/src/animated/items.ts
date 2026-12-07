@@ -74,3 +74,45 @@ export const covers = [
 export const frameworks = ['React', 'Vue', 'Svelte', 'Solid', 'Angular', 'Web Components']
 export const lines = ['Motion that feels native, in every framework.', 'Write it once. Ship it six ways.']
 export const nextLine = (l: string) => lines[(lines.indexOf(l) + 1) % lines.length]
+
+export const phrases = ['Build once.', 'Ship to React, Vue and Svelte.', 'Solid, Angular, Web Components too.']
+export const people = [
+  { id: 'ada', name: 'Ada Lovelace', color: 'oklch(0.62 0.16 25)' },
+  { id: 'alan', name: 'Alan Turing', color: 'oklch(0.6 0.13 220)' },
+  { id: 'grace', name: 'Grace Hopper', color: 'oklch(0.64 0.14 150)' },
+  { id: 'linus', name: 'Linus Torvalds', color: 'oklch(0.66 0.15 70)' },
+  { id: 'margaret', name: 'Margaret Hamilton', color: 'oklch(0.55 0.15 300)' },
+  { id: 'dennis', name: 'Dennis Ritchie', color: 'oklch(0.58 0.1 260)' },
+  { id: 'barbara', name: 'Barbara Liskov', color: 'oklch(0.6 0.12 340)' },
+]
+export const stepsList = [
+  { id: 'account', label: 'Account' },
+  { id: 'profile', label: 'Profile' },
+  { id: 'team', label: 'Team' },
+  { id: 'done', label: 'Done' },
+]
+export const todos = [
+  { id: 'spec', label: 'Write the spec', done: true },
+  { id: 'generate', label: 'Generate six frameworks' },
+  { id: 'test', label: 'Run real-mouse tests' },
+  { id: 'ship', label: 'Ship it' },
+]
+export const tracksList = [
+  { id: 'intro', label: 'Intro' },
+  { id: 'motion', label: 'Motion' },
+  { id: 'springs', label: 'Springs' },
+  { id: 'gestures', label: 'Gestures' },
+  { id: 'outro', label: 'Outro' },
+]
+export const projects = [
+  { id: 'aurora', title: 'Aurora', meta: 'WebGL · 2026', color: 'oklch(0.6 0.16 280)' },
+  { id: 'deck', title: 'Swipe deck', meta: 'Gestures · 2026', color: 'oklch(0.65 0.16 25)' },
+  { id: 'globe', title: 'Globe', meta: 'WebGL · 2026', color: 'oklch(0.6 0.12 210)' },
+  { id: 'dock', title: 'Dock', meta: 'Motion · 2026', color: 'oklch(0.7 0.14 80)' },
+]
+export const actions = [
+  { id: 'note', label: 'New note', icon: '✎' },
+  { id: 'photo', label: 'Photo', icon: '◉' },
+  { id: 'link', label: 'Link', icon: '⌘' },
+  { id: 'file', label: 'File', icon: '⎙' },
+]

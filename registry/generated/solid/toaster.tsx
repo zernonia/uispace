@@ -14,7 +14,7 @@ export function Toaster(props: ToasterProps) {
   })
   const [state, setState] = createSignal(controller.getState())
   const unsubscribe = controller.subscribe(() => setState(controller.getState()))
-  let root!: HTMLDivElement
+  let root!: HTMLElementTagNameMap['section']
 
   createEffect(() => props.store, (value) => controller.setStore(value))
   onSettled(() => {

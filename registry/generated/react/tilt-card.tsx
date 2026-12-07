@@ -13,7 +13,7 @@ export interface TiltCardProps {
 export function TiltCard(props: TiltCardProps) {
   const [controller] = useState(() => createTiltCard({ max: props.max }))
   const state = useSyncExternalStore(controller.subscribe, controller.getState, controller.getState)
-  const root = useRef<HTMLDivElement>(null)
+  const root = useRef<HTMLElementTagNameMap['div']>(null)
 
   useEffect(() => controller.setMax(props.max), [controller, props.max])
   useEffect(() => {

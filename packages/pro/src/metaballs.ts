@@ -65,7 +65,7 @@ export function createMetaballs(options: MetaballsOptions = {}): Metaballs {
 
   return {
     getState: () => NONE,
-    subscribe: () => () => {},
+    subscribe: (_listener: () => void) => () => {},
     mount(el) {
       root = el
       resolve()

@@ -13,7 +13,7 @@ export interface LightboxProps {
 export function Lightbox(props: LightboxProps) {
   const [controller] = useState(() => createLightbox({ items: props.items }))
   const state = useSyncExternalStore(controller.subscribe, controller.getState, controller.getState)
-  const root = useRef<HTMLDivElement>(null)
+  const root = useRef<HTMLElementTagNameMap['div']>(null)
 
   // Latest handlers on every render, so callers can pass inline functions.
   useEffect(() => {

@@ -1,0 +1,37 @@
+// Generated from registry/scramble-text/scramble-text.spec.mjs: edit the spec, then run `pnpm generate`.
+// Letters churn through random glyphs and settle into the text, on show, on change and on hover.
+import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
+import type { JSX } from '@solidjs/web'
+import { createScrambleText } from '@uiverse/core/scramble-text'
+
+export interface ScrambleTextProps {
+  text: string
+}
+
+export function ScrambleText(props: ScrambleTextProps) {
+  const controller = createScrambleText({
+    text: props.text,
+  })
+  const [state, setState] = createSignal(controller.getState())
+  const unsubscribe = controller.subscribe(() => setState(controller.getState()))
+  let root!: HTMLElementTagNameMap['span']
+
+  createEffect(() => props.text, (value) => controller.setText(value))
+  onSettled(() => {
+    controller.mount(root)
+    return () => {
+      unsubscribe()
+      controller.destroy()
+    }
+  })
+
+  return (
+    <span data-slot="scramble-text" ref={root} aria-label={state().text}>
+      <For each={state().chars}>
+        {(char) => (
+          <span data-slot="scramble-text-char" aria-hidden="true" data-settled={char.settled ? '' : undefined}>{char.char}</span>
+        )}
+      </For>
+    </span>
+  )
+}

@@ -12,7 +12,7 @@ export interface MarqueeProps {
 export function Marquee(props: MarqueeProps) {
   const [controller] = useState(() => createMarquee({ items: props.items, speed: props.speed }))
   const state = useSyncExternalStore(controller.subscribe, controller.getState, controller.getState)
-  const root = useRef<HTMLDivElement>(null)
+  const root = useRef<HTMLElementTagNameMap['div']>(null)
 
   useEffect(() => controller.setItems(props.items), [controller, props.items])
   useEffect(() => controller.setSpeed(props.speed), [controller, props.speed])

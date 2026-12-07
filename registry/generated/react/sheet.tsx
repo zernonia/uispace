@@ -14,7 +14,7 @@ export interface SheetProps {
 export function Sheet(props: SheetProps) {
   const [controller] = useState(() => createSheet({ snaps: props.snaps, snap: props.snap }))
   const state = useSyncExternalStore(controller.subscribe, controller.getState, controller.getState)
-  const root = useRef<HTMLDivElement>(null)
+  const root = useRef<HTMLElementTagNameMap['div']>(null)
 
   // Latest handlers on every render, so callers can pass inline functions.
   useEffect(() => {

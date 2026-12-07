@@ -1,0 +1,11 @@
+<script lang="ts">
+  // Generated from the spec demo: edit registry spec, then run `pnpm generate`.
+  import RadialMenu from '@registry/svelte/radial-menu.svelte'
+  import { useLog } from '../../components/svelte/log'
+  import { actions } from '../items'
+
+  const log = useLog()
+
+</script>
+
+<RadialMenu items={actions} onselect={(e) => log(`${e.item.label}`)} />

@@ -1,0 +1,29 @@
+'use client'
+// Generated from registry/scramble-text/scramble-text.spec.mjs: edit the spec, then run `pnpm generate`.
+// Letters churn through random glyphs and settle into the text, on show, on change and on hover.
+import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from 'react'
+import { createScrambleText } from '@uiverse/core/scramble-text'
+
+export interface ScrambleTextProps {
+  text: string
+}
+
+export function ScrambleText(props: ScrambleTextProps) {
+  const [controller] = useState(() => createScrambleText({ text: props.text }))
+  const state = useSyncExternalStore(controller.subscribe, controller.getState, controller.getState)
+  const root = useRef<HTMLElementTagNameMap['span']>(null)
+
+  useEffect(() => controller.setText(props.text), [controller, props.text])
+  useEffect(() => {
+    controller.mount(root.current!)
+    return () => controller.destroy()
+  }, [controller])
+
+  return (
+    <span data-slot="scramble-text" ref={root} aria-label={state.text}>
+      {state.chars.map((char) => (
+        <span key={char.key} data-slot="scramble-text-char" aria-hidden="true" data-settled={char.settled ? '' : undefined}>{char.char}</span>
+      ))}
+    </span>
+  )
+}

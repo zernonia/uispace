@@ -16,7 +16,7 @@ export function Magnetic(props: MagneticProps) {
   })
   const [state, setState] = createSignal(controller.getState())
   const unsubscribe = controller.subscribe(() => setState(controller.getState()))
-  let root!: HTMLDivElement
+  let root!: HTMLElementTagNameMap['span']
 
   createEffect(() => props.strength, (value) => controller.setStrength(value))
   onSettled(() => {

@@ -42,7 +42,7 @@ export class NumberTicker {
     const host: HTMLElement = inject(ElementRef).nativeElement
     effect(() => this.controller.setValue(this.value()))
     effect(() => this.controller.setFormat(this.format()))
-    afterNextRender(() => this.controller.mount(host.querySelector('[data-slot="number-ticker"]')!))
+    afterNextRender(() => this.controller.mount(host.querySelector<HTMLElement>('[data-slot="number-ticker"]')!))
     inject(DestroyRef).onDestroy(() => {
       unsubscribe()
       this.controller.destroy()

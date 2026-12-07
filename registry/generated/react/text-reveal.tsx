@@ -12,7 +12,7 @@ export interface TextRevealProps {
 export function TextReveal(props: TextRevealProps) {
   const [controller] = useState(() => createTextReveal({ text: props.text, by: props.by }))
   const state = useSyncExternalStore(controller.subscribe, controller.getState, controller.getState)
-  const root = useRef<HTMLDivElement>(null)
+  const root = useRef<HTMLElementTagNameMap['span']>(null)
 
   useEffect(() => controller.setText(props.text), [controller, props.text])
   useEffect(() => controller.setBy(props.by), [controller, props.by])

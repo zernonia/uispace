@@ -12,7 +12,7 @@ export interface DockProps {
 export function Dock(props: DockProps) {
   const [controller] = useState(() => createDock({ items: props.items }))
   const state = useSyncExternalStore(controller.subscribe, controller.getState, controller.getState)
-  const root = useRef<HTMLDivElement>(null)
+  const root = useRef<HTMLElementTagNameMap['nav']>(null)
 
   // Latest handlers on every render, so callers can pass inline functions.
   useEffect(() => {

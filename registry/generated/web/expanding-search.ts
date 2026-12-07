@@ -1,0 +1,60 @@
+// Generated from registry/expanding-search/expanding-search.spec.mjs: edit the spec, then run `pnpm generate`.
+// A search button that springs open into a field; Escape or leaving it empty closes it, Enter searches.
+// <uv-expanding-search>: set  as properties, listen for "query" (the event's detail).
+import { createExpandingSearch } from '@uiverse/core/expanding-search'
+import { attr, keyed, slotted, toggle } from '@uiverse/web/render'
+
+export class ExpandingSearchElement extends HTMLElement {
+
+  #given?: Node[]
+  #controller = createExpandingSearch({
+
+    onSearch: (detail) => this.dispatchEvent(new CustomEvent('query', { detail })),
+  })
+  #unsubscribe?: () => void
+
+  connectedCallback() {
+    if (this.#unsubscribe) return
+    const controller = this.#controller
+    // Children the page put inside the element fill its slots.
+    const given = (this.#given ??= [...this.childNodes])
+    let state = controller.getState()
+    let root!: HTMLElement
+    const n0 = document.createElement('div')
+    n0.setAttribute('data-slot', "expanding-search")
+    n0.setAttribute('role', "search")
+    root = n0
+    const n1 = document.createElement('button')
+    n1.setAttribute('type', "button")
+    n1.setAttribute('data-slot', "expanding-search-button")
+    n1.addEventListener('click', () => controller.toggle())
+    n0.append(n1)
+    const n2 = document.createElement('input')
+    n2.setAttribute('type', "search")
+    n2.setAttribute('data-slot', "expanding-search-input")
+    n2.setAttribute('placeholder', "Search…")
+    n2.setAttribute('aria-label', "Search")
+    n0.append(n2)
+    const update = () => {
+      state = controller.getState()
+      attr(n0, 'data-open', state.open ? '' : undefined)
+      attr(n1, 'aria-label', state.open ? 'Close search' : 'Search')
+      attr(n1, 'aria-expanded', state.open ? 'true' : 'false')
+      attr(n2, 'tabindex', state.open ? 0 : -1)
+    }
+    update()
+    this.replaceChildren(n0)
+    this.#unsubscribe = controller.subscribe(update)
+    controller.mount(root)
+  }
+
+  disconnectedCallback() {
+    this.#unsubscribe?.()
+    this.#unsubscribe = undefined
+    this.#controller.destroy()
+  }
+}
+
+export function defineExpandingSearch(tag = 'uv-expanding-search') {
+  if (!customElements.get(tag)) customElements.define(tag, ExpandingSearchElement)
+}

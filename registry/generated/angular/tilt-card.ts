@@ -32,7 +32,7 @@ export class TiltCard {
     const unsubscribe = this.controller.subscribe(() => this.state.set(this.controller.getState()))
     const host: HTMLElement = inject(ElementRef).nativeElement
     effect(() => this.controller.setMax(this.max()))
-    afterNextRender(() => this.controller.mount(host.querySelector('[data-slot="tilt-card"]')!))
+    afterNextRender(() => this.controller.mount(host.querySelector<HTMLElement>('[data-slot="tilt-card"]')!))
     inject(DestroyRef).onDestroy(() => {
       unsubscribe()
       this.controller.destroy()

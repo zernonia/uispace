@@ -20,7 +20,7 @@ export function SwipeDeck(props: SwipeDeckProps) {
   })
   const [state, setState] = createSignal(controller.getState())
   const unsubscribe = controller.subscribe(() => setState(controller.getState()))
-  let stack!: HTMLDivElement
+  let stack!: HTMLElementTagNameMap['div']
 
   createEffect(() => props.items, (value) => controller.setItems(value))
   onSettled(() => {

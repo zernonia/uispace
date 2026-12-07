@@ -11,7 +11,7 @@ export interface ToasterProps {
 export function Toaster(props: ToasterProps) {
   const [controller] = useState(() => createToaster({ store: props.store }))
   const state = useSyncExternalStore(controller.subscribe, controller.getState, controller.getState)
-  const root = useRef<HTMLDivElement>(null)
+  const root = useRef<HTMLElementTagNameMap['section']>(null)
 
   useEffect(() => controller.setStore(props.store), [controller, props.store])
   useEffect(() => {

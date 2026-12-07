@@ -11,7 +11,7 @@ export interface SpotlightProps {
 export function Spotlight(props: SpotlightProps) {
   const [controller] = useState(() => createSpotlight({ items: props.items }))
   const state = useSyncExternalStore(controller.subscribe, controller.getState, controller.getState)
-  const root = useRef<HTMLDivElement>(null)
+  const root = useRef<HTMLElementTagNameMap['div']>(null)
 
   useEffect(() => controller.setItems(props.items), [controller, props.items])
   useEffect(() => {

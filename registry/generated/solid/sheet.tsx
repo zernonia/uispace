@@ -19,7 +19,7 @@ export function Sheet(props: SheetProps) {
   })
   const [state, setState] = createSignal(controller.getState())
   const unsubscribe = controller.subscribe(() => setState(controller.getState()))
-  let root!: HTMLDivElement
+  let root!: HTMLElementTagNameMap['div']
 
   createEffect(() => props.snaps, (value) => controller.setSnaps(value))
   createEffect(() => props.snap, (value) => controller.setSnap(value))

@@ -38,7 +38,7 @@ export function createTiltCard(options: TiltCardOptions = {}): TiltCard {
   const onLeave = () => motion.set({ rx: 0, ry: 0, glare: 0 })
   return {
     getState: () => NONE,
-    subscribe: () => () => {},
+    subscribe: (_listener: () => void) => () => {},
     mount(el) {
       root = el
       el.addEventListener('pointermove', onMove)

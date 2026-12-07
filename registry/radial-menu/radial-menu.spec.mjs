@@ -1,0 +1,18 @@
+import { defineComponent, el, text, each } from '../spec.mjs'
+
+export default defineComponent({
+  name: 'RadialMenu',
+  slug: 'radial-menu',
+  description: 'A round button that fans its actions out in an arc, one after another.',
+  controller: { create: 'createRadialMenu', from: '@uiverse/core/radial-menu', types: ['RadialItem'] },
+  props: [{ name: 'items', type: 'RadialItem[]', sync: 'setItems' }],
+  events: [{ name: 'select', type: '{ item: RadialItem }', option: 'onSelect' }],
+  slots: [],
+  mount: 'root',
+  template: el('div', { 'data-slot': 'radial-menu', ref: 'root', ':data-open': "state.open ? '' : undefined" }, [
+    each('item', 'state.items', 'item.id',
+      el('button', { type: 'button', 'data-slot': 'radial-menu-item', ':aria-label': 'item.label', ':title': 'item.label', ':tabindex': 'state.open ? 0 : -1', '--angle': 'item.angle', '--i': 'item.i', '@click': 'controller.select(item.id)' }, [text('item.icon')])),
+    el('button', { type: 'button', 'data-slot': 'radial-menu-trigger', 'aria-label': 'Actions', ':aria-expanded': "state.open ? 'true' : 'false'", '@click': 'controller.toggle()' }),
+  ]),
+  demo: { imports: ['actions'], props: { items: 'actions' }, events: { select: '`${e.item.label}`' } },
+})

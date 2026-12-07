@@ -1,0 +1,30 @@
+<script setup lang="ts">
+// Generated from registry/theme-toggle/theme-toggle.spec.mjs: edit the spec, then run `pnpm generate`.
+// A sun that turns into a moon: rays tuck in and a bite slides across.
+import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
+import { createThemeToggle } from '@uiverse/core/theme-toggle'
+
+const props = defineProps<{ dark?: boolean }>()
+const emit = defineEmits<{ change: [event: { dark: boolean }] }>()
+
+const controller = createThemeToggle({
+  dark: props.dark,
+  onChange: (event) => emit('change', event),
+})
+const state = shallowRef(controller.getState())
+const unsubscribe = controller.subscribe(() => (state.value = controller.getState()))
+const root = useTemplateRef<HTMLElement>('root')
+
+watch(() => props.dark, (value) => controller.setDark(value))
+onMounted(() => controller.mount(root.value!))
+onBeforeUnmount(() => {
+  unsubscribe()
+  controller.destroy()
+})
+</script>
+
+<template>
+  <button type="button" data-slot="theme-toggle" ref="root" :aria-label="state.label" :aria-pressed="state.dark ? 'true' : 'false'" @click="controller.toggle()">
+    <span data-slot="theme-toggle-icon" aria-hidden="true"></span>
+  </button>
+</template>

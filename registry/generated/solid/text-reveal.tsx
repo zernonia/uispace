@@ -16,7 +16,7 @@ export function TextReveal(props: TextRevealProps) {
   })
   const [state, setState] = createSignal(controller.getState())
   const unsubscribe = controller.subscribe(() => setState(controller.getState()))
-  let root!: HTMLDivElement
+  let root!: HTMLElementTagNameMap['span']
 
   createEffect(() => props.text, (value) => controller.setText(value))
   createEffect(() => props.by, (value) => controller.setBy(value))

@@ -42,15 +42,16 @@ users copy for each framework:
 | Angular | `swipe-deck.ts` (`<uv-swipe-deck>`) | `<ng-template #card let-item>` | `(swipe)` |
 | Web Components | `swipe-deck.ts` (`<uv-swipe-deck>`) | `renderCard` property | `swipe` CustomEvent |
 
-So far (14 open): **swipe deck**, **sheet**, **lightbox**, **number ticker**, **dock**, **toaster**, **magnetic**, **tilt card**, **text reveal**, **marquee**, **pill tabs**, **spotlight**, **coverflow**, **confetti**. Slots without an argument are plain content: `children`/`<slot>`/`<ng-content>`, or child elements with `slot="name"` for Web Components. A spec's `demo` section generates its gallery example in all six frameworks (`scripts/generate-demos.mjs`).
+So far (29 open): swipe deck, sheet, lightbox, number ticker, dock, toaster, magnetic, tilt card, text reveal, marquee, pill tabs, spotlight, coverflow, confetti, progress ring, typewriter, scramble text, ripple, theme toggle, avatar stack, shine border, steps, todo check, compare slider, expanding search, sortable list, hover preview, flip clock, radial menu. Slots without an argument are plain content: `children`/`<slot>`/`<ng-content>`, or child elements with `slot="name"` for Web Components. A spec's `demo` section generates its gallery example in all six frameworks (`scripts/generate-demos.mjs`).
 
 ## Pro (WebGL)
 
 `packages/pro` (`@uiverse/pro`, not open source) and `registry/pro/` hold the WebGL
 components: **aurora** (background of drifting colour curtains), **particle text** (a word
 in particles that scatter from the pointer and re-form into the next word), **globe**
-(dot globe you can spin), **metaballs** (liquid blobs that follow the pointer) and
-**dot field** (dots that swell near the pointer; clicks send ripples). They share one runtime (`gl.ts`: DPR sizing, frames only while
+(dot globe you can spin), **metaballs** (liquid blobs that follow the pointer),
+**dot field** (dots that swell near the pointer; clicks send ripples), **wave lines**,
+**orb**, **halftone**, **cursor trail** and **starfield** (hold to warp). They share one runtime (`gl.ts`: DPR sizing, frames only while
 on screen, a still frame under reduced motion) and generate into `registry/pro/generated/`.
 Both folders move to the private Pro repo before this repo goes public.
 

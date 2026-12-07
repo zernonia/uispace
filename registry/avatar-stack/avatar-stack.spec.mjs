@@ -1,0 +1,21 @@
+import { defineComponent, el, text, each, when } from '../spec.mjs'
+
+export default defineComponent({
+  name: 'AvatarStack',
+  slug: 'avatar-stack',
+  description: 'Overlapping avatars that fan out on hover, with a count for the rest.',
+  controller: { create: 'createAvatarStack', from: '@uiverse/core/avatar-stack', types: ['Avatar'] },
+  props: [
+    { name: 'items', type: 'Avatar[]', sync: 'setItems' },
+    { name: 'max', type: 'number', sync: 'setMax', optional: true },
+  ],
+  events: [],
+  slots: [],
+  mount: 'root',
+  template: el('div', { 'data-slot': 'avatar-stack', ref: 'root' }, [
+    each('person', 'state.shown', 'person.id',
+      el('span', { 'data-slot': 'avatar-stack-item', ':title': 'person.name', ':aria-label': 'person.name', role: 'img', '--avatar-color': 'person.color' }, [text('person.initials')])),
+    when('state.more > 0', el('span', { 'data-slot': 'avatar-stack-more' }, [text('state.moreLabel')])),
+  ]),
+  demo: { imports: ['people'], props: { items: 'people' } },
+})

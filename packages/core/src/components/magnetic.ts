@@ -31,7 +31,7 @@ export function createMagnetic(options: MagneticOptions = {}): Magnetic {
   const onLeave = () => motion.set({ x: 0, y: 0 })
   return {
     getState: () => NONE,
-    subscribe: () => () => {},
+    subscribe: (_listener: () => void) => () => {},
     mount(el) {
       root = el
       el.addEventListener('pointermove', onMove)

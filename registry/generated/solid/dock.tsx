@@ -16,7 +16,7 @@ export function Dock(props: DockProps) {
   })
   const [state, setState] = createSignal(controller.getState())
   const unsubscribe = controller.subscribe(() => setState(controller.getState()))
-  let root!: HTMLDivElement
+  let root!: HTMLElementTagNameMap['nav']
 
   createEffect(() => props.items, (value) => controller.setItems(value))
   onSettled(() => {

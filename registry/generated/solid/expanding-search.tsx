@@ -1,0 +1,35 @@
+// Generated from registry/expanding-search/expanding-search.spec.mjs: edit the spec, then run `pnpm generate`.
+// A search button that springs open into a field; Escape or leaving it empty closes it, Enter searches.
+import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
+import type { JSX } from '@solidjs/web'
+import { createExpandingSearch } from '@uiverse/core/expanding-search'
+
+export interface ExpandingSearchProps {
+
+  onQuery?: (event: { query: string }) => void
+}
+
+export function ExpandingSearch(props: ExpandingSearchProps) {
+  const controller = createExpandingSearch({
+
+    onSearch: (event) => props.onQuery?.(event),
+  })
+  const [state, setState] = createSignal(controller.getState())
+  const unsubscribe = controller.subscribe(() => setState(controller.getState()))
+  let root!: HTMLElementTagNameMap['div']
+
+  onSettled(() => {
+    controller.mount(root)
+    return () => {
+      unsubscribe()
+      controller.destroy()
+    }
+  })
+
+  return (
+    <div data-slot="expanding-search" role="search" ref={root} data-open={state().open ? '' : undefined}>
+      <button type="button" data-slot="expanding-search-button" aria-label={state().open ? 'Close search' : 'Search'} aria-expanded={state().open ? 'true' : 'false'} onClick={() => controller.toggle()}></button>
+      <input type="search" data-slot="expanding-search-input" placeholder="Search…" aria-label="Search" tabindex={state().open ? 0 : -1} />
+    </div>
+  )
+}

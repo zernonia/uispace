@@ -13,7 +13,7 @@ const cap = (s) => s[0].toUpperCase() + s.slice(1)
 const VOID = new Set(['img', 'input', 'br', 'hr', 'source', 'meta', 'link', 'area', 'col', 'embed', 'track', 'wbr'])
 // HTML attributes React spells differently.
 const REACT_NAMES = { class: 'className', for: 'htmlFor', tabindex: 'tabIndex', readonly: 'readOnly', maxlength: 'maxLength', autocomplete: 'autoComplete', contenteditable: 'contentEditable' }
-const REACT_NUMBERS = new Set(['tabindex', 'rowspan', 'colspan', 'maxlength'])
+const REACT_NUMBERS = new Set(['tabindex', 'rowspan', 'colspan', 'maxlength', 'aria-valuemin', 'aria-valuemax', 'aria-valuenow'])
 const BOOLEAN = new Set(['disabled', 'hidden', 'checked', 'inert'])
 const indent = (s, n) => s.split('\n').map((l) => (l ? ' '.repeat(n) + l : l)).join('\n')
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
@@ -105,7 +105,7 @@ ${spec.slots.map((s) => `  ${jsxSlotType(s, 'ReactNode')}`).join('\n')}
 export function ${N}(props: ${N}Props) {
   const [controller] = useState(() => ${spec.controller.create}({ ${spec.props.map((p) => `${p.name}: props.${p.name}`).join(', ')} }))
   const state = useSyncExternalStore(controller.subscribe, controller.getState, controller.getState)
-  const ${spec.mount} = useRef<HTMLDivElement>(null)
+  const ${spec.mount} = useRef<HTMLElementTagNameMap['${findTag(spec.template, spec.mount)}']>(null)
 
 ${spec.events.length ? `  // Latest handlers on every render, so callers can pass inline functions.
   useEffect(() => {
@@ -272,7 +272,7 @@ export function ${N}(props: ${N}Props) {
   })
   const [state, setState] = createSignal(controller.getState())
   const unsubscribe = controller.subscribe(() => setState(controller.getState()))
-  let ${spec.mount}!: HTMLDivElement
+  let ${spec.mount}!: HTMLElementTagNameMap['${findTag(spec.template, spec.mount)}']
 
 ${spec.props.map((p) => `  createEffect(() => props.${p.name}, (value) => controller.${p.sync}(value))`).join('\n')}
   onSettled(() => {
@@ -341,7 +341,7 @@ ${spec.slots.filter((s) => s.arg).map((s) => `  readonly ${s.name}Template = con
     const unsubscribe = this.controller.subscribe(() => this.state.set(this.controller.getState()))
     const host: HTMLElement = inject(ElementRef).nativeElement
 ${spec.props.map((p) => `    effect(() => this.controller.${p.sync}(this.${p.name}()))`).join('\n')}
-${spec.controller.flush ? '    const changes = inject(ChangeDetectorRef)\n' : ''}    afterNextRender(() => this.controller.mount(host.querySelector('[data-slot="${findSlot(spec.template, spec.mount)}"]')!${spec.controller.flush ? ', () => changes.detectChanges()' : ''}))
+${spec.controller.flush ? '    const changes = inject(ChangeDetectorRef)\n' : ''}    afterNextRender(() => this.controller.mount(host.querySelector<HTMLElement>('[data-slot="${findSlot(spec.template, spec.mount)}"]')!${spec.controller.flush ? ', () => changes.detectChanges()' : ''}))
     inject(DestroyRef).onDestroy(() => {
       unsubscribe()
       this.controller.destroy()
@@ -349,6 +349,16 @@ ${spec.controller.flush ? '    const changes = inject(ChangeDetectorRef)\n' : ''
   }
 }
 `
+}
+
+/** Tag of the element carrying `ref`. */
+function findTag(node, ref) {
+  if (!node || typeof node === 'string') return
+  if (node.t === 'el' && node.props.ref === ref) return node.tag
+  for (const c of [...(node.children ?? []), node.body, ...(node.then ?? []), ...(node.else ?? []), ...(node.fallback ?? [])]) {
+    const t = findTag(c, ref)
+    if (t) return t
+  }
 }
 
 /** data-slot of the element carrying `ref` (Angular finds the mount element by it). */

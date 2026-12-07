@@ -88,6 +88,70 @@
     "./follow": {
       "types": "./dist/follow.d.ts",
       "import": "./dist/follow.js"
+    },
+    "./progress-ring": {
+      "types": "./dist/components/progress-ring.d.ts",
+      "import": "./dist/components/progress-ring.js"
+    },
+    "./typewriter": {
+      "types": "./dist/components/typewriter.d.ts",
+      "import": "./dist/components/typewriter.js"
+    },
+    "./scramble-text": {
+      "types": "./dist/components/scramble-text.d.ts",
+      "import": "./dist/components/scramble-text.js"
+    },
+    "./ripple": {
+      "types": "./dist/components/ripple.d.ts",
+      "import": "./dist/components/ripple.js"
+    },
+    "./theme-toggle": {
+      "types": "./dist/components/theme-toggle.d.ts",
+      "import": "./dist/components/theme-toggle.js"
+    },
+    "./avatar-stack": {
+      "types": "./dist/components/avatar-stack.d.ts",
+      "import": "./dist/components/avatar-stack.js"
+    },
+    "./shine-border": {
+      "types": "./dist/components/shine-border.d.ts",
+      "import": "./dist/components/shine-border.js"
+    },
+    "./steps": {
+      "types": "./dist/components/steps.d.ts",
+      "import": "./dist/components/steps.js"
+    },
+    "./todo-check": {
+      "types": "./dist/components/todo-check.d.ts",
+      "import": "./dist/components/todo-check.js"
+    },
+    "./compare-slider": {
+      "types": "./dist/components/compare-slider.d.ts",
+      "import": "./dist/components/compare-slider.js"
+    },
+    "./expanding-search": {
+      "types": "./dist/components/expanding-search.d.ts",
+      "import": "./dist/components/expanding-search.js"
+    },
+    "./sortable-list": {
+      "types": "./dist/components/sortable-list.d.ts",
+      "import": "./dist/components/sortable-list.js"
+    },
+    "./hover-preview": {
+      "types": "./dist/components/hover-preview.d.ts",
+      "import": "./dist/components/hover-preview.js"
+    },
+    "./flip-clock": {
+      "types": "./dist/components/flip-clock.d.ts",
+      "import": "./dist/components/flip-clock.js"
+    },
+    "./radial-menu": {
+      "types": "./dist/components/radial-menu.d.ts",
+      "import": "./dist/components/radial-menu.js"
+    },
+    "./store": {
+      "types": "./dist/store.d.ts",
+      "import": "./dist/store.js"
     }
   },
   "scripts": {

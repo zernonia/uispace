@@ -12,7 +12,7 @@ export interface GlobeProps {
 export function Globe(props: GlobeProps) {
   const [controller] = useState(() => createGlobe({ color: props.color, speed: props.speed }))
   const state = useSyncExternalStore(controller.subscribe, controller.getState, controller.getState)
-  const root = useRef<HTMLDivElement>(null)
+  const root = useRef<HTMLElementTagNameMap['div']>(null)
 
   useEffect(() => controller.setColor(props.color), [controller, props.color])
   useEffect(() => controller.setSpeed(props.speed), [controller, props.speed])

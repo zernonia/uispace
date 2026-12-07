@@ -12,7 +12,7 @@ export interface NumberTickerProps {
 export function NumberTicker(props: NumberTickerProps) {
   const [controller] = useState(() => createNumberTicker({ value: props.value, format: props.format }))
   const state = useSyncExternalStore(controller.subscribe, controller.getState, controller.getState)
-  const root = useRef<HTMLDivElement>(null)
+  const root = useRef<HTMLElementTagNameMap['span']>(null)
 
   useEffect(() => controller.setValue(props.value), [controller, props.value])
   useEffect(() => controller.setFormat(props.format), [controller, props.format])

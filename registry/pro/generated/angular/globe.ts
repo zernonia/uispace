@@ -30,7 +30,7 @@ export class Globe {
     const host: HTMLElement = inject(ElementRef).nativeElement
     effect(() => this.controller.setColor(this.color()))
     effect(() => this.controller.setSpeed(this.speed()))
-    afterNextRender(() => this.controller.mount(host.querySelector('[data-slot="globe"]')!))
+    afterNextRender(() => this.controller.mount(host.querySelector<HTMLElement>('[data-slot="globe"]')!))
     inject(DestroyRef).onDestroy(() => {
       unsubscribe()
       this.controller.destroy()

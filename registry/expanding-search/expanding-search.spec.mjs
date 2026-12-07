@@ -1,0 +1,18 @@
+import { defineComponent, el } from '../spec.mjs'
+
+export default defineComponent({
+  name: 'ExpandingSearch',
+  slug: 'expanding-search',
+  description: 'A search button that springs open into a field; Escape or leaving it empty closes it, Enter searches.',
+  controller: { create: 'createExpandingSearch', from: '@uiverse/core/expanding-search', types: [] },
+  props: [],
+  // Not "search": <input type=search> fires a native event by that name.
+  events: [{ name: 'query', type: '{ query: string }', option: 'onSearch' }],
+  slots: [],
+  mount: 'root',
+  template: el('div', { 'data-slot': 'expanding-search', ref: 'root', role: 'search', ':data-open': "state.open ? '' : undefined" }, [
+    el('button', { type: 'button', 'data-slot': 'expanding-search-button', ':aria-label': "state.open ? 'Close search' : 'Search'", ':aria-expanded': "state.open ? 'true' : 'false'", '@click': 'controller.toggle()' }),
+    el('input', { type: 'search', 'data-slot': 'expanding-search-input', placeholder: 'Search…', 'aria-label': 'Search', ':tabindex': 'state.open ? 0 : -1' }),
+  ]),
+  demo: { events: { query: '`Searching for “${e.query}”`' } },
+})

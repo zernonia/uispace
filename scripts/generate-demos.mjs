@@ -8,6 +8,7 @@
 //     props: { text: 'word' },                  // component props (expressions)
 //     events: { change: '`Picked ${e.item.label}`' },  // log a message; `e` is the event
 //     content: '<button data-slot="button">Hi</button>', // default slot (HTML)
+//     slots: { before: '<div>…</div>' },        // named slots without an argument (HTML)
 //     controls: [{ label: 'Next word', set: ['word', 'nextWord(word)'] }],
 //   }
 import { readdirSync, readFileSync, writeFileSync, existsSync } from 'node:fs'
@@ -35,7 +36,9 @@ function react(spec, d, from, solid = false) {
     ...Object.entries(d.props ?? {}).map(([k, e]) => `${k}={${v(e)}}`),
     ...Object.entries(d.events ?? {}).map(([k, e]) => `on${cap(k)}={(e) => log(${e})}`),
   ]
-  const content = d.content ? (solid ? d.content : d.content.replace(/ class=/g, ' className=').replace(/ for=/g, ' htmlFor=')) : ''
+  const jsx = (html) => (solid ? html : html.replace(/ class=/g, ' className=').replace(/ for=/g, ' htmlFor='))
+  const content = d.content ? jsx(d.content) : ''
+  attrs.push(...Object.entries(d.slots ?? {}).map(([k, html]) => `${k}={${jsx(html)}}`))
   const tag = `<${N}${attrs.length ? ' ' + attrs.join(' ') : ''}${content ? `>${content}</${N}>` : ' />'}`
   const controls = (d.controls ?? []).map((c) => `<button type="button" onClick={() => set${cap(c.set[0])}(${v(c.set[1])})}>${c.label}</button>`)
   const body = controls.length ? `<div data-slot="stack">\n  ${tag}\n  <div data-slot="controls">${controls.join('')}</div>\n</div>` : tag
@@ -56,7 +59,8 @@ function vue(spec, d, from) {
     ...Object.entries(d.props ?? {}).map(([k, e]) => `:${kebab(k)}="${e.replace(/"/g, "'")}"`),
     ...Object.entries(d.events ?? {}).map(([k, e]) => `@${kebab(k)}="(e) => log(${e.replace(/"/g, "'")})"`),
   ]
-  const tag = `<${N}${attrs.length ? ' ' + attrs.join(' ') : ''}${d.content ? `>${d.content}</${N}>` : ' />'}`
+  const inner = (d.content ?? '') + Object.entries(d.slots ?? {}).map(([k, html]) => `<template #${k}>${html}</template>`).join('')
+  const tag = `<${N}${attrs.length ? ' ' + attrs.join(' ') : ''}${inner ? `>${inner}</${N}>` : ' />'}`
   const controls = (d.controls ?? []).map((c) => `<button type="button" @click="${c.set[0]} = ${c.set[1].replace(/"/g, "'")}">${c.label}</button>`)
   const body = controls.length ? `<div data-slot="stack">\n  ${tag}\n  <div data-slot="controls">${controls.join('')}</div>\n</div>` : tag
   return `<script setup lang="ts">
@@ -78,7 +82,8 @@ function svelte(spec, d, from) {
     ...Object.entries(d.props ?? {}).map(([k, e]) => `${k}={${e}}`),
     ...Object.entries(d.events ?? {}).map(([k, e]) => `on${lower(k)}={(e) => log(${e})}`),
   ]
-  const tag = `<${N}${attrs.length ? ' ' + attrs.join(' ') : ''}${d.content ? `>${d.content}</${N}>` : ' />'}`
+  const inner = (d.content ?? '') + Object.entries(d.slots ?? {}).map(([k, html]) => `{#snippet ${k}()}${html}{/snippet}`).join('')
+  const tag = `<${N}${attrs.length ? ' ' + attrs.join(' ') : ''}${inner ? `>${inner}</${N}>` : ' />'}`
   const controls = (d.controls ?? []).map((c) => `<button type="button" onclick={() => (${c.set[0]} = ${c.set[1]})}>${c.label}</button>`)
   const body = controls.length ? `<div data-slot="stack">\n  ${tag}\n  <div data-slot="controls">${controls.join('')}</div>\n</div>` : tag
   return `<script lang="ts">
@@ -98,10 +103,14 @@ function angular(spec, d, from) {
     ...Object.entries(d.props ?? {}).map(([k, e]) => `[${k}]="${call(d, e).replace(/"/g, "'")}"`),
     ...Object.entries(d.events ?? {}).map(([k]) => `(${k})="on${cap(k)}($event)"`),
   ]
-  const tag = `<uv-${spec.slug}${attrs.length ? ' ' + attrs.join(' ') : ''}>${d.content ?? ''}</uv-${spec.slug}>`
+  const named = Object.entries(d.slots ?? {}).map(([k, html]) => html.replace(/^<(\w+)/, `<$1 slot="${k}"`)).join('')
+  const tag = `<uv-${spec.slug}${attrs.length ? ' ' + attrs.join(' ') : ''}>${d.content ?? ''}${named}</uv-${spec.slug}>`
   const controls = (d.controls ?? []).map((c) => `<button type="button" (click)="${c.set[0]}.set(${call(d, c.set[1]).replace(/"/g, "'")})">${c.label}</button>`)
   const body = controls.length ? `<div data-slot="stack">\n  ${tag}\n  <div data-slot="controls">${controls.join('')}</div>\n</div>` : tag
+  // Angular templates only see the component's fields, so globals they use become fields too.
+  const globals = ['Math', 'JSON', 'Date'].filter((g) => JSON.stringify(d).includes(`${g}.`))
   const fields = [
+    ...globals.map((g) => `  protected readonly ${g} = ${g}`),
     ...(d.imports ?? []).map((n) => `  protected readonly ${n} = ${n}`),
     ...vars(d).map((k) => `  protected readonly ${k} = signal(${d.state[k]})`),
     ...(usesLog(d) ? ['  protected readonly log = useLog()'] : []),
@@ -136,7 +145,7 @@ export function mount(root: HTMLElement) {
   define${N}()
 ${vars(d).map((k) => `  let ${k} = ${d.state[k]}`).join('\n')}
   const el = document.createElement('uv-${spec.slug}') as ${N}Element
-${d.content ? `  el.innerHTML = ${JSON.stringify(d.content)}\n` : ''}  const apply = () => {
+${d.content || d.slots ? `  el.innerHTML = ${JSON.stringify((d.content ?? '') + Object.entries(d.slots ?? {}).map(([k, html]) => html.replace(/^<(\w+)/, `<$1 slot="${k}"`)).join(''))}\n` : ''}  const apply = () => {
 ${indent(assign.join('\n') || '  // no props', 2)}
   }
   apply()

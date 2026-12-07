@@ -13,7 +13,7 @@ export interface ConfettiProps {
 export function Confetti(props: ConfettiProps) {
   const [controller] = useState(() => createConfetti({ colors: props.colors }))
   const state = useSyncExternalStore(controller.subscribe, controller.getState, controller.getState)
-  const root = useRef<HTMLDivElement>(null)
+  const root = useRef<HTMLElementTagNameMap['span']>(null)
 
   useEffect(() => controller.setColors(props.colors), [controller, props.colors])
   useEffect(() => {

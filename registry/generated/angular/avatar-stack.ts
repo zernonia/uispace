@@ -1,0 +1,44 @@
+// Generated from registry/avatar-stack/avatar-stack.spec.mjs: edit the spec, then run `pnpm generate`.
+// Overlapping avatars that fan out on hover, with a count for the rest.
+
+import { afterNextRender, ChangeDetectorRef, Component, contentChild, DestroyRef, ElementRef, effect, inject, input, output, signal, TemplateRef } from '@angular/core'
+import { NgTemplateOutlet } from '@angular/common'
+import { createAvatarStack, type Avatar } from '@uiverse/core/avatar-stack'
+
+@Component({
+  selector: 'uv-avatar-stack',
+  imports: [NgTemplateOutlet],
+  host: { style: 'display: contents' },
+  template: `
+    <div data-slot="avatar-stack">
+      @for (person of state().shown; track person.id) {
+        <span data-slot="avatar-stack-item" role="img" [attr.title]="person.name" [attr.aria-label]="person.name" [style.--avatar-color]="person.color">{{ person.initials }}</span>
+      }
+      @if (state().more > 0) {
+        <span data-slot="avatar-stack-more">{{ state().moreLabel }}</span>
+      }
+    </div>
+  `,
+})
+export class AvatarStack {
+  readonly items = input.required<Avatar[]>()
+  readonly max = input<number>()
+
+  protected readonly controller = createAvatarStack({
+    items: [] as Avatar[],
+    max: undefined,
+  })
+  protected readonly state = signal(this.controller.getState())
+
+  constructor() {
+    const unsubscribe = this.controller.subscribe(() => this.state.set(this.controller.getState()))
+    const host: HTMLElement = inject(ElementRef).nativeElement
+    effect(() => this.controller.setItems(this.items()))
+    effect(() => this.controller.setMax(this.max()))
+    afterNextRender(() => this.controller.mount(host.querySelector<HTMLElement>('[data-slot="avatar-stack"]')!))
+    inject(DestroyRef).onDestroy(() => {
+      unsubscribe()
+      this.controller.destroy()
+    })
+  }
+}
