@@ -7,6 +7,10 @@
     justify-items: center;
     gap: calc(var(--ui-spacing) * 4);
     width: 100%;
+    /* A thrown card flies past the deck's edges; clip it there so it never makes the
+       container scroll. The margin leaves room for the cards' shadows. */
+    overflow: clip;
+    overflow-clip-margin: 1.5rem;
   }
 
   [data-slot="swipe-deck-stack"] {

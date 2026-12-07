@@ -154,6 +154,18 @@
     }
   }
 
+  /* Padding on the panel is not part of the height it animates to, so the panel stopped
+     short of it and then jumped shut (or open). The space goes inside the content instead. */
+  [data-slot="accordion-panel"] {
+    padding-block: 0;
+
+    &::after {
+      content: "";
+      display: block;
+      height: calc(var(--ui-spacing) * 4);
+    }
+  }
+
   [data-slot="accordion-item"] {
     border-color: var(--ui-border);
   }
