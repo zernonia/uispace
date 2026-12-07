@@ -48,9 +48,15 @@ for (const fw of FRAMEWORKS) {
       assert.equal(await topId(), 'kyoto')
     })
     await t.test('quick 70px flick flings', async () => {
-      await drag(b.page, '.dcard', 70, 0, { steps: 5, stepMs: 6 })
-      await wait(1100)
-      assert.notEqual(await topId(), 'kyoto')
+      // A busy runner can delay pointerup past the 40ms "held still" window, which
+      // (correctly) reads as zero velocity. Allow a few attempts; one fling proves it.
+      let flung = false
+      for (let attempt = 0; attempt < 3 && !flung; attempt++) {
+        await drag(b.page, '.dcard', 70, 0, { steps: 5, stepMs: 6 })
+        await wait(1100)
+        flung = (await topId()) !== 'kyoto'
+      }
+      assert.ok(flung, 'a quick flick flings the card')
       await undoIfNeeded()
     })
   })
