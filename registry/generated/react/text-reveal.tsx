@@ -1,0 +1,31 @@
+'use client'
+// Generated from registry/text-reveal/text-reveal.spec.mjs: edit the spec, then run `pnpm generate`.
+// Text that rises into place word by word (or letter by letter) when it scrolls into view, and again when it changes.
+import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from 'react'
+import { createTextReveal } from '@uiverse/core/text-reveal'
+
+export interface TextRevealProps {
+  text: string
+  by?: 'word' | 'letter'
+}
+
+export function TextReveal(props: TextRevealProps) {
+  const [controller] = useState(() => createTextReveal({ text: props.text, by: props.by }))
+  const state = useSyncExternalStore(controller.subscribe, controller.getState, controller.getState)
+  const root = useRef<HTMLDivElement>(null)
+
+  useEffect(() => controller.setText(props.text), [controller, props.text])
+  useEffect(() => controller.setBy(props.by), [controller, props.by])
+  useEffect(() => {
+    controller.mount(root.current!)
+    return () => controller.destroy()
+  }, [controller])
+
+  return (
+    <span data-slot="text-reveal" ref={root} aria-label={state.text}>
+      {state.parts.map((part) => (
+        <span key={part.key} data-slot="text-reveal-part" aria-hidden="true" style={{ '--i': part.index } as CSSProperties}>{part.text}</span>
+      ))}
+    </span>
+  )
+}

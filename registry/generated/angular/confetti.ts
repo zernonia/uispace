@@ -1,0 +1,39 @@
+// Generated from registry/confetti/confetti.spec.mjs: edit the spec, then run `pnpm generate`.
+// Wrap a button: clicking it bursts confetti from the click, tumbling and falling around it.
+// Content: children of <uv-confetti>
+import { afterNextRender, ChangeDetectorRef, Component, contentChild, DestroyRef, ElementRef, effect, inject, input, output, signal, TemplateRef } from '@angular/core'
+import { NgTemplateOutlet } from '@angular/common'
+import { createConfetti } from '@uiverse/core/confetti'
+
+@Component({
+  selector: 'uv-confetti',
+  imports: [NgTemplateOutlet],
+  host: { style: 'display: contents' },
+  template: `
+    <span data-slot="confetti">
+      <canvas data-slot="confetti-canvas" aria-hidden="true"></canvas>
+      <ng-content>
+
+      </ng-content>
+    </span>
+  `,
+})
+export class Confetti {
+  readonly colors = input<string[]>()
+
+  protected readonly controller = createConfetti({
+    colors: undefined,
+  })
+  protected readonly state = signal(this.controller.getState())
+
+  constructor() {
+    const unsubscribe = this.controller.subscribe(() => this.state.set(this.controller.getState()))
+    const host: HTMLElement = inject(ElementRef).nativeElement
+    effect(() => this.controller.setColors(this.colors()))
+    afterNextRender(() => this.controller.mount(host.querySelector('[data-slot="confetti"]')!))
+    inject(DestroyRef).onDestroy(() => {
+      unsubscribe()
+      this.controller.destroy()
+    })
+  }
+}

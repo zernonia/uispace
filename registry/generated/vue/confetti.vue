@@ -1,0 +1,32 @@
+<script setup lang="ts">
+// Generated from registry/confetti/confetti.spec.mjs: edit the spec, then run `pnpm generate`.
+// Wrap a button: clicking it bursts confetti from the click, tumbling and falling around it.
+import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
+import { createConfetti } from '@uiverse/core/confetti'
+
+const props = defineProps<{ colors?: string[] }>()
+defineSlots<{ default?(props: {  }): unknown }>()
+
+const controller = createConfetti({
+  colors: props.colors,
+})
+const state = shallowRef(controller.getState())
+const unsubscribe = controller.subscribe(() => (state.value = controller.getState()))
+const root = useTemplateRef<HTMLElement>('root')
+
+watch(() => props.colors, (value) => controller.setColors(value))
+onMounted(() => controller.mount(root.value!))
+onBeforeUnmount(() => {
+  unsubscribe()
+  controller.destroy()
+})
+</script>
+
+<template>
+  <span data-slot="confetti" ref="root">
+    <canvas data-slot="confetti-canvas" aria-hidden="true"></canvas>
+    <slot>
+
+    </slot>
+  </span>
+</template>

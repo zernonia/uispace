@@ -1,0 +1,33 @@
+// Generated from registry/magnetic/magnetic.spec.mjs: edit the spec, then run `pnpm generate`.
+// Whatever you put inside leans toward a nearby pointer and springs back when it leaves.
+import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
+import type { JSX } from '@solidjs/web'
+import { createMagnetic } from '@uiverse/core/magnetic'
+
+export interface MagneticProps {
+  strength?: number
+
+  children?: JSX.Element
+}
+
+export function Magnetic(props: MagneticProps) {
+  const controller = createMagnetic({
+    strength: props.strength,
+  })
+  const [state, setState] = createSignal(controller.getState())
+  const unsubscribe = controller.subscribe(() => setState(controller.getState()))
+  let root!: HTMLDivElement
+
+  createEffect(() => props.strength, (value) => controller.setStrength(value))
+  onSettled(() => {
+    controller.mount(root)
+    return () => {
+      unsubscribe()
+      controller.destroy()
+    }
+  })
+
+  return (
+    <span data-slot="magnetic" ref={root}><span data-slot="magnetic-content">{props.children}</span></span>
+  )
+}

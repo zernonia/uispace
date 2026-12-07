@@ -1,0 +1,42 @@
+// Generated from registry/marquee/marquee.spec.mjs: edit the spec, then run `pnpm generate`.
+// An endless row that drifts sideways and eases to a crawl while hovered.
+import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
+import type { JSX } from '@solidjs/web'
+import { createMarquee } from '@uiverse/core/marquee'
+
+export interface MarqueeProps {
+  items: string[]
+  speed?: number
+}
+
+export function Marquee(props: MarqueeProps) {
+  const controller = createMarquee({
+    items: props.items,
+    speed: props.speed,
+  })
+  const [state, setState] = createSignal(controller.getState())
+  const unsubscribe = controller.subscribe(() => setState(controller.getState()))
+  let root!: HTMLDivElement
+
+  createEffect(() => props.items, (value) => controller.setItems(value))
+  createEffect(() => props.speed, (value) => controller.setSpeed(value))
+  onSettled(() => {
+    controller.mount(root)
+    return () => {
+      unsubscribe()
+      controller.destroy()
+    }
+  })
+
+  return (
+    <div data-slot="marquee" ref={root}>
+      <div data-slot="marquee-track">
+        <For each={state().loop}>
+          {(entry) => (
+            <span data-slot="marquee-item" aria-hidden={entry.copy ? 'true' : undefined}>{entry.item}</span>
+          )}
+        </For>
+      </div>
+    </div>
+  )
+}

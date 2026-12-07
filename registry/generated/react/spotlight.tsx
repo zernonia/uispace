@@ -1,0 +1,34 @@
+'use client'
+// Generated from registry/spotlight/spotlight.spec.mjs: edit the spec, then run `pnpm generate`.
+// A grid of cards a soft light follows across, lighting borders and surfaces as it passes.
+import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from 'react'
+import { createSpotlight, type SpotlightItem } from '@uiverse/core/spotlight'
+
+export interface SpotlightProps {
+  items: SpotlightItem[]
+}
+
+export function Spotlight(props: SpotlightProps) {
+  const [controller] = useState(() => createSpotlight({ items: props.items }))
+  const state = useSyncExternalStore(controller.subscribe, controller.getState, controller.getState)
+  const root = useRef<HTMLDivElement>(null)
+
+  useEffect(() => controller.setItems(props.items), [controller, props.items])
+  useEffect(() => {
+    controller.mount(root.current!)
+    return () => controller.destroy()
+  }, [controller])
+
+  return (
+    <div data-slot="spotlight" ref={root}>
+      {state.items.map((item) => (
+        <article key={item.id} data-slot="spotlight-card">
+          <h3 data-slot="spotlight-title">{item.title}</h3>
+          {item.body ? (
+            <p data-slot="spotlight-body">{item.body}</p>
+          ) : null}
+        </article>
+      ))}
+    </div>
+  )
+}

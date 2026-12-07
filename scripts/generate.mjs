@@ -11,6 +11,9 @@ const out = join(registry, 'generated')
 
 const cap = (s) => s[0].toUpperCase() + s.slice(1)
 const VOID = new Set(['img', 'input', 'br', 'hr', 'source', 'meta', 'link', 'area', 'col', 'embed', 'track', 'wbr'])
+// HTML attributes React spells differently.
+const REACT_NAMES = { class: 'className', for: 'htmlFor', tabindex: 'tabIndex', readonly: 'readOnly', maxlength: 'maxLength', autocomplete: 'autoComplete', contenteditable: 'contentEditable' }
+const REACT_NUMBERS = new Set(['tabindex', 'rowspan', 'colspan', 'maxlength'])
 const BOOLEAN = new Set(['disabled', 'hidden', 'checked', 'inert'])
 const indent = (s, n) => s.split('\n').map((l) => (l ? ' '.repeat(n) + l : l)).join('\n')
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
@@ -75,9 +78,9 @@ function react(spec) {
     literal: (s) => esc(s).replace(/[{}]/g, (c) => `{'${c}'}`),
     text: (e) => `{${e}}`,
     attrs: (p) => [
-      ...p.attrs.map(([k, v]) => `${k === 'class' ? 'className' : k}="${attrEsc(v)}"`),
+      ...p.attrs.map(([k, v]) => (REACT_NUMBERS.has(k) ? `${REACT_NAMES[k] ?? k}={${Number(v)}}` : `${REACT_NAMES[k] ?? k}="${attrEsc(v)}"`)),
       ...(p.ref ? [`ref={${p.ref}}`] : []),
-      ...p.binds.map(([k, v]) => `${k === 'class' ? 'className' : k}={${v}}`),
+      ...p.binds.map(([k, v]) => `${REACT_NAMES[k] ?? k}={${v}}`),
       ...p.events.map(([k, v]) => `on${cap(k)}={() => ${v}}`),
       ...(p.vars.length ? [`style={{ ${p.vars.map(([k, v]) => `'${k}': ${v}`).join(', ')} } as CSSProperties}`] : []),
     ],

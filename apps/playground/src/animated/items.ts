@@ -49,3 +49,28 @@ export const nextToast = () => messages[shown++ % messages.length]
 
 export const words = ['uiverse', 'motion', 'any framework']
 export const nextWord = (w: string) => words[(words.indexOf(w) + 1) % words.length]
+
+export const tabs = [
+  { id: 'overview', label: 'Overview' },
+  { id: 'activity', label: 'Activity' },
+  { id: 'settings', label: 'Settings' },
+  { id: 'billing', label: 'Billing' },
+]
+export const features = [
+  { id: 'springs', title: 'Real springs', body: 'Motion keeps the velocity your hand gave it.' },
+  { id: 'six', title: 'Six frameworks', body: 'One spec, idiomatic code for each.' },
+  { id: 'theme', title: 'One theme', body: 'A single stylesheet styles them all.' },
+  { id: 'tests', title: 'Real-mouse tests', body: 'Every gesture, every framework.' },
+]
+export const covers = [
+  { id: 'dawn', title: 'Dawn', color: 'oklch(0.72 0.14 60)' },
+  { id: 'tide', title: 'Tide', color: 'oklch(0.6 0.12 220)' },
+  { id: 'fern', title: 'Fern', color: 'oklch(0.62 0.13 150)' },
+  { id: 'ember', title: 'Ember', color: 'oklch(0.58 0.18 30)' },
+  { id: 'dusk', title: 'Dusk', color: 'oklch(0.5 0.15 300)' },
+  { id: 'frost', title: 'Frost', color: 'oklch(0.8 0.06 210)' },
+  { id: 'moss', title: 'Moss', color: 'oklch(0.5 0.09 130)' },
+]
+export const frameworks = ['React', 'Vue', 'Svelte', 'Solid', 'Angular', 'Web Components']
+export const lines = ['Motion that feels native, in every framework.', 'Write it once. Ship it six ways.']
+export const nextLine = (l: string) => lines[(lines.indexOf(l) + 1) % lines.length]

@@ -1,0 +1,43 @@
+// Generated from registry/coverflow/coverflow.spec.mjs: edit the spec, then run `pnpm generate`.
+// Covers in 3D: drag or flick to browse and it lands on the cover the throw carries it to; click one or use the arrow keys.
+
+import { afterNextRender, ChangeDetectorRef, Component, contentChild, DestroyRef, ElementRef, effect, inject, input, output, signal, TemplateRef } from '@angular/core'
+import { NgTemplateOutlet } from '@angular/common'
+import { createCoverflow, type CoverflowItem } from '@uiverse/core/coverflow'
+
+@Component({
+  selector: 'uv-coverflow',
+  imports: [NgTemplateOutlet],
+  host: { style: 'display: contents' },
+  template: `
+    <div data-slot="coverflow" tabindex="0" role="group" aria-roledescription="carousel">
+      <div data-slot="coverflow-stage">
+        @for (item of state().items; track item.id) {
+          <div data-slot="coverflow-item" [attr.data-id]="item.id" [attr.aria-label]="item.title" [style.--coverflow-color]="item.color"><span data-slot="coverflow-title">{{ item.title }}</span></div>
+        }
+      </div>
+      <p data-slot="coverflow-caption" aria-live="polite">{{ state().current.title }}</p>
+    </div>
+  `,
+})
+export class Coverflow {
+  readonly items = input.required<CoverflowItem[]>()
+  readonly change = output<{ item: CoverflowItem; index: number }>()
+
+  protected readonly controller = createCoverflow({
+    items: [] as CoverflowItem[],
+    onChange: (event) => this.change.emit(event),
+  })
+  protected readonly state = signal(this.controller.getState())
+
+  constructor() {
+    const unsubscribe = this.controller.subscribe(() => this.state.set(this.controller.getState()))
+    const host: HTMLElement = inject(ElementRef).nativeElement
+    effect(() => this.controller.setItems(this.items()))
+    afterNextRender(() => this.controller.mount(host.querySelector('[data-slot="coverflow"]')!))
+    inject(DestroyRef).onDestroy(() => {
+      unsubscribe()
+      this.controller.destroy()
+    })
+  }
+}

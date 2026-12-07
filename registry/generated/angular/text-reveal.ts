@@ -1,0 +1,41 @@
+// Generated from registry/text-reveal/text-reveal.spec.mjs: edit the spec, then run `pnpm generate`.
+// Text that rises into place word by word (or letter by letter) when it scrolls into view, and again when it changes.
+
+import { afterNextRender, ChangeDetectorRef, Component, contentChild, DestroyRef, ElementRef, effect, inject, input, output, signal, TemplateRef } from '@angular/core'
+import { NgTemplateOutlet } from '@angular/common'
+import { createTextReveal } from '@uiverse/core/text-reveal'
+
+@Component({
+  selector: 'uv-text-reveal',
+  imports: [NgTemplateOutlet],
+  host: { style: 'display: contents' },
+  template: `
+    <span data-slot="text-reveal" [attr.aria-label]="state().text">
+      @for (part of state().parts; track part.key) {
+        <span data-slot="text-reveal-part" aria-hidden="true" [style.--i]="part.index">{{ part.text }}</span>
+      }
+    </span>
+  `,
+})
+export class TextReveal {
+  readonly text = input.required<string>()
+  readonly by = input<'word' | 'letter'>()
+
+  protected readonly controller = createTextReveal({
+    text: undefined as unknown as string,
+    by: undefined,
+  })
+  protected readonly state = signal(this.controller.getState())
+
+  constructor() {
+    const unsubscribe = this.controller.subscribe(() => this.state.set(this.controller.getState()))
+    const host: HTMLElement = inject(ElementRef).nativeElement
+    effect(() => this.controller.setText(this.text()))
+    effect(() => this.controller.setBy(this.by()))
+    afterNextRender(() => this.controller.mount(host.querySelector('[data-slot="text-reveal"]')!))
+    inject(DestroyRef).onDestroy(() => {
+      unsubscribe()
+      this.controller.destroy()
+    })
+  }
+}

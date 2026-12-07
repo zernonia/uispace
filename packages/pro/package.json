@@ -27,7 +27,15 @@
       "types": "./dist/globe.d.ts",
       "import": "./dist/globe.js"
     },
-    "./styles.css": "./src/styles.css"
+    "./styles.css": "./src/styles.css",
+    "./metaballs": {
+      "types": "./dist/metaballs.d.ts",
+      "import": "./dist/metaballs.js"
+    },
+    "./dot-field": {
+      "types": "./dist/dot-field.d.ts",
+      "import": "./dist/dot-field.js"
+    }
   },
   "scripts": {
     "build": "tsdown",

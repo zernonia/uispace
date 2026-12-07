@@ -44,4 +44,37 @@
       cursor: grabbing;
     }
   }
+
+  :is([data-slot="metaballs"], [data-slot="dot-field"]) {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    place-items: center;
+    min-height: 13rem;
+    overflow: clip;
+    border-radius: calc(var(--ui-radius) + 6px);
+  }
+
+  [data-slot="metaballs"] {
+    background: radial-gradient(120% 100% at 50% 0%, oklch(0.26 0.04 275), oklch(0.16 0.02 275));
+  }
+
+  [data-slot="dot-field"] {
+    background: oklch(0.17 0.015 275);
+    cursor: crosshair;
+  }
+
+  :is([data-slot="metaballs-canvas"], [data-slot="dot-field-canvas"]) {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  :is([data-slot="metaballs-content"], [data-slot="dot-field-content"]) {
+    position: relative;
+    pointer-events: none;
+  }
 }

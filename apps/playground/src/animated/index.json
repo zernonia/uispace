@@ -1,0 +1,25 @@
+{
+  "open": [
+    "confetti",
+    "coverflow",
+    "dock",
+    "lightbox",
+    "magnetic",
+    "marquee",
+    "number-ticker",
+    "pill-tabs",
+    "sheet",
+    "spotlight",
+    "swipe-deck",
+    "text-reveal",
+    "tilt-card",
+    "toaster"
+  ],
+  "pro": [
+    "aurora",
+    "dot-field",
+    "globe",
+    "metaballs",
+    "particle-text"
+  ]
+}

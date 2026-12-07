@@ -1,0 +1,40 @@
+// Generated from registry/text-reveal/text-reveal.spec.mjs: edit the spec, then run `pnpm generate`.
+// Text that rises into place word by word (or letter by letter) when it scrolls into view, and again when it changes.
+import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
+import type { JSX } from '@solidjs/web'
+import { createTextReveal } from '@uiverse/core/text-reveal'
+
+export interface TextRevealProps {
+  text: string
+  by?: 'word' | 'letter'
+}
+
+export function TextReveal(props: TextRevealProps) {
+  const controller = createTextReveal({
+    text: props.text,
+    by: props.by,
+  })
+  const [state, setState] = createSignal(controller.getState())
+  const unsubscribe = controller.subscribe(() => setState(controller.getState()))
+  let root!: HTMLDivElement
+
+  createEffect(() => props.text, (value) => controller.setText(value))
+  createEffect(() => props.by, (value) => controller.setBy(value))
+  onSettled(() => {
+    controller.mount(root)
+    return () => {
+      unsubscribe()
+      controller.destroy()
+    }
+  })
+
+  return (
+    <span data-slot="text-reveal" ref={root} aria-label={state().text}>
+      <For each={state().parts}>
+        {(part) => (
+          <span data-slot="text-reveal-part" aria-hidden="true" style={{ '--i': part.index }}>{part.text}</span>
+        )}
+      </For>
+    </span>
+  )
+}

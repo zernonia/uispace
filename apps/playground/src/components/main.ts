@@ -10,9 +10,10 @@ const FRAMEWORKS = ['react', 'vue', 'svelte', 'solid', 'angular', 'web'] as cons
 type Framework = (typeof FRAMEWORKS)[number]
 
 // uiverse's own components, generated from registry/*/*.spec.mjs, come first.
-// Pro (WebGL) ones are marked so in the gallery.
-const PRO = ['aurora', 'particle-text', 'globe']
-const ANIMATED = [...PRO, 'swipe-deck', 'sheet', 'lightbox', 'number-ticker', 'dock', 'toaster']
+// Every registry component (written by scripts/generate-demos.mjs); Pro (WebGL) ones are marked.
+import registry from '../animated/index.json'
+const PRO = registry.pro
+const ANIMATED = [...registry.pro, ...registry.open]
 const animated: Record<Framework, Record<string, () => Promise<any>>> = {
   react: import.meta.glob('../animated/react/*.tsx'),
   vue: import.meta.glob('../animated/vue/*.vue'),

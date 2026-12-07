@@ -52,6 +52,42 @@
     "./toaster": {
       "types": "./dist/components/toaster.d.ts",
       "import": "./dist/components/toaster.js"
+    },
+    "./magnetic": {
+      "types": "./dist/components/magnetic.d.ts",
+      "import": "./dist/components/magnetic.js"
+    },
+    "./tilt-card": {
+      "types": "./dist/components/tilt-card.d.ts",
+      "import": "./dist/components/tilt-card.js"
+    },
+    "./text-reveal": {
+      "types": "./dist/components/text-reveal.d.ts",
+      "import": "./dist/components/text-reveal.js"
+    },
+    "./marquee": {
+      "types": "./dist/components/marquee.d.ts",
+      "import": "./dist/components/marquee.js"
+    },
+    "./pill-tabs": {
+      "types": "./dist/components/pill-tabs.d.ts",
+      "import": "./dist/components/pill-tabs.js"
+    },
+    "./spotlight": {
+      "types": "./dist/components/spotlight.d.ts",
+      "import": "./dist/components/spotlight.js"
+    },
+    "./coverflow": {
+      "types": "./dist/components/coverflow.d.ts",
+      "import": "./dist/components/coverflow.js"
+    },
+    "./confetti": {
+      "types": "./dist/components/confetti.d.ts",
+      "import": "./dist/components/confetti.js"
+    },
+    "./follow": {
+      "types": "./dist/follow.d.ts",
+      "import": "./dist/follow.js"
     }
   },
   "scripts": {

@@ -1,0 +1,178 @@
+// Gallery examples from each spec's `demo` section, in all six frameworks, written to
+// apps/playground/src/animated/<framework>/<slug>.<ext>. Hand-written examples (files
+// without the generated marker) are left alone.
+//
+//   demo: {
+//     imports: ['words', 'nextWord'],          // from apps/playground/src/animated/items.ts
+//     state: { word: 'words[0]' },              // local state, initial values
+//     props: { text: 'word' },                  // component props (expressions)
+//     events: { change: '`Picked ${e.item.label}`' },  // log a message; `e` is the event
+//     content: '<button data-slot="button">Hi</button>', // default slot (HTML)
+//     controls: [{ label: 'Next word', set: ['word', 'nextWord(word)'] }],
+//   }
+import { readdirSync, readFileSync, writeFileSync, existsSync } from 'node:fs'
+import { join, dirname } from 'node:path'
+import { fileURLToPath, pathToFileURL } from 'node:url'
+
+const root = join(dirname(fileURLToPath(import.meta.url)), '..')
+const out = join(root, 'apps/playground/src/animated')
+const MARK = 'Generated from the spec demo'
+const cap = (s) => s[0].toUpperCase() + s.slice(1)
+const lower = (s) => s.toLowerCase()
+const kebab = (s) => s.replace(/[A-Z]/g, (c) => `-${c.toLowerCase()}`)
+const indent = (s, n) => s.split('\n').map((l) => (l ? ' '.repeat(n) + l : l)).join('\n')
+const vars = (d) => Object.keys(d.state ?? {})
+/** Rewrite references to state variables (`word` → `word()`), for Solid and Angular. */
+const call = (d, expr) => vars(d).reduce((e, v) => e.replace(new RegExp(`(?<![.\\w])${v}(?![\\w(])`, 'g'), `${v}()`), expr)
+const itemsImport = (d) => (d.imports?.length ? `import { ${d.imports.join(', ')} } from '../items'\n` : '')
+const usesLog = (d) => Object.keys(d.events ?? {}).length > 0
+
+function react(spec, d, from, solid = false) {
+  const N = spec.name
+  const v = (e) => (solid ? call(d, e) : e)
+  const state = vars(d).map((k) => (solid ? `  const [${k}, set${cap(k)}] = createSignal(${d.state[k]})` : `  const [${k}, set${cap(k)}] = useState(${d.state[k]})`))
+  const attrs = [
+    ...Object.entries(d.props ?? {}).map(([k, e]) => `${k}={${v(e)}}`),
+    ...Object.entries(d.events ?? {}).map(([k, e]) => `on${cap(k)}={(e) => log(${e})}`),
+  ]
+  const content = d.content ? (solid ? d.content : d.content.replace(/ class=/g, ' className=').replace(/ for=/g, ' htmlFor=')) : ''
+  const tag = `<${N}${attrs.length ? ' ' + attrs.join(' ') : ''}${content ? `>${content}</${N}>` : ' />'}`
+  const controls = (d.controls ?? []).map((c) => `<button type="button" onClick={() => set${cap(c.set[0])}(${v(c.set[1])})}>${c.label}</button>`)
+  const body = controls.length ? `<div data-slot="stack">\n  ${tag}\n  <div data-slot="controls">${controls.join('')}</div>\n</div>` : tag
+  return `${solid ? '' : '/** @jsxImportSource react */\n'}// ${MARK}: edit registry spec, then run \`pnpm generate\`.
+${state.length ? (solid ? "import { createSignal } from 'solid-js'\n" : "import { useState } from 'react'\n") : ''}import { ${N} } from '${from}/${solid ? 'solid' : 'react'}/${spec.slug}'
+${usesLog(d) ? `import { useLog } from '../../components/${solid ? 'solid' : 'react'}/log'\n` : ''}${itemsImport(d)}
+export function Example() {
+${usesLog(d) ? '  const log = useLog()\n' : ''}${state.join('\n')}${state.length ? '\n' : ''}  return (
+${indent(body, 4)}
+  )
+}
+`
+}
+
+function vue(spec, d, from) {
+  const N = spec.name
+  const attrs = [
+    ...Object.entries(d.props ?? {}).map(([k, e]) => `:${kebab(k)}="${e.replace(/"/g, "'")}"`),
+    ...Object.entries(d.events ?? {}).map(([k, e]) => `@${kebab(k)}="(e) => log(${e.replace(/"/g, "'")})"`),
+  ]
+  const tag = `<${N}${attrs.length ? ' ' + attrs.join(' ') : ''}${d.content ? `>${d.content}</${N}>` : ' />'}`
+  const controls = (d.controls ?? []).map((c) => `<button type="button" @click="${c.set[0]} = ${c.set[1].replace(/"/g, "'")}">${c.label}</button>`)
+  const body = controls.length ? `<div data-slot="stack">\n  ${tag}\n  <div data-slot="controls">${controls.join('')}</div>\n</div>` : tag
+  return `<script setup lang="ts">
+// ${MARK}: edit registry spec, then run \`pnpm generate\`.
+${vars(d).length ? "import { ref } from 'vue'\n" : ''}import ${N} from '${from}/vue/${spec.slug}.vue'
+${usesLog(d) ? "import { useLog } from '../../components/vue/log'\n" : ''}${itemsImport(d)}${usesLog(d) ? '\nconst log = useLog()' : ''}
+${vars(d).map((k) => `const ${k} = ref(${d.state[k]})`).join('\n')}
+</script>
+
+<template>
+${indent(body, 2)}
+</template>
+`
+}
+
+function svelte(spec, d, from) {
+  const N = spec.name
+  const attrs = [
+    ...Object.entries(d.props ?? {}).map(([k, e]) => `${k}={${e}}`),
+    ...Object.entries(d.events ?? {}).map(([k, e]) => `on${lower(k)}={(e) => log(${e})}`),
+  ]
+  const tag = `<${N}${attrs.length ? ' ' + attrs.join(' ') : ''}${d.content ? `>${d.content}</${N}>` : ' />'}`
+  const controls = (d.controls ?? []).map((c) => `<button type="button" onclick={() => (${c.set[0]} = ${c.set[1]})}>${c.label}</button>`)
+  const body = controls.length ? `<div data-slot="stack">\n  ${tag}\n  <div data-slot="controls">${controls.join('')}</div>\n</div>` : tag
+  return `<script lang="ts">
+  // ${MARK}: edit registry spec, then run \`pnpm generate\`.
+  import ${N} from '${from}/svelte/${spec.slug}.svelte'
+${usesLog(d) ? "  import { useLog } from '../../components/svelte/log'\n" : ''}${d.imports?.length ? `  import { ${d.imports.join(', ')} } from '../items'\n` : ''}${usesLog(d) ? '\n  const log = useLog()' : ''}
+${vars(d).map((k) => `  let ${k} = $state(${d.state[k]})`).join('\n')}
+</script>
+
+${body}
+`
+}
+
+function angular(spec, d, from) {
+  const N = spec.name
+  const attrs = [
+    ...Object.entries(d.props ?? {}).map(([k, e]) => `[${k}]="${call(d, e).replace(/"/g, "'")}"`),
+    ...Object.entries(d.events ?? {}).map(([k]) => `(${k})="on${cap(k)}($event)"`),
+  ]
+  const tag = `<uv-${spec.slug}${attrs.length ? ' ' + attrs.join(' ') : ''}>${d.content ?? ''}</uv-${spec.slug}>`
+  const controls = (d.controls ?? []).map((c) => `<button type="button" (click)="${c.set[0]}.set(${call(d, c.set[1]).replace(/"/g, "'")})">${c.label}</button>`)
+  const body = controls.length ? `<div data-slot="stack">\n  ${tag}\n  <div data-slot="controls">${controls.join('')}</div>\n</div>` : tag
+  const fields = [
+    ...(d.imports ?? []).map((n) => `  protected readonly ${n} = ${n}`),
+    ...vars(d).map((k) => `  protected readonly ${k} = signal(${d.state[k]})`),
+    ...(usesLog(d) ? ['  protected readonly log = useLog()'] : []),
+    // eslint-disable-next-line
+    ...Object.entries(d.events ?? {}).map(([k, e]) => `  protected on${cap(k)}(e: any) {\n    this.log(${e})\n  }`),
+  ]
+  return `// ${MARK}: edit registry spec, then run \`pnpm generate\`.
+import { Component${vars(d).length ? ', signal' : ''} } from '@angular/core'
+import { ${N} } from '${from}/angular/${spec.slug}'
+${usesLog(d) ? "import { useLog } from '../../components/angular/log'\n" : ''}${itemsImport(d)}
+@Component({
+  selector: 'demo-${spec.slug}',
+  imports: [${N}],
+  template: \`
+${indent(body, 4)}
+  \`,
+})
+export class Example {
+${fields.join('\n')}
+}
+`
+}
+
+function web(spec, d, from) {
+  const N = spec.name
+  const assign = Object.entries(d.props ?? {}).map(([k, e]) => `  el.${k} = ${e}`)
+  const controls = d.controls ?? []
+  return `// ${MARK}: edit registry spec, then run \`pnpm generate\`.
+import { define${N}, type ${N}Element } from '${from}/web/${spec.slug}'
+${usesLog(d) ? "import { log } from '../../components/web/log'\n" : ''}${itemsImport(d)}
+export function mount(root: HTMLElement) {
+  define${N}()
+${vars(d).map((k) => `  let ${k} = ${d.state[k]}`).join('\n')}
+  const el = document.createElement('uv-${spec.slug}') as ${N}Element
+${d.content ? `  el.innerHTML = ${JSON.stringify(d.content)}\n` : ''}  const apply = () => {
+${indent(assign.join('\n') || '  // no props', 2)}
+  }
+  apply()
+${Object.entries(d.events ?? {}).map(([k, e]) => `  el.addEventListener('${lower(k)}', (event) => {\n    const e = (event as CustomEvent).detail\n    log(root, ${e})\n  })`).join('\n')}
+${controls.length ? `  const stack = document.createElement('div')
+  stack.dataset.slot = 'stack'
+  const row = document.createElement('div')
+  row.dataset.slot = 'controls'
+${controls.map((c, i) => `  const b${i} = document.createElement('button')
+  b${i}.type = 'button'
+  b${i}.textContent = ${JSON.stringify(c.label)}
+  b${i}.addEventListener('click', () => {
+    ${c.set[0]} = ${c.set[1]}
+    apply()
+  })
+  row.append(b${i})`).join('\n')}
+  stack.append(el, row)
+  root.append(stack)` : '  root.append(el)'}
+}
+`
+}
+
+const EMIT = { react: [react, 'tsx'], vue: [vue, 'vue'], svelte: [svelte, 'svelte'], solid: [(s, d, f) => react(s, d, f, true), 'tsx'], angular: [angular, 'ts'], web: [web, 'ts'] }
+const index = { open: [], pro: [] }
+for (const [base, from, kind] of [[join(root, 'registry'), '@registry', 'open'], [join(root, 'registry/pro'), '@registry-pro', 'pro']]) {
+  for (const slug of readdirSync(base).filter((s) => existsSync(join(base, s, `${s}.spec.mjs`))).sort()) {
+    index[kind].push(slug)
+    const spec = (await import(pathToFileURL(join(base, slug, `${slug}.spec.mjs`)).href)).default
+    if (!spec.demo) continue
+    for (const [fw, [emit, ext]] of Object.entries(EMIT)) {
+      const file = join(out, fw, `${slug}.${ext}`)
+      if (existsSync(file) && !readFileSync(file, 'utf8').includes(MARK)) continue
+      writeFileSync(file, emit(spec, spec.demo, from))
+    }
+  }
+}
+// The gallery lists every registry component from this.
+writeFileSync(join(out, 'index.json'), JSON.stringify(index, null, 2) + '\n')
+console.log(`demos: ${index.open.length} open, ${index.pro.length} pro`)

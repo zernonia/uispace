@@ -64,7 +64,7 @@ function sample(text: string, w: number, h: number, gap: number, font: string) {
 
 export function createParticleText(options: ParticleTextOptions): ParticleText {
   let text = options.text
-  let state = { text }
+  let state = { text: text ?? '' }
   const listeners = new Set<() => void>()
   let color = options.color
   let root: HTMLElement | undefined
@@ -85,7 +85,7 @@ export function createParticleText(options: ParticleTextOptions): ParticleText {
   const retarget = (w: number, h: number, dpr: number) => {
     const font = getComputedStyle(root!).fontFamily || 'sans-serif'
     const gap = Math.max(2, Math.round((options.density ?? 4) * dpr))
-    const points = sample(text, w, h, gap, font)
+    const points = sample(text ?? '', w, h, gap, font)
     const n = points.length / 2
     // Keep existing particles (so they fly from where they are); add or fade the difference.
     const size = Math.max(n, count)
