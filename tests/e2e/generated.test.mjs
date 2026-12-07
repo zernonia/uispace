@@ -222,3 +222,23 @@ for (const fw of FRAMEWORKS) {
     assert.deepEqual(b.errors, [])
   })
 }
+
+for (const fw of FRAMEWORKS) {
+  test(`${fw}: swipe deck stays centred under rapid throws and undos`, async () => {
+    b.errors.length = 0
+    await b.page.goto(b.url(`components.html?fw=${fw}&c=swipe-deck`))
+    await b.page.waitForSelector('body[data-ready]')
+    await b.page.$eval('#swipe-deck', (e) => e.scrollIntoView({ block: 'center' }))
+    const lefts = () => b.page.$$eval('#swipe-deck [data-slot=swipe-deck-card]', (l) => l.map((c) => Math.round(c.getBoundingClientRect().left)))
+    const rest = await lefts()
+    for (const label of ['Like', 'Nope', 'Like']) { await click(label); await wait(380) }
+    for (let i = 0; i < 3; i++) { await click('Undo'); await wait(90) }
+    // Throw, then undo the moment the card has left (while it is still flying away).
+    await click('Nope'); await wait(300)
+    await click('Undo'); await wait(60)
+    await settle(1500)
+    assert.deepEqual(await lefts(), rest, 'every card back where it started')
+    assert.ok((await titles())[0].startsWith('Kyoto'))
+    assert.deepEqual(b.errors, [])
+  })
+}

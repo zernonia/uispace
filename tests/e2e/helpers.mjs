@@ -57,6 +57,7 @@ export async function drag(page, sel, dx, dy, { steps = 8, stepMs = 12, hold = 0
 }
 
 export const translateX = (page, sel) =>
-  page.$eval(sel, (e) => Number(e.style.transform.match(/translateX\(([-\d.]+)/)?.[1] ?? 0))
+  // anime.js writes either translateX(…) or translate(x, y).
+  page.$eval(sel, (e) => Number(e.style.transform.match(/translate(?:X)?\(([-\d.]+)/)?.[1] ?? 0))
 export const scaleOf = (page, sel, i = 0) =>
   page.$$eval(sel, (l, i) => Number(l[i]?.style.transform.match(/scale\(([\d.]+)/)?.[1] ?? 1), i)
