@@ -62,28 +62,50 @@ function place(el: HTMLElement, base: DOMRect, b: Box) {
 }
 
 /**
- * Spring `el` from box `a` to box `b`. With `early`, resolves once it is visually there (98%
- * of the way) rather than when the spring's last fraction of a pixel settles, so whatever
- * comes next (the tile returning) isn't held up.
+ * Spring `el` from box `a` to box `b`. With `early`, resolves once it is visually there
+ * (every edge within a pixel) rather than when the spring's tail finishes settling, so
+ * whatever comes next (the tile returning) isn't held up.
  */
-function travel(el: HTMLElement, base: DOMRect, a: Box, b: Box, early = false) {
-  return new Promise<void>((done) => {
-    const p = { t: 0 }
+interface Flight extends Promise<void> {
+  /** Stop where it is; the promise then never settles. */
+  cancel(): void
+  /** The box it is showing right now. */
+  current(): Box
+}
+
+function travel(el: HTMLElement, base: DOMRect, a: Box, b: Box, early = false): Flight {
+  const p = { t: 0 }
+  const at = (t: number): Box => ({ left: lerp(a.left, b.left, t), top: lerp(a.top, b.top, t), width: lerp(a.width, b.width, t), height: lerp(a.height, b.height, t), radius: lerp(a.radius, b.radius, t) })
+  let anim: ReturnType<typeof animate> | undefined
+  let canceled = false
+  const flight = new Promise<void>((done) => {
     let resolved = false
-    const at = (t: number) => ({ left: lerp(a.left, b.left, t), top: lerp(a.top, b.top, t), width: lerp(a.width, b.width, t), height: lerp(a.height, b.height, t), radius: lerp(a.radius, b.radius, t) })
+    const finish = () => {
+      if (!resolved && !canceled) (resolved = true), done()
+    }
     place(el, base, a)
-    animate(p, {
+    anim = animate(p, {
       t: 1,
       ...timing(SPRING),
       onUpdate: () => {
+        if (canceled) return
         place(el, base, at(p.t))
-        if (early && !resolved && p.t > 0.98) (resolved = true), done()
+        // Hand over once every edge is within a pixel of the target: any further and the
+        // swap to the tile shows as a small pop.
+        if (early) {
+          const c = at(p.t)
+          if (Math.max(Math.abs(c.left - b.left), Math.abs(c.top - b.top), Math.abs(c.left + c.width - b.left - b.width), Math.abs(c.top + c.height - b.top - b.height)) < 1) finish()
+        }
       },
-      onComplete: () => {
-        if (!resolved) done()
-      },
+      onComplete: finish,
     })
-  })
+  }) as Flight
+  flight.cancel = () => {
+    canceled = true
+    anim?.cancel()
+  }
+  flight.current = () => at(p.t)
+  return flight
 }
 
 export function createLightbox<T extends LightboxItem>(options: LightboxOptions<T>): Lightbox<T> {
@@ -94,6 +116,8 @@ export function createLightbox<T extends LightboxItem>(options: LightboxOptions<
   let undrag: (() => void) | undefined
   let busy = false
   let photoRadius = 0
+  // The opening flight, while it runs: closing early takes over from wherever it is.
+  let opening: Flight | undefined
   let tileRadius = 0
   const listeners = new Set<() => void>()
 
@@ -136,7 +160,9 @@ export function createLightbox<T extends LightboxItem>(options: LightboxOptions<
       if (photo) {
         const base = photo.getBoundingClientRect()
         photoRadius = radiusOf(photo)
-        void travel(photo, base, box(from, tileRadius), box(base, photoRadius)).then(() => {
+        opening = travel(photo, base, box(from, tileRadius), box(base, photoRadius))
+        void opening.then(() => {
+          opening = undefined
           // Hand the photo back to CSS (and the drag) at rest.
           photo.style.transform = ''
           photo.style.borderRadius = ''
@@ -158,8 +184,11 @@ export function createLightbox<T extends LightboxItem>(options: LightboxOptions<
       if (photo && to) {
         // Wherever the drag left it, measure its untransformed box and fly from there.
         const now = photo.getBoundingClientRect()
-        // The drag shrinks the photo but keeps its corners the same on screen.
-        const radius = photoRadius
+        // Stop the opening flight if it is still going, and start from where it got to.
+        // (The drag shrinks the photo but keeps its corners the same on screen.)
+        const radius = opening ? opening.current().radius : photoRadius
+        opening?.cancel()
+        opening = undefined
         photo.style.transform = 'none'
         photo.style.translate = 'none'
         photo.style.scale = 'none'

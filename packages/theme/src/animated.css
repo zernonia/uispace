@@ -179,7 +179,7 @@
     transition: scale var(--uv-spring-snappy-duration) var(--uv-spring-snappy);
 
     &:hover {
-      scale: 1.03;
+      filter: brightness(1.06);
     }
 
     &:active {
