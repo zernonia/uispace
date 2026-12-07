@@ -43,7 +43,6 @@ export class Lightbox {
   readonly items = input.required<LightboxItem[]>()
   readonly openChange = output<{ item: LightboxItem; open: boolean }>()
 
-
   protected readonly controller = createLightbox({
     items: [] as LightboxItem[],
     onOpenChange: (event) => this.openChange.emit(event),

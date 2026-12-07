@@ -54,7 +54,7 @@ export class LightboxElement extends HTMLElement {
         n5.append(n6)
         return { nodes: [n5], update: () => {
           attr(n5, 'aria-label', item.title)
-          n5.style.setProperty('--lightbox-color', String(item.color ?? ''))
+          n5.style.setProperty('--lightbox-color', String((item.color) ?? ''))
           n6show(Boolean(item.src))
         } }
       }, undefined)
@@ -104,9 +104,9 @@ export class LightboxElement extends HTMLElement {
       n16.append(n17)
       n9.append(n16)
       return { nodes: [n9], update: () => {
-        n11.style.setProperty('--lightbox-color', String(state.current.color ?? ''))
+        n11.style.setProperty('--lightbox-color', String((state.current.color) ?? ''))
         n12show(Boolean(state.current.src))
-        n15.data = String(state.current.title ?? '')
+        n15.data = String((state.current.title) ?? '')
       } }
     }, undefined)
     n0.append(n8)

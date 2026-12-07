@@ -25,7 +25,7 @@ export function keyed<T>(
       if (rows.has(k)) row.update(item)
       next.set(k, row)
     }
-    for (const [k, row] of rows) if (!next.has(k)) row.node.parentNode?.removeChild(row.node)
+    for (const [k, row] of rows) if (!next.has(k)) (row.node as ChildNode).remove()
     const parent = anchor.parentNode
     if (parent) {
       // Walk backwards from the anchor so each node lands right before its successor.
@@ -48,7 +48,7 @@ export function toggle(
   let current: { on: boolean; nodes: Node[]; update(): void } | undefined
   return (on) => {
     if (current?.on === on) return current.update()
-    current?.nodes.forEach((n) => n.parentNode?.removeChild(n))
+    current?.nodes.forEach((n) => (n as ChildNode).remove())
     const make = on ? then : otherwise
     const built = make?.()
     current = { on, nodes: built?.nodes ?? [], update: built?.update ?? (() => {}) }

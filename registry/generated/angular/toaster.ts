@@ -1,0 +1,44 @@
+// Generated from registry/toaster/toaster.spec.mjs: edit the spec, then run `pnpm generate`.
+// Stacked toasts: older ones tuck behind the newest, hovering fans them out and pauses their timers, and each swipes away sideways. Call toast({ title }) from anywhere.
+
+import { afterNextRender, ChangeDetectorRef, Component, contentChild, DestroyRef, ElementRef, effect, inject, input, output, signal, TemplateRef } from '@angular/core'
+import { NgTemplateOutlet } from '@angular/common'
+import { createToaster, type ToastStore } from '@uiverse/core/toaster'
+
+@Component({
+  selector: 'uv-toaster',
+  imports: [NgTemplateOutlet],
+  host: { style: 'display: contents' },
+  template: `
+    <section data-slot="toaster" aria-label="Notifications" aria-live="polite" [attr.data-expanded]="state().expanded ? '' : undefined">
+      @for (item of state().toasts; track item.id) {
+        <div data-slot="toaster-toast" role="status" [attr.data-toast-id]="item.id" [attr.data-leaving]="item.leaving ? '' : undefined">
+          <div data-slot="toaster-toast-title">{{ item.title }}</div>
+          @if (item.description) {
+            <div data-slot="toaster-toast-description">{{ item.description }}</div>
+          }
+          <button type="button" data-slot="toaster-toast-close" aria-label="Dismiss" (click)="controller.dismiss(item.id)">×</button>
+        </div>
+      }
+    </section>
+  `,
+})
+export class Toaster {
+  readonly store = input<ToastStore>()
+
+  protected readonly controller = createToaster({
+    store: undefined,
+  })
+  protected readonly state = signal(this.controller.getState())
+
+  constructor() {
+    const unsubscribe = this.controller.subscribe(() => this.state.set(this.controller.getState()))
+    const host: HTMLElement = inject(ElementRef).nativeElement
+    effect(() => this.controller.setStore(this.store()))
+    afterNextRender(() => this.controller.mount(host.querySelector('[data-slot="toaster"]')!))
+    inject(DestroyRef).onDestroy(() => {
+      unsubscribe()
+      this.controller.destroy()
+    })
+  }
+}

@@ -139,3 +139,86 @@ for (const fw of FRAMEWORKS) {
     assert.deepEqual(b.errors, [])
   })
 }
+
+const centerOf = async (sel, i = 0) => b.page.$$eval(sel, (l, i) => { const r = l[i].getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2] }, i)
+
+for (const fw of FRAMEWORKS) {
+  test(`${fw}: number ticker rolls each digit to the new value`, async () => {
+    b.errors.length = 0
+    await b.page.goto(b.url(`components.html?fw=${fw}&c=number-ticker`))
+    await b.page.waitForSelector('body[data-ready]')
+    const reels = () => b.page.$$eval('#number-ticker [data-slot=number-ticker-char]', (l) => l.map((c) => {
+      const reel = c.querySelector('[data-slot=number-ticker-reel]')
+      if (!reel) return c.textContent.trim()
+      const em = parseFloat(getComputedStyle(c).fontSize) * 1.15
+      return String(Math.round(-new DOMMatrix(getComputedStyle(reel).transform).f / em || -parseFloat(getComputedStyle(reel).translate.split(' ')[1] ?? '0') / em))
+    }).join(''))
+    const label = () => b.page.$eval('#number-ticker [data-slot=number-ticker]', (e) => e.getAttribute('aria-label'))
+    await settle(1000) // digits roll in when first shown
+    assert.equal(await reels(), await label())
+    const before = await label()
+    await pressText('#number-ticker', 'Shuffle')
+    await settle(1200)
+    const after = await label()
+    assert.notEqual(after, before)
+    assert.equal(await reels(), after, 'every reel shows its digit')
+    assert.deepEqual(b.errors, [])
+  })
+
+  test(`${fw}: dock magnifies under the pointer and bounces on click`, async () => {
+    b.errors.length = 0
+    await b.page.goto(b.url(`components.html?fw=${fw}&c=dock`))
+    await b.page.waitForSelector('body[data-ready]')
+    const widths = () => b.page.$$eval('#dock [data-slot=dock-item]', (l) => l.map((e) => Math.round(e.getBoundingClientRect().width)))
+    const base = (await widths())[0]
+    const [x, y] = await centerOf('#dock [data-slot=dock-item]', 2)
+    await b.page.mouse.move(x - 40, y + 4)
+    await b.page.mouse.move(x, y + 4, { steps: 6 })
+    await settle(500)
+    const w = await widths()
+    assert.ok(w[2] > base * 1.5, `pointed item grows (${w})`)
+    assert.ok(w[1] > w[0] && w[3] > w[5], `neighbours grow less (${w})`)
+    await b.page.mouse.click(...(await centerOf('#dock [data-slot=dock-item]', 2)))
+    await wait(150)
+    const lifted = await b.page.$$eval('#dock [data-slot=dock-icon]', (l) => l[2].style.transform)
+    assert.match(lifted, /translateY\(-/, 'icon bounces')
+    assert.equal(await lastLog(), 'Opened Mail')
+    await b.page.mouse.move(5, 5)
+    await settle(600)
+    assert.deepEqual([...new Set(await widths())], [base], 'all back to rest')
+    assert.deepEqual(b.errors, [])
+  })
+
+  test(`${fw}: toaster stacks, fans out on hover, dismisses by click and swipe`, async () => {
+    b.errors.length = 0
+    await b.page.goto(b.url(`components.html?fw=${fw}&c=toaster`))
+    await b.page.waitForSelector('body[data-ready]')
+    await b.page.$eval('#toaster', (e) => e.scrollIntoView({ block: 'center' }))
+    for (let i = 0; i < 3; i++) { await pressText('#toaster .toast-demo', 'Show a toast'); await wait(120) }
+    await b.page.mouse.move(5, 5)
+    await settle(700)
+    const rects = () => b.page.$$eval('#toaster [data-slot=toaster-toast]', (l) => l.map((e) => { const r = e.getBoundingClientRect(); return { top: r.top, bottom: r.bottom, w: r.width } }))
+    let r = await rects()
+    assert.equal(r.length, 3)
+    assert.ok(r[1].w < r[0].w && r[1].top < r[0].top && r[1].bottom > r[0].top, 'collapsed: tucked behind the newest')
+
+    await b.page.mouse.move(...(await centerOf('#toaster [data-slot=toaster-toast]', 0)))
+    await settle(700)
+    r = await rects()
+    assert.ok(r[1].bottom <= r[0].top + 1 && r[2].bottom <= r[1].top + 1, 'hover fans them out')
+
+    await b.page.mouse.click(...(await centerOf('#toaster [data-slot=toaster-toast-close]', 0)))
+    await settle(600)
+    assert.equal((await rects()).length, 2)
+
+    await drag(b.page, '#toaster [data-slot=toaster-toast] [data-slot=toaster-toast-title]', 160, 0, { steps: 8, stepMs: 16 })
+    await settle(600)
+    assert.equal((await rects()).length, 1)
+
+    // Timers run once the pointer leaves: the last one goes by itself.
+    await b.page.mouse.move(5, 5)
+    await wait(4600)
+    assert.equal((await rects()).length, 0)
+    assert.deepEqual(b.errors, [])
+  })
+}

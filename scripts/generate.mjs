@@ -81,7 +81,7 @@ function react(spec) {
       ...p.events.map(([k, v]) => `on${cap(k)}={() => ${v}}`),
       ...(p.vars.length ? [`style={{ ${p.vars.map(([k, v]) => `'${k}': ${v}`).join(', ')} } as CSSProperties}`] : []),
     ],
-    each: (n) => `{${n.list}.map((${n.item}) => (\n${indent(markup(n.body, f).replace(/^<(\S+)/, `<$1 key={${n.key}}`), 2)}\n))}`,
+    each: (n) => `{${n.list}.map((${n.item}) => (\n${indent(markup(n.body, f).replace(/^<([\w.-]+)/, `<$1 key={${n.key}}`), 2)}\n))}`,
     when: (n) => `{${n.cond} ? (\n${indent(frag(n.then), 2)}\n) : ${n.else.length ? `(\n${indent(frag(n.else), 2)}\n)` : 'null'}}`,
     slot: (n) => jsxSlot(n, frag),
   }
@@ -104,11 +104,11 @@ export function ${N}(props: ${N}Props) {
   const state = useSyncExternalStore(controller.subscribe, controller.getState, controller.getState)
   const ${spec.mount} = useRef<HTMLDivElement>(null)
 
-  // Latest handlers on every render, so callers can pass inline functions.
+${spec.events.length ? `  // Latest handlers on every render, so callers can pass inline functions.
   useEffect(() => {
     controller.setOptions({ ${spec.events.map((e) => `${e.option}: props.on${cap(e.name)}`).join(', ')} })
   })
-${spec.props.map((p) => `  useEffect(() => controller.${p.sync}(props.${p.name}), [controller, props.${p.name}])`).join('\n')}
+` : ''}${spec.props.map((p) => `  useEffect(() => controller.${p.sync}(props.${p.name}), [controller, props.${p.name}])`).join('\n')}
   useEffect(() => {
     controller.mount(${spec.mount}.current!${spec.controller.flush ? ', () => flushSync(() => {})' : ''})
     return () => controller.destroy()
@@ -134,9 +134,9 @@ function vue(spec) {
       ...p.events.map(([k, v]) => `@${k}="${attrEsc(v)}"`),
       ...(p.vars.length ? [`:style="{ ${p.vars.map(([k, v]) => `'${k}': ${attrEsc(v)}`).join(', ')} }"`] : []),
     ],
-    each: (n) => markup(n.body, f).replace(/^<(\S+)/, `<$1 v-for="${n.item} in ${n.list}" :key="${n.key}"`),
+    each: (n) => markup(n.body, f).replace(/^<([\w.-]+)/, `<$1 v-for="${n.item} in ${n.list}" :key="${n.key}"`),
     when: (n) => n.then.length === 1 && n.then[0].t === 'el' && !n.else.length
-      ? markup(n.then[0], f).replace(/^<(\S+)/, `<$1 v-if="${attrEsc(n.cond)}"`)
+      ? markup(n.then[0], f).replace(/^<([\w.-]+)/, `<$1 v-if="${attrEsc(n.cond)}"`)
       : `<template v-if="${attrEsc(n.cond)}">\n${indent(children(n.then, f), 2)}\n</template>` +
       (n.else.length ? `\n<template v-else>\n${indent(children(n.else, f), 2)}\n</template>` : ''),
     slot: (n) => `<slot${n.name === 'default' ? '' : ` name="${n.name}"`}${n.arg ? ` :${slotOf(spec, n.name).arg.name}="${n.arg}"` : ''}>\n${indent(children(n.fallback, f), 2)}\n</slot>`,
@@ -149,8 +149,7 @@ import { ${spec.controller.flush ? 'nextTick, ' : ''}onBeforeUnmount, onMounted,
 import { ${[spec.controller.create, ...types.map((t) => `type ${t}`)].join(', ')} } from '${spec.controller.from}'
 
 const props = defineProps<{ ${spec.props.map((p) => `${p.name}${opt(p)}: ${p.type}`).join('; ')} }>()
-const emit = defineEmits<{ ${spec.events.map((e) => `${e.name}: [event: ${e.type}]`).join('; ')} }>()
-defineSlots<{ ${spec.slots.map((s) => `${s.name}?(props: { ${s.arg ? `${s.arg.name}: ${s.arg.type}` : ''} }): unknown`).join('; ')} }>()
+${spec.events.length ? `const emit = defineEmits<{ ${spec.events.map((e) => `${e.name}: [event: ${e.type}]`).join('; ')} }>()\n` : ''}${spec.slots.length ? `defineSlots<{ ${spec.slots.map((s) => `${s.name}?(props: { ${s.arg ? `${s.arg.name}: ${s.arg.type}` : ''} }): unknown`).join('; ')} }>()` : ''}
 
 const controller = ${spec.controller.create}({
   ${spec.props.map((p) => `${p.name}: props.${p.name},`).join('\n  ')}
@@ -376,7 +375,7 @@ function web(spec) {
     switch (node.t) {
       case 'text':
         lines.push(`const ${v} = document.createTextNode('')`)
-        u.push(`${v}.data = String(${node.expr} ?? '')`)
+        u.push(`${v}.data = String((${node.expr}) ?? '')`)
         return v
       case 'el': {
         const p = parts(node.props)
@@ -385,7 +384,7 @@ function web(spec) {
         if (p.ref) lines.push(`${p.ref} = ${v}`)
         for (const [k, e] of p.binds) u.push(BOOLEAN.has(k) ? `${v}.toggleAttribute('${k}', Boolean(${e}))` : `attr(${v}, '${k}', ${e})`)
         for (const [k, e] of p.events) lines.push(`${v}.addEventListener('${k}', () => ${e})`)
-        for (const [k, e] of p.vars) u.push(`${v}.style.setProperty('${k}', String(${e} ?? ''))`)
+        for (const [k, e] of p.vars) u.push(`${v}.style.setProperty('${k}', String((${e}) ?? ''))`)
         for (const c of node.children) lines.push(`${v}.append(${build(c, lines, u)})`)
         return v
       }
@@ -486,13 +485,19 @@ export function define${N}(tag = 'uv-${spec.slug}') {
 
 // ---------------------------------------------------------------- run
 
+/** Drop the blank lines empty lists leave behind (no events, no slots, …). */
+const tidy = (code) => code
+  .replace(/^[ \t]+$/gm, '')
+  .replace(/\n\n+(?=[ \t]*[}\]])/g, '\n')
+  .replace(/\n{3,}/g, '\n\n')
+
 const EMITTERS = { react: [react, 'tsx'], vue: [vue, 'vue'], svelte: [svelte, 'svelte'], solid: [solid, 'tsx'], angular: [angular, 'ts'], web: [web, 'ts'] }
 const slugs = readdirSync(registry, { withFileTypes: true }).filter((d) => d.isDirectory() && existsSync(join(registry, d.name, `${d.name}.spec.mjs`))).map((d) => d.name)
 for (const slug of slugs) {
   const spec = (await import(pathToFileURL(join(registry, slug, `${slug}.spec.mjs`)).href)).default
   for (const [fw, [emit, ext]] of Object.entries(EMITTERS)) {
     mkdirSync(join(out, fw), { recursive: true })
-    writeFileSync(join(out, fw, `${slug}.${ext}`), emit(spec))
+    writeFileSync(join(out, fw, `${slug}.${ext}`), tidy(emit(spec)))
   }
 }
 console.log(`generated ${slugs.length} component(s) × ${Object.keys(EMITTERS).length} frameworks`)

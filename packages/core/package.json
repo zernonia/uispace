@@ -40,6 +40,18 @@
     "./lightbox": {
       "types": "./dist/components/lightbox.d.ts",
       "import": "./dist/components/lightbox.js"
+    },
+    "./number-ticker": {
+      "types": "./dist/components/number-ticker.d.ts",
+      "import": "./dist/components/number-ticker.js"
+    },
+    "./dock": {
+      "types": "./dist/components/dock.d.ts",
+      "import": "./dist/components/dock.js"
+    },
+    "./toaster": {
+      "types": "./dist/components/toaster.d.ts",
+      "import": "./dist/components/toaster.js"
     }
   },
   "scripts": {

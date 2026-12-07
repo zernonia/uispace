@@ -9,7 +9,7 @@ const FRAMEWORKS = ['react', 'vue', 'svelte', 'solid', 'angular', 'web'] as cons
 type Framework = (typeof FRAMEWORKS)[number]
 
 // uiverse's own components, generated from registry/*/*.spec.mjs, come first.
-const ANIMATED = ['swipe-deck', 'sheet', 'lightbox']
+const ANIMATED = ['swipe-deck', 'sheet', 'lightbox', 'number-ticker', 'dock', 'toaster']
 const animated: Record<Framework, Record<string, () => Promise<any>>> = {
   react: import.meta.glob('../animated/react/*.tsx'),
   vue: import.meta.glob('../animated/vue/*.vue'),

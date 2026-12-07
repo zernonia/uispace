@@ -1,0 +1,43 @@
+// Generated from registry/toaster/toaster.spec.mjs: edit the spec, then run `pnpm generate`.
+// Stacked toasts: older ones tuck behind the newest, hovering fans them out and pauses their timers, and each swipes away sideways. Call toast({ title }) from anywhere.
+import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
+import type { JSX } from '@solidjs/web'
+import { createToaster, type ToastStore } from '@uiverse/core/toaster'
+
+export interface ToasterProps {
+  store?: ToastStore
+}
+
+export function Toaster(props: ToasterProps) {
+  const controller = createToaster({
+    store: props.store,
+  })
+  const [state, setState] = createSignal(controller.getState())
+  const unsubscribe = controller.subscribe(() => setState(controller.getState()))
+  let root!: HTMLDivElement
+
+  createEffect(() => props.store, (value) => controller.setStore(value))
+  onSettled(() => {
+    controller.mount(root)
+    return () => {
+      unsubscribe()
+      controller.destroy()
+    }
+  })
+
+  return (
+    <section data-slot="toaster" aria-label="Notifications" aria-live="polite" ref={root} data-expanded={state().expanded ? '' : undefined}>
+      <For each={state().toasts}>
+        {(item) => (
+          <div data-slot="toaster-toast" role="status" data-toast-id={item.id} data-leaving={item.leaving ? '' : undefined}>
+            <div data-slot="toaster-toast-title">{item.title}</div>
+            <Show when={item.description}>
+              <div data-slot="toaster-toast-description">{item.description}</div>
+            </Show>
+            <button type="button" data-slot="toaster-toast-close" aria-label="Dismiss" onClick={() => controller.dismiss(item.id)}>×</button>
+          </div>
+        )}
+      </For>
+    </section>
+  )
+}

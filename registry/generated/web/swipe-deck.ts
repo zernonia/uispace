@@ -52,8 +52,8 @@ export class SwipeDeckElement extends HTMLElement {
         n7.append(n8)
         n4.append(n5, n7)
         return () => {
-          n6.data = String(item.title ?? '')
-          n8.data = String(item.subtitle ?? '')
+          n6.data = String((item.title) ?? '')
+          n8.data = String((item.subtitle) ?? '')
         }
       })()
       if (n4render) n4.append(...[n4render(item)].flat())
@@ -61,7 +61,7 @@ export class SwipeDeckElement extends HTMLElement {
       const update = (next: any) => {
         item = next
         attr(n3, 'data-id', item.id)
-        n3.style.setProperty('--swipe-deck-card-color', String(item.color ?? ''))
+        n3.style.setProperty('--swipe-deck-card-color', String((item.color) ?? ''))
         n4fallback?.()
       }
       update(item)
@@ -80,13 +80,11 @@ export class SwipeDeckElement extends HTMLElement {
         const n12 = document.createTextNode("That’s every card.")
         n11.append(n12)
         return () => {
-
         }
       })()
       if (n11render) n11.append(...[n11render()].flat())
       n10.append(n11)
       return { nodes: [n10], update: () => {
-
       } }
     }, undefined)
     n1.append(n9)

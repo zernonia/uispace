@@ -1,0 +1,38 @@
+<script lang="ts">
+  // Generated from registry/toaster/toaster.spec.mjs: edit the spec, then run `pnpm generate`.
+  // Stacked toasts: older ones tuck behind the newest, hovering fans them out and pauses their timers, and each swipes away sideways. Call toast({ title }) from anywhere.
+  import { onMount, untrack, type Snippet } from 'svelte'
+  import { createToaster, type ToastStore } from '@uiverse/core/toaster'
+
+  let { store }: {
+    store?: ToastStore
+  } = $props()
+
+  const controller = createToaster({
+    store: untrack(() => store),
+  })
+  let state = $state.raw(controller.getState())
+  const unsubscribe = controller.subscribe(() => (state = controller.getState()))
+  let root: HTMLElement
+
+  $effect(() => controller.setStore(store))
+  onMount(() => {
+    controller.mount(root)
+    return () => {
+      unsubscribe()
+      controller.destroy()
+    }
+  })
+</script>
+
+<section data-slot="toaster" aria-label="Notifications" aria-live="polite" bind:this={root} data-expanded={state.expanded ? '' : undefined}>
+  {#each state.toasts as item (item.id)}
+    <div data-slot="toaster-toast" role="status" data-toast-id={item.id} data-leaving={item.leaving ? '' : undefined}>
+      <div data-slot="toaster-toast-title">{item.title}</div>
+      {#if item.description}
+        <div data-slot="toaster-toast-description">{item.description}</div>
+      {/if}
+      <button type="button" data-slot="toaster-toast-close" aria-label="Dismiss" onclick={() => controller.dismiss(item.id)}>×</button>
+    </div>
+  {/each}
+</section>

@@ -1,0 +1,103 @@
+// Generated from registry/number-ticker/number-ticker.spec.mjs: edit the spec, then run `pnpm generate`.
+// A number whose digits roll to their new value on a spring, place by place.
+// <uv-number-ticker>: set `value`, `format` as properties, listen for  (the event's detail).
+import { createNumberTicker } from '@uiverse/core/number-ticker'
+import { attr, keyed, slotted, toggle } from '@uiverse/web/render'
+
+export class NumberTickerElement extends HTMLElement {
+
+  #given?: Node[]
+  #controller = createNumberTicker({
+    value: undefined as unknown as number,
+    format: undefined,
+  })
+  #unsubscribe?: () => void
+
+  #value: number = undefined as unknown as number
+  get value(): number { return this.#value }
+  set value(value: number) {
+    this.#value = value
+    this.#controller.setValue(value)
+  }
+
+  #format?: Intl.NumberFormatOptions
+  get format(): Intl.NumberFormatOptions | undefined { return this.#format }
+  set format(value: Intl.NumberFormatOptions | undefined) {
+    this.#format = value
+    this.#controller.setFormat(value)
+  }
+
+  connectedCallback() {
+    if (this.#unsubscribe) return
+    const controller = this.#controller
+    // Children the page put inside the element fill its slots.
+    const given = (this.#given ??= [...this.childNodes])
+    let state = controller.getState()
+    let root!: HTMLElement
+    const n0 = document.createElement('span')
+    n0.setAttribute('data-slot', "number-ticker")
+    n0.setAttribute('role', "img")
+    root = n0
+    const n1 = document.createComment('each')
+    const n1list = keyed(n1, (char: any) => char.key, (char: any) => {
+      const n2 = document.createElement('span')
+      n2.setAttribute('data-slot', "number-ticker-char")
+      n2.setAttribute('aria-hidden', "true")
+      const n3 = document.createComment('if')
+      const n3show = toggle(n3, () => {
+        const n4 = document.createElement('span')
+        n4.setAttribute('data-slot', "number-ticker-reel")
+        const n5 = document.createComment('each')
+        const n5list = keyed(n5, (n: any) => n, (n: any) => {
+          const n6 = document.createElement('span')
+          const n7 = document.createTextNode('')
+          n6.append(n7)
+          const update = (next: any) => {
+            n = next
+            n7.data = String((n) ?? '')
+          }
+          update(n)
+          return { node: n6, update }
+        })
+        n4.append(n5)
+        return { nodes: [n4], update: () => {
+          n5list(state.reel)
+        } }
+      }, () => {
+        const n8 = document.createTextNode('')
+        return { nodes: [n8], update: () => {
+          n8.data = String((char.char) ?? '')
+        } }
+      })
+      n2.append(n3)
+      const update = (next: any) => {
+        char = next
+        attr(n2, 'data-digit', char.digit)
+        n2.style.setProperty('--digit', String((char.digit ?? 0) ?? ''))
+        n3show(Boolean(char.digit !== null))
+      }
+      update(char)
+      return { node: n2, update }
+    })
+    n0.append(n1)
+    const update = () => {
+      state = controller.getState()
+      attr(n0, 'aria-label', state.label)
+      n1list(state.chars)
+    }
+    update()
+    this.replaceChildren(n0)
+    this.#unsubscribe = controller.subscribe(update)
+    controller.mount(root)
+  }
+
+  disconnectedCallback() {
+    this.#unsubscribe?.()
+    this.#unsubscribe = undefined
+    this.#controller.destroy()
+  }
+}
+
+export function defineNumberTicker(tag = 'uv-number-ticker') {
+  if (!customElements.get(tag)) customElements.define(tag, NumberTickerElement)
+}

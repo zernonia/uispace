@@ -260,4 +260,248 @@
   @keyframes uv-fade {
     from { opacity: 0; }
   }
+
+  /* Number ticker: each digit place is a one-line window onto a 0–9 reel. */
+  [data-slot="number-ticker"] {
+    display: inline-flex;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.15;
+    white-space: nowrap;
+  }
+
+  [data-slot="number-ticker-char"] {
+    position: relative;
+    display: inline-block;
+    height: 1.15em;
+    overflow: clip;
+    transition:
+      width var(--uv-spring-snappy-duration) var(--uv-spring-snappy),
+      opacity 200ms ease;
+
+    @starting-style {
+      opacity: 0;
+    }
+  }
+
+  /* A digit's width is its widest reel entry; others size to their character. */
+  [data-slot="number-ticker-char"][data-digit] {
+    width: 1ch;
+  }
+
+  [data-slot="number-ticker-reel"] {
+    display: flex;
+    flex-direction: column;
+    translate: 0 calc(var(--digit, 0) * -1.15em);
+    transition: translate var(--uv-spring-bouncy-duration) var(--uv-spring-bouncy);
+
+    & > span {
+      height: 1.15em;
+      text-align: center;
+    }
+
+    @starting-style {
+      translate: 0 1.15em;
+    }
+  }
+
+  /* Dock: items grow by --dock-scale (set by the controller) and push each other aside. */
+  [data-slot="dock"] {
+    --dock-size: 2.75rem;
+    display: inline-flex;
+    align-items: flex-end;
+    gap: calc(var(--ui-spacing) * 1.5);
+    height: calc(var(--dock-size) + 1rem);
+    padding: 0.5rem 0.625rem;
+    border: 1px solid var(--ui-border);
+    border-radius: 1.125rem;
+    background: color-mix(in oklab, var(--uv-raised) 80%, transparent);
+    backdrop-filter: blur(16px) saturate(1.4);
+    box-shadow: var(--uv-inset), var(--uv-shadow-lg);
+  }
+
+  [data-slot="dock-item"] {
+    position: relative;
+    display: grid;
+    place-items: end center;
+    flex: none;
+    width: calc(var(--dock-size) * var(--dock-scale, 1));
+    height: calc(var(--dock-size) * var(--dock-scale, 1));
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+
+    &:focus-visible {
+      outline: none;
+
+      & [data-slot="dock-icon"] {
+        outline: 2px solid var(--ui-ring);
+        outline-offset: 2px;
+      }
+    }
+
+    &:is(:hover, :focus-visible) [data-slot="dock-label"] {
+      opacity: 1;
+      translate: -50% 0;
+    }
+  }
+
+  [data-slot="dock-icon"] {
+    display: grid;
+    place-items: center;
+    width: 100%;
+    height: 100%;
+    border-radius: 24%;
+    background:
+      radial-gradient(120% 90% at 20% 0%, oklch(1 0 0 / 0.35), transparent 55%),
+      linear-gradient(160deg, color-mix(in oklab, var(--dock-color, var(--ui-primary)) 78%, white), var(--dock-color, var(--ui-primary)));
+    box-shadow: inset 0 1px 0 oklch(1 0 0 / 0.35), 0 4px 10px -4px oklch(0 0 0 / 0.4);
+    color: white;
+    font-size: calc(var(--dock-size) * var(--dock-scale, 1) * 0.46);
+    line-height: 1;
+    user-select: none;
+  }
+
+  [data-slot="dock-label"] {
+    position: absolute;
+    bottom: calc(100% + 0.5rem);
+    left: 50%;
+    padding: 2px 8px;
+    border-radius: 6px;
+    background: var(--ui-foreground);
+    color: var(--ui-background);
+    font-size: 0.75rem;
+    white-space: nowrap;
+    opacity: 0;
+    translate: -50% 4px;
+    pointer-events: none;
+    transition: opacity 150ms ease, translate var(--uv-spring-snappy-duration) var(--uv-spring-snappy);
+  }
+
+  /* Toaster: fixed to the bottom right by default; --toaster-position: absolute keeps it
+     in a container. Older toasts tuck behind the newest until the stack is hovered. */
+  [data-slot="toaster"] {
+    position: var(--toaster-position, fixed);
+    right: 1rem;
+    bottom: 1rem;
+    z-index: 900;
+    width: min(22rem, calc(100% - 2rem));
+    height: var(--toaster-height, 0);
+    transition: height var(--uv-spring-snappy-duration) var(--uv-spring-snappy);
+  }
+
+  [data-slot="toaster-toast"] {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-content: start;
+    gap: 2px calc(var(--ui-spacing) * 3);
+    padding: calc(var(--ui-spacing) * 3) calc(var(--ui-spacing) * 4);
+    border: 1px solid var(--ui-border);
+    border-radius: calc(var(--ui-radius) + 4px);
+    background: var(--uv-raised);
+    box-shadow: var(--uv-inset), var(--uv-shadow-md);
+    overflow: hidden;
+    touch-action: pan-y;
+    user-select: none;
+    /* Collapsed: tuck behind, smaller, sized like the newest toast. */
+    /* Newest on top: later siblings would otherwise paint over it. */
+    z-index: calc(100 - var(--toast-index, 0));
+    --lift: calc(var(--toast-index, 0) * -12px);
+    translate: var(--toast-swipe, 0px) var(--lift);
+    scale: calc(1 - var(--toast-index, 0) * 0.05);
+    transform-origin: 50% 0;
+    transition:
+      translate var(--uv-spring-snappy-duration) var(--uv-spring-snappy),
+      scale var(--uv-spring-snappy-duration) var(--uv-spring-snappy),
+      height var(--uv-spring-snappy-duration) var(--uv-spring-snappy),
+      opacity 220ms ease;
+
+    &:not(:first-child) {
+      height: var(--toast-front-height, auto);
+
+      & > * {
+        opacity: 0;
+        transition: opacity 150ms ease;
+      }
+    }
+
+    &[data-hidden] {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    &[data-swiping] {
+      transition: none;
+    }
+
+    @starting-style {
+      translate: 0 120%;
+      opacity: 0;
+    }
+
+    &[data-leaving] {
+      opacity: 0;
+      translate: var(--toast-swipe, 0px) calc(var(--lift) + 30%);
+      pointer-events: none;
+    }
+
+    &[data-swipe-out="right"] {
+      translate: 120% var(--lift);
+    }
+
+    &[data-swipe-out="left"] {
+      translate: -120% var(--lift);
+    }
+  }
+
+  /* Hovered or focused: fanned out at their own heights. */
+  [data-slot="toaster"][data-expanded] [data-slot="toaster-toast"] {
+    --lift: calc(var(--toast-offset, 0px) * -1);
+    scale: 1;
+    height: auto;
+
+    & > * {
+      opacity: 1;
+    }
+
+    &[data-hidden] {
+      opacity: 1;
+      pointer-events: auto;
+    }
+  }
+
+  [data-slot="toaster-toast-title"] {
+    font-weight: 600;
+  }
+
+  [data-slot="toaster-toast-description"] {
+    grid-column: 1;
+    color: var(--ui-muted-foreground);
+    font-size: 0.8125rem;
+  }
+
+  [data-slot="toaster-toast-close"] {
+    grid-row: 1 / span 2;
+    grid-column: 2;
+    align-self: start;
+    width: 1.5rem;
+    height: 1.5rem;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: var(--ui-muted-foreground);
+    font-size: 1rem;
+    line-height: 1;
+    cursor: pointer;
+
+    &:hover {
+      background: var(--ui-muted);
+      color: var(--ui-foreground);
+    }
+  }
 }

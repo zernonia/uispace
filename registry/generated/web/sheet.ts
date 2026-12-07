@@ -60,7 +60,6 @@ export class SheetElement extends HTMLElement {
 
       n5.append()
       return () => {
-
       }
     })()
     if (n5render) n5.append(...[n5render()].flat())

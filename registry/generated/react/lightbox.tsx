@@ -8,7 +8,6 @@ import { createLightbox, type LightboxItem } from '@uiverse/core/lightbox'
 export interface LightboxProps {
   items: LightboxItem[]
   onOpenChange?: (event: { item: LightboxItem; open: boolean }) => void
-
 }
 
 export function Lightbox(props: LightboxProps) {

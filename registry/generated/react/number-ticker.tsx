@@ -1,0 +1,43 @@
+'use client'
+// Generated from registry/number-ticker/number-ticker.spec.mjs: edit the spec, then run `pnpm generate`.
+// A number whose digits roll to their new value on a spring, place by place.
+import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from 'react'
+import { createNumberTicker } from '@uiverse/core/number-ticker'
+
+export interface NumberTickerProps {
+  value: number
+  format?: Intl.NumberFormatOptions
+}
+
+export function NumberTicker(props: NumberTickerProps) {
+  const [controller] = useState(() => createNumberTicker({ value: props.value, format: props.format }))
+  const state = useSyncExternalStore(controller.subscribe, controller.getState, controller.getState)
+  const root = useRef<HTMLDivElement>(null)
+
+  useEffect(() => controller.setValue(props.value), [controller, props.value])
+  useEffect(() => controller.setFormat(props.format), [controller, props.format])
+  useEffect(() => {
+    controller.mount(root.current!)
+    return () => controller.destroy()
+  }, [controller])
+
+  return (
+    <span data-slot="number-ticker" role="img" ref={root} aria-label={state.label}>
+      {state.chars.map((char) => (
+        <span key={char.key} data-slot="number-ticker-char" aria-hidden="true" data-digit={char.digit} style={{ '--digit': char.digit ?? 0 } as CSSProperties}>
+          {char.digit !== null ? (
+            <span data-slot="number-ticker-reel">
+              {state.reel.map((n) => (
+                <span key={n}>{n}</span>
+              ))}
+            </span>
+          ) : (
+            <>
+              {char.char}
+            </>
+          )}
+        </span>
+      ))}
+    </span>
+  )
+}

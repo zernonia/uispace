@@ -24,3 +24,25 @@ export const photos: LightboxItem[] = [
 export const SNAPS = [0, 0.4, 0.92]
 export const tracks = Array.from({ length: 14 }, (_, i) => `Track ${i + 1}`)
 export const snapName = (snap: number) => ['Closed', 'Half open', 'Fully open'][snap]
+
+import type { DockItem } from '@uiverse/core/dock'
+
+export const apps: DockItem[] = [
+  { id: 'files', label: 'Files', icon: '🗂', color: 'oklch(0.62 0.15 250)' },
+  { id: 'compass', label: 'Compass', icon: '🧭', color: 'oklch(0.66 0.12 200)' },
+  { id: 'mail', label: 'Mail', icon: '✉', color: 'oklch(0.6 0.16 265)' },
+  { id: 'music', label: 'Music', icon: '♫', color: 'oklch(0.62 0.2 15)' },
+  { id: 'photos', label: 'Photos', icon: '✿', color: 'oklch(0.72 0.15 80)' },
+  { id: 'settings', label: 'Settings', icon: '⚙', color: 'oklch(0.55 0.02 260)' },
+]
+
+export const money: Intl.NumberFormatOptions = { style: 'currency', currency: 'USD' }
+export const nextValue = (v: number) => Math.round((v + (Math.random() * 2400 - 600)) * 100) / 100
+const messages = [
+  { title: 'Event created', description: 'Friday, 10:00 — Design review' },
+  { title: 'Saved', description: 'All changes are synced.' },
+  { title: 'Invite sent', description: 'Ada will get an email shortly.' },
+  { title: 'Copied to clipboard' },
+]
+let shown = 0
+export const nextToast = () => messages[shown++ % messages.length]

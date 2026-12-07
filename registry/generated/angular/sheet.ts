@@ -28,7 +28,6 @@ export class Sheet {
   readonly snap = input<number>()
   readonly snapChange = output<{ snap: number }>()
 
-
   protected readonly controller = createSheet({
     snaps: undefined,
     snap: undefined,

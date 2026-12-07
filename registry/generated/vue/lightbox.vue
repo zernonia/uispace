@@ -6,7 +6,6 @@ import { createLightbox, type LightboxItem } from '@uiverse/core/lightbox'
 
 const props = defineProps<{ items: LightboxItem[] }>()
 const emit = defineEmits<{ openChange: [event: { item: LightboxItem; open: boolean }] }>()
-defineSlots<{  }>()
 
 const controller = createLightbox({
   items: props.items,
