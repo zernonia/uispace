@@ -1,0 +1,28 @@
+{
+  "name": "@uiverse/core",
+  "version": "0.0.0",
+  "description": "Framework-free motion and gesture core for uiverse.",
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": false,
+  "files": ["dist"],
+  "exports": {
+    ".": { "types": "./dist/index.d.ts", "import": "./dist/index.js" },
+    "./motion": { "types": "./dist/motion.d.ts", "import": "./dist/motion.js" },
+    "./layout": { "types": "./dist/layout.d.ts", "import": "./dist/layout.js" },
+    "./physics": { "types": "./dist/physics.d.ts", "import": "./dist/physics.js" },
+    "./gestures": { "types": "./dist/gestures/index.d.ts", "import": "./dist/gestures/index.js" }
+  },
+  "scripts": {
+    "build": "tsdown",
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "peerDependencies": {
+    "@ui-sdk/core": "0.1.0-beta.23",
+    "animejs": "^5.0.0"
+  },
+  "devDependencies": {
+    "@ui-sdk/core": "0.1.0-beta.23",
+    "animejs": "^5.0.0"
+  }
+}

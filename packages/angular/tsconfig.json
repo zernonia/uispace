@@ -1,0 +1,6 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": { "experimentalDecorators": false, "declaration": true, "noEmit": false, "outDir": "./out-tsc", "verbatimModuleSyntax": false, "isolatedModules": false },
+  "angularCompilerOptions": { "compilationMode": "partial", "strictTemplates": true },
+  "include": ["src"]
+}

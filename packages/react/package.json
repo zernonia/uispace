@@ -1,0 +1,14 @@
+{
+  "name": "@uiverse/react",
+  "version": "0.0.0",
+  "description": "uiverse adapter for React.",
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": false,
+  "files": ["dist"],
+  "exports": { ".": { "types": "./dist/index.d.ts", "import": "./dist/index.js" } },
+  "scripts": { "build": "tsdown", "typecheck": "tsc -p tsconfig.json" },
+  "dependencies": { "@uiverse/core": "workspace:*" },
+  "peerDependencies": { "react": ">=19" },
+  "devDependencies": { "react": "^19.2.0", "@types/react": "^19.2.0" }
+}

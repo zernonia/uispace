@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Universal Motion POC</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* VOICE work: an engineering test sheet for a prototype
+   IDEA a datasheet: one core spec, three framework columns tested side by side
+   PICTURE the three live demo columns themselves, running the same scenarios
+   COLOUR white / near-black, cobalt title strip, pale cobalt zones, coral + green cards
+   TYPE Space Grotesk 600 display + Inter text
+   LAYOUT strip + title + stack diagram row, then 3 equal columns (stack below 900px) */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a0d18);--ink:light-dark(#0b1020,#e8ecff);--mute:light-dark(#4a5373,#9aa3c7);--zone:light-dark(#eef2ff,#121a33);--line:light-dark(#d5dcf5,#253056);--cobalt:#1240e0;--panel:light-dark(#ffffff,#0e1428)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.strip{background:var(--cobalt);color:#fff;padding:10px max(5vw,16px);font:600 14px/1.3 "Space Grotesk",sans-serif;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.strip span:last-child{opacity:.8;font-weight:500}
+header{padding:clamp(24px,4vw,48px) max(5vw,16px) 8px;max-width:1340px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,4vw,56px);align-items:end}
+h1{font:600 clamp(32px,4.4vw,48px)/1.05 "Space Grotesk",sans-serif;letter-spacing:-.02em;margin:0 0 12px;text-wrap:balance}
+header p{margin:0;color:var(--mute);max-width:60ch}
+.stack{display:grid;gap:6px;font-size:14px}
+.layer{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.layer div,.core{white-space:nowrap;border:1px solid var(--line);background:var(--zone);padding:8px 10px;display:flex;justify-content:space-between;gap:8px}
+.core{background:var(--cobalt);color:#fff;border-color:var(--cobalt)}
+.driver{background:transparent}
+.stack b{font-weight:600}.stack i{font-style:normal;opacity:.75;white-space:nowrap}
+main{max-width:1340px;margin:0 auto;padding:16px max(5vw,16px) 48px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 16px}
+.fw{display:grid;gap:12px;align-content:start}
+.fw>h2{font:600 20px/1.2 "Space Grotesk",sans-serif;margin:8px 0 0;display:flex;justify-content:space-between;align-items:baseline;border-bottom:2px solid var(--ink);padding-bottom:8px}
+.fw>h2 small{font:500 13px Inter,sans-serif;color:var(--mute)}
+.col{display:grid;gap:12px}
+.panel{position:relative;border:1px solid var(--line);background:var(--panel);padding:14px;display:grid;gap:12px;align-content:start}
+.panel h3{margin:0;font:600 15px/1.3 "Space Grotesk",sans-serif}
+.stage{height:150px;display:grid;place-items:center;background:var(--zone)}
+.blob{width:72px;height:72px;background:var(--cobalt);border-radius:18px;cursor:pointer;box-shadow:0 10px 24px -10px rgba(18,64,224,.6)}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+button{font:500 14px Inter,sans-serif;min-height:40px;padding:0 14px;border:1px solid var(--line);background:var(--zone);color:var(--ink);cursor:pointer}
+button:hover{border-color:var(--cobalt)}
+button:focus-visible{outline:2px solid var(--cobalt);outline-offset:2px}
+.notes{list-style:none;margin:0;padding:0;display:grid;gap:6px;min-height:150px;align-content:start;overflow:hidden}
+.note{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 6px 6px 12px;background:var(--zone);border-left:3px solid var(--cobalt);font-size:14px}
+.note .x{min-height:32px;min-width:32px;padding:0;background:transparent;border-color:transparent;font-size:18px}
+.shared{min-height:230px}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.slot{height:96px}
+.card{width:100%;height:100%;color:#fff;border:0;border-radius:12px;font:600 14px/1.2 "Space Grotesk",sans-serif;text-align:left;padding:10px;display:flex;align-items:flex-end}
+.sheet{overflow:hidden;position:absolute;inset:44px 14px 14px;color:#fff;border-radius:16px;padding:16px;display:grid;align-content:start;gap:4px;z-index:2}
+.sheet strong{font:600 22px/1.1 "Space Grotesk",sans-serif}
+.sheet small{opacity:.85;font-size:13px}
+.sheet p{margin:6px 0 0;font-size:14px}
+.sheet .close{position:absolute;right:12px;bottom:12px;background:rgba(255,255,255,.18);color:#fff;border-color:rgba(255,255,255,.4)}
+footer{max-width:1340px;margin:0 auto;padding:0 max(5vw,16px) 40px;color:var(--mute);font-size:14px}
+@media(max-width:1100px){main{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){main{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:900px){header{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){.blob{transition:none}}
+</style>
+</head>
+<body>
+<div class="strip"><span>Universal components · motion engine test</span><span>anime.js 5.0.0 driver · 6 frameworks</span></div>
+<header>
+  <div>
+    <h1>One motion core, six thin adapters</h1>
+    <p>The same three scenarios run in React, Vue, Svelte, Solid, Angular and plain Web Components. All behaviour lives in a framework-free core on anime.js; each adapter only mounts, updates and unmounts it. Hover and press the blobs, dismiss notifications, open a card.</p>
+  </div>
+  <div class="stack" aria-label="Architecture">
+    <div class="layer"><div><b>React</b><i>44</i></div><div><b>Vue</b><i>44</i></div><div><b>Svelte</b><i>22</i></div></div>
+    <div class="layer"><div><b>Solid</b><i>29</i></div><div><b>Angular</b><i>21</i></div><div><b>Web Comp.</b><i>21</i></div></div>
+    <div class="core"><b>Core: createMotion + createLayoutGroup</b><i>209 lines</i></div>
+    <div class="core driver" style="color:var(--ink);border-color:var(--line)"><b>Driver: anime.js animate, spring, createLayout</b><i>MIT</i></div>
+  </div>
+</header>
+<main>
+  <section class="fw"><h2>React 19 <small>Motion + Presence</small></h2><div id="react"></div></section>
+  <section class="fw"><h2>Vue 3 <small>Motion + Presence</small></h2><div id="vue"></div></section>
+  <section class="fw"><h2>Svelte 5 <small>{@attach motion} + out:</small></h2><div id="svelte"></div></section>
+  <section class="fw"><h2>Solid <small>Motion + Presence</small></h2><div id="solid"></div></section>
+  <section class="fw"><h2>Angular 22 <small>[motion] + animate.leave</small></h2><div id="angular"><angular-demo></angular-demo></div></section>
+  <section class="fw"><h2>Web Components <small>&lt;ui-motion&gt;</small></h2><div id="wc"></div></section>
+</main>
+<footer>Proof of concept. Card names and notifications are sample content.</footer>
+<script type="module" src="/src/motion/main.ts"></script>
+</body>
+</html>
