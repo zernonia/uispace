@@ -3,17 +3,28 @@
   "version": "0.0.0",
   "description": "uiverse's soft, tactile theme for UI SDK components in every framework, with spring motion built in.",
   "license": "MIT",
-  "sideEffects": ["**/*.css"],
-  "files": ["src"],
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "files": [
+    "src"
+  ],
   "style": "./src/index.css",
   "exports": {
     ".": "./src/index.css",
     "./tokens.css": "./src/tokens.css",
     "./controls.css": "./src/controls.css",
     "./surfaces.css": "./src/surfaces.css",
-    "./extras.css": "./src/extras.css"
+    "./extras.css": "./src/extras.css",
+    "./animated.css": "./src/animated.css"
   },
-  "scripts": { "springs": "node scripts/springs.mjs" },
-  "peerDependencies": { "@ui-sdk/core": ">=0.1.0-beta.24" },
-  "devDependencies": { "@ui-sdk/core": "0.1.0-beta.24" }
+  "scripts": {
+    "springs": "node scripts/springs.mjs"
+  },
+  "peerDependencies": {
+    "@ui-sdk/core": ">=0.1.0-beta.24"
+  },
+  "devDependencies": {
+    "@ui-sdk/core": "0.1.0-beta.24"
+  }
 }

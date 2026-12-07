@@ -27,6 +27,8 @@ export function bindSwipeDeck(root: HTMLElement, opts: { onSwipe: (id: string, d
     pos.set(el, p)
     set(el, { y: p * 16, scale: 1 - p * 0.06 })
     el.style.opacity = p > 2.6 ? String(clamp(3.4 - p, 0, 1)) : '1'
+    // Faded-out cards deeper in the stack must not catch clicks meant for what sits below.
+    el.style.visibility = p >= 3.4 ? 'hidden' : ''
     el.style.zIndex = String(100 - Math.round(p * 10))
   }
 

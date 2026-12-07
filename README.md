@@ -26,6 +26,24 @@ UI SDK (reads gestures) · anime.js (runs motion)
 | `@uiverse/web` | `<ui-motion>` (`defineUiMotion()`) |
 | `@uiverse/theme` | One stylesheet (soft & tactile, spring motion) that styles UI SDK's 55 components identically in all six frameworks: `import "@uiverse/theme"` |
 
+## Components: write once, generate six
+
+Each uiverse component is one spec, `registry/<name>/<name>.spec.mjs`: its core controller
+(behaviour lives in `@uiverse/core`), props, events, slots and a template made of `el`,
+`text`, `each`, `when` and `slot` (see `registry/spec.mjs`). `pnpm generate` writes the file
+users copy for each framework:
+
+| Framework | Output | Slots become | Events become |
+| --- | --- | --- | --- |
+| React | `swipe-deck.tsx` | `renderCard` props | `onSwipe` |
+| Vue | `swipe-deck.vue` | scoped slots | `@swipe` |
+| Svelte 5 | `swipe-deck.svelte` | snippets | `onswipe` |
+| Solid 2 | `swipe-deck.tsx` | `renderCard` props | `onSwipe` |
+| Angular | `swipe-deck.ts` (`<uv-swipe-deck>`) | `<ng-template #card let-item>` | `(swipe)` |
+| Web Components | `swipe-deck.ts` (`<uv-swipe-deck>`) | `renderCard` property | `swipe` CustomEvent |
+
+So far: **swipe deck**.
+
 ## Develop
 
 ```sh
@@ -33,6 +51,7 @@ pnpm install
 pnpm build              # all packages
 pnpm typecheck
 pnpm dev                # playground: motion (index.html), gestures (gestures.html), components (components.html?fw=react|vue|svelte|solid|angular|web)
+pnpm generate           # registry/*/*.spec.mjs → registry/generated/<framework>/, then strict-typecheck the output
 pnpm examples           # refresh the 55 component examples × 6 frameworks from UI SDK's docs
 pnpm test               # build + playground + real-mouse browser tests in all six frameworks
 ```

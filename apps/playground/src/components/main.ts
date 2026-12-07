@@ -8,6 +8,17 @@ type Mounter = (el: HTMLElement, mod: Record<string, any>) => Promise<unknown> |
 const FRAMEWORKS = ['react', 'vue', 'svelte', 'solid', 'angular', 'web'] as const
 type Framework = (typeof FRAMEWORKS)[number]
 
+// uiverse's own components, generated from registry/*/*.spec.mjs, come first.
+const ANIMATED = ['swipe-deck']
+const animated: Record<Framework, Record<string, () => Promise<any>>> = {
+  react: import.meta.glob('../animated/react/*.tsx'),
+  vue: import.meta.glob('../animated/vue/*.vue'),
+  svelte: import.meta.glob('../animated/svelte/*.svelte'),
+  solid: import.meta.glob('../animated/solid/*.tsx'),
+  angular: import.meta.glob('../animated/angular/*.ts'),
+  web: import.meta.glob('../animated/web/*.ts'),
+}
+
 const modules: Record<Framework, Record<string, () => Promise<any>>> = {
   react: import.meta.glob(['./react/*.tsx']),
   vue: import.meta.glob(['./vue/*.vue']),
@@ -64,7 +75,7 @@ const ext = { react: 'tsx', vue: 'vue', svelte: 'svelte', solid: 'tsx', angular:
 document.getElementById('fws')!.innerHTML = FRAMEWORKS.map(
   (f) => `<a href="#fw=${f}"${f === fw ? ' aria-current="page"' : ''}>${f === 'web' ? 'Web Components' : f[0].toUpperCase() + f.slice(1)}</a>`,
 ).join('')
-document.getElementById('count')!.textContent = `${names.length} components`
+document.getElementById('count')!.textContent = `${ANIMATED.length + names.length} components`
 
 const theme = document.getElementById('theme')!
 theme.addEventListener('click', () => {
@@ -86,9 +97,9 @@ addEventListener('uv-log', (e) => {
 
 const gallery = document.getElementById('gallery')!
 const only = params.get('c')?.split(',')
-const list = (names as string[]).filter((n) => !only || only.includes(n))
+const list = [...ANIMATED, ...(names as string[])].filter((n) => !only || only.includes(n))
 gallery.innerHTML = list
-  .map((n) => `<section class="card" id="${n}" data-component="${n}"><h2>${n.replace(/-/g, ' ')}<small>${n}.${ext}</small></h2><div class="demo"><div class="frame" data-uv-plain></div></div></section>`)
+  .map((n) => `<section class="card" id="${n}" data-component="${n}"${ANIMATED.includes(n) ? ' data-uiverse' : ''}><h2>${n.replace(/-/g, ' ')}<small>${ANIMATED.includes(n) ? 'uiverse · ' : ''}${n}.${ext}</small></h2><div class="demo"><div class="frame" data-uv-plain></div></div></section>`)
   .join('')
 
 const mount = await mounter(fw)
@@ -97,7 +108,7 @@ const results = await Promise.all(
     const card = document.getElementById(name)!
     const el = card.querySelector<HTMLElement>('.frame')!
     try {
-      const load = modules[fw][`./${fw}/${name}.${ext}`]
+      const load = ANIMATED.includes(name) ? animated[fw][`../animated/${fw}/${name}.${ext}`] : modules[fw][`./${fw}/${name}.${ext}`]
       if (!load) throw new Error(`missing ${fw}/${name}.${ext}`)
       await mount(el, await load())
       return true

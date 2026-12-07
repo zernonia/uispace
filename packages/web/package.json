@@ -5,10 +5,26 @@
   "license": "MIT",
   "type": "module",
   "sideEffects": false,
-  "files": ["dist"],
-  "exports": { ".": { "types": "./dist/index.d.ts", "import": "./dist/index.js" } },
-  "scripts": { "build": "tsdown", "typecheck": "tsc -p tsconfig.json" },
-  "dependencies": { "@uiverse/core": "workspace:*" },
-  "peerDependencies": {  },
-  "devDependencies": {  }
+  "files": [
+    "dist"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./render": {
+      "types": "./dist/render.d.ts",
+      "import": "./dist/render.js"
+    }
+  },
+  "scripts": {
+    "build": "tsdown",
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "@uiverse/core": "workspace:*"
+  },
+  "peerDependencies": {},
+  "devDependencies": {}
 }

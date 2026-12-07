@@ -10,7 +10,8 @@
     "build:playground": "pnpm --filter playground build",
     "test:e2e": "node --test \"tests/e2e/*.test.mjs\"",
     "test": "pnpm build && pnpm build:playground && pnpm test:e2e",
-    "examples": "node scripts/extract-examples.mjs"
+    "examples": "node scripts/extract-examples.mjs",
+    "generate": "node scripts/generate.mjs && node scripts/check-generated.mjs"
   },
   "devDependencies": {
     "esbuild": "^0.25.12",

@@ -1,0 +1,67 @@
+// Generated from registry/swipe-deck/swipe-deck.spec.mjs: edit the spec, then run `pnpm generate`.
+// A stack of cards you throw left or right; the stack behind follows your drag and undo flies a card back in.
+// Fill a slot with <ng-template #card let-item>…</ng-template> inside <uv-swipe-deck>.
+import { afterNextRender, Component, contentChild, DestroyRef, ElementRef, effect, inject, input, output, signal, TemplateRef } from '@angular/core'
+import { NgTemplateOutlet } from '@angular/common'
+import { createSwipeDeck, type SwipeDeckItem, type SwipeDeckSwipe } from '@uiverse/core/swipe-deck'
+
+@Component({
+  selector: 'uv-swipe-deck',
+  imports: [NgTemplateOutlet],
+  host: { style: 'display: contents' },
+  template: `
+    <div data-slot="swipe-deck">
+      <div data-slot="swipe-deck-stack">
+        @for (item of state().cards; track item.id) {
+          <article data-slot="swipe-deck-card" data-card [attr.data-id]="item.id" [style.--swipe-deck-card-color]="item.color">
+            @if (cardTemplate(); as template) {
+              <ng-container *ngTemplateOutlet="template; context: { $implicit: item }" />
+            } @else {
+              <h3 data-slot="swipe-deck-card-title">{{ item.title }}</h3>
+              <p data-slot="swipe-deck-card-subtitle">{{ item.subtitle }}</p>
+            }
+          </article>
+        }
+        @if (state().cards.length === 0) {
+          <p data-slot="swipe-deck-empty">
+            @if (emptyTemplate(); as template) {
+              <ng-container *ngTemplateOutlet="template" />
+            } @else {
+              That’s every card.
+            }
+          </p>
+        }
+      </div>
+      <div data-slot="swipe-deck-actions">
+        <button type="button" data-slot="button" [disabled]="state().cards.length === 0" (click)="controller.fling(-1)">Nope</button>
+        <button type="button" data-slot="button" data-variant="ghost" [disabled]="!state().canUndo" (click)="controller.undo()">Undo</button>
+        <button type="button" data-slot="button" data-variant="solid" [disabled]="state().cards.length === 0" (click)="controller.fling(1)">Like</button>
+      </div>
+    </div>
+  `,
+})
+export class SwipeDeck {
+  readonly items = input.required<SwipeDeckItem[]>()
+  readonly swipe = output<SwipeDeckSwipe>()
+  readonly undo = output<SwipeDeckSwipe>()
+  readonly cardTemplate = contentChild<TemplateRef<{ $implicit: SwipeDeckItem }>>('card')
+  readonly emptyTemplate = contentChild<TemplateRef<unknown>>('empty')
+
+  protected readonly controller = createSwipeDeck({
+    items: [] as SwipeDeckItem[],
+    onSwipe: (event) => this.swipe.emit(event),
+    onUndo: (event) => this.undo.emit(event),
+  })
+  protected readonly state = signal(this.controller.getState())
+
+  constructor() {
+    const unsubscribe = this.controller.subscribe(() => this.state.set(this.controller.getState()))
+    const host: HTMLElement = inject(ElementRef).nativeElement
+    effect(() => this.controller.setItems(this.items()))
+    afterNextRender(() => this.controller.mount(host.querySelector('[data-slot="swipe-deck-stack"]')!))
+    inject(DestroyRef).onDestroy(() => {
+      unsubscribe()
+      this.controller.destroy()
+    })
+  }
+}
