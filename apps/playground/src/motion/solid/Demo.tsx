@@ -1,4 +1,4 @@
-import { createSignal, For, Show, onMount, onCleanup } from 'solid-js'
+import { createSignal, For, Show, onSettled, flush } from 'solid-js'
 import { Motion, Presence } from '@uiverse/solid'
 import { createLayoutGroup, type LayoutGroup } from '@uiverse/core/layout'
 import { cards, notesFactory, basics, noteMotion } from '../../shared/data'
@@ -12,8 +12,7 @@ export default function Demo() {
   let root!: HTMLElement
   let group: LayoutGroup
 
-  onMount(() => { group = createLayoutGroup(root, () => Promise.resolve()) })
-  onCleanup(() => group?.destroy())
+  onSettled(() => { group = createLayoutGroup(root, () => flush()); return () => group?.destroy() })
 
   const card = () => cards.find((c) => c.id === selected())!
 

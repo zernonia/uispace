@@ -1,0 +1,219 @@
+/* Floating surfaces (menus, popovers, dialogs, toasts) and the motion that brings them in. */
+@layer uiverse {
+  :is(
+    [data-slot="popover-content"],
+    [data-slot="menu-content"],
+    [data-slot="select-content"],
+    [data-slot="combobox-content"],
+    [data-slot="autocomplete-content"],
+    [data-slot="hover-card-content"],
+    [data-slot="date-picker-content"],
+    [data-slot="trigger-menu-content"],
+    [data-slot="navigation-menu-viewport"]
+  ) {
+    border: 1px solid var(--ui-border);
+    border-radius: calc(var(--ui-radius) + 2px);
+    background: var(--uv-raised);
+    box-shadow: var(--uv-inset), var(--uv-shadow-lg);
+    transform-origin: var(--transform-origin, center top);
+    transition:
+      opacity 140ms ease,
+      scale var(--uv-spring-snappy-duration) var(--uv-spring-snappy),
+      translate var(--uv-spring-snappy-duration) var(--uv-spring-snappy);
+
+    &[data-starting-style],
+    &[data-ending-style] {
+      opacity: 0;
+      scale: 0.94;
+    }
+
+    &[data-side="bottom"]:is([data-starting-style], [data-ending-style]) { translate: 0 -4px; }
+    &[data-side="top"]:is([data-starting-style], [data-ending-style]) { translate: 0 4px; }
+    &[data-side="left"]:is([data-starting-style], [data-ending-style]) { translate: 4px 0; }
+    &[data-side="right"]:is([data-starting-style], [data-ending-style]) { translate: -4px 0; }
+
+    &[data-ending-style] {
+      transition-duration: 120ms;
+      transition-timing-function: ease-in;
+    }
+  }
+
+  /* Items inside menus and lists: a soft pill follows the highlight. */
+  :is(
+    [data-slot="menu-item"],
+    [data-slot="menu-checkbox-item"],
+    [data-slot="menu-radio-item"],
+    [data-slot="select-item"],
+    [data-slot="combobox-item"],
+    [data-slot="autocomplete-item"],
+    [data-slot="command-item"],
+    [data-slot="listbox-item"],
+    [data-slot="trigger-menu-item"]
+  ) {
+    border-radius: calc(var(--ui-radius) - 3px);
+    transition: background-color 90ms ease, color 90ms ease;
+
+    &[data-highlighted] {
+      background: color-mix(in oklab, var(--ui-primary) 10%, var(--uv-raised));
+      color: var(--ui-foreground);
+    }
+  }
+
+  [data-slot="tooltip-content"] {
+    border: none;
+    border-radius: calc(var(--ui-radius) - 2px);
+    background: linear-gradient(to bottom, color-mix(in oklab, var(--ui-foreground) 88%, var(--ui-background)), var(--ui-foreground));
+    color: var(--ui-background);
+    box-shadow: var(--uv-shadow-md);
+    transform-origin: var(--transform-origin, center bottom);
+    transition:
+      opacity 120ms ease,
+      scale var(--uv-spring-snappy-duration) var(--uv-spring-snappy);
+
+    &[data-starting-style],
+    &[data-ending-style] {
+      opacity: 0;
+      scale: 0.9;
+    }
+  }
+
+  /* Dialogs: lift in on a gentle spring over a soft, blurred backdrop. */
+  :is([data-slot="dialog-content"], [data-slot="alert-dialog-content"]) {
+    border: 1px solid var(--ui-border);
+    border-radius: calc(var(--ui-radius) + 6px);
+    background: var(--uv-raised);
+    box-shadow: var(--uv-inset), var(--uv-shadow-lg);
+    transition:
+      opacity 180ms ease,
+      scale var(--uv-spring-gentle-duration) var(--uv-spring-gentle),
+      translate var(--uv-spring-gentle-duration) var(--uv-spring-gentle);
+
+    &[data-starting-style],
+    &[data-ending-style] {
+      opacity: 0;
+      scale: 0.94;
+      translate: 0 10px;
+    }
+
+    &[data-ending-style] {
+      transition-duration: 150ms;
+      transition-timing-function: ease-in;
+    }
+  }
+
+  :is([data-slot="dialog-backdrop"], [data-slot="alert-dialog-backdrop"], [data-slot="drawer-backdrop"]) {
+    background: var(--ui-overlay);
+    backdrop-filter: blur(3px);
+    transition: opacity 220ms ease;
+
+    &[data-starting-style],
+    &[data-ending-style] {
+      opacity: 0;
+    }
+  }
+
+  [data-slot="drawer-content"] {
+    border-color: var(--ui-border);
+    background: var(--uv-raised);
+    box-shadow: var(--uv-inset), var(--uv-shadow-lg);
+  }
+
+  /* Toasts: raised cards; UI SDK owns their stacking and swipe. */
+  [data-slot="toast"] {
+    border-radius: calc(var(--ui-radius) + 4px);
+    background: var(--uv-raised);
+    box-shadow: var(--uv-inset), var(--uv-shadow-lg);
+  }
+
+  /* Panels that open in place grow to their measured height on a spring. */
+  [data-slot="accordion-panel"] {
+    overflow: hidden;
+    height: var(--accordion-panel-height, auto);
+    transition:
+      height var(--uv-spring-snappy-duration) var(--uv-spring-snappy),
+      opacity 180ms ease;
+
+    &[data-starting-style],
+    &[data-ending-style] {
+      height: 0;
+      opacity: 0;
+    }
+  }
+
+  [data-slot="collapsible-panel"] {
+    overflow: hidden;
+    height: var(--collapsible-panel-height, auto);
+    transition:
+      height var(--uv-spring-snappy-duration) var(--uv-spring-snappy),
+      opacity 180ms ease;
+
+    &[data-starting-style],
+    &[data-ending-style] {
+      height: 0;
+      opacity: 0;
+    }
+  }
+
+  [data-slot="accordion-item"] {
+    border-color: var(--ui-border);
+  }
+
+  [data-slot="tabs-panel"] {
+    animation: uv-rise 260ms var(--uv-spring-snappy);
+  }
+
+  @keyframes uv-rise {
+    from {
+      opacity: 0;
+      translate: 0 4px;
+    }
+  }
+
+  /* Calendars and command palettes: rounded cells with a raised selection. */
+  [data-slot="calendar-day"] {
+    border-radius: calc(var(--ui-radius) - 3px);
+    transition: background-color 90ms ease, scale var(--uv-spring-snappy-duration) var(--uv-spring-snappy);
+
+    &:active:not([data-disabled]) {
+      scale: 0.92;
+    }
+
+    &[data-selected] {
+      background: linear-gradient(to bottom, color-mix(in oklab, var(--ui-primary) 86%, white), var(--ui-primary));
+      box-shadow: 0 2px 6px -2px color-mix(in oklab, var(--ui-primary) 60%, transparent);
+    }
+  }
+
+  [data-slot="command"] {
+    border-radius: calc(var(--ui-radius) + 4px);
+    background: var(--uv-raised);
+    box-shadow: var(--uv-inset), var(--uv-shadow-md);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    [data-slot] {
+      animation-duration: 1ms !important;
+    }
+  }
+
+  /* An icon-only close button (it carries an aria-label) sits in the panel's top corner. */
+  :is([data-slot="dialog-content"], [data-slot="alert-dialog-content"], [data-slot="drawer-content"], [data-slot="popover-content"])
+    :is([data-slot="dialog-close"], [data-slot="drawer-close"], [data-slot="popover-close"])[aria-label] {
+    position: absolute;
+    inset-block-start: calc(var(--ui-spacing) * 3);
+    inset-inline-end: calc(var(--ui-spacing) * 3);
+    width: calc(var(--ui-spacing) * 8);
+    height: calc(var(--ui-spacing) * 8);
+    padding: 0;
+    border-color: transparent;
+    background: transparent;
+    box-shadow: none;
+    color: var(--ui-muted-foreground);
+
+    &:hover:not([data-disabled]) {
+      background: var(--ui-muted);
+      box-shadow: none;
+      color: var(--ui-foreground);
+    }
+  }
+}

@@ -1,1 +1,1 @@
-{ "extends": "../../tsconfig.base.json", "compilerOptions": { "jsx": "preserve", "jsxImportSource": "solid-js", "strict": false }, "include": ["src"] }
+{ "extends": "../../tsconfig.base.json", "compilerOptions": { "jsx": "preserve", "jsxImportSource": "@solidjs/web", "strict": false, "experimentalDecorators": true }, "include": ["src"] }

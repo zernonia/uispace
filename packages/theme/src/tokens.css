@@ -1,0 +1,54 @@
+/* uiverse tokens: soft & tactile. Overrides UI SDK's --ui-* tokens and adds --uv-* ones. */
+@layer uiverse {
+  :where(:root, :host) {
+    color-scheme: light dark;
+
+    /* Warm neutrals, one indigo accent. */
+    --ui-background: light-dark(oklch(0.992 0.003 85), oklch(0.185 0.008 275));
+    --ui-foreground: light-dark(oklch(0.235 0.012 60), oklch(0.965 0.004 85));
+    --ui-muted: light-dark(oklch(0.962 0.006 85), oklch(0.245 0.01 275));
+    --ui-muted-foreground: light-dark(oklch(0.52 0.012 60), oklch(0.72 0.01 275));
+    --ui-border: light-dark(oklch(0.915 0.008 80), oklch(0.3 0.012 275));
+    --ui-input: light-dark(oklch(0.87 0.01 80), oklch(0.36 0.014 275));
+    --ui-primary: light-dark(oklch(0.53 0.2 277), oklch(0.68 0.16 277));
+    --ui-primary-foreground: oklch(0.99 0.004 277);
+    --ui-destructive: light-dark(oklch(0.58 0.2 25), oklch(0.7 0.17 23));
+    --ui-ring: light-dark(oklch(0.53 0.2 277 / 0.22), oklch(0.68 0.16 277 / 0.32));
+    --ui-ring-border: light-dark(oklch(0.53 0.2 277 / 0.7), oklch(0.68 0.16 277 / 0.8));
+    --ui-overlay: light-dark(oklch(0.25 0.02 60 / 0.28), oklch(0.08 0.01 275 / 0.6));
+
+    --ui-radius: 10px;
+    --ui-spacing: 0.25rem;
+    --ui-font-size: 0.875rem;
+    --ui-line-height: 1.5;
+    --ui-font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+    /* Surfaces: a lit top edge and layered, warm shadows. */
+    --uv-surface: var(--ui-background);
+    --uv-raised: light-dark(oklch(1 0 0), oklch(0.225 0.01 275));
+    --uv-highlight: light-dark(oklch(1 0 0 / 0.9), oklch(1 0 0 / 0.07));
+    --uv-shade: light-dark(oklch(0.3 0.03 60 / 0.07), oklch(0 0 0 / 0.35));
+    --uv-shadow-sm: 0 1px 1px var(--uv-shade), 0 2px 4px -2px var(--uv-shade);
+    --uv-shadow-md: 0 1px 2px var(--uv-shade), 0 4px 10px -2px var(--uv-shade), 0 10px 24px -10px var(--uv-shade);
+    --uv-shadow-lg: 0 1px 2px var(--uv-shade), 0 8px 20px -6px var(--uv-shade), 0 24px 56px -16px light-dark(oklch(0.3 0.03 60 / 0.18), oklch(0 0 0 / 0.55));
+    --uv-inset: inset 0 1px 0 var(--uv-highlight);
+    --uv-well: inset 0 1px 2px light-dark(oklch(0.3 0.03 60 / 0.06), oklch(0 0 0 / 0.3));
+    --ui-shadow: var(--uv-shadow-lg);
+
+    /* Springs, generated from UI SDK's solveSpring (see scripts/springs.mjs). */
+    --uv-spring-snappy: linear(0, 0.0499, 0.1634, 0.3016, 0.4407, 0.5677, 0.6766, 0.7657, 0.8358, 0.8892, 0.9285, 0.9565, 0.9759, 0.9887, 0.9967, 1.0014, 1.0039, 1.0049, 1.005, 1.0046, 1.004, 1.0032, 1.0026, 1.002, 1.0014, 1.001, 1);
+    --uv-spring-snappy-duration: 423ms;
+    --uv-spring-bouncy: linear(0, 0.028, 0.1002, 0.2011, 0.3177, 0.4395, 0.5588, 0.6698, 0.7689, 0.8539, 0.9241, 0.9796, 1.0215, 1.0511, 1.0701, 1.0803, 1.0835, 1.0815, 1.0756, 1.0673, 1.0576, 1.0474, 1.0374, 1.0281, 1.0198, 1.0126, 1.0067, 1.0019, 0.9984, 0.9959, 0.9942, 0.9933, 0.993, 0.9932, 0.9936, 0.9943, 0.9951, 0.996, 0.9968, 0.9976, 0.9983, 0.9989, 0.9994, 0.9998, 1);
+    --uv-spring-bouncy-duration: 720ms;
+    --uv-spring-gentle: linear(0, 0.0193, 0.068, 0.1349, 0.2118, 0.2927, 0.3734, 0.451, 0.5237, 0.5904, 0.6507, 0.7043, 0.7515, 0.7926, 0.8281, 0.8585, 0.8843, 0.9061, 0.9242, 0.9394, 0.9519, 0.9621, 0.9704, 0.9772, 0.9826, 0.9869, 0.9903, 0.993, 0.9951, 0.9966, 0.9979, 0.9987, 0.9994, 0.9999, 1);
+    --uv-spring-gentle-duration: 557ms;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :where(:root, :host) {
+      --uv-spring-snappy-duration: 0ms;
+      --uv-spring-bouncy-duration: 0ms;
+      --uv-spring-gentle-duration: 0ms;
+    }
+  }
+}

@@ -1,4 +1,4 @@
-import { createSignal, For, Show, Index, onMount, onCleanup } from 'solid-js'
+import { createSignal, For, Show, onSettled, flush } from 'solid-js'
 import { bindSwipeDeck, type DeckController } from '@uiverse/core/gestures'
 import { bindSheet, type SheetController } from '@uiverse/core/gestures'
 import { bindDragDismiss } from '@uiverse/core/gestures'
@@ -13,15 +13,15 @@ export default function Demo() {
   let deckEl!: HTMLDivElement, sheetEl!: HTMLDivElement, backdropEl!: HTMLDivElement, behindEl!: HTMLDivElement, lbEl!: HTMLElement
   let deck: DeckController, sheet: SheetController, group: LayoutGroup, unbindPhoto: (() => void) | undefined
 
-  onMount(() => {
+  onSettled(() => {
     deck = bindSwipeDeck(deckEl, { onSwipe: (id) => {
       const c = cards().find((x) => x.id === id)!
       setHistory([...history(), c]); setCards(cards().filter((x) => x.id !== id))
     } })
     sheet = bindSheet(sheetEl, { snaps: SNAPS, backdrop: backdropEl, behind: behindEl, onSnap: setSnap })
-    group = createLayoutGroup(lbEl, () => {})
+    group = createLayoutGroup(lbEl, () => flush())
+    return () => { deck?.destroy(); sheet?.destroy(); group?.destroy(); unbindPhoto?.() }
   })
-  onCleanup(() => { deck?.destroy(); sheet?.destroy(); group?.destroy(); unbindPhoto?.() })
 
   const undo = () => { const h = history(); const c = h[h.length - 1]; if (!c) return; setHistory(h.slice(0, -1)); setCards([c, ...cards()]) }
   const photo = () => photos.find((p) => p.id === selected())!
@@ -63,7 +63,7 @@ export default function Demo() {
           </div>
         </div>
         <div class="row">
-          <Index each={snapLabels}>{(l, i) => <button aria-pressed={snap() === i} onClick={() => sheet.snapTo(i)}>{l()}</button>}</Index>
+          <For each={snapLabels} keyed={false}>{(l, i) => <button aria-pressed={snap() === i} onClick={() => sheet.snapTo(i)}>{l()}</button>}</For>
         </div>
       </section>
 

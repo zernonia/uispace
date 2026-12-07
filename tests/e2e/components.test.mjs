@@ -1,0 +1,98 @@
+// Every UI SDK component example, in all six frameworks, under @uiverse/theme:
+// it mounts, renders its parts, logs no errors, and the interactive ones respond to a real mouse.
+import { test, before, after } from 'node:test'
+import assert from 'node:assert/strict'
+import { startBrowser, wait } from './helpers.mjs'
+
+const FRAMEWORKS = ['react', 'vue', 'svelte', 'solid', 'angular', 'web']
+let b
+before(async () => { b = await startBrowser() })
+after(() => b.close())
+
+const open = async (fw) => {
+  b.errors.length = 0
+  await b.page.goto(b.url(`components.html?fw=${fw}`))
+  await b.page.waitForSelector('body[data-ready]', { timeout: 30000 })
+  await wait(300)
+}
+
+/** Real mouse press on the visible element inside a card whose own text is `text`. */
+async function press(card, text) {
+  const point = await b.page.evaluate((card, text) => {
+    const scope = document.getElementById(card)
+    const el = [...scope.querySelectorAll('button, [role=button], [role=tab], [role=switch], a, [data-slot]')]
+      .filter((e) => e.checkVisibility() && e.textContent.trim() === text)
+      .sort((a, b) => a.contains(b) ? 1 : b.contains(a) ? -1 : 0)[0]
+    if (!el) return null
+    el.scrollIntoView({ block: 'center' })
+    const r = el.getBoundingClientRect()
+    return [r.x + r.width / 2, r.y + r.height / 2]
+  }, card, text)
+  assert.ok(point, `${card}: no visible "${text}"`)
+  await b.page.mouse.click(...point)
+}
+
+const shown = (slot) => b.page.evaluate((slot) =>
+  [...document.querySelectorAll(`[data-slot="${slot}"]`)].some((e) => e.checkVisibility() && !e.hasAttribute('data-ending-style')), slot)
+const until = async (fn, ms = 1500) => { const end = Date.now() + ms; while (Date.now() < end) { if (await fn()) return true; await wait(50) } return fn() }
+
+for (const fw of FRAMEWORKS) {
+  test(`${fw}: all components mount with their parts and no errors`, async () => {
+    await open(fw)
+    const r = await b.page.evaluate(() => ({
+      ready: Number(document.body.dataset.ready),
+      cards: document.querySelectorAll('.card').length,
+      failed: [...document.querySelectorAll('[data-error]')].map((e) => e.id),
+      bare: [...document.querySelectorAll('.frame')].filter((f) => !f.querySelector('[data-slot]')).map((f) => f.closest('.card').id),
+    }))
+    assert.equal(r.cards, 55)
+    assert.deepEqual(r.failed, [])
+    assert.equal(r.ready, r.cards)
+    assert.deepEqual(r.bare, [])
+    assert.deepEqual(b.errors, [])
+  })
+
+  test(`${fw}: overlays open and close with a real mouse`, async () => {
+    await open(fw)
+    for (const [card, label, slot] of [
+      ['dialog', 'Share', 'dialog-content'],
+      ['alert-dialog', 'Delete Project', 'alert-dialog-content'],
+      ['popover', 'Share', 'popover-content'],
+      ['menu', 'Edit', 'menu-content'],
+      ['drawer', 'Open Drawer', 'drawer-content'],
+    ]) {
+      await press(card, label)
+      assert.ok(await until(() => shown(slot)), `${card} opens`)
+      await b.page.keyboard.press('Escape')
+      assert.ok(await until(async () => !(await shown(slot))), `${card} closes`)
+    }
+    assert.deepEqual(b.errors, [])
+  })
+
+  test(`${fw}: controls respond to a real mouse`, async () => {
+    await open(fw)
+    const attr = (sel, name) => b.page.$eval(sel, (e, name) => e.hasAttribute(name), name)
+
+    const [x, y] = await b.page.$eval('#switch [data-slot=switch]', (e) => {
+      e.scrollIntoView({ block: 'center' })
+      const r = e.getBoundingClientRect()
+      return [r.x + r.width / 2, r.y + r.height / 2]
+    })
+    await b.page.mouse.click(x, y)
+    assert.ok(await until(() => attr('#switch [data-slot=switch]', 'data-checked')), 'switch turns on')
+
+    await press('tabs', 'Security')
+    assert.ok(await until(() => b.page.$eval('#tabs', (c) => [...c.querySelectorAll('[data-slot=tabs-tab]')].find((t) => t.textContent.trim() === 'Security')?.hasAttribute('data-selected'))), 'tab selects')
+
+    await press('accordion', 'What is your return policy?')
+    assert.ok(await until(() => b.page.$eval('#accordion', (c) => c.querySelectorAll('[data-slot=accordion-item][data-open]').length >= 1)), 'accordion opens')
+
+    await press('select', 'Pro')
+    assert.ok(await until(() => shown('select-content')), 'select opens')
+    await b.page.keyboard.press('Escape')
+
+    await press('toast', 'Create Event')
+    assert.ok(await until(() => shown('toast')), 'toast appears')
+    assert.deepEqual(b.errors, [])
+  })
+}

@@ -1,0 +1,359 @@
+/* Buttons, inputs and toggles: a lit top edge, a soft drop, and a spring when pressed. */
+@layer uiverse {
+  /* Plain <button>s inside helper rows, or any container marked data-uv-plain, look like Button.
+     UI SDK styles these parts itself; this gives the same base to the few it leaves bare. */
+  :is(
+    :where([data-slot="controls"], [data-slot="row"], [data-uv-plain]) > button:not([data-slot]),
+    [data-slot="image-cropper-flip"],
+    [data-slot="image-cropper-rotate"],
+    [data-slot="image-cropper-zoom-in"],
+    [data-slot="image-cropper-zoom-out"],
+    [data-slot="image-cropper-reset"]
+  ) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: calc(var(--ui-spacing) * 1.5);
+    border: 1px solid var(--ui-input);
+    color: var(--ui-foreground);
+    font: inherit;
+    font-size: var(--ui-font-size);
+    font-weight: 500;
+    white-space: nowrap;
+    cursor: pointer;
+    user-select: none;
+
+    &:disabled, &[data-disabled] {
+      opacity: 0.5;
+      cursor: default;
+    }
+
+    &[aria-pressed="true"] {
+      background: var(--ui-muted);
+      box-shadow: var(--uv-well);
+    }
+  }
+
+  :is(
+    [data-slot="button"],
+    [data-slot="toggle"],
+    [data-slot="dialog-trigger"],
+    [data-slot="dialog-close"],
+    [data-slot="alert-dialog-trigger"],
+    [data-slot="alert-dialog-close"],
+    [data-slot="drawer-trigger"],
+    [data-slot="drawer-close"],
+    [data-slot="combobox-trigger"],
+    [data-slot="tooltip-trigger"],
+    [data-slot="popover-trigger"],
+    [data-slot="popover-close"],
+    [data-slot="menu-trigger"],
+    [data-slot="toast-action"],
+    [data-slot="file-input-trigger"],
+    [data-slot="carousel-previous"],
+    [data-slot="carousel-next"],
+    :where([data-slot="controls"], [data-slot="row"], [data-uv-plain]) > button:not([data-slot]),
+    [data-slot="image-cropper-flip"],
+    [data-slot="image-cropper-rotate"],
+    [data-slot="image-cropper-zoom-in"],
+    [data-slot="image-cropper-zoom-out"],
+    [data-slot="image-cropper-reset"]
+  ) {
+    height: calc(var(--ui-spacing) * 9);
+    padding-inline: calc(var(--ui-spacing) * 3.5);
+    border-color: var(--ui-border);
+    border-radius: var(--ui-radius);
+    background: linear-gradient(to bottom, var(--uv-raised), var(--ui-background));
+    box-shadow: var(--uv-inset), var(--uv-shadow-sm);
+    transition:
+      scale var(--uv-spring-snappy-duration) var(--uv-spring-snappy),
+      box-shadow 160ms ease,
+      background-color 160ms ease;
+
+    &:hover:not([data-disabled]) {
+      background: linear-gradient(to bottom, var(--uv-raised), var(--ui-muted));
+      box-shadow: var(--uv-inset), var(--uv-shadow-md);
+    }
+
+    &:active:not([data-disabled]) {
+      scale: 0.96;
+      box-shadow: var(--uv-well);
+    }
+
+    &:focus-visible {
+      outline: none;
+      box-shadow: var(--uv-inset), var(--uv-shadow-sm), 0 0 0 4px var(--ui-ring);
+      border-color: var(--ui-ring-border);
+    }
+
+    &[data-variant="solid"] {
+      border-color: color-mix(in oklab, var(--ui-primary) 80%, black);
+      background: linear-gradient(to bottom, color-mix(in oklab, var(--ui-primary) 86%, white), var(--ui-primary));
+      box-shadow:
+        inset 0 1px 0 oklch(1 0 0 / 0.28),
+        0 1px 2px color-mix(in oklab, var(--ui-primary) 30%, transparent),
+        0 4px 12px -4px color-mix(in oklab, var(--ui-primary) 55%, transparent);
+
+      &:hover:not([data-disabled]) {
+        background: linear-gradient(to bottom, color-mix(in oklab, var(--ui-primary) 78%, white), color-mix(in oklab, var(--ui-primary) 94%, white));
+      }
+
+      &:active:not([data-disabled]) {
+        box-shadow: inset 0 2px 4px color-mix(in oklab, var(--ui-primary) 60%, black);
+      }
+    }
+
+    &[data-variant="destructive"] {
+      background: linear-gradient(to bottom, var(--uv-raised), color-mix(in oklab, var(--ui-destructive) 8%, var(--ui-background)));
+    }
+
+    &[data-variant="ghost"] {
+      border-color: transparent;
+      background: transparent;
+      box-shadow: none;
+
+      &:hover:not([data-disabled]) {
+        background: var(--ui-muted);
+        box-shadow: none;
+      }
+    }
+  }
+
+  /* Text fields sit in a shallow well; focus glows instead of outlining. */
+  :is(
+    [data-slot="input"],
+    [data-slot="textarea"],
+    [data-slot="select-trigger"],
+    [data-slot="combobox-input"],
+    [data-slot="autocomplete-input"],
+    [data-slot="date-input"],
+    [data-slot="time-input"],
+    [data-slot="number-input-group"],
+    [data-slot="password-input"],
+    [data-slot="token-input-host"],
+    [data-slot="date-picker-input"],
+    [data-slot="color-picker-input"],
+    [data-slot="otp-input-slot"]
+  ) {
+    border-color: var(--ui-input);
+    border-radius: var(--ui-radius);
+    background: var(--ui-background);
+    box-shadow: var(--uv-well);
+    transition:
+      border-color 160ms ease,
+      box-shadow 200ms ease;
+
+    &:hover:not([data-disabled], :focus-within) {
+      border-color: color-mix(in oklab, var(--ui-input) 70%, var(--ui-foreground));
+    }
+
+    &:focus-within,
+    &:focus-visible {
+      outline: none;
+      border-color: var(--ui-ring-border);
+      box-shadow: var(--uv-well), 0 0 0 4px var(--ui-ring);
+    }
+
+    &[data-invalid] {
+      border-color: var(--ui-destructive);
+    }
+  }
+
+  [data-slot="select-trigger"] {
+    background: linear-gradient(to bottom, var(--uv-raised), var(--ui-background));
+    box-shadow: var(--uv-inset), var(--uv-shadow-sm);
+  }
+
+  /* Switch: a thumb that travels on a bouncy spring and squashes while pressed. */
+  [data-slot="switch"] {
+    width: 2.375rem;
+    height: 1.375rem;
+    padding: 2px;
+    background: var(--ui-muted);
+    box-shadow: var(--uv-well);
+    transition: background-color 200ms ease, border-color 200ms ease;
+
+    &[data-checked] {
+      background: linear-gradient(to bottom, color-mix(in oklab, var(--ui-primary) 86%, white), var(--ui-primary));
+    }
+
+    &:focus-visible {
+      outline: none;
+      box-shadow: var(--uv-well), 0 0 0 4px var(--ui-ring);
+    }
+  }
+
+  [data-slot="switch-thumb"] {
+    width: 1rem;
+    height: 1rem;
+    margin-inline-start: 0;
+    background: var(--uv-raised);
+    box-shadow: 0 1px 2px oklch(0 0 0 / 0.2), 0 2px 6px -1px oklch(0 0 0 / 0.15);
+    transition:
+      translate var(--uv-spring-bouncy-duration) var(--uv-spring-bouncy),
+      width var(--uv-spring-snappy-duration) var(--uv-spring-snappy);
+
+    &[data-checked] {
+      margin-inline-start: 0;
+      background: oklch(1 0 0);
+      translate: calc(2.375rem - 2px - 4px - 1rem) 0;
+    }
+  }
+
+  [data-slot="switch"]:active:not([data-disabled]) [data-slot="switch-thumb"] {
+    width: 1.25rem;
+
+    &[data-checked] {
+      translate: calc(2.375rem - 2px - 4px - 1.25rem) 0;
+    }
+  }
+
+  :dir(rtl) [data-slot="switch-thumb"][data-checked] {
+    translate: calc((2.375rem - 2px - 4px - 1rem) * -1) 0;
+  }
+
+  /* Checkbox and radio: raised when off, filled when on, the mark pops in. */
+  :is([data-slot="checkbox"], [data-slot="radio"]) {
+    border-color: var(--ui-input);
+    background: linear-gradient(to bottom, var(--uv-raised), var(--ui-background));
+    box-shadow: var(--uv-inset), var(--uv-shadow-sm);
+    transition: background-color 160ms ease, border-color 160ms ease, scale var(--uv-spring-snappy-duration) var(--uv-spring-snappy);
+
+    &:active:not([data-disabled]) {
+      scale: 0.9;
+    }
+
+    &[data-checked] {
+      border-color: color-mix(in oklab, var(--ui-primary) 80%, black);
+      background: linear-gradient(to bottom, color-mix(in oklab, var(--ui-primary) 86%, white), var(--ui-primary));
+    }
+
+    &:focus-visible {
+      outline: none;
+      box-shadow: var(--uv-inset), 0 0 0 4px var(--ui-ring);
+    }
+  }
+
+  [data-slot="checkbox"] {
+    border-radius: calc(var(--ui-radius) * 0.5);
+  }
+
+  :is([data-slot="checkbox-indicator"], [data-slot="radio-indicator"])[data-checked] {
+    animation: uv-pop var(--uv-spring-bouncy-duration) var(--uv-spring-bouncy);
+  }
+
+  @keyframes uv-pop {
+    from {
+      scale: 0.3;
+      opacity: 0;
+    }
+  }
+
+  /* Slider: raised thumb that grows while held, track as a well. */
+  [data-slot="slider-track"] {
+    height: 0.375rem;
+    border-radius: 999px;
+    background: var(--ui-muted);
+    box-shadow: var(--uv-well);
+  }
+
+  [data-slot="slider-indicator"] {
+    border-radius: 999px;
+    background: linear-gradient(to right, color-mix(in oklab, var(--ui-primary) 75%, white), var(--ui-primary));
+  }
+
+  [data-slot="slider-thumb"] {
+    width: 1.125rem;
+    height: 1.125rem;
+    border-color: var(--ui-border);
+    background: var(--uv-raised);
+    box-shadow: var(--uv-inset), var(--uv-shadow-md);
+    transition: scale var(--uv-spring-snappy-duration) var(--uv-spring-snappy);
+
+    &:active,
+    &[data-dragging] {
+      scale: 1.18;
+    }
+  }
+
+  /* Progress and meter: a well with a gently easing fill. */
+  :is([data-slot="progress-track"], [data-slot="meter-track"]) {
+    border-radius: 999px;
+    background: var(--ui-muted);
+    box-shadow: var(--uv-well);
+    overflow: hidden;
+  }
+
+  :is([data-slot="progress-indicator"], [data-slot="meter-indicator"]) {
+    border-radius: 999px;
+    background: linear-gradient(to right, color-mix(in oklab, var(--ui-primary) 70%, white), var(--ui-primary));
+    transition: inset-inline-end var(--uv-spring-gentle-duration) var(--uv-spring-gentle), width var(--uv-spring-gentle-duration) var(--uv-spring-gentle);
+  }
+
+  /* Tabs, segmented control and toggle groups: the selected item is a raised pill. */
+  [data-slot="tabs-list"],
+  [data-slot="segmented-control"],
+  [data-slot="toggle-group"] {
+    padding: 3px;
+    border-radius: calc(var(--ui-radius) + 3px);
+    background: var(--ui-muted);
+    box-shadow: var(--uv-well);
+  }
+
+  [data-slot="tabs-list"] {
+    display: inline-flex;
+    gap: 2px;
+    border: 0;
+
+    &[data-orientation="vertical"] {
+      align-self: start;
+      border: 0;
+    }
+  }
+
+  [data-slot="tabs"][data-orientation="vertical"] {
+    align-items: start;
+  }
+
+  [data-slot="tabs-tab"] {
+    margin: 0;
+    border: 0;
+    border-radius: var(--ui-radius);
+    transition: color 160ms ease, background-color 160ms ease, box-shadow 200ms ease;
+
+    &[data-orientation="vertical"] {
+      justify-content: flex-start;
+      margin: 0;
+      border: 0;
+    }
+
+    &[data-selected] {
+      color: var(--ui-foreground);
+      background: var(--uv-raised);
+      box-shadow: var(--uv-inset), var(--uv-shadow-sm);
+    }
+  }
+
+  [data-slot="segmented-control-indicator"] {
+    border-color: transparent;
+    border-radius: var(--ui-radius);
+    background: var(--uv-raised);
+    box-shadow: var(--uv-inset), var(--uv-shadow-sm);
+    transition:
+      left var(--uv-spring-bouncy-duration) var(--uv-spring-bouncy),
+      top var(--uv-spring-bouncy-duration) var(--uv-spring-bouncy),
+      width var(--uv-spring-bouncy-duration) var(--uv-spring-bouncy),
+      height var(--uv-spring-bouncy-duration) var(--uv-spring-bouncy);
+  }
+
+  [data-slot="avatar"] {
+    border-radius: 999px;
+    box-shadow: 0 0 0 2px var(--ui-background), var(--uv-shadow-sm);
+  }
+
+  [data-slot="kbd"],
+  [data-slot="menu-shortcut"],
+  [data-slot="command-shortcut"] {
+    font-family: var(--ui-font-sans);
+  }
+}

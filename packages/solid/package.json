@@ -1,14 +1,33 @@
 {
   "name": "@uiverse/solid",
   "version": "0.0.0",
-  "description": "uiverse adapter for Solid.",
+  "description": "uiverse adapter for Solid 2.",
   "license": "MIT",
   "type": "module",
   "sideEffects": false,
-  "files": ["dist"],
-  "exports": { ".": { "types": "./dist/index.d.ts", "import": "./dist/index.js" } },
-  "scripts": { "build": "tsdown", "typecheck": "tsc -p tsconfig.json" },
-  "dependencies": { "@uiverse/core": "workspace:*" },
-  "peerDependencies": { "solid-js": ">=1.8", "solid-transition-group": ">=0.3" },
-  "devDependencies": { "solid-js": "^1.9.0", "solid-transition-group": "^0.3.0" }
+  "files": [
+    "dist"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsdown",
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "@uiverse/core": "workspace:*",
+    "@solid-primitives/transition-group": "^2.0.0"
+  },
+  "peerDependencies": {
+    "solid-js": "^2.0.0",
+    "@solidjs/web": "^2.0.0"
+  },
+  "devDependencies": {
+    "solid-js": "^2.0.5",
+    "@solidjs/web": "^2.0.5"
+  }
 }

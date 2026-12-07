@@ -21,9 +21,10 @@ UI SDK (reads gestures) · anime.js (runs motion)
 | `@uiverse/react` | `Motion`, `Presence` |
 | `@uiverse/vue` | `Motion`, `Presence` |
 | `@uiverse/svelte` | `motion` attachment, `motionExit` transition |
-| `@uiverse/solid` | `Motion`, `Presence`, `createMotionPrimitive` |
+| `@uiverse/solid` | `Motion`, `Presence`, `motion` (Solid 2) |
 | `@uiverse/angular` | `MotionDirective` (`[uiMotion]`, exits via `animate.leave`) |
 | `@uiverse/web` | `<ui-motion>` (`defineUiMotion()`) |
+| `@uiverse/theme` | One stylesheet (soft & tactile, spring motion) that styles UI SDK's 55 components identically in all six frameworks: `import "@uiverse/theme"` |
 
 ## Develop
 
@@ -31,7 +32,8 @@ UI SDK (reads gestures) · anime.js (runs motion)
 pnpm install
 pnpm build              # all packages
 pnpm typecheck
-pnpm dev                # playground: motion (index.html) and gestures (gestures.html)
+pnpm dev                # playground: motion (index.html), gestures (gestures.html), components (components.html?fw=react|vue|svelte|solid|angular|web)
+pnpm examples           # refresh the 55 component examples × 6 frameworks from UI SDK's docs
 pnpm test               # build + playground + real-mouse browser tests in all six frameworks
 ```
 
@@ -40,3 +42,5 @@ Browser tests use headless Chrome; set `CHROME_PATH` if it is not at `/usr/bin/g
 ## License
 
 MIT for everything in this repository.
+
+Component examples in `apps/playground/src/components` come from [UI SDK](https://github.com/vercel-labs/ui)'s docs (MIT).
