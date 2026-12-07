@@ -1,7 +1,8 @@
 // Generated from registry/swipe-deck/swipe-deck.spec.mjs: edit the spec, then run `pnpm generate`.
 // A stack of cards you throw left or right; the stack behind follows your drag and undo flies a card back in.
-// Fill a slot with <ng-template #card let-item>…</ng-template> inside <uv-swipe-deck>.
-import { afterNextRender, Component, contentChild, DestroyRef, ElementRef, effect, inject, input, output, signal, TemplateRef } from '@angular/core'
+// Slot "card": <ng-template #card let-item>…</ng-template>
+// Slot "empty": an element with slot="empty"
+import { afterNextRender, ChangeDetectorRef, Component, contentChild, DestroyRef, ElementRef, effect, inject, input, output, signal, TemplateRef } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
 import { createSwipeDeck, type SwipeDeckItem, type SwipeDeckSwipe } from '@uiverse/core/swipe-deck'
 
@@ -24,11 +25,9 @@ import { createSwipeDeck, type SwipeDeckItem, type SwipeDeckSwipe } from '@uiver
         }
         @if (state().cards.length === 0) {
           <p data-slot="swipe-deck-empty">
-            @if (emptyTemplate(); as template) {
-              <ng-container *ngTemplateOutlet="template" />
-            } @else {
+            <ng-content select="[slot=empty]">
               That’s every card.
-            }
+            </ng-content>
           </p>
         }
       </div>
@@ -45,7 +44,6 @@ export class SwipeDeck {
   readonly swipe = output<SwipeDeckSwipe>()
   readonly undo = output<SwipeDeckSwipe>()
   readonly cardTemplate = contentChild<TemplateRef<{ $implicit: SwipeDeckItem }>>('card')
-  readonly emptyTemplate = contentChild<TemplateRef<unknown>>('empty')
 
   protected readonly controller = createSwipeDeck({
     items: [] as SwipeDeckItem[],

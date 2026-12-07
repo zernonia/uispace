@@ -42,7 +42,7 @@ users copy for each framework:
 | Angular | `swipe-deck.ts` (`<uv-swipe-deck>`) | `<ng-template #card let-item>` | `(swipe)` |
 | Web Components | `swipe-deck.ts` (`<uv-swipe-deck>`) | `renderCard` property | `swipe` CustomEvent |
 
-So far: **swipe deck**.
+So far: **swipe deck**, **sheet** (bottom sheet with snap points) and **lightbox** (photo grid that opens with a morph and drags shut). Slots without an argument are plain content: `children`/`<slot>`/`<ng-content>`, or child elements with `slot="name"` for Web Components.
 
 ## Develop
 

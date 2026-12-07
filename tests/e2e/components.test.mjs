@@ -45,7 +45,7 @@ for (const fw of FRAMEWORKS) {
       failed: [...document.querySelectorAll('[data-error]')].map((e) => e.id),
       bare: [...document.querySelectorAll('.frame')].filter((f) => !f.querySelector('[data-slot]')).map((f) => f.closest('.card').id),
     }))
-    assert.equal(r.cards, 56) // 55 UI SDK examples + uiverse's swipe deck
+    assert.equal(r.cards, 58) // 55 UI SDK examples + 3 uiverse components
     assert.deepEqual(r.failed, [])
     assert.equal(r.ready, r.cards)
     assert.deepEqual(r.bare, [])

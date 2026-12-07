@@ -1,0 +1,133 @@
+// Generated from registry/lightbox/lightbox.spec.mjs: edit the spec, then run `pnpm generate`.
+// A grid of photos; one opens by growing out of its tile, and drags away to shrink back into it.
+// <uv-lightbox>: set `items` as properties, listen for "openchange" (the event's detail).
+import { createLightbox, type LightboxItem } from '@uiverse/core/lightbox'
+import { attr, keyed, slotted, toggle } from '@uiverse/web/render'
+
+export class LightboxElement extends HTMLElement {
+
+  #given?: Node[]
+  #controller = createLightbox({
+    items: [] as LightboxItem[],
+    onOpenChange: (detail) => this.dispatchEvent(new CustomEvent('openchange', { detail })),
+  })
+  #unsubscribe?: () => void
+
+  #items: LightboxItem[] = [] as LightboxItem[]
+  get items(): LightboxItem[] { return this.#items }
+  set items(value: LightboxItem[]) {
+    this.#items = value
+    this.#controller.setItems(value)
+  }
+
+  connectedCallback() {
+    if (this.#unsubscribe) return
+    const controller = this.#controller
+    // Children the page put inside the element fill its slots.
+    const given = (this.#given ??= [...this.childNodes])
+    let state = controller.getState()
+    let root!: HTMLElement
+    const n0 = document.createElement('div')
+    n0.setAttribute('data-slot', "lightbox")
+    root = n0
+    const n1 = document.createElement('div')
+    n1.setAttribute('data-slot', "lightbox-grid")
+    const n2 = document.createComment('each')
+    const n2list = keyed(n2, (item: any) => item.id, (item: any) => {
+      const n3 = document.createElement('div')
+      n3.setAttribute('data-slot', "lightbox-cell")
+      const n4 = document.createComment('if')
+      const n4show = toggle(n4, () => {
+        const n5 = document.createElement('button')
+        n5.setAttribute('type', "button")
+        n5.setAttribute('data-slot', "lightbox-tile")
+        n5.addEventListener('click', () => controller.open(item.id))
+        const n6 = document.createComment('if')
+        const n6show = toggle(n6, () => {
+          const n7 = document.createElement('img')
+          n7.setAttribute('alt', "")
+          n7.setAttribute('draggable', "false")
+          return { nodes: [n7], update: () => {
+            attr(n7, 'src', item.src)
+          } }
+        }, undefined)
+        n5.append(n6)
+        return { nodes: [n5], update: () => {
+          attr(n5, 'aria-label', item.title)
+          n5.style.setProperty('--lightbox-color', String(item.color ?? ''))
+          n6show(Boolean(item.src))
+        } }
+      }, undefined)
+      n3.append(n4)
+      const update = (next: any) => {
+        item = next
+        attr(n3, 'data-id', item.id)
+        n4show(Boolean(!state.isOpen || state.current.id !== item.id))
+      }
+      update(item)
+      return { node: n3, update }
+    })
+    n1.append(n2)
+    n0.append(n1)
+    const n8 = document.createComment('if')
+    const n8show = toggle(n8, () => {
+      const n9 = document.createElement('div')
+      n9.setAttribute('data-slot', "lightbox-overlay")
+      const n10 = document.createElement('div')
+      n10.setAttribute('data-slot', "lightbox-backdrop")
+      n10.addEventListener('click', () => controller.close())
+      n9.append(n10)
+      const n11 = document.createElement('figure')
+      n11.setAttribute('data-slot', "lightbox-photo")
+      const n12 = document.createComment('if')
+      const n12show = toggle(n12, () => {
+        const n13 = document.createElement('img')
+        n13.setAttribute('draggable', "false")
+        return { nodes: [n13], update: () => {
+          attr(n13, 'src', state.current.src)
+          attr(n13, 'alt', state.current.title)
+        } }
+      }, undefined)
+      n11.append(n12)
+      const n14 = document.createElement('figcaption')
+      n14.setAttribute('data-slot', "lightbox-caption")
+      const n15 = document.createTextNode('')
+      n14.append(n15)
+      n11.append(n14)
+      n9.append(n11)
+      const n16 = document.createElement('button')
+      n16.setAttribute('type', "button")
+      n16.setAttribute('data-slot', "lightbox-close")
+      n16.setAttribute('aria-label', "Close")
+      n16.addEventListener('click', () => controller.close())
+      const n17 = document.createTextNode("×")
+      n16.append(n17)
+      n9.append(n16)
+      return { nodes: [n9], update: () => {
+        n11.style.setProperty('--lightbox-color', String(state.current.color ?? ''))
+        n12show(Boolean(state.current.src))
+        n15.data = String(state.current.title ?? '')
+      } }
+    }, undefined)
+    n0.append(n8)
+    const update = () => {
+      state = controller.getState()
+      n2list(state.items)
+      n8show(Boolean(state.isOpen))
+    }
+    update()
+    this.replaceChildren(n0)
+    this.#unsubscribe = controller.subscribe(update)
+    controller.mount(root, () => {})
+  }
+
+  disconnectedCallback() {
+    this.#unsubscribe?.()
+    this.#unsubscribe = undefined
+    this.#controller.destroy()
+  }
+}
+
+export function defineLightbox(tag = 'uv-lightbox') {
+  if (!customElements.get(tag)) customElements.define(tag, LightboxElement)
+}

@@ -10,6 +10,7 @@ const registry = join(root, 'registry')
 const out = join(registry, 'generated')
 
 const cap = (s) => s[0].toUpperCase() + s.slice(1)
+const VOID = new Set(['img', 'input', 'br', 'hr', 'source', 'meta', 'link', 'area', 'col', 'embed', 'track', 'wbr'])
 const BOOLEAN = new Set(['disabled', 'hidden', 'checked', 'inert'])
 const indent = (s, n) => s.split('\n').map((l) => (l ? ' '.repeat(n) + l : l)).join('\n')
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
@@ -30,6 +31,17 @@ function parts(props) {
 }
 
 const slotOf = (spec, name) => spec.slots.find((s) => s.name === name)
+const opt = (p) => (p.optional ? '?' : '')
+// React and Solid: a slot with no argument is a node prop (`children` for the default slot);
+// one that passes an argument is a render prop.
+const slotProp = (name) => (name === 'default' ? 'children' : name)
+const jsxSlotType = (s, node) => (s.arg ? `render${cap(s.name)}?: (${s.arg.name}: ${s.arg.type}) => ${node}` : `${slotProp(s.name)}?: ${node}`)
+const jsxSlot = (n, frag) => (!n.arg && !n.fallback.length ? `{props.${slotProp(n.name)}}` : n.arg
+  ? `{props.render${cap(n.name)} ? props.render${cap(n.name)}(${n.arg}) : (\n${indent(frag(n.fallback), 2)}\n)}`
+  : `{props.${slotProp(n.name)} ?? (\n${indent(frag(n.fallback), 2)}\n)}`)
+const lower = (s) => s.toLowerCase()
+// Angular and Web Components create the controller before inputs arrive.
+const blank = (p) => (p.optional ? 'undefined' : p.type.endsWith('[]') ? `[] as ${p.type}` : `undefined as unknown as ${p.type}`)
 
 // ---------------------------------------------------------------- markup emitters (JSX, Vue, Svelte, Angular)
 
@@ -44,6 +56,7 @@ function markup(node, f) {
       const p = parts(node.props)
       const open = [node.tag, ...f.attrs(p)].join(' ')
       const kids = node.children.map((c) => markup(c, f))
+      if (VOID.has(node.tag)) return `<${open} />`
       if (!kids.length) return `<${open}></${node.tag}>`
       const inline = kids.every((k) => !k.includes('\n')) && kids.join('').length < 60
       return inline ? `<${open}>${kids.join('')}</${node.tag}>` : `<${open}>\n${indent(kids.join('\n'), 2)}\n</${node.tag}>`
@@ -70,7 +83,7 @@ function react(spec) {
     ],
     each: (n) => `{${n.list}.map((${n.item}) => (\n${indent(markup(n.body, f).replace(/^<(\S+)/, `<$1 key={${n.key}}`), 2)}\n))}`,
     when: (n) => `{${n.cond} ? (\n${indent(frag(n.then), 2)}\n) : ${n.else.length ? `(\n${indent(frag(n.else), 2)}\n)` : 'null'}}`,
-    slot: (n) => `{props.render${cap(n.name)} ? props.render${cap(n.name)}(${n.arg ?? ''}) : (\n${indent(frag(n.fallback), 2)}\n)}`,
+    slot: (n) => jsxSlot(n, frag),
   }
   const frag = (list) => (list.length === 1 && typeof list[0] === 'string' ? `'${list[0].replace(/'/g, "\\'")}'` : list.length === 1 && list[0].t === 'el' ? markup(list[0], f) : `<>\n${indent(children(list, f), 2)}\n</>`)
   const types = spec.controller.types
@@ -78,12 +91,12 @@ function react(spec) {
 // ${header(spec)}
 // ${spec.description}
 import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from 'react'
-import { ${spec.controller.create}, type ${types.join(', type ')} } from '${spec.controller.from}'
+${spec.controller.flush ? "import { flushSync } from 'react-dom'\n" : ''}import { ${[spec.controller.create, ...types.map((t) => `type ${t}`)].join(', ')} } from '${spec.controller.from}'
 
 export interface ${N}Props {
-${spec.props.map((p) => `  ${p.name}: ${p.type}`).join('\n')}
+${spec.props.map((p) => `  ${p.name}${opt(p)}: ${p.type}`).join('\n')}
 ${spec.events.map((e) => `  on${cap(e.name)}?: (event: ${e.type}) => void`).join('\n')}
-${spec.slots.map((s) => `  render${cap(s.name)}?: (${s.arg ? `${s.arg.name}: ${s.arg.type}` : ''}) => ReactNode`).join('\n')}
+${spec.slots.map((s) => `  ${jsxSlotType(s, 'ReactNode')}`).join('\n')}
 }
 
 export function ${N}(props: ${N}Props) {
@@ -97,7 +110,7 @@ export function ${N}(props: ${N}Props) {
   })
 ${spec.props.map((p) => `  useEffect(() => controller.${p.sync}(props.${p.name}), [controller, props.${p.name}])`).join('\n')}
   useEffect(() => {
-    controller.mount(${spec.mount}.current!)
+    controller.mount(${spec.mount}.current!${spec.controller.flush ? ', () => flushSync(() => {})' : ''})
     return () => controller.destroy()
   }, [controller])
 
@@ -126,16 +139,16 @@ function vue(spec) {
       ? markup(n.then[0], f).replace(/^<(\S+)/, `<$1 v-if="${attrEsc(n.cond)}"`)
       : `<template v-if="${attrEsc(n.cond)}">\n${indent(children(n.then, f), 2)}\n</template>` +
       (n.else.length ? `\n<template v-else>\n${indent(children(n.else, f), 2)}\n</template>` : ''),
-    slot: (n) => `<slot name="${n.name}"${n.arg ? ` :${slotOf(spec, n.name).arg.name}="${n.arg}"` : ''}>\n${indent(children(n.fallback, f), 2)}\n</slot>`,
+    slot: (n) => `<slot${n.name === 'default' ? '' : ` name="${n.name}"`}${n.arg ? ` :${slotOf(spec, n.name).arg.name}="${n.arg}"` : ''}>\n${indent(children(n.fallback, f), 2)}\n</slot>`,
   }
   const types = spec.controller.types
   return `<script setup lang="ts">
 // ${header(spec)}
 // ${spec.description}
-import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
-import { ${spec.controller.create}, type ${types.join(', type ')} } from '${spec.controller.from}'
+import { ${spec.controller.flush ? 'nextTick, ' : ''}onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
+import { ${[spec.controller.create, ...types.map((t) => `type ${t}`)].join(', ')} } from '${spec.controller.from}'
 
-const props = defineProps<{ ${spec.props.map((p) => `${p.name}: ${p.type}`).join('; ')} }>()
+const props = defineProps<{ ${spec.props.map((p) => `${p.name}${opt(p)}: ${p.type}`).join('; ')} }>()
 const emit = defineEmits<{ ${spec.events.map((e) => `${e.name}: [event: ${e.type}]`).join('; ')} }>()
 defineSlots<{ ${spec.slots.map((s) => `${s.name}?(props: { ${s.arg ? `${s.arg.name}: ${s.arg.type}` : ''} }): unknown`).join('; ')} }>()
 
@@ -148,7 +161,7 @@ const unsubscribe = controller.subscribe(() => (state.value = controller.getStat
 const ${spec.mount} = useTemplateRef<HTMLElement>('${spec.mount}')
 
 ${spec.props.map((p) => `watch(() => props.${p.name}, (value) => controller.${p.sync}(value))`).join('\n')}
-onMounted(() => controller.mount(${spec.mount}.value!))
+onMounted(() => controller.mount(${spec.mount}.value!${spec.controller.flush ? ', () => nextTick()' : ''}))
 onBeforeUnmount(() => {
   unsubscribe()
   controller.destroy()
@@ -164,6 +177,7 @@ ${indent(markup(spec.template, f), 2)}
 // ---------------------------------------------------------------- Svelte 5
 
 function svelte(spec) {
+  const sv = (name) => (name === 'default' ? 'children' : name)
   const f = {
     literal: (s) => esc(s).replace(/[{}]/g, (c) => (c === '{' ? '&#123;' : '&#125;')),
     text: (e) => `{${e}}`,
@@ -176,27 +190,27 @@ function svelte(spec) {
     ],
     each: (n) => `{#each ${n.list} as ${n.item} (${n.key})}\n${indent(markup(n.body, f), 2)}\n{/each}`,
     when: (n) => `{#if ${n.cond}}\n${indent(children(n.then, f), 2)}\n` + (n.else.length ? `{:else}\n${indent(children(n.else, f), 2)}\n` : '') + '{/if}',
-    slot: (n) => `{#if ${n.name}}\n  {@render ${n.name}(${n.arg ?? ''})}\n{:else}\n${indent(children(n.fallback, f), 2)}\n{/if}`,
+    slot: (n) => !n.fallback.length ? `{@render ${sv(n.name)}?.(${n.arg ?? ''})}` : `{#if ${sv(n.name)}}\n  {@render ${sv(n.name)}(${n.arg ?? ''})}\n{:else}\n${indent(children(n.fallback, f), 2)}\n{/if}`,
   }
   const types = spec.controller.types
   const propsType = [
-    ...spec.props.map((p) => `${p.name}: ${p.type}`),
-    ...spec.events.map((e) => `on${e.name}?: (event: ${e.type}) => void`),
-    ...spec.slots.map((s) => `${s.name}?: Snippet${s.arg ? `<[${s.arg.type}]>` : ''}`),
+    ...spec.props.map((p) => `${p.name}${opt(p)}: ${p.type}`),
+    ...spec.events.map((e) => `on${lower(e.name)}?: (event: ${e.type}) => void`),
+    ...spec.slots.map((s) => `${sv(s.name)}?: Snippet${s.arg ? `<[${s.arg.type}]>` : ''}`),
   ]
   return `<script lang="ts">
   // ${header(spec)}
   // ${spec.description}
-  import { onMount, untrack, type Snippet } from 'svelte'
-  import { ${spec.controller.create}, type ${types.join(', type ')} } from '${spec.controller.from}'
+  import { ${spec.controller.flush ? 'flushSync, ' : ''}onMount, untrack, type Snippet } from 'svelte'
+  import { ${[spec.controller.create, ...types.map((t) => `type ${t}`)].join(', ')} } from '${spec.controller.from}'
 
-  let { ${[...spec.props.map((p) => p.name), ...spec.events.map((e) => `on${e.name}`), ...spec.slots.map((s) => s.name)].join(', ')} }: {
+  let { ${[...spec.props.map((p) => p.name), ...spec.events.map((e) => `on${lower(e.name)}`), ...spec.slots.map((s) => sv(s.name))].join(', ')} }: {
     ${propsType.join('\n    ')}
   } = $props()
 
   const controller = ${spec.controller.create}({
     ${spec.props.map((p) => `${p.name}: untrack(() => ${p.name}),`).join('\n    ')}
-    ${spec.events.map((e) => `${e.option}: (event) => on${e.name}?.(event),`).join('\n    ')}
+    ${spec.events.map((e) => `${e.option}: (event) => on${lower(e.name)}?.(event),`).join('\n    ')}
   })
   let state = $state.raw(controller.getState())
   const unsubscribe = controller.subscribe(() => (state = controller.getState()))
@@ -204,7 +218,7 @@ function svelte(spec) {
 
   ${spec.props.map((p) => `$effect(() => controller.${p.sync}(${p.name}))`).join('\n  ')}
   onMount(() => {
-    controller.mount(${spec.mount})
+    controller.mount(${spec.mount}${spec.controller.flush ? ', () => flushSync()' : ''})
     return () => {
       unsubscribe()
       controller.destroy()
@@ -233,20 +247,20 @@ function solid(spec) {
     ],
     each: (n) => `<For each={${x(n.list)}}>\n  {(${n.item}) => (\n${indent(markup(n.body, f), 4)}\n  )}\n</For>`,
     when: (n) => `<Show when={${x(n.cond)}}${n.else.length ? ` fallback={${frag(n.else)}}` : ''}>\n${indent(children(n.then, f), 2)}\n</Show>`,
-    slot: (n) => `{props.render${cap(n.name)} ? props.render${cap(n.name)}(${n.arg ?? ''}) : (\n${indent(frag(n.fallback), 2)}\n)}`,
+    slot: (n) => jsxSlot(n, frag),
   }
   const frag = (list) => (list.length === 1 && typeof list[0] === 'string' ? `'${list[0].replace(/'/g, "\\'")}'` : list.length === 1 && list[0].t === 'el' ? markup(list[0], f) : `<>\n${indent(children(list, f), 2)}\n</>`)
   const types = spec.controller.types
   return `// ${header(spec)}
 // ${spec.description}
-import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
+import { createEffect, createSignal, ${spec.controller.flush ? 'flush, ' : ''}For, onSettled, Show } from 'solid-js'
 import type { JSX } from '@solidjs/web'
-import { ${spec.controller.create}, type ${types.join(', type ')} } from '${spec.controller.from}'
+import { ${[spec.controller.create, ...types.map((t) => `type ${t}`)].join(', ')} } from '${spec.controller.from}'
 
 export interface ${N}Props {
-${spec.props.map((p) => `  ${p.name}: ${p.type}`).join('\n')}
+${spec.props.map((p) => `  ${p.name}${opt(p)}: ${p.type}`).join('\n')}
 ${spec.events.map((e) => `  on${cap(e.name)}?: (event: ${e.type}) => void`).join('\n')}
-${spec.slots.map((s) => `  render${cap(s.name)}?: (${s.arg ? `${s.arg.name}: ${s.arg.type}` : ''}) => JSX.Element`).join('\n')}
+${spec.slots.map((s) => `  ${jsxSlotType(s, 'JSX.Element')}`).join('\n')}
 }
 
 export function ${N}(props: ${N}Props) {
@@ -260,7 +274,7 @@ export function ${N}(props: ${N}Props) {
 
 ${spec.props.map((p) => `  createEffect(() => props.${p.name}, (value) => controller.${p.sync}(value))`).join('\n')}
   onSettled(() => {
-    controller.mount(${spec.mount})
+    controller.mount(${spec.mount}${spec.controller.flush ? ', () => flush()' : ''})
     return () => {
       unsubscribe()
       controller.destroy()
@@ -290,15 +304,17 @@ function angular(spec) {
     ],
     each: (n) => `@for (${n.item} of ${x(n.list)}; track ${n.key}) {\n${indent(markup(n.body, f), 2)}\n}`,
     when: (n) => `@if (${x(n.cond)}) {\n${indent(children(n.then, f), 2)}\n}` + (n.else.length ? ` @else {\n${indent(children(n.else, f), 2)}\n}` : ''),
-    slot: (n) => `@if (${n.name}Template(); as template) {\n  <ng-container *ngTemplateOutlet="template${n.arg ? `; context: { $implicit: ${n.arg} }` : ''}" />\n} @else {\n${indent(children(n.fallback, f), 2)}\n}`,
+    slot: (n) => !n.arg
+      ? `<ng-content${n.name === 'default' ? '' : ` select="[slot=${n.name}]"`}>\n${indent(children(n.fallback, f), 2)}\n</ng-content>`
+      : `@if (${n.name}Template(); as template) {\n  <ng-container *ngTemplateOutlet="template${n.arg ? `; context: { $implicit: ${n.arg} }` : ''}" />\n} @else {\n${indent(children(n.fallback, f), 2)}\n}`,
   }
   const types = spec.controller.types
   return `// ${header(spec)}
 // ${spec.description}
-// Fill a slot with <ng-template #${spec.slots[0].name}${spec.slots[0].arg ? ` let-${spec.slots[0].arg.name}` : ''}>…</ng-template> inside <uv-${spec.slug}>.
-import { afterNextRender, Component, contentChild, DestroyRef, ElementRef, effect, inject, input, output, signal, TemplateRef } from '@angular/core'
+${spec.slots.map((s) => `// ${s.name === 'default' ? 'Content' : `Slot "${s.name}"`}: ${s.arg ? `<ng-template #${s.name} let-${s.arg.name}>…</ng-template>` : s.name === 'default' ? 'children of <uv-' + spec.slug + '>' : `an element with slot="${s.name}"`}`).join('\n')}
+import { afterNextRender, ChangeDetectorRef, Component, contentChild, DestroyRef, ElementRef, effect, inject, input, output, signal, TemplateRef } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { ${spec.controller.create}, type ${types.join(', type ')} } from '${spec.controller.from}'
+import { ${[spec.controller.create, ...types.map((t) => `type ${t}`)].join(', ')} } from '${spec.controller.from}'
 
 @Component({
   selector: 'uv-${spec.slug}',
@@ -309,12 +325,12 @@ ${indent(markup(spec.template, f).replace(/`/g, '\\`'), 4)}
   \`,
 })
 export class ${N} {
-${spec.props.map((p) => `  readonly ${p.name} = input.required<${p.type}>()`).join('\n')}
+${spec.props.map((p) => (p.optional ? `  readonly ${p.name} = input<${p.type}>()` : `  readonly ${p.name} = input.required<${p.type}>()`)).join('\n')}
 ${spec.events.map((e) => `  readonly ${e.name} = output<${e.type}>()`).join('\n')}
-${spec.slots.map((s) => `  readonly ${s.name}Template = contentChild<TemplateRef<${s.arg ? `{ $implicit: ${s.arg.type} }` : 'unknown'}>>('${s.name}')`).join('\n')}
+${spec.slots.filter((s) => s.arg).map((s) => `  readonly ${s.name}Template = contentChild<TemplateRef<${s.arg ? `{ $implicit: ${s.arg.type} }` : 'unknown'}>>('${s.name}')`).join('\n')}
 
   protected readonly controller = ${spec.controller.create}({
-    ${spec.props.map((p) => `${p.name}: [] as ${p.type},`).join('\n    ')}
+    ${spec.props.map((p) => `${p.name}: ${blank(p)},`).join('\n    ')}
     ${spec.events.map((e) => `${e.option}: (event) => this.${e.name}.emit(event),`).join('\n    ')}
   })
   protected readonly state = signal(this.controller.getState())
@@ -323,7 +339,7 @@ ${spec.slots.map((s) => `  readonly ${s.name}Template = contentChild<TemplateRef
     const unsubscribe = this.controller.subscribe(() => this.state.set(this.controller.getState()))
     const host: HTMLElement = inject(ElementRef).nativeElement
 ${spec.props.map((p) => `    effect(() => this.controller.${p.sync}(this.${p.name}()))`).join('\n')}
-    afterNextRender(() => this.controller.mount(host.querySelector('[data-slot="${findSlot(spec.template, spec.mount)}"]')!))
+${spec.controller.flush ? '    const changes = inject(ChangeDetectorRef)\n' : ''}    afterNextRender(() => this.controller.mount(host.querySelector('[data-slot="${findSlot(spec.template, spec.mount)}"]')!${spec.controller.flush ? ', () => changes.detectChanges()' : ''}))
     inject(DestroyRef).onDestroy(() => {
       unsubscribe()
       this.controller.destroy()
@@ -404,9 +420,9 @@ ${indent(bu.join('\n'), 4)}
         const fb = [], fu = []
         const vars = node.fallback.map((c) => build(c, fb, fu))
         lines.push(`const ${v} = document.createElement('span')`, `${v}.style.display = 'contents'`)
-        lines.push(`const ${v}render = this.render${cap(node.name)}`)
+        lines.push(node.arg ? `const ${v}render = this.render${cap(node.name)}` : `const ${v}given = slotted(given, '${node.name}')\nconst ${v}render = ${v}given.length ? () => ${v}given : undefined`)
         lines.push(`const ${v}fallback = ${v}render ? undefined : (() => {\n${indent(fb.join('\n'), 2)}\n  ${v}.append(${vars.join(', ')})\n  return () => {\n${indent(fu.join('\n'), 4)}\n  }\n})()`)
-        lines.push(`if (${v}render) ${v}.append(${v}render(${node.arg ?? ''}))`)
+        lines.push(`if (${v}render) ${v}.append(...[${v}render(${node.arg ?? ''})].flat())`)
         if (fu.length) u.push(`${v}fallback?.()`)
         return v
       }
@@ -417,21 +433,22 @@ ${indent(bu.join('\n'), 4)}
   const types = spec.controller.types
   return `// ${header(spec)}
 // ${spec.description}
-// <uv-${spec.slug}> — set \`items\` as a property, listen for ${spec.events.map((e) => `"${e.name}"`).join(' and ')} events (detail is the event).
-import { ${spec.controller.create}, type ${types.join(', type ')} } from '${spec.controller.from}'
-import { attr, keyed, toggle } from '@uiverse/web/render'
+// <uv-${spec.slug}>: set ${spec.props.map((p) => `\`${p.name}\``).join(', ')} as properties, listen for ${spec.events.map((e) => `"${lower(e.name)}"`).join(', ')} (the event's detail)${spec.slots.some((s) => !s.arg) ? `; children fill ${spec.slots.filter((s) => !s.arg).map((s) => (s.name === 'default' ? 'the content' : `slot="${s.name}"`)).join(', ')}` : ''}.
+import { ${[spec.controller.create, ...types.map((t) => `type ${t}`)].join(', ')} } from '${spec.controller.from}'
+import { attr, keyed, slotted, toggle } from '@uiverse/web/render'
 
 export class ${N}Element extends HTMLElement {
-${spec.slots.map((s) => `  render${cap(s.name)}?: (${s.arg ? `${s.arg.name}: ${s.arg.type}` : ''}) => Node | string`).join('\n')}
+${spec.slots.filter((s) => s.arg).map((s) => `  render${cap(s.name)}?: (${s.arg.name}: ${s.arg.type}) => Node | string`).join('\n')}
+  #given?: Node[]
   #controller = ${spec.controller.create}({
-    ${spec.props.map((p) => `${p.name}: [] as ${p.type},`).join('\n    ')}
-    ${spec.events.map((e) => `${e.option}: (detail) => this.dispatchEvent(new CustomEvent('${e.name}', { detail })),`).join('\n    ')}
+    ${spec.props.map((p) => `${p.name}: ${blank(p)},`).join('\n    ')}
+    ${spec.events.map((e) => `${e.option}: (detail) => this.dispatchEvent(new CustomEvent('${lower(e.name)}', { detail })),`).join('\n    ')}
   })
   #unsubscribe?: () => void
 ${spec.props.map((p) => `
-  #${p.name}: ${p.type} = []
-  get ${p.name}(): ${p.type} { return this.#${p.name} }
-  set ${p.name}(value: ${p.type}) {
+  #${p.name}${p.optional ? `?: ${p.type}` : `: ${p.type} = ${blank(p)}`}
+  get ${p.name}(): ${p.type}${p.optional ? ' | undefined' : ''} { return this.#${p.name} }
+  set ${p.name}(value: ${p.type}${p.optional ? ' | undefined' : ''}) {
     this.#${p.name} = value
     this.#controller.${p.sync}(value)
   }`).join('\n')}
@@ -439,6 +456,8 @@ ${spec.props.map((p) => `
   connectedCallback() {
     if (this.#unsubscribe) return
     const controller = this.#controller
+    // Children the page put inside the element fill its slots.
+    const given = (this.#given ??= [...this.childNodes])
     let state = controller.getState()
     let ${spec.mount}!: HTMLElement
 ${indent(lines.join('\n'), 4)}
@@ -449,7 +468,7 @@ ${indent(u.join('\n'), 6)}
     update()
     this.replaceChildren(${rootVar})
     this.#unsubscribe = controller.subscribe(update)
-    controller.mount(${spec.mount})
+    controller.mount(${spec.mount}${spec.controller.flush ? ', () => {}' : ''})
   }
 
   disconnectedCallback() {

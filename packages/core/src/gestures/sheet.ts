@@ -10,13 +10,13 @@ export interface SheetController { snapTo(index: number): void; destroy(): void 
 
 export function bindSheet(
   sheet: HTMLElement,
-  opts: { snaps: number[]; backdrop?: HTMLElement | null; behind?: HTMLElement | null; onSnap?: (index: number) => void },
+  opts: { snaps: number[]; initial?: number; backdrop?: HTMLElement | null; behind?: HTMLElement | null; onSnap?: (index: number) => void },
 ): SheetController {
   const container = sheet.parentElement as HTMLElement
   const last = opts.snaps.length - 1
   const offset = (i: number) => sheet.offsetHeight - opts.snaps[i] * container.clientHeight
-  let y = offset(0)
-  let index = 0
+  let index = clamp(opts.initial ?? 0, 0, last)
+  let y = offset(index)
   let run: SpringRun | undefined
   let stopDrag: (() => void) | undefined
 
@@ -85,7 +85,7 @@ export function bindSheet(
   const onClickBackdrop = () => settle(0, 0)
   opts.backdrop?.addEventListener('click', onClickBackdrop)
   paint(y)
-  sheet.dataset.snap = '0'
+  sheet.dataset.snap = String(index)
 
   return {
     snapTo: (i) => settle(clamp(i, 0, last), 0),

@@ -7,7 +7,7 @@ import { trips, describe } from '../items'
   imports: [SwipeDeck],
   template: `
     <uv-swipe-deck [items]="trips" (swipe)="log(describe($event))" (undo)="log('Brought back ' + $event.item.title)">
-      <ng-template #empty>All caught up. Undo brings one back.</ng-template>
+      <span slot="empty">All caught up. Undo brings one back.</span>
     </uv-swipe-deck>
   `,
 })

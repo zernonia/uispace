@@ -1,12 +1,12 @@
 // Generated from registry/swipe-deck/swipe-deck.spec.mjs: edit the spec, then run `pnpm generate`.
 // A stack of cards you throw left or right; the stack behind follows your drag and undo flies a card back in.
-// <uv-swipe-deck> — set `items` as a property, listen for "swipe" and "undo" events (detail is the event).
+// <uv-swipe-deck>: set `items` as properties, listen for "swipe", "undo" (the event's detail); children fill slot="empty".
 import { createSwipeDeck, type SwipeDeckItem, type SwipeDeckSwipe } from '@uiverse/core/swipe-deck'
-import { attr, keyed, toggle } from '@uiverse/web/render'
+import { attr, keyed, slotted, toggle } from '@uiverse/web/render'
 
 export class SwipeDeckElement extends HTMLElement {
   renderCard?: (item: SwipeDeckItem) => Node | string
-  renderEmpty?: () => Node | string
+  #given?: Node[]
   #controller = createSwipeDeck({
     items: [] as SwipeDeckItem[],
     onSwipe: (detail) => this.dispatchEvent(new CustomEvent('swipe', { detail })),
@@ -14,7 +14,7 @@ export class SwipeDeckElement extends HTMLElement {
   })
   #unsubscribe?: () => void
 
-  #items: SwipeDeckItem[] = []
+  #items: SwipeDeckItem[] = [] as SwipeDeckItem[]
   get items(): SwipeDeckItem[] { return this.#items }
   set items(value: SwipeDeckItem[]) {
     this.#items = value
@@ -24,6 +24,8 @@ export class SwipeDeckElement extends HTMLElement {
   connectedCallback() {
     if (this.#unsubscribe) return
     const controller = this.#controller
+    // Children the page put inside the element fill its slots.
+    const given = (this.#given ??= [...this.childNodes])
     let state = controller.getState()
     let stack!: HTMLElement
     const n0 = document.createElement('div')
@@ -54,7 +56,7 @@ export class SwipeDeckElement extends HTMLElement {
           n8.data = String(item.subtitle ?? '')
         }
       })()
-      if (n4render) n4.append(n4render(item))
+      if (n4render) n4.append(...[n4render(item)].flat())
       n3.append(n4)
       const update = (next: any) => {
         item = next
@@ -72,7 +74,8 @@ export class SwipeDeckElement extends HTMLElement {
       n10.setAttribute('data-slot', "swipe-deck-empty")
       const n11 = document.createElement('span')
       n11.style.display = 'contents'
-      const n11render = this.renderEmpty
+      const n11given = slotted(given, 'empty')
+      const n11render = n11given.length ? () => n11given : undefined
       const n11fallback = n11render ? undefined : (() => {
         const n12 = document.createTextNode("That’s every card.")
         n11.append(n12)
@@ -80,7 +83,7 @@ export class SwipeDeckElement extends HTMLElement {
 
         }
       })()
-      if (n11render) n11.append(n11render())
+      if (n11render) n11.append(...[n11render()].flat())
       n10.append(n11)
       return { nodes: [n10], update: () => {
 

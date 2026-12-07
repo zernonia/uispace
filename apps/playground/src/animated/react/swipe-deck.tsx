@@ -10,7 +10,7 @@ export function Example() {
       items={trips}
       onSwipe={(e) => log(describe(e))}
       onUndo={(e) => log(`Brought back ${e.item.title}`)}
-      renderEmpty={() => 'All caught up. Undo brings one back.'}
+      empty="All caught up. Undo brings one back."
     />
   )
 }

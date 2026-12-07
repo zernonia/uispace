@@ -9,10 +9,15 @@ import { execFileSync } from 'node:child_process'
 const root = join(dirname(fileURLToPath(import.meta.url)), '..')
 const pg = join(root, 'apps/playground')
 const check = join(pg, '.check')
-const reactTypes = join(root, 'node_modules/.pnpm', readdirSync(join(root, 'node_modules/.pnpm')).find((d) => d.startsWith('@types+react@')), 'node_modules/@types/react')
+const types = (name) => {
+  const dir = readdirSync(join(root, 'node_modules/.pnpm')).find((d) => d.startsWith(`@types+${name}@`))
+  return dir && join(root, 'node_modules/.pnpm', dir, 'node_modules/@types', name)
+}
+const reactTypes = types('react')
+const reactDomTypes = types('react-dom')
 
 const configs = {
-  react: { jsx: 'react-jsx', jsxImportSource: 'react', paths: { react: [reactTypes], 'react/*': [`${reactTypes}/*`] } },
+  react: { jsx: 'react-jsx', jsxImportSource: 'react', paths: { react: [reactTypes], 'react/*': [`${reactTypes}/*`], ...(reactDomTypes && { 'react-dom': [reactDomTypes] }) } },
   solid: { jsx: 'preserve', jsxImportSource: '@solidjs/web' },
   angular: { experimentalDecorators: true },
   web: {},

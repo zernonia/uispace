@@ -32,6 +32,14 @@
     "./swipe-deck": {
       "types": "./dist/components/swipe-deck.d.ts",
       "import": "./dist/components/swipe-deck.js"
+    },
+    "./sheet": {
+      "types": "./dist/components/sheet.d.ts",
+      "import": "./dist/components/sheet.js"
+    },
+    "./lightbox": {
+      "types": "./dist/components/lightbox.d.ts",
+      "import": "./dist/components/lightbox.js"
     }
   },
   "scripts": {

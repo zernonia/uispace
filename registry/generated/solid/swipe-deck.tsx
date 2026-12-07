@@ -9,7 +9,7 @@ export interface SwipeDeckProps {
   onSwipe?: (event: SwipeDeckSwipe) => void
   onUndo?: (event: SwipeDeckSwipe) => void
   renderCard?: (item: SwipeDeckItem) => JSX.Element
-  renderEmpty?: () => JSX.Element
+  empty?: JSX.Element
 }
 
 export function SwipeDeck(props: SwipeDeckProps) {
@@ -48,7 +48,7 @@ export function SwipeDeck(props: SwipeDeckProps) {
         </For>
         <Show when={state().cards.length === 0}>
           <p data-slot="swipe-deck-empty">
-            {props.renderEmpty ? props.renderEmpty() : (
+            {props.empty ?? (
               'That’s every card.'
             )}
           </p>

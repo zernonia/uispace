@@ -56,3 +56,16 @@ export function toggle(
     current.update()
   }
 }
+
+/**
+ * The children a page put inside a generated element that belong to one of its slots:
+ * those with slot="name", or for "default" those without a slot attribute
+ * (whitespace-only text is ignored).
+ */
+export function slotted(nodes: Node[], name: string): Node[] {
+  return nodes.filter((n) => {
+    if (n.nodeType === Node.TEXT_NODE) return name === 'default' && n.textContent!.trim() !== ''
+    if (!(n instanceof Element)) return false
+    return name === 'default' ? !n.hasAttribute('slot') : n.getAttribute('slot') === name
+  })
+}

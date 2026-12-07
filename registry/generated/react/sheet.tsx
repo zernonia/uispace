@@ -1,0 +1,39 @@
+'use client'
+// Generated from registry/sheet/sheet.spec.mjs: edit the spec, then run `pnpm generate`.
+// A bottom sheet with snap points: drag or flick it between them, it rubber-bands past the ends, and its content scrolls only once it is fully open.
+import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from 'react'
+import { createSheet } from '@uiverse/core/sheet'
+
+export interface SheetProps {
+  snaps?: number[]
+  snap?: number
+  onSnapChange?: (event: { snap: number }) => void
+  children?: ReactNode
+}
+
+export function Sheet(props: SheetProps) {
+  const [controller] = useState(() => createSheet({ snaps: props.snaps, snap: props.snap }))
+  const state = useSyncExternalStore(controller.subscribe, controller.getState, controller.getState)
+  const root = useRef<HTMLDivElement>(null)
+
+  // Latest handlers on every render, so callers can pass inline functions.
+  useEffect(() => {
+    controller.setOptions({ onSnapChange: props.onSnapChange })
+  })
+  useEffect(() => controller.setSnaps(props.snaps), [controller, props.snaps])
+  useEffect(() => controller.setSnap(props.snap), [controller, props.snap])
+  useEffect(() => {
+    controller.mount(root.current!)
+    return () => controller.destroy()
+  }, [controller])
+
+  return (
+    <div data-slot="sheet" ref={root} data-snap={state.snap}>
+      <div data-slot="sheet-backdrop"></div>
+      <div data-slot="sheet-panel" role="dialog" aria-modal="false">
+        <div data-slot="sheet-handle" aria-hidden="true"></div>
+        <div data-slot="sheet-content" data-sheet-scroll="">{props.children}</div>
+      </div>
+    </div>
+  )
+}

@@ -7,7 +7,7 @@ export function mount(root: HTMLElement) {
   defineSwipeDeck()
   const deck = document.createElement('uv-swipe-deck') as SwipeDeckElement
   deck.items = trips
-  deck.renderEmpty = () => 'All caught up. Undo brings one back.'
+  deck.innerHTML = '<span slot="empty">All caught up. Undo brings one back.</span>'
   deck.addEventListener('swipe', (e) => log(root, describe((e as CustomEvent<SwipeDeckSwipe>).detail)))
   deck.addEventListener('undo', (e) => log(root, `Brought back ${(e as CustomEvent<SwipeDeckSwipe>).detail.item.title}`))
   root.append(deck)
