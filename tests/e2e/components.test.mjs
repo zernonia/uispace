@@ -81,8 +81,8 @@ for (const fw of FRAMEWORKS) {
     await b.page.mouse.click(x, y)
     assert.ok(await until(() => attr('#switch [data-slot=switch]', 'data-checked')), 'switch turns on')
 
-    await press('tabs', 'Security')
-    assert.ok(await until(() => b.page.$eval('#tabs', (c) => [...c.querySelectorAll('[data-slot=tabs-tab]')].find((t) => t.textContent.trim() === 'Security')?.hasAttribute('data-selected'))), 'tab selects')
+    await press('tabs', 'Replies')
+    assert.ok(await until(() => b.page.$eval('#tabs', (c) => [...c.querySelectorAll('[data-slot=tabs-tab]')].find((t) => t.textContent.trim() === 'Replies')?.hasAttribute('data-selected'))), 'tab selects')
 
     await press('accordion', 'What is your return policy?')
     assert.ok(await until(() => b.page.$eval('#accordion', (c) => c.querySelectorAll('[data-slot=accordion-item][data-open]').length >= 1)), 'accordion opens')
