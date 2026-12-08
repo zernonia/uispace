@@ -7,4 +7,8 @@
 
 </script>
 
-<Editable value={'Untitled project'} onvaluechange={(e) => log(`Renamed to “${e.value}”`)} />
+<div class="demo-scene scene-field">
+  <small class="scene-eyebrow">Project name</small>
+  <Editable value={'Untitled project'} onvaluechange={(e) => log(`Renamed to “${e.value}”`)} />
+  <p class="scene-hint">Click to rename · Enter saves · Esc cancels</p>
+</div>

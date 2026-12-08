@@ -5,6 +5,9 @@ import { sourceLinks } from '../items'
 
 export function Example() {
   return (
-    <Sources items={sourceLinks} />
+    <div className="demo-scene scene-answer">
+      <p className="scene-text"><b>UI SDK</b> gives every framework the same accessible parts; uiverse adds a theme and motion on top, generated for six frameworks from one spec.</p>
+      <Sources items={sourceLinks} />
+    </div>
   )
 }

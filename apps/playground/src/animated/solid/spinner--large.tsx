@@ -5,6 +5,9 @@ import { Spinner } from '@registry/solid/spinner'
 export function Example() {
   const [size, setSize] = createSignal('lg')
   return (
-    <Spinner size={size()} />
+    <div class="demo-scene scene-deploy">
+      <span class="scene-who"><b>Deploying to production</b><small>Step 3 of 5 · building assets</small></span>
+      <Spinner size={size()} />
+    </div>
   )
 }

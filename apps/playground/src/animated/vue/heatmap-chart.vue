@@ -7,5 +7,8 @@ import { activity } from '../items'
 </script>
 
 <template>
-  <HeatmapChart :data="activity" :unit="'commits'" />
+  <div class="demo-scene scene-chart scene-chart-wide">
+    <div class="scene-chart-head"><span><small>Contributions</small><b>845</b></span><em class="scene-delta">↑ 31%</em><span class="scene-range">Last 6 months</span></div>
+    <HeatmapChart :data="activity" :unit="'commits'" />
+  </div>
 </template>

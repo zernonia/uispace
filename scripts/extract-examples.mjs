@@ -11,10 +11,22 @@ const pg = join(root, 'apps/playground')
 const out = join(pg, 'src/components')
 const ext = { react: 'tsx', vue: 'vue', svelte: 'svelte', solid: 'tsx', angular: 'ts', web: 'ts' }
 
-const firstExample = (md) => {
-  const re = /^```(\S+) title="[^"]+"[^\n]*\n([\s\S]*?)^```/gm
-  for (let m; (m = re.exec(md)); ) if (!/\/primitive"|^import \{[^}]*\} from "@ui-sdk\/core\//m.test(m[2])) return m[2] // skip "build your own" snippets
-  return null
+// The example shown for each component: its first one, or a richer one named here (same name
+// in every framework), so the gallery shows a component doing something rather than idling.
+const PREFER = {
+  autocomplete: 'inline', button: 'pending', calendar: 'range', carousel: 'thumbnails', checkbox: 'group-parent',
+  combobox: 'multiple', 'date-input': 'field', label: 'switch', listbox: 'icons',
+  meter: 'value-label', 'number-input': 'scrub', 'password-input': 'new-password', popover: 'form', progress: 'value-label',
+  radio: 'choice-card', rating: 'half-stars', 'scroll-area': 'edge-fade', separator: 'menu', switch: 'choice-card',
+  tabs: 'icons', textarea: 'button', timeline: 'feed', toggle: 'group', tree: 'checkboxes',
+}
+const usable = (code) => !/\/primitive"|^import \{[^}]*\} from "@ui-sdk\/core\//m.test(code) // skip "build your own" snippets
+const firstExample = (md, name) => {
+  const re = /^```(\S+) title="([^"]+)"[^\n]*\n([\s\S]*?)^```/gm
+  const all = []
+  for (let m; (m = re.exec(md)); ) all.push({ title: m[2].replace(/\.\w+$/, ''), code: m[3] })
+  const preferred = all.find((e) => e.title === PREFER[name] && usable(e.code) && !/from ["']\.\.?\//.test(e.code)) // not ones needing sibling files
+  return (preferred ?? all.find((e) => usable(e.code)))?.code ?? null
 }
 
 const adapt = {
@@ -45,7 +57,7 @@ for (const fw of Object.keys(ext)) {
   for (const f of readdirSync(dir).filter((f) => f !== 'log.ts')) rmSync(join(dir, f), { recursive: true })
   for (const file of readdirSync(docs).filter((f) => f.endsWith('.md')).sort()) {
     const name = file.replace(/\.md$/, '')
-    const code = firstExample(readFileSync(join(docs, file), 'utf8'))
+    const code = firstExample(readFileSync(join(docs, file), 'utf8'), name)
     if (!code) { console.warn(`no example: ${fw}/${name}`); continue }
     writeFileSync(join(dir, `${name}.${ext[fw]}`), adapt[fw]?.(code) ?? code)
     if (fw === 'react') names.push(name)

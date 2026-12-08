@@ -16,7 +16,7 @@ export default defineComponent({
     el('span', { 'data-slot': 'status-dot', 'aria-hidden': 'true' }),
     el('span', { 'data-slot': 'status-label' }, [text('state.text')]),
   ]),
-  demo: {
+  demo: { scene: { class: 'scene-people', before: '<span class="scene-avatar">AL</span><span class="scene-who"><b>API gateway</b><small>eu-west · 99.98% this month</small></span>', after: '<span class="scene-avatar scene-avatar-2">KC</span><span class="scene-who"><b>Webhooks</b><small>us-east · 100% this month</small></span><span class="scene-pill">Online</span>' },
     imports: ['cycle', 'statuses'],
     state: { status: "'online'" },
     props: { status: 'status' },

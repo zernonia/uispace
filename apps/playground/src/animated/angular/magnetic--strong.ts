@@ -6,7 +6,10 @@ import { Magnetic } from '@registry/angular/magnetic'
   selector: 'demo-magnetic--strong',
   imports: [Magnetic],
   template: `
-    <uv-magnetic [strength]="0.8"><button type="button" data-slot="button" data-variant="solid">Hover near me</button></uv-magnetic>
+    <div class="demo-scene scene-canvas">
+      <p class="scene-hint">Move the pointer close: the button leans toward it</p>
+      <uv-magnetic [strength]="0.8"><button type="button" data-slot="button" data-variant="solid">Hover near me</button></uv-magnetic>
+    </div>
   `,
 })
 export class Example {

@@ -5,6 +5,10 @@ import { useLog } from '../../components/solid/log'
 export function Example() {
   const log = useLog()
   return (
-    <Editable value={'Untitled project'} onValueChange={(e) => log(`Renamed to “${e.value}”`)} />
+    <div class="demo-scene scene-field">
+      <small class="scene-eyebrow">Project name</small>
+      <Editable value={'Untitled project'} onValueChange={(e) => log(`Renamed to “${e.value}”`)} />
+      <p class="scene-hint">Click to rename · Enter saves · Esc cancels</p>
+    </div>
   )
 }

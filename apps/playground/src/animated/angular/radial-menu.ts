@@ -8,7 +8,10 @@ import { actions } from '../items'
   selector: 'demo-radial-menu',
   imports: [RadialMenu],
   template: `
-    <uv-radial-menu [items]="actions" (select)="onSelect($event)"></uv-radial-menu>
+    <div class="demo-scene scene-canvas">
+      <p class="scene-hint">Press + for quick actions</p>
+      <uv-radial-menu [items]="actions" (select)="onSelect($event)"></uv-radial-menu>
+    </div>
   `,
 })
 export class Example {

@@ -7,9 +7,12 @@ import { browsers, shuffle } from '../items'
 export function Example() {
   const [data, setData] = useState(browsers)
   return (
-    <div data-slot="stack">
-      <PieChart data={data} />
-      <div data-slot="controls"><button type="button" onClick={() => setData(shuffle(data))}>New data</button></div>
+    <div className="demo-scene scene-chart scene-chart-narrow">
+      <div className="scene-chart-head"><span><small>Browsers</small><b>52,300</b></span><span className="scene-range">Sessions, May</span></div>
+      <div data-slot="stack">
+        <PieChart data={data} />
+        <div data-slot="controls"><button type="button" onClick={() => setData(shuffle(data))}>New data</button></div>
+      </div>
     </div>
   )
 }

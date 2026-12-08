@@ -7,7 +7,11 @@ import { useLog } from '../../components/angular/log'
   selector: 'demo-editable',
   imports: [Editable],
   template: `
-    <uv-editable [value]="'Untitled project'" (valueChange)="onValueChange($event)"></uv-editable>
+    <div class="demo-scene scene-field">
+      <small class="scene-eyebrow">Project name</small>
+      <uv-editable [value]="'Untitled project'" (valueChange)="onValueChange($event)"></uv-editable>
+      <p class="scene-hint">Click to rename · Enter saves · Esc cancels</p>
+    </div>
   `,
 })
 export class Example {

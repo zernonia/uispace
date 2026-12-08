@@ -33,5 +33,5 @@ export default defineComponent({
       el('span', { 'data-slot': 'heatmap-chart-key', 'aria-hidden': 'true' }, ['Less', each('k', 'state.scale', 'k.id', el('i', { '--p': 'k.p' })), 'More']),
     ]),
   ]),
-  demo: { imports: ['activity'], props: { data: 'activity', unit: "'commits'" } },
+  demo: { scene: { class: 'scene-chart scene-chart-wide', before: "<div class=\"scene-chart-head\"><span><small>Contributions</small><b>845</b></span><em class=\"scene-delta\">↑ 31%</em><span class=\"scene-range\">Last 6 months</span></div>" }, imports: ['activity'], props: { data: 'activity', unit: "'commits'" } },
 })

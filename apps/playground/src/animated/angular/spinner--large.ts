@@ -6,7 +6,10 @@ import { Spinner } from '@registry/angular/spinner'
   selector: 'demo-spinner--large',
   imports: [Spinner],
   template: `
-    <uv-spinner [size]="size()"></uv-spinner>
+    <div class="demo-scene scene-deploy">
+      <span class="scene-who"><b>Deploying to production</b><small>Step 3 of 5 · building assets</small></span>
+      <uv-spinner [size]="size()"></uv-spinner>
+    </div>
   `,
 })
 export class Example {

@@ -3,6 +3,9 @@ import { Ripple } from '@registry/solid/ripple'
 
 export function Example() {
   return (
-    <Ripple><button type="button" data-slot="button" data-variant="solid">Press and hold</button></Ripple>
+    <div class="demo-scene scene-deploy">
+      <span class="scene-who"><b>Hold to confirm</b><small>Deletes 14 archived projects</small></span>
+      <Ripple><button type="button" data-slot="button" data-variant="solid">Press and hold</button></Ripple>
+    </div>
   )
 }

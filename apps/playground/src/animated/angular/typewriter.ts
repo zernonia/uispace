@@ -7,7 +7,10 @@ import { phrases } from '../items'
   selector: 'demo-typewriter',
   imports: [Typewriter],
   template: `
-    <uv-typewriter [words]="phrases"></uv-typewriter>
+    <div class="demo-scene scene-hero">
+      <small class="scene-eyebrow">Write it once</small>
+      <uv-typewriter [words]="phrases"></uv-typewriter>
+    </div>
   `,
 })
 export class Example {

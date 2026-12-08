@@ -7,7 +7,10 @@ import { useLog } from '../../components/angular/log'
   selector: 'demo-expanding-search',
   imports: [ExpandingSearch],
   template: `
-    <uv-expanding-search (query)="onQuery($event)"></uv-expanding-search>
+    <div class="demo-scene scene-bar">
+      <b class="scene-brand"><i></i>Acme</b><nav class="scene-nav"><span>Docs</span><span>Blog</span><span>Pricing</span></nav>
+      <uv-expanding-search (query)="onQuery($event)"></uv-expanding-search>
+    </div>
   `,
 })
 export class Example {

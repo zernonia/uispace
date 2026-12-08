@@ -1,24 +1,54 @@
 import { Component } from "@angular/core"
-import { Tabs, TabsIndicator, TabsList, TabsPanel, TabsTab } from "@ui-sdk/angular/tabs"
+import { LucideArchive, LucideMail, LucideReply } from "@lucide/angular"
+import {
+  Tabs,
+  TabsList,
+  TabsPanel,
+  TabsTab,
+  TabsTabIcon,
+} from "@ui-sdk/angular/tabs"
 
 @Component({
-  imports: [Tabs, TabsIndicator, TabsList, TabsPanel, TabsTab],
+  imports: [
+    Tabs,
+    TabsList,
+    TabsPanel,
+    TabsTab,
+    TabsTabIcon,
+    LucideArchive,
+    LucideMail,
+    LucideReply,
+  ],
   template: `
-    <div uiTabs defaultValue="general" orientation="vertical">
-      <div uiTabsList aria-label="Preferences">
-        <span uiTabsIndicator></span>
-        <button uiTabsTab value="general">General</button>
-        <button uiTabsTab value="security">Security</button>
-        <button uiTabsTab value="integrations">Integrations</button>
+    <div uiTabs defaultValue="inbox">
+      <div uiTabsList aria-label="Mail">
+        <button uiTabsTab value="inbox">
+          <span uiTabsTabIcon>
+            <svg lucideMail></svg>
+          </span>
+          Inbox
+        </button>
+        <button uiTabsTab value="replies">
+          <span uiTabsTabIcon mirror>
+            <svg lucideReply></svg>
+          </span>
+          Replies
+        </button>
+        <button uiTabsTab value="archive">
+          <span uiTabsTabIcon>
+            <svg lucideArchive></svg>
+          </span>
+          Archive
+        </button>
       </div>
-      <div uiTabsPanel value="general">
-        Choose your language, time zone and the page you start on.
+      <div uiTabsPanel value="inbox">
+        3 new messages from Inès Moreau and Kofi Mensah.
       </div>
-      <div uiTabsPanel value="security">
-        Manage passkeys, signed-in sessions and recovery codes.
+      <div uiTabsPanel value="replies">
+        Wren Takahashi replied to your message about the launch.
       </div>
-      <div uiTabsPanel value="integrations">
-        Connect your calendar and chat apps to get reminders.
+      <div uiTabsPanel value="archive">
+        Messages you archived stay here and in search.
       </div>
     </div>
   `,

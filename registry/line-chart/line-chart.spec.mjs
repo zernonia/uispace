@@ -35,5 +35,5 @@ export default defineComponent({
       each('l', 'state.labels', 'l.id', el('span', { 'data-slot': 'line-chart-label', '--x': "l.x + '%'" }, [text('l.label')])),
     ]),
   ]),
-  demo: { imports: ['visitors', 'shuffle'], state: { data: 'visitors' }, props: { data: 'data' }, controls: [{ label: 'New data', set: ['data', 'shuffle(data)'] }] },
+  demo: { scene: { class: 'scene-chart', before: "<div class=\"scene-chart-head\"><span><small>Daily visitors</small><b>3,214</b></span><em class=\"scene-delta\">↑ 4.6%</em><span class=\"scene-range\">This week</span></div>" }, imports: ['visitors', 'shuffle'], state: { data: 'visitors' }, props: { data: 'data' }, controls: [{ label: 'New data', set: ['data', 'shuffle(data)'] }] },
 })

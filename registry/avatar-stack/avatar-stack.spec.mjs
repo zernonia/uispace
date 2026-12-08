@@ -17,5 +17,5 @@ export default defineComponent({
       el('span', { 'data-slot': 'avatar-stack-item', ':title': 'person.name', ':aria-label': 'person.name', role: 'img', '--avatar-color': 'person.color' }, [text('person.initials')])),
     when('state.more > 0', el('span', { 'data-slot': 'avatar-stack-more' }, [text('state.moreLabel')])),
   ]),
-  demo: { imports: ['people'], props: { items: 'people' } },
+  demo: { scene: { class: 'scene-meeting', before: '<span class="scene-who"><b>Design review</b><small>Today, 14:00 · Room 3</small></span>', after: '<p class="scene-hint">6 going · 2 maybe</p>' }, imports: ['people'], props: { items: 'people' } },
 })

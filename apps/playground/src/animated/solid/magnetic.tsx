@@ -3,6 +3,9 @@ import { Magnetic } from '@registry/solid/magnetic'
 
 export function Example() {
   return (
-    <Magnetic><button type="button" data-slot="button" data-variant="solid">Hover near me</button></Magnetic>
+    <div class="demo-scene scene-canvas">
+      <p class="scene-hint">Move the pointer close: the button leans toward it</p>
+      <Magnetic><button type="button" data-slot="button" data-variant="solid">Hover near me</button></Magnetic>
+    </div>
   )
 }

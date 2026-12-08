@@ -13,5 +13,5 @@ export default defineComponent({
     el('span', { 'data-slot': 'typewriter-text' }, [text('state.text')]),
     el('span', { 'data-slot': 'typewriter-caret', 'aria-hidden': 'true' }),
   ]),
-  demo: { imports: ['phrases'], props: { words: 'phrases' } },
+  demo: { scene: { class: 'scene-hero', before: '<small class="scene-eyebrow">Write it once</small>' }, imports: ['phrases'], props: { words: 'phrases' } },
 })

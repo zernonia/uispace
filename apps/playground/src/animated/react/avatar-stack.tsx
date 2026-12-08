@@ -5,6 +5,10 @@ import { people } from '../items'
 
 export function Example() {
   return (
-    <AvatarStack items={people} />
+    <div className="demo-scene scene-meeting">
+      <span className="scene-who"><b>Design review</b><small>Today, 14:00 · Room 3</small></span>
+      <AvatarStack items={people} />
+      <p className="scene-hint">6 going · 2 maybe</p>
+    </div>
   )
 }

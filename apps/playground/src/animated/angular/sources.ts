@@ -7,7 +7,10 @@ import { sourceLinks } from '../items'
   selector: 'demo-sources',
   imports: [Sources],
   template: `
-    <uv-sources [items]="sourceLinks"></uv-sources>
+    <div class="demo-scene scene-answer">
+      <p class="scene-text"><b>UI SDK</b> gives every framework the same accessible parts; uiverse adds a theme and motion on top, generated for six frameworks from one spec.</p>
+      <uv-sources [items]="sourceLinks"></uv-sources>
+    </div>
   `,
 })
 export class Example {

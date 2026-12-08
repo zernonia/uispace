@@ -7,5 +7,8 @@ import { traffic } from '../items'
 </script>
 
 <template>
-  <DonutChart :data="traffic" :label="'Visits'" />
+  <div class="demo-scene scene-chart scene-chart-narrow">
+    <div class="scene-chart-head"><span><small>Traffic sources</small><b>9,640</b></span><em class="scene-delta">↑ 3.2%</em><span class="scene-range">This week</span></div>
+    <DonutChart :data="traffic" :label="'Visits'" />
+  </div>
 </template>

@@ -18,7 +18,7 @@ export default defineComponent({
     el('input', { 'data-slot': 'input', ':type': 'state.type', ':placeholder': 'state.placeholder' }),
     el('span', { 'data-slot': 'input-group-addon', 'data-side': 'end' }, [slot('suffix', null)]),
   ]),
-  demo: {
+  demo: { scene: { class: 'scene-field', before: '<small class="scene-eyebrow">Your site address</small>', after: '<p class="scene-hint">Lowercase letters, numbers and dashes. You can add your own domain later.</p>' },
     props: { placeholder: "'my-site'" },
     slots: { prefix: '<span>https://</span>', suffix: '<span>.uiverse.dev</span>' },
     events: { valueChange: '`Address: ${e.value}`' },

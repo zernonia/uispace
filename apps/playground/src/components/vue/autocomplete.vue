@@ -29,10 +29,10 @@ const fruits = [
 </script>
 
 <template>
-  <Autocomplete>
+  <Autocomplete inline-complete>
     <div data-slot="stack">
-      <AutocompleteLabel>Favorite fruit</AutocompleteLabel>
-      <AutocompleteInput placeholder="e.g. Mango" />
+      <AutocompleteLabel>Fruit</AutocompleteLabel>
+      <AutocompleteInput placeholder="Type “bl”" />
     </div>
     <AutocompleteContent>
       <AutocompleteEmpty>No fruits found.</AutocompleteEmpty>

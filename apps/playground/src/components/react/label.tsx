@@ -1,27 +1,14 @@
 /** @jsxImportSource react */
 import { Label } from "@ui-sdk/react/label"
-import { Radio, RadioGroup, RadioIndicator } from "@ui-sdk/react/radio"
-
-const speeds = [
-  { value: "standard", label: "Standard" },
-  { value: "express", label: "Express" },
-  { value: "overnight", label: "Overnight" },
-]
+import { Switch, SwitchThumb } from "@ui-sdk/react/switch"
 
 function Example() {
   return (
-    <div data-slot="stack">
-      <Label htmlFor="shipping-speed">Shipping speed</Label>
-      <RadioGroup id="shipping-speed" defaultValue="standard">
-        {speeds.map((speed) => (
-          <Label key={speed.value}>
-            <Radio value={speed.value}>
-              <RadioIndicator />
-            </Radio>
-            {speed.label}
-          </Label>
-        ))}
-      </RadioGroup>
+    <div data-slot="row">
+      <Switch id="updates">
+        <SwitchThumb />
+      </Switch>
+      <Label htmlFor="updates">Email me product updates</Label>
     </div>
   )
 }

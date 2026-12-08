@@ -38,5 +38,5 @@ export default defineComponent({
       ])),
     ]),
   ]),
-  demo: { imports: ['goals', 'shuffleGoals'], state: { data: 'goals' }, props: { data: 'data', label: "'On track'" }, controls: [{ label: 'New data', set: ['data', 'shuffleGoals(data)'] }] },
+  demo: { scene: { class: 'scene-chart scene-chart-narrow', before: "<div class=\"scene-chart-head\"><span><small>Quarterly goals</small><b>3 of 4</b></span><span class=\"scene-range\">On track</span></div>" }, imports: ['goals', 'shuffleGoals'], state: { data: 'goals' }, props: { data: 'data', label: "'On track'" }, controls: [{ label: 'New data', set: ['data', 'shuffleGoals(data)'] }] },
 })

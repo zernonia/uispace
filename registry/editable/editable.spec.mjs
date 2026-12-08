@@ -20,5 +20,5 @@ export default defineComponent({
         el('span', { 'data-slot': 'editable-icon', 'aria-hidden': 'true' }),
       ])),
   ]),
-  demo: { props: { value: "'Untitled project'" }, events: { valueChange: '`Renamed to “${e.value}”`' } },
+  demo: { scene: { class: 'scene-field', before: '<small class="scene-eyebrow">Project name</small>', after: '<p class="scene-hint">Click to rename · Enter saves · Esc cancels</p>' }, props: { value: "'Untitled project'" }, events: { valueChange: '`Renamed to “${e.value}”`' } },
 })

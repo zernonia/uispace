@@ -1,33 +1,53 @@
 <script setup lang="ts">
-import { ChevronLeftIcon, ChevronRightIcon } from "@lucide/vue"
 import {
   Carousel,
   CarouselContent,
   CarouselItem,
-  CarouselNext,
-  CarouselPrevious,
   CarouselViewport,
 } from "@ui-sdk/vue/carousel"
+import { ref, useTemplateRef, watch } from "vue"
 
-const slides = [1, 2, 3, 4, 5]
+const photos = [
+  { name: "Dunes" },
+  { name: "Forest" },
+  { name: "Glacier" },
+  { name: "Canyon" },
+  { name: "Meadow" },
+  { name: "Harbor" },
+]
+
+const page = ref(1)
+const strip = useTemplateRef<{ $el: HTMLElement }>("strip")
+watch(page, (next) =>
+  strip.value?.$el
+    .querySelectorAll("button")
+    [next - 1]?.scrollIntoView({ block: "nearest", inline: "nearest" })
+)
 </script>
 
 <template>
-  <Carousel aria-label="Featured">
-    <div data-slot="row">
-      <CarouselPrevious aria-label="Previous slide">
-        <ChevronLeftIcon />
-      </CarouselPrevious>
+  <div data-slot="stack">
+    <Carousel v-model:page="page" aria-label="Photos">
       <CarouselViewport>
         <CarouselContent>
-          <CarouselItem v-for="slide in slides" :key="slide">
-            <div data-slot="tile">{{ slide }}</div>
+          <CarouselItem v-for="photo in photos" :key="photo.name">
+            <div data-slot="tile">
+              {{ photo.name }}
+            </div>
           </CarouselItem>
         </CarouselContent>
       </CarouselViewport>
-      <CarouselNext aria-label="Next slide">
-        <ChevronRightIcon />
-      </CarouselNext>
-    </div>
-  </Carousel>
+    </Carousel>
+    <Carousel ref="strip" aria-label="Thumbnails" drag-free slides-per-page="auto">
+      <CarouselViewport>
+        <CarouselContent>
+          <CarouselItem v-for="(photo, index) in photos" :key="photo.name" :aria-label="photo.name">
+            <button type="button" :aria-pressed="page === index + 1" @click="page = index + 1">
+              {{ photo.name }}
+            </button>
+          </CarouselItem>
+        </CarouselContent>
+      </CarouselViewport>
+    </Carousel>
+  </div>
 </template>

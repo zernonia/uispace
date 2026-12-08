@@ -1,21 +1,42 @@
 <script lang="ts">
-  import { Tabs, TabsIndicator, TabsList, TabsPanel, TabsTab } from "@ui-sdk/svelte/tabs"
+  import { ArchiveIcon, MailIcon, ReplyIcon } from "@lucide/svelte"
+  import {
+    Tabs,
+    TabsList,
+    TabsPanel,
+    TabsTab,
+    TabsTabIcon,
+  } from "@ui-sdk/svelte/tabs"
 </script>
 
-<Tabs defaultValue="general" orientation="vertical">
-  <TabsList aria-label="Preferences">
-    <TabsIndicator />
-    <TabsTab value="general">General</TabsTab>
-    <TabsTab value="security">Security</TabsTab>
-    <TabsTab value="integrations">Integrations</TabsTab>
+<Tabs defaultValue="inbox">
+  <TabsList aria-label="Mail">
+    <TabsTab value="inbox">
+      <TabsTabIcon>
+        <MailIcon />
+      </TabsTabIcon>
+      Inbox
+    </TabsTab>
+    <TabsTab value="replies">
+      <TabsTabIcon mirror>
+        <ReplyIcon />
+      </TabsTabIcon>
+      Replies
+    </TabsTab>
+    <TabsTab value="archive">
+      <TabsTabIcon>
+        <ArchiveIcon />
+      </TabsTabIcon>
+      Archive
+    </TabsTab>
   </TabsList>
-  <TabsPanel value="general"
-    >Choose your language, time zone and the page you start on.</TabsPanel
+  <TabsPanel value="inbox"
+    >3 new messages from Inès Moreau and Kofi Mensah.</TabsPanel
   >
-  <TabsPanel value="security"
-    >Manage passkeys, signed-in sessions and recovery codes.</TabsPanel
+  <TabsPanel value="replies"
+    >Wren Takahashi replied to your message about the launch.</TabsPanel
   >
-  <TabsPanel value="integrations"
-    >Connect your calendar and chat apps to get reminders.</TabsPanel
+  <TabsPanel value="archive"
+    >Messages you archived stay here and in search.</TabsPanel
   >
 </Tabs>

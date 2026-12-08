@@ -8,9 +8,14 @@
   } from "@ui-sdk/svelte/meter"
 </script>
 
-<Meter value={68}>
-  <MeterLabel>Storage used</MeterLabel>
-  <MeterValue />
+<Meter
+  value={750}
+  max={1000}
+  getValueLabel={(value, details) =>
+    `${value} of ${details.max} requests, ${details.formatted}`}
+>
+  <MeterLabel>API requests</MeterLabel>
+  <MeterValue>750 / 1,000</MeterValue>
   <MeterTrack>
     <MeterIndicator />
   </MeterTrack>

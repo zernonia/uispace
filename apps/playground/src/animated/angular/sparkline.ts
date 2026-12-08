@@ -7,7 +7,10 @@ import { sparkSets } from '../items'
   selector: 'demo-sparkline',
   imports: [Sparkline],
   template: `
-    <uv-sparkline [data]="sparkSets[0]" [label]="'Signups this week'"></uv-sparkline>
+    <div class="demo-scene scene-kpi">
+      <span class="scene-who"><small>Signups this week</small><b class="scene-big">1,284</b><em class="scene-delta">↑ 18%</em></span>
+      <uv-sparkline [data]="sparkSets[0]" [label]="'Signups this week'"></uv-sparkline>
+    </div>
   `,
 })
 export class Example {

@@ -3,7 +3,7 @@ import { ChevronLeft, ChevronRight, createElement } from "lucide"
 
 function mount(root: HTMLElement) {
   root.innerHTML = `
-    <ui-calendar default-value="2026-10-16">
+    <ui-calendar mode="range" months="2" month-format="short" default-value="2026-10-12,2026-10-16">
       <div data-slot="row">
         <ui-calendar-previous>
           <button data-variant="ghost">
@@ -17,14 +17,24 @@ function mount(root: HTMLElement) {
           </button>
         </ui-calendar-next>
       </div>
-      <ui-calendar-grid>
-        <ui-calendar-weekdays>
-          <template><ui-calendar-weekday></ui-calendar-weekday></template>
-        </ui-calendar-weekdays>
-        <ui-calendar-weeks>
-          <template><ui-calendar-day></ui-calendar-day></template>
-        </ui-calendar-weeks>
-      </ui-calendar-grid>
+      <div data-slot="row">
+        <ui-calendar-grid offset="0">
+          <ui-calendar-weekdays>
+            <template><ui-calendar-weekday></ui-calendar-weekday></template>
+          </ui-calendar-weekdays>
+          <ui-calendar-weeks>
+            <template><ui-calendar-day></ui-calendar-day></template>
+          </ui-calendar-weeks>
+        </ui-calendar-grid>
+        <ui-calendar-grid offset="1">
+          <ui-calendar-weekdays>
+            <template><ui-calendar-weekday></ui-calendar-weekday></template>
+          </ui-calendar-weekdays>
+          <ui-calendar-weeks>
+            <template><ui-calendar-day></ui-calendar-day></template>
+          </ui-calendar-weeks>
+        </ui-calendar-grid>
+      </div>
     </ui-calendar>
   `
 }

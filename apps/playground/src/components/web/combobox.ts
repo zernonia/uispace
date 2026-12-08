@@ -11,15 +11,20 @@ const frameworks = [
   { value: "qwik", label: "Qwik City" },
 ]
 
+const frameworkLabel = (value: string) =>
+  frameworks.find((framework) => framework.value === value)?.label ?? value
+
 function mount(root: HTMLElement) {
   root.innerHTML = `
-    <ui-combobox>
+    <ui-combobox multiple default-value="next, astro">
       <div data-slot="stack">
-        <ui-combobox-label>Framework</ui-combobox-label>
+        <ui-combobox-label>Frameworks</ui-combobox-label>
         <div data-slot="row">
-          <ui-combobox-input>
-            <input placeholder="Select a framework" />
-          </ui-combobox-input>
+          <ui-combobox-chips>
+            <ui-combobox-input>
+              <input placeholder="Add a framework…" />
+            </ui-combobox-input>
+          </ui-combobox-chips>
           <ui-combobox-trigger>
             <button aria-label="Show frameworks">${createElement(ChevronDown, { "aria-hidden": "true" }).outerHTML}</button>
           </ui-combobox-trigger>
@@ -40,8 +45,17 @@ function mount(root: HTMLElement) {
             .join("")}
         </ui-combobox-list>
       </ui-combobox-content>
+      <template>
+        <ui-combobox-chip>
+          <ui-combobox-chip-remove><button type="button">×</button></ui-combobox-chip-remove>
+        </ui-combobox-chip>
+      </template>
     </ui-combobox>
   `
+  const combobox = root.querySelector("ui-combobox") as HTMLElement & {
+    itemToLabel: (value: string) => string
+  }
+  combobox.itemToLabel = frameworkLabel
 }
 
 export { mount }

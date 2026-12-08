@@ -26,5 +26,5 @@ export default defineComponent({
     ]),
     when('state.overall', el('figcaption', { 'data-slot': 'funnel-chart-overall' }, [text("state.overall + ' of the first stage reach the last'")])),
   ]),
-  demo: { imports: ['signupFunnel', 'shuffleFunnel'], state: { data: 'signupFunnel' }, props: { data: 'data' }, controls: [{ label: 'New data', set: ['data', 'shuffleFunnel(data)'] }] },
+  demo: { scene: { class: 'scene-chart', before: "<div class=\"scene-chart-head\"><span><small>Sign-up funnel</small><b>3.0%</b></span><em class=\"scene-delta\">↑ 0.4 pts</em><span class=\"scene-range\">Visit to paid</span></div>" }, imports: ['signupFunnel', 'shuffleFunnel'], state: { data: 'signupFunnel' }, props: { data: 'data' }, controls: [{ label: 'New data', set: ['data', 'shuffleFunnel(data)'] }] },
 })

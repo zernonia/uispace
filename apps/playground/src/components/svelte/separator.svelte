@@ -2,14 +2,19 @@
   import { Separator } from "@ui-sdk/svelte/separator"
 </script>
 
-<div data-slot="stack">
+<div data-slot="row">
   <div data-slot="stack">
-    <h3>Hollis Grant</h3>
-    <p data-slot="hint">hollis@example.com</p>
+    <span>24</span>
+    <span data-slot="hint">Projects</span>
   </div>
-  <Separator />
-  <p>
-    Designs the billing and onboarding flows, and reviews every new pricing
-    page.
-  </p>
+  <Separator orientation="vertical" />
+  <div data-slot="stack">
+    <span>1,280</span>
+    <span data-slot="hint">Followers</span>
+  </div>
+  <Separator orientation="vertical" />
+  <div data-slot="stack">
+    <span>312</span>
+    <span data-slot="hint">Following</span>
+  </div>
 </div>

@@ -16,5 +16,5 @@ export default defineComponent({
     ]),
     el('span', { 'data-slot': 'clipboard-status', 'aria-live': 'polite' }, [text("state.copied ? 'Copied' : ''")]),
   ]),
-  demo: { props: { value: "'pnpm add @uiverse/react'" }, events: { copied: '`Copied “${e.value}”`' } },
+  demo: { scene: { class: 'scene-field', before: '<small class="scene-eyebrow">Install</small><b>Add uiverse to a React app</b>', after: '<p class="scene-hint">Then import the theme once in your entry file.</p>' }, props: { value: "'pnpm add @uiverse/react'" }, events: { copied: '`Copied “${e.value}”`' } },
 })

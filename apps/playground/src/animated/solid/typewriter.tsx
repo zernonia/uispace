@@ -4,6 +4,9 @@ import { phrases } from '../items'
 
 export function Example() {
   return (
-    <Typewriter words={phrases} />
+    <div class="demo-scene scene-hero">
+      <small class="scene-eyebrow">Write it once</small>
+      <Typewriter words={phrases} />
+    </div>
   )
 }

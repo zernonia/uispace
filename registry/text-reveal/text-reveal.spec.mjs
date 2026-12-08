@@ -17,7 +17,7 @@ export default defineComponent({
     each('part', 'state.parts', 'part.key',
       el('span', { 'data-slot': 'text-reveal-part', 'aria-hidden': 'true', '--i': 'part.index' }, [text('part.text')])),
   ]),
-  demo: {
+  demo: { scene: { class: 'scene-hero', before: '<small class="scene-eyebrow">Our manifesto</small>' },
     imports: ['lines', 'nextLine'],
     state: { line: 'lines[0]' },
     props: { text: 'line' },

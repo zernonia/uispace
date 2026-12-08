@@ -6,9 +6,12 @@ import { lines, nextLine } from '../items'
 export function Example() {
   const [line, setLine] = createSignal(lines[0])
   return (
-    <div data-slot="stack">
-      <TextReveal text={line()} />
-      <div data-slot="controls"><button type="button" onClick={() => setLine(nextLine(line()))}>Next line</button></div>
+    <div class="demo-scene scene-hero">
+      <small class="scene-eyebrow">Our manifesto</small>
+      <div data-slot="stack">
+        <TextReveal text={line()} />
+        <div data-slot="controls"><button type="button" onClick={() => setLine(nextLine(line()))}>Next line</button></div>
+      </div>
     </div>
   )
 }

@@ -13,5 +13,5 @@ export default defineComponent({
     slot('default', null),
     el('span', { 'data-slot': 'ripple-layer', 'aria-hidden': 'true' }),
   ]),
-  demo: { content: '<button type="button" data-slot="button" data-variant="solid">Press and hold</button>' },
+  demo: { scene: { class: 'scene-deploy', before: '<span class="scene-who"><b>Hold to confirm</b><small>Deletes 14 archived projects</small></span>' }, content: '<button type="button" data-slot="button" data-variant="solid">Press and hold</button>' },
 })

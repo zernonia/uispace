@@ -37,5 +37,5 @@ export default defineComponent({
         ])),
     ]),
   ]),
-  demo: { imports: ['traffic'], props: { data: 'traffic', label: "'Visits'" } },
+  demo: { scene: { class: 'scene-chart scene-chart-narrow', before: "<div class=\"scene-chart-head\"><span><small>Traffic sources</small><b>9,640</b></span><em class=\"scene-delta\">↑ 3.2%</em><span class=\"scene-range\">This week</span></div>" }, imports: ['traffic'], props: { data: 'traffic', label: "'Visits'" } },
 })

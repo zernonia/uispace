@@ -7,9 +7,12 @@ import { dealSeries, dealPoints, jiggle } from '../items'
   selector: 'demo-scatter-chart',
   imports: [ScatterChart],
   template: `
-    <div data-slot="stack">
-      <uv-scatter-chart [series]="dealSeries" [points]="points()" [xLabel]="'Days to close'" [yLabel]="'Deal size ($k)'"></uv-scatter-chart>
-      <div data-slot="controls"><button type="button" (click)="points.set(jiggle(points()))">New data</button></div>
+    <div class="demo-scene scene-chart">
+      <div class="scene-chart-head"><span><small>Deals closed vs lost</small><b>$2.4M</b></span><em class="scene-delta">↑ 9.2%</em><span class="scene-range">Pipeline, Q3</span></div>
+      <div data-slot="stack">
+        <uv-scatter-chart [series]="dealSeries" [points]="points()" [xLabel]="'Days to close'" [yLabel]="'Deal size ($k)'"></uv-scatter-chart>
+        <div data-slot="controls"><button type="button" (click)="points.set(jiggle(points()))">New data</button></div>
+      </div>
     </div>
   `,
 })

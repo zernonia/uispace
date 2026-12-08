@@ -2,22 +2,37 @@
   import { Field, FieldLabel } from "@ui-sdk/svelte/field"
   import { Radio, RadioGroup, RadioIndicator } from "@ui-sdk/svelte/radio"
 
-  const speeds = [
-    { value: "standard", label: "Standard" },
-    { value: "express", label: "Express" },
-    { value: "overnight", label: "Overnight" },
+  const plans = [
+    {
+      value: "hobby",
+      label: "Hobby",
+      description: "Free for personal projects.",
+    },
+    {
+      value: "pro",
+      label: "Pro",
+      description: "$20 per month for growing teams.",
+    },
+    {
+      value: "enterprise",
+      label: "Enterprise",
+      description: "Custom pricing and support.",
+    },
   ]
 </script>
 
 <Field>
-  <FieldLabel>Shipping speed</FieldLabel>
-  <RadioGroup defaultValue="standard">
-    {#each speeds as speed (speed.value)}
-      <label data-slot="label">
-        <Radio value={speed.value}>
+  <FieldLabel>Plan</FieldLabel>
+  <RadioGroup defaultValue="hobby">
+    {#each plans as plan (plan.value)}
+      <label data-slot="card">
+        <span data-slot="stack">
+          <span>{plan.label}</span>
+          <span data-slot="hint">{plan.description}</span>
+        </span>
+        <Radio value={plan.value}>
           <RadioIndicator />
         </Radio>
-        {speed.label}
       </label>
     {/each}
   </RadioGroup>

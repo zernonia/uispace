@@ -6,6 +6,9 @@ import { useLog } from '../../components/react/log'
 export function Example() {
   const log = useLog()
   return (
-    <ExpandingSearch onQuery={(e) => log(`Searching for “${e.query}”`)} />
+    <div className="demo-scene scene-bar">
+      <b className="scene-brand"><i></i>Acme</b><nav className="scene-nav"><span>Docs</span><span>Blog</span><span>Pricing</span></nav>
+      <ExpandingSearch onQuery={(e) => log(`Searching for “${e.query}”`)} />
+    </div>
   )
 }

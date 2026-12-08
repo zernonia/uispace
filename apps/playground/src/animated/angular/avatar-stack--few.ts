@@ -7,7 +7,11 @@ import { people } from '../items'
   selector: 'demo-avatar-stack--few',
   imports: [AvatarStack],
   template: `
-    <uv-avatar-stack [items]="people" [max]="3"></uv-avatar-stack>
+    <div class="demo-scene scene-meeting">
+      <span class="scene-who"><b>Design review</b><small>Today, 14:00 · Room 3</small></span>
+      <uv-avatar-stack [items]="people" [max]="3"></uv-avatar-stack>
+      <p class="scene-hint">6 going · 2 maybe</p>
+    </div>
   `,
 })
 export class Example {

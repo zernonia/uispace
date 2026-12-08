@@ -7,9 +7,12 @@ import { lines, nextLine } from '../items'
 export function Example() {
   const [line, setLine] = useState(lines[0])
   return (
-    <div data-slot="stack">
-      <TextReveal text={line} by={'letter'} />
-      <div data-slot="controls"><button type="button" onClick={() => setLine(nextLine(line))}>Next line</button></div>
+    <div className="demo-scene scene-hero">
+      <small className="scene-eyebrow">Our manifesto</small>
+      <div data-slot="stack">
+        <TextReveal text={line} by={'letter'} />
+        <div data-slot="controls"><button type="button" onClick={() => setLine(nextLine(line))}>Next line</button></div>
+      </div>
     </div>
   )
 }

@@ -7,7 +7,10 @@ import { crumbs } from '../items'
   selector: 'demo-breadcrumb',
   imports: [Breadcrumb],
   template: `
-    <uv-breadcrumb [items]="crumbs"></uv-breadcrumb>
+    <div class="demo-scene scene-page">
+      <uv-breadcrumb [items]="crumbs"></uv-breadcrumb>
+      <b class="scene-title">Data table</b><p class="scene-text">Sortable columns, row selection and a sticky header, in six frameworks.</p>
+    </div>
   `,
 })
 export class Example {

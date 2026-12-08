@@ -4,6 +4,9 @@ import { crumbs } from '../items'
 
 export function Example() {
   return (
-    <Breadcrumb items={crumbs} />
+    <div class="demo-scene scene-page">
+      <Breadcrumb items={crumbs} />
+      <b class="scene-title">Data table</b><p class="scene-text">Sortable columns, row selection and a sticky header, in six frameworks.</p>
+    </div>
   )
 }

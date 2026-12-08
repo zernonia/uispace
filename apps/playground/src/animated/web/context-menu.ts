@@ -7,7 +7,7 @@ export function mount(root: HTMLElement) {
   defineContextMenu()
 
   const el = document.createElement('uv-context-menu') as ContextMenuElement
-  el.innerHTML = "<div class=\"context-demo\">Right-click here</div>"
+  el.innerHTML = "<div class=\"context-demo\"><span class=\"context-demo-file\">PDF</span><b>Q3 roadmap.pdf</b><small>2.4 MB · right-click for actions</small></div>"
   const apply = () => {
     el.items = menuItems
   }

@@ -5,6 +5,10 @@ import { useLog } from '../../components/solid/log'
 export function Example() {
   const log = useLog()
   return (
-    <InputGroup placeholder={'my-site'} onValueChange={(e) => log(`Address: ${e.value}`)} prefix={<span>https://</span>} suffix={<span>.uiverse.dev</span>} />
+    <div class="demo-scene scene-field">
+      <small class="scene-eyebrow">Your site address</small>
+      <InputGroup placeholder={'my-site'} onValueChange={(e) => log(`Address: ${e.value}`)} prefix={<span>https://</span>} suffix={<span>.uiverse.dev</span>} />
+      <p class="scene-hint">Lowercase letters, numbers and dashes. You can add your own domain later.</p>
+    </div>
   )
 }

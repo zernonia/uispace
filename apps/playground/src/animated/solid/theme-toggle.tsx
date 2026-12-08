@@ -5,6 +5,9 @@ import { useLog } from '../../components/solid/log'
 export function Example() {
   const log = useLog()
   return (
-    <ThemeToggle onChange={(e) => log(`${e.dark ? 'Dark' : 'Light'} theme`)} />
+    <div class="demo-scene scene-bar">
+      <b class="scene-brand"><i></i>Acme</b><nav class="scene-nav"><span>Docs</span><span>Blog</span><span>Pricing</span></nav>
+      <ThemeToggle onChange={(e) => log(`${e.dark ? 'Dark' : 'Light'} theme`)} />
+    </div>
   )
 }

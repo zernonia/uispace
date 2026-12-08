@@ -8,7 +8,7 @@ import { menuItems } from '../items'
   selector: 'demo-context-menu',
   imports: [ContextMenu],
   template: `
-    <uv-context-menu [items]="menuItems" (select)="onSelect($event)"><div class="context-demo">Right-click here</div></uv-context-menu>
+    <uv-context-menu [items]="menuItems" (select)="onSelect($event)"><div class="context-demo"><span class="context-demo-file">PDF</span><b>Q3 roadmap.pdf</b><small>2.4 MB · right-click for actions</small></div></uv-context-menu>
   `,
 })
 export class Example {

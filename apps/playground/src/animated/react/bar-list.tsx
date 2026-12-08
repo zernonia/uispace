@@ -5,6 +5,9 @@ import { topPages } from '../items'
 
 export function Example() {
   return (
-    <BarList data={topPages} valueLabel={'views'} />
+    <div className="demo-scene scene-chart scene-chart-narrow">
+      <div className="scene-chart-head"><span><small>Top pages</small><b>45,890</b></span><em className="scene-delta">↑ 6.3%</em><span className="scene-range">Last 30 days</span></div>
+      <BarList data={topPages} valueLabel={'views'} />
+    </div>
   )
 }

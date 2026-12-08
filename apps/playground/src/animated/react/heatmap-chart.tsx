@@ -5,6 +5,9 @@ import { activity } from '../items'
 
 export function Example() {
   return (
-    <HeatmapChart data={activity} unit={'commits'} />
+    <div className="demo-scene scene-chart scene-chart-wide">
+      <div className="scene-chart-head"><span><small>Contributions</small><b>845</b></span><em className="scene-delta">↑ 31%</em><span className="scene-range">Last 6 months</span></div>
+      <HeatmapChart data={activity} unit={'commits'} />
+    </div>
   )
 }

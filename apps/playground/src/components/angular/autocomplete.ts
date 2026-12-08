@@ -20,10 +20,10 @@ import {
     AutocompleteList,
   ],
   template: `
-    <ng-container uiAutocomplete>
+    <ng-container uiAutocomplete inlineComplete>
       <div data-slot="stack">
-        <label uiAutocompleteLabel>Favorite fruit</label>
-        <input uiAutocompleteInput placeholder="e.g. Mango" />
+        <label uiAutocompleteLabel>Fruit</label>
+        <input uiAutocompleteInput placeholder="Type “bl”" />
       </div>
       <div *uiAutocompleteContent>
         <div uiAutocompleteEmpty>No fruits found.</div>

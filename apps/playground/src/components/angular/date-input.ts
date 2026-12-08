@@ -1,13 +1,14 @@
 import { Component } from "@angular/core"
 import { DateInput } from "@ui-sdk/angular/date-input"
-import { Field, FieldLabel } from "@ui-sdk/angular/field"
+import { Field, FieldDescription, FieldLabel } from "@ui-sdk/angular/field"
 
 @Component({
-  imports: [DateInput, Field, FieldLabel],
+  imports: [DateInput, Field, FieldDescription, FieldLabel],
   template: `
     <div uiField>
-      <label uiFieldLabel>Start date</label>
-      <div uiDateInput></div>
+      <label uiFieldLabel>Birthday</label>
+      <div uiDateInput name="birthday"></div>
+      <p uiFieldDescription>We send a card on the day.</p>
     </div>
   `,
 })

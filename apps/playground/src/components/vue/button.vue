@@ -1,10 +1,9 @@
 <script setup lang="ts">
 import { Button } from "@ui-sdk/vue/button"
-import { useLog } from "./log"
 
-const log = useLog()
+const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms))
 </script>
 
 <template>
-  <Button @click="log('Pressed')">Button</Button>
+  <Button @click="() => wait(1500)" pending-announcement="Saving">Save</Button>
 </template>

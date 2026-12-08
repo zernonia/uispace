@@ -5,6 +5,10 @@ import { useLog } from '../../components/solid/log'
 export function Example() {
   const log = useLog()
   return (
-    <InputGroup placeholder={'1200'} type={'number'} onValueChange={(e) => log(`Width: ${e.value}px`)} suffix={<span>px</span>} />
+    <div class="demo-scene scene-field">
+      <small class="scene-eyebrow">Your site address</small>
+      <InputGroup placeholder={'1200'} type={'number'} onValueChange={(e) => log(`Width: ${e.value}px`)} suffix={<span>px</span>} />
+      <p class="scene-hint">Lowercase letters, numbers and dashes. You can add your own domain later.</p>
+    </div>
   )
 }

@@ -8,5 +8,9 @@ const log = useLog()
 </script>
 
 <template>
-  <InputGroup :placeholder="'1200'" :type="'number'" @value-change="(e) => log(`Width: ${e.value}px`)"><template #suffix><span>px</span></template></InputGroup>
+  <div class="demo-scene scene-field">
+    <small class="scene-eyebrow">Your site address</small>
+    <InputGroup :placeholder="'1200'" :type="'number'" @value-change="(e) => log(`Width: ${e.value}px`)"><template #suffix><span>px</span></template></InputGroup>
+    <p class="scene-hint">Lowercase letters, numbers and dashes. You can add your own domain later.</p>
+  </div>
 </template>

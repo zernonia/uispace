@@ -6,9 +6,12 @@ import { goals, shuffleGoals } from '../items'
 export function Example() {
   const [data, setData] = createSignal(goals)
   return (
-    <div data-slot="stack">
-      <RadialBarChart data={data()} label={'On track'} />
-      <div data-slot="controls"><button type="button" onClick={() => setData(shuffleGoals(data()))}>New data</button></div>
+    <div class="demo-scene scene-chart scene-chart-narrow">
+      <div class="scene-chart-head"><span><small>Quarterly goals</small><b>3 of 4</b></span><span class="scene-range">On track</span></div>
+      <div data-slot="stack">
+        <RadialBarChart data={data()} label={'On track'} />
+        <div data-slot="controls"><button type="button" onClick={() => setData(shuffleGoals(data()))}>New data</button></div>
+      </div>
     </div>
   )
 }

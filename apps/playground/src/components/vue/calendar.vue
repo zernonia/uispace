@@ -14,7 +14,7 @@ import { ChevronLeftIcon, ChevronRightIcon } from "@lucide/vue"
 </script>
 
 <template>
-  <Calendar default-value="2026-10-16">
+  <Calendar mode="range" :months="2" month-format="short" :default-value="['2026-10-12', '2026-10-16']">
     <div data-slot="row">
       <CalendarPrevious data-variant="ghost">
         <ChevronLeftIcon aria-hidden="true" />
@@ -24,13 +24,23 @@ import { ChevronLeftIcon, ChevronRightIcon } from "@lucide/vue"
         <ChevronRightIcon aria-hidden="true" />
       </CalendarNext>
     </div>
-    <CalendarGrid>
-      <CalendarWeekdays v-slot="{ index }">
-        <CalendarWeekday :index="index" />
-      </CalendarWeekdays>
-      <CalendarWeeks v-slot="{ cell }">
-        <CalendarDay :value="cell.date" />
-      </CalendarWeeks>
-    </CalendarGrid>
+    <div data-slot="row">
+      <CalendarGrid :offset="0">
+        <CalendarWeekdays v-slot="{ index }">
+          <CalendarWeekday :index="index" />
+        </CalendarWeekdays>
+        <CalendarWeeks v-slot="{ cell }">
+          <CalendarDay :value="cell.date" />
+        </CalendarWeeks>
+      </CalendarGrid>
+      <CalendarGrid :offset="1">
+        <CalendarWeekdays v-slot="{ index }">
+          <CalendarWeekday :index="index" />
+        </CalendarWeekdays>
+        <CalendarWeeks v-slot="{ cell }">
+          <CalendarDay :value="cell.date" />
+        </CalendarWeeks>
+      </CalendarGrid>
+    </div>
   </Calendar>
 </template>

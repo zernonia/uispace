@@ -8,7 +8,10 @@ import { alignOptions } from '../items'
   selector: 'demo-toggle-group--multiple',
   imports: [ToggleGroup],
   template: `
-    <uv-toggle-group [items]="alignOptions" [multiple]="true" (valueChange)="onValueChange($event)"></uv-toggle-group>
+    <div class="demo-scene scene-editor">
+      <p class="scene-text">The quick brown fox jumps over the lazy dog, then files a bug about the dog.</p>
+      <uv-toggle-group [items]="alignOptions" [multiple]="true" (valueChange)="onValueChange($event)"></uv-toggle-group>
+    </div>
   `,
 })
 export class Example {

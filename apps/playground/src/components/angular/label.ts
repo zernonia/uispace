@@ -1,31 +1,18 @@
 import { Component } from "@angular/core"
 import { Label } from "@ui-sdk/angular/label"
-import { Radio, RadioGroup, RadioIndicator } from "@ui-sdk/angular/radio"
+import { Switch, SwitchThumb } from "@ui-sdk/angular/switch"
 
 @Component({
-  imports: [Label, Radio, RadioGroup, RadioIndicator],
+  imports: [Label, Switch, SwitchThumb],
   template: `
-    <div data-slot="stack">
-      <label uiLabel for="shipping-speed">Shipping speed</label>
-      <div uiRadioGroup id="shipping-speed" defaultValue="standard">
-        @for (speed of speeds; track speed.value) {
-          <label uiLabel>
-            <button uiRadio [value]="speed.value">
-              <span uiRadioIndicator></span>
-            </button>
-            {{ speed.label }}
-          </label>
-        }
-      </div>
+    <div data-slot="row">
+      <button uiSwitch id="updates">
+        <span uiSwitchThumb></span>
+      </button>
+      <label uiLabel for="updates">Email me product updates</label>
     </div>
   `,
 })
-class Example {
-  readonly speeds = [
-    { value: "standard", label: "Standard" },
-    { value: "express", label: "Express" },
-    { value: "overnight", label: "Overnight" },
-  ]
-}
+class Example {}
 
 export { Example }

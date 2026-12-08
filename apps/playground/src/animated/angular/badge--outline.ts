@@ -7,7 +7,11 @@ import { cycle, badgeVariants } from '../items'
   selector: 'demo-badge--outline',
   imports: [Badge],
   template: `
-    <uv-badge [variant]="variant()"><span>Beta</span></uv-badge>
+    <div class="demo-scene scene-badge">
+      <div class="scene-head"><b>v2.4 · Twenty new blocks</b><small>Released today by Ava Lim</small></div>
+      <uv-badge [variant]="variant()"><span>Beta</span></uv-badge>
+      <p class="scene-text">Pricing sliders, cookie notices and sign-up steps, all in six frameworks.</p>
+    </div>
   `,
 })
 export class Example {

@@ -1,40 +1,35 @@
 /** @jsxImportSource react */
 "use client"
 
-import { Field, FieldDescription, FieldLabel } from "@ui-sdk/react/field"
+import { Listbox, ListboxItem, ListboxItemIcon } from "@ui-sdk/react/listbox"
 import {
-  Listbox,
-  ListboxItem,
-  ListboxItemIndicator,
-} from "@ui-sdk/react/listbox"
-import { CheckIcon } from "lucide-react"
+  ArchiveIcon,
+  ArrowRightIcon,
+  MailIcon,
+  PencilIcon,
+  StarIcon,
+} from "lucide-react"
 
-const topics = [
-  { value: "comments", label: "Comments" },
-  { value: "mentions", label: "Mentions" },
-  { value: "reactions", label: "Reactions" },
-  { value: "sign-ins", label: "New sign-ins" },
-  { value: "billing", label: "Billing" },
+const views = [
+  { value: "inbox", label: "Inbox", icon: MailIcon },
+  { value: "starred", label: "Starred", icon: StarIcon },
+  { value: "drafts", label: "Drafts", icon: PencilIcon },
+  { value: "archive", label: "Archive", icon: ArchiveIcon },
+  { value: "next", label: "Next page", icon: ArrowRightIcon },
 ]
 
 function Example() {
   return (
-    <Field>
-      <FieldLabel>Email me about</FieldLabel>
-      <Listbox multiple activation="automatic" defaultValue={["mentions"]}>
-        {topics.map((topic) => (
-          <ListboxItem key={topic.value} value={topic.value}>
-            {topic.label}
-            <ListboxItemIndicator>
-              <CheckIcon aria-hidden="true" />
-            </ListboxItemIndicator>
-          </ListboxItem>
-        ))}
-      </Listbox>
-      <FieldDescription>
-        Hold Shift to select a range, or Ctrl or ⌘ to add one.
-      </FieldDescription>
-    </Field>
+    <Listbox defaultValue="inbox" aria-label="Mailbox">
+      {views.map((view) => (
+        <ListboxItem key={view.value} value={view.value}>
+          <ListboxItemIcon mirror={view.icon === ArrowRightIcon}>
+            <view.icon />
+          </ListboxItemIcon>
+          {view.label}
+        </ListboxItem>
+      ))}
+    </Listbox>
   )
 }
 

@@ -8,8 +8,12 @@ const date = ref(Date.now() - 4000)
 </script>
 
 <template>
-  <div data-slot="stack">
-    <RelativeTime :date="date" :locale="'fr'" />
-    <div data-slot="controls"><button type="button" @click="date = Date.now()">Now</button><button type="button" @click="date = hoursAgo(3)">3 h ago</button><button type="button" @click="date = hoursAgo(170)">Last week</button></div>
+  <div class="demo-scene scene-comment">
+    <span class="scene-avatar">AL</span><b>Ava Lim</b>
+    <div data-slot="stack">
+      <RelativeTime :date="date" :locale="'fr'" />
+      <div data-slot="controls"><button type="button" @click="date = Date.now()">Now</button><button type="button" @click="date = hoursAgo(3)">3 h ago</button><button type="button" @click="date = hoursAgo(170)">Last week</button></div>
+    </div>
+    <p class="scene-text">Looks great on mobile too. Shipping it after lunch.</p>
   </div>
 </template>

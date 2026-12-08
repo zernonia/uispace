@@ -8,5 +8,9 @@ const log = useLog()
 </script>
 
 <template>
-  <Clipboard :value="'sk_live_7Q2K91XPv3'" @copied="(e) => log('Key copied')" />
+  <div class="demo-scene scene-field">
+    <small class="scene-eyebrow">Install</small><b>Add uiverse to a React app</b>
+    <Clipboard :value="'sk_live_7Q2K91XPv3'" @copied="(e) => log('Key copied')" />
+    <p class="scene-hint">Then import the theme once in your entry file.</p>
+  </div>
 </template>

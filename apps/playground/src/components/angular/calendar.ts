@@ -27,7 +27,13 @@ import {
     LucideChevronRight,
   ],
   template: `
-    <div uiCalendar defaultValue="2026-10-16">
+    <div
+      uiCalendar
+      mode="range"
+      [months]="2"
+      monthFormat="short"
+      [defaultValue]="['2026-10-12', '2026-10-16']"
+    >
       <div data-slot="row">
         <button uiCalendarPrevious data-variant="ghost">
           <svg lucideChevronLeft></svg>
@@ -37,18 +43,32 @@ import {
           <svg lucideChevronRight></svg>
         </button>
       </div>
-      <table uiCalendarGrid>
-        <thead uiCalendarWeekdays>
-          <ng-template let-index>
-            <th uiCalendarWeekday [index]="index"></th>
-          </ng-template>
-        </thead>
-        <tbody uiCalendarWeeks>
-          <ng-template let-cell>
-            <td uiCalendarDay [value]="cell.date"></td>
-          </ng-template>
-        </tbody>
-      </table>
+      <div data-slot="row">
+        <table uiCalendarGrid [offset]="0">
+          <thead uiCalendarWeekdays>
+            <ng-template let-index>
+              <th uiCalendarWeekday [index]="index"></th>
+            </ng-template>
+          </thead>
+          <tbody uiCalendarWeeks>
+            <ng-template let-cell>
+              <td uiCalendarDay [value]="cell.date"></td>
+            </ng-template>
+          </tbody>
+        </table>
+        <table uiCalendarGrid [offset]="1">
+          <thead uiCalendarWeekdays>
+            <ng-template let-index>
+              <th uiCalendarWeekday [index]="index"></th>
+            </ng-template>
+          </thead>
+          <tbody uiCalendarWeeks>
+            <ng-template let-cell>
+              <td uiCalendarDay [value]="cell.date"></td>
+            </ng-template>
+          </tbody>
+        </table>
+      </div>
     </div>
   `,
 })

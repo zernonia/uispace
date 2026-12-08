@@ -7,7 +7,10 @@ import { useLog } from '../../components/angular/log'
   selector: 'demo-theme-toggle--dark',
   imports: [ThemeToggle],
   template: `
-    <uv-theme-toggle [dark]="true" (change)="onChange($event)"></uv-theme-toggle>
+    <div class="demo-scene scene-bar">
+      <b class="scene-brand"><i></i>Acme</b><nav class="scene-nav"><span>Docs</span><span>Blog</span><span>Pricing</span></nav>
+      <uv-theme-toggle [dark]="true" (change)="onChange($event)"></uv-theme-toggle>
+    </div>
   `,
 })
 export class Example {

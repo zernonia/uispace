@@ -1,18 +1,24 @@
 <script setup lang="ts">
-import { StarIcon } from "@lucide/vue"
-import { Toggle, ToggleIcon } from "@ui-sdk/vue/toggle"
+import { BoldIcon, ItalicIcon, UnderlineIcon } from "@lucide/vue"
+import { Toggle, ToggleGroup, ToggleIcon } from "@ui-sdk/vue/toggle"
 </script>
 
 <template>
-  <div data-slot="card">
-    <div data-slot="stack">
-      <h3>Q3 Roadmap</h3>
-      <p data-slot="hint">Edited by Hollis Grant</p>
-    </div>
-    <Toggle aria-label="Star">
-      <ToggleIcon data-variant="fill">
-        <StarIcon />
+  <ToggleGroup multiple aria-label="Text formatting">
+    <Toggle value="bold" aria-label="Bold">
+      <ToggleIcon>
+        <BoldIcon />
       </ToggleIcon>
     </Toggle>
-  </div>
+    <Toggle value="italic" aria-label="Italic">
+      <ToggleIcon>
+        <ItalicIcon />
+      </ToggleIcon>
+    </Toggle>
+    <Toggle value="underline" aria-label="Underline">
+      <ToggleIcon>
+        <UnderlineIcon />
+      </ToggleIcon>
+    </Toggle>
+  </ToggleGroup>
 </template>

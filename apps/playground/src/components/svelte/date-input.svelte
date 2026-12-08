@@ -1,9 +1,10 @@
 <script lang="ts">
   import { DateInput } from "@ui-sdk/svelte/date-input"
-  import { Field, FieldLabel } from "@ui-sdk/svelte/field"
+  import { Field, FieldDescription, FieldLabel } from "@ui-sdk/svelte/field"
 </script>
 
 <Field>
-  <FieldLabel>Start date</FieldLabel>
-  <DateInput />
+  <FieldLabel>Birthday</FieldLabel>
+  <DateInput name="birthday" />
+  <FieldDescription>We send a card on the day.</FieldDescription>
 </Field>

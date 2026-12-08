@@ -20,23 +20,17 @@ const fruits = [
 
 function mount(root: HTMLElement) {
   root.innerHTML = `
-    <ui-autocomplete>
+    <ui-autocomplete inline-complete>
       <div data-slot="stack">
-        <ui-autocomplete-label>Favorite fruit</ui-autocomplete-label>
+        <ui-autocomplete-label>Fruit</ui-autocomplete-label>
         <ui-autocomplete-input>
-          <input placeholder="e.g. Mango" />
+          <input placeholder="Type “bl”" />
         </ui-autocomplete-input>
       </div>
       <ui-autocomplete-content hidden>
         <ui-autocomplete-empty>No fruits found.</ui-autocomplete-empty>
         <ui-autocomplete-list>
-          ${fruits
-            .map(
-              (fruit) => `
-                <ui-autocomplete-item value="${fruit}">${fruit}</ui-autocomplete-item>
-              `
-            )
-            .join("")}
+          ${fruits.map((fruit) => `<ui-autocomplete-item value="${fruit}">${fruit}</ui-autocomplete-item>`).join("")}
         </ui-autocomplete-list>
       </ui-autocomplete-content>
     </ui-autocomplete>

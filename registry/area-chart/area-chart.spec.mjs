@@ -43,5 +43,5 @@ export default defineComponent({
       each('l', 'state.labels', 'l.id', el('span', { 'data-slot': 'area-chart-label', '--x': "l.x + '%'", ':data-edge': 'l.edge', ':data-minor': "l.minor ? '' : undefined" }, [text('l.label')])),
     ]),
   ]),
-  demo: { imports: ['trafficSeries', 'trafficRows', 'shuffleRows'], state: { data: 'trafficRows' }, props: { series: 'trafficSeries', data: 'data', stacked: 'true' }, controls: [{ label: 'New data', set: ['data', 'shuffleRows(data)'] }] },
+  demo: { scene: { class: 'scene-chart', before: "<div class=\"scene-chart-head\"><span><small>Visitors by channel</small><b>184,920</b></span><em class=\"scene-delta\">↑ 12.4%</em><span class=\"scene-range\">Jan – Sep</span></div>" }, imports: ['trafficSeries', 'trafficRows', 'shuffleRows'], state: { data: 'trafficRows' }, props: { series: 'trafficSeries', data: 'data', stacked: 'true' }, controls: [{ label: 'New data', set: ['data', 'shuffleRows(data)'] }] },
 })

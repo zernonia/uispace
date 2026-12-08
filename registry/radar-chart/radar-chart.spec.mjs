@@ -32,5 +32,5 @@ export default defineComponent({
       when('state.tip', el('div', { 'data-slot': 'radar-chart-tip', 'aria-hidden': 'true' }, [el('small', {}, [text("state.tip?.label ?? ''")]), tipRows('radar-chart')])),
     ]),
   ]),
-  demo: { imports: ['skillSeries', 'skillRows', 'shuffleRows'], state: { data: 'skillRows' }, props: { series: 'skillSeries', data: 'data', max: '100' }, controls: [{ label: 'New data', set: ['data', 'shuffleRows(data)'] }] },
+  demo: { scene: { class: 'scene-chart scene-chart-narrow', before: "<div class=\"scene-chart-head\"><span><small>Team skills</small><b>82 / 100</b></span><em class=\"scene-delta\">↑ 5</em><span class=\"scene-range\">vs industry</span></div>" }, imports: ['skillSeries', 'skillRows', 'shuffleRows'], state: { data: 'skillRows' }, props: { series: 'skillSeries', data: 'data', max: '100' }, controls: [{ label: 'New data', set: ['data', 'shuffleRows(data)'] }] },
 })

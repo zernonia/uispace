@@ -7,6 +7,10 @@ import { selectOptions } from '../items'
 export function Example() {
   const log = useLog()
   return (
-    <NativeSelect options={selectOptions} value={'vue'} onValueChange={(e) => log(`Picked ${e.value}`)} />
+    <div className="demo-scene scene-field">
+      <small className="scene-eyebrow">New project</small><b>Which framework do you use?</b>
+      <NativeSelect options={selectOptions} value={'vue'} onValueChange={(e) => log(`Picked ${e.value}`)} />
+      <p className="scene-hint">We copy the components in that framework’s idiom.</p>
+    </div>
   )
 }

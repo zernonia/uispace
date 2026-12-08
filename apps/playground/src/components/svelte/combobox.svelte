@@ -1,7 +1,10 @@
 <script lang="ts">
-  import { CheckIcon, ChevronDownIcon } from "@lucide/svelte"
+  import { CheckIcon, ChevronDownIcon, XIcon } from "@lucide/svelte"
   import {
     Combobox,
+    ComboboxChip,
+    ComboboxChipRemove,
+    ComboboxChips,
     ComboboxContent,
     ComboboxEmpty,
     ComboboxInput,
@@ -10,6 +13,7 @@
     ComboboxLabel,
     ComboboxList,
     ComboboxTrigger,
+    ComboboxValue,
   } from "@ui-sdk/svelte/combobox"
 
   const frameworks = [
@@ -21,13 +25,30 @@
     { value: "solidstart", label: "SolidStart" },
     { value: "qwik", label: "Qwik City" },
   ]
+
+  const frameworkLabel = (value: string) =>
+    frameworks.find((framework) => framework.value === value)?.label ?? value
 </script>
 
-<Combobox>
+<Combobox multiple defaultValue={["next", "astro"]} itemToLabel={frameworkLabel}>
   <div data-slot="stack">
-    <ComboboxLabel>Framework</ComboboxLabel>
+    <ComboboxLabel>Frameworks</ComboboxLabel>
     <div data-slot="row">
-      <ComboboxInput placeholder="Select a framework" />
+      <ComboboxChips>
+        <ComboboxValue>
+          {#snippet children(state)}
+            {#each state.value as string[] as value, index (value)}
+              <ComboboxChip {value}>
+                {state.labels[index]}
+                <ComboboxChipRemove aria-label={`Remove ${state.labels[index]}`}>
+                  <XIcon aria-hidden="true" />
+                </ComboboxChipRemove>
+              </ComboboxChip>
+            {/each}
+          {/snippet}
+        </ComboboxValue>
+        <ComboboxInput placeholder="Add a framework…" />
+      </ComboboxChips>
       <ComboboxTrigger aria-label="Show frameworks">
         <ChevronDownIcon aria-hidden="true" />
       </ComboboxTrigger>

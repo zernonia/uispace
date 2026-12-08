@@ -1,34 +1,29 @@
 <script setup lang="ts">
-import { CheckIcon } from "@lucide/vue"
-import { Field, FieldDescription, FieldLabel } from "@ui-sdk/vue/field"
-import { Listbox, ListboxItem, ListboxItemIndicator } from "@ui-sdk/vue/listbox"
+import {
+  ArchiveIcon,
+  ArrowRightIcon,
+  MailIcon,
+  PencilIcon,
+  StarIcon,
+} from "@lucide/vue"
+import { Listbox, ListboxItem, ListboxItemIcon } from "@ui-sdk/vue/listbox"
 
-const topics = [
-  { value: "comments", label: "Comments" },
-  { value: "mentions", label: "Mentions" },
-  { value: "reactions", label: "Reactions" },
-  { value: "sign-ins", label: "New sign-ins" },
-  { value: "billing", label: "Billing" },
+const views = [
+  { value: "inbox", label: "Inbox", icon: MailIcon },
+  { value: "starred", label: "Starred", icon: StarIcon },
+  { value: "drafts", label: "Drafts", icon: PencilIcon },
+  { value: "archive", label: "Archive", icon: ArchiveIcon },
+  { value: "next", label: "Next page", icon: ArrowRightIcon },
 ]
 </script>
 
 <template>
-  <Field>
-    <FieldLabel>Email me about</FieldLabel>
-    <Listbox multiple activation="automatic" :default-value="['mentions']">
-      <ListboxItem
-        v-for="topic in topics"
-        :key="topic.value"
-        :value="topic.value"
-      >
-        {{ topic.label }}
-        <ListboxItemIndicator>
-          <CheckIcon aria-hidden="true" />
-        </ListboxItemIndicator>
-      </ListboxItem>
-    </Listbox>
-    <FieldDescription
-      >Hold Shift to select a range, or Ctrl or ⌘ to add one.</FieldDescription
-    >
-  </Field>
+  <Listbox default-value="inbox" aria-label="Mailbox">
+    <ListboxItem v-for="view in views" :key="view.value" :value="view.value">
+      <ListboxItemIcon :mirror="view.icon === ArrowRightIcon">
+        <component :is="view.icon" />
+      </ListboxItemIcon>
+      {{ view.label }}
+    </ListboxItem>
+  </Listbox>
 </template>

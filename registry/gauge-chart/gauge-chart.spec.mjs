@@ -35,5 +35,5 @@ export default defineComponent({
     ]),
     el('div', { 'data-slot': 'gauge-chart-range', 'aria-hidden': 'true' }, [el('span', {}, [text('state.min')]), el('span', {}, [text('state.max')])]),
   ]),
-  demo: { imports: ['gaugeZones', 'nextScore'], state: { value: '72' }, props: { value: 'value', label: "'Health score'", zones: 'gaugeZones' }, controls: [{ label: 'New value', set: ['value', 'nextScore(value)'] }] },
+  demo: { scene: { class: 'scene-chart scene-chart-gauge', before: "<div class=\"scene-chart-head\"><span><small>Acme Corp</small><b>Account health</b></span><span class=\"scene-range\">Updated 5m ago</span></div>" }, imports: ['gaugeZones', 'nextScore'], state: { value: '72' }, props: { value: 'value', label: "'Health score'", zones: 'gaugeZones' }, controls: [{ label: 'New value', set: ['value', 'nextScore(value)'] }] },
 })

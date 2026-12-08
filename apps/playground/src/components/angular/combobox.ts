@@ -1,7 +1,10 @@
 import { Component } from "@angular/core"
-import { LucideCheck, LucideChevronDown } from "@lucide/angular"
+import { LucideCheck, LucideChevronDown, LucideX } from "@lucide/angular"
 import {
   Combobox,
+  ComboboxChip,
+  ComboboxChipRemove,
+  ComboboxChips,
   ComboboxContent,
   ComboboxEmpty,
   ComboboxInput,
@@ -10,11 +13,15 @@ import {
   ComboboxLabel,
   ComboboxList,
   ComboboxTrigger,
+  ComboboxValue,
 } from "@ui-sdk/angular/combobox"
 
 @Component({
   imports: [
     Combobox,
+    ComboboxChip,
+    ComboboxChipRemove,
+    ComboboxChips,
     ComboboxContent,
     ComboboxEmpty,
     ComboboxInput,
@@ -23,15 +30,36 @@ import {
     ComboboxLabel,
     ComboboxList,
     ComboboxTrigger,
+    ComboboxValue,
     LucideCheck,
     LucideChevronDown,
+    LucideX,
   ],
   template: `
-    <ng-container uiCombobox>
+    <ng-container uiCombobox multiple [defaultValue]="['next', 'astro']" [itemToLabel]="frameworkLabel">
       <div data-slot="stack">
-        <label uiComboboxLabel>Framework</label>
+        <label uiComboboxLabel>Frameworks</label>
         <div data-slot="row">
-          <input uiComboboxInput placeholder="Select a framework" />
+          <div uiComboboxChips>
+            <span uiComboboxValue #comboboxValue="uiComboboxValue">
+              @for (
+                value of itemsOf(comboboxValue.state().value);
+                track value;
+                let index = $index
+              ) {
+                <div uiComboboxChip [value]="value">
+                  {{ comboboxValue.state().labels[index] }}
+                  <button
+                    uiComboboxChipRemove
+                    [attr.aria-label]="\`Remove \${comboboxValue.state().labels[index]}\`"
+                  >
+                    <svg lucideX></svg>
+                  </button>
+                </div>
+              }
+            </span>
+            <input uiComboboxInput placeholder="Add a framework…" />
+          </div>
           <button uiComboboxTrigger aria-label="Show frameworks">
             <svg lucideChevronDown></svg>
           </button>
@@ -41,11 +69,7 @@ import {
         <div uiComboboxEmpty>No frameworks found.</div>
         <div uiComboboxList>
           @for (framework of frameworks; track framework.value) {
-            <div
-              uiComboboxItem
-              [value]="framework.value"
-              [label]="framework.label"
-            >
+            <div uiComboboxItem [value]="framework.value" [label]="framework.label">
               {{ framework.label }}
               <span *uiComboboxItemIndicator>
                 <svg lucideCheck></svg>
@@ -67,6 +91,14 @@ class Example {
     { value: "solidstart", label: "SolidStart" },
     { value: "qwik", label: "Qwik City" },
   ]
+
+  readonly frameworkLabel = (value: string) =>
+    this.frameworks.find((framework) => framework.value === value)?.label ??
+    value
+
+  itemsOf(items: unknown) {
+    return items as string[]
+  }
 }
 
 export { Example }

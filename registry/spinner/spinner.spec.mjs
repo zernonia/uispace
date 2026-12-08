@@ -16,5 +16,5 @@ export default defineComponent({
     el('span', { 'data-slot': 'spinner-ring', 'aria-hidden': 'true' }),
     el('span', { 'data-slot': 'spinner-label' }, [text("state.label ?? 'Loading…'")]),
   ]),
-  demo: { state: { size: "'md'" }, props: { size: 'size' }, controls: [{ label: 'Size', set: ['size', "size === 'sm' ? 'md' : size === 'md' ? 'lg' : 'sm'"] }] },
+  demo: { scene: { class: 'scene-deploy', before: '<span class="scene-who"><b>Deploying to production</b><small>Step 3 of 5 · building assets</small></span>' }, state: { size: "'md'" }, props: { size: 'size' }, controls: [{ label: 'Size', set: ['size', "size === 'sm' ? 'md' : size === 'md' ? 'lg' : 'sm'"] }] },
 })

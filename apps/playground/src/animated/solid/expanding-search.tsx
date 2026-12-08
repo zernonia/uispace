@@ -5,6 +5,9 @@ import { useLog } from '../../components/solid/log'
 export function Example() {
   const log = useLog()
   return (
-    <ExpandingSearch onQuery={(e) => log(`Searching for “${e.query}”`)} />
+    <div class="demo-scene scene-bar">
+      <b class="scene-brand"><i></i>Acme</b><nav class="scene-nav"><span>Docs</span><span>Blog</span><span>Pricing</span></nav>
+      <ExpandingSearch onQuery={(e) => log(`Searching for “${e.query}”`)} />
+    </div>
   )
 }

@@ -10,6 +10,7 @@
 //     content: '<button data-slot="button">Hi</button>', // default slot (HTML)
 //     slots: { before: '<div>…</div>' },        // named slots without an argument (HTML)
 //     controls: [{ label: 'Next word', set: ['word', 'nextWord(word)'] }],
+//     scene: { class: 'badge-scene', before: '<p>…</p>', after: '…' }, // static HTML around it
 //   }
 import { readdirSync, readFileSync, writeFileSync, existsSync } from 'node:fs'
 import { join, dirname } from 'node:path'
@@ -27,6 +28,8 @@ const vars = (d) => Object.keys(d.state ?? {})
 const call = (d, expr) => vars(d).reduce((e, v) => e.replace(new RegExp(`(?<![.\\w])${v}(?![\\w(])`, 'g'), `${v}()`), expr)
 const itemsImport = (d) => (d.imports?.length ? `import { ${d.imports.join(', ')} } from '../items'\n` : '')
 const usesLog = (d) => Object.keys(d.events ?? {}).length > 0
+/** Put the demo in its scene: a wrapper with some static markup around it, so it is seen in use. */
+const scened = (d, body, html = (x) => x, cls = 'class') => (d.scene ? `<div ${cls}="demo-scene ${d.scene.class ?? ''}">\n${indent([html(d.scene.before ?? ''), body, html(d.scene.after ?? '')].filter(Boolean).join('\n'), 2)}\n</div>` : body)
 
 function react(spec, d, from, solid = false) {
   const N = spec.name
@@ -41,7 +44,7 @@ function react(spec, d, from, solid = false) {
   attrs.push(...Object.entries(d.slots ?? {}).map(([k, html]) => `${k}={${jsx(html)}}`))
   const tag = `<${N}${attrs.length ? ' ' + attrs.join(' ') : ''}${content ? `>${content}</${N}>` : ' />'}`
   const controls = (d.controls ?? []).map((c) => `<button type="button" onClick={() => set${cap(c.set[0])}(${v(c.set[1])})}>${c.label}</button>`)
-  const body = controls.length ? `<div data-slot="stack">\n  ${tag}\n  <div data-slot="controls">${controls.join('')}</div>\n</div>` : tag
+  const body = scened(d, controls.length ? `<div data-slot="stack">\n  ${tag}\n  <div data-slot="controls">${controls.join('')}</div>\n</div>` : tag, jsx, solid ? 'class' : 'className')
   return `${solid ? '' : '/** @jsxImportSource react */\n'}// ${MARK}: edit registry spec, then run \`pnpm generate\`.
 ${state.length ? (solid ? "import { createSignal } from 'solid-js'\n" : "import { useState } from 'react'\n") : ''}import { ${N} } from '${from}/${solid ? 'solid' : 'react'}/${spec.slug}'
 ${usesLog(d) ? `import { useLog } from '../../components/${solid ? 'solid' : 'react'}/log'\n` : ''}${itemsImport(d)}
@@ -62,7 +65,7 @@ function vue(spec, d, from) {
   const inner = (d.content ?? '') + Object.entries(d.slots ?? {}).map(([k, html]) => `<template #${k}>${html}</template>`).join('')
   const tag = `<${N}${attrs.length ? ' ' + attrs.join(' ') : ''}${inner ? `>${inner}</${N}>` : ' />'}`
   const controls = (d.controls ?? []).map((c) => `<button type="button" @click="${c.set[0]} = ${c.set[1].replace(/"/g, "'")}">${c.label}</button>`)
-  const body = controls.length ? `<div data-slot="stack">\n  ${tag}\n  <div data-slot="controls">${controls.join('')}</div>\n</div>` : tag
+  const body = scened(d, controls.length ? `<div data-slot="stack">\n  ${tag}\n  <div data-slot="controls">${controls.join('')}</div>\n</div>` : tag)
   return `<script setup lang="ts">
 // ${MARK}: edit registry spec, then run \`pnpm generate\`.
 ${vars(d).length ? "import { ref } from 'vue'\n" : ''}import ${N} from '${from}/vue/${spec.slug}.vue'
@@ -85,7 +88,7 @@ function svelte(spec, d, from) {
   const inner = (d.content ?? '') + Object.entries(d.slots ?? {}).map(([k, html]) => `{#snippet ${k}()}${html}{/snippet}`).join('')
   const tag = `<${N}${attrs.length ? ' ' + attrs.join(' ') : ''}${inner ? `>${inner}</${N}>` : ' />'}`
   const controls = (d.controls ?? []).map((c) => `<button type="button" onclick={() => (${c.set[0]} = ${c.set[1]})}>${c.label}</button>`)
-  const body = controls.length ? `<div data-slot="stack">\n  ${tag}\n  <div data-slot="controls">${controls.join('')}</div>\n</div>` : tag
+  const body = scened(d, controls.length ? `<div data-slot="stack">\n  ${tag}\n  <div data-slot="controls">${controls.join('')}</div>\n</div>` : tag)
   return `<script lang="ts">
   // ${MARK}: edit registry spec, then run \`pnpm generate\`.
   import ${N} from '${from}/svelte/${spec.slug}.svelte'
@@ -106,7 +109,7 @@ function angular(spec, d, from) {
   const named = Object.entries(d.slots ?? {}).map(([k, html]) => html.replace(/^<(\w+)/, `<$1 slot="${k}"`)).join('')
   const tag = `<uv-${spec.slug}${attrs.length ? ' ' + attrs.join(' ') : ''}>${d.content ?? ''}${named}</uv-${spec.slug}>`
   const controls = (d.controls ?? []).map((c) => `<button type="button" (click)="${c.set[0]}.set(${call(d, c.set[1]).replace(/"/g, "'")})">${c.label}</button>`)
-  const body = controls.length ? `<div data-slot="stack">\n  ${tag}\n  <div data-slot="controls">${controls.join('')}</div>\n</div>` : tag
+  const body = scened(d, controls.length ? `<div data-slot="stack">\n  ${tag}\n  <div data-slot="controls">${controls.join('')}</div>\n</div>` : tag)
   // Angular templates only see the component's fields, so globals they use become fields too.
   const globals = ['Math', 'JSON', 'Date'].filter((g) => JSON.stringify(d).includes(`${g}.`))
   const fields = [
@@ -163,9 +166,18 @@ ${controls.map((c, i) => `  const b${i} = document.createElement('button')
   })
   row.append(b${i})`).join('\n')}
   stack.append(el, row)
-  root.append(stack)` : '  root.append(el)'}
+  ${d.scene ? 'place(root, stack)' : 'root.append(stack)'}` : `  ${d.scene ? 'place(root, el)' : 'root.append(el)'}`}
 }
-`
+${d.scene ? `
+// The demo's scene: static markup around the component.
+function place(root: HTMLElement, node: HTMLElement) {
+  const scene = document.createElement('div')
+  scene.className = ${JSON.stringify(`demo-scene ${d.scene.class ?? ''}`.trim())}
+  scene.innerHTML = ${JSON.stringify(`${d.scene.before ?? ''}<i data-demo-here></i>${d.scene.after ?? ''}`)}
+  scene.querySelector('[data-demo-here]')!.replaceWith(node)
+  root.append(scene)
+}
+` : ''}`
 }
 
 // A docs demo: the main demo with some fields replaced; `props`, `state` and `events` merge
@@ -182,6 +194,7 @@ function variant(base, v, id) {
     ...(v.content !== undefined ? { content: v.content } : {}),
     ...(v.slots !== undefined ? { slots: v.slots } : {}),
     ...(v.controls !== undefined ? { controls: v.controls } : {}),
+    ...(v.scene !== undefined ? { scene: v.scene } : {}),
   }
 }
 const docs = (await import(pathToFileURL(join(root, 'registry/docs/index.mjs')).href)).default

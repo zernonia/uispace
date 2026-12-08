@@ -6,7 +6,10 @@ import { Kbd } from '@registry/angular/kbd'
   selector: 'demo-kbd',
   imports: [Kbd],
   template: `
-    <uv-kbd [keys]="'shift+k'"></uv-kbd>
+    <div class="demo-scene scene-keys">
+      <p><span>New file</span><span class="scene-kbd">⌘ N</span></p><p><span>Save all</span><span class="scene-kbd">⌘ ⌥ S</span></p><span class="scene-label">Search everything</span>
+      <uv-kbd [keys]="'shift+k'"></uv-kbd>
+    </div>
   `,
 })
 export class Example {

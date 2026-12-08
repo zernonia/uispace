@@ -1,5 +1,8 @@
 import {
   Combobox,
+  ComboboxChip,
+  ComboboxChipRemove,
+  ComboboxChips,
   ComboboxContent,
   ComboboxEmpty,
   ComboboxInput,
@@ -8,6 +11,7 @@ import {
   ComboboxLabel,
   ComboboxList,
   ComboboxTrigger,
+  ComboboxValue,
 } from "@ui-sdk/solid/combobox"
 import { For } from "solid-js"
 
@@ -21,13 +25,43 @@ const frameworks = [
   { value: "qwik", label: "Qwik City" },
 ]
 
+const frameworkLabel = (value: string) =>
+  frameworks.find((framework) => framework.value === value)?.label ?? value
+
 function Example() {
   return (
-    <Combobox>
+    <Combobox multiple defaultValue={["next", "astro"]} itemToLabel={frameworkLabel}>
       <div data-slot="stack">
-        <ComboboxLabel>Framework</ComboboxLabel>
+        <ComboboxLabel>Frameworks</ComboboxLabel>
         <div data-slot="row">
-          <ComboboxInput placeholder="Select a framework" />
+          <ComboboxChips>
+            <ComboboxValue>
+              {(state) => (
+                <For each={state.value as string[]}>
+                  {(value, index) => (
+                    <ComboboxChip value={value}>
+                      {state.labels[index()]}
+                      <ComboboxChipRemove aria-label={`Remove ${state.labels[index()]}`}>
+                        <svg
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="2"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          aria-hidden="true"
+                        >
+                          <path d="M18 6 6 18" />
+                          <path d="m6 6 12 12" />
+                        </svg>
+                      </ComboboxChipRemove>
+                    </ComboboxChip>
+                  )}
+                </For>
+              )}
+            </ComboboxValue>
+            <ComboboxInput placeholder="Add a framework…" />
+          </ComboboxChips>
           <ComboboxTrigger aria-label="Show frameworks">
             <svg
               viewBox="0 0 24 24"

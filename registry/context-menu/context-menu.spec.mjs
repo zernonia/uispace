@@ -24,5 +24,5 @@ export default defineComponent({
           ])),
       ])),
   ]),
-  demo: { imports: ['menuItems'], props: { items: 'menuItems' }, content: '<div class="context-demo">Right-click here</div>', events: { select: '`Chose ${e.item.label}`' } },
+  demo: { imports: ['menuItems'], props: { items: 'menuItems' }, content: '<div class="context-demo"><span class="context-demo-file">PDF</span><b>Q3 roadmap.pdf</b><small>2.4 MB · right-click for actions</small></div>', events: { select: '`Chose ${e.item.label}`' } },
 })

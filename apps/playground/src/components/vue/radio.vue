@@ -2,22 +2,37 @@
 import { Field, FieldLabel } from "@ui-sdk/vue/field"
 import { Radio, RadioGroup, RadioIndicator } from "@ui-sdk/vue/radio"
 
-const speeds = [
-  { value: "standard", label: "Standard" },
-  { value: "express", label: "Express" },
-  { value: "overnight", label: "Overnight" },
+const plans = [
+  {
+    value: "hobby",
+    label: "Hobby",
+    description: "Free for personal projects.",
+  },
+  {
+    value: "pro",
+    label: "Pro",
+    description: "$20 per month for growing teams.",
+  },
+  {
+    value: "enterprise",
+    label: "Enterprise",
+    description: "Custom pricing and support.",
+  },
 ]
 </script>
 
 <template>
   <Field>
-    <FieldLabel>Shipping speed</FieldLabel>
-    <RadioGroup default-value="standard">
-      <label v-for="speed in speeds" :key="speed.value" data-slot="label">
-        <Radio :value="speed.value">
+    <FieldLabel>Plan</FieldLabel>
+    <RadioGroup default-value="hobby">
+      <label v-for="plan in plans" :key="plan.value" data-slot="card">
+        <span data-slot="stack">
+          <span>{{ plan.label }}</span>
+          <span data-slot="hint">{{ plan.description }}</span>
+        </span>
+        <Radio :value="plan.value">
           <RadioIndicator />
         </Radio>
-        {{ speed.label }}
       </label>
     </RadioGroup>
   </Field>

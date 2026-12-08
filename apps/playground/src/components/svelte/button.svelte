@@ -1,8 +1,7 @@
 <script lang="ts">
   import { Button } from "@ui-sdk/svelte/button"
-  import { useLog } from "./log"
 
-  const log = useLog()
+  const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms))
 </script>
 
-<Button onclick={() => log("Pressed")}>Button</Button>
+<Button onclick={() => wait(1500)} pendingAnnouncement="Saving">Save</Button>

@@ -34,5 +34,5 @@ export default defineComponent({
     ]),
     when('state.xLabel', el('p', { 'data-slot': 'scatter-chart-x-label', 'aria-hidden': 'true' }, [text('state.xLabel')])),
   ]),
-  demo: { imports: ['dealSeries', 'dealPoints', 'jiggle'], state: { points: 'dealPoints' }, props: { series: 'dealSeries', points: 'points', xLabel: "'Days to close'", yLabel: "'Deal size ($k)'" }, controls: [{ label: 'New data', set: ['points', 'jiggle(points)'] }] },
+  demo: { scene: { class: 'scene-chart', before: "<div class=\"scene-chart-head\"><span><small>Deals closed vs lost</small><b>$2.4M</b></span><em class=\"scene-delta\">↑ 9.2%</em><span class=\"scene-range\">Pipeline, Q3</span></div>" }, imports: ['dealSeries', 'dealPoints', 'jiggle'], state: { points: 'dealPoints' }, props: { series: 'dealSeries', points: 'points', xLabel: "'Days to close'", yLabel: "'Deal size ($k)'" }, controls: [{ label: 'New data', set: ['points', 'jiggle(points)'] }] },
 })

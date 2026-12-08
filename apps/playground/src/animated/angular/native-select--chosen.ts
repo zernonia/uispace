@@ -8,7 +8,11 @@ import { selectOptions } from '../items'
   selector: 'demo-native-select--chosen',
   imports: [NativeSelect],
   template: `
-    <uv-native-select [options]="selectOptions" [value]="'vue'" (valueChange)="onValueChange($event)"></uv-native-select>
+    <div class="demo-scene scene-field">
+      <small class="scene-eyebrow">New project</small><b>Which framework do you use?</b>
+      <uv-native-select [options]="selectOptions" [value]="'vue'" (valueChange)="onValueChange($event)"></uv-native-select>
+      <p class="scene-hint">We copy the components in that framework’s idiom.</p>
+    </div>
   `,
 })
 export class Example {

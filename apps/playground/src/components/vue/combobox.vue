@@ -1,7 +1,10 @@
 <script setup lang="ts">
-import { CheckIcon, ChevronDownIcon } from "@lucide/vue"
+import { CheckIcon, ChevronDownIcon, XIcon } from "@lucide/vue"
 import {
   Combobox,
+  ComboboxChip,
+  ComboboxChipRemove,
+  ComboboxChips,
   ComboboxContent,
   ComboboxEmpty,
   ComboboxInput,
@@ -10,6 +13,7 @@ import {
   ComboboxLabel,
   ComboboxList,
   ComboboxTrigger,
+  ComboboxValue,
 } from "@ui-sdk/vue/combobox"
 
 const frameworks = [
@@ -21,14 +25,27 @@ const frameworks = [
   { value: "solidstart", label: "SolidStart" },
   { value: "qwik", label: "Qwik City" },
 ]
+
+const frameworkLabel = (value: string) =>
+  frameworks.find((framework) => framework.value === value)?.label ?? value
 </script>
 
 <template>
-  <Combobox>
+  <Combobox multiple :default-value="['next', 'astro']" :item-to-label="frameworkLabel">
     <div data-slot="stack">
-      <ComboboxLabel>Framework</ComboboxLabel>
+      <ComboboxLabel>Frameworks</ComboboxLabel>
       <div data-slot="row">
-        <ComboboxInput placeholder="Select a framework" />
+        <ComboboxChips>
+          <ComboboxValue v-slot="{ state }">
+            <ComboboxChip v-for="(value, index) in state.value as string[]" :key="value" :value="value">
+              {{ state.labels[index] }}
+              <ComboboxChipRemove :aria-label="`Remove ${state.labels[index]}`">
+                <XIcon aria-hidden="true" />
+              </ComboboxChipRemove>
+            </ComboboxChip>
+          </ComboboxValue>
+          <ComboboxInput placeholder="Add a framework…" />
+        </ComboboxChips>
         <ComboboxTrigger aria-label="Show frameworks">
           <ChevronDownIcon aria-hidden="true" />
         </ComboboxTrigger>

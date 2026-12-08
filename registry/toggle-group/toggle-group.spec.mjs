@@ -18,5 +18,5 @@ export default defineComponent({
     each('item', 'state.items', 'item.value',
       el('button', { type: 'button', 'data-slot': 'toggle-group-item', ':data-value': 'item.value', ':aria-pressed': "item.on ? 'true' : 'false'", ':tabindex': 'item.tabindex', ':disabled': 'item.disabled', '@click': 'controller.toggle(item.value)' }, [text('item.label')])),
   ]),
-  demo: { imports: ['alignOptions'], props: { items: 'alignOptions' }, events: { valueChange: "`Aligned ${e.value.join(', ')}`" } },
+  demo: { scene: { class: 'scene-editor', before: '<p class="scene-text">The quick brown fox jumps over the lazy dog, then files a bug about the dog.</p>' }, imports: ['alignOptions'], props: { items: 'alignOptions' }, events: { valueChange: "`Aligned ${e.value.join(', ')}`" } },
 })

@@ -7,7 +7,11 @@ import { useLog } from '../../components/angular/log'
   selector: 'demo-signature-pad',
   imports: [SignaturePad],
   template: `
-    <uv-signature-pad (change)="onChange($event)"></uv-signature-pad>
+    <div class="demo-scene scene-doc">
+      <p class="scene-text"><b>Freelance agreement</b> I accept the scope, the fee of $4,800 and the dates above.</p>
+      <uv-signature-pad (change)="onChange($event)"></uv-signature-pad>
+      <p class="scene-hint">Sign with a mouse, a finger or a pen</p>
+    </div>
   `,
 })
 export class Example {

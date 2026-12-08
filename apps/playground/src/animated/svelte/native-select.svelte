@@ -8,4 +8,8 @@
 
 </script>
 
-<NativeSelect options={selectOptions} placeholder={'Framework'} onvaluechange={(e) => log(`Picked ${e.value}`)} />
+<div class="demo-scene scene-field">
+  <small class="scene-eyebrow">New project</small><b>Which framework do you use?</b>
+  <NativeSelect options={selectOptions} placeholder={'Framework'} onvaluechange={(e) => log(`Picked ${e.value}`)} />
+  <p class="scene-hint">We copy the components in that framework’s idiom.</p>
+</div>

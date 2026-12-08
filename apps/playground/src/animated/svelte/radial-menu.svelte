@@ -8,4 +8,7 @@
 
 </script>
 
-<RadialMenu items={actions} onselect={(e) => log(`${e.item.label}`)} />
+<div class="demo-scene scene-canvas">
+  <p class="scene-hint">Press + for quick actions</p>
+  <RadialMenu items={actions} onselect={(e) => log(`${e.item.label}`)} />
+</div>

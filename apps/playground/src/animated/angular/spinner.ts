@@ -6,9 +6,12 @@ import { Spinner } from '@registry/angular/spinner'
   selector: 'demo-spinner',
   imports: [Spinner],
   template: `
-    <div data-slot="stack">
-      <uv-spinner [size]="size()"></uv-spinner>
-      <div data-slot="controls"><button type="button" (click)="size.set(size() === 'sm' ? 'md' : size() === 'md' ? 'lg' : 'sm')">Size</button></div>
+    <div class="demo-scene scene-deploy">
+      <span class="scene-who"><b>Deploying to production</b><small>Step 3 of 5 · building assets</small></span>
+      <div data-slot="stack">
+        <uv-spinner [size]="size()"></uv-spinner>
+        <div data-slot="controls"><button type="button" (click)="size.set(size() === 'sm' ? 'md' : size() === 'md' ? 'lg' : 'sm')">Size</button></div>
+      </div>
     </div>
   `,
 })

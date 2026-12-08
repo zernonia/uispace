@@ -29,5 +29,5 @@ export default defineComponent({
       ])),
     ]),
   ]),
-  demo: { imports: ['browsers', 'shuffle'], state: { data: 'browsers' }, props: { data: 'data' }, controls: [{ label: 'New data', set: ['data', 'shuffle(data)'] }] },
+  demo: { scene: { class: 'scene-chart scene-chart-narrow', before: "<div class=\"scene-chart-head\"><span><small>Browsers</small><b>52,300</b></span><span class=\"scene-range\">Sessions, May</span></div>" }, imports: ['browsers', 'shuffle'], state: { data: 'browsers' }, props: { data: 'data' }, controls: [{ label: 'New data', set: ['data', 'shuffle(data)'] }] },
 })

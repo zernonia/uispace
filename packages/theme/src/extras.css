@@ -12,6 +12,64 @@
     box-shadow: var(--uv-inset), var(--uv-shadow-md);
   }
 
+  /* A choice card: a whole card that is the label of a radio, checkbox or switch (or a field
+     drawn as a card around its control). */
+  [data-slot="field"][data-variant="card"] {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: calc(var(--ui-spacing) * 6);
+    min-width: min(22rem, 100%);
+    padding: calc(var(--ui-spacing) * 3.5) calc(var(--ui-spacing) * 4);
+    border: 1px solid var(--ui-border);
+    border-radius: calc(var(--ui-radius) + 2px);
+    background: var(--uv-raised);
+    box-shadow: var(--uv-inset), var(--uv-shadow-sm);
+    transition: border-color 160ms ease, box-shadow 200ms ease;
+
+    & [data-slot="stack"] {
+      gap: 2px;
+    }
+
+    &:has([data-checked]) {
+      border-color: color-mix(in oklab, var(--ui-primary) 55%, var(--ui-border));
+    }
+  }
+
+  [data-slot="token-input-host"] {
+    min-width: min(20rem, 100%);
+  }
+
+  label[data-slot="card"] {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: calc(var(--ui-spacing) * 4);
+    min-width: min(20rem, 100%);
+    padding: calc(var(--ui-spacing) * 3.5) calc(var(--ui-spacing) * 4);
+    border-radius: calc(var(--ui-radius) + 2px);
+    box-shadow: var(--uv-inset), var(--uv-shadow-sm);
+    font-size: var(--ui-font-size);
+    font-weight: 500;
+    cursor: pointer;
+    transition: border-color 160ms ease, box-shadow 200ms ease, background-color 160ms ease;
+
+    &:hover {
+      border-color: var(--ui-input);
+    }
+
+    &:has([data-checked]) {
+      border-color: var(--ui-primary);
+      background: color-mix(in oklab, var(--ui-primary) 5%, var(--uv-raised));
+      box-shadow: 0 0 0 3px color-mix(in oklab, var(--ui-primary) 14%, transparent), var(--uv-shadow-sm);
+    }
+
+    & [data-slot="hint"] {
+      font-weight: 400;
+    }
+  }
+
   [data-slot="card-header"] {
     display: grid;
     gap: calc(var(--ui-spacing) * 1);

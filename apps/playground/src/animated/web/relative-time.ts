@@ -40,5 +40,14 @@ export function mount(root: HTMLElement) {
   })
   row.append(b2)
   stack.append(el, row)
-  root.append(stack)
+  place(root, stack)
+}
+
+// The demo's scene: static markup around the component.
+function place(root: HTMLElement, node: HTMLElement) {
+  const scene = document.createElement('div')
+  scene.className = "demo-scene scene-comment"
+  scene.innerHTML = "<span class=\"scene-avatar\">AL</span><b>Ava Lim</b><i data-demo-here></i><p class=\"scene-text\">Looks great on mobile too. Shipping it after lunch.</p>"
+  scene.querySelector('[data-demo-here]')!.replaceWith(node)
+  root.append(scene)
 }

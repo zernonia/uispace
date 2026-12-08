@@ -2,7 +2,7 @@ import { Rating, RatingItem } from "@ui-sdk/solid/rating"
 
 function Example() {
   return (
-    <Rating aria-label="Rating" defaultValue={3}>
+    <Rating aria-label="Rating" step={0.5} defaultValue={3.5}>
       <RatingItem>
         <svg
           viewBox="0 0 24 24"

@@ -33,5 +33,5 @@ export default defineComponent({
       ])),
     ]),
   ]),
-  demo: { imports: ['revenueSeries', 'revenueRows', 'shuffleRows'], state: { data: 'revenueRows', stacked: 'false' }, props: { series: 'revenueSeries', data: 'data', stacked: 'stacked' }, controls: [{ label: 'New data', set: ['data', 'shuffleRows(data)'] }, { label: 'Stack or group', set: ['stacked', '!stacked'] }] },
+  demo: { scene: { class: 'scene-chart', before: "<div class=\"scene-chart-head\"><span><small>Revenue by stream</small><b>$412,600</b></span><em class=\"scene-delta\">↑ 8.1%</em><span class=\"scene-range\">By quarter</span></div>" }, imports: ['revenueSeries', 'revenueRows', 'shuffleRows'], state: { data: 'revenueRows', stacked: 'false' }, props: { series: 'revenueSeries', data: 'data', stacked: 'stacked' }, controls: [{ label: 'New data', set: ['data', 'shuffleRows(data)'] }, { label: 'Stack or group', set: ['stacked', '!stacked'] }] },
 })

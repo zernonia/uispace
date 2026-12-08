@@ -4,16 +4,21 @@ import { Separator } from "@ui-sdk/angular/separator"
 @Component({
   imports: [Separator],
   template: `
-    <div data-slot="stack">
+    <div data-slot="row">
       <div data-slot="stack">
-        <h3>Hollis Grant</h3>
-        <p data-slot="hint">hollis@example.com</p>
+        <span>24</span>
+        <span data-slot="hint">Projects</span>
       </div>
-      <div uiSeparator></div>
-      <p>
-        Designs the billing and onboarding flows, and reviews every new pricing
-        page.
-      </p>
+      <div uiSeparator orientation="vertical"></div>
+      <div data-slot="stack">
+        <span>1,280</span>
+        <span data-slot="hint">Followers</span>
+      </div>
+      <div uiSeparator orientation="vertical"></div>
+      <div data-slot="stack">
+        <span>312</span>
+        <span data-slot="hint">Following</span>
+      </div>
     </div>
   `,
 })

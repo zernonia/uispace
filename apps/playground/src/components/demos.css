@@ -52,3 +52,39 @@
     width: 100%;
   }
 }
+
+/* Demo scenes: the static context around a component (spec demo.scene), so a gallery card shows
+   it in use rather than alone. */
+.demo-scene{display:grid;gap:10px 16px;align-items:center;width:22rem;max-width:100%;padding:16px 18px;border:1px solid var(--ui-border);border-radius:16px;background:var(--uv-raised);box-shadow:var(--uv-inset),var(--uv-shadow-md);color:var(--ui-foreground);font-size:13px;text-align:start}
+.demo-scene b{font-weight:600}.demo-scene small{display:block;color:var(--ui-muted-foreground);font-size:12px}
+.scene-text,.scene-hint{grid-column:1/-1;margin:0;color:var(--ui-muted-foreground);line-height:1.5}.scene-hint{font-size:12px}
+.scene-eyebrow{color:var(--ui-primary)!important;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:10.5px!important;font-weight:600;letter-spacing:.12em;text-transform:uppercase}
+.scene-avatar{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,oklch(.72 .14 300),oklch(.56 .18 265));color:#fff;font-size:11px;font-weight:700}.scene-avatar-2{background:linear-gradient(135deg,oklch(.75 .14 160),oklch(.55 .14 200))}
+.scene-who{display:grid;gap:2px;min-width:0}
+.scene-pill{justify-self:end;padding:2px 9px;border-radius:999px;background:color-mix(in oklab,var(--uv-chart-5) 16%,transparent);color:color-mix(in oklab,var(--uv-chart-5) 80%,var(--ui-foreground));font-size:11px;font-weight:600}
+.scene-badge{grid-template-columns:1fr auto}.scene-head{display:grid;gap:2px}
+.scene-keys{grid-template-columns:1fr auto;gap:12px 28px}.scene-keys p{display:contents}.scene-keys p .scene-kbd{justify-self:end;padding:1px 6px;border:1px solid var(--ui-border);border-radius:6px;background:var(--ui-muted);color:var(--ui-muted-foreground);font:12px ui-monospace,monospace}.scene-label{font-weight:600}
+.scene-people{grid-template-columns:auto 1fr auto}.scene-people>:not(.scene-avatar,.scene-who,.scene-pill){justify-self:end}
+.scene-deploy,.scene-success{grid-template-columns:1fr auto}.scene-success{grid-template-columns:auto 1fr auto}
+.scene-check{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:color-mix(in oklab,var(--uv-chart-5) 18%,transparent);color:var(--uv-chart-5);font-weight:700}
+.scene-comment{grid-template-columns:auto auto 1fr;gap:6px 10px}.scene-comment>:nth-child(3){color:var(--ui-muted-foreground)}
+.scene-field{gap:6px}.scene-field .scene-hint{margin-top:2px}
+.scene-bar{grid-template-columns:auto 1fr auto;width:30rem;padding:10px 12px 10px 16px;border-radius:14px}.scene-brand{display:flex;align-items:center;gap:8px}.scene-brand i{width:18px;height:18px;border-radius:6px;background:var(--ui-primary)}.scene-nav{display:flex;gap:16px;color:var(--ui-muted-foreground)}
+.scene-doc{width:24rem}.scene-hero{gap:6px;width:26rem;padding:22px 24px;font-size:22px;font-weight:650;letter-spacing:-.02em}.scene-hero .scene-eyebrow{font-size:10.5px}
+.scene-canvas{justify-items:center;min-height:13rem;background:radial-gradient(70% 60% at 50% 30%,color-mix(in oklab,var(--ui-primary) 14%,transparent),transparent 70%),var(--uv-raised)}
+.context-demo{gap:2px;align-content:center;background:var(--uv-raised);box-shadow:var(--uv-shadow-sm)}.context-demo b{color:var(--ui-foreground);font-size:14px}.context-demo small{font-size:12px}.context-demo-file{display:grid;place-items:center;width:36px;height:44px;margin-bottom:6px;border-radius:6px;background:linear-gradient(160deg,oklch(.65 .2 25),oklch(.52 .2 20));color:#fff;font-size:10px;font-weight:700}
+.scene-page{gap:8px}.scene-title{font-size:20px;letter-spacing:-.02em}
+.scene-editor{gap:12px;width:24rem}.scene-editor .scene-text{color:var(--ui-foreground);font-family:ui-serif,Georgia,serif;font-size:15px}
+.scene-answer{gap:12px;width:24rem}.scene-answer .scene-text{color:var(--ui-foreground)}
+.scene-meeting{grid-template-columns:1fr auto}.scene-meeting .scene-hint{grid-column:1/-1}
+/* Chart scenes: each chart in a dashboard card with a title, a figure and its change. */
+.scene-chart{gap:14px;width:42rem;padding:20px 22px 18px;border-radius:20px}
+.scene-chart-wide{width:54rem}.scene-chart-narrow{width:32rem}.scene-chart-gauge{width:22rem}
+.scene-chart :is([data-slot="area-chart"],[data-slot="column-chart"],[data-slot="line-chart"],[data-slot="bar-chart"],[data-slot="scatter-chart"],[data-slot="heatmap-chart"],[data-slot="funnel-chart"],[data-slot="bar-list"],[data-slot="radar-chart"],[data-slot="pie-chart"],[data-slot="donut-chart"],[data-slot="radial-bar-chart"],[data-slot="gauge-chart"]){--uv-chart-pad:0px;--uv-chart-surface:transparent;--uv-chart-shadow:none;width:100%;border-radius:0}
+.scene-chart :is([data-slot="area-chart"],[data-slot="column-chart"],[data-slot="line-chart"],[data-slot="scatter-chart"]){padding-left:40px}
+.scene-chart-head{display:grid;grid-template-columns:1fr auto;align-items:end;gap:4px 12px}.scene-chart-head>span:first-child{display:grid;gap:2px}
+.scene-chart-head b{font-size:26px;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:-.035em}.scene-chart-gauge .scene-chart-head b{font-size:18px;letter-spacing:-.01em}
+.scene-delta{justify-self:start;padding:2px 8px;border-radius:999px;background:color-mix(in oklab,var(--uv-chart-5) 16%,transparent);color:color-mix(in oklab,var(--uv-chart-5) 80%,var(--ui-foreground));font-size:12px;font-style:normal;font-weight:600;font-variant-numeric:tabular-nums}
+.scene-chart-head .scene-delta{grid-row:2;grid-column:1}.scene-delta-down{background:color-mix(in oklab,var(--uv-chart-3) 14%,transparent);color:color-mix(in oklab,var(--uv-chart-3) 80%,var(--ui-foreground))}
+.scene-range{grid-row:1;grid-column:2;align-self:start;padding:4px 10px;border-radius:8px;background:var(--ui-muted);color:var(--ui-muted-foreground);font-size:12px;font-weight:500}
+.scene-kpi{grid-template-columns:1fr auto;width:20rem}.scene-big{font-size:28px;letter-spacing:-.035em;font-variant-numeric:tabular-nums}.scene-kpi [data-slot="sparkline"]{width:8rem;height:3rem}

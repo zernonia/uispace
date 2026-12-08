@@ -1,54 +1,39 @@
 import { Component } from "@angular/core"
-import { LucideCheck } from "@lucide/angular"
-import { Field, FieldDescription, FieldLabel } from "@ui-sdk/angular/field"
 import {
-  Listbox,
-  ListboxItem,
-  ListboxItemIndicator,
-} from "@ui-sdk/angular/listbox"
+  LucideArchive,
+  LucideArrowRight,
+  LucideDynamicIcon,
+  LucideMail,
+  LucidePencil,
+  LucideStar,
+} from "@lucide/angular"
+import { Listbox, ListboxItem, ListboxItemIcon } from "@ui-sdk/angular/listbox"
 
 @Component({
-  imports: [
-    Field,
-    FieldDescription,
-    FieldLabel,
-    Listbox,
-    ListboxItem,
-    ListboxItemIndicator,
-    LucideCheck,
-  ],
+  imports: [Listbox, ListboxItem, ListboxItemIcon, LucideDynamicIcon],
   template: `
-    <div uiField>
-      <label uiFieldLabel>Email me about</label>
-      <div
-        uiListbox
-        multiple
-        activation="automatic"
-        [defaultValue]="['mentions']"
-      >
-        @for (topic of topics; track topic.value) {
-          <div uiListboxItem [value]="topic.value">
-            {{ topic.label }}
-            <span *uiListboxItemIndicator>
-              <svg lucideCheck></svg>
-            </span>
-          </div>
-        }
-      </div>
-      <p uiFieldDescription>
-        Hold Shift to select a range, or Ctrl or ⌘ to add one.
-      </p>
+    <div uiListbox defaultValue="inbox" aria-label="Mailbox">
+      @for (view of views; track view.value) {
+        <div uiListboxItem [value]="view.value">
+          <span uiListboxItemIcon [mirror]="view.icon === arrowRight">
+            <svg [lucideIcon]="view.icon"></svg>
+          </span>
+          {{ view.label }}
+        </div>
+      }
     </div>
   `,
 })
 class Example {
-  readonly topics = [
-    { value: "comments", label: "Comments" },
-    { value: "mentions", label: "Mentions" },
-    { value: "reactions", label: "Reactions" },
-    { value: "sign-ins", label: "New sign-ins" },
-    { value: "billing", label: "Billing" },
+  readonly views = [
+    { value: "inbox", label: "Inbox", icon: LucideMail },
+    { value: "starred", label: "Starred", icon: LucideStar },
+    { value: "drafts", label: "Drafts", icon: LucidePencil },
+    { value: "archive", label: "Archive", icon: LucideArchive },
+    { value: "next", label: "Next page", icon: LucideArrowRight },
   ]
+
+  readonly arrowRight = LucideArrowRight
 }
 
 export { Example }

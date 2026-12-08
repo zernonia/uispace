@@ -8,8 +8,11 @@ const data = ref(trafficRows)
 </script>
 
 <template>
-  <div data-slot="stack">
-    <AreaChart :series="trafficSeries" :data="data" :stacked="true" :curve="'linear'" />
-    <div data-slot="controls"><button type="button" @click="data = shuffleRows(data)">New data</button></div>
+  <div class="demo-scene scene-chart">
+    <div class="scene-chart-head"><span><small>Visitors by channel</small><b>184,920</b></span><em class="scene-delta">↑ 12.4%</em><span class="scene-range">Jan – Sep</span></div>
+    <div data-slot="stack">
+      <AreaChart :series="trafficSeries" :data="data" :stacked="true" :curve="'linear'" />
+      <div data-slot="controls"><button type="button" @click="data = shuffleRows(data)">New data</button></div>
+    </div>
   </div>
 </template>

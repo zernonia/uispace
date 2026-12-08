@@ -19,5 +19,5 @@ export default defineComponent({
       each('option', 'state.options', 'option.value', el('option', { ':value': 'option.value', ':disabled': 'option.disabled' }, [text('option.label')])),
     ]),
   ]),
-  demo: { imports: ['selectOptions'], props: { options: 'selectOptions', placeholder: "'Framework'" }, events: { valueChange: '`Picked ${e.value}`' } },
+  demo: { scene: { class: 'scene-field', before: '<small class="scene-eyebrow">New project</small><b>Which framework do you use?</b>', after: '<p class="scene-hint">We copy the components in that framework’s idiom.</p>' }, imports: ['selectOptions'], props: { options: 'selectOptions', placeholder: "'Framework'" }, events: { valueChange: '`Picked ${e.value}`' } },
 })

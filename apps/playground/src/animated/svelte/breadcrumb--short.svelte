@@ -6,4 +6,7 @@
 
 </script>
 
-<Breadcrumb items={crumbs} max={2} />
+<div class="demo-scene scene-page">
+  <Breadcrumb items={crumbs} max={2} />
+  <b class="scene-title">Data table</b><p class="scene-text">Sortable columns, row selection and a sticky header, in six frameworks.</p>
+</div>

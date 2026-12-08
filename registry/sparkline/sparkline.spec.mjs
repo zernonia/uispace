@@ -22,5 +22,5 @@ export default defineComponent({
     ]),
     el('span', { 'data-slot': 'sparkline-dot', '--x': 'state.dotX', '--y': 'state.dotY', 'aria-hidden': 'true' }),
   ]),
-  demo: { imports: ['sparkSets'], props: { data: 'sparkSets[0]', label: "'Signups this week'" } },
+  demo: { scene: { class: 'scene-kpi', before: "<span class=\"scene-who\"><small>Signups this week</small><b class=\"scene-big\">1,284</b><em class=\"scene-delta\">↑ 18%</em></span>" }, imports: ['sparkSets'], props: { data: 'sparkSets[0]', label: "'Signups this week'" } },
 })

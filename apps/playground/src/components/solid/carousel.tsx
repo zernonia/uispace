@@ -2,57 +2,63 @@ import {
   Carousel,
   CarouselContent,
   CarouselItem,
-  CarouselNext,
-  CarouselPrevious,
   CarouselViewport,
 } from "@ui-sdk/solid/carousel"
-import { For } from "solid-js"
+import { createSignal, For } from "solid-js"
 
-const slides = [1, 2, 3, 4, 5]
+const photos = [
+  { name: "Dunes" },
+  { name: "Forest" },
+  { name: "Glacier" },
+  { name: "Canyon" },
+  { name: "Meadow" },
+  { name: "Harbor" },
+]
 
 function Example() {
+  const [page, setPage] = createSignal(1)
+  let strip: HTMLDivElement | undefined
+  const show = (next: number) => {
+    setPage(next)
+    strip
+      ?.querySelectorAll("button")
+      [next - 1]?.scrollIntoView({ block: "nearest", inline: "nearest" })
+  }
   return (
-    <Carousel aria-label="Featured">
-      <div data-slot="row">
-        <CarouselPrevious aria-label="Previous slide">
-          <svg
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            aria-hidden="true"
-          >
-            <path d="m15 18-6-6 6-6" />
-          </svg>
-        </CarouselPrevious>
+    <div data-slot="stack">
+      <Carousel aria-label="Photos" page={page()} onPageChange={show}>
         <CarouselViewport>
           <CarouselContent>
-            <For each={slides}>
-              {(slide) => (
+            <For each={photos}>
+              {(photo) => (
                 <CarouselItem>
-                  <div data-slot="tile">{slide}</div>
+                  <div data-slot="tile">{photo.name}</div>
                 </CarouselItem>
               )}
             </For>
           </CarouselContent>
         </CarouselViewport>
-        <CarouselNext aria-label="Next slide">
-          <svg
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            aria-hidden="true"
-          >
-            <path d="m9 18 6-6-6-6" />
-          </svg>
-        </CarouselNext>
-      </div>
-    </Carousel>
+      </Carousel>
+      <Carousel ref={strip} aria-label="Thumbnails" dragFree slidesPerPage="auto">
+        <CarouselViewport>
+          <CarouselContent>
+            <For each={photos}>
+              {(photo, index) => (
+                <CarouselItem aria-label={photo.name}>
+                  <button
+                    type="button"
+                    aria-pressed={page() === index() + 1 ? "true" : "false"}
+                    onClick={() => setPage(index() + 1)}
+                  >
+                    {photo.name}
+                  </button>
+                </CarouselItem>
+              )}
+            </For>
+          </CarouselContent>
+        </CarouselViewport>
+      </Carousel>
+    </div>
   )
 }
 

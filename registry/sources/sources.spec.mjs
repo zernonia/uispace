@@ -31,5 +31,5 @@ export default defineComponent({
       ]),
     ]),
   ]),
-  demo: { imports: ['sourceLinks'], props: { items: 'sourceLinks' } },
+  demo: { scene: { class: 'scene-answer', before: '<p class="scene-text"><b>UI SDK</b> gives every framework the same accessible parts; uiverse adds a theme and motion on top, generated for six frameworks from one spec.</p>' }, imports: ['sourceLinks'], props: { items: 'sourceLinks' } },
 })

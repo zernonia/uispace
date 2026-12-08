@@ -18,5 +18,5 @@ export default defineComponent({
       el('button', { type: 'button', 'data-slot': 'signature-pad-clear', ':disabled': 'state.empty', '@click': 'controller.clear()' }, ['Clear']),
     ]),
   ]),
-  demo: { events: { change: "e.empty ? 'Cleared' : 'Signed'" } },
+  demo: { scene: { class: 'scene-doc', before: '<p class="scene-text"><b>Freelance agreement</b> I accept the scope, the fee of $4,800 and the dates above.</p>', after: '<p class="scene-hint">Sign with a mouse, a finger or a pen</p>' }, events: { change: "e.empty ? 'Cleared' : 'Signed'" } },
 })

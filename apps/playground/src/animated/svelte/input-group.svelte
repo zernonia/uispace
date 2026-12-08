@@ -7,4 +7,8 @@
 
 </script>
 
-<InputGroup placeholder={'my-site'} onvaluechange={(e) => log(`Address: ${e.value}`)}>{#snippet prefix()}<span>https://</span>{/snippet}{#snippet suffix()}<span>.uiverse.dev</span>{/snippet}</InputGroup>
+<div class="demo-scene scene-field">
+  <small class="scene-eyebrow">Your site address</small>
+  <InputGroup placeholder={'my-site'} onvaluechange={(e) => log(`Address: ${e.value}`)}>{#snippet prefix()}<span>https://</span>{/snippet}{#snippet suffix()}<span>.uiverse.dev</span>{/snippet}</InputGroup>
+  <p class="scene-hint">Lowercase letters, numbers and dashes. You can add your own domain later.</p>
+</div>

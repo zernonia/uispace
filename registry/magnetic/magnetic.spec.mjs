@@ -13,5 +13,5 @@ export default defineComponent({
   template: el('span', { 'data-slot': 'magnetic', ref: 'root' }, [
     el('span', { 'data-slot': 'magnetic-content' }, [slot('default', null)]),
   ]),
-  demo: { content: '<button type="button" data-slot="button" data-variant="solid">Hover near me</button>' },
+  demo: { scene: { class: 'scene-canvas', before: '<p class="scene-hint">Move the pointer close: the button leans toward it</p>' }, content: '<button type="button" data-slot="button" data-variant="solid">Hover near me</button>' },
 })

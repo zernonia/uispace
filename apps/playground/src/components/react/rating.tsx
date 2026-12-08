@@ -6,7 +6,7 @@ import { StarIcon } from "lucide-react"
 
 function Example() {
   return (
-    <Rating aria-label="Rating" defaultValue={3}>
+    <Rating aria-label="Rating" step={0.5} defaultValue={3.5}>
       <RatingItem>
         <StarIcon aria-hidden="true" />
       </RatingItem>

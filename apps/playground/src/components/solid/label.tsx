@@ -1,29 +1,13 @@
 import { Label } from "@ui-sdk/solid/label"
-import { Radio, RadioGroup, RadioIndicator } from "@ui-sdk/solid/radio"
-import { For } from "solid-js"
-
-const speeds = [
-  { value: "standard", label: "Standard" },
-  { value: "express", label: "Express" },
-  { value: "overnight", label: "Overnight" },
-]
+import { Switch, SwitchThumb } from "@ui-sdk/solid/switch"
 
 function Example() {
   return (
-    <div data-slot="stack">
-      <Label for="shipping-speed">Shipping speed</Label>
-      <RadioGroup id="shipping-speed" defaultValue="standard">
-        <For each={speeds}>
-          {(speed) => (
-            <Label>
-              <Radio value={speed.value}>
-                <RadioIndicator />
-              </Radio>
-              {speed.label}
-            </Label>
-          )}
-        </For>
-      </RadioGroup>
+    <div data-slot="row">
+      <Switch id="updates">
+        <SwitchThumb />
+      </Switch>
+      <Label for="updates">Email me product updates</Label>
     </div>
   )
 }

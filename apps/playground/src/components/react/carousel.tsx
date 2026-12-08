@@ -5,35 +5,59 @@ import {
   Carousel,
   CarouselContent,
   CarouselItem,
-  CarouselNext,
-  CarouselPrevious,
   CarouselViewport,
 } from "@ui-sdk/react/carousel"
-import { ChevronLeftIcon, ChevronRightIcon } from "lucide-react"
+import * as React from "react"
 
-const slides = [1, 2, 3, 4, 5]
+const photos = [
+  { name: "Dunes" },
+  { name: "Forest" },
+  { name: "Glacier" },
+  { name: "Canyon" },
+  { name: "Meadow" },
+  { name: "Harbor" },
+]
 
 function Example() {
+  const [page, setPage] = React.useState(1)
+  const strip = React.useRef<HTMLDivElement>(null)
+  const show = (next: number) => {
+    setPage(next)
+    strip.current
+      ?.querySelectorAll("button")
+      [next - 1]?.scrollIntoView({ block: "nearest", inline: "nearest" })
+  }
   return (
-    <Carousel aria-label="Featured">
-      <div data-slot="row">
-        <CarouselPrevious aria-label="Previous slide">
-          <ChevronLeftIcon />
-        </CarouselPrevious>
+    <div data-slot="stack">
+      <Carousel aria-label="Photos" page={page} onPageChange={show}>
         <CarouselViewport>
           <CarouselContent>
-            {slides.map((slide) => (
-              <CarouselItem key={slide}>
-                <div data-slot="tile">{slide}</div>
+            {photos.map((photo) => (
+              <CarouselItem key={photo.name}>
+                <div data-slot="tile">{photo.name}</div>
               </CarouselItem>
             ))}
           </CarouselContent>
         </CarouselViewport>
-        <CarouselNext aria-label="Next slide">
-          <ChevronRightIcon />
-        </CarouselNext>
-      </div>
-    </Carousel>
+      </Carousel>
+      <Carousel ref={strip} aria-label="Thumbnails" dragFree slidesPerPage="auto">
+        <CarouselViewport>
+          <CarouselContent>
+            {photos.map((photo, index) => (
+              <CarouselItem key={photo.name} aria-label={photo.name}>
+                <button
+                  type="button"
+                  aria-pressed={page === index + 1}
+                  onClick={() => setPage(index + 1)}
+                >
+                  {photo.name}
+                </button>
+              </CarouselItem>
+            ))}
+          </CarouselContent>
+        </CarouselViewport>
+      </Carousel>
+    </div>
   )
 }
 

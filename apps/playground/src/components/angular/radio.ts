@@ -6,14 +6,17 @@ import { Radio, RadioGroup, RadioIndicator } from "@ui-sdk/angular/radio"
   imports: [Field, FieldLabel, Radio, RadioGroup, RadioIndicator],
   template: `
     <div uiField>
-      <label uiFieldLabel>Shipping speed</label>
-      <div uiRadioGroup defaultValue="standard">
-        @for (speed of speeds; track speed.value) {
-          <label data-slot="label">
-            <button uiRadio [value]="speed.value">
+      <label uiFieldLabel>Plan</label>
+      <div uiRadioGroup defaultValue="hobby">
+        @for (plan of plans; track plan.value) {
+          <label data-slot="card">
+            <span data-slot="stack">
+              <span>{{ plan.label }}</span>
+              <span data-slot="hint">{{ plan.description }}</span>
+            </span>
+            <button uiRadio [value]="plan.value">
               <span uiRadioIndicator></span>
             </button>
-            {{ speed.label }}
           </label>
         }
       </div>
@@ -21,10 +24,22 @@ import { Radio, RadioGroup, RadioIndicator } from "@ui-sdk/angular/radio"
   `,
 })
 class Example {
-  readonly speeds = [
-    { value: "standard", label: "Standard" },
-    { value: "express", label: "Express" },
-    { value: "overnight", label: "Overnight" },
+  readonly plans = [
+    {
+      value: "hobby",
+      label: "Hobby",
+      description: "Free for personal projects.",
+    },
+    {
+      value: "pro",
+      label: "Pro",
+      description: "$20 per month for growing teams.",
+    },
+    {
+      value: "enterprise",
+      label: "Enterprise",
+      description: "Custom pricing and support.",
+    },
   ]
 }
 

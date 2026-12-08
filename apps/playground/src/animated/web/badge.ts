@@ -25,5 +25,14 @@ export function mount(root: HTMLElement) {
   })
   row.append(b0)
   stack.append(el, row)
-  root.append(stack)
+  place(root, stack)
+}
+
+// The demo's scene: static markup around the component.
+function place(root: HTMLElement, node: HTMLElement) {
+  const scene = document.createElement('div')
+  scene.className = "demo-scene scene-badge"
+  scene.innerHTML = "<div class=\"scene-head\"><b>v2.4 · Twenty new blocks</b><small>Released today by Ava Lim</small></div><i data-demo-here></i><p class=\"scene-text\">Pricing sliders, cookie notices and sign-up steps, all in six frameworks.</p>"
+  scene.querySelector('[data-demo-here]')!.replaceWith(node)
+  root.append(scene)
 }

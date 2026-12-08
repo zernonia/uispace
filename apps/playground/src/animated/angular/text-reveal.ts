@@ -7,9 +7,12 @@ import { lines, nextLine } from '../items'
   selector: 'demo-text-reveal',
   imports: [TextReveal],
   template: `
-    <div data-slot="stack">
-      <uv-text-reveal [text]="line()"></uv-text-reveal>
-      <div data-slot="controls"><button type="button" (click)="line.set(nextLine(line()))">Next line</button></div>
+    <div class="demo-scene scene-hero">
+      <small class="scene-eyebrow">Our manifesto</small>
+      <div data-slot="stack">
+        <uv-text-reveal [text]="line()"></uv-text-reveal>
+        <div data-slot="controls"><button type="button" (click)="line.set(nextLine(line()))">Next line</button></div>
+      </div>
     </div>
   `,
 })

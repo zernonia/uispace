@@ -195,6 +195,16 @@ async function mountInto(el: HTMLElement, slug: string, f: Framework, bucket: ((
       bucket.push(() => ro.disconnect())
     } else if (el.classList.contains('card-preview') && kind !== 'three' && kind !== 'webgl') {
       bucket.push(fitCard(el, frame))
+      // Demos that show nothing until asked: press their buttons once, so the card shows them working.
+      const press = CARD_PRESS[slug]
+      if (press) {
+        // The card is a link: these presses must not follow it.
+        el.addEventListener('click', (e) => e.preventDefault())
+        const t = setTimeout(() => {
+          for (const label of press) [...frame.querySelectorAll<HTMLButtonElement>('button')].find((b) => b.textContent?.trim() === label)?.click()
+        }, 500)
+        bucket.push(() => clearTimeout(t))
+      }
     }
     el.dataset.mounted = f
   } catch (error) {
@@ -206,6 +216,7 @@ async function mountInto(el: HTMLElement, slug: string, f: Framework, bucket: ((
 // Card previews lay the example out on a fixed 440px canvas, then scale it so the whole thing
 // fits the card with a margin: big examples shrink, tiny ones (a badge, a key) grow a little.
 const CANVAS = 440
+const CARD_PRESS: Record<string, string[]> = { toaster: ['Show a toast', 'Show a toast', 'Show a toast'], sheet: ['Open'] }
 function fitCard(el: HTMLElement, frame: HTMLElement) {
   el.dataset.fit = ''
   const measure = () => {
@@ -219,7 +230,7 @@ function fitCard(el: HTMLElement, frame: HTMLElement) {
     const visit = (n: Element, depth: number) => {
       for (const c of n.children) {
         const cs = getComputedStyle(c)
-        if (cs.position === 'fixed' || cs.visibility === 'hidden') continue
+        if (cs.position === 'fixed' || cs.visibility === 'hidden' || (c instanceof HTMLCanvasElement && cs.position === 'absolute')) continue
         if (cs.display !== 'contents') {
           const r = c.getBoundingClientRect()
           if (r.width && r.height) {

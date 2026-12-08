@@ -24,5 +24,5 @@ export default defineComponent({
         ])),
     ]),
   ]),
-  demo: { imports: ['crumbs'], props: { items: 'crumbs' } },
+  demo: { scene: { class: 'scene-page', after: '<b class="scene-title">Data table</b><p class="scene-text">Sortable columns, row selection and a sticky header, in six frameworks.</p>' }, imports: ['crumbs'], props: { items: 'crumbs' } },
 })

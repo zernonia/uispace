@@ -7,9 +7,12 @@ import { revenueSeries, revenueRows, shuffleRows } from '../items'
   selector: 'demo-column-chart--stacked',
   imports: [ColumnChart],
   template: `
-    <div data-slot="stack">
-      <uv-column-chart [series]="revenueSeries" [data]="data()" [stacked]="stacked()"></uv-column-chart>
-      <div data-slot="controls"><button type="button" (click)="data.set(shuffleRows(data()))">New data</button><button type="button" (click)="stacked.set(!stacked())">Stack or group</button></div>
+    <div class="demo-scene scene-chart">
+      <div class="scene-chart-head"><span><small>Revenue by stream</small><b>$412,600</b></span><em class="scene-delta">↑ 8.1%</em><span class="scene-range">By quarter</span></div>
+      <div data-slot="stack">
+        <uv-column-chart [series]="revenueSeries" [data]="data()" [stacked]="stacked()"></uv-column-chart>
+        <div data-slot="controls"><button type="button" (click)="data.set(shuffleRows(data()))">New data</button><button type="button" (click)="stacked.set(!stacked())">Stack or group</button></div>
+      </div>
     </div>
   `,
 })

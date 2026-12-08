@@ -7,7 +7,11 @@ import { useLog } from '../../components/angular/log'
   selector: 'demo-input-group',
   imports: [InputGroup],
   template: `
-    <uv-input-group [placeholder]="'my-site'" (valueChange)="onValueChange($event)"><span slot="prefix">https://</span><span slot="suffix">.uiverse.dev</span></uv-input-group>
+    <div class="demo-scene scene-field">
+      <small class="scene-eyebrow">Your site address</small>
+      <uv-input-group [placeholder]="'my-site'" (valueChange)="onValueChange($event)"><span slot="prefix">https://</span><span slot="suffix">.uiverse.dev</span></uv-input-group>
+      <p class="scene-hint">Lowercase letters, numbers and dashes. You can add your own domain later.</p>
+    </div>
   `,
 })
 export class Example {

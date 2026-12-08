@@ -6,9 +6,12 @@ import { skillSeries, skillRows, shuffleRows } from '../items'
 export function Example() {
   const [data, setData] = createSignal(skillRows)
   return (
-    <div data-slot="stack">
-      <RadarChart series={skillSeries} data={data()} max={100} />
-      <div data-slot="controls"><button type="button" onClick={() => setData(shuffleRows(data()))}>New data</button></div>
+    <div class="demo-scene scene-chart scene-chart-narrow">
+      <div class="scene-chart-head"><span><small>Team skills</small><b>82 / 100</b></span><em class="scene-delta">↑ 5</em><span class="scene-range">vs industry</span></div>
+      <div data-slot="stack">
+        <RadarChart series={skillSeries} data={data()} max={100} />
+        <div data-slot="controls"><button type="button" onClick={() => setData(shuffleRows(data()))}>New data</button></div>
+      </div>
     </div>
   )
 }

@@ -8,9 +8,15 @@ import {
 
 function Example() {
   return (
-    <Progress value={60}>
-      <ProgressLabel>Exporting video</ProgressLabel>
-      <ProgressValue />
+    <Progress
+      value={3}
+      max={12}
+      getValueLabel={(value, details) =>
+        `${value} of ${details.max} files, ${details.formatted}`
+      }
+    >
+      <ProgressLabel>Copying files</ProgressLabel>
+      <ProgressValue>3 of 12</ProgressValue>
       <ProgressTrack>
         <ProgressIndicator />
       </ProgressTrack>

@@ -7,7 +7,11 @@ import { useLog } from '../../components/angular/log'
   selector: 'demo-clipboard--key',
   imports: [Clipboard],
   template: `
-    <uv-clipboard [value]="'sk_live_7Q2K91XPv3'" (copied)="onCopied($event)"></uv-clipboard>
+    <div class="demo-scene scene-field">
+      <small class="scene-eyebrow">Install</small><b>Add uiverse to a React app</b>
+      <uv-clipboard [value]="'sk_live_7Q2K91XPv3'" (copied)="onCopied($event)"></uv-clipboard>
+      <p class="scene-hint">Then import the theme once in your entry file.</p>
+    </div>
   `,
 })
 export class Example {
