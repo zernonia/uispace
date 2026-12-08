@@ -1,0 +1,36 @@
+<script setup lang="ts">
+// Generated from registry/pro/black-hole/black-hole.spec.mjs: edit the spec, then run `pnpm generate`.
+// A black hole with a glowing accretion disk lensed over its shadow; drag it across the stars, hold to feed it.
+import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
+import { createBlackHole } from '@uiverse/pro/black-hole'
+
+const props = defineProps<{ colors?: string[]; speed?: number }>()
+defineSlots<{ default?(props: {  }): unknown }>()
+
+const controller = createBlackHole({
+  colors: props.colors,
+  speed: props.speed,
+})
+const state = shallowRef(controller.getState())
+const unsubscribe = controller.subscribe(() => (state.value = controller.getState()))
+const root = useTemplateRef<HTMLElement>('root')
+
+watch(() => props.colors, (value) => controller.setColors(value))
+watch(() => props.speed, (value) => controller.setSpeed(value))
+onMounted(() => controller.mount(root.value!))
+onBeforeUnmount(() => {
+  unsubscribe()
+  controller.destroy()
+})
+</script>
+
+<template>
+  <div data-slot="black-hole" ref="root">
+    <canvas data-slot="black-hole-canvas" aria-hidden="true"></canvas>
+    <div data-slot="black-hole-content">
+      <slot>
+
+      </slot>
+    </div>
+  </div>
+</template>

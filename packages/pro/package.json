@@ -139,6 +139,86 @@
     "./dna-helix": {
       "types": "./dist/dna-helix.d.ts",
       "import": "./dist/dna-helix.js"
+    },
+    "./black-hole": {
+      "types": "./dist/black-hole.d.ts",
+      "import": "./dist/black-hole.js"
+    },
+    "./code-rain": {
+      "types": "./dist/code-rain.d.ts",
+      "import": "./dist/code-rain.js"
+    },
+    "./topography": {
+      "types": "./dist/topography.d.ts",
+      "import": "./dist/topography.js"
+    },
+    "./fireflies": {
+      "types": "./dist/fireflies.d.ts",
+      "import": "./dist/fireflies.js"
+    },
+    "./light-ribbons": {
+      "types": "./dist/light-ribbons.d.ts",
+      "import": "./dist/light-ribbons.js"
+    },
+    "./low-poly-planet": {
+      "types": "./dist/low-poly-planet.d.ts",
+      "import": "./dist/low-poly-planet.js"
+    },
+    "./god-rays": {
+      "types": "./dist/god-rays.d.ts",
+      "import": "./dist/god-rays.js"
+    },
+    "./dither-gradient": {
+      "types": "./dist/dither-gradient.d.ts",
+      "import": "./dist/dither-gradient.js"
+    },
+    "./julia-fractal": {
+      "types": "./dist/julia-fractal.d.ts",
+      "import": "./dist/julia-fractal.js"
+    },
+    "./bar-field": {
+      "types": "./dist/bar-field.d.ts",
+      "import": "./dist/bar-field.js"
+    },
+    "./nebula": {
+      "types": "./dist/nebula.d.ts",
+      "import": "./dist/nebula.js"
+    },
+    "./truchet": {
+      "types": "./dist/truchet.d.ts",
+      "import": "./dist/truchet.js"
+    },
+    "./flow-lines": {
+      "types": "./dist/flow-lines.d.ts",
+      "import": "./dist/flow-lines.js"
+    },
+    "./rain-glass": {
+      "types": "./dist/rain-glass.d.ts",
+      "import": "./dist/rain-glass.js"
+    },
+    "./flames": {
+      "types": "./dist/flames.d.ts",
+      "import": "./dist/flames.js"
+    },
+    "./hex-grid": {
+      "types": "./dist/hex-grid.d.ts",
+      "import": "./dist/hex-grid.js"
+    },
+    "./bubbles": {
+      "types": "./dist/bubbles.d.ts",
+      "import": "./dist/bubbles.js"
+    },
+    "./ocean": {
+      "types": "./dist/ocean.d.ts",
+      "import": "./dist/ocean.js"
+    },
+    "./plasma-ball": {
+      "types": "./dist/plasma-ball.d.ts",
+      "import": "./dist/plasma-ball.js"
+    },
+    "./ferrofluid": {
+      "types": "./dist/ferrofluid.d.ts",
+      "import": "./dist/ferrofluid.js"
     }
   },
   "scripts": {

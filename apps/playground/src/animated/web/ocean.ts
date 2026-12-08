@@ -1,0 +1,15 @@
+// Generated from the spec demo: edit registry spec, then run `pnpm generate`.
+import { defineOcean, type OceanElement } from '@registry-pro/web/ocean'
+
+export function mount(root: HTMLElement) {
+  defineOcean()
+
+  const el = document.createElement('uv-ocean') as OceanElement
+  el.innerHTML = "<strong class=\"pro-label\">Hold for a storm</strong>"
+  const apply = () => {
+    // no props
+  }
+  apply()
+
+  root.append(el)
+}

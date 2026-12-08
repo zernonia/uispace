@@ -1,0 +1,35 @@
+<script lang="ts">
+  // Generated from registry/pro/black-hole/black-hole.spec.mjs: edit the spec, then run `pnpm generate`.
+  // A black hole with a glowing accretion disk lensed over its shadow; drag it across the stars, hold to feed it.
+  import { onMount, untrack, type Snippet } from 'svelte'
+  import { createBlackHole } from '@uiverse/pro/black-hole'
+
+  let { colors, speed, children }: {
+    colors?: string[]
+    speed?: number
+    children?: Snippet
+  } = $props()
+
+  const controller = createBlackHole({
+    colors: untrack(() => colors),
+    speed: untrack(() => speed),
+  })
+  let state = $state.raw(controller.getState())
+  const unsubscribe = controller.subscribe(() => (state = controller.getState()))
+  let root: HTMLElement
+
+  $effect(() => controller.setColors(colors))
+  $effect(() => controller.setSpeed(speed))
+  onMount(() => {
+    controller.mount(root)
+    return () => {
+      unsubscribe()
+      controller.destroy()
+    }
+  })
+</script>
+
+<div data-slot="black-hole" bind:this={root}>
+  <canvas data-slot="black-hole-canvas" aria-hidden="true"></canvas>
+  <div data-slot="black-hole-content">{@render children?.()}</div>
+</div>

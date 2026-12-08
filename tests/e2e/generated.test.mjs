@@ -530,7 +530,7 @@ for (const fw of FRAMEWORKS) {
   })
 }
 
-const THREE_SHADERS = ['glass-blob', 'iridescent-knot', 'particle-morph', 'synth-terrain', 'silk', 'warp-tunnel', 'crystal', 'galaxy', 'breathing-sphere', 'neon-grid', 'hologram-card', 'gradient-mesh', 'caustics', 'voronoi', 'plasma', 'ink-smoke', 'liquid-chrome', 'kaleidoscope', 'ripple-rings', 'dna-helix']
+const THREE_SHADERS = ['glass-blob', 'iridescent-knot', 'particle-morph', 'synth-terrain', 'silk', 'warp-tunnel', 'crystal', 'galaxy', 'breathing-sphere', 'neon-grid', 'hologram-card', 'gradient-mesh', 'caustics', 'voronoi', 'plasma', 'ink-smoke', 'liquid-chrome', 'kaleidoscope', 'ripple-rings', 'dna-helix', 'black-hole', 'code-rain', 'topography', 'fireflies', 'light-ribbons', 'low-poly-planet', 'god-rays', 'dither-gradient', 'julia-fractal', 'bar-field', 'nebula', 'truchet', 'flow-lines', 'rain-glass', 'flames', 'hex-grid', 'bubbles', 'ocean', 'plasma-ball', 'ferrofluid']
 
 for (const fw of FRAMEWORKS) {
   test(`${fw}: Three.js shaders render, answer the pointer and keep moving`, async () => {

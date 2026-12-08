@@ -1,0 +1,22 @@
+import { defineComponent, el, slot } from '../../spec.mjs'
+
+export default defineComponent({
+  name: 'BlackHole',
+  slug: 'black-hole',
+  description: 'A black hole with a glowing accretion disk lensed over its shadow; drag it across the stars, hold to feed it.',
+  controller: { create: 'createBlackHole', from: '@uiverse/pro/black-hole', types: [] },
+  props: [
+    // Up to three CSS colours; default the theme's primary and two partners.
+    { name: 'colors', type: 'string[]', sync: 'setColors', optional: true },
+    // 1 is the designed pace; 0 holds still (the pointer still answers).
+    { name: 'speed', type: 'number', sync: 'setSpeed', optional: true },
+  ],
+  events: [],
+  slots: [{ name: 'default' }],
+  mount: 'root',
+  template: el('div', { 'data-slot': 'black-hole', ref: 'root' }, [
+    el('canvas', { 'data-slot': 'black-hole-canvas', 'aria-hidden': 'true' }),
+    el('div', { 'data-slot': 'black-hole-content' }, [slot('default', null)]),
+  ]),
+  demo: { content: '<strong class="pro-label">Hold to feed it</strong>' },
+})

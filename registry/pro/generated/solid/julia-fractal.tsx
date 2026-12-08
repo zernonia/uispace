@@ -1,0 +1,39 @@
+// Generated from registry/pro/julia-fractal/julia-fractal.spec.mjs: edit the spec, then run `pnpm generate`.
+// An endlessly shifting Julia set; the pointer sets its constant and holding zooms in.
+import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
+import type { JSX } from '@solidjs/web'
+import { createJuliaFractal } from '@uiverse/pro/julia-fractal'
+
+export interface JuliaFractalProps {
+  colors?: string[]
+  speed?: number
+
+  children?: JSX.Element
+}
+
+export function JuliaFractal(props: JuliaFractalProps) {
+  const controller = createJuliaFractal({
+    colors: props.colors,
+    speed: props.speed,
+  })
+  const [state, setState] = createSignal(controller.getState())
+  const unsubscribe = controller.subscribe(() => setState(controller.getState()))
+  let root!: HTMLElementTagNameMap['div']
+
+  createEffect(() => props.colors, (value) => controller.setColors(value))
+  createEffect(() => props.speed, (value) => controller.setSpeed(value))
+  onSettled(() => {
+    controller.mount(root)
+    return () => {
+      unsubscribe()
+      controller.destroy()
+    }
+  })
+
+  return (
+    <div data-slot="julia-fractal" ref={root}>
+      <canvas data-slot="julia-fractal-canvas" aria-hidden="true"></canvas>
+      <div data-slot="julia-fractal-content">{props.children}</div>
+    </div>
+  )
+}

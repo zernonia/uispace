@@ -1,0 +1,39 @@
+// Generated from registry/pro/dither-gradient/dither-gradient.spec.mjs: edit the spec, then run `pnpm generate`.
+// A glowing gradient through an 8x8 ordered dither in retro pixels; the pointer is a spotlight.
+import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
+import type { JSX } from '@solidjs/web'
+import { createDitherGradient } from '@uiverse/pro/dither-gradient'
+
+export interface DitherGradientProps {
+  colors?: string[]
+  speed?: number
+
+  children?: JSX.Element
+}
+
+export function DitherGradient(props: DitherGradientProps) {
+  const controller = createDitherGradient({
+    colors: props.colors,
+    speed: props.speed,
+  })
+  const [state, setState] = createSignal(controller.getState())
+  const unsubscribe = controller.subscribe(() => setState(controller.getState()))
+  let root!: HTMLElementTagNameMap['div']
+
+  createEffect(() => props.colors, (value) => controller.setColors(value))
+  createEffect(() => props.speed, (value) => controller.setSpeed(value))
+  onSettled(() => {
+    controller.mount(root)
+    return () => {
+      unsubscribe()
+      controller.destroy()
+    }
+  })
+
+  return (
+    <div data-slot="dither-gradient" ref={root}>
+      <canvas data-slot="dither-gradient-canvas" aria-hidden="true"></canvas>
+      <div data-slot="dither-gradient-content">{props.children}</div>
+    </div>
+  )
+}

@@ -1,0 +1,39 @@
+// Generated from registry/pro/hex-grid/hex-grid.spec.mjs: edit the spec, then run `pnpm generate`.
+// A honeycomb lighting up in slow waves; cells glow near the pointer and a click sends a shockwave.
+import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
+import type { JSX } from '@solidjs/web'
+import { createHexGrid } from '@uiverse/pro/hex-grid'
+
+export interface HexGridProps {
+  colors?: string[]
+  speed?: number
+
+  children?: JSX.Element
+}
+
+export function HexGrid(props: HexGridProps) {
+  const controller = createHexGrid({
+    colors: props.colors,
+    speed: props.speed,
+  })
+  const [state, setState] = createSignal(controller.getState())
+  const unsubscribe = controller.subscribe(() => setState(controller.getState()))
+  let root!: HTMLElementTagNameMap['div']
+
+  createEffect(() => props.colors, (value) => controller.setColors(value))
+  createEffect(() => props.speed, (value) => controller.setSpeed(value))
+  onSettled(() => {
+    controller.mount(root)
+    return () => {
+      unsubscribe()
+      controller.destroy()
+    }
+  })
+
+  return (
+    <div data-slot="hex-grid" ref={root}>
+      <canvas data-slot="hex-grid-canvas" aria-hidden="true"></canvas>
+      <div data-slot="hex-grid-content">{props.children}</div>
+    </div>
+  )
+}

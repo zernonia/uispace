@@ -53,13 +53,16 @@ in particles that scatter from the pointer and re-form into the next word), **gl
 **dot field** (dots that swell near the pointer; clicks send ripples), **wave lines**,
 **orb**, **halftone**, **cursor trail** and **starfield** (hold to warp).
 
-Twenty more are Three.js shader scenes (`src/three/effect.ts` owns the renderer, camera,
+Forty more are Three.js shader scenes (`src/three/effect.ts` owns the renderer, camera,
 theme palette, eased pointer / hover / press and disposal; each component describes only
 its scene and GLSL): **glass blob**, **iridescent knot**, **particle morph** (click for the
 next shape), **synth terrain**, **silk**, **warp tunnel**, **crystal**, **galaxy**,
 **breathing sphere**, **neon grid**, **hologram card**, **gradient mesh**, **caustics**,
 **voronoi**, **plasma**, **ink smoke**, **liquid chrome**, **kaleidoscope**, **ripple rings**
-and **DNA helix**. All take `colors` (up to three, default the theme's primary and two
+and **DNA helix**, then **black hole**, **code rain**, **topography**, **fireflies**,
+**light ribbons**, **low-poly planet**, **god rays**, **dither gradient**, **Julia fractal**,
+**bar field**, **nebula**, **truchet**, **flow lines**, **rain glass**, **flames**,
+**hex grid**, **bubbles** (click to pop), **ocean**, **plasma ball** and **ferrofluid**. All take `colors` (up to three, default the theme's primary and two
 partners) and `speed`.
 
 Every Pro component shares one runtime (`gl.ts`): DPR sizing, frames only while on screen,

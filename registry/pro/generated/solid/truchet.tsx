@@ -1,0 +1,39 @@
+// Generated from registry/pro/truchet/truchet.spec.mjs: edit the spec, then run `pnpm generate`.
+// A woven maze of arcs whose tiles keep turning to rewire the paths; tiles turn as the pointer passes.
+import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
+import type { JSX } from '@solidjs/web'
+import { createTruchet } from '@uiverse/pro/truchet'
+
+export interface TruchetProps {
+  colors?: string[]
+  speed?: number
+
+  children?: JSX.Element
+}
+
+export function Truchet(props: TruchetProps) {
+  const controller = createTruchet({
+    colors: props.colors,
+    speed: props.speed,
+  })
+  const [state, setState] = createSignal(controller.getState())
+  const unsubscribe = controller.subscribe(() => setState(controller.getState()))
+  let root!: HTMLElementTagNameMap['div']
+
+  createEffect(() => props.colors, (value) => controller.setColors(value))
+  createEffect(() => props.speed, (value) => controller.setSpeed(value))
+  onSettled(() => {
+    controller.mount(root)
+    return () => {
+      unsubscribe()
+      controller.destroy()
+    }
+  })
+
+  return (
+    <div data-slot="truchet" ref={root}>
+      <canvas data-slot="truchet-canvas" aria-hidden="true"></canvas>
+      <div data-slot="truchet-content">{props.children}</div>
+    </div>
+  )
+}

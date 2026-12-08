@@ -1,0 +1,39 @@
+// Generated from registry/pro/ocean/ocean.spec.mjs: edit the spec, then run `pnpm generate`.
+// Open water at dusk with long swells and foam under a low sun; the pointer moves the sun, holding whips up the sea.
+import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
+import type { JSX } from '@solidjs/web'
+import { createOcean } from '@uiverse/pro/ocean'
+
+export interface OceanProps {
+  colors?: string[]
+  speed?: number
+
+  children?: JSX.Element
+}
+
+export function Ocean(props: OceanProps) {
+  const controller = createOcean({
+    colors: props.colors,
+    speed: props.speed,
+  })
+  const [state, setState] = createSignal(controller.getState())
+  const unsubscribe = controller.subscribe(() => setState(controller.getState()))
+  let root!: HTMLElementTagNameMap['div']
+
+  createEffect(() => props.colors, (value) => controller.setColors(value))
+  createEffect(() => props.speed, (value) => controller.setSpeed(value))
+  onSettled(() => {
+    controller.mount(root)
+    return () => {
+      unsubscribe()
+      controller.destroy()
+    }
+  })
+
+  return (
+    <div data-slot="ocean" ref={root}>
+      <canvas data-slot="ocean-canvas" aria-hidden="true"></canvas>
+      <div data-slot="ocean-content">{props.children}</div>
+    </div>
+  )
+}

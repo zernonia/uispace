@@ -1,0 +1,44 @@
+// Generated from registry/pro/black-hole/black-hole.spec.mjs: edit the spec, then run `pnpm generate`.
+// A black hole with a glowing accretion disk lensed over its shadow; drag it across the stars, hold to feed it.
+// Content: children of <uv-black-hole>
+import { afterNextRender, ChangeDetectorRef, Component, contentChild, DestroyRef, ElementRef, effect, inject, input, output, signal, TemplateRef } from '@angular/core'
+import { NgTemplateOutlet } from '@angular/common'
+import { createBlackHole } from '@uiverse/pro/black-hole'
+
+@Component({
+  selector: 'uv-black-hole',
+  imports: [NgTemplateOutlet],
+  host: { style: 'display: contents' },
+  template: `
+    <div data-slot="black-hole">
+      <canvas data-slot="black-hole-canvas" aria-hidden="true"></canvas>
+      <div data-slot="black-hole-content">
+        <ng-content>
+
+        </ng-content>
+      </div>
+    </div>
+  `,
+})
+export class BlackHole {
+  readonly colors = input<string[]>()
+  readonly speed = input<number>()
+
+  protected readonly controller = createBlackHole({
+    colors: undefined,
+    speed: undefined,
+  })
+  protected readonly state = signal(this.controller.getState())
+
+  constructor() {
+    const unsubscribe = this.controller.subscribe(() => this.state.set(this.controller.getState()))
+    const host: HTMLElement = inject(ElementRef).nativeElement
+    effect(() => this.controller.setColors(this.colors()))
+    effect(() => this.controller.setSpeed(this.speed()))
+    afterNextRender(() => this.controller.mount(host.querySelector<HTMLElement>('[data-slot="black-hole"]')!))
+    inject(DestroyRef).onDestroy(() => {
+      unsubscribe()
+      this.controller.destroy()
+    })
+  }
+}

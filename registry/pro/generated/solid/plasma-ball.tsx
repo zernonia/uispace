@@ -1,0 +1,39 @@
+// Generated from registry/pro/plasma-ball/plasma-ball.spec.mjs: edit the spec, then run `pnpm generate`.
+// A glass globe of lightning tendrils; one reaches for the pointer and holding makes them crackle.
+import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
+import type { JSX } from '@solidjs/web'
+import { createPlasmaBall } from '@uiverse/pro/plasma-ball'
+
+export interface PlasmaBallProps {
+  colors?: string[]
+  speed?: number
+
+  children?: JSX.Element
+}
+
+export function PlasmaBall(props: PlasmaBallProps) {
+  const controller = createPlasmaBall({
+    colors: props.colors,
+    speed: props.speed,
+  })
+  const [state, setState] = createSignal(controller.getState())
+  const unsubscribe = controller.subscribe(() => setState(controller.getState()))
+  let root!: HTMLElementTagNameMap['div']
+
+  createEffect(() => props.colors, (value) => controller.setColors(value))
+  createEffect(() => props.speed, (value) => controller.setSpeed(value))
+  onSettled(() => {
+    controller.mount(root)
+    return () => {
+      unsubscribe()
+      controller.destroy()
+    }
+  })
+
+  return (
+    <div data-slot="plasma-ball" ref={root}>
+      <canvas data-slot="plasma-ball-canvas" aria-hidden="true"></canvas>
+      <div data-slot="plasma-ball-content">{props.children}</div>
+    </div>
+  )
+}

@@ -1,0 +1,44 @@
+// Generated from registry/pro/plasma-ball/plasma-ball.spec.mjs: edit the spec, then run `pnpm generate`.
+// A glass globe of lightning tendrils; one reaches for the pointer and holding makes them crackle.
+// Content: children of <uv-plasma-ball>
+import { afterNextRender, ChangeDetectorRef, Component, contentChild, DestroyRef, ElementRef, effect, inject, input, output, signal, TemplateRef } from '@angular/core'
+import { NgTemplateOutlet } from '@angular/common'
+import { createPlasmaBall } from '@uiverse/pro/plasma-ball'
+
+@Component({
+  selector: 'uv-plasma-ball',
+  imports: [NgTemplateOutlet],
+  host: { style: 'display: contents' },
+  template: `
+    <div data-slot="plasma-ball">
+      <canvas data-slot="plasma-ball-canvas" aria-hidden="true"></canvas>
+      <div data-slot="plasma-ball-content">
+        <ng-content>
+
+        </ng-content>
+      </div>
+    </div>
+  `,
+})
+export class PlasmaBall {
+  readonly colors = input<string[]>()
+  readonly speed = input<number>()
+
+  protected readonly controller = createPlasmaBall({
+    colors: undefined,
+    speed: undefined,
+  })
+  protected readonly state = signal(this.controller.getState())
+
+  constructor() {
+    const unsubscribe = this.controller.subscribe(() => this.state.set(this.controller.getState()))
+    const host: HTMLElement = inject(ElementRef).nativeElement
+    effect(() => this.controller.setColors(this.colors()))
+    effect(() => this.controller.setSpeed(this.speed()))
+    afterNextRender(() => this.controller.mount(host.querySelector<HTMLElement>('[data-slot="plasma-ball"]')!))
+    inject(DestroyRef).onDestroy(() => {
+      unsubscribe()
+      this.controller.destroy()
+    })
+  }
+}
