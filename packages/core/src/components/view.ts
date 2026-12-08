@@ -1,7 +1,7 @@
 // The controller behind presentational components (badge, card, alert…): it holds the props
 // as state, so every framework renders them the same way, and gives each prop a setter.
 // `parts` lists data-slot parts that should collapse when nothing fills them; they get
-// `data-empty` (kept current as content changes), and the theme hides them.
+// `data-uv-empty` (kept current as content changes), and the theme hides them.
 import { store } from '../store'
 
 type Setters<O> = { [K in keyof O & string as `set${Capitalize<K>}`]-?: (value: O[K]) => void }
@@ -24,7 +24,7 @@ export function createView<O extends object>(options: O, parts: string[] = []): 
       const mark = () => {
         for (const part of root.querySelectorAll<HTMLElement>(parts.map((p) => `[data-slot="${p}"]`).join(','))) {
           const empty = !part.textContent?.trim() && !part.querySelector('img, svg, canvas, video, input, button, a, [data-slot]')
-          if (empty !== part.hasAttribute('data-empty')) part.toggleAttribute('data-empty', empty)
+          if (empty !== part.hasAttribute('data-uv-empty')) part.toggleAttribute('data-uv-empty', empty)
         }
       }
       mark()

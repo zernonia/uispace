@@ -2,7 +2,7 @@
    @uiverse/core controllers; this file gives their parts shape and motion. */
 @layer uiverse {
   /* Parts left empty collapse (marked by the controller). */
-  [data-slot][data-empty] {
+  [data-slot][data-uv-empty] {
     display: none !important;
   }
 
@@ -12,7 +12,7 @@
     grid-template-columns: 1fr;
     animation: uv-rise var(--uv-spring-gentle-duration) var(--uv-spring-gentle) both;
 
-    &:has(> [data-slot="alert-icon"]:not([data-empty])) {
+    &:has(> [data-slot="alert-icon"]:not([data-uv-empty])) {
       grid-template-columns: auto 1fr;
     }
 
@@ -607,7 +607,7 @@
       translate: 3px 0;
     }
 
-    &:has([data-slot="announcement-tag"][data-empty]) {
+    &:has([data-slot="announcement-tag"][data-uv-empty]) {
       padding-inline-start: 12px;
     }
   }

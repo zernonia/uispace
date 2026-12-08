@@ -594,7 +594,7 @@ for (const fw of FRAMEWORKS) {
 
     await visit('card')
     assert.equal(await textOf('#card [data-slot=card-title]'), 'Upgrade to Pro')
-    assert.equal(await has('#card [data-slot=card-footer]:not([data-empty])'), true)
+    assert.equal(await has('#card [data-slot=card-footer]:not([data-uv-empty])'), true)
 
     await visit('empty')
     assert.equal(await textOf('#empty [data-slot=empty-title]'), 'No projects yet')

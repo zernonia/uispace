@@ -1022,7 +1022,9 @@
     margin: 0;
     padding: 0;
     list-style: none;
-    width: min(100%, 22rem);
+    /* A definite width, so a shrink-to-fit parent can't squeeze the labels together. */
+    width: 22rem;
+    max-width: 100%;
   }
 
   [data-slot="steps-line"] {

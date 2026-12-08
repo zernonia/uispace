@@ -193,12 +193,63 @@ async function mountInto(el: HTMLElement, slug: string, f: Framework, bucket: ((
       const ro = new ResizeObserver(fit)
       ro.observe(el)
       bucket.push(() => ro.disconnect())
+    } else if (el.classList.contains('card-preview') && kind !== 'three' && kind !== 'webgl') {
+      bucket.push(fitCard(el, frame))
     }
     el.dataset.mounted = f
   } catch (error) {
     frame.textContent = 'This preview failed to load.'
     console.error(`[${f}/${slug}]`, error)
   }
+}
+
+// Card previews lay the example out on a fixed 440px canvas, then scale it so the whole thing
+// fits the card with a margin: big examples shrink, tiny ones (a badge, a key) grow a little.
+const CANVAS = 440
+function fitCard(el: HTMLElement, frame: HTMLElement) {
+  el.dataset.fit = ''
+  const measure = () => {
+    if (!frame.isConnected) return
+    const base = el.clientWidth / CANVAS
+    const now = Number(frame.style.getPropertyValue('--s')) || base
+    const f = frame.getBoundingClientRect()
+    let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity
+    // Everything drawn, a few levels deep: a wrapper can be narrower than what overflows it.
+    // Clipping containers (a marquee, a scroller) count as their own box.
+    const visit = (n: Element, depth: number) => {
+      for (const c of n.children) {
+        const cs = getComputedStyle(c)
+        if (cs.position === 'fixed' || cs.visibility === 'hidden') continue
+        if (cs.display !== 'contents') {
+          const r = c.getBoundingClientRect()
+          if (r.width && r.height) {
+            x0 = Math.min(x0, r.left); y0 = Math.min(y0, r.top); x1 = Math.max(x1, r.right); y1 = Math.max(y1, r.bottom)
+          }
+          if (cs.overflowX !== 'visible' || cs.overflowY !== 'visible' || c instanceof SVGElement) continue
+        }
+        if (depth < 5) visit(c, depth + 1)
+      }
+    }
+    visit(frame, 0)
+    if (x0 === Infinity) return
+    // Size and offset of the content on the unscaled canvas.
+    const w = (x1 - x0) / now, h = (y1 - y0) / now
+    const cx = ((x0 + x1) / 2 - (f.left + f.width / 2)) / now, cy = ((y0 + y1) / 2 - (f.top + f.height / 2)) / now
+    const room = 0.86
+    const k = Math.min(1.6, (CANVAS * room) / w, ((CANVAS * 10.5) / 16) * room / h)
+    frame.style.setProperty('--s', String(base * k))
+    // Centre what is drawn, even when it sits off-centre on the canvas.
+    frame.style.setProperty('--dx', `${-cx}px`)
+    frame.style.setProperty('--dy', `${-cy}px`)
+  }
+  frame.style.setProperty('--s', String(el.clientWidth / CANVAS))
+  let raf = 0
+  const later = () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(measure) }
+  const timers = [0, 350, 1200, 2600].map((ms) => setTimeout(later, ms))
+  const ro = new ResizeObserver(later)
+  ro.observe(el)
+  for (const c of frame.children) ro.observe(c)
+  return () => { ro.disconnect(); timers.forEach(clearTimeout); cancelAnimationFrame(raf) }
 }
 
 const stopAll = (list: (() => void)[]) => { for (const stop of list.splice(0)) stop() }

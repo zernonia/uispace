@@ -3146,20 +3146,16 @@ kbd {
   }
 }
 
-/* Charts are taller than a card: show them whole, scaled down. */
-.card[data-kind="chart"] .card-preview > .frame {
-  zoom: 0.62;
-  width: min(100% / 0.62, 34rem);
-  justify-items: stretch;
-
-  & > :not([data-slot="sparkline"], [data-slot="gauge-chart"]) {
-    width: 100%;
-  }
-
-  & > [data-slot="gauge-chart"] {
-    justify-self: center;
-    width: 18rem;
-  }
+/* Fitted card previews: the example sits on a 440px canvas, scaled to fit (see fitCard). */
+.card-preview[data-fit] > .frame {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 440px;
+  height: calc(440px * 10.5 / 16);
+  padding: 16px;
+  translate: calc(-50% + var(--dx, 0px) * var(--s, 0.5)) calc(-50% + var(--dy, 0px) * var(--s, 0.5));
+  scale: var(--s, 0.5);
 }
 
 /* ---------------------------------------------------------------- global theme customizer */
@@ -3575,4 +3571,18 @@ kbd {
     display: block;
     width: 100%;
   }
+}
+
+/* Cards hide demo buttons, except where the buttons are the whole demo (the toast and sheet
+   appear only when asked); a gallery gets the width it would have on a page. */
+.card-preview :is(.toast-demo, .sheet-demo) > [data-slot="controls"] {
+  display: flex;
+}
+
+.card-preview [data-slot="lightbox"] {
+  width: 26rem;
+}
+
+.card-preview :is(.toast-demo, .sheet-demo) {
+  width: 24rem;
 }
