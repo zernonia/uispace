@@ -96,6 +96,16 @@ per component with a framework switcher (React, Vue, Svelte, Solid, Angular, Web
 preview, the usage and source code (Pro source stays private), and its props, events and
 slots. The catalogue is read from the registry specs at build time (`apps/site/catalog.mjs`)
 and every route is pre-rendered to its own HTML file, with a sitemap, for search engines.
+
+Each component page has the full docs set: installation (pnpm, npm, yarn, bun), anatomy,
+usage per framework, accessibility with a keyboard table, extra demos, FAQ, an API reference
+(props, events, slots, data attributes, CSS variables), pairings, related components and an
+outline that follows the scroll. Written content lives in `registry/docs/*.mjs`; anatomy,
+data attributes, CSS variables, usage and install steps are derived from the specs and the
+theme (`apps/site/docs.mjs`), so they cannot drift from the code. A docs entry's `demos`
+become extra example files (`<slug>--<demo>`) through `pnpm generate`. Every page is also
+published as Markdown (`/c/<slug>/index.md`, Copy Markdown) and listed in `/llms.txt`.
+
 It deploys to Cloudflare Workers as static assets (`apps/site/wrangler.jsonc`):
 
 ```sh

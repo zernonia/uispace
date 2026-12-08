@@ -1,0 +1,15 @@
+// Generated from the spec demo: edit registry spec, then run `pnpm generate`.
+import { defineLightRibbons, type LightRibbonsElement } from '@registry-pro/web/light-ribbons'
+
+export function mount(root: HTMLElement) {
+  defineLightRibbons()
+
+  const el = document.createElement('uv-light-ribbons') as LightRibbonsElement
+  el.innerHTML = "<strong class=\"pro-label\">Bend the light</strong>"
+  const apply = () => {
+    el.speed = 0.3
+  }
+  apply()
+
+  root.append(el)
+}

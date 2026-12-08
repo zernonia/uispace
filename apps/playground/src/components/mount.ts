@@ -92,5 +92,5 @@ export const EXT: Record<Framework, string> = { react: 'tsx', vue: 'vue', svelte
 
 /** The loader for one example (a uiverse component's demo, or a UI SDK primitive's example). */
 export function loader(fw: Framework, name: string) {
-  return ANIMATED.includes(name) ? animated[fw][`../animated/${fw}/${name}.${EXT[fw]}`] : modules[fw][`./${fw}/${name}.${EXT[fw]}`]
+  return ANIMATED.includes(name.split("--")[0]) ? animated[fw][`../animated/${fw}/${name}.${EXT[fw]}`] : modules[fw][`./${fw}/${name}.${EXT[fw]}`]
 }

@@ -1,6 +1,6 @@
 // Every page as an HTML string, from the catalogue alone: the build pre-renders each route
 // with these, and the browser re-renders with them when navigating.
-import { KINDS, FRAMEWORK_LABELS, kindOf, type Entry, type Kind } from './catalog'
+import { KINDS, FRAMEWORK_LABELS, kindOf, type Entry, type Kind, type Doc, type AnatomyNode } from './catalog'
 import { icon, fwMark, type IconName } from './icons'
 
 export const REPO = 'https://github.com/zernonia/uiverse'
@@ -39,7 +39,7 @@ export function meta(catalog: Entry[], route: Route) {
   switch (route.page) {
     case 'detail':
     case 'preview': {
-      const e = catalog.find((c) => c.slug === route.slug)
+      const e = catalog.find((c) => c.slug === route.slug.split('--')[0])
       if (!e) break
       return { title: `${e.title} · ${kindOf(e.kind).label} for React, Vue, Svelte, Solid, Angular | uiverse`, description: e.description }
     }
@@ -167,33 +167,132 @@ export function browse(catalog: Entry[], route: Extract<Route, { page: 'browse' 
 
 // ---------------------------------------------------------------- detail
 
-const table = (head: string[], rows: string[][]) =>
-  `<div class="api-table"><table><thead><tr>${head.map((h) => `<th>${h}</th>`).join('')}</tr></thead><tbody>${rows.map((r) => `<tr>${r.map((c) => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`
+const table = (head: string[], rows: string[][], cls = '') =>
+  `<div class="api-table${cls ? ` ${cls}` : ''}"><table><thead><tr>${head.map((h) => `<th>${h}</th>`).join('')}</tr></thead><tbody>${rows.map((r) => `<tr>${r.map((c) => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`
 
-export function detail(catalog: Entry[], slug: string) {
+/** Inline docs text: `code`, **bold**, [[slug]] component links and [text](url) links. */
+function inline(text: string, catalog: Entry[]) {
+  return esc(text)
+    .replace(/`([^`]+)`/g, '<code>$1</code>')
+    .replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>')
+    .replace(/\[\[([\w-]+)\]\]/g, (_, slug) => {
+      const c = catalog.find((x) => x.slug === slug)
+      return c ? `<a href="${href.detail(slug)}">${esc(c.title)}</a>` : slug
+    })
+    .replace(/\[([^\]]+)\]\((https?:[^)]+)\)/g, '<a href="$2" rel="noopener">$1</a>')
+}
+
+const FWS = ['react', 'vue', 'svelte', 'solid', 'angular', 'web']
+const LANG: Record<string, string> = { react: 'tsx', vue: 'vue', svelte: 'svelte', solid: 'tsx', angular: 'ts', web: 'ts' }
+/** One code block per framework; CSS shows the chosen one (no script needed). */
+const fwCode = (code: Record<string, string>, label: (f: string) => string) =>
+  FWS.filter((f) => code[f])
+    .map((f) => `<div class="snippet" data-fw-code="${f}"><div class="snippet-head"><span>${icon('file')}${esc(label(f))}</span><button type="button" class="snippet-copy" data-copy-text="${esc(code[f])}">${icon('copy')}<span>Copy</span></button></div><pre class="code"><code>${esc(code[f])}</code></pre></div>`)
+    .join('')
+
+const PMS: [string, string][] = [['pnpm', 'pnpm add'], ['npm', 'npm install'], ['yarn', 'yarn add'], ['bun', 'bun add']]
+function installBlock(d: Doc) {
+  const cmds = PMS.map(([pm, cmd]) =>
+    FWS.map((f) => `<pre class="code" data-pm-code="${pm}" data-fw-code="${f}"${pm === 'pnpm' ? '' : ' hidden'}><code>${esc(`${cmd} ${d.install[f].join(' ')}`)}</code></pre>`).join(''),
+  ).join('')
+  return `<div class="snippet install">
+    <div class="snippet-head"><div class="pm-tabs" role="tablist" aria-label="Package manager">${PMS.map(([pm], i) => `<button type="button" role="tab" data-pm="${pm}" aria-selected="${i === 0}">${pm}</button>`).join('')}</div><button type="button" class="snippet-copy" data-copy-install>${icon('copy')}<span>Copy</span></button></div>
+    ${cmds}
+  </div>`
+}
+
+/** The anatomy as nested boxes: one box per part, lists and conditions marked. */
+function anatomyDiagram(nodes: AnatomyNode[]): string {
+  return nodes
+    .map((n) => {
+      if (n.user) return `<div class="anat user">${icon('slots')}<span>${n.user === 'default' ? 'your content' : `${n.user} slot`}</span>${n.arg ? '<i>receives item</i>' : ''}</div>`
+      const badges = [n.repeat && '<i>each</i>', n.cond && '<i>if</i>', (n.count ?? 1) > 1 && `<i>×${n.count}</i>`].filter(Boolean).join('')
+      return `<div class="anat${n.children.length ? '' : ' leaf'}"><div class="anat-label"><code>${esc(n.slot ?? '')}</code>${n.tag ? `<small>&lt;${n.tag}&gt;</small>` : ''}${badges}</div>${n.children.length ? `<div class="anat-kids">${anatomyDiagram(n.children)}</div>` : ''}</div>`
+    })
+    .join('')
+}
+
+const demoBlock = (id: string, kind: Kind) =>
+  `<div class="demo" data-demo="${id}" data-kind="${kind}">
+    <div class="demo-bar"><div class="seg" role="group" aria-label="View"><button type="button" data-demo-view="preview" aria-pressed="true">${icon('eye')}Preview</button><button type="button" data-demo-view="code" aria-pressed="false">${icon('code')}Code</button></div><a class="demo-open" href="${href.preview(id)}" target="_blank" rel="noopener" data-demo-open>${icon('expand')}<span>Full screen</span></a></div>
+    <div class="stage-preview demo-preview" data-demo-stage><span class="card-loading" aria-hidden="true"></span></div>
+    <div class="stage-code demo-code" hidden><pre class="code"><code data-demo-code>Loading…</code></pre></div>
+  </div>`
+
+type TocItem = { id: string; label: string; kids?: { id: string; label: string }[] }
+const slugId = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
+
+export function detail(catalog: Entry[], slug: string, d?: Doc) {
   const e = catalog.find((c) => c.slug === slug)
   if (!e) return missing()
   const k = kindOf(e.kind)
-  const related = catalog.filter((c) => c.kind === e.kind && c.slug !== e.slug).slice(0, 4)
-  const api = [
-    e.props.length ? `<h3>${icon('props')}Props</h3>${table(['Prop', 'Type', ''], e.props.map((p) => [`<code>${p.name}</code>`, `<code>${esc(p.type)}</code>`, p.optional ? '<span class="muted">optional</span>' : '<span class="req">required</span>']))}` : '',
-    e.events.length ? `<h3>${icon('events')}Events</h3>${table(['Event', 'Payload'], e.events.map((v) => [`<code>${v.name}</code>`, `<code>${esc(v.type)}</code>`]))}` : '',
-    e.slots.length ? `<h3>${icon('slots')}Slots</h3>${table(['Slot', 'Receives'], e.slots.map((s) => [`<code>${s.name}</code>`, s.arg ? `<code>${esc(s.arg)}</code>` : '<span class="muted">content</span>']))}` : '',
-  ].join('')
+  const siblings = catalog.filter((c) => c.kind === e.kind)
+  const at = siblings.findIndex((c) => c.slug === slug)
+  const prev = siblings[(at - 1 + siblings.length) % siblings.length]
+  const next = siblings[(at + 1) % siblings.length]
+  const find = (s: string) => catalog.find((c) => c.slug === s)
+  const pairs = (d?.pairs ?? []).map(find).filter(Boolean) as Entry[]
+  const relatedList = ((d?.related.length ? d.related.map(find) : siblings.filter((c) => c.slug !== slug).slice(Math.max(0, at - 3), Math.max(0, at - 3) + 7).filter((c) => c.slug !== slug)).filter(Boolean) as Entry[]).slice(0, 6)
+  const toc: TocItem[] = []
+  const sections: string[] = []
+  const section = (id: string, label: string, ic: IconName, body: string, kids?: TocItem['kids']) => {
+    toc.push({ id, label, kids })
+    sections.push(`<section class="doc-section" id="${id}"><h2><a href="#${id}">${icon(ic)}${label}</a></h2>${body}</section>`)
+  }
+  if (d) {
+    const fileOf = (f: string) => (e.kind === 'primitive' ? `@ui-sdk/${f}` : `components/uiverse/${slug}.${LANG[f] === 'tsx' ? 'tsx' : LANG[f]}`)
+    section('installation', 'Installation', 'install', `
+      ${installBlock(d)}
+      <ol class="mini-steps">
+        <li><b>Install the packages</b> above${e.pro ? ' (Pro needs your licence; see <a href="/pricing/">pricing</a>)' : ''}.</li>
+        <li><b>Load the theme once</b>: <code>import '@uiverse/theme'</code>${e.pro ? ' and <code>import \'@uiverse/pro/styles.css\'</code>' : ''}.</li>
+        ${e.kind === 'primitive' ? '<li><b>Import the parts</b> from UI SDK, as in Usage below; the theme styles them by their <code>data-slot</code>.</li>' : `<li><b>Copy the component</b> with <a href="#top" data-copy-source>Copy code</a> into <code data-fw-code-inline>${FWS.map((f) => `<span data-fw-code="${f}">${esc(fileOf(f))}</span>`).join('')}</code>.</li>`}
+      </ol>`)
+    section('anatomy', 'Anatomy', 'anatomy', `<p class="section-lede">${d.anatomy.sdk ? 'The UI SDK parts this example puts together, outermost first.' : 'Every part carries a <code>data-slot</code>, so you can style any of them with plain CSS.'}</p>
+      <figure class="anatomy">${anatomyDiagram(d.anatomy.tree)}</figure>
+      ${d.anatomy.code.html ? `<div class="snippet"><div class="snippet-head"><span>${icon('file')}Rendered parts</span></div><pre class="code"><code>${esc(d.anatomy.code.html)}</code></pre></div>` : fwCode(d.anatomy.code, (f) => `${FRAMEWORK_LABELS[f]} parts`)}`)
+    section('usage', 'Usage', 'code', fwCode(d.usage, (f) => (e.kind === 'primitive' ? `${FRAMEWORK_LABELS[f]}` : `${FRAMEWORK_LABELS[f]} · ${f === 'vue' ? 'App.vue' : f === 'svelte' ? 'App.svelte' : f === 'angular' ? 'app.component.ts' : f === 'web' ? 'main.ts' : 'App.tsx'}`)))
+    section('accessibility', 'Accessibility', 'a11y', `<ul class="notes">${d.a11y.map((a) => `<li>${inline(a, catalog)}</li>`).join('')}</ul>${d.keys.length ? `<h3>${icon('keyboard')}Keyboard</h3>${table(['Key', 'Action'], d.keys.map(([key, act]) => [key.split(' / ').map((alt) => alt.split(' + ').map((x) => `<kbd>${esc(x)}</kbd>`).join(' + ')).join(' <span class="muted">/</span> '), inline(act, catalog)]), 'keys')}` : ''}`)
+    if (d.demos.length) section('demos', 'Demos', 'play', d.demos.map((v) => `<div class="demo-item" id="demo-${slugId(v.name)}"><h3>${esc(v.name)}</h3>${v.text ? `<p>${inline(v.text, catalog)}</p>` : ''}${demoBlock(v.id, e.kind)}</div>`).join(''), d.demos.map((v) => ({ id: `demo-${slugId(v.name)}`, label: v.name })))
+    if (d.faq.length) section('faq', 'FAQ', 'faq', `<div class="faq">${d.faq.map(([q, a], i) => `<details class="faq-item"${i === 0 ? ' open' : ''}><summary>${inline(q, catalog)}${icon('chevron', 'faq-chevron')}</summary><div>${a.split('\n\n').map((p) => `<p>${inline(p, catalog)}</p>`).join('')}</div></details>`).join('')}</div>`)
+    const api: string[] = []
+    const apiKids: { id: string; label: string }[] = []
+    const sub = (id: string, label: string, ic: IconName, body: string) => {
+      apiKids.push({ id, label })
+      api.push(`<h3 id="${id}">${icon(ic)}${label}</h3>${body}`)
+    }
+    if (e.kind === 'primitive') sub('api-ui-sdk', 'UI SDK parts', 'blocks', `<p class="section-lede">Props, events and data attributes are UI SDK’s; see its reference for each part. uiverse adds only the theme.</p><p><a class="btn" href="https://ui-sdk.dev" rel="noopener">${icon('docs')}UI SDK reference</a></p>`)
+    if (d.props.length) sub('api-props', 'Props', 'props', table(['Prop', 'Type', 'Default', ''], d.props.map((p) => [`<code>${p.name}</code>${p.required ? '<i class="req">required</i>' : ''}`, `<code>${esc(p.type)}</code>`, p.default ? `<code class="dflt">${esc(p.default)}</code>` : '<span class="muted">—</span>', inline(p.desc, catalog)]), 'props'))
+    if (d.events.length) sub('api-events', 'Events', 'events', table(['Event', 'Payload', ''], d.events.map((v) => [`<code>${v.name}</code>`, `<code>${esc(v.type)}</code>`, inline(v.desc, catalog)]), 'props'))
+    if (d.slots.length) sub('api-slots', 'Slots', 'slots', table(['Slot', 'Receives', ''], d.slots.map((s) => [`<code>${s.name}</code>`, s.receives ? `<code>${esc(s.receives)}</code>` : '<span class="muted">content</span>', inline(s.desc, catalog)]), 'props'))
+    if (d.dataAttrs.length) sub('api-data-attributes', 'Data attributes', 'attrs', table(['Attribute', 'On', 'Values'], d.dataAttrs.map((a) => [`<code>${a.attr}</code>`, a.part ? `<code class="part">${a.part}</code>` : '<span class="muted">root</span>', a.values.map((v) => `<code class="dflt">${esc(v)}</code>`).join(' ')])))
+    if (d.cssVars.length) sub('api-css-variables', 'CSS variables', 'vars', table(['Variable', 'On', 'Type', 'Default', ''], d.cssVars.map((v) => [`<code>${v.name}</code>`, v.part ? `<code class="part">${v.part}</code>` : '<span class="muted">—</span>', `<span class="muted">${v.type}</span>`, v.default ? `<code class="dflt">${esc(v.default)}</code>` : '<span class="muted">—</span>', v.desc ? inline(v.desc, catalog) : v.setBy === 'component' ? '<span class="muted">Set by the component</span>' : '<span class="muted">Override in your CSS</span>'])))
+    if (api.length) section('api-reference', 'API Reference', 'braces', api.join(''), apiKids)
+    if (pairs.length) section('with-other-components', 'With other components', 'puzzle', `<p class="section-lede">Components that work well alongside ${esc(e.title.toLowerCase())}.</p>${grid(pairs)}`)
+    if (relatedList.length) section('related', 'Related', 'blocks', `${grid(relatedList)}<p class="all-link"><a href="${href.browse(e.kind)}">All ${siblings.length} ${k.label}${icon('arrow')}</a></p>`)
+  }
+  const tocHtml = toc.length
+    ? `<aside class="toc" aria-label="On this page"><p class="toc-title">${icon('steps')}On this page</p><nav><span class="toc-marker" aria-hidden="true"></span>${toc
+        .map((t) => (t.kids?.length ? `<details class="toc-group"${t.id === 'demos' ? ' open' : ''}><summary><a href="#${t.id}" data-toc="${t.id}">${t.label}</a><small>${t.kids.length}</small>${icon('chevron')}</summary>${t.kids.map((c) => `<a class="toc-sub" href="#${c.id}" data-toc="${c.id}">${esc(c.label)}</a>`).join('')}</details>` : `<a href="#${t.id}" data-toc="${t.id}">${t.label}</a>`))
+        .join('')}</nav></aside>`
+    : ''
   return `<div class="page detail" data-slug="${e.slug}" data-pro="${e.pro}" data-kind="${e.kind}">
+    <div class="detail-main" id="top">
     <header class="detail-head">
       <div class="detail-copy">
+        <div class="eyebrow"><a class="kind-link" href="${href.browse(e.kind)}">${kindIcon(e.kind)}${k.label}</a>${e.pro ? `<span class="tag-pro">${icon('gem')}PRO</span>` : `<span class="tag-free">FREE · MIT</span>`}${d ? `<span class="based">Built on ${esc(d.based)}</span>` : ''}</div>
         <h1>${esc(e.title)}</h1>
-        <p class="lede"><a class="kind-link" href="${href.browse(e.kind)}">${kindIcon(e.kind)}${k.label}</a> · ${esc(e.description)}</p>
-        <div class="tags"><span class="tag-kind">${kindIcon(e.kind)}${k.label}</span><span class="tag-fws">${fwMarks('fw-row-marks')}6 frameworks</span>${e.pro ? `<span class="tag-pro">${icon('gem')}PRO</span>` : `<span class="tag-free">${icon('check')}FREE · MIT</span>`}${e.props.length ? `<span>${icon('props')}${e.props.length} props</span>` : ''}${e.events.length ? `<span>${icon('events')}${e.events.length} event${e.events.length > 1 ? 's' : ''}</span>` : ''}</div>
+        <p class="lede">${esc(e.description)}</p>
+        <nav class="neighbours" aria-label="Neighbouring components"><a href="${href.detail(prev.slug)}">${icon('prev')}${esc(prev.title)}</a><a href="${href.detail(next.slug)}">${esc(next.title)}${icon('next')}</a></nav>
       </div>
       <div class="detail-actions">
         <button type="button" class="btn primary" data-copy-code><span data-copy-icon>${icon('copy')}</span><span data-copy-label>Copy code</span></button>
+        ${d ? `<button type="button" class="btn" data-copy-markdown>${icon('markdown')}<span>Copy Markdown</span></button>` : ''}
         <a class="btn" href="${href.preview(e.slug)}" target="_blank" rel="noopener" data-open-preview>${icon('expand')}Open preview</a>
-        <a class="btn" href="/installation/">${icon('terminal')}Installation</a>
         ${e.pro ? `<a class="btn pro" href="/pricing/">${icon('gem')} GET PRO <b>| $99 lifetime</b></a>` : ''}
       </div>
     </header>
+    ${d ? `<div class="intro">${d.intro.map((p) => `<p>${inline(p, catalog)}</p>`).join('')}</div>` : ''}
     <div class="stage-bar">
       ${fwSwitch()}
       <div class="seg" role="group" aria-label="View"><button type="button" data-view="preview" aria-pressed="true">${icon('eye')}Preview</button><button type="button" data-view="code" aria-pressed="false">${icon('code')}Code</button></div>
@@ -202,25 +301,20 @@ export function detail(catalog: Entry[], slug: string) {
       <div class="stage-preview" data-stage></div>
       <div class="stage-code" hidden>
         <div class="code-tabs" role="tablist">
-          <button type="button" role="tab" data-file="usage" aria-selected="true">${icon('file')}Usage</button>
+          <button type="button" role="tab" data-file="usage" aria-selected="true">${icon('file')}Example</button>
           ${e.kind === 'primitive' ? '' : `<button type="button" role="tab" data-file="source" aria-selected="false">${icon('braces')}Component${e.pro ? ` ${icon('lock')}` : ''}</button>`}
           <span class="code-name" data-code-name></span>
         </div>
         <pre class="code"><code data-code>Loading…</code></pre>
       </div>
     </section>
-    ${api ? `<section class="api"><h2>${icon('braces')}API</h2>${api}</section>` : ''}
-    <section class="api how">
-      <h2>${icon('flow')}How it works</h2>
-      <div class="flow" aria-label="One spec, six frameworks">
-        <div class="flow-node">${icon(e.kind === 'primitive' ? 'blocks' : 'file')}<b>${e.kind === 'primitive' ? 'UI SDK' : `${e.slug}.spec`}</b><small>${e.kind === 'primitive' ? 'accessible primitive' : 'template, props, events'}</small></div>
-        <div class="flow-arrow" aria-hidden="true"></div>
-        <div class="flow-node core">${icon(e.kind === 'primitive' ? 'palette' : 'command')}<b>${e.pro ? '@uiverse/pro' : e.kind === 'primitive' ? '@uiverse/theme' : '@uiverse/core'}</b><small>${e.kind === 'primitive' ? 'soft, tactile styles' : 'behaviour, springs, gestures'}</small></div>
-        <div class="flow-arrow" aria-hidden="true"></div>
-        <div class="flow-fan">${Object.entries(FRAMEWORK_LABELS).map(([id, l]) => `<span><span class="fw-logo" style="--fw:${FW_COLORS[id]}">${fwMark(id)}</span>${l}</span>`).join('')}</div>
-      </div>
-    </section>
-    ${related.length ? `<section class="shelf"><header class="shelf-head"><h2>${kindIcon(e.kind)}More ${k.label}</h2><a href="${href.browse(e.kind)}">View all${icon('arrow')}</a></header>${grid(related)}</section>` : ''}
+    ${sections.join('')}
+    <nav class="pager" aria-label="Previous and next">
+      <a href="${href.detail(prev.slug)}"><small>${icon('prev')}Previous</small><b>${esc(prev.title)}</b></a>
+      <a href="${href.detail(next.slug)}"><small>Next${icon('next')}</small><b>${esc(next.title)}</b></a>
+    </nav>
+    </div>
+    ${tocHtml}
   </div>`
 }
 
@@ -274,19 +368,20 @@ export function pricing(catalog: Entry[]) {
 }
 
 export function preview(catalog: Entry[], slug: string) {
-  const e = catalog.find((c) => c.slug === slug)
+  // Docs demos preview as <slug>--<demo>.
+  const e = catalog.find((c) => c.slug === slug.split('--')[0])
   if (!e) return missing()
-  return `<div class="preview-page" data-slug="${e.slug}"><div class="stage-preview" data-stage></div><a class="preview-back" href="${href.detail(e.slug)}">← ${esc(e.title)}</a></div>`
+  return `<div class="preview-page" data-slug="${esc(slug)}" data-kind="${e.kind}"><div class="stage-preview" data-stage></div><a class="preview-back" href="${href.detail(e.slug)}">← ${esc(e.title)}</a></div>`
 }
 
 export function missing() {
   return `<div class="page doc"><header class="page-head"><h1>Nothing here</h1><p class="lede">That page doesn't exist. <a href="/">Browse components →</a></p></header></div>`
 }
 
-export function page(catalog: Entry[], route: Route) {
+export function page(catalog: Entry[], route: Route, doc?: Doc) {
   switch (route.page) {
     case 'browse': return browse(catalog, route)
-    case 'detail': return detail(catalog, route.slug)
+    case 'detail': return detail(catalog, route.slug, doc)
     case 'installation': return installation()
     case 'pricing': return pricing(catalog)
     case 'preview': return preview(catalog, route.slug)

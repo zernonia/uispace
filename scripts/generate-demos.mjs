@@ -122,7 +122,7 @@ import { Component${vars(d).length ? ', signal' : ''} } from '@angular/core'
 import { ${N} } from '${from}/angular/${spec.slug}'
 ${usesLog(d) ? "import { useLog } from '../../components/angular/log'\n" : ''}${itemsImport(d)}
 @Component({
-  selector: 'demo-${spec.slug}',
+  selector: 'demo-${d.id ?? spec.slug}',
   imports: [${N}],
   template: \`
 ${indent(body, 4)}
@@ -168,6 +168,24 @@ ${controls.map((c, i) => `  const b${i} = document.createElement('button')
 `
 }
 
+// A docs demo: the main demo with some fields replaced; `props`, `state` and `events` merge
+// key by key (null removes one).
+function variant(base, v, id) {
+  const merge = (a = {}, b) => (b ? Object.fromEntries(Object.entries({ ...a, ...b }).filter(([, x]) => x !== null)) : a)
+  return {
+    ...base,
+    id,
+    imports: [...new Set([...(base.imports ?? []), ...(v.imports ?? [])])],
+    state: merge(base.state, v.state),
+    props: merge(base.props, v.props),
+    events: merge(base.events, v.events),
+    ...(v.content !== undefined ? { content: v.content } : {}),
+    ...(v.slots !== undefined ? { slots: v.slots } : {}),
+    ...(v.controls !== undefined ? { controls: v.controls } : {}),
+  }
+}
+const docs = (await import(pathToFileURL(join(root, 'registry/docs/index.mjs')).href)).default
+
 const EMIT = { react: [react, 'tsx'], vue: [vue, 'vue'], svelte: [svelte, 'svelte'], solid: [(s, d, f) => react(s, d, f, true), 'tsx'], angular: [angular, 'ts'], web: [web, 'ts'] }
 const index = { open: [], pro: [] }
 for (const [base, from, kind] of [[join(root, 'registry'), '@registry', 'open'], [join(root, 'registry/pro'), '@registry-pro', 'pro']]) {
@@ -175,10 +193,14 @@ for (const [base, from, kind] of [[join(root, 'registry'), '@registry', 'open'],
     index[kind].push(slug)
     const spec = (await import(pathToFileURL(join(base, slug, `${slug}.spec.mjs`)).href)).default
     if (!spec.demo) continue
-    for (const [fw, [emit, ext]] of Object.entries(EMIT)) {
-      const file = join(out, fw, `${slug}.${ext}`)
-      if (existsSync(file) && !readFileSync(file, 'utf8').includes(MARK)) continue
-      writeFileSync(file, emit(spec, spec.demo, from))
+    // The main demo, then the docs' extra demos: each overrides parts of the main one.
+    const variants = [{ id: slug, d: spec.demo }, ...(docs[slug]?.demos ?? []).map((v) => ({ id: `${slug}--${v.id}`, d: variant(spec.demo, v, `${slug}--${v.id}`) }))]
+    for (const { id, d } of variants) {
+      for (const [fw, [emit, ext]] of Object.entries(EMIT)) {
+        const file = join(out, fw, `${id}.${ext}`)
+        if (existsSync(file) && !readFileSync(file, 'utf8').includes(MARK)) continue
+        writeFileSync(file, emit(spec, d, from))
+      }
     }
   }
 }

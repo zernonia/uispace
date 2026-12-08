@@ -63,7 +63,8 @@
 
   [data-slot="skeleton"] {
     border-radius: var(--ui-radius);
-    background: linear-gradient(90deg, var(--ui-muted) 0%, color-mix(in oklab, var(--ui-muted) 50%, var(--uv-raised)) 50%, var(--ui-muted) 100%) 0 0 / 200% 100%;
+    --sk: color-mix(in oklab, var(--ui-foreground) 9%, transparent);
+    background: linear-gradient(90deg, var(--sk) 0%, color-mix(in oklab, var(--ui-foreground) 16%, transparent) 50%, var(--sk) 100%) 0 0 / 200% 100%;
     animation: uv-shimmer 1.4s ease-in-out infinite;
   }
 

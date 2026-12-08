@@ -1,0 +1,10 @@
+<script setup lang="ts">
+// Generated from the spec demo: edit registry spec, then run `pnpm generate`.
+import Confetti from '@registry/vue/confetti.vue'
+
+
+</script>
+
+<template>
+  <Confetti :colors="['#f43f5e', '#f59e0b', '#22c55e']"><button type="button" data-slot="button" data-variant="solid">Celebrate</button></Confetti>
+</template>

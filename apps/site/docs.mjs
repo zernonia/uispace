@@ -1,0 +1,401 @@
+// Everything a component page shows beyond the catalogue entry. Written content (intro,
+// accessibility, demos, FAQ, prop notes, pairings) comes from registry/docs; the rest is
+// derived here at build time so it can never drift from the code:
+//   - anatomy: the data-slot tree of the spec template (or the UI SDK parts in an example)
+//   - data attributes and ARIA states: from the template and the controller
+//   - CSS variables: from the template, the controller and the theme stylesheets
+//   - usage and installation: per framework, from the spec
+import { readFileSync, existsSync, readdirSync } from 'node:fs'
+import { join, dirname } from 'node:path'
+import { fileURLToPath, pathToFileURL } from 'node:url'
+
+const here = dirname(fileURLToPath(import.meta.url))
+const root = join(here, '../..')
+const FWS = ['react', 'vue', 'svelte', 'solid', 'angular', 'web']
+const EXT = { react: 'tsx', vue: 'vue', svelte: 'svelte', solid: 'tsx', angular: 'ts', web: 'ts' }
+const read = (p) => (existsSync(p) ? readFileSync(p, 'utf8') : '')
+const kebab = (s) => s.replace(/([a-z0-9])([A-Z])/g, '$1-$2').toLowerCase()
+const cap = (s) => s[0].toUpperCase() + s.slice(1)
+const uniq = (a) => [...new Set(a)]
+
+// ---------------------------------------------------------------- anatomy (spec templates)
+
+/** The data-slot tree: plain wrappers fold away; lists, conditions and user slots are marked. */
+function slotTree(node, flags = {}) {
+  if (!node || typeof node === 'string') return []
+  if (node.t === 'text') return []
+  if (node.t === 'each') return slotTree(node.body, { ...flags, repeat: true })
+  if (node.t === 'if') return [...node.then, ...node.else].flatMap((n) => slotTree(n, { ...flags, cond: true }))
+  if (node.t === 'slot') return [{ user: node.name, arg: !!node.arg, ...flags, children: node.fallback.flatMap((n) => slotTree(n)) }]
+  const kids = node.children.flatMap((n) => slotTree(n))
+  const name = node.props['data-slot']
+  if (!name) return kids.map((k) => ({ ...flags, ...k }))
+  return [{ slot: name, tag: node.tag, ...flags, children: kids }]
+}
+
+// Identical siblings (three buttons) become one node with a count.
+function dedupe(list) {
+  const out = []
+  for (const n of list) {
+    const node = { ...n, children: dedupe(n.children ?? []) }
+    const key = JSON.stringify({ ...node, count: 0 })
+    const prev = out.find((o) => JSON.stringify({ ...o, count: 0 }) === key)
+    if (prev) prev.count = (prev.count ?? 1) + 1
+    else out.push(node)
+  }
+  return out
+}
+
+function anatomyCode(nodes, depth = 0) {
+  const pad = '  '.repeat(depth)
+  return nodes
+    .map((n) => {
+      if (n.user) return `${pad}<!-- ${n.user === 'default' ? 'your content' : `your ${n.user} slot`}${n.arg ? ' (receives the item)' : ''} -->`
+      const notes = [n.repeat && 'one per item', n.cond && 'when shown', n.count > 1 && `×${n.count}`].filter(Boolean)
+      const open = `${pad}<${n.tag} data-slot="${n.slot}">${notes.length ? ` <!-- ${notes.join(', ')} -->` : ''}`
+      return n.children.length ? `${open}\n${anatomyCode(n.children, depth + 1)}\n${pad}</${n.tag}>` : `${open.replace('>', ' />').replace(' /> <!--', ' /> <!--')}`
+    })
+    .join('\n')
+}
+
+// ---------------------------------------------------------------- anatomy (UI SDK examples)
+
+/** UI SDK parts as used in an example, by framework convention. */
+function partsTree(src, fw) {
+  const names = new Set()
+  if (fw !== 'angular' && fw !== 'web') {
+    for (const m of src.matchAll(/import\s*\{([^}]*)\}\s*from\s*["']@ui-sdk\/[\w-]+\/[\w-]+["']/g)) for (const n of m[1].split(',')) n.trim() && names.add(n.trim().replace(/^type\s+/, ''))
+  }
+  const isPart = (tag, attrs) => (fw === 'web' ? tag.startsWith('ui-') : fw === 'angular' ? /\bui[A-Z]\w*/.test(attrs) : names.has(tag))
+  const label = (tag, attrs) => (fw === 'angular' ? `<${tag} ${attrs.match(/\bui[A-Z]\w*/)[0]}>` : tag)
+  const rootNodes = []
+  const stack = [{ children: rootNodes, part: false }]
+  const markup = fw === 'vue' ? src.slice(src.indexOf('<template')) : fw === 'svelte' ? src.replace(/<script[\s\S]*?<\/script>/, '') : src
+  for (const m of markup.matchAll(/<(\/?)([A-Za-z][\w.-]*)([^<>]*?)(\/?)>/g)) {
+    const [, closing, tag, attrs, self] = m
+    if (closing) {
+      for (let i = stack.length - 1; i > 0; i--) if (stack[i].tag === tag) { stack.length = i; break }
+      continue
+    }
+    const part = isPart(tag, attrs)
+    const node = { tag, part, label: part ? label(tag, attrs) : null, children: [] }
+    stack.at(-1).children.push(node)
+    if (!self && !/^(img|input|br|hr|meta|link)$/i.test(tag)) stack.push(node)
+  }
+  const fold = (list) => list.flatMap((n) => (n.part ? [{ part: n.label, children: fold(n.children) }] : fold(n.children)))
+  const dedupeParts = (list) => {
+    const out = []
+    for (const n of list) {
+      const node = { part: n.part, children: dedupeParts(n.children) }
+      const key = JSON.stringify(node)
+      if (!out.some((o) => JSON.stringify({ part: o.part, children: o.children }) === key)) out.push(node)
+    }
+    return out
+  }
+  return dedupeParts(fold(rootNodes))
+}
+
+function partsCode(nodes, fw, depth = 0) {
+  const pad = '  '.repeat(depth)
+  return nodes
+    .map((n) => {
+      if (fw === 'angular') {
+        const tag = n.part.match(/^<(\S+)/)[1]
+        return n.children.length ? `${pad}${n.part}\n${partsCode(n.children, fw, depth + 1)}\n${pad}</${tag}>` : `${pad}${n.part}</${tag}>`
+      }
+      return n.children.length ? `${pad}<${n.part}>\n${partsCode(n.children, fw, depth + 1)}\n${pad}</${n.part}>` : `${pad}<${n.part} />`
+    })
+    .join('\n')
+}
+
+const sdkImports = (src) => [...src.matchAll(/import\s*(?:\{[^}]*\}\s*from\s*)?["']@ui-sdk\/[^"']+["']/g)].map((m) => m[0].replace(/\s*\n\s*/g, ' ').replace(/\{ /, '{ ').replace(/,\s*\}/, ' }'))
+
+// ---------------------------------------------------------------- data attributes
+
+function literals(expr) {
+  const lits = uniq([...expr.matchAll(/'([^']*)'/g)].map((m) => m[1]))
+  if (/\?\s*''\s*:\s*undefined/.test(expr) || /\?\s*undefined\s*:\s*''/.test(expr)) return ['present']
+  return lits.filter((l) => l !== '').map((l) => `"${l}"`)
+}
+
+function dataAttributes(template, controllerSrc) {
+  const rows = []
+  const visit = (node, part) => {
+    if (!node || typeof node === 'string') return
+    if (node.t === 'each') return visit(node.body, part)
+    if (node.t === 'if') return [...node.then, ...node.else].forEach((n) => visit(n, part))
+    if (node.t === 'slot') return node.fallback.forEach((n) => visit(n, part))
+    if (node.t !== 'el') return
+    const slotName = node.props['data-slot'] ?? part
+    for (const [k, v] of Object.entries(node.props)) {
+      const bound = k.startsWith(':')
+      const name = bound ? k.slice(1) : k
+      if (!/^(data-|aria-)/.test(name) || name === 'data-slot' || /^aria-(label|labelledby|describedby|controls|hidden|live|roledescription)$/.test(name)) continue
+      const values = bound ? literals(v) : [v === '' ? 'present' : `"${v}"`]
+      rows.push({ attr: name, part: slotName, values: values.length ? values : ['dynamic'] })
+    }
+    node.children.forEach((n) => visit(n, slotName))
+  }
+  visit(template, '')
+  // Attributes the controller sets on the DOM itself.
+  for (const m of controllerSrc.matchAll(/(?:toggleAttribute|setAttribute|removeAttribute)\(\s*'(data-[\w-]+)'/g)) rows.push({ attr: m[1], part: '', values: ['present'], controller: true })
+  for (const m of controllerSrc.matchAll(/\.dataset\.(\w+)\s*=/g)) rows.push({ attr: `data-${kebab(m[1])}`, part: '', values: ['dynamic'], controller: true })
+  const merged = []
+  for (const r of rows) {
+    const prev = merged.find((m) => m.attr === r.attr && (m.part === r.part || !r.part || !m.part))
+    if (prev) {
+      prev.values = uniq([...prev.values, ...r.values].filter((v) => v !== 'dynamic' || prev.values.length + r.values.length === 1))
+      prev.part ||= r.part
+    } else merged.push({ ...r })
+  }
+  return merged.filter((r) => r.attr !== 'data-id' || r.part).map(({ controller, ...r }) => r)
+}
+
+// ---------------------------------------------------------------- CSS variables
+
+function cssBlocks(css) {
+  css = css.replace(/\/\*[\s\S]*?\*\//g, '')
+  const out = []
+  const stack = []
+  let buf = ''
+  for (const ch of css) {
+    if (ch === '{') {
+      stack.push(buf.trim())
+      buf = ''
+    } else if (ch === '}') {
+      if (buf.trim()) out.push({ chain: [...stack], decl: buf.trim() })
+      stack.pop()
+      buf = ''
+    } else if (ch === ';') {
+      out.push({ chain: [...stack], decl: buf.trim() })
+      buf = ''
+    } else buf += ch
+  }
+  return out
+}
+
+let THEME
+const themeDecls = () =>
+  (THEME ??= [
+    ...readdirSync(join(root, 'packages/theme/src')).filter((f) => f.endsWith('.css')).map((f) => read(join(root, 'packages/theme/src', f))),
+    read(join(root, 'packages/pro/src/styles.css')),
+  ].flatMap(cssBlocks))
+
+const typeOf = (v = '') => {
+  v = v.trim()
+  if (!v) return 'value'
+  if (/^-?[\d.]+deg$/.test(v) || /turn$/.test(v)) return 'angle'
+  if (/^-?[\d.]+(px|rem|em|vh|vw)$/.test(v) || /^calc\(/.test(v)) return 'length'
+  if (/^-?[\d.]+%$/.test(v)) return 'percentage'
+  if (/^-?[\d.]+$/.test(v)) return 'number'
+  if (/^(#|rgb|hsl|oklch|oklab|color-mix|var\(--ui-(primary|foreground|background|muted|border))/.test(v)) return 'color'
+  if (/ms$|s$/.test(v) && /^[\d.]+m?s$/.test(v)) return 'time'
+  if (/^url\(/.test(v)) return 'image'
+  return 'value'
+}
+
+function cssVariables(parts, template, controllerSrc) {
+  const vars = new Map()
+  const add = (name, info) => {
+    if (/^--(ui|uv|tw|sh)-/.test(name) || name === '--accent') return
+    const prev = vars.get(name)
+    vars.set(name, { name, part: prev?.part || info.part || '', default: prev?.default || info.default || '', type: prev?.type && prev.type !== 'value' ? prev.type : info.type || typeOf(info.default), setBy: prev?.setBy === 'component' ? 'component' : info.setBy ?? prev?.setBy ?? 'you' })
+  }
+  const visit = (node, part) => {
+    if (!node || typeof node === 'string') return
+    if (node.t === 'each') return visit(node.body, part)
+    if (node.t === 'if') return [...node.then, ...node.else].forEach((n) => visit(n, part))
+    if (node.t === 'slot') return node.fallback.forEach((n) => visit(n, part))
+    if (node.t !== 'el') return
+    const p = node.props['data-slot'] ?? part
+    for (const k of Object.keys(node.props)) if (k.startsWith('--')) add(k, { part: p, setBy: 'component', type: 'value' })
+    node.children.forEach((n) => visit(n, p))
+  }
+  if (template) visit(template, '')
+  for (const m of controllerSrc.matchAll(/setProperty\(\s*['`](--[\w-]+)['`]/g)) add(m[1], { setBy: 'component' })
+  for (const { chain, decl } of themeDecls()) {
+    const joined = chain.join(' ')
+    const hit = [...joined.matchAll(/data-slot="([\w-]+)"/g)].map((m) => m[1]).find((s) => parts.has(s))
+    if (!hit || chain.some((c) => c.startsWith('@property'))) continue
+    const def = decl.match(/^(--[\w-]+)\s*:\s*([\s\S]+)$/)
+    if (def) add(def[1], { part: hit, default: def[2].trim().slice(0, 40) })
+    for (const m of decl.matchAll(/var\((--[\w-]+)(?:\s*,\s*([^()]*(?:\([^()]*\))?[^()]*))?\)/g)) add(m[1], { part: hit, default: m[2]?.trim() })
+  }
+  // Only variables this component owns: named after it or one of its parts, or set by it.
+  const names = [...parts].map((p) => p.split('-')[0])
+  return [...vars.values()].filter((v) => v.setBy === 'component' || [...parts].some((p) => v.name.startsWith(`--${p}`)) || names.some((n) => v.name.startsWith(`--${n}-`)))
+}
+
+// ---------------------------------------------------------------- props from the spec source
+
+function specComments(src) {
+  const notes = {}
+  const lines = src.split('\n')
+  for (let i = 0; i < lines.length; i++) {
+    const m = lines[i].match(/\{\s*name:\s*'(\w+)'/)
+    if (!m) continue
+    const comment = []
+    for (let j = i - 1; j >= 0 && /^\s*\/\//.test(lines[j]); j--) comment.unshift(lines[j].replace(/^\s*\/\/\s?/, ''))
+    if (comment.length) notes[m[1]] = comment.join(' ')
+  }
+  return notes
+}
+
+// ---------------------------------------------------------------- usage per framework
+
+const placeholder = (p) => (p.type.endsWith('[]') ? p.name : p.type === 'string' ? `'…'` : p.type === 'number' ? '1' : p.type === 'boolean' ? 'true' : p.name)
+
+function usage(spec, kind) {
+  const N = spec.name
+  const slug = spec.slug
+  const required = spec.props.filter((p) => !p.optional)
+  const ev = spec.events[0]
+  const hasDefault = spec.slots.some((s) => s.name === 'default')
+  const inner = kind === 'three' || kind === 'webgl' ? '<h2>Your content</h2>' : hasDefault ? '…' : ''
+  const path = `./components/uiverse/${slug}`
+  const jsx = (solid) => {
+    const attrs = [...required.map((p) => `${p.name}={${placeholder(p).replace(/^'(.*)'$/, "'$1'")}}`), ...(ev ? [`on${cap(ev.name)}={(e) => console.log(e)}`] : [])]
+    return `import { ${N} } from '${path}'\n\n<${N}${attrs.length ? ' ' + attrs.join(' ') : ''}${inner ? `>\n  ${inner}\n</${N}>` : ' />'}`
+  }
+  const vueAttrs = [...required.map((p) => `:${kebab(p.name)}="${placeholder(p).replace(/'/g, "'")}"`), ...(ev ? [`@${kebab(ev.name)}="(e) => console.log(e)"`] : [])]
+  const svelteAttrs = [...required.map((p) => `${p.name}={${placeholder(p)}}`), ...(ev ? [`on${ev.name.toLowerCase()}={(e) => console.log(e)}`] : [])]
+  const ngAttrs = [...required.map((p) => `[${p.name}]="${placeholder(p).replace(/'/g, "'")}"`), ...(ev ? [`(${ev.name})="log($event)"`] : [])]
+  const tag = (t, attrs) => `<${t}${attrs.length ? ' ' + attrs.join(' ') : ''}${inner ? `>\n  ${inner}\n</${t}>` : t.startsWith('uv-') ? `></${t}>` : ' />'}`
+  return {
+    react: jsx(false),
+    solid: jsx(true),
+    vue: `<script setup lang="ts">\nimport ${N} from '${path}.vue'\n</script>\n\n<template>\n  ${tag(N, vueAttrs).replace(/\n/g, '\n  ')}\n</template>`,
+    svelte: `<script lang="ts">\n  import ${N} from '${path}.svelte'\n</script>\n\n${tag(N, svelteAttrs)}`,
+    angular: `import { ${N} } from '${path}'\n\n@Component({\n  imports: [${N}],\n  template: \`\n    ${tag(`uv-${slug}`, ngAttrs).replace(/\n/g, '\n    ')}\n  \`,\n})`,
+    web: `import { define${N} } from '${path}'\n\ndefine${N}()\nconst el = document.createElement('uv-${slug}')\n${required.map((p) => `el.${p.name} = ${placeholder(p)}`).join('\n')}${required.length ? '\n' : ''}${ev ? `el.addEventListener('${ev.name.toLowerCase()}', (e) => console.log(e.detail))\n` : ''}document.body.append(el)`,
+  }
+}
+
+function install(kind, pro) {
+  if (kind === 'primitive') return Object.fromEntries(FWS.map((f) => [f, [`@ui-sdk/${f}`, '@uiverse/theme']]))
+  const base = ['@uiverse/core', '@uiverse/theme', 'animejs', ...(pro ? ['@uiverse/pro'] : []), ...(kind === 'three' ? ['three'] : [])]
+  return Object.fromEntries(FWS.map((f) => [f, f === 'web' ? [...base, '@uiverse/web'] : base]))
+}
+
+// ---------------------------------------------------------------- FAQ and accessibility defaults
+
+function autoFaq(e, spec, doc, reduced) {
+  const faq = []
+  const visual = e.kind === 'three' || e.kind === 'webgl'
+  if (visual) {
+    faq.push(['Can I put my own content on top?', `Yes. Children go in the \`content\` layer above the canvas, so headings and buttons stay real, selectable HTML.`])
+    faq.push(['What happens with several Pro scenes on one page?', 'They share one WebGL context, so you can use as many as you like. Each scene only renders while it is on screen and the tab is visible.'])
+    faq.push(['How do I change the colours?', 'Pass up to three CSS colours in `colors`. Without them the scene uses the theme’s primary colour and two partners, and follows the framework accent on this site.'])
+  }
+  if (e.kind !== 'primitive') {
+    faq.push(['Does it work the same in every framework?', 'Yes. The behaviour lives in one framework-free controller in `@uiverse/core`' + (e.pro ? ' (or `@uiverse/pro`)' : '') + '; the React, Vue, Svelte, Solid, Angular and Web Components files only mount it, pass props and forward events.'])
+    faq.push(['What about reduced motion?', visual ? 'With “reduce motion” turned on, the scene renders one still frame and stops animating; the pointer still answers.' : reduced ? 'It checks `prefers-reduced-motion` and skips its animation, landing straight on the final state. CSS transitions use the theme’s spring tokens, which drop to 0ms too.' : 'Its CSS transitions use the theme’s spring tokens, which drop to 0ms when “reduce motion” is on.'])
+    faq.push(['How do I restyle it?', 'Every part has a `data-slot` (see Anatomy) and states show up as data attributes, so plain CSS can target anything. The theme sits in cascade layers, so your rules win without `!important`.'])
+  } else {
+    faq.push(['Where does the behaviour come from?', 'From UI SDK: the parts handle focus, keyboard and ARIA. uiverse only adds the soft, tactile theme, so you can follow UI SDK’s own docs for every option.'])
+    faq.push(['How do I restyle it?', 'Each part carries a `data-slot`, and states are data attributes such as `data-open` or `data-checked`. The theme sits in cascade layers, so your CSS wins.'])
+  }
+  return [...(doc.faq ?? []), ...faq.filter(([q]) => !(doc.faq ?? []).some(([d]) => d === q))]
+}
+
+function autoA11y(e, spec) {
+  if (e.kind === 'three' || e.kind === 'webgl') return ['The canvas is decorative and hidden from assistive technology (`aria-hidden`); anything meaningful belongs in the content you place on top.', 'Nothing depends on the pointer: the scene animates on its own, and pointer reactions are extras.', 'Under `prefers-reduced-motion` it draws a single still frame.']
+  const out = []
+  const src = JSON.stringify(spec?.template ?? {})
+  if (/"role":"/.test(src)) out.push(`Uses native elements and ARIA roles (${uniq([...src.matchAll(/"role":"(\w+)"/g)].map((m) => `\`${m[1]}\``)).join(', ')}) so assistive technology announces each part correctly.`)
+  if (/"button"/.test(src)) out.push('Interactive parts are real `<button>` elements, reachable with Tab and activated with Enter or Space.')
+  if (/aria-live/.test(src)) out.push('Changes are announced through a live region.')
+  if (!out.length) out.push('Renders plain semantic HTML; motion is decorative and never the only way information is shown.')
+  return out
+}
+
+// ---------------------------------------------------------------- markdown (Copy Markdown, llms.txt)
+
+function markdown(e, d) {
+  const lines = [`# ${e.title}`, '', e.description, '', ...d.intro.flatMap((p) => [p.replace(/\[\[([\w-]+)\]\]/g, '$1'), '']), '## Installation', '', '```bash', `pnpm add ${d.install.react.join(' ')}`, '```', '']
+  if (d.usage) lines.push('## Usage', '', '```tsx', d.usage.react, '```', '')
+  lines.push('## Accessibility', '', ...d.a11y.map((a) => `- ${a}`), '')
+  if (d.keys.length) lines.push('| Key | Action |', '| --- | --- |', ...d.keys.map(([k, a]) => `| ${k} | ${a} |`), '')
+  if (d.props.length) lines.push('## Props', '', '| Prop | Type | Default | Description |', '| --- | --- | --- | --- |', ...d.props.map((p) => `| ${p.name} | \`${p.type.replace(/\|/g, '\\|')}\` | ${p.default || '—'} | ${p.desc || ''} |`), '')
+  if (d.events.length) lines.push('## Events', '', ...d.events.map((v) => `- \`${v.name}\` (\`${v.type}\`): ${v.desc}`), '')
+  if (d.faq.length) lines.push('## FAQ', '', ...d.faq.flatMap(([q, a]) => [`### ${q}`, '', a, '']))
+  return lines.join('\n')
+}
+
+// ---------------------------------------------------------------- build
+
+export async function buildDocs(catalog) {
+  const written = (await import(pathToFileURL(join(root, 'registry/docs/index.mjs')).href + `?t=${Date.now()}`)).default
+  const out = {}
+  for (const e of catalog) {
+    const doc = written[e.slug] ?? {}
+    let spec = null
+    let specSrc = ''
+    let controllerSrc = ''
+    if (e.kind !== 'primitive') {
+      const file = join(root, e.pro ? 'registry/pro' : 'registry', e.slug, `${e.slug}.spec.mjs`)
+      specSrc = read(file)
+      spec = (await import(pathToFileURL(file).href)).default
+      controllerSrc = read(join(root, e.pro ? 'packages/pro/src' : 'packages/core/src/components', `${e.slug}.ts`)) || read(join(root, 'packages/core/src', `${e.slug}.ts`))
+    }
+    const reduced = /reduced-motion/.test(controllerSrc)
+    let anatomy
+    let usageCode
+    let dataAttrs = []
+    let cssVars = []
+    if (spec) {
+      const tree = dedupe(slotTree(spec.template))
+      const parts = new Set()
+      const collect = (n) => (n.slot && parts.add(n.slot), (n.children ?? []).forEach(collect))
+      tree.forEach(collect)
+      parts.delete('button')
+      anatomy = { tree, code: { html: anatomyCode(tree) } }
+      usageCode = usage(spec, e.kind)
+      dataAttrs = dataAttributes(spec.template, controllerSrc)
+      cssVars = cssVariables(parts, spec.template, controllerSrc).map((v) => ({ ...v, desc: doc.vars?.[v.name] ?? '' }))
+    } else {
+      const code = {}
+      const imports = {}
+      let tree = []
+      for (const f of FWS) {
+        const src = read(join(root, 'apps/playground/src/components', f, `${e.slug}.${EXT[f]}`))
+        if (!src) continue
+        const t = partsTree(src, f)
+        if (f === 'react') tree = t
+        code[f] = partsCode(t, f)
+        imports[f] = sdkImports(src)
+      }
+      const toNodes = (list) => list.map((n) => ({ slot: n.part, tag: '', children: toNodes(n.children) }))
+      anatomy = { tree: toNodes(tree), code, sdk: true }
+      usageCode = Object.fromEntries(FWS.filter((f) => code[f]).map((f) => [f, `${imports[f].join('\n')}\n\n${code[f]}`]))
+    }
+    const comments = specComments(specSrc)
+    const props = (spec?.props ?? []).map((p) => {
+      const note = doc.props?.[p.name]
+      return { name: p.name, type: p.type, required: !p.optional, default: (Array.isArray(note) ? note[0] : '') || '', desc: (Array.isArray(note) ? note[1] : note) || comments[p.name] || '' }
+    })
+    const events = (spec?.events ?? []).map((v) => ({ name: v.name, type: v.type, desc: doc.events?.[v.name] || comments[v.name] || '' }))
+    const slots = (spec?.slots ?? []).map((s) => ({ name: s.name, receives: s.arg ? s.arg.type : '', desc: doc.slots?.[s.name] || (s.name === 'default' ? 'Content inside the component.' : '') }))
+    const d = {
+      intro: doc.intro ?? [e.description],
+      install: install(e.kind, e.pro),
+      anatomy,
+      usage: usageCode,
+      a11y: doc.a11y ?? autoA11y(e, spec),
+      keys: doc.keys ?? [],
+      demos: (doc.demos ?? []).map((v) => ({ id: `${e.slug}--${v.id}`, name: v.name, text: v.text ?? '' })),
+      faq: autoFaq(e, spec, doc, reduced),
+      props,
+      events,
+      slots,
+      dataAttrs,
+      cssVars,
+      pairs: doc.pairs ?? [],
+      related: doc.related ?? [],
+      based: doc.based ?? (e.kind === 'primitive' ? 'UI SDK' : e.kind === 'three' ? 'Three.js' : e.kind === 'webgl' ? 'WebGL' : 'anime.js'),
+    }
+    d.markdown = markdown(e, d)
+    out[e.slug] = d
+  }
+  return out
+}

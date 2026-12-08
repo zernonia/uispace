@@ -25,3 +25,26 @@ export const KINDS: { id: Kind; label: string; latest: string; blurb: string }[]
 export const FRAMEWORK_LABELS: Record<string, string> = { react: 'React', vue: 'Vue', svelte: 'Svelte', solid: 'Solid', angular: 'Angular', web: 'Web' }
 
 export const kindOf = (id: Kind) => KINDS.find((k) => k.id === id)!
+
+export interface AnatomyNode { slot?: string; tag?: string; user?: string; arg?: boolean; repeat?: boolean; cond?: boolean; count?: number; children: AnatomyNode[] }
+
+/** A component page's docs (apps/site/docs.mjs builds them; loaded per page). */
+export interface Doc {
+  intro: string[]
+  install: Record<string, string[]>
+  anatomy: { tree: AnatomyNode[]; code: Record<string, string>; sdk?: boolean }
+  usage: Record<string, string>
+  a11y: string[]
+  keys: [string, string][]
+  demos: { id: string; name: string; text: string }[]
+  faq: [string, string][]
+  props: { name: string; type: string; required: boolean; default: string; desc: string }[]
+  events: { name: string; type: string; desc: string }[]
+  slots: { name: string; receives: string; desc: string }[]
+  dataAttrs: { attr: string; part: string; values: string[] }[]
+  cssVars: { name: string; part: string; default: string; type: string; setBy: 'component' | 'you'; desc: string }[]
+  pairs: string[]
+  related: string[]
+  based: string
+  markdown: string
+}

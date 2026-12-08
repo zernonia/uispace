@@ -189,7 +189,8 @@
 
   /* Skeleton */
   [data-slot="skeleton-block"] {
-    width: 100%;
+    width: 22rem;
+    max-width: 100%;
   }
 
   [data-slot="skeleton-placeholder"] {
@@ -595,6 +596,11 @@
       inset: 0;
       background: linear-gradient(100deg, transparent 30%, color-mix(in oklab, var(--ui-primary) 18%, transparent) 50%, transparent 70%) -100% 0 / 200% 100% no-repeat;
       animation: uv-sweep 3.2s ease-in-out infinite;
+
+      @media (prefers-reduced-motion: reduce) {
+        animation: none;
+        opacity: 0;
+      }
       pointer-events: none;
     }
 
@@ -1750,6 +1756,7 @@
   /* Credit card */
   [data-slot="credit-card"] {
     display: grid;
+    width: min(100%, 20rem);
     justify-items: center;
     gap: 14px;
     perspective: 900px;
@@ -1757,11 +1764,11 @@
 
   [data-slot="credit-card-inner"] {
     position: relative;
-    width: min(100%, 20rem);
+    width: 100%;
     aspect-ratio: 1.586;
     transform: rotateX(var(--card-rx, 0deg)) rotateY(calc(var(--card-ry, 0deg) + var(--card-flip, 0deg)));
     transform-style: preserve-3d;
-    transition: --card-flip 700ms var(--uv-spring-gentle);
+    transition: --card-flip var(--uv-spring-gentle-duration) var(--uv-spring-gentle);
 
     [data-flipped] & {
       --card-flip: 180deg;

@@ -7,6 +7,7 @@ import { readFileSync, writeFileSync, mkdirSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import playground from '../playground/vite.config.ts'
 import { buildCatalog } from './catalog.mjs'
+import { buildDocs } from './docs.mjs'
 import { page, sidebar, meta, parse, SITE } from './src/render.ts'
 import { KINDS } from './src/catalog.ts'
 
@@ -15,13 +16,21 @@ const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').repl
 
 function site(): Plugin {
   let catalog: Awaited<ReturnType<typeof buildCatalog>> = []
+  let docs: Record<string, any> = {}
   return {
     name: 'uiverse-site',
     async buildStart() {
       catalog = await buildCatalog()
+      docs = await buildDocs(catalog)
     },
-    resolveId: (id) => (id === 'virtual:catalog' ? '\0virtual:catalog' : null),
-    load: (id) => (id === '\0virtual:catalog' ? `export default ${JSON.stringify(catalog)}` : null),
+    // The catalogue is small and always loaded; each page's docs is its own chunk.
+    resolveId: (id) => (id === 'virtual:catalog' || id === 'virtual:docs' || id.startsWith('virtual:doc:') ? `\0${id}` : null),
+    load(id) {
+      if (id === '\0virtual:catalog') return `export default ${JSON.stringify(catalog)}`
+      if (id === '\0virtual:docs') return `export default {${Object.keys(docs).map((s) => `${JSON.stringify(s)}: () => import(${JSON.stringify(`virtual:doc:${s}`)})`).join(',')}}`
+      if (id.startsWith('\0virtual:doc:')) return `export default ${JSON.stringify(docs[id.slice('\0virtual:doc:'.length)] ?? null)}`
+      return null
+    },
     // Dev: serve the shell for every route (the app renders it).
     configureServer(server) {
       server.middlewares.use((req, _res, next) => {
@@ -33,7 +42,8 @@ function site(): Plugin {
     closeBundle() {
       const out = here('dist')
       const shell = readFileSync(join(out, 'index.html'), 'utf8')
-      const routes = ['/', ...KINDS.map((k) => `/browse/${k.id}/`), ...catalog.map((c) => `/c/${c.slug}/`), ...catalog.map((c) => `/preview/${c.slug}/`), '/installation/', '/pricing/']
+      const variants = Object.values(docs).flatMap((d: any) => d.demos.map((v: any) => v.id))
+      const routes = ['/', ...KINDS.map((k) => `/browse/${k.id}/`), ...catalog.map((c) => `/c/${c.slug}/`), ...[...catalog.map((c) => c.slug), ...variants].map((s) => `/preview/${s}/`), '/installation/', '/pricing/']
       const write = (path: string, file: string) => {
         const route = parse(path)
         const m = meta(catalog as never, route)
@@ -44,7 +54,7 @@ function site(): Plugin {
           .replace('<meta property="og:title" content="">', `<meta property="og:title" content="${esc(m.title)}">`)
           .replace('<meta property="og:description" content="">', `<meta property="og:description" content="${esc(m.description)}">`)
           .replace('<aside class="side" id="side"></aside>', `<aside class="side" id="side">${sidebar(catalog as never, route)}</aside>`)
-          .replace('<main class="main" id="view" data-route=""></main>', `<main class="main" id="view" data-route="${path}">${page(catalog as never, route)}</main>`)
+          .replace('<main class="main" id="view" data-route=""></main>', `<main class="main" id="view" data-route="${path}">${page(catalog as never, route, route.page === 'detail' ? docs[route.slug] : undefined)}</main>`)
           .replace('<body>', `<body data-page="${route.page}">`)
         const target = join(out, file)
         mkdirSync(dirname(target), { recursive: true })
@@ -52,6 +62,9 @@ function site(): Plugin {
       }
       for (const path of routes) write(path, path === '/' ? 'index.html' : `${path.slice(1)}index.html`)
       write('/404/', '404.html')
+      // Markdown for every component (Copy Markdown, and for AI tools), plus an llms.txt index.
+      for (const c of catalog) if (docs[c.slug]) writeFileSync(join(out, 'c', c.slug, 'index.md'), docs[c.slug].markdown)
+      writeFileSync(join(out, 'llms.txt'), `# uiverse\n\n> Motion-first components, Three.js shaders and WebGL for React, Vue, Svelte, Solid, Angular and Web Components.\n\n## Components\n\n${catalog.map((c) => `- [${c.title}](${SITE}/c/${c.slug}/index.md): ${c.description}`).join('\n')}\n`)
       const urls = routes.filter((r) => !r.startsWith('/preview/'))
       writeFileSync(join(out, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `  <url><loc>${SITE}${u}</loc></url>`).join('\n')}\n</urlset>\n`)
       writeFileSync(join(out, 'robots.txt'), `User-agent: *\nAllow: /\nDisallow: /preview/\nSitemap: ${SITE}/sitemap.xml\n`)

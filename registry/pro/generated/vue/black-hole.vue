@@ -1,6 +1,6 @@
 <script setup lang="ts">
 // Generated from registry/pro/black-hole/black-hole.spec.mjs: edit the spec, then run `pnpm generate`.
-// A black hole with a glowing accretion disk lensed over its shadow; drag it across the stars, hold to feed it.
+// A black hole whose accretion disk bends over and under its shadow; the pointer tilts the view, holding feeds it.
 import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
 import { createBlackHole } from '@uiverse/pro/black-hole'
 

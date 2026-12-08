@@ -6,9 +6,10 @@ import '../../playground/src/components/demos.css'
 import './site.css'
 import { highlight } from 'sugar-high'
 import catalog from 'virtual:catalog'
+import docs from 'virtual:docs'
 import { FRAMEWORKS, mounter, loader, EXT, type Framework } from '../../playground/src/components/mount'
 import { parse, page, sidebar, meta, card, type Route } from './render'
-import { FRAMEWORK_LABELS } from './catalog'
+import { FRAMEWORK_LABELS, type Doc } from './catalog'
 import { icon } from './icons'
 
 const CHECK = icon('check')
@@ -221,7 +222,8 @@ const usage = {
 // Open components only: Pro sources are not published on the site.
 const sources = import.meta.glob('../../../registry/generated/*/*.{tsx,vue,svelte,ts}', { query: '?raw', import: 'default' }) as Record<string, () => Promise<string>>
 
-function codeFor(slug: string, f: Framework, file: 'usage' | 'source') {
+function codeFor(id: string, f: Framework, file: 'usage' | 'source') {
+  const slug = id.split('--')[0]
   const entry = catalog.find((c) => c.slug === slug)!
   const ext = EXT[f]
   if (file === 'source') {
@@ -229,7 +231,7 @@ function codeFor(slug: string, f: Framework, file: 'usage' | 'source') {
     return { name: `${slug}.${ext}`, load: sources[`../../../registry/generated/${f}/${slug}.${ext}`] }
   }
   const dir = entry.kind === 'primitive' ? `components/${f}` : `animated/${f}`
-  return { name: `example.${ext}`, load: usage[`../../playground/src/${dir}/${slug}.${ext}`] }
+  return { name: `example.${ext}`, load: usage[`../../playground/src/${dir}/${id}.${ext}`] }
 }
 
 // ---------------------------------------------------------------- toast
@@ -324,6 +326,112 @@ function enhanceDetail(root: HTMLElement) {
     }
   })
   select(fw)
+  enhanceSnippets(root)
+  enhanceDocs(root, slug)
+}
+
+// The docs sections: package-manager tabs, demo code views, Copy Markdown and the
+// on-this-page outline that follows the scroll.
+function enhanceDocs(root: HTMLElement, slug: string) {
+  let pm = (() => { try { return localStorage.getItem('uv-pm') ?? 'pnpm' } catch { return 'pnpm' } })()
+  const showPm = () => {
+    for (const b of $$('[data-pm]', root)) b.setAttribute('aria-selected', String(b.dataset.pm === pm))
+    for (const c of $$('[data-pm-code]', root)) c.hidden = c.dataset.pmCode !== pm
+  }
+  for (const b of $$('[data-pm]', root)) b.addEventListener('click', () => {
+    pm = b.dataset.pm!
+    try { localStorage.setItem('uv-pm', pm) } catch {}
+    showPm()
+  })
+  showPm()
+  $('[data-copy-install]', root)?.addEventListener('click', async (e) => {
+    const code = $(`[data-pm-code="${pm}"][data-fw-code="${fw}"]`, root)?.textContent ?? ''
+    const ok = await copyText(code)
+    const label = (e.currentTarget as HTMLElement).querySelector('span')!
+    label.textContent = ok ? 'Copied' : 'Failed'
+    setTimeout(() => (label.textContent = 'Copy'), 1400)
+  })
+  $('[data-copy-source]', root)?.addEventListener('click', (e) => {
+    e.preventDefault()
+    $<HTMLButtonElement>('[data-file="source"]', root)?.click()
+    $<HTMLButtonElement>('[data-copy-code]', root)?.click()
+  })
+  $('[data-copy-markdown]', root)?.addEventListener('click', async (e) => {
+    const doc = (await docs[slug]?.())?.default as Doc | null
+    const ok = doc ? await copyText(doc.markdown) : false
+    toast(ok ? 'Copied the page as Markdown' : 'Copy failed')
+    const label = (e.currentTarget as HTMLElement).querySelector('span')!
+    if (ok) {
+      label.textContent = 'Copied'
+      setTimeout(() => (label.textContent = 'Copy Markdown'), 1400)
+    }
+  })
+  // Demo blocks: preview (mounted lazily like the cards) or code, in the chosen framework.
+  for (const demo of $$('.demo', root)) {
+    const id = demo.dataset.demo!
+    const stage = $('[data-demo-stage]', demo)!
+    stage.dataset.preview = id
+    const codeBox = $('.demo-code', demo)!
+    const code = $('[data-demo-code]', demo)!
+    for (const b of $$('[data-demo-view]', demo)) b.addEventListener('click', async () => {
+      const v = b.dataset.demoView
+      for (const o of $$('[data-demo-view]', demo)) o.setAttribute('aria-pressed', String(o === b))
+      stage.hidden = v !== 'preview'
+      codeBox.hidden = v !== 'code'
+      if (v === 'code') {
+        const spec = codeFor(id, fw, 'usage')
+        code.innerHTML = spec?.load ? highlight((await spec.load()).trim()) : `No ${FRAMEWORK_LABELS[fw]} file yet.`
+      }
+    })
+    const open = $<HTMLAnchorElement>('[data-demo-open]', demo)
+    open?.addEventListener('click', () => (open.href = `/preview/${id}/?fw=${fw}`))
+  }
+  lazyPreviews(root)
+  wireToc(root)
+}
+
+function wireToc(root: HTMLElement) {
+  const toc = $('.toc', root)
+  if (!toc) return
+  const links = $$<HTMLAnchorElement>('[data-toc]', toc)
+  const marker = $('.toc-marker', toc)!
+  const targets = links.map((a) => document.getElementById(a.dataset.toc!)).filter(Boolean) as HTMLElement[]
+  let current = ''
+  const mark = (id: string) => {
+    if (id === current) return
+    current = id
+    for (const a of links) a.toggleAttribute('aria-current', a.dataset.toc === id)
+    const a = links.find((l) => l.dataset.toc === id)
+    const group = a?.closest('details')
+    if (group && !group.open && a?.classList.contains('toc-sub')) group.open = true
+    const visible = a && a.offsetParent ? a : group?.querySelector('summary a') as HTMLElement | null
+    if (visible) {
+      marker.style.transform = `translateY(${visible.offsetTop}px)`
+      marker.style.height = `${visible.offsetHeight}px`
+      marker.style.opacity = '1'
+    }
+  }
+  const spy = () => {
+    const line = innerHeight * 0.28
+    let id = targets[0]?.id ?? ''
+    for (const t of targets) if (t.getBoundingClientRect().top <= line) id = t.id
+    if (innerHeight + scrollY >= document.documentElement.scrollHeight - 4) id = targets.at(-1)?.id ?? id
+    if (targets[0] && targets[0].getBoundingClientRect().top > line) id = ''
+    mark(id)
+    if (!id) marker.style.opacity = '0'
+  }
+  addEventListener('scroll', spy, { passive: true })
+  for (const d of $$<HTMLDetailsElement>('details', toc)) d.addEventListener('toggle', () => { const was = current; current = ''; mark(was) })
+  stageMounts.push(() => removeEventListener('scroll', spy))
+  for (const a of links) a.addEventListener('click', (e) => {
+    const t = document.getElementById(a.dataset.toc!)
+    if (!t) return
+    e.preventDefault()
+    t.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' })
+    history.replaceState(history.state, '', `#${t.id}`)
+  })
+  for (const h of $$<HTMLAnchorElement>('.doc-section > h2 > a', root)) h.addEventListener('click', () => history.replaceState(history.state, '', h.getAttribute('href')!))
+  spy()
 }
 
 function enhanceBrowse(root: HTMLElement) {
@@ -391,25 +499,27 @@ function enhance(route: Route) {
 
 // ---------------------------------------------------------------- routing
 
-function render(route: Route, scroll = true) {
+async function render(route: Route, scroll = true) {
+  const doc = route.page === 'detail' ? ((await docs[route.slug]?.())?.default ?? undefined) : undefined
   teardown()
   const m = meta(catalog, route)
   document.title = m.title
   $('meta[name=description]')?.setAttribute('content', m.description)
   side.innerHTML = sidebar(catalog, route)
   wireSidebar()
-  view.innerHTML = page(catalog, route)
+  view.innerHTML = page(catalog, route, doc)
   view.dataset.route = location.pathname
   document.body.dataset.page = route.page
   if (scroll) view.scrollTo?.(0, 0), scrollTo(0, 0)
   enhance(route)
+  if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView()
   closeMenu()
 }
 
 function navigate(url: string, push = true) {
   const u = new URL(url, location.href)
   if (push) history.pushState({}, '', u)
-  render(parse(u.pathname, u.search))
+  void render(parse(u.pathname, u.search))
 }
 
 document.addEventListener('click', (e) => {
@@ -421,7 +531,7 @@ document.addEventListener('click', (e) => {
   e.preventDefault()
   navigate(u.href)
 })
-addEventListener('popstate', () => render(parse(location.pathname, location.search), false))
+addEventListener('popstate', () => void render(parse(location.pathname, location.search), false))
 
 // ---------------------------------------------------------------- sidebar: search, theme, mobile menu
 
@@ -498,6 +608,6 @@ if (view.dataset.route === location.pathname && view.childElementCount) {
   document.body.dataset.page = first.page
   enhance(first)
 } else {
-  render(first, false)
+  void render(first, false)
 }
 document.body.dataset.ready = 'true'

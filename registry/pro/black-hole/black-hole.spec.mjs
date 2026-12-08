@@ -3,7 +3,7 @@ import { defineComponent, el, slot } from '../../spec.mjs'
 export default defineComponent({
   name: 'BlackHole',
   slug: 'black-hole',
-  description: 'A black hole with a glowing accretion disk lensed over its shadow; drag it across the stars, hold to feed it.',
+  description: 'A black hole whose accretion disk bends over and under its shadow; the pointer tilts the view, holding feeds it.',
   controller: { create: 'createBlackHole', from: '@uiverse/pro/black-hole', types: [] },
   props: [
     // Up to three CSS colours; default the theme's primary and two partners.

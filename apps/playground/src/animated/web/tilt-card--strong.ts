@@ -1,0 +1,15 @@
+// Generated from the spec demo: edit registry spec, then run `pnpm generate`.
+import { defineTiltCard, type TiltCardElement } from '@registry/web/tilt-card'
+
+export function mount(root: HTMLElement) {
+  defineTiltCard()
+
+  const el = document.createElement('uv-tilt-card') as TiltCardElement
+  el.innerHTML = "<div class=\"tilt-demo\"><small>Membership</small><strong>uiverse Pro</strong><span>•••• 2027</span></div>"
+  const apply = () => {
+    el.max = 22
+  }
+  apply()
+
+  root.append(el)
+}

@@ -1,0 +1,15 @@
+// Generated from the spec demo: edit registry spec, then run `pnpm generate`.
+import { defineLiquidChrome, type LiquidChromeElement } from '@registry-pro/web/liquid-chrome'
+
+export function mount(root: HTMLElement) {
+  defineLiquidChrome()
+
+  const el = document.createElement('uv-liquid-chrome') as LiquidChromeElement
+  el.innerHTML = "<strong class=\"pro-label\">Press the metal</strong>"
+  const apply = () => {
+    el.speed = 0.3
+  }
+  apply()
+
+  root.append(el)
+}
