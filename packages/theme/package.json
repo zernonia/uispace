@@ -20,6 +20,7 @@
     "./ui.css": "./src/ui.css",
     "./data.css": "./src/data.css",
     "./blocks.css": "./src/blocks.css",
+    "./blocks-2.css": "./src/blocks-2.css",
     "./focus.css": "./src/focus.css",
     "./motion.css": "./src/motion.css"
   },

@@ -32,7 +32,7 @@
   :where(
     [role="menuitem"], [role="menuitemcheckbox"], [role="menuitemradio"], [role="option"], [role="treeitem"], [role="gridcell"],
     [data-slot="sidebar-link"], [data-slot="sidebar-sublink"], [data-slot="toc-link"], [data-slot="file-tree-row"], [data-slot="donut-chart-key"],
-    [data-slot="faq-split-question"], [data-slot="navbar-link"], [data-slot="data-table-sort"], [data-slot="accordion-trigger"]
+    [data-slot="faq-split-question"], [data-slot="faq-search-question"], [data-slot="navbar-link"], [data-slot="data-table-sort"], [data-slot="accordion-trigger"]
   ):focus-visible {
     outline: 2px solid var(--uv-focus);
     outline-offset: -2px;
@@ -51,11 +51,13 @@
     :is(input:not([type="checkbox"], [type="radio"], [type="range"], [type="file"]), textarea)[data-slot],
     [data-slot="select-trigger"], [data-slot="combobox-input"], [data-slot="autocomplete-input"], [data-slot="password-input"],
     [data-slot="date-picker-input"], [data-slot="color-picker-input"], [data-slot="otp-input-slot"],
-    [data-slot="contact-form-field"] :is(input, textarea), [data-slot="cta-email-input"]
+    [data-slot="contact-form-field"] :is(input, textarea), [data-slot="cta-email-input"],
+    [data-slot="signup-steps-field"] input, [data-slot="not-found-search"] input
   ):focus-visible,
   :where(
     [data-slot="input-group"], [data-slot="number-input-group"], [data-slot="token-input-host"], [data-slot="date-input"],
-    [data-slot="time-input"], [data-slot="prompt-input"], [data-slot="chat-form"], [data-slot="editable-input"]
+    [data-slot="time-input"], [data-slot="prompt-input"], [data-slot="chat-form"], [data-slot="editable-input"],
+    [data-slot="faq-search-field"], [data-slot="integrations-grid-field"]
   ):has(:focus-visible),
   :where([data-slot="editable-input"]):focus-visible {
     border-color: var(--uv-focus);
@@ -72,7 +74,7 @@
   }
 
   /* Inside a field wrapper, the wrapper carries the focus. */
-  :where([data-slot="input-group"], [data-slot="number-input-group"], [data-slot="token-input-host"], [data-slot="date-input"], [data-slot="time-input"], [data-slot="prompt-input"], [data-slot="chat-form"])
+  :where([data-slot="input-group"], [data-slot="number-input-group"], [data-slot="token-input-host"], [data-slot="date-input"], [data-slot="time-input"], [data-slot="prompt-input"], [data-slot="chat-form"], [data-slot="faq-search-field"], [data-slot="integrations-grid-field"])
     :is(input, textarea):focus-visible {
     outline: none;
     animation: none;
@@ -86,6 +88,14 @@
 
   :where([aria-invalid="true"], [data-invalid]):is(input, textarea, [data-slot]):focus-visible {
     outline-color: color-mix(in oklab, var(--uv-focus-invalid) 24%, transparent);
+  }
+
+  /* Hidden radios: the visible chip or card carries the ring. */
+  :where([data-slot="signup-steps-chip"]):has(:focus-visible) span,
+  :where([data-slot="signup-steps-plan"]):has(:focus-visible) {
+    outline: 2px solid var(--uv-focus);
+    outline-offset: 2px;
+    animation: uv-focus-in 220ms cubic-bezier(0.2, 0.9, 0.3, 1.25);
   }
 
   /* Things you drag (slider thumbs, the angle dial) also lift a little. */

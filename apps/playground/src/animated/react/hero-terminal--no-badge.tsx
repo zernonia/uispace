@@ -1,0 +1,11 @@
+/** @jsxImportSource react */
+// Generated from the spec demo: edit registry spec, then run `pnpm generate`.
+import { HeroTerminal } from '@registry/react/hero-terminal'
+import { useLog } from '../../components/react/log'
+
+export function Example() {
+  const log = useLog()
+  return (
+    <HeroTerminal title={'Motion-first components for every framework'} subtitle={'One install, six frameworks. Springs, gestures and physics that feel the same everywhere.'} command={'npx uiverse add pricing-toggle'} onCopy={(e) => log(`Copied ${e.command}`)} onStart={(e) => log('Get started')} />
+  )
+}

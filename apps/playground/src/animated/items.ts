@@ -380,3 +380,86 @@ export const contactDetails = [
   { id: 'c3', label: 'Hours', value: 'Mon–Fri, 9:00–18:00 MYT' },
 ]
 export const loginProviders = ['GitHub', 'Google']
+
+// Blocks, batch 2
+export const heroWords = ['move', 'feel alive', 'respond', 'delight']
+export const featureTabs = [
+  { id: 'gestures', icon: '✋', title: 'Gestures', text: 'Drag, swipe and pinch with velocity.', points: ['Pointer, touch and pen in one model', 'Release velocity carried into springs', 'Rubber-banding past the edges'] },
+  { id: 'springs', icon: '∿', title: 'Springs', text: 'Motion that settles like a real object.', points: ['Bouncy, snappy and smooth presets', 'Interruptible at any frame', 'Zero duration under reduced motion'] },
+  { id: 'layout', icon: '⧉', title: 'Layout', text: 'Lists that reflow without jumping.', points: ['FLIP transitions for reorders', 'Shared elements across views', 'Height that eases open'] },
+  { id: 'a11y', icon: '◎', title: 'Accessible', text: 'Keyboard and screen readers first.', points: ['Every gesture has a key', 'Focus never gets lost', 'WCAG 2.2 AA in both themes'] },
+]
+export const howSteps = [
+  { id: 's1', title: 'Install', text: 'Add the core and the adapter for your framework with one command.' },
+  { id: 's2', title: 'Copy a component', text: 'Pull the file into your app. It is yours to change, with the behaviour in the core.' },
+  { id: 's3', title: 'Ship', text: 'Theme it with CSS variables and ship. Updates to the core never touch your copy.' },
+]
+export const featureRows = [
+  { id: 'r1', eyebrow: 'Performance', title: 'Sixty frames, even on cheap phones', text: 'Animations run on transforms and opacity, and nothing measures layout mid-frame.', points: ['No layout thrash', 'Springs computed once per frame'], bars: [30, 42, 38, 55, 61, 78, 90] },
+  { id: 'r2', eyebrow: 'Adoption', title: 'Teams move faster after week one', text: 'Shared components mean designers and engineers argue about the product, not the button.', points: ['One source of truth', 'Docs for every part'], bars: [12, 20, 34, 41, 63, 70, 88] },
+  { id: 'r3', eyebrow: 'Size', title: 'Only what you import', text: 'Each component is its own entry, so a page with a button never ships the carousel.', points: ['Tree-shaken by default', 'No runtime CSS-in-JS'], bars: [90, 74, 60, 52, 40, 33, 25] },
+]
+export const statCards = [
+  { id: 'c1', label: 'Monthly downloads', value: 182400, suffix: '', delta: 12.4, trend: [40, 44, 43, 52, 58, 61, 70, 76] },
+  { id: 'c2', label: 'Active projects', value: 3120, delta: 8.1, trend: [20, 22, 25, 24, 30, 33, 35, 39] },
+  { id: 'c3', label: 'Median bundle', value: 4.2, suffix: ' kB', decimals: 1, delta: -6.5, trend: [60, 58, 55, 54, 50, 49, 47, 45] },
+  { id: 'c4', label: 'Issues closed', value: 98, suffix: '%', delta: 2.3, trend: [80, 85, 84, 90, 92, 95, 96, 98] },
+]
+export const reviews = [
+  { id: 'v1', quote: 'We replaced three animation libraries with one core and our bundle shrank by a third.', name: 'Maya Chen', role: 'Staff engineer, Northwind', rating: 5 },
+  { id: 'v2', quote: 'The drag-to-dismiss sheet feels exactly like iOS. Our users noticed before we told them.', name: 'Tomás Rivera', role: 'Mobile lead, Fieldnote', rating: 5 },
+  { id: 'v3', quote: 'Docs are excellent. Every part has its data attributes listed, so theming took an afternoon.', name: 'Aisha Bello', role: 'Design engineer', rating: 5 },
+  { id: 'v4', quote: 'Same component in our Vue admin and our React marketing site. That alone paid for Pro.', name: 'Jonas Weber', role: 'CTO, Kettle', rating: 4 },
+  { id: 'v5', quote: 'Reduced motion is handled everywhere without us thinking about it.', name: 'Priya Nair', role: 'Accessibility lead', rating: 5 },
+  { id: 'v6', quote: 'Copy-and-own is the right model. We changed the markup and kept the behaviour.', name: 'Leo Martin', role: 'Frontend developer', rating: 4 },
+  { id: 'v7', quote: 'The WebGL scenes look like we hired a studio. Setup took ten minutes.', name: 'Hana Sato', role: 'Founder, Lumen', rating: 5 },
+  { id: 'v8', quote: 'Keyboard support on the kanban board is better than in the tools we pay for.', name: 'Sam Okafor', role: 'Product engineer', rating: 5 },
+  { id: 'v9', quote: 'Our Angular team finally gets the nice components too.', name: 'Elena Rossi', role: 'Engineering manager', rating: 4 },
+]
+export const priceStops = [
+  { value: 1000, price: 0 }, { value: 10000, price: 19 }, { value: 50000, price: 49 }, { value: 100000, price: 89 },
+  { value: 250000, price: 179 }, { value: 500000, price: 299 }, { value: 1000000, price: 499 },
+]
+export const sliderFeatures = ['Every component and block', 'Unlimited projects', 'Email support', 'Cancel any time']
+export const posts = [
+  { id: 'p1', title: 'Why release velocity matters', excerpt: 'A drag that ends with a fling should keep moving. Here is how we carry velocity into springs.', category: 'Motion', date: '2026-11-28', minutes: 6, author: 'Maya Chen', hue: 265 },
+  { id: 'p2', title: 'One core, six frameworks', excerpt: 'How a framework-free controller keeps React, Vue and Angular behaving exactly the same.', category: 'Engineering', date: '2026-11-19', minutes: 9, author: 'Jonas Weber', hue: 200 },
+  { id: 'p3', title: 'Designing for reduced motion', excerpt: 'Turning animation off is not enough. What to show instead, and when to keep a fade.', category: 'Accessibility', date: '2026-11-10', minutes: 5, author: 'Priya Nair', hue: 150 },
+  { id: 'p4', title: 'Rubber-banding, explained', excerpt: 'The maths behind the stretch you feel at the end of a list, and how to tune it.', category: 'Motion', date: '2026-10-30', minutes: 7, author: 'Tomás Rivera', hue: 25 },
+  { id: 'p5', title: 'Shipping WebGL without the weight', excerpt: 'Lazy scenes, shared contexts and a fallback that still looks good.', category: 'Engineering', date: '2026-10-21', minutes: 8, author: 'Hana Sato', hue: 320 },
+  { id: 'p6', title: 'Focus rings people like', excerpt: 'A ring that snaps in, an inset for rows and a halo for fields.', category: 'Accessibility', date: '2026-10-12', minutes: 4, author: 'Aisha Bello', hue: 90 },
+]
+export const releases = [
+  { id: 'v14', version: 'v1.4', date: '2026-12-08', title: 'Twenty new blocks', tag: 'new', changes: ['Pricing slider, cookie notice and sign-up steps', 'Blog, changelog and integrations sections', 'A 404 page that follows the pointer'] },
+  { id: 'v13', version: 'v1.3', date: '2026-12-01', title: 'Focus and motion system', tag: 'improved', changes: ['coss-style focus rings everywhere', 'Tabs indicator glides between tabs', 'Drawers and toasts enter from their edge'] },
+  { id: 'v12', version: 'v1.2', date: '2026-11-22', title: 'Contrast fixes', tag: 'fixed', changes: ['Borders and tracks at 3:1', 'Dark primary buttons use dark text'] },
+  { id: 'v11', version: 'v1.1', date: '2026-11-12', title: 'Charts and AI components', tag: 'new', changes: ['Bar, line and donut charts', 'Prompt input, reasoning and sources'] },
+  { id: 'v10', version: 'v1.0', date: '2026-11-01', title: 'First stable release', tag: 'new', changes: ['Six frameworks from one spec', 'Ninety components and sixteen blocks'] },
+]
+export const integrations = [
+  { id: 'slack', name: 'Slack', category: 'Messaging', text: 'Post updates to a channel when something ships.', connected: true, hue: 330 },
+  { id: 'github', name: 'GitHub', category: 'Developer', text: 'Link pull requests and preview every branch.', hue: 260 },
+  { id: 'linear', name: 'Linear', category: 'Developer', text: 'Turn feedback into issues in one click.', hue: 235 },
+  { id: 'figma', name: 'Figma', category: 'Design', text: 'Sync tokens and components both ways.', hue: 15 },
+  { id: 'notion', name: 'Notion', category: 'Docs', text: 'Embed live components in your docs.', hue: 40 },
+  { id: 'stripe', name: 'Stripe', category: 'Payments', text: 'Show plans and prices straight from Stripe.', hue: 250 },
+  { id: 'vercel', name: 'Vercel', category: 'Developer', text: 'Deploy previews for every component change.', hue: 190 },
+  { id: 'discord', name: 'Discord', category: 'Messaging', text: 'Share releases with your community.', hue: 245 },
+]
+export const lostLinks = [
+  { id: 'home', label: 'Home', text: 'Start from the top.' },
+  { id: 'components', label: 'Components', text: 'Browse every component.' },
+  { id: 'blocks', label: 'Blocks', text: 'Whole page sections.' },
+  { id: 'docs', label: 'Docs', text: 'Install and theming.' },
+]
+export const signupRoles = ['Engineer', 'Designer', 'Founder', 'Other']
+export const signupPlans = [
+  { id: 'free', name: 'Starter', price: 'Free', text: 'Every open component.' },
+  { id: 'pro', name: 'Pro', price: '$19 / mo', text: 'WebGL scenes and every block.' },
+  { id: 'team', name: 'Team', price: '$49 / mo', text: 'Ten seats and a shared licence.' },
+]
+export const cookieKinds = [
+  { id: 'necessary', label: 'Necessary', text: 'Sign-in and security. Always on.', required: true },
+  { id: 'analytics', label: 'Analytics', text: 'Anonymous counts of what people use.', on: true },
+  { id: 'marketing', label: 'Marketing', text: 'Measures which campaigns bring people here.' },
+]

@@ -1,0 +1,67 @@
+// Generated from registry/blog-grid/blog-grid.spec.mjs: edit the spec, then run `pnpm generate`.
+// Blog posts in a grid with category chips: choosing one lets the other posts go and the rest settle in.
+
+import { afterNextRender, ChangeDetectorRef, Component, contentChild, DestroyRef, ElementRef, effect, inject, input, output, signal, TemplateRef } from '@angular/core'
+import { NgTemplateOutlet } from '@angular/common'
+import { createBlogGrid, type Post } from '@uiverse/core/blocks/blog-grid'
+
+@Component({
+  selector: 'uv-blog-grid',
+  imports: [NgTemplateOutlet],
+  host: { style: 'display: contents' },
+  template: `
+    <section data-slot="blog-grid" data-block [attr.data-visible]="state().visible ? '' : undefined">
+      <header data-slot="block-head"><h2>{{ state().title }}</h2><p>{{ state().subtitle }}</p></header>
+      <div data-slot="blog-grid-chips" role="group" aria-label="Categories">
+        @for (c of state().chips; track c.id) {
+          <button type="button" data-slot="blog-grid-chip" [attr.aria-pressed]="c.on ? 'true' : 'false'" (click)="controller.filter(c.id)">{{ c.label }}</button>
+        }
+      </div>
+      <ul data-slot="blog-grid-list">
+        @for (p of state().cards; track p.id) {
+          <li data-slot="blog-grid-card" [style.--i]="p.index" [style.--hue]="p.hue">
+            <div data-slot="blog-grid-cover" aria-hidden="true"><span>{{ p.category }}</span></div>
+            <div data-slot="blog-grid-body">
+              <p data-slot="blog-grid-meta">{{ p.when }} · {{ p.read }}</p>
+              <h3>
+                <button type="button" data-slot="blog-grid-link" (click)="controller.open(p.id)">{{ p.title }}</button>
+              </h3>
+              <p data-slot="blog-grid-excerpt">{{ p.excerpt }}</p>
+              <p data-slot="blog-grid-author">By {{ p.author }}</p>
+            </div>
+          </li>
+        }
+      </ul>
+    </section>
+  `,
+})
+export class BlogGrid {
+  readonly title = input.required<string>()
+  readonly subtitle = input<string>()
+  readonly posts = input.required<Post[]>()
+  readonly all = input<string>()
+  readonly open = output<{ id: string }>()
+
+  protected readonly controller = createBlogGrid({
+    title: undefined as unknown as string,
+    subtitle: undefined,
+    posts: [] as Post[],
+    all: undefined,
+    onOpen: (event) => this.open.emit(event),
+  })
+  protected readonly state = signal(this.controller.getState())
+
+  constructor() {
+    const unsubscribe = this.controller.subscribe(() => this.state.set(this.controller.getState()))
+    const host: HTMLElement = inject(ElementRef).nativeElement
+    effect(() => this.controller.setTitle(this.title()))
+    effect(() => this.controller.setSubtitle(this.subtitle()))
+    effect(() => this.controller.setPosts(this.posts()))
+    effect(() => this.controller.setAll(this.all()))
+    afterNextRender(() => this.controller.mount(host.querySelector<HTMLElement>('[data-slot="blog-grid"]')!))
+    inject(DestroyRef).onDestroy(() => {
+      unsubscribe()
+      this.controller.destroy()
+    })
+  }
+}

@@ -428,6 +428,86 @@
     "./blocks/reveal": {
       "types": "./dist/blocks/reveal.d.ts",
       "import": "./dist/blocks/reveal.js"
+    },
+    "./blocks/hero-terminal": {
+      "types": "./dist/blocks/hero-terminal.d.ts",
+      "import": "./dist/blocks/hero-terminal.js"
+    },
+    "./blocks/hero-rotating": {
+      "types": "./dist/blocks/hero-rotating.d.ts",
+      "import": "./dist/blocks/hero-rotating.js"
+    },
+    "./blocks/features-tabs": {
+      "types": "./dist/blocks/features-tabs.d.ts",
+      "import": "./dist/blocks/features-tabs.js"
+    },
+    "./blocks/features-steps": {
+      "types": "./dist/blocks/features-steps.d.ts",
+      "import": "./dist/blocks/features-steps.js"
+    },
+    "./blocks/features-alternating": {
+      "types": "./dist/blocks/features-alternating.d.ts",
+      "import": "./dist/blocks/features-alternating.js"
+    },
+    "./blocks/logos-marquee": {
+      "types": "./dist/blocks/logos-marquee.d.ts",
+      "import": "./dist/blocks/logos-marquee.js"
+    },
+    "./blocks/stats-cards": {
+      "types": "./dist/blocks/stats-cards.d.ts",
+      "import": "./dist/blocks/stats-cards.js"
+    },
+    "./blocks/testimonials-carousel": {
+      "types": "./dist/blocks/testimonials-carousel.d.ts",
+      "import": "./dist/blocks/testimonials-carousel.js"
+    },
+    "./blocks/testimonials-grid": {
+      "types": "./dist/blocks/testimonials-grid.d.ts",
+      "import": "./dist/blocks/testimonials-grid.js"
+    },
+    "./blocks/pricing-slider": {
+      "types": "./dist/blocks/pricing-slider.d.ts",
+      "import": "./dist/blocks/pricing-slider.js"
+    },
+    "./blocks/faq-search": {
+      "types": "./dist/blocks/faq-search.d.ts",
+      "import": "./dist/blocks/faq-search.js"
+    },
+    "./blocks/cta-banner": {
+      "types": "./dist/blocks/cta-banner.d.ts",
+      "import": "./dist/blocks/cta-banner.js"
+    },
+    "./blocks/cta-countdown": {
+      "types": "./dist/blocks/cta-countdown.d.ts",
+      "import": "./dist/blocks/cta-countdown.js"
+    },
+    "./blocks/blog-grid": {
+      "types": "./dist/blocks/blog-grid.d.ts",
+      "import": "./dist/blocks/blog-grid.js"
+    },
+    "./blocks/changelog-timeline": {
+      "types": "./dist/blocks/changelog-timeline.d.ts",
+      "import": "./dist/blocks/changelog-timeline.js"
+    },
+    "./blocks/integrations-grid": {
+      "types": "./dist/blocks/integrations-grid.d.ts",
+      "import": "./dist/blocks/integrations-grid.js"
+    },
+    "./blocks/banner-announcement": {
+      "types": "./dist/blocks/banner-announcement.d.ts",
+      "import": "./dist/blocks/banner-announcement.js"
+    },
+    "./blocks/not-found": {
+      "types": "./dist/blocks/not-found.d.ts",
+      "import": "./dist/blocks/not-found.js"
+    },
+    "./blocks/signup-steps": {
+      "types": "./dist/blocks/signup-steps.d.ts",
+      "import": "./dist/blocks/signup-steps.js"
+    },
+    "./blocks/cookie-consent": {
+      "types": "./dist/blocks/cookie-consent.d.ts",
+      "import": "./dist/blocks/cookie-consent.js"
     }
   },
   "scripts": {

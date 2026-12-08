@@ -1,0 +1,51 @@
+// Generated from registry/logos-marquee/logos-marquee.spec.mjs: edit the spec, then run `pnpm generate`.
+// Customer names in a strip that scrolls on its own, fading at both edges and pausing under the pointer.
+
+import { afterNextRender, ChangeDetectorRef, Component, contentChild, DestroyRef, ElementRef, effect, inject, input, output, signal, TemplateRef } from '@angular/core'
+import { NgTemplateOutlet } from '@angular/common'
+import { createLogosMarquee } from '@uiverse/core/blocks/logos-marquee'
+
+@Component({
+  selector: 'uv-logos-marquee',
+  imports: [NgTemplateOutlet],
+  host: { style: 'display: contents' },
+  template: `
+    <section data-slot="logos-marquee" data-block [style.--duration]="state().duration">
+      @if (state().heading) {
+        <p data-slot="logos-marquee-heading">{{ state().heading }}</p>
+      }
+      <div data-slot="logos-marquee-viewport">
+        <ul data-slot="logos-marquee-track">
+          @for (c of state().cells; track c.id) {
+            <li data-slot="logos-marquee-logo" [attr.aria-hidden]="c.copy ? 'true' : undefined">{{ c.name }}</li>
+          }
+        </ul>
+      </div>
+    </section>
+  `,
+})
+export class LogosMarquee {
+  readonly heading = input<string>()
+  readonly logos = input.required<string[]>()
+  readonly duration = input<number>()
+
+  protected readonly controller = createLogosMarquee({
+    heading: undefined,
+    logos: [] as string[],
+    duration: undefined,
+  })
+  protected readonly state = signal(this.controller.getState())
+
+  constructor() {
+    const unsubscribe = this.controller.subscribe(() => this.state.set(this.controller.getState()))
+    const host: HTMLElement = inject(ElementRef).nativeElement
+    effect(() => this.controller.setHeading(this.heading()))
+    effect(() => this.controller.setLogos(this.logos()))
+    effect(() => this.controller.setDuration(this.duration()))
+    afterNextRender(() => this.controller.mount(host.querySelector<HTMLElement>('[data-slot="logos-marquee"]')!))
+    inject(DestroyRef).onDestroy(() => {
+      unsubscribe()
+      this.controller.destroy()
+    })
+  }
+}

@@ -1,0 +1,60 @@
+// Generated from registry/stats-cards/stats-cards.spec.mjs: edit the spec, then run `pnpm generate`.
+// Stat cards whose numbers count up as they come into view, with a sparkline that draws itself and the change in a coloured pill.
+
+import { afterNextRender, ChangeDetectorRef, Component, contentChild, DestroyRef, ElementRef, effect, inject, input, output, signal, TemplateRef } from '@angular/core'
+import { NgTemplateOutlet } from '@angular/common'
+import { createStatsCards, type StatCard } from '@uiverse/core/blocks/stats-cards'
+
+@Component({
+  selector: 'uv-stats-cards',
+  imports: [NgTemplateOutlet],
+  host: { style: 'display: contents' },
+  template: `
+    <section data-slot="stats-cards" data-block [attr.data-visible]="state().visible ? '' : undefined">
+      @if (state().heading) {
+        <header data-slot="block-head"><h2>{{ state().heading }}</h2></header>
+      }
+      <ul data-slot="stats-cards-list">
+        @for (c of state().items; track c.id) {
+          <li data-slot="stats-cards-card" [style.--i]="c.index">
+            <p data-slot="stats-cards-label">{{ c.label }}</p>
+            <p data-slot="stats-cards-value">
+              <span data-slot="sr-only">{{ c.final }}</span>
+              <span aria-hidden="true">{{ c.text }}</span>
+            </p>
+            <p data-slot="stats-cards-delta" [attr.data-up]="c.up ? '' : undefined">
+              <span aria-hidden="true">{{ c.delta }}</span>
+              <span data-slot="sr-only">{{ c.deltaLabel }}</span>
+            </p>
+            <svg data-slot="stats-cards-spark" viewBox="0 0 100 32" preserveAspectRatio="none" aria-hidden="true">
+              <path data-slot="stats-cards-area" [attr.d]="c.area"></path>
+              <path data-slot="stats-cards-line" [attr.d]="c.path"></path>
+            </svg>
+          </li>
+        }
+      </ul>
+    </section>
+  `,
+})
+export class StatsCards {
+  readonly heading = input<string>()
+  readonly items = input.required<StatCard[]>()
+
+  protected readonly controller = createStatsCards({
+    heading: undefined,
+    items: [] as StatCard[],
+  })
+  protected readonly state = signal(this.controller.getState())
+
+  constructor() {
+    const unsubscribe = this.controller.subscribe(() => this.state.set(this.controller.getState()))
+    const host: HTMLElement = inject(ElementRef).nativeElement
+    effect(() => this.controller.setHeading(this.heading()))
+    effect(() => this.controller.setItems(this.items()))
+    afterNextRender(() => this.controller.mount(host.querySelector<HTMLElement>('[data-slot="stats-cards"]')!))
+    inject(DestroyRef).onDestroy(() => {
+      unsubscribe()
+      this.controller.destroy()
+    })
+  }
+}

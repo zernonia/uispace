@@ -65,9 +65,12 @@ and empty parts collapsed.
 
 ## Blocks
 
-Page sections (`@uiverse/core/blocks/<name>`, spec field `block: '<Category>'`): navbar, hero
-(centered and split), logos, features (grid and bento), stats, testimonials marquee, pricing
-(toggle and compare), FAQ, team, contact, CTA, login and footer. Each block is a container-query
+Page sections (`@uiverse/core/blocks/<name>`, spec field `block: '<Category>'`), 36 in all:
+announcement bar and cookie notice; navbar; heroes (centered, split, terminal, rotating word);
+logos (cycle and marquee); features (grid, bento, tabs, steps, alternating rows); stats (counters
+and cards with sparklines); testimonials (marquee, carousel, review wall); pricing (toggle,
+compare, usage slider); FAQ (split and search); team; blog; changelog timeline; integrations;
+contact; CTA (email, banner, countdown); login and sign-up steps; 404; footer. Each block is a container-query
 root, so it lays itself out by its own width; the site previews them at desktop, tablet and
 mobile widths and filters them by category.
 
