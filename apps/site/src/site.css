@@ -183,10 +183,7 @@ h3 {
   }
 }
 
-.gh-icon,
-.search-icon,
-.copy-icon,
-.eye-icon {
+.gh-icon {
   width: 14px;
   height: 14px;
   background: currentColor;
@@ -197,19 +194,8 @@ h3 {
   --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z'/%3E%3C/svg%3E");
 }
 
-.search-icon {
-  --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.5-3.5'/%3E%3C/svg%3E");
-  flex: none;
-  color: var(--faint);
-}
 
-.copy-icon {
-  --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='9' y='9' width='12' height='12' rx='2.5'/%3E%3Cpath d='M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1'/%3E%3C/svg%3E");
-}
 
-.eye-icon {
-  --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z'/%3E%3Ccircle cx='12' cy='12' r='3'/%3E%3C/svg%3E");
-}
 
 .side-search,
 .field-search {
@@ -461,6 +447,260 @@ h3 {
   }
 }
 
+/* ---------------------------------------------------------------- icons */
+.i {
+  flex: none;
+  width: 15px;
+  height: 15px;
+}
+
+.search-icon {
+  width: 14px;
+  height: 14px;
+  color: var(--faint);
+}
+
+.fw-logo {
+  flex: none;
+  display: inline-grid;
+  width: 15px;
+  height: 15px;
+  color: var(--fw);
+
+  & svg {
+    width: 100%;
+    height: 100%;
+  }
+}
+
+.fw-row-marks {
+  display: inline-flex;
+  gap: 4px;
+  align-items: center;
+
+  & .fw-logo {
+    width: 12px;
+    height: 12px;
+  }
+}
+
+.side-link,
+.side-group summary {
+  & .i {
+    width: 16px;
+    height: 16px;
+    color: var(--faint);
+    transition: color 120ms ease;
+  }
+
+  &:hover .i {
+    color: var(--dim);
+  }
+}
+
+.side-link {
+  justify-content: flex-start;
+  gap: 10px;
+
+  &[aria-current="page"] .i {
+    color: var(--accent-ink);
+  }
+}
+
+.side-group summary {
+  gap: 10px;
+
+  & > span {
+    flex: 1;
+  }
+}
+
+.side-group:has([aria-current="page"]) summary .i,
+.side-group[open] summary .i {
+  color: var(--accent-ink);
+}
+
+.side-pro .i {
+  color: var(--pro);
+}
+
+.theme-switch button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+
+  & .i {
+    width: 13px;
+    height: 13px;
+  }
+}
+
+.chip,
+.seg button,
+.code-tabs button,
+.btn,
+.snippet-copy,
+.snippet-head > span,
+.shelf-head a,
+.kind-link,
+.tags > span,
+.tag-kind {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.chip .i,
+.seg button .i,
+.code-tabs button .i {
+  width: 14px;
+  height: 14px;
+}
+
+.shelf-head a .i,
+.snippet-copy .i,
+.snippet-head .i {
+  width: 13px;
+  height: 13px;
+}
+
+.tags > span .i,
+.tag-kind .i {
+  width: 12px;
+  height: 12px;
+}
+
+.card-tags .tag-kind .i {
+  width: 11px;
+  height: 11px;
+}
+
+.card-tags {
+  align-items: center;
+
+  & .fw-row-marks {
+    margin-left: auto;
+    opacity: 0.85;
+  }
+}
+
+.kind-link .i {
+  width: 14px;
+  height: 14px;
+}
+
+.shelf-head h2,
+.api h2,
+.api h3,
+.steps h2,
+.plan h2 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  & .i {
+    width: 17px;
+    height: 17px;
+    color: var(--accent-ink);
+  }
+}
+
+.api h3 .i {
+  width: 13px;
+  height: 13px;
+}
+
+h1.with-icon {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.h-icon {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--accent-line);
+  border-radius: 11px;
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+
+  & .i {
+    width: 20px;
+    height: 20px;
+  }
+}
+
+.fw-row > .i {
+  width: 15px;
+  height: 15px;
+}
+
+.checks {
+  list-style: none;
+  padding-left: 0 !important;
+
+  & li {
+    display: flex;
+    gap: 8px;
+    align-items: flex-start;
+  }
+
+  & .i {
+    width: 15px;
+    height: 15px;
+    margin-top: 3px;
+    color: var(--accent-ink);
+  }
+}
+
+.callout {
+  display: flex;
+  gap: 12px;
+
+  & > .i {
+    width: 18px;
+    height: 18px;
+    margin-top: 2px;
+    color: var(--pro);
+  }
+}
+
+.locked {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--dim);
+
+  & .i {
+    color: var(--pro);
+  }
+}
+
+.flow-node > .i,
+.flow-node > .fw-row-marks {
+  margin-bottom: 4px;
+}
+
+.flow-node > .i {
+  width: 18px;
+  height: 18px;
+  color: var(--accent-ink);
+}
+
+.flow-fan > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  justify-content: flex-start;
+}
+
+.tag-pro .i {
+  color: inherit;
+}
+
 /* Framework picker: a dropdown, the same choice everywhere (previews, code, cards). */
 .side-fw {
   display: flex;
@@ -572,6 +812,12 @@ h3 {
     align-items: center;
     gap: 10px;
     padding: 7px 10px;
+
+    & .fw-logo {
+      width: 16px;
+      height: 16px;
+    }
+
     border-radius: 7px;
     color: var(--dim);
     font-size: 13px;
@@ -592,13 +838,9 @@ h3 {
   }
 
   & .check {
-    width: 10px;
-    height: 5px;
+    width: 14px;
+    height: 14px;
     margin-left: auto;
-    border: solid currentColor;
-    border-width: 0 0 1.5px 1.5px;
-    rotate: -45deg;
-    translate: 0 -2px;
     opacity: 0;
   }
 
@@ -876,7 +1118,7 @@ h3 {
   gap: 5px;
   padding: 0 2px;
 
-  & span {
+  & > span:not(.fw-row-marks) {
     padding: 0 6px;
     border: 1px solid var(--line);
     border-radius: 5px;
@@ -898,7 +1140,7 @@ h3 {
   }
 }
 
-.tags span {
+.tags > span {
   font-size: 11.5px;
   line-height: 22px;
   padding: 0 8px;
@@ -1142,6 +1384,9 @@ h3 {
   }
 
   & code {
+    padding: 0;
+    border: 0;
+    background: none;
     color: var(--text);
     font: 12.5px var(--mono);
   }
@@ -1228,7 +1473,7 @@ h3 {
   grid-template-columns: repeat(3, auto);
   gap: 6px;
 
-  & span {
+  & > span {
     padding: 4px 10px;
     border: 1px solid var(--line);
     border-radius: 6px;

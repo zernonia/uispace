@@ -9,6 +9,9 @@ import catalog from 'virtual:catalog'
 import { FRAMEWORKS, mounter, loader, EXT, type Framework } from '../../playground/src/components/mount'
 import { parse, page, sidebar, meta, card, type Route } from './render'
 import { FRAMEWORK_LABELS } from './catalog'
+import { icon } from './icons'
+
+const CHECK = icon('check')
 
 const side = document.getElementById('side')!
 const view = document.getElementById('view')!
@@ -29,7 +32,10 @@ const syncFwButtons = () => {
   for (const o of document.querySelectorAll<HTMLElement>('[role=option][data-fw]')) o.setAttribute('aria-selected', String(o.dataset.fw === fw))
   const chosen = document.querySelector<HTMLElement>(`[role=option][data-fw="${fw}"]`)
   for (const l of document.querySelectorAll<HTMLElement>('[data-fw-label]')) l.textContent = FRAMEWORK_LABELS[fw]
-  for (const d of document.querySelectorAll<HTMLElement>('[data-fw-dot]')) d.style.setProperty('--fw', chosen?.dataset.color ?? '')
+  for (const d of document.querySelectorAll<HTMLElement>('[data-fw-logo]')) {
+    d.style.setProperty('--fw', chosen?.dataset.color ?? '')
+    d.innerHTML = chosen?.querySelector('.fw-logo')?.innerHTML ?? ''
+  }
 }
 
 function changeFw(next: Framework) {
@@ -244,7 +250,7 @@ function enhanceDetail(root: HTMLElement) {
     codeName.textContent = spec ? spec.name : ''
     if (!spec) {
       current = ''
-      code.innerHTML = `<span class="locked">The component source comes with <a href="/pricing/">uiverse Pro</a>. The usage example is free.</span>`
+      code.innerHTML = `<span class="locked">${icon('lock')}The component source comes with <a href="/pricing/">uiverse Pro</a>. The usage example is free.</span>`
       return
     }
     if (!spec.load) {
@@ -285,9 +291,15 @@ function enhanceDetail(root: HTMLElement) {
     const ok = await copyText(current)
     toast(ok ? `Copied ${codeName.textContent}` : 'Copy failed: select the code instead')
     const label = $('[data-copy-label]', root)
+    const mark = $('[data-copy-icon]', root)
     if (ok && label) {
+      const was = mark?.innerHTML ?? ''
       label.textContent = 'Copied'
-      setTimeout(() => (label.textContent = 'Copy code'), 1400)
+      if (mark) mark.innerHTML = CHECK
+      setTimeout(() => {
+        label.textContent = 'Copy code'
+        if (mark) mark.innerHTML = was
+      }, 1400)
     }
   })
   select(fw)
@@ -336,8 +348,9 @@ function enhanceSnippets(root: HTMLElement) {
   for (const b of $$('[data-copy-text]', root)) {
     b.addEventListener('click', async () => {
       const ok = await copyText(b.dataset.copyText!)
-      b.textContent = ok ? 'Copied' : 'Failed'
-      setTimeout(() => (b.textContent = 'Copy'), 1400)
+      const label = b.querySelector('span')!
+      label.textContent = ok ? 'Copied' : 'Failed'
+      setTimeout(() => (label.textContent = 'Copy'), 1400)
     })
   }
   for (const c of $$('.snippet code', root)) c.innerHTML = highlight(c.textContent ?? '')

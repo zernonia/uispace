@@ -1,6 +1,7 @@
 // Every page as an HTML string, from the catalogue alone: the build pre-renders each route
 // with these, and the browser re-renders with them when navigating.
 import { KINDS, FRAMEWORK_LABELS, kindOf, type Entry, type Kind } from './catalog'
+import { icon, fwMark, type IconName } from './icons'
 
 export const REPO = 'https://github.com/zernonia/uiverse'
 export const SITE = 'https://uiverse.zernonia.workers.dev'
@@ -63,23 +64,32 @@ const FW_COLORS: Record<string, string> = { react: '#58c4dc', vue: '#42b883', sv
 export const fwSwitch = (label = 'Framework') =>
   `<div class="fw-select" data-fw-select>
     <button type="button" class="fw-trigger" aria-haspopup="listbox" aria-expanded="false" aria-label="${label}">
-      <span class="fw-icon" data-fw-dot style="--fw:${FW_COLORS.react}" aria-hidden="true"></span><span data-fw-label>React</span><span class="chevron" aria-hidden="true"></span>
+      <span class="fw-logo" data-fw-logo style="--fw:${FW_COLORS.react}">${fwMark('react')}</span><span data-fw-label>React</span><span class="chevron" aria-hidden="true"></span>
     </button>
     <ul class="fw-menu" role="listbox" aria-label="${label}" tabindex="-1" hidden>${Object.entries(FRAMEWORK_LABELS)
-      .map(([id, name]) => `<li role="option" data-fw="${id}" data-color="${FW_COLORS[id]}" aria-selected="${id === 'react'}"><span class="fw-icon" style="--fw:${FW_COLORS[id]}" aria-hidden="true"></span>${id === 'web' ? 'Web Components' : name}<span class="check" aria-hidden="true"></span></li>`)
+      .map(([id, name]) => `<li role="option" data-fw="${id}" data-color="${FW_COLORS[id]}" aria-selected="${id === 'react'}"><span class="fw-logo" style="--fw:${FW_COLORS[id]}">${fwMark(id)}</span>${id === 'web' ? 'Web Components' : name}${icon('check', 'check')}</li>`)
       .join('')}</ul>
   </div>`
+
+/** The six framework marks in a row, each in its colour. */
+export const fwMarks = (cls = 'fw-row-marks') =>
+  `<span class="${cls}" title="React, Vue, Svelte, Solid, Angular, Web Components">${Object.keys(FRAMEWORK_LABELS)
+    .map((id) => `<span class="fw-logo" style="--fw:${FW_COLORS[id]}">${fwMark(id)}</span>`)
+    .join('')}</span>`
+
+const KIND_ICON: Record<Kind, IconName> = { ui: 'ui', three: 'three', webgl: 'webgl', animated: 'animated', primitive: 'primitive' }
+export const kindIcon = (k: Kind) => icon(KIND_ICON[k])
 
 // ---------------------------------------------------------------- sidebar
 
 export function sidebar(catalog: Entry[], route: Route) {
   const active = route.page === 'detail' ? route.slug : ''
-  const doc = (label: string, to: string, on: boolean) => `<a class="side-link" href="${to}"${on ? ' aria-current="page"' : ''}>${label}</a>`
+  const doc = (label: string, to: string, on: boolean, i: IconName) => `<a class="side-link" href="${to}"${on ? ' aria-current="page"' : ''}>${icon(i)}<span>${label}</span></a>`
   const groups = KINDS.map((k) => {
     const items = catalog.filter((c) => c.kind === k.id)
     const open = route.page === 'browse' ? route.kind === k.id : items.some((i) => i.slug === active)
     return `<details class="side-group" data-kind="${k.id}"${open ? ' open' : ''}>
-      <summary><span>${k.label}</span><small>${items.length}</small></summary>
+      <summary>${kindIcon(k.id)}<span>${k.label}</span><small>${items.length}</small></summary>
       <div class="side-items">${items
         .map((i) => `<a class="side-item" href="${href.detail(i.slug)}" data-search="${esc(`${i.title} ${i.slug} ${k.label}`.toLowerCase())}"${i.slug === active ? ' aria-current="page"' : ''}><span>${esc(i.title)}</span>${i.pro ? '<i class="tag-pro">PRO</i>' : ''}</a>`)
         .join('')}</div>
@@ -90,25 +100,25 @@ export function sidebar(catalog: Entry[], route: Route) {
     <a class="gh" href="${REPO}" aria-label="GitHub repository"><span class="gh-icon" aria-hidden="true"></span>GitHub</a>
   </div>
   <label class="side-search">
-    <span class="search-icon" aria-hidden="true"></span>
+    ${icon('search', 'search-icon')}
     <input id="side-search" type="search" placeholder="Search..." autocomplete="off" aria-label="Search components">
     <kbd>⌘ K</kbd>
   </label>
   <div class="side-fw"><span>Framework</span>${fwSwitch()}</div>
   <nav class="side-nav" aria-label="Site">
     <p class="side-heading">Documentation</p>
-    ${doc('Browse', '/', route.page === 'browse' && !route.kind && !route.q)}
-    ${doc('Installation', '/installation/', route.page === 'installation')}
-    ${doc('Pricing', '/pricing/', route.page === 'pricing')}
+    ${doc('Browse', '/', route.page === 'browse' && !route.kind && !route.q, 'browse')}
+    ${doc('Installation', '/installation/', route.page === 'installation', 'terminal')}
+    ${doc('Pricing', '/pricing/', route.page === 'pricing', 'pricing')}
     <p class="side-heading">uiverse</p>
     ${groups}
   </nav>
   <div class="side-bottom">
-    <a class="side-pro" href="/pricing/"><span aria-hidden="true">✦</span> Get Pro <b>$99 lifetime</b></a>
+    <a class="side-pro" href="/pricing/">${icon('gem')} Get Pro <b>$99 lifetime</b></a>
     <div class="theme-switch" role="radiogroup" aria-label="Theme">
-      <button type="button" role="radio" data-theme-choice="light">Light</button>
-      <button type="button" role="radio" data-theme-choice="dark">Dark</button>
-      <button type="button" role="radio" data-theme-choice="system">System</button>
+      <button type="button" role="radio" data-theme-choice="light">${icon('sun')}Light</button>
+      <button type="button" role="radio" data-theme-choice="dark">${icon('moon')}Dark</button>
+      <button type="button" role="radio" data-theme-choice="system">${icon('monitor')}Auto</button>
     </div>
   </div>`
 }
@@ -122,7 +132,7 @@ export function card(e: Entry) {
       <span class="card-title">${esc(e.title)}</span>
       <i class="${e.pro ? 'tag-pro' : 'tag-free'}">${e.pro ? 'PRO' : 'FREE'}</i>
     </div>
-    <div class="card-tags"><span>${kindOf(e.kind).label.toLowerCase()}</span><span>6 frameworks</span>${e.props.length ? `<span>${e.props.length} props</span>` : ''}</div>
+    <div class="card-tags"><span class="tag-kind">${kindIcon(e.kind)}${kindOf(e.kind).label}</span>${fwMarks()}</div>
   </a>`
 }
 
@@ -132,24 +142,24 @@ const grid = (list: Entry[]) => `<div class="grid">${list.map(card).join('')}</d
 
 export function browse(catalog: Entry[], route: Extract<Route, { page: 'browse' }>) {
   const chips = `<nav class="chips" aria-label="Categories">
-    <a class="chip" href="/"${!route.kind ? ' aria-current="page"' : ''}>All</a>
-    ${KINDS.map((k) => `<a class="chip" href="${href.browse(k.id)}"${route.kind === k.id ? ' aria-current="page"' : ''}>${k.label}</a>`).join('')}
+    <a class="chip" href="/"${!route.kind ? ' aria-current="page"' : ''}>${icon('browse')}All</a>
+    ${KINDS.map((k) => `<a class="chip" href="${href.browse(k.id)}"${route.kind === k.id ? ' aria-current="page"' : ''}>${kindIcon(k.id)}${k.label}</a>`).join('')}
   </nav>`
   const search = `<div class="browse-tools">
-    <label class="field-search"><span class="search-icon" aria-hidden="true"></span><input id="browse-search" type="search" placeholder="Search ${catalog.length} components" value="${esc(route.q ?? '')}" autocomplete="off"></label>
-    <div class="seg" role="radiogroup" aria-label="Sort"><button type="button" data-sort="recent" aria-pressed="true">Recent</button><button type="button" data-sort="az" aria-pressed="false">A–Z</button></div>
+    <label class="field-search">${icon('search', 'search-icon')}<input id="browse-search" type="search" placeholder="Search ${catalog.length} components" value="${esc(route.q ?? '')}" autocomplete="off"></label>
+    <div class="seg" role="radiogroup" aria-label="Sort"><button type="button" data-sort="recent" aria-pressed="true">${icon('clock')}Recent</button><button type="button" data-sort="az" aria-pressed="false">${icon('az')}A–Z</button></div>
   </div>`
   const head = route.kind
-    ? `<h1>${kindOf(route.kind).label}</h1><p class="lede">${kindOf(route.kind).blurb} ${catalog.filter((c) => c.kind === route.kind).length} components, each in React, Vue, Svelte, Solid, Angular and Web Components.</p>`
+    ? `<h1 class="with-icon"><span class="h-icon">${kindIcon(route.kind)}</span>${kindOf(route.kind).label}</h1><p class="lede">${kindOf(route.kind).blurb} ${catalog.filter((c) => c.kind === route.kind).length} components, each in React, Vue, Svelte, Solid, Angular and Web Components.</p>`
     : `<h1>Motion-first components, Three.js shaders and WebGL for every framework</h1><p class="lede">${catalog.length} components that feel the same in React, Vue, Svelte, Solid, Angular and Web Components: one behaviour core, springs from anime.js, generated adapters. Search the library or browse a category.</p>`
   const body = route.kind
     ? grid(catalog.filter((c) => c.kind === route.kind))
     : KINDS.map((k) => {
         const items = catalog.filter((c) => c.kind === k.id)
-        return `<section class="shelf"><header class="shelf-head"><h2>${k.latest}</h2><a href="${href.browse(k.id)}">View all ${items.length} ↗</a></header>${grid(items.slice(0, 4))}</section>`
+        return `<section class="shelf"><header class="shelf-head"><h2>${kindIcon(k.id)}${k.latest}</h2><a href="${href.browse(k.id)}">View all ${items.length}${icon('arrow')}</a></header>${grid(items.slice(0, 4))}</section>`
       }).join('')
   return `<div class="page browse">
-    <header class="page-head">${head}<div class="head-row">${chips}${search}</div><div class="fw-row"><span>Previews and code in</span>${fwSwitch('Preview framework')}</div></header>
+    <header class="page-head">${head}<div class="head-row">${chips}${search}</div><div class="fw-row">${icon('eye')}<span>Previews and code in</span>${fwSwitch('Preview framework')}</div></header>
     <div id="browse-body" data-mode="${route.kind ? 'kind' : 'shelves'}">${body}</div>
     <div id="browse-results" hidden></div>
   </div>`
@@ -166,56 +176,57 @@ export function detail(catalog: Entry[], slug: string) {
   const k = kindOf(e.kind)
   const related = catalog.filter((c) => c.kind === e.kind && c.slug !== e.slug).slice(0, 4)
   const api = [
-    e.props.length ? `<h3>Props</h3>${table(['Prop', 'Type', ''], e.props.map((p) => [`<code>${p.name}</code>`, `<code>${esc(p.type)}</code>`, p.optional ? '<span class="muted">optional</span>' : '<span class="req">required</span>']))}` : '',
-    e.events.length ? `<h3>Events</h3>${table(['Event', 'Payload'], e.events.map((v) => [`<code>${v.name}</code>`, `<code>${esc(v.type)}</code>`]))}` : '',
-    e.slots.length ? `<h3>Slots</h3>${table(['Slot', 'Receives'], e.slots.map((s) => [`<code>${s.name}</code>`, s.arg ? `<code>${esc(s.arg)}</code>` : '<span class="muted">content</span>']))}` : '',
+    e.props.length ? `<h3>${icon('props')}Props</h3>${table(['Prop', 'Type', ''], e.props.map((p) => [`<code>${p.name}</code>`, `<code>${esc(p.type)}</code>`, p.optional ? '<span class="muted">optional</span>' : '<span class="req">required</span>']))}` : '',
+    e.events.length ? `<h3>${icon('events')}Events</h3>${table(['Event', 'Payload'], e.events.map((v) => [`<code>${v.name}</code>`, `<code>${esc(v.type)}</code>`]))}` : '',
+    e.slots.length ? `<h3>${icon('slots')}Slots</h3>${table(['Slot', 'Receives'], e.slots.map((s) => [`<code>${s.name}</code>`, s.arg ? `<code>${esc(s.arg)}</code>` : '<span class="muted">content</span>']))}` : '',
   ].join('')
   return `<div class="page detail" data-slug="${e.slug}" data-pro="${e.pro}" data-kind="${e.kind}">
     <header class="detail-head">
       <div class="detail-copy">
         <h1>${esc(e.title)}</h1>
-        <p class="lede"><a href="${href.browse(e.kind)}">${k.label}</a> · ${esc(e.description)}</p>
-        <div class="tags"><span>${k.label.toLowerCase()}</span><span>react · vue · svelte · solid · angular · web</span>${e.pro ? '<span class="tag-pro">PRO</span>' : '<span class="tag-free">FREE · MIT</span>'}</div>
+        <p class="lede"><a class="kind-link" href="${href.browse(e.kind)}">${kindIcon(e.kind)}${k.label}</a> · ${esc(e.description)}</p>
+        <div class="tags"><span class="tag-kind">${kindIcon(e.kind)}${k.label}</span><span class="tag-fws">${fwMarks('fw-row-marks')}6 frameworks</span>${e.pro ? `<span class="tag-pro">${icon('gem')}PRO</span>` : `<span class="tag-free">${icon('check')}FREE · MIT</span>`}${e.props.length ? `<span>${icon('props')}${e.props.length} props</span>` : ''}${e.events.length ? `<span>${icon('events')}${e.events.length} event${e.events.length > 1 ? 's' : ''}</span>` : ''}</div>
       </div>
       <div class="detail-actions">
-        <button type="button" class="btn primary" data-copy-code><span class="copy-icon" aria-hidden="true"></span><span data-copy-label>Copy code</span></button>
-        <a class="btn" href="${href.preview(e.slug)}" target="_blank" rel="noopener" data-open-preview><span class="eye-icon" aria-hidden="true"></span>Open preview</a>
-        ${e.pro ? `<a class="btn pro" href="/pricing/"><span aria-hidden="true">✦</span> GET PRO <b>| $99 lifetime</b></a>` : ''}
+        <button type="button" class="btn primary" data-copy-code><span data-copy-icon>${icon('copy')}</span><span data-copy-label>Copy code</span></button>
+        <a class="btn" href="${href.preview(e.slug)}" target="_blank" rel="noopener" data-open-preview>${icon('expand')}Open preview</a>
+        <a class="btn" href="/installation/">${icon('terminal')}Installation</a>
+        ${e.pro ? `<a class="btn pro" href="/pricing/">${icon('gem')} GET PRO <b>| $99 lifetime</b></a>` : ''}
       </div>
     </header>
     <div class="stage-bar">
       ${fwSwitch()}
-      <div class="seg" role="group" aria-label="View"><button type="button" data-view="preview" aria-pressed="true">Preview</button><button type="button" data-view="code" aria-pressed="false">Code</button></div>
+      <div class="seg" role="group" aria-label="View"><button type="button" data-view="preview" aria-pressed="true">${icon('eye')}Preview</button><button type="button" data-view="code" aria-pressed="false">${icon('code')}Code</button></div>
     </div>
     <section class="stage" data-view="preview">
       <div class="stage-preview" data-stage></div>
       <div class="stage-code" hidden>
         <div class="code-tabs" role="tablist">
-          <button type="button" role="tab" data-file="usage" aria-selected="true">Usage</button>
-          ${e.kind === 'primitive' ? '' : `<button type="button" role="tab" data-file="source" aria-selected="false">Component${e.pro ? ' <i class="tag-pro">PRO</i>' : ''}</button>`}
+          <button type="button" role="tab" data-file="usage" aria-selected="true">${icon('file')}Usage</button>
+          ${e.kind === 'primitive' ? '' : `<button type="button" role="tab" data-file="source" aria-selected="false">${icon('braces')}Component${e.pro ? ` ${icon('lock')}` : ''}</button>`}
           <span class="code-name" data-code-name></span>
         </div>
         <pre class="code"><code data-code>Loading…</code></pre>
       </div>
     </section>
-    ${api ? `<section class="api"><h2>API</h2>${api}</section>` : ''}
+    ${api ? `<section class="api"><h2>${icon('braces')}API</h2>${api}</section>` : ''}
     <section class="api how">
-      <h2>How it works</h2>
+      <h2>${icon('flow')}How it works</h2>
       <div class="flow" aria-label="One spec, six frameworks">
-        <div class="flow-node"><b>${e.kind === 'primitive' ? 'UI SDK' : `${e.slug}.spec`}</b><small>${e.kind === 'primitive' ? 'accessible primitive' : 'template, props, events'}</small></div>
+        <div class="flow-node">${icon(e.kind === 'primitive' ? 'blocks' : 'file')}<b>${e.kind === 'primitive' ? 'UI SDK' : `${e.slug}.spec`}</b><small>${e.kind === 'primitive' ? 'accessible primitive' : 'template, props, events'}</small></div>
         <div class="flow-arrow" aria-hidden="true"></div>
-        <div class="flow-node core"><b>${e.pro ? '@uiverse/pro' : e.kind === 'primitive' ? '@uiverse/theme' : '@uiverse/core'}</b><small>${e.kind === 'primitive' ? 'soft, tactile styles' : 'behaviour, springs, gestures'}</small></div>
+        <div class="flow-node core">${icon(e.kind === 'primitive' ? 'palette' : 'command')}<b>${e.pro ? '@uiverse/pro' : e.kind === 'primitive' ? '@uiverse/theme' : '@uiverse/core'}</b><small>${e.kind === 'primitive' ? 'soft, tactile styles' : 'behaviour, springs, gestures'}</small></div>
         <div class="flow-arrow" aria-hidden="true"></div>
-        <div class="flow-fan">${Object.values(FRAMEWORK_LABELS).map((l) => `<span>${l}</span>`).join('')}</div>
+        <div class="flow-fan">${Object.entries(FRAMEWORK_LABELS).map(([id, l]) => `<span><span class="fw-logo" style="--fw:${FW_COLORS[id]}">${fwMark(id)}</span>${l}</span>`).join('')}</div>
       </div>
     </section>
-    ${related.length ? `<section class="shelf"><header class="shelf-head"><h2>More ${k.label}</h2><a href="${href.browse(e.kind)}">View all ↗</a></header>${grid(related)}</section>` : ''}
+    ${related.length ? `<section class="shelf"><header class="shelf-head"><h2>${kindIcon(e.kind)}More ${k.label}</h2><a href="${href.browse(e.kind)}">View all${icon('arrow')}</a></header>${grid(related)}</section>` : ''}
   </div>`
 }
 
 // ---------------------------------------------------------------- docs pages
 
-const codeBlock = (code: string, label = '') => `<div class="snippet">${label ? `<div class="snippet-head"><span>${label}</span><button type="button" class="snippet-copy" data-copy-text="${esc(code)}">Copy</button></div>` : ''}<pre class="code"><code>${esc(code)}</code></pre></div>`
+const codeBlock = (code: string, label = '') => `<div class="snippet">${label ? `<div class="snippet-head"><span>${icon(label === 'terminal' ? 'terminal' : 'file')}${label}</span><button type="button" class="snippet-copy" data-copy-text="${esc(code)}">${icon('copy')}<span>Copy</span></button></div>` : ''}<pre class="code"><code>${esc(code)}</code></pre></div>`
 
 export function installation() {
   const steps = [
@@ -228,15 +239,15 @@ export function installation() {
     <header class="page-head"><h1>Installation</h1><p class="lede">uiverse works the same in React, Vue, Svelte, Solid, Angular and plain Web Components. Four steps, whichever you use.</p></header>
     <figure class="doc-figure" aria-label="How uiverse fits together">
       <div class="flow">
-        <div class="flow-node"><b>@uiverse/core</b><small>controllers · springs · gestures</small></div>
+        <div class="flow-node">${icon('command')}<b>@uiverse/core</b><small>controllers · springs · gestures</small></div>
         <div class="flow-arrow" aria-hidden="true"></div>
-        <div class="flow-node core"><b>your framework</b><small>a generated adapter per component</small></div>
+        <div class="flow-node core">${fwMarks('fw-row-marks')}<b>your framework</b><small>a generated adapter per component</small></div>
         <div class="flow-arrow" aria-hidden="true"></div>
-        <div class="flow-node"><b>@uiverse/theme</b><small>one stylesheet, cascade layers</small></div>
+        <div class="flow-node">${icon('palette')}<b>@uiverse/theme</b><small>one stylesheet, cascade layers</small></div>
       </div>
     </figure>
-    <ol class="steps">${steps.map(([t, d, c], i) => `<li><span class="step-n">${i + 1}</span><div><h2>${t}</h2><p>${d}</p>${c}</div></li>`).join('')}</ol>
-    <div class="callout"><b>Pro components</b> need <code>@uiverse/pro</code> (and <code>three</code> for the Three.js scenes). Every Pro component on a page shares one WebGL context, so you can use as many as you like. <a href="/pricing/">See pricing →</a></div>
+    <ol class="steps">${steps.map(([t, d, c], i) => `<li><span class="step-n">${i + 1}</span><div><h2>${icon((['install', 'palette', 'copy', 'sparkles'] as IconName[])[i])}${t}</h2><p>${d}</p>${c}</div></li>`).join('')}</ol>
+    <div class="callout">${icon('gem')}<div><b>Pro components</b> need <code>@uiverse/pro</code> (and <code>three</code> for the Three.js scenes). Every Pro component on a page shares one WebGL context, so you can use as many as you like. <a href="/pricing/">See pricing →</a></div></div>
   </div>`
 }
 
@@ -247,16 +258,16 @@ export function pricing(catalog: Entry[]) {
     <header class="page-head"><h1>Pricing</h1><p class="lede">The core is free and MIT. Pro is one payment for every WebGL and Three.js scene, now and later.</p></header>
     <div class="plans">
       <article class="plan">
-        <h2>Open source</h2>
+        <h2>${icon('blocks')}Open source</h2>
         <p class="price">Free <small>MIT</small></p>
-        <ul><li>${free} components: UI, motion and primitives</li><li>All six frameworks</li><li>Theme with spring tokens</li><li>Use in commercial projects</li></ul>
-        <a class="btn" href="/">Browse components</a>
+        <ul class="checks">${[`${free} components: UI, motion and primitives`, 'All six frameworks', 'Theme with spring tokens', 'Use in commercial projects'].map((t) => `<li>${icon('check')}${t}</li>`).join('')}</ul>
+        <a class="btn" href="/">${icon('browse')}Browse components</a>
       </article>
       <article class="plan featured">
-        <h2>Pro <i class="tag-pro">PRO</i></h2>
+        <h2>${icon('gem')}Pro <i class="tag-pro">PRO</i></h2>
         <p class="price">$99 <small>once · lifetime updates</small></p>
-        <ul><li>${pro} WebGL and Three.js scenes</li><li>One shared WebGL context: any number per page</li><li>All six frameworks, full source</li><li>New scenes as they ship</li></ul>
-        <a class="btn primary" href="https://x.com/zernonia" data-checkout>Get Pro</a>
+        <ul class="checks">${[`${pro} WebGL and Three.js scenes`, 'One shared WebGL context: any number per page', 'All six frameworks, full source', 'New scenes as they ship'].map((t) => `<li>${icon('check')}${t}</li>`).join('')}</ul>
+        <a class="btn primary" href="https://x.com/zernonia" data-checkout>${icon('gem')}Get Pro</a>
       </article>
     </div>
   </div>`
