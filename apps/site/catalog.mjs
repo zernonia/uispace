@@ -11,7 +11,7 @@ const root = join(here, '../..')
 // The everyday UI set (shadcn-style); the other open specs are motion components.
 const UI = new Set(['alert', 'badge', 'breadcrumb', 'button-group', 'card', 'kbd', 'skeleton', 'spinner', 'empty', 'item', 'aspect-ratio', 'native-select', 'relative-time', 'clipboard', 'status', 'announcement', 'data-table', 'qr-code', 'context-menu', 'prose', 'input-group', 'toggle-group', 'file-tree', 'kanban', 'tour', 'toc', 'timer', 'code-block', 'terminal', 'signature-pad', 'image-zoom', 'mini-calendar', 'credit-card', 'chat', 'limelight-nav', 'animated-tooltip', 'pin-list', 'editable', 'angle-slider', 'data-list', 'device-frame', 'audio-player', 'bar-chart', 'line-chart', 'donut-chart', 'animated-beam', 'sidebar', 'prompt-input', 'reasoning', 'sources'])
 // Newer kinds sort first when dates tie (e.g. a shallow clone).
-const RANK = { block: 0, ui: 1, three: 2, webgl: 3, animated: 4, primitive: 5 }
+const RANK = { template: -1, block: 0, ui: 1, three: 2, webgl: 3, animated: 4, primitive: 5 }
 
 const title = (slug) => slug.replace(/-/g, ' ').replace(/^./, (c) => c.toUpperCase()).replace(/\bqr\b/i, 'QR').replace(/\bdna\b/i, 'DNA').replace(/\bjulia\b/i, 'Julia').replace(/^Toc$/, 'Table of contents').replace(/^Cta\b/, 'CTA').replace(/^Faq\b/, 'FAQ')
 
@@ -64,6 +64,9 @@ export async function buildCatalog() {
     ...(await specs(join(root, 'registry/pro'), true)),
     ...Object.entries(primitives).map(([slug, description]) => ({ slug, name: slug, title: title(slug), description, kind: 'primitive', pro: false, added: '', props: [], events: [], slots: [] })),
   ]
+  // Whole pages built from blocks (registry/templates.mjs).
+  const templates = (await import(pathToFileURL(join(root, 'registry/templates.mjs')).href + `?t=${Date.now()}`)).default
+  list.push(...templates.map((t) => ({ slug: t.slug, name: t.slug, title: t.title, description: t.description, kind: 'template', blocks: t.blocks, pro: false, added: '', props: [], events: [], slots: [] })))
   list.sort((a, b) => (b.added || '').localeCompare(a.added || '') || RANK[a.kind] - RANK[b.kind] || a.slug.localeCompare(b.slug))
   return list
 }

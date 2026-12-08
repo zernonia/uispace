@@ -324,11 +324,27 @@ function markdown(e, d) {
 
 // ---------------------------------------------------------------- build
 
+// A template's page: its page file in every framework and the content file it imports.
+function templateDoc(e) {
+  const usage = Object.fromEntries(FWS.map((f) => [f, read(join(root, 'registry/generated-templates', f, `${e.slug}.${EXT[f]}`)).trim()]))
+  const content = read(join(root, 'registry/generated-templates/content', `${e.slug}.ts`)).trim()
+  const d = {
+    name: '', live: false, intro: [`${e.blocks.length} blocks stacked into one page, each with its sample copy. Copy the page file and the content file it imports, add the blocks it uses, and you have a working page in any of the six frameworks. Every block still works on its own, so swap, reorder or drop them freely.`], install: install('block', false), anatomy: { tree: [], code: {} }, usage, content,
+    a11y: [], keys: [], demos: [], faq: [], props: [], events: [], slots: [], dataAttrs: [], cssVars: [], pairs: [], related: [], based: 'uiverse blocks',
+  }
+  d.markdown = [`# ${e.title}`, '', e.description, '', `Blocks, top to bottom: ${e.blocks.join(', ')}.`, '', '## Page (React)', '', '```tsx', usage.react, '```', '', '## content.ts', '', '```ts', content, '```', ''].join('\n')
+  return d
+}
+
 export async function buildDocs(catalog) {
   const written = (await import(pathToFileURL(join(root, 'registry/docs/index.mjs')).href + `?t=${Date.now()}`)).default
   const out = {}
   for (const e of catalog) {
     const doc = written[e.slug] ?? {}
+    if (e.kind === 'template') {
+      out[e.slug] = templateDoc(e)
+      continue
+    }
     let spec = null
     let specSrc = ''
     let controllerSrc = ''
@@ -377,6 +393,9 @@ export async function buildDocs(catalog) {
     const events = (spec?.events ?? []).map((v) => ({ name: v.name, type: v.type, desc: doc.events?.[v.name] || comments[v.name] || '' }))
     const slots = (spec?.slots ?? []).map((s) => ({ name: s.name, receives: s.arg ? s.arg.type : '', desc: doc.slots?.[s.name] || (s.name === 'default' ? 'Content inside the component.' : '') }))
     const d = {
+      name: spec?.name ?? '',
+      // The Customize panel can set props live on open components that take no content.
+      live: !!spec && !e.pro && !(spec.slots ?? []).length && !spec.demo?.content && !spec.demo?.slots,
       intro: doc.intro ?? [e.description],
       install: install(e.kind, e.pro),
       anatomy,

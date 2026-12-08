@@ -13,6 +13,7 @@ export type Route =
   | { page: 'detail'; slug: string }
   | { page: 'installation' }
   | { page: 'pricing' }
+  | { page: 'ai' }
   | { page: 'preview'; slug: string }
   | { page: 'missing' }
 
@@ -25,6 +26,7 @@ export function parse(path: string, search = ''): Route {
   if (parts[0] === 'preview' && parts[1]) return { page: 'preview', slug: parts[1] }
   if (parts[0] === 'installation') return { page: 'installation' }
   if (parts[0] === 'pricing') return { page: 'pricing' }
+  if (parts[0] === 'ai') return { page: 'ai' }
   return { page: 'missing' }
 }
 
@@ -48,6 +50,8 @@ export function meta(catalog: Entry[], route: Route) {
       break
     case 'installation':
       return { title: 'Installation | uiverse', description: 'Add uiverse components to a React, Vue, Svelte, Solid, Angular or Web Components project.' }
+    case 'ai':
+      return { title: 'AI and MCP | uiverse', description: 'Add uiverse components with your AI coding agent: a remote MCP server, Copy for AI on every page, a shadcn-compatible registry and llms.txt.' }
     case 'pricing':
       return { title: 'Pricing | uiverse', description: 'Free MIT core; Pro adds 50 WebGL and Three.js scenes for $99 once.' }
     case 'missing':
@@ -77,7 +81,7 @@ export const fwMarks = (cls = 'fw-row-marks') =>
     .map((id) => `<span class="fw-logo" style="--fw:${FW_COLORS[id]}">${fwMark(id)}</span>`)
     .join('')}</span>`
 
-const KIND_ICON: Record<Kind, IconName> = { block: 'block', ui: 'ui', three: 'three', webgl: 'webgl', animated: 'animated', primitive: 'primitive' }
+const KIND_ICON: Record<Kind, IconName> = { template: 'template', block: 'block', ui: 'ui', three: 'three', webgl: 'webgl', animated: 'animated', primitive: 'primitive' }
 export const kindIcon = (k: Kind) => icon(KIND_ICON[k])
 
 // ---------------------------------------------------------------- sidebar
@@ -109,6 +113,7 @@ export function sidebar(catalog: Entry[], route: Route) {
     <p class="side-heading">Documentation</p>
     ${doc('Browse', '/', route.page === 'browse' && !route.kind && !route.q, 'browse')}
     ${doc('Installation', '/installation/', route.page === 'installation', 'terminal')}
+    ${doc('AI and MCP', '/ai/', route.page === 'ai', 'bot')}
     ${doc('Pricing', '/pricing/', route.page === 'pricing', 'pricing')}
     <p class="side-heading">uiverse</p>
     ${groups}
@@ -150,7 +155,7 @@ export function browse(catalog: Entry[], route: Extract<Route, { page: 'browse' 
     <div class="seg" role="radiogroup" aria-label="Sort"><button type="button" data-sort="recent" aria-pressed="true">${icon('clock')}Recent</button><button type="button" data-sort="az" aria-pressed="false">${icon('az')}A–Z</button></div>
   </div>`
   const head = route.kind
-    ? `<h1 class="with-icon"><span class="h-icon">${kindIcon(route.kind)}</span>${kindOf(route.kind).label}</h1><p class="lede">${kindOf(route.kind).blurb} ${catalog.filter((c) => c.kind === route.kind).length} ${route.kind === 'block' ? 'blocks' : 'components'}, each in React, Vue, Svelte, Solid, Angular and Web Components.</p>`
+    ? `<h1 class="with-icon"><span class="h-icon">${kindIcon(route.kind)}</span>${kindOf(route.kind).label}</h1><p class="lede">${kindOf(route.kind).blurb} ${catalog.filter((c) => c.kind === route.kind).length} ${route.kind === 'block' ? 'blocks' : route.kind === 'template' ? 'pages' : 'components'}, each in React, Vue, Svelte, Solid, Angular and Web Components.</p>`
     : `<h1>Motion-first components, Three.js shaders and WebGL for every framework</h1><p class="lede">${catalog.length} components that feel the same in React, Vue, Svelte, Solid, Angular and Web Components: one behaviour core, springs from anime.js, generated adapters. Search the library or browse a category.</p>`
   // Blocks: one wide grid in the order a page reads, with a filter per category.
   const ORDER = ['Banner', 'Navbar', 'Hero', 'Logos', 'Features', 'Stats', 'Testimonials', 'Pricing', 'FAQ', 'Team', 'Blog', 'Changelog', 'Integrations', 'Contact', 'CTA', 'Login', 'Error', 'Footer']
@@ -161,11 +166,13 @@ export function browse(catalog: Entry[], route: Extract<Route, { page: 'browse' 
   }
   const body = route.kind === 'block'
     ? byCategory(catalog.filter((c) => c.kind === 'block'))
+    : route.kind === 'template'
+    ? `<div class="grid blocks">${catalog.filter((c) => c.kind === 'template').map(card).join('')}</div>`
     : route.kind
     ? grid(catalog.filter((c) => c.kind === route.kind))
     : KINDS.map((k) => {
         const items = catalog.filter((c) => c.kind === k.id)
-        return `<section class="shelf"><header class="shelf-head"><h2>${kindIcon(k.id)}${k.latest}</h2><a href="${href.browse(k.id)}">View all ${items.length}${icon('arrow')}</a></header>${k.id === 'block' ? `<div class="grid blocks">${items.slice(0, 4).map(card).join('')}</div>` : grid(items.slice(0, 4))}</section>`
+        return `<section class="shelf"><header class="shelf-head"><h2>${kindIcon(k.id)}${k.latest}</h2><a href="${href.browse(k.id)}">View all ${items.length}${icon('arrow')}</a></header>${k.id === 'block' || k.id === 'template' ? `<div class="grid blocks">${items.slice(0, 4).map(card).join('')}</div>` : grid(items.slice(0, 4))}</section>`
       }).join('')
   return `<div class="page browse">
     <header class="page-head">${head}<div class="head-row">${chips}${search}</div><div class="fw-row">${icon('eye')}<span>Previews and code in</span>${fwSwitch('Preview framework')}</div></header>
@@ -248,7 +255,21 @@ export function detail(catalog: Entry[], slug: string, d?: Doc) {
     toc.push({ id, label, kids })
     sections.push(`<section class="doc-section" id="${id}"><h2><a href="#${id}">${icon(ic)}${label}</a></h2>${body}</section>`)
   }
-  if (d) {
+  if (d && e.kind === 'template') {
+    const blocks = (e.blocks ?? []).map(find).filter(Boolean) as Entry[]
+    section('installation', 'Installation', 'install', `
+      ${installBlock(d)}
+      <ol class="mini-steps">
+        <li><b>Install the packages</b> above and load the theme once: <code>import '@uiverse/theme'</code>.</li>
+        <li><b>Copy the ${blocks.length} blocks</b> below into <code>components/uiverse/</code>; each block’s page has a Copy code button.</li>
+        <li><b>Copy the page</b> with <a href="#top" data-copy-source>Copy code</a>, and <b>the content file</b> beside it, then replace the sample copy with yours.</li>
+      </ol>`)
+    section('blocks-used', 'Blocks on this page', 'blocks', `<p class="section-lede">Top to bottom. Each one works on its own, so swap any of them for another block from the same category.</p><div class="grid blocks">${blocks.map(card).join('')}</div>`)
+    section('usage', 'Page', 'code', fwCode(d.usage, (f) => `${FRAMEWORK_LABELS[f]} · ${f === 'vue' ? 'Page.vue' : f === 'svelte' ? 'Page.svelte' : f === 'angular' ? 'page.component.ts' : f === 'web' ? 'page.ts' : 'Page.tsx'}`))
+    if (d.content) section('content', 'Content', 'file', `<p class="section-lede">The sample copy the page imports, kept apart so you can change the words without touching the layout.</p>${codeBlock(d.content, 'content.ts')}`)
+    const others = siblings.filter((c) => c.slug !== slug)
+    if (others.length) section('related', 'More templates', 'template', `<div class="grid blocks">${others.slice(0, 4).map(card).join('')}</div>`)
+  } else if (d) {
     const fileOf = (f: string) => (e.kind === 'primitive' ? `@ui-sdk/${f}` : `components/uiverse/${slug}.${LANG[f] === 'tsx' ? 'tsx' : LANG[f]}`)
     section('installation', 'Installation', 'install', `
       ${installBlock(d)}
@@ -296,6 +317,7 @@ export function detail(catalog: Entry[], slug: string, d?: Doc) {
       </div>
       <div class="detail-actions">
         <button type="button" class="btn primary" data-copy-code><span data-copy-icon>${icon('copy')}</span><span data-copy-label>Copy code</span></button>
+        ${d ? `<button type="button" class="btn" data-copy-ai title="A prompt for your AI coding agent: the files, install and usage">${icon('bot')}<span>Copy for AI</span></button>` : ''}
         ${d ? `<button type="button" class="btn" data-copy-markdown>${icon('markdown')}<span>Copy Markdown</span></button>` : ''}
         <a class="btn" href="${href.preview(e.slug)}" target="_blank" rel="noopener" data-open-preview>${icon('expand')}Open preview</a>
         ${e.pro ? `<a class="btn pro" href="/pricing/">${icon('gem')} GET PRO <b>| $99 lifetime</b></a>` : ''}
@@ -304,15 +326,17 @@ export function detail(catalog: Entry[], slug: string, d?: Doc) {
     ${d ? `<div class="intro">${d.intro.map((p) => `<p>${inline(p, catalog)}</p>`).join('')}</div>` : ''}
     <div class="stage-bar">
       ${fwSwitch()}
-      ${e.kind === 'block' ? `<div class="seg viewport" role="group" aria-label="Preview width"><button type="button" data-viewport="desktop" aria-pressed="true">${icon('monitor')}Desktop</button><button type="button" data-viewport="tablet" aria-pressed="false">${icon('tablet')}Tablet</button><button type="button" data-viewport="mobile" aria-pressed="false">${icon('phone')}Mobile</button></div>` : ''}
+      ${e.kind === 'block' || e.kind === 'template' ? `<div class="seg viewport" role="group" aria-label="Preview width"><button type="button" data-viewport="desktop" aria-pressed="true">${icon('monitor')}Desktop</button><button type="button" data-viewport="tablet" aria-pressed="false">${icon('tablet')}Tablet</button><button type="button" data-viewport="mobile" aria-pressed="false">${icon('phone')}Mobile</button></div>` : ''}
       <div class="seg" role="group" aria-label="View"><button type="button" data-view="preview" aria-pressed="true">${icon('eye')}Preview</button><button type="button" data-view="code" aria-pressed="false">${icon('code')}Code</button></div>
+      ${d ? `<button type="button" class="btn customize-toggle" data-customize aria-pressed="false" aria-controls="customize-panel">${icon('props')}Customize</button>` : ''}
     </div>
     <section class="stage" data-view="preview">
       <div class="stage-preview" data-stage></div>
+      <aside class="customize" id="customize-panel" data-customize-panel aria-label="Customize" hidden></aside>
       <div class="stage-code" hidden>
         <div class="code-tabs" role="tablist">
-          <button type="button" role="tab" data-file="usage" aria-selected="true">${icon('file')}Example</button>
-          ${e.kind === 'primitive' ? '' : `<button type="button" role="tab" data-file="source" aria-selected="false">${icon('braces')}Component${e.pro ? ` ${icon('lock')}` : ''}</button>`}
+          <button type="button" role="tab" data-file="usage" aria-selected="true">${icon('file')}${e.kind === 'template' ? 'Page' : 'Example'}</button>
+          ${e.kind === 'primitive' ? '' : `<button type="button" role="tab" data-file="source" aria-selected="false">${icon('braces')}${e.kind === 'template' ? 'Content' : 'Component'}${e.pro ? ` ${icon('lock')}` : ''}</button>`}
           <span class="code-name" data-code-name></span>
         </div>
         <pre class="code"><code data-code>Loading…</code></pre>
@@ -355,6 +379,54 @@ export function installation() {
   </div>`
 }
 
+// ---------------------------------------------------------------- AI and MCP
+
+const CLIENTS: [string, string, string][] = [
+  ['Claude Code', 'terminal', `claude mcp add --transport http uiverse ${SITE}/mcp`],
+  ['Cursor', '.cursor/mcp.json', JSON.stringify({ mcpServers: { uiverse: { url: `${SITE}/mcp` } } }, null, 2)],
+  ['VS Code', '.vscode/mcp.json', JSON.stringify({ servers: { uiverse: { type: 'http', url: `${SITE}/mcp` } } }, null, 2)],
+  ['Windsurf', 'mcp_config.json', JSON.stringify({ mcpServers: { uiverse: { serverUrl: `${SITE}/mcp` } } }, null, 2)],
+  ['Claude (web and desktop)', 'Connector URL', `${SITE}/mcp`],
+]
+
+export function ai() {
+  const flow = `<svg class="ai-flow" viewBox="0 0 880 200" role="img" aria-labelledby="ai-flow-title">
+    <title id="ai-flow-title">Your agent asks the uiverse MCP server, which reads the registry and returns files to write into your project</title>
+    <defs><marker id="ai-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+    <g class="ai-node"><rect x="10" y="50" width="180" height="100" rx="16"/><text x="100" y="92" text-anchor="middle" class="t">Your AI agent</text><text x="100" y="116" text-anchor="middle" class="s">Claude Code, Cursor, VS Code</text></g>
+    <g class="ai-node accent"><rect x="350" y="50" width="180" height="100" rx="16"/><text x="440" y="92" text-anchor="middle" class="t">uiverse MCP</text><text x="440" y="116" text-anchor="middle" class="s">search · get · setup</text></g>
+    <g class="ai-node"><rect x="690" y="50" width="180" height="100" rx="16"/><text x="780" y="92" text-anchor="middle" class="t">Your project</text><text x="780" y="116" text-anchor="middle" class="s">components/uiverse/*</text></g>
+    <path class="ai-line" d="M195 85 H345" marker-end="url(#ai-arrow)"/><text x="270" y="74" text-anchor="middle" class="s">“add a pricing slider”</text>
+    <path class="ai-line back" d="M345 120 H195" marker-end="url(#ai-arrow)"/><text x="270" y="142" text-anchor="middle" class="s">files + install + usage</text>
+    <path class="ai-line" d="M535 100 H685" marker-end="url(#ai-arrow)"/><text x="610" y="88" text-anchor="middle" class="s">agent writes them</text>
+    <circle class="ai-pulse" r="5"><animateMotion dur="2.4s" repeatCount="indefinite" path="M195 85 H345"/></circle>
+  </svg>`
+  const chat = `<div class="ai-chat" aria-label="Example conversation with an agent">
+    <div class="ai-msg you"><b>You</b><p>Add a usage-based pricing section to the landing page, in Vue.</p></div>
+    <div class="ai-msg tool"><b>${icon('plug')}search_components</b><p><code>pricing</code> → pricing-slider, pricing-toggle, pricing-compare</p></div>
+    <div class="ai-msg tool"><b>${icon('plug')}get_component</b><p><code>pricing-slider</code>, <code>vue</code> → 1 file, 3 packages, usage</p></div>
+    <div class="ai-msg agent"><b>Agent</b><p>Added <code>components/uiverse/pricing-slider.vue</code>, installed <code>@uiverse/core</code>, <code>@uiverse/theme</code> and <code>animejs</code>, and placed it under the features section with your three tiers.</p></div>
+  </div>`
+  return `<div class="page doc ai-page">
+    <header class="page-head"><h1>AI and MCP</h1><p class="lede">Your coding agent can find any uiverse component, block or template and add it to your project in the right framework, without you copying a thing.</p></header>
+    <figure class="doc-figure">${flow}</figure>
+    <ol class="steps">
+      <li><span class="step-n">1</span><div><h2>${icon('plug')}Connect the MCP server</h2><p>It is remote: nothing to install. Add it to your agent once.</p>
+        <div class="ai-clients">${CLIENTS.map(([n, label, code]) => `<details class="ai-client"${n === 'Claude Code' ? ' open' : ''}><summary>${esc(n)}${icon('chevron', 'faq-chevron')}</summary>${codeBlock(code, label)}</details>`).join('')}</div></div></li>
+      <li><span class="step-n">2</span><div><h2>${icon('bot')}Ask for what you want</h2><p>The server gives the agent three tools: <code>search_components</code>, <code>get_component</code> (files, packages, usage, props and events for your framework) and <code>get_setup</code>.</p>${chat}</div></li>
+      <li><span class="step-n">3</span><div><h2>${icon('copy')}Or copy a prompt</h2><p>Every page has a <b>Copy for AI</b> button. It copies a prompt with the component’s file, install command and usage in the framework you picked, ready to paste into any chat. If you changed props in Customize, the usage matches.</p></div></li>
+    </ol>
+    <h2 class="doc-h2">${icon('package')}Registry and docs for tools</h2>
+    <div class="ai-cards">
+      <div class="ai-card"><b>shadcn CLI</b><p>React components and blocks are also shadcn registry items.</p>${codeBlock(`npx shadcn@latest add ${SITE}/r/pricing-slider.json`, 'terminal')}</div>
+      <div class="ai-card"><b>JSON registry</b><p>Every item, in every framework, as JSON your own tools can read.</p>${codeBlock(`${SITE}/r/index.json
+${SITE}/r/vue/pricing-slider.json`, 'URLs')}</div>
+      <div class="ai-card"><b>llms.txt and Markdown</b><p>An index for language models, and each page as plain Markdown.</p>${codeBlock(`${SITE}/llms.txt
+${SITE}/c/pricing-slider/index.md`, 'URLs')}</div>
+    </div>
+  </div>`
+}
+
 export function pricing(catalog: Entry[]) {
   const free = catalog.filter((c) => !c.pro).length
   const pro = catalog.filter((c) => c.pro).length
@@ -394,6 +466,7 @@ export function page(catalog: Entry[], route: Route, doc?: Doc) {
     case 'detail': return detail(catalog, route.slug, doc)
     case 'installation': return installation()
     case 'pricing': return pricing(catalog)
+    case 'ai': return ai()
     case 'preview': return preview(catalog, route.slug)
     default: return missing()
   }

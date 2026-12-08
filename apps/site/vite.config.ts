@@ -8,6 +8,7 @@ import { dirname, join } from 'node:path'
 import playground from '../playground/vite.config.ts'
 import { buildCatalog } from './catalog.mjs'
 import { buildDocs } from './docs.mjs'
+import { buildRegistry } from './registry.mjs'
 import { page, sidebar, meta, parse, SITE } from './src/render.ts'
 import { KINDS } from './src/catalog.ts'
 
@@ -43,7 +44,7 @@ function site(): Plugin {
       const out = here('dist')
       const shell = readFileSync(join(out, 'index.html'), 'utf8')
       const variants = Object.values(docs).flatMap((d: any) => d.demos.map((v: any) => v.id))
-      const routes = ['/', ...KINDS.map((k) => `/browse/${k.id}/`), ...catalog.map((c) => `/c/${c.slug}/`), ...[...catalog.map((c) => c.slug), ...variants].map((s) => `/preview/${s}/`), '/installation/', '/pricing/']
+      const routes = ['/', ...KINDS.map((k) => `/browse/${k.id}/`), ...catalog.map((c) => `/c/${c.slug}/`), ...[...catalog.map((c) => c.slug), ...variants].map((s) => `/preview/${s}/`), '/installation/', '/ai/', '/pricing/']
       const write = (path: string, file: string) => {
         const route = parse(path)
         const m = meta(catalog as never, route)
@@ -65,6 +66,7 @@ function site(): Plugin {
       // Markdown for every component (Copy Markdown, and for AI tools), plus an llms.txt index.
       for (const c of catalog) if (docs[c.slug]) writeFileSync(join(out, 'c', c.slug, 'index.md'), docs[c.slug].markdown)
       writeFileSync(join(out, 'llms.txt'), `# uiverse\n\n> Motion-first components, Three.js shaders and WebGL for React, Vue, Svelte, Solid, Angular and Web Components.\n\n## Components\n\n${catalog.map((c) => `- [${c.title}](${SITE}/c/${c.slug}/index.md): ${c.description}`).join('\n')}\n`)
+      buildRegistry(catalog, docs, out, SITE)
       const urls = routes.filter((r) => !r.startsWith('/preview/'))
       writeFileSync(join(out, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `  <url><loc>${SITE}${u}</loc></url>`).join('\n')}\n</urlset>\n`)
       writeFileSync(join(out, 'robots.txt'), `User-agent: *\nAllow: /\nDisallow: /preview/\nSitemap: ${SITE}/sitemap.xml\n`)

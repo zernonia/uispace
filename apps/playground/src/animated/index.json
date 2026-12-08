@@ -167,5 +167,13 @@
     "voronoi",
     "warp-tunnel",
     "wave-lines"
+  ],
+  "templates": [
+    "saas-landing",
+    "developer-tool",
+    "product-launch",
+    "company",
+    "blog-and-changelog",
+    "auth-pages"
   ]
 }

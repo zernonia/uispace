@@ -1,5 +1,5 @@
 // Types and labels for the catalogue (built at build time by catalog.mjs).
-export type Kind = 'ui' | 'block' | 'animated' | 'three' | 'webgl' | 'primitive'
+export type Kind = 'ui' | 'block' | 'template' | 'animated' | 'three' | 'webgl' | 'primitive'
 
 export interface Entry {
   slug: string
@@ -9,6 +9,8 @@ export interface Entry {
   kind: Kind
   /** Blocks only: Hero, Pricing… */
   category?: string
+  /** Templates only: the blocks on the page, top to bottom. */
+  blocks?: string[]
   pro: boolean
   added: string
   props: { name: string; type: string; optional: boolean }[]
@@ -19,6 +21,7 @@ export interface Entry {
 export const KINDS: { id: Kind; label: string; latest: string; blurb: string }[] = [
   { id: 'primitive', label: 'Primitives', latest: 'Primitives', blurb: 'Accessible building blocks from UI SDK, themed soft and tactile.' },
   { id: 'ui', label: 'UI Components', latest: 'Latest UI Components', blurb: 'Everyday components (alerts, cards, tables, menus) with motion built in.' },
+  { id: 'template', label: 'Templates', latest: 'Page templates', blurb: 'Whole pages put together from blocks: copy one page file and its content, in any framework.' },
   { id: 'block', label: 'Blocks', latest: 'Latest Blocks', blurb: 'Whole page sections (heroes, pricing, FAQs, footers) that adapt to the space they get.' },
   { id: 'three', label: 'Three.js', latest: 'Latest Three.js Shaders', blurb: 'Interactive Three.js scenes and shaders that answer the pointer.' },
   { id: 'webgl', label: 'WebGL', latest: 'Latest WebGL', blurb: 'Hand-written WebGL backgrounds, globes and particle effects.' },
@@ -33,6 +36,10 @@ export interface AnatomyNode { slot?: string; tag?: string; user?: string; arg?:
 
 /** A component page's docs (apps/site/docs.mjs builds them; loaded per page). */
 export interface Doc {
+  name: string
+  /** Templates: the page file's sample copy. */
+  content?: string
+  live: boolean
   intro: string[]
   install: Record<string, string[]>
   anatomy: { tree: AnatomyNode[]; code: Record<string, string>; sdk?: boolean }

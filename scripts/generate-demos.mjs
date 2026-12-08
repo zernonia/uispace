@@ -188,11 +188,20 @@ const docs = (await import(pathToFileURL(join(root, 'registry/docs/index.mjs')).
 
 const EMIT = { react: [react, 'tsx'], vue: [vue, 'vue'], svelte: [svelte, 'svelte'], solid: [(s, d, f) => react(s, d, f, true), 'tsx'], angular: [angular, 'ts'], web: [web, 'ts'] }
 const index = { open: [], pro: [] }
+// Starting values for the docs' Customize panel: each open component without slots, its demo
+// props evaluated (state variables become constants).
+const knobs = []
+const knobImports = new Set()
 for (const [base, from, kind] of [[join(root, 'registry'), '@registry', 'open'], [join(root, 'registry/pro'), '@registry-pro', 'pro']]) {
   for (const slug of readdirSync(base).filter((s) => existsSync(join(base, s, `${s}.spec.mjs`))).sort()) {
     index[kind].push(slug)
     const spec = (await import(pathToFileURL(join(base, slug, `${slug}.spec.mjs`)).href)).default
     if (!spec.demo) continue
+    if (kind === 'open' && !spec.slots.length && !spec.demo.content && !spec.demo.slots) {
+      for (const i of spec.demo.imports ?? []) knobImports.add(i)
+      const consts = Object.entries(spec.demo.state ?? {}).map(([k, e]) => `const ${k} = ${e}; `).join('')
+      knobs.push(`  '${slug}': () => { ${consts}return { ${Object.entries(spec.demo.props ?? {}).map(([k, e]) => `${JSON.stringify(k)}: ${e}`).join(', ')} } },`)
+    }
     // The main demo, then the docs' extra demos: each overrides parts of the main one.
     const variants = [{ id: slug, d: spec.demo }, ...(docs[slug]?.demos ?? []).map((v) => ({ id: `${slug}--${v.id}`, d: variant(spec.demo, v, `${slug}--${v.id}`) }))]
     for (const { id, d } of variants) {
@@ -204,6 +213,15 @@ for (const [base, from, kind] of [[join(root, 'registry'), '@registry', 'open'],
     }
   }
 }
+writeFileSync(join(out, 'knobs.ts'), `// ${MARK}: edit registry spec, then run \`pnpm generate\`.
+// Starting props for the docs' Customize panel.
+/* eslint-disable */
+// @ts-nocheck
+${knobImports.size ? `import { ${[...knobImports].sort().join(', ')} } from './items'\n` : ''}
+export const knobs: Record<string, () => Record<string, unknown>> = {
+${knobs.join('\n')}
+}
+`)
 // The gallery lists every registry component from this.
 writeFileSync(join(out, 'index.json'), JSON.stringify(index, null, 2) + '\n')
 console.log(`demos: ${index.open.length} open, ${index.pro.length} pro`)

@@ -1,6 +1,8 @@
 /* uiverse tokens: soft & tactile. Overrides UI SDK's --ui-* tokens and adds --uv-* ones. */
 @layer uiverse {
-  :where(:root, :host) {
+  /* data-uv-scheme="light" or "dark" forces one scheme on part of a page: the tokens are declared
+     again there, because light-dark() resolves where a token is declared. */
+  :where(:root, :host, [data-uv-scheme]) {
     color-scheme: light dark;
 
     /* Warm neutrals, one indigo accent. */
@@ -51,5 +53,13 @@
       --uv-spring-bouncy-duration: 0ms;
       --uv-spring-gentle-duration: 0ms;
     }
+  }
+
+  :where([data-uv-scheme="light"]) {
+    color-scheme: light;
+  }
+
+  :where([data-uv-scheme="dark"]) {
+    color-scheme: dark;
   }
 }

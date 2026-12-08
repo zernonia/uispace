@@ -35,3 +35,16 @@
 [data-id="profile"]{--ll:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='12' cy='8' r='4'/%3E%3Cpath d='M4 21a8 8 0 0 1 16 0'/%3E%3C/svg%3E")}
 .device-demo{display:grid;align-content:start;gap:10px;padding:44px 18px 18px;background:linear-gradient(180deg,color-mix(in oklab,var(--ui-primary) 18%,var(--ui-background)),var(--ui-background) 60%);font-size:13px}.device-demo small{position:absolute;top:14px;left:26px;font-weight:600}.device-demo strong{font-size:20px}.device-demo span{color:var(--ui-muted-foreground)}.device-demo i{height:46px;border-radius:14px;background:var(--uv-raised);box-shadow:var(--uv-shadow-sm)}
 [data-device="browser"] .device-demo{padding:22px}[data-device="browser"] .device-demo small{display:none}
+
+/* Page templates: the blocks stack at full width, one under another. */
+[data-slot="template-page"] {
+  display: block;
+  width: 100%;
+  max-width: none;
+
+  & > *,
+  & > * > uv-wrapper {
+    display: block;
+    width: 100%;
+  }
+}

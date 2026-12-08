@@ -7,6 +7,8 @@ import './site.css'
 import { highlight } from 'sugar-high'
 import catalog from 'virtual:catalog'
 import docs from 'virtual:docs'
+import { setupCustomize } from './customize'
+import { promptFor } from '../prompt'
 import { FRAMEWORKS, mounter, loader, EXT, type Framework } from '../../playground/src/components/mount'
 import { parse, page, sidebar, meta, card, type Route } from './render'
 import { FRAMEWORK_LABELS, type Doc } from './catalog'
@@ -181,7 +183,8 @@ async function mountInto(el: HTMLElement, slug: string, f: Framework, bucket: ((
     const stop = mount(frame, mod)
     bucket.push(() => { try { stop() } catch {} })
     // Blocks render at desktop width and scale down to fit a card.
-    if (catalog.find((c) => c.slug === slug.split('--')[0])?.kind === 'block') {
+    const kind = catalog.find((c) => c.slug === slug.split('--')[0])?.kind
+    if (kind === 'block' || kind === 'template') {
       const fit = () => frame.style.setProperty('--fit', String(Math.min(1, el.clientWidth / 1280)))
       fit()
       const ro = new ResizeObserver(fit)
@@ -230,10 +233,18 @@ const usage = {
 // Open components only: Pro sources are not published on the site.
 const sources = import.meta.glob('../../../registry/generated/*/*.{tsx,vue,svelte,ts}', { query: '?raw', import: 'default' }) as Record<string, () => Promise<string>>
 
+const templatePages = import.meta.glob('../../../registry/generated-templates/*/*.{tsx,vue,svelte,ts}', { query: '?raw', import: 'default' }) as Record<string, () => Promise<string>>
+
 function codeFor(id: string, f: Framework, file: 'usage' | 'source') {
   const slug = id.split('--')[0]
   const entry = catalog.find((c) => c.slug === slug)!
   const ext = EXT[f]
+  // Templates: the page file, and the content file it imports.
+  if (entry.kind === 'template') {
+    if (file === 'source') return { name: 'content.ts', load: templatePages[`../../../registry/generated-templates/content/${slug}.ts`] }
+    const name = f === 'vue' ? 'Page.vue' : f === 'svelte' ? 'Page.svelte' : f === 'angular' ? 'page.component.ts' : f === 'web' ? 'page.ts' : 'Page.tsx'
+    return { name, load: templatePages[`../../../registry/generated-templates/${f}/${slug}.${ext}`] }
+  }
   if (file === 'source') {
     if (entry.pro) return null
     return { name: `${slug}.${ext}`, load: sources[`../../../registry/generated/${f}/${slug}.${ext}`] }
@@ -275,8 +286,16 @@ function enhanceDetail(root: HTMLElement) {
   const openPreview = $<HTMLAnchorElement>('[data-open-preview]', root)
   let file: 'usage' | 'source' = 'usage'
   let current = ''
+  let cz: ReturnType<typeof setupCustomize> | undefined
 
   const showCode = async () => {
+    // Customizing: the example is the code for what the panel has set.
+    if (file === 'usage' && cz?.active()) {
+      current = cz.code()
+      codeName.textContent = `example.${EXT[fw]}`
+      code.innerHTML = highlight(current)
+      return
+    }
     const spec = codeFor(slug, fw, file)
     codeName.textContent = spec ? spec.name : ''
     if (!spec) {
@@ -296,10 +315,32 @@ function enhanceDetail(root: HTMLElement) {
   const select = (next: Framework) => {
     if (openPreview) openPreview.href = `/preview/${slug}/?fw=${next}`
     stopAll(stageMounts)
-    void mountInto(stage, slug, next, stageMounts)
+    if (cz?.isOpen() && cz.refresh()) void 0
+    else void mountInto(stage, slug, next, stageMounts)
     void showCode()
   }
   onStageFw = select
+  void (async () => {
+    const doc = (await docs[slug]?.())?.default as Doc | null
+    if (!doc || !root.isConnected) return
+    cz = setupCustomize({
+      root,
+      slug,
+      name: doc.name,
+      props: doc.props,
+      events: doc.events.map((e) => e.name),
+      live: doc.live,
+      stage,
+      fw: () => fw,
+      remountDemo: () => {
+        stopAll(stageMounts)
+        void mountInto(stage, slug, fw, stageMounts)
+      },
+      keep: (stop) => stageMounts.push(stop),
+      onChange: () => void showCode(),
+      toast,
+    })
+  })()
   // Blocks: preview at desktop, tablet or phone width.
   for (const b of $$('[data-viewport]', root)) {
     b.addEventListener('click', () => {
@@ -323,6 +364,19 @@ function enhanceDetail(root: HTMLElement) {
       void showCode()
     })
   }
+  // A prompt for an AI coding agent: the registry item for this framework, as instructions.
+  $('[data-copy-ai]', root)?.addEventListener('click', async () => {
+    try {
+      const res = await fetch(`/r/${fw}/${slug}.json`)
+      if (!res.ok) throw new Error(String(res.status))
+      const item = await res.json()
+      if (cz?.active()) item.usage = cz.code()
+      const ok = await copyText(promptFor(item, fw, FRAMEWORK_LABELS[fw]))
+      toast(ok ? `Copied a ${FRAMEWORK_LABELS[fw]} prompt for your AI agent` : 'Copy failed')
+    } catch {
+      toast('The prompt is not available here yet')
+    }
+  })
   $('[data-copy-code]', root)?.addEventListener('click', async () => {
     if (!current) await showCode()
     if (!current) return toast(pro && file === 'source' ? 'The source comes with Pro' : 'Nothing to copy')
@@ -372,10 +426,11 @@ function enhanceDocs(root: HTMLElement, slug: string) {
     $<HTMLButtonElement>('[data-copy-code]', root)?.click()
   })
   $('[data-copy-markdown]', root)?.addEventListener('click', async (e) => {
+    // currentTarget is gone after the first await.
+    const label = (e.currentTarget as HTMLElement).querySelector('span')!
     const doc = (await docs[slug]?.())?.default as Doc | null
     const ok = doc ? await copyText(doc.markdown) : false
     toast(ok ? 'Copied the page as Markdown' : 'Copy failed')
-    const label = (e.currentTarget as HTMLElement).querySelector('span')!
     if (ok) {
       label.textContent = 'Copied'
       setTimeout(() => (label.textContent = 'Copy Markdown'), 1400)
@@ -517,7 +572,7 @@ function enhance(route: Route) {
   lazyPreviews(view)
   if (route.page === 'detail') enhanceDetail($('.detail', view)!)
   if (route.page === 'browse') enhanceBrowse($('.browse', view)!)
-  if (route.page === 'installation') enhanceSnippets(view)
+  if (route.page === 'installation' || route.page === 'ai') enhanceSnippets(view)
   if (route.page === 'preview') {
     const root = $('.preview-page', view)!
     void mountInto($('[data-stage]', root)!, root.dataset.slug!, fw, stageMounts)

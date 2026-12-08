@@ -12,7 +12,7 @@ export type Framework = (typeof FRAMEWORKS)[number]
 
 // uiverse's own components (demos written by scripts/generate-demos.mjs); Pro ones are marked.
 export const PRO: string[] = registry.pro
-export const ANIMATED: string[] = [...registry.pro, ...registry.open]
+export const ANIMATED: string[] = [...registry.pro, ...registry.open, ...((registry as { templates?: string[] }).templates ?? [])]
 export const PRIMITIVES: string[] = names
 export const animated: Record<Framework, Record<string, () => Promise<any>>> = {
   react: import.meta.glob('../animated/react/*.tsx'),
