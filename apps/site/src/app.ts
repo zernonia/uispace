@@ -187,12 +187,14 @@ async function mountInto(el: HTMLElement, slug: string, f: Framework, bucket: ((
     bucket.push(() => { try { stop() } catch {} })
     // Blocks render at desktop width and scale down to fit a card.
     const kind = catalog.find((c) => c.slug === slug.split('--')[0])?.kind
-    if (kind === 'block' || kind === 'template') {
+    if ((kind === 'block' && !el.classList.contains('card-preview')) || kind === 'template') {
       const fit = () => frame.style.setProperty('--fit', String(Math.min(1, el.clientWidth / 1280)))
       fit()
       const ro = new ResizeObserver(fit)
       ro.observe(el)
       bucket.push(() => ro.disconnect())
+    } else if (el.classList.contains('card-preview') && kind === 'block') {
+      bucket.push(fitCard(el, frame, 1280))
     } else if (el.classList.contains('card-preview') && kind !== 'three' && kind !== 'webgl') {
       bucket.push(fitCard(el, frame))
       // Demos that show nothing until asked: press their buttons once, so the card shows them working.
@@ -217,11 +219,15 @@ async function mountInto(el: HTMLElement, slug: string, f: Framework, bucket: ((
 // fits the card with a margin: big examples shrink, tiny ones (a badge, a key) grow a little.
 const CANVAS = 440
 const CARD_PRESS: Record<string, string[]> = { toaster: ['Show a toast', 'Show a toast', 'Show a toast'], sheet: ['Open'] }
-function fitCard(el: HTMLElement, frame: HTMLElement) {
-  el.dataset.fit = ''
+// Blocks use a desktop-wide canvas: what they draw fills the card's width, short ones sit in
+// the middle and tall ones show their top.
+function fitCard(el: HTMLElement, frame: HTMLElement, canvas = CANVAS) {
+  const block = canvas !== CANVAS
+  el.dataset.fit = block ? 'block' : ''
+  const tall = (canvas * 10.5) / 16
   const measure = () => {
     if (!frame.isConnected) return
-    const base = el.clientWidth / CANVAS
+    const base = el.clientWidth / canvas
     const now = Number(frame.style.getPropertyValue('--s')) || base
     const f = frame.getBoundingClientRect()
     let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity
@@ -246,14 +252,24 @@ function fitCard(el: HTMLElement, frame: HTMLElement) {
     // Size and offset of the content on the unscaled canvas.
     const w = (x1 - x0) / now, h = (y1 - y0) / now
     const cx = ((x0 + x1) / 2 - (f.left + f.width / 2)) / now, cy = ((y0 + y1) / 2 - (f.top + f.height / 2)) / now
+    if (block) {
+      const kw = canvas / w, kh = (tall * 0.92) / h
+      const k = Math.max(Math.min(kw * 0.97, kh), Math.min(kw, 1) * 0.72)
+      frame.style.setProperty('--s', String(base * k))
+      frame.style.setProperty('--dx', `${-cx}px`)
+      // Taller than the card: show its top; otherwise centre it.
+      const top = (y0 - f.top) / now - tall / 2
+      frame.style.setProperty('--dy', h * k > tall * 0.92 ? `${-tall / 2 + 24 / k - top}px` : `${-cy}px`)
+      return
+    }
     const room = 0.86
-    const k = Math.min(1.6, (CANVAS * room) / w, ((CANVAS * 10.5) / 16) * room / h)
+    const k = Math.min(1.6, (canvas * room) / w, (tall * room) / h)
     frame.style.setProperty('--s', String(base * k))
     // Centre what is drawn, even when it sits off-centre on the canvas.
     frame.style.setProperty('--dx', `${-cx}px`)
     frame.style.setProperty('--dy', `${-cy}px`)
   }
-  frame.style.setProperty('--s', String(el.clientWidth / CANVAS))
+  frame.style.setProperty('--s', String(el.clientWidth / canvas))
   let raf = 0
   const later = () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(measure) }
   const timers = [0, 350, 1200, 2600].map((ms) => setTimeout(later, ms))

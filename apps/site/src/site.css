@@ -3583,3 +3583,16 @@ kbd {
 .card-preview :is(.toast-demo, .sheet-demo) {
   width: 24rem;
 }
+
+/* Block cards fit like component cards, on a desktop-wide canvas (fitCard with 1280). */
+.card[data-kind="block"] .card-preview[data-fit="block"] > .frame {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 1280px;
+  height: calc(1280px * 10.5 / 16);
+  padding: 0;
+  zoom: 1;
+  translate: calc(-50% + var(--dx, 0px) * var(--s, 0.2)) calc(-50% + var(--dy, 0px) * var(--s, 0.2));
+  scale: var(--s, 0.2);
+}
