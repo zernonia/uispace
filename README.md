@@ -69,6 +69,20 @@ frame onto its own canvas. Any number of Pro components can share a page. They g
 `registry/pro/generated/`.
 Both folders move to the private Pro repo before this repo goes public.
 
+## Site
+
+`apps/site` is the public site: a landing page (`index.html`, live Pro scenes) and the full
+gallery at `/components/` (the playground's gallery code, built here). It deploys to
+Cloudflare Workers as static assets (`apps/site/wrangler.jsonc`):
+
+```sh
+pnpm build:site   # packages, then apps/site/dist
+pnpm deploy       # build:site + wrangler deploy (run `npx wrangler login` once)
+```
+
+On Cloudflare's Git integration instead: root directory `/`, build command
+`pnpm build:site`, deploy command `pnpm --filter site exec wrangler deploy`.
+
 ## Develop
 
 ```sh

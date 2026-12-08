@@ -4,7 +4,7 @@ import react from '@vitejs/plugin-react'
 import { svelte } from '@sveltejs/vite-plugin-svelte'
 import solid from '@solidjs/vite-plugin'
 import { fileURLToPath } from 'node:url'
-import { angularJitSignals } from './vite-angular-jit'
+import { angularJitSignals } from './vite-angular-jit.ts'
 
 export default defineConfig({
   base: './',
@@ -22,7 +22,7 @@ export default defineConfig({
     react({ include: [/src\/(motion|gestures|components|animated)\/react\/.*\.tsx$/, /registry\/(pro\/)?generated\/react\/.*\.tsx$/] }),
     svelte(),
     // @ui-sdk/solid ships JSX (.jsx in dist), so Solid's compiler must see it too.
-    solid({ include: ['src/motion/solid/**', 'src/gestures/solid/**', 'src/components/solid/**', 'src/animated/solid/**', /registry\/(pro\/)?generated\/solid\/.*\.tsx$/, /@ui-sdk\/solid\/dist\/.*\.jsx$/], exclude: [] }),
+    solid({ include: [/apps\/playground\/src\/(motion|gestures|components|animated)\/solid\//, /registry\/(pro\/)?generated\/solid\/.*\.tsx$/, /@ui-sdk\/solid\/dist\/.*\.jsx$/], exclude: [] }),
   ],
   build: {
     target: 'es2022',

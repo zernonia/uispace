@@ -1,0 +1,12 @@
+{
+  // Static site on Cloudflare Workers (assets only, no Worker code).
+  // Build first: `pnpm build && pnpm --filter site build`, then `pnpm --filter site exec wrangler deploy`.
+  "$schema": "../../node_modules/wrangler/config-schema.json",
+  "name": "uiverse",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "404-page",
+    "html_handling": "auto-trailing-slash"
+  }
+}

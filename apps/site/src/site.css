@@ -1,0 +1,85 @@
+/* Landing page chrome. The live scenes are styled by @uiverse/pro. */
+:root {
+  color-scheme: dark;
+  --ink: #ece9ff;
+  --dim: color-mix(in oklab, var(--ink) 62%, transparent);
+  --line: color-mix(in oklab, var(--ink) 12%, transparent);
+  --page: oklch(0.15 0.015 280);
+  --card: oklch(0.19 0.02 280);
+  --accent: oklch(0.72 0.17 290);
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--page); color: var(--ink); font: 16px/1.6 Inter, ui-sans-serif, system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+a { color: inherit; }
+h1, h2, h3 { letter-spacing: -0.03em; line-height: 1.08; margin: 0; }
+.eyebrow { margin: 0 0 14px; color: var(--dim); font-size: 13px; font-weight: 500; letter-spacing: 0.04em; }
+
+.nav { position: fixed; inset: 0 0 auto; z-index: 10; display: flex; align-items: center; justify-content: space-between; padding: 16px max(4vw, 20px); backdrop-filter: blur(14px); background: color-mix(in oklab, var(--page) 55%, transparent); border-bottom: 1px solid var(--line); }
+.logo { font-weight: 700; font-size: 18px; text-decoration: none; letter-spacing: -0.02em; }
+.nav nav { display: flex; gap: 22px; font-size: 14px; }
+.nav nav a { text-decoration: none; color: var(--dim); }
+.nav nav a:hover { color: var(--ink); }
+
+.hero[data-slot] { min-height: min(92vh, 860px); border-radius: 0; place-items: end start; }
+.hero-inner { max-width: 1200px; width: 100%; margin: 0 auto; padding: 0 max(4vw, 20px) clamp(56px, 10vh, 110px) !important; }
+.hero h1 { font-size: clamp(44px, 7.4vw, 104px); font-weight: 650; text-shadow: 0 2px 40px rgb(0 0 0 / 0.35); }
+.hero .lede { max-width: 34rem; margin: 22px 0 32px; font-size: clamp(17px, 1.5vw, 20px); color: color-mix(in oklab, white 82%, transparent); }
+.hero .eyebrow { color: color-mix(in oklab, white 75%, transparent); }
+.ctas { display: flex; flex-wrap: wrap; gap: 12px; pointer-events: auto; }
+.btn { display: inline-flex; align-items: center; padding: 12px 20px; border-radius: 12px; font-weight: 600; font-size: 15px; text-decoration: none; transition: transform 0.2s, background 0.2s; }
+.btn:hover { transform: translateY(-1px); }
+.btn.primary { background: white; color: #12101c; box-shadow: 0 8px 30px rgb(0 0 0 / 0.3); }
+.btn.ghost { background: color-mix(in oklab, white 12%, transparent); color: white; box-shadow: inset 0 0 0 1px color-mix(in oklab, white 22%, transparent); backdrop-filter: blur(8px); }
+
+.frameworks { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 36px; padding: 28px max(4vw, 20px); border-bottom: 1px solid var(--line); color: var(--dim); font-weight: 600; font-size: 15px; }
+
+section.how, section.pro, section.pricing { max-width: 1200px; margin: 0 auto; padding: clamp(72px, 11vw, 140px) max(4vw, 20px) 0; }
+.how { display: grid; grid-template-columns: 1.1fr 1fr; gap: clamp(32px, 6vw, 80px); align-items: center; }
+.how h2, .section-head h2 { font-size: clamp(32px, 4.2vw, 52px); font-weight: 650; }
+.how p, .section-head p { color: var(--dim); font-size: 17px; max-width: 38rem; }
+.points { list-style: none; padding: 0; margin: 28px 0 0; display: grid; gap: 14px; }
+.points li { padding: 16px 18px; border-radius: 14px; background: var(--card); border: 1px solid var(--line); color: var(--dim); }
+.points b { color: var(--ink); display: block; font-weight: 600; }
+
+.diagram { margin: 0; display: grid; gap: 18px; justify-items: center; }
+.core { width: 100%; padding: 26px; border-radius: 20px; text-align: center; font: 600 18px ui-monospace, monospace; background: radial-gradient(120% 140% at 50% 0%, color-mix(in oklab, var(--accent) 40%, transparent), var(--card)); border: 1px solid color-mix(in oklab, var(--accent) 40%, transparent); box-shadow: 0 20px 60px -20px color-mix(in oklab, var(--accent) 50%, transparent); }
+.core small { display: block; margin-top: 6px; font: 500 13px Inter, sans-serif; color: var(--dim); }
+.adapters { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; width: 100%; position: relative; }
+.adapters::before { content: ''; position: absolute; left: 50%; top: -18px; height: 18px; border-left: 1px dashed var(--line); }
+.adapters span { padding: 12px; text-align: center; border-radius: 12px; background: var(--card); border: 1px solid var(--line); font-weight: 600; font-size: 14px; }
+
+.section-head { margin-bottom: 36px; }
+.tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.tile[data-slot] { min-height: 280px; text-decoration: none; color: white; border: 1px solid var(--line); transition: transform 0.3s, border-color 0.3s; }
+.tile[data-slot]:hover { border-color: color-mix(in oklab, var(--accent) 50%, transparent); }
+.tile b { display: block; font-size: 17px; }
+.tile span[data-slot] { font-size: 13px; color: color-mix(in oklab, white 70%, transparent); text-shadow: 0 1px 10px rgb(0 0 0 / 0.5); }
+.more { margin: 24px 0 0; text-align: center; }
+.more a { color: var(--accent); text-decoration: none; font-weight: 600; }
+
+.plans { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; max-width: 860px; }
+.plan { padding: 30px; border-radius: 20px; background: var(--card); border: 1px solid var(--line); display: grid; gap: 14px; align-content: start; }
+.plan h3 { font-size: 20px; }
+.price { margin: 0; font-size: 44px; font-weight: 650; letter-spacing: -0.03em; }
+.price small { font-size: 14px; font-weight: 500; color: var(--dim); letter-spacing: 0; }
+.plan ul { margin: 0 0 8px; padding: 0 0 0 18px; color: var(--dim); display: grid; gap: 6px; }
+.plan .btn { justify-self: start; }
+.plan.featured { border-color: color-mix(in oklab, var(--accent) 55%, transparent); background: radial-gradient(140% 100% at 100% 0%, color-mix(in oklab, var(--accent) 22%, transparent), var(--card)); }
+
+.footer { max-width: 1200px; margin: clamp(80px, 10vw, 130px) auto 0; padding: 28px max(4vw, 20px) 40px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; border-top: 1px solid var(--line); color: var(--dim); font-size: 14px; }
+
+@media (max-width: 860px) {
+  .how { grid-template-columns: 1fr; }
+  .tiles { grid-template-columns: repeat(2, 1fr); }
+  .plans { grid-template-columns: 1fr; }
+  .nav nav a:not(:first-child):not(:last-child) { display: none; }
+}
+@media (max-width: 560px) { .tiles { grid-template-columns: 1fr; } }
+
+/* Scrims keep text readable over the brightest frames (above the canvas, below the copy). */
+.hero::after, .tile::after { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+.hero::after { background: linear-gradient(90deg, rgb(12 10 24 / 0.6), transparent 70%), linear-gradient(0deg, rgb(12 10 24 / 0.55), transparent 55%); }
+.tile::after { background: linear-gradient(0deg, rgb(8 8 14 / 0.7), transparent 45%); }
+.pricing .section-head { text-align: center; }
+.pricing .plans { margin: 0 auto; }

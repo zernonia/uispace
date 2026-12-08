@@ -6,3 +6,4 @@ dist
 tests/e2e/.artifacts
 .svelte-kit
 apps/playground/.check
+.wrangler
