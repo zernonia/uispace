@@ -4,17 +4,19 @@
   color-scheme: light;
   --bg: #fafaf9;
   --panel: #ffffff;
-  --side: #f4f4f2;
-  --sunk: #f1f1ef;
-  --line: #e4e4e1;
-  --line-2: #d6d6d2;
-  --text: #18181b;
-  --dim: #66666e;
-  --faint: #9a9aa1;
-  --pro: #a8701a;
-  --invert: #18181b;
+  --side: #f5f5f4;
+  --sunk: #f2f1ef;
+  --line: #e7e5e4;
+  --line-2: #d6d3d1;
+  --text: #1c1917;
+  --dim: #57534e;
+  --faint: #a8a29e;
+  --pro: #a16207;
+  --invert: #1c1917;
   --invert-text: #fafaf9;
-  --mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  --sans: 'Geist', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --mono: 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  --ui-font-sans: var(--sans);
   --radius: 10px;
   --sh-class: #6b47d6;
   --sh-identifier: #18181b;
@@ -29,18 +31,27 @@
 
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --bg: #0e0e10;
-  --panel: #131316;
-  --side: #111113;
-  --sunk: #0b0b0d;
-  --line: #222227;
-  --line-2: #2e2e35;
-  --text: #ececef;
-  --dim: #8e8e98;
-  --faint: #5e5e67;
-  --pro: #d9a957;
-  --invert: #ececef;
-  --invert-text: #111113;
+  /* Stone: warm greys instead of blue-black. */
+  --bg: #1c1917;
+  --panel: #221e1c;
+  --side: #181513;
+  --sunk: #151210;
+  --line: #2e2926;
+  --line-2: #44403c;
+  --text: #f5f5f4;
+  --dim: #a8a29e;
+  --faint: #78716c;
+  --pro: #e0b263;
+  --invert: #f5f5f4;
+  --invert-text: #1c1917;
+  /* The components' own theme, in the same stone. */
+  --ui-background: #211d1b;
+  --ui-foreground: #f5f5f4;
+  --ui-muted: #262220;
+  --ui-muted-foreground: #a8a29e;
+  --ui-border: #36312d;
+  --ui-input: #4a4541;
+  --uv-raised: #2a2624;
   --sh-class: #b9a3ff;
   --sh-identifier: #ececef;
   --sh-sign: #7c7c86;
@@ -64,7 +75,7 @@ body {
 body {
   background: var(--bg);
   color: var(--text);
-  font: 13px/1.6 var(--mono);
+  font: 14px/1.6 var(--sans);
   -webkit-font-smoothing: antialiased;
 }
 
@@ -76,8 +87,8 @@ h1,
 h2,
 h3 {
   margin: 0;
-  font-weight: 500;
-  letter-spacing: -0.01em;
+  font-weight: 600;
+  letter-spacing: -0.02em;
 }
 
 [hidden] {
@@ -388,7 +399,7 @@ h3 {
     border-radius: 6px;
     background: none;
     color: var(--dim);
-    font: 12px var(--mono);
+    font: 12px var(--sans);
     cursor: pointer;
 
     &[aria-checked="true"] {
@@ -396,6 +407,31 @@ h3 {
       color: var(--invert-text);
     }
   }
+}
+
+/* Framework switch: the same choice everywhere (previews, code, cards). */
+.side-fw {
+  margin: 0 14px 6px;
+}
+
+.side-fw .seg {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  width: 100%;
+
+  & button {
+    padding: 4px 0;
+  }
+}
+
+.fw-icon {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin-right: 6px;
+  border-radius: 50%;
+  background: var(--fw);
+  vertical-align: 1px;
 }
 
 /* ---------------------------------------------------------------- pages */
@@ -471,6 +507,21 @@ h3 {
   }
 }
 
+.fw-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  align-items: center;
+  margin-top: 14px;
+  color: var(--faint);
+  font-size: 13px;
+}
+
+.fw-switch button {
+  display: inline-flex;
+  align-items: center;
+}
+
 .browse-tools {
   display: flex;
   gap: 8px;
@@ -494,7 +545,7 @@ h3 {
     border-radius: 6px;
     background: none;
     color: var(--dim);
-    font: 12px var(--mono);
+    font: 12px var(--sans);
     white-space: nowrap;
     cursor: pointer;
     transition: color 120ms ease;
@@ -549,7 +600,7 @@ h3 {
 /* Previews use the components' own type, not the site's mono. */
 .card-preview,
 .stage-preview {
-  font: 14px/1.5 var(--ui-font-sans, Inter, system-ui, sans-serif);
+  font: 14px/1.5 var(--sans);
   -webkit-font-smoothing: antialiased;
 }
 
@@ -660,6 +711,7 @@ h3 {
 
   & .tag-pro,
   & .tag-free {
+    font-family: var(--mono);
     border-color: color-mix(in oklab, var(--pro) 55%, transparent);
     color: var(--pro);
   }
@@ -718,7 +770,7 @@ h3 {
   border-radius: 8px;
   background: var(--panel);
   color: var(--dim);
-  font: 12px var(--mono);
+  font: 12px var(--sans);
   text-decoration: none;
   cursor: pointer;
   transition: border-color 120ms ease, color 120ms ease, translate 120ms ease;
@@ -822,7 +874,7 @@ h3 {
     border-radius: 6px;
     background: none;
     color: var(--dim);
-    font: 12px var(--mono);
+    font: 12px var(--sans);
     cursor: pointer;
 
     &[aria-selected="true"] {
@@ -908,7 +960,7 @@ h3 {
 
   & code {
     color: var(--text);
-    font: 12px var(--mono);
+    font: 12.5px var(--mono);
   }
 
   & td:nth-child(2) code {
@@ -1076,7 +1128,7 @@ h3 {
   border-radius: 6px;
   background: var(--panel);
   color: var(--dim);
-  font: 11px var(--mono);
+  font: 11px var(--sans);
   cursor: pointer;
 }
 
@@ -1289,7 +1341,22 @@ h3 {
     width: 100%;
   }
 
-  .browse-tools {
+  .fw-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  align-items: center;
+  margin-top: 14px;
+  color: var(--faint);
+  font-size: 13px;
+}
+
+.fw-switch button {
+  display: inline-flex;
+  align-items: center;
+}
+
+.browse-tools {
     width: 100%;
   }
 }

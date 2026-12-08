@@ -23,6 +23,31 @@ const setFw = (next: Framework) => {
   fw = next
   try { localStorage.setItem('uv-fw', next) } catch {}
 }
+const syncFwButtons = () => {
+  for (const b of document.querySelectorAll<HTMLElement>('button[data-fw]')) b.setAttribute('aria-pressed', String(b.dataset.fw === fw))
+}
+
+// One framework choice for the whole site: switching it re-mounts every preview in it.
+document.addEventListener('click', (e) => {
+  const b = (e.target as Element).closest?.<HTMLElement>('button[data-fw]')
+  if (!b || b.dataset.fw === fw) return
+  setFw(b.dataset.fw as Framework)
+  syncFwButtons()
+  observer?.disconnect()
+  observer = undefined
+  stopAll(cards)
+  for (const el of document.querySelectorAll<HTMLElement>('[data-preview]')) {
+    delete el.dataset.mounted
+    el.innerHTML = '<span class="card-loading" aria-hidden="true"></span>'
+  }
+  lazyPreviews(document)
+  onStageFw?.(fw)
+  const url = new URL(location.href)
+  if (url.searchParams.has('fw')) {
+    url.searchParams.set('fw', fw)
+    history.replaceState(history.state, '', url)
+  }
+})
 
 // ---------------------------------------------------------------- mounting previews
 
@@ -31,10 +56,13 @@ const getMounter = (f: Framework) => {
   if (!mounters.has(f)) mounters.set(f, mounter(f))
   return mounters.get(f)!
 }
-let cleanups: (() => void)[] = []
+// Live mounts, kept apart so the stage can change framework without touching the cards.
+const cards: (() => void)[] = []
+const stageMounts: (() => void)[] = []
 let observer: IntersectionObserver | undefined
+let onStageFw: ((f: Framework) => void) | undefined
 
-async function mountInto(el: HTMLElement, slug: string, f: Framework) {
+async function mountInto(el: HTMLElement, slug: string, f: Framework, bucket: (() => void)[]) {
   const load = loader(f, slug)
   el.replaceChildren()
   const frame = document.createElement('div')
@@ -51,7 +79,7 @@ async function mountInto(el: HTMLElement, slug: string, f: Framework) {
     const mod = await load()
     if (!frame.isConnected) return
     const stop = mount(frame, mod)
-    cleanups.push(() => { try { stop() } catch {} })
+    bucket.push(() => { try { stop() } catch {} })
     el.dataset.mounted = f
   } catch (error) {
     frame.textContent = 'This preview failed to load.'
@@ -59,12 +87,17 @@ async function mountInto(el: HTMLElement, slug: string, f: Framework) {
   }
 }
 
+const stopAll = (list: (() => void)[]) => { for (const stop of list.splice(0)) stop() }
+
 function teardown() {
   observer?.disconnect()
-  for (const stop of cleanups.splice(0)) stop()
+  observer = undefined
+  onStageFw = undefined
+  stopAll(cards)
+  stopAll(stageMounts)
 }
 
-// Cards mount their previews (as Web Components, the lightest) once they come near the screen.
+// Cards mount their previews, in the chosen framework, once they come near the screen.
 function lazyPreviews(root: ParentNode) {
   observer ??= new IntersectionObserver(
     (entries) => {
@@ -72,7 +105,7 @@ function lazyPreviews(root: ParentNode) {
         if (!entry.isIntersecting) continue
         const el = entry.target as HTMLElement
         observer!.unobserve(el)
-        void mountInto(el, el.dataset.preview!, 'web')
+        void mountInto(el, el.dataset.preview!, fw, cards)
       }
     },
     { rootMargin: '300px' },
@@ -152,14 +185,12 @@ function enhanceDetail(root: HTMLElement) {
     code.innerHTML = highlight(current)
   }
   const select = (next: Framework) => {
-    setFw(next)
-    for (const b of $$('[data-fw]', root)) b.setAttribute('aria-pressed', String(b.dataset.fw === next))
     if (openPreview) openPreview.href = `/preview/${slug}/?fw=${next}`
-    for (const stop of cleanups.splice(0)) stop()
-    void mountInto(stage, slug, next)
+    stopAll(stageMounts)
+    void mountInto(stage, slug, next, stageMounts)
     void showCode()
   }
-  for (const b of $$('[data-fw]', root)) b.addEventListener('click', () => select(b.dataset.fw as Framework))
+  onStageFw = select
   for (const b of $$('button[data-view]', root)) {
     b.addEventListener('click', () => {
       const v = b.dataset.view!
@@ -207,7 +238,7 @@ function enhanceBrowse(root: HTMLElement) {
     }
     let list = catalog.filter((c) => (!route.kind || c.kind === route.kind) && (!q || `${c.title} ${c.slug} ${c.description} ${c.kind}`.toLowerCase().includes(q)))
     if (sort === 'az') list = [...list].sort((a, b) => a.title.localeCompare(b.title))
-    for (const stop of cleanups.splice(0)) stop()
+    stopAll(cards)
     observer?.disconnect()
     observer = undefined
     for (const el of $$('[data-preview][data-mounted]', body)) delete el.dataset.mounted
@@ -241,13 +272,14 @@ function enhanceSnippets(root: HTMLElement) {
 }
 
 function enhance(route: Route) {
+  syncFwButtons()
   lazyPreviews(view)
   if (route.page === 'detail') enhanceDetail($('.detail', view)!)
   if (route.page === 'browse') enhanceBrowse($('.browse', view)!)
   if (route.page === 'installation') enhanceSnippets(view)
   if (route.page === 'preview') {
     const root = $('.preview-page', view)!
-    void mountInto($('[data-stage]', root)!, root.dataset.slug!, fw)
+    void mountInto($('[data-stage]', root)!, root.dataset.slug!, fw, stageMounts)
   }
 }
 

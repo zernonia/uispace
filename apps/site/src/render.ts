@@ -55,6 +55,16 @@ export function meta(catalog: Entry[], route: Route) {
   return { title: 'uiverse · Motion-first components, Three.js shaders and WebGL for every framework', description: `${count} components (motion, UI, WebGL and Three.js shaders) that work the same in React, Vue, Svelte, Solid, Angular and Web Components.` }
 }
 
+// ---------------------------------------------------------------- framework switch
+
+const FW_COLORS: Record<string, string> = { react: '#58c4dc', vue: '#42b883', svelte: '#ff3e00', solid: '#4f88c6', angular: '#e23237', web: '#e0b63e' }
+
+/** The framework toggle; the browser marks the chosen one (it is remembered per visitor). */
+export const fwSwitch = (label = 'Framework') =>
+  `<div class="seg fw-switch" role="group" aria-label="${label}">${Object.entries(FRAMEWORK_LABELS)
+    .map(([id, name]) => `<button type="button" data-fw="${id}" aria-pressed="${id === 'react'}"><span class="fw-icon" style="--fw:${FW_COLORS[id]}" aria-hidden="true"></span>${name}</button>`)
+    .join('')}</div>`
+
 // ---------------------------------------------------------------- sidebar
 
 export function sidebar(catalog: Entry[], route: Route) {
@@ -79,6 +89,7 @@ export function sidebar(catalog: Entry[], route: Route) {
     <input id="side-search" type="search" placeholder="Search..." autocomplete="off" aria-label="Search components">
     <kbd>⌘ K</kbd>
   </label>
+  <div class="side-fw">${fwSwitch()}</div>
   <nav class="side-nav" aria-label="Site">
     <p class="side-heading">Documentation</p>
     ${doc('Browse', '/', route.page === 'browse' && !route.kind && !route.q)}
@@ -133,7 +144,7 @@ export function browse(catalog: Entry[], route: Extract<Route, { page: 'browse' 
         return `<section class="shelf"><header class="shelf-head"><h2>${k.latest}</h2><a href="${href.browse(k.id)}">View all ${items.length} ↗</a></header>${grid(items.slice(0, 4))}</section>`
       }).join('')
   return `<div class="page browse">
-    <header class="page-head">${head}<div class="head-row">${chips}${search}</div></header>
+    <header class="page-head">${head}<div class="head-row">${chips}${search}</div><div class="fw-row"><span>Previews and code in</span>${fwSwitch('Preview framework')}</div></header>
     <div id="browse-body" data-mode="${route.kind ? 'kind' : 'shelves'}">${body}</div>
     <div id="browse-results" hidden></div>
   </div>`
@@ -149,7 +160,6 @@ export function detail(catalog: Entry[], slug: string) {
   if (!e) return missing()
   const k = kindOf(e.kind)
   const related = catalog.filter((c) => c.kind === e.kind && c.slug !== e.slug).slice(0, 4)
-  const fws = Object.entries(FRAMEWORK_LABELS).map(([id, label]) => `<button type="button" data-fw="${id}" aria-pressed="${id === 'react'}">${label}</button>`).join('')
   const api = [
     e.props.length ? `<h3>Props</h3>${table(['Prop', 'Type', ''], e.props.map((p) => [`<code>${p.name}</code>`, `<code>${esc(p.type)}</code>`, p.optional ? '<span class="muted">optional</span>' : '<span class="req">required</span>']))}` : '',
     e.events.length ? `<h3>Events</h3>${table(['Event', 'Payload'], e.events.map((v) => [`<code>${v.name}</code>`, `<code>${esc(v.type)}</code>`]))}` : '',
@@ -169,7 +179,7 @@ export function detail(catalog: Entry[], slug: string) {
       </div>
     </header>
     <div class="stage-bar">
-      <div class="seg" role="group" aria-label="Framework">${fws}</div>
+      ${fwSwitch()}
       <div class="seg" role="group" aria-label="View"><button type="button" data-view="preview" aria-pressed="true">Preview</button><button type="button" data-view="code" aria-pressed="false">Code</button></div>
     </div>
     <section class="stage" data-view="preview">
