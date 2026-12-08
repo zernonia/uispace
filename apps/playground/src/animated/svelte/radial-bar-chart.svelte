@@ -1,0 +1,12 @@
+<script lang="ts">
+  // Generated from the spec demo: edit registry spec, then run `pnpm generate`.
+  import RadialBarChart from '@registry/svelte/radial-bar-chart.svelte'
+  import { goals, shuffleGoals } from '../items'
+
+  let data = $state(goals)
+</script>
+
+<div data-slot="stack">
+  <RadialBarChart data={data} label={'On track'} />
+  <div data-slot="controls"><button type="button" onclick={() => (data = shuffleGoals(data))}>New data</button></div>
+</div>

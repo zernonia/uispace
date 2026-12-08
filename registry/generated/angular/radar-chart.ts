@@ -1,0 +1,85 @@
+// Generated from registry/radar-chart/radar-chart.spec.mjs: edit the spec, then run `pnpm generate`.
+// Series as shapes over shared axes: they grow out from the centre, morph to new data, hide from the legend, and the axis under the pointer shows each value.
+
+import { afterNextRender, ChangeDetectorRef, Component, contentChild, DestroyRef, ElementRef, effect, inject, input, output, signal, TemplateRef } from '@angular/core'
+import { NgTemplateOutlet } from '@angular/common'
+import { createRadarChart, type ChartSeries, type ChartRow } from '@uiverse/core/radar-chart'
+
+@Component({
+  selector: 'uv-radar-chart',
+  imports: [NgTemplateOutlet],
+  host: { style: 'display: contents' },
+  template: `
+    <figure data-slot="radar-chart">
+      <div data-slot="radar-chart-legend" role="group" aria-label="Series">
+        @for (l of state().legend; track l.id) {
+          <button type="button" data-slot="radar-chart-legend-item" [attr.aria-pressed]="l.on ? 'true' : 'false'" (click)="controller.toggle(l.id)" [style.--c]="l.color">
+            <span data-slot="radar-chart-swatch" aria-hidden="true"></span>
+            {{ l.label }}
+          </button>
+        }
+      </div>
+      <div data-slot="radar-chart-plot" tabindex="0" role="img" [attr.aria-label]="state().summary">
+        <svg data-slot="radar-chart-svg" viewBox="0 0 200 200" aria-hidden="true">
+          @for (r of state().rings; track r.id) {
+            <polygon data-slot="radar-chart-ring" [attr.points]="r.points"></polygon>
+          }
+          @for (s of state().spokes; track s.id) {
+            <line data-slot="radar-chart-spoke" x1="100" y1="100" [attr.x2]="s.x2" [attr.y2]="s.y2"></line>
+          }
+          @for (sh of state().shapes; track sh.id) {
+            <g data-slot="radar-chart-shape" [attr.data-off]="sh.on ? undefined : ''" [style.--c]="sh.color">
+              <polygon [attr.points]="sh.points"></polygon>
+              @for (d of sh.dots; track d.id) {
+                <circle data-slot="radar-chart-dot" r="3" [attr.cx]="d.cx" [attr.cy]="d.cy" [attr.data-active]="d.active ? '' : undefined"></circle>
+              }
+            </g>
+          }
+        </svg>
+        @for (a of state().axes; track a.id) {
+          <span data-slot="radar-chart-axis" aria-hidden="true" [attr.data-align]="a.align" [attr.data-active]="a.active ? '' : undefined" [style.--x]="a.x" [style.--y]="a.y">{{ a.label }}</span>
+        }
+        @if (state().tip) {
+          <div data-slot="radar-chart-tip" aria-hidden="true">
+            <small>{{ state().tip?.label ?? '' }}</small>
+            @for (r of (state().tip?.rows ?? []); track r.id) {
+              <p data-slot="radar-chart-tip-row" [style.--c]="r.color">
+                <i aria-hidden="true"></i>
+                <span>{{ r.label }}</span>
+                <b>{{ r.value }}</b>
+              </p>
+            }
+          </div>
+        }
+      </div>
+    </figure>
+  `,
+})
+export class RadarChart {
+  readonly series = input.required<ChartSeries[]>()
+  readonly data = input.required<ChartRow[]>()
+  readonly max = input<number>()
+  readonly format = input<Intl.NumberFormatOptions>()
+
+  protected readonly controller = createRadarChart({
+    series: [] as ChartSeries[],
+    data: [] as ChartRow[],
+    max: undefined,
+    format: undefined,
+  })
+  protected readonly state = signal(this.controller.getState())
+
+  constructor() {
+    const unsubscribe = this.controller.subscribe(() => this.state.set(this.controller.getState()))
+    const host: HTMLElement = inject(ElementRef).nativeElement
+    effect(() => this.controller.setSeries(this.series()))
+    effect(() => this.controller.setData(this.data()))
+    effect(() => this.controller.setMax(this.max()))
+    effect(() => this.controller.setFormat(this.format()))
+    afterNextRender(() => this.controller.mount(host.querySelector<HTMLElement>('[data-slot="radar-chart"]')!))
+    inject(DestroyRef).onDestroy(() => {
+      unsubscribe()
+      this.controller.destroy()
+    })
+  }
+}

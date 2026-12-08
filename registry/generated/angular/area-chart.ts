@@ -1,0 +1,90 @@
+// Generated from registry/area-chart/area-chart.spec.mjs: edit the spec, then run `pnpm generate`.
+// Series as soft areas, stacked or overlapping: they grow from the baseline, morph to new data, hide from the legend, and a crosshair glides between points.
+
+import { afterNextRender, ChangeDetectorRef, Component, contentChild, DestroyRef, ElementRef, effect, inject, input, output, signal, TemplateRef } from '@angular/core'
+import { NgTemplateOutlet } from '@angular/common'
+import { createAreaChart, type ChartSeries, type ChartRow } from '@uiverse/core/area-chart'
+
+@Component({
+  selector: 'uv-area-chart',
+  imports: [NgTemplateOutlet],
+  host: { style: 'display: contents' },
+  template: `
+    <figure data-slot="area-chart">
+      <div data-slot="area-chart-legend" role="group" aria-label="Series">
+        @for (l of state().legend; track l.id) {
+          <button type="button" data-slot="area-chart-legend-item" [attr.aria-pressed]="l.on ? 'true' : 'false'" (click)="controller.toggle(l.id)" [style.--c]="l.color">
+            <span data-slot="area-chart-swatch" aria-hidden="true"></span>
+            {{ l.label }}
+          </button>
+        }
+      </div>
+      <div data-slot="area-chart-plot" tabindex="0" role="img" [attr.aria-label]="state().summary">
+        @for (tick of state().ticks; track tick.id) {
+          <span data-slot="area-chart-tick" aria-hidden="true" [style.--y]="tick.y + '%'">{{ tick.label }}</span>
+        }
+        <svg data-slot="area-chart-svg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+          @for (p of state().paths; track p.id) {
+            <g data-slot="area-chart-series" [attr.data-off]="p.on ? undefined : ''" [style.--c]="p.color">
+              <path data-slot="area-chart-area" [attr.d]="p.area"></path>
+              <path data-slot="area-chart-line" [attr.d]="p.line"></path>
+            </g>
+          }
+        </svg>
+        @if (state().tip) {
+          <div data-slot="area-chart-cursor" aria-hidden="true" [attr.data-side]="state().tip?.side ?? 'right'" [style.--x]="(state().tip?.x ?? 0) + '%'">
+            @for (r of (state().tip?.rows ?? []); track r.id) {
+              <span data-slot="area-chart-dot" [style.--y]="r.y + '%'" [style.--c]="r.color"></span>
+            }
+            <div data-slot="area-chart-tip">
+              <small>{{ state().tip?.label ?? '' }}</small>
+              @for (r of (state().tip?.rows ?? []); track r.id) {
+                <p data-slot="area-chart-tip-row" [style.--c]="r.color">
+                  <i aria-hidden="true"></i>
+                  <span>{{ r.label }}</span>
+                  <b>{{ r.value }}</b>
+                </p>
+              }
+            </div>
+          </div>
+        }
+      </div>
+      <div data-slot="area-chart-labels" aria-hidden="true">
+        @for (l of state().labels; track l.id) {
+          <span data-slot="area-chart-label" [attr.data-edge]="l.edge" [attr.data-minor]="l.minor ? '' : undefined" [style.--x]="l.x + '%'">{{ l.label }}</span>
+        }
+      </div>
+    </figure>
+  `,
+})
+export class AreaChart {
+  readonly series = input.required<ChartSeries[]>()
+  readonly data = input.required<ChartRow[]>()
+  readonly stacked = input<boolean>()
+  readonly curve = input<'smooth' | 'linear'>()
+  readonly format = input<Intl.NumberFormatOptions>()
+
+  protected readonly controller = createAreaChart({
+    series: [] as ChartSeries[],
+    data: [] as ChartRow[],
+    stacked: undefined,
+    curve: undefined,
+    format: undefined,
+  })
+  protected readonly state = signal(this.controller.getState())
+
+  constructor() {
+    const unsubscribe = this.controller.subscribe(() => this.state.set(this.controller.getState()))
+    const host: HTMLElement = inject(ElementRef).nativeElement
+    effect(() => this.controller.setSeries(this.series()))
+    effect(() => this.controller.setData(this.data()))
+    effect(() => this.controller.setStacked(this.stacked()))
+    effect(() => this.controller.setCurve(this.curve()))
+    effect(() => this.controller.setFormat(this.format()))
+    afterNextRender(() => this.controller.mount(host.querySelector<HTMLElement>('[data-slot="area-chart"]')!))
+    inject(DestroyRef).onDestroy(() => {
+      unsubscribe()
+      this.controller.destroy()
+    })
+  }
+}

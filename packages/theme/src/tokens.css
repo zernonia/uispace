@@ -13,6 +13,15 @@
     --ui-border: light-dark(oklch(0.915 0.008 80), oklch(0.3 0.012 275));
     --ui-input: light-dark(oklch(0.66 0.012 70), oklch(0.56 0.014 275));
     --uv-track: light-dark(oklch(0.86 0.008 80), oklch(0.36 0.012 275));
+
+    /* Chart series: distinct hues, each at least 3:1 against the background in both schemes. */
+    --uv-chart-1: var(--ui-primary);
+    --uv-chart-2: light-dark(oklch(0.56 0.11 200), oklch(0.78 0.12 200));
+    --uv-chart-3: light-dark(oklch(0.6 0.15 55), oklch(0.8 0.14 70));
+    --uv-chart-4: light-dark(oklch(0.55 0.2 355), oklch(0.74 0.16 355));
+    --uv-chart-5: light-dark(oklch(0.54 0.13 150), oklch(0.78 0.15 150));
+    --uv-chart-6: light-dark(oklch(0.52 0.05 260), oklch(0.75 0.04 260));
+    --uv-chart-grid: color-mix(in oklab, var(--ui-foreground) 11%, transparent);
     --ui-primary: light-dark(oklch(0.53 0.2 277), oklch(0.68 0.16 277));
     --ui-primary-foreground: light-dark(oklch(0.99 0.004 277), oklch(0.2 0.04 277));
     --ui-destructive: light-dark(oklch(0.58 0.2 25), oklch(0.7 0.17 23));

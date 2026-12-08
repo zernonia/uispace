@@ -463,3 +463,66 @@ export const cookieKinds = [
   { id: 'analytics', label: 'Analytics', text: 'Anonymous counts of what people use.', on: true },
   { id: 'marketing', label: 'Marketing', text: 'Measures which campaigns bring people here.' },
 ]
+
+// Charts
+export const trafficSeries = [{ id: 'organic', label: 'Organic' }, { id: 'paid', label: 'Paid' }, { id: 'referral', label: 'Referral' }]
+export const trafficRows = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'].map((label, i) => ({
+  label,
+  values: { organic: Math.round(1800 + i * 210 + Math.sin(i * 1.3) * 380), paid: Math.round(900 + Math.cos(i * 0.9) * 260 + i * 40), referral: Math.round(420 + Math.sin(i * 0.7 + 1) * 160 + i * 25) },
+}))
+export const shuffleRows = <T extends { values: Record<string, number> }>(rows: T[]) => rows.map((r) => ({ ...r, values: Object.fromEntries(Object.entries(r.values).map(([k, v]) => [k, Math.max(0, Math.round(v * (0.55 + Math.random() * 0.9)))])) }))
+export const revenueSeries = [{ id: 'subscriptions', label: 'Subscriptions' }, { id: 'services', label: 'Services' }, { id: 'marketplace', label: 'Marketplace' }]
+export const revenueRows = [
+  { label: 'Q1', values: { subscriptions: 42, services: 18, marketplace: 9 } },
+  { label: 'Q2', values: { subscriptions: 51, services: 21, marketplace: 14 } },
+  { label: 'Q3', values: { subscriptions: 58, services: 17, marketplace: 19 } },
+  { label: 'Q4', values: { subscriptions: 67, services: 24, marketplace: 23 } },
+  { label: 'Q5', values: { subscriptions: 74, services: 22, marketplace: 28 } },
+]
+export const skillSeries = [{ id: 'you', label: 'This team' }, { id: 'avg', label: 'Industry' }]
+export const skillRows = [
+  { label: 'Speed', values: { you: 86, avg: 62 } },
+  { label: 'Quality', values: { you: 74, avg: 70 } },
+  { label: 'Design', values: { you: 92, avg: 58 } },
+  { label: 'Testing', values: { you: 61, avg: 66 } },
+  { label: 'Docs', values: { you: 78, avg: 49 } },
+  { label: 'Support', values: { you: 69, avg: 72 } },
+]
+export const goals = [
+  { label: 'Revenue', value: 82, max: 100 },
+  { label: 'New users', value: 64, max: 100 },
+  { label: 'Retention', value: 91, max: 100 },
+  { label: 'NPS', value: 47, max: 100 },
+]
+export const shuffleGoals = <T extends { value: number }>(d: T[]) => d.map((g) => ({ ...g, value: Math.round(20 + Math.random() * 80) }))
+export const gaugeZones = [{ to: 40, tone: 'bad' as const }, { to: 70, tone: 'warn' as const }, { to: 100, tone: 'good' as const }]
+export const nextScore = (v: number) => Math.round(Math.max(5, Math.min(98, v + (Math.random() - 0.5) * 70)))
+export const browsers = [
+  { label: 'Chrome', value: 6420 }, { label: 'Safari', value: 2980 }, { label: 'Firefox', value: 1150 }, { label: 'Edge', value: 860 }, { label: 'Other', value: 410 },
+]
+export const dealSeries = [{ id: 'won', label: 'Won' }, { id: 'lost', label: 'Lost' }]
+export const dealPoints = Array.from({ length: 28 }, (_, i) => {
+  const won = i % 3 !== 0
+  return { id: `d${i}`, series: won ? 'won' : 'lost', x: Math.round(8 + ((i * 37) % 80) + (won ? 0 : 12)), y: Math.round(12 + ((i * 53) % 140) * (won ? 1 : 0.6)), size: 1 + ((i * 7) % 5), label: `Deal ${i + 1}` }
+})
+export const jiggle = <T extends { x: number; y: number }>(pts: T[]) => pts.map((p) => ({ ...p, x: Math.max(1, Math.round(p.x + (Math.random() - 0.5) * 30)), y: Math.max(1, Math.round(p.y + (Math.random() - 0.5) * 50)) }))
+// Half a year of daily activity ending on a fixed day, so the demo is the same every time.
+export const activity = Array.from({ length: 26 * 7 }, (_, i) => {
+  const t = Date.UTC(2026, 11, 6) - (26 * 7 - 1 - i) * 864e5
+  const day = new Date(t).getUTCDay()
+  const wave = Math.sin(i / 9) + Math.sin(i / 3.7) * 0.6
+  const value = day === 0 || day === 6 ? Math.max(0, Math.round(wave * 2)) : Math.max(0, Math.round(4 + wave * 4 + ((i * 13) % 5)))
+  return { date: new Date(t).toISOString().slice(0, 10), value }
+})
+export const signupFunnel = [
+  { label: 'Visited', value: 24800 }, { label: 'Viewed pricing', value: 9120 }, { label: 'Started trial', value: 3460 }, { label: 'Activated', value: 1980 }, { label: 'Paid', value: 742 },
+]
+export const shuffleFunnel = <T extends { value: number }>(d: T[]) => {
+  let v = d[0]?.value ?? 1000
+  return d.map((s, i) => ({ ...s, value: i ? (v = Math.round(v * (0.3 + Math.random() * 0.55))) : v }))
+}
+export const topPages = [
+  { label: '/', value: 18420, detail: 'Home' }, { label: '/pricing', value: 7210, detail: 'Pricing' }, { label: '/c/pricing-slider', value: 5130 },
+  { label: '/blocks', value: 4380 }, { label: '/docs/installation', value: 3290 }, { label: '/c/swipe-deck', value: 2160 }, { label: '/blog/springs', value: 1240 }, { label: '/changelog', value: 860 },
+]
+export const sparkSets = [[12, 14, 13, 17, 16, 19, 22, 21, 25, 28], [40, 38, 41, 36, 33, 35, 30, 28, 29, 24], [20, 21, 19, 22, 20, 21, 22, 20]]

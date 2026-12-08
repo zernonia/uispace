@@ -1,0 +1,1131 @@
+/* Charts: area, column, radar, radial bar, gauge, pie, scatter, heatmap, funnel, bar list and
+   sparkline. Series colours come from --uv-chart-1 … --uv-chart-6 (each part gets its own as
+   --c); gridlines from --uv-chart-grid. Values tween in the controllers; positions and sizes
+   set here as variables move with the spring tokens. */
+@layer uiverse {
+  :where([data-slot="area-chart"], [data-slot="column-chart"], [data-slot="radar-chart"], [data-slot="radial-bar-chart"], [data-slot="gauge-chart"], [data-slot="pie-chart"], [data-slot="scatter-chart"], [data-slot="heatmap-chart"], [data-slot="funnel-chart"], [data-slot="bar-list"]) {
+    box-sizing: border-box;
+    width: min(100%, 34rem);
+    margin: 0;
+    color: var(--ui-foreground);
+    font-size: 0.875rem;
+
+    & *,
+    & *::before,
+    & *::after {
+      box-sizing: border-box;
+    }
+  }
+
+  /* ---------------------------------------------------------------- shared parts */
+
+  :where([data-slot="area-chart-legend"], [data-slot="column-chart-legend"], [data-slot="radar-chart-legend"], [data-slot="scatter-chart-legend"]) {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin-bottom: 12px;
+  }
+
+  :where([data-slot="area-chart-legend-item"], [data-slot="column-chart-legend-item"], [data-slot="radar-chart-legend-item"], [data-slot="scatter-chart-legend-item"]) {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    height: 28px;
+    padding: 0 10px;
+    border: 0;
+    border-radius: 999px;
+    background: transparent;
+    color: var(--ui-foreground);
+    font: inherit;
+    font-size: 0.8125rem;
+    cursor: pointer;
+    transition: background 200ms ease, color 200ms ease, opacity 200ms ease;
+
+    &:hover {
+      background: var(--ui-muted);
+    }
+
+    &[aria-pressed="false"] {
+      color: var(--ui-muted-foreground);
+      text-decoration: line-through;
+      text-decoration-color: color-mix(in oklab, currentColor 50%, transparent);
+    }
+  }
+
+  :where([data-slot="area-chart-swatch"], [data-slot="column-chart-swatch"], [data-slot="radar-chart-swatch"], [data-slot="scatter-chart-swatch"]) {
+    width: 10px;
+    height: 10px;
+    border-radius: 3px;
+    background: var(--c);
+    transition: scale 300ms var(--uv-spring-bouncy), opacity 200ms ease;
+
+    [aria-pressed="false"] > & {
+      opacity: 0.35;
+      scale: 0.7;
+    }
+  }
+
+  :where([data-slot="area-chart-plot"], [data-slot="column-chart-plot"], [data-slot="radar-chart-plot"], [data-slot="scatter-chart-plot"], [data-slot="pie-chart-plot"], [data-slot="heatmap-chart-plot"]) {
+    position: relative;
+    outline: none;
+
+    &:focus-visible {
+      border-radius: 8px;
+      outline: 2px solid var(--uv-focus, var(--ui-primary));
+      outline-offset: 4px;
+    }
+  }
+
+  /* Gridlines and their labels, for the charts with a y axis. */
+  :where([data-slot="area-chart-tick"], [data-slot="column-chart-tick"]) {
+    position: absolute;
+    left: -44px;
+    right: 0;
+    top: var(--y);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    height: 0;
+    color: var(--ui-muted-foreground);
+    font-size: 0.6875rem;
+    font-variant-numeric: tabular-nums;
+    pointer-events: none;
+    transition: top 500ms var(--uv-spring-snappy);
+
+    &::after {
+      content: "";
+      flex: 1;
+      border-top: 1px dashed var(--uv-chart-grid);
+    }
+  }
+
+  /* Tooltips: a dark card with a row per series. */
+  :where([data-slot="area-chart-tip"], [data-slot="column-chart-tip"], [data-slot="radar-chart-tip"], [data-slot="scatter-chart-tip"], [data-slot="heatmap-chart-tip"], [data-slot="pie-chart-tip"]) {
+    position: absolute;
+    z-index: 2;
+    display: grid;
+    gap: 3px;
+    min-width: 120px;
+    padding: 8px 10px;
+    border-radius: 10px;
+    background: var(--ui-foreground);
+    color: var(--ui-background);
+    box-shadow: var(--uv-shadow-md);
+    font-size: 0.75rem;
+    white-space: nowrap;
+    pointer-events: none;
+    animation: uv-chart-tip-in 160ms ease-out;
+
+    & small {
+      opacity: 0.72;
+      font-size: 0.6875rem;
+    }
+  }
+
+  @keyframes uv-chart-tip-in {
+    from {
+      opacity: 0;
+      scale: 0.96;
+    }
+  }
+
+  :where([data-slot="area-chart-tip-row"], [data-slot="column-chart-tip-row"], [data-slot="radar-chart-tip-row"]) {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+
+    & i {
+      width: 8px;
+      height: 8px;
+      border-radius: 2px;
+      background: var(--c);
+    }
+
+    & b {
+      font-variant-numeric: tabular-nums;
+    }
+  }
+
+  /* ---------------------------------------------------------------- area chart */
+  [data-slot="area-chart"] {
+    padding-left: 44px;
+  }
+
+  [data-slot="area-chart-legend"] {
+    margin-left: -44px;
+  }
+
+  [data-slot="area-chart-plot"] {
+    height: 14rem;
+    cursor: crosshair;
+  }
+
+  [data-slot="area-chart-svg"] {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+
+  [data-slot="area-chart-series"] {
+    transition: opacity 300ms ease;
+
+    &[data-off] {
+      opacity: 0;
+    }
+  }
+
+  [data-slot="area-chart-area"] {
+    fill: color-mix(in oklab, var(--c) 22%, transparent);
+  }
+
+  [data-slot="area-chart-line"] {
+    fill: none;
+    stroke: var(--c);
+    stroke-width: 2;
+    stroke-linejoin: round;
+    vector-effect: non-scaling-stroke;
+  }
+
+  [data-slot="area-chart-cursor"] {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+
+    &::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: var(--x);
+      border-left: 1px solid color-mix(in oklab, var(--ui-foreground) 30%, transparent);
+      transition: left 220ms var(--uv-spring-snappy);
+    }
+  }
+
+  [data-slot="area-chart-dot"] {
+    position: absolute;
+    left: var(--x);
+    top: var(--y);
+    width: 10px;
+    height: 10px;
+    translate: -50% -50%;
+    border: 2px solid var(--ui-background);
+    border-radius: 50%;
+    background: var(--c);
+    transition: left 220ms var(--uv-spring-snappy), top 220ms var(--uv-spring-snappy);
+  }
+
+  [data-slot="area-chart-tip"] {
+    top: 0;
+    left: var(--x);
+    translate: 14px 0;
+    transition: left 220ms var(--uv-spring-snappy), translate 220ms var(--uv-spring-snappy);
+
+    [data-side="left"] > & {
+      translate: calc(-100% - 14px) 0;
+    }
+  }
+
+  [data-slot="area-chart-labels"] {
+    position: relative;
+    height: 20px;
+    margin-top: 6px;
+  }
+
+  [data-slot="area-chart-label"] {
+    &[data-minor] {
+      visibility: hidden;
+    }
+
+    position: absolute;
+    left: var(--x);
+    translate: -50% 0;
+    color: var(--ui-muted-foreground);
+    font-size: 0.6875rem;
+    white-space: nowrap;
+
+    &[data-edge="start"] {
+      translate: 0 0;
+    }
+
+    &[data-edge="end"] {
+      translate: -100% 0;
+    }
+  }
+
+  /* ---------------------------------------------------------------- column chart */
+  [data-slot="column-chart"] {
+    padding-left: 44px;
+  }
+
+  [data-slot="column-chart-legend"] {
+    margin-left: -44px;
+  }
+
+  [data-slot="column-chart-plot"] {
+    height: 14rem;
+    margin-bottom: 26px;
+  }
+
+  [data-slot="column-chart-groups"] {
+    position: absolute;
+    inset: 0;
+    display: flex;
+  }
+
+  [data-slot="column-chart-group"] {
+    position: relative;
+    display: flex;
+    flex: 1;
+    justify-content: center;
+    padding: 0 clamp(3px, 12%, 14px);
+    border-radius: 8px;
+    transition: background 200ms ease, opacity 200ms ease;
+
+    &[data-active] {
+      background: color-mix(in oklab, var(--ui-foreground) 5%, transparent);
+    }
+
+    &[data-dim] {
+      opacity: 0.55;
+    }
+  }
+
+  [data-slot="column-chart-bars"] {
+    position: relative;
+    display: flex;
+    flex: 1;
+    gap: 3px;
+    align-items: flex-end;
+    max-width: 72px;
+
+    [data-stacked] & {
+      display: block;
+      max-width: 40px;
+    }
+  }
+
+  [data-slot="column-chart-bar"] {
+    flex: 1 1 0;
+    height: var(--h);
+    min-width: 0;
+    border-radius: 5px 5px 2px 2px;
+    background: var(--c);
+    transition: height 700ms var(--uv-spring-bouncy), flex-grow 500ms var(--uv-spring-snappy), bottom 700ms var(--uv-spring-bouncy), opacity 300ms ease;
+    transition-delay: calc(var(--i) * 45ms + var(--j) * 25ms);
+
+    &[data-off] {
+      flex-grow: 0.0001;
+      opacity: 0;
+    }
+
+    [data-stacked] & {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: var(--b);
+      border-radius: 2px;
+    }
+  }
+
+  [data-slot="column-chart-label"] {
+    position: absolute;
+    top: calc(100% + 6px);
+    left: 0;
+    right: 0;
+    color: var(--ui-muted-foreground);
+    font-size: 0.6875rem;
+    text-align: center;
+  }
+
+  [data-slot="column-chart-tip"] {
+    top: 8px;
+    left: var(--x);
+    translate: 20px 0;
+    transition: left 220ms var(--uv-spring-snappy);
+
+    &[data-side="left"] {
+      translate: calc(-100% - 20px) 0;
+    }
+  }
+
+  /* ---------------------------------------------------------------- radar chart */
+  [data-slot="radar-chart"] {
+    width: min(100%, 26rem);
+  }
+
+  [data-slot="radar-chart-plot"] {
+    aspect-ratio: 1;
+    margin: 18px 30px 22px;
+  }
+
+  [data-slot="radar-chart-svg"] {
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+
+  [data-slot="radar-chart-ring"] {
+    fill: none;
+    stroke: var(--uv-chart-grid);
+    stroke-width: 1;
+  }
+
+  [data-slot="radar-chart-spoke"] {
+    stroke: var(--uv-chart-grid);
+  }
+
+  [data-slot="radar-chart-shape"] {
+    transition: opacity 300ms ease;
+
+    & polygon {
+      fill: color-mix(in oklab, var(--c) 22%, transparent);
+      stroke: var(--c);
+      stroke-width: 2;
+      stroke-linejoin: round;
+    }
+
+    &[data-off] {
+      opacity: 0;
+    }
+  }
+
+  [data-slot="radar-chart-dot"] {
+    fill: var(--c);
+    stroke: var(--ui-background);
+    stroke-width: 1.5;
+    transition: r 200ms var(--uv-spring-bouncy);
+
+    &[data-active] {
+      r: 5px;
+    }
+  }
+
+  [data-slot="radar-chart-axis"] {
+    position: absolute;
+    left: var(--x);
+    top: var(--y);
+    translate: -50% -50%;
+    color: var(--ui-muted-foreground);
+    font-size: 0.75rem;
+    white-space: nowrap;
+    transition: color 200ms ease;
+
+    &[data-align="start"] {
+      translate: 0 -50%;
+    }
+
+    &[data-align="end"] {
+      translate: -100% -50%;
+    }
+
+    &[data-active] {
+      color: var(--ui-foreground);
+      font-weight: 600;
+    }
+  }
+
+  [data-slot="radar-chart-tip"] {
+    right: -24px;
+    bottom: -18px;
+  }
+
+  /* ---------------------------------------------------------------- radial bars */
+  [data-slot="radial-bar-chart"] {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+    gap: 20px;
+    align-items: center;
+  }
+
+  [data-slot="radial-bar-chart-plot"] {
+    position: relative;
+    aspect-ratio: 1;
+  }
+
+  [data-slot="radial-bar-chart-svg"] {
+    width: 100%;
+    height: 100%;
+    rotate: 135deg;
+    pointer-events: none;
+  }
+
+  [data-slot="radial-bar-chart-ring"] {
+    transition: opacity 200ms ease;
+
+    &[data-dim] {
+      opacity: 0.35;
+    }
+  }
+
+  [data-slot="radial-bar-chart-track"] {
+    fill: none;
+    stroke: var(--uv-track);
+    stroke-linecap: round;
+  }
+
+  [data-slot="radial-bar-chart-arc"] {
+    fill: none;
+    stroke: var(--c);
+    stroke-linecap: round;
+    transition: stroke-width 300ms var(--uv-spring-bouncy);
+
+    [data-active] > & {
+      filter: drop-shadow(0 0 6px color-mix(in oklab, var(--c) 50%, transparent));
+    }
+  }
+
+  [data-slot="radial-bar-chart-center"] {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-content: center;
+    text-align: center;
+
+    & b {
+      font-size: 1.5rem;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.02em;
+    }
+
+    & small {
+      color: var(--ui-muted-foreground);
+      font-size: 0.75rem;
+    }
+  }
+
+  :where([data-slot="radial-bar-chart-legend"], [data-slot="pie-chart-legend"]) {
+    display: grid;
+    gap: 2px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  :where([data-slot="radial-bar-chart-entry"], [data-slot="pie-chart-entry"]) {
+    display: grid;
+    grid-template-columns: auto 1fr auto auto;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    padding: 7px 8px;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--ui-foreground);
+    font: inherit;
+    font-size: 0.8125rem;
+    text-align: start;
+    cursor: default;
+    transition: background 200ms ease;
+
+    &[data-active] {
+      background: var(--ui-muted);
+    }
+
+    & i {
+      width: 10px;
+      height: 10px;
+      border-radius: 3px;
+      background: var(--c);
+    }
+
+    & b {
+      font-variant-numeric: tabular-nums;
+    }
+
+    & small {
+      color: var(--ui-muted-foreground);
+      font-variant-numeric: tabular-nums;
+    }
+  }
+
+  /* ---------------------------------------------------------------- gauge */
+  [data-slot="gauge-chart"] {
+    position: relative;
+    container-type: inline-size;
+    width: min(100%, 18rem);
+    text-align: center;
+  }
+
+  [data-slot="gauge-chart-svg"] {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 200 / 112;
+    overflow: visible;
+
+    & path {
+      fill: none;
+      stroke-width: 14;
+    }
+  }
+
+  [data-slot="gauge-chart-track"] {
+    stroke: var(--uv-track);
+    stroke-linecap: round;
+  }
+
+  [data-slot="gauge-chart-zone"] {
+    stroke-width: 4 !important;
+
+    &[data-tone="good"] { stroke: var(--uv-chart-5); }
+    &[data-tone="warn"] { stroke: var(--uv-chart-3); }
+    &[data-tone="bad"] { stroke: var(--uv-chart-4); }
+    &[data-tone="neutral"] { stroke: var(--uv-chart-6); }
+  }
+
+  [data-slot="gauge-chart-fill"] {
+    stroke: var(--ui-primary);
+    stroke-linecap: round;
+
+    [data-tone="good"] & { stroke: var(--uv-chart-5); }
+    [data-tone="warn"] & { stroke: var(--uv-chart-3); }
+    [data-tone="bad"] & { stroke: var(--uv-chart-4); }
+  }
+
+  [data-slot="gauge-chart-needle"] {
+    transform-origin: 100px 100px;
+    rotate: var(--a);
+    transition: rotate var(--uv-spring-bouncy-duration) var(--uv-spring-bouncy);
+
+    & line {
+      stroke: var(--ui-foreground);
+      stroke-width: 3;
+      stroke-linecap: round;
+    }
+
+    & circle {
+      fill: var(--ui-foreground);
+      stroke: var(--ui-background);
+      stroke-width: 3;
+    }
+  }
+
+  [data-slot="gauge-chart-readout"] {
+    display: grid;
+    margin-top: 4px;
+
+    & b {
+      font-size: 1.75rem;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.03em;
+    }
+
+    & small {
+      color: var(--ui-muted-foreground);
+    }
+  }
+
+  [data-slot="gauge-chart-range"] {
+    position: absolute;
+    top: calc(56cqi + 12px);
+    left: 0;
+    right: 0;
+    display: flex;
+    justify-content: space-between;
+    padding: 0 3%;
+    color: var(--ui-muted-foreground);
+    font-size: 0.6875rem;
+  }
+
+  /* ---------------------------------------------------------------- pie */
+  [data-slot="pie-chart"] {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+    gap: 20px;
+    align-items: center;
+  }
+
+  [data-slot="pie-chart-plot"] {
+    aspect-ratio: 1;
+    cursor: pointer;
+  }
+
+  [data-slot="pie-chart-svg"] {
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+
+  [data-slot="pie-chart-slice"] {
+    fill: var(--c);
+    stroke: var(--ui-background);
+    stroke-width: 2;
+    stroke-linejoin: round;
+    transition: translate 400ms var(--uv-spring-bouncy), opacity 200ms ease;
+
+    &[data-active] {
+      translate: var(--dx) var(--dy);
+    }
+
+    &[data-dim] {
+      opacity: 0.45;
+    }
+  }
+
+  [data-slot="pie-chart-tip"] {
+    top: 50%;
+    left: 50%;
+    translate: -50% -50%;
+    min-width: 0;
+    text-align: center;
+
+    & b {
+      font-size: 1rem;
+    }
+  }
+
+  /* ---------------------------------------------------------------- scatter */
+  [data-slot="scatter-chart-frame"] {
+    display: flex;
+    gap: 40px;
+  }
+
+  [data-slot="scatter-chart-y-label"] {
+    align-self: center;
+    flex: none;
+    color: var(--ui-muted-foreground);
+    font-size: 0.6875rem;
+    writing-mode: vertical-rl;
+    rotate: 180deg;
+  }
+
+  [data-slot="scatter-chart-plot"] {
+    flex: 1;
+    height: 15rem;
+    margin-bottom: 22px;
+    border-bottom: 1px solid var(--uv-chart-grid);
+    border-left: 1px solid var(--uv-chart-grid);
+    cursor: crosshair;
+  }
+
+  [data-slot="scatter-chart-y-tick"] {
+    position: absolute;
+    top: var(--at);
+    left: -34px;
+    right: 0;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    height: 0;
+    color: var(--ui-muted-foreground);
+    font-size: 0.6875rem;
+
+    &::after {
+      content: "";
+      flex: 1;
+      border-top: 1px dashed var(--uv-chart-grid);
+    }
+  }
+
+  [data-slot="scatter-chart-x-tick"] {
+    position: absolute;
+    top: calc(100% + 6px);
+    left: var(--at);
+    translate: -50% 0;
+    color: var(--ui-muted-foreground);
+    font-size: 0.6875rem;
+  }
+
+  [data-slot="scatter-chart-dot"] {
+    position: absolute;
+    left: var(--x);
+    top: var(--y);
+    width: var(--s);
+    height: var(--s);
+    translate: -50% -50%;
+    border: 1.5px solid var(--c);
+    border-radius: 50%;
+    background: color-mix(in oklab, var(--c) 45%, transparent);
+    opacity: 0;
+    scale: 0;
+    transition: left 700ms var(--uv-spring-bouncy), top 700ms var(--uv-spring-bouncy), scale 500ms var(--uv-spring-bouncy), opacity 300ms ease, background 200ms ease;
+
+    &[data-on] {
+      opacity: 1;
+      scale: 1;
+      transition-delay: 0ms, 0ms, calc(var(--i) * 25ms), calc(var(--i) * 25ms), 0ms;
+    }
+
+    &[data-active] {
+      z-index: 1;
+      background: var(--c);
+      scale: 1.35;
+    }
+  }
+
+  [data-slot="scatter-chart-tip"] {
+    left: var(--x);
+    top: var(--y);
+    translate: 14px -50%;
+
+    &[data-side="left"] {
+      translate: calc(-100% - 14px) -50%;
+    }
+  }
+
+  [data-slot="scatter-chart-x-label"] {
+    margin: 0;
+    padding-left: 54px;
+    color: var(--ui-muted-foreground);
+    font-size: 0.6875rem;
+    text-align: center;
+  }
+
+  /* ---------------------------------------------------------------- heatmap */
+  [data-slot="heatmap-chart"] {
+    width: min(100%, 52rem);
+  }
+
+  [data-slot="heatmap-chart-scroll"] {
+    overflow-x: auto;
+    padding: 2px 2px 8px;
+  }
+
+  [data-slot="heatmap-chart-months"] {
+    display: grid;
+    grid-template-columns: repeat(var(--weeks), 13px);
+    gap: 3px;
+    height: 16px;
+    margin-left: 30px;
+    color: var(--ui-muted-foreground);
+    font-size: 0.6875rem;
+
+    & span {
+      grid-column: var(--col);
+      white-space: nowrap;
+    }
+  }
+
+  [data-slot="heatmap-chart-body"] {
+    display: flex;
+    gap: 6px;
+  }
+
+  [data-slot="heatmap-chart-days"] {
+    display: grid;
+    grid-template-rows: repeat(7, 13px);
+    gap: 3px;
+    width: 24px;
+    color: var(--ui-muted-foreground);
+    font-size: 0.625rem;
+    line-height: 13px;
+  }
+
+  [data-slot="heatmap-chart-plot"] {
+    display: grid;
+    grid-template-columns: repeat(var(--weeks), 13px);
+    grid-template-rows: repeat(7, 13px);
+    gap: 3px;
+    width: max-content;
+  }
+
+  [data-slot="heatmap-chart-cell"] {
+    grid-column: var(--col);
+    grid-row: var(--row);
+    border-radius: 3px;
+    background: color-mix(in oklab, var(--ui-primary) calc(var(--p) * 100%), var(--ui-muted));
+    box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--ui-foreground) 6%, transparent);
+    opacity: 0;
+    scale: 0.4;
+    transition: opacity 300ms ease var(--delay), scale 450ms var(--uv-spring-bouncy) var(--delay), background 300ms ease;
+
+    [data-shown] & {
+      opacity: 1;
+      scale: 1;
+    }
+
+    &[data-active] {
+      outline: 2px solid var(--ui-foreground);
+      outline-offset: 1px;
+      transition-delay: 0ms;
+    }
+  }
+
+  [data-slot="heatmap-chart-tip"] {
+    grid-column: var(--col);
+    grid-row: var(--row);
+    position: relative;
+    align-self: end;
+    translate: 18px 0;
+
+    &[data-side="left"] {
+      justify-self: end;
+      translate: -18px 0;
+    }
+  }
+
+  [data-slot="heatmap-chart-footer"] {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 6px;
+    color: var(--ui-muted-foreground);
+    font-size: 0.75rem;
+  }
+
+  [data-slot="heatmap-chart-key"] {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+
+    & i {
+      width: 11px;
+      height: 11px;
+      border-radius: 3px;
+      background: color-mix(in oklab, var(--ui-primary) calc(var(--p) * 100%), var(--ui-muted));
+      box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--ui-foreground) 6%, transparent);
+    }
+
+    & i:first-of-type {
+      margin-left: 4px;
+    }
+
+    & i:last-of-type {
+      margin-right: 4px;
+    }
+  }
+
+  /* ---------------------------------------------------------------- funnel */
+  [data-slot="funnel-chart-stages"] {
+    display: grid;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  [data-slot="funnel-chart-step"] {
+    margin: 2px 0 2px 34%;
+    color: var(--ui-muted-foreground);
+    font-size: 0.6875rem;
+
+    & b {
+      color: var(--ui-foreground);
+    }
+  }
+
+  [data-slot="funnel-chart-row"] {
+    display: grid;
+    grid-template-columns: 30% 1fr auto;
+    align-items: center;
+    gap: 12px;
+    padding: 3px 0;
+  }
+
+  [data-slot="funnel-chart-label"] {
+    overflow: hidden;
+    font-size: 0.8125rem;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  [data-slot="funnel-chart-track"] {
+    display: flex;
+    justify-content: center;
+    height: 30px;
+  }
+
+  [data-slot="funnel-chart-bar"] {
+    width: var(--w);
+    height: 100%;
+    border-radius: 7px;
+    background: linear-gradient(90deg, color-mix(in oklab, var(--ui-primary) 75%, var(--ui-background)), var(--ui-primary), color-mix(in oklab, var(--ui-primary) 75%, var(--ui-background)));
+    transition: width 800ms var(--uv-spring-bouncy);
+    transition-delay: calc(var(--i) * 110ms);
+
+    [data-slot="funnel-chart-stage"]:hover & {
+      filter: brightness(1.08);
+    }
+  }
+
+  [data-slot="funnel-chart-value"] {
+    display: grid;
+    min-width: 4.5rem;
+    text-align: end;
+
+    & b {
+      font-variant-numeric: tabular-nums;
+    }
+
+    & small {
+      color: var(--ui-muted-foreground);
+      font-size: 0.6875rem;
+    }
+  }
+
+  [data-slot="funnel-chart-overall"] {
+    margin-top: 10px;
+    color: var(--ui-muted-foreground);
+    font-size: 0.75rem;
+    text-align: center;
+  }
+
+  /* ---------------------------------------------------------------- bar list */
+  [data-slot="bar-list-rows"] {
+    display: grid;
+    gap: 4px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  [data-slot="bar-list-row"] {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    min-height: 34px;
+    padding: 0 10px;
+    border-radius: 8px;
+    animation: uv-chart-row-in 400ms ease both;
+    animation-delay: calc(var(--i) * 40ms);
+  }
+
+  @keyframes uv-chart-row-in {
+    from {
+      opacity: 0;
+      translate: 0 6px;
+    }
+  }
+
+  [data-slot="bar-list-bar"] {
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: var(--w);
+    border-radius: 8px;
+    background: color-mix(in oklab, var(--ui-primary) 16%, transparent);
+    transition: width 800ms var(--uv-spring-bouncy), background 200ms ease;
+    transition-delay: calc(var(--i) * 60ms), 0ms;
+
+    [data-slot="bar-list-row"]:hover & {
+      background: color-mix(in oklab, var(--ui-primary) 26%, transparent);
+    }
+  }
+
+  [data-slot="bar-list-label"],
+  [data-slot="bar-list-value"] {
+    position: relative;
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    font-size: 0.8125rem;
+
+    & small {
+      color: var(--ui-muted-foreground);
+      font-size: 0.75rem;
+    }
+  }
+
+  [data-slot="bar-list-label"] {
+    overflow: hidden;
+    min-width: 0;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  [data-slot="bar-list-value"] {
+    flex: none;
+    font-variant-numeric: tabular-nums;
+  }
+
+  [data-slot="bar-list-more"] {
+    margin-top: 8px;
+    padding: 6px 10px;
+    border: 0;
+    border-radius: 8px;
+    background: none;
+    color: var(--ui-muted-foreground);
+    font: inherit;
+    font-size: 0.8125rem;
+    cursor: pointer;
+
+    &:hover {
+      background: var(--ui-muted);
+      color: var(--ui-foreground);
+    }
+  }
+
+  /* ---------------------------------------------------------------- sparkline */
+  [data-slot="sparkline"] {
+    --c: var(--uv-chart-6);
+    position: relative;
+    display: inline-block;
+    width: 7rem;
+    height: 2rem;
+    vertical-align: middle;
+
+    &[data-tone="up"] {
+      --c: var(--uv-chart-5);
+    }
+
+    &[data-tone="down"] {
+      --c: var(--uv-chart-4);
+    }
+  }
+
+  [data-slot="sparkline-svg"] {
+    display: block;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+
+  [data-slot="sparkline-area"] {
+    fill: color-mix(in oklab, var(--c) 18%, transparent);
+  }
+
+  [data-slot="sparkline-line"] {
+    fill: none;
+    stroke: var(--c);
+    stroke-width: 1.75;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    vector-effect: non-scaling-stroke;
+  }
+
+  [data-slot="sparkline-dot"] {
+    position: absolute;
+    left: var(--x);
+    top: var(--y);
+    width: 6px;
+    height: 6px;
+    translate: -50% -50%;
+    border-radius: 50%;
+    background: var(--c);
+
+    &::after {
+      content: "";
+      position: absolute;
+      inset: -4px;
+      border-radius: 50%;
+      background: var(--c);
+      opacity: 0.35;
+      animation: uv-spark-breathe 2.4s ease-in-out infinite;
+    }
+  }
+
+  @keyframes uv-spark-breathe {
+    50% {
+      opacity: 0;
+      scale: 1.6;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :where([data-slot="sparkline-dot"])::after {
+      animation: none;
+    }
+
+    :where([data-slot="column-chart-bar"], [data-slot="scatter-chart-dot"], [data-slot="heatmap-chart-cell"], [data-slot="funnel-chart-bar"], [data-slot="bar-list-bar"], [data-slot="gauge-chart-needle"], [data-slot="pie-chart-slice"]) {
+      transition-duration: 0ms !important;
+      transition-delay: 0ms !important;
+    }
+  }
+}

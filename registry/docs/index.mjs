@@ -7,5 +7,6 @@ import pro from './pro.mjs'
 import primitives from './primitives.mjs'
 import ui3 from './ui-3.mjs'
 import blocks from './blocks.mjs'
+import charts from './charts.mjs'
 
-export default { ...primitives, ...ui, ...ui3, ...blocks, ...motion, ...pro }
+export default { ...primitives, ...ui, ...ui3, ...charts, ...blocks, ...motion, ...pro }

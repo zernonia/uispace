@@ -1,0 +1,57 @@
+// Generated from registry/funnel-chart/funnel-chart.spec.mjs: edit the spec, then run `pnpm generate`.
+// Stages as bars as wide as their share of the first, growing out from the centre one after another, with the conversion between each pair.
+
+import { afterNextRender, ChangeDetectorRef, Component, contentChild, DestroyRef, ElementRef, effect, inject, input, output, signal, TemplateRef } from '@angular/core'
+import { NgTemplateOutlet } from '@angular/common'
+import { createFunnelChart, type ChartDatum } from '@uiverse/core/funnel-chart'
+
+@Component({
+  selector: 'uv-funnel-chart',
+  imports: [NgTemplateOutlet],
+  host: { style: 'display: contents' },
+  template: `
+    <figure data-slot="funnel-chart">
+      <ol data-slot="funnel-chart-stages">
+        @for (st of state().stages; track st.id) {
+          <li data-slot="funnel-chart-stage" [style.--i]="st.index" [style.--w]="st.width">
+            @if (st.step) {
+              <p data-slot="funnel-chart-step"><b>{{ st.step }}</b> continue · {{ st.drop }}</p>
+            }
+            <div data-slot="funnel-chart-row">
+              <span data-slot="funnel-chart-label">{{ st.label }}</span>
+              <span data-slot="funnel-chart-track" aria-hidden="true"><span data-slot="funnel-chart-bar"></span></span>
+              <span data-slot="funnel-chart-value"><b>{{ st.value }}</b><small>{{ st.of }}</small></span>
+            </div>
+          </li>
+        }
+      </ol>
+      @if (state().overall) {
+        <figcaption data-slot="funnel-chart-overall">
+          {{ state().overall + ' of the first stage reach the last' }}
+        </figcaption>
+      }
+    </figure>
+  `,
+})
+export class FunnelChart {
+  readonly data = input.required<ChartDatum[]>()
+  readonly format = input<Intl.NumberFormatOptions>()
+
+  protected readonly controller = createFunnelChart({
+    data: [] as ChartDatum[],
+    format: undefined,
+  })
+  protected readonly state = signal(this.controller.getState())
+
+  constructor() {
+    const unsubscribe = this.controller.subscribe(() => this.state.set(this.controller.getState()))
+    const host: HTMLElement = inject(ElementRef).nativeElement
+    effect(() => this.controller.setData(this.data()))
+    effect(() => this.controller.setFormat(this.format()))
+    afterNextRender(() => this.controller.mount(host.querySelector<HTMLElement>('[data-slot="funnel-chart"]')!))
+    inject(DestroyRef).onDestroy(() => {
+      unsubscribe()
+      this.controller.destroy()
+    })
+  }
+}

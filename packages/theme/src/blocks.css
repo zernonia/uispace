@@ -1610,6 +1610,8 @@
   }
 
   [data-slot="login-card-link"] {
+    /* At least 24px tall, so it is easy to hit. */
+    min-height: 24px;
     padding: 0;
     border: 0;
     background: none;

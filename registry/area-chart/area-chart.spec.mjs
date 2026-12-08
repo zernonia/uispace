@@ -1,0 +1,41 @@
+import { defineComponent, el, text, each, when } from '../spec.mjs'
+import { legend, tipRows } from '../_chart-parts.mjs'
+
+export default defineComponent({
+  name: 'AreaChart',
+  slug: 'area-chart',
+  description: 'Series as soft areas, stacked or overlapping: they grow from the baseline, morph to new data, hide from the legend, and a crosshair glides between points.',
+  controller: { create: 'createAreaChart', from: '@uiverse/core/area-chart', types: ['ChartSeries', 'ChartRow'] },
+  props: [
+    // The series to draw, in order: id, label and an optional colour.
+    { name: 'series', type: 'ChartSeries[]', sync: 'setSeries' },
+    // One row per point on the x axis, with a value for each series id.
+    { name: 'data', type: 'ChartRow[]', sync: 'setData' },
+    { name: 'stacked', type: 'boolean', sync: 'setStacked', optional: true },
+    { name: 'curve', type: "'smooth' | 'linear'", sync: 'setCurve', optional: true },
+    { name: 'format', type: 'Intl.NumberFormatOptions', sync: 'setFormat', optional: true },
+  ],
+  events: [],
+  slots: [],
+  mount: 'root',
+  template: el('figure', { 'data-slot': 'area-chart', ref: 'root' }, [
+    legend('area-chart'),
+    el('div', { 'data-slot': 'area-chart-plot', tabindex: '0', role: 'img', ':aria-label': 'state.summary' }, [
+      each('tick', 'state.ticks', 'tick.id', el('span', { 'data-slot': 'area-chart-tick', '--y': "tick.y + '%'", 'aria-hidden': 'true' }, [text('tick.label')])),
+      el('svg', { 'data-slot': 'area-chart-svg', viewBox: '0 0 100 100', preserveAspectRatio: 'none', 'aria-hidden': 'true' }, [
+        each('p', 'state.paths', 'p.id', el('g', { 'data-slot': 'area-chart-series', ':data-off': "p.on ? undefined : ''", '--c': 'p.color' }, [
+          el('path', { 'data-slot': 'area-chart-area', ':d': 'p.area' }),
+          el('path', { 'data-slot': 'area-chart-line', ':d': 'p.line' }),
+        ])),
+      ]),
+      when('state.tip', el('div', { 'data-slot': 'area-chart-cursor', '--x': "(state.tip?.x ?? 0) + '%'", ':data-side': "state.tip?.side ?? 'right'", 'aria-hidden': 'true' }, [
+        each('r', '(state.tip?.rows ?? [])', 'r.id', el('span', { 'data-slot': 'area-chart-dot', '--y': "r.y + '%'", '--c': 'r.color' })),
+        el('div', { 'data-slot': 'area-chart-tip' }, [el('small', {}, [text("state.tip?.label ?? ''")]), tipRows('area-chart')]),
+      ])),
+    ]),
+    el('div', { 'data-slot': 'area-chart-labels', 'aria-hidden': 'true' }, [
+      each('l', 'state.labels', 'l.id', el('span', { 'data-slot': 'area-chart-label', '--x': "l.x + '%'", ':data-edge': 'l.edge', ':data-minor': "l.minor ? '' : undefined" }, [text('l.label')])),
+    ]),
+  ]),
+  demo: { imports: ['trafficSeries', 'trafficRows', 'shuffleRows'], state: { data: 'trafficRows' }, props: { series: 'trafficSeries', data: 'data', stacked: 'true' }, controls: [{ label: 'New data', set: ['data', 'shuffleRows(data)'] }] },
+})

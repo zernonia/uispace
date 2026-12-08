@@ -1,0 +1,37 @@
+'use client'
+// Generated from registry/sparkline/sparkline.spec.mjs: edit the spec, then run `pnpm generate`.
+// A word-sized trend line for tables and stat cards: it draws itself in, ends on a dot that breathes, and colours itself by direction.
+import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from 'react'
+import { createSparkline } from '@uiverse/core/sparkline'
+
+export interface SparklineProps {
+  data: number[]
+  label?: string
+  tone?: 'auto' | 'neutral' | 'up' | 'down'
+  format?: Intl.NumberFormatOptions
+}
+
+export function Sparkline(props: SparklineProps) {
+  const [controller] = useState(() => createSparkline({ data: props.data, label: props.label, tone: props.tone, format: props.format }))
+  const state = useSyncExternalStore(controller.subscribe, controller.getState, controller.getState)
+  const root = useRef<HTMLElementTagNameMap['span']>(null)
+
+  useEffect(() => controller.setData(props.data), [controller, props.data])
+  useEffect(() => controller.setLabel(props.label), [controller, props.label])
+  useEffect(() => controller.setTone(props.tone), [controller, props.tone])
+  useEffect(() => controller.setFormat(props.format), [controller, props.format])
+  useEffect(() => {
+    controller.mount(root.current!)
+    return () => controller.destroy()
+  }, [controller])
+
+  return (
+    <span data-slot="sparkline" role="img" ref={root} aria-label={state.aria} data-tone={state.tone}>
+      <svg data-slot="sparkline-svg" viewBox="0 0 100 32" preserveAspectRatio="none" aria-hidden="true">
+        <path data-slot="sparkline-area" d={state.area}></path>
+        <path data-slot="sparkline-line" d={state.line}></path>
+      </svg>
+      <span data-slot="sparkline-dot" aria-hidden="true" style={{ '--x': state.dotX, '--y': state.dotY } as CSSProperties}></span>
+    </span>
+  )
+}

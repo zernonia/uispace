@@ -3145,3 +3145,19 @@ kbd {
     font-size: 0.875rem;
   }
 }
+
+/* Charts are taller than a card: show them whole, scaled down. */
+.card[data-kind="chart"] .card-preview > .frame {
+  zoom: 0.62;
+  width: min(100% / 0.62, 34rem);
+  justify-items: stretch;
+
+  & > :not([data-slot="sparkline"], [data-slot="gauge-chart"]) {
+    width: 100%;
+  }
+
+  & > [data-slot="gauge-chart"] {
+    justify-self: center;
+    width: 18rem;
+  }
+}

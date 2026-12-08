@@ -1,0 +1,83 @@
+// Generated from registry/heatmap-chart/heatmap-chart.spec.mjs: edit the spec, then run `pnpm generate`.
+// Days as a grid of weeks shaded by value, like a contribution graph: columns ripple in, and the day under the pointer or the arrow keys shows its date and value.
+
+import { afterNextRender, ChangeDetectorRef, Component, contentChild, DestroyRef, ElementRef, effect, inject, input, output, signal, TemplateRef } from '@angular/core'
+import { NgTemplateOutlet } from '@angular/common'
+import { createHeatmapChart, type HeatDatum } from '@uiverse/core/heatmap-chart'
+
+@Component({
+  selector: 'uv-heatmap-chart',
+  imports: [NgTemplateOutlet],
+  host: { style: 'display: contents' },
+  template: `
+    <figure data-slot="heatmap-chart" [attr.data-shown]="state().shown ? '' : undefined" [style.--weeks]="state().weeks">
+      <div data-slot="heatmap-chart-scroll">
+        <div data-slot="heatmap-chart-months" aria-hidden="true">
+          @for (m of state().months; track m.id) {
+            <span [style.--col]="m.col">{{ m.label }}</span>
+          }
+        </div>
+        <div data-slot="heatmap-chart-body">
+          <div data-slot="heatmap-chart-days" aria-hidden="true">
+            <span></span>
+            <span>Mon</span>
+            <span></span>
+            <span>Wed</span>
+            <span></span>
+            <span>Fri</span>
+            <span></span>
+          </div>
+          <div data-slot="heatmap-chart-plot" tabindex="0" role="img" [attr.aria-label]="state().summary">
+            @for (c of state().cells; track c.id) {
+              <span data-slot="heatmap-chart-cell" aria-hidden="true" [attr.data-level]="c.level" [attr.data-active]="c.active ? '' : undefined" [style.--col]="c.col" [style.--row]="c.row" [style.--p]="c.p" [style.--delay]="c.delay"></span>
+            }
+            @if (state().tip) {
+              <div data-slot="heatmap-chart-tip" aria-hidden="true" [attr.data-side]="state().tip?.side ?? 'right'" [style.--col]="state().tip?.col ?? 1" [style.--row]="state().tip?.row ?? 1">
+                <b>{{ state().tip?.text ?? '' }}</b>
+                <small>{{ state().tip?.date ?? '' }}</small>
+              </div>
+            }
+          </div>
+        </div>
+      </div>
+      <figcaption data-slot="heatmap-chart-footer">
+        <span>{{ state().total }}</span>
+        <span data-slot="heatmap-chart-key" aria-hidden="true">
+          Less
+          @for (k of state().scale; track k.id) {
+            <i [style.--p]="k.p"></i>
+          }
+          More
+        </span>
+      </figcaption>
+    </figure>
+  `,
+})
+export class HeatmapChart {
+  readonly data = input.required<HeatDatum[]>()
+  readonly unit = input<string>()
+  readonly levels = input<number>()
+  readonly format = input<Intl.NumberFormatOptions>()
+
+  protected readonly controller = createHeatmapChart({
+    data: [] as HeatDatum[],
+    unit: undefined,
+    levels: undefined,
+    format: undefined,
+  })
+  protected readonly state = signal(this.controller.getState())
+
+  constructor() {
+    const unsubscribe = this.controller.subscribe(() => this.state.set(this.controller.getState()))
+    const host: HTMLElement = inject(ElementRef).nativeElement
+    effect(() => this.controller.setData(this.data()))
+    effect(() => this.controller.setUnit(this.unit()))
+    effect(() => this.controller.setLevels(this.levels()))
+    effect(() => this.controller.setFormat(this.format()))
+    afterNextRender(() => this.controller.mount(host.querySelector<HTMLElement>('[data-slot="heatmap-chart"]')!))
+    inject(DestroyRef).onDestroy(() => {
+      unsubscribe()
+      this.controller.destroy()
+    })
+  }
+}

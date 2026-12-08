@@ -19,6 +19,7 @@
     "./animated.css": "./src/animated.css",
     "./ui.css": "./src/ui.css",
     "./data.css": "./src/data.css",
+    "./charts.css": "./src/charts.css",
     "./blocks.css": "./src/blocks.css",
     "./blocks-2.css": "./src/blocks-2.css",
     "./focus.css": "./src/focus.css",

@@ -341,6 +341,54 @@
       "types": "./dist/components/donut-chart.d.ts",
       "import": "./dist/components/donut-chart.js"
     },
+    "./chart-kit": {
+      "types": "./dist/components/chart-kit.d.ts",
+      "import": "./dist/components/chart-kit.js"
+    },
+    "./area-chart": {
+      "types": "./dist/components/area-chart.d.ts",
+      "import": "./dist/components/area-chart.js"
+    },
+    "./column-chart": {
+      "types": "./dist/components/column-chart.d.ts",
+      "import": "./dist/components/column-chart.js"
+    },
+    "./radar-chart": {
+      "types": "./dist/components/radar-chart.d.ts",
+      "import": "./dist/components/radar-chart.js"
+    },
+    "./radial-bar-chart": {
+      "types": "./dist/components/radial-bar-chart.d.ts",
+      "import": "./dist/components/radial-bar-chart.js"
+    },
+    "./gauge-chart": {
+      "types": "./dist/components/gauge-chart.d.ts",
+      "import": "./dist/components/gauge-chart.js"
+    },
+    "./pie-chart": {
+      "types": "./dist/components/pie-chart.d.ts",
+      "import": "./dist/components/pie-chart.js"
+    },
+    "./scatter-chart": {
+      "types": "./dist/components/scatter-chart.d.ts",
+      "import": "./dist/components/scatter-chart.js"
+    },
+    "./heatmap-chart": {
+      "types": "./dist/components/heatmap-chart.d.ts",
+      "import": "./dist/components/heatmap-chart.js"
+    },
+    "./funnel-chart": {
+      "types": "./dist/components/funnel-chart.d.ts",
+      "import": "./dist/components/funnel-chart.js"
+    },
+    "./bar-list": {
+      "types": "./dist/components/bar-list.d.ts",
+      "import": "./dist/components/bar-list.js"
+    },
+    "./sparkline": {
+      "types": "./dist/components/sparkline.d.ts",
+      "import": "./dist/components/sparkline.js"
+    },
     "./animated-beam": {
       "types": "./dist/components/animated-beam.d.ts",
       "import": "./dist/components/animated-beam.js"

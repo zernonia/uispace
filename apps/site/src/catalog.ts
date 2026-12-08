@@ -1,5 +1,5 @@
 // Types and labels for the catalogue (built at build time by catalog.mjs).
-export type Kind = 'ui' | 'block' | 'template' | 'animated' | 'three' | 'webgl' | 'primitive'
+export type Kind = 'ui' | 'block' | 'template' | 'chart' | 'animated' | 'three' | 'webgl' | 'primitive'
 
 export interface Entry {
   slug: string
@@ -22,6 +22,7 @@ export const KINDS: { id: Kind; label: string; latest: string; blurb: string }[]
   { id: 'primitive', label: 'Primitives', latest: 'Primitives', blurb: 'Accessible building blocks from UI SDK, themed soft and tactile.' },
   { id: 'ui', label: 'UI Components', latest: 'Latest UI Components', blurb: 'Everyday components (alerts, cards, tables, menus) with motion built in.' },
   { id: 'template', label: 'Templates', latest: 'Page templates', blurb: 'Whole pages put together from blocks: copy one page file and its content, in any framework.' },
+  { id: 'chart', label: 'Charts', latest: 'Latest Charts', blurb: 'Charts that grow in, morph to new data and answer the pointer and the keyboard: area, column, radar, pie, gauge, heatmap and more.' },
   { id: 'block', label: 'Blocks', latest: 'Latest Blocks', blurb: 'Whole page sections (heroes, pricing, FAQs, footers) that adapt to the space they get.' },
   { id: 'three', label: 'Three.js', latest: 'Latest Three.js Shaders', blurb: 'Interactive Three.js scenes and shaders that answer the pointer.' },
   { id: 'webgl', label: 'WebGL', latest: 'Latest WebGL', blurb: 'Hand-written WebGL backgrounds, globes and particle effects.' },

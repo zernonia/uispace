@@ -1,0 +1,38 @@
+import { defineComponent, el, text, each, when } from '../spec.mjs'
+import { legend } from '../_chart-parts.mjs'
+
+export default defineComponent({
+  name: 'ScatterChart',
+  slug: 'scatter-chart',
+  description: 'Points on two value axes, sized by a third: they pop in one by one, glide to new positions, fade when their series is hidden, and the nearest one shows its values.',
+  controller: { create: 'createScatterChart', from: '@uiverse/core/scatter-chart', types: ['ChartSeries', 'ScatterPoint'] },
+  props: [
+    { name: 'series', type: 'ChartSeries[]', sync: 'setSeries' },
+    // Points: id, series id, x and y, and an optional size and label.
+    { name: 'points', type: 'ScatterPoint[]', sync: 'setPoints' },
+    { name: 'xLabel', type: 'string', sync: 'setXLabel', optional: true },
+    { name: 'yLabel', type: 'string', sync: 'setYLabel', optional: true },
+    { name: 'format', type: 'Intl.NumberFormatOptions', sync: 'setFormat', optional: true },
+  ],
+  events: [],
+  slots: [],
+  mount: 'root',
+  template: el('figure', { 'data-slot': 'scatter-chart', ref: 'root' }, [
+    legend('scatter-chart'),
+    el('div', { 'data-slot': 'scatter-chart-frame' }, [
+      when('state.yLabel', el('span', { 'data-slot': 'scatter-chart-y-label', 'aria-hidden': 'true' }, [text('state.yLabel')])),
+      el('div', { 'data-slot': 'scatter-chart-plot', tabindex: '0', role: 'img', ':aria-label': 'state.summary' }, [
+        each('t', 'state.yTicks', 't.id', el('span', { 'data-slot': 'scatter-chart-y-tick', '--at': "t.at + '%'", 'aria-hidden': 'true' }, [text('t.label')])),
+        each('t', 'state.xTicks', 't.id', el('span', { 'data-slot': 'scatter-chart-x-tick', '--at': "t.at + '%'", 'aria-hidden': 'true' }, [text('t.label')])),
+        each('d', 'state.dots', 'd.id', el('span', { 'data-slot': 'scatter-chart-dot', '--x': 'd.x', '--y': 'd.y', '--s': 'd.s', '--c': 'd.color', '--i': 'd.index', ':data-on': "d.on ? '' : undefined", ':data-active': "d.active ? '' : undefined", 'aria-hidden': 'true' })),
+        when('state.tip', el('div', { 'data-slot': 'scatter-chart-tip', '--x': "state.tip?.x ?? '0%'", '--y': "state.tip?.y ?? '0%'", ':data-side': "state.tip?.side ?? 'right'", 'aria-hidden': 'true' }, [
+          el('b', {}, [text("state.tip?.label ?? ''")]),
+          el('span', {}, [text("state.tip?.xText ?? ''")]),
+          el('span', {}, [text("state.tip?.yText ?? ''")]),
+        ])),
+      ]),
+    ]),
+    when('state.xLabel', el('p', { 'data-slot': 'scatter-chart-x-label', 'aria-hidden': 'true' }, [text('state.xLabel')])),
+  ]),
+  demo: { imports: ['dealSeries', 'dealPoints', 'jiggle'], state: { points: 'dealPoints' }, props: { series: 'dealSeries', points: 'points', xLabel: "'Days to close'", yLabel: "'Deal size ($k)'" }, controls: [{ label: 'New data', set: ['points', 'jiggle(points)'] }] },
+})

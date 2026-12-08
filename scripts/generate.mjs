@@ -13,7 +13,7 @@ const cap = (s) => s[0].toUpperCase() + s.slice(1)
 const VOID = new Set(['img', 'input', 'br', 'hr', 'source', 'meta', 'link', 'area', 'col', 'embed', 'track', 'wbr'])
 // HTML attributes React spells differently.
 // SVG elements: the Web Components output must create them in the SVG namespace.
-const SVG = new Set(['svg', 'path', 'circle', 'g', 'rect', 'line', 'polyline', 'defs', 'linearGradient', 'stop', 'ellipse'])
+const SVG = new Set(['svg', 'path', 'circle', 'g', 'rect', 'line', 'polyline', 'polygon', 'defs', 'linearGradient', 'stop', 'ellipse'])
 const REACT_NAMES = { class: 'className', for: 'htmlFor', tabindex: 'tabIndex', readonly: 'readOnly', maxlength: 'maxLength', autocomplete: 'autoComplete', contenteditable: 'contentEditable', datetime: 'dateTime', 'stroke-dasharray': 'strokeDasharray', 'stroke-dashoffset': 'strokeDashoffset', 'stroke-width': 'strokeWidth', 'stop-color': 'stopColor', 'text-anchor': 'textAnchor', novalidate: 'noValidate' }
 const REACT_NUMBERS = new Set(['tabindex', 'rowspan', 'colspan', 'maxlength', 'aria-valuemin', 'aria-valuemax', 'aria-valuenow'])
 // React's camel-cased names for DOM events that aren't a single word.

@@ -74,6 +74,23 @@ contact; CTA (email, banner, countdown); login and sign-up steps; 404; footer. E
 root, so it lays itself out by its own width; the site previews them at desktop, tablet and
 mobile widths and filters them by category.
 
+## Charts
+
+Fourteen charts, each with the same behaviour from `@uiverse/core/chart-kit`: values tween,
+so charts grow from the baseline on first view and new data morphs into place; legend entries
+hide and show series; the pointer and the arrow keys move one active point with a tooltip;
+and every plot is a focusable `role="img"` labelled with its values. Bar, line, donut, area
+(stacked or overlapping), column (grouped or stacked), radar, radial bar, gauge, pie,
+scatter, activity heatmap, funnel, bar list and sparkline. Colours come from
+`--uv-chart-1` … `--uv-chart-6`, which keep 3:1 contrast in both schemes.
+
+## Templates
+
+Whole pages built from blocks (`registry/templates.mjs`): SaaS landing, developer tool,
+product launch, company and team, blog and changelog, and auth pages. `pnpm generate` writes
+a live demo in every framework and the page people copy: one page file plus a `content.ts`
+with the sample copy (`registry/generated-templates/`).
+
 ## Motion, focus and accessibility
 
 - `packages/theme/src/motion.css` gives every part an expected motion: press springs,
@@ -133,7 +150,20 @@ theme (`apps/site/docs.mjs`), so they cannot drift from the code. A docs entry's
 become extra example files (`<slug>--<demo>`) through `pnpm generate`. Every page is also
 published as Markdown (`/c/<slug>/index.md`, Copy Markdown) and listed in `/llms.txt`.
 
-It deploys to Cloudflare Workers as static assets (`apps/site/wrangler.jsonc`):
+**Customize.** Every component page has a Customize panel: controls for each prop (open
+components without slots, mounted live in the chosen framework), the accent colour, corner
+radius and light or dark mode for the preview, an event log, and code that matches what
+you see. Add `data-uv-scheme="dark"` (or `"light"`) to any element to force a scheme inside it.
+
+**AI.** Every page has Copy for AI (a prompt with the file, install and usage for your
+framework). The build writes a registry to `/r/` (`/r/index.json`, `/r/<framework>/<slug>.json`,
+and shadcn-compatible `/r/<slug>.json` for React), and `apps/site/worker.ts` serves a remote
+MCP server at `/mcp` with `search_components`, `get_component` and `get_setup`
+(`claude mcp add --transport http uiverse https://uiverse.zernonia.workers.dev/mcp`). The
+`/ai/` page shows setup for each agent.
+
+It deploys to Cloudflare Workers (`apps/site/wrangler.jsonc`): static assets, plus the small
+Worker for `/mcp`:
 
 ```sh
 pnpm build:site    # packages, then apps/site/dist

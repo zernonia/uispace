@@ -1,0 +1,97 @@
+// Generated from registry/sparkline/sparkline.spec.mjs: edit the spec, then run `pnpm generate`.
+// A word-sized trend line for tables and stat cards: it draws itself in, ends on a dot that breathes, and colours itself by direction.
+// <uv-sparkline>: set `data`, `label`, `tone`, `format` as properties, listen for  (the event's detail).
+import { createSparkline } from '@uiverse/core/sparkline'
+import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+
+export class SparklineElement extends HTMLElement {
+
+  #given?: Node[]
+  #controller = createSparkline({
+    data: [] as number[],
+    label: undefined,
+    tone: undefined,
+    format: undefined,
+  })
+  #unsubscribe?: () => void
+
+  #data: number[] = [] as number[]
+  get data(): number[] { return this.#data }
+  set data(value: number[]) {
+    this.#data = value
+    this.#controller.setData(value)
+  }
+
+  #label?: string
+  get label(): string | undefined { return this.#label }
+  set label(value: string | undefined) {
+    this.#label = value
+    this.#controller.setLabel(value)
+  }
+
+  #tone?: 'auto' | 'neutral' | 'up' | 'down'
+  get tone(): 'auto' | 'neutral' | 'up' | 'down' | undefined { return this.#tone }
+  set tone(value: 'auto' | 'neutral' | 'up' | 'down' | undefined) {
+    this.#tone = value
+    this.#controller.setTone(value)
+  }
+
+  #format?: Intl.NumberFormatOptions
+  get format(): Intl.NumberFormatOptions | undefined { return this.#format }
+  set format(value: Intl.NumberFormatOptions | undefined) {
+    this.#format = value
+    this.#controller.setFormat(value)
+  }
+
+  connectedCallback() {
+    if (this.#unsubscribe) return
+    const controller = this.#controller
+    // Children the page put inside the element fill its slots.
+    const given = (this.#given ??= [...this.childNodes])
+    let state = controller.getState()
+    let root!: HTMLElement
+    const n0 = document.createElement('span')
+    n0.setAttribute('data-slot', "sparkline")
+    n0.setAttribute('role', "img")
+    root = n0
+    const n1 = document.createElementNS('http://www.w3.org/2000/svg', 'svg')
+    n1.setAttribute('data-slot', "sparkline-svg")
+    n1.setAttribute('viewBox', "0 0 100 32")
+    n1.setAttribute('preserveAspectRatio', "none")
+    n1.setAttribute('aria-hidden', "true")
+    const n2 = document.createElementNS('http://www.w3.org/2000/svg', 'path')
+    n2.setAttribute('data-slot', "sparkline-area")
+    n1.append(n2)
+    const n3 = document.createElementNS('http://www.w3.org/2000/svg', 'path')
+    n3.setAttribute('data-slot', "sparkline-line")
+    n1.append(n3)
+    n0.append(n1)
+    const n4 = document.createElement('span')
+    n4.setAttribute('data-slot', "sparkline-dot")
+    n4.setAttribute('aria-hidden', "true")
+    n0.append(n4)
+    const update = () => {
+      state = controller.getState()
+      attr(n0, 'aria-label', state.aria)
+      attr(n0, 'data-tone', state.tone)
+      attr(n2, 'd', state.area)
+      attr(n3, 'd', state.line)
+      n4.style.setProperty('--x', text(state.dotX))
+      n4.style.setProperty('--y', text(state.dotY))
+    }
+    update()
+    this.replaceChildren(n0)
+    this.#unsubscribe = controller.subscribe(update)
+    controller.mount(root)
+  }
+
+  disconnectedCallback() {
+    this.#unsubscribe?.()
+    this.#unsubscribe = undefined
+    this.#controller.destroy()
+  }
+}
+
+export function defineSparkline(tag = 'uv-sparkline') {
+  if (!customElements.get(tag)) customElements.define(tag, SparklineElement)
+}
