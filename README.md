@@ -65,12 +65,15 @@ and empty parts collapsed.
 
 ## Blocks
 
-Page sections (`@uiverse/core/blocks/<name>`, spec field `block: '<Category>'`), 36 in all:
-announcement bar and cookie notice; navbar; heroes (centered, split, terminal, rotating word);
-logos (cycle and marquee); features (grid, bento, tabs, steps, alternating rows); stats (counters
+Page sections (`@uiverse/core/blocks/<name>`, spec field `block: '<Category>'`), 42 in all:
+announcement bar and cookie notice; navbar; heroes (centered, split, terminal, rotating word,
+and **product**: a window of your app drawn in markup that rises and un-tilts as it scrolls in);
+logos (cycle and marquee); features (grid, bento, tabs, steps, alternating rows, a **showcase**
+whose app screens slide in per feature, and a **product bento** of live interface fragments); stats (counters
 and cards with sparklines); testimonials (marquee, carousel, review wall); pricing (toggle,
 compare, usage slider); FAQ (split and search); team; blog; changelog timeline; integrations;
-contact; CTA (email, banner, countdown); login and sign-up steps; 404; footer. Each block is a container-query
+contact; CTA (email, banner, countdown); login and sign-up steps; 404; footer; and a dashboard
+set built from the charts (KPI row, revenue panel, traffic panel). Each block is a container-query
 root, so it lays itself out by its own width; the site previews them at desktop, tablet and
 mobile widths and filters them by category.
 
@@ -86,10 +89,13 @@ scatter, activity heatmap, funnel, bar list and sparkline. Colours come from
 
 ## Templates
 
-Whole pages built from blocks (`registry/templates.mjs`): SaaS landing, developer tool,
-product launch, company and team, blog and changelog, and auth pages. `pnpm generate` writes
-a live demo in every framework and the page people copy: one page file plus a `content.ts`
-with the sample copy (`registry/generated-templates/`).
+Whole pages, each art-directed as a fictional product with its own accent, scheme, radius, type
+and specific copy (`registry/templates.mjs`): Tally (SaaS landing), Kiln (developer tool),
+Halo 2.0 (product launch), Fieldnote (company), Sidequest (blog and changelog), Tally's account
+pages, and Northstar (analytics dashboard, an app layout with a sidebar). A template lists its
+`brand` and its `sections` as `[block, props]`, with its data in `registry/template-content/`.
+`pnpm generate` writes the page people copy (`registry/generated-templates/`: one page file that
+sets the brand on its `<main>`, plus `content.ts`) and the live demo, which is the same page.
 
 ## Motion, focus and accessibility
 
@@ -150,10 +156,12 @@ theme (`apps/site/docs.mjs`), so they cannot drift from the code. A docs entry's
 become extra example files (`<slug>--<demo>`) through `pnpm generate`. Every page is also
 published as Markdown (`/c/<slug>/index.md`, Copy Markdown) and listed in `/llms.txt`.
 
-**Customize.** Every component page has a Customize panel: controls for each prop (open
-components without slots, mounted live in the chosen framework), the accent colour, corner
-radius and light or dark mode for the preview, an event log, and code that matches what
-you see. Add `data-uv-scheme="dark"` (or `"light"`) to any element to force a scheme inside it.
+**Edit props.** Every open component without slots has an Edit props panel: a control for each
+prop (lists and objects get row editors you can add to, duplicate and remove, with a raw JSON
+switch), the component mounted live in the chosen framework, an event log, and code that matches
+what you see. **Customize theme** in the sidebar sets the accent, its strength, the radius and the
+font for every preview on the site, remembers them, and copies the CSS. Add
+`data-uv-scheme="dark"` (or `"light"`) to any element to force a scheme inside it.
 
 **AI.** Every page has Copy for AI (a prompt with the file, install and usage for your
 framework). The build writes a registry to `/r/` (`/r/index.json`, `/r/<framework>/<slug>.json`,
