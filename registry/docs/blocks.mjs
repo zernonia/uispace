@@ -296,7 +296,7 @@ export default {
   'dashboard-kpis': b({
     intro: ['A row of metric cards for the top of a dashboard. When the row scrolls into view each number counts up to its value, and every card shows its change on the period before and a sparkline of the trend.'],
     a11y: ['Each card is a list item; the final number and a sentence like "up 12% on the period before" are in the accessible text, so screen readers never hear the count-up.', 'Under reduced motion the numbers start at their final value.'],
-    props: { heading: ['', 'An optional heading above the row.'], items: ['', 'Cards: `id`, `label`, `value`, and optional `prefix`, `suffix`, `decimals`, `delta` (percent), `trend` (numbers for the sparkline), `hint`, and `better` (set `'down'` when a fall is good news, like churn: it turns the change green).'] },
+    props: { heading: ['', 'An optional heading above the row.'], items: ['', 'Cards: `id`, `label`, `value`, and optional `prefix`, `suffix`, `decimals`, `delta` (percent), `trend` (numbers for the sparkline), `hint`, and `better` (set `down` when a fall is good news, like churn: it turns the change green).'] },
     pairs: ['dashboard-revenue', 'dashboard-traffic', 'sparkline'],
     related: ['stats-cards', 'stats-counters', 'number-ticker'],
   }),
