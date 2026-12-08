@@ -24,14 +24,15 @@ const setFw = (next: Framework) => {
   try { localStorage.setItem('uv-fw', next) } catch {}
 }
 const syncFwButtons = () => {
-  for (const b of document.querySelectorAll<HTMLElement>('button[data-fw]')) b.setAttribute('aria-pressed', String(b.dataset.fw === fw))
+  for (const o of document.querySelectorAll<HTMLElement>('[role=option][data-fw]')) o.setAttribute('aria-selected', String(o.dataset.fw === fw))
+  const chosen = document.querySelector<HTMLElement>(`[role=option][data-fw="${fw}"]`)
+  for (const l of document.querySelectorAll<HTMLElement>('[data-fw-label]')) l.textContent = FRAMEWORK_LABELS[fw]
+  for (const d of document.querySelectorAll<HTMLElement>('[data-fw-dot]')) d.style.setProperty('--fw', chosen?.dataset.color ?? '')
 }
 
-// One framework choice for the whole site: switching it re-mounts every preview in it.
-document.addEventListener('click', (e) => {
-  const b = (e.target as Element).closest?.<HTMLElement>('button[data-fw]')
-  if (!b || b.dataset.fw === fw) return
-  setFw(b.dataset.fw as Framework)
+function changeFw(next: Framework) {
+  if (next === fw) return
+  setFw(next)
   syncFwButtons()
   observer?.disconnect()
   observer = undefined
@@ -47,6 +48,75 @@ document.addEventListener('click', (e) => {
     url.searchParams.set('fw', fw)
     history.replaceState(history.state, '', url)
   }
+}
+
+// The framework dropdowns: one choice for the whole site, re-mounting every preview in it.
+let openMenu: HTMLElement | null = null
+function closeFwMenu(focusTrigger = false) {
+  if (!openMenu) return
+  const menu = openMenu.querySelector<HTMLElement>('[role=listbox]')!
+  const trigger = openMenu.querySelector<HTMLElement>('.fw-trigger')!
+  menu.hidden = true
+  trigger.setAttribute('aria-expanded', 'false')
+  if (focusTrigger) trigger.focus()
+  openMenu = null
+}
+function openFwMenu(box: HTMLElement) {
+  closeFwMenu()
+  openMenu = box
+  const menu = box.querySelector<HTMLElement>('[role=listbox]')!
+  box.querySelector('.fw-trigger')!.setAttribute('aria-expanded', 'true')
+  // Open upward when there is no room below.
+  const r = box.getBoundingClientRect()
+  box.dataset.up = String(r.bottom + 240 > innerHeight && r.top > 240)
+  menu.hidden = false
+  for (const o of menu.querySelectorAll('[data-active]')) o.removeAttribute('data-active')
+  menu.querySelector<HTMLElement>(`[data-fw="${fw}"]`)?.setAttribute('data-active', '')
+  menu.focus()
+}
+document.addEventListener('click', (e) => {
+  const target = e.target as Element
+  const option = target.closest?.<HTMLElement>('[role=option][data-fw]')
+  if (option) {
+    changeFw(option.dataset.fw as Framework)
+    closeFwMenu(true)
+    return
+  }
+  const trigger = target.closest?.<HTMLElement>('.fw-trigger')
+  if (trigger) {
+    const box = trigger.closest<HTMLElement>('[data-fw-select]')!
+    if (openMenu === box) closeFwMenu()
+    else openFwMenu(box)
+    return
+  }
+  if (openMenu && !openMenu.contains(target)) closeFwMenu()
+})
+document.addEventListener('keydown', (e) => {
+  if (!openMenu) {
+    const trigger = (e.target as Element).closest?.<HTMLElement>('.fw-trigger')
+    if (trigger && (e.key === 'ArrowDown' || e.key === 'ArrowUp')) {
+      e.preventDefault()
+      openFwMenu(trigger.closest<HTMLElement>('[data-fw-select]')!)
+    }
+    return
+  }
+  const options = [...openMenu.querySelectorAll<HTMLElement>('[role=option]')]
+  const at = options.findIndex((o) => o.hasAttribute('data-active'))
+  const move = (i: number) => {
+    options.forEach((o) => o.removeAttribute('data-active'))
+    options[(i + options.length) % options.length].setAttribute('data-active', '')
+  }
+  if (e.key === 'ArrowDown') move(at + 1)
+  else if (e.key === 'ArrowUp') move(at - 1)
+  else if (e.key === 'Home') move(0)
+  else if (e.key === 'End') move(options.length - 1)
+  else if (e.key === 'Enter' || e.key === ' ') {
+    const chosen = options[at]
+    if (chosen) changeFw(chosen.dataset.fw as Framework)
+    closeFwMenu(true)
+  } else if (e.key === 'Escape' || e.key === 'Tab') closeFwMenu(e.key === 'Escape')
+  else return
+  e.preventDefault()
 })
 
 // ---------------------------------------------------------------- mounting previews

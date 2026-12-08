@@ -14,6 +14,12 @@
   --pro: #a16207;
   --invert: #1c1917;
   --invert-text: #fafaf9;
+  --accent: #5b4bdb;
+  --accent-hover: #4c3cc9;
+  --accent-text: #ffffff;
+  --accent-ink: #4a3bc4;
+  --accent-soft: color-mix(in oklab, var(--accent) 11%, transparent);
+  --accent-line: color-mix(in oklab, var(--accent) 45%, transparent);
   --sans: 'Geist', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
   --mono: 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
   --ui-font-sans: var(--sans);
@@ -44,6 +50,12 @@
   --pro: #e0b263;
   --invert: #f5f5f4;
   --invert-text: #1c1917;
+  --accent: #7565ee;
+  --accent-hover: #8576f5;
+  --accent-text: #ffffff;
+  --accent-ink: #b6abff;
+  --accent-soft: color-mix(in oklab, var(--accent) 18%, transparent);
+  --accent-line: color-mix(in oklab, var(--accent) 55%, transparent);
   /* The components' own theme, in the same stone. */
   --ui-background: #211d1b;
   --ui-foreground: #f5f5f4;
@@ -70,6 +82,10 @@
 html,
 body {
   margin: 0;
+}
+
+::selection {
+  background: color-mix(in oklab, var(--accent) 35%, transparent);
 }
 
 body {
@@ -193,8 +209,8 @@ h3 {
   background: var(--panel);
 
   &:focus-within {
-    border-color: var(--line-2);
-    box-shadow: 0 0 0 3px color-mix(in oklab, var(--text) 8%, transparent);
+    border-color: var(--accent-line);
+    box-shadow: 0 0 0 3px var(--accent-soft);
   }
 
   & input {
@@ -261,8 +277,9 @@ h3 {
   }
 
   &[aria-current="page"] {
-    background: var(--invert);
-    color: var(--invert-text);
+    background: var(--accent-soft);
+    color: var(--accent-ink);
+    font-weight: 500;
   }
 
   & span {
@@ -326,8 +343,29 @@ h3 {
 }
 
 .side-item {
+  position: relative;
   padding-block: 4px;
-  font-size: 12px;
+  font-size: 12.5px;
+
+  /* The tree line lights up beside the current item. */
+  &[aria-current="page"]::before {
+    content: "";
+    position: absolute;
+    left: -9px;
+    top: 4px;
+    bottom: 4px;
+    width: 2px;
+    border-radius: 2px;
+    background: var(--accent);
+  }
+}
+
+.side-group[open]:has([aria-current="page"]) > summary {
+  color: var(--accent-ink);
+}
+
+.side-group:has([aria-current="page"]) .side-items {
+  border-left-color: var(--accent-line);
 }
 
 .tag-pro,
@@ -403,35 +441,163 @@ h3 {
     cursor: pointer;
 
     &[aria-checked="true"] {
-      background: var(--invert);
-      color: var(--invert-text);
+      background: var(--accent);
+      color: var(--accent-text);
     }
   }
 }
 
-/* Framework switch: the same choice everywhere (previews, code, cards). */
+/* Framework picker: a dropdown, the same choice everywhere (previews, code, cards). */
 .side-fw {
-  margin: 0 14px 6px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 0 14px 4px;
+  color: var(--faint);
+  font-size: 12px;
+
+  & .fw-select {
+    flex: 1;
+    max-width: 150px;
+  }
 }
 
-.side-fw .seg {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  width: 100%;
+.fw-row .fw-select,
+.stage-bar .fw-select {
+  width: 190px;
+}
 
-  & button {
-    padding: 4px 0;
+.fw-select {
+  position: relative;
+}
+
+.fw-trigger {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  height: 32px;
+  padding: 0 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel);
+  color: var(--text);
+  font: 500 13px var(--sans);
+  cursor: pointer;
+  transition: border-color 120ms ease, box-shadow 120ms ease;
+
+  &:hover {
+    border-color: var(--line-2);
+  }
+
+  &[aria-expanded="true"],
+  &:focus-visible {
+    outline: none;
+    border-color: var(--accent-line);
+    box-shadow: 0 0 0 3px var(--accent-soft);
+  }
+
+  & [data-fw-label] {
+    flex: 1;
+    text-align: start;
+    white-space: nowrap;
+  }
+}
+
+.chevron {
+  width: 6px;
+  height: 6px;
+  border: solid var(--faint);
+  border-width: 0 1.5px 1.5px 0;
+  rotate: 45deg;
+  translate: 0 -2px;
+  transition: rotate 160ms ease, translate 160ms ease;
+
+  [aria-expanded="true"] > & {
+    rotate: 225deg;
+    translate: 0 2px;
   }
 }
 
 .fw-icon {
+  flex: none;
   display: inline-block;
-  width: 7px;
-  height: 7px;
-  margin-right: 6px;
+  width: 8px;
+  height: 8px;
   border-radius: 50%;
   background: var(--fw);
-  vertical-align: 1px;
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--fw) 18%, transparent);
+}
+
+.fw-menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  z-index: 30;
+  min-width: max(100%, 190px);
+  margin: 0;
+  padding: 5px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--panel);
+  box-shadow: 0 16px 40px -12px rgb(0 0 0 / 0.35), 0 2px 6px rgb(0 0 0 / 0.08);
+  list-style: none;
+  outline: none;
+  transform-origin: top left;
+  animation: fw-pop 160ms cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  [data-up="true"] > & {
+    top: auto;
+    bottom: calc(100% + 6px);
+    transform-origin: bottom left;
+  }
+
+  & li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 7px 10px;
+    border-radius: 7px;
+    color: var(--dim);
+    font-size: 13px;
+    white-space: nowrap;
+    cursor: pointer;
+
+    &:hover,
+    &[data-active] {
+      background: color-mix(in oklab, var(--text) 6%, transparent);
+      color: var(--text);
+    }
+
+    &[aria-selected="true"] {
+      background: var(--accent-soft);
+      color: var(--accent-ink);
+      font-weight: 500;
+    }
+  }
+
+  & .check {
+    width: 10px;
+    height: 5px;
+    margin-left: auto;
+    border: solid currentColor;
+    border-width: 0 0 1.5px 1.5px;
+    rotate: -45deg;
+    translate: 0 -2px;
+    opacity: 0;
+  }
+
+  & [aria-selected="true"] .check {
+    opacity: 1;
+  }
+}
+
+@keyframes fw-pop {
+  from {
+    opacity: 0;
+    scale: 0.96;
+  }
 }
 
 /* ---------------------------------------------------------------- pages */
@@ -460,7 +626,7 @@ h3 {
   color: var(--dim);
 
   & a {
-    color: var(--text);
+    color: var(--accent-ink);
     text-decoration: none;
 
     &:hover {
@@ -501,9 +667,9 @@ h3 {
   }
 
   &[aria-current="page"] {
-    border-color: var(--invert);
-    background: var(--invert);
-    color: var(--invert-text);
+    border-color: var(--accent);
+    background: var(--accent);
+    color: var(--accent-text);
   }
 }
 
@@ -517,10 +683,6 @@ h3 {
   font-size: 13px;
 }
 
-.fw-switch button {
-  display: inline-flex;
-  align-items: center;
-}
 
 .browse-tools {
   display: flex;
@@ -555,8 +717,8 @@ h3 {
     }
 
     &[aria-pressed="true"] {
-      background: var(--invert);
-      color: var(--invert-text);
+      background: var(--accent);
+      color: var(--accent-text);
     }
   }
 }
@@ -785,9 +947,16 @@ h3 {
   }
 
   &.primary {
-    border-color: var(--invert);
-    background: var(--invert);
-    color: var(--invert-text);
+    border-color: var(--accent);
+    background: var(--accent);
+    color: var(--accent-text);
+    box-shadow: 0 6px 18px -8px var(--accent);
+
+    &:hover {
+      border-color: var(--accent-hover);
+      background: var(--accent-hover);
+      color: var(--accent-text);
+    }
   }
 
   &.pro {
@@ -878,8 +1047,8 @@ h3 {
     cursor: pointer;
 
     &[aria-selected="true"] {
-      background: color-mix(in oklab, var(--text) 8%, transparent);
-      color: var(--text);
+      background: var(--accent-soft);
+      color: var(--accent-ink);
     }
   }
 }
@@ -1016,8 +1185,8 @@ h3 {
   }
 
   &.core {
-    border-color: color-mix(in oklab, #8b7bff 45%, var(--line));
-    box-shadow: 0 0 0 4px color-mix(in oklab, #8b7bff 10%, transparent);
+    border-color: var(--accent-line);
+    box-shadow: 0 0 0 4px var(--accent-soft);
   }
 }
 
@@ -1096,9 +1265,11 @@ h3 {
   place-items: center;
   width: 28px;
   height: 28px;
-  border: 1px solid var(--line-2);
+  border: 1px solid var(--accent-line);
   border-radius: 50%;
-  color: var(--dim);
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+  font-weight: 600;
 }
 
 .snippet {
@@ -1128,6 +1299,12 @@ h3 {
   border-radius: 6px;
   background: var(--panel);
   color: var(--dim);
+  transition: color 120ms ease, border-color 120ms ease;
+
+  &:hover {
+    border-color: var(--accent-line);
+    color: var(--accent-ink);
+  }
   font: 11px var(--sans);
   cursor: pointer;
 }
@@ -1351,10 +1528,6 @@ h3 {
   font-size: 13px;
 }
 
-.fw-switch button {
-  display: inline-flex;
-  align-items: center;
-}
 
 .browse-tools {
     width: 100%;

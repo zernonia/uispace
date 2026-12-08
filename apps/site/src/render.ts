@@ -59,11 +59,16 @@ export function meta(catalog: Entry[], route: Route) {
 
 const FW_COLORS: Record<string, string> = { react: '#58c4dc', vue: '#42b883', svelte: '#ff3e00', solid: '#4f88c6', angular: '#e23237', web: '#e0b63e' }
 
-/** The framework toggle; the browser marks the chosen one (it is remembered per visitor). */
+/** The framework picker: a dropdown; the browser marks the chosen one (remembered per visitor). */
 export const fwSwitch = (label = 'Framework') =>
-  `<div class="seg fw-switch" role="group" aria-label="${label}">${Object.entries(FRAMEWORK_LABELS)
-    .map(([id, name]) => `<button type="button" data-fw="${id}" aria-pressed="${id === 'react'}"><span class="fw-icon" style="--fw:${FW_COLORS[id]}" aria-hidden="true"></span>${name}</button>`)
-    .join('')}</div>`
+  `<div class="fw-select" data-fw-select>
+    <button type="button" class="fw-trigger" aria-haspopup="listbox" aria-expanded="false" aria-label="${label}">
+      <span class="fw-icon" data-fw-dot style="--fw:${FW_COLORS.react}" aria-hidden="true"></span><span data-fw-label>React</span><span class="chevron" aria-hidden="true"></span>
+    </button>
+    <ul class="fw-menu" role="listbox" aria-label="${label}" tabindex="-1" hidden>${Object.entries(FRAMEWORK_LABELS)
+      .map(([id, name]) => `<li role="option" data-fw="${id}" data-color="${FW_COLORS[id]}" aria-selected="${id === 'react'}"><span class="fw-icon" style="--fw:${FW_COLORS[id]}" aria-hidden="true"></span>${id === 'web' ? 'Web Components' : name}<span class="check" aria-hidden="true"></span></li>`)
+      .join('')}</ul>
+  </div>`
 
 // ---------------------------------------------------------------- sidebar
 
@@ -89,7 +94,7 @@ export function sidebar(catalog: Entry[], route: Route) {
     <input id="side-search" type="search" placeholder="Search..." autocomplete="off" aria-label="Search components">
     <kbd>⌘ K</kbd>
   </label>
-  <div class="side-fw">${fwSwitch()}</div>
+  <div class="side-fw"><span>Framework</span>${fwSwitch()}</div>
   <nav class="side-nav" aria-label="Site">
     <p class="side-heading">Documentation</p>
     ${doc('Browse', '/', route.page === 'browse' && !route.kind && !route.q)}
