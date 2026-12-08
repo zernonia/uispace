@@ -568,6 +568,22 @@
     "./blocks/dashboard-traffic": {
       "types": "./dist/blocks/dashboard-traffic.d.ts",
       "import": "./dist/blocks/dashboard-traffic.js"
+    },
+    "./blocks/app-screen": {
+      "types": "./dist/blocks/app-screen.d.ts",
+      "import": "./dist/blocks/app-screen.js"
+    },
+    "./blocks/hero-product": {
+      "types": "./dist/blocks/hero-product.d.ts",
+      "import": "./dist/blocks/hero-product.js"
+    },
+    "./blocks/features-showcase": {
+      "types": "./dist/blocks/features-showcase.d.ts",
+      "import": "./dist/blocks/features-showcase.js"
+    },
+    "./blocks/bento-product": {
+      "types": "./dist/blocks/bento-product.d.ts",
+      "import": "./dist/blocks/bento-product.js"
     }
   },
   "scripts": {

@@ -2,7 +2,7 @@
 // Starting props for the docs' Customize panel.
 /* eslint-disable */
 // @ts-nocheck
-import { actions, activity, addReply, alignOptions, beamFrom, beamTo, bentoTiles, browsers, chatMessages, codeSample, comparePlans, compareRows, contactDetails, cookieKinds, covers, crumbs, cycle, dataEntries, dealPoints, dealSeries, demoTone, deviceSeries, faqs, featureList, featureRows, featureTabs, features, fileNodes, footerColumns, frameworks, gaugeZones, goals, heroPoints, heroWords, hoursAgo, howSteps, integrations, jiggle, kanbanColumns, kpis, limelightItems, lines, loginProviders, logoNames, lostLinks, monthly, navLinks, nextLine, nextScore, people, phrases, pinItems, plans, posts, priceStops, projects, promptModels, releases, revenueRanges, revenueRows, revenueSeries, revenueStreams, reviews, selectOptions, shuffle, shuffleFunnel, shuffleGoals, shuffleRows, sidebarGroups, signupFunnel, signupPlans, signupRoles, skillRows, skillSeries, sliderFeatures, sourceLinks, sparkSets, statCards, statList, statuses, stepsList, tableColumns, tableRows, tabs, teamMembers, terminalLines, testimonials, thought, todos, tooltipPeople, topPages, tracksList, traffic, trafficLists, trafficRows, trafficSeries, visitors, weekDays, zoomImage } from './items'
+import { actions, activity, addReply, alignOptions, beamFrom, beamTo, bentoTiles, browsers, chatMessages, codeSample, comparePlans, compareRows, contactDetails, cookieKinds, covers, crumbs, cycle, dataEntries, dealPoints, dealSeries, demoTone, deviceSeries, faqs, featureList, featureRows, featureTabs, features, fileNodes, footerColumns, frameworks, gaugeZones, goals, heroPoints, heroWords, hoursAgo, howSteps, integrations, jiggle, kanbanColumns, kpis, ledgerApp, ledgerBento, ledgerShowcase, limelightItems, lines, loginProviders, logoNames, lostLinks, monthly, navLinks, nextLine, nextScore, people, phrases, pinItems, plans, posts, priceStops, projects, promptModels, releases, revenueRanges, revenueRows, revenueSeries, revenueStreams, reviews, selectOptions, shuffle, shuffleFunnel, shuffleGoals, shuffleRows, sidebarGroups, signupFunnel, signupPlans, signupRoles, skillRows, skillSeries, sliderFeatures, sourceLinks, sparkSets, statCards, statList, statuses, stepsList, tableColumns, tableRows, tabs, teamMembers, terminalLines, testimonials, thought, todos, tooltipPeople, topPages, tracksList, traffic, trafficLists, trafficRows, trafficSeries, visitors, weekDays, zoomImage } from './items'
 
 export const knobs: Record<string, () => Record<string, unknown>> = {
   'angle-slider': () => { return { "value": 45, "step": 1 } },
@@ -14,6 +14,7 @@ export const knobs: Record<string, () => Record<string, unknown>> = {
   'banner-announcement': () => { return { "tag": 'New', "text": 'Twenty new blocks just landed, from pricing sliders to cookie notices.', "link": 'See what’s new' } },
   'bar-chart': () => { const data = monthly; return { "data": data } },
   'bar-list': () => { return { "data": topPages, "valueLabel": 'views' } },
+  'bento-product': () => { return { "eyebrow": 'Why studios switch', "title": 'Less admin. Same invoices, fewer emails.', "cards": ledgerBento } },
   'blog-grid': () => { return { "title": 'From the blog', "subtitle": 'Notes on motion, physics and shipping components to six frameworks.', "posts": posts } },
   'breadcrumb': () => { return { "items": crumbs } },
   'changelog-timeline': () => { return { "title": 'Changelog', "subtitle": 'New components, fixes and improvements, every week.', "items": releases } },
@@ -41,6 +42,7 @@ export const knobs: Record<string, () => Record<string, unknown>> = {
   'features-alternating': () => { return { "heading": 'Built for the details', "items": featureRows } },
   'features-bento': () => { return { "title": 'Built for the details', "subtitle": 'The parts of a UI kit you usually have to write yourself.', "items": bentoTiles } },
   'features-grid': () => { return { "title": 'Everything moves the way it should', "subtitle": 'Springs, gestures and physics, shared across every framework.', "items": featureList } },
+  'features-showcase': () => { return { "eyebrow": 'Inside Tally', "title": 'Everything between “sent” and “paid”', "subtitle": 'Four screens you will actually use. The rest of the app stays out of the way.', "items": ledgerShowcase } },
   'features-steps': () => { return { "title": 'From install to shipped in three steps', "subtitle": 'No config files, no build plugins.', "items": howSteps } },
   'features-tabs': () => { return { "title": 'One library, every surface', "subtitle": 'Pick a tab or let it play.', "items": featureTabs } },
   'file-tree': () => { return { "items": fileNodes } },
@@ -50,6 +52,7 @@ export const knobs: Record<string, () => Record<string, unknown>> = {
   'gauge-chart': () => { const value = 72; return { "value": value, "label": 'Health score', "zones": gaugeZones } },
   'heatmap-chart': () => { return { "data": activity, "unit": 'commits' } },
   'hero-centered': () => { return { "badge": '50 Pro shaders are here', "title": 'Motion that feels native, in every framework', "subtitle": 'One behaviour core and generated adapters for React, Vue, Svelte, Solid, Angular and Web Components.', "primary": 'Browse components', "secondary": 'Read the docs' } },
+  'hero-product': () => { return { "badge": 'Invoices now chase themselves', "title": 'Get paid before the coffee gets cold', "highlight": 'coffee gets cold', "subtitle": 'Tally sends the invoice, nudges the client on day three and reconciles the payment, so the studio can get back to the work.', "primary": 'Start a free month', "secondary": 'See it in 90 seconds', "note": 'No card. Cancel by deleting your account.', "app": ledgerApp } },
   'hero-rotating': () => { return { "title": 'Build interfaces that', "words": heroWords, "subtitle": 'Components with real springs and gestures, for React, Vue, Svelte, Solid, Angular and the web.', "secondary": 'Read the docs' } },
   'hero-split': () => { return { "title": 'Ship the interface your product deserves', "subtitle": 'Copy a block, keep the motion. Every piece works in six frameworks.', "points": heroPoints, "cta": 'Start building' } },
   'hero-terminal': () => { return { "badge": 'v1.0 is out', "title": 'Motion-first components for every framework', "subtitle": 'One install, six frameworks. Springs, gestures and physics that feel the same everywhere.', "command": 'npx uiverse add pricing-toggle' } },

@@ -1,0 +1,859 @@
+/* Blocks, third set: the product hero, the feature showcase and the product bento, and the
+   app window they share. Same rules as blocks.css: each block is a container. */
+@layer uiverse {
+  /* A small mono label above a section heading. */
+  [data-slot="block-eyebrow"],
+  [data-slot="bento-product-eyebrow"] {
+    margin: 0 0 12px !important;
+    color: var(--ui-primary);
+    font-family: var(--ui-font-mono, ui-monospace, "SF Mono", Menlo, monospace);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+
+  /* ---------------------------------------------------------------- app window */
+  [data-slot="app-window"] {
+    --app-ink: var(--ui-foreground);
+    overflow: hidden;
+    border: 1px solid color-mix(in oklab, var(--ui-border) 80%, transparent);
+    border-radius: 14px;
+    background: var(--uv-raised);
+    box-shadow: 0 1px 0 color-mix(in oklab, white 40%, transparent) inset, 0 40px 80px -30px oklch(0.2 0.05 270 / 0.35), 0 12px 24px -12px oklch(0.2 0.02 270 / 0.2);
+    color: var(--app-ink);
+    font-size: 13px;
+    line-height: 1.4;
+    text-align: start;
+  }
+
+  [data-slot="app-chrome"] {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    height: 38px;
+    padding: 0 14px;
+    border-bottom: 1px solid var(--ui-border);
+    background: color-mix(in oklab, var(--ui-muted) 70%, var(--uv-raised));
+
+    & > i {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: color-mix(in oklab, var(--ui-muted-foreground) 30%, transparent);
+    }
+  }
+
+  [data-slot="app-url"] {
+    position: absolute;
+    left: 50%;
+    translate: -50% 0;
+    padding: 3px 14px;
+    border-radius: 7px;
+    background: var(--ui-background);
+    color: var(--ui-muted-foreground);
+    font-size: 11px;
+    white-space: nowrap;
+  }
+
+  [data-slot="app-body"] {
+    display: grid;
+    grid-template-columns: 176px minmax(0, 1fr);
+    min-height: 330px;
+  }
+
+  [data-slot="app-side"] {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 14px 10px;
+    border-right: 1px solid var(--ui-border);
+    background: color-mix(in oklab, var(--ui-muted) 45%, var(--uv-raised));
+  }
+
+  [data-slot="app-brand"] {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0 6px 12px;
+    font-weight: 650;
+
+    & b {
+      display: grid;
+      place-items: center;
+      width: 22px;
+      height: 22px;
+      border-radius: 7px;
+      background: var(--ui-primary);
+      color: var(--ui-primary-foreground);
+      font-size: 11px;
+    }
+  }
+
+  [data-slot="app-nav"] {
+    padding: 6px 8px;
+    border-radius: 7px;
+    color: var(--ui-muted-foreground);
+
+    &[data-active] {
+      background: var(--uv-raised);
+      color: var(--ui-foreground);
+      font-weight: 550;
+      box-shadow: var(--uv-inset), 0 1px 2px oklch(0 0 0 / 0.06);
+    }
+  }
+
+  [data-slot="app-main"] {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    min-width: 0;
+    padding: 18px 20px;
+  }
+
+  [data-slot="app-head"] {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    & strong {
+      font-size: 15px;
+      letter-spacing: -0.01em;
+    }
+  }
+
+  [data-slot="app-action"] {
+    padding: 5px 10px;
+    border-radius: 7px;
+    background: var(--ui-primary);
+    color: var(--ui-primary-foreground);
+    font-size: 12px;
+    font-weight: 550;
+  }
+
+  [data-slot="app-stats"] {
+    display: grid;
+    grid-auto-columns: minmax(0, 1fr);
+    grid-auto-flow: column;
+    gap: 10px;
+  }
+
+  [data-slot="app-stat"] {
+    display: grid;
+    gap: 2px;
+    padding: 10px 12px;
+    border: 1px solid var(--ui-border);
+    border-radius: 10px;
+
+    & small {
+      color: var(--ui-muted-foreground);
+      font-size: 11px;
+    }
+
+    & b {
+      font-size: 18px;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.02em;
+    }
+
+    & em {
+      color: var(--ui-muted-foreground);
+      font-size: 11px;
+      font-style: normal;
+    }
+  }
+
+  [data-slot="app-table"] {
+    display: grid;
+    border: 1px solid var(--ui-border);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+
+  [data-slot="app-row"] {
+    display: grid;
+    grid-template-columns: minmax(0, 1.8fr);
+    grid-auto-columns: minmax(0, 1fr);
+    grid-auto-flow: column;
+    align-items: center;
+    gap: 10px;
+    min-height: 40px;
+    padding: 0 12px;
+    border-top: 1px solid var(--ui-border);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+
+    & > span {
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    &[data-head] {
+      min-height: 32px;
+      border-top: 0;
+      background: color-mix(in oklab, var(--ui-muted) 55%, transparent);
+      color: var(--ui-muted-foreground);
+      font-size: 11px;
+      font-weight: 550;
+      letter-spacing: 0.02em;
+    }
+  }
+
+  [data-slot="app-lead"] {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-weight: 550;
+
+    & i {
+      display: grid;
+      flex: none;
+      place-items: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: color-mix(in oklab, var(--ui-primary) 14%, var(--uv-raised));
+      color: var(--ui-primary);
+      font-size: 9.5px;
+      font-style: normal;
+      font-weight: 700;
+    }
+  }
+
+  [data-slot="app-status"],
+  [data-slot="bento-product-line"] {
+    --tone: var(--ui-muted-foreground);
+
+    &[data-tone="good"] { --tone: var(--uv-chart-5); }
+    &[data-tone="warn"] { --tone: var(--uv-chart-2); }
+    &[data-tone="bad"] { --tone: var(--uv-chart-3); }
+    &[data-tone="accent"] { --tone: var(--ui-primary); }
+  }
+
+  [data-slot="app-status"] {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: color-mix(in oklab, var(--tone) 13%, transparent);
+    color: color-mix(in oklab, var(--tone) 80%, var(--ui-foreground));
+    font-size: 11px;
+    font-style: normal;
+    font-weight: 600;
+
+    &::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--tone);
+    }
+  }
+
+  /* Narrow: the window keeps its screen and drops the sidebar and the last column. */
+  @container (max-width: 640px) {
+    [data-slot="app-body"] {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    [data-slot="app-side"] {
+      display: none;
+    }
+
+    [data-slot="app-row"] > span:nth-child(n + 4):not(:last-child) {
+      display: none;
+    }
+
+    [data-slot="app-stats"] {
+      grid-auto-flow: row;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  /* ---------------------------------------------------------------- hero with the product */
+  [data-slot="hero-product"] {
+    overflow: hidden;
+    padding-bottom: 0 !important;
+    background:
+      radial-gradient(60% 50% at 50% 0%, color-mix(in oklab, var(--ui-primary) 16%, transparent), transparent 70%),
+      var(--ui-background);
+    text-align: center;
+  }
+
+  [data-slot="hero-product-copy"] {
+    display: grid;
+    justify-items: center;
+    gap: 20px;
+    max-width: 60rem;
+    margin: 0 auto;
+    padding-top: clamp(8px, 3cqi, 40px);
+
+    & > * {
+      opacity: 0;
+      translate: 0 16px;
+      transition: opacity 600ms ease, translate 800ms cubic-bezier(0.2, 0.9, 0.3, 1);
+
+      [data-visible] & {
+        opacity: 1;
+        translate: 0 0;
+      }
+    }
+
+    & > :nth-child(2) { transition-delay: 80ms; }
+    & > :nth-child(3) { transition-delay: 180ms; }
+    & > :nth-child(4) { transition-delay: 260ms; }
+    & > :nth-child(5) { transition-delay: 320ms; }
+  }
+
+  [data-slot="hero-product-badge"] {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 5px 12px 5px 8px;
+    border: 1px solid var(--ui-border);
+    border-radius: 999px;
+    background: var(--uv-raised);
+    box-shadow: var(--uv-shadow-sm);
+    font-size: 0.82rem;
+    font-weight: 500;
+
+    &::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--ui-primary);
+      box-shadow: 0 0 0 4px color-mix(in oklab, var(--ui-primary) 18%, transparent);
+    }
+  }
+
+  [data-slot="hero-product-title"] {
+    max-width: 15ch;
+    font-size: clamp(2.6rem, 7.4cqi, 5.6rem) !important;
+    font-weight: 680;
+    line-height: 0.98 !important;
+    letter-spacing: -0.05em !important;
+    text-wrap: balance;
+  }
+
+  [data-slot="hero-product-mark"] {
+    position: relative;
+    background: none;
+    color: var(--ui-primary);
+    white-space: nowrap;
+
+    & svg {
+      position: absolute;
+      left: 0;
+      bottom: -0.16em;
+      width: 100%;
+      height: 0.28em;
+      overflow: visible;
+    }
+
+    & path {
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 3.2;
+      stroke-linecap: round;
+      vector-effect: non-scaling-stroke;
+      stroke-dasharray: 1;
+      stroke-dashoffset: 1;
+      transition: stroke-dashoffset 1100ms cubic-bezier(0.6, 0, 0.2, 1) 650ms;
+
+      [data-visible] & {
+        stroke-dashoffset: 0;
+      }
+    }
+  }
+
+  @container (max-width: 560px) {
+    [data-slot="hero-product-mark"] {
+      white-space: normal;
+    }
+  }
+
+  [data-slot="hero-product-subtitle"] {
+    max-width: 38rem;
+    color: var(--ui-muted-foreground);
+    font-size: clamp(1rem, 2cqi, 1.18rem);
+    line-height: 1.55;
+    text-wrap: pretty;
+  }
+
+  [data-slot="hero-product-actions"] {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+  }
+
+  [data-slot="hero-product-note"] {
+    margin-top: -6px !important;
+    color: var(--ui-muted-foreground);
+    font-size: 0.8rem;
+  }
+
+  [data-slot="hero-product-stage"] {
+    position: relative;
+    max-width: 68rem;
+    margin: clamp(40px, 7cqi, 80px) auto 0;
+    perspective: 1800px;
+
+    /* The window sits on a soft pool of the accent. */
+    &::before {
+      content: "";
+      position: absolute;
+      inset: 12% 8% -10%;
+      border-radius: 50%;
+      background: color-mix(in oklab, var(--ui-primary) 30%, transparent);
+      filter: blur(70px);
+      opacity: 0.55;
+    }
+
+    & [data-slot="app-window"] {
+      position: relative;
+      border-bottom-left-radius: 0;
+      border-bottom-right-radius: 0;
+      transform-origin: 50% 0%;
+      opacity: 0;
+      transform: rotateX(22deg) translateY(60px) scale(0.94);
+      transition: transform 1300ms cubic-bezier(0.16, 1, 0.3, 1) 250ms, opacity 700ms ease 250ms;
+
+      [data-visible] & {
+        opacity: 1;
+        transform: none;
+      }
+    }
+
+    & [data-slot="app-row"]:not([data-head]),
+    & [data-slot="app-stat"] {
+      opacity: 0;
+      translate: 0 8px;
+      transition: opacity 400ms ease, translate 500ms cubic-bezier(0.2, 0.9, 0.3, 1);
+      transition-delay: calc(900ms + var(--i) * 90ms);
+
+      [data-visible] & {
+        opacity: 1;
+        translate: 0 0;
+      }
+    }
+  }
+
+  /* ---------------------------------------------------------------- feature showcase */
+  [data-slot="features-showcase-head"],
+  [data-slot="bento-product-head"] {
+    max-width: 72rem;
+    margin: 0 auto clamp(28px, 5cqi, 52px);
+
+    & h2 {
+      max-width: 20ch;
+      font-size: clamp(1.9rem, 4.6cqi, 3.1rem) !important;
+      letter-spacing: -0.035em !important;
+      line-height: 1.04 !important;
+      text-wrap: balance;
+    }
+
+    & > p:not([data-slot]) {
+      max-width: 36rem;
+      margin-top: 12px !important;
+      color: var(--ui-muted-foreground);
+      font-size: 1.05rem;
+      line-height: 1.55;
+    }
+  }
+
+  [data-slot="features-showcase-layout"] {
+    display: grid;
+    gap: 24px;
+    max-width: 72rem;
+    margin: 0 auto;
+
+    @container (min-width: 900px) {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.9fr);
+      align-items: center;
+      gap: 40px;
+    }
+  }
+
+  [data-slot="features-showcase-list"] {
+    display: grid;
+    gap: 4px;
+  }
+
+  [data-slot="features-showcase-tab"] {
+    position: relative;
+    display: grid;
+    gap: 4px;
+    padding: 16px 18px 18px;
+    overflow: hidden;
+    border: 0;
+    border-radius: 14px;
+    background: transparent;
+    color: var(--ui-muted-foreground);
+    font: inherit;
+    text-align: start;
+    cursor: pointer;
+    transition: background 250ms ease, color 250ms ease;
+
+    & strong {
+      color: var(--ui-foreground);
+      font-size: 1rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+
+    & span {
+      font-size: 0.9rem;
+      line-height: 1.5;
+    }
+
+    &:hover {
+      background: color-mix(in oklab, var(--ui-muted) 60%, transparent);
+    }
+
+    &[aria-selected="true"] {
+      background: var(--uv-raised);
+      box-shadow: var(--uv-inset), var(--uv-shadow-md);
+    }
+
+    &:not([aria-selected="true"]) strong {
+      color: color-mix(in oklab, var(--ui-foreground) 70%, transparent);
+    }
+  }
+
+  [data-slot="features-showcase-progress"] {
+    position: absolute;
+    left: 18px;
+    right: 18px;
+    bottom: 8px;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--ui-primary);
+    transform-origin: left;
+    scale: 0 1;
+    opacity: 0;
+
+    [data-auto][data-visible] [aria-selected="true"] > & {
+      opacity: 1;
+      animation: uv-showcase-progress var(--duration, 6s) linear forwards;
+    }
+
+    [data-paused] [aria-selected="true"] > & {
+      animation-play-state: paused;
+    }
+  }
+
+  @keyframes uv-showcase-progress {
+    to {
+      scale: 1 1;
+    }
+  }
+
+  [data-slot="features-showcase-stage"] {
+    display: grid;
+    padding: clamp(12px, 2.4cqi, 28px);
+    border-radius: 22px;
+    background:
+      radial-gradient(70% 60% at 80% 0%, color-mix(in oklab, var(--ui-primary) 22%, transparent), transparent 70%),
+      color-mix(in oklab, var(--ui-muted) 70%, transparent);
+    box-shadow: var(--uv-well);
+  }
+
+  [data-slot="features-showcase-screen"] {
+    grid-area: 1 / 1;
+    transition: opacity 450ms ease, translate 650ms cubic-bezier(0.2, 0.9, 0.3, 1), scale 650ms cubic-bezier(0.2, 0.9, 0.3, 1);
+
+    &[data-side="before"] {
+      opacity: 0;
+      translate: 0 -24px;
+      scale: 0.97;
+      pointer-events: none;
+    }
+
+    &[data-side="after"] {
+      opacity: 0;
+      translate: 0 24px;
+      scale: 0.97;
+      pointer-events: none;
+    }
+
+    &[data-side="here"] [data-slot="app-row"]:not([data-head]) {
+      animation: uv-row-in 500ms cubic-bezier(0.2, 0.9, 0.3, 1) backwards;
+      animation-delay: calc(120ms + var(--i) * 70ms);
+    }
+  }
+
+  @keyframes uv-row-in {
+    from {
+      opacity: 0;
+      translate: 10px 0;
+    }
+  }
+
+  /* ---------------------------------------------------------------- product bento */
+  [data-slot="bento-product-grid"] {
+    display: grid;
+    gap: 14px;
+    max-width: 72rem;
+    margin: 0 auto;
+    padding: 0;
+    list-style: none;
+
+    @container (min-width: 760px) {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+
+      & > :nth-child(4n + 1),
+      & > :nth-child(4n) {
+        grid-column: span 2;
+      }
+    }
+  }
+
+  [data-slot="bento-product-card"] {
+    display: grid;
+    grid-template-rows: 210px auto;
+    overflow: hidden;
+    border-radius: 22px;
+    background: var(--uv-raised);
+    box-shadow: var(--uv-inset), var(--uv-shadow-md);
+    opacity: 0;
+    translate: 0 18px;
+    transition: opacity 600ms ease, translate 800ms cubic-bezier(0.2, 0.9, 0.3, 1);
+    transition-delay: calc(var(--i) * 90ms);
+
+    [data-visible] & {
+      opacity: 1;
+      translate: 0 0;
+    }
+  }
+
+  [data-slot="bento-product-ui"] {
+    position: relative;
+    display: grid;
+    align-items: end;
+    padding: 22px 22px 0;
+    overflow: hidden;
+    background:
+      radial-gradient(80% 70% at 20% 0%, color-mix(in oklab, var(--ui-primary) 12%, transparent), transparent 70%),
+      linear-gradient(to bottom, color-mix(in oklab, var(--ui-muted) 70%, transparent), transparent);
+    /* Fragments fade into the card, like a crop of the real screen. */
+    mask: linear-gradient(to bottom, black 70%, transparent);
+  }
+
+  [data-slot="bento-product-copy"] {
+    padding: 18px 22px 22px;
+
+    & h3 {
+      margin: 0;
+      font-size: 1.1rem;
+      letter-spacing: -0.015em;
+    }
+
+    & p:not([data-slot]) {
+      margin-top: 6px;
+      color: var(--ui-muted-foreground);
+      font-size: 0.92rem;
+      line-height: 1.5;
+    }
+  }
+
+  [data-slot="bento-product-eyebrow"] {
+    margin-bottom: 8px !important;
+    font-size: 0.66rem;
+  }
+
+  [data-slot="bento-product-metric"] {
+    display: grid;
+    align-self: center;
+    gap: 4px;
+
+    & b {
+      font-size: clamp(2.6rem, 6cqi, 4.2rem);
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.05em;
+      line-height: 1;
+      background: linear-gradient(180deg, var(--ui-foreground), color-mix(in oklab, var(--ui-foreground) 55%, var(--ui-primary)));
+      background-clip: text;
+      color: transparent;
+    }
+
+    & small {
+      color: var(--ui-muted-foreground);
+      font-family: var(--ui-font-mono, ui-monospace, monospace);
+      font-size: 0.72rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+  }
+
+  [data-slot="bento-product-bars"] {
+    display: grid;
+    gap: 10px;
+    height: 100%;
+    padding-bottom: 14px;
+
+    & > div {
+      display: flex;
+      align-items: flex-end;
+      gap: 6px;
+      height: 130px;
+    }
+
+    & span {
+      flex: 1;
+      height: var(--h);
+      border-radius: 6px 6px 2px 2px;
+      background: linear-gradient(to top, color-mix(in oklab, var(--ui-primary) 25%, transparent), color-mix(in oklab, var(--ui-primary) 55%, transparent));
+      transform-origin: bottom;
+      scale: 1 0;
+      transition: scale 900ms cubic-bezier(0.2, 0.9, 0.3, 1.05);
+      transition-delay: calc(300ms + var(--i) * 50ms);
+
+      [data-visible] & {
+        scale: 1 1;
+      }
+
+      &[data-last] {
+        background: var(--ui-primary);
+        box-shadow: 0 0 24px -4px var(--ui-primary);
+      }
+    }
+
+    & small {
+      color: var(--ui-muted-foreground);
+      font-size: 0.75rem;
+    }
+  }
+
+  [data-slot="bento-product-command"] {
+    align-self: stretch;
+    margin-top: 6px;
+    padding: 6px;
+    border: 1px solid var(--ui-border);
+    border-bottom: 0;
+    border-radius: 14px 14px 0 0;
+    background: var(--uv-raised);
+    box-shadow: var(--uv-shadow-lg, var(--uv-shadow-md));
+
+    & > ul {
+      margin: 0;
+      padding: 4px 0 0;
+      list-style: none;
+    }
+  }
+
+  [data-slot="bento-product-query"] {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 10px 10px;
+    border-bottom: 1px solid var(--ui-border);
+    font-size: 0.95rem;
+
+    & kbd {
+      padding: 1px 5px;
+      border: 1px solid var(--ui-border);
+      border-radius: 5px;
+      color: var(--ui-muted-foreground);
+      font-size: 0.68rem;
+    }
+
+    & > i {
+      width: 2px;
+      height: 1.1em;
+      margin-left: -6px;
+      background: var(--ui-primary);
+      animation: uv-caret 1s steps(1) infinite;
+    }
+  }
+
+  @keyframes uv-caret {
+    50% {
+      opacity: 0;
+    }
+  }
+
+  [data-slot="bento-product-list"] {
+    display: grid;
+    gap: 8px;
+    margin: 0;
+    padding: 0 0 18px;
+    list-style: none;
+  }
+
+  [data-slot="bento-product-line"] {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 10px;
+    border-radius: 10px;
+    font-size: 0.85rem;
+    opacity: 0;
+    translate: 0 8px;
+    transition: opacity 400ms ease, translate 500ms cubic-bezier(0.2, 0.9, 0.3, 1);
+    transition-delay: calc(500ms + var(--i) * 160ms);
+
+    [data-visible] & {
+      opacity: 1;
+      translate: 0 0;
+    }
+
+    [data-slot="bento-product-list"] & {
+      border: 1px solid var(--ui-border);
+      background: var(--uv-raised);
+      box-shadow: var(--uv-shadow-sm);
+    }
+
+    [data-slot="bento-product-command"] &:first-child {
+      background: color-mix(in oklab, var(--ui-primary) 10%, transparent);
+    }
+
+    & > i {
+      display: grid;
+      place-items: center;
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      background: color-mix(in oklab, var(--tone) 16%, var(--uv-raised));
+      color: color-mix(in oklab, var(--tone) 85%, var(--ui-foreground));
+      font-size: 10px;
+      font-style: normal;
+      font-weight: 700;
+    }
+
+    & > span {
+      overflow: hidden;
+      font-weight: 550;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+    }
+
+    & > small {
+      color: var(--ui-muted-foreground);
+      font-size: 0.75rem;
+      white-space: nowrap;
+    }
+
+    & > kbd {
+      grid-column: 4;
+      color: var(--ui-muted-foreground);
+      font-size: 0.7rem;
+    }
+  }
+
+  [data-slot="bento-product-command"] [data-slot="bento-product-line"] {
+    grid-template-columns: auto minmax(0, 1fr) auto auto;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :is([data-slot="hero-product"], [data-slot="features-showcase"], [data-slot="bento-product"]) :is(*, *::before) {
+      transition-duration: 0ms !important;
+      transition-delay: 0ms !important;
+    }
+  }
+}

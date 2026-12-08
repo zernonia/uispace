@@ -1,4 +1,7 @@
 import type { SwipeDeckItem } from '@uiverse/core/swipe-deck'
+import type { AppScreen } from '@uiverse/core/blocks/hero-product'
+import type { ShowcaseItem } from '@uiverse/core/blocks/features-showcase'
+import type { BentoCard } from '@uiverse/core/blocks/bento-product'
 
 export const trips: SwipeDeckItem[] = [
   { id: 'kyoto', title: 'Kyoto', subtitle: 'Temples and tea houses', color: 'oklch(0.5 0.17 25)' },
@@ -547,4 +550,35 @@ export const trafficLists = [
   { id: 'pages', label: 'Pages', items: [{ label: '/', value: 18420 }, { label: '/pricing', value: 7210 }, { label: '/blocks', value: 5130 }, { label: '/c/pricing-slider', value: 4380 }, { label: '/docs/installation', value: 3290 }, { label: '/blog/springs', value: 2160 }, { label: '/changelog', value: 860 }] },
   { id: 'sources', label: 'Sources', items: [{ label: 'Google', value: 21300 }, { label: 'Direct', value: 9800 }, { label: 'X', value: 4120 }, { label: 'GitHub', value: 3650 }, { label: 'Hacker News', value: 2210 }, { label: 'Newsletter', value: 1180 }] },
   { id: 'countries', label: 'Countries', items: [{ label: 'United States', value: 14200 }, { label: 'Germany', value: 5100 }, { label: 'India', value: 4800 }, { label: 'United Kingdom', value: 3900 }, { label: 'Malaysia', value: 2650 }, { label: 'Japan', value: 2100 }, { label: 'Brazil', value: 1700 }] },
+]
+
+// Tally: invoicing for small studios (product-hero, showcase and bento demos).
+export const ledgerApp: AppScreen = {
+  name: 'Tally',
+  url: 'app.tally.studio/invoices',
+  nav: ['Overview', 'Invoices', 'Clients', 'Expenses', 'Reports', 'Settings'],
+  active: 'Invoices',
+  heading: 'Invoices',
+  action: 'New invoice',
+  stats: [{ label: 'Outstanding', value: '$18,240', delta: '6 invoices' }, { label: 'Paid this month', value: '$42,915', delta: '+18%' }, { label: 'Avg. days to pay', value: '9.4', delta: '−3.1' }],
+  columns: ['Client', 'Invoice', 'Due', 'Amount'],
+  rows: [
+    { id: 'r1', cells: ['Hollow Oak Coffee', '#1042', 'Today', '$3,200'], status: 'Overdue', tone: 'bad' },
+    { id: 'r2', cells: ['Marlow & Finch', '#1041', 'Jun 14', '$8,750'], status: 'Viewed', tone: 'accent' },
+    { id: 'r3', cells: ['Northfield Rowing', '#1040', 'Jun 18', '$1,480'], status: 'Sent', tone: 'neutral' },
+    { id: 'r4', cells: ['Juno Ceramics', '#1039', 'Jun 02', '$4,100'], status: 'Paid', tone: 'good' },
+    { id: 'r5', cells: ['Kestrel Bikes', '#1038', 'May 29', '$960'], status: 'Paid', tone: 'good' },
+  ],
+}
+export const ledgerShowcase: ShowcaseItem[] = [
+  { id: 'chase', title: 'Reminders that sound like you', text: 'A polite nudge on day three, a firmer one on day ten. You write them once.', screen: { ...ledgerApp, url: 'app.tally.studio/reminders', active: 'Invoices', heading: 'Reminder schedule', action: 'Edit tone', stats: undefined, columns: ['Step', 'When', 'Channel'], rows: [{ id: 'a', cells: ['Friendly nudge', 'Day 3', 'Email'], status: 'On', tone: 'good' }, { id: 'b', cells: ['Second nudge', 'Day 10', 'Email + SMS'], status: 'On', tone: 'good' }, { id: 'c', cells: ['Late fee notice', 'Day 30', 'Email'], status: 'Off', tone: 'neutral' }, { id: 'd', cells: ['Call me instead', 'Day 45', 'Task'], status: 'On', tone: 'good' }] } },
+  { id: 'reconcile', title: 'Payments match themselves', text: 'Bank deposits land on the right invoice, even when the client pays two at once.', screen: { ...ledgerApp, url: 'app.tally.studio/bank', active: 'Overview', heading: 'Bank feed · matched', action: 'Connect bank', stats: undefined, columns: ['Deposit', 'Matched to', 'Date', 'Amount'], rows: [{ id: 'a', cells: ['JUNO CERAMICS LTD', '#1039', 'Jun 02', '$4,100'], status: 'Matched', tone: 'good' }, { id: 'b', cells: ['KESTREL BIKES', '#1038', 'May 29', '$960'], status: 'Matched', tone: 'good' }, { id: 'c', cells: ['M&F STUDIO', '#1035 + #1036', 'May 27', '$6,300'], status: 'Split', tone: 'accent' }, { id: 'd', cells: ['STRIPE PAYOUT', '3 invoices', 'May 24', '$2,215'], status: 'Review', tone: 'warn' }] } },
+  { id: 'clients', title: 'Know who pays late before they do', text: 'Every client gets a pay score from their history, so you can ask for a deposit.', screen: { ...ledgerApp, url: 'app.tally.studio/clients', active: 'Clients', heading: 'Clients', action: 'Add client', stats: undefined, columns: ['Client', 'Projects', 'Avg. days', 'Billed'], rows: [{ id: 'a', cells: ['Marlow & Finch', '7', '6', '$61,200'], status: 'A', tone: 'good' }, { id: 'b', cells: ['Juno Ceramics', '3', '11', '$12,900'], status: 'B', tone: 'accent' }, { id: 'c', cells: ['Hollow Oak Coffee', '4', '38', '$14,400'], status: 'D', tone: 'bad' }, { id: 'd', cells: ['Northfield Rowing', '2', '14', '$5,920'], status: 'B', tone: 'accent' }] } },
+  { id: 'tax', title: 'A tax pot that fills itself', text: 'Set aside a share of each payment, so April is just another month.', screen: { ...ledgerApp, url: 'app.tally.studio/reports/tax', active: 'Reports', heading: 'Set aside for tax', action: 'Export', stats: [{ label: 'In the pot', value: '$11,382' }, { label: 'Rate', value: '24%' }, { label: 'Due in', value: '41 days' }], columns: ['Payment', 'Date', 'Set aside'], rows: [{ id: 'a', cells: ['Juno Ceramics', 'Jun 02', '$984'] }, { id: 'b', cells: ['Kestrel Bikes', 'May 29', '$230'] }, { id: 'c', cells: ['Marlow & Finch', 'May 27', '$1,512'] }] } },
+]
+export const ledgerBento: BentoCard[] = [
+  { id: 'paid', eyebrow: 'CASH FLOW', title: 'Paid 3.1 days sooner', text: 'The average studio’s invoices clear faster in their first month on Tally.', kind: 'metric', value: 42915, prefix: '$', caption: 'collected in June' },
+  { id: 'cmd', eyebrow: 'KEYBOARD', title: 'Invoice from anywhere', text: 'Press ⌘K, type the client, hit return. The draft is already filled in.', kind: 'command', query: 'invoice marlow', lines: [{ id: 'a', label: 'Marlow & Finch', meta: 'Brand refresh · 32h' }, { id: 'b', label: 'Marlow Dental', meta: 'Website · fixed' }] },
+  { id: 'bars', eyebrow: 'REPORTS', title: 'Months, not spreadsheets', text: 'Revenue by month and client, with the slow payers flagged.', kind: 'bars', bars: [18, 22, 19, 27, 31, 26, 34, 38, 35, 43], caption: 'Revenue, last 10 months' },
+  { id: 'feed', eyebrow: 'ACTIVITY', title: 'Every step, logged', text: 'Opened, viewed, paid. You know before you think to check.', kind: 'activity', lines: [{ id: 'a', label: 'Juno Ceramics', meta: 'paid #1039 · 2m', tone: 'good' }, { id: 'b', label: 'Marlow & Finch', meta: 'viewed #1041 · 1h', tone: 'accent' }, { id: 'c', label: 'Hollow Oak Coffee', meta: 'reminder sent · 3h', tone: 'warn' }] },
 ]

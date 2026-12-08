@@ -315,4 +315,26 @@ export default {
     pairs: ['dashboard-kpis', 'column-chart', 'bar-list'],
     related: ['dashboard-revenue', 'column-chart', 'bar-list'],
   }),
+  'hero-product': b({
+    intro: ['A hero that shows the product instead of describing it: a tight headline with one phrase underlined by hand, the copy and buttons, then a window of the real app. As the section scrolls in, the window rises and un-tilts, and its stats and rows arrive one after another.', 'The window is drawn in markup from the `app` prop (sidebar, header, stats and a table with status pills), so it is crisp at every size and follows your theme; no screenshot to keep up to date.'],
+    a11y: ['The headline is a real `<h1>`; the underlined phrase is a `<mark>` inside it.', 'The app window is an illustration and is hidden from screen readers.', 'Under reduced motion everything is in place at once.'],
+    props: { badge: ['', 'A pill above the headline.'], title: ['', 'The headline.'], highlight: ['', 'A phrase from the title to underline.'], subtitle: ['', 'A line of copy.'], primary: ["'Get started'", 'The main button.'], secondary: ['', 'A second, outlined button.'], note: ['', 'A small line under the buttons.'], app: ['', 'The screen: `name`, `url`, `nav`, `active`, `heading`, `action`, `stats` (`label`, `value`, `delta`), `columns` and `rows` (`id`, `cells`, `status`, `tone`).'] },
+    events: { action: 'When either button is pressed; `action` says which.' },
+    pairs: ['navbar', 'logos-marquee', 'features-showcase', 'bento-product'],
+    related: ['hero-centered', 'hero-split', 'hero-terminal', 'device-frame'],
+  }),
+  'features-showcase': b({
+    intro: ['Features beside the product: a list of features, and the app’s screen for the chosen one. Screens slide in from the direction you are moving, and their rows arrive one by one. It moves on by itself with a bar filling under the current feature, pauses while the pointer or focus is inside, and stops once you choose a feature yourself.'],
+    a11y: ['The features are a vertical tablist: arrow keys, Home and End move between them.', 'The screens are illustrations and hidden from screen readers; each feature’s title and text carry the meaning.', 'Under reduced motion it does not move on by itself.'],
+    props: { eyebrow: ['', 'A small label above the heading.'], title: ['', 'The section heading.'], subtitle: ['', 'A line under it.'], items: ['', 'Features: `id`, `title`, `text` and `screen` (the same shape as hero-product’s `app`).'], interval: ['6000', 'Milliseconds on each feature before moving on.'] },
+    pairs: ['hero-product', 'bento-product', 'features-tabs'],
+    related: ['features-tabs', 'features-alternating', 'features-bento'],
+  }),
+  'bento-product': b({
+    intro: ['A bento of product moments. Each card has a mono eyebrow, a title and a line of copy over a fragment of real interface that comes alive as the grid scrolls in: a number counts up, bars grow, a command palette types its query, and a list or activity feed fills in.', 'Pick each card’s `kind` — `metric`, `bars`, `command`, `list` or `activity` — and give it the data for that fragment. The first and fourth cards span two columns, so four cards make a balanced grid.'],
+    a11y: ['Cards are a list with real headings; the interface fragments are decorative and hidden from screen readers.', 'Under reduced motion the fragments are drawn complete.'],
+    props: { eyebrow: ['', 'A small label above the heading.'], title: ['', 'The section heading.'], subtitle: ['', 'A line under it.'], cards: ['', 'Cards: `id`, `eyebrow`, `title`, `text`, `kind`, and its data: `value`, `prefix`, `suffix` and `caption` for a metric; `bars` and `caption` for bars; `query` and `lines` for a command; `lines` (`id`, `label`, `meta`, `tone`) for a list or activity.'] },
+    pairs: ['hero-product', 'features-showcase', 'stats-cards'],
+    related: ['features-bento', 'features-grid', 'spotlight'],
+  }),
 }
