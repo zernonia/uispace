@@ -1,0 +1,61 @@
+// Generated from registry/line-chart/line-chart.spec.mjs: edit the spec, then run `pnpm generate`.
+// A line that draws itself in over a soft area, with a crosshair and value that follow the pointer or the arrow keys.
+
+import { afterNextRender, ChangeDetectorRef, Component, contentChild, DestroyRef, ElementRef, effect, inject, input, output, signal, TemplateRef } from '@angular/core'
+import { NgTemplateOutlet } from '@angular/common'
+import { createLineChart, type ChartDatum } from '@uiverse/core/line-chart'
+
+@Component({
+  selector: 'uv-line-chart',
+  imports: [NgTemplateOutlet],
+  host: { style: 'display: contents' },
+  template: `
+    <figure data-slot="line-chart">
+      <div data-slot="line-chart-plot" tabindex="0" role="img" [attr.aria-label]="state().summary">
+        @for (tick of state().ticks; track tick.id) {
+          <span data-slot="line-chart-tick" aria-hidden="true" [style.--y]="tick.y + '%'">{{ tick.label }}</span>
+        }
+        <svg data-slot="line-chart-svg" viewBox="0 0 600 240" preserveAspectRatio="none" aria-hidden="true">
+          <path data-slot="line-chart-area" [attr.d]="state().area"></path>
+          <path data-slot="line-chart-line" [attr.d]="state().line"></path>
+        </svg>
+        @if (state().tip) {
+          <div data-slot="line-chart-cursor" aria-hidden="true" [style.--x]="(state().tip?.x ?? 0) + '%'" [style.--y]="(state().tip?.y ?? 0) + '%'">
+            <span data-slot="line-chart-dot"></span>
+            <span data-slot="line-chart-tip">
+              <small>{{ state().tip?.label ?? '' }}</small>
+              <b>{{ state().tip?.value ?? '' }}</b>
+            </span>
+          </div>
+        }
+      </div>
+      <div data-slot="line-chart-labels" aria-hidden="true">
+        @for (l of state().labels; track l.id) {
+          <span data-slot="line-chart-label" [style.--x]="l.x + '%'">{{ l.label }}</span>
+        }
+      </div>
+    </figure>
+  `,
+})
+export class LineChart {
+  readonly data = input.required<ChartDatum[]>()
+  readonly format = input<Intl.NumberFormatOptions>()
+
+  protected readonly controller = createLineChart({
+    data: [] as ChartDatum[],
+    format: undefined,
+  })
+  protected readonly state = signal(this.controller.getState())
+
+  constructor() {
+    const unsubscribe = this.controller.subscribe(() => this.state.set(this.controller.getState()))
+    const host: HTMLElement = inject(ElementRef).nativeElement
+    effect(() => this.controller.setData(this.data()))
+    effect(() => this.controller.setFormat(this.format()))
+    afterNextRender(() => this.controller.mount(host.querySelector<HTMLElement>('[data-slot="line-chart"]')!))
+    inject(DestroyRef).onDestroy(() => {
+      unsubscribe()
+      this.controller.destroy()
+    })
+  }
+}

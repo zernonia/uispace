@@ -29,26 +29,31 @@ export class ScrambleTextElement extends HTMLElement {
     const n0 = document.createElement('span')
     n0.setAttribute('data-slot', "scramble-text")
     root = n0
-    const n1 = document.createComment('each')
-    const n1list = keyed(n1, (char: any) => char.key, (char: any) => {
-      const n2 = document.createElement('span')
-      n2.setAttribute('data-slot', "scramble-text-char")
-      n2.setAttribute('aria-hidden', "true")
-      const n3 = document.createTextNode('')
-      n2.append(n3)
+    const n1 = document.createElement('span')
+    n1.setAttribute('data-slot', "sr-only")
+    const n2 = document.createTextNode('')
+    n1.append(n2)
+    n0.append(n1)
+    const n3 = document.createComment('each')
+    const n3list = keyed(n3, (char: any) => char.key, (char: any) => {
+      const n4 = document.createElement('span')
+      n4.setAttribute('data-slot', "scramble-text-char")
+      n4.setAttribute('aria-hidden', "true")
+      const n5 = document.createTextNode('')
+      n4.append(n5)
       const update = (next: any) => {
         char = next
-        attr(n2, 'data-settled', char.settled ? '' : undefined)
-        n3.data = text(char.char)
+        attr(n4, 'data-settled', char.settled ? '' : undefined)
+        n5.data = text(char.char)
       }
       update(char)
-      return { node: n2, update }
+      return { node: n4, update }
     })
-    n0.append(n1)
+    n0.append(n3)
     const update = () => {
       state = controller.getState()
-      attr(n0, 'aria-label', state.text)
-      n1list(state.chars)
+      n2.data = text(state.text)
+      n3list(state.chars)
     }
     update()
     this.replaceChildren(n0)

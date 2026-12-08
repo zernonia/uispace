@@ -1,12 +1,13 @@
 /** @jsxImportSource react */
 "use client"
 
-import { Tabs, TabsList, TabsPanel, TabsTab } from "@ui-sdk/react/tabs"
+import { Tabs, TabsIndicator, TabsList, TabsPanel, TabsTab } from "@ui-sdk/react/tabs"
 
 function Example() {
   return (
     <Tabs defaultValue="general" orientation="vertical">
       <TabsList aria-label="Preferences">
+        <TabsIndicator />
         <TabsTab value="general">General</TabsTab>
         <TabsTab value="security">Security</TabsTab>
         <TabsTab value="integrations">Integrations</TabsTab>

@@ -1,0 +1,122 @@
+// Generated from registry/testimonials-marquee/testimonials-marquee.spec.mjs: edit the spec, then run `pnpm generate`.
+// Testimonials in two rows drifting in opposite directions; hovering a row eases it to a stop so a quote can be read.
+// <uv-testimonials-marquee>: set `title`, `items` as properties, listen for  (the event's detail).
+import { createTestimonialsMarquee, type Testimonial } from '@uiverse/core/blocks/testimonials-marquee'
+import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+
+export class TestimonialsMarqueeElement extends HTMLElement {
+
+  #given?: Node[]
+  #controller = createTestimonialsMarquee({
+    title: undefined as unknown as string,
+    items: [] as Testimonial[],
+  })
+  #unsubscribe?: () => void
+
+  #title: string = undefined as unknown as string
+  get title(): string { return this.#title }
+  set title(value: string) {
+    this.#title = value
+    this.#controller.setTitle(value)
+  }
+
+  #items: Testimonial[] = [] as Testimonial[]
+  get items(): Testimonial[] { return this.#items }
+  set items(value: Testimonial[]) {
+    this.#items = value
+    this.#controller.setItems(value)
+  }
+
+  connectedCallback() {
+    if (this.#unsubscribe) return
+    const controller = this.#controller
+    // Children the page put inside the element fill its slots.
+    const given = (this.#given ??= [...this.childNodes])
+    let state = controller.getState()
+    let root!: HTMLElement
+    const n0 = document.createElement('section')
+    n0.setAttribute('data-slot', "testimonials-marquee")
+    n0.setAttribute('data-block', "")
+    root = n0
+    const n1 = document.createElement('header')
+    n1.setAttribute('data-slot', "block-head")
+    const n2 = document.createElement('h2')
+    const n3 = document.createTextNode('')
+    n2.append(n3)
+    n1.append(n2)
+    n0.append(n1)
+    const n4 = document.createComment('each')
+    const n4list = keyed(n4, (row: any) => row.id, (row: any) => {
+      const n5 = document.createElement('div')
+      n5.setAttribute('data-slot', "testimonials-marquee-row")
+      const n6 = document.createElement('ul')
+      n6.setAttribute('data-slot', "testimonials-marquee-track")
+      const n7 = document.createComment('each')
+      const n7list = keyed(n7, (t: any) => t.key, (t: any) => {
+        const n8 = document.createElement('li')
+        n8.setAttribute('data-slot', "testimonials-marquee-card")
+        const n9 = document.createElement('blockquote')
+        const n10 = document.createTextNode('')
+        n9.append(n10)
+        n8.append(n9)
+        const n11 = document.createElement('footer')
+        const n12 = document.createElement('span')
+        n12.setAttribute('data-slot', "testimonials-marquee-avatar")
+        n12.setAttribute('aria-hidden', "true")
+        const n13 = document.createTextNode('')
+        n12.append(n13)
+        n11.append(n12)
+        const n14 = document.createElement('span')
+        const n15 = document.createElement('b')
+        const n16 = document.createTextNode('')
+        n15.append(n16)
+        n14.append(n15)
+        const n17 = document.createElement('small')
+        const n18 = document.createTextNode('')
+        n17.append(n18)
+        n14.append(n17)
+        n11.append(n14)
+        n8.append(n11)
+        const update = (next: any) => {
+          t = next
+          attr(n8, 'aria-hidden', t.copy ? 'true' : undefined)
+          n10.data = text(t.quote)
+          n13.data = text(t.initials)
+          n16.data = text(t.name)
+          n18.data = text(t.role)
+        }
+        update(t)
+        return { node: n8, update }
+      })
+      n6.append(n7)
+      n5.append(n6)
+      const update = (next: any) => {
+        row = next
+        attr(n5, 'data-row', row.id)
+        n7list(row.cards)
+      }
+      update(row)
+      return { node: n5, update }
+    })
+    n0.append(n4)
+    const update = () => {
+      state = controller.getState()
+      n3.data = text(state.title)
+      n4list(state.rows)
+    }
+    update()
+    this.replaceChildren(n0)
+    this.#unsubscribe = controller.subscribe(update)
+    controller.mount(root)
+  }
+
+  disconnectedCallback() {
+    this.#unsubscribe?.()
+    this.#unsubscribe = undefined
+    this.#controller.destroy()
+  }
+}
+
+export function defineTestimonialsMarquee(tag = 'uv-testimonials-marquee') {
+  if (!customElements.get(tag)) customElements.define(tag, TestimonialsMarqueeElement)
+}

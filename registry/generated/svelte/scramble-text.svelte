@@ -25,7 +25,8 @@
   })
 </script>
 
-<span data-slot="scramble-text" bind:this={root} aria-label={state.text}>
+<span data-slot="scramble-text" bind:this={root}>
+  <span data-slot="sr-only">{state.text}</span>
   {#each state.chars as char (char.key)}
     <span data-slot="scramble-text-char" aria-hidden="true" data-settled={char.settled ? '' : undefined}>{char.char}</span>
   {/each}

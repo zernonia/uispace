@@ -1,0 +1,70 @@
+// Generated from registry/footer-columns/footer-columns.spec.mjs: edit the spec, then run `pnpm generate`.
+// A footer with the brand and a line about it, columns of links, and a bottom row with the legal line and social links.
+
+import { afterNextRender, ChangeDetectorRef, Component, contentChild, DestroyRef, ElementRef, effect, inject, input, output, signal, TemplateRef } from '@angular/core'
+import { NgTemplateOutlet } from '@angular/common'
+import { createFooterColumns, type FooterColumn } from '@uiverse/core/blocks/footer-columns'
+
+@Component({
+  selector: 'uv-footer-columns',
+  imports: [NgTemplateOutlet],
+  host: { style: 'display: contents' },
+  template: `
+    <footer data-slot="footer-columns" data-block>
+      <div data-slot="footer-columns-top">
+        <div data-slot="footer-columns-brand">
+          <b><i aria-hidden="true"></i>{{ state().brand }}</b>
+          <p>{{ state().tagline }}</p>
+        </div>
+        @for (c of state().columns; track c.id) {
+          <nav data-slot="footer-columns-column" [attr.aria-label]="c.title">
+            <h3>{{ c.title }}</h3>
+            <ul>
+              @for (l of c.links; track l) {
+                <li>
+                  <a [attr.href]="'#' + l.toLowerCase().replace(/\s+/g, '-')">{{ l }}</a>
+                </li>
+              }
+            </ul>
+          </nav>
+        }
+      </div>
+      <div data-slot="footer-columns-bottom">
+        <small>{{ state().legal }}</small>
+        <span data-slot="footer-columns-social">
+          <a aria-label="GitHub" data-icon="github" [attr.href]="'#github'"></a>
+          <a aria-label="X" data-icon="x" [attr.href]="'#x'"></a>
+          <a aria-label="YouTube" data-icon="youtube" [attr.href]="'#youtube'"></a>
+        </span>
+      </div>
+    </footer>
+  `,
+})
+export class FooterColumns {
+  readonly brand = input.required<string>()
+  readonly tagline = input<string>()
+  readonly columns = input.required<FooterColumn[]>()
+  readonly legal = input<string>()
+
+  protected readonly controller = createFooterColumns({
+    brand: undefined as unknown as string,
+    tagline: undefined,
+    columns: [] as FooterColumn[],
+    legal: undefined,
+  })
+  protected readonly state = signal(this.controller.getState())
+
+  constructor() {
+    const unsubscribe = this.controller.subscribe(() => this.state.set(this.controller.getState()))
+    const host: HTMLElement = inject(ElementRef).nativeElement
+    effect(() => this.controller.setBrand(this.brand()))
+    effect(() => this.controller.setTagline(this.tagline()))
+    effect(() => this.controller.setColumns(this.columns()))
+    effect(() => this.controller.setLegal(this.legal()))
+    afterNextRender(() => this.controller.mount(host.querySelector<HTMLElement>('[data-slot="footer-columns"]')!))
+    inject(DestroyRef).onDestroy(() => {
+      unsubscribe()
+      this.controller.destroy()
+    })
+  }
+}

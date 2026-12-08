@@ -37,6 +37,7 @@ export class ProgressRingElement extends HTMLElement {
     const n0 = document.createElement('div')
     n0.setAttribute('data-slot', "progress-ring")
     n0.setAttribute('role', "progressbar")
+    n0.setAttribute('aria-label', "Progress")
     n0.setAttribute('aria-valuemin', "0")
     root = n0
     const n1 = document.createElement('span')
@@ -46,6 +47,7 @@ export class ProgressRingElement extends HTMLElement {
     n0.append(n1)
     const update = () => {
       state = controller.getState()
+      attr(n0, 'aria-valuemax', state.max)
       attr(n0, 'aria-valuenow', state.value)
       n2.data = text(state.label)
     }

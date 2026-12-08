@@ -1,0 +1,51 @@
+'use client'
+// Generated from registry/line-chart/line-chart.spec.mjs: edit the spec, then run `pnpm generate`.
+// A line that draws itself in over a soft area, with a crosshair and value that follow the pointer or the arrow keys.
+import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from 'react'
+import { createLineChart, type ChartDatum } from '@uiverse/core/line-chart'
+
+export interface LineChartProps {
+  data: ChartDatum[]
+  format?: Intl.NumberFormatOptions
+}
+
+export function LineChart(props: LineChartProps) {
+  const [controller] = useState(() => createLineChart({ data: props.data, format: props.format }))
+  const state = useSyncExternalStore(controller.subscribe, controller.getState, controller.getState)
+  const root = useRef<HTMLElementTagNameMap['figure']>(null)
+
+  useEffect(() => controller.setData(props.data), [controller, props.data])
+  useEffect(() => controller.setFormat(props.format), [controller, props.format])
+  useEffect(() => {
+    controller.mount(root.current!)
+    return () => controller.destroy()
+  }, [controller])
+
+  return (
+    <figure data-slot="line-chart" ref={root}>
+      <div data-slot="line-chart-plot" tabIndex={0} role="img" aria-label={state.summary}>
+        {state.ticks.map((tick) => (
+          <span key={tick.id} data-slot="line-chart-tick" aria-hidden="true" style={{ '--y': tick.y + '%' } as CSSProperties}>{tick.label}</span>
+        ))}
+        <svg data-slot="line-chart-svg" viewBox="0 0 600 240" preserveAspectRatio="none" aria-hidden="true">
+          <path data-slot="line-chart-area" d={state.area}></path>
+          <path data-slot="line-chart-line" d={state.line}></path>
+        </svg>
+        {state.tip ? (
+          <div data-slot="line-chart-cursor" aria-hidden="true" style={{ '--x': (state.tip?.x ?? 0) + '%', '--y': (state.tip?.y ?? 0) + '%' } as CSSProperties}>
+            <span data-slot="line-chart-dot"></span>
+            <span data-slot="line-chart-tip">
+              <small>{state.tip?.label ?? ''}</small>
+              <b>{state.tip?.value ?? ''}</b>
+            </span>
+          </div>
+        ) : null}
+      </div>
+      <div data-slot="line-chart-labels" aria-hidden="true">
+        {state.labels.map((l) => (
+          <span key={l.id} data-slot="line-chart-label" style={{ '--x': l.x + '%' } as CSSProperties}>{l.label}</span>
+        ))}
+      </div>
+    </figure>
+  )
+}

@@ -33,7 +33,7 @@ onBeforeUnmount(() => {
       <span data-slot="code-block-name">{{ state.filename }}</span>
       <button type="button" data-slot="code-block-copy" :aria-label="state.copied ? 'Copied' : 'Copy code'" :data-copied="state.copied ? '' : undefined" @click="controller.copy()"><span data-slot="clipboard-icon" aria-hidden="true"></span></button>
     </figcaption>
-    <pre data-slot="code-block-pre">
+    <pre data-slot="code-block-pre" tabindex="0">
       <code>
         <span v-for="line in state.lines" :key="line.n" data-slot="code-block-line" :data-marked="line.marked ? '' : undefined">
           <span data-slot="code-block-number" aria-hidden="true">{{ line.n }}</span>

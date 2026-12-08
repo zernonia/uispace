@@ -5,5 +5,7 @@ import ui from './ui.mjs'
 import motion from './motion.mjs'
 import pro from './pro.mjs'
 import primitives from './primitives.mjs'
+import ui3 from './ui-3.mjs'
+import blocks from './blocks.mjs'
 
-export default { ...primitives, ...ui, ...motion, ...pro }
+export default { ...primitives, ...ui, ...ui3, ...blocks, ...motion, ...pro }

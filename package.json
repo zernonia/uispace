@@ -16,6 +16,7 @@
     "deploy:site": "pnpm --filter site exec wrangler deploy"
   },
   "devDependencies": {
+    "axe-core": "^4.14.1",
     "esbuild": "^0.25.12",
     "puppeteer-core": "^24.0.0",
     "tsdown": "^0.15.0",

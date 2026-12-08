@@ -1,0 +1,42 @@
+'use client'
+// Generated from registry/stats-counters/stats-counters.spec.mjs: edit the spec, then run `pnpm generate`.
+// Big numbers that count up from zero when the section scrolls into view, each with a label.
+import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from 'react'
+import { createStatsCounters, type Stat } from '@uiverse/core/blocks/stats-counters'
+
+export interface StatsCountersProps {
+  heading?: string
+  subtitle?: string
+  items: Stat[]
+}
+
+export function StatsCounters(props: StatsCountersProps) {
+  const [controller] = useState(() => createStatsCounters({ heading: props.heading, subtitle: props.subtitle, items: props.items }))
+  const state = useSyncExternalStore(controller.subscribe, controller.getState, controller.getState)
+  const root = useRef<HTMLElementTagNameMap['section']>(null)
+
+  useEffect(() => controller.setHeading(props.heading), [controller, props.heading])
+  useEffect(() => controller.setSubtitle(props.subtitle), [controller, props.subtitle])
+  useEffect(() => controller.setItems(props.items), [controller, props.items])
+  useEffect(() => {
+    controller.mount(root.current!)
+    return () => controller.destroy()
+  }, [controller])
+
+  return (
+    <section data-slot="stats-counters" data-block="" ref={root}>
+      <header data-slot="block-head"><h2>{state.heading}</h2><p>{state.subtitle}</p></header>
+      <dl data-slot="stats-counters-list">
+        {state.items.map((s) => (
+          <div key={s.id} data-slot="stats-counters-item">
+            <dt>{s.label}</dt>
+            <dd>
+              <span data-slot="sr-only">{s.final}</span>
+              <span aria-hidden="true">{s.text}</span>
+            </dd>
+          </div>
+        ))}
+      </dl>
+    </section>
+  )
+}

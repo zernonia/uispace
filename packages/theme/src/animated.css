@@ -185,11 +185,6 @@
     &:active {
       scale: 0.97;
     }
-
-    &:focus-visible {
-      outline: 2px solid var(--ui-ring);
-      outline-offset: 2px;
-    }
   }
 
   /* Fixed over the page by default; --lightbox-position: absolute keeps it in a container. */
@@ -659,11 +654,6 @@
     &[aria-selected="true"] {
       color: var(--ui-foreground);
     }
-
-    &:focus-visible {
-      outline: 2px solid var(--ui-ring);
-      outline-offset: 2px;
-    }
   }
 
   /* Spotlight cards: --spot-x/--spot-y per card, set while the pointer is over the grid. */
@@ -731,8 +721,6 @@
     }
 
     &:focus-visible {
-      outline: 2px solid var(--ui-ring);
-      outline-offset: 4px;
       border-radius: var(--ui-radius);
     }
   }
@@ -808,7 +796,7 @@
       position: absolute;
       inset: 0;
       border-radius: 50%;
-      background: conic-gradient(var(--ui-primary) var(--ring-angle), color-mix(in oklab, var(--ui-muted-foreground) 18%, transparent) 0);
+      background: conic-gradient(var(--ui-primary) var(--ring-angle), var(--uv-track) 0);
       mask: radial-gradient(farthest-side, transparent calc(100% - 0.6rem), #000 calc(100% - 0.6rem + 1px));
     }
   }
@@ -911,11 +899,6 @@
 
     &:active {
       scale: 0.92;
-    }
-
-    &:focus-visible {
-      outline: 2px solid var(--ui-ring);
-      outline-offset: 2px;
     }
   }
 
@@ -1150,11 +1133,6 @@
       scale: 0.88;
     }
 
-    &:focus-visible {
-      outline: 2px solid var(--ui-ring);
-      outline-offset: 2px;
-    }
-
     /* The tick, drawn by growing its two strokes. */
     &::after {
       content: "";
@@ -1222,11 +1200,6 @@
     cursor: ew-resize;
     touch-action: pan-y;
     user-select: none;
-
-    &:focus-visible {
-      outline: 2px solid var(--ui-ring);
-      outline-offset: 2px;
-    }
   }
 
   :is([data-slot="compare-slider-after"], [data-slot="compare-slider-before"]) {
@@ -1319,11 +1292,6 @@
       background: var(--ui-foreground);
       rotate: -45deg;
     }
-
-    &:focus-visible {
-      outline: 2px solid var(--ui-ring);
-      outline-offset: 2px;
-    }
   }
 
   [data-slot="expanding-search-input"] {
@@ -1395,11 +1363,6 @@
     cursor: grab;
     touch-action: none;
     opacity: 0.7;
-
-    &:focus-visible {
-      outline: 2px solid var(--ui-ring);
-      outline-offset: 2px;
-    }
 
     [data-dragging] & {
       cursor: grabbing;
@@ -1587,11 +1550,6 @@
     &[aria-expanded="true"] {
       rotate: 135deg;
     }
-
-    &:focus-visible {
-      outline: 2px solid var(--ui-ring);
-      outline-offset: 3px;
-    }
   }
 
   [data-slot="radial-menu-item"] {
@@ -1615,11 +1573,6 @@
 
     &:hover {
       background: var(--ui-muted);
-    }
-
-    &:focus-visible {
-      outline: 2px solid var(--ui-ring);
-      outline-offset: 2px;
     }
   }
 

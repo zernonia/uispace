@@ -20,7 +20,7 @@ export default defineComponent({
         el('span', { 'data-slot': 'clipboard-icon', 'aria-hidden': 'true' }),
       ]),
     ]),
-    el('pre', { 'data-slot': 'code-block-pre' }, [
+    el('pre', { 'data-slot': 'code-block-pre', tabindex: '0' }, [
       el('code', {}, [
         each('line', 'state.lines', 'line.n',
           el('span', { 'data-slot': 'code-block-line', ':data-marked': "line.marked ? '' : undefined" }, [

@@ -1,5 +1,5 @@
 // Types and labels for the catalogue (built at build time by catalog.mjs).
-export type Kind = 'ui' | 'animated' | 'three' | 'webgl' | 'primitive'
+export type Kind = 'ui' | 'block' | 'animated' | 'three' | 'webgl' | 'primitive'
 
 export interface Entry {
   slug: string
@@ -7,6 +7,8 @@ export interface Entry {
   title: string
   description: string
   kind: Kind
+  /** Blocks only: Hero, Pricing… */
+  category?: string
   pro: boolean
   added: string
   props: { name: string; type: string; optional: boolean }[]
@@ -17,6 +19,7 @@ export interface Entry {
 export const KINDS: { id: Kind; label: string; latest: string; blurb: string }[] = [
   { id: 'primitive', label: 'Primitives', latest: 'Primitives', blurb: 'Accessible building blocks from UI SDK, themed soft and tactile.' },
   { id: 'ui', label: 'UI Components', latest: 'Latest UI Components', blurb: 'Everyday components (alerts, cards, tables, menus) with motion built in.' },
+  { id: 'block', label: 'Blocks', latest: 'Latest Blocks', blurb: 'Whole page sections (heroes, pricing, FAQs, footers) that adapt to the space they get.' },
   { id: 'three', label: 'Three.js', latest: 'Latest Three.js Shaders', blurb: 'Interactive Three.js scenes and shaders that answer the pointer.' },
   { id: 'webgl', label: 'WebGL', latest: 'Latest WebGL', blurb: 'Hand-written WebGL backgrounds, globes and particle effects.' },
   { id: 'animated', label: 'Motion', latest: 'Latest Motion', blurb: 'Springs, gestures and physics: decks, docks, sheets and more.' },

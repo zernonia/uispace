@@ -29,7 +29,8 @@ export function TextReveal(props: TextRevealProps) {
   })
 
   return (
-    <span data-slot="text-reveal" ref={root} aria-label={state().text}>
+    <span data-slot="text-reveal" ref={root}>
+      <span data-slot="sr-only">{state().text}</span>
       <For each={state().parts} keyed={(part: any) => part.key}>
         {(part$: () => any) => (
           <span data-slot="text-reveal-part" aria-hidden="true" style={{ '--i': part$().index }}>{part$().text}</span>

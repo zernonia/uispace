@@ -38,7 +38,7 @@
     <span data-slot="code-block-name">{state.filename}</span>
     <button type="button" data-slot="code-block-copy" aria-label={state.copied ? 'Copied' : 'Copy code'} data-copied={state.copied ? '' : undefined} onclick={() => controller.copy()}><span data-slot="clipboard-icon" aria-hidden="true"></span></button>
   </figcaption>
-  <pre data-slot="code-block-pre">
+  <pre data-slot="code-block-pre" tabindex="0">
     <code>
       {#each state.lines as line (line.n)}
         <span data-slot="code-block-line" data-marked={line.marked ? '' : undefined}>

@@ -83,6 +83,7 @@ export class ChatElement extends HTMLElement {
       n10.setAttribute('data-last', "")
       const n11 = document.createElement('span')
       n11.setAttribute('data-slot', "chat-typing")
+      n11.setAttribute('role', "img")
       n11.setAttribute('aria-label', "Typing")
       const n12 = document.createElement('i')
       n11.append(n12)

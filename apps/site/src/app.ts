@@ -180,6 +180,14 @@ async function mountInto(el: HTMLElement, slug: string, f: Framework, bucket: ((
     if (!frame.isConnected) return
     const stop = mount(frame, mod)
     bucket.push(() => { try { stop() } catch {} })
+    // Blocks render at desktop width and scale down to fit a card.
+    if (catalog.find((c) => c.slug === slug.split('--')[0])?.kind === 'block') {
+      const fit = () => frame.style.setProperty('--fit', String(Math.min(1, el.clientWidth / 1280)))
+      fit()
+      const ro = new ResizeObserver(fit)
+      ro.observe(el)
+      bucket.push(() => ro.disconnect())
+    }
     el.dataset.mounted = f
   } catch (error) {
     frame.textContent = 'This preview failed to load.'
@@ -292,6 +300,13 @@ function enhanceDetail(root: HTMLElement) {
     void showCode()
   }
   onStageFw = select
+  // Blocks: preview at desktop, tablet or phone width.
+  for (const b of $$('[data-viewport]', root)) {
+    b.addEventListener('click', () => {
+      for (const o of $$('[data-viewport]', root)) o.setAttribute('aria-pressed', String(o === b))
+      stage.dataset.viewport = b.dataset.viewport
+    })
+  }
   for (const b of $$('button[data-view]', root)) {
     b.addEventListener('click', () => {
       const v = b.dataset.view!
@@ -471,6 +486,18 @@ function enhanceBrowse(root: HTMLElement) {
     })
   }
   if (input.value) update()
+  // Block categories filter the grid in place.
+  for (const b of $$('[data-block-cat]', root)) {
+    b.addEventListener('click', () => {
+      const cat = b.dataset.blockCat!
+      for (const o of $$('[data-block-cat]', root)) o.toggleAttribute('aria-current', o === b)
+      for (const c of $$<HTMLElement>('.grid.blocks .card', root)) {
+        const entry = catalog.find((e) => e.slug === c.dataset.slug)
+        c.hidden = !!cat && entry?.category !== cat
+      }
+      lazyPreviews(root)
+    })
+  }
 }
 
 function enhanceSnippets(root: HTMLElement) {

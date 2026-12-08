@@ -1,0 +1,157 @@
+// Generated from registry/footer-columns/footer-columns.spec.mjs: edit the spec, then run `pnpm generate`.
+// A footer with the brand and a line about it, columns of links, and a bottom row with the legal line and social links.
+// <uv-footer-columns>: set `brand`, `tagline`, `columns`, `legal` as properties, listen for  (the event's detail).
+import { createFooterColumns, type FooterColumn } from '@uiverse/core/blocks/footer-columns'
+import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+
+export class FooterColumnsElement extends HTMLElement {
+
+  #given?: Node[]
+  #controller = createFooterColumns({
+    brand: undefined as unknown as string,
+    tagline: undefined,
+    columns: [] as FooterColumn[],
+    legal: undefined,
+  })
+  #unsubscribe?: () => void
+
+  #brand: string = undefined as unknown as string
+  get brand(): string { return this.#brand }
+  set brand(value: string) {
+    this.#brand = value
+    this.#controller.setBrand(value)
+  }
+
+  #tagline?: string
+  get tagline(): string | undefined { return this.#tagline }
+  set tagline(value: string | undefined) {
+    this.#tagline = value
+    this.#controller.setTagline(value)
+  }
+
+  #columns: FooterColumn[] = [] as FooterColumn[]
+  get columns(): FooterColumn[] { return this.#columns }
+  set columns(value: FooterColumn[]) {
+    this.#columns = value
+    this.#controller.setColumns(value)
+  }
+
+  #legal?: string
+  get legal(): string | undefined { return this.#legal }
+  set legal(value: string | undefined) {
+    this.#legal = value
+    this.#controller.setLegal(value)
+  }
+
+  connectedCallback() {
+    if (this.#unsubscribe) return
+    const controller = this.#controller
+    // Children the page put inside the element fill its slots.
+    const given = (this.#given ??= [...this.childNodes])
+    let state = controller.getState()
+    let root!: HTMLElement
+    const n0 = document.createElement('footer')
+    n0.setAttribute('data-slot', "footer-columns")
+    n0.setAttribute('data-block', "")
+    root = n0
+    const n1 = document.createElement('div')
+    n1.setAttribute('data-slot', "footer-columns-top")
+    const n2 = document.createElement('div')
+    n2.setAttribute('data-slot', "footer-columns-brand")
+    const n3 = document.createElement('b')
+    const n4 = document.createElement('i')
+    n4.setAttribute('aria-hidden', "true")
+    n3.append(n4)
+    const n5 = document.createTextNode('')
+    n3.append(n5)
+    n2.append(n3)
+    const n6 = document.createElement('p')
+    const n7 = document.createTextNode('')
+    n6.append(n7)
+    n2.append(n6)
+    n1.append(n2)
+    const n8 = document.createComment('each')
+    const n8list = keyed(n8, (c: any) => c.id, (c: any) => {
+      const n9 = document.createElement('nav')
+      n9.setAttribute('data-slot', "footer-columns-column")
+      const n10 = document.createElement('h3')
+      const n11 = document.createTextNode('')
+      n10.append(n11)
+      n9.append(n10)
+      const n12 = document.createElement('ul')
+      const n13 = document.createComment('each')
+      const n13list = keyed(n13, (l: any) => l, (l: any) => {
+        const n14 = document.createElement('li')
+        const n15 = document.createElement('a')
+        const n16 = document.createTextNode('')
+        n15.append(n16)
+        n14.append(n15)
+        const update = (next: any) => {
+          l = next
+          attr(n15, 'href', '#' + l.toLowerCase().replace(/\s+/g, '-'))
+          n16.data = text(l)
+        }
+        update(l)
+        return { node: n14, update }
+      })
+      n12.append(n13)
+      n9.append(n12)
+      const update = (next: any) => {
+        c = next
+        attr(n9, 'aria-label', c.title)
+        n11.data = text(c.title)
+        n13list(c.links)
+      }
+      update(c)
+      return { node: n9, update }
+    })
+    n1.append(n8)
+    n0.append(n1)
+    const n17 = document.createElement('div')
+    n17.setAttribute('data-slot', "footer-columns-bottom")
+    const n18 = document.createElement('small')
+    const n19 = document.createTextNode('')
+    n18.append(n19)
+    n17.append(n18)
+    const n20 = document.createElement('span')
+    n20.setAttribute('data-slot', "footer-columns-social")
+    const n21 = document.createElement('a')
+    n21.setAttribute('aria-label', "GitHub")
+    n21.setAttribute('data-icon', "github")
+    n20.append(n21)
+    const n22 = document.createElement('a')
+    n22.setAttribute('aria-label', "X")
+    n22.setAttribute('data-icon', "x")
+    n20.append(n22)
+    const n23 = document.createElement('a')
+    n23.setAttribute('aria-label', "YouTube")
+    n23.setAttribute('data-icon', "youtube")
+    n20.append(n23)
+    n17.append(n20)
+    n0.append(n17)
+    const update = () => {
+      state = controller.getState()
+      n5.data = text(state.brand)
+      n7.data = text(state.tagline)
+      n8list(state.columns)
+      n19.data = text(state.legal)
+      attr(n21, 'href', '#github')
+      attr(n22, 'href', '#x')
+      attr(n23, 'href', '#youtube')
+    }
+    update()
+    this.replaceChildren(n0)
+    this.#unsubscribe = controller.subscribe(update)
+    controller.mount(root)
+  }
+
+  disconnectedCallback() {
+    this.#unsubscribe?.()
+    this.#unsubscribe = undefined
+    this.#controller.destroy()
+  }
+}
+
+export function defineFooterColumns(tag = 'uv-footer-columns') {
+  if (!customElements.get(tag)) customElements.define(tag, FooterColumnsElement)
+}

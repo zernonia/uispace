@@ -1,0 +1,84 @@
+// Generated from registry/sidebar/sidebar.spec.mjs: edit the spec, then run `pnpm generate`.
+// App navigation in labelled groups, with nested items that unfold, an active pill that glides to the current page, and a collapse to icons.
+
+import { afterNextRender, ChangeDetectorRef, Component, contentChild, DestroyRef, ElementRef, effect, inject, input, output, signal, TemplateRef } from '@angular/core'
+import { NgTemplateOutlet } from '@angular/common'
+import { createSidebar, type SidebarGroup } from '@uiverse/core/sidebar'
+
+@Component({
+  selector: 'uv-sidebar',
+  imports: [NgTemplateOutlet],
+  host: { style: 'display: contents' },
+  template: `
+    <aside data-slot="sidebar" [attr.data-collapsed]="state().collapsed ? '' : undefined">
+      <div data-slot="sidebar-head">
+        <span data-slot="sidebar-brand"><i aria-hidden="true"></i><b>Acme</b></span>
+        <button type="button" data-slot="sidebar-toggle" [attr.aria-label]="state().toggleLabel" [attr.aria-expanded]="state().collapsed ? 'false' : 'true'" (click)="controller.toggle()"></button>
+      </div>
+      <nav data-slot="sidebar-nav" aria-label="Main">
+        <span data-slot="sidebar-pill" aria-hidden="true"></span>
+        @for (group of state().groups; track group.id) {
+          <div data-slot="sidebar-group">
+            <p data-slot="sidebar-label">{{ group.label }}</p>
+            <ul>
+              @for (row of group.rows; track row.id) {
+                <li data-slot="sidebar-item" [attr.data-open]="row.open ? '' : undefined">
+                  <button type="button" data-slot="sidebar-link" [attr.title]="row.label" [attr.aria-current]="row.active &amp;&amp; !row.hasChildren ? 'page' : undefined" [attr.aria-expanded]="row.hasChildren ? (row.open ? 'true' : 'false') : undefined" [attr.data-active]="row.active ? '' : undefined" (click)="controller.select(row.id)">
+                    <span data-slot="sidebar-icon" aria-hidden="true">{{ row.icon }}</span>
+                    <span data-slot="sidebar-text">{{ row.label }}</span>
+                    @if (row.badge) {
+                      <span data-slot="sidebar-badge">{{ row.badge }}</span>
+                    }
+                    @if (row.hasChildren) {
+                      <span data-slot="sidebar-caret" aria-hidden="true"></span>
+                    }
+                  </button>
+                  @if (row.hasChildren) {
+                    <div data-slot="sidebar-sub">
+                      <ul>
+                        @for (child of row.children; track child.id) {
+                          <li>
+                            <button type="button" data-slot="sidebar-sublink" [attr.aria-current]="child.active ? 'page' : undefined" [attr.tabindex]="row.open ? 0 : -1" (click)="controller.select(child.id)">{{ child.label }}</button>
+                          </li>
+                        }
+                      </ul>
+                    </div>
+                  }
+                </li>
+              }
+            </ul>
+          </div>
+        }
+      </nav>
+    </aside>
+  `,
+})
+export class Sidebar {
+  readonly groups = input.required<SidebarGroup[]>()
+  readonly value = input<string>()
+  readonly collapsed = input<boolean>()
+  readonly valueChange = output<{ value: string }>()
+  readonly collapsedChange = output<{ collapsed: boolean }>()
+
+  protected readonly controller = createSidebar({
+    groups: [] as SidebarGroup[],
+    value: undefined,
+    collapsed: undefined,
+    onValueChange: (event) => this.valueChange.emit(event),
+    onCollapsedChange: (event) => this.collapsedChange.emit(event),
+  })
+  protected readonly state = signal(this.controller.getState())
+
+  constructor() {
+    const unsubscribe = this.controller.subscribe(() => this.state.set(this.controller.getState()))
+    const host: HTMLElement = inject(ElementRef).nativeElement
+    effect(() => this.controller.setGroups(this.groups()))
+    effect(() => this.controller.setValue(this.value()))
+    effect(() => this.controller.setCollapsed(this.collapsed()))
+    afterNextRender(() => this.controller.mount(host.querySelector<HTMLElement>('[data-slot="sidebar"]')!))
+    inject(DestroyRef).onDestroy(() => {
+      unsubscribe()
+      this.controller.destroy()
+    })
+  }
+}

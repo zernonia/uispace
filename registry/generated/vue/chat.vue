@@ -33,7 +33,7 @@ onBeforeUnmount(() => {
         <span v-if="row.last &amp;&amp; row.time" data-slot="chat-time">{{ row.time ?? '' }}</span>
       </div>
       <div v-if="state.typing" data-slot="chat-message" data-from="them" data-first data-last>
-        <span data-slot="chat-typing" aria-label="Typing"><i></i><i></i><i></i></span>
+        <span data-slot="chat-typing" role="img" aria-label="Typing"><i></i><i></i><i></i></span>
       </div>
     </div>
     <form data-slot="chat-form">

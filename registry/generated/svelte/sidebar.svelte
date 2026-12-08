@@ -1,0 +1,78 @@
+<script lang="ts">
+  // Generated from registry/sidebar/sidebar.spec.mjs: edit the spec, then run `pnpm generate`.
+  // App navigation in labelled groups, with nested items that unfold, an active pill that glides to the current page, and a collapse to icons.
+  import { onMount, untrack, type Snippet } from 'svelte'
+  import { createSidebar, type SidebarGroup } from '@uiverse/core/sidebar'
+
+  let { groups, value, collapsed, onvaluechange, oncollapsedchange }: {
+    groups: SidebarGroup[]
+    value?: string
+    collapsed?: boolean
+    onvaluechange?: (event: { value: string }) => void
+    oncollapsedchange?: (event: { collapsed: boolean }) => void
+  } = $props()
+
+  const controller = createSidebar({
+    groups: untrack(() => groups),
+    value: untrack(() => value),
+    collapsed: untrack(() => collapsed),
+    onValueChange: (event) => onvaluechange?.(event),
+    onCollapsedChange: (event) => oncollapsedchange?.(event),
+  })
+  let state = $state.raw(controller.getState())
+  const unsubscribe = controller.subscribe(() => (state = controller.getState()))
+  let root: HTMLElement
+
+  $effect(() => controller.setGroups(groups))
+  $effect(() => controller.setValue(value))
+  $effect(() => controller.setCollapsed(collapsed))
+  onMount(() => {
+    controller.mount(root)
+    return () => {
+      unsubscribe()
+      controller.destroy()
+    }
+  })
+</script>
+
+<aside data-slot="sidebar" bind:this={root} data-collapsed={state.collapsed ? '' : undefined}>
+  <div data-slot="sidebar-head">
+    <span data-slot="sidebar-brand"><i aria-hidden="true"></i><b>Acme</b></span>
+    <button type="button" data-slot="sidebar-toggle" aria-label={state.toggleLabel} aria-expanded={state.collapsed ? 'false' : 'true'} onclick={() => controller.toggle()}></button>
+  </div>
+  <nav data-slot="sidebar-nav" aria-label="Main">
+    <span data-slot="sidebar-pill" aria-hidden="true"></span>
+    {#each state.groups as group (group.id)}
+      <div data-slot="sidebar-group">
+        <p data-slot="sidebar-label">{group.label}</p>
+        <ul>
+          {#each group.rows as row (row.id)}
+            <li data-slot="sidebar-item" data-open={row.open ? '' : undefined}>
+              <button type="button" data-slot="sidebar-link" title={row.label} aria-current={row.active && !row.hasChildren ? 'page' : undefined} aria-expanded={row.hasChildren ? (row.open ? 'true' : 'false') : undefined} data-active={row.active ? '' : undefined} onclick={() => controller.select(row.id)}>
+                <span data-slot="sidebar-icon" aria-hidden="true">{row.icon}</span>
+                <span data-slot="sidebar-text">{row.label}</span>
+                {#if row.badge}
+                  <span data-slot="sidebar-badge">{row.badge}</span>
+                {/if}
+                {#if row.hasChildren}
+                  <span data-slot="sidebar-caret" aria-hidden="true"></span>
+                {/if}
+              </button>
+              {#if row.hasChildren}
+                <div data-slot="sidebar-sub">
+                  <ul>
+                    {#each row.children as child (child.id)}
+                      <li>
+                        <button type="button" data-slot="sidebar-sublink" aria-current={child.active ? 'page' : undefined} tabindex={row.open ? 0 : -1} onclick={() => controller.select(child.id)}>{child.label}</button>
+                      </li>
+                    {/each}
+                  </ul>
+                </div>
+              {/if}
+            </li>
+          {/each}
+        </ul>
+      </div>
+    {/each}
+  </nav>
+</aside>

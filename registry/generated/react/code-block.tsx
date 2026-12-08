@@ -34,7 +34,7 @@ export function CodeBlock(props: CodeBlockProps) {
         <span data-slot="code-block-name">{state.filename}</span>
         <button type="button" data-slot="code-block-copy" aria-label={state.copied ? 'Copied' : 'Copy code'} data-copied={state.copied ? '' : undefined} onClick={() => controller.copy()}><span data-slot="clipboard-icon" aria-hidden="true"></span></button>
       </figcaption>
-      <pre data-slot="code-block-pre">
+      <pre data-slot="code-block-pre" tabIndex={0}>
         <code>
           {state.lines.map((line) => (
             <span key={line.n} data-slot="code-block-line" data-marked={line.marked ? '' : undefined}>

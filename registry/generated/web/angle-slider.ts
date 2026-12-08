@@ -46,7 +46,6 @@ export class AngleSliderElement extends HTMLElement {
     n1.append(n2)
     const n3 = document.createElement('span')
     n3.setAttribute('data-slot', "angle-slider-hand")
-    n3.setAttribute('aria-hidden', "true")
     const n4 = document.createElement('span')
     n4.setAttribute('role', "slider")
     n4.setAttribute('tabindex', "0")

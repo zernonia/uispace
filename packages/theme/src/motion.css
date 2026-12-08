@@ -1,0 +1,230 @@
+/* Motion everywhere it is expected. Components that animate in their own rules keep them;
+   this file fills the gaps found by auditing every part that changes state:
+   - presence: drawers, toasts, tree groups, chips and list items come and go smoothly
+   - state: chevrons turn, indicators pop, current items ease their colours
+   - feedback: every compact button and icon button presses down on a spring
+   Baselines use :where() (no specificity), so a component's own transition always wins. */
+@layer uiverse {
+  /* Feedback: colours ease and compact buttons press on a spring. */
+  :where(
+    [data-slot="code-block-copy"], [data-slot="data-list-copy"], [data-slot="credit-card-flip"], [data-slot="mini-calendar-prev"],
+    [data-slot="mini-calendar-next"], [data-slot="mini-calendar-today"], [data-slot="signature-pad-undo"], [data-slot="signature-pad-clear"],
+    [data-slot="terminal-replay"], [data-slot="timer-toggle"], [data-slot="timer-reset"], [data-slot="tour-start"], [data-slot="tour-next"],
+    [data-slot="tour-back"], [data-slot="tour-skip"], [data-slot="prompt-input-attach"], [data-slot="login-card-reveal"], [data-slot="sidebar-toggle"],
+    [data-slot="navbar-burger"], [data-slot="chat-send"], [data-slot="calendar-previous"], [data-slot="calendar-next"],
+    [data-slot="number-input-increment"], [data-slot="number-input-decrement"], [data-slot="password-input-toggle"],
+    [data-slot="pagination-previous"], [data-slot="pagination-next"], [data-slot="pagination-link"], [data-slot="toolbar-button"],
+    [data-slot="input-clear"], [data-slot="expanding-search-button"], [data-slot="sources-trigger"], [data-slot="reasoning-trigger"],
+    [data-slot="sortable-handle"], [data-slot="breadcrumb-ellipsis"], [data-slot="carousel-previous"], [data-slot="carousel-next"],
+    [data-slot="date-picker-trigger"], [data-slot="hover-card-trigger"], [data-slot="file-input-trigger"], [data-slot="login-card-link"],
+    [data-slot="pin-list-pin"], [data-slot="prompt-input-send"], [data-slot="audio-player-toggle"]
+  ) {
+    transition:
+      color 150ms ease,
+      background-color 150ms ease,
+      border-color 150ms ease,
+      box-shadow 200ms ease,
+      opacity 150ms ease,
+      scale var(--uv-spring-snappy-duration) var(--uv-spring-snappy),
+      rotate var(--uv-spring-snappy-duration) var(--uv-spring-snappy);
+
+    &:active:not(:disabled, [data-disabled]) {
+      scale: 0.94;
+    }
+  }
+
+  /* Rows and links whose "current" state changes: colours ease rather than jump. */
+  :where(
+    [data-slot="data-table-sort"], [data-slot="faq-split-question"], [data-slot="steps-item"], [data-slot="breadcrumb-page"],
+    [data-slot="navigation-menu-trigger"], [data-slot="navigation-menu-link"], [data-slot="collapsible-trigger"], [data-slot="accordion-trigger"],
+    [data-slot="tree-label"], [data-slot="tree-item"], [data-slot="listbox-item"], [data-slot="rating-item"], [data-slot="segmented-control-item"],
+    [data-slot="date-input-segment"], [data-slot="time-input-segment"], [data-slot="command-item"], [data-slot="dock-item"], [data-slot="kanban-card"],
+    [data-slot="carousel-item"], [data-slot="resizable-handle"], [data-slot="scroll-area-scrollbar"], [data-slot="cta-email-input"],
+    [data-slot="chat-input"], [data-slot="prompt-input-field"], [data-slot="prompt-input-model"]
+  ) {
+    transition:
+      color 160ms ease,
+      background-color 160ms ease,
+      border-color 160ms ease,
+      box-shadow 200ms ease,
+      opacity 200ms ease;
+  }
+
+  /* Chevrons turn with what they open. */
+  :is([data-slot="accordion-trigger"], [data-slot="collapsible-trigger"], [data-slot="navigation-menu-trigger"], [data-slot="select-trigger"],
+    [data-slot="combobox-trigger"], [data-slot="date-picker-trigger"], [data-slot="menu-trigger"]) svg:last-child {
+    transition: rotate var(--uv-spring-snappy-duration) var(--uv-spring-snappy);
+  }
+
+  :is([data-slot="accordion-trigger"], [data-slot="collapsible-trigger"], [data-slot="navigation-menu-trigger"], [data-slot="select-trigger"],
+    [data-slot="combobox-trigger"], [data-slot="date-picker-trigger"], [data-slot="menu-trigger"])[aria-expanded="true"] svg:last-child {
+    rotate: 180deg;
+  }
+
+  [data-slot="tree-indicator"] {
+    transition: rotate var(--uv-spring-snappy-duration) var(--uv-spring-snappy);
+
+    &[data-expanded] {
+      rotate: 90deg;
+    }
+  }
+
+  /* Tree branches and other parts that appear in place. */
+  [data-slot="tree-group"] {
+    transition: opacity 200ms ease, translate var(--uv-spring-snappy-duration) var(--uv-spring-snappy);
+
+    &:is([data-starting-style], [data-ending-style]) {
+      opacity: 0;
+      translate: 0 -4px;
+    }
+  }
+
+  :where([data-slot="tree-group"][data-open]) {
+    animation: uv-appear 240ms ease both;
+  }
+
+  @keyframes uv-appear {
+    from {
+      opacity: 0;
+      translate: 0 -4px;
+    }
+  }
+
+  /* Indicators pop when they turn on. */
+  :is([data-slot="listbox-item-indicator"], [data-slot="select-item-indicator"], [data-slot="combobox-item-indicator"], [data-slot="menu-item-indicator"])[data-selected],
+  :is([data-slot="select-item-indicator"], [data-slot="combobox-item-indicator"], [data-slot="menu-item-indicator"]) {
+    animation: uv-pop var(--uv-spring-bouncy-duration) var(--uv-spring-bouncy);
+  }
+
+  [data-slot="rating-item"] {
+    transition: color 150ms ease, scale var(--uv-spring-bouncy-duration) var(--uv-spring-bouncy);
+
+    &[data-checked] {
+      animation: uv-pop var(--uv-spring-bouncy-duration) var(--uv-spring-bouncy);
+    }
+
+    &:hover {
+      scale: 1.12;
+    }
+  }
+
+  /* Tabs: the panel slides in from the side the new tab is on. */
+  [data-slot="tabs-panel"][data-activation-direction="right"] {
+    animation: uv-from-right 280ms var(--uv-spring-snappy);
+  }
+
+  [data-slot="tabs-panel"][data-activation-direction="left"] {
+    animation: uv-from-left 280ms var(--uv-spring-snappy);
+  }
+
+  @keyframes uv-from-right {
+    from {
+      opacity: 0;
+      translate: 10px 0;
+    }
+  }
+
+  @keyframes uv-from-left {
+    from {
+      opacity: 0;
+      translate: -10px 0;
+    }
+  }
+
+  /* Drawers slide from their edge; toasts rise in and fall away. */
+  [data-slot="drawer-content"] {
+    transition: translate var(--uv-spring-gentle-duration) var(--uv-spring-gentle), opacity 200ms ease;
+
+    &:is([data-starting-style], [data-ending-style]) {
+      translate: 0 100%;
+      opacity: 0.6;
+    }
+
+    &:is([data-side="left"], [data-swipe-direction="left"]):is([data-starting-style], [data-ending-style]) {
+      translate: -100% 0;
+    }
+
+    &:is([data-side="right"], [data-swipe-direction="right"]):is([data-starting-style], [data-ending-style]) {
+      translate: 100% 0;
+    }
+
+    &:is([data-side="top"], [data-swipe-direction="up"]):is([data-starting-style], [data-ending-style]) {
+      translate: 0 -100%;
+    }
+
+    &[data-ending-style] {
+      transition-duration: 220ms;
+      transition-timing-function: ease-in;
+    }
+  }
+
+  [data-slot="toast"] {
+    transition: opacity 200ms ease, translate var(--uv-spring-snappy-duration) var(--uv-spring-snappy), scale var(--uv-spring-snappy-duration) var(--uv-spring-snappy);
+
+    &[data-starting-style] {
+      opacity: 0;
+      translate: 0 12px;
+      scale: 0.96;
+    }
+
+    &[data-ending-style] {
+      opacity: 0;
+      scale: 0.96;
+      transition-duration: 160ms;
+    }
+  }
+
+  /* Scrollbars fade in while scrolling or hovering. */
+  [data-slot="scroll-area-scrollbar"] {
+    opacity: 0.35;
+
+    :where([data-slot="scroll-area"]):is(:hover, [data-scrolling]) & ,
+    &[data-scrolling],
+    &:hover {
+      opacity: 1;
+    }
+  }
+
+  /* Items that arrive in lists: chips, files, timeline entries, waterfall rows. */
+  :where([data-slot="token-input-token"], [data-slot="token-input-item"], [data-slot="file-input-item"], [data-slot="toast-list"] > *) {
+    animation: uv-chip-arrive var(--uv-spring-bouncy-duration) var(--uv-spring-bouncy) both;
+  }
+
+  @keyframes uv-chip-arrive {
+    from {
+      opacity: 0;
+      scale: 0.8;
+    }
+  }
+
+  :where([data-slot="timeline-item"], [data-slot="waterfall-row"]) {
+    animation: uv-appear 400ms ease both;
+  }
+
+  :where([data-slot="waterfall-bar"]) {
+    transform-origin: left center;
+    animation: uv-bar-grow 700ms var(--uv-spring-gentle) both;
+  }
+
+  @keyframes uv-bar-grow {
+    from {
+      scale: 0 1;
+    }
+  }
+
+  /* Calendars: a new month fades in. */
+  :where([data-slot="calendar-grid"]) {
+    animation: uv-appear 260ms ease both;
+  }
+
+  /* The resize handle shows it can be grabbed. */
+  [data-slot="resizable-handle"]:is(:hover, [data-dragging], :focus-visible) {
+    background: color-mix(in oklab, var(--ui-primary) 35%, transparent);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :where([data-slot]) {
+      animation-duration: 1ms !important;
+    }
+  }
+}

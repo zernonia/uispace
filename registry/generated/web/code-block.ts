@@ -65,6 +65,7 @@ export class CodeBlockElement extends HTMLElement {
     n0.append(n1)
     const n6 = document.createElement('pre')
     n6.setAttribute('data-slot', "code-block-pre")
+    n6.setAttribute('tabindex', "0")
     const n7 = document.createElement('code')
     const n8 = document.createComment('each')
     const n8list = keyed(n8, (line: any) => line.n, (line: any) => {

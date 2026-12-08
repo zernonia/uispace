@@ -1,0 +1,39 @@
+'use client'
+// Generated from registry/device-frame/device-frame.spec.mjs: edit the spec, then run `pnpm generate`.
+// An iPhone, an Android phone or a browser window around whatever you put inside, for screenshots and live demos.
+import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from 'react'
+import { createDeviceFrame, type Device } from '@uiverse/core/device-frame'
+
+export interface DeviceFrameProps {
+  device?: Device
+  url?: string
+
+  children?: ReactNode
+}
+
+export function DeviceFrame(props: DeviceFrameProps) {
+  const [controller] = useState(() => createDeviceFrame({ device: props.device, url: props.url }))
+  const state = useSyncExternalStore(controller.subscribe, controller.getState, controller.getState)
+  const root = useRef<HTMLElementTagNameMap['div']>(null)
+
+  useEffect(() => controller.setDevice(props.device), [controller, props.device])
+  useEffect(() => controller.setUrl(props.url), [controller, props.url])
+  useEffect(() => {
+    controller.mount(root.current!)
+    return () => controller.destroy()
+  }, [controller])
+
+  return (
+    <div data-slot="device-frame" ref={root} data-device={state.device}>
+      {state.device === 'browser' ? (
+        <div data-slot="device-frame-bar">
+          <span data-slot="device-frame-dots" aria-hidden="true"></span>
+          <span data-slot="device-frame-url">{state.url}</span>
+        </div>
+      ) : (
+        <span data-slot="device-frame-notch" aria-hidden="true"></span>
+      )}
+      <div data-slot="device-frame-screen">{props.children}</div>
+    </div>
+  )
+}

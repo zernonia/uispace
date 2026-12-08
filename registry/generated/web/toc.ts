@@ -32,6 +32,7 @@ export class TocElement extends HTMLElement {
     root = n0
     const n1 = document.createElement('div')
     n1.setAttribute('data-slot', "toc-content")
+    n1.setAttribute('tabindex', "0")
     const n2 = document.createElement('span')
     n2.style.display = 'contents'
     const n2given = slotted(given, 'default')

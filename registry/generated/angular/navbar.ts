@@ -1,0 +1,63 @@
+// Generated from registry/navbar/navbar.spec.mjs: edit the spec, then run `pnpm generate`.
+// Brand, links and a call to action; a soft pill follows the pointer across the links, and on narrow screens a menu button opens them.
+
+import { afterNextRender, ChangeDetectorRef, Component, contentChild, DestroyRef, ElementRef, effect, inject, input, output, signal, TemplateRef } from '@angular/core'
+import { NgTemplateOutlet } from '@angular/common'
+import { createNavbar, type NavLink } from '@uiverse/core/blocks/navbar'
+
+@Component({
+  selector: 'uv-navbar',
+  imports: [NgTemplateOutlet],
+  host: { style: 'display: contents' },
+  template: `
+    <header data-slot="navbar" data-block [attr.data-open]="state().open ? '' : undefined">
+      <div data-slot="navbar-bar">
+        <span data-slot="navbar-brand"><i aria-hidden="true"></i>{{ state().brand }}</span>
+        <nav data-slot="navbar-nav" aria-label="Main">
+          <ul data-slot="navbar-links">
+            <li data-slot="navbar-hover" aria-hidden="true"></li>
+            @for (l of state().links; track l.id) {
+              <li>
+                <button type="button" data-slot="navbar-link" [attr.aria-current]="l.active ? 'page' : undefined" (click)="controller.go(l.id)">{{ l.label }}</button>
+              </li>
+            }
+          </ul>
+        </nav>
+        <div data-slot="navbar-end">
+          <button type="button" data-slot="button" data-variant="solid" data-size="sm">{{ state().cta }}</button>
+          <button type="button" data-slot="navbar-burger" aria-label="Menu" [attr.aria-expanded]="state().open ? 'true' : 'false'" (click)="controller.toggleMenu()"><i></i><i></i></button>
+        </div>
+      </div>
+    </header>
+  `,
+})
+export class Navbar {
+  readonly brand = input.required<string>()
+  readonly links = input.required<NavLink[]>()
+  readonly cta = input<string>()
+  readonly value = input<string>()
+  readonly navigate = output<{ id: string }>()
+
+  protected readonly controller = createNavbar({
+    brand: undefined as unknown as string,
+    links: [] as NavLink[],
+    cta: undefined,
+    value: undefined,
+    onNavigate: (event) => this.navigate.emit(event),
+  })
+  protected readonly state = signal(this.controller.getState())
+
+  constructor() {
+    const unsubscribe = this.controller.subscribe(() => this.state.set(this.controller.getState()))
+    const host: HTMLElement = inject(ElementRef).nativeElement
+    effect(() => this.controller.setBrand(this.brand()))
+    effect(() => this.controller.setLinks(this.links()))
+    effect(() => this.controller.setCta(this.cta()))
+    effect(() => this.controller.setValue(this.value()))
+    afterNextRender(() => this.controller.mount(host.querySelector<HTMLElement>('[data-slot="navbar"]')!))
+    inject(DestroyRef).onDestroy(() => {
+      unsubscribe()
+      this.controller.destroy()
+    })
+  }
+}

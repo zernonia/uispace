@@ -12,11 +12,13 @@ const out = join(registry, 'generated')
 const cap = (s) => s[0].toUpperCase() + s.slice(1)
 const VOID = new Set(['img', 'input', 'br', 'hr', 'source', 'meta', 'link', 'area', 'col', 'embed', 'track', 'wbr'])
 // HTML attributes React spells differently.
-const REACT_NAMES = { class: 'className', for: 'htmlFor', tabindex: 'tabIndex', readonly: 'readOnly', maxlength: 'maxLength', autocomplete: 'autoComplete', contenteditable: 'contentEditable', datetime: 'dateTime' }
+// SVG elements: the Web Components output must create them in the SVG namespace.
+const SVG = new Set(['svg', 'path', 'circle', 'g', 'rect', 'line', 'polyline', 'defs', 'linearGradient', 'stop', 'ellipse'])
+const REACT_NAMES = { class: 'className', for: 'htmlFor', tabindex: 'tabIndex', readonly: 'readOnly', maxlength: 'maxLength', autocomplete: 'autoComplete', contenteditable: 'contentEditable', datetime: 'dateTime', 'stroke-dasharray': 'strokeDasharray', 'stroke-dashoffset': 'strokeDashoffset', 'stroke-width': 'strokeWidth', 'stop-color': 'stopColor', 'text-anchor': 'textAnchor', novalidate: 'noValidate' }
 const REACT_NUMBERS = new Set(['tabindex', 'rowspan', 'colspan', 'maxlength', 'aria-valuemin', 'aria-valuemax', 'aria-valuenow'])
 // React's camel-cased names for DOM events that aren't a single word.
 const REACT_EVENTS = { pointerenter: 'PointerEnter', pointerleave: 'PointerLeave', pointerdown: 'PointerDown', pointerup: 'PointerUp', pointermove: 'PointerMove', keydown: 'KeyDown', keyup: 'KeyUp', contextmenu: 'ContextMenu', mouseenter: 'MouseEnter', mouseleave: 'MouseLeave', dblclick: 'DoubleClick' }
-const BOOLEAN = new Set(['disabled', 'hidden', 'checked', 'inert'])
+const BOOLEAN = new Set(['disabled', 'hidden', 'checked', 'inert', 'multiple', 'required', 'novalidate'])
 const indent = (s, n) => s.split('\n').map((l) => (l ? ' '.repeat(n) + l : l)).join('\n')
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
 const attrEsc = (s) => esc(s).replace(/"/g, '&quot;')
@@ -80,7 +82,7 @@ function react(spec) {
     literal: (s) => esc(s).replace(/[{}]/g, (c) => `{'${c}'}`),
     text: (e) => `{${e}}`,
     attrs: (p) => [
-      ...p.attrs.map(([k, v]) => (REACT_NUMBERS.has(k) ? `${REACT_NAMES[k] ?? k}={${Number(v)}}` : BOOLEAN.has(k) ? k : `${REACT_NAMES[k] ?? k}="${attrEsc(v)}"`)),
+      ...p.attrs.map(([k, v]) => (REACT_NUMBERS.has(k) ? `${REACT_NAMES[k] ?? k}={${Number(v)}}` : BOOLEAN.has(k) ? (REACT_NAMES[k] ?? k) : `${REACT_NAMES[k] ?? k}="${attrEsc(v)}"`)),
       ...(p.ref ? [`ref={${p.ref}}`] : []),
       ...p.binds.map(([k, v]) => `${REACT_NAMES[k] ?? k}={${v}}`),
       ...p.events.map(([k, v]) => `on${REACT_EVENTS[k] ?? cap(k)}={() => ${v}}`),
@@ -403,7 +405,7 @@ function web(spec) {
         return v
       case 'el': {
         const p = parts(node.props)
-        lines.push(`const ${v} = document.createElement('${node.tag}')`)
+        lines.push(SVG.has(node.tag) ? `const ${v} = document.createElementNS('http://www.w3.org/2000/svg', '${node.tag}')` : `const ${v} = document.createElement('${node.tag}')`)
         for (const [k, val] of p.attrs) lines.push(`${v}.setAttribute('${k}', ${JSON.stringify(val)})`)
         if (p.ref) lines.push(`${p.ref} = ${v}`)
         for (const [k, e] of p.binds) u.push(BOOLEAN.has(k) ? `${v}.toggleAttribute('${k}', Boolean(${e}))` : `attr(${v}, '${k}', ${e})`)

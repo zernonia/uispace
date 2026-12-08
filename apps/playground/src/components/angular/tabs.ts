@@ -1,11 +1,12 @@
 import { Component } from "@angular/core"
-import { Tabs, TabsList, TabsPanel, TabsTab } from "@ui-sdk/angular/tabs"
+import { Tabs, TabsIndicator, TabsList, TabsPanel, TabsTab } from "@ui-sdk/angular/tabs"
 
 @Component({
-  imports: [Tabs, TabsList, TabsPanel, TabsTab],
+  imports: [Tabs, TabsIndicator, TabsList, TabsPanel, TabsTab],
   template: `
     <div uiTabs defaultValue="general" orientation="vertical">
       <div uiTabsList aria-label="Preferences">
+        <span uiTabsIndicator></span>
         <button uiTabsTab value="general">General</button>
         <button uiTabsTab value="security">Security</button>
         <button uiTabsTab value="integrations">Integrations</button>

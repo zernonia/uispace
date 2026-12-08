@@ -11,7 +11,7 @@ import { createToc, type TocEntry } from '@uiverse/core/toc'
   host: { style: 'display: contents' },
   template: `
     <div data-slot="toc">
-      <div data-slot="toc-content">
+      <div data-slot="toc-content" tabindex="0">
         <ng-content>
 
         </ng-content>

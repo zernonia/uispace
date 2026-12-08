@@ -15,7 +15,7 @@ export default defineComponent({
   template: el('div', { 'data-slot': 'angle-slider', ref: 'root', '--angle': "state.value + 'deg'", ':data-dragging': "state.dragging ? '' : undefined" }, [
     el('div', { 'data-slot': 'angle-slider-dial' }, [
       el('span', { 'data-slot': 'angle-slider-arc', 'aria-hidden': 'true' }),
-      el('span', { 'data-slot': 'angle-slider-hand', 'aria-hidden': 'true' }, [
+      el('span', { 'data-slot': 'angle-slider-hand' }, [
         el('span', { role: 'slider', tabindex: '0', 'data-slot': 'angle-slider-thumb', 'aria-label': 'Angle', 'aria-valuemin': '0', 'aria-valuemax': '359', ':aria-valuenow': 'state.value', ':aria-valuetext': "state.value + ' degrees'" }),
       ]),
       el('span', { 'data-slot': 'angle-slider-value' }, [text('state.value'), '°']),

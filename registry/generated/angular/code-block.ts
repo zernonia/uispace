@@ -15,7 +15,7 @@ import { createCodeBlock } from '@uiverse/core/code-block'
         <span data-slot="code-block-name">{{ state().filename }}</span>
         <button type="button" data-slot="code-block-copy" [attr.aria-label]="state().copied ? 'Copied' : 'Copy code'" [attr.data-copied]="state().copied ? '' : undefined" (click)="controller.copy()"><span data-slot="clipboard-icon" aria-hidden="true"></span></button>
       </figcaption>
-      <pre data-slot="code-block-pre">
+      <pre data-slot="code-block-pre" tabindex="0">
         <code>
           @for (line of state().lines; track line.n) {
             <span data-slot="code-block-line" [attr.data-marked]="line.marked ? '' : undefined">

@@ -10,7 +10,8 @@ import { createTextReveal } from '@uiverse/core/text-reveal'
   imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `
-    <span data-slot="text-reveal" [attr.aria-label]="state().text">
+    <span data-slot="text-reveal">
+      <span data-slot="sr-only">{{ state().text }}</span>
       @for (part of state().parts; track part.key) {
         <span data-slot="text-reveal-part" aria-hidden="true" [style.--i]="part.index">{{ part.text }}</span>
       }

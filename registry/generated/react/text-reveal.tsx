@@ -22,7 +22,8 @@ export function TextReveal(props: TextRevealProps) {
   }, [controller])
 
   return (
-    <span data-slot="text-reveal" ref={root} aria-label={state.text}>
+    <span data-slot="text-reveal" ref={root}>
+      <span data-slot="sr-only">{state.text}</span>
       {state.parts.map((part) => (
         <span key={part.key} data-slot="text-reveal-part" aria-hidden="true" style={{ '--i': part.index } as CSSProperties}>{part.text}</span>
       ))}

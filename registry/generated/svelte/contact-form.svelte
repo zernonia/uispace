@@ -1,0 +1,75 @@
+<script lang="ts">
+  // Generated from registry/contact-form/contact-form.spec.mjs: edit the spec, then run `pnpm generate`.
+  // Contact details beside a form that checks each field on submit, shows what to fix, and thanks the sender when it is sent.
+  import { onMount, untrack, type Snippet } from 'svelte'
+  import { createContactForm, type ContactDetail } from '@uiverse/core/blocks/contact-form'
+
+  let { title, subtitle, details, onsend }: {
+    title: string
+    subtitle?: string
+    details?: ContactDetail[]
+    onsend?: (event: { name: string; email: string; message: string }) => void
+  } = $props()
+
+  const controller = createContactForm({
+    title: untrack(() => title),
+    subtitle: untrack(() => subtitle),
+    details: untrack(() => details),
+    onSend: (event) => onsend?.(event),
+  })
+  let state = $state.raw(controller.getState())
+  const unsubscribe = controller.subscribe(() => (state = controller.getState()))
+  let root: HTMLElement
+
+  $effect(() => controller.setTitle(title))
+  $effect(() => controller.setSubtitle(subtitle))
+  $effect(() => controller.setDetails(details))
+  onMount(() => {
+    controller.mount(root)
+    return () => {
+      unsubscribe()
+      controller.destroy()
+    }
+  })
+</script>
+
+<section data-slot="contact-form" data-block bind:this={root}>
+  <div data-slot="contact-form-layout">
+    <div data-slot="contact-form-info">
+      <h2>{state.title}</h2>
+      <p>{state.subtitle}</p>
+      <dl>
+        {#each state.details as d (d.id)}
+          <div><dt>{d.label}</dt><dd>{d.value}</dd></div>
+        {/each}
+      </dl>
+    </div>
+    {#if !state.sent}
+      <form data-slot="contact-form-form" novalidate>
+        <label data-slot="contact-form-field">
+          <span>Name</span>
+          <input name="name" autocomplete="name" data-slot="input" aria-invalid={state.errors.name ? 'true' : undefined} />
+          <small>{state.errors.name}</small>
+        </label>
+        <label data-slot="contact-form-field">
+          <span>Email</span>
+          <input name="email" type="email" autocomplete="email" data-slot="input" aria-invalid={state.errors.email ? 'true' : undefined} />
+          <small>{state.errors.email}</small>
+        </label>
+        <label data-slot="contact-form-field">
+          <span>Message</span>
+          <textarea name="message" data-slot="textarea" aria-invalid={state.errors.message ? 'true' : undefined}></textarea>
+          <small>{state.errors.message}</small>
+        </label>
+        <button type="submit" data-slot="button" data-variant="solid" disabled={state.sending}>{state.sending ? 'Sending…' : 'Send message'}</button>
+      </form>
+    {:else}
+      <div data-slot="contact-form-sent" role="status">
+        <span data-slot="cta-email-check" aria-hidden="true"></span>
+        <b>Message sent</b>
+        <p>Thanks for writing. We reply within one working day.</p>
+        <button type="button" data-slot="button" data-variant="outline" onclick={() => controller.reset()}>Send another</button>
+      </div>
+    {/if}
+  </div>
+</section>

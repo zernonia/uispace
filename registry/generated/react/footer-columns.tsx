@@ -1,0 +1,58 @@
+'use client'
+// Generated from registry/footer-columns/footer-columns.spec.mjs: edit the spec, then run `pnpm generate`.
+// A footer with the brand and a line about it, columns of links, and a bottom row with the legal line and social links.
+import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from 'react'
+import { createFooterColumns, type FooterColumn } from '@uiverse/core/blocks/footer-columns'
+
+export interface FooterColumnsProps {
+  brand: string
+  tagline?: string
+  columns: FooterColumn[]
+  legal?: string
+}
+
+export function FooterColumns(props: FooterColumnsProps) {
+  const [controller] = useState(() => createFooterColumns({ brand: props.brand, tagline: props.tagline, columns: props.columns, legal: props.legal }))
+  const state = useSyncExternalStore(controller.subscribe, controller.getState, controller.getState)
+  const root = useRef<HTMLElementTagNameMap['footer']>(null)
+
+  useEffect(() => controller.setBrand(props.brand), [controller, props.brand])
+  useEffect(() => controller.setTagline(props.tagline), [controller, props.tagline])
+  useEffect(() => controller.setColumns(props.columns), [controller, props.columns])
+  useEffect(() => controller.setLegal(props.legal), [controller, props.legal])
+  useEffect(() => {
+    controller.mount(root.current!)
+    return () => controller.destroy()
+  }, [controller])
+
+  return (
+    <footer data-slot="footer-columns" data-block="" ref={root}>
+      <div data-slot="footer-columns-top">
+        <div data-slot="footer-columns-brand">
+          <b><i aria-hidden="true"></i>{state.brand}</b>
+          <p>{state.tagline}</p>
+        </div>
+        {state.columns.map((c) => (
+          <nav key={c.id} data-slot="footer-columns-column" aria-label={c.title}>
+            <h3>{c.title}</h3>
+            <ul>
+              {c.links.map((l) => (
+                <li key={l}>
+                  <a href={'#' + l.toLowerCase().replace(/\s+/g, '-')}>{l}</a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        ))}
+      </div>
+      <div data-slot="footer-columns-bottom">
+        <small>{state.legal}</small>
+        <span data-slot="footer-columns-social">
+          <a aria-label="GitHub" data-icon="github" href={'#github'}></a>
+          <a aria-label="X" data-icon="x" href={'#x'}></a>
+          <a aria-label="YouTube" data-icon="youtube" href={'#youtube'}></a>
+        </span>
+      </div>
+    </footer>
+  )
+}

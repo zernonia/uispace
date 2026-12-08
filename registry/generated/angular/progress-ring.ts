@@ -10,7 +10,7 @@ import { createProgressRing } from '@uiverse/core/progress-ring'
   imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `
-    <div data-slot="progress-ring" role="progressbar" aria-valuemin="0" [attr.aria-valuenow]="state().value">
+    <div data-slot="progress-ring" role="progressbar" aria-label="Progress" aria-valuemin="0" [attr.aria-valuemax]="state().max" [attr.aria-valuenow]="state().value">
       <span data-slot="progress-ring-value">{{ state().label }}</span>
     </div>
   `,

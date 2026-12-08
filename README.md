@@ -57,8 +57,32 @@ long-press or Shift+F10, full keyboard), **prose**, **input group**, **toggle gr
 **table of contents** (scroll-spy marker), **timer**, **code block**, **terminal** (typed replay),
 **signature pad**, **image zoom** (lens), **mini calendar**, **credit card** (3D tilt and flip),
 **chat**, **limelight nav**, **animated tooltip**, **pin list** (items glide between groups),
-**editable**, **angle slider** and **data list**. Presentational ones share
-`createView` (`@uiverse/core/view`): props as state, a setter each, and empty parts collapsed.
+**editable**, **angle slider**, **data list**, **device frame**, **audio player**, **bar / line /
+donut charts** (draw in on first view), **animated beam**, **sidebar**, and the AI set:
+**prompt input** (model picker, send/stop), **reasoning** (streams then folds) and **sources**.
+Presentational ones share `createView` (`@uiverse/core/view`): props as state, a setter each,
+and empty parts collapsed.
+
+## Blocks
+
+Page sections (`@uiverse/core/blocks/<name>`, spec field `block: '<Category>'`): navbar, hero
+(centered and split), logos, features (grid and bento), stats, testimonials marquee, pricing
+(toggle and compare), FAQ, team, contact, CTA, login and footer. Each block is a container-query
+root, so it lays itself out by its own width; the site previews them at desktop, tablet and
+mobile widths and filters them by category.
+
+## Motion, focus and accessibility
+
+- `packages/theme/src/motion.css` gives every part an expected motion: press springs,
+  chevrons that turn, panels that slide by activation direction, tabs and toggle-group
+  indicators that glide, drawers and toasts that enter from their edge. All of it stops under
+  `prefers-reduced-motion`.
+- `focus.css` is one focus system: a 2px ring that snaps in for controls, an inset ring for
+  rows, and a border plus soft halo for fields (destructive colour when invalid). Restyle it
+  with `--uv-focus`.
+- Every component passes axe (WCAG 2.2 AA) in light and dark: borders and tracks
+  (`--ui-input`, `--uv-track`) keep 3:1 against the surface, text keeps 4.5:1, and animated
+  text has a plain reading for screen readers.
 
 ## Pro (WebGL)
 

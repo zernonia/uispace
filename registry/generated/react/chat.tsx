@@ -39,7 +39,7 @@ export function Chat(props: ChatProps) {
         ))}
         {state.typing ? (
           <div data-slot="chat-message" data-from="them" data-first="" data-last="">
-            <span data-slot="chat-typing" aria-label="Typing"><i></i><i></i><i></i></span>
+            <span data-slot="chat-typing" role="img" aria-label="Typing"><i></i><i></i><i></i></span>
           </div>
         ) : null}
       </div>

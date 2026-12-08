@@ -17,7 +17,11 @@
     "./surfaces.css": "./src/surfaces.css",
     "./extras.css": "./src/extras.css",
     "./animated.css": "./src/animated.css",
-    "./ui.css": "./src/ui.css"
+    "./ui.css": "./src/ui.css",
+    "./data.css": "./src/data.css",
+    "./blocks.css": "./src/blocks.css",
+    "./focus.css": "./src/focus.css",
+    "./motion.css": "./src/motion.css"
   },
   "scripts": {
     "springs": "node scripts/springs.mjs"

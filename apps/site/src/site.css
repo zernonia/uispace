@@ -76,17 +76,17 @@
 }
 
 /* The accent follows the chosen framework (set on <html data-fw>). */
-:root[data-fw="react"] { --accent: #087ea4; --accent-hover: #066a8b; --accent-text: #ffffff; --accent-ink: #087ea4; }
-:root[data-fw="vue"] { --accent: #2f9e6e; --accent-hover: #26865d; --accent-text: #ffffff; --accent-ink: #23845b; }
-:root[data-fw="svelte"] { --accent: #e63900; --accent-hover: #c93200; --accent-text: #ffffff; --accent-ink: #d13400; }
+:root[data-fw="react"] { --accent: #087ea4; --accent-hover: #066a8b; --accent-text: #ffffff; --accent-ink: #076d8f; }
+:root[data-fw="vue"] { --accent: #1f7a53; --accent-hover: #1a6a48; --accent-text: #ffffff; --accent-ink: #1f7a53; }
+:root[data-fw="svelte"] { --accent: #c93200; --accent-hover: #b02c00; --accent-text: #ffffff; --accent-ink: #b02e00; }
 :root[data-fw="solid"] { --accent: #2c5a94; --accent-hover: #244c7e; --accent-text: #ffffff; --accent-ink: #2c5a94; }
 :root[data-fw="angular"] { --accent: #c3002f; --accent-hover: #a80028; --accent-text: #ffffff; --accent-ink: #c3002f; }
 :root[data-fw="web"] { --accent: #a16207; --accent-hover: #8a5300; --accent-text: #ffffff; --accent-ink: #8a5300; }
 :root[data-theme="dark"][data-fw="react"] { --accent: #58c4dc; --accent-hover: #74d0e5; --accent-text: #0b1d24; --accent-ink: #7fd6ea; }
 :root[data-theme="dark"][data-fw="vue"] { --accent: #42b883; --accent-hover: #5cc697; --accent-text: #0d2419; --accent-ink: #6fd3a5; }
-:root[data-theme="dark"][data-fw="svelte"] { --accent: #ff5a1f; --accent-hover: #ff7342; --accent-text: #ffffff; --accent-ink: #ff8a5c; }
-:root[data-theme="dark"][data-fw="solid"] { --accent: #4f88c6; --accent-hover: #6698cf; --accent-text: #ffffff; --accent-ink: #8cb7e8; }
-:root[data-theme="dark"][data-fw="angular"] { --accent: #e23237; --accent-hover: #e84c50; --accent-text: #ffffff; --accent-ink: #ff6b6f; }
+:root[data-theme="dark"][data-fw="svelte"] { --accent: #ff5a1f; --accent-hover: #ff7342; --accent-text: #1f0a02; --accent-ink: #ff8a5c; }
+:root[data-theme="dark"][data-fw="solid"] { --accent: #4f88c6; --accent-hover: #6698cf; --accent-text: #08172a; --accent-ink: #8cb7e8; }
+:root[data-theme="dark"][data-fw="angular"] { --accent: #e23237; --accent-hover: #e84c50; --accent-text: #0f0204; --accent-ink: #ff6b6f; }
 :root[data-theme="dark"][data-fw="web"] { --accent: #e0b63e; --accent-hover: #e8c45c; --accent-text: #261c02; --accent-ink: #f0cd6a; }
 
 /* Every demo's primary colour follows the framework too. */
@@ -95,6 +95,7 @@
   --ui-primary-foreground: var(--accent-text);
   --ui-ring: color-mix(in oklab, var(--accent) 28%, transparent);
   --ui-ring-border: color-mix(in oklab, var(--accent) 75%, transparent);
+  --uv-focus: var(--accent);
 }
 
 * {
@@ -475,13 +476,24 @@ h3 {
   display: inline-grid;
   width: 15px;
   height: 15px;
-  /* Marks stay grey; colour belongs to the accent. */
   color: var(--dim);
 
+  /* Logos are grey until chosen (or pointed at), then show their own colours. */
   & svg {
     width: 100%;
     height: 100%;
+    filter: grayscale(1) opacity(0.7);
+    transition: filter 200ms ease;
   }
+}
+
+/* Dark-toned logos (Angular, Solid) vanish on a dark surface when grey, so lift them. */
+:where(:root[data-theme="dark"]) .fw-logo svg {
+  filter: grayscale(1) brightness(1.9) opacity(0.75);
+}
+
+:is([data-fw-logo], [role="option"][aria-selected="true"] > .fw-logo, [role="option"]:hover > .fw-logo, [role="option"][data-active] > .fw-logo) svg {
+  filter: none;
 }
 
 .fw-row-marks {
@@ -2503,4 +2515,111 @@ kbd {
   &[open] > summary .i {
     rotate: 180deg;
   }
+}
+
+/* ---------------------------------------------------------------- blocks */
+/* Cards: the block renders at desktop width, scaled to the card. */
+.card[data-kind="block"] .card-preview {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  padding: 0;
+  background: var(--ui-background, var(--panel));
+
+  & > .frame {
+    position: absolute;
+    top: 0;
+    left: 0;
+    display: block;
+    width: 1280px;
+    zoom: var(--fit, 0.25);
+  }
+}
+
+.detail[data-kind="block"] .stage-preview {
+  display: block;
+  min-height: 0;
+  padding: 0;
+  overflow: auto;
+  background: var(--ui-background, var(--panel));
+
+  & > .frame {
+    display: block;
+    width: 100%;
+    margin: 0 auto;
+  }
+
+  /* Desktop: a real 1280px layout, zoomed to fit the stage. */
+  &:not([data-viewport="tablet"], [data-viewport="mobile"]) > .frame {
+    width: 1280px;
+    zoom: var(--fit, 1);
+  }
+
+  &[data-viewport="tablet"] > .frame {
+    width: 768px;
+    max-width: 100%;
+    border-inline: 1px solid var(--line);
+  }
+
+  &[data-viewport="mobile"] > .frame {
+    width: 390px;
+    max-width: 100%;
+    border-inline: 1px solid var(--line);
+  }
+}
+
+.demo[data-kind="block"] .demo-preview {
+  display: block;
+  min-height: 0;
+  padding: 0;
+  background: var(--ui-background, var(--panel));
+
+  & > .frame {
+    display: block;
+    width: 1280px;
+    zoom: var(--fit, 1);
+  }
+}
+
+.shelf-head small {
+  margin-right: auto;
+  margin-left: 10px;
+  color: var(--faint);
+  font-size: 12px;
+}
+
+.seg.viewport {
+  margin-right: auto;
+}
+
+.grid.blocks {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr));
+
+  & .card-preview {
+    aspect-ratio: 16 / 9;
+  }
+
+  & .card[hidden] {
+    display: none;
+  }
+}
+
+.block-cats {
+  margin-bottom: 18px;
+
+  & .chip {
+    cursor: pointer;
+    font: 12px var(--sans);
+  }
+
+  & small {
+    opacity: 0.6;
+  }
+}
+
+.fw-defs {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
 }

@@ -12,7 +12,8 @@ export default defineComponent({
   events: [],
   slots: [],
   mount: 'root',
-  template: el('span', { 'data-slot': 'text-reveal', ref: 'root', ':aria-label': 'state.text' }, [
+  template: el('span', { 'data-slot': 'text-reveal', ref: 'root' }, [
+    el('span', { 'data-slot': 'sr-only' }, [text('state.text')]),
     each('part', 'state.parts', 'part.key',
       el('span', { 'data-slot': 'text-reveal-part', 'aria-hidden': 'true', '--i': 'part.index' }, [text('part.text')])),
   ]),

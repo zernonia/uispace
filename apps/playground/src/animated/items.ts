@@ -1,9 +1,9 @@
 import type { SwipeDeckItem } from '@uiverse/core/swipe-deck'
 
 export const trips: SwipeDeckItem[] = [
-  { id: 'kyoto', title: 'Kyoto', subtitle: 'Temples and tea houses', color: 'oklch(0.62 0.17 25)' },
+  { id: 'kyoto', title: 'Kyoto', subtitle: 'Temples and tea houses', color: 'oklch(0.5 0.17 25)' },
   { id: 'lisbon', title: 'Lisbon', subtitle: 'Tiles, trams, pastéis', color: 'oklch(0.6 0.14 230)' },
-  { id: 'marrakesh', title: 'Marrakesh', subtitle: 'Souks and riads', color: 'oklch(0.66 0.15 60)' },
+  { id: 'marrakesh', title: 'Marrakesh', subtitle: 'Souks and riads', color: 'oklch(0.5 0.15 60)' },
   { id: 'reykjavik', title: 'Reykjavík', subtitle: 'Hot springs, long light', color: 'oklch(0.58 0.12 190)' },
   { id: 'oaxaca', title: 'Oaxaca', subtitle: 'Mole and mezcal', color: 'oklch(0.55 0.17 330)' },
 ]
@@ -28,10 +28,10 @@ export const snapName = (snap: number) => ['Closed', 'Half open', 'Fully open'][
 import type { DockItem } from '@uiverse/core/dock'
 
 export const apps: DockItem[] = [
-  { id: 'files', label: 'Files', icon: '🗂', color: 'oklch(0.62 0.15 250)' },
-  { id: 'compass', label: 'Compass', icon: '🧭', color: 'oklch(0.66 0.12 200)' },
+  { id: 'files', label: 'Files', icon: '🗂', color: 'oklch(0.5 0.15 250)' },
+  { id: 'compass', label: 'Compass', icon: '🧭', color: 'oklch(0.5 0.12 200)' },
   { id: 'mail', label: 'Mail', icon: '✉', color: 'oklch(0.6 0.16 265)' },
-  { id: 'music', label: 'Music', icon: '♫', color: 'oklch(0.62 0.2 15)' },
+  { id: 'music', label: 'Music', icon: '♫', color: 'oklch(0.5 0.2 15)' },
   { id: 'photos', label: 'Photos', icon: '✿', color: 'oklch(0.72 0.15 80)' },
   { id: 'settings', label: 'Settings', icon: '⚙', color: 'oklch(0.55 0.02 260)' },
 ]
@@ -65,7 +65,7 @@ export const features = [
 export const covers = [
   { id: 'dawn', title: 'Dawn', color: 'oklch(0.72 0.14 60)' },
   { id: 'tide', title: 'Tide', color: 'oklch(0.6 0.12 220)' },
-  { id: 'fern', title: 'Fern', color: 'oklch(0.62 0.13 150)' },
+  { id: 'fern', title: 'Fern', color: 'oklch(0.5 0.13 150)' },
   { id: 'ember', title: 'Ember', color: 'oklch(0.58 0.18 30)' },
   { id: 'dusk', title: 'Dusk', color: 'oklch(0.5 0.15 300)' },
   { id: 'frost', title: 'Frost', color: 'oklch(0.8 0.06 210)' },
@@ -77,10 +77,10 @@ export const nextLine = (l: string) => lines[(lines.indexOf(l) + 1) % lines.leng
 
 export const phrases = ['Build once.', 'Ship to React, Vue and Svelte.', 'Solid, Angular, Web Components too.']
 export const people = [
-  { id: 'ada', name: 'Ada Lovelace', color: 'oklch(0.62 0.16 25)' },
+  { id: 'ada', name: 'Ada Lovelace', color: 'oklch(0.5 0.16 25)' },
   { id: 'alan', name: 'Alan Turing', color: 'oklch(0.6 0.13 220)' },
-  { id: 'grace', name: 'Grace Hopper', color: 'oklch(0.64 0.14 150)' },
-  { id: 'linus', name: 'Linus Torvalds', color: 'oklch(0.66 0.15 70)' },
+  { id: 'grace', name: 'Grace Hopper', color: 'oklch(0.5 0.14 150)' },
+  { id: 'linus', name: 'Linus Torvalds', color: 'oklch(0.5 0.15 70)' },
   { id: 'margaret', name: 'Margaret Hamilton', color: 'oklch(0.55 0.15 300)' },
   { id: 'dennis', name: 'Dennis Ritchie', color: 'oklch(0.58 0.1 260)' },
   { id: 'barbara', name: 'Barbara Liskov', color: 'oklch(0.6 0.12 340)' },
@@ -106,7 +106,7 @@ export const tracksList = [
 ]
 export const projects = [
   { id: 'aurora', title: 'Aurora', meta: 'WebGL · 2026', color: 'oklch(0.6 0.16 280)' },
-  { id: 'deck', title: 'Swipe deck', meta: 'Gestures · 2026', color: 'oklch(0.65 0.16 25)' },
+  { id: 'deck', title: 'Swipe deck', meta: 'Gestures · 2026', color: 'oklch(0.5 0.16 25)' },
   { id: 'globe', title: 'Globe', meta: 'WebGL · 2026', color: 'oklch(0.6 0.12 210)' },
   { id: 'dock', title: 'Dock', meta: 'Motion · 2026', color: 'oklch(0.7 0.14 80)' },
 ]
@@ -237,10 +237,10 @@ export const limelightItems = [
   { id: 'profile', label: 'Profile', icon: '◯' },
 ]
 export const tooltipPeople = [
-  { id: 'p1', name: 'Zernonia', role: 'Creator', initials: 'ZN', color: 'oklch(0.62 0.17 290)' },
-  { id: 'p2', name: 'Ava Lim', role: 'Design', initials: 'AL', color: 'oklch(0.66 0.16 25)' },
-  { id: 'p3', name: 'Kai Chen', role: 'Engineering', initials: 'KC', color: 'oklch(0.64 0.13 200)' },
-  { id: 'p4', name: 'Mia Tan', role: 'Product', initials: 'MT', color: 'oklch(0.7 0.14 140)' },
+  { id: 'p1', name: 'Zernonia', role: 'Creator', initials: 'ZN', color: 'oklch(0.5 0.17 290)' },
+  { id: 'p2', name: 'Ava Lim', role: 'Design', initials: 'AL', color: 'oklch(0.5 0.16 25)' },
+  { id: 'p3', name: 'Kai Chen', role: 'Engineering', initials: 'KC', color: 'oklch(0.5 0.13 200)' },
+  { id: 'p4', name: 'Mia Tan', role: 'Product', initials: 'MT', color: 'oklch(0.5 0.14 140)' },
 ]
 export const pinItems = [
   { id: 'p-a', title: 'Launch checklist', meta: 'Edited 2h ago', pinned: true },
@@ -255,3 +255,128 @@ export const dataEntries = [
   { id: 'd4', label: 'Frameworks', value: '6' },
 ]
 export const zoomImage = 'data:image/svg+xml,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 260"><defs><linearGradient id="a" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7c6cf2"/><stop offset=".55" stop-color="#e86bd2"/><stop offset="1" stop-color="#f6b45a"/></linearGradient><pattern id="g" width="10" height="10" patternUnits="userSpaceOnUse"><circle cx="5" cy="5" r="1.2" fill="rgba(255,255,255,.35)"/></pattern></defs><rect width="400" height="260" fill="url(#a)"/><rect width="400" height="260" fill="url(#g)"/><circle cx="300" cy="80" r="44" fill="rgba(255,255,255,.85)"/><path d="M0 210 Q100 150 200 200 T400 180 V260 H0Z" fill="rgba(20,15,40,.55)"/><text x="24" y="60" font-family="sans-serif" font-size="30" font-weight="700" fill="#fff">uiverse</text><text x="24" y="84" font-family="sans-serif" font-size="11" fill="rgba(255,255,255,.85)">hover to magnify the fine print</text></svg>`)
+
+// ---------------------------------------------------------------- batch 3
+// A short, soft chord as a WAV made on the fly (no audio file to ship).
+function tone() {
+  const rate = 8000, secs = 6, n = rate * secs
+  const buf = new ArrayBuffer(44 + n)
+  const v = new DataView(buf)
+  const str = (o: number, s: string) => [...s].forEach((c, i) => v.setUint8(o + i, c.charCodeAt(0)))
+  str(0, 'RIFF'); v.setUint32(4, 36 + n, true); str(8, 'WAVEfmt '); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true)
+  v.setUint32(24, rate, true); v.setUint32(28, rate, true); v.setUint16(32, 1, true); v.setUint16(34, 8, true); str(36, 'data'); v.setUint32(40, n, true)
+  const notes = [[220, 277.18, 329.63], [196, 246.94, 293.66], [174.61, 220, 261.63], [196, 246.94, 329.63]]
+  for (let i = 0; i < n; i++) {
+    const t = i / rate
+    const chord = notes[Math.floor(t / 1.5) % notes.length]
+    const env = Math.min(1, (t % 1.5) * 8) * Math.exp(-(t % 1.5) * 1.2)
+    const s = chord.reduce((a, f) => a + Math.sin(2 * Math.PI * f * t), 0) / 3
+    v.setUint8(44 + i, 128 + Math.round(s * env * 70))
+  }
+  return typeof URL !== 'undefined' && URL.createObjectURL ? URL.createObjectURL(new Blob([buf], { type: 'audio/wav' })) : ''
+}
+export const demoTone = tone()
+export const monthly = [
+  { label: 'Jan', value: 186 }, { label: 'Feb', value: 305 }, { label: 'Mar', value: 237 }, { label: 'Apr', value: 173 },
+  { label: 'May', value: 209 }, { label: 'Jun', value: 264 }, { label: 'Jul', value: 318 },
+]
+export const visitors = [
+  { label: 'Mon', value: 1240 }, { label: 'Tue', value: 1810 }, { label: 'Wed', value: 1530 }, { label: 'Thu', value: 2240 },
+  { label: 'Fri', value: 1960 }, { label: 'Sat', value: 2710 }, { label: 'Sun', value: 2380 },
+]
+export const shuffle = <T extends { value: number }>(data: T[]) => data.map((d) => ({ ...d, value: Math.round(d.value * (0.45 + Math.random() * 0.9)) }))
+export const traffic = [
+  { label: 'Search', value: 4820 }, { label: 'Direct', value: 2310 }, { label: 'Social', value: 1640 }, { label: 'Referral', value: 870 },
+]
+export const beamFrom = [{ id: 'react', label: 'React', icon: 'R' }, { id: 'vue', label: 'Vue', icon: 'V' }, { id: 'svelte', label: 'Svelte', icon: 'S' }]
+export const beamTo = [{ id: 'solid', label: 'Solid', icon: 'S' }, { id: 'angular', label: 'Angular', icon: 'A' }, { id: 'web', label: 'Web', icon: 'W' }]
+export const sidebarGroups = [
+  { id: 'main', label: 'Workspace', items: [
+    { id: 'home', label: 'Home', icon: '⌂' },
+    { id: 'inbox', label: 'Inbox', icon: '✉', badge: '4' },
+    { id: 'projects', label: 'Projects', icon: '▤', children: [{ id: 'p-site', label: 'Website' }, { id: 'p-app', label: 'Mobile app' }, { id: 'p-brand', label: 'Brand' }] },
+  ] },
+  { id: 'more', label: 'Account', items: [
+    { id: 'billing', label: 'Billing', icon: '◈' },
+    { id: 'settings', label: 'Settings', icon: '⚙' },
+  ] },
+]
+export const promptModels = [{ id: 'opus', label: 'Opus' }, { id: 'sonnet', label: 'Sonnet' }, { id: 'haiku', label: 'Haiku' }]
+export const thought = 'The reader wants one component that works in six frameworks. The behaviour should live in a framework-free controller, and each adapter should only mount it. Springs come from anime.js, so the motion feels the same everywhere.'
+export const sourceLinks = [
+  { title: 'UI SDK: components for every framework', url: 'https://ui-sdk.dev' },
+  { title: 'anime.js documentation', url: 'https://animejs.com/documentation' },
+  { title: 'WAI-ARIA Authoring Practices', url: 'https://www.w3.org/WAI/ARIA/apg/' },
+  { title: 'MDN: prefers-reduced-motion', url: 'https://developer.mozilla.org/docs/Web/CSS/@media/prefers-reduced-motion' },
+]
+
+// ---------------------------------------------------------------- blocks
+export const heroPoints = ['Six frameworks from one spec', 'Springs and gestures built in', 'Accessible by default']
+export const featureList = [
+  { id: 'f1', icon: '◆', title: 'One core', text: 'Behaviour lives in a framework-free controller, so every adapter behaves the same.' },
+  { id: 'f2', icon: '∿', title: 'Real springs', text: 'Release velocity carries into anime.js springs, so motion lands where your hand sends it.' },
+  { id: 'f3', icon: '⌨', title: 'Keyboard first', text: 'Every gesture has a keyboard path, and focus always lands somewhere sensible.' },
+  { id: 'f4', icon: '◐', title: 'Themeable', text: 'Parts carry data-slots and states, and the theme sits in cascade layers.' },
+  { id: 'f5', icon: '☾', title: 'Reduced motion', text: 'Spring tokens drop to zero and animations settle at once when people ask.' },
+  { id: 'f6', icon: '⧉', title: 'Copy and own', text: 'Each component is a file you copy into your app and change as you like.' },
+]
+export const bentoTiles = [
+  { id: 'b1', size: 'wide', stat: '174', title: 'Components', text: 'UI, motion, WebGL and Three.js, all in one library.' },
+  { id: 'b2', size: 'tall', stat: '6', title: 'Frameworks', text: 'React, Vue, Svelte, Solid, Angular and Web Components.' },
+  { id: 'b3', title: 'Springs', text: 'Physics-based motion from anime.js.' },
+  { id: 'b4', title: 'Gestures', text: 'Drag, flick and rubber-band from UI SDK.' },
+  { id: 'b5', size: 'wide', stat: '0 ms', title: 'Reduced motion', text: 'Every spring token respects the reader’s setting.' },
+]
+export const plans = [
+  { id: 'free', name: 'Starter', monthly: 0, yearly: 0, blurb: 'For side projects.', features: ['All open components', 'Six frameworks', 'Community support'], cta: 'Start free' },
+  { id: 'pro', name: 'Pro', monthly: 19, yearly: 182, blurb: 'For products in production.', features: ['Everything in Starter', '50 WebGL scenes', 'Blocks and templates', 'Priority email'], featured: true, cta: 'Get Pro' },
+  { id: 'team', name: 'Team', monthly: 49, yearly: 470, blurb: 'For teams shipping together.', features: ['Everything in Pro', '10 seats', 'Private Figma kit', 'Shared licence'], cta: 'Contact sales' },
+]
+export const comparePlans = ['Starter', 'Pro', 'Team']
+export const compareRows = [
+  { feature: 'Open components', values: [true, true, true] },
+  { feature: 'WebGL & Three.js scenes', values: [false, true, true] },
+  { feature: 'Blocks', values: ['8', 'All', 'All'] },
+  { feature: 'Seats', values: ['1', '1', '10'] },
+  { feature: 'Figma kit', values: [false, false, true] },
+  { feature: 'Support', values: ['Community', 'Email', 'Priority'] },
+]
+export const testimonials = [
+  { id: 't1', quote: 'We replaced three animation libraries with one. The swipe deck alone saved us a week.', name: 'Maya Chen', role: 'Design engineer, Linear-ish' },
+  { id: 't2', quote: 'The same component in our Vue app and our React app. It even feels the same.', name: 'Jonas Weber', role: 'Frontend lead, Northwind' },
+  { id: 't3', quote: 'Keyboard support on every gesture. Our accessibility audit had nothing to say.', name: 'Priya Nair', role: 'Staff engineer, Lumen' },
+  { id: 't4', quote: 'Copying a file instead of installing a black box is exactly what we wanted.', name: 'Tom Hardy', role: 'Founder, Shiplog' },
+  { id: 't5', quote: 'The WebGL scenes made our landing page. People ask how we built it.', name: 'Aiko Tanaka', role: 'Indie hacker' },
+  { id: 't6', quote: 'Springs that respect reduced motion out of the box. Thank you.', name: 'Sam Ortiz', role: 'Product designer, Kite' },
+]
+export const faqs = [
+  { id: 'q1', question: 'Which frameworks are supported?', answer: 'React, Vue, Svelte, Solid, Angular and plain Web Components. Each component is generated for all six from one spec.' },
+  { id: 'q2', question: 'Do I install a package or copy files?', answer: 'Both: install the small core and theme once, then copy the components you use into your app and change them freely.' },
+  { id: 'q3', question: 'What does Pro add?', answer: 'Every WebGL and Three.js scene, with lifetime updates, for one payment.' },
+  { id: 'q4', question: 'Can I use it in client work?', answer: 'Yes. The open components are MIT, and Pro may be used in unlimited projects for you or your clients.' },
+]
+export const navLinks = [{ id: 'product', label: 'Product' }, { id: 'pricing', label: 'Pricing' }, { id: 'docs', label: 'Docs' }, { id: 'blog', label: 'Blog' }]
+export const footerColumns = [
+  { id: 'product', title: 'Product', links: ['Components', 'Blocks', 'Pro', 'Changelog'] },
+  { id: 'resources', title: 'Resources', links: ['Docs', 'Installation', 'Examples', 'llms.txt'] },
+  { id: 'company', title: 'Company', links: ['About', 'Blog', 'Contact', 'Licence'] },
+]
+export const logoNames = ['Northwind', 'Lumen', 'Kite', 'Orbit', 'Paperplane', 'Quanta', 'Hexa', 'Driftwood', 'Solace', 'Vela', 'Monarch', 'Arcadia']
+export const statList = [
+  { id: 's1', value: 174, label: 'Components', suffix: '+' },
+  { id: 's2', value: 6, label: 'Frameworks' },
+  { id: 's3', value: 98, label: 'Lighthouse score', suffix: '%' },
+  { id: 's4', value: 2.4, label: 'KB core per component', decimals: 1 },
+]
+export const teamMembers = [
+  { id: 'm1', name: 'Zernonia', role: 'Founder', bio: 'Built Reka UI and shadcn-vue; now making motion feel native everywhere.' },
+  { id: 'm2', name: 'Ava Lim', role: 'Design', bio: 'Draws the parts, then argues with the springs until they feel right.' },
+  { id: 'm3', name: 'Kenji Chua', role: 'Engineering', bio: 'Owns the generator that turns one spec into six frameworks.' },
+  { id: 'm4', name: 'Mia Tan', role: 'Developer relations', bio: 'Writes the docs and the demos, and answers every question.' },
+]
+export const contactDetails = [
+  { id: 'c1', label: 'Email', value: 'hello@uiverse.dev' },
+  { id: 'c2', label: 'Office', value: 'Kuala Lumpur, Malaysia' },
+  { id: 'c3', label: 'Hours', value: 'Mon–Fri, 9:00–18:00 MYT' },
+]
+export const loginProviders = ['GitHub', 'Google']

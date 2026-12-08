@@ -1,0 +1,101 @@
+/* Focus, one way everywhere (after coss ui): keyboard focus only (:focus-visible).
+   - Controls get a 2px ring in the ring colour, 1px clear of the edge; it snaps in from a
+     little further out, so the eye catches where focus went.
+   - Fields switch their border to the ring colour and gain a soft 3px halo.
+   - Rows inside lists, trees and menus get the ring inset, so it is never clipped.
+   - Invalid fields use the destructive colour for both.
+   Outlines follow border-radius and never fight a component's own box-shadow. */
+@layer uiverse {
+  :where(:root, :host) {
+    --uv-focus: var(--ui-primary);
+    --uv-focus-soft: var(--ui-ring);
+    --uv-focus-invalid: var(--ui-destructive, oklch(0.6 0.2 25));
+  }
+
+  /* Controls: anything focusable that is a part, or sits inside one. */
+  :where(
+    :where([data-slot], [data-block], [data-slot] *):is(button, a[href], summary, select, [role="button"], [role="tab"], [role="switch"], [role="checkbox"], [role="radio"], [role="slider"], [role="link"], [tabindex]:not([tabindex="-1"]))
+  ):focus-visible {
+    outline: 2px solid var(--uv-focus);
+    outline-offset: 1px;
+    animation: uv-focus-in 220ms cubic-bezier(0.2, 0.9, 0.3, 1.25);
+  }
+
+  @keyframes uv-focus-in {
+    from {
+      outline-color: transparent;
+      outline-offset: 5px;
+    }
+  }
+
+  /* Rows: inset, so scrolling containers don't clip it. */
+  :where(
+    [role="menuitem"], [role="menuitemcheckbox"], [role="menuitemradio"], [role="option"], [role="treeitem"], [role="gridcell"],
+    [data-slot="sidebar-link"], [data-slot="sidebar-sublink"], [data-slot="toc-link"], [data-slot="file-tree-row"], [data-slot="donut-chart-key"],
+    [data-slot="faq-split-question"], [data-slot="navbar-link"], [data-slot="data-table-sort"], [data-slot="accordion-trigger"]
+  ):focus-visible {
+    outline: 2px solid var(--uv-focus);
+    outline-offset: -2px;
+    animation: uv-focus-in-inset 220ms cubic-bezier(0.2, 0.9, 0.3, 1.25);
+  }
+
+  @keyframes uv-focus-in-inset {
+    from {
+      outline-color: transparent;
+      outline-offset: 2px;
+    }
+  }
+
+  /* Fields: the border turns to the ring colour and a soft halo grows around it. */
+  :where(
+    :is(input:not([type="checkbox"], [type="radio"], [type="range"], [type="file"]), textarea)[data-slot],
+    [data-slot="select-trigger"], [data-slot="combobox-input"], [data-slot="autocomplete-input"], [data-slot="password-input"],
+    [data-slot="date-picker-input"], [data-slot="color-picker-input"], [data-slot="otp-input-slot"],
+    [data-slot="contact-form-field"] :is(input, textarea), [data-slot="cta-email-input"]
+  ):focus-visible,
+  :where(
+    [data-slot="input-group"], [data-slot="number-input-group"], [data-slot="token-input-host"], [data-slot="date-input"],
+    [data-slot="time-input"], [data-slot="prompt-input"], [data-slot="chat-form"], [data-slot="editable-input"]
+  ):has(:focus-visible),
+  :where([data-slot="editable-input"]):focus-visible {
+    border-color: var(--uv-focus);
+    outline: 3px solid var(--uv-focus-soft);
+    outline-offset: 0;
+    animation: uv-focus-field 240ms ease-out;
+  }
+
+  @keyframes uv-focus-field {
+    from {
+      outline-color: transparent;
+      outline-offset: 3px;
+    }
+  }
+
+  /* Inside a field wrapper, the wrapper carries the focus. */
+  :where([data-slot="input-group"], [data-slot="number-input-group"], [data-slot="token-input-host"], [data-slot="date-input"], [data-slot="time-input"], [data-slot="prompt-input"], [data-slot="chat-form"])
+    :is(input, textarea):focus-visible {
+    outline: none;
+    animation: none;
+  }
+
+  /* Invalid fields keep their error colour while focused. */
+  :where([aria-invalid="true"], [data-invalid]):is(input, textarea, [data-slot]),
+  :where([aria-invalid="true"], [data-invalid]):is(input, textarea, [data-slot]):focus-visible {
+    border-color: var(--uv-focus-invalid);
+  }
+
+  :where([aria-invalid="true"], [data-invalid]):is(input, textarea, [data-slot]):focus-visible {
+    outline-color: color-mix(in oklab, var(--uv-focus-invalid) 24%, transparent);
+  }
+
+  /* Things you drag (slider thumbs, the angle dial) also lift a little. */
+  :where([role="slider"]):focus-visible {
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :focus-visible {
+      animation: none !important;
+    }
+  }
+}

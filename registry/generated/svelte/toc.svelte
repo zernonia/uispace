@@ -29,7 +29,7 @@
 </script>
 
 <div data-slot="toc" bind:this={root}>
-  <div data-slot="toc-content">{@render children?.()}</div>
+  <div data-slot="toc-content" tabindex="0">{@render children?.()}</div>
   <nav aria-label="On this page" data-slot="toc-nav">
     <p data-slot="toc-heading">On this page</p>
     <div data-slot="toc-rail">

@@ -316,6 +316,118 @@
     "./data-list": {
       "types": "./dist/components/data-list.d.ts",
       "import": "./dist/components/data-list.js"
+    },
+    "./device-frame": {
+      "types": "./dist/components/device-frame.d.ts",
+      "import": "./dist/components/device-frame.js"
+    },
+    "./audio-player": {
+      "types": "./dist/components/audio-player.d.ts",
+      "import": "./dist/components/audio-player.js"
+    },
+    "./chart-scale": {
+      "types": "./dist/components/chart-scale.d.ts",
+      "import": "./dist/components/chart-scale.js"
+    },
+    "./bar-chart": {
+      "types": "./dist/components/bar-chart.d.ts",
+      "import": "./dist/components/bar-chart.js"
+    },
+    "./line-chart": {
+      "types": "./dist/components/line-chart.d.ts",
+      "import": "./dist/components/line-chart.js"
+    },
+    "./donut-chart": {
+      "types": "./dist/components/donut-chart.d.ts",
+      "import": "./dist/components/donut-chart.js"
+    },
+    "./animated-beam": {
+      "types": "./dist/components/animated-beam.d.ts",
+      "import": "./dist/components/animated-beam.js"
+    },
+    "./sidebar": {
+      "types": "./dist/components/sidebar.d.ts",
+      "import": "./dist/components/sidebar.js"
+    },
+    "./prompt-input": {
+      "types": "./dist/components/prompt-input.d.ts",
+      "import": "./dist/components/prompt-input.js"
+    },
+    "./reasoning": {
+      "types": "./dist/components/reasoning.d.ts",
+      "import": "./dist/components/reasoning.js"
+    },
+    "./sources": {
+      "types": "./dist/components/sources.d.ts",
+      "import": "./dist/components/sources.js"
+    },
+    "./blocks/hero-centered": {
+      "types": "./dist/blocks/hero-centered.d.ts",
+      "import": "./dist/blocks/hero-centered.js"
+    },
+    "./blocks/hero-split": {
+      "types": "./dist/blocks/hero-split.d.ts",
+      "import": "./dist/blocks/hero-split.js"
+    },
+    "./blocks/features-grid": {
+      "types": "./dist/blocks/features-grid.d.ts",
+      "import": "./dist/blocks/features-grid.js"
+    },
+    "./blocks/features-bento": {
+      "types": "./dist/blocks/features-bento.d.ts",
+      "import": "./dist/blocks/features-bento.js"
+    },
+    "./blocks/pricing-toggle": {
+      "types": "./dist/blocks/pricing-toggle.d.ts",
+      "import": "./dist/blocks/pricing-toggle.js"
+    },
+    "./blocks/pricing-compare": {
+      "types": "./dist/blocks/pricing-compare.d.ts",
+      "import": "./dist/blocks/pricing-compare.js"
+    },
+    "./blocks/testimonials-marquee": {
+      "types": "./dist/blocks/testimonials-marquee.d.ts",
+      "import": "./dist/blocks/testimonials-marquee.js"
+    },
+    "./blocks/cta-email": {
+      "types": "./dist/blocks/cta-email.d.ts",
+      "import": "./dist/blocks/cta-email.js"
+    },
+    "./blocks/faq-split": {
+      "types": "./dist/blocks/faq-split.d.ts",
+      "import": "./dist/blocks/faq-split.js"
+    },
+    "./blocks/navbar": {
+      "types": "./dist/blocks/navbar.d.ts",
+      "import": "./dist/blocks/navbar.js"
+    },
+    "./blocks/footer-columns": {
+      "types": "./dist/blocks/footer-columns.d.ts",
+      "import": "./dist/blocks/footer-columns.js"
+    },
+    "./blocks/logos-cycle": {
+      "types": "./dist/blocks/logos-cycle.d.ts",
+      "import": "./dist/blocks/logos-cycle.js"
+    },
+    "./blocks/stats-counters": {
+      "types": "./dist/blocks/stats-counters.d.ts",
+      "import": "./dist/blocks/stats-counters.js"
+    },
+    "./blocks/team-grid": {
+      "types": "./dist/blocks/team-grid.d.ts",
+      "import": "./dist/blocks/team-grid.js"
+    },
+    "./blocks/contact-form": {
+      "types": "./dist/blocks/contact-form.d.ts",
+      "import": "./dist/blocks/contact-form.js"
+    },
+    "./blocks/login-card": {
+      "types": "./dist/blocks/login-card.d.ts",
+      "import": "./dist/blocks/login-card.js"
+    },
+    "./blocks/reveal": {
+      "types": "./dist/blocks/reveal.d.ts",
+      "import": "./dist/blocks/reveal.js"
     }
   },
   "scripts": {

@@ -1,10 +1,11 @@
 <script setup lang="ts">
-import { Tabs, TabsList, TabsPanel, TabsTab } from "@ui-sdk/vue/tabs"
+import { Tabs, TabsIndicator, TabsList, TabsPanel, TabsTab } from "@ui-sdk/vue/tabs"
 </script>
 
 <template>
   <Tabs default-value="general" orientation="vertical">
     <TabsList aria-label="Preferences">
+      <TabsIndicator />
       <TabsTab value="general">General</TabsTab>
       <TabsTab value="security">Security</TabsTab>
       <TabsTab value="integrations">Integrations</TabsTab>

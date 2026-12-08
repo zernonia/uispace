@@ -1,0 +1,53 @@
+// Generated from registry/stats-counters/stats-counters.spec.mjs: edit the spec, then run `pnpm generate`.
+// Big numbers that count up from zero when the section scrolls into view, each with a label.
+
+import { afterNextRender, ChangeDetectorRef, Component, contentChild, DestroyRef, ElementRef, effect, inject, input, output, signal, TemplateRef } from '@angular/core'
+import { NgTemplateOutlet } from '@angular/common'
+import { createStatsCounters, type Stat } from '@uiverse/core/blocks/stats-counters'
+
+@Component({
+  selector: 'uv-stats-counters',
+  imports: [NgTemplateOutlet],
+  host: { style: 'display: contents' },
+  template: `
+    <section data-slot="stats-counters" data-block>
+      <header data-slot="block-head"><h2>{{ state().heading }}</h2><p>{{ state().subtitle }}</p></header>
+      <dl data-slot="stats-counters-list">
+        @for (s of state().items; track s.id) {
+          <div data-slot="stats-counters-item">
+            <dt>{{ s.label }}</dt>
+            <dd>
+              <span data-slot="sr-only">{{ s.final }}</span>
+              <span aria-hidden="true">{{ s.text }}</span>
+            </dd>
+          </div>
+        }
+      </dl>
+    </section>
+  `,
+})
+export class StatsCounters {
+  readonly heading = input<string>()
+  readonly subtitle = input<string>()
+  readonly items = input.required<Stat[]>()
+
+  protected readonly controller = createStatsCounters({
+    heading: undefined,
+    subtitle: undefined,
+    items: [] as Stat[],
+  })
+  protected readonly state = signal(this.controller.getState())
+
+  constructor() {
+    const unsubscribe = this.controller.subscribe(() => this.state.set(this.controller.getState()))
+    const host: HTMLElement = inject(ElementRef).nativeElement
+    effect(() => this.controller.setHeading(this.heading()))
+    effect(() => this.controller.setSubtitle(this.subtitle()))
+    effect(() => this.controller.setItems(this.items()))
+    afterNextRender(() => this.controller.mount(host.querySelector<HTMLElement>('[data-slot="stats-counters"]')!))
+    inject(DestroyRef).onDestroy(() => {
+      unsubscribe()
+      this.controller.destroy()
+    })
+  }
+}

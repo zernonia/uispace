@@ -9,7 +9,8 @@ export default defineComponent({
   events: [],
   slots: [],
   mount: 'root',
-  template: el('span', { 'data-slot': 'scramble-text', ref: 'root', ':aria-label': 'state.text' }, [
+  template: el('span', { 'data-slot': 'scramble-text', ref: 'root' }, [
+    el('span', { 'data-slot': 'sr-only' }, [text('state.text')]),
     each('char', 'state.chars', 'char.key',
       el('span', { 'data-slot': 'scramble-text-char', 'aria-hidden': 'true', ':data-settled': "char.settled ? '' : undefined" }, [text('char.char')])),
   ]),

@@ -1,0 +1,25 @@
+import { defineComponent, el, text, each } from '../spec.mjs'
+
+export default defineComponent({
+  name: 'LogosCycle',
+  slug: 'logos-cycle',
+  block: 'Logos',
+  description: 'A wall of customer names where, every few seconds, one tile flips over to a name that wasn’t showing.',
+  controller: { create: 'createLogosCycle', from: '@uiverse/core/blocks/logos-cycle', types: [] },
+  props: [
+    { name: 'heading', type: 'string', sync: 'setHeading', optional: true },
+    { name: 'logos', type: 'string[]', sync: 'setLogos' },
+    // How many tiles show at once.
+    { name: 'visible', type: 'number', sync: 'setVisible', optional: true },
+  ],
+  events: [],
+  slots: [],
+  mount: 'root',
+  template: el('section', { 'data-slot': 'logos-cycle', 'data-block': '', ref: 'root' }, [
+    el('p', { 'data-slot': 'logos-cycle-title' }, [text('state.heading')]),
+    el('ul', { 'data-slot': 'logos-cycle-grid' }, [
+      each('c', 'state.cells', 'c.key', el('li', { 'data-slot': 'logos-cycle-cell' }, [el('span', {}, [text('c.name')])])),
+    ]),
+  ]),
+  demo: { imports: ['logoNames'], props: { heading: "'Trusted by teams at'", logos: 'logoNames' } },
+})

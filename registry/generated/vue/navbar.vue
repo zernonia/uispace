@@ -1,0 +1,50 @@
+<script setup lang="ts">
+// Generated from registry/navbar/navbar.spec.mjs: edit the spec, then run `pnpm generate`.
+// Brand, links and a call to action; a soft pill follows the pointer across the links, and on narrow screens a menu button opens them.
+import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
+import { createNavbar, type NavLink } from '@uiverse/core/blocks/navbar'
+
+const props = defineProps<{ brand: string; links: NavLink[]; cta?: string; value?: string }>()
+const emit = defineEmits<{ navigate: [event: { id: string }] }>()
+
+const controller = createNavbar({
+  brand: props.brand,
+  links: props.links,
+  cta: props.cta,
+  value: props.value,
+  onNavigate: (event) => emit('navigate', event),
+})
+const state = shallowRef(controller.getState())
+const unsubscribe = controller.subscribe(() => (state.value = controller.getState()))
+const root = useTemplateRef<HTMLElement>('root')
+
+watch(() => props.brand, (value) => controller.setBrand(value))
+watch(() => props.links, (value) => controller.setLinks(value))
+watch(() => props.cta, (value) => controller.setCta(value))
+watch(() => props.value, (value) => controller.setValue(value))
+onMounted(() => controller.mount(root.value!))
+onBeforeUnmount(() => {
+  unsubscribe()
+  controller.destroy()
+})
+</script>
+
+<template>
+  <header data-slot="navbar" data-block ref="root" :data-open="state.open ? '' : undefined">
+    <div data-slot="navbar-bar">
+      <span data-slot="navbar-brand"><i aria-hidden="true"></i>{{ state.brand }}</span>
+      <nav data-slot="navbar-nav" aria-label="Main">
+        <ul data-slot="navbar-links">
+          <li data-slot="navbar-hover" aria-hidden="true"></li>
+          <li v-for="l in state.links" :key="l.id">
+            <button type="button" data-slot="navbar-link" :aria-current="l.active ? 'page' : undefined" @click="controller.go(l.id)">{{ l.label }}</button>
+          </li>
+        </ul>
+      </nav>
+      <div data-slot="navbar-end">
+        <button type="button" data-slot="button" data-variant="solid" data-size="sm">{{ state.cta }}</button>
+        <button type="button" data-slot="navbar-burger" aria-label="Menu" :aria-expanded="state.open ? 'true' : 'false'" @click="controller.toggleMenu()"><i></i><i></i></button>
+      </div>
+    </div>
+  </header>
+</template>

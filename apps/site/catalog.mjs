@@ -9,11 +9,11 @@ const here = dirname(fileURLToPath(import.meta.url))
 const root = join(here, '../..')
 
 // The everyday UI set (shadcn-style); the other open specs are motion components.
-const UI = new Set(['alert', 'badge', 'breadcrumb', 'button-group', 'card', 'kbd', 'skeleton', 'spinner', 'empty', 'item', 'aspect-ratio', 'native-select', 'relative-time', 'clipboard', 'status', 'announcement', 'data-table', 'qr-code', 'context-menu', 'prose', 'input-group', 'toggle-group', 'file-tree', 'kanban', 'tour', 'toc', 'timer', 'code-block', 'terminal', 'signature-pad', 'image-zoom', 'mini-calendar', 'credit-card', 'chat', 'limelight-nav', 'animated-tooltip', 'pin-list', 'editable', 'angle-slider', 'data-list'])
+const UI = new Set(['alert', 'badge', 'breadcrumb', 'button-group', 'card', 'kbd', 'skeleton', 'spinner', 'empty', 'item', 'aspect-ratio', 'native-select', 'relative-time', 'clipboard', 'status', 'announcement', 'data-table', 'qr-code', 'context-menu', 'prose', 'input-group', 'toggle-group', 'file-tree', 'kanban', 'tour', 'toc', 'timer', 'code-block', 'terminal', 'signature-pad', 'image-zoom', 'mini-calendar', 'credit-card', 'chat', 'limelight-nav', 'animated-tooltip', 'pin-list', 'editable', 'angle-slider', 'data-list', 'device-frame', 'audio-player', 'bar-chart', 'line-chart', 'donut-chart', 'animated-beam', 'sidebar', 'prompt-input', 'reasoning', 'sources'])
 // Newer kinds sort first when dates tie (e.g. a shallow clone).
-const RANK = { ui: 0, three: 1, webgl: 2, animated: 3, primitive: 4 }
+const RANK = { block: 0, ui: 1, three: 2, webgl: 3, animated: 4, primitive: 5 }
 
-const title = (slug) => slug.replace(/-/g, ' ').replace(/^./, (c) => c.toUpperCase()).replace(/\bqr\b/i, 'QR').replace(/\bdna\b/i, 'DNA').replace(/\bjulia\b/i, 'Julia').replace(/^Toc$/, 'Table of contents')
+const title = (slug) => slug.replace(/-/g, ' ').replace(/^./, (c) => c.toUpperCase()).replace(/\bqr\b/i, 'QR').replace(/\bdna\b/i, 'DNA').replace(/\bjulia\b/i, 'Julia').replace(/^Toc$/, 'Table of contents').replace(/^Cta\b/, 'CTA').replace(/^Faq\b/, 'FAQ')
 
 let dates
 function added(path) {
@@ -39,13 +39,14 @@ async function specs(dir, pro) {
     if (!existsSync(file)) continue
     const spec = (await import(pathToFileURL(file).href + `?t=${Date.now()}`)).default
     const src = join(root, 'packages/pro/src', `${slug}.ts`)
-    const kind = pro ? (existsSync(src) && readFileSync(src, 'utf8').includes('./three/effect') ? 'three' : 'webgl') : UI.has(slug) ? 'ui' : 'animated'
+    const kind = pro ? (existsSync(src) && readFileSync(src, 'utf8').includes('./three/effect') ? 'three' : 'webgl') : spec.block ? 'block' : UI.has(slug) ? 'ui' : 'animated'
     out.push({
       slug,
       name: spec.name,
       title: title(slug),
       description: spec.description,
       kind,
+      ...(spec.block ? { category: spec.block } : {}),
       pro,
       added: added(`registry/${pro ? 'pro/' : ''}${slug}/${slug}.spec.mjs`),
       props: spec.props.map((p) => ({ name: p.name, type: p.type, optional: !!p.optional })),

@@ -1,7 +1,7 @@
 // Every page as an HTML string, from the catalogue alone: the build pre-renders each route
 // with these, and the browser re-renders with them when navigating.
 import { KINDS, FRAMEWORK_LABELS, kindOf, type Entry, type Kind, type Doc, type AnatomyNode } from './catalog'
-import { icon, fwMark, type IconName } from './icons'
+import { icon, fwMark, FW_DEFS, type IconName } from './icons'
 
 export const REPO = 'https://github.com/zernonia/uiverse'
 export const SITE = 'https://uiverse.zernonia.workers.dev'
@@ -77,7 +77,7 @@ export const fwMarks = (cls = 'fw-row-marks') =>
     .map((id) => `<span class="fw-logo" style="--fw:${FW_COLORS[id]}">${fwMark(id)}</span>`)
     .join('')}</span>`
 
-const KIND_ICON: Record<Kind, IconName> = { ui: 'ui', three: 'three', webgl: 'webgl', animated: 'animated', primitive: 'primitive' }
+const KIND_ICON: Record<Kind, IconName> = { block: 'block', ui: 'ui', three: 'three', webgl: 'webgl', animated: 'animated', primitive: 'primitive' }
 export const kindIcon = (k: Kind) => icon(KIND_ICON[k])
 
 // ---------------------------------------------------------------- sidebar
@@ -95,7 +95,7 @@ export function sidebar(catalog: Entry[], route: Route) {
         .join('')}</div>
     </details>`
   }).join('')
-  return `<div class="side-top">
+  return `${FW_DEFS}<div class="side-top">
     <a class="brand" href="/"><span class="brand-mark" aria-hidden="true"></span>uiverse</a>
     <a class="gh" href="${REPO}" aria-label="GitHub repository"><span class="gh-icon" aria-hidden="true"></span>GitHub</a>
   </div>
@@ -132,7 +132,7 @@ export function card(e: Entry) {
       <span class="card-title">${esc(e.title)}</span>
       <i class="${e.pro ? 'tag-pro' : 'tag-free'}">${e.pro ? 'PRO' : 'FREE'}</i>
     </div>
-    <div class="card-tags"><span class="tag-kind">${kindIcon(e.kind)}${kindOf(e.kind).label}</span></div>
+    <div class="card-tags"><span class="tag-kind">${kindIcon(e.kind)}${e.category ?? kindOf(e.kind).label}</span></div>
   </a>`
 }
 
@@ -150,13 +150,22 @@ export function browse(catalog: Entry[], route: Extract<Route, { page: 'browse' 
     <div class="seg" role="radiogroup" aria-label="Sort"><button type="button" data-sort="recent" aria-pressed="true">${icon('clock')}Recent</button><button type="button" data-sort="az" aria-pressed="false">${icon('az')}A–Z</button></div>
   </div>`
   const head = route.kind
-    ? `<h1 class="with-icon"><span class="h-icon">${kindIcon(route.kind)}</span>${kindOf(route.kind).label}</h1><p class="lede">${kindOf(route.kind).blurb} ${catalog.filter((c) => c.kind === route.kind).length} components, each in React, Vue, Svelte, Solid, Angular and Web Components.</p>`
+    ? `<h1 class="with-icon"><span class="h-icon">${kindIcon(route.kind)}</span>${kindOf(route.kind).label}</h1><p class="lede">${kindOf(route.kind).blurb} ${catalog.filter((c) => c.kind === route.kind).length} ${route.kind === 'block' ? 'blocks' : 'components'}, each in React, Vue, Svelte, Solid, Angular and Web Components.</p>`
     : `<h1>Motion-first components, Three.js shaders and WebGL for every framework</h1><p class="lede">${catalog.length} components that feel the same in React, Vue, Svelte, Solid, Angular and Web Components: one behaviour core, springs from anime.js, generated adapters. Search the library or browse a category.</p>`
-  const body = route.kind
+  // Blocks: one wide grid in the order a page reads, with a filter per category.
+  const ORDER = ['Navbar', 'Hero', 'Logos', 'Features', 'Stats', 'Testimonials', 'Pricing', 'FAQ', 'Team', 'Contact', 'CTA', 'Login', 'Footer']
+  const byCategory = (list: Entry[]) => {
+    const sorted = [...list].sort((a, b) => ORDER.indexOf(a.category ?? '') - ORDER.indexOf(b.category ?? '') || a.title.localeCompare(b.title))
+    const cats = ORDER.filter((c) => list.some((e) => e.category === c))
+    return `<nav class="chips block-cats" aria-label="Block categories"><button type="button" class="chip" data-block-cat="" aria-current="page">All ${list.length}</button>${cats.map((c) => `<button type="button" class="chip" data-block-cat="${esc(c)}">${esc(c)} <small>${list.filter((e) => e.category === c).length}</small></button>`).join('')}</nav><div class="grid blocks">${sorted.map(card).join('')}</div>`
+  }
+  const body = route.kind === 'block'
+    ? byCategory(catalog.filter((c) => c.kind === 'block'))
+    : route.kind
     ? grid(catalog.filter((c) => c.kind === route.kind))
     : KINDS.map((k) => {
         const items = catalog.filter((c) => c.kind === k.id)
-        return `<section class="shelf"><header class="shelf-head"><h2>${kindIcon(k.id)}${k.latest}</h2><a href="${href.browse(k.id)}">View all ${items.length}${icon('arrow')}</a></header>${grid(items.slice(0, 4))}</section>`
+        return `<section class="shelf"><header class="shelf-head"><h2>${kindIcon(k.id)}${k.latest}</h2><a href="${href.browse(k.id)}">View all ${items.length}${icon('arrow')}</a></header>${k.id === 'block' ? `<div class="grid blocks">${items.slice(0, 4).map(card).join('')}</div>` : grid(items.slice(0, 4))}</section>`
       }).join('')
   return `<div class="page browse">
     <header class="page-head">${head}<div class="head-row">${chips}${search}</div><div class="fw-row">${icon('eye')}<span>Previews and code in</span>${fwSwitch('Preview framework')}</div></header>
@@ -280,7 +289,7 @@ export function detail(catalog: Entry[], slug: string, d?: Doc) {
     <div class="detail-main" id="top">
     <header class="detail-head">
       <div class="detail-copy">
-        <div class="eyebrow"><a class="kind-link" href="${href.browse(e.kind)}">${kindIcon(e.kind)}${k.label}</a>${e.pro ? `<span class="tag-pro">${icon('gem')}PRO</span>` : `<span class="tag-free">FREE · MIT</span>`}${d ? `<span class="based">Built on ${esc(d.based)}</span>` : ''}</div>
+        <div class="eyebrow"><a class="kind-link" href="${href.browse(e.kind)}">${kindIcon(e.kind)}${k.label}</a>${e.category ? `<span class="based">${esc(e.category)}</span>` : ''}${e.pro ? `<span class="tag-pro">${icon('gem')}PRO</span>` : `<span class="tag-free">FREE · MIT</span>`}${d ? `<span class="based">Built on ${esc(d.based)}</span>` : ''}</div>
         <h1>${esc(e.title)}</h1>
         <p class="lede">${esc(e.description)}</p>
         <nav class="neighbours" aria-label="Neighbouring components"><a href="${href.detail(prev.slug)}">${icon('prev')}${esc(prev.title)}</a><a href="${href.detail(next.slug)}">${esc(next.title)}${icon('next')}</a></nav>
@@ -295,6 +304,7 @@ export function detail(catalog: Entry[], slug: string, d?: Doc) {
     ${d ? `<div class="intro">${d.intro.map((p) => `<p>${inline(p, catalog)}</p>`).join('')}</div>` : ''}
     <div class="stage-bar">
       ${fwSwitch()}
+      ${e.kind === 'block' ? `<div class="seg viewport" role="group" aria-label="Preview width"><button type="button" data-viewport="desktop" aria-pressed="true">${icon('monitor')}Desktop</button><button type="button" data-viewport="tablet" aria-pressed="false">${icon('tablet')}Tablet</button><button type="button" data-viewport="mobile" aria-pressed="false">${icon('phone')}Mobile</button></div>` : ''}
       <div class="seg" role="group" aria-label="View"><button type="button" data-view="preview" aria-pressed="true">${icon('eye')}Preview</button><button type="button" data-view="code" aria-pressed="false">${icon('code')}Code</button></div>
     </div>
     <section class="stage" data-view="preview">

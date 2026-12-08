@@ -20,7 +20,7 @@ export default defineComponent({
           when('row.last && row.time', el('span', { 'data-slot': 'chat-time' }, [text("row.time ?? ''")])),
         ])),
       when('state.typing', el('div', { 'data-slot': 'chat-message', 'data-from': 'them', 'data-first': '', 'data-last': '' }, [
-        el('span', { 'data-slot': 'chat-typing', 'aria-label': 'Typing' }, [el('i', {}), el('i', {}), el('i', {})]),
+        el('span', { 'data-slot': 'chat-typing', role: 'img', 'aria-label': 'Typing' }, [el('i', {}), el('i', {}), el('i', {})]),
       ])),
     ]),
     el('form', { 'data-slot': 'chat-form' }, [

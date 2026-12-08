@@ -10,7 +10,8 @@ import { createScrambleText } from '@uiverse/core/scramble-text'
   imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `
-    <span data-slot="scramble-text" [attr.aria-label]="state().text">
+    <span data-slot="scramble-text">
+      <span data-slot="sr-only">{{ state().text }}</span>
       @for (char of state().chars; track char.key) {
         <span data-slot="scramble-text-char" aria-hidden="true" [attr.data-settled]="char.settled ? '' : undefined">{{ char.char }}</span>
       }

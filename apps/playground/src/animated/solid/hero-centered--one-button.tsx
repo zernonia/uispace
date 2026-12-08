@@ -1,0 +1,10 @@
+// Generated from the spec demo: edit registry spec, then run `pnpm generate`.
+import { HeroCentered } from '@registry/solid/hero-centered'
+import { useLog } from '../../components/solid/log'
+
+export function Example() {
+  const log = useLog()
+  return (
+    <HeroCentered title={'Motion that feels native, in every framework'} subtitle={'One behaviour core and generated adapters for React, Vue, Svelte, Solid, Angular and Web Components.'} primary={'Browse components'} onAction={(e) => log(`Clicked ${e.action}`)} />
+  )
+}

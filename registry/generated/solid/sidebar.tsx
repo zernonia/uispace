@@ -1,0 +1,87 @@
+// Generated from registry/sidebar/sidebar.spec.mjs: edit the spec, then run `pnpm generate`.
+// App navigation in labelled groups, with nested items that unfold, an active pill that glides to the current page, and a collapse to icons.
+import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
+import type { JSX } from '@solidjs/web'
+import { createSidebar, type SidebarGroup } from '@uiverse/core/sidebar'
+
+export interface SidebarProps {
+  groups: SidebarGroup[]
+  value?: string
+  collapsed?: boolean
+  onValueChange?: (event: { value: string }) => void
+  onCollapsedChange?: (event: { collapsed: boolean }) => void
+}
+
+export function Sidebar(props: SidebarProps) {
+  const controller = createSidebar({
+    groups: props.groups,
+    value: props.value,
+    collapsed: props.collapsed,
+    onValueChange: (event) => props.onValueChange?.(event),
+    onCollapsedChange: (event) => props.onCollapsedChange?.(event),
+  })
+  const [state, setState] = createSignal(controller.getState())
+  const unsubscribe = controller.subscribe(() => setState(controller.getState()))
+  let root!: HTMLElementTagNameMap['aside']
+
+  createEffect(() => props.groups, (value) => controller.setGroups(value))
+  createEffect(() => props.value, (value) => controller.setValue(value))
+  createEffect(() => props.collapsed, (value) => controller.setCollapsed(value))
+  onSettled(() => {
+    controller.mount(root)
+    return () => {
+      unsubscribe()
+      controller.destroy()
+    }
+  })
+
+  return (
+    <aside data-slot="sidebar" ref={root} data-collapsed={state().collapsed ? '' : undefined}>
+      <div data-slot="sidebar-head">
+        <span data-slot="sidebar-brand"><i aria-hidden="true"></i><b>Acme</b></span>
+        <button type="button" data-slot="sidebar-toggle" aria-label={state().toggleLabel} aria-expanded={state().collapsed ? 'false' : 'true'} onClick={() => controller.toggle()}></button>
+      </div>
+      <nav data-slot="sidebar-nav" aria-label="Main">
+        <span data-slot="sidebar-pill" aria-hidden="true"></span>
+        <For each={state().groups} keyed={(group: any) => group.id}>
+          {(group$: () => any) => (
+            <div data-slot="sidebar-group">
+              <p data-slot="sidebar-label">{group$().label}</p>
+              <ul>
+                <For each={group$().rows} keyed={(row: any) => row.id}>
+                  {(row$: () => any) => (
+                    <li data-slot="sidebar-item" data-open={row$().open ? '' : undefined}>
+                      <button type="button" data-slot="sidebar-link" title={row$().label} aria-current={row$().active && !row$().hasChildren ? 'page' : undefined} aria-expanded={row$().hasChildren ? (row$().open ? 'true' : 'false') : undefined} data-active={row$().active ? '' : undefined} onClick={() => controller.select(row$().id)}>
+                        <span data-slot="sidebar-icon" aria-hidden="true">{row$().icon}</span>
+                        <span data-slot="sidebar-text">{row$().label}</span>
+                        <Show when={row$().badge}>
+                          <span data-slot="sidebar-badge">{row$().badge}</span>
+                        </Show>
+                        <Show when={row$().hasChildren}>
+                          <span data-slot="sidebar-caret" aria-hidden="true"></span>
+                        </Show>
+                      </button>
+                      <Show when={row$().hasChildren}>
+                        <div data-slot="sidebar-sub">
+                          <ul>
+                            <For each={row$().children} keyed={(child: any) => child.id}>
+                              {(child$: () => any) => (
+                                <li>
+                                  <button type="button" data-slot="sidebar-sublink" aria-current={child$().active ? 'page' : undefined} tabindex={row$().open ? 0 : -1} onClick={() => controller.select(child$().id)}>{child$().label}</button>
+                                </li>
+                              )}
+                            </For>
+                          </ul>
+                        </div>
+                      </Show>
+                    </li>
+                  )}
+                </For>
+              </ul>
+            </div>
+          )}
+        </For>
+      </nav>
+    </aside>
+  )
+}

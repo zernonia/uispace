@@ -28,7 +28,8 @@
   })
 </script>
 
-<span data-slot="text-reveal" bind:this={root} aria-label={state.text}>
+<span data-slot="text-reveal" bind:this={root}>
+  <span data-slot="sr-only">{state.text}</span>
   {#each state.parts as part (part.key)}
     <span data-slot="text-reveal-part" aria-hidden="true" style:--i={part.index}>{part.text}</span>
   {/each}

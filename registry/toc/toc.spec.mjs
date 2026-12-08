@@ -10,7 +10,7 @@ export default defineComponent({
   slots: [{ name: 'default' }],
   mount: 'root',
   template: el('div', { 'data-slot': 'toc', ref: 'root' }, [
-    el('div', { 'data-slot': 'toc-content' }, [slot('default', null)]),
+    el('div', { 'data-slot': 'toc-content', tabindex: '0' }, [slot('default', null)]),
     el('nav', { 'aria-label': 'On this page', 'data-slot': 'toc-nav' }, [
       el('p', { 'data-slot': 'toc-heading' }, ['On this page']),
       el('div', { 'data-slot': 'toc-rail' }, [

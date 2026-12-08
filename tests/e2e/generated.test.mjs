@@ -65,6 +65,7 @@ const rect = (sel) => b.page.$eval(sel, (e) => { const r = e.getBoundingClientRe
 const pressText = async (scope, text) => {
   const p = await b.page.evaluate((scope, text) => {
     const el = [...document.querySelectorAll(`${scope} button`)].find((e) => e.textContent.trim() === text)
+    el.scrollIntoView({ block: 'nearest' })
     const r = el.getBoundingClientRect()
     return [r.x + r.width / 2, r.y + r.height / 2]
   }, scope, text)
@@ -300,7 +301,7 @@ for (const fw of FRAMEWORKS) {
 }
 
 const cssVar = (sel, name) => b.page.$eval(sel, (e, name) => parseFloat(getComputedStyle(e).getPropertyValue(name)) || 0, name)
-const box = (sel) => b.page.$eval(sel, (e) => { const r = e.getBoundingClientRect(); return { x: r.x, y: r.y, w: r.width, h: r.height } })
+const box = (sel) => b.page.$eval(sel, (e) => { e.scrollIntoView({ block: 'nearest' }); const r = e.getBoundingClientRect(); return { x: r.x, y: r.y, w: r.width, h: r.height } })
 
 for (const fw of FRAMEWORKS) {
   test(`${fw}: magnetic, tilt, text reveal, marquee, pill tabs, spotlight, coverflow, confetti, metaballs, dot field`, async () => {
@@ -329,7 +330,7 @@ for (const fw of FRAMEWORKS) {
     assert.ok((await cssVar('#tilt-card [data-slot=tilt-card]', '--tilt-x')) > 3 && (await cssVar('#tilt-card [data-slot=tilt-card]', '--tilt-y')) < -3, 'tilts toward the corner')
 
     await visit('text-reveal')
-    const reveal = () => b.page.$eval('#text-reveal [data-slot=text-reveal]', (e) => ({ label: e.getAttribute('aria-label'), parts: e.querySelectorAll('[data-slot=text-reveal-part]').length, visible: e.hasAttribute('data-visible'), shown: [...e.querySelectorAll('[data-slot=text-reveal-part]')].every((p) => getComputedStyle(p).opacity === '1') }))
+    const reveal = () => b.page.$eval('#text-reveal [data-slot=text-reveal]', (e) => ({ label: e.querySelector('[data-slot=sr-only]')?.textContent.trim(), parts: e.querySelectorAll('[data-slot=text-reveal-part]').length, visible: e.hasAttribute('data-visible'), shown: [...e.querySelectorAll('[data-slot=text-reveal-part]')].every((p) => getComputedStyle(p).opacity === '1') }))
     await wait(1200)
     let t = await reveal()
     assert.ok(t.visible && t.shown && t.parts === 7, `revealed (${JSON.stringify(t)})`)
@@ -418,10 +419,10 @@ for (const fw of FRAMEWORKS) {
 
     await visit('scramble-text')
     await wait(1600)
-    assert.equal(await textOf('#scramble-text [data-slot=scramble-text]'), await attr('#scramble-text [data-slot=scramble-text]', 'aria-label'))
+    assert.equal(await b.page.$eval('#scramble-text [data-slot=scramble-text]', (e) => [...e.childNodes].filter((n) => n.nodeType !== 8 && n.dataset?.slot !== 'sr-only').map((n) => n.textContent).join('').trim()), await b.page.$eval('#scramble-text [data-slot=scramble-text]', (e) => e.querySelector('[data-slot=sr-only]')?.textContent.trim()))
     await pressText('#scramble-text', 'Next line')
     await wait(1800)
-    assert.equal(await textOf('#scramble-text [data-slot=scramble-text]'), 'Motion that feels native, in every framework.')
+    assert.equal(await b.page.$eval('#scramble-text [data-slot=scramble-text]', (e) => [...e.childNodes].filter((n) => n.nodeType !== 8 && n.dataset?.slot !== 'sr-only').map((n) => n.textContent).join('').trim()), 'Motion that feels native, in every framework.')
 
     await visit('ripple')
     let r = await box('#ripple button')
@@ -864,6 +865,238 @@ for (const fw of FRAMEWORKS) {
     for (const c of ['data-list']) {
       await visit(c)
       assert.equal(await has(`#${c} [data-slot=${c}]`), true, `${c} renders`)
+    }
+    assert.deepEqual(b.errors, [])
+  })
+}
+
+for (const fw of FRAMEWORKS) {
+  test(`${fw}: media, charts, sidebar and AI components (device frame, audio, bar, line, donut, beam, sidebar, prompt, reasoning, sources)`, async () => {
+    b.errors.length = 0
+    await b.page.setViewport({ width: 1300, height: 900 })
+    const visit = async (c) => {
+      await b.page.goto(b.url(`components.html?fw=${fw}&c=${c}`))
+      await b.page.waitForSelector('body[data-ready]')
+      await b.page.mouse.move(2, 2)
+      await wait(300)
+    }
+    const attr = (sel, name) => b.page.$eval(sel, (e, name) => e.getAttribute(name), name)
+    const textOf = (sel) => b.page.$eval(sel, (e) => e.textContent.trim())
+    const has = async (sel) => !!(await b.page.$(sel))
+    const count = async (sel) => (await b.page.$$(sel)).length
+    const clickSel = async (sel) => { const r = await box(sel); await b.page.mouse.click(r.x + r.w / 2, r.y + r.h / 2) }
+    const hover = async (sel) => { const r = await box(sel); await b.page.mouse.move(r.x + r.w / 2, r.y + r.h / 2, { steps: 4 }) }
+
+    await visit('device-frame')
+    assert.equal(await attr('#device-frame [data-slot=device-frame]', 'data-device'), 'iphone')
+    await pressText('#device-frame', 'Browser')
+    await wait(150)
+    assert.equal(await attr('#device-frame [data-slot=device-frame]', 'data-device'), 'browser')
+    assert.equal(await has('#device-frame [data-slot=device-frame-url]'), true, 'the browser shows its address bar')
+
+    await visit('audio-player')
+    await wait(300)
+    await clickSel('#audio-player [data-slot=audio-player-toggle]')
+    await wait(400)
+    assert.equal(await lastLog(), 'Playing')
+    await clickSel('#audio-player [data-slot=audio-player-toggle]')
+    await wait(200)
+    assert.equal(await lastLog(), 'Paused')
+    await clickSel('#audio-player [data-slot=audio-player-wave]')
+    await wait(200)
+    const now = Number(await attr('#audio-player [data-slot=audio-player-wave]', 'aria-valuenow'))
+    assert.ok(now > 35 && now < 65, `clicking the middle of the waveform seeks there (${now})`)
+    await b.page.keyboard.press('End')
+    await wait(150)
+    assert.equal(await attr('#audio-player [data-slot=audio-player-wave]', 'aria-valuenow'), '100')
+
+    await visit('bar-chart')
+    await wait(500)
+    assert.equal(await has('#bar-chart [data-slot=bar-chart][data-ready]'), true, 'bars grow in')
+    assert.equal(await attr('#bar-chart [data-slot=bar-chart-col]', 'aria-label'), 'Jan: 186')
+    const bar = await box('#bar-chart [data-slot=bar-chart-bar]')
+    assert.ok(bar.h > 40, `the bar has height (${bar.h})`)
+
+    await visit('line-chart')
+    const plot = await box('#line-chart [data-slot=line-chart-plot]')
+    await b.page.mouse.move(plot.x + plot.w / 2, plot.y + plot.h / 2, { steps: 5 })
+    await wait(150)
+    assert.equal(await textOf('#line-chart [data-slot=line-chart-tip] small'), 'Thu', 'the crosshair snaps to the nearest point')
+
+    await visit('donut-chart')
+    await wait(800)
+    const keys = await b.page.$$('#donut-chart [data-slot=donut-chart-key]')
+    const k = await keys[1].boundingBox()
+    await b.page.mouse.move(k.x + k.width / 2, k.y + k.height / 2, { steps: 4 })
+    await wait(150)
+    assert.equal(await textOf('#donut-chart [data-slot=donut-chart-center] b'), '24%')
+    assert.equal(await textOf('#donut-chart [data-slot=donut-chart-center] small'), 'Direct')
+
+    await visit('animated-beam')
+    await wait(300)
+    assert.equal(await count('#animated-beam [data-slot=animated-beam-path]'), 6, 'one path per node')
+    assert.ok((await attr('#animated-beam [data-slot=animated-beam-path]', 'd')).startsWith('M'), 'paths are measured')
+
+    await visit('sidebar')
+    await clickSel('#sidebar [data-slot=sidebar-link][aria-expanded]')
+    await wait(400)
+    assert.equal(await attr('#sidebar [data-slot=sidebar-link][aria-expanded]', 'aria-expanded'), 'true', 'the group unfolds')
+    await pressText('#sidebar', 'Website')
+    await wait(200)
+    assert.equal(await lastLog(), 'Opened p-site')
+    assert.equal(await textOf('#sidebar [data-slot=sidebar-sublink][aria-current]'), 'Website')
+    await clickSel('#sidebar [data-slot=sidebar-toggle]')
+    await wait(200)
+    assert.equal(await has('#sidebar [data-slot=sidebar][data-collapsed]'), true, 'collapses to icons')
+
+    await visit('prompt-input')
+    assert.equal(await b.page.$eval('#prompt-input [data-slot=prompt-input-send]', (e) => e.disabled), true, 'nothing to send yet')
+    await clickSel('#prompt-input [data-slot=prompt-input-field]')
+    await b.page.keyboard.type('Hello')
+    await b.page.keyboard.down('Shift'); await b.page.keyboard.press('Enter'); await b.page.keyboard.up('Shift')
+    await b.page.keyboard.type('there')
+    await b.page.keyboard.press('Enter')
+    await wait(200)
+    assert.equal(await lastLog(), 'Sent “Hello\nthere” to opus')
+    assert.equal(await b.page.$eval('#prompt-input [data-slot=prompt-input-field]', (e) => e.value), '', 'the field clears')
+    await pressText('#prompt-input', 'Toggle streaming')
+    await wait(150)
+    await clickSel('#prompt-input [data-slot=prompt-input-send]')
+    await wait(150)
+    assert.equal(await lastLog(), 'Stopped')
+
+    await visit('reasoning')
+    assert.equal(await textOf('#reasoning [data-slot=reasoning-label]'), 'Thinking…')
+    await wait(1100)
+    await pressText('#reasoning', 'Toggle streaming')
+    await wait(1100)
+    assert.match(await textOf('#reasoning [data-slot=reasoning-label]'), /^Thought for \d+ seconds?$/)
+    assert.equal(await has('#reasoning [data-slot=reasoning][data-open]'), false, 'folds away when done')
+    await clickSel('#reasoning [data-slot=reasoning-trigger]')
+    await wait(100)
+    assert.equal(await has('#reasoning [data-slot=reasoning][data-open]'), true)
+
+    await visit('sources')
+    assert.match(await textOf('#sources [data-slot=sources-trigger]'), /Used 4 sources$/)
+    await clickSel('#sources [data-slot=sources-trigger]')
+    await wait(300)
+    assert.equal(await has('#sources [data-slot=sources][data-open]'), true)
+    assert.equal(await count('#sources [data-slot=sources-link]'), 4)
+    assert.deepEqual(b.errors, [])
+  })
+}
+
+for (const fw of FRAMEWORKS) {
+  test(`${fw}: blocks (hero, features, pricing, testimonials, CTA, FAQ, navbar, footer, logos, stats, team, contact, login)`, async () => {
+    b.errors.length = 0
+    await b.page.setViewport({ width: 1300, height: 900 })
+    const visit = async (c) => {
+      await b.page.goto(b.url(`components.html?fw=${fw}&c=${c}`))
+      await b.page.waitForSelector('body[data-ready]')
+      await b.page.mouse.move(2, 2)
+      await wait(300)
+    }
+    const textOf = (sel) => b.page.$eval(sel, (e) => e.textContent.trim())
+    const has = async (sel) => !!(await b.page.$(sel))
+    const count = async (sel) => (await b.page.$$(sel)).length
+    const clickSel = async (sel) => { const r = await box(sel); await b.page.mouse.click(r.x + r.w / 2, r.y + r.h / 2) }
+    const typeIn = async (sel, value) => { await clickSel(sel); await b.page.keyboard.type(value) }
+
+    await visit('hero-centered')
+    await wait(900)
+    assert.equal(await has('#hero-centered [data-slot=hero-centered][data-visible]'), true, 'the headline rises in')
+    await pressText('#hero-centered', 'Browse components')
+    await wait(100)
+    assert.equal(await lastLog(), 'Clicked primary')
+
+    await visit('pricing-toggle')
+    const price = () => b.page.$$eval('#pricing-toggle [data-slot=pricing-toggle-price] strong', (l) => l.map((e) => e.textContent))
+    assert.deepEqual(await price(), ['$0', '$19', '$49'])
+    await clickSel('#pricing-toggle [role=radio]:nth-of-type(2)')
+    await wait(1000)
+    assert.deepEqual(await price(), ['$0', '$182', '$470'], 'prices count to yearly')
+    await pressText('#pricing-toggle', 'Get Pro')
+    await wait(100)
+    assert.equal(await lastLog(), 'Chose pro, yearly')
+
+    await visit('pricing-compare')
+    const cell = await b.page.$$('#pricing-compare tbody td')
+    await cell[0].evaluate((e) => e.scrollIntoView({ block: 'center', inline: 'nearest' }))
+    const c = await cell[0].boundingBox()
+    await b.page.mouse.move(c.x + c.width / 2, c.y + c.height / 2, { steps: 4 })
+    await wait(100)
+    assert.ok((await count('#pricing-compare [data-hot]')) >= 6, 'the column under the pointer lights up')
+
+    await visit('testimonials-marquee')
+    assert.equal(await count('#testimonials-marquee [data-slot=testimonials-marquee-card]'), 12)
+    assert.equal(await count('#testimonials-marquee [data-slot=testimonials-marquee-card][aria-hidden=true]'), 6, 'loop copies are hidden')
+
+    await visit('cta-email')
+    await typeIn('#cta-email [data-slot=cta-email-input]', 'not-an-email')
+    await b.page.keyboard.press('Enter')
+    await wait(500)
+    assert.match(await textOf('#cta-email [data-slot=cta-email-error]'), /doesn’t look like an email/)
+    await clickSel('#cta-email [data-slot=cta-email-input]')
+    await b.page.keyboard.down('Control'); await b.page.keyboard.press('a'); await b.page.keyboard.up('Control')
+    await b.page.keyboard.type('ada@example.com')
+    await b.page.keyboard.press('Enter')
+    await wait(300)
+    assert.equal(await lastLog(), 'Subscribed ada@example.com')
+    assert.equal(await has('#cta-email [data-slot=cta-email-done]'), true)
+
+    await visit('faq-split')
+    const qs = await b.page.$$('#faq-split [data-slot=faq-split-question]')
+    const q = await qs[1].boundingBox()
+    await b.page.mouse.click(q.x + q.width / 2, q.y + q.height / 2)
+    await wait(200)
+    assert.deepEqual(await b.page.$$eval('#faq-split [data-slot=faq-split-question]', (l) => l.map((e) => e.getAttribute('aria-expanded'))), ['false', 'true', 'false', 'false'], 'one answer at a time')
+
+    await visit('navbar')
+    await clickSel('#navbar [data-slot=navbar-burger]')
+    await wait(200)
+    await pressText('#navbar', 'Pricing')
+    await wait(150)
+    assert.equal(await lastLog(), 'Went to pricing')
+    assert.equal(await textOf('#navbar [data-slot=navbar-link][aria-current]'), 'Pricing')
+
+    await visit('logos-cycle')
+    assert.equal(await count('#logos-cycle [data-slot=logos-cycle-cell]'), 6)
+
+    await visit('stats-counters')
+    await wait(2000)
+    assert.deepEqual(await b.page.$$eval('#stats-counters dd span:not([data-slot=sr-only])', (l) => l.map((e) => e.textContent)), ['174+', '6', '98%', '2.4'], 'counts up to the values')
+
+    await visit('team-grid')
+    assert.equal(await count('#team-grid [data-slot=team-grid-inner]'), 4)
+
+    await visit('contact-form')
+    await pressText('#contact-form', 'Send message')
+    await wait(150)
+    assert.equal(await textOf('#contact-form [data-slot=contact-form-field] small'), 'Tell us your name.')
+    await typeIn('#contact-form input[name=name]', 'Ada')
+    await typeIn('#contact-form input[name=email]', 'ada@example.com')
+    await typeIn('#contact-form textarea[name=message]', 'Hello from the tests!')
+    await pressText('#contact-form', 'Send message')
+    await wait(1000)
+    assert.equal(await lastLog(), 'Sent by Ada')
+    assert.equal(await has('#contact-form [data-slot=contact-form-sent]'), true)
+
+    await visit('login-card')
+    await pressText('#login-card', 'Sign in')
+    await wait(500)
+    assert.match(await textOf('#login-card [data-slot=login-card-error]'), /Check your email/)
+    await typeIn('#login-card input[name=email]', 'ada@example.com')
+    await typeIn('#login-card input[name=password]', 'secret123')
+    await clickSel('#login-card [data-slot=login-card-reveal]')
+    await wait(100)
+    assert.equal(await b.page.$eval('#login-card input[name=password]', (e) => e.type), 'text', 'the password can be shown')
+    await pressText('#login-card', 'Sign in')
+    await wait(150)
+    assert.equal(await lastLog(), 'Signing in ada@example.com')
+
+    for (const s of ['hero-split', 'features-grid', 'features-bento', 'footer-columns']) {
+      await visit(s)
+      assert.equal(await has(`#${s} [data-slot=${s}]`), true, `${s} renders`)
     }
     assert.deepEqual(b.errors, [])
   })

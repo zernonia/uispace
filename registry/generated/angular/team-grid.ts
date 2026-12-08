@@ -1,0 +1,56 @@
+// Generated from registry/team-grid/team-grid.spec.mjs: edit the spec, then run `pnpm generate`.
+// The people behind the product, as cards that turn over on hover or focus to show a line about each person.
+
+import { afterNextRender, ChangeDetectorRef, Component, contentChild, DestroyRef, ElementRef, effect, inject, input, output, signal, TemplateRef } from '@angular/core'
+import { NgTemplateOutlet } from '@angular/common'
+import { createTeamGrid, type Member } from '@uiverse/core/blocks/team-grid'
+
+@Component({
+  selector: 'uv-team-grid',
+  imports: [NgTemplateOutlet],
+  host: { style: 'display: contents' },
+  template: `
+    <section data-slot="team-grid" data-block>
+      <header data-slot="block-head"><h2>{{ state().title }}</h2><p>{{ state().subtitle }}</p></header>
+      <ul data-slot="team-grid-list">
+        @for (m of state().members; track m.id) {
+          <li data-slot="team-grid-card" [style.--member-color]="m.color">
+            <button type="button" data-slot="team-grid-inner" [attr.aria-label]="m.name + ', ' + m.role + '. ' + m.bio">
+              <div data-slot="team-grid-front">
+                <span data-slot="team-grid-avatar" aria-hidden="true">{{ m.initials }}</span>
+                <b>{{ m.name }}</b>
+                <small>{{ m.role }}</small>
+              </div>
+              <div data-slot="team-grid-back"><p>{{ m.bio }}</p></div>
+            </button>
+          </li>
+        }
+      </ul>
+    </section>
+  `,
+})
+export class TeamGrid {
+  readonly title = input.required<string>()
+  readonly subtitle = input<string>()
+  readonly members = input.required<Member[]>()
+
+  protected readonly controller = createTeamGrid({
+    title: undefined as unknown as string,
+    subtitle: undefined,
+    members: [] as Member[],
+  })
+  protected readonly state = signal(this.controller.getState())
+
+  constructor() {
+    const unsubscribe = this.controller.subscribe(() => this.state.set(this.controller.getState()))
+    const host: HTMLElement = inject(ElementRef).nativeElement
+    effect(() => this.controller.setTitle(this.title()))
+    effect(() => this.controller.setSubtitle(this.subtitle()))
+    effect(() => this.controller.setMembers(this.members()))
+    afterNextRender(() => this.controller.mount(host.querySelector<HTMLElement>('[data-slot="team-grid"]')!))
+    inject(DestroyRef).onDestroy(() => {
+      unsubscribe()
+      this.controller.destroy()
+    })
+  }
+}

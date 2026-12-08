@@ -1,0 +1,73 @@
+// Generated from registry/pricing-toggle/pricing-toggle.spec.mjs: edit the spec, then run `pnpm generate`.
+// Pricing plans with a monthly / yearly switch: the pill slides, prices count to their new amounts and the featured plan stands forward.
+
+import { afterNextRender, ChangeDetectorRef, Component, contentChild, DestroyRef, ElementRef, effect, inject, input, output, signal, TemplateRef } from '@angular/core'
+import { NgTemplateOutlet } from '@angular/common'
+import { createPricingToggle, type Plan } from '@uiverse/core/blocks/pricing-toggle'
+
+@Component({
+  selector: 'uv-pricing-toggle',
+  imports: [NgTemplateOutlet],
+  host: { style: 'display: contents' },
+  template: `
+    <section data-slot="pricing-toggle" data-block>
+      <header data-slot="block-head"><h2>{{ state().title }}</h2><p>{{ state().subtitle }}</p></header>
+      <div data-slot="pricing-toggle-switch" role="radiogroup" aria-label="Billing period" [attr.data-yearly]="state().yearly ? '' : undefined">
+        <span data-slot="pricing-toggle-pill" aria-hidden="true"></span>
+        <button type="button" role="radio" [attr.aria-checked]="state().yearly ? 'false' : 'true'" (click)="controller.toggle(false)">Monthly</button>
+        <button type="button" role="radio" [attr.aria-checked]="state().yearly ? 'true' : 'false'" (click)="controller.toggle(true)">Yearly<i>−20%</i></button>
+      </div>
+      <div data-slot="pricing-toggle-plans">
+        @for (c of state().cards; track c.id) {
+          <article data-slot="pricing-toggle-plan" [attr.data-featured]="c.featured ? '' : undefined">
+            @if (c.featured) {
+              <span data-slot="pricing-toggle-flag">Most popular</span>
+            }
+            <h3>{{ c.name }}</h3>
+            <p data-slot="pricing-toggle-blurb">{{ c.blurb }}</p>
+            <p data-slot="pricing-toggle-price"><strong>{{ c.price }}</strong><span>{{ c.per }}</span></p>
+            <button type="button" data-slot="button" [attr.data-variant]="c.featured ? 'solid' : 'outline'" (click)="controller.choose(c.id)">{{ c.cta }}</button>
+            <ul>
+              @for (f of c.features; track f.id) {
+                <li>{{ f.text }}</li>
+              }
+            </ul>
+          </article>
+        }
+      </div>
+    </section>
+  `,
+})
+export class PricingToggle {
+  readonly title = input.required<string>()
+  readonly subtitle = input<string>()
+  readonly plans = input.required<Plan[]>()
+  readonly yearly = input<boolean>()
+  readonly currency = input<string>()
+  readonly select = output<{ plan: string; yearly: boolean }>()
+
+  protected readonly controller = createPricingToggle({
+    title: undefined as unknown as string,
+    subtitle: undefined,
+    plans: [] as Plan[],
+    yearly: undefined,
+    currency: undefined,
+    onSelect: (event) => this.select.emit(event),
+  })
+  protected readonly state = signal(this.controller.getState())
+
+  constructor() {
+    const unsubscribe = this.controller.subscribe(() => this.state.set(this.controller.getState()))
+    const host: HTMLElement = inject(ElementRef).nativeElement
+    effect(() => this.controller.setTitle(this.title()))
+    effect(() => this.controller.setSubtitle(this.subtitle()))
+    effect(() => this.controller.setPlans(this.plans()))
+    effect(() => this.controller.setYearly(this.yearly()))
+    effect(() => this.controller.setCurrency(this.currency()))
+    afterNextRender(() => this.controller.mount(host.querySelector<HTMLElement>('[data-slot="pricing-toggle"]')!))
+    inject(DestroyRef).onDestroy(() => {
+      unsubscribe()
+      this.controller.destroy()
+    })
+  }
+}

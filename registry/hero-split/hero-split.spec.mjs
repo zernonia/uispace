@@ -1,0 +1,40 @@
+import { defineComponent, el, text, each } from '../spec.mjs'
+
+export default defineComponent({
+  name: 'HeroSplit',
+  slug: 'hero-split',
+  block: 'Hero',
+  description: 'A split hero: copy, a checklist and a call to action on one side; a stack of interface cards on the other that leans toward the pointer.',
+  controller: { create: 'createHeroSplit', from: '@uiverse/core/blocks/hero-split', types: [] },
+  props: [
+    { name: 'title', type: 'string', sync: 'setTitle' },
+    { name: 'subtitle', type: 'string', sync: 'setSubtitle', optional: true },
+    { name: 'points', type: 'string[]', sync: 'setPoints', optional: true },
+    { name: 'cta', type: 'string', sync: 'setCta', optional: true },
+  ],
+  events: [{ name: 'action', type: "{ action: 'primary' }", option: 'onAction' }],
+  slots: [],
+  mount: 'root',
+  template: el('section', { 'data-slot': 'hero-split', 'data-block': '', ref: 'root', ':data-visible': "state.visible ? '' : undefined" }, [
+    el('div', { 'data-slot': 'hero-split-layout' }, [
+    el('div', { 'data-slot': 'hero-split-copy' }, [
+      el('h1', { 'data-slot': 'hero-split-title' }, [text('state.title')]),
+      el('p', { 'data-slot': 'hero-split-subtitle' }, [text('state.subtitle')]),
+      el('ul', { 'data-slot': 'hero-split-points' }, [
+        each('p', 'state.points', 'p.id', el('li', { '--i': 'p.index' }, [text('p.text')])),
+      ]),
+      el('button', { type: 'button', 'data-slot': 'button', 'data-variant': 'solid', 'data-size': 'lg', '@click': 'controller.act()' }, [text('state.cta')]),
+    ]),
+    el('div', { 'data-slot': 'hero-split-art', 'aria-hidden': 'true' }, [
+      el('div', { 'data-slot': 'hero-split-stack' }, [
+        el('div', { 'data-slot': 'hero-split-card', 'data-layer': 'back' }),
+        el('div', { 'data-slot': 'hero-split-card', 'data-layer': 'mid' }, [el('i'), el('i'), el('i')]),
+        el('div', { 'data-slot': 'hero-split-card', 'data-layer': 'front' }, [
+          el('b', {}, ['Revenue']), el('strong', {}, ['$48,210']), el('span', { 'data-slot': 'hero-split-spark' }),
+        ]),
+      ]),
+    ]),
+    ]),
+  ]),
+  demo: { imports: ['heroPoints'], props: { title: "'Ship the interface your product deserves'", subtitle: "'Copy a block, keep the motion. Every piece works in six frameworks.'", points: 'heroPoints', cta: "'Start building'" }, events: { action: "'Started'" } },
+})

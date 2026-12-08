@@ -4,6 +4,7 @@ function mount(root: HTMLElement) {
   root.innerHTML = `
     <ui-tabs default-value="general" orientation="vertical">
       <ui-tabs-list aria-label="Preferences">
+        <ui-tabs-indicator></ui-tabs-indicator>
         <ui-tabs-tab value="general">
           <button type="button">General</button>
         </ui-tabs-tab>
