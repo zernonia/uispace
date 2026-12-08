@@ -75,6 +75,20 @@
   --sh-entity: #ff8fc8;
 }
 
+/* The accent follows the chosen framework (set on <html data-fw>). */
+:root[data-fw="react"] { --accent: #087ea4; --accent-hover: #066a8b; --accent-text: #ffffff; --accent-ink: #087ea4; }
+:root[data-fw="vue"] { --accent: #2f9e6e; --accent-hover: #26865d; --accent-text: #ffffff; --accent-ink: #23845b; }
+:root[data-fw="svelte"] { --accent: #e63900; --accent-hover: #c93200; --accent-text: #ffffff; --accent-ink: #d13400; }
+:root[data-fw="solid"] { --accent: #2c5a94; --accent-hover: #244c7e; --accent-text: #ffffff; --accent-ink: #2c5a94; }
+:root[data-fw="angular"] { --accent: #c3002f; --accent-hover: #a80028; --accent-text: #ffffff; --accent-ink: #c3002f; }
+:root[data-fw="web"] { --accent: #a16207; --accent-hover: #8a5300; --accent-text: #ffffff; --accent-ink: #8a5300; }
+:root[data-theme="dark"][data-fw="react"] { --accent: #58c4dc; --accent-hover: #74d0e5; --accent-text: #0b1d24; --accent-ink: #7fd6ea; }
+:root[data-theme="dark"][data-fw="vue"] { --accent: #42b883; --accent-hover: #5cc697; --accent-text: #0d2419; --accent-ink: #6fd3a5; }
+:root[data-theme="dark"][data-fw="svelte"] { --accent: #ff5a1f; --accent-hover: #ff7342; --accent-text: #ffffff; --accent-ink: #ff8a5c; }
+:root[data-theme="dark"][data-fw="solid"] { --accent: #4f88c6; --accent-hover: #6698cf; --accent-text: #ffffff; --accent-ink: #8cb7e8; }
+:root[data-theme="dark"][data-fw="angular"] { --accent: #e23237; --accent-hover: #e84c50; --accent-text: #ffffff; --accent-ink: #ff6b6f; }
+:root[data-theme="dark"][data-fw="web"] { --accent: #e0b63e; --accent-hover: #e8c45c; --accent-text: #261c02; --accent-ink: #f0cd6a; }
+
 * {
   box-sizing: border-box;
 }

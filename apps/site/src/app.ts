@@ -21,8 +21,10 @@ const stored = (() => { try { return localStorage.getItem('uv-fw') } catch { ret
 let fw: Framework = (FRAMEWORKS as readonly string[]).includes(new URLSearchParams(location.search).get('fw') ?? '') ? (new URLSearchParams(location.search).get('fw') as Framework) : (FRAMEWORKS as readonly string[]).includes(stored ?? '') ? (stored as Framework) : 'react'
 const setFw = (next: Framework) => {
   fw = next
+  document.documentElement.dataset.fw = next
   try { localStorage.setItem('uv-fw', next) } catch {}
 }
+document.documentElement.dataset.fw = fw
 const syncFwButtons = () => {
   for (const o of document.querySelectorAll<HTMLElement>('[role=option][data-fw]')) o.setAttribute('aria-selected', String(o.dataset.fw === fw))
   const chosen = document.querySelector<HTMLElement>(`[role=option][data-fw="${fw}"]`)

@@ -18,6 +18,9 @@
     const dark = t ? t === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches
     document.documentElement.dataset.theme = (t === 'system' || !t) ? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : t
     document.documentElement.dataset.themeChoice = t || 'system'
+    // The accent follows the chosen framework.
+    const fw = new URLSearchParams(location.search).get('fw') || localStorage.getItem('uv-fw')
+    document.documentElement.dataset.fw = ['react', 'vue', 'svelte', 'solid', 'angular', 'web'].includes(fw) ? fw : 'react'
     void dark
   } catch {}
 </script>
