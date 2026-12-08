@@ -1,22 +1,32 @@
 // Generated from registry/templates.mjs: edit it, then run `pnpm generate`.
 import { Component } from '@angular/core'
-import { Example as B0 } from './navbar'
-import { Example as B1 } from './blog-grid'
-import { Example as B2 } from './changelog-timeline'
-import { Example as B3 } from './cta-email'
-import { Example as B4 } from './footer-columns'
+import { Navbar } from '@registry/angular/navbar'
+import { BlogGrid } from '@registry/angular/blog-grid'
+import { ChangelogTimeline } from '@registry/angular/changelog-timeline'
+import { CtaEmail } from '@registry/angular/cta-email'
+import { FooterColumns } from '@registry/angular/footer-columns'
+import { footer, nav, posts, releases, themeStyle } from '../template-content/blog-and-changelog'
 
+// Blog and changelog: Sidequest, a level editor for indie games: a dark violet content hub with the blog and its category filters, a changelog that fills as you scroll and a newsletter sign-up.
 @Component({
   selector: 'demo-blog-and-changelog',
-  imports: [B0, B1, B2, B3, B4],
+  imports: [Navbar, BlogGrid, ChangelogTimeline, CtaEmail, FooterColumns],
   template: `
     <div data-slot="template-page">
-      <demo-navbar></demo-navbar>
-      <demo-blog-grid></demo-blog-grid>
-      <demo-changelog-timeline></demo-changelog-timeline>
-      <demo-cta-email></demo-cta-email>
-      <demo-footer-columns></demo-footer-columns>
+      <main data-template="blog-and-changelog" data-uv-scheme="dark" data-template-look="guides" [attr.style]="themeStyle">
+        <div data-slot="template-section"><uv-navbar [brand]="'Sidequest'" [links]="nav" [value]="'blog'" [cta]="'Open the editor'"></uv-navbar></div>
+        <div data-slot="template-section"><uv-blog-grid [title]="'Notes from the editor'" [subtitle]="'How we build Sidequest, and what our community builds with it.'" [posts]="posts"></uv-blog-grid></div>
+        <div data-slot="template-section"><uv-changelog-timeline [title]="'Changelog'" [subtitle]="'Every release since the rewrite. Subscribe below to get them by email.'" [items]="releases"></uv-changelog-timeline></div>
+        <div data-slot="template-section"><uv-cta-email [title]="'One email per release'" [subtitle]="'Patch notes and the best levels of the month. Nothing else.'" [placeholder]="'player@one.com'" [button]="'Subscribe'"></uv-cta-email></div>
+        <div data-slot="template-section"><uv-footer-columns [brand]="'Sidequest'" [tagline]="'A level editor for people who finish games.'" [columns]="footer" [legal]="'© 2026 Sidequest Games AB'"></uv-footer-columns></div>
+      </main>
     </div>
   `,
 })
-export class Example {}
+export class Example {
+  protected readonly footer = footer
+  protected readonly nav = nav
+  protected readonly posts = posts
+  protected readonly releases = releases
+  protected readonly themeStyle = themeStyle
+}

@@ -1,52 +1,63 @@
 import { defineNavbar } from './components/uiverse/navbar'
-import { defineHeroSplit } from './components/uiverse/hero-split'
+import { defineHeroCentered } from './components/uiverse/hero-centered'
 import { defineStatsCounters } from './components/uiverse/stats-counters'
 import { defineTeamGrid } from './components/uiverse/team-grid'
 import { defineLogosCycle } from './components/uiverse/logos-cycle'
 import { defineContactForm } from './components/uiverse/contact-form'
 import { defineFooterColumns } from './components/uiverse/footer-columns'
-import { contactDetails, footerColumns, heroPoints, logoNames, navLinks, statList, teamMembers } from './content'
+import { clients, contact, footer, nav, numbers, team, themeStyle } from './content'
 
-// Company and team: An about page: split hero, numbers that count up, the team, customer logos, a contact form and the footer.
+// Company and team: Fieldnote, a small research studio: an editorial about page in serif type and forest green, with the numbers that count up, the four people, the clients and a way to write to them.
+const section = (el: HTMLElement) => {
+  const wrap = document.createElement('div')
+  wrap.dataset.slot = 'template-section'
+  wrap.append(el)
+  return wrap
+}
+
 export function mountCompanyPage(root: HTMLElement) {
   const main = document.createElement('main')
+  main.dataset.template = 'company'
+  main.dataset.uvScheme = 'light'
+  main.setAttribute('style', themeStyle)
   defineNavbar()
   const b0 = document.createElement('uv-navbar')
-  Object.assign(b0, { brand: 'Acme' })
-  Object.assign(b0, { links: navLinks })
-  Object.assign(b0, { value: 'product' })
-  Object.assign(b0, { cta: 'Get started' })
-  defineHeroSplit()
-  const b1 = document.createElement('uv-hero-split')
-  Object.assign(b1, { title: 'Ship the interface your product deserves' })
-  Object.assign(b1, { subtitle: 'Copy a block, keep the motion. Every piece works in six frameworks.' })
-  Object.assign(b1, { points: heroPoints })
-  Object.assign(b1, { cta: 'Start building' })
+  Object.assign(b0, { brand: 'Fieldnote' })
+  Object.assign(b0, { links: nav })
+  Object.assign(b0, { value: 'about' })
+  Object.assign(b0, { cta: 'Start a project' })
+  defineHeroCentered()
+  const b1 = document.createElement('uv-hero-centered')
+  Object.assign(b1, { badge: 'Taking two projects for spring' })
+  Object.assign(b1, { title: 'We go and ask the people you are building for' })
+  Object.assign(b1, { subtitle: 'Fieldnote is a four-person research studio. We sit with your users, in their kitchens and clinics and depots, and come back with what to build next.' })
+  Object.assign(b1, { primary: 'Start a project' })
+  Object.assign(b1, { secondary: 'Read our method' })
   defineStatsCounters()
   const b2 = document.createElement('uv-stats-counters')
-  Object.assign(b2, { heading: 'Numbers that matter' })
-  Object.assign(b2, { subtitle: 'What teams see in their first quarter.' })
-  Object.assign(b2, { items: statList })
+  Object.assign(b2, { heading: 'Twelve years of fieldwork' })
+  Object.assign(b2, { subtitle: 'Small numbers on purpose: we take six projects a year.' })
+  Object.assign(b2, { items: numbers })
   defineTeamGrid()
   const b3 = document.createElement('uv-team-grid')
-  Object.assign(b3, { title: 'Meet the team' })
-  Object.assign(b3, { subtitle: 'A small team that sweats the details.' })
-  Object.assign(b3, { members: teamMembers })
+  Object.assign(b3, { title: 'The whole studio' })
+  Object.assign(b3, { subtitle: 'No juniors on your project and nobody you won’t meet.' })
+  Object.assign(b3, { members: team })
   defineLogosCycle()
   const b4 = document.createElement('uv-logos-cycle')
-  Object.assign(b4, { heading: 'Trusted by teams at' })
-  Object.assign(b4, { logos: logoNames })
+  Object.assign(b4, { heading: 'Recent fieldwork for' })
+  Object.assign(b4, { logos: clients })
   defineContactForm()
   const b5 = document.createElement('uv-contact-form')
-  Object.assign(b5, { title: 'Talk to us' })
-  Object.assign(b5, { subtitle: 'Questions about Pro, licences or a custom component? We’re happy to help.' })
-  Object.assign(b5, { details: contactDetails })
+  Object.assign(b5, { title: 'Tell us what you’re trying to learn' })
+  Object.assign(b5, { subtitle: 'A paragraph is plenty. Imogen reads every message herself.' })
+  Object.assign(b5, { details: contact })
   defineFooterColumns()
   const b6 = document.createElement('uv-footer-columns')
-  Object.assign(b6, { brand: 'Acme' })
-  Object.assign(b6, { tagline: 'Interfaces that move the way people expect.' })
-  Object.assign(b6, { columns: footerColumns })
-  Object.assign(b6, { legal: '© 2026 Acme Inc. All rights reserved.' })
-  main.append(b0, b1, b2, b3, b4, b5, b6)
+  Object.assign(b6, { brand: 'Fieldnote' })
+  Object.assign(b6, { tagline: 'Research studio, London and anywhere with a train station.' })
+  Object.assign(b6, { columns: footer })
+  Object.assign(b6, { legal: '© 2026 Fieldnote Research Ltd.' })
+  main.append(section(b0), section(b1), section(b2), section(b3), section(b4), section(b5), section(b6))
   root.append(main)
 }

@@ -1,23 +1,23 @@
 <script setup lang="ts">
-// Company and team: An about page: split hero, numbers that count up, the team, customer logos, a contact form and the footer.
+// Company and team: Fieldnote, a small research studio: an editorial about page in serif type and forest green, with the numbers that count up, the four people, the clients and a way to write to them.
 import Navbar from './components/uiverse/navbar.vue'
-import HeroSplit from './components/uiverse/hero-split.vue'
+import HeroCentered from './components/uiverse/hero-centered.vue'
 import StatsCounters from './components/uiverse/stats-counters.vue'
 import TeamGrid from './components/uiverse/team-grid.vue'
 import LogosCycle from './components/uiverse/logos-cycle.vue'
 import ContactForm from './components/uiverse/contact-form.vue'
 import FooterColumns from './components/uiverse/footer-columns.vue'
-import { contactDetails, footerColumns, heroPoints, logoNames, navLinks, statList, teamMembers } from './content'
+import { clients, contact, footer, nav, numbers, team, theme } from './content'
 </script>
 
 <template>
-  <main>
-    <Navbar :brand="'Acme'" :links="navLinks" :value="'product'" :cta="'Get started'" />
-    <HeroSplit :title="'Ship the interface your product deserves'" :subtitle="'Copy a block, keep the motion. Every piece works in six frameworks.'" :points="heroPoints" :cta="'Start building'" />
-    <StatsCounters :heading="'Numbers that matter'" :subtitle="'What teams see in their first quarter.'" :items="statList" />
-    <TeamGrid :title="'Meet the team'" :subtitle="'A small team that sweats the details.'" :members="teamMembers" />
-    <LogosCycle :heading="'Trusted by teams at'" :logos="logoNames" />
-    <ContactForm :title="'Talk to us'" :subtitle="'Questions about Pro, licences or a custom component? We’re happy to help.'" :details="contactDetails" />
-    <FooterColumns :brand="'Acme'" :tagline="'Interfaces that move the way people expect.'" :columns="footerColumns" :legal="'© 2026 Acme Inc. All rights reserved.'" />
+  <main data-template="company" data-uv-scheme="light" :style="theme">
+    <div data-slot="template-section"><Navbar :brand="'Fieldnote'" :links="nav" :value="'about'" :cta="'Start a project'" /></div>
+    <div data-slot="template-section"><HeroCentered :badge="'Taking two projects for spring'" :title="'We go and ask the people you are building for'" :subtitle="'Fieldnote is a four-person research studio. We sit with your users, in their kitchens and clinics and depots, and come back with what to build next.'" :primary="'Start a project'" :secondary="'Read our method'" /></div>
+    <div data-slot="template-section"><StatsCounters :heading="'Twelve years of fieldwork'" :subtitle="'Small numbers on purpose: we take six projects a year.'" :items="numbers" /></div>
+    <div data-slot="template-section"><TeamGrid :title="'The whole studio'" :subtitle="'No juniors on your project and nobody you won’t meet.'" :members="team" /></div>
+    <div data-slot="template-section"><LogosCycle :heading="'Recent fieldwork for'" :logos="clients" /></div>
+    <div data-slot="template-section"><ContactForm :title="'Tell us what you’re trying to learn'" :subtitle="'A paragraph is plenty. Imogen reads every message herself.'" :details="contact" /></div>
+    <div data-slot="template-section"><FooterColumns :brand="'Fieldnote'" :tagline="'Research studio, London and anywhere with a train station.'" :columns="footer" :legal="'© 2026 Fieldnote Research Ltd.'" /></div>
   </main>
 </template>

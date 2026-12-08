@@ -1529,3 +1529,31 @@ for (const fw of FRAMEWORKS) {
     assert.deepEqual(b.errors, [])
   })
 }
+
+const TEMPLATES = { 'saas-landing': [11, 'light'], 'developer-tool': [10, 'dark'], 'product-launch': [9, 'light'], company: [7, 'light'], 'blog-and-changelog': [5, 'dark'], 'auth-pages': [4, 'light'], 'analytics-dashboard': [3, 'dark'] }
+for (const fw of FRAMEWORKS) {
+  test(`${fw}: templates carry their brand (scheme, accent, sections, app layout)`, async () => {
+    b.errors.length = 0
+    await b.page.setViewport({ width: 1300, height: 900 })
+    const p = b.page
+    for (const [slug, [sections, scheme]] of Object.entries(TEMPLATES)) {
+      await p.goto(b.url(`components.html?fw=${fw}&c=${slug}`))
+      await p.waitForSelector('body[data-ready]')
+      await p.waitForSelector(`#${slug} main[data-template="${slug}"]`)
+      await wait(400)
+      const r = await p.$eval(`#${slug} main[data-template]`, (m) => ({
+        scheme: m.dataset.uvScheme,
+        sections: m.querySelectorAll('[data-slot="template-section"]').length,
+        aside: !!m.querySelector('[data-slot="template-aside"]'),
+        primary: getComputedStyle(m).getPropertyValue('--ui-primary'),
+        colorScheme: getComputedStyle(m).colorScheme,
+      }))
+      assert.equal(r.scheme, scheme, `${slug} is ${scheme}`)
+      assert.equal(r.colorScheme, scheme)
+      assert.equal(r.sections, slug === 'analytics-dashboard' ? sections : sections, `${slug} has its sections`)
+      assert.match(r.primary, /oklch/, `${slug} sets its accent`)
+      assert.equal(r.aside, slug === 'analytics-dashboard')
+    }
+    assert.deepEqual(b.errors, [])
+  })
+}

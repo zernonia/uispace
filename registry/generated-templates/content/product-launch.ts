@@ -1,31 +1,52 @@
-// Sample copy for this page: replace it with your own.
+// Halo 2.0: a calendar app's launch. Replace the brand, the copy and the dates.
+import type { ShowcaseItem } from '@uiverse/core/blocks/features-showcase'
 
-export const faqs = [
-  { id: 'q1', question: 'Which frameworks are supported?', answer: 'React, Vue, Svelte, Solid, Angular and plain Web Components. Each component is generated for all six from one spec.' },
-  { id: 'q2', question: 'Do I install a package or copy files?', answer: 'Both: install the small core and theme once, then copy the components you use into your app and change them freely.' },
-  { id: 'q3', question: 'What does Pro add?', answer: 'Every WebGL and Three.js scene, with lifetime updates, for one payment.' },
-  { id: 'q4', question: 'Can I use it in client work?', answer: 'Yes. The open components are MIT, and Pro may be used in unlimited projects for you or your clients.' },
+export const nav = [{ id: 'whats-new', label: 'What’s new' }, { id: 'download', label: 'Download' }, { id: 'teams', label: 'For teams' }]
+
+const week = { name: 'Halo', url: 'halo.app/week', nav: ['Today', 'Week', 'Focus', 'People', 'Settings'], active: 'Week', heading: 'Week of June 9', columns: ['Event', 'When', 'With'] }
+
+export const screens: ShowcaseItem[] = [
+  { id: 'focus', title: 'Focus blocks that defend themselves', text: 'Halo moves meetings around your deep work instead of through it, and tells people why.', screen: { ...week, active: 'Focus', heading: 'Protected this week', action: 'Add block', stats: [{ label: 'Focus booked', value: '14h', delta: '+5h' }, { label: 'Meetings moved', value: '6' }, { label: 'Declined for you', value: '2' }], rows: [{ id: 'a', cells: ['Write launch post', 'Mon 9–12', 'Just you'], status: 'Guarded', tone: 'accent' }, { id: 'b', cells: ['Design review', 'Mon 14:00', 'Ama, Rui'], status: 'Moved', tone: 'warn' }, { id: 'c', cells: ['Pricing model', 'Tue 9–11', 'Just you'], status: 'Guarded', tone: 'accent' }] } },
+  { id: 'people', title: 'Time zones, solved for you', text: 'Pick people, not hours. Halo finds the slot that is lunch for nobody and midnight for nobody.', screen: { ...week, active: 'People', heading: 'Find a time · 4 people', action: 'Send', rows: [{ id: 'a', cells: ['Thu 16:00 KL', '09:00 Lisbon', 'Ama, Rui, Jo'], status: 'Best', tone: 'good' }, { id: 'b', cells: ['Thu 21:00 KL', '14:00 Lisbon', 'Ama, Rui'], status: 'Late for 1', tone: 'warn' }, { id: 'c', cells: ['Fri 08:00 KL', '01:00 Lisbon', 'Everyone'], status: 'Midnight', tone: 'bad' }] } },
+  { id: 'today', title: 'A morning brief, not a wall of events', text: 'Three things that matter today, what to read before each meeting and when you can leave.', screen: { ...week, active: 'Today', heading: 'Tuesday, June 10', action: 'Plan day', rows: [{ id: 'a', cells: ['Standup', '09:30 · 15m', 'Team'], status: 'Skip ok', tone: 'neutral' }, { id: 'b', cells: ['Investor update', '11:00 · 45m', 'Hana Ito'], status: 'Prep 2 docs', tone: 'warn' }, { id: 'c', cells: ['Gym', '18:00 · 1h', 'Just you'], status: 'Leave 17:40', tone: 'good' }] } },
 ]
 
-export const featureRows = [
-  { id: 'r1', eyebrow: 'Performance', title: 'Sixty frames, even on cheap phones', text: 'Animations run on transforms and opacity, and nothing measures layout mid-frame.', points: ['No layout thrash', 'Springs computed once per frame'], bars: [30, 42, 38, 55, 61, 78, 90] },
-  { id: 'r2', eyebrow: 'Adoption', title: 'Teams move faster after week one', text: 'Shared components mean designers and engineers argue about the product, not the button.', points: ['One source of truth', 'Docs for every part'], bars: [12, 20, 34, 41, 63, 70, 88] },
-  { id: 'r3', eyebrow: 'Size', title: 'Only what you import', text: 'Each component is its own entry, so a page with a button never ships the carousel.', points: ['Tree-shaken by default', 'No runtime CSS-in-JS'], bars: [90, 74, 60, 52, 40, 33, 25] },
+export const details = [
+  { id: 'r1', eyebrow: 'Speed', title: 'Opens before your coffee machine finishes', text: 'Halo 2.0 is rewritten from scratch. A year of events loads in under 80ms on a five-year-old laptop.', points: ['Local-first, syncs in the background', 'Works on a plane'], bars: [100, 82, 60, 41, 30, 22, 14] },
+  { id: 'r2', eyebrow: 'Calm', title: 'Fewer notifications, not louder ones', text: 'One nudge five minutes before you need to move. Everything else waits for the morning brief.', points: ['Smart leave-now alerts', 'Silent by default'], bars: [90, 70, 56, 40, 31, 20, 12] },
 ]
-
-export const footerColumns = [
-  { id: 'product', title: 'Product', links: ['Components', 'Blocks', 'Pro', 'Changelog'] },
-  { id: 'resources', title: 'Resources', links: ['Docs', 'Installation', 'Examples', 'llms.txt'] },
-  { id: 'company', title: 'Company', links: ['About', 'Blog', 'Contact', 'Licence'] },
-]
-
-export const navLinks = [{ id: 'product', label: 'Product' }, { id: 'pricing', label: 'Pricing' }, { id: 'docs', label: 'Docs' }, { id: 'blog', label: 'Blog' }]
 
 export const testimonials = [
-  { id: 't1', quote: 'We replaced three animation libraries with one. The swipe deck alone saved us a week.', name: 'Maya Chen', role: 'Design engineer, Linear-ish' },
-  { id: 't2', quote: 'The same component in our Vue app and our React app. It even feels the same.', name: 'Jonas Weber', role: 'Frontend lead, Northwind' },
-  { id: 't3', quote: 'Keyboard support on every gesture. Our accessibility audit had nothing to say.', name: 'Priya Nair', role: 'Staff engineer, Lumen' },
-  { id: 't4', quote: 'Copying a file instead of installing a black box is exactly what we wanted.', name: 'Tom Hardy', role: 'Founder, Shiplog' },
-  { id: 't5', quote: 'The WebGL scenes made our landing page. People ask how we built it.', name: 'Aiko Tanaka', role: 'Indie hacker' },
-  { id: 't6', quote: 'Springs that respect reduced motion out of the box. Thank you.', name: 'Sam Ortiz', role: 'Product designer, Kite' },
+  { id: 't1', quote: 'I have had four meetings moved out of my focus time this week and I didn’t write a single email about it.', name: 'Ama Boateng', role: 'Product designer' },
+  { id: 't2', quote: 'The time-zone finder ended a three-week Slack thread in one click.', name: 'Rui Tavares', role: 'Engineering manager' },
+  { id: 't3', quote: 'The morning brief is the first calendar feature that made me do less, not more.', name: 'Hana Ito', role: 'Founder' },
+  { id: 't4', quote: 'Opened it on a train with no signal. Everything was there.', name: 'Jo Adeyemi', role: 'Consultant' },
 ]
+
+export const faqs = [
+  { id: 'q1', question: 'Is Halo 2.0 a free update?', answer: 'Yes, for everyone on Halo 1. Your calendars, colours and focus rules come with you.' },
+  { id: 'q2', question: 'Which calendars does it work with?', answer: 'Google, Outlook, iCloud and any CalDAV server. Mix them; Halo shows one week.' },
+  { id: 'q3', question: 'When does it launch?', answer: 'The countdown above is the honest answer. Reminders go out the minute it’s live.' },
+  { id: 'q4', question: 'Does it work offline?', answer: 'Completely. Changes sync when you’re back online, and conflicts are shown, not guessed.' },
+  { id: 'q5', question: 'Is there a team plan?', answer: 'Halo for Teams adds shared focus rules and a time-zone map for the whole company.' },
+]
+
+export const footer = [
+  { id: 'halo', title: 'Halo', links: ['Download', 'What’s new', 'Pricing', 'Teams'] },
+  { id: 'help', title: 'Help', links: ['Guides', 'Import', 'Shortcuts', 'Contact'] },
+  { id: 'company', title: 'Company', links: ['About', 'Press kit', 'Privacy'] },
+]
+
+
+// The page's look: the brand's accent, radius and type, set on <main>.
+export const theme: Record<string, string> = {
+  "--ui-primary": "light-dark(oklch(0.52 0.170 42), oklch(0.8 0.170 42))",
+  "--ui-primary-foreground": "light-dark(oklch(0.99 0.01 42), oklch(0.2 0.05 42))",
+  "--ui-ring": "light-dark(oklch(0.52 0.170 42 / 0.24), oklch(0.8 0.170 42 / 0.3))",
+  "--ui-ring-border": "light-dark(oklch(0.52 0.170 42 / 0.7), oklch(0.8 0.170 42 / 0.8))",
+  "--uv-chart-1": "var(--ui-primary)",
+  "--uv-focus": "var(--ui-primary)",
+  "--ui-radius": "18px",
+  "--ui-font-sans": "ui-rounded, \"SF Pro Rounded\", \"Nunito\", ui-sans-serif, system-ui, sans-serif"
+}
+export const themeStyle = "--ui-primary: light-dark(oklch(0.52 0.170 42), oklch(0.8 0.170 42)); --ui-primary-foreground: light-dark(oklch(0.99 0.01 42), oklch(0.2 0.05 42)); --ui-ring: light-dark(oklch(0.52 0.170 42 / 0.24), oklch(0.8 0.170 42 / 0.3)); --ui-ring-border: light-dark(oklch(0.52 0.170 42 / 0.7), oklch(0.8 0.170 42 / 0.8)); --uv-chart-1: var(--ui-primary); --uv-focus: var(--ui-primary); --ui-radius: 18px; --ui-font-sans: ui-rounded, \"SF Pro Rounded\", \"Nunito\", ui-sans-serif, system-ui, sans-serif"

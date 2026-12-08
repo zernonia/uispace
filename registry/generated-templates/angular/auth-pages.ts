@@ -3,25 +3,26 @@ import { LoginCard } from './components/uiverse/login-card'
 import { SignupSteps } from './components/uiverse/signup-steps'
 import { NotFound } from './components/uiverse/not-found'
 import { CookieConsent } from './components/uiverse/cookie-consent'
-import { cookieKinds, loginProviders, lostLinks, signupPlans, signupRoles } from './content'
+import { cookies, lost, plans, providers, roles, themeStyle } from './content'
 
-// Sign-in, sign-up and 404: The pages every app needs: a sign-in card, sign-up in three steps, a 404 that leans toward the pointer and a cookie notice.
+// Sign-in, sign-up and 404: Tally’s account pages: a sign-in card, sign-up in three steps, a 404 that leans toward the pointer and a cookie notice, all in the brand’s green.
 @Component({
   selector: 'app-auth-pages',
   imports: [LoginCard, SignupSteps, NotFound, CookieConsent],
   template: `
-    <main>
-      <uv-login-card [providers]="loginProviders"></uv-login-card>
-      <uv-signup-steps [title]="'Create your account'" [roles]="signupRoles" [plans]="signupPlans"></uv-signup-steps>
-      <uv-not-found [title]="'This page drifted off'" [subtitle]="'The link may be old, or the page moved. Try a search, or start from one of these.'" [links]="lostLinks"></uv-not-found>
-      <uv-cookie-consent [title]="'We use cookies'" [text]="'Some keep the site working; others help us understand what people use. You choose which.'" [kinds]="cookieKinds"></uv-cookie-consent>
+    <main data-template="auth-pages" data-uv-scheme="light" [attr.style]="themeStyle">
+      <div data-slot="template-section"><uv-login-card [providers]="providers" [heading]="'Welcome back to Tally'" [subtitle]="'Your clients are waiting to pay you.'"></uv-login-card></div>
+      <div data-slot="template-section"><uv-signup-steps [title]="'Start your free month'" [roles]="roles" [plans]="plans"></uv-signup-steps></div>
+      <div data-slot="template-section"><uv-not-found [title]="'This invoice wandered off'" [subtitle]="'The link may be old, or it was deleted. These usually help.'" [links]="lost"></uv-not-found></div>
+      <div data-slot="template-section"><uv-cookie-consent [title]="'Two kinds of cookie'" [text]="'One keeps you signed in. The other tells us which screens confuse people. You choose.'" [kinds]="cookies"></uv-cookie-consent></div>
     </main>
   `,
 })
 export class AuthPagesPage {
-  protected readonly cookieKinds = cookieKinds
-  protected readonly loginProviders = loginProviders
-  protected readonly lostLinks = lostLinks
-  protected readonly signupPlans = signupPlans
-  protected readonly signupRoles = signupRoles
+  protected readonly cookies = cookies
+  protected readonly lost = lost
+  protected readonly plans = plans
+  protected readonly providers = providers
+  protected readonly roles = roles
+  protected readonly themeStyle = themeStyle
 }

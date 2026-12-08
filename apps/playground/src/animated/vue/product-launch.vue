@@ -1,24 +1,30 @@
 <script setup lang="ts">
 // Generated from registry/templates.mjs: edit it, then run `pnpm generate`.
-import B0 from './banner-announcement.vue'
-import B1 from './navbar.vue'
-import B2 from './hero-centered.vue'
-import B3 from './cta-countdown.vue'
-import B4 from './features-alternating.vue'
-import B5 from './testimonials-marquee.vue'
-import B6 from './faq-search.vue'
-import B7 from './footer-columns.vue'
+// Product launch: Halo 2.0, a calendar app’s launch: warm and rounded, with a countdown, screens of the new app sliding in, the details in alternating rows, voices from the beta and searchable FAQs.
+import BannerAnnouncement from '@registry/vue/banner-announcement.vue'
+import Navbar from '@registry/vue/navbar.vue'
+import HeroCentered from '@registry/vue/hero-centered.vue'
+import CtaCountdown from '@registry/vue/cta-countdown.vue'
+import FeaturesShowcase from '@registry/vue/features-showcase.vue'
+import FeaturesAlternating from '@registry/vue/features-alternating.vue'
+import TestimonialsMarquee from '@registry/vue/testimonials-marquee.vue'
+import FaqSearch from '@registry/vue/faq-search.vue'
+import FooterColumns from '@registry/vue/footer-columns.vue'
+import { details, faqs, footer, nav, screens, testimonials, theme } from '../template-content/product-launch'
 </script>
 
 <template>
   <div data-slot="template-page">
-    <B0 />
-    <B1 />
-    <B2 />
-    <B3 />
-    <B4 />
-    <B5 />
-    <B6 />
-    <B7 />
+    <main data-template="product-launch" data-uv-scheme="light" :style="theme">
+      <div data-slot="template-section"><BannerAnnouncement :tag="'Beta'" :text="'12,000 people have tried Halo 2.0 early. Join the last beta cohort this week.'" :link="'Join the beta'" /></div>
+      <div data-slot="template-section"><Navbar :brand="'Halo'" :links="nav" :value="'whats-new'" :cta="'Get notified'" /></div>
+      <div data-slot="template-section"><HeroCentered :badge="'Halo 2.0 · rebuilt from scratch'" :title="'A calendar that protects your time'" :subtitle="'Halo 2.0 moves meetings around your focus, finds times across time zones and hands you a three-line brief every morning.'" :primary="'Get notified at launch'" :secondary="'Watch the film'" /></div>
+      <div data-slot="template-section"><CtaCountdown :title="'Halo 2.0 is almost here'" :subtitle="'Free for everyone on Halo 1. We’ll email you the minute it’s live, and never again unless you ask.'" :until="Date.now() + 3 * 864e5 + 5 * 36e5 + 17 * 6e4" /></div>
+      <div data-slot="template-section"><FeaturesShowcase :eyebrow="'What’s new'" :title="'Three things your calendar never did'" :subtitle="'Pick one, or let it play.'" :items="screens" :interval="5000" /></div>
+      <div data-slot="template-section"><FeaturesAlternating :heading="'And it gets out of the way'" :items="details" /></div>
+      <div data-slot="template-section"><TestimonialsMarquee :title="'From the beta'" :items="testimonials" /></div>
+      <div data-slot="template-section"><FaqSearch :title="'Questions about 2.0'" :subtitle="'Search, or ask us on launch day.'" :items="faqs" /></div>
+      <div data-slot="template-section"><FooterColumns :brand="'Halo'" :tagline="'The calendar that protects your time.'" :columns="footer" :legal="'© 2026 Halo Calendar Co.'" /></div>
+    </main>
   </div>
 </template>

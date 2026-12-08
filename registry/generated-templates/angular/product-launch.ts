@@ -3,34 +3,38 @@ import { BannerAnnouncement } from './components/uiverse/banner-announcement'
 import { Navbar } from './components/uiverse/navbar'
 import { HeroCentered } from './components/uiverse/hero-centered'
 import { CtaCountdown } from './components/uiverse/cta-countdown'
+import { FeaturesShowcase } from './components/uiverse/features-showcase'
 import { FeaturesAlternating } from './components/uiverse/features-alternating'
 import { TestimonialsMarquee } from './components/uiverse/testimonials-marquee'
 import { FaqSearch } from './components/uiverse/faq-search'
 import { FooterColumns } from './components/uiverse/footer-columns'
-import { faqs, featureRows, footerColumns, navLinks, testimonials } from './content'
+import { details, faqs, footer, nav, screens, testimonials, themeStyle } from './content'
 
-// Product launch: A launch page that counts down: announcement bar, centred hero, countdown, features in alternating rows, a testimonial marquee and searchable FAQs.
+// Product launch: Halo 2.0, a calendar app’s launch: warm and rounded, with a countdown, screens of the new app sliding in, the details in alternating rows, voices from the beta and searchable FAQs.
 @Component({
   selector: 'app-product-launch',
-  imports: [BannerAnnouncement, Navbar, HeroCentered, CtaCountdown, FeaturesAlternating, TestimonialsMarquee, FaqSearch, FooterColumns],
+  imports: [BannerAnnouncement, Navbar, HeroCentered, CtaCountdown, FeaturesShowcase, FeaturesAlternating, TestimonialsMarquee, FaqSearch, FooterColumns],
   template: `
-    <main>
-      <uv-banner-announcement [tag]="'New'" [text]="'Twenty new blocks just landed, from pricing sliders to cookie notices.'" [link]="'See what’s new'"></uv-banner-announcement>
-      <uv-navbar [brand]="'Acme'" [links]="navLinks" [value]="'product'" [cta]="'Get started'"></uv-navbar>
-      <uv-hero-centered [badge]="'50 Pro shaders are here'" [title]="'Motion that feels native, in every framework'" [subtitle]="'One behaviour core and generated adapters for React, Vue, Svelte, Solid, Angular and Web Components.'" [primary]="'Browse components'" [secondary]="'Read the docs'"></uv-hero-centered>
-      <uv-cta-countdown [title]="'uiverse Pro 2.0 launches soon'" [subtitle]="'Forty new WebGL scenes and a block builder. Get a reminder when it’s out.'" [until]="Date.now() + 3 * 864e5 + 5 * 36e5 + 17 * 6e4"></uv-cta-countdown>
-      <uv-features-alternating [heading]="'Built for the details'" [items]="featureRows"></uv-features-alternating>
-      <uv-testimonials-marquee [title]="'Loved by people who ship'" [items]="testimonials"></uv-testimonials-marquee>
-      <uv-faq-search [title]="'How can we help?'" [subtitle]="'Search the questions people ask most.'" [items]="faqs"></uv-faq-search>
-      <uv-footer-columns [brand]="'Acme'" [tagline]="'Interfaces that move the way people expect.'" [columns]="footerColumns" [legal]="'© 2026 Acme Inc. All rights reserved.'"></uv-footer-columns>
+    <main data-template="product-launch" data-uv-scheme="light" [attr.style]="themeStyle">
+      <div data-slot="template-section"><uv-banner-announcement [tag]="'Beta'" [text]="'12,000 people have tried Halo 2.0 early. Join the last beta cohort this week.'" [link]="'Join the beta'"></uv-banner-announcement></div>
+      <div data-slot="template-section"><uv-navbar [brand]="'Halo'" [links]="nav" [value]="'whats-new'" [cta]="'Get notified'"></uv-navbar></div>
+      <div data-slot="template-section"><uv-hero-centered [badge]="'Halo 2.0 · rebuilt from scratch'" [title]="'A calendar that protects your time'" [subtitle]="'Halo 2.0 moves meetings around your focus, finds times across time zones and hands you a three-line brief every morning.'" [primary]="'Get notified at launch'" [secondary]="'Watch the film'"></uv-hero-centered></div>
+      <div data-slot="template-section"><uv-cta-countdown [title]="'Halo 2.0 is almost here'" [subtitle]="'Free for everyone on Halo 1. We’ll email you the minute it’s live, and never again unless you ask.'" [until]="Date.now() + 3 * 864e5 + 5 * 36e5 + 17 * 6e4"></uv-cta-countdown></div>
+      <div data-slot="template-section"><uv-features-showcase [eyebrow]="'What’s new'" [title]="'Three things your calendar never did'" [subtitle]="'Pick one, or let it play.'" [items]="screens" [interval]="5000"></uv-features-showcase></div>
+      <div data-slot="template-section"><uv-features-alternating [heading]="'And it gets out of the way'" [items]="details"></uv-features-alternating></div>
+      <div data-slot="template-section"><uv-testimonials-marquee [title]="'From the beta'" [items]="testimonials"></uv-testimonials-marquee></div>
+      <div data-slot="template-section"><uv-faq-search [title]="'Questions about 2.0'" [subtitle]="'Search, or ask us on launch day.'" [items]="faqs"></uv-faq-search></div>
+      <div data-slot="template-section"><uv-footer-columns [brand]="'Halo'" [tagline]="'The calendar that protects your time.'" [columns]="footer" [legal]="'© 2026 Halo Calendar Co.'"></uv-footer-columns></div>
     </main>
   `,
 })
 export class ProductLaunchPage {
   protected readonly Date = Date
+  protected readonly details = details
   protected readonly faqs = faqs
-  protected readonly featureRows = featureRows
-  protected readonly footerColumns = footerColumns
-  protected readonly navLinks = navLinks
+  protected readonly footer = footer
+  protected readonly nav = nav
+  protected readonly screens = screens
   protected readonly testimonials = testimonials
+  protected readonly themeStyle = themeStyle
 }

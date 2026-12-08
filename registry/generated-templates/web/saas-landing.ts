@@ -1,74 +1,93 @@
 import { defineBannerAnnouncement } from './components/uiverse/banner-announcement'
 import { defineNavbar } from './components/uiverse/navbar'
-import { defineHeroRotating } from './components/uiverse/hero-rotating'
+import { defineHeroProduct } from './components/uiverse/hero-product'
 import { defineLogosMarquee } from './components/uiverse/logos-marquee'
-import { defineFeaturesTabs } from './components/uiverse/features-tabs'
-import { defineStatsCards } from './components/uiverse/stats-cards'
-import { defineTestimonialsCarousel } from './components/uiverse/testimonials-carousel'
+import { defineFeaturesShowcase } from './components/uiverse/features-showcase'
+import { defineBentoProduct } from './components/uiverse/bento-product'
+import { defineTestimonialsGrid } from './components/uiverse/testimonials-grid'
 import { definePricingToggle } from './components/uiverse/pricing-toggle'
 import { defineFaqSplit } from './components/uiverse/faq-split'
 import { defineCtaBanner } from './components/uiverse/cta-banner'
 import { defineFooterColumns } from './components/uiverse/footer-columns'
-import { faqs, featureTabs, footerColumns, heroWords, logoNames, navLinks, plans, statCards, testimonials } from './content'
+import { app, bento, faqs, footer, nav, plans, reviews, showcase, studios, themeStyle } from './content'
 
-// SaaS landing page: A complete product landing page: announcement, hero with a rotating word, logos, features as tabs, stats, testimonials, pricing, FAQ and a closing CTA.
+// SaaS landing page: Tally, invoicing for small studios: a hero with the real app in it, features whose screens slide in, a bento of live product moments, reviews, pricing and FAQ, framed by hairline layout guides.
+const section = (el: HTMLElement) => {
+  const wrap = document.createElement('div')
+  wrap.dataset.slot = 'template-section'
+  wrap.append(el)
+  return wrap
+}
+
 export function mountSaasLandingPage(root: HTMLElement) {
   const main = document.createElement('main')
+  main.dataset.template = 'saas-landing'
+  main.dataset.uvScheme = 'light'
+  main.dataset.templateLook = 'guides'
+  main.setAttribute('style', themeStyle)
   defineBannerAnnouncement()
   const b0 = document.createElement('uv-banner-announcement')
   Object.assign(b0, { tag: 'New' })
-  Object.assign(b0, { text: 'Twenty new blocks just landed, from pricing sliders to cookie notices.' })
-  Object.assign(b0, { link: 'See what’s new' })
+  Object.assign(b0, { text: 'Bank matching now handles split payments.' })
+  Object.assign(b0, { link: 'Read how' })
   defineNavbar()
   const b1 = document.createElement('uv-navbar')
-  Object.assign(b1, { brand: 'Acme' })
-  Object.assign(b1, { links: navLinks })
+  Object.assign(b1, { brand: 'Tally' })
+  Object.assign(b1, { links: nav })
   Object.assign(b1, { value: 'product' })
-  Object.assign(b1, { cta: 'Get started' })
-  defineHeroRotating()
-  const b2 = document.createElement('uv-hero-rotating')
-  Object.assign(b2, { title: 'Build interfaces that' })
-  Object.assign(b2, { words: heroWords })
-  Object.assign(b2, { subtitle: 'Components with real springs and gestures, for React, Vue, Svelte, Solid, Angular and the web.' })
-  Object.assign(b2, { secondary: 'Read the docs' })
+  Object.assign(b1, { cta: 'Start free' })
+  defineHeroProduct()
+  const b2 = document.createElement('uv-hero-product')
+  Object.assign(b2, { badge: 'Invoices now chase themselves' })
+  Object.assign(b2, { title: 'Get paid before the coffee gets cold' })
+  Object.assign(b2, { highlight: 'coffee gets cold' })
+  Object.assign(b2, { subtitle: 'Tally sends the invoice, nudges the client on day three and matches the payment when it lands, so the studio can get back to the work.' })
+  Object.assign(b2, { primary: 'Start a free month' })
+  Object.assign(b2, { secondary: 'See it in 90 seconds' })
+  Object.assign(b2, { note: 'No card needed. Leave by deleting your account.' })
+  Object.assign(b2, { app: app })
   defineLogosMarquee()
   const b3 = document.createElement('uv-logos-marquee')
-  Object.assign(b3, { heading: 'Trusted by teams shipping every day' })
-  Object.assign(b3, { logos: logoNames })
-  defineFeaturesTabs()
-  const b4 = document.createElement('uv-features-tabs')
-  Object.assign(b4, { title: 'One library, every surface' })
-  Object.assign(b4, { subtitle: 'Pick a tab or let it play.' })
-  Object.assign(b4, { items: featureTabs })
-  defineStatsCards()
-  const b5 = document.createElement('uv-stats-cards')
-  Object.assign(b5, { items: statCards })
-  defineTestimonialsCarousel()
-  const b6 = document.createElement('uv-testimonials-carousel')
-  Object.assign(b6, { heading: 'Loved by people who ship' })
-  Object.assign(b6, { items: testimonials })
+  Object.assign(b3, { heading: '2,400 studios send their invoices with Tally' })
+  Object.assign(b3, { logos: studios })
+  defineFeaturesShowcase()
+  const b4 = document.createElement('uv-features-showcase')
+  Object.assign(b4, { eyebrow: 'Inside Tally' })
+  Object.assign(b4, { title: 'Everything between “sent” and “paid”' })
+  Object.assign(b4, { subtitle: 'Four screens you will actually use. The rest of the app stays out of your way.' })
+  Object.assign(b4, { items: showcase })
+  defineBentoProduct()
+  const b5 = document.createElement('uv-bento-product')
+  Object.assign(b5, { eyebrow: 'Why studios switch' })
+  Object.assign(b5, { title: 'Less admin. Same clients, fewer awkward emails.' })
+  Object.assign(b5, { cards: bento })
+  defineTestimonialsGrid()
+  const b6 = document.createElement('uv-testimonials-grid')
+  Object.assign(b6, { title: 'Studios that stopped chasing' })
+  Object.assign(b6, { subtitle: 'From one-person illustration studios to twelve-seat agencies.' })
+  Object.assign(b6, { items: reviews })
   definePricingToggle()
   const b7 = document.createElement('uv-pricing-toggle')
-  Object.assign(b7, { title: 'Simple pricing' })
-  Object.assign(b7, { subtitle: 'Start free. Upgrade when your team grows.' })
+  Object.assign(b7, { title: 'Priced like a tool, not a tax' })
+  Object.assign(b7, { subtitle: 'Free for your first five invoices a month. No fees on bank transfers, ever.' })
   Object.assign(b7, { plans: plans })
   defineFaqSplit()
   const b8 = document.createElement('uv-faq-split')
-  Object.assign(b8, { title: 'Questions, answered' })
-  Object.assign(b8, { subtitle: 'Can’t find what you need? Write to us and a person will reply.' })
+  Object.assign(b8, { title: 'Before you switch' })
+  Object.assign(b8, { subtitle: 'Still unsure? Email hello@tally.studio and a person who builds Tally will answer.' })
   Object.assign(b8, { items: faqs })
   defineCtaBanner()
   const b9 = document.createElement('uv-cta-banner')
-  Object.assign(b9, { title: 'Ship motion you’re proud of' })
-  Object.assign(b9, { subtitle: 'Start with the open components today. Upgrade to Pro when you want the WebGL scenes.' })
-  Object.assign(b9, { primary: 'Start building' })
-  Object.assign(b9, { secondary: 'Talk to us' })
+  Object.assign(b9, { title: 'Send your next invoice from Tally' })
+  Object.assign(b9, { subtitle: 'Import your clients in two minutes. Your first month on Studio is on us.' })
+  Object.assign(b9, { primary: 'Start a free month' })
+  Object.assign(b9, { secondary: 'Book a walkthrough' })
   defineFooterColumns()
   const b10 = document.createElement('uv-footer-columns')
-  Object.assign(b10, { brand: 'Acme' })
-  Object.assign(b10, { tagline: 'Interfaces that move the way people expect.' })
-  Object.assign(b10, { columns: footerColumns })
-  Object.assign(b10, { legal: '© 2026 Acme Inc. All rights reserved.' })
-  main.append(b0, b1, b2, b3, b4, b5, b6, b7, b8, b9, b10)
+  Object.assign(b10, { brand: 'Tally' })
+  Object.assign(b10, { tagline: 'Invoicing for studios who would rather be making things.' })
+  Object.assign(b10, { columns: footer })
+  Object.assign(b10, { legal: '© 2026 Tally Labs Ltd. Made in Bristol.' })
+  main.append(section(b0), section(b1), section(b2), section(b3), section(b4), section(b5), section(b6), section(b7), section(b8), section(b9), section(b10))
   root.append(main)
 }

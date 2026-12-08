@@ -4,25 +4,26 @@ import { BlogGrid } from './components/uiverse/blog-grid'
 import { ChangelogTimeline } from './components/uiverse/changelog-timeline'
 import { CtaEmail } from './components/uiverse/cta-email'
 import { FooterColumns } from './components/uiverse/footer-columns'
-import { footerColumns, navLinks, posts, releases } from './content'
+import { footer, nav, posts, releases, themeStyle } from './content'
 
-// Blog and changelog: A content hub: the blog with category filters, a changelog that fills as you scroll, a newsletter sign-up and the footer.
+// Blog and changelog: Sidequest, a level editor for indie games: a dark violet content hub with the blog and its category filters, a changelog that fills as you scroll and a newsletter sign-up.
 @Component({
   selector: 'app-blog-and-changelog',
   imports: [Navbar, BlogGrid, ChangelogTimeline, CtaEmail, FooterColumns],
   template: `
-    <main>
-      <uv-navbar [brand]="'Acme'" [links]="navLinks" [value]="'product'" [cta]="'Get started'"></uv-navbar>
-      <uv-blog-grid [title]="'From the blog'" [subtitle]="'Notes on motion, physics and shipping components to six frameworks.'" [posts]="posts"></uv-blog-grid>
-      <uv-changelog-timeline [title]="'Changelog'" [subtitle]="'New components, fixes and improvements, every week.'" [items]="releases"></uv-changelog-timeline>
-      <uv-cta-email [title]="'Be first to try uiverse Pro'" [subtitle]="'New WebGL scenes and blocks every month. No spam, unsubscribe any time.'"></uv-cta-email>
-      <uv-footer-columns [brand]="'Acme'" [tagline]="'Interfaces that move the way people expect.'" [columns]="footerColumns" [legal]="'© 2026 Acme Inc. All rights reserved.'"></uv-footer-columns>
+    <main data-template="blog-and-changelog" data-uv-scheme="dark" data-template-look="guides" [attr.style]="themeStyle">
+      <div data-slot="template-section"><uv-navbar [brand]="'Sidequest'" [links]="nav" [value]="'blog'" [cta]="'Open the editor'"></uv-navbar></div>
+      <div data-slot="template-section"><uv-blog-grid [title]="'Notes from the editor'" [subtitle]="'How we build Sidequest, and what our community builds with it.'" [posts]="posts"></uv-blog-grid></div>
+      <div data-slot="template-section"><uv-changelog-timeline [title]="'Changelog'" [subtitle]="'Every release since the rewrite. Subscribe below to get them by email.'" [items]="releases"></uv-changelog-timeline></div>
+      <div data-slot="template-section"><uv-cta-email [title]="'One email per release'" [subtitle]="'Patch notes and the best levels of the month. Nothing else.'" [placeholder]="'player@one.com'" [button]="'Subscribe'"></uv-cta-email></div>
+      <div data-slot="template-section"><uv-footer-columns [brand]="'Sidequest'" [tagline]="'A level editor for people who finish games.'" [columns]="footer" [legal]="'© 2026 Sidequest Games AB'"></uv-footer-columns></div>
     </main>
   `,
 })
 export class BlogAndChangelogPage {
-  protected readonly footerColumns = footerColumns
-  protected readonly navLinks = navLinks
+  protected readonly footer = footer
+  protected readonly nav = nav
   protected readonly posts = posts
   protected readonly releases = releases
+  protected readonly themeStyle = themeStyle
 }

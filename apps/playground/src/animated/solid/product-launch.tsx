@@ -1,24 +1,30 @@
 // Generated from registry/templates.mjs: edit it, then run `pnpm generate`.
-import { Example as B0 } from './banner-announcement'
-import { Example as B1 } from './navbar'
-import { Example as B2 } from './hero-centered'
-import { Example as B3 } from './cta-countdown'
-import { Example as B4 } from './features-alternating'
-import { Example as B5 } from './testimonials-marquee'
-import { Example as B6 } from './faq-search'
-import { Example as B7 } from './footer-columns'
+import { BannerAnnouncement } from '@registry/solid/banner-announcement'
+import { Navbar } from '@registry/solid/navbar'
+import { HeroCentered } from '@registry/solid/hero-centered'
+import { CtaCountdown } from '@registry/solid/cta-countdown'
+import { FeaturesShowcase } from '@registry/solid/features-showcase'
+import { FeaturesAlternating } from '@registry/solid/features-alternating'
+import { TestimonialsMarquee } from '@registry/solid/testimonials-marquee'
+import { FaqSearch } from '@registry/solid/faq-search'
+import { FooterColumns } from '@registry/solid/footer-columns'
+import { details, faqs, footer, nav, screens, testimonials, theme } from '../template-content/product-launch'
 
+// Product launch: Halo 2.0, a calendar app’s launch: warm and rounded, with a countdown, screens of the new app sliding in, the details in alternating rows, voices from the beta and searchable FAQs.
 export function Example() {
   return (
     <div data-slot="template-page">
-      <B0 />
-      <B1 />
-      <B2 />
-      <B3 />
-      <B4 />
-      <B5 />
-      <B6 />
-      <B7 />
+      <main data-template="product-launch" data-uv-scheme="light" style={theme}>
+        <div data-slot="template-section"><BannerAnnouncement tag={'Beta'} text={'12,000 people have tried Halo 2.0 early. Join the last beta cohort this week.'} link={'Join the beta'} /></div>
+        <div data-slot="template-section"><Navbar brand={'Halo'} links={nav} value={'whats-new'} cta={'Get notified'} /></div>
+        <div data-slot="template-section"><HeroCentered badge={'Halo 2.0 · rebuilt from scratch'} title={'A calendar that protects your time'} subtitle={'Halo 2.0 moves meetings around your focus, finds times across time zones and hands you a three-line brief every morning.'} primary={'Get notified at launch'} secondary={'Watch the film'} /></div>
+        <div data-slot="template-section"><CtaCountdown title={'Halo 2.0 is almost here'} subtitle={'Free for everyone on Halo 1. We’ll email you the minute it’s live, and never again unless you ask.'} until={Date.now() + 3 * 864e5 + 5 * 36e5 + 17 * 6e4} /></div>
+        <div data-slot="template-section"><FeaturesShowcase eyebrow={'What’s new'} title={'Three things your calendar never did'} subtitle={'Pick one, or let it play.'} items={screens} interval={5000} /></div>
+        <div data-slot="template-section"><FeaturesAlternating heading={'And it gets out of the way'} items={details} /></div>
+        <div data-slot="template-section"><TestimonialsMarquee title={'From the beta'} items={testimonials} /></div>
+        <div data-slot="template-section"><FaqSearch title={'Questions about 2.0'} subtitle={'Search, or ask us on launch day.'} items={faqs} /></div>
+        <div data-slot="template-section"><FooterColumns brand={'Halo'} tagline={'The calendar that protects your time.'} columns={footer} legal={'© 2026 Halo Calendar Co.'} /></div>
+      </main>
     </div>
   )
 }

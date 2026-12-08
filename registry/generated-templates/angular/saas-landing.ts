@@ -1,45 +1,46 @@
 import { Component } from '@angular/core'
 import { BannerAnnouncement } from './components/uiverse/banner-announcement'
 import { Navbar } from './components/uiverse/navbar'
-import { HeroRotating } from './components/uiverse/hero-rotating'
+import { HeroProduct } from './components/uiverse/hero-product'
 import { LogosMarquee } from './components/uiverse/logos-marquee'
-import { FeaturesTabs } from './components/uiverse/features-tabs'
-import { StatsCards } from './components/uiverse/stats-cards'
-import { TestimonialsCarousel } from './components/uiverse/testimonials-carousel'
+import { FeaturesShowcase } from './components/uiverse/features-showcase'
+import { BentoProduct } from './components/uiverse/bento-product'
+import { TestimonialsGrid } from './components/uiverse/testimonials-grid'
 import { PricingToggle } from './components/uiverse/pricing-toggle'
 import { FaqSplit } from './components/uiverse/faq-split'
 import { CtaBanner } from './components/uiverse/cta-banner'
 import { FooterColumns } from './components/uiverse/footer-columns'
-import { faqs, featureTabs, footerColumns, heroWords, logoNames, navLinks, plans, statCards, testimonials } from './content'
+import { app, bento, faqs, footer, nav, plans, reviews, showcase, studios, themeStyle } from './content'
 
-// SaaS landing page: A complete product landing page: announcement, hero with a rotating word, logos, features as tabs, stats, testimonials, pricing, FAQ and a closing CTA.
+// SaaS landing page: Tally, invoicing for small studios: a hero with the real app in it, features whose screens slide in, a bento of live product moments, reviews, pricing and FAQ, framed by hairline layout guides.
 @Component({
   selector: 'app-saas-landing',
-  imports: [BannerAnnouncement, Navbar, HeroRotating, LogosMarquee, FeaturesTabs, StatsCards, TestimonialsCarousel, PricingToggle, FaqSplit, CtaBanner, FooterColumns],
+  imports: [BannerAnnouncement, Navbar, HeroProduct, LogosMarquee, FeaturesShowcase, BentoProduct, TestimonialsGrid, PricingToggle, FaqSplit, CtaBanner, FooterColumns],
   template: `
-    <main>
-      <uv-banner-announcement [tag]="'New'" [text]="'Twenty new blocks just landed, from pricing sliders to cookie notices.'" [link]="'See what’s new'"></uv-banner-announcement>
-      <uv-navbar [brand]="'Acme'" [links]="navLinks" [value]="'product'" [cta]="'Get started'"></uv-navbar>
-      <uv-hero-rotating [title]="'Build interfaces that'" [words]="heroWords" [subtitle]="'Components with real springs and gestures, for React, Vue, Svelte, Solid, Angular and the web.'" [secondary]="'Read the docs'"></uv-hero-rotating>
-      <uv-logos-marquee [heading]="'Trusted by teams shipping every day'" [logos]="logoNames"></uv-logos-marquee>
-      <uv-features-tabs [title]="'One library, every surface'" [subtitle]="'Pick a tab or let it play.'" [items]="featureTabs"></uv-features-tabs>
-      <uv-stats-cards [items]="statCards"></uv-stats-cards>
-      <uv-testimonials-carousel [heading]="'Loved by people who ship'" [items]="testimonials"></uv-testimonials-carousel>
-      <uv-pricing-toggle [title]="'Simple pricing'" [subtitle]="'Start free. Upgrade when your team grows.'" [plans]="plans"></uv-pricing-toggle>
-      <uv-faq-split [title]="'Questions, answered'" [subtitle]="'Can’t find what you need? Write to us and a person will reply.'" [items]="faqs"></uv-faq-split>
-      <uv-cta-banner [title]="'Ship motion you’re proud of'" [subtitle]="'Start with the open components today. Upgrade to Pro when you want the WebGL scenes.'" [primary]="'Start building'" [secondary]="'Talk to us'"></uv-cta-banner>
-      <uv-footer-columns [brand]="'Acme'" [tagline]="'Interfaces that move the way people expect.'" [columns]="footerColumns" [legal]="'© 2026 Acme Inc. All rights reserved.'"></uv-footer-columns>
+    <main data-template="saas-landing" data-uv-scheme="light" data-template-look="guides" [attr.style]="themeStyle">
+      <div data-slot="template-section"><uv-banner-announcement [tag]="'New'" [text]="'Bank matching now handles split payments.'" [link]="'Read how'"></uv-banner-announcement></div>
+      <div data-slot="template-section"><uv-navbar [brand]="'Tally'" [links]="nav" [value]="'product'" [cta]="'Start free'"></uv-navbar></div>
+      <div data-slot="template-section"><uv-hero-product [badge]="'Invoices now chase themselves'" [title]="'Get paid before the coffee gets cold'" [highlight]="'coffee gets cold'" [subtitle]="'Tally sends the invoice, nudges the client on day three and matches the payment when it lands, so the studio can get back to the work.'" [primary]="'Start a free month'" [secondary]="'See it in 90 seconds'" [note]="'No card needed. Leave by deleting your account.'" [app]="app"></uv-hero-product></div>
+      <div data-slot="template-section"><uv-logos-marquee [heading]="'2,400 studios send their invoices with Tally'" [logos]="studios"></uv-logos-marquee></div>
+      <div data-slot="template-section"><uv-features-showcase [eyebrow]="'Inside Tally'" [title]="'Everything between “sent” and “paid”'" [subtitle]="'Four screens you will actually use. The rest of the app stays out of your way.'" [items]="showcase"></uv-features-showcase></div>
+      <div data-slot="template-section"><uv-bento-product [eyebrow]="'Why studios switch'" [title]="'Less admin. Same clients, fewer awkward emails.'" [cards]="bento"></uv-bento-product></div>
+      <div data-slot="template-section"><uv-testimonials-grid [title]="'Studios that stopped chasing'" [subtitle]="'From one-person illustration studios to twelve-seat agencies.'" [items]="reviews"></uv-testimonials-grid></div>
+      <div data-slot="template-section"><uv-pricing-toggle [title]="'Priced like a tool, not a tax'" [subtitle]="'Free for your first five invoices a month. No fees on bank transfers, ever.'" [plans]="plans"></uv-pricing-toggle></div>
+      <div data-slot="template-section"><uv-faq-split [title]="'Before you switch'" [subtitle]="'Still unsure? Email hello@tally.studio and a person who builds Tally will answer.'" [items]="faqs"></uv-faq-split></div>
+      <div data-slot="template-section"><uv-cta-banner [title]="'Send your next invoice from Tally'" [subtitle]="'Import your clients in two minutes. Your first month on Studio is on us.'" [primary]="'Start a free month'" [secondary]="'Book a walkthrough'"></uv-cta-banner></div>
+      <div data-slot="template-section"><uv-footer-columns [brand]="'Tally'" [tagline]="'Invoicing for studios who would rather be making things.'" [columns]="footer" [legal]="'© 2026 Tally Labs Ltd. Made in Bristol.'"></uv-footer-columns></div>
     </main>
   `,
 })
 export class SaasLandingPage {
+  protected readonly app = app
+  protected readonly bento = bento
   protected readonly faqs = faqs
-  protected readonly featureTabs = featureTabs
-  protected readonly footerColumns = footerColumns
-  protected readonly heroWords = heroWords
-  protected readonly logoNames = logoNames
-  protected readonly navLinks = navLinks
+  protected readonly footer = footer
+  protected readonly nav = nav
   protected readonly plans = plans
-  protected readonly statCards = statCards
-  protected readonly testimonials = testimonials
+  protected readonly reviews = reviews
+  protected readonly showcase = showcase
+  protected readonly studios = studios
+  protected readonly themeStyle = themeStyle
 }

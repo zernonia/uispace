@@ -1,0 +1,35 @@
+// Generated from registry/templates.mjs: edit it, then run `pnpm generate`.
+import { Component } from '@angular/core'
+import { Sidebar } from '@registry/angular/sidebar'
+import { DashboardKpis } from '@registry/angular/dashboard-kpis'
+import { DashboardRevenue } from '@registry/angular/dashboard-revenue'
+import { DashboardTraffic } from '@registry/angular/dashboard-traffic'
+import { days, devices, kpis, lists, menu, ranges, streams, themeStyle } from '../template-content/analytics-dashboard'
+
+// Analytics dashboard: Northstar, product analytics: a dark app shell with a sidebar, a row of KPIs that count up, a revenue panel whose range morphs both charts and a traffic panel with ranked lists.
+@Component({
+  selector: 'demo-analytics-dashboard',
+  imports: [Sidebar, DashboardKpis, DashboardRevenue, DashboardTraffic],
+  template: `
+    <div data-slot="template-page">
+      <main data-template="analytics-dashboard" data-uv-scheme="dark" data-template-layout="app" [attr.style]="themeStyle">
+        <aside data-slot="template-aside"><uv-sidebar [groups]="menu" [value]="'overview'"></uv-sidebar></aside>
+        <div data-slot="template-main">
+          <div data-slot="template-section"><uv-dashboard-kpis [items]="kpis" [heading]="'Good morning, Ada. Here’s the last 30 days.'"></uv-dashboard-kpis></div>
+          <div data-slot="template-section"><uv-dashboard-revenue [heading]="'Revenue'" [series]="streams" [ranges]="ranges" [range]="'30d'"></uv-dashboard-revenue></div>
+          <div data-slot="template-section"><uv-dashboard-traffic [heading]="'Visitors'" [subtitle]="'last 7 days'" [series]="devices" [days]="days" [lists]="lists"></uv-dashboard-traffic></div>
+        </div>
+      </main>
+    </div>
+  `,
+})
+export class Example {
+  protected readonly days = days
+  protected readonly devices = devices
+  protected readonly kpis = kpis
+  protected readonly lists = lists
+  protected readonly menu = menu
+  protected readonly ranges = ranges
+  protected readonly streams = streams
+  protected readonly themeStyle = themeStyle
+}

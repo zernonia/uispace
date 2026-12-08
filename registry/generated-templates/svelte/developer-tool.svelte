@@ -1,25 +1,27 @@
 <script lang="ts">
-  // Developer tool: For a CLI, SDK or API: a terminal hero, how it works in three steps, a bento of features, integrations, usage pricing, a wall of reviews and an email CTA.
+  // Developer tool: Kiln, preview deployments for every pull request: a dark, lime-accented page with a terminal hero, three steps, a bento of build stats and a live CLI, integrations and usage pricing.
   import Navbar from './components/uiverse/navbar.svelte'
   import HeroTerminal from './components/uiverse/hero-terminal.svelte'
+  import LogosMarquee from './components/uiverse/logos-marquee.svelte'
   import FeaturesSteps from './components/uiverse/features-steps.svelte'
-  import FeaturesBento from './components/uiverse/features-bento.svelte'
+  import BentoProduct from './components/uiverse/bento-product.svelte'
   import IntegrationsGrid from './components/uiverse/integrations-grid.svelte'
   import PricingSlider from './components/uiverse/pricing-slider.svelte'
-  import TestimonialsGrid from './components/uiverse/testimonials-grid.svelte'
+  import TestimonialsMarquee from './components/uiverse/testimonials-marquee.svelte'
   import CtaEmail from './components/uiverse/cta-email.svelte'
   import FooterColumns from './components/uiverse/footer-columns.svelte'
-  import { bentoTiles, footerColumns, howSteps, integrations, navLinks, priceStops, reviews, sliderFeatures } from './content'
+  import { bento, footer, included, integrations, minutes, nav, steps, teams, testimonials, themeStyle } from './content'
 </script>
 
-<main>
-  <Navbar brand={'Acme'} links={navLinks} value={'product'} cta={'Get started'} />
-  <HeroTerminal badge={'v1.0 is out'} title={'Motion-first components for every framework'} subtitle={'One install, six frameworks. Springs, gestures and physics that feel the same everywhere.'} command={'npx uiverse add pricing-toggle'} />
-  <FeaturesSteps title={'From install to shipped in three steps'} subtitle={'No config files, no build plugins.'} items={howSteps} />
-  <FeaturesBento title={'Built for the details'} subtitle={'The parts of a UI kit you usually have to write yourself.'} items={bentoTiles} />
-  <IntegrationsGrid title={'Works with your stack'} subtitle={'Connect the tools your team already uses.'} items={integrations} />
-  <PricingSlider title={'Pay for what you use'} subtitle={'Every feature on every plan. The price follows your traffic.'} unit={'monthly active users'} stops={priceStops} index={2} features={sliderFeatures} />
-  <TestimonialsGrid title={'What people say'} subtitle={'Reviews from teams using uiverse in production.'} items={reviews} />
-  <CtaEmail title={'Be first to try uiverse Pro'} subtitle={'New WebGL scenes and blocks every month. No spam, unsubscribe any time.'} />
-  <FooterColumns brand={'Acme'} tagline={'Interfaces that move the way people expect.'} columns={footerColumns} legal={'© 2026 Acme Inc. All rights reserved.'} />
+<main data-template="developer-tool" data-uv-scheme="dark" data-template-look="guides" style={themeStyle}>
+  <div data-slot="template-section"><Navbar brand={'kiln'} links={nav} value={'docs'} cta={'Deploy a preview'} /></div>
+  <div data-slot="template-section"><HeroTerminal badge={'v2 · database branching is here'} title={'A preview for every pull request, in 400ms'} subtitle={'Kiln boots your branch with its own URL, its own database and real seed data, then tears it down when you merge.'} command={'npx kiln init'} primary={'Read the quickstart'} /></div>
+  <div data-slot="template-section"><LogosMarquee heading={'Shipping previews at'} logos={teams} /></div>
+  <div data-slot="template-section"><FeaturesSteps title={'Three commands. Then you forget it exists.'} subtitle={'No YAML, no dashboards to babysit.'} items={steps} /></div>
+  <div data-slot="template-section"><BentoProduct eyebrow={'Under the hood'} title={'Fast because it remembers'} cards={bento} subtitle={'Every build warms the cache for the next one.'} /></div>
+  <div data-slot="template-section"><IntegrationsGrid title={'Plugs into the stack you have'} subtitle={'Git hosts, databases, issue trackers and the tools that test it all.'} items={integrations} /></div>
+  <div data-slot="template-section"><PricingSlider title={'Pay for build minutes, nothing else'} subtitle={'Previews, seats and database branches are unlimited on every plan.'} unit={'build minutes a month'} stops={minutes} index={2} features={included} /></div>
+  <div data-slot="template-section"><TestimonialsMarquee title={'Reviewers click links now'} items={testimonials} /></div>
+  <div data-slot="template-section"><CtaEmail title={'Get the changelog, monthly'} subtitle={'What shipped, what broke and what we learned. No marketing.'} placeholder={'you@company.dev'} button={'Subscribe'} /></div>
+  <div data-slot="template-section"><FooterColumns brand={'kiln'} tagline={'Preview deployments for every pull request.'} columns={footer} legal={'© 2026 Kiln Systems, Inc.'} /></div>
 </main>

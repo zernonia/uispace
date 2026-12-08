@@ -1,17 +1,56 @@
 // Generated from registry/templates.mjs: edit it, then run `pnpm generate`.
-import { mount as B0 } from './navbar'
-import { mount as B1 } from './blog-grid'
-import { mount as B2 } from './changelog-timeline'
-import { mount as B3 } from './cta-email'
-import { mount as B4 } from './footer-columns'
+import { defineNavbar } from '@registry/web/navbar'
+import { defineBlogGrid } from '@registry/web/blog-grid'
+import { defineChangelogTimeline } from '@registry/web/changelog-timeline'
+import { defineCtaEmail } from '@registry/web/cta-email'
+import { defineFooterColumns } from '@registry/web/footer-columns'
+import { footer, nav, posts, releases, themeStyle } from '../template-content/blog-and-changelog'
+
+// Blog and changelog: Sidequest, a level editor for indie games: a dark violet content hub with the blog and its category filters, a changelog that fills as you scroll and a newsletter sign-up.
+const section = (el: HTMLElement) => {
+  const wrap = document.createElement('div')
+  wrap.dataset.slot = 'template-section'
+  wrap.append(el)
+  return wrap
+}
 
 export function mount(root: HTMLElement) {
+  const main = document.createElement('main')
+  main.dataset.template = 'blog-and-changelog'
+  main.dataset.uvScheme = 'dark'
+  main.dataset.templateLook = 'guides'
+  main.setAttribute('style', themeStyle)
+  defineNavbar()
+  const b0 = document.createElement('uv-navbar')
+  Object.assign(b0, { brand: 'Sidequest' })
+  Object.assign(b0, { links: nav })
+  Object.assign(b0, { value: 'blog' })
+  Object.assign(b0, { cta: 'Open the editor' })
+  defineBlogGrid()
+  const b1 = document.createElement('uv-blog-grid')
+  Object.assign(b1, { title: 'Notes from the editor' })
+  Object.assign(b1, { subtitle: 'How we build Sidequest, and what our community builds with it.' })
+  Object.assign(b1, { posts: posts })
+  defineChangelogTimeline()
+  const b2 = document.createElement('uv-changelog-timeline')
+  Object.assign(b2, { title: 'Changelog' })
+  Object.assign(b2, { subtitle: 'Every release since the rewrite. Subscribe below to get them by email.' })
+  Object.assign(b2, { items: releases })
+  defineCtaEmail()
+  const b3 = document.createElement('uv-cta-email')
+  Object.assign(b3, { title: 'One email per release' })
+  Object.assign(b3, { subtitle: 'Patch notes and the best levels of the month. Nothing else.' })
+  Object.assign(b3, { placeholder: 'player@one.com' })
+  Object.assign(b3, { button: 'Subscribe' })
+  defineFooterColumns()
+  const b4 = document.createElement('uv-footer-columns')
+  Object.assign(b4, { brand: 'Sidequest' })
+  Object.assign(b4, { tagline: 'A level editor for people who finish games.' })
+  Object.assign(b4, { columns: footer })
+  Object.assign(b4, { legal: '© 2026 Sidequest Games AB' })
+  main.append(section(b0), section(b1), section(b2), section(b3), section(b4))
   const page = document.createElement('div')
   page.dataset.slot = 'template-page'
+  page.append(main)
   root.append(page)
-  for (const m of [B0, B1, B2, B3, B4]) {
-    const part = document.createElement('div')
-    page.append(part)
-    m(part)
-  }
 }

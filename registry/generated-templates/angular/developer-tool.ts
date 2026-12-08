@@ -1,40 +1,44 @@
 import { Component } from '@angular/core'
 import { Navbar } from './components/uiverse/navbar'
 import { HeroTerminal } from './components/uiverse/hero-terminal'
+import { LogosMarquee } from './components/uiverse/logos-marquee'
 import { FeaturesSteps } from './components/uiverse/features-steps'
-import { FeaturesBento } from './components/uiverse/features-bento'
+import { BentoProduct } from './components/uiverse/bento-product'
 import { IntegrationsGrid } from './components/uiverse/integrations-grid'
 import { PricingSlider } from './components/uiverse/pricing-slider'
-import { TestimonialsGrid } from './components/uiverse/testimonials-grid'
+import { TestimonialsMarquee } from './components/uiverse/testimonials-marquee'
 import { CtaEmail } from './components/uiverse/cta-email'
 import { FooterColumns } from './components/uiverse/footer-columns'
-import { bentoTiles, footerColumns, howSteps, integrations, navLinks, priceStops, reviews, sliderFeatures } from './content'
+import { bento, footer, included, integrations, minutes, nav, steps, teams, testimonials, themeStyle } from './content'
 
-// Developer tool: For a CLI, SDK or API: a terminal hero, how it works in three steps, a bento of features, integrations, usage pricing, a wall of reviews and an email CTA.
+// Developer tool: Kiln, preview deployments for every pull request: a dark, lime-accented page with a terminal hero, three steps, a bento of build stats and a live CLI, integrations and usage pricing.
 @Component({
   selector: 'app-developer-tool',
-  imports: [Navbar, HeroTerminal, FeaturesSteps, FeaturesBento, IntegrationsGrid, PricingSlider, TestimonialsGrid, CtaEmail, FooterColumns],
+  imports: [Navbar, HeroTerminal, LogosMarquee, FeaturesSteps, BentoProduct, IntegrationsGrid, PricingSlider, TestimonialsMarquee, CtaEmail, FooterColumns],
   template: `
-    <main>
-      <uv-navbar [brand]="'Acme'" [links]="navLinks" [value]="'product'" [cta]="'Get started'"></uv-navbar>
-      <uv-hero-terminal [badge]="'v1.0 is out'" [title]="'Motion-first components for every framework'" [subtitle]="'One install, six frameworks. Springs, gestures and physics that feel the same everywhere.'" [command]="'npx uiverse add pricing-toggle'"></uv-hero-terminal>
-      <uv-features-steps [title]="'From install to shipped in three steps'" [subtitle]="'No config files, no build plugins.'" [items]="howSteps"></uv-features-steps>
-      <uv-features-bento [title]="'Built for the details'" [subtitle]="'The parts of a UI kit you usually have to write yourself.'" [items]="bentoTiles"></uv-features-bento>
-      <uv-integrations-grid [title]="'Works with your stack'" [subtitle]="'Connect the tools your team already uses.'" [items]="integrations"></uv-integrations-grid>
-      <uv-pricing-slider [title]="'Pay for what you use'" [subtitle]="'Every feature on every plan. The price follows your traffic.'" [unit]="'monthly active users'" [stops]="priceStops" [index]="2" [features]="sliderFeatures"></uv-pricing-slider>
-      <uv-testimonials-grid [title]="'What people say'" [subtitle]="'Reviews from teams using uiverse in production.'" [items]="reviews"></uv-testimonials-grid>
-      <uv-cta-email [title]="'Be first to try uiverse Pro'" [subtitle]="'New WebGL scenes and blocks every month. No spam, unsubscribe any time.'"></uv-cta-email>
-      <uv-footer-columns [brand]="'Acme'" [tagline]="'Interfaces that move the way people expect.'" [columns]="footerColumns" [legal]="'© 2026 Acme Inc. All rights reserved.'"></uv-footer-columns>
+    <main data-template="developer-tool" data-uv-scheme="dark" data-template-look="guides" [attr.style]="themeStyle">
+      <div data-slot="template-section"><uv-navbar [brand]="'kiln'" [links]="nav" [value]="'docs'" [cta]="'Deploy a preview'"></uv-navbar></div>
+      <div data-slot="template-section"><uv-hero-terminal [badge]="'v2 · database branching is here'" [title]="'A preview for every pull request, in 400ms'" [subtitle]="'Kiln boots your branch with its own URL, its own database and real seed data, then tears it down when you merge.'" [command]="'npx kiln init'" [primary]="'Read the quickstart'"></uv-hero-terminal></div>
+      <div data-slot="template-section"><uv-logos-marquee [heading]="'Shipping previews at'" [logos]="teams"></uv-logos-marquee></div>
+      <div data-slot="template-section"><uv-features-steps [title]="'Three commands. Then you forget it exists.'" [subtitle]="'No YAML, no dashboards to babysit.'" [items]="steps"></uv-features-steps></div>
+      <div data-slot="template-section"><uv-bento-product [eyebrow]="'Under the hood'" [title]="'Fast because it remembers'" [cards]="bento" [subtitle]="'Every build warms the cache for the next one.'"></uv-bento-product></div>
+      <div data-slot="template-section"><uv-integrations-grid [title]="'Plugs into the stack you have'" [subtitle]="'Git hosts, databases, issue trackers and the tools that test it all.'" [items]="integrations"></uv-integrations-grid></div>
+      <div data-slot="template-section"><uv-pricing-slider [title]="'Pay for build minutes, nothing else'" [subtitle]="'Previews, seats and database branches are unlimited on every plan.'" [unit]="'build minutes a month'" [stops]="minutes" [index]="2" [features]="included"></uv-pricing-slider></div>
+      <div data-slot="template-section"><uv-testimonials-marquee [title]="'Reviewers click links now'" [items]="testimonials"></uv-testimonials-marquee></div>
+      <div data-slot="template-section"><uv-cta-email [title]="'Get the changelog, monthly'" [subtitle]="'What shipped, what broke and what we learned. No marketing.'" [placeholder]="'you@company.dev'" [button]="'Subscribe'"></uv-cta-email></div>
+      <div data-slot="template-section"><uv-footer-columns [brand]="'kiln'" [tagline]="'Preview deployments for every pull request.'" [columns]="footer" [legal]="'© 2026 Kiln Systems, Inc.'"></uv-footer-columns></div>
     </main>
   `,
 })
 export class DeveloperToolPage {
-  protected readonly bentoTiles = bentoTiles
-  protected readonly footerColumns = footerColumns
-  protected readonly howSteps = howSteps
+  protected readonly bento = bento
+  protected readonly footer = footer
+  protected readonly included = included
   protected readonly integrations = integrations
-  protected readonly navLinks = navLinks
-  protected readonly priceStops = priceStops
-  protected readonly reviews = reviews
-  protected readonly sliderFeatures = sliderFeatures
+  protected readonly minutes = minutes
+  protected readonly nav = nav
+  protected readonly steps = steps
+  protected readonly teams = teams
+  protected readonly testimonials = testimonials
+  protected readonly themeStyle = themeStyle
 }

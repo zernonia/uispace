@@ -1,8 +1,10 @@
 // Full-page templates from registry/templates.mjs, in all six frameworks:
-//   - a live demo that stacks each block's demo (apps/playground/src/animated/<fw>/<slug>.<ext>)
-//   - the page people copy: one page file using the components with the demo props, plus a
-//     content file with the sample copy it imports (registry/generated-templates/<fw>/…)
-import { readFileSync, writeFileSync, mkdirSync } from 'node:fs'
+//   - the page people copy: one page file using the components with the template's props, and
+//     a content file beside it with the page's data and its look (registry/generated-templates/…)
+//   - a live demo that is the same page, wired to the playground (apps/playground/src/animated/<fw>/<slug>.<ext>)
+// A template's brand becomes CSS variables and a colour scheme on its <main>, so the page keeps
+// its look wherever it is pasted.
+import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs'
 import { join, dirname } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 
@@ -18,8 +20,40 @@ const EXT = { react: 'tsx', vue: 'vue', svelte: 'svelte', solid: 'tsx', angular:
 const templates = (await import(pathToFileURL(join(root, 'registry/templates.mjs')).href)).default
 const items = readFileSync(join(demos, 'items.ts'), 'utf8')
 
-/** The source of each `export const name = …` in items.ts, so a page can carry its own copy. */
-function contentFor(names) {
+// ---------------------------------------------------------------- the look
+
+const FONTS = {
+  sans: null,
+  system: 'ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif',
+  serif: '"Newsreader", "Iowan Old Style", "Palatino Linotype", Charter, Georgia, serif',
+  rounded: 'ui-rounded, "SF Pro Rounded", "Nunito", ui-sans-serif, system-ui, sans-serif',
+  mono: 'ui-monospace, "SF Mono", "JetBrains Mono", Menlo, monospace',
+}
+
+/** CSS variables for a brand: its accent in both schemes, radius and font. */
+function themeOf(b) {
+  const h = b.hue ?? 277
+  const k = b.chroma ?? 1
+  const c = (n) => (n * k).toFixed(3)
+  const vars = {
+    '--ui-primary': `light-dark(oklch(0.52 ${c(0.17)} ${h}), oklch(0.8 ${c(0.17)} ${h}))`,
+    '--ui-primary-foreground': `light-dark(oklch(0.99 0.01 ${h}), oklch(0.2 0.05 ${h}))`,
+    '--ui-ring': `light-dark(oklch(0.52 ${c(0.17)} ${h} / 0.24), oklch(0.8 ${c(0.17)} ${h} / 0.3))`,
+    '--ui-ring-border': `light-dark(oklch(0.52 ${c(0.17)} ${h} / 0.7), oklch(0.8 ${c(0.17)} ${h} / 0.8))`,
+    '--uv-chart-1': 'var(--ui-primary)',
+    '--uv-focus': 'var(--ui-primary)',
+  }
+  if (b.radius !== undefined) vars['--ui-radius'] = `${b.radius}px`
+  if (FONTS[b.font]) vars['--ui-font-sans'] = FONTS[b.font]
+  return vars
+}
+
+// ---------------------------------------------------------------- content
+
+const exportsOf = (src) => [...src.matchAll(/^export const (\w+)/gm)].map((m) => m[1])
+
+/** The source of each `export const name = …` in items.ts (for props a template leaves at the demo's). */
+function fromItems(names) {
   const lines = items.split('\n')
   const out = []
   for (const name of names) {
@@ -27,75 +61,119 @@ function contentFor(names) {
     if (start < 0) throw new Error(`items.ts has no ${name}`)
     let end = start + 1
     while (end < lines.length && !/^(export |\/\/ |function |const |\/\*)/.test(lines[end]) && !(lines[end].trim() === '' && /^(export|\/\/)/.test(lines[end + 1] ?? ''))) end++
-    out.push(lines.slice(start, end).join('\n').trimEnd())
+    // Type annotations would need imports the content file doesn't have.
+    out.push(lines.slice(start, end).join('\n').trimEnd().replace(new RegExp(`^export const ${name}: [^=]+=`), `export const ${name} =`))
   }
-  return `// Sample copy for this page: replace it with your own.\n\n${out.join('\n\n')}\n`
+  return out.join('\n\n')
 }
+
+function contentFile(t, own, extra) {
+  const theme = themeOf(t.brand ?? {})
+  const style = Object.entries(theme).map(([k, v]) => `${k}: ${v}`).join('; ')
+  return [
+    own.trimEnd(),
+    extra ? `\n// Shared sample data.\n${extra}` : '',
+    `\n// The page's look: the brand's accent, radius and type, set on <main>.\nexport const theme: Record<string, string> = ${JSON.stringify(theme, null, 2)}\nexport const themeStyle = ${JSON.stringify(style)}\n`,
+  ].join('\n')
+}
+
+// ---------------------------------------------------------------- page code
 
 // Expressions in demo props can use state variables: a page starts them at their initial value.
 const substitute = (d, expr) => Object.entries(d.state ?? {}).reduce((e, [k, v]) => e.replace(new RegExp(`(?<![.\\w])${k}(?![\\w(])`, 'g'), `(${v})`), expr)
 
-function page(fw, t, specs) {
-  const used = [...new Set(specs.flatMap((s) => s.demo.imports ?? []))].sort()
-  const props = (s) => Object.entries(s.demo.props ?? {}).map(([k, e]) => [k, substitute(s.demo, e)])
-  const path = (s) => `./components/uiverse/${s.slug}`
-  const content = used.length ? `import { ${used.join(', ')} } from './content'\n` : ''
+/** The props for one section: the block's demo props with the template's on top. */
+function propsOf(spec, overrides) {
+  const merged = { ...(spec.demo.props ?? {}), ...overrides }
+  return Object.entries(merged).filter(([, e]) => e !== null && e !== undefined).map(([k, e]) => [k, substitute(spec.demo, e)])
+}
+
+const identifiers = (expr) => [...expr.replace(/'(?:[^'\\]|\\.)*'|"(?:[^"\\]|\\.)*"|`(?:[^`\\]|\\.)*`/g, '').matchAll(/(?<![.\w'"])([A-Za-z_$][\w$]*)(?![\w'"])/g)].map((m) => m[1])
+
+function code(fw, t, sections, names, mode) {
+  const demo = mode === 'demo'
+  const b = t.brand ?? {}
+  const pathOf = (s) => (demo ? `@registry/${fw}/${s.slug}` : `./components/uiverse/${s.slug}`)
+  const contentPath = demo ? `../template-content/${t.slug}` : './content'
+  const attrs = (styleAttr) => [`data-template="${t.slug}"`, b.scheme ? `data-uv-scheme="${b.scheme}"` : '', b.look ? `data-template-look="${b.look}"` : '', b.layout === 'app' ? 'data-template-layout="app"' : '', styleAttr].filter(Boolean).join(' ')
+  const app = b.layout === 'app'
+  // Each section in a wrapper; in an app layout the first one is the sidebar.
+  const wrap = (tags, indent) => {
+    const sec = (tag) => `${indent}<div data-slot="template-section">${tag.trim()}</div>`
+    if (!app) return tags.map(sec).join('\n')
+    return `${indent}<aside data-slot="template-aside">${tags[0].trim()}</aside>\n${indent}<div data-slot="template-main">\n${tags.slice(1).map((x) => sec(x).replace(indent, `${indent}  `)).join('\n')}\n${indent}</div>`
+  }
+  const used = names.length ? names.join(', ') : ''
+  const head = demo ? `// ${MARK}: edit it, then run \`pnpm generate\`.\n` : ''
+  const about = `// ${t.title}: ${t.description}`
   switch (fw) {
     case 'react':
     case 'solid': {
-      const tags = specs.map((s) => `      <${s.name} ${props(s).map(([k, e]) => `${k}={${e}}`).join(' ')} />`.replace(/ +\/>/, ' />'))
-      return `${specs.map((s) => `import { ${s.name} } from '${path(s)}'`).join('\n')}\n${content}\n// ${t.title}: ${t.description}\nexport function ${pascal(t.slug)}Page() {\n  return (\n    <main>\n${tags.join('\n')}\n    </main>\n  )\n}\n`
+      const tags = sections.map(({ spec, props }) => `<${spec.name} ${props.map(([k, e]) => `${k}={${e}}`).join(' ')} />`.replace(/ +\/>/, ' />'))
+      const typeImport = fw === 'react' ? "import type { CSSProperties } from 'react'\n" : ''
+      const style = fw === 'react' ? 'style={theme as CSSProperties}' : 'style={theme}'
+      const inner = wrap(tags, demo ? '        ' : '      ')
+      const body = demo
+        ? `    <div data-slot="template-page">\n      <main ${attrs(style)}>\n${inner}\n      </main>\n    </div>`
+        : `    <main ${attrs(style)}>\n${inner}\n    </main>`
+      return `${fw === 'react' && demo ? '/** @jsxImportSource react */\n' : ''}${head}${typeImport}${sections.map(({ spec }) => `import { ${spec.name} } from '${pathOf(spec)}'`).join('\n')}\nimport { ${[used, 'theme'].filter(Boolean).join(', ')} } from '${contentPath}'\n\n${about}\nexport function ${demo ? 'Example' : `${pascal(t.slug)}Page`}() {\n  return (\n${body}\n  )\n}\n`
     }
     case 'vue': {
-      const tags = specs.map((s) => `    <${s.name} ${props(s).map(([k, e]) => `:${kebab(k)}="${e.replace(/"/g, "'")}"`).join(' ')} />`.replace(/ +\/>/, ' />'))
-      return `<script setup lang="ts">\n// ${t.title}: ${t.description}\n${specs.map((s) => `import ${s.name} from '${path(s)}.vue'`).join('\n')}\n${content}</script>\n\n<template>\n  <main>\n${tags.join('\n')}\n  </main>\n</template>\n`
+      const tags = sections.map(({ spec, props }) => `<${spec.name} ${props.map(([k, e]) => `:${kebab(k)}="${e.replace(/"/g, "'")}"`).join(' ')} />`.replace(/ +\/>/, ' />'))
+      const main = `<main ${attrs(':style="theme"')}>\n${wrap(tags, demo ? '      ' : '    ')}\n${demo ? '    ' : '  '}</main>`
+      return `<script setup lang="ts">\n${head}${about}\n${sections.map(({ spec }) => `import ${spec.name} from '${pathOf(spec)}.vue'`).join('\n')}\nimport { ${[used, 'theme'].filter(Boolean).join(', ')} } from '${contentPath}'\n</script>\n\n<template>\n${demo ? '  <div data-slot="template-page">\n    ' : '  '}${main}${demo ? '\n  </div>' : ''}\n</template>\n`
     }
     case 'svelte': {
-      const tags = specs.map((s) => `  <${s.name} ${props(s).map(([k, e]) => `${k}={${e}}`).join(' ')} />`.replace(/ +\/>/, ' />'))
-      return `<script lang="ts">\n  // ${t.title}: ${t.description}\n${specs.map((s) => `  import ${s.name} from '${path(s)}.svelte'`).join('\n')}\n${content ? `  ${content}` : ''}</script>\n\n<main>\n${tags.join('\n')}\n</main>\n`
+      const tags = sections.map(({ spec, props }) => `<${spec.name} ${props.map(([k, e]) => `${k}={${e}}`).join(' ')} />`.replace(/ +\/>/, ' />'))
+      const main = `<main ${attrs('style={themeStyle}')}>\n${wrap(tags, demo ? '    ' : '  ')}\n${demo ? '  ' : ''}</main>`
+      return `<script lang="ts">\n  ${head ? `${head.trim()}\n  ` : ''}${about}\n${sections.map(({ spec }) => `  import ${spec.name} from '${pathOf(spec)}.svelte'`).join('\n')}\n  import { ${[used, 'themeStyle'].filter(Boolean).join(', ')} } from '${contentPath}'\n</script>\n\n${demo ? '<div data-slot="template-page">\n  ' : ''}${main}${demo ? '\n</div>' : ''}\n`
     }
     case 'angular': {
-      const globals = ['Math', 'JSON', 'Date'].filter((g) => specs.some((s) => JSON.stringify(s.demo.props ?? {}).includes(`${g}.`)))
-      const tags = specs.map((s) => `      <uv-${s.slug} ${props(s).map(([k, e]) => `[${k}]="${e.replace(/"/g, "'")}"`).join(' ')}></uv-${s.slug}>`.replace(/ +>/, '>'))
-      return `import { Component } from '@angular/core'\n${specs.map((s) => `import { ${s.name} } from '${path(s)}'`).join('\n')}\n${content}\n// ${t.title}: ${t.description}\n@Component({\n  selector: 'app-${t.slug}',\n  imports: [${specs.map((s) => s.name).join(', ')}],\n  template: \`\n    <main>\n${tags.join('\n')}\n    </main>\n  \`,\n})\nexport class ${pascal(t.slug)}Page {\n${[...globals, ...used].map((n) => `  protected readonly ${n} = ${n}`).join('\n')}\n}\n`
+      const globals = ['Math', 'JSON', 'Date'].filter((g) => sections.some(({ props }) => props.some(([, e]) => e.includes(`${g}.`))))
+      const tags = sections.map(({ spec, props }) => `<uv-${spec.slug} ${props.map(([k, e]) => `[${k}]="${e.replace(/"/g, "'")}"`).join(' ')}></uv-${spec.slug}>`.replace(/ +>/, '>'))
+      const main = `<main ${attrs('[attr.style]="themeStyle"')}>\n${wrap(tags, demo ? '        ' : '      ')}\n${demo ? '      ' : '    '}</main>`
+      const fields = [...globals, ...names, 'themeStyle'].map((n) => `  protected readonly ${n} = ${n}`).join('\n')
+      return `${head}import { Component } from '@angular/core'\n${sections.map(({ spec }) => `import { ${spec.name} } from '${pathOf(spec)}'`).join('\n')}\nimport { ${[used, 'themeStyle'].filter(Boolean).join(', ')} } from '${contentPath}'\n\n${about}\n@Component({\n  selector: '${demo ? `demo-${t.slug}` : `app-${t.slug}`}',\n  imports: [${sections.map(({ spec }) => spec.name).join(', ')}],\n  template: \`\n    ${demo ? '<div data-slot="template-page">\n      ' : ''}${main}${demo ? '\n    </div>' : ''}\n  \`,\n})\nexport class ${demo ? 'Example' : `${pascal(t.slug)}Page`} {\n${fields}\n}\n`
     }
     case 'web': {
-      const parts = specs.map((s, i) => `  define${s.name}()\n  const b${i} = document.createElement('uv-${s.slug}')\n${props(s).map(([k, e]) => `  Object.assign(b${i}, { ${k}: ${e} })`).join('\n')}`)
-      return `${specs.map((s) => `import { define${s.name} } from '${path(s)}'`).join('\n')}\n${content}\n// ${t.title}: ${t.description}\nexport function mount${pascal(t.slug)}Page(root: HTMLElement) {\n  const main = document.createElement('main')\n${parts.join('\n')}\n  main.append(${specs.map((_, i) => `b${i}`).join(', ')})\n  root.append(main)\n}\n`
+      const make = sections.map(({ spec, props }, i) => `  define${spec.name}()\n  const b${i} = document.createElement('uv-${spec.slug}')\n${props.map(([k, e]) => `  Object.assign(b${i}, { ${k}: ${e} })`).join('\n')}`)
+      const section = (i) => `section(b${i})`
+      const place = app
+        ? `  const aside = document.createElement('aside')\n  aside.dataset.slot = 'template-aside'\n  aside.append(b0)\n  const body = document.createElement('div')\n  body.dataset.slot = 'template-main'\n  body.append(${sections.slice(1).map((_, i) => section(i + 1)).join(', ')})\n  main.append(aside, body)`
+        : `  main.append(${sections.map((_, i) => section(i)).join(', ')})`
+      const setAttrs = [`  main.dataset.template = '${t.slug}'`, b.scheme ? `  main.dataset.uvScheme = '${b.scheme}'` : '', b.look ? `  main.dataset.templateLook = '${b.look}'` : '', app ? "  main.dataset.templateLayout = 'app'" : '', "  main.setAttribute('style', themeStyle)"].filter(Boolean).join('\n')
+      return `${head}${sections.map(({ spec }) => `import { define${spec.name} } from '${pathOf(spec)}'`).join('\n')}\nimport { ${[used, 'themeStyle'].filter(Boolean).join(', ')} } from '${contentPath}'\n\n${about}\nconst section = (el: HTMLElement) => {\n  const wrap = document.createElement('div')\n  wrap.dataset.slot = 'template-section'\n  wrap.append(el)\n  return wrap\n}\n\nexport function ${demo ? 'mount' : `mount${pascal(t.slug)}Page`}(root: HTMLElement) {\n  const main = document.createElement('main')\n${setAttrs}\n${make.join('\n')}\n${place}\n  ${demo ? "const page = document.createElement('div')\n  page.dataset.slot = 'template-page'\n  page.append(main)\n  root.append(page)" : 'root.append(main)'}\n}\n`
     }
   }
 }
 
-function demo(fw, t, specs) {
-  const names = specs.map((s, i) => [`B${i}`, s.slug])
-  switch (fw) {
-    case 'react':
-      return `/** @jsxImportSource react */\n// ${MARK}: edit it, then run \`pnpm generate\`.\n${names.map(([n, s]) => `import { Example as ${n} } from './${s}'`).join('\n')}\n\nexport function Example() {\n  return (\n    <div data-slot="template-page">\n${names.map(([n]) => `      <${n} />`).join('\n')}\n    </div>\n  )\n}\n`
-    case 'solid':
-      return `// ${MARK}: edit it, then run \`pnpm generate\`.\n${names.map(([n, s]) => `import { Example as ${n} } from './${s}'`).join('\n')}\n\nexport function Example() {\n  return (\n    <div data-slot="template-page">\n${names.map(([n]) => `      <${n} />`).join('\n')}\n    </div>\n  )\n}\n`
-    case 'vue':
-      return `<script setup lang="ts">\n// ${MARK}: edit it, then run \`pnpm generate\`.\n${names.map(([n, s]) => `import ${n} from './${s}.vue'`).join('\n')}\n</script>\n\n<template>\n  <div data-slot="template-page">\n${names.map(([n]) => `    <${n} />`).join('\n')}\n  </div>\n</template>\n`
-    case 'svelte':
-      return `<script lang="ts">\n  // ${MARK}: edit it, then run \`pnpm generate\`.\n${names.map(([n, s]) => `  import ${n} from './${s}.svelte'`).join('\n')}\n</script>\n\n<div data-slot="template-page">\n${names.map(([n]) => `  <${n} />`).join('\n')}\n</div>\n`
-    case 'angular':
-      return `// ${MARK}: edit it, then run \`pnpm generate\`.\nimport { Component } from '@angular/core'\n${names.map(([n, s]) => `import { Example as ${n} } from './${s}'`).join('\n')}\n\n@Component({\n  selector: 'demo-${t.slug}',\n  imports: [${names.map(([n]) => n).join(', ')}],\n  template: \`\n    <div data-slot="template-page">\n${names.map(([, s]) => `      <demo-${s}></demo-${s}>`).join('\n')}\n    </div>\n  \`,\n})\nexport class Example {}\n`
-    case 'web':
-      return `// ${MARK}: edit it, then run \`pnpm generate\`.\n${names.map(([n, s]) => `import { mount as ${n} } from './${s}'`).join('\n')}\n\nexport function mount(root: HTMLElement) {\n  const page = document.createElement('div')\n  page.dataset.slot = 'template-page'\n  root.append(page)\n  for (const m of [${names.map(([n]) => n).join(', ')}]) {\n    const part = document.createElement('div')\n    page.append(part)\n    m(part)\n  }\n}\n`
-  }
-}
+// ---------------------------------------------------------------- write
 
 const index = []
 for (const t of templates) {
-  const specs = []
-  for (const slug of t.blocks) specs.push((await import(pathToFileURL(join(root, 'registry', slug, `${slug}.spec.mjs`)).href)).default)
-  const used = [...new Set(specs.flatMap((s) => s.demo.imports ?? []))].sort()
-  for (const fw of Object.keys(EXT)) {
-    writeFileSync(join(demos, fw, `${t.slug}.${EXT[fw]}`), demo(fw, t, specs))
-    mkdirSync(join(outCode, fw), { recursive: true })
-    writeFileSync(join(outCode, fw, `${t.slug}.${EXT[fw]}`), page(fw, t, specs))
+  const own = readFileSync(join(root, 'registry/template-content', `${t.slug}.ts`), 'utf8')
+  const ownNames = new Set(exportsOf(own))
+  const itemNames = new Set(exportsOf(items))
+  const sections = []
+  for (const [slug, overrides = {}] of t.sections) {
+    const spec = (await import(pathToFileURL(join(root, 'registry', slug, `${slug}.spec.mjs`)).href)).default
+    sections.push({ spec, props: propsOf(spec, overrides) })
   }
+  const refs = [...new Set(sections.flatMap(({ props }) => props.flatMap(([, e]) => identifiers(e))))]
+  const fromContent = refs.filter((n) => ownNames.has(n))
+  const fromShared = refs.filter((n) => !ownNames.has(n) && itemNames.has(n))
+  if (fromShared.length) console.warn(`  ${t.slug}: uses shared sample data (${fromShared.join(', ')}); give it its own in registry/template-content/${t.slug}.ts`)
+  const names = [...fromContent, ...fromShared].sort()
+  const content = contentFile(t, own, fromShared.length ? fromItems(fromShared) : '')
   mkdirSync(join(outCode, 'content'), { recursive: true })
-  writeFileSync(join(outCode, 'content', `${t.slug}.ts`), contentFor(used))
+  writeFileSync(join(outCode, 'content', `${t.slug}.ts`), content)
+  mkdirSync(join(demos, 'template-content'), { recursive: true })
+  writeFileSync(join(demos, 'template-content', `${t.slug}.ts`), `// ${MARK} and registry/template-content: edit those, then run \`pnpm generate\`.\n${content}`)
+  for (const fw of Object.keys(EXT)) {
+    mkdirSync(join(outCode, fw), { recursive: true })
+    writeFileSync(join(outCode, fw, `${t.slug}.${EXT[fw]}`), code(fw, t, sections, names, 'page'))
+    writeFileSync(join(demos, fw, `${t.slug}.${EXT[fw]}`), code(fw, t, sections, names, 'demo'))
+  }
   index.push(t.slug)
 }
 const file = join(demos, 'index.json')

@@ -331,7 +331,7 @@ function templateDoc(e) {
   const usage = Object.fromEntries(FWS.map((f) => [f, read(join(root, 'registry/generated-templates', f, `${e.slug}.${EXT[f]}`)).trim()]))
   const content = read(join(root, 'registry/generated-templates/content', `${e.slug}.ts`)).trim()
   const d = {
-    name: '', live: false, intro: [`${e.blocks.length} blocks stacked into one page, each with its sample copy. Copy the page file and the content file it imports, add the blocks it uses, and you have a working page in any of the six frameworks. Every block still works on its own, so swap, reorder or drop them freely.`], install: install('block', false), anatomy: { tree: [], code: {} }, usage, content,
+    name: '', live: false, intro: [`${e.blocks.length} sections art-directed as one product: a fictional brand with its own accent, scheme, type and copy, written so the page reads like a real launch rather than a block catalogue.`, `The page file sets the look on its `main` element (the brand's CSS variables and colour scheme) and imports everything it says from a content file beside it. Copy both, add the blocks it uses, then change the brand in one place and the words in the other. Every block still works on its own, so swap, reorder or drop them freely.`], install: install('block', false), anatomy: { tree: [], code: {} }, usage, content,
     a11y: [], keys: [], demos: [], faq: [], props: [], events: [], slots: [], dataAttrs: [], cssVars: [], pairs: [], related: [], based: 'uiverse blocks',
   }
   d.markdown = [`# ${e.title}`, '', e.description, '', `Blocks, top to bottom: ${e.blocks.join(', ')}.`, '', '## Page (React)', '', '```tsx', usage.react, '```', '', '## content.ts', '', '```ts', content, '```', ''].join('\n')

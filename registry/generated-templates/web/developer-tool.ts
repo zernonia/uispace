@@ -1,67 +1,86 @@
 import { defineNavbar } from './components/uiverse/navbar'
 import { defineHeroTerminal } from './components/uiverse/hero-terminal'
+import { defineLogosMarquee } from './components/uiverse/logos-marquee'
 import { defineFeaturesSteps } from './components/uiverse/features-steps'
-import { defineFeaturesBento } from './components/uiverse/features-bento'
+import { defineBentoProduct } from './components/uiverse/bento-product'
 import { defineIntegrationsGrid } from './components/uiverse/integrations-grid'
 import { definePricingSlider } from './components/uiverse/pricing-slider'
-import { defineTestimonialsGrid } from './components/uiverse/testimonials-grid'
+import { defineTestimonialsMarquee } from './components/uiverse/testimonials-marquee'
 import { defineCtaEmail } from './components/uiverse/cta-email'
 import { defineFooterColumns } from './components/uiverse/footer-columns'
-import { bentoTiles, footerColumns, howSteps, integrations, navLinks, priceStops, reviews, sliderFeatures } from './content'
+import { bento, footer, included, integrations, minutes, nav, steps, teams, testimonials, themeStyle } from './content'
 
-// Developer tool: For a CLI, SDK or API: a terminal hero, how it works in three steps, a bento of features, integrations, usage pricing, a wall of reviews and an email CTA.
+// Developer tool: Kiln, preview deployments for every pull request: a dark, lime-accented page with a terminal hero, three steps, a bento of build stats and a live CLI, integrations and usage pricing.
+const section = (el: HTMLElement) => {
+  const wrap = document.createElement('div')
+  wrap.dataset.slot = 'template-section'
+  wrap.append(el)
+  return wrap
+}
+
 export function mountDeveloperToolPage(root: HTMLElement) {
   const main = document.createElement('main')
+  main.dataset.template = 'developer-tool'
+  main.dataset.uvScheme = 'dark'
+  main.dataset.templateLook = 'guides'
+  main.setAttribute('style', themeStyle)
   defineNavbar()
   const b0 = document.createElement('uv-navbar')
-  Object.assign(b0, { brand: 'Acme' })
-  Object.assign(b0, { links: navLinks })
-  Object.assign(b0, { value: 'product' })
-  Object.assign(b0, { cta: 'Get started' })
+  Object.assign(b0, { brand: 'kiln' })
+  Object.assign(b0, { links: nav })
+  Object.assign(b0, { value: 'docs' })
+  Object.assign(b0, { cta: 'Deploy a preview' })
   defineHeroTerminal()
   const b1 = document.createElement('uv-hero-terminal')
-  Object.assign(b1, { badge: 'v1.0 is out' })
-  Object.assign(b1, { title: 'Motion-first components for every framework' })
-  Object.assign(b1, { subtitle: 'One install, six frameworks. Springs, gestures and physics that feel the same everywhere.' })
-  Object.assign(b1, { command: 'npx uiverse add pricing-toggle' })
+  Object.assign(b1, { badge: 'v2 · database branching is here' })
+  Object.assign(b1, { title: 'A preview for every pull request, in 400ms' })
+  Object.assign(b1, { subtitle: 'Kiln boots your branch with its own URL, its own database and real seed data, then tears it down when you merge.' })
+  Object.assign(b1, { command: 'npx kiln init' })
+  Object.assign(b1, { primary: 'Read the quickstart' })
+  defineLogosMarquee()
+  const b2 = document.createElement('uv-logos-marquee')
+  Object.assign(b2, { heading: 'Shipping previews at' })
+  Object.assign(b2, { logos: teams })
   defineFeaturesSteps()
-  const b2 = document.createElement('uv-features-steps')
-  Object.assign(b2, { title: 'From install to shipped in three steps' })
-  Object.assign(b2, { subtitle: 'No config files, no build plugins.' })
-  Object.assign(b2, { items: howSteps })
-  defineFeaturesBento()
-  const b3 = document.createElement('uv-features-bento')
-  Object.assign(b3, { title: 'Built for the details' })
-  Object.assign(b3, { subtitle: 'The parts of a UI kit you usually have to write yourself.' })
-  Object.assign(b3, { items: bentoTiles })
+  const b3 = document.createElement('uv-features-steps')
+  Object.assign(b3, { title: 'Three commands. Then you forget it exists.' })
+  Object.assign(b3, { subtitle: 'No YAML, no dashboards to babysit.' })
+  Object.assign(b3, { items: steps })
+  defineBentoProduct()
+  const b4 = document.createElement('uv-bento-product')
+  Object.assign(b4, { eyebrow: 'Under the hood' })
+  Object.assign(b4, { title: 'Fast because it remembers' })
+  Object.assign(b4, { cards: bento })
+  Object.assign(b4, { subtitle: 'Every build warms the cache for the next one.' })
   defineIntegrationsGrid()
-  const b4 = document.createElement('uv-integrations-grid')
-  Object.assign(b4, { title: 'Works with your stack' })
-  Object.assign(b4, { subtitle: 'Connect the tools your team already uses.' })
-  Object.assign(b4, { items: integrations })
+  const b5 = document.createElement('uv-integrations-grid')
+  Object.assign(b5, { title: 'Plugs into the stack you have' })
+  Object.assign(b5, { subtitle: 'Git hosts, databases, issue trackers and the tools that test it all.' })
+  Object.assign(b5, { items: integrations })
   definePricingSlider()
-  const b5 = document.createElement('uv-pricing-slider')
-  Object.assign(b5, { title: 'Pay for what you use' })
-  Object.assign(b5, { subtitle: 'Every feature on every plan. The price follows your traffic.' })
-  Object.assign(b5, { unit: 'monthly active users' })
-  Object.assign(b5, { stops: priceStops })
-  Object.assign(b5, { index: 2 })
-  Object.assign(b5, { features: sliderFeatures })
-  defineTestimonialsGrid()
-  const b6 = document.createElement('uv-testimonials-grid')
-  Object.assign(b6, { title: 'What people say' })
-  Object.assign(b6, { subtitle: 'Reviews from teams using uiverse in production.' })
-  Object.assign(b6, { items: reviews })
+  const b6 = document.createElement('uv-pricing-slider')
+  Object.assign(b6, { title: 'Pay for build minutes, nothing else' })
+  Object.assign(b6, { subtitle: 'Previews, seats and database branches are unlimited on every plan.' })
+  Object.assign(b6, { unit: 'build minutes a month' })
+  Object.assign(b6, { stops: minutes })
+  Object.assign(b6, { index: 2 })
+  Object.assign(b6, { features: included })
+  defineTestimonialsMarquee()
+  const b7 = document.createElement('uv-testimonials-marquee')
+  Object.assign(b7, { title: 'Reviewers click links now' })
+  Object.assign(b7, { items: testimonials })
   defineCtaEmail()
-  const b7 = document.createElement('uv-cta-email')
-  Object.assign(b7, { title: 'Be first to try uiverse Pro' })
-  Object.assign(b7, { subtitle: 'New WebGL scenes and blocks every month. No spam, unsubscribe any time.' })
+  const b8 = document.createElement('uv-cta-email')
+  Object.assign(b8, { title: 'Get the changelog, monthly' })
+  Object.assign(b8, { subtitle: 'What shipped, what broke and what we learned. No marketing.' })
+  Object.assign(b8, { placeholder: 'you@company.dev' })
+  Object.assign(b8, { button: 'Subscribe' })
   defineFooterColumns()
-  const b8 = document.createElement('uv-footer-columns')
-  Object.assign(b8, { brand: 'Acme' })
-  Object.assign(b8, { tagline: 'Interfaces that move the way people expect.' })
-  Object.assign(b8, { columns: footerColumns })
-  Object.assign(b8, { legal: '© 2026 Acme Inc. All rights reserved.' })
-  main.append(b0, b1, b2, b3, b4, b5, b6, b7, b8)
+  const b9 = document.createElement('uv-footer-columns')
+  Object.assign(b9, { brand: 'kiln' })
+  Object.assign(b9, { tagline: 'Preview deployments for every pull request.' })
+  Object.assign(b9, { columns: footer })
+  Object.assign(b9, { legal: '© 2026 Kiln Systems, Inc.' })
+  main.append(section(b0), section(b1), section(b2), section(b3), section(b4), section(b5), section(b6), section(b7), section(b8), section(b9))
   root.append(main)
 }

@@ -191,6 +191,7 @@
     "product-launch",
     "company",
     "blog-and-changelog",
-    "auth-pages"
+    "auth-pages",
+    "analytics-dashboard"
   ]
 }

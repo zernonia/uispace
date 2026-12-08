@@ -3,17 +3,17 @@ import { BlogGrid } from './components/uiverse/blog-grid'
 import { ChangelogTimeline } from './components/uiverse/changelog-timeline'
 import { CtaEmail } from './components/uiverse/cta-email'
 import { FooterColumns } from './components/uiverse/footer-columns'
-import { footerColumns, navLinks, posts, releases } from './content'
+import { footer, nav, posts, releases, theme } from './content'
 
-// Blog and changelog: A content hub: the blog with category filters, a changelog that fills as you scroll, a newsletter sign-up and the footer.
+// Blog and changelog: Sidequest, a level editor for indie games: a dark violet content hub with the blog and its category filters, a changelog that fills as you scroll and a newsletter sign-up.
 export function BlogAndChangelogPage() {
   return (
-    <main>
-      <Navbar brand={'Acme'} links={navLinks} value={'product'} cta={'Get started'} />
-      <BlogGrid title={'From the blog'} subtitle={'Notes on motion, physics and shipping components to six frameworks.'} posts={posts} />
-      <ChangelogTimeline title={'Changelog'} subtitle={'New components, fixes and improvements, every week.'} items={releases} />
-      <CtaEmail title={'Be first to try uiverse Pro'} subtitle={'New WebGL scenes and blocks every month. No spam, unsubscribe any time.'} />
-      <FooterColumns brand={'Acme'} tagline={'Interfaces that move the way people expect.'} columns={footerColumns} legal={'© 2026 Acme Inc. All rights reserved.'} />
+    <main data-template="blog-and-changelog" data-uv-scheme="dark" data-template-look="guides" style={theme}>
+      <div data-slot="template-section"><Navbar brand={'Sidequest'} links={nav} value={'blog'} cta={'Open the editor'} /></div>
+      <div data-slot="template-section"><BlogGrid title={'Notes from the editor'} subtitle={'How we build Sidequest, and what our community builds with it.'} posts={posts} /></div>
+      <div data-slot="template-section"><ChangelogTimeline title={'Changelog'} subtitle={'Every release since the rewrite. Subscribe below to get them by email.'} items={releases} /></div>
+      <div data-slot="template-section"><CtaEmail title={'One email per release'} subtitle={'Patch notes and the best levels of the month. Nothing else.'} placeholder={'player@one.com'} button={'Subscribe'} /></div>
+      <div data-slot="template-section"><FooterColumns brand={'Sidequest'} tagline={'A level editor for people who finish games.'} columns={footer} legal={'© 2026 Sidequest Games AB'} /></div>
     </main>
   )
 }

@@ -1,35 +1,35 @@
 import { Component } from '@angular/core'
 import { Navbar } from './components/uiverse/navbar'
-import { HeroSplit } from './components/uiverse/hero-split'
+import { HeroCentered } from './components/uiverse/hero-centered'
 import { StatsCounters } from './components/uiverse/stats-counters'
 import { TeamGrid } from './components/uiverse/team-grid'
 import { LogosCycle } from './components/uiverse/logos-cycle'
 import { ContactForm } from './components/uiverse/contact-form'
 import { FooterColumns } from './components/uiverse/footer-columns'
-import { contactDetails, footerColumns, heroPoints, logoNames, navLinks, statList, teamMembers } from './content'
+import { clients, contact, footer, nav, numbers, team, themeStyle } from './content'
 
-// Company and team: An about page: split hero, numbers that count up, the team, customer logos, a contact form and the footer.
+// Company and team: Fieldnote, a small research studio: an editorial about page in serif type and forest green, with the numbers that count up, the four people, the clients and a way to write to them.
 @Component({
   selector: 'app-company',
-  imports: [Navbar, HeroSplit, StatsCounters, TeamGrid, LogosCycle, ContactForm, FooterColumns],
+  imports: [Navbar, HeroCentered, StatsCounters, TeamGrid, LogosCycle, ContactForm, FooterColumns],
   template: `
-    <main>
-      <uv-navbar [brand]="'Acme'" [links]="navLinks" [value]="'product'" [cta]="'Get started'"></uv-navbar>
-      <uv-hero-split [title]="'Ship the interface your product deserves'" [subtitle]="'Copy a block, keep the motion. Every piece works in six frameworks.'" [points]="heroPoints" [cta]="'Start building'"></uv-hero-split>
-      <uv-stats-counters [heading]="'Numbers that matter'" [subtitle]="'What teams see in their first quarter.'" [items]="statList"></uv-stats-counters>
-      <uv-team-grid [title]="'Meet the team'" [subtitle]="'A small team that sweats the details.'" [members]="teamMembers"></uv-team-grid>
-      <uv-logos-cycle [heading]="'Trusted by teams at'" [logos]="logoNames"></uv-logos-cycle>
-      <uv-contact-form [title]="'Talk to us'" [subtitle]="'Questions about Pro, licences or a custom component? We’re happy to help.'" [details]="contactDetails"></uv-contact-form>
-      <uv-footer-columns [brand]="'Acme'" [tagline]="'Interfaces that move the way people expect.'" [columns]="footerColumns" [legal]="'© 2026 Acme Inc. All rights reserved.'"></uv-footer-columns>
+    <main data-template="company" data-uv-scheme="light" [attr.style]="themeStyle">
+      <div data-slot="template-section"><uv-navbar [brand]="'Fieldnote'" [links]="nav" [value]="'about'" [cta]="'Start a project'"></uv-navbar></div>
+      <div data-slot="template-section"><uv-hero-centered [badge]="'Taking two projects for spring'" [title]="'We go and ask the people you are building for'" [subtitle]="'Fieldnote is a four-person research studio. We sit with your users, in their kitchens and clinics and depots, and come back with what to build next.'" [primary]="'Start a project'" [secondary]="'Read our method'"></uv-hero-centered></div>
+      <div data-slot="template-section"><uv-stats-counters [heading]="'Twelve years of fieldwork'" [subtitle]="'Small numbers on purpose: we take six projects a year.'" [items]="numbers"></uv-stats-counters></div>
+      <div data-slot="template-section"><uv-team-grid [title]="'The whole studio'" [subtitle]="'No juniors on your project and nobody you won’t meet.'" [members]="team"></uv-team-grid></div>
+      <div data-slot="template-section"><uv-logos-cycle [heading]="'Recent fieldwork for'" [logos]="clients"></uv-logos-cycle></div>
+      <div data-slot="template-section"><uv-contact-form [title]="'Tell us what you’re trying to learn'" [subtitle]="'A paragraph is plenty. Imogen reads every message herself.'" [details]="contact"></uv-contact-form></div>
+      <div data-slot="template-section"><uv-footer-columns [brand]="'Fieldnote'" [tagline]="'Research studio, London and anywhere with a train station.'" [columns]="footer" [legal]="'© 2026 Fieldnote Research Ltd.'"></uv-footer-columns></div>
     </main>
   `,
 })
 export class CompanyPage {
-  protected readonly contactDetails = contactDetails
-  protected readonly footerColumns = footerColumns
-  protected readonly heroPoints = heroPoints
-  protected readonly logoNames = logoNames
-  protected readonly navLinks = navLinks
-  protected readonly statList = statList
-  protected readonly teamMembers = teamMembers
+  protected readonly clients = clients
+  protected readonly contact = contact
+  protected readonly footer = footer
+  protected readonly nav = nav
+  protected readonly numbers = numbers
+  protected readonly team = team
+  protected readonly themeStyle = themeStyle
 }

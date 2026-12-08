@@ -1,19 +1,67 @@
 // Generated from registry/templates.mjs: edit it, then run `pnpm generate`.
-import { mount as B0 } from './navbar'
-import { mount as B1 } from './hero-split'
-import { mount as B2 } from './stats-counters'
-import { mount as B3 } from './team-grid'
-import { mount as B4 } from './logos-cycle'
-import { mount as B5 } from './contact-form'
-import { mount as B6 } from './footer-columns'
+import { defineNavbar } from '@registry/web/navbar'
+import { defineHeroCentered } from '@registry/web/hero-centered'
+import { defineStatsCounters } from '@registry/web/stats-counters'
+import { defineTeamGrid } from '@registry/web/team-grid'
+import { defineLogosCycle } from '@registry/web/logos-cycle'
+import { defineContactForm } from '@registry/web/contact-form'
+import { defineFooterColumns } from '@registry/web/footer-columns'
+import { clients, contact, footer, nav, numbers, team, themeStyle } from '../template-content/company'
+
+// Company and team: Fieldnote, a small research studio: an editorial about page in serif type and forest green, with the numbers that count up, the four people, the clients and a way to write to them.
+const section = (el: HTMLElement) => {
+  const wrap = document.createElement('div')
+  wrap.dataset.slot = 'template-section'
+  wrap.append(el)
+  return wrap
+}
 
 export function mount(root: HTMLElement) {
+  const main = document.createElement('main')
+  main.dataset.template = 'company'
+  main.dataset.uvScheme = 'light'
+  main.setAttribute('style', themeStyle)
+  defineNavbar()
+  const b0 = document.createElement('uv-navbar')
+  Object.assign(b0, { brand: 'Fieldnote' })
+  Object.assign(b0, { links: nav })
+  Object.assign(b0, { value: 'about' })
+  Object.assign(b0, { cta: 'Start a project' })
+  defineHeroCentered()
+  const b1 = document.createElement('uv-hero-centered')
+  Object.assign(b1, { badge: 'Taking two projects for spring' })
+  Object.assign(b1, { title: 'We go and ask the people you are building for' })
+  Object.assign(b1, { subtitle: 'Fieldnote is a four-person research studio. We sit with your users, in their kitchens and clinics and depots, and come back with what to build next.' })
+  Object.assign(b1, { primary: 'Start a project' })
+  Object.assign(b1, { secondary: 'Read our method' })
+  defineStatsCounters()
+  const b2 = document.createElement('uv-stats-counters')
+  Object.assign(b2, { heading: 'Twelve years of fieldwork' })
+  Object.assign(b2, { subtitle: 'Small numbers on purpose: we take six projects a year.' })
+  Object.assign(b2, { items: numbers })
+  defineTeamGrid()
+  const b3 = document.createElement('uv-team-grid')
+  Object.assign(b3, { title: 'The whole studio' })
+  Object.assign(b3, { subtitle: 'No juniors on your project and nobody you won’t meet.' })
+  Object.assign(b3, { members: team })
+  defineLogosCycle()
+  const b4 = document.createElement('uv-logos-cycle')
+  Object.assign(b4, { heading: 'Recent fieldwork for' })
+  Object.assign(b4, { logos: clients })
+  defineContactForm()
+  const b5 = document.createElement('uv-contact-form')
+  Object.assign(b5, { title: 'Tell us what you’re trying to learn' })
+  Object.assign(b5, { subtitle: 'A paragraph is plenty. Imogen reads every message herself.' })
+  Object.assign(b5, { details: contact })
+  defineFooterColumns()
+  const b6 = document.createElement('uv-footer-columns')
+  Object.assign(b6, { brand: 'Fieldnote' })
+  Object.assign(b6, { tagline: 'Research studio, London and anywhere with a train station.' })
+  Object.assign(b6, { columns: footer })
+  Object.assign(b6, { legal: '© 2026 Fieldnote Research Ltd.' })
+  main.append(section(b0), section(b1), section(b2), section(b3), section(b4), section(b5), section(b6))
   const page = document.createElement('div')
   page.dataset.slot = 'template-page'
+  page.append(main)
   root.append(page)
-  for (const m of [B0, B1, B2, B3, B4, B5, B6]) {
-    const part = document.createElement('div')
-    page.append(part)
-    m(part)
-  }
 }

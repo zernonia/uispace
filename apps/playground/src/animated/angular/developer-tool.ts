@@ -1,30 +1,47 @@
 // Generated from registry/templates.mjs: edit it, then run `pnpm generate`.
 import { Component } from '@angular/core'
-import { Example as B0 } from './navbar'
-import { Example as B1 } from './hero-terminal'
-import { Example as B2 } from './features-steps'
-import { Example as B3 } from './features-bento'
-import { Example as B4 } from './integrations-grid'
-import { Example as B5 } from './pricing-slider'
-import { Example as B6 } from './testimonials-grid'
-import { Example as B7 } from './cta-email'
-import { Example as B8 } from './footer-columns'
+import { Navbar } from '@registry/angular/navbar'
+import { HeroTerminal } from '@registry/angular/hero-terminal'
+import { LogosMarquee } from '@registry/angular/logos-marquee'
+import { FeaturesSteps } from '@registry/angular/features-steps'
+import { BentoProduct } from '@registry/angular/bento-product'
+import { IntegrationsGrid } from '@registry/angular/integrations-grid'
+import { PricingSlider } from '@registry/angular/pricing-slider'
+import { TestimonialsMarquee } from '@registry/angular/testimonials-marquee'
+import { CtaEmail } from '@registry/angular/cta-email'
+import { FooterColumns } from '@registry/angular/footer-columns'
+import { bento, footer, included, integrations, minutes, nav, steps, teams, testimonials, themeStyle } from '../template-content/developer-tool'
 
+// Developer tool: Kiln, preview deployments for every pull request: a dark, lime-accented page with a terminal hero, three steps, a bento of build stats and a live CLI, integrations and usage pricing.
 @Component({
   selector: 'demo-developer-tool',
-  imports: [B0, B1, B2, B3, B4, B5, B6, B7, B8],
+  imports: [Navbar, HeroTerminal, LogosMarquee, FeaturesSteps, BentoProduct, IntegrationsGrid, PricingSlider, TestimonialsMarquee, CtaEmail, FooterColumns],
   template: `
     <div data-slot="template-page">
-      <demo-navbar></demo-navbar>
-      <demo-hero-terminal></demo-hero-terminal>
-      <demo-features-steps></demo-features-steps>
-      <demo-features-bento></demo-features-bento>
-      <demo-integrations-grid></demo-integrations-grid>
-      <demo-pricing-slider></demo-pricing-slider>
-      <demo-testimonials-grid></demo-testimonials-grid>
-      <demo-cta-email></demo-cta-email>
-      <demo-footer-columns></demo-footer-columns>
+      <main data-template="developer-tool" data-uv-scheme="dark" data-template-look="guides" [attr.style]="themeStyle">
+        <div data-slot="template-section"><uv-navbar [brand]="'kiln'" [links]="nav" [value]="'docs'" [cta]="'Deploy a preview'"></uv-navbar></div>
+        <div data-slot="template-section"><uv-hero-terminal [badge]="'v2 · database branching is here'" [title]="'A preview for every pull request, in 400ms'" [subtitle]="'Kiln boots your branch with its own URL, its own database and real seed data, then tears it down when you merge.'" [command]="'npx kiln init'" [primary]="'Read the quickstart'"></uv-hero-terminal></div>
+        <div data-slot="template-section"><uv-logos-marquee [heading]="'Shipping previews at'" [logos]="teams"></uv-logos-marquee></div>
+        <div data-slot="template-section"><uv-features-steps [title]="'Three commands. Then you forget it exists.'" [subtitle]="'No YAML, no dashboards to babysit.'" [items]="steps"></uv-features-steps></div>
+        <div data-slot="template-section"><uv-bento-product [eyebrow]="'Under the hood'" [title]="'Fast because it remembers'" [cards]="bento" [subtitle]="'Every build warms the cache for the next one.'"></uv-bento-product></div>
+        <div data-slot="template-section"><uv-integrations-grid [title]="'Plugs into the stack you have'" [subtitle]="'Git hosts, databases, issue trackers and the tools that test it all.'" [items]="integrations"></uv-integrations-grid></div>
+        <div data-slot="template-section"><uv-pricing-slider [title]="'Pay for build minutes, nothing else'" [subtitle]="'Previews, seats and database branches are unlimited on every plan.'" [unit]="'build minutes a month'" [stops]="minutes" [index]="2" [features]="included"></uv-pricing-slider></div>
+        <div data-slot="template-section"><uv-testimonials-marquee [title]="'Reviewers click links now'" [items]="testimonials"></uv-testimonials-marquee></div>
+        <div data-slot="template-section"><uv-cta-email [title]="'Get the changelog, monthly'" [subtitle]="'What shipped, what broke and what we learned. No marketing.'" [placeholder]="'you@company.dev'" [button]="'Subscribe'"></uv-cta-email></div>
+        <div data-slot="template-section"><uv-footer-columns [brand]="'kiln'" [tagline]="'Preview deployments for every pull request.'" [columns]="footer" [legal]="'© 2026 Kiln Systems, Inc.'"></uv-footer-columns></div>
+      </main>
     </div>
   `,
 })
-export class Example {}
+export class Example {
+  protected readonly bento = bento
+  protected readonly footer = footer
+  protected readonly included = included
+  protected readonly integrations = integrations
+  protected readonly minutes = minutes
+  protected readonly nav = nav
+  protected readonly steps = steps
+  protected readonly teams = teams
+  protected readonly testimonials = testimonials
+  protected readonly themeStyle = themeStyle
+}

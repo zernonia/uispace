@@ -2,57 +2,75 @@ import { defineBannerAnnouncement } from './components/uiverse/banner-announceme
 import { defineNavbar } from './components/uiverse/navbar'
 import { defineHeroCentered } from './components/uiverse/hero-centered'
 import { defineCtaCountdown } from './components/uiverse/cta-countdown'
+import { defineFeaturesShowcase } from './components/uiverse/features-showcase'
 import { defineFeaturesAlternating } from './components/uiverse/features-alternating'
 import { defineTestimonialsMarquee } from './components/uiverse/testimonials-marquee'
 import { defineFaqSearch } from './components/uiverse/faq-search'
 import { defineFooterColumns } from './components/uiverse/footer-columns'
-import { faqs, featureRows, footerColumns, navLinks, testimonials } from './content'
+import { details, faqs, footer, nav, screens, testimonials, themeStyle } from './content'
 
-// Product launch: A launch page that counts down: announcement bar, centred hero, countdown, features in alternating rows, a testimonial marquee and searchable FAQs.
+// Product launch: Halo 2.0, a calendar app’s launch: warm and rounded, with a countdown, screens of the new app sliding in, the details in alternating rows, voices from the beta and searchable FAQs.
+const section = (el: HTMLElement) => {
+  const wrap = document.createElement('div')
+  wrap.dataset.slot = 'template-section'
+  wrap.append(el)
+  return wrap
+}
+
 export function mountProductLaunchPage(root: HTMLElement) {
   const main = document.createElement('main')
+  main.dataset.template = 'product-launch'
+  main.dataset.uvScheme = 'light'
+  main.setAttribute('style', themeStyle)
   defineBannerAnnouncement()
   const b0 = document.createElement('uv-banner-announcement')
-  Object.assign(b0, { tag: 'New' })
-  Object.assign(b0, { text: 'Twenty new blocks just landed, from pricing sliders to cookie notices.' })
-  Object.assign(b0, { link: 'See what’s new' })
+  Object.assign(b0, { tag: 'Beta' })
+  Object.assign(b0, { text: '12,000 people have tried Halo 2.0 early. Join the last beta cohort this week.' })
+  Object.assign(b0, { link: 'Join the beta' })
   defineNavbar()
   const b1 = document.createElement('uv-navbar')
-  Object.assign(b1, { brand: 'Acme' })
-  Object.assign(b1, { links: navLinks })
-  Object.assign(b1, { value: 'product' })
-  Object.assign(b1, { cta: 'Get started' })
+  Object.assign(b1, { brand: 'Halo' })
+  Object.assign(b1, { links: nav })
+  Object.assign(b1, { value: 'whats-new' })
+  Object.assign(b1, { cta: 'Get notified' })
   defineHeroCentered()
   const b2 = document.createElement('uv-hero-centered')
-  Object.assign(b2, { badge: '50 Pro shaders are here' })
-  Object.assign(b2, { title: 'Motion that feels native, in every framework' })
-  Object.assign(b2, { subtitle: 'One behaviour core and generated adapters for React, Vue, Svelte, Solid, Angular and Web Components.' })
-  Object.assign(b2, { primary: 'Browse components' })
-  Object.assign(b2, { secondary: 'Read the docs' })
+  Object.assign(b2, { badge: 'Halo 2.0 · rebuilt from scratch' })
+  Object.assign(b2, { title: 'A calendar that protects your time' })
+  Object.assign(b2, { subtitle: 'Halo 2.0 moves meetings around your focus, finds times across time zones and hands you a three-line brief every morning.' })
+  Object.assign(b2, { primary: 'Get notified at launch' })
+  Object.assign(b2, { secondary: 'Watch the film' })
   defineCtaCountdown()
   const b3 = document.createElement('uv-cta-countdown')
-  Object.assign(b3, { title: 'uiverse Pro 2.0 launches soon' })
-  Object.assign(b3, { subtitle: 'Forty new WebGL scenes and a block builder. Get a reminder when it’s out.' })
+  Object.assign(b3, { title: 'Halo 2.0 is almost here' })
+  Object.assign(b3, { subtitle: 'Free for everyone on Halo 1. We’ll email you the minute it’s live, and never again unless you ask.' })
   Object.assign(b3, { until: Date.now() + 3 * 864e5 + 5 * 36e5 + 17 * 6e4 })
+  defineFeaturesShowcase()
+  const b4 = document.createElement('uv-features-showcase')
+  Object.assign(b4, { eyebrow: 'What’s new' })
+  Object.assign(b4, { title: 'Three things your calendar never did' })
+  Object.assign(b4, { subtitle: 'Pick one, or let it play.' })
+  Object.assign(b4, { items: screens })
+  Object.assign(b4, { interval: 5000 })
   defineFeaturesAlternating()
-  const b4 = document.createElement('uv-features-alternating')
-  Object.assign(b4, { heading: 'Built for the details' })
-  Object.assign(b4, { items: featureRows })
+  const b5 = document.createElement('uv-features-alternating')
+  Object.assign(b5, { heading: 'And it gets out of the way' })
+  Object.assign(b5, { items: details })
   defineTestimonialsMarquee()
-  const b5 = document.createElement('uv-testimonials-marquee')
-  Object.assign(b5, { title: 'Loved by people who ship' })
-  Object.assign(b5, { items: testimonials })
+  const b6 = document.createElement('uv-testimonials-marquee')
+  Object.assign(b6, { title: 'From the beta' })
+  Object.assign(b6, { items: testimonials })
   defineFaqSearch()
-  const b6 = document.createElement('uv-faq-search')
-  Object.assign(b6, { title: 'How can we help?' })
-  Object.assign(b6, { subtitle: 'Search the questions people ask most.' })
-  Object.assign(b6, { items: faqs })
+  const b7 = document.createElement('uv-faq-search')
+  Object.assign(b7, { title: 'Questions about 2.0' })
+  Object.assign(b7, { subtitle: 'Search, or ask us on launch day.' })
+  Object.assign(b7, { items: faqs })
   defineFooterColumns()
-  const b7 = document.createElement('uv-footer-columns')
-  Object.assign(b7, { brand: 'Acme' })
-  Object.assign(b7, { tagline: 'Interfaces that move the way people expect.' })
-  Object.assign(b7, { columns: footerColumns })
-  Object.assign(b7, { legal: '© 2026 Acme Inc. All rights reserved.' })
-  main.append(b0, b1, b2, b3, b4, b5, b6, b7)
+  const b8 = document.createElement('uv-footer-columns')
+  Object.assign(b8, { brand: 'Halo' })
+  Object.assign(b8, { tagline: 'The calendar that protects your time.' })
+  Object.assign(b8, { columns: footer })
+  Object.assign(b8, { legal: '© 2026 Halo Calendar Co.' })
+  main.append(section(b0), section(b1), section(b2), section(b3), section(b4), section(b5), section(b6), section(b7), section(b8))
   root.append(main)
 }

@@ -1,29 +1,29 @@
 <script lang="ts">
-  // SaaS landing page: A complete product landing page: announcement, hero with a rotating word, logos, features as tabs, stats, testimonials, pricing, FAQ and a closing CTA.
+  // SaaS landing page: Tally, invoicing for small studios: a hero with the real app in it, features whose screens slide in, a bento of live product moments, reviews, pricing and FAQ, framed by hairline layout guides.
   import BannerAnnouncement from './components/uiverse/banner-announcement.svelte'
   import Navbar from './components/uiverse/navbar.svelte'
-  import HeroRotating from './components/uiverse/hero-rotating.svelte'
+  import HeroProduct from './components/uiverse/hero-product.svelte'
   import LogosMarquee from './components/uiverse/logos-marquee.svelte'
-  import FeaturesTabs from './components/uiverse/features-tabs.svelte'
-  import StatsCards from './components/uiverse/stats-cards.svelte'
-  import TestimonialsCarousel from './components/uiverse/testimonials-carousel.svelte'
+  import FeaturesShowcase from './components/uiverse/features-showcase.svelte'
+  import BentoProduct from './components/uiverse/bento-product.svelte'
+  import TestimonialsGrid from './components/uiverse/testimonials-grid.svelte'
   import PricingToggle from './components/uiverse/pricing-toggle.svelte'
   import FaqSplit from './components/uiverse/faq-split.svelte'
   import CtaBanner from './components/uiverse/cta-banner.svelte'
   import FooterColumns from './components/uiverse/footer-columns.svelte'
-  import { faqs, featureTabs, footerColumns, heroWords, logoNames, navLinks, plans, statCards, testimonials } from './content'
+  import { app, bento, faqs, footer, nav, plans, reviews, showcase, studios, themeStyle } from './content'
 </script>
 
-<main>
-  <BannerAnnouncement tag={'New'} text={'Twenty new blocks just landed, from pricing sliders to cookie notices.'} link={'See what’s new'} />
-  <Navbar brand={'Acme'} links={navLinks} value={'product'} cta={'Get started'} />
-  <HeroRotating title={'Build interfaces that'} words={heroWords} subtitle={'Components with real springs and gestures, for React, Vue, Svelte, Solid, Angular and the web.'} secondary={'Read the docs'} />
-  <LogosMarquee heading={'Trusted by teams shipping every day'} logos={logoNames} />
-  <FeaturesTabs title={'One library, every surface'} subtitle={'Pick a tab or let it play.'} items={featureTabs} />
-  <StatsCards items={statCards} />
-  <TestimonialsCarousel heading={'Loved by people who ship'} items={testimonials} />
-  <PricingToggle title={'Simple pricing'} subtitle={'Start free. Upgrade when your team grows.'} plans={plans} />
-  <FaqSplit title={'Questions, answered'} subtitle={'Can’t find what you need? Write to us and a person will reply.'} items={faqs} />
-  <CtaBanner title={'Ship motion you’re proud of'} subtitle={'Start with the open components today. Upgrade to Pro when you want the WebGL scenes.'} primary={'Start building'} secondary={'Talk to us'} />
-  <FooterColumns brand={'Acme'} tagline={'Interfaces that move the way people expect.'} columns={footerColumns} legal={'© 2026 Acme Inc. All rights reserved.'} />
+<main data-template="saas-landing" data-uv-scheme="light" data-template-look="guides" style={themeStyle}>
+  <div data-slot="template-section"><BannerAnnouncement tag={'New'} text={'Bank matching now handles split payments.'} link={'Read how'} /></div>
+  <div data-slot="template-section"><Navbar brand={'Tally'} links={nav} value={'product'} cta={'Start free'} /></div>
+  <div data-slot="template-section"><HeroProduct badge={'Invoices now chase themselves'} title={'Get paid before the coffee gets cold'} highlight={'coffee gets cold'} subtitle={'Tally sends the invoice, nudges the client on day three and matches the payment when it lands, so the studio can get back to the work.'} primary={'Start a free month'} secondary={'See it in 90 seconds'} note={'No card needed. Leave by deleting your account.'} app={app} /></div>
+  <div data-slot="template-section"><LogosMarquee heading={'2,400 studios send their invoices with Tally'} logos={studios} /></div>
+  <div data-slot="template-section"><FeaturesShowcase eyebrow={'Inside Tally'} title={'Everything between “sent” and “paid”'} subtitle={'Four screens you will actually use. The rest of the app stays out of your way.'} items={showcase} /></div>
+  <div data-slot="template-section"><BentoProduct eyebrow={'Why studios switch'} title={'Less admin. Same clients, fewer awkward emails.'} cards={bento} /></div>
+  <div data-slot="template-section"><TestimonialsGrid title={'Studios that stopped chasing'} subtitle={'From one-person illustration studios to twelve-seat agencies.'} items={reviews} /></div>
+  <div data-slot="template-section"><PricingToggle title={'Priced like a tool, not a tax'} subtitle={'Free for your first five invoices a month. No fees on bank transfers, ever.'} plans={plans} /></div>
+  <div data-slot="template-section"><FaqSplit title={'Before you switch'} subtitle={'Still unsure? Email hello@tally.studio and a person who builds Tally will answer.'} items={faqs} /></div>
+  <div data-slot="template-section"><CtaBanner title={'Send your next invoice from Tally'} subtitle={'Import your clients in two minutes. Your first month on Studio is on us.'} primary={'Start a free month'} secondary={'Book a walkthrough'} /></div>
+  <div data-slot="template-section"><FooterColumns brand={'Tally'} tagline={'Invoicing for studios who would rather be making things.'} columns={footer} legal={'© 2026 Tally Labs Ltd. Made in Bristol.'} /></div>
 </main>

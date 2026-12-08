@@ -1,0 +1,95 @@
+/* Whole pages (the templates): the page carries its brand's look on <main data-template>, with
+   optional hairline layout guides between sections and an app layout with a sidebar. */
+@layer uiverse {
+  [data-template] {
+    display: block;
+    min-height: 100%;
+    background: var(--ui-background);
+    color: var(--ui-foreground);
+    font-family: var(--ui-font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  [data-template-look="guides"] [data-slot="template-section"] {
+    --guide: color-mix(in oklab, var(--ui-foreground) 9%, transparent);
+    --plus: color-mix(in oklab, var(--ui-foreground) 34%, transparent);
+    --edge: min(36rem, 50% - 18px);
+    position: relative;
+    isolation: isolate;
+    border-top: 1px solid var(--guide);
+
+    &:first-child {
+      border-top: 0;
+    }
+
+    /* Two vertical guides at the content's edges, the whole height of the page. */
+    &::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+      background:
+        linear-gradient(var(--guide), var(--guide)) calc(50% - var(--edge)) 0 / 1px 100% no-repeat,
+        linear-gradient(var(--guide), var(--guide)) calc(50% + var(--edge)) 0 / 1px 100% no-repeat;
+    }
+
+    /* + marks where the guides cross the line between sections. */
+    &:not(:first-child)::after {
+      content: "";
+      position: absolute;
+      top: -6px;
+      left: 0;
+      right: 0;
+      z-index: 2;
+      height: 11px;
+      pointer-events: none;
+      background:
+        linear-gradient(var(--plus), var(--plus)) calc(50% - var(--edge) - 5px) 5px / 11px 1px no-repeat,
+        linear-gradient(var(--plus), var(--plus)) calc(50% - var(--edge)) 0 / 1px 11px no-repeat,
+        linear-gradient(var(--plus), var(--plus)) calc(50% + var(--edge) - 5px) 5px / 11px 1px no-repeat,
+        linear-gradient(var(--plus), var(--plus)) calc(50% + var(--edge)) 0 / 1px 11px no-repeat;
+    }
+  }
+
+  /* App layout: a sidebar beside the sections, which sit tighter, like a dashboard. */
+  [data-template-layout="app"] {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+
+  [data-slot="template-aside"] {
+    position: sticky;
+    top: 0;
+    align-self: start;
+    height: 100dvh;
+    max-height: 100%;
+    border-right: 1px solid var(--ui-border);
+    background: color-mix(in oklab, var(--ui-muted) 40%, var(--ui-background));
+
+    & > *,
+    & > * > [data-slot="sidebar"] {
+      height: 100%;
+    }
+  }
+
+  [data-slot="template-main"] {
+    min-width: 0;
+    padding: 12px 0 32px;
+
+    & [data-block] {
+      padding: 16px clamp(16px, 3cqi, 32px);
+    }
+
+    & [data-slot="dashboard-kpis"] > [data-slot="dashboard-heading"] {
+      color: var(--ui-foreground);
+      font-size: clamp(1.25rem, 2.4cqi, 1.6rem) !important;
+      letter-spacing: -0.025em !important;
+    }
+
+    & :is([data-slot="dashboard-kpis-list"], [data-slot="dashboard-revenue-layout"], [data-slot="dashboard-traffic-layout"]),
+    & [data-slot="dashboard-kpis"] > [data-slot="dashboard-heading"] {
+      max-width: none;
+    }
+  }
+}

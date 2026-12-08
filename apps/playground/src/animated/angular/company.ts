@@ -1,26 +1,38 @@
 // Generated from registry/templates.mjs: edit it, then run `pnpm generate`.
 import { Component } from '@angular/core'
-import { Example as B0 } from './navbar'
-import { Example as B1 } from './hero-split'
-import { Example as B2 } from './stats-counters'
-import { Example as B3 } from './team-grid'
-import { Example as B4 } from './logos-cycle'
-import { Example as B5 } from './contact-form'
-import { Example as B6 } from './footer-columns'
+import { Navbar } from '@registry/angular/navbar'
+import { HeroCentered } from '@registry/angular/hero-centered'
+import { StatsCounters } from '@registry/angular/stats-counters'
+import { TeamGrid } from '@registry/angular/team-grid'
+import { LogosCycle } from '@registry/angular/logos-cycle'
+import { ContactForm } from '@registry/angular/contact-form'
+import { FooterColumns } from '@registry/angular/footer-columns'
+import { clients, contact, footer, nav, numbers, team, themeStyle } from '../template-content/company'
 
+// Company and team: Fieldnote, a small research studio: an editorial about page in serif type and forest green, with the numbers that count up, the four people, the clients and a way to write to them.
 @Component({
   selector: 'demo-company',
-  imports: [B0, B1, B2, B3, B4, B5, B6],
+  imports: [Navbar, HeroCentered, StatsCounters, TeamGrid, LogosCycle, ContactForm, FooterColumns],
   template: `
     <div data-slot="template-page">
-      <demo-navbar></demo-navbar>
-      <demo-hero-split></demo-hero-split>
-      <demo-stats-counters></demo-stats-counters>
-      <demo-team-grid></demo-team-grid>
-      <demo-logos-cycle></demo-logos-cycle>
-      <demo-contact-form></demo-contact-form>
-      <demo-footer-columns></demo-footer-columns>
+      <main data-template="company" data-uv-scheme="light" [attr.style]="themeStyle">
+        <div data-slot="template-section"><uv-navbar [brand]="'Fieldnote'" [links]="nav" [value]="'about'" [cta]="'Start a project'"></uv-navbar></div>
+        <div data-slot="template-section"><uv-hero-centered [badge]="'Taking two projects for spring'" [title]="'We go and ask the people you are building for'" [subtitle]="'Fieldnote is a four-person research studio. We sit with your users, in their kitchens and clinics and depots, and come back with what to build next.'" [primary]="'Start a project'" [secondary]="'Read our method'"></uv-hero-centered></div>
+        <div data-slot="template-section"><uv-stats-counters [heading]="'Twelve years of fieldwork'" [subtitle]="'Small numbers on purpose: we take six projects a year.'" [items]="numbers"></uv-stats-counters></div>
+        <div data-slot="template-section"><uv-team-grid [title]="'The whole studio'" [subtitle]="'No juniors on your project and nobody you won’t meet.'" [members]="team"></uv-team-grid></div>
+        <div data-slot="template-section"><uv-logos-cycle [heading]="'Recent fieldwork for'" [logos]="clients"></uv-logos-cycle></div>
+        <div data-slot="template-section"><uv-contact-form [title]="'Tell us what you’re trying to learn'" [subtitle]="'A paragraph is plenty. Imogen reads every message herself.'" [details]="contact"></uv-contact-form></div>
+        <div data-slot="template-section"><uv-footer-columns [brand]="'Fieldnote'" [tagline]="'Research studio, London and anywhere with a train station.'" [columns]="footer" [legal]="'© 2026 Fieldnote Research Ltd.'"></uv-footer-columns></div>
+      </main>
     </div>
   `,
 })
-export class Example {}
+export class Example {
+  protected readonly clients = clients
+  protected readonly contact = contact
+  protected readonly footer = footer
+  protected readonly nav = nav
+  protected readonly numbers = numbers
+  protected readonly team = team
+  protected readonly themeStyle = themeStyle
+}
