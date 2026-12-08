@@ -2,7 +2,7 @@
 // A glowing floor grid to the horizon; it lights up near the pointer and a click sends a ring across it.
 // <uv-neon-grid>: set `colors`, `speed` as properties, listen for  (the event's detail); children fill the content.
 import { createNeonGrid } from '@uiverse/pro/neon-grid'
-import { attr, keyed, slotted, toggle } from '@uiverse/web/render'
+import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
 
 export class NeonGridElement extends HTMLElement {
 

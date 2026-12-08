@@ -2,7 +2,7 @@
 // Drag a row by its handle; the others slide aside, and everything springs into its new place. Alt+Arrow moves a row too.
 // <uv-sortable-list>: set `items` as properties, listen for "reorder" (the event's detail).
 import { createSortableList, type SortableItem } from '@uiverse/core/sortable-list'
-import { attr, keyed, slotted, toggle } from '@uiverse/web/render'
+import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
 
 export class SortableListElement extends HTMLElement {
 
@@ -47,7 +47,7 @@ export class SortableListElement extends HTMLElement {
         item = next
         attr(n2, 'data-id', item.id)
         attr(n3, 'aria-label', 'Move ' + item.label + ' (Alt+Arrow keys)')
-        n5.data = String((item.label) ?? '')
+        n5.data = text(item.label)
       }
       update(item)
       return { node: n2, update }

@@ -2,7 +2,7 @@
 // Overlapping avatars that fan out on hover, with a count for the rest.
 // <uv-avatar-stack>: set `items`, `max` as properties, listen for  (the event's detail).
 import { createAvatarStack, type Avatar } from '@uiverse/core/avatar-stack'
-import { attr, keyed, slotted, toggle } from '@uiverse/web/render'
+import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
 
 export class AvatarStackElement extends HTMLElement {
 
@@ -48,8 +48,8 @@ export class AvatarStackElement extends HTMLElement {
         person = next
         attr(n2, 'title', person.name)
         attr(n2, 'aria-label', person.name)
-        n2.style.setProperty('--avatar-color', String((person.color) ?? ''))
-        n3.data = String((person.initials) ?? '')
+        n2.style.setProperty('--avatar-color', text(person.color))
+        n3.data = text(person.initials)
       }
       update(person)
       return { node: n2, update }
@@ -62,7 +62,7 @@ export class AvatarStackElement extends HTMLElement {
       const n6 = document.createTextNode('')
       n5.append(n6)
       return { nodes: [n5], update: () => {
-        n6.data = String((state.moreLabel) ?? '')
+        n6.data = text(state.moreLabel)
       } }
     }, undefined)
     n0.append(n4)

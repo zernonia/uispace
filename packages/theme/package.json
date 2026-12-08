@@ -16,7 +16,8 @@
     "./controls.css": "./src/controls.css",
     "./surfaces.css": "./src/surfaces.css",
     "./extras.css": "./src/extras.css",
-    "./animated.css": "./src/animated.css"
+    "./animated.css": "./src/animated.css",
+    "./ui.css": "./src/ui.css"
   },
   "scripts": {
     "springs": "node scripts/springs.mjs"

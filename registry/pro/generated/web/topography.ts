@@ -2,7 +2,7 @@
 // An animated contour map with heavier index lines; the pointer raises a hill, holding raises it higher.
 // <uv-topography>: set `colors`, `speed` as properties, listen for  (the event's detail); children fill the content.
 import { createTopography } from '@uiverse/pro/topography'
-import { attr, keyed, slotted, toggle } from '@uiverse/web/render'
+import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
 
 export class TopographyElement extends HTMLElement {
 

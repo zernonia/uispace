@@ -2,7 +2,7 @@
 // A list whose rows show a preview card that trails the pointer and leans with its speed.
 // <uv-hover-preview>: set `items` as properties, listen for  (the event's detail).
 import { createHoverPreview, type PreviewItem } from '@uiverse/core/hover-preview'
-import { attr, keyed, slotted, toggle } from '@uiverse/web/render'
+import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
 
 export class HoverPreviewElement extends HTMLElement {
 
@@ -47,7 +47,7 @@ export class HoverPreviewElement extends HTMLElement {
         const n8 = document.createTextNode('')
         n7.append(n8)
         return { nodes: [n7], update: () => {
-          n8.data = String((item.meta) ?? '')
+          n8.data = text(item.meta)
         } }
       }, undefined)
       n3.append(n6)
@@ -55,7 +55,7 @@ export class HoverPreviewElement extends HTMLElement {
         item = next
         attr(n3, 'data-id', item.id)
         attr(n3, 'data-active', state.active?.id === item.id ? '' : undefined)
-        n5.data = String((item.title) ?? '')
+        n5.data = text(item.title)
         n6show(Boolean(item.meta))
       }
       update(item)
@@ -73,8 +73,8 @@ export class HoverPreviewElement extends HTMLElement {
       state = controller.getState()
       n2list(state.items)
       attr(n9, 'data-open', state.open ? '' : undefined)
-      n9.style.setProperty('--preview-color', String((state.current.color) ?? ''))
-      n10.data = String((state.current.title) ?? '')
+      n9.style.setProperty('--preview-color', text(state.current.color))
+      n10.data = text(state.current.title)
     }
     update()
     this.replaceChildren(n0)

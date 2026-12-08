@@ -2,7 +2,7 @@
 // A black hole with a glowing accretion disk lensed over its shadow; drag it across the stars, hold to feed it.
 // <uv-black-hole>: set `colors`, `speed` as properties, listen for  (the event's detail); children fill the content.
 import { createBlackHole } from '@uiverse/pro/black-hole'
-import { attr, keyed, slotted, toggle } from '@uiverse/web/render'
+import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
 
 export class BlackHoleElement extends HTMLElement {
 

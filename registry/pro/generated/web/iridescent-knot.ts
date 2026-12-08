@@ -2,7 +2,7 @@
 // A torus knot in thin-film colours, like oil on chrome; the pointer tilts it and holding winds it up.
 // <uv-iridescent-knot>: set `colors`, `speed` as properties, listen for  (the event's detail); children fill the content.
 import { createIridescentKnot } from '@uiverse/pro/iridescent-knot'
-import { attr, keyed, slotted, toggle } from '@uiverse/web/render'
+import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
 
 export class IridescentKnotElement extends HTMLElement {
 

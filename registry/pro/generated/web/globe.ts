@@ -2,7 +2,7 @@
 // A WebGL globe of dots that turns on its own; drag to spin it and it keeps your spin before easing back.
 // <uv-globe>: set `color`, `speed` as properties, listen for  (the event's detail).
 import { createGlobe } from '@uiverse/pro/globe'
-import { attr, keyed, slotted, toggle } from '@uiverse/web/render'
+import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
 
 export class GlobeElement extends HTMLElement {
 

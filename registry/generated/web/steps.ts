@@ -2,7 +2,7 @@
 // Numbered steps; the line fills toward the current one and finished steps pop a check.
 // <uv-steps>: set `items`, `current` as properties, listen for  (the event's detail).
 import { createSteps, type Step } from '@uiverse/core/steps'
-import { attr, keyed, slotted, toggle } from '@uiverse/web/render'
+import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
 
 export class StepsElement extends HTMLElement {
 
@@ -59,8 +59,8 @@ export class StepsElement extends HTMLElement {
         step = next
         attr(n3, 'data-status', step.status)
         attr(n3, 'aria-current', step.status === 'current' ? 'step' : undefined)
-        n5.data = String((step.number) ?? '')
-        n7.data = String((step.label) ?? '')
+        n5.data = text(step.number)
+        n7.data = text(step.label)
       }
       update(step)
       return { node: n3, update }

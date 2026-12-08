@@ -2,7 +2,7 @@
 // Stars rushing past; the pointer steers, and holding it down engages warp.
 // <uv-starfield>: set `color` as properties, listen for  (the event's detail); children fill the content.
 import { createStarfield } from '@uiverse/pro/starfield'
-import { attr, keyed, slotted, toggle } from '@uiverse/web/render'
+import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
 
 export class StarfieldElement extends HTMLElement {
 

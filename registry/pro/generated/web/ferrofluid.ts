@@ -2,7 +2,7 @@
 // A glossy drop of magnetic fluid growing spikes toward the pointer; holding pulls harder.
 // <uv-ferrofluid>: set `colors`, `speed` as properties, listen for  (the event's detail); children fill the content.
 import { createFerrofluid } from '@uiverse/pro/ferrofluid'
-import { attr, keyed, slotted, toggle } from '@uiverse/web/render'
+import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
 
 export class FerrofluidElement extends HTMLElement {
 

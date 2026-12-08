@@ -1,0 +1,38 @@
+// Generated from registry/empty/empty.spec.mjs: edit the spec, then run `pnpm generate`.
+// The state shown when there is nothing yet: an icon, a title, a line and actions.
+import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
+import type { JSX } from '@solidjs/web'
+import { createEmpty } from '@uiverse/core/empty'
+
+export interface EmptyProps {
+
+  icon?: JSX.Element
+  title?: JSX.Element
+  children?: JSX.Element
+  actions?: JSX.Element
+}
+
+export function Empty(props: EmptyProps) {
+  const controller = createEmpty({
+  })
+  const [state, setState] = createSignal(controller.getState())
+  const unsubscribe = controller.subscribe(() => setState(controller.getState()))
+  let root!: HTMLElementTagNameMap['div']
+
+  onSettled(() => {
+    controller.mount(root)
+    return () => {
+      unsubscribe()
+      controller.destroy()
+    }
+  })
+
+  return (
+    <div data-slot="empty" ref={root}>
+      <div data-slot="empty-media" aria-hidden="true">{props.icon}</div>
+      <div data-slot="empty-title">{props.title}</div>
+      <div data-slot="empty-description">{props.children}</div>
+      <div data-slot="empty-actions">{props.actions}</div>
+    </div>
+  )
+}

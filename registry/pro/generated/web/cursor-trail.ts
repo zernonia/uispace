@@ -2,7 +2,7 @@
 // A glowing ribbon of light that follows the pointer and fades behind it.
 // <uv-cursor-trail>: set `color` as properties, listen for  (the event's detail); children fill the content.
 import { createCursorTrail } from '@uiverse/pro/cursor-trail'
-import { attr, keyed, slotted, toggle } from '@uiverse/web/render'
+import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
 
 export class CursorTrailElement extends HTMLElement {
 

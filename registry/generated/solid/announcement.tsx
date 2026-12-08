@@ -1,0 +1,38 @@
+// Generated from registry/announcement/announcement.spec.mjs: edit the spec, then run `pnpm generate`.
+// A pill that links to news ("New · Pro shaders are here →"), with a light running across it.
+import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
+import type { JSX } from '@solidjs/web'
+import { createAnnouncement } from '@uiverse/core/announcement'
+
+export interface AnnouncementProps {
+  href?: string
+
+  tag?: JSX.Element
+  children?: JSX.Element
+}
+
+export function Announcement(props: AnnouncementProps) {
+  const controller = createAnnouncement({
+    href: props.href,
+  })
+  const [state, setState] = createSignal(controller.getState())
+  const unsubscribe = controller.subscribe(() => setState(controller.getState()))
+  let root!: HTMLElementTagNameMap['a']
+
+  createEffect(() => props.href, (value) => controller.setHref(value))
+  onSettled(() => {
+    controller.mount(root)
+    return () => {
+      unsubscribe()
+      controller.destroy()
+    }
+  })
+
+  return (
+    <a data-slot="announcement" ref={root} href={state().href ?? '#'}>
+      <span data-slot="announcement-tag">{props.tag}</span>
+      <span data-slot="announcement-title">{props.children}</span>
+      <span data-slot="announcement-arrow" aria-hidden="true">→</span>
+    </a>
+  )
+}

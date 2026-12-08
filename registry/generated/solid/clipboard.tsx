@@ -1,0 +1,37 @@
+// Generated from registry/clipboard/clipboard.spec.mjs: edit the spec, then run `pnpm generate`.
+// A value (a command, a key, a link) with a copy button whose icon morphs into a check.
+import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
+import type { JSX } from '@solidjs/web'
+import { createClipboard } from '@uiverse/core/clipboard'
+
+export interface ClipboardProps {
+  value: string
+  onCopied?: (event: { value: string }) => void
+}
+
+export function Clipboard(props: ClipboardProps) {
+  const controller = createClipboard({
+    value: props.value,
+    onCopy: (event) => props.onCopied?.(event),
+  })
+  const [state, setState] = createSignal(controller.getState())
+  const unsubscribe = controller.subscribe(() => setState(controller.getState()))
+  let root!: HTMLElementTagNameMap['div']
+
+  createEffect(() => props.value, (value) => controller.setValue(value))
+  onSettled(() => {
+    controller.mount(root)
+    return () => {
+      unsubscribe()
+      controller.destroy()
+    }
+  })
+
+  return (
+    <div data-slot="clipboard" ref={root} data-copied={state().copied ? '' : undefined}>
+      <code data-slot="clipboard-value">{state().value}</code>
+      <button type="button" data-slot="clipboard-button" aria-label={state().label} onClick={() => controller.copy()}><span data-slot="clipboard-icon" aria-hidden="true"></span></button>
+      <span data-slot="clipboard-status" aria-live="polite">{state().copied ? 'Copied' : ''}</span>
+    </div>
+  )
+}

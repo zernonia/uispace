@@ -1,0 +1,32 @@
+'use client'
+// Generated from registry/announcement/announcement.spec.mjs: edit the spec, then run `pnpm generate`.
+// A pill that links to news ("New · Pro shaders are here →"), with a light running across it.
+import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from 'react'
+import { createAnnouncement } from '@uiverse/core/announcement'
+
+export interface AnnouncementProps {
+  href?: string
+
+  tag?: ReactNode
+  children?: ReactNode
+}
+
+export function Announcement(props: AnnouncementProps) {
+  const [controller] = useState(() => createAnnouncement({ href: props.href }))
+  const state = useSyncExternalStore(controller.subscribe, controller.getState, controller.getState)
+  const root = useRef<HTMLElementTagNameMap['a']>(null)
+
+  useEffect(() => controller.setHref(props.href), [controller, props.href])
+  useEffect(() => {
+    controller.mount(root.current!)
+    return () => controller.destroy()
+  }, [controller])
+
+  return (
+    <a data-slot="announcement" ref={root} href={state.href ?? '#'}>
+      <span data-slot="announcement-tag">{props.tag}</span>
+      <span data-slot="announcement-title">{props.children}</span>
+      <span data-slot="announcement-arrow" aria-hidden="true">→</span>
+    </a>
+  )
+}

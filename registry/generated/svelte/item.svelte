@@ -1,0 +1,39 @@
+<script lang="ts">
+  // Generated from registry/item/item.spec.mjs: edit the spec, then run `pnpm generate`.
+  // A row with media, a title and description, and actions, for lists, settings and results.
+  import { onMount, untrack, type Snippet } from 'svelte'
+  import { createItem } from '@uiverse/core/item'
+
+  let { variant, media, title, children, actions }: {
+    variant?: 'default' | 'outline' | 'muted'
+    media?: Snippet
+    title?: Snippet
+    children?: Snippet
+    actions?: Snippet
+  } = $props()
+
+  const controller = createItem({
+    variant: untrack(() => variant),
+  })
+  let state = $state.raw(controller.getState())
+  const unsubscribe = controller.subscribe(() => (state = controller.getState()))
+  let root: HTMLElement
+
+  $effect(() => controller.setVariant(variant))
+  onMount(() => {
+    controller.mount(root)
+    return () => {
+      unsubscribe()
+      controller.destroy()
+    }
+  })
+</script>
+
+<div data-slot="item" bind:this={root} data-variant={state.variant ?? 'outline'}>
+  <div data-slot="item-media">{@render media?.()}</div>
+  <div data-slot="item-content">
+    <div data-slot="item-title">{@render title?.()}</div>
+    <div data-slot="item-description">{@render children?.()}</div>
+  </div>
+  <div data-slot="item-actions">{@render actions?.()}</div>
+</div>

@@ -2,7 +2,7 @@
 // A honeycomb lighting up in slow waves; cells glow near the pointer and a click sends a shockwave.
 // <uv-hex-grid>: set `colors`, `speed` as properties, listen for  (the event's detail); children fill the content.
 import { createHexGrid } from '@uiverse/pro/hex-grid'
-import { attr, keyed, slotted, toggle } from '@uiverse/web/render'
+import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
 
 export class HexGridElement extends HTMLElement {
 

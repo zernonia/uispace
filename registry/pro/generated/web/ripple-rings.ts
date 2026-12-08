@@ -2,7 +2,7 @@
 // A dark pool where every click drops a stone; rings spread, cross and catch the light.
 // <uv-ripple-rings>: set `colors`, `speed` as properties, listen for  (the event's detail); children fill the content.
 import { createRippleRings } from '@uiverse/pro/ripple-rings'
-import { attr, keyed, slotted, toggle } from '@uiverse/web/render'
+import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
 
 export class RippleRingsElement extends HTMLElement {
 

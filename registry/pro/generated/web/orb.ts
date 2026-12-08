@@ -2,7 +2,7 @@
 // A glossy, slowly churning sphere that turns to face the pointer.
 // <uv-orb>: set `color` as properties, listen for  (the event's detail); children fill the content.
 import { createOrb } from '@uiverse/pro/orb'
-import { attr, keyed, slotted, toggle } from '@uiverse/web/render'
+import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
 
 export class OrbElement extends HTMLElement {
 

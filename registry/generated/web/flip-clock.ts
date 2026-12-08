@@ -2,7 +2,7 @@
 // Split-flap digits for the time (or a countdown); each digit flips down when it changes.
 // <uv-flip-clock>: set `to` as properties, listen for  (the event's detail).
 import { createFlipClock } from '@uiverse/core/flip-clock'
-import { attr, keyed, slotted, toggle } from '@uiverse/web/render'
+import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
 
 export class FlipClockElement extends HTMLElement {
 
@@ -61,10 +61,10 @@ export class FlipClockElement extends HTMLElement {
         n4.append(n11)
         const update = (next: any) => {
           d = next
-          n6.data = String((d.digit) ?? '')
-          n8.data = String((d.previous) ?? '')
-          n10.data = String((d.previous) ?? '')
-          n12.data = String((d.digit) ?? '')
+          n6.data = text(d.digit)
+          n8.data = text(d.previous)
+          n10.data = text(d.previous)
+          n12.data = text(d.digit)
         }
         update(d)
         return { node: n4, update }

@@ -1,0 +1,29 @@
+<script setup lang="ts">
+// Generated from registry/prose/prose.spec.mjs: edit the spec, then run `pnpm generate`.
+// Readable typography for rich text you don't control: headings, lists, quotes, code and tables.
+import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
+import { createProse } from '@uiverse/core/prose'
+
+const props = defineProps<{  }>()
+defineSlots<{ default?(props: {  }): unknown }>()
+
+const controller = createProse({
+})
+const state = shallowRef(controller.getState())
+const unsubscribe = controller.subscribe(() => (state.value = controller.getState()))
+const root = useTemplateRef<HTMLElement>('root')
+
+onMounted(() => controller.mount(root.value!))
+onBeforeUnmount(() => {
+  unsubscribe()
+  controller.destroy()
+})
+</script>
+
+<template>
+  <div data-slot="prose" ref="root">
+    <slot>
+
+    </slot>
+  </div>
+</template>

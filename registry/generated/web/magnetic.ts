@@ -2,7 +2,7 @@
 // Whatever you put inside leans toward a nearby pointer and springs back when it leaves.
 // <uv-magnetic>: set `strength` as properties, listen for  (the event's detail); children fill the content.
 import { createMagnetic } from '@uiverse/core/magnetic'
-import { attr, keyed, slotted, toggle } from '@uiverse/web/render'
+import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
 
 export class MagneticElement extends HTMLElement {
 

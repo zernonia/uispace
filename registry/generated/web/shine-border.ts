@@ -2,7 +2,7 @@
 // A light that runs around the border of whatever is inside.
 // <uv-shine-border>: set  as properties, listen for  (the event's detail); children fill the content.
 import { createShineBorder } from '@uiverse/core/shine-border'
-import { attr, keyed, slotted, toggle } from '@uiverse/web/render'
+import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
 
 export class ShineBorderElement extends HTMLElement {
 

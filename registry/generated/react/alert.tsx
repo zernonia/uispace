@@ -1,0 +1,33 @@
+'use client'
+// Generated from registry/alert/alert.spec.mjs: edit the spec, then run `pnpm generate`.
+// A callout with an optional icon, a title and a description, in five tones.
+import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from 'react'
+import { createAlert, type AlertVariant } from '@uiverse/core/alert'
+
+export interface AlertProps {
+  variant?: AlertVariant
+
+  icon?: ReactNode
+  title?: ReactNode
+  children?: ReactNode
+}
+
+export function Alert(props: AlertProps) {
+  const [controller] = useState(() => createAlert({ variant: props.variant }))
+  const state = useSyncExternalStore(controller.subscribe, controller.getState, controller.getState)
+  const root = useRef<HTMLElementTagNameMap['div']>(null)
+
+  useEffect(() => controller.setVariant(props.variant), [controller, props.variant])
+  useEffect(() => {
+    controller.mount(root.current!)
+    return () => controller.destroy()
+  }, [controller])
+
+  return (
+    <div role="alert" data-slot="alert" ref={root} data-variant={state.variant ?? 'default'}>
+      <span data-slot="alert-icon" aria-hidden="true">{props.icon}</span>
+      <div data-slot="alert-title">{props.title}</div>
+      <div data-slot="alert-description">{props.children}</div>
+    </div>
+  )
+}

@@ -2,7 +2,7 @@
 // A glass globe of lightning tendrils; one reaches for the pointer and holding makes them crackle.
 // <uv-plasma-ball>: set `colors`, `speed` as properties, listen for  (the event's detail); children fill the content.
 import { createPlasmaBall } from '@uiverse/pro/plasma-ball'
-import { attr, keyed, slotted, toggle } from '@uiverse/web/render'
+import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
 
 export class PlasmaBallElement extends HTMLElement {
 

@@ -1,0 +1,33 @@
+// Generated from registry/badge/badge.spec.mjs: edit the spec, then run `pnpm generate`.
+// A small label for status, counts and tags.
+import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
+import type { JSX } from '@solidjs/web'
+import { createBadge, type BadgeVariant } from '@uiverse/core/badge'
+
+export interface BadgeProps {
+  variant?: BadgeVariant
+
+  children?: JSX.Element
+}
+
+export function Badge(props: BadgeProps) {
+  const controller = createBadge({
+    variant: props.variant,
+  })
+  const [state, setState] = createSignal(controller.getState())
+  const unsubscribe = controller.subscribe(() => setState(controller.getState()))
+  let root!: HTMLElementTagNameMap['span']
+
+  createEffect(() => props.variant, (value) => controller.setVariant(value))
+  onSettled(() => {
+    controller.mount(root)
+    return () => {
+      unsubscribe()
+      controller.destroy()
+    }
+  })
+
+  return (
+    <span data-slot="badge" ref={root} data-variant={state().variant ?? 'default'}>{props.children}</span>
+  )
+}

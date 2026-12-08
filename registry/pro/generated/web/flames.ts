@@ -2,7 +2,7 @@
 // A fire licking up from the bottom edge to a white-hot core; it leans toward the pointer, holding stokes it.
 // <uv-flames>: set `colors`, `speed` as properties, listen for  (the event's detail); children fill the content.
 import { createFlames } from '@uiverse/pro/flames'
-import { attr, keyed, slotted, toggle } from '@uiverse/web/render'
+import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
 
 export class FlamesElement extends HTMLElement {
 

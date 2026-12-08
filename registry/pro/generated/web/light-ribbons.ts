@@ -2,7 +2,7 @@
 // Silky ribbons of light weaving and twisting; they bend toward the pointer and dance while held.
 // <uv-light-ribbons>: set `colors`, `speed` as properties, listen for  (the event's detail); children fill the content.
 import { createLightRibbons } from '@uiverse/pro/light-ribbons'
-import { attr, keyed, slotted, toggle } from '@uiverse/web/render'
+import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
 
 export class LightRibbonsElement extends HTMLElement {
 

@@ -2,7 +2,7 @@
 // A sheet of silk rippling in slow folds with a sliding sheen; the pointer dents it, holding sends a wave.
 // <uv-silk>: set `colors`, `speed` as properties, listen for  (the event's detail); children fill the content.
 import { createSilk } from '@uiverse/pro/silk'
-import { attr, keyed, slotted, toggle } from '@uiverse/web/render'
+import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
 
 export class SilkElement extends HTMLElement {
 

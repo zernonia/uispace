@@ -2,7 +2,7 @@
 // An endless row that drifts sideways and eases to a crawl while hovered.
 // <uv-marquee>: set `items`, `speed` as properties, listen for  (the event's detail).
 import { createMarquee } from '@uiverse/core/marquee'
-import { attr, keyed, slotted, toggle } from '@uiverse/web/render'
+import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
 
 export class MarqueeElement extends HTMLElement {
 
@@ -48,7 +48,7 @@ export class MarqueeElement extends HTMLElement {
       const update = (next: any) => {
         entry = next
         attr(n3, 'aria-hidden', entry.copy ? 'true' : undefined)
-        n4.data = String((entry.item) ?? '')
+        n4.data = text(entry.item)
       }
       update(entry)
       return { node: n3, update }

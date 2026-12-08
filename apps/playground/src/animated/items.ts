@@ -116,3 +116,46 @@ export const actions = [
   { id: 'link', label: 'Link', icon: '⌘' },
   { id: 'file', label: 'File', icon: '⎙' },
 ]
+
+// UI components
+export const cycle = <T,>(list: readonly T[], current: T) => list[(list.indexOf(current) + 1) % list.length]
+export const alertVariants = ['default', 'info', 'success', 'warning', 'destructive'] as const
+export const badgeVariants = ['default', 'solid', 'outline', 'success', 'warning', 'destructive'] as const
+export const statuses = ['online', 'degraded', 'offline', 'maintenance'] as const
+export const crumbs = [
+  { id: 'home', label: 'Home', href: '#' },
+  { id: 'docs', label: 'Docs', href: '#' },
+  { id: 'components', label: 'Components', href: '#' },
+  { id: 'data', label: 'Data display', href: '#' },
+  { id: 'table', label: 'Data table' },
+]
+export const selectOptions = [
+  { value: 'react', label: 'React' },
+  { value: 'vue', label: 'Vue' },
+  { value: 'svelte', label: 'Svelte' },
+  { value: 'solid', label: 'Solid' },
+  { value: 'angular', label: 'Angular' },
+  { value: 'web', label: 'Web Components' },
+]
+export const tableColumns = [
+  { key: 'name', label: 'Component', sortable: true },
+  { key: 'kind', label: 'Kind', sortable: true },
+  { key: 'size', label: 'Size (kB)', sortable: true, align: 'end' as const },
+]
+export const tableRows = [
+  { id: 'deck', name: 'Swipe deck', kind: 'Gesture', size: 4.2 },
+  { id: 'aurora', name: 'Aurora', kind: 'WebGL', size: 6.8 },
+  { id: 'dock', name: 'Dock', kind: 'Motion', size: 2.1 },
+  { id: 'table', name: 'Data table', kind: 'Data', size: 3.4 },
+  { id: 'globe', name: 'Globe', kind: 'WebGL', size: 7.5 },
+]
+export const menuItems = [
+  { id: 'back', label: 'Back', shortcut: '⌘[' },
+  { id: 'reload', label: 'Reload', shortcut: '⌘R' },
+  { id: 'sep-1', separator: true },
+  { id: 'copy', label: 'Copy link', shortcut: '⌘C' },
+  { id: 'inspect', label: 'Inspect', shortcut: '⌥⌘I' },
+  { id: 'sep-2', separator: true },
+  { id: 'delete', label: 'Delete', danger: true },
+]
+export const hoursAgo = (h: number) => Date.now() - h * 36e5

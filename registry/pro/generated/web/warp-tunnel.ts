@@ -2,7 +2,7 @@
 // A ribbed tunnel of light rushing toward the viewer; the pointer bends it, holding goes to warp.
 // <uv-warp-tunnel>: set `colors`, `speed` as properties, listen for  (the event's detail); children fill the content.
 import { createWarpTunnel } from '@uiverse/pro/warp-tunnel'
-import { attr, keyed, slotted, toggle } from '@uiverse/web/render'
+import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
 
 export class WarpTunnelElement extends HTMLElement {
 

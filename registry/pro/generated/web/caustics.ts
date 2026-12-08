@@ -2,7 +2,7 @@
 // The shifting web of light on a pool floor; the pointer drags a ripple through the water.
 // <uv-caustics>: set `colors`, `speed` as properties, listen for  (the event's detail); children fill the content.
 import { createCaustics } from '@uiverse/pro/caustics'
-import { attr, keyed, slotted, toggle } from '@uiverse/web/render'
+import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
 
 export class CausticsElement extends HTMLElement {
 

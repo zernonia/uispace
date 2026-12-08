@@ -2,7 +2,7 @@
 // Interfering sine fields in the theme colours; the pointer adds its own wave source.
 // <uv-plasma>: set `colors`, `speed` as properties, listen for  (the event's detail); children fill the content.
 import { createPlasma } from '@uiverse/pro/plasma'
-import { attr, keyed, slotted, toggle } from '@uiverse/web/render'
+import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
 
 export class PlasmaElement extends HTMLElement {
 

@@ -2,7 +2,7 @@
 // A city of glowing bars rising and falling in waves; bars swell under the pointer, holding makes them jump.
 // <uv-bar-field>: set `colors`, `speed` as properties, listen for  (the event's detail); children fill the content.
 import { createBarField } from '@uiverse/pro/bar-field'
-import { attr, keyed, slotted, toggle } from '@uiverse/web/render'
+import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
 
 export class BarFieldElement extends HTMLElement {
 

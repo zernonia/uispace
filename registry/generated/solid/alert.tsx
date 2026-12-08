@@ -1,0 +1,39 @@
+// Generated from registry/alert/alert.spec.mjs: edit the spec, then run `pnpm generate`.
+// A callout with an optional icon, a title and a description, in five tones.
+import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
+import type { JSX } from '@solidjs/web'
+import { createAlert, type AlertVariant } from '@uiverse/core/alert'
+
+export interface AlertProps {
+  variant?: AlertVariant
+
+  icon?: JSX.Element
+  title?: JSX.Element
+  children?: JSX.Element
+}
+
+export function Alert(props: AlertProps) {
+  const controller = createAlert({
+    variant: props.variant,
+  })
+  const [state, setState] = createSignal(controller.getState())
+  const unsubscribe = controller.subscribe(() => setState(controller.getState()))
+  let root!: HTMLElementTagNameMap['div']
+
+  createEffect(() => props.variant, (value) => controller.setVariant(value))
+  onSettled(() => {
+    controller.mount(root)
+    return () => {
+      unsubscribe()
+      controller.destroy()
+    }
+  })
+
+  return (
+    <div role="alert" data-slot="alert" ref={root} data-variant={state().variant ?? 'default'}>
+      <span data-slot="alert-icon" aria-hidden="true">{props.icon}</span>
+      <div data-slot="alert-title">{props.title}</div>
+      <div data-slot="alert-description">{props.children}</div>
+    </div>
+  )
+}

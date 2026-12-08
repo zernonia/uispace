@@ -2,7 +2,7 @@
 // A grid of cards a soft light follows across, lighting borders and surfaces as it passes.
 // <uv-spotlight>: set `items` as properties, listen for  (the event's detail).
 import { createSpotlight, type SpotlightItem } from '@uiverse/core/spotlight'
-import { attr, keyed, slotted, toggle } from '@uiverse/web/render'
+import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
 
 export class SpotlightElement extends HTMLElement {
 
@@ -45,13 +45,13 @@ export class SpotlightElement extends HTMLElement {
         const n7 = document.createTextNode('')
         n6.append(n7)
         return { nodes: [n6], update: () => {
-          n7.data = String((item.body) ?? '')
+          n7.data = text(item.body)
         } }
       }, undefined)
       n2.append(n5)
       const update = (next: any) => {
         item = next
-        n4.data = String((item.title) ?? '')
+        n4.data = text(item.title)
         n5show(Boolean(item.body))
       }
       update(item)

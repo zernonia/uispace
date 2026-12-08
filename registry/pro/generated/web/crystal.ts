@@ -2,7 +2,7 @@
 // A faceted gem splitting light into the theme colours inside a cage of glowing edges.
 // <uv-crystal>: set `colors`, `speed` as properties, listen for  (the event's detail); children fill the content.
 import { createCrystal } from '@uiverse/pro/crystal'
-import { attr, keyed, slotted, toggle } from '@uiverse/web/render'
+import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
 
 export class CrystalElement extends HTMLElement {
 

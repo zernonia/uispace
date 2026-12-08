@@ -2,7 +2,7 @@
 // A WebGL grid of dots that swells around the pointer; a click sends a ripple rolling across it.
 // <uv-dot-field>: set `color` as properties, listen for  (the event's detail); children fill the content.
 import { createDotField } from '@uiverse/pro/dot-field'
-import { attr, keyed, slotted, toggle } from '@uiverse/web/render'
+import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
 
 export class DotFieldElement extends HTMLElement {
 

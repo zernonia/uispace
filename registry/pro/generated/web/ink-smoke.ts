@@ -2,7 +2,7 @@
 // Coloured ink curling through water from folded noise; the pointer stirs it, holding pours more.
 // <uv-ink-smoke>: set `colors`, `speed` as properties, listen for  (the event's detail); children fill the content.
 import { createInkSmoke } from '@uiverse/pro/ink-smoke'
-import { attr, keyed, slotted, toggle } from '@uiverse/web/render'
+import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
 
 export class InkSmokeElement extends HTMLElement {
 

@@ -2,7 +2,7 @@
 // Tabs with a raised pill that springs to the chosen one, and a faint pill that follows the pointer.
 // <uv-pill-tabs>: set `items`, `value` as properties, listen for "change" (the event's detail).
 import { createPillTabs, type PillTab } from '@uiverse/core/pill-tabs'
-import { attr, keyed, slotted, toggle } from '@uiverse/web/render'
+import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
 
 export class PillTabsElement extends HTMLElement {
 
@@ -60,7 +60,7 @@ export class PillTabsElement extends HTMLElement {
         item = next
         attr(n4, 'data-id', item.id)
         attr(n4, 'aria-selected', state.value === item.id ? 'true' : 'false')
-        n5.data = String((item.label) ?? '')
+        n5.data = text(item.label)
       }
       update(item)
       return { node: n4, update }

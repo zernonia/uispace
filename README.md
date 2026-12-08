@@ -44,6 +44,17 @@ users copy for each framework:
 
 So far (29 open): swipe deck, sheet, lightbox, number ticker, dock, toaster, magnetic, tilt card, text reveal, marquee, pill tabs, spotlight, coverflow, confetti, progress ring, typewriter, scramble text, ripple, theme toggle, avatar stack, shine border, steps, todo check, compare slider, expanding search, sortable list, hover preview, flip clock, radial menu. Slots without an argument are plain content: `children`/`<slot>`/`<ng-content>`, or child elements with `slot="name"` for Web Components. A spec's `demo` section generates its gallery example in all six frameworks (`scripts/generate-demos.mjs`).
 
+## UI components
+
+Everyday components, built the same way (spec + core controller + theme), working toward
+the full shadcn catalogue: **alert**, **badge**, **breadcrumb** (folds long trails),
+**button group**, **card**, **kbd** (keys press when the shortcut is typed), **skeleton**,
+**spinner**, **empty**, **item**, **aspect ratio**, **native select**, **relative time**
+(updates only when the wording changes), **clipboard**, **status**, **announcement**,
+**data table** (sortable, rows glide into place), **QR code**, **context menu** (right-click,
+long-press or Shift+F10, full keyboard) and **prose**. Presentational ones share
+`createView` (`@uiverse/core/view`): props as state, a setter each, and empty parts collapsed.
+
 ## Pro (WebGL)
 
 `packages/pro` (`@uiverse/pro`, not open source) and `registry/pro/` hold the WebGL

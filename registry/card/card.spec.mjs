@@ -1,0 +1,30 @@
+import { defineComponent, el, slot } from '../spec.mjs'
+
+export default defineComponent({
+  name: 'Card',
+  slug: 'card',
+  description: 'A surface with a header (title, description, action), content and a footer.',
+  controller: { create: 'createCard', from: '@uiverse/core/card', types: [] },
+  props: [],
+  events: [],
+  slots: [{ name: 'title' }, { name: 'description' }, { name: 'action' }, { name: 'default' }, { name: 'footer' }],
+  mount: 'root',
+  template: el('div', { 'data-slot': 'card', ref: 'root' }, [
+    el('div', { 'data-slot': 'card-header' }, [
+      el('div', { 'data-slot': 'card-title' }, [slot('title', null)]),
+      el('div', { 'data-slot': 'card-description' }, [slot('description', null)]),
+      el('div', { 'data-slot': 'card-action' }, [slot('action', null)]),
+    ]),
+    el('div', { 'data-slot': 'card-content' }, [slot('default', null)]),
+    el('div', { 'data-slot': 'card-footer' }, [slot('footer', null)]),
+  ]),
+  demo: {
+    slots: {
+      title: '<span>Upgrade to Pro</span>',
+      description: '<span>50 WebGL scenes, every framework.</span>',
+      action: '<span data-slot="badge" data-variant="solid">$99</span>',
+      footer: '<button data-slot="button" type="button">Get Pro</button>',
+    },
+    content: '<p class="card-demo">One purchase, lifetime updates, and new scenes as they ship.</p>',
+  },
+})

@@ -1,0 +1,52 @@
+// Generated from registry/alert/alert.spec.mjs: edit the spec, then run `pnpm generate`.
+// A callout with an optional icon, a title and a description, in five tones.
+// Slot "icon": an element with slot="icon"
+// Slot "title": an element with slot="title"
+// Content: children of <uv-alert>
+import { afterNextRender, ChangeDetectorRef, Component, contentChild, DestroyRef, ElementRef, effect, inject, input, output, signal, TemplateRef } from '@angular/core'
+import { NgTemplateOutlet } from '@angular/common'
+import { createAlert, type AlertVariant } from '@uiverse/core/alert'
+
+@Component({
+  selector: 'uv-alert',
+  imports: [NgTemplateOutlet],
+  host: { style: 'display: contents' },
+  template: `
+    <div role="alert" data-slot="alert" [attr.data-variant]="state().variant ?? 'default'">
+      <span data-slot="alert-icon" aria-hidden="true">
+        <ng-content select="[slot=icon]">
+
+        </ng-content>
+      </span>
+      <div data-slot="alert-title">
+        <ng-content select="[slot=title]">
+
+        </ng-content>
+      </div>
+      <div data-slot="alert-description">
+        <ng-content>
+
+        </ng-content>
+      </div>
+    </div>
+  `,
+})
+export class Alert {
+  readonly variant = input<AlertVariant>()
+
+  protected readonly controller = createAlert({
+    variant: undefined,
+  })
+  protected readonly state = signal(this.controller.getState())
+
+  constructor() {
+    const unsubscribe = this.controller.subscribe(() => this.state.set(this.controller.getState()))
+    const host: HTMLElement = inject(ElementRef).nativeElement
+    effect(() => this.controller.setVariant(this.variant()))
+    afterNextRender(() => this.controller.mount(host.querySelector<HTMLElement>('[data-slot="alert"]')!))
+    inject(DestroyRef).onDestroy(() => {
+      unsubscribe()
+      this.controller.destroy()
+    })
+  }
+}

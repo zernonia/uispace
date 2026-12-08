@@ -2,7 +2,7 @@
 // A glowing gradient through an 8x8 ordered dither in retro pixels; the pointer is a spotlight.
 // <uv-dither-gradient>: set `colors`, `speed` as properties, listen for  (the event's detail); children fill the content.
 import { createDitherGradient } from '@uiverse/pro/dither-gradient'
-import { attr, keyed, slotted, toggle } from '@uiverse/web/render'
+import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
 
 export class DitherGradientElement extends HTMLElement {
 

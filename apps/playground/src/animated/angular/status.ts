@@ -1,0 +1,20 @@
+// Generated from the spec demo: edit registry spec, then run `pnpm generate`.
+import { Component, signal } from '@angular/core'
+import { Status } from '@registry/angular/status'
+import { cycle, statuses } from '../items'
+
+@Component({
+  selector: 'demo-status',
+  imports: [Status],
+  template: `
+    <div data-slot="stack">
+      <uv-status [status]="status()"></uv-status>
+      <div data-slot="controls"><button type="button" (click)="status.set(cycle(statuses, status()))">Next state</button></div>
+    </div>
+  `,
+})
+export class Example {
+  protected readonly cycle = cycle
+  protected readonly statuses = statuses
+  protected readonly status = signal('online')
+}

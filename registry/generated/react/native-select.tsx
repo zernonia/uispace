@@ -1,0 +1,43 @@
+'use client'
+// Generated from registry/native-select/native-select.spec.mjs: edit the spec, then run `pnpm generate`.
+// The platform's own select, styled to match: best for forms and phones.
+import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from 'react'
+import { createNativeSelect, type SelectOption } from '@uiverse/core/native-select'
+
+export interface NativeSelectProps {
+  options: SelectOption[]
+  value?: string
+  placeholder?: string
+  onValueChange?: (event: { value: string }) => void
+}
+
+export function NativeSelect(props: NativeSelectProps) {
+  const [controller] = useState(() => createNativeSelect({ options: props.options, value: props.value, placeholder: props.placeholder }))
+  const state = useSyncExternalStore(controller.subscribe, controller.getState, controller.getState)
+  const root = useRef<HTMLElementTagNameMap['div']>(null)
+
+  // Latest handlers on every render, so callers can pass inline functions.
+  useEffect(() => {
+    controller.setOptions({ onChange: props.onValueChange })
+  })
+  useEffect(() => controller.setItems(props.options), [controller, props.options])
+  useEffect(() => controller.setValue(props.value), [controller, props.value])
+  useEffect(() => controller.setPlaceholder(props.placeholder), [controller, props.placeholder])
+  useEffect(() => {
+    controller.mount(root.current!)
+    return () => controller.destroy()
+  }, [controller])
+
+  return (
+    <div data-slot="native-select" ref={root}>
+      <select data-slot="native-select-field" aria-label={state.placeholder ?? 'Choose'}>
+        {state.placeholder ? (
+          <option value="" disabled>{state.placeholder}</option>
+        ) : null}
+        {state.options.map((option) => (
+          <option key={option.value} value={option.value} disabled={option.disabled}>{option.label}</option>
+        ))}
+      </select>
+    </div>
+  )
+}

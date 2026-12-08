@@ -152,6 +152,90 @@
     "./store": {
       "types": "./dist/store.d.ts",
       "import": "./dist/store.js"
+    },
+    "./view": {
+      "types": "./dist/components/view.d.ts",
+      "import": "./dist/components/view.js"
+    },
+    "./alert": {
+      "types": "./dist/components/alert.d.ts",
+      "import": "./dist/components/alert.js"
+    },
+    "./badge": {
+      "types": "./dist/components/badge.d.ts",
+      "import": "./dist/components/badge.js"
+    },
+    "./breadcrumb": {
+      "types": "./dist/components/breadcrumb.d.ts",
+      "import": "./dist/components/breadcrumb.js"
+    },
+    "./button-group": {
+      "types": "./dist/components/button-group.d.ts",
+      "import": "./dist/components/button-group.js"
+    },
+    "./card": {
+      "types": "./dist/components/card.d.ts",
+      "import": "./dist/components/card.js"
+    },
+    "./kbd": {
+      "types": "./dist/components/kbd.d.ts",
+      "import": "./dist/components/kbd.js"
+    },
+    "./skeleton": {
+      "types": "./dist/components/skeleton.d.ts",
+      "import": "./dist/components/skeleton.js"
+    },
+    "./spinner": {
+      "types": "./dist/components/spinner.d.ts",
+      "import": "./dist/components/spinner.js"
+    },
+    "./empty": {
+      "types": "./dist/components/empty.d.ts",
+      "import": "./dist/components/empty.js"
+    },
+    "./item": {
+      "types": "./dist/components/item.d.ts",
+      "import": "./dist/components/item.js"
+    },
+    "./aspect-ratio": {
+      "types": "./dist/components/aspect-ratio.d.ts",
+      "import": "./dist/components/aspect-ratio.js"
+    },
+    "./native-select": {
+      "types": "./dist/components/native-select.d.ts",
+      "import": "./dist/components/native-select.js"
+    },
+    "./relative-time": {
+      "types": "./dist/components/relative-time.d.ts",
+      "import": "./dist/components/relative-time.js"
+    },
+    "./clipboard": {
+      "types": "./dist/components/clipboard.d.ts",
+      "import": "./dist/components/clipboard.js"
+    },
+    "./status": {
+      "types": "./dist/components/status.d.ts",
+      "import": "./dist/components/status.js"
+    },
+    "./announcement": {
+      "types": "./dist/components/announcement.d.ts",
+      "import": "./dist/components/announcement.js"
+    },
+    "./data-table": {
+      "types": "./dist/components/data-table.d.ts",
+      "import": "./dist/components/data-table.js"
+    },
+    "./qr-code": {
+      "types": "./dist/components/qr-code.d.ts",
+      "import": "./dist/components/qr-code.js"
+    },
+    "./context-menu": {
+      "types": "./dist/components/context-menu.d.ts",
+      "import": "./dist/components/context-menu.js"
+    },
+    "./prose": {
+      "types": "./dist/components/prose.d.ts",
+      "import": "./dist/components/prose.js"
     }
   },
   "scripts": {
@@ -165,5 +249,8 @@
   "devDependencies": {
     "@ui-sdk/core": "0.1.0-beta.24",
     "animejs": "^5.0.0"
+  },
+  "dependencies": {
+    "qrcode-generator": "^2.0.4"
   }
 }

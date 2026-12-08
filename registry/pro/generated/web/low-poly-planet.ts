@@ -2,7 +2,7 @@
 // A faceted little world with seas, peaks, clouds and an atmosphere; the pointer turns it, holding spins it.
 // <uv-low-poly-planet>: set `colors`, `speed` as properties, listen for  (the event's detail); children fill the content.
 import { createLowPolyPlanet } from '@uiverse/pro/low-poly-planet'
-import { attr, keyed, slotted, toggle } from '@uiverse/web/render'
+import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
 
 export class LowPolyPlanetElement extends HTMLElement {
 

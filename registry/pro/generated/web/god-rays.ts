@@ -2,7 +2,7 @@
 // Shafts of light breaking through a drifting canopy with dust in the beams; the pointer moves the light.
 // <uv-god-rays>: set `colors`, `speed` as properties, listen for  (the event's detail); children fill the content.
 import { createGodRays } from '@uiverse/pro/god-rays'
-import { attr, keyed, slotted, toggle } from '@uiverse/web/render'
+import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
 
 export class GodRaysElement extends HTMLElement {
 

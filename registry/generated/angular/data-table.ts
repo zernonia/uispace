@@ -1,0 +1,67 @@
+// Generated from registry/data-table/data-table.spec.mjs: edit the spec, then run `pnpm generate`.
+// A table sortable by any column (again to reverse, again to clear); rows glide to their new places.
+
+import { afterNextRender, ChangeDetectorRef, Component, contentChild, DestroyRef, ElementRef, effect, inject, input, output, signal, TemplateRef } from '@angular/core'
+import { NgTemplateOutlet } from '@angular/common'
+import { createDataTable, type TableColumn, type TableRow } from '@uiverse/core/data-table'
+
+@Component({
+  selector: 'uv-data-table',
+  imports: [NgTemplateOutlet],
+  host: { style: 'display: contents' },
+  template: `
+    <div data-slot="data-table">
+      <table data-slot="table">
+        <thead>
+          <tr>
+            @for (head of state().heads; track head.key) {
+              <th scope="col" [attr.aria-sort]="head.sortable ? head.sort : undefined" [attr.data-align]="head.align">
+                @if (head.sortable) {
+                  <button type="button" data-slot="data-table-sort" [attr.data-sort]="head.sort" (click)="controller.sort(head.key)">
+                    {{ head.label }}
+                    <span data-slot="data-table-sort-icon" aria-hidden="true"></span>
+                  </button>
+                } @else {
+                  <span>{{ head.label }}</span>
+                }
+              </th>
+            }
+          </tr>
+        </thead>
+        <tbody>
+          @for (line of state().lines; track line.id) {
+            <tr [attr.data-id]="line.id">
+              @for (cell of line.cells; track cell.key) {
+                <td [attr.data-align]="cell.align">{{ cell.text }}</td>
+              }
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  `,
+})
+export class DataTable {
+  readonly columns = input.required<TableColumn[]>()
+  readonly rows = input.required<TableRow[]>()
+  readonly sort = output<{ key: string | null; direction: 'ascending' | 'descending' | null }>()
+
+  protected readonly controller = createDataTable({
+    columns: [] as TableColumn[],
+    rows: [] as TableRow[],
+    onSort: (event) => this.sort.emit(event),
+  })
+  protected readonly state = signal(this.controller.getState())
+
+  constructor() {
+    const unsubscribe = this.controller.subscribe(() => this.state.set(this.controller.getState()))
+    const host: HTMLElement = inject(ElementRef).nativeElement
+    effect(() => this.controller.setColumns(this.columns()))
+    effect(() => this.controller.setRows(this.rows()))
+    afterNextRender(() => this.controller.mount(host.querySelector<HTMLElement>('[data-slot="data-table"]')!))
+    inject(DestroyRef).onDestroy(() => {
+      unsubscribe()
+      this.controller.destroy()
+    })
+  }
+}

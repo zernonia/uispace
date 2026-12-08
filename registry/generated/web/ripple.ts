@@ -2,7 +2,7 @@
 // Wrap a button: each press sends a ripple out from the point you pressed.
 // <uv-ripple>: set  as properties, listen for  (the event's detail); children fill the content.
 import { createRipple } from '@uiverse/core/ripple'
-import { attr, keyed, slotted, toggle } from '@uiverse/web/render'
+import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
 
 export class RippleElement extends HTMLElement {
 

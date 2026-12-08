@@ -2,7 +2,7 @@
 // A liquid glass blob in iridescent colours; it swells toward the pointer and churns while held.
 // <uv-glass-blob>: set `colors`, `speed` as properties, listen for  (the event's detail); children fill the content.
 import { createGlassBlob } from '@uiverse/pro/glass-blob'
-import { attr, keyed, slotted, toggle } from '@uiverse/web/render'
+import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
 
 export class GlassBlobElement extends HTMLElement {
 

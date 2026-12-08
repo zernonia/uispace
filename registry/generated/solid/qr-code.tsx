@@ -1,0 +1,39 @@
+// Generated from registry/qr-code/qr-code.spec.mjs: edit the spec, then run `pnpm generate`.
+// Any text or link as a scannable QR code, crisp at any size and in the theme colour; it ripples in on change.
+import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
+import type { JSX } from '@solidjs/web'
+import { createQrCode, type QrLevel } from '@uiverse/core/qr-code'
+
+export interface QrCodeProps {
+  value: string
+  level?: QrLevel
+  label?: string
+}
+
+export function QrCode(props: QrCodeProps) {
+  const controller = createQrCode({
+    value: props.value,
+    level: props.level,
+    label: props.label,
+  })
+  const [state, setState] = createSignal(controller.getState())
+  const unsubscribe = controller.subscribe(() => setState(controller.getState()))
+  let root!: HTMLElementTagNameMap['div']
+
+  createEffect(() => props.value, (value) => controller.setValue(value))
+  createEffect(() => props.level, (value) => controller.setLevel(value))
+  createEffect(() => props.label, (value) => controller.setLabel(value))
+  onSettled(() => {
+    controller.mount(root)
+    return () => {
+      unsubscribe()
+      controller.destroy()
+    }
+  })
+
+  return (
+    <div data-slot="qr-code" ref={root}>
+      <canvas data-slot="qr-code-canvas" role="img" aria-label={state().label}></canvas>
+    </div>
+  )
+}

@@ -2,7 +2,7 @@
 // Open water at dusk with long swells and foam under a low sun; the pointer moves the sun, holding whips up the sea.
 // <uv-ocean>: set `colors`, `speed` as properties, listen for  (the event's detail); children fill the content.
 import { createOcean } from '@uiverse/pro/ocean'
-import { attr, keyed, slotted, toggle } from '@uiverse/web/render'
+import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
 
 export class OceanElement extends HTMLElement {
 

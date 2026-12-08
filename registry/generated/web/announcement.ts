@@ -1,0 +1,87 @@
+// Generated from registry/announcement/announcement.spec.mjs: edit the spec, then run `pnpm generate`.
+// A pill that links to news ("New · Pro shaders are here →"), with a light running across it.
+// <uv-announcement>: set `href` as properties, listen for  (the event's detail); children fill slot="tag", the content.
+import { createAnnouncement } from '@uiverse/core/announcement'
+import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+
+export class AnnouncementElement extends HTMLElement {
+
+  #given?: Node[]
+  #controller = createAnnouncement({
+    href: undefined,
+  })
+  #unsubscribe?: () => void
+
+  #href?: string
+  get href(): string | undefined { return this.#href }
+  set href(value: string | undefined) {
+    this.#href = value
+    this.#controller.setHref(value)
+  }
+
+  connectedCallback() {
+    if (this.#unsubscribe) return
+    const controller = this.#controller
+    // Children the page put inside the element fill its slots.
+    const given = (this.#given ??= [...this.childNodes])
+    let state = controller.getState()
+    let root!: HTMLElement
+    const n0 = document.createElement('a')
+    n0.setAttribute('data-slot', "announcement")
+    root = n0
+    const n1 = document.createElement('span')
+    n1.setAttribute('data-slot', "announcement-tag")
+    const n2 = document.createElement('span')
+    n2.style.display = 'contents'
+    const n2given = slotted(given, 'tag')
+    const n2render = n2given.length ? () => n2given : undefined
+    const n2fallback = n2render ? undefined : (() => {
+
+      n2.append()
+      return () => {
+      }
+    })()
+    if (n2render) n2.append(...[n2render()].flat())
+    n1.append(n2)
+    n0.append(n1)
+    const n3 = document.createElement('span')
+    n3.setAttribute('data-slot', "announcement-title")
+    const n4 = document.createElement('span')
+    n4.style.display = 'contents'
+    const n4given = slotted(given, 'default')
+    const n4render = n4given.length ? () => n4given : undefined
+    const n4fallback = n4render ? undefined : (() => {
+
+      n4.append()
+      return () => {
+      }
+    })()
+    if (n4render) n4.append(...[n4render()].flat())
+    n3.append(n4)
+    n0.append(n3)
+    const n5 = document.createElement('span')
+    n5.setAttribute('data-slot', "announcement-arrow")
+    n5.setAttribute('aria-hidden', "true")
+    const n6 = document.createTextNode("→")
+    n5.append(n6)
+    n0.append(n5)
+    const update = () => {
+      state = controller.getState()
+      attr(n0, 'href', state.href ?? '#')
+    }
+    update()
+    this.replaceChildren(n0)
+    this.#unsubscribe = controller.subscribe(update)
+    controller.mount(root)
+  }
+
+  disconnectedCallback() {
+    this.#unsubscribe?.()
+    this.#unsubscribe = undefined
+    this.#controller.destroy()
+  }
+}
+
+export function defineAnnouncement(tag = 'uv-announcement') {
+  if (!customElements.get(tag)) customElements.define(tag, AnnouncementElement)
+}

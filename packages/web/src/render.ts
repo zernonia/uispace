@@ -69,3 +69,8 @@ export function slotted(nodes: Node[], name: string): Node[] {
     return name === 'default' ? !n.hasAttribute('slot') : n.getAttribute('slot') === name
   })
 }
+
+/** A bound value as text: null and undefined render as nothing. */
+export function text(value: unknown): string {
+  return value == null ? '' : String(value)
+}

@@ -2,7 +2,7 @@
 // A round button that fans its actions out in an arc, one after another.
 // <uv-radial-menu>: set `items` as properties, listen for "select" (the event's detail).
 import { createRadialMenu, type RadialItem } from '@uiverse/core/radial-menu'
-import { attr, keyed, slotted, toggle } from '@uiverse/web/render'
+import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
 
 export class RadialMenuElement extends HTMLElement {
 
@@ -43,9 +43,9 @@ export class RadialMenuElement extends HTMLElement {
         attr(n2, 'aria-label', item.label)
         attr(n2, 'title', item.label)
         attr(n2, 'tabindex', state.open ? 0 : -1)
-        n2.style.setProperty('--angle', String((item.angle) ?? ''))
-        n2.style.setProperty('--i', String((item.i) ?? ''))
-        n3.data = String((item.icon) ?? '')
+        n2.style.setProperty('--angle', text(item.angle))
+        n2.style.setProperty('--i', text(item.i))
+        n3.data = text(item.icon)
       }
       update(item)
       return { node: n2, update }

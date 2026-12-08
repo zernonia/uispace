@@ -2,7 +2,7 @@
 // A checklist: ticks draw themselves and a line sweeps through finished items.
 // <uv-todo-check>: set `items` as properties, listen for "toggle" (the event's detail).
 import { createTodoCheck, type Todo } from '@uiverse/core/todo-check'
-import { attr, keyed, slotted, toggle } from '@uiverse/web/render'
+import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
 
 export class TodoCheckElement extends HTMLElement {
 
@@ -52,7 +52,7 @@ export class TodoCheckElement extends HTMLElement {
         attr(n3, 'data-done', item.done ? '' : undefined)
         attr(n4, 'aria-checked', item.done ? 'true' : 'false')
         attr(n4, 'aria-label', item.label)
-        n6.data = String((item.label) ?? '')
+        n6.data = text(item.label)
       }
       update(item)
       return { node: n3, update }
@@ -68,7 +68,7 @@ export class TodoCheckElement extends HTMLElement {
     const update = () => {
       state = controller.getState()
       n2list(state.items)
-      n8.data = String((state.summary) ?? '')
+      n8.data = text(state.summary)
     }
     update()
     this.replaceChildren(n0)

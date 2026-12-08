@@ -2,7 +2,7 @@
 // Covers in 3D: drag or flick to browse and it lands on the cover the throw carries it to; click one or use the arrow keys.
 // <uv-coverflow>: set `items` as properties, listen for "change" (the event's detail).
 import { createCoverflow, type CoverflowItem } from '@uiverse/core/coverflow'
-import { attr, keyed, slotted, toggle } from '@uiverse/web/render'
+import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
 
 export class CoverflowElement extends HTMLElement {
 
@@ -48,8 +48,8 @@ export class CoverflowElement extends HTMLElement {
         item = next
         attr(n3, 'data-id', item.id)
         attr(n3, 'aria-label', item.title)
-        n3.style.setProperty('--coverflow-color', String((item.color) ?? ''))
-        n5.data = String((item.title) ?? '')
+        n3.style.setProperty('--coverflow-color', text(item.color))
+        n5.data = text(item.title)
       }
       update(item)
       return { node: n3, update }
@@ -65,7 +65,7 @@ export class CoverflowElement extends HTMLElement {
     const update = () => {
       state = controller.getState()
       n2list(state.items)
-      n7.data = String((state.current.title) ?? '')
+      n7.data = text(state.current.title)
     }
     update()
     this.replaceChildren(n0)

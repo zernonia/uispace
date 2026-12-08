@@ -1,0 +1,15 @@
+<script setup lang="ts">
+// Generated from the spec demo: edit registry spec, then run `pnpm generate`.
+import { ref } from 'vue'
+import RelativeTime from '@registry/vue/relative-time.vue'
+import { hoursAgo } from '../items'
+
+const date = ref(Date.now() - 4000)
+</script>
+
+<template>
+  <div data-slot="stack">
+    <RelativeTime :date="date" />
+    <div data-slot="controls"><button type="button" @click="date = Date.now()">Now</button><button type="button" @click="date = hoursAgo(3)">3 h ago</button><button type="button" @click="date = hoursAgo(170)">Last week</button></div>
+  </div>
+</template>

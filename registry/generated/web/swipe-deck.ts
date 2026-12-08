@@ -2,7 +2,7 @@
 // A stack of cards you throw left or right; the stack behind follows your drag and undo flies a card back in.
 // <uv-swipe-deck>: set `items` as properties, listen for "swipe", "undo" (the event's detail); children fill slot="empty".
 import { createSwipeDeck, type SwipeDeckItem, type SwipeDeckSwipe } from '@uiverse/core/swipe-deck'
-import { attr, keyed, slotted, toggle } from '@uiverse/web/render'
+import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
 
 export class SwipeDeckElement extends HTMLElement {
   renderCard?: (item: SwipeDeckItem) => Node | string
@@ -52,8 +52,8 @@ export class SwipeDeckElement extends HTMLElement {
         n7.append(n8)
         n4.append(n5, n7)
         return () => {
-          n6.data = String((item.title) ?? '')
-          n8.data = String((item.subtitle) ?? '')
+          n6.data = text(item.title)
+          n8.data = text(item.subtitle)
         }
       })()
       if (n4render) n4.append(...[n4render(item)].flat())
@@ -61,7 +61,7 @@ export class SwipeDeckElement extends HTMLElement {
       const update = (next: any) => {
         item = next
         attr(n3, 'data-id', item.id)
-        n3.style.setProperty('--swipe-deck-card-color', String((item.color) ?? ''))
+        n3.style.setProperty('--swipe-deck-card-color', text(item.color))
         n4fallback?.()
       }
       update(item)

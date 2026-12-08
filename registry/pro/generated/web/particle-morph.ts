@@ -2,7 +2,7 @@
 // Thousands of particles flowing between a sphere, torus, helix and cube; click for the next shape.
 // <uv-particle-morph>: set `colors`, `speed` as properties, listen for  (the event's detail); children fill the content.
 import { createParticleMorph } from '@uiverse/pro/particle-morph'
-import { attr, keyed, slotted, toggle } from '@uiverse/web/render'
+import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
 
 export class ParticleMorphElement extends HTMLElement {
 

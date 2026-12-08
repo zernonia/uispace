@@ -2,7 +2,7 @@
 // Print-style dots whose size follows a slow gradient and swells into a lens around the pointer.
 // <uv-halftone>: set `color` as properties, listen for  (the event's detail); children fill the content.
 import { createHalftone } from '@uiverse/pro/halftone'
-import { attr, keyed, slotted, toggle } from '@uiverse/web/render'
+import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
 
 export class HalftoneElement extends HTMLElement {
 

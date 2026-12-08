@@ -2,7 +2,7 @@
 // Types a phrase, pauses, deletes it and types the next, with a blinking caret.
 // <uv-typewriter>: set `words` as properties, listen for  (the event's detail).
 import { createTypewriter } from '@uiverse/core/typewriter'
-import { attr, keyed, slotted, toggle } from '@uiverse/web/render'
+import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
 
 export class TypewriterElement extends HTMLElement {
 
@@ -41,7 +41,7 @@ export class TypewriterElement extends HTMLElement {
     const update = () => {
       state = controller.getState()
       attr(n0, 'data-typing', state.typing ? '' : undefined)
-      n2.data = String((state.text) ?? '')
+      n2.data = text(state.text)
     }
     update()
     this.replaceChildren(n0)

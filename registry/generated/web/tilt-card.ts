@@ -2,7 +2,7 @@
 // A card that turns toward the pointer in 3D, with glare where the light catches it.
 // <uv-tilt-card>: set `max` as properties, listen for  (the event's detail); children fill the content.
 import { createTiltCard } from '@uiverse/core/tilt-card'
-import { attr, keyed, slotted, toggle } from '@uiverse/web/render'
+import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
 
 export class TiltCardElement extends HTMLElement {
 

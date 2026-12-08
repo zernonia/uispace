@@ -2,7 +2,7 @@
 // A sphere of dots that slowly breathes; dots rise toward the pointer, holding makes it hold its breath.
 // <uv-breathing-sphere>: set `colors`, `speed` as properties, listen for  (the event's detail); children fill the content.
 import { createBreathingSphere } from '@uiverse/pro/breathing-sphere'
-import { attr, keyed, slotted, toggle } from '@uiverse/web/render'
+import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
 
 export class BreathingSphereElement extends HTMLElement {
 

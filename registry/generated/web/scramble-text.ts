@@ -2,7 +2,7 @@
 // Letters churn through random glyphs and settle into the text, on show, on change and on hover.
 // <uv-scramble-text>: set `text` as properties, listen for  (the event's detail).
 import { createScrambleText } from '@uiverse/core/scramble-text'
-import { attr, keyed, slotted, toggle } from '@uiverse/web/render'
+import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
 
 export class ScrambleTextElement extends HTMLElement {
 
@@ -39,7 +39,7 @@ export class ScrambleTextElement extends HTMLElement {
       const update = (next: any) => {
         char = next
         attr(n2, 'data-settled', char.settled ? '' : undefined)
-        n3.data = String((char.char) ?? '')
+        n3.data = text(char.char)
       }
       update(char)
       return { node: n2, update }

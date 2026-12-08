@@ -2,7 +2,7 @@
 // A WebGL background of slow, folded colour curtains that lean toward the pointer. Content sits on top.
 // <uv-aurora>: set `colors`, `speed` as properties, listen for  (the event's detail); children fill the content.
 import { createAurora } from '@uiverse/pro/aurora'
-import { attr, keyed, slotted, toggle } from '@uiverse/web/render'
+import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
 
 export class AuroraElement extends HTMLElement {
 

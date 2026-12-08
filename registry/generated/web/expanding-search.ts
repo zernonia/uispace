@@ -2,7 +2,7 @@
 // A search button that springs open into a field; Escape or leaving it empty closes it, Enter searches.
 // <uv-expanding-search>: set  as properties, listen for "query" (the event's detail).
 import { createExpandingSearch } from '@uiverse/core/expanding-search'
-import { attr, keyed, slotted, toggle } from '@uiverse/web/render'
+import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
 
 export class ExpandingSearchElement extends HTMLElement {
 

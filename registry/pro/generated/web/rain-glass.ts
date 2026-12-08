@@ -2,7 +2,7 @@
 // Raindrops sliding down a misted window over blurred city lights; the pointer wipes the mist away.
 // <uv-rain-glass>: set `colors`, `speed` as properties, listen for  (the event's detail); children fill the content.
 import { createRainGlass } from '@uiverse/pro/rain-glass'
-import { attr, keyed, slotted, toggle } from '@uiverse/web/render'
+import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
 
 export class RainGlassElement extends HTMLElement {
 

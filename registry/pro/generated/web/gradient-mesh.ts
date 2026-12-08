@@ -2,7 +2,7 @@
 // Soft blobs of the theme colours drifting and folding together with fine grain; one follows the pointer.
 // <uv-gradient-mesh>: set `colors`, `speed` as properties, listen for  (the event's detail); children fill the content.
 import { createGradientMesh } from '@uiverse/pro/gradient-mesh'
-import { attr, keyed, slotted, toggle } from '@uiverse/web/render'
+import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
 
 export class GradientMeshElement extends HTMLElement {
 

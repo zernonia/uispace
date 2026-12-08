@@ -12,8 +12,10 @@ const out = join(registry, 'generated')
 const cap = (s) => s[0].toUpperCase() + s.slice(1)
 const VOID = new Set(['img', 'input', 'br', 'hr', 'source', 'meta', 'link', 'area', 'col', 'embed', 'track', 'wbr'])
 // HTML attributes React spells differently.
-const REACT_NAMES = { class: 'className', for: 'htmlFor', tabindex: 'tabIndex', readonly: 'readOnly', maxlength: 'maxLength', autocomplete: 'autoComplete', contenteditable: 'contentEditable' }
+const REACT_NAMES = { class: 'className', for: 'htmlFor', tabindex: 'tabIndex', readonly: 'readOnly', maxlength: 'maxLength', autocomplete: 'autoComplete', contenteditable: 'contentEditable', datetime: 'dateTime' }
 const REACT_NUMBERS = new Set(['tabindex', 'rowspan', 'colspan', 'maxlength', 'aria-valuemin', 'aria-valuemax', 'aria-valuenow'])
+// React's camel-cased names for DOM events that aren't a single word.
+const REACT_EVENTS = { pointerenter: 'PointerEnter', pointerleave: 'PointerLeave', pointerdown: 'PointerDown', pointerup: 'PointerUp', pointermove: 'PointerMove', keydown: 'KeyDown', keyup: 'KeyUp', contextmenu: 'ContextMenu', mouseenter: 'MouseEnter', mouseleave: 'MouseLeave', dblclick: 'DoubleClick' }
 const BOOLEAN = new Set(['disabled', 'hidden', 'checked', 'inert'])
 const indent = (s, n) => s.split('\n').map((l) => (l ? ' '.repeat(n) + l : l)).join('\n')
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
@@ -78,10 +80,10 @@ function react(spec) {
     literal: (s) => esc(s).replace(/[{}]/g, (c) => `{'${c}'}`),
     text: (e) => `{${e}}`,
     attrs: (p) => [
-      ...p.attrs.map(([k, v]) => (REACT_NUMBERS.has(k) ? `${REACT_NAMES[k] ?? k}={${Number(v)}}` : `${REACT_NAMES[k] ?? k}="${attrEsc(v)}"`)),
+      ...p.attrs.map(([k, v]) => (REACT_NUMBERS.has(k) ? `${REACT_NAMES[k] ?? k}={${Number(v)}}` : BOOLEAN.has(k) ? k : `${REACT_NAMES[k] ?? k}="${attrEsc(v)}"`)),
       ...(p.ref ? [`ref={${p.ref}}`] : []),
       ...p.binds.map(([k, v]) => `${REACT_NAMES[k] ?? k}={${v}}`),
-      ...p.events.map(([k, v]) => `on${cap(k)}={() => ${v}}`),
+      ...p.events.map(([k, v]) => `on${REACT_EVENTS[k] ?? cap(k)}={() => ${v}}`),
       ...(p.vars.length ? [`style={{ ${p.vars.map(([k, v]) => `'${k}': ${v}`).join(', ')} } as CSSProperties}`] : []),
     ],
     each: (n) => `{${n.list}.map((${n.item}) => (\n${indent(markup(n.body, f).replace(/^<([\w.-]+)/, `<$1 key={${n.key}}`), 2)}\n))}`,
@@ -244,7 +246,7 @@ function solid(spec) {
       ...p.attrs.map(([k, v]) => `${k}="${attrEsc(v)}"`),
       ...(p.ref ? [`ref={${p.ref}}`] : []),
       ...p.binds.map(([k, v]) => `${k}={${x(v)}}`),
-      ...p.events.map(([k, v]) => `on${cap(k)}={() => ${x(v)}}`),
+      ...p.events.map(([k, v]) => `on${REACT_EVENTS[k] ?? cap(k)}={() => ${x(v)}}`),
       ...(p.vars.length ? [`style={{ ${p.vars.map(([k, v]) => `'${k}': ${x(v)}`).join(', ')} }}`] : []),
     ],
     each: (n) => `<For each={${x(n.list)}}>\n  {(${n.item}) => (\n${indent(markup(n.body, f), 4)}\n  )}\n</For>`,
@@ -388,7 +390,7 @@ function web(spec) {
     switch (node.t) {
       case 'text':
         lines.push(`const ${v} = document.createTextNode('')`)
-        u.push(`${v}.data = String((${node.expr}) ?? '')`)
+        u.push(`${v}.data = text(${node.expr})`)
         return v
       case 'el': {
         const p = parts(node.props)
@@ -397,7 +399,7 @@ function web(spec) {
         if (p.ref) lines.push(`${p.ref} = ${v}`)
         for (const [k, e] of p.binds) u.push(BOOLEAN.has(k) ? `${v}.toggleAttribute('${k}', Boolean(${e}))` : `attr(${v}, '${k}', ${e})`)
         for (const [k, e] of p.events) lines.push(`${v}.addEventListener('${k}', () => ${e})`)
-        for (const [k, e] of p.vars) u.push(`${v}.style.setProperty('${k}', String((${e}) ?? ''))`)
+        for (const [k, e] of p.vars) u.push(`${v}.style.setProperty('${k}', text(${e}))`)
         for (const c of node.children) lines.push(`${v}.append(${build(c, lines, u)})`)
         return v
       }
@@ -447,7 +449,7 @@ ${indent(bu.join('\n'), 4)}
 // ${spec.description}
 // <uv-${spec.slug}>: set ${spec.props.map((p) => `\`${p.name}\``).join(', ')} as properties, listen for ${spec.events.map((e) => `"${lower(e.name)}"`).join(', ')} (the event's detail)${spec.slots.some((s) => !s.arg) ? `; children fill ${spec.slots.filter((s) => !s.arg).map((s) => (s.name === 'default' ? 'the content' : `slot="${s.name}"`)).join(', ')}` : ''}.
 import { ${[spec.controller.create, ...types.map((t) => `type ${t}`)].join(', ')} } from '${spec.controller.from}'
-import { attr, keyed, slotted, toggle } from '@uiverse/web/render'
+import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
 
 export class ${N}Element extends HTMLElement {
 ${spec.slots.filter((s) => s.arg).map((s) => `  render${cap(s.name)}?: (${s.arg.name}: ${s.arg.type}) => Node | string`).join('\n')}

@@ -2,7 +2,7 @@
 // A spiral galaxy of glowing stars, inner ones orbiting faster; the pointer tilts the disc.
 // <uv-galaxy>: set `colors`, `speed` as properties, listen for  (the event's detail); children fill the content.
 import { createGalaxy } from '@uiverse/pro/galaxy'
-import { attr, keyed, slotted, toggle } from '@uiverse/web/render'
+import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
 
 export class GalaxyElement extends HTMLElement {
 

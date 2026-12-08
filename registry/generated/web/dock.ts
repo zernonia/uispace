@@ -2,7 +2,7 @@
 // A macOS-style dock: icons swell as the pointer passes and push their neighbours aside; a click bounces.
 // <uv-dock>: set `items` as properties, listen for "select" (the event's detail).
 import { createDock, type DockItem } from '@uiverse/core/dock'
-import { attr, keyed, slotted, toggle } from '@uiverse/web/render'
+import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
 
 export class DockElement extends HTMLElement {
 
@@ -52,9 +52,9 @@ export class DockElement extends HTMLElement {
         item = next
         attr(n2, 'data-id', item.id)
         attr(n2, 'aria-label', item.label)
-        n2.style.setProperty('--dock-color', String((item.color) ?? ''))
-        n4.data = String((item.icon) ?? '')
-        n6.data = String((item.label) ?? '')
+        n2.style.setProperty('--dock-color', text(item.color))
+        n4.data = text(item.icon)
+        n6.data = text(item.label)
       }
       update(item)
       return { node: n2, update }

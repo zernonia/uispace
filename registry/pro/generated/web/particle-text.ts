@@ -2,7 +2,7 @@
 // A word drawn in WebGL particles that spring into place, scatter from the pointer, and fly into the next word when the text changes.
 // <uv-particle-text>: set `text`, `color` as properties, listen for  (the event's detail).
 import { createParticleText } from '@uiverse/pro/particle-text'
-import { attr, keyed, slotted, toggle } from '@uiverse/web/render'
+import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
 
 export class ParticleTextElement extends HTMLElement {
 

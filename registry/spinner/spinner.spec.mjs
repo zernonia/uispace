@@ -1,0 +1,20 @@
+import { defineComponent, el, text } from '../spec.mjs'
+
+export default defineComponent({
+  name: 'Spinner',
+  slug: 'spinner',
+  description: 'A loading indicator, announced to screen readers by its label.',
+  controller: { create: 'createSpinner', from: '@uiverse/core/spinner', types: [] },
+  props: [
+    { name: 'size', type: "'sm' | 'md' | 'lg'", sync: 'setSize', optional: true },
+    { name: 'label', type: 'string', sync: 'setLabel', optional: true },
+  ],
+  events: [],
+  slots: [],
+  mount: 'root',
+  template: el('span', { role: 'status', 'data-slot': 'spinner', ref: 'root', ':data-size': "state.size ?? 'md'" }, [
+    el('span', { 'data-slot': 'spinner-ring', 'aria-hidden': 'true' }),
+    el('span', { 'data-slot': 'spinner-label' }, [text("state.label ?? 'Loading…'")]),
+  ]),
+  demo: { state: { size: "'md'" }, props: { size: 'size' }, controls: [{ label: 'Size', set: ['size', "size === 'sm' ? 'md' : size === 'md' ? 'lg' : 'sm'"] }] },
+})

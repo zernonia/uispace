@@ -2,7 +2,7 @@
 // Columns of flickering glyphs falling, each led by a bright head; columns near the pointer glow, holding floods it.
 // <uv-code-rain>: set `colors`, `speed` as properties, listen for  (the event's detail); children fill the content.
 import { createCodeRain } from '@uiverse/pro/code-rain'
-import { attr, keyed, slotted, toggle } from '@uiverse/web/render'
+import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
 
 export class CodeRainElement extends HTMLElement {
 

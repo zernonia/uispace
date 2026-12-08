@@ -2,7 +2,7 @@
 // A sun that turns into a moon: rays tuck in and a bite slides across.
 // <uv-theme-toggle>: set `dark` as properties, listen for "change" (the event's detail).
 import { createThemeToggle } from '@uiverse/core/theme-toggle'
-import { attr, keyed, slotted, toggle } from '@uiverse/web/render'
+import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
 
 export class ThemeToggleElement extends HTMLElement {
 

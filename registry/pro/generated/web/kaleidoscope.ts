@@ -2,7 +2,7 @@
 // A pattern folded into mirrored wedges, always turning; the pointer zooms and turns, holding adds wedges.
 // <uv-kaleidoscope>: set `colors`, `speed` as properties, listen for  (the event's detail); children fill the content.
 import { createKaleidoscope } from '@uiverse/pro/kaleidoscope'
-import { attr, keyed, slotted, toggle } from '@uiverse/web/render'
+import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
 
 export class KaleidoscopeElement extends HTMLElement {
 

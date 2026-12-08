@@ -2,7 +2,7 @@
 // Stacked toasts: older ones tuck behind the newest, hovering fans them out and pauses their timers, and each swipes away sideways. Call toast({ title }) from anywhere.
 // <uv-toaster>: set `store` as properties, listen for  (the event's detail).
 import { createToaster, type ToastStore } from '@uiverse/core/toaster'
-import { attr, keyed, slotted, toggle } from '@uiverse/web/render'
+import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
 
 export class ToasterElement extends HTMLElement {
 
@@ -48,7 +48,7 @@ export class ToasterElement extends HTMLElement {
         const n7 = document.createTextNode('')
         n6.append(n7)
         return { nodes: [n6], update: () => {
-          n7.data = String((item.description) ?? '')
+          n7.data = text(item.description)
         } }
       }, undefined)
       n2.append(n5)
@@ -64,7 +64,7 @@ export class ToasterElement extends HTMLElement {
         item = next
         attr(n2, 'data-toast-id', item.id)
         attr(n2, 'data-leaving', item.leaving ? '' : undefined)
-        n4.data = String((item.title) ?? '')
+        n4.data = text(item.title)
         n5show(Boolean(item.description))
       }
       update(item)

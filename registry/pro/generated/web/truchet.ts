@@ -2,7 +2,7 @@
 // A woven maze of arcs whose tiles keep turning to rewire the paths; tiles turn as the pointer passes.
 // <uv-truchet>: set `colors`, `speed` as properties, listen for  (the event's detail); children fill the content.
 import { createTruchet } from '@uiverse/pro/truchet'
-import { attr, keyed, slotted, toggle } from '@uiverse/web/render'
+import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
 
 export class TruchetElement extends HTMLElement {
 

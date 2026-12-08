@@ -2,7 +2,7 @@
 // Soap bubbles rising and swaying, their films swirling with colour; click one to pop it.
 // <uv-bubbles>: set `colors`, `speed` as properties, listen for  (the event's detail); children fill the content.
 import { createBubbles } from '@uiverse/pro/bubbles'
-import { attr, keyed, slotted, toggle } from '@uiverse/web/render'
+import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
 
 export class BubblesElement extends HTMLElement {
 

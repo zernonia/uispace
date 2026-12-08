@@ -2,7 +2,7 @@
 // A floating holographic card with foil, scanlines and glitches; it tilts toward the pointer.
 // <uv-hologram-card>: set `colors`, `speed` as properties, listen for  (the event's detail); children fill the content.
 import { createHologramCard } from '@uiverse/pro/hologram-card'
-import { attr, keyed, slotted, toggle } from '@uiverse/web/render'
+import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
 
 export class HologramCardElement extends HTMLElement {
 

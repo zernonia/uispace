@@ -2,7 +2,7 @@
 // A number whose digits roll to their new value on a spring, place by place.
 // <uv-number-ticker>: set `value`, `format` as properties, listen for  (the event's detail).
 import { createNumberTicker } from '@uiverse/core/number-ticker'
-import { attr, keyed, slotted, toggle } from '@uiverse/web/render'
+import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
 
 export class NumberTickerElement extends HTMLElement {
 
@@ -54,7 +54,7 @@ export class NumberTickerElement extends HTMLElement {
           n6.append(n7)
           const update = (next: any) => {
             n = next
-            n7.data = String((n) ?? '')
+            n7.data = text(n)
           }
           update(n)
           return { node: n6, update }
@@ -66,14 +66,14 @@ export class NumberTickerElement extends HTMLElement {
       }, () => {
         const n8 = document.createTextNode('')
         return { nodes: [n8], update: () => {
-          n8.data = String((char.char) ?? '')
+          n8.data = text(char.char)
         } }
       })
       n2.append(n3)
       const update = (next: any) => {
         char = next
         attr(n2, 'data-digit', char.digit)
-        n2.style.setProperty('--digit', String((char.digit ?? 0) ?? ''))
+        n2.style.setProperty('--digit', text(char.digit ?? 0))
         n3show(Boolean(char.digit !== null))
       }
       update(char)

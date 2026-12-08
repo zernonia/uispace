@@ -1,0 +1,60 @@
+// Generated from registry/context-menu/context-menu.spec.mjs: edit the spec, then run `pnpm generate`.
+// Right-click, long-press or Shift+F10 on an area for a menu at the pointer; arrows, Enter and Escape work.
+// Content: children of <uv-context-menu>
+import { afterNextRender, ChangeDetectorRef, Component, contentChild, DestroyRef, ElementRef, effect, inject, input, output, signal, TemplateRef } from '@angular/core'
+import { NgTemplateOutlet } from '@angular/common'
+import { createContextMenu, type MenuEntry } from '@uiverse/core/context-menu'
+
+@Component({
+  selector: 'uv-context-menu',
+  imports: [NgTemplateOutlet],
+  host: { style: 'display: contents' },
+  template: `
+    <div data-slot="context-menu">
+      <div data-slot="context-menu-target" tabindex="0" aria-haspopup="menu">
+        <ng-content>
+
+        </ng-content>
+      </div>
+      @if (state().open) {
+        <div role="menu" tabindex="-1" data-slot="context-menu-content" [style.--menu-x]="state().x + 'px'" [style.--menu-y]="state().y + 'px'">
+          @for (row of state().rows; track row.id) {
+            <div role="none" data-slot="context-menu-row">
+              @if (row.separator) {
+                <div role="separator" data-slot="context-menu-separator"></div>
+              } @else {
+                <button type="button" role="menuitem" tabindex="-1" data-slot="context-menu-item" [attr.data-highlighted]="row.highlighted ? '' : undefined" [attr.data-danger]="row.danger ? '' : undefined" [disabled]="row.disabled" (click)="controller.select(row.id)" (pointerenter)="controller.hover(row.id)">
+                  <span>{{ row.label ?? '' }}</span>
+                  @if (row.shortcut) {
+                    <kbd data-slot="context-menu-shortcut">{{ row.shortcut ?? '' }}</kbd>
+                  }
+                </button>
+              }
+            </div>
+          }
+        </div>
+      }
+    </div>
+  `,
+})
+export class ContextMenu {
+  readonly items = input.required<MenuEntry[]>()
+  readonly select = output<{ item: MenuEntry }>()
+
+  protected readonly controller = createContextMenu({
+    items: [] as MenuEntry[],
+    onSelect: (event) => this.select.emit(event),
+  })
+  protected readonly state = signal(this.controller.getState())
+
+  constructor() {
+    const unsubscribe = this.controller.subscribe(() => this.state.set(this.controller.getState()))
+    const host: HTMLElement = inject(ElementRef).nativeElement
+    effect(() => this.controller.setItems(this.items()))
+    afterNextRender(() => this.controller.mount(host.querySelector<HTMLElement>('[data-slot="context-menu"]')!))
+    inject(DestroyRef).onDestroy(() => {
+      unsubscribe()
+      this.controller.destroy()
+    })
+  }
+}

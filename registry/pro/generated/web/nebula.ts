@@ -2,7 +2,7 @@
 // Layered clouds of glowing gas over a star field with pointer parallax; holding lights a new star.
 // <uv-nebula>: set `colors`, `speed` as properties, listen for  (the event's detail); children fill the content.
 import { createNebula } from '@uiverse/pro/nebula'
-import { attr, keyed, slotted, toggle } from '@uiverse/web/render'
+import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
 
 export class NebulaElement extends HTMLElement {
 

@@ -2,7 +2,7 @@
 // Wrap a button: clicking it bursts confetti from the click, tumbling and falling around it.
 // <uv-confetti>: set `colors` as properties, listen for  (the event's detail); children fill the content.
 import { createConfetti } from '@uiverse/core/confetti'
-import { attr, keyed, slotted, toggle } from '@uiverse/web/render'
+import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
 
 export class ConfettiElement extends HTMLElement {
 

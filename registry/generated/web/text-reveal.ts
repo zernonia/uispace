@@ -2,7 +2,7 @@
 // Text that rises into place word by word (or letter by letter) when it scrolls into view, and again when it changes.
 // <uv-text-reveal>: set `text`, `by` as properties, listen for  (the event's detail).
 import { createTextReveal } from '@uiverse/core/text-reveal'
-import { attr, keyed, slotted, toggle } from '@uiverse/web/render'
+import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
 
 export class TextRevealElement extends HTMLElement {
 
@@ -46,8 +46,8 @@ export class TextRevealElement extends HTMLElement {
       n2.append(n3)
       const update = (next: any) => {
         part = next
-        n2.style.setProperty('--i', String((part.index) ?? ''))
-        n3.data = String((part.text) ?? '')
+        n2.style.setProperty('--i', text(part.index))
+        n3.data = text(part.text)
       }
       update(part)
       return { node: n2, update }

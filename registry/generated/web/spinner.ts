@@ -1,0 +1,70 @@
+// Generated from registry/spinner/spinner.spec.mjs: edit the spec, then run `pnpm generate`.
+// A loading indicator, announced to screen readers by its label.
+// <uv-spinner>: set `size`, `label` as properties, listen for  (the event's detail).
+import { createSpinner } from '@uiverse/core/spinner'
+import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+
+export class SpinnerElement extends HTMLElement {
+
+  #given?: Node[]
+  #controller = createSpinner({
+    size: undefined,
+    label: undefined,
+  })
+  #unsubscribe?: () => void
+
+  #size?: 'sm' | 'md' | 'lg'
+  get size(): 'sm' | 'md' | 'lg' | undefined { return this.#size }
+  set size(value: 'sm' | 'md' | 'lg' | undefined) {
+    this.#size = value
+    this.#controller.setSize(value)
+  }
+
+  #label?: string
+  get label(): string | undefined { return this.#label }
+  set label(value: string | undefined) {
+    this.#label = value
+    this.#controller.setLabel(value)
+  }
+
+  connectedCallback() {
+    if (this.#unsubscribe) return
+    const controller = this.#controller
+    // Children the page put inside the element fill its slots.
+    const given = (this.#given ??= [...this.childNodes])
+    let state = controller.getState()
+    let root!: HTMLElement
+    const n0 = document.createElement('span')
+    n0.setAttribute('role', "status")
+    n0.setAttribute('data-slot', "spinner")
+    root = n0
+    const n1 = document.createElement('span')
+    n1.setAttribute('data-slot', "spinner-ring")
+    n1.setAttribute('aria-hidden', "true")
+    n0.append(n1)
+    const n2 = document.createElement('span')
+    n2.setAttribute('data-slot', "spinner-label")
+    const n3 = document.createTextNode('')
+    n2.append(n3)
+    n0.append(n2)
+    const update = () => {
+      state = controller.getState()
+      attr(n0, 'data-size', state.size ?? 'md')
+      n3.data = text(state.label ?? 'Loading…')
+    }
+    update()
+    this.replaceChildren(n0)
+    this.#unsubscribe = controller.subscribe(update)
+    controller.mount(root)
+  }
+
+  disconnectedCallback() {
+    this.#unsubscribe?.()
+    this.#unsubscribe = undefined
+    this.#controller.destroy()
+  }
+}
+
+export function defineSpinner(tag = 'uv-spinner') {
+  if (!customElements.get(tag)) customElements.define(tag, SpinnerElement)
+}

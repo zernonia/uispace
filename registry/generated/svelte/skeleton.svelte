@@ -1,0 +1,50 @@
+<script lang="ts">
+  // Generated from registry/skeleton/skeleton.spec.mjs: edit the spec, then run `pnpm generate`.
+  // A shimmering placeholder shaped like what is loading; the real content fades in when it arrives.
+  import { onMount, untrack, type Snippet } from 'svelte'
+  import { createSkeleton } from '@uiverse/core/skeleton'
+
+  let { loading, lines, avatar, children }: {
+    loading?: boolean
+    lines?: number
+    avatar?: boolean
+    children?: Snippet
+  } = $props()
+
+  const controller = createSkeleton({
+    loading: untrack(() => loading),
+    lines: untrack(() => lines),
+    avatar: untrack(() => avatar),
+  })
+  let state = $state.raw(controller.getState())
+  const unsubscribe = controller.subscribe(() => (state = controller.getState()))
+  let root: HTMLElement
+
+  $effect(() => controller.setLoading(loading))
+  $effect(() => controller.setLines(lines))
+  $effect(() => controller.setAvatar(avatar))
+  onMount(() => {
+    controller.mount(root)
+    return () => {
+      unsubscribe()
+      controller.destroy()
+    }
+  })
+</script>
+
+<div data-slot="skeleton-block" bind:this={root} aria-busy={state.loading ? 'true' : 'false'}>
+  {#if state.loading}
+    <div data-slot="skeleton-placeholder" aria-hidden="true">
+      {#if state.avatar}
+        <span data-slot="skeleton" data-shape="circle"></span>
+      {/if}
+      <div data-slot="skeleton-lines">
+        {#each state.bars as bar (bar.id)}
+          <span data-slot="skeleton" style:--skeleton-width={bar.width}></span>
+        {/each}
+      </div>
+    </div>
+  {:else}
+    <div data-slot="skeleton-content">{@render children?.()}</div>
+  {/if}
+</div>

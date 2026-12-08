@@ -2,7 +2,7 @@
 // Fine streaks combed along a slowly turning current; the pointer stirs a vortex into the flow.
 // <uv-flow-lines>: set `colors`, `speed` as properties, listen for  (the event's detail); children fill the content.
 import { createFlowLines } from '@uiverse/pro/flow-lines'
-import { attr, keyed, slotted, toggle } from '@uiverse/web/render'
+import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
 
 export class FlowLinesElement extends HTMLElement {
 

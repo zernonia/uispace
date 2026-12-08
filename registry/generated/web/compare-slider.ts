@@ -2,7 +2,7 @@
 // Two layers, before and after: drag anywhere (or use the arrow keys) to wipe between them.
 // <uv-compare-slider>: set `position` as properties, listen for "change" (the event's detail); children fill slot="before", slot="after".
 import { createCompareSlider } from '@uiverse/core/compare-slider'
-import { attr, keyed, slotted, toggle } from '@uiverse/web/render'
+import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
 
 export class CompareSliderElement extends HTMLElement {
 

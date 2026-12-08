@@ -1,0 +1,14 @@
+// Generated from the spec demo: edit registry spec, then run `pnpm generate`.
+import { createSignal } from 'solid-js'
+import { RelativeTime } from '@registry/solid/relative-time'
+import { hoursAgo } from '../items'
+
+export function Example() {
+  const [date, setDate] = createSignal(Date.now() - 4000)
+  return (
+    <div data-slot="stack">
+      <RelativeTime date={date()} />
+      <div data-slot="controls"><button type="button" onClick={() => setDate(Date.now())}>Now</button><button type="button" onClick={() => setDate(hoursAgo(3))}>3 h ago</button><button type="button" onClick={() => setDate(hoursAgo(170))}>Last week</button></div>
+    </div>
+  )
+}

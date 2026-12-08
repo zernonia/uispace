@@ -2,7 +2,7 @@
 // A circular meter whose arc springs to the value while the number counts along.
 // <uv-progress-ring>: set `value`, `max` as properties, listen for  (the event's detail).
 import { createProgressRing } from '@uiverse/core/progress-ring'
-import { attr, keyed, slotted, toggle } from '@uiverse/web/render'
+import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
 
 export class ProgressRingElement extends HTMLElement {
 
@@ -47,7 +47,7 @@ export class ProgressRingElement extends HTMLElement {
     const update = () => {
       state = controller.getState()
       attr(n0, 'aria-valuenow', state.value)
-      n2.data = String((state.label) ?? '')
+      n2.data = text(state.label)
     }
     update()
     this.replaceChildren(n0)

@@ -1,0 +1,31 @@
+<script setup lang="ts">
+// Generated from registry/button-group/button-group.spec.mjs: edit the spec, then run `pnpm generate`.
+// Buttons joined into one control, horizontal or vertical.
+import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
+import { createButtonGroup } from '@uiverse/core/button-group'
+
+const props = defineProps<{ orientation?: 'horizontal' | 'vertical' }>()
+defineSlots<{ default?(props: {  }): unknown }>()
+
+const controller = createButtonGroup({
+  orientation: props.orientation,
+})
+const state = shallowRef(controller.getState())
+const unsubscribe = controller.subscribe(() => (state.value = controller.getState()))
+const root = useTemplateRef<HTMLElement>('root')
+
+watch(() => props.orientation, (value) => controller.setOrientation(value))
+onMounted(() => controller.mount(root.value!))
+onBeforeUnmount(() => {
+  unsubscribe()
+  controller.destroy()
+})
+</script>
+
+<template>
+  <div role="group" data-slot="button-group" ref="root" :data-orientation="state.orientation ?? 'horizontal'">
+    <slot>
+
+    </slot>
+  </div>
+</template>

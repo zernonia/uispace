@@ -2,7 +2,7 @@
 // Rows of fine lines that undulate and bunch up around the pointer.
 // <uv-wave-lines>: set `color` as properties, listen for  (the event's detail); children fill the content.
 import { createWaveLines } from '@uiverse/pro/wave-lines'
-import { attr, keyed, slotted, toggle } from '@uiverse/web/render'
+import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
 
 export class WaveLinesElement extends HTMLElement {
 

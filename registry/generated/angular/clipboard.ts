@@ -1,0 +1,40 @@
+// Generated from registry/clipboard/clipboard.spec.mjs: edit the spec, then run `pnpm generate`.
+// A value (a command, a key, a link) with a copy button whose icon morphs into a check.
+
+import { afterNextRender, ChangeDetectorRef, Component, contentChild, DestroyRef, ElementRef, effect, inject, input, output, signal, TemplateRef } from '@angular/core'
+import { NgTemplateOutlet } from '@angular/common'
+import { createClipboard } from '@uiverse/core/clipboard'
+
+@Component({
+  selector: 'uv-clipboard',
+  imports: [NgTemplateOutlet],
+  host: { style: 'display: contents' },
+  template: `
+    <div data-slot="clipboard" [attr.data-copied]="state().copied ? '' : undefined">
+      <code data-slot="clipboard-value">{{ state().value }}</code>
+      <button type="button" data-slot="clipboard-button" [attr.aria-label]="state().label" (click)="controller.copy()"><span data-slot="clipboard-icon" aria-hidden="true"></span></button>
+      <span data-slot="clipboard-status" aria-live="polite">{{ state().copied ? 'Copied' : '' }}</span>
+    </div>
+  `,
+})
+export class Clipboard {
+  readonly value = input.required<string>()
+  readonly copied = output<{ value: string }>()
+
+  protected readonly controller = createClipboard({
+    value: undefined as unknown as string,
+    onCopy: (event) => this.copied.emit(event),
+  })
+  protected readonly state = signal(this.controller.getState())
+
+  constructor() {
+    const unsubscribe = this.controller.subscribe(() => this.state.set(this.controller.getState()))
+    const host: HTMLElement = inject(ElementRef).nativeElement
+    effect(() => this.controller.setValue(this.value()))
+    afterNextRender(() => this.controller.mount(host.querySelector<HTMLElement>('[data-slot="clipboard"]')!))
+    inject(DestroyRef).onDestroy(() => {
+      unsubscribe()
+      this.controller.destroy()
+    })
+  }
+}

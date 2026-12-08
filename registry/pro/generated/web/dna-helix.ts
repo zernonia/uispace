@@ -2,7 +2,7 @@
 // A double helix of glossy beads and rungs; the pointer tilts it and holding unwinds it.
 // <uv-dna-helix>: set `colors`, `speed` as properties, listen for  (the event's detail); children fill the content.
 import { createDnaHelix } from '@uiverse/pro/dna-helix'
-import { attr, keyed, slotted, toggle } from '@uiverse/web/render'
+import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
 
 export class DnaHelixElement extends HTMLElement {
 

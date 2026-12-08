@@ -2,7 +2,7 @@
 // An endlessly shifting Julia set; the pointer sets its constant and holding zooms in.
 // <uv-julia-fractal>: set `colors`, `speed` as properties, listen for  (the event's detail); children fill the content.
 import { createJuliaFractal } from '@uiverse/pro/julia-fractal'
-import { attr, keyed, slotted, toggle } from '@uiverse/web/render'
+import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
 
 export class JuliaFractalElement extends HTMLElement {
 

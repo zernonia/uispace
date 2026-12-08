@@ -2,7 +2,7 @@
 // A molten chrome surface reflecting the theme colours; the pointer dents it, holding ripples it.
 // <uv-liquid-chrome>: set `colors`, `speed` as properties, listen for  (the event's detail); children fill the content.
 import { createLiquidChrome } from '@uiverse/pro/liquid-chrome'
-import { attr, keyed, slotted, toggle } from '@uiverse/web/render'
+import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
 
 export class LiquidChromeElement extends HTMLElement {
 
