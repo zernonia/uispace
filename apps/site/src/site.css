@@ -89,6 +89,14 @@
 :root[data-theme="dark"][data-fw="angular"] { --accent: #e23237; --accent-hover: #e84c50; --accent-text: #ffffff; --accent-ink: #ff6b6f; }
 :root[data-theme="dark"][data-fw="web"] { --accent: #e0b63e; --accent-hover: #e8c45c; --accent-text: #261c02; --accent-ink: #f0cd6a; }
 
+/* Every demo's primary colour follows the framework too. */
+:root[data-fw] {
+  --ui-primary: var(--accent);
+  --ui-primary-foreground: var(--accent-text);
+  --ui-ring: color-mix(in oklab, var(--accent) 28%, transparent);
+  --ui-ring-border: color-mix(in oklab, var(--accent) 75%, transparent);
+}
+
 * {
   box-sizing: border-box;
 }
@@ -163,8 +171,10 @@ h3 {
   width: 22px;
   height: 22px;
   border-radius: 7px;
-  background: conic-gradient(from 210deg, #8b7bff, #e86bd2, #57c7e8, #8b7bff);
+  /* The logo takes the framework's colour. */
+  background: conic-gradient(from 210deg, var(--accent), color-mix(in oklab, var(--accent) 45%, white), color-mix(in oklab, var(--accent) 70%, black), var(--accent));
   box-shadow: inset 0 0 0 4px var(--side);
+  transition: background 300ms ease;
 }
 
 .gh {
@@ -465,7 +475,8 @@ h3 {
   display: inline-grid;
   width: 15px;
   height: 15px;
-  color: var(--fw);
+  /* Marks stay grey; colour belongs to the accent. */
+  color: var(--dim);
 
   & svg {
     width: 100%;
@@ -481,6 +492,7 @@ h3 {
   & .fw-logo {
     width: 12px;
     height: 12px;
+    color: var(--faint);
   }
 }
 

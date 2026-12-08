@@ -22,12 +22,28 @@ const $$ = <T extends Element = HTMLElement>(sel: string, root: ParentNode = doc
 
 const stored = (() => { try { return localStorage.getItem('uv-fw') } catch { return null } })()
 let fw: Framework = (FRAMEWORKS as readonly string[]).includes(new URLSearchParams(location.search).get('fw') ?? '') ? (new URLSearchParams(location.search).get('fw') as Framework) : (FRAMEWORKS as readonly string[]).includes(stored ?? '') ? (stored as Framework) : 'react'
+// The favicon is the logo in the current accent colour.
+const paintFavicon = () => {
+  const accent = getComputedStyle(document.documentElement).getPropertyValue('--accent').trim() || '#5b4bdb'
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="9" fill="${accent}"/><rect x="5" y="5" width="22" height="22" rx="6" fill="#1c1917" opacity=".28"/><circle cx="16" cy="16" r="6.5" fill="#fff" opacity=".92"/></svg>`
+  let link = document.querySelector<HTMLLinkElement>('link[rel=icon]')
+  if (!link) {
+    link = document.createElement('link')
+    link.rel = 'icon'
+    document.head.append(link)
+  }
+  link.type = 'image/svg+xml'
+  link.href = `data:image/svg+xml,${encodeURIComponent(svg)}`
+}
+
 const setFw = (next: Framework) => {
   fw = next
   document.documentElement.dataset.fw = next
+  paintFavicon()
   try { localStorage.setItem('uv-fw', next) } catch {}
 }
 document.documentElement.dataset.fw = fw
+paintFavicon()
 const syncFwButtons = () => {
   for (const o of document.querySelectorAll<HTMLElement>('[role=option][data-fw]')) o.setAttribute('aria-selected', String(o.dataset.fw === fw))
   const chosen = document.querySelector<HTMLElement>(`[role=option][data-fw="${fw}"]`)
@@ -42,6 +58,16 @@ function changeFw(next: Framework) {
   if (next === fw) return
   setFw(next)
   syncFwButtons()
+  remountPreviews()
+  const url = new URL(location.href)
+  if (url.searchParams.has('fw')) {
+    url.searchParams.set('fw', fw)
+    history.replaceState(history.state, '', url)
+  }
+}
+
+// Every preview mounts again (in the chosen framework, with the current colours).
+function remountPreviews() {
   observer?.disconnect()
   observer = undefined
   stopAll(cards)
@@ -51,11 +77,6 @@ function changeFw(next: Framework) {
   }
   lazyPreviews(document)
   onStageFw?.(fw)
-  const url = new URL(location.href)
-  if (url.searchParams.has('fw')) {
-    url.searchParams.set('fw', fw)
-    history.replaceState(history.state, '', url)
-  }
 }
 
 // The framework dropdowns: one choice for the whole site, re-mounting every preview in it.
@@ -442,6 +463,9 @@ function applyTheme(choice: 'light' | 'dark' | 'system') {
   document.documentElement.dataset.themeChoice = choice
   document.documentElement.dataset.theme = choice === 'system' ? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : choice
   for (const b of $$('[data-theme-choice]', side)) b.setAttribute('aria-checked', String(b.dataset.themeChoice === choice))
+  paintFavicon()
+  // Pro scenes read the theme's colours when they mount: re-mount them in the new theme.
+  remountPreviews()
 }
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => {
   if ((document.documentElement.dataset.themeChoice ?? 'system') === 'system') applyTheme('system')
