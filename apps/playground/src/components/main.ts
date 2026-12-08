@@ -2,79 +2,16 @@
 // all styled by the single @uiverse/theme stylesheet.
 import '@uiverse/theme'
 import '@uiverse/pro/styles.css'
+import './demos.css'
 import names from './names.json'
 
-type Mounter = (el: HTMLElement, mod: Record<string, any>) => Promise<unknown> | unknown
-
-const FRAMEWORKS = ['react', 'vue', 'svelte', 'solid', 'angular', 'web'] as const
-type Framework = (typeof FRAMEWORKS)[number]
-
-// uiverse's own components, generated from registry/*/*.spec.mjs, come first.
-// Every registry component (written by scripts/generate-demos.mjs); Pro (WebGL) ones are marked.
-import registry from '../animated/index.json'
-const PRO = registry.pro
-const ANIMATED = [...registry.pro, ...registry.open]
-const animated: Record<Framework, Record<string, () => Promise<any>>> = {
-  react: import.meta.glob('../animated/react/*.tsx'),
-  vue: import.meta.glob('../animated/vue/*.vue'),
-  svelte: import.meta.glob('../animated/svelte/*.svelte'),
-  solid: import.meta.glob('../animated/solid/*.tsx'),
-  angular: import.meta.glob('../animated/angular/*.ts'),
-  web: import.meta.glob('../animated/web/*.ts'),
-}
-
-const modules: Record<Framework, Record<string, () => Promise<any>>> = {
-  react: import.meta.glob(['./react/*.tsx']),
-  vue: import.meta.glob(['./vue/*.vue']),
-  svelte: import.meta.glob(['./svelte/*.svelte']),
-  solid: import.meta.glob(['./solid/*.tsx']),
-  angular: import.meta.glob(['./angular/*.ts', '!./angular/log.ts']),
-  web: import.meta.glob(['./web/*.ts', '!./web/log.ts']),
-}
-
-// Each example exports one component (usually `Example`); a few export helpers alongside it.
-const pick = (mod: Record<string, any>) =>
-  mod.default ?? mod.Example ?? mod.mount ?? Object.values(mod).find((v) => typeof v === 'function')
-
-async function mounter(fw: Framework): Promise<Mounter> {
-  switch (fw) {
-    case 'react': {
-      const [{ createElement }, { flushSync }, { createRoot }] = await Promise.all([import('react'), import('react-dom'), import('react-dom/client')])
-      // flushSync: the card is rendered by the time the gallery reports ready.
-      return (el, mod) => { const root = createRoot(el); flushSync(() => root.render(createElement(pick(mod)))) }
-    }
-    case 'vue': {
-      const { createApp } = await import('vue')
-      return (el, mod) => createApp(pick(mod)).mount(el)
-    }
-    case 'svelte': {
-      const { mount } = await import('svelte')
-      return (el, mod) => mount(pick(mod), { target: el })
-    }
-    case 'solid': {
-      const { render, createComponent } = await import('@solidjs/web')
-      return (el, mod) => render(() => createComponent(pick(mod), {}), el)
-    }
-    case 'angular': {
-      await import('@angular/compiler')
-      const [{ createComponent }, { createApplication }] = await Promise.all([import('@angular/core'), import('@angular/platform-browser')])
-      const app = await createApplication()
-      return (el, mod) => {
-        const ref = createComponent(pick(mod), { environmentInjector: app.injector, hostElement: el })
-        app.attachView(ref.hostView)
-        ref.changeDetectorRef.detectChanges()
-      }
-    }
-    case 'web':
-      return (el, mod) => pick(mod)(el)
-  }
-}
+import { FRAMEWORKS, PRO, ANIMATED, EXT, mounter, loader, type Framework } from './mount'
 
 // ?fw=vue or #fw=vue (the hash form survives hosts that drop query strings).
 const params = new URLSearchParams(location.hash.length > 1 ? location.hash.slice(1) : location.search)
 addEventListener('hashchange', () => location.reload())
 const fw = (FRAMEWORKS as readonly string[]).includes(params.get('fw') ?? '') ? (params.get('fw') as Framework) : 'react'
-const ext = { react: 'tsx', vue: 'vue', svelte: 'svelte', solid: 'tsx', angular: 'ts', web: 'ts' }[fw]
+const ext = EXT[fw]
 
 document.getElementById('fws')!.innerHTML = FRAMEWORKS.map(
   (f) => `<a href="#fw=${f}"${f === fw ? ' aria-current="page"' : ''}>${f === 'web' ? 'Web Components' : f[0].toUpperCase() + f.slice(1)}</a>`,
@@ -112,7 +49,7 @@ const results = await Promise.all(
     const card = document.getElementById(name)!
     const el = card.querySelector<HTMLElement>('.frame')!
     try {
-      const load = ANIMATED.includes(name) ? animated[fw][`../animated/${fw}/${name}.${ext}`] : modules[fw][`./${fw}/${name}.${ext}`]
+      const load = loader(fw, name)
       if (!load) throw new Error(`missing ${fw}/${name}.${ext}`)
       await mount(el, await load())
       return true

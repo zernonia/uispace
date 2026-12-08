@@ -1,0 +1,362 @@
+// The site in the browser: routes between pre-rendered pages without reloading, mounts live
+// previews in any framework, and wires search, code views and the theme switch.
+import '@uiverse/theme'
+import '@uiverse/pro/styles.css'
+import '../../playground/src/components/demos.css'
+import './site.css'
+import { highlight } from 'sugar-high'
+import catalog from 'virtual:catalog'
+import { FRAMEWORKS, mounter, loader, EXT, type Framework } from '../../playground/src/components/mount'
+import { parse, page, sidebar, meta, card, type Route } from './render'
+import { FRAMEWORK_LABELS } from './catalog'
+
+const side = document.getElementById('side')!
+const view = document.getElementById('view')!
+const $ = <T extends Element = HTMLElement>(sel: string, root: ParentNode = document) => root.querySelector<T>(sel)
+const $$ = <T extends Element = HTMLElement>(sel: string, root: ParentNode = document) => [...root.querySelectorAll<T>(sel)]
+
+// ---------------------------------------------------------------- framework preference
+
+const stored = (() => { try { return localStorage.getItem('uv-fw') } catch { return null } })()
+let fw: Framework = (FRAMEWORKS as readonly string[]).includes(new URLSearchParams(location.search).get('fw') ?? '') ? (new URLSearchParams(location.search).get('fw') as Framework) : (FRAMEWORKS as readonly string[]).includes(stored ?? '') ? (stored as Framework) : 'react'
+const setFw = (next: Framework) => {
+  fw = next
+  try { localStorage.setItem('uv-fw', next) } catch {}
+}
+
+// ---------------------------------------------------------------- mounting previews
+
+const mounters = new Map<Framework, Promise<Awaited<ReturnType<typeof mounter>>>>()
+const getMounter = (f: Framework) => {
+  if (!mounters.has(f)) mounters.set(f, mounter(f))
+  return mounters.get(f)!
+}
+let cleanups: (() => void)[] = []
+let observer: IntersectionObserver | undefined
+
+async function mountInto(el: HTMLElement, slug: string, f: Framework) {
+  const load = loader(f, slug)
+  el.replaceChildren()
+  const frame = document.createElement('div')
+  frame.className = 'frame'
+  frame.dataset.uvPlain = ''
+  el.append(frame)
+  if (!load) {
+    frame.textContent = `No ${FRAMEWORK_LABELS[f]} example yet.`
+    return
+  }
+  try {
+    // The mounter first: Angular's JIT compiler must be loaded before any component module.
+    const mount = await getMounter(f)
+    const mod = await load()
+    if (!frame.isConnected) return
+    const stop = mount(frame, mod)
+    cleanups.push(() => { try { stop() } catch {} })
+    el.dataset.mounted = f
+  } catch (error) {
+    frame.textContent = 'This preview failed to load.'
+    console.error(`[${f}/${slug}]`, error)
+  }
+}
+
+function teardown() {
+  observer?.disconnect()
+  for (const stop of cleanups.splice(0)) stop()
+}
+
+// Cards mount their previews (as Web Components, the lightest) once they come near the screen.
+function lazyPreviews(root: ParentNode) {
+  observer ??= new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue
+        const el = entry.target as HTMLElement
+        observer!.unobserve(el)
+        void mountInto(el, el.dataset.preview!, 'web')
+      }
+    },
+    { rootMargin: '300px' },
+  )
+  for (const el of $$('[data-preview]:not([data-mounted])', root)) observer.observe(el)
+}
+
+// ---------------------------------------------------------------- code
+
+const usage = {
+  ...import.meta.glob('../../playground/src/animated/*/*.{tsx,vue,svelte,ts}', { query: '?raw', import: 'default' }),
+  ...import.meta.glob('../../playground/src/components/{react,vue,svelte,solid,angular,web}/*.{tsx,vue,svelte,ts}', { query: '?raw', import: 'default' }),
+} as Record<string, () => Promise<string>>
+// Open components only: Pro sources are not published on the site.
+const sources = import.meta.glob('../../../registry/generated/*/*.{tsx,vue,svelte,ts}', { query: '?raw', import: 'default' }) as Record<string, () => Promise<string>>
+
+function codeFor(slug: string, f: Framework, file: 'usage' | 'source') {
+  const entry = catalog.find((c) => c.slug === slug)!
+  const ext = EXT[f]
+  if (file === 'source') {
+    if (entry.pro) return null
+    return { name: `${slug}.${ext}`, load: sources[`../../../registry/generated/${f}/${slug}.${ext}`] }
+  }
+  const dir = entry.kind === 'primitive' ? `components/${f}` : `animated/${f}`
+  return { name: `example.${ext}`, load: usage[`../../playground/src/${dir}/${slug}.${ext}`] }
+}
+
+// ---------------------------------------------------------------- toast
+
+const log = document.getElementById('log')!
+let hideLog: ReturnType<typeof setTimeout>
+const toast = (text: string) => {
+  log.textContent = text
+  log.toggleAttribute('data-show', true)
+  clearTimeout(hideLog)
+  hideLog = setTimeout(() => log.removeAttribute('data-show'), 2200)
+}
+addEventListener('uv-log', (e) => toast((e as CustomEvent<string>).detail))
+
+async function copyText(text: string) {
+  try {
+    await navigator.clipboard.writeText(text)
+    return true
+  } catch {
+    return false
+  }
+}
+
+// ---------------------------------------------------------------- pages
+
+function enhanceDetail(root: HTMLElement) {
+  const slug = root.dataset.slug!
+  const pro = root.dataset.pro === 'true'
+  const stage = $('[data-stage]', root)!
+  const codeBox = $('.stage-code', root)!
+  const code = $('[data-code]', root)!
+  const codeName = $('[data-code-name]', root)!
+  const openPreview = $<HTMLAnchorElement>('[data-open-preview]', root)
+  let file: 'usage' | 'source' = 'usage'
+  let current = ''
+
+  const showCode = async () => {
+    const spec = codeFor(slug, fw, file)
+    codeName.textContent = spec ? spec.name : ''
+    if (!spec) {
+      current = ''
+      code.innerHTML = `<span class="locked">The component source comes with <a href="/pricing/">uiverse Pro</a>. The usage example is free.</span>`
+      return
+    }
+    if (!spec.load) {
+      current = ''
+      code.textContent = `No ${FRAMEWORK_LABELS[fw]} file yet.`
+      return
+    }
+    const text = await spec.load()
+    current = text.trim()
+    code.innerHTML = highlight(current)
+  }
+  const select = (next: Framework) => {
+    setFw(next)
+    for (const b of $$('[data-fw]', root)) b.setAttribute('aria-pressed', String(b.dataset.fw === next))
+    if (openPreview) openPreview.href = `/preview/${slug}/?fw=${next}`
+    for (const stop of cleanups.splice(0)) stop()
+    void mountInto(stage, slug, next)
+    void showCode()
+  }
+  for (const b of $$('[data-fw]', root)) b.addEventListener('click', () => select(b.dataset.fw as Framework))
+  for (const b of $$('button[data-view]', root)) {
+    b.addEventListener('click', () => {
+      const v = b.dataset.view!
+      for (const o of $$('button[data-view]', root)) o.setAttribute('aria-pressed', String(o === b))
+      $('.stage', root)!.dataset.view = v
+      stage.hidden = v !== 'preview'
+      codeBox.hidden = v !== 'code'
+    })
+  }
+  for (const t of $$('[data-file]', root)) {
+    t.addEventListener('click', () => {
+      file = t.dataset.file as 'usage' | 'source'
+      for (const o of $$('[data-file]', root)) o.setAttribute('aria-selected', String(o === t))
+      void showCode()
+    })
+  }
+  $('[data-copy-code]', root)?.addEventListener('click', async () => {
+    if (!current) await showCode()
+    if (!current) return toast(pro && file === 'source' ? 'The source comes with Pro' : 'Nothing to copy')
+    const ok = await copyText(current)
+    toast(ok ? `Copied ${codeName.textContent}` : 'Copy failed: select the code instead')
+    const label = $('[data-copy-label]', root)
+    if (ok && label) {
+      label.textContent = 'Copied'
+      setTimeout(() => (label.textContent = 'Copy code'), 1400)
+    }
+  })
+  select(fw)
+}
+
+function enhanceBrowse(root: HTMLElement) {
+  const input = $<HTMLInputElement>('#browse-search', root)!
+  const body = $('#browse-body', root)!
+  const results = $('#browse-results', root)!
+  const route = parse(location.pathname, location.search) as Extract<Route, { page: 'browse' }>
+  let sort: 'recent' | 'az' = 'recent'
+  const update = () => {
+    const q = input.value.trim().toLowerCase()
+    const filtering = !!q || sort === 'az'
+    body.hidden = filtering
+    results.hidden = !filtering
+    if (!filtering) {
+      lazyPreviews(body)
+      return
+    }
+    let list = catalog.filter((c) => (!route.kind || c.kind === route.kind) && (!q || `${c.title} ${c.slug} ${c.description} ${c.kind}`.toLowerCase().includes(q)))
+    if (sort === 'az') list = [...list].sort((a, b) => a.title.localeCompare(b.title))
+    for (const stop of cleanups.splice(0)) stop()
+    observer?.disconnect()
+    observer = undefined
+    for (const el of $$('[data-preview][data-mounted]', body)) delete el.dataset.mounted
+    results.innerHTML = list.length ? `<p class="result-count">${list.length} component${list.length === 1 ? '' : 's'}</p><div class="grid">${list.map(card).join('')}</div>` : `<p class="result-count">No components match “${input.value}”.</p>`
+    lazyPreviews(results)
+    const url = new URL(location.href)
+    if (q) url.searchParams.set('q', input.value.trim())
+    else url.searchParams.delete('q')
+    history.replaceState(history.state, '', url)
+  }
+  input.addEventListener('input', update)
+  for (const b of $$('[data-sort]', root)) {
+    b.addEventListener('click', () => {
+      sort = b.dataset.sort as 'recent' | 'az'
+      for (const o of $$('[data-sort]', root)) o.setAttribute('aria-pressed', String(o === b))
+      update()
+    })
+  }
+  if (input.value) update()
+}
+
+function enhanceSnippets(root: HTMLElement) {
+  for (const b of $$('[data-copy-text]', root)) {
+    b.addEventListener('click', async () => {
+      const ok = await copyText(b.dataset.copyText!)
+      b.textContent = ok ? 'Copied' : 'Failed'
+      setTimeout(() => (b.textContent = 'Copy'), 1400)
+    })
+  }
+  for (const c of $$('.snippet code', root)) c.innerHTML = highlight(c.textContent ?? '')
+}
+
+function enhance(route: Route) {
+  lazyPreviews(view)
+  if (route.page === 'detail') enhanceDetail($('.detail', view)!)
+  if (route.page === 'browse') enhanceBrowse($('.browse', view)!)
+  if (route.page === 'installation') enhanceSnippets(view)
+  if (route.page === 'preview') {
+    const root = $('.preview-page', view)!
+    void mountInto($('[data-stage]', root)!, root.dataset.slug!, fw)
+  }
+}
+
+// ---------------------------------------------------------------- routing
+
+function render(route: Route, scroll = true) {
+  teardown()
+  const m = meta(catalog, route)
+  document.title = m.title
+  $('meta[name=description]')?.setAttribute('content', m.description)
+  side.innerHTML = sidebar(catalog, route)
+  wireSidebar()
+  view.innerHTML = page(catalog, route)
+  view.dataset.route = location.pathname
+  document.body.dataset.page = route.page
+  if (scroll) view.scrollTo?.(0, 0), scrollTo(0, 0)
+  enhance(route)
+  closeMenu()
+}
+
+function navigate(url: string, push = true) {
+  const u = new URL(url, location.href)
+  if (push) history.pushState({}, '', u)
+  render(parse(u.pathname, u.search))
+}
+
+document.addEventListener('click', (e) => {
+  const a = (e.target as Element).closest?.('a')
+  if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || a.target || a.hasAttribute('download')) return
+  const u = new URL(a.href, location.href)
+  if (u.origin !== location.origin || u.pathname.startsWith('/preview/')) return
+  if (u.pathname === location.pathname && u.hash) return
+  e.preventDefault()
+  navigate(u.href)
+})
+addEventListener('popstate', () => render(parse(location.pathname, location.search), false))
+
+// ---------------------------------------------------------------- sidebar: search, theme, mobile menu
+
+function wireSidebar() {
+  const search = $<HTMLInputElement>('#side-search', side)!
+  search.addEventListener('input', () => {
+    const q = search.value.trim().toLowerCase()
+    for (const g of $$<HTMLDetailsElement>('.side-group', side)) {
+      let any = false
+      for (const item of $$('.side-item', g)) {
+        const hit = !q || item.dataset.search!.includes(q)
+        item.hidden = !hit
+        any ||= hit
+      }
+      g.hidden = !any
+      if (q) g.open = any
+    }
+  })
+  search.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') {
+      const first = $$<HTMLAnchorElement>('.side-item', side).find((i) => !i.hidden)
+      if (first && search.value) navigate(first.href)
+    } else if (e.key === 'Escape') {
+      search.value = ''
+      search.dispatchEvent(new Event('input'))
+      search.blur()
+    }
+  })
+  const choice = document.documentElement.dataset.themeChoice ?? 'system'
+  for (const b of $$('[data-theme-choice]', side)) {
+    b.setAttribute('aria-checked', String(b.dataset.themeChoice === choice))
+    b.addEventListener('click', () => applyTheme(b.dataset.themeChoice as 'light' | 'dark' | 'system'))
+  }
+  side.querySelector('[aria-current="page"].side-item')?.scrollIntoView({ block: 'center' })
+}
+
+function applyTheme(choice: 'light' | 'dark' | 'system') {
+  try { localStorage.setItem('uv-theme', choice) } catch {}
+  document.documentElement.dataset.themeChoice = choice
+  document.documentElement.dataset.theme = choice === 'system' ? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : choice
+  for (const b of $$('[data-theme-choice]', side)) b.setAttribute('aria-checked', String(b.dataset.themeChoice === choice))
+}
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => {
+  if ((document.documentElement.dataset.themeChoice ?? 'system') === 'system') applyTheme('system')
+})
+
+addEventListener('keydown', (e) => {
+  if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+    e.preventDefault()
+    document.body.classList.add('menu-open')
+    $<HTMLInputElement>('#side-search')?.focus()
+  }
+})
+
+const menu = document.getElementById('menu-toggle')!
+const closeMenu = () => {
+  document.body.classList.remove('menu-open')
+  menu.setAttribute('aria-expanded', 'false')
+}
+menu.addEventListener('click', () => {
+  const open = document.body.classList.toggle('menu-open')
+  menu.setAttribute('aria-expanded', String(open))
+})
+
+// ---------------------------------------------------------------- start
+
+const first = parse(location.pathname, location.search)
+if (view.dataset.route === location.pathname && view.childElementCount) {
+  // Pre-rendered: keep the HTML, just bring it to life.
+  wireSidebar()
+  document.body.dataset.page = first.page
+  enhance(first)
+} else {
+  render(first, false)
+}
+document.body.dataset.ready = 'true'

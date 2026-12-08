@@ -1,0 +1,68 @@
+// The site's catalogue: every component with its name, description, kind and API, read from
+// the registry specs (and the UI SDK primitives list) at build time.
+import { readdirSync, readFileSync, existsSync } from 'node:fs'
+import { join, dirname } from 'node:path'
+import { fileURLToPath, pathToFileURL } from 'node:url'
+import { execSync } from 'node:child_process'
+
+const here = dirname(fileURLToPath(import.meta.url))
+const root = join(here, '../..')
+
+// The everyday UI set (shadcn-style); the other open specs are motion components.
+const UI = new Set(['alert', 'badge', 'breadcrumb', 'button-group', 'card', 'kbd', 'skeleton', 'spinner', 'empty', 'item', 'aspect-ratio', 'native-select', 'relative-time', 'clipboard', 'status', 'announcement', 'data-table', 'qr-code', 'context-menu', 'prose'])
+// Newer kinds sort first when dates tie (e.g. a shallow clone).
+const RANK = { ui: 0, three: 1, webgl: 2, animated: 3, primitive: 4 }
+
+const title = (slug) => slug.replace(/-/g, ' ').replace(/^./, (c) => c.toUpperCase()).replace(/\bqr\b/i, 'QR').replace(/\bdna\b/i, 'DNA').replace(/\bjulia\b/i, 'Julia')
+
+let dates
+function added(path) {
+  if (!dates) {
+    dates = new Map()
+    try {
+      // One git call: the commit that added each spec file.
+      const log = execSync('git log --diff-filter=A --name-only --format=@%aI -- registry', { cwd: root, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] })
+      let at = ''
+      for (const line of log.split('\n')) {
+        if (line.startsWith('@')) at = line.slice(1)
+        else if (line.trim() && !dates.has(line.trim())) dates.set(line.trim(), at)
+      }
+    } catch {}
+  }
+  return dates.get(path) ?? ''
+}
+
+async function specs(dir, pro) {
+  const out = []
+  for (const slug of readdirSync(dir)) {
+    const file = join(dir, slug, `${slug}.spec.mjs`)
+    if (!existsSync(file)) continue
+    const spec = (await import(pathToFileURL(file).href + `?t=${Date.now()}`)).default
+    const src = join(root, 'packages/pro/src', `${slug}.ts`)
+    const kind = pro ? (existsSync(src) && readFileSync(src, 'utf8').includes('./three/effect') ? 'three' : 'webgl') : UI.has(slug) ? 'ui' : 'animated'
+    out.push({
+      slug,
+      name: spec.name,
+      title: title(slug),
+      description: spec.description,
+      kind,
+      pro,
+      added: added(`registry/${pro ? 'pro/' : ''}${slug}/${slug}.spec.mjs`),
+      props: spec.props.map((p) => ({ name: p.name, type: p.type, optional: !!p.optional })),
+      events: spec.events.map((e) => ({ name: e.name, type: e.type })),
+      slots: spec.slots.map((s) => ({ name: s.name, arg: s.arg?.type ?? null })),
+    })
+  }
+  return out
+}
+
+export async function buildCatalog() {
+  const primitives = JSON.parse(readFileSync(join(here, 'data/primitives.json'), 'utf8'))
+  const list = [
+    ...(await specs(join(root, 'registry'), false)),
+    ...(await specs(join(root, 'registry/pro'), true)),
+    ...Object.entries(primitives).map(([slug, description]) => ({ slug, name: slug, title: title(slug), description, kind: 'primitive', pro: false, added: '', props: [], events: [], slots: [] })),
+  ]
+  list.sort((a, b) => (b.added || '').localeCompare(a.added || '') || RANK[a.kind] - RANK[b.kind] || a.slug.localeCompare(b.slug))
+  return list
+}

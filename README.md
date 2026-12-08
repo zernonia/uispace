@@ -85,9 +85,13 @@ Both folders move to the private Pro repo before this repo goes public.
 
 ## Site
 
-`apps/site` is the public site: a landing page (`index.html`, live Pro scenes) and the full
-gallery at `/components/` (the playground's gallery code, built here). It deploys to
-Cloudflare Workers as static assets (`apps/site/wrangler.jsonc`):
+`apps/site` is the public site, laid out like a component library's docs: a sidebar with
+search (⌘K) and every component by category, a browse page with live previews, and a page
+per component with a framework switcher (React, Vue, Svelte, Solid, Angular, Web), live
+preview, the usage and source code (Pro source stays private), and its props, events and
+slots. The catalogue is read from the registry specs at build time (`apps/site/catalog.mjs`)
+and every route is pre-rendered to its own HTML file, with a sitemap, for search engines.
+It deploys to Cloudflare Workers as static assets (`apps/site/wrangler.jsonc`):
 
 ```sh
 pnpm build:site    # packages, then apps/site/dist

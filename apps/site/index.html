@@ -1,113 +1,36 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>uiverse — motion-first UI for every framework</title>
-<meta name="description" content="Motion-first UI components that work in React, Vue, Svelte, Solid, Angular and Web Components. Open source core, with WebGL and Three.js shaders in Pro.">
-<meta property="og:title" content="uiverse — motion-first UI for every framework">
-<meta property="og:description" content="One behaviour core, six frameworks. Springs, gestures and WebGL that feel the same everywhere.">
+<title>uiverse</title>
+<meta name="description" content="">
+<link rel="canonical" href="">
+<meta property="og:title" content="">
+<meta property="og:description" content="">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<script>
+  // Theme before first paint: saved choice, else the system's.
+  try {
+    const t = localStorage.getItem('uv-theme')
+    const dark = t ? t === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches
+    document.documentElement.dataset.theme = (t === 'system' || !t) ? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : t
+    document.documentElement.dataset.themeChoice = t || 'system'
+    void dark
+  } catch {}
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="/src/site.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap">
 </head>
 <body>
-<header class="nav">
-  <a class="logo" href="/">uiverse</a>
-  <nav>
-    <a href="/components/">Components</a>
-    <a href="#pro">Pro</a>
-    <a href="#pricing">Pricing</a>
-    <a href="https://github.com/zernonia/uiverse">GitHub</a>
-  </nav>
-</header>
-
-<section class="hero" data-slot="silk" data-shader="silk">
-  <canvas data-slot="silk-canvas" aria-hidden="true"></canvas>
-  <div data-slot="silk-content" class="hero-inner">
-    <p class="eyebrow">React · Vue · Svelte · Solid · Angular · Web Components</p>
-    <h1>Motion-first UI<br>for every framework.</h1>
-    <p class="lede">One behaviour core, six thin adapters. Springs, gestures and shaders that feel exactly the same wherever you ship them.</p>
-    <div class="ctas">
-      <a class="btn primary" href="/components/">Browse 154 components</a>
-      <a class="btn ghost" href="#pro">See Pro shaders</a>
-    </div>
-  </div>
-</section>
-
-<section class="frameworks" aria-label="Frameworks">
-  <span>React</span><span>Vue</span><span>Svelte</span><span>Solid</span><span>Angular</span><span>Web Components</span>
-</section>
-
-<section class="how">
-  <div class="how-copy">
-    <h2>Write it once. Feel it everywhere.</h2>
-    <p>Every component is one framework-free controller. Gestures and physics come from UI SDK, every animation runs through anime.js springs, and each framework gets a generated adapter that only mounts, updates and unmounts.</p>
-    <ul class="points">
-      <li><b>Same feel in six frameworks.</b> The spring that settles a swipe deck in React is the one that settles it in Angular.</li>
-      <li><b>Real gestures.</b> Velocity-aware drags, rubber-banding and throws, tested with a real mouse in every framework.</li>
-      <li><b>Yours to restyle.</b> Plain data-slot parts and CSS variables, layered under your own styles.</li>
-    </ul>
-  </div>
-  <figure class="diagram" aria-label="One core, six adapters">
-    <div class="core">@uiverse/core<small>behaviour · springs · gestures</small></div>
-    <div class="adapters"><span>React</span><span>Vue</span><span>Svelte</span><span>Solid</span><span>Angular</span><span>Web</span></div>
-  </figure>
-</section>
-
-<section class="pro" id="pro">
-  <div class="section-head">
-    <p class="eyebrow">uiverse Pro</p>
-    <h2>50 WebGL and Three.js scenes, ready to drop in.</h2>
-    <p>Heroes, backgrounds and showpieces that answer the pointer. They all share one WebGL context, so a page can hold as many as you like.</p>
-  </div>
-  <div class="tiles">
-    <a class="tile" href="/components/?c=glass-blob" data-slot="glass-blob" data-shader="glass-blob"><canvas data-slot="glass-blob-canvas" aria-hidden="true"></canvas><span data-slot="glass-blob-content"><b>Glass blob</b>Hover, then hold</span></a>
-    <a class="tile" href="/components/?c=crystal" data-slot="crystal" data-shader="crystal"><canvas data-slot="crystal-canvas" aria-hidden="true"></canvas><span data-slot="crystal-content"><b>Crystal</b>Hold to spin</span></a>
-    <a class="tile" href="/components/?c=liquid-chrome" data-slot="liquid-chrome" data-shader="liquid-chrome"><canvas data-slot="liquid-chrome-canvas" aria-hidden="true"></canvas><span data-slot="liquid-chrome-content"><b>Liquid chrome</b>Press the metal</span></a>
-    <a class="tile" href="/components/?c=synth-terrain" data-slot="synth-terrain" data-shader="synth-terrain"><canvas data-slot="synth-terrain-canvas" aria-hidden="true"></canvas><span data-slot="synth-terrain-content"><b>Synth terrain</b>Hold to speed up</span></a>
-    <a class="tile" href="/components/?c=galaxy" data-slot="galaxy" data-shader="galaxy"><canvas data-slot="galaxy-canvas" aria-hidden="true"></canvas><span data-slot="galaxy-content"><b>Galaxy</b>Tilt the disc</span></a>
-    <a class="tile" href="/components/?c=particle-morph" data-slot="particle-morph" data-shader="particle-morph"><canvas data-slot="particle-morph-canvas" aria-hidden="true"></canvas><span data-slot="particle-morph-content"><b>Particle morph</b>Click to morph</span></a>
-  </div>
-  <p class="more"><a href="/components/">See all 50 Pro components live →</a></p>
-</section>
-
-<section class="pricing" id="pricing">
-  <div class="section-head">
-    <h2>Simple pricing.</h2>
-  </div>
-  <div class="plans">
-    <article class="plan">
-      <h3>Open source</h3>
-      <p class="price">Free <small>MIT</small></p>
-      <ul>
-        <li>49 components: animated and everyday UI</li>
-        <li>55 UI SDK primitives, themed</li>
-        <li>All six frameworks</li>
-        <li>Theme with spring tokens</li>
-      </ul>
-      <a class="btn ghost" href="/components/">Browse components</a>
-    </article>
-    <article class="plan featured">
-      <h3>Pro</h3>
-      <p class="price">$99 <small>once, lifetime updates</small></p>
-      <ul>
-        <li>50 WebGL and Three.js scenes</li>
-        <li>Shared-context runtime: any number per page</li>
-        <li>All six frameworks</li>
-        <li>New scenes as they ship</li>
-      </ul>
-      <a class="btn primary" href="https://x.com/zernonia" data-checkout>Get Pro</a>
-    </article>
-  </div>
-</section>
-
-<footer class="footer">
-  <span>uiverse · built on <a href="https://ui-sdk.dev">UI SDK</a> and <a href="https://animejs.com">anime.js</a></span>
-  <span><a href="https://github.com/zernonia/uiverse">GitHub</a> · <a href="https://x.com/zernonia">@zernonia</a></span>
-</footer>
-
-<script type="module" src="/src/main.ts"></script>
+<div class="app">
+  <aside class="side" id="side"></aside>
+  <main class="main" id="view" data-route=""></main>
+</div>
+<button type="button" class="menu-toggle" id="menu-toggle" aria-label="Open navigation" aria-expanded="false"></button>
+<div class="log" id="log" role="status"></div>
+<script type="module" src="/src/app.ts"></script>
 </body>
 </html>
