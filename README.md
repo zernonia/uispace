@@ -76,12 +76,13 @@ gallery at `/components/` (the playground's gallery code, built here). It deploy
 Cloudflare Workers as static assets (`apps/site/wrangler.jsonc`):
 
 ```sh
-pnpm build:site   # packages, then apps/site/dist
-pnpm deploy       # build:site + wrangler deploy (run `npx wrangler login` once)
+pnpm build:site    # packages, then apps/site/dist
+pnpm deploy:site   # wrangler deploy (builds first; run `npx wrangler login` once)
 ```
 
-On Cloudflare's Git integration instead: root directory `/`, build command
-`pnpm build:site`, deploy command `pnpm --filter site exec wrangler deploy`.
+`wrangler deploy` runs the build itself (`build` in `wrangler.jsonc`), so on Cloudflare's Git
+integration set the root directory to `/`, leave the build command empty, and use
+`pnpm deploy:site` as the deploy command.
 
 ## Develop
 
