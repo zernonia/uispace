@@ -6,4 +6,4 @@
 
 </script>
 
-<FooterColumns brand={'Acme'} tagline={'Interfaces that move the way people expect.'} columns={footerColumns} legal={'© 2026 Acme Inc. All rights reserved.'} />
+<FooterColumns brand={'Northwind'} tagline={'Interfaces that move the way people expect.'} columns={footerColumns} legal={'© 2026 Northwind Labs All rights reserved.'} />

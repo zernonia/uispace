@@ -37,7 +37,7 @@
 
 <aside data-slot="sidebar" bind:this={root} data-collapsed={state.collapsed ? '' : undefined}>
   <div data-slot="sidebar-head">
-    <span data-slot="sidebar-brand"><i aria-hidden="true"></i><b>Acme</b></span>
+    <span data-slot="sidebar-brand"><i aria-hidden="true"></i><b>Northwind</b></span>
     <button type="button" data-slot="sidebar-toggle" aria-label={state.toggleLabel} aria-expanded={state.collapsed ? 'false' : 'true'} onclick={() => controller.toggle()}></button>
   </div>
   <nav data-slot="sidebar-nav" aria-label="Main">

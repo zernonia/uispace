@@ -9,7 +9,7 @@ const log = useLog()
 
 <template>
   <div class="demo-scene scene-bar">
-    <b class="scene-brand"><i></i>Acme</b><nav class="scene-nav"><span>Docs</span><span>Blog</span><span>Pricing</span></nav>
+    <b class="scene-brand"><i></i>Northwind</b><nav class="scene-nav"><span>Docs</span><span>Blog</span><span>Pricing</span></nav>
     <ExpandingSearch @query="(e) => log(`Searching for “${e.query}”`)" />
   </div>
 </template>

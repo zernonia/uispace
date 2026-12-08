@@ -56,7 +56,7 @@ export class SidebarElement extends HTMLElement {
     n3.setAttribute('aria-hidden', "true")
     n2.append(n3)
     const n4 = document.createElement('b')
-    const n5 = document.createTextNode("Acme")
+    const n5 = document.createTextNode("Northwind")
     n4.append(n5)
     n2.append(n4)
     n1.append(n2)

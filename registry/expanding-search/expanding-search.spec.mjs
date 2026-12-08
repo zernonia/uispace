@@ -14,5 +14,5 @@ export default defineComponent({
     el('button', { type: 'button', 'data-slot': 'expanding-search-button', ':aria-label': "state.open ? 'Close search' : 'Search'", ':aria-expanded': "state.open ? 'true' : 'false'", '@click': 'controller.toggle()' }),
     el('input', { type: 'search', 'data-slot': 'expanding-search-input', placeholder: 'Search…', 'aria-label': 'Search', ':tabindex': 'state.open ? 0 : -1' }),
   ]),
-  demo: { scene: { class: 'scene-bar', before: '<b class="scene-brand"><i></i>Acme</b><nav class="scene-nav"><span>Docs</span><span>Blog</span><span>Pricing</span></nav>' }, events: { query: '`Searching for “${e.query}”`' } },
+  demo: { scene: { class: 'scene-bar', before: '<b class="scene-brand"><i></i>Northwind</b><nav class="scene-nav"><span>Docs</span><span>Blog</span><span>Pricing</span></nav>' }, events: { query: '`Searching for “${e.query}”`' } },
 })

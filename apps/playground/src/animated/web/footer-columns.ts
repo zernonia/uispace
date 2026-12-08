@@ -7,10 +7,10 @@ export function mount(root: HTMLElement) {
 
   const el = document.createElement('uv-footer-columns') as FooterColumnsElement
   const apply = () => {
-    el.brand = 'Acme'
+    el.brand = 'Northwind'
     el.tagline = 'Interfaces that move the way people expect.'
     el.columns = footerColumns
-    el.legal = '© 2026 Acme Inc. All rights reserved.'
+    el.legal = '© 2026 Northwind Labs All rights reserved.'
   }
   apply()
 

@@ -7,7 +7,7 @@ export function Example() {
   const log = useLog()
   return (
     <div className="demo-scene scene-bar">
-      <b className="scene-brand"><i></i>Acme</b><nav className="scene-nav"><span>Docs</span><span>Blog</span><span>Pricing</span></nav>
+      <b className="scene-brand"><i></i>Northwind</b><nav className="scene-nav"><span>Docs</span><span>Blog</span><span>Pricing</span></nav>
       <ThemeToggle onChange={(e) => log(`${e.dark ? 'Dark' : 'Light'} theme`)} />
     </div>
   )

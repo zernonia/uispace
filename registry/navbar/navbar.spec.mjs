@@ -33,5 +33,5 @@ export default defineComponent({
       ]),
     ]),
   ]),
-  demo: { imports: ['navLinks'], props: { brand: "'Acme'", links: 'navLinks', value: "'product'", cta: "'Get started'" }, events: { navigate: '`Went to ${e.id}`' } },
+  demo: { imports: ['navLinks'], props: { brand: "'Northwind'", links: 'navLinks', value: "'product'", cta: "'Get started'" }, events: { navigate: '`Went to ${e.id}`' } },
 })

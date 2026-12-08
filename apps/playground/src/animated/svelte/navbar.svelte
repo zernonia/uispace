@@ -8,4 +8,4 @@
 
 </script>
 
-<Navbar brand={'Acme'} links={navLinks} value={'product'} cta={'Get started'} onnavigate={(e) => log(`Went to ${e.id}`)} />
+<Navbar brand={'Northwind'} links={navLinks} value={'product'} cta={'Get started'} onnavigate={(e) => log(`Went to ${e.id}`)} />

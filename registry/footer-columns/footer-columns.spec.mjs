@@ -35,5 +35,5 @@ export default defineComponent({
       ]),
     ]),
   ]),
-  demo: { imports: ['footerColumns'], props: { brand: "'Acme'", tagline: "'Interfaces that move the way people expect.'", columns: 'footerColumns', legal: "'© 2026 Acme Inc. All rights reserved.'" } },
+  demo: { imports: ['footerColumns'], props: { brand: "'Northwind'", tagline: "'Interfaces that move the way people expect.'", columns: 'footerColumns', legal: "'© 2026 Northwind Labs All rights reserved.'" } },
 })

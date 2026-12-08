@@ -9,5 +9,5 @@ const log = useLog()
 </script>
 
 <template>
-  <Navbar :brand="'Acme'" :links="navLinks" :value="'product'" :cta="'Get started'" @navigate="(e) => log(`Went to ${e.id}`)" />
+  <Navbar :brand="'Northwind'" :links="navLinks" :value="'product'" :cta="'Get started'" @navigate="(e) => log(`Went to ${e.id}`)" />
 </template>

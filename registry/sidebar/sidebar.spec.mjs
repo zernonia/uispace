@@ -20,7 +20,7 @@ export default defineComponent({
   mount: 'root',
   template: el('aside', { 'data-slot': 'sidebar', ref: 'root', ':data-collapsed': "state.collapsed ? '' : undefined" }, [
     el('div', { 'data-slot': 'sidebar-head' }, [
-      el('span', { 'data-slot': 'sidebar-brand' }, [el('i', { 'aria-hidden': 'true' }), el('b', {}, ['Acme'])]),
+      el('span', { 'data-slot': 'sidebar-brand' }, [el('i', { 'aria-hidden': 'true' }), el('b', {}, ['Northwind'])]),
       el('button', { type: 'button', 'data-slot': 'sidebar-toggle', ':aria-label': 'state.toggleLabel', ':aria-expanded': "state.collapsed ? 'false' : 'true'", '@click': 'controller.toggle()' }),
     ]),
     el('nav', { 'data-slot': 'sidebar-nav', 'aria-label': 'Main' }, [

@@ -8,7 +8,7 @@ export function mount(root: HTMLElement) {
 
   const el = document.createElement('uv-navbar') as NavbarElement
   const apply = () => {
-    el.brand = 'Acme'
+    el.brand = 'Northwind'
     el.links = navLinks
     el.value = 'product'
     el.cta = 'Get started'

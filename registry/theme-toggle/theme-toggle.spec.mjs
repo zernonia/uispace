@@ -12,5 +12,5 @@ export default defineComponent({
   template: el('button', { type: 'button', 'data-slot': 'theme-toggle', ref: 'root', ':aria-label': 'state.label', ':aria-pressed': "state.dark ? 'true' : 'false'", '@click': 'controller.toggle()' }, [
     el('span', { 'data-slot': 'theme-toggle-icon', 'aria-hidden': 'true' }),
   ]),
-  demo: { scene: { class: 'scene-bar', before: '<b class="scene-brand"><i></i>Acme</b><nav class="scene-nav"><span>Docs</span><span>Blog</span><span>Pricing</span></nav>' }, events: { change: "`${e.dark ? 'Dark' : 'Light'} theme`" } },
+  demo: { scene: { class: 'scene-bar', before: '<b class="scene-brand"><i></i>Northwind</b><nav class="scene-nav"><span>Docs</span><span>Blog</span><span>Pricing</span></nav>' }, events: { change: "`${e.dark ? 'Dark' : 'Light'} theme`" } },
 })
