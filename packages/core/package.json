@@ -236,6 +236,86 @@
     "./prose": {
       "types": "./dist/components/prose.d.ts",
       "import": "./dist/components/prose.js"
+    },
+    "./input-group": {
+      "types": "./dist/components/input-group.d.ts",
+      "import": "./dist/components/input-group.js"
+    },
+    "./toggle-group": {
+      "types": "./dist/components/toggle-group.d.ts",
+      "import": "./dist/components/toggle-group.js"
+    },
+    "./file-tree": {
+      "types": "./dist/components/file-tree.d.ts",
+      "import": "./dist/components/file-tree.js"
+    },
+    "./kanban": {
+      "types": "./dist/components/kanban.d.ts",
+      "import": "./dist/components/kanban.js"
+    },
+    "./tour": {
+      "types": "./dist/components/tour.d.ts",
+      "import": "./dist/components/tour.js"
+    },
+    "./toc": {
+      "types": "./dist/components/toc.d.ts",
+      "import": "./dist/components/toc.js"
+    },
+    "./timer": {
+      "types": "./dist/components/timer.d.ts",
+      "import": "./dist/components/timer.js"
+    },
+    "./code-block": {
+      "types": "./dist/components/code-block.d.ts",
+      "import": "./dist/components/code-block.js"
+    },
+    "./terminal": {
+      "types": "./dist/components/terminal.d.ts",
+      "import": "./dist/components/terminal.js"
+    },
+    "./signature-pad": {
+      "types": "./dist/components/signature-pad.d.ts",
+      "import": "./dist/components/signature-pad.js"
+    },
+    "./image-zoom": {
+      "types": "./dist/components/image-zoom.d.ts",
+      "import": "./dist/components/image-zoom.js"
+    },
+    "./mini-calendar": {
+      "types": "./dist/components/mini-calendar.d.ts",
+      "import": "./dist/components/mini-calendar.js"
+    },
+    "./credit-card": {
+      "types": "./dist/components/credit-card.d.ts",
+      "import": "./dist/components/credit-card.js"
+    },
+    "./chat": {
+      "types": "./dist/components/chat.d.ts",
+      "import": "./dist/components/chat.js"
+    },
+    "./limelight-nav": {
+      "types": "./dist/components/limelight-nav.d.ts",
+      "import": "./dist/components/limelight-nav.js"
+    },
+    "./animated-tooltip": {
+      "types": "./dist/components/animated-tooltip.d.ts",
+      "import": "./dist/components/animated-tooltip.js"
+    },
+    "./pin-list": {
+      "types": "./dist/components/pin-list.d.ts",
+      "import": "./dist/components/pin-list.js"
+    },
+    "./editable": {
+      "types": "./dist/components/editable.d.ts",
+      "import": "./dist/components/editable.js"
+    },
+    "./angle-slider": {
+      "types": "./dist/components/angle-slider.d.ts",
+      "import": "./dist/components/angle-slider.js"
+    },
+    "./data-list": {
+      "types": "./dist/components/data-list.d.ts",
+      "import": "./dist/components/data-list.js"
     }
   },
   "scripts": {

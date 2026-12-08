@@ -33,13 +33,13 @@ export function ContextMenu(props: ContextMenuProps) {
       <div data-slot="context-menu-target" tabindex="0" aria-haspopup="menu">{props.children}</div>
       <Show when={state().open}>
         <div role="menu" tabindex="-1" data-slot="context-menu-content" style={{ '--menu-x': state().x + 'px', '--menu-y': state().y + 'px' }}>
-          <For each={state().rows}>
-            {(row) => (
+          <For each={state().rows} keyed={(row: any) => row.id}>
+            {(row$: () => any) => (
               <div role="none" data-slot="context-menu-row">
-                <Show when={row.separator} fallback={<button type="button" role="menuitem" tabindex="-1" data-slot="context-menu-item" data-highlighted={row.highlighted ? '' : undefined} data-danger={row.danger ? '' : undefined} disabled={row.disabled} onClick={() => controller.select(row.id)} onPointerEnter={() => controller.hover(row.id)}>
-                  <span>{row.label ?? ''}</span>
-                  <Show when={row.shortcut}>
-                    <kbd data-slot="context-menu-shortcut">{row.shortcut ?? ''}</kbd>
+                <Show when={row$().separator} fallback={<button type="button" role="menuitem" tabindex="-1" data-slot="context-menu-item" data-highlighted={row$().highlighted ? '' : undefined} data-danger={row$().danger ? '' : undefined} disabled={row$().disabled} onClick={() => controller.select(row$().id)} onPointerEnter={() => controller.hover(row$().id)}>
+                  <span>{row$().label ?? ''}</span>
+                  <Show when={row$().shortcut}>
+                    <kbd data-slot="context-menu-shortcut">{row$().shortcut ?? ''}</kbd>
                   </Show>
                 </button>}>
                   <div role="separator" data-slot="context-menu-separator"></div>

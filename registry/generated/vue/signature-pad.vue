@@ -1,0 +1,35 @@
+<script setup lang="ts">
+// Generated from registry/signature-pad/signature-pad.spec.mjs: edit the spec, then run `pnpm generate`.
+// Sign with a mouse, pen or finger: smoothed strokes that thin with speed and follow pen pressure; undo and clear.
+import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
+import { createSignaturePad } from '@uiverse/core/signature-pad'
+
+const props = defineProps<{  }>()
+const emit = defineEmits<{ change: [event: { empty: boolean; dataUrl: string }] }>()
+
+const controller = createSignaturePad({
+
+  onChange: (event) => emit('change', event),
+})
+const state = shallowRef(controller.getState())
+const unsubscribe = controller.subscribe(() => (state.value = controller.getState()))
+const root = useTemplateRef<HTMLElement>('root')
+
+onMounted(() => controller.mount(root.value!))
+onBeforeUnmount(() => {
+  unsubscribe()
+  controller.destroy()
+})
+</script>
+
+<template>
+  <div data-slot="signature-pad" ref="root" :data-empty-pad="state.empty ? '' : undefined">
+    <canvas data-slot="signature-pad-canvas" role="img" aria-label="Signature"></canvas>
+    <span v-if="state.empty" data-slot="signature-pad-hint" aria-hidden="true">Sign here</span>
+    <span data-slot="signature-pad-line" aria-hidden="true"></span>
+    <div data-slot="signature-pad-actions">
+      <button type="button" data-slot="signature-pad-undo" :disabled="state.empty" @click="controller.undo()">Undo</button>
+      <button type="button" data-slot="signature-pad-clear" :disabled="state.empty" @click="controller.clear()">Clear</button>
+    </div>
+  </div>
+</template>

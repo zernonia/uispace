@@ -1,0 +1,55 @@
+// Generated from registry/mini-calendar/mini-calendar.spec.mjs: edit the spec, then run `pnpm generate`.
+// A week strip: step a week at a time with the days sliding across, pick a day; today is marked.
+import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
+import type { JSX } from '@solidjs/web'
+import { createMiniCalendar } from '@uiverse/core/mini-calendar'
+
+export interface MiniCalendarProps {
+  value?: string
+  locale?: string
+  onValueChange?: (event: { value: string }) => void
+}
+
+export function MiniCalendar(props: MiniCalendarProps) {
+  const controller = createMiniCalendar({
+    value: props.value,
+    locale: props.locale,
+    onValueChange: (event) => props.onValueChange?.(event),
+  })
+  const [state, setState] = createSignal(controller.getState())
+  const unsubscribe = controller.subscribe(() => setState(controller.getState()))
+  let root!: HTMLElementTagNameMap['div']
+
+  createEffect(() => props.value, (value) => controller.setValue(value))
+  createEffect(() => props.locale, (value) => controller.setLocale(value))
+  onSettled(() => {
+    controller.mount(root)
+    return () => {
+      unsubscribe()
+      controller.destroy()
+    }
+  })
+
+  return (
+    <div data-slot="mini-calendar" ref={root}>
+      <div data-slot="mini-calendar-head">
+        <span data-slot="mini-calendar-month" aria-live="polite">{state().month}</span>
+        <div data-slot="mini-calendar-nav">
+          <button type="button" data-slot="mini-calendar-prev" aria-label="Previous week" onClick={() => controller.previous()}>‹</button>
+          <button type="button" data-slot="mini-calendar-today" onClick={() => controller.today()}>Today</button>
+          <button type="button" data-slot="mini-calendar-next" aria-label="Next week" onClick={() => controller.next()}>›</button>
+        </div>
+      </div>
+      <div data-slot="mini-calendar-days">
+        <For each={state().days} keyed={(day: any) => day.iso}>
+          {(day$: () => any) => (
+            <button type="button" data-slot="mini-calendar-day" data-iso={day$().iso} aria-label={day$().label} aria-pressed={day$().selected ? 'true' : 'false'} data-today={day$().today ? '' : undefined} onClick={() => controller.select(day$().iso)}>
+              <span data-slot="mini-calendar-weekday">{day$().weekday}</span>
+              <span data-slot="mini-calendar-date">{day$().day}</span>
+            </button>
+          )}
+        </For>
+      </div>
+    </div>
+  )
+}

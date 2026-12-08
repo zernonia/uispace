@@ -159,3 +159,99 @@ export const menuItems = [
   { id: 'delete', label: 'Delete', danger: true },
 ]
 export const hoursAgo = (h: number) => Date.now() - h * 36e5
+
+// UI components, batch 2
+export const alignOptions = [
+  { value: 'left', label: 'Left' },
+  { value: 'center', label: 'Center' },
+  { value: 'right', label: 'Right' },
+  { value: 'justify', label: 'Justify' },
+]
+export const fileNodes = [
+  { id: 'src', name: 'src', children: [
+    { id: 'components', name: 'components', children: [
+      { id: 'button', name: 'button.tsx' },
+      { id: 'dialog', name: 'dialog.tsx' },
+      { id: 'deck', name: 'swipe-deck.tsx' },
+    ] },
+    { id: 'main', name: 'main.ts' },
+    { id: 'styles', name: 'styles.css' },
+  ] },
+  { id: 'public', name: 'public', children: [{ id: 'favicon', name: 'favicon.svg' }] },
+  { id: 'pkg', name: 'package.json' },
+  { id: 'readme', name: 'README.md' },
+]
+export const kanbanColumns = [
+  { id: 'todo', title: 'To do', cards: [
+    { id: 'k1', title: 'Write the spec', tag: 'core' },
+    { id: 'k2', title: 'Theme tokens', tag: 'design' },
+  ] },
+  { id: 'doing', title: 'In progress', cards: [
+    { id: 'k3', title: 'Kanban drag', tag: 'motion' },
+    { id: 'k4', title: 'Angular adapter', tag: 'adapter' },
+  ] },
+  { id: 'done', title: 'Done', cards: [{ id: 'k5', title: 'Ship v1', tag: 'launch' }] },
+]
+export const tourSteps = [
+  { id: 'search', target: '.tour-demo-search', title: 'Search anything', body: 'Find components, docs and settings from one box.' },
+  { id: 'new', target: '.tour-demo-new', title: 'Create', body: 'Start a new project from a template.' },
+  { id: 'profile', target: '.tour-demo-avatar', title: 'Your account', body: 'Billing, team and preferences live here.' },
+]
+export const tocItems = [
+  { id: 'toc-intro', label: 'Introduction' },
+  { id: 'toc-install', label: 'Installation' },
+  { id: 'toc-usage', label: 'Usage', depth: 1 },
+  { id: 'toc-theming', label: 'Theming', depth: 1 },
+  { id: 'toc-faq', label: 'FAQ' },
+]
+export const codeSample = `import { SwipeDeck } from '@uiverse/react/swipe-deck'
+import { trips } from './data'
+
+export function Trips() {
+  return (
+    <SwipeDeck
+      items={trips}
+      onSwipe={(e) => console.log(e.direction)}
+    />
+  )
+}`
+export const terminalLines = [
+  { id: 't1', kind: 'command' as const, text: 'pnpm add @uiverse/core @uiverse/theme' },
+  { id: 't2', kind: 'output' as const, text: 'Packages: +3' },
+  { id: 't3', kind: 'output' as const, text: 'Progress: resolved 42, reused 42, downloaded 0, added 3' },
+  { id: 't4', kind: 'success' as const, text: '✓ Done in 1.2s' },
+  { id: 't5', kind: 'command' as const, text: 'pnpm dev' },
+  { id: 't6', kind: 'success' as const, text: '➜ Local: http://localhost:5173/' },
+]
+export const chatMessages = [
+  { id: 'm1', from: 'them' as const, text: 'Did the Angular build pass?', time: '9:41' },
+  { id: 'm2', from: 'me' as const, text: 'Yes, all six frameworks green.', time: '9:42' },
+  { id: 'm3', from: 'me' as const, text: 'Shipping the kanban next 🚀', time: '9:42' },
+]
+export const addReply = <T extends { id: string }>(list: T[]) =>
+  [...list, { id: `m${list.length + 1}`, from: list.length % 2 ? 'them' : 'me', text: list.length % 2 ? 'Nice, the springs feel great.' : 'Thanks! Next up: the tour.', time: '9:43' }] as T[]
+export const limelightItems = [
+  { id: 'home', label: 'Home', icon: '⌂' },
+  { id: 'search', label: 'Search', icon: '⌕' },
+  { id: 'likes', label: 'Likes', icon: '♡' },
+  { id: 'profile', label: 'Profile', icon: '◯' },
+]
+export const tooltipPeople = [
+  { id: 'p1', name: 'Zernonia', role: 'Creator', initials: 'ZN', color: 'oklch(0.62 0.17 290)' },
+  { id: 'p2', name: 'Ava Lim', role: 'Design', initials: 'AL', color: 'oklch(0.66 0.16 25)' },
+  { id: 'p3', name: 'Kai Chen', role: 'Engineering', initials: 'KC', color: 'oklch(0.64 0.13 200)' },
+  { id: 'p4', name: 'Mia Tan', role: 'Product', initials: 'MT', color: 'oklch(0.7 0.14 140)' },
+]
+export const pinItems = [
+  { id: 'p-a', title: 'Launch checklist', meta: 'Edited 2h ago', pinned: true },
+  { id: 'p-b', title: 'Pricing page copy', meta: 'Edited yesterday' },
+  { id: 'p-c', title: 'Spring tokens', meta: 'Edited 3 days ago' },
+  { id: 'p-d', title: 'Angular notes', meta: 'Edited last week' },
+]
+export const dataEntries = [
+  { id: 'd1', label: 'Status', value: 'Active' },
+  { id: 'd2', label: 'Plan', value: 'Pro · lifetime' },
+  { id: 'd3', label: 'License key', value: 'UV-7Q2K-91XP', copyable: true },
+  { id: 'd4', label: 'Frameworks', value: '6' },
+]
+export const zoomImage = 'data:image/svg+xml,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 260"><defs><linearGradient id="a" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7c6cf2"/><stop offset=".55" stop-color="#e86bd2"/><stop offset="1" stop-color="#f6b45a"/></linearGradient><pattern id="g" width="10" height="10" patternUnits="userSpaceOnUse"><circle cx="5" cy="5" r="1.2" fill="rgba(255,255,255,.35)"/></pattern></defs><rect width="400" height="260" fill="url(#a)"/><rect width="400" height="260" fill="url(#g)"/><circle cx="300" cy="80" r="44" fill="rgba(255,255,255,.85)"/><path d="M0 210 Q100 150 200 200 T400 180 V260 H0Z" fill="rgba(20,15,40,.55)"/><text x="24" y="60" font-family="sans-serif" font-size="30" font-weight="700" fill="#fff">uiverse</text><text x="24" y="84" font-family="sans-serif" font-size="11" fill="rgba(255,255,255,.85)">hover to magnify the fine print</text></svg>`)

@@ -52,7 +52,12 @@ the full shadcn catalogue: **alert**, **badge**, **breadcrumb** (folds long trai
 **spinner**, **empty**, **item**, **aspect ratio**, **native select**, **relative time**
 (updates only when the wording changes), **clipboard**, **status**, **announcement**,
 **data table** (sortable, rows glide into place), **QR code**, **context menu** (right-click,
-long-press or Shift+F10, full keyboard) and **prose**. Presentational ones share
+long-press or Shift+F10, full keyboard), **prose**, **input group**, **toggle group** (sliding pill),
+**file tree**, **kanban** (drag between columns, keyboard lift), **tour** (spotlight steps),
+**table of contents** (scroll-spy marker), **timer**, **code block**, **terminal** (typed replay),
+**signature pad**, **image zoom** (lens), **mini calendar**, **credit card** (3D tilt and flip),
+**chat**, **limelight nav**, **animated tooltip**, **pin list** (items glide between groups),
+**editable**, **angle slider** and **data list**. Presentational ones share
 `createView` (`@uiverse/core/view`): props as state, a setter each, and empty parts collapsed.
 
 ## Pro (WebGL)

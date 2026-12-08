@@ -1,0 +1,47 @@
+// Generated from registry/angle-slider/angle-slider.spec.mjs: edit the spec, then run `pnpm generate`.
+// A dial you turn by dragging around it (or with the arrow keys) to pick an angle; the arc fills as it turns.
+
+import { afterNextRender, ChangeDetectorRef, Component, contentChild, DestroyRef, ElementRef, effect, inject, input, output, signal, TemplateRef } from '@angular/core'
+import { NgTemplateOutlet } from '@angular/common'
+import { createAngleSlider } from '@uiverse/core/angle-slider'
+
+@Component({
+  selector: 'uv-angle-slider',
+  imports: [NgTemplateOutlet],
+  host: { style: 'display: contents' },
+  template: `
+    <div data-slot="angle-slider" [attr.data-dragging]="state().dragging ? '' : undefined" [style.--angle]="state().value + 'deg'">
+      <div data-slot="angle-slider-dial">
+        <span data-slot="angle-slider-arc" aria-hidden="true"></span>
+        <span data-slot="angle-slider-hand" aria-hidden="true">
+          <span role="slider" tabindex="0" data-slot="angle-slider-thumb" aria-label="Angle" aria-valuemin="0" aria-valuemax="359" [attr.aria-valuenow]="state().value" [attr.aria-valuetext]="state().value + ' degrees'"></span>
+        </span>
+        <span data-slot="angle-slider-value">{{ state().value }}°</span>
+      </div>
+    </div>
+  `,
+})
+export class AngleSlider {
+  readonly value = input<number>()
+  readonly step = input<number>()
+  readonly valueChange = output<{ value: number }>()
+
+  protected readonly controller = createAngleSlider({
+    value: undefined,
+    step: undefined,
+    onValueChange: (event) => this.valueChange.emit(event),
+  })
+  protected readonly state = signal(this.controller.getState())
+
+  constructor() {
+    const unsubscribe = this.controller.subscribe(() => this.state.set(this.controller.getState()))
+    const host: HTMLElement = inject(ElementRef).nativeElement
+    effect(() => this.controller.setValue(this.value()))
+    effect(() => this.controller.setStep(this.step()))
+    afterNextRender(() => this.controller.mount(host.querySelector<HTMLElement>('[data-slot="angle-slider"]')!))
+    inject(DestroyRef).onDestroy(() => {
+      unsubscribe()
+      this.controller.destroy()
+    })
+  }
+}

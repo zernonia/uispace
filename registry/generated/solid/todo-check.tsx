@@ -30,11 +30,11 @@ export function TodoCheck(props: TodoCheckProps) {
   return (
     <div data-slot="todo-check" ref={root}>
       <ul data-slot="todo-check-list">
-        <For each={state().items}>
-          {(item) => (
-            <li data-slot="todo-check-item" data-done={item.done ? '' : undefined}>
-              <button type="button" role="checkbox" data-slot="todo-check-box" aria-checked={item.done ? 'true' : 'false'} aria-label={item.label} onClick={() => controller.toggle(item.id)}></button>
-              <span data-slot="todo-check-label">{item.label}</span>
+        <For each={state().items} keyed={(item: any) => item.id}>
+          {(item$: () => any) => (
+            <li data-slot="todo-check-item" data-done={item$().done ? '' : undefined}>
+              <button type="button" role="checkbox" data-slot="todo-check-box" aria-checked={item$().done ? 'true' : 'false'} aria-label={item$().label} onClick={() => controller.toggle(item$().id)}></button>
+              <span data-slot="todo-check-label">{item$().label}</span>
             </li>
           )}
         </For>

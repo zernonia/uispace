@@ -29,9 +29,9 @@ export function RadialMenu(props: RadialMenuProps) {
 
   return (
     <div data-slot="radial-menu" ref={root} data-open={state().open ? '' : undefined}>
-      <For each={state().items}>
-        {(item) => (
-          <button type="button" data-slot="radial-menu-item" aria-label={item.label} title={item.label} tabindex={state().open ? 0 : -1} onClick={() => controller.select(item.id)} style={{ '--angle': item.angle, '--i': item.i }}>{item.icon}</button>
+      <For each={state().items} keyed={(item: any) => item.id}>
+        {(item$: () => any) => (
+          <button type="button" data-slot="radial-menu-item" aria-label={item$().label} title={item$().label} tabindex={state().open ? 0 : -1} onClick={() => controller.select(item$().id)} style={{ '--angle': item$().angle, '--i': item$().i }}>{item$().icon}</button>
         )}
       </For>
       <button type="button" data-slot="radial-menu-trigger" aria-label="Actions" aria-expanded={state().open ? 'true' : 'false'} onClick={() => controller.toggle()}></button>

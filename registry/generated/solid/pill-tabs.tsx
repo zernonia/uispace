@@ -34,9 +34,9 @@ export function PillTabs(props: PillTabsProps) {
     <div data-slot="pill-tabs" role="tablist" ref={root}>
       <span data-slot="pill-tabs-hover" aria-hidden="true"></span>
       <span data-slot="pill-tabs-pill" aria-hidden="true"></span>
-      <For each={state().items}>
-        {(item) => (
-          <button type="button" role="tab" data-slot="pill-tabs-tab" data-id={item.id} aria-selected={state().value === item.id ? 'true' : 'false'} onClick={() => controller.select(item.id)}>{item.label}</button>
+      <For each={state().items} keyed={(item: any) => item.id}>
+        {(item$: () => any) => (
+          <button type="button" role="tab" data-slot="pill-tabs-tab" data-id={item$().id} aria-selected={state().value === item$().id ? 'true' : 'false'} onClick={() => controller.select(item$().id)}>{item$().label}</button>
         )}
       </For>
     </div>

@@ -1,0 +1,43 @@
+// Generated from registry/animated-tooltip/animated-tooltip.spec.mjs: edit the spec, then run `pnpm generate`.
+// A row of avatars; hovering one springs up a name card that swings with the pointer like it hangs from a thread.
+
+import { afterNextRender, ChangeDetectorRef, Component, contentChild, DestroyRef, ElementRef, effect, inject, input, output, signal, TemplateRef } from '@angular/core'
+import { NgTemplateOutlet } from '@angular/common'
+import { createAnimatedTooltip, type TooltipPerson } from '@uiverse/core/animated-tooltip'
+
+@Component({
+  selector: 'uv-animated-tooltip',
+  imports: [NgTemplateOutlet],
+  host: { style: 'display: contents' },
+  template: `
+    <div data-slot="animated-tooltip">
+      @for (person of state().items; track person.id) {
+        <button type="button" data-slot="animated-tooltip-item" [attr.data-id]="person.id" [attr.aria-label]="person.name + ', ' + person.role" (focus)="controller.focusItem(person.id)" (blur)="controller.focusItem(null)" [style.--person-color]="person.color">
+          {{ person.initials }}
+          @if (state().hovered === person.id) {
+            <span data-slot="animated-tooltip-card" role="tooltip"><b>{{ person.name }}</b><small>{{ person.role }}</small></span>
+          }
+        </button>
+      }
+    </div>
+  `,
+})
+export class AnimatedTooltip {
+  readonly items = input.required<TooltipPerson[]>()
+
+  protected readonly controller = createAnimatedTooltip({
+    items: [] as TooltipPerson[],
+  })
+  protected readonly state = signal(this.controller.getState())
+
+  constructor() {
+    const unsubscribe = this.controller.subscribe(() => this.state.set(this.controller.getState()))
+    const host: HTMLElement = inject(ElementRef).nativeElement
+    effect(() => this.controller.setItems(this.items()))
+    afterNextRender(() => this.controller.mount(host.querySelector<HTMLElement>('[data-slot="animated-tooltip"]')!))
+    inject(DestroyRef).onDestroy(() => {
+      unsubscribe()
+      this.controller.destroy()
+    })
+  }
+}

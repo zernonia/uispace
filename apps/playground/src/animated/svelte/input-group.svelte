@@ -1,0 +1,10 @@
+<script lang="ts">
+  // Generated from the spec demo: edit registry spec, then run `pnpm generate`.
+  import InputGroup from '@registry/svelte/input-group.svelte'
+  import { useLog } from '../../components/svelte/log'
+
+  const log = useLog()
+
+</script>
+
+<InputGroup placeholder={'my-site'} onvaluechange={(e) => log(`Address: ${e.value}`)}>{#snippet prefix()}<span>https://</span>{/snippet}{#snippet suffix()}<span>.uiverse.dev</span>{/snippet}</InputGroup>

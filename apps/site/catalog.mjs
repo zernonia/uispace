@@ -9,11 +9,11 @@ const here = dirname(fileURLToPath(import.meta.url))
 const root = join(here, '../..')
 
 // The everyday UI set (shadcn-style); the other open specs are motion components.
-const UI = new Set(['alert', 'badge', 'breadcrumb', 'button-group', 'card', 'kbd', 'skeleton', 'spinner', 'empty', 'item', 'aspect-ratio', 'native-select', 'relative-time', 'clipboard', 'status', 'announcement', 'data-table', 'qr-code', 'context-menu', 'prose'])
+const UI = new Set(['alert', 'badge', 'breadcrumb', 'button-group', 'card', 'kbd', 'skeleton', 'spinner', 'empty', 'item', 'aspect-ratio', 'native-select', 'relative-time', 'clipboard', 'status', 'announcement', 'data-table', 'qr-code', 'context-menu', 'prose', 'input-group', 'toggle-group', 'file-tree', 'kanban', 'tour', 'toc', 'timer', 'code-block', 'terminal', 'signature-pad', 'image-zoom', 'mini-calendar', 'credit-card', 'chat', 'limelight-nav', 'animated-tooltip', 'pin-list', 'editable', 'angle-slider', 'data-list'])
 // Newer kinds sort first when dates tie (e.g. a shallow clone).
 const RANK = { ui: 0, three: 1, webgl: 2, animated: 3, primitive: 4 }
 
-const title = (slug) => slug.replace(/-/g, ' ').replace(/^./, (c) => c.toUpperCase()).replace(/\bqr\b/i, 'QR').replace(/\bdna\b/i, 'DNA').replace(/\bjulia\b/i, 'Julia')
+const title = (slug) => slug.replace(/-/g, ' ').replace(/^./, (c) => c.toUpperCase()).replace(/\bqr\b/i, 'QR').replace(/\bdna\b/i, 'DNA').replace(/\bjulia\b/i, 'Julia').replace(/^Toc$/, 'Table of contents')
 
 let dates
 function added(path) {

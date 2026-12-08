@@ -31,12 +31,12 @@ export function Breadcrumb(props: BreadcrumbProps) {
   return (
     <nav aria-label="Breadcrumb" data-slot="breadcrumb-nav" ref={root}>
       <ol data-slot="breadcrumb">
-        <For each={state().entries}>
-          {(crumb) => (
+        <For each={state().entries} keyed={(crumb: any) => crumb.id}>
+          {(crumb$: () => any) => (
             <li data-slot="breadcrumb-item">
-              <Show when={crumb.ellipsis} fallback={<>
-                <Show when={crumb.current} fallback={<a data-slot="breadcrumb-link" href={crumb.href ?? '#'}>{crumb.label}</a>}>
-                  <span aria-current="page" data-slot="breadcrumb-page">{crumb.label}</span>
+              <Show when={crumb$().ellipsis} fallback={<>
+                <Show when={crumb$().current} fallback={<a data-slot="breadcrumb-link" href={crumb$().href ?? '#'}>{crumb$().label}</a>}>
+                  <span aria-current="page" data-slot="breadcrumb-page">{crumb$().label}</span>
                 </Show>
               </>}>
                 <button type="button" data-slot="breadcrumb-ellipsis" aria-label="Show the full path" onClick={() => controller.expand()}>…</button>

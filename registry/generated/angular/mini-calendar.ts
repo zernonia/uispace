@@ -1,0 +1,56 @@
+// Generated from registry/mini-calendar/mini-calendar.spec.mjs: edit the spec, then run `pnpm generate`.
+// A week strip: step a week at a time with the days sliding across, pick a day; today is marked.
+
+import { afterNextRender, ChangeDetectorRef, Component, contentChild, DestroyRef, ElementRef, effect, inject, input, output, signal, TemplateRef } from '@angular/core'
+import { NgTemplateOutlet } from '@angular/common'
+import { createMiniCalendar } from '@uiverse/core/mini-calendar'
+
+@Component({
+  selector: 'uv-mini-calendar',
+  imports: [NgTemplateOutlet],
+  host: { style: 'display: contents' },
+  template: `
+    <div data-slot="mini-calendar">
+      <div data-slot="mini-calendar-head">
+        <span data-slot="mini-calendar-month" aria-live="polite">{{ state().month }}</span>
+        <div data-slot="mini-calendar-nav">
+          <button type="button" data-slot="mini-calendar-prev" aria-label="Previous week" (click)="controller.previous()">‹</button>
+          <button type="button" data-slot="mini-calendar-today" (click)="controller.today()">Today</button>
+          <button type="button" data-slot="mini-calendar-next" aria-label="Next week" (click)="controller.next()">›</button>
+        </div>
+      </div>
+      <div data-slot="mini-calendar-days">
+        @for (day of state().days; track day.iso) {
+          <button type="button" data-slot="mini-calendar-day" [attr.data-iso]="day.iso" [attr.aria-label]="day.label" [attr.aria-pressed]="day.selected ? 'true' : 'false'" [attr.data-today]="day.today ? '' : undefined" (click)="controller.select(day.iso)">
+            <span data-slot="mini-calendar-weekday">{{ day.weekday }}</span>
+            <span data-slot="mini-calendar-date">{{ day.day }}</span>
+          </button>
+        }
+      </div>
+    </div>
+  `,
+})
+export class MiniCalendar {
+  readonly value = input<string>()
+  readonly locale = input<string>()
+  readonly valueChange = output<{ value: string }>()
+
+  protected readonly controller = createMiniCalendar({
+    value: undefined,
+    locale: undefined,
+    onValueChange: (event) => this.valueChange.emit(event),
+  })
+  protected readonly state = signal(this.controller.getState())
+
+  constructor() {
+    const unsubscribe = this.controller.subscribe(() => this.state.set(this.controller.getState()))
+    const host: HTMLElement = inject(ElementRef).nativeElement
+    effect(() => this.controller.setValue(this.value()))
+    effect(() => this.controller.setLocale(this.locale()))
+    afterNextRender(() => this.controller.mount(host.querySelector<HTMLElement>('[data-slot="mini-calendar"]')!))
+    inject(DestroyRef).onDestroy(() => {
+      unsubscribe()
+      this.controller.destroy()
+    })
+  }
+}

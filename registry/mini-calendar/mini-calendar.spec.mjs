@@ -1,0 +1,33 @@
+import { defineComponent, el, text, each } from '../spec.mjs'
+
+export default defineComponent({
+  name: 'MiniCalendar',
+  slug: 'mini-calendar',
+  description: 'A week strip: step a week at a time with the days sliding across, pick a day; today is marked.',
+  controller: { create: 'createMiniCalendar', from: '@uiverse/core/mini-calendar', types: [] },
+  props: [
+    { name: 'value', type: 'string', sync: 'setValue', optional: true },
+    { name: 'locale', type: 'string', sync: 'setLocale', optional: true },
+  ],
+  events: [{ name: 'valueChange', type: '{ value: string }', option: 'onValueChange' }],
+  slots: [],
+  mount: 'root',
+  template: el('div', { 'data-slot': 'mini-calendar', ref: 'root' }, [
+    el('div', { 'data-slot': 'mini-calendar-head' }, [
+      el('span', { 'data-slot': 'mini-calendar-month', 'aria-live': 'polite' }, [text('state.month')]),
+      el('div', { 'data-slot': 'mini-calendar-nav' }, [
+        el('button', { type: 'button', 'data-slot': 'mini-calendar-prev', 'aria-label': 'Previous week', '@click': 'controller.previous()' }, ['‹']),
+        el('button', { type: 'button', 'data-slot': 'mini-calendar-today', '@click': 'controller.today()' }, ['Today']),
+        el('button', { type: 'button', 'data-slot': 'mini-calendar-next', 'aria-label': 'Next week', '@click': 'controller.next()' }, ['›']),
+      ]),
+    ]),
+    el('div', { 'data-slot': 'mini-calendar-days' }, [
+      each('day', 'state.days', 'day.iso',
+        el('button', { type: 'button', 'data-slot': 'mini-calendar-day', ':data-iso': 'day.iso', ':aria-label': 'day.label', ':aria-pressed': "day.selected ? 'true' : 'false'", ':data-today': "day.today ? '' : undefined", '@click': 'controller.select(day.iso)' }, [
+          el('span', { 'data-slot': 'mini-calendar-weekday' }, [text('day.weekday')]),
+          el('span', { 'data-slot': 'mini-calendar-date' }, [text('day.day')]),
+        ])),
+    ]),
+  ]),
+  demo: { events: { valueChange: '`Picked ${e.value}`' } },
+})

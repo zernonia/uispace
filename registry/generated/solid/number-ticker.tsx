@@ -30,16 +30,16 @@ export function NumberTicker(props: NumberTickerProps) {
 
   return (
     <span data-slot="number-ticker" role="img" ref={root} aria-label={state().label}>
-      <For each={state().chars}>
-        {(char) => (
-          <span data-slot="number-ticker-char" aria-hidden="true" data-digit={char.digit} style={{ '--digit': char.digit ?? 0 }}>
-            <Show when={char.digit !== null} fallback={<>
-              {char.char}
+      <For each={state().chars} keyed={(char: any) => char.key}>
+        {(char$: () => any) => (
+          <span data-slot="number-ticker-char" aria-hidden="true" data-digit={char$().digit} style={{ '--digit': char$().digit ?? 0 }}>
+            <Show when={char$().digit !== null} fallback={<>
+              {char$().char}
             </>}>
               <span data-slot="number-ticker-reel">
-                <For each={state().reel}>
-                  {(n) => (
-                    <span>{n}</span>
+                <For each={state().reel} keyed={(n: any) => n}>
+                  {(n$: () => any) => (
+                    <span>{n$()}</span>
                   )}
                 </For>
               </span>

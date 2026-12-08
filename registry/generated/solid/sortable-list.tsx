@@ -29,11 +29,11 @@ export function SortableList(props: SortableListProps) {
 
   return (
     <ul data-slot="sortable-list" ref={root}>
-      <For each={state().items}>
-        {(item) => (
-          <li data-slot="sortable-item" data-id={item.id}>
-            <button type="button" data-slot="sortable-handle" aria-label={'Move ' + item.label + ' (Alt+Arrow keys)'}></button>
-            <span data-slot="sortable-label">{item.label}</span>
+      <For each={state().items} keyed={(item: any) => item.id}>
+        {(item$: () => any) => (
+          <li data-slot="sortable-item" data-id={item$().id}>
+            <button type="button" data-slot="sortable-handle" aria-label={'Move ' + item$().label + ' (Alt+Arrow keys)'}></button>
+            <span data-slot="sortable-label">{item$().label}</span>
           </li>
         )}
       </For>

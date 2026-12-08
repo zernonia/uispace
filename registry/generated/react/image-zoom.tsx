@@ -1,0 +1,34 @@
+'use client'
+// Generated from registry/image-zoom/image-zoom.spec.mjs: edit the spec, then run `pnpm generate`.
+// Hover an image and a lens magnifies what is under the pointer; scroll to change the zoom. Hold on touch.
+import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from 'react'
+import { createImageZoom } from '@uiverse/core/image-zoom'
+
+export interface ImageZoomProps {
+  src: string
+  alt?: string
+  zoom?: number
+}
+
+export function ImageZoom(props: ImageZoomProps) {
+  const [controller] = useState(() => createImageZoom({ src: props.src, alt: props.alt, zoom: props.zoom }))
+  const state = useSyncExternalStore(controller.subscribe, controller.getState, controller.getState)
+  const root = useRef<HTMLElementTagNameMap['div']>(null)
+
+  useEffect(() => controller.setSrc(props.src), [controller, props.src])
+  useEffect(() => controller.setAlt(props.alt), [controller, props.alt])
+  useEffect(() => controller.setZoom(props.zoom), [controller, props.zoom])
+  useEffect(() => {
+    controller.mount(root.current!)
+    return () => controller.destroy()
+  }, [controller])
+
+  return (
+    <div data-slot="image-zoom" ref={root} data-active={state.active ? '' : undefined}>
+      <img data-slot="image-zoom-image" draggable="false" src={state.src} alt={state.alt} />
+      {state.active ? (
+        <div data-slot="image-zoom-lens" aria-hidden="true"><span data-slot="image-zoom-level">{state.zoom}×</span></div>
+      ) : null}
+    </div>
+  )
+}

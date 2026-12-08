@@ -27,16 +27,16 @@ export function FlipClock(props: FlipClockProps) {
 
   return (
     <div data-slot="flip-clock" role="timer" ref={root} aria-label={state().label}>
-      <For each={state().groups}>
-        {(group) => (
+      <For each={state().groups} keyed={(group: any) => group.key}>
+        {(group$: () => any) => (
           <span data-slot="flip-clock-group" aria-hidden="true">
-            <For each={group.digits}>
-              {(d) => (
+            <For each={group$().digits} keyed={(d: any) => d.key}>
+              {(d$: () => any) => (
                 <span data-slot="flip-clock-digit">
-                  <span data-slot="flip-clock-top">{d.digit}</span>
-                  <span data-slot="flip-clock-bottom">{d.previous}</span>
-                  <span data-slot="flip-clock-flap-top">{d.previous}</span>
-                  <span data-slot="flip-clock-flap-bottom">{d.digit}</span>
+                  <span data-slot="flip-clock-top">{d$().digit}</span>
+                  <span data-slot="flip-clock-bottom">{d$().previous}</span>
+                  <span data-slot="flip-clock-flap-top">{d$().previous}</span>
+                  <span data-slot="flip-clock-flap-bottom">{d$().digit}</span>
                 </span>
               )}
             </For>

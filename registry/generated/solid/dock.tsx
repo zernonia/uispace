@@ -29,11 +29,11 @@ export function Dock(props: DockProps) {
 
   return (
     <nav data-slot="dock" ref={root}>
-      <For each={state().items}>
-        {(item) => (
-          <button type="button" data-slot="dock-item" data-id={item.id} aria-label={item.label} onClick={() => controller.select(item.id)} style={{ '--dock-color': item.color }}>
-            <span data-slot="dock-icon" aria-hidden="true">{item.icon}</span>
-            <span data-slot="dock-label" aria-hidden="true">{item.label}</span>
+      <For each={state().items} keyed={(item: any) => item.id}>
+        {(item$: () => any) => (
+          <button type="button" data-slot="dock-item" data-id={item$().id} aria-label={item$().label} onClick={() => controller.select(item$().id)} style={{ '--dock-color': item$().color }}>
+            <span data-slot="dock-icon" aria-hidden="true">{item$().icon}</span>
+            <span data-slot="dock-label" aria-hidden="true">{item$().label}</span>
           </button>
         )}
       </For>

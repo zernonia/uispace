@@ -1,0 +1,57 @@
+// Generated from registry/pin-list/pin-list.spec.mjs: edit the spec, then run `pnpm generate`.
+// Pin an item and it flies up into the pinned group (unpin sends it back), with the rest making room.
+
+import { afterNextRender, ChangeDetectorRef, Component, contentChild, DestroyRef, ElementRef, effect, inject, input, output, signal, TemplateRef } from '@angular/core'
+import { NgTemplateOutlet } from '@angular/common'
+import { createPinList, type PinItem } from '@uiverse/core/pin-list'
+
+@Component({
+  selector: 'uv-pin-list',
+  imports: [NgTemplateOutlet],
+  host: { style: 'display: contents' },
+  template: `
+    <div data-slot="pin-list">
+      @if (state().pinned.length) {
+        <p data-slot="pin-list-heading">Pinned</p>
+      }
+      <ul data-slot="pin-list-group" data-group="pinned">
+        @for (item of state().pinned; track item.id) {
+          <li data-slot="pin-list-item" data-pinned [attr.data-id]="item.id">
+            <div data-slot="pin-list-text"><b>{{ item.title }}</b><small>{{ item.meta ?? '' }}</small></div>
+            <button type="button" data-slot="pin-list-pin" aria-pressed="true" [attr.aria-label]="'Unpin ' + item.title" (click)="controller.toggle(item.id)"></button>
+          </li>
+        }
+      </ul>
+      <p data-slot="pin-list-heading">All</p>
+      <ul data-slot="pin-list-group" data-group="rest">
+        @for (item of state().rest; track item.id) {
+          <li data-slot="pin-list-item" [attr.data-id]="item.id">
+            <div data-slot="pin-list-text"><b>{{ item.title }}</b><small>{{ item.meta ?? '' }}</small></div>
+            <button type="button" data-slot="pin-list-pin" aria-pressed="false" [attr.aria-label]="'Pin ' + item.title" (click)="controller.toggle(item.id)"></button>
+          </li>
+        }
+      </ul>
+    </div>
+  `,
+})
+export class PinList {
+  readonly items = input.required<PinItem[]>()
+  readonly pinChange = output<{ item: PinItem; pinned: boolean }>()
+
+  protected readonly controller = createPinList({
+    items: [] as PinItem[],
+    onPinChange: (event) => this.pinChange.emit(event),
+  })
+  protected readonly state = signal(this.controller.getState())
+
+  constructor() {
+    const unsubscribe = this.controller.subscribe(() => this.state.set(this.controller.getState()))
+    const host: HTMLElement = inject(ElementRef).nativeElement
+    effect(() => this.controller.setItems(this.items()))
+    afterNextRender(() => this.controller.mount(host.querySelector<HTMLElement>('[data-slot="pin-list"]')!))
+    inject(DestroyRef).onDestroy(() => {
+      unsubscribe()
+      this.controller.destroy()
+    })
+  }
+}

@@ -35,12 +35,12 @@ export function DataTable(props: DataTableProps) {
       <table data-slot="table">
         <thead>
           <tr>
-            <For each={state().heads}>
-              {(head) => (
-                <th scope="col" aria-sort={head.sortable ? head.sort : undefined} data-align={head.align}>
-                  <Show when={head.sortable} fallback={<span>{head.label}</span>}>
-                    <button type="button" data-slot="data-table-sort" data-sort={head.sort} onClick={() => controller.sort(head.key)}>
-                      {head.label}
+            <For each={state().heads} keyed={(head: any) => head.key}>
+              {(head$: () => any) => (
+                <th scope="col" aria-sort={head$().sortable ? head$().sort : undefined} data-align={head$().align}>
+                  <Show when={head$().sortable} fallback={<span>{head$().label}</span>}>
+                    <button type="button" data-slot="data-table-sort" data-sort={head$().sort} onClick={() => controller.sort(head$().key)}>
+                      {head$().label}
                       <span data-slot="data-table-sort-icon" aria-hidden="true"></span>
                     </button>
                   </Show>
@@ -50,12 +50,12 @@ export function DataTable(props: DataTableProps) {
           </tr>
         </thead>
         <tbody>
-          <For each={state().lines}>
-            {(line) => (
-              <tr data-id={line.id}>
-                <For each={line.cells}>
-                  {(cell) => (
-                    <td data-align={cell.align}>{cell.text}</td>
+          <For each={state().lines} keyed={(line: any) => line.id}>
+            {(line$: () => any) => (
+              <tr data-id={line$().id}>
+                <For each={line$().cells} keyed={(cell: any) => cell.key}>
+                  {(cell$: () => any) => (
+                    <td data-align={cell$().align}>{cell$().text}</td>
                   )}
                 </For>
               </tr>

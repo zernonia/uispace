@@ -30,13 +30,13 @@ export function Lightbox(props: LightboxProps) {
   return (
     <div data-slot="lightbox" ref={root}>
       <div data-slot="lightbox-grid">
-        <For each={state().items}>
-          {(item) => (
-            <div data-slot="lightbox-cell" data-id={item.id}>
-              <Show when={!state().isOpen || state().current.id !== item.id}>
-                <button type="button" data-slot="lightbox-tile" aria-label={item.title} onClick={() => controller.open(item.id)} style={{ '--lightbox-color': item.color }}>
-                  <Show when={item.src}>
-                    <img alt="" draggable="false" src={item.src} />
+        <For each={state().items} keyed={(item: any) => item.id}>
+          {(item$: () => any) => (
+            <div data-slot="lightbox-cell" data-id={item$().id}>
+              <Show when={!state().isOpen || state().current.id !== item$().id}>
+                <button type="button" data-slot="lightbox-tile" aria-label={item$().title} onClick={() => controller.open(item$().id)} style={{ '--lightbox-color': item$().color }}>
+                  <Show when={item$().src}>
+                    <img alt="" draggable="false" src={item$().src} />
                   </Show>
                 </button>
               </Show>

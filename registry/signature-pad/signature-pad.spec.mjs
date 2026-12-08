@@ -1,0 +1,22 @@
+import { defineComponent, el, when } from '../spec.mjs'
+
+export default defineComponent({
+  name: 'SignaturePad',
+  slug: 'signature-pad',
+  description: 'Sign with a mouse, pen or finger: smoothed strokes that thin with speed and follow pen pressure; undo and clear.',
+  controller: { create: 'createSignaturePad', from: '@uiverse/core/signature-pad', types: [] },
+  props: [],
+  events: [{ name: 'change', type: '{ empty: boolean; dataUrl: string }', option: 'onChange' }],
+  slots: [],
+  mount: 'root',
+  template: el('div', { 'data-slot': 'signature-pad', ref: 'root', ':data-empty-pad': "state.empty ? '' : undefined" }, [
+    el('canvas', { 'data-slot': 'signature-pad-canvas', role: 'img', 'aria-label': 'Signature' }),
+    when('state.empty', el('span', { 'data-slot': 'signature-pad-hint', 'aria-hidden': 'true' }, ['Sign here'])),
+    el('span', { 'data-slot': 'signature-pad-line', 'aria-hidden': 'true' }),
+    el('div', { 'data-slot': 'signature-pad-actions' }, [
+      el('button', { type: 'button', 'data-slot': 'signature-pad-undo', ':disabled': 'state.empty', '@click': 'controller.undo()' }, ['Undo']),
+      el('button', { type: 'button', 'data-slot': 'signature-pad-clear', ':disabled': 'state.empty', '@click': 'controller.clear()' }, ['Clear']),
+    ]),
+  ]),
+  demo: { events: { change: "e.empty ? 'Cleared' : 'Signed'" } },
+})

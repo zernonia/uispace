@@ -1,0 +1,61 @@
+// Generated from registry/tour/tour.spec.mjs: edit the spec, then run `pnpm generate`.
+// A guided walk through an interface: a spotlight glides from target to target with a card explaining each.
+// Content: children of <uv-tour>
+import { afterNextRender, ChangeDetectorRef, Component, contentChild, DestroyRef, ElementRef, effect, inject, input, output, signal, TemplateRef } from '@angular/core'
+import { NgTemplateOutlet } from '@angular/common'
+import { createTour, type TourStep } from '@uiverse/core/tour'
+
+@Component({
+  selector: 'uv-tour',
+  imports: [NgTemplateOutlet],
+  host: { style: 'display: contents' },
+  template: `
+    <div data-slot="tour" [attr.data-open]="state().open ? '' : undefined">
+      <div data-slot="tour-stage">
+        <ng-content>
+
+        </ng-content>
+        @if (state().open) {
+          <div data-slot="tour-layer">
+            <div data-slot="tour-spotlight" aria-hidden="true"></div>
+            <div role="dialog" aria-modal="false" tabindex="-1" data-slot="tour-card" [attr.aria-label]="state().step?.title ?? 'Tour'">
+              <div data-slot="tour-count">{{ state().number }} of {{ state().count }}</div>
+              <div data-slot="tour-title">{{ state().step?.title ?? '' }}</div>
+              <p data-slot="tour-body">{{ state().step?.body ?? '' }}</p>
+              <div data-slot="tour-actions">
+                <button type="button" data-slot="tour-skip" (click)="controller.close()">Skip</button>
+                @if (!state().first) {
+                  <button type="button" data-slot="tour-back" (click)="controller.back()">Back</button>
+                }
+                <button type="button" data-slot="tour-next" (click)="controller.next()">{{ state().last ? 'Done' : 'Next' }}</button>
+              </div>
+            </div>
+          </div>
+        } @else {
+          <button type="button" data-slot="tour-start" (click)="controller.start()">Take the tour</button>
+        }
+      </div>
+    </div>
+  `,
+})
+export class Tour {
+  readonly steps = input.required<TourStep[]>()
+  readonly finish = output<{ completed: boolean }>()
+
+  protected readonly controller = createTour({
+    steps: [] as TourStep[],
+    onFinish: (event) => this.finish.emit(event),
+  })
+  protected readonly state = signal(this.controller.getState())
+
+  constructor() {
+    const unsubscribe = this.controller.subscribe(() => this.state.set(this.controller.getState()))
+    const host: HTMLElement = inject(ElementRef).nativeElement
+    effect(() => this.controller.setSteps(this.steps()))
+    afterNextRender(() => this.controller.mount(host.querySelector<HTMLElement>('[data-slot="tour"]')!))
+    inject(DestroyRef).onDestroy(() => {
+      unsubscribe()
+      this.controller.destroy()
+    })
+  }
+}

@@ -15,11 +15,11 @@ export interface Entry {
 }
 
 export const KINDS: { id: Kind; label: string; latest: string; blurb: string }[] = [
+  { id: 'primitive', label: 'Primitives', latest: 'Primitives', blurb: 'Accessible building blocks from UI SDK, themed soft and tactile.' },
   { id: 'ui', label: 'UI Components', latest: 'Latest UI Components', blurb: 'Everyday components (alerts, cards, tables, menus) with motion built in.' },
   { id: 'three', label: 'Three.js', latest: 'Latest Three.js Shaders', blurb: 'Interactive Three.js scenes and shaders that answer the pointer.' },
   { id: 'webgl', label: 'WebGL', latest: 'Latest WebGL', blurb: 'Hand-written WebGL backgrounds, globes and particle effects.' },
   { id: 'animated', label: 'Motion', latest: 'Latest Motion', blurb: 'Springs, gestures and physics: decks, docks, sheets and more.' },
-  { id: 'primitive', label: 'Primitives', latest: 'Primitives', blurb: 'Accessible building blocks from UI SDK, themed soft and tactile.' },
 ]
 
 export const FRAMEWORK_LABELS: Record<string, string> = { react: 'React', vue: 'Vue', svelte: 'Svelte', solid: 'Solid', angular: 'Angular', web: 'Web' }

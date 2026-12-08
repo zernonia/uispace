@@ -31,9 +31,9 @@ export function Marquee(props: MarqueeProps) {
   return (
     <div data-slot="marquee" ref={root}>
       <div data-slot="marquee-track">
-        <For each={state().loop}>
-          {(entry) => (
-            <span data-slot="marquee-item" aria-hidden={entry.copy ? 'true' : undefined}>{entry.item}</span>
+        <For each={state().loop} keyed={(entry: any) => entry.key}>
+          {(entry$: () => any) => (
+            <span data-slot="marquee-item" aria-hidden={entry$().copy ? 'true' : undefined}>{entry$().item}</span>
           )}
         </For>
       </div>

@@ -1,0 +1,43 @@
+// Generated from registry/editable/editable.spec.mjs: edit the spec, then run `pnpm generate`.
+// Text that becomes a field when clicked: Enter or leaving saves, Escape cancels.
+import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
+import type { JSX } from '@solidjs/web'
+import { createEditable } from '@uiverse/core/editable'
+
+export interface EditableProps {
+  value: string
+  placeholder?: string
+  onValueChange?: (event: { value: string }) => void
+}
+
+export function Editable(props: EditableProps) {
+  const controller = createEditable({
+    value: props.value,
+    placeholder: props.placeholder,
+    onValueChange: (event) => props.onValueChange?.(event),
+  })
+  const [state, setState] = createSignal(controller.getState())
+  const unsubscribe = controller.subscribe(() => setState(controller.getState()))
+  let root!: HTMLElementTagNameMap['div']
+
+  createEffect(() => props.value, (value) => controller.setValue(value))
+  createEffect(() => props.placeholder, (value) => controller.setPlaceholder(value))
+  onSettled(() => {
+    controller.mount(root)
+    return () => {
+      unsubscribe()
+      controller.destroy()
+    }
+  })
+
+  return (
+    <div data-slot="editable" ref={root} data-editing={state().editing ? '' : undefined}>
+      <Show when={state().editing} fallback={<button type="button" data-slot="editable-preview" data-placeholder={state().value ? undefined : ''} onClick={() => controller.edit()}>
+        {state().value || state().placeholder}
+        <span data-slot="editable-icon" aria-hidden="true"></span>
+      </button>}>
+        <input data-slot="editable-input" aria-label={state().placeholder} />
+      </Show>
+    </div>
+  )
+}

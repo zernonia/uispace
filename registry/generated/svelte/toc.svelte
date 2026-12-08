@@ -1,0 +1,42 @@
+<script lang="ts">
+  // Generated from registry/toc/toc.spec.mjs: edit the spec, then run `pnpm generate`.
+  // A table of contents that follows your scroll: the current section lights up and a marker slides to it.
+  import { onMount, untrack, type Snippet } from 'svelte'
+  import { createToc, type TocEntry } from '@uiverse/core/toc'
+
+  let { items, onnavigate, children }: {
+    items: TocEntry[]
+    onnavigate?: (event: { id: string }) => void
+    children?: Snippet
+  } = $props()
+
+  const controller = createToc({
+    items: untrack(() => items),
+    onNavigate: (event) => onnavigate?.(event),
+  })
+  let state = $state.raw(controller.getState())
+  const unsubscribe = controller.subscribe(() => (state = controller.getState()))
+  let root: HTMLElement
+
+  $effect(() => controller.setItems(items))
+  onMount(() => {
+    controller.mount(root)
+    return () => {
+      unsubscribe()
+      controller.destroy()
+    }
+  })
+</script>
+
+<div data-slot="toc" bind:this={root}>
+  <div data-slot="toc-content">{@render children?.()}</div>
+  <nav aria-label="On this page" data-slot="toc-nav">
+    <p data-slot="toc-heading">On this page</p>
+    <div data-slot="toc-rail">
+      <span data-slot="toc-marker" aria-hidden="true"></span>
+      {#each state.rows as row (row.id)}
+        <button type="button" data-slot="toc-link" data-id={row.id} aria-current={row.active ? 'location' : undefined} onclick={() => controller.go(row.id)} style:--depth={row.depth}>{row.label}</button>
+      {/each}
+    </div>
+  </nav>
+</div>

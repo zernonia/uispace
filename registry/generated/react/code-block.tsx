@@ -1,0 +1,52 @@
+'use client'
+// Generated from registry/code-block/code-block.spec.mjs: edit the spec, then run `pnpm generate`.
+// Code with a file name, line numbers, highlighted lines and a copy button; long blocks fold with Show more.
+import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from 'react'
+import { createCodeBlock } from '@uiverse/core/code-block'
+
+export interface CodeBlockProps {
+  code: string
+  filename?: string
+  highlight?: string
+  onCopied?: (event: { code: string }) => void
+}
+
+export function CodeBlock(props: CodeBlockProps) {
+  const [controller] = useState(() => createCodeBlock({ code: props.code, filename: props.filename, highlight: props.highlight }))
+  const state = useSyncExternalStore(controller.subscribe, controller.getState, controller.getState)
+  const root = useRef<HTMLElementTagNameMap['figure']>(null)
+
+  // Latest handlers on every render, so callers can pass inline functions.
+  useEffect(() => {
+    controller.setOptions({ onCopy: props.onCopied })
+  })
+  useEffect(() => controller.setCode(props.code), [controller, props.code])
+  useEffect(() => controller.setFilename(props.filename), [controller, props.filename])
+  useEffect(() => controller.setHighlight(props.highlight), [controller, props.highlight])
+  useEffect(() => {
+    controller.mount(root.current!)
+    return () => controller.destroy()
+  }, [controller])
+
+  return (
+    <figure data-slot="code-block" ref={root} data-clipped={state.clipped ? '' : undefined}>
+      <figcaption data-slot="code-block-head">
+        <span data-slot="code-block-name">{state.filename}</span>
+        <button type="button" data-slot="code-block-copy" aria-label={state.copied ? 'Copied' : 'Copy code'} data-copied={state.copied ? '' : undefined} onClick={() => controller.copy()}><span data-slot="clipboard-icon" aria-hidden="true"></span></button>
+      </figcaption>
+      <pre data-slot="code-block-pre">
+        <code>
+          {state.lines.map((line) => (
+            <span key={line.n} data-slot="code-block-line" data-marked={line.marked ? '' : undefined}>
+              <span data-slot="code-block-number" aria-hidden="true">{line.n}</span>
+              <span data-slot="code-block-text">{line.text}</span>
+            </span>
+          ))}
+        </code>
+      </pre>
+      {state.long ? (
+        <button type="button" data-slot="code-block-more" onClick={() => controller.toggleExpand()}>{state.expanded ? 'Show less' : 'Show more'}</button>
+      ) : null}
+    </figure>
+  )
+}

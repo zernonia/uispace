@@ -27,9 +27,9 @@ export function ScrambleText(props: ScrambleTextProps) {
 
   return (
     <span data-slot="scramble-text" ref={root} aria-label={state().text}>
-      <For each={state().chars}>
-        {(char) => (
-          <span data-slot="scramble-text-char" aria-hidden="true" data-settled={char.settled ? '' : undefined}>{char.char}</span>
+      <For each={state().chars} keyed={(char: any) => char.key}>
+        {(char$: () => any) => (
+          <span data-slot="scramble-text-char" aria-hidden="true" data-settled={char$().settled ? '' : undefined}>{char$().char}</span>
         )}
       </For>
     </span>

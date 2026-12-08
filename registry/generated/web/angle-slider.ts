@@ -1,0 +1,90 @@
+// Generated from registry/angle-slider/angle-slider.spec.mjs: edit the spec, then run `pnpm generate`.
+// A dial you turn by dragging around it (or with the arrow keys) to pick an angle; the arc fills as it turns.
+// <uv-angle-slider>: set `value`, `step` as properties, listen for "valuechange" (the event's detail).
+import { createAngleSlider } from '@uiverse/core/angle-slider'
+import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+
+export class AngleSliderElement extends HTMLElement {
+
+  #given?: Node[]
+  #controller = createAngleSlider({
+    value: undefined,
+    step: undefined,
+    onValueChange: (detail) => this.dispatchEvent(new CustomEvent('valuechange', { detail })),
+  })
+  #unsubscribe?: () => void
+
+  #value?: number
+  get value(): number | undefined { return this.#value }
+  set value(value: number | undefined) {
+    this.#value = value
+    this.#controller.setValue(value)
+  }
+
+  #step?: number
+  get step(): number | undefined { return this.#step }
+  set step(value: number | undefined) {
+    this.#step = value
+    this.#controller.setStep(value)
+  }
+
+  connectedCallback() {
+    if (this.#unsubscribe) return
+    const controller = this.#controller
+    // Children the page put inside the element fill its slots.
+    const given = (this.#given ??= [...this.childNodes])
+    let state = controller.getState()
+    let root!: HTMLElement
+    const n0 = document.createElement('div')
+    n0.setAttribute('data-slot', "angle-slider")
+    root = n0
+    const n1 = document.createElement('div')
+    n1.setAttribute('data-slot', "angle-slider-dial")
+    const n2 = document.createElement('span')
+    n2.setAttribute('data-slot', "angle-slider-arc")
+    n2.setAttribute('aria-hidden', "true")
+    n1.append(n2)
+    const n3 = document.createElement('span')
+    n3.setAttribute('data-slot', "angle-slider-hand")
+    n3.setAttribute('aria-hidden', "true")
+    const n4 = document.createElement('span')
+    n4.setAttribute('role', "slider")
+    n4.setAttribute('tabindex', "0")
+    n4.setAttribute('data-slot', "angle-slider-thumb")
+    n4.setAttribute('aria-label', "Angle")
+    n4.setAttribute('aria-valuemin', "0")
+    n4.setAttribute('aria-valuemax', "359")
+    n3.append(n4)
+    n1.append(n3)
+    const n5 = document.createElement('span')
+    n5.setAttribute('data-slot', "angle-slider-value")
+    const n6 = document.createTextNode('')
+    n5.append(n6)
+    const n7 = document.createTextNode("°")
+    n5.append(n7)
+    n1.append(n5)
+    n0.append(n1)
+    const update = () => {
+      state = controller.getState()
+      attr(n0, 'data-dragging', state.dragging ? '' : undefined)
+      n0.style.setProperty('--angle', text(state.value + 'deg'))
+      attr(n4, 'aria-valuenow', state.value)
+      attr(n4, 'aria-valuetext', state.value + ' degrees')
+      n6.data = text(state.value)
+    }
+    update()
+    this.replaceChildren(n0)
+    this.#unsubscribe = controller.subscribe(update)
+    controller.mount(root)
+  }
+
+  disconnectedCallback() {
+    this.#unsubscribe?.()
+    this.#unsubscribe = undefined
+    this.#controller.destroy()
+  }
+}
+
+export function defineAngleSlider(tag = 'uv-angle-slider') {
+  if (!customElements.get(tag)) customElements.define(tag, AngleSliderElement)
+}

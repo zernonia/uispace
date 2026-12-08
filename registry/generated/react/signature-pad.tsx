@@ -1,0 +1,40 @@
+'use client'
+// Generated from registry/signature-pad/signature-pad.spec.mjs: edit the spec, then run `pnpm generate`.
+// Sign with a mouse, pen or finger: smoothed strokes that thin with speed and follow pen pressure; undo and clear.
+import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from 'react'
+import { createSignaturePad } from '@uiverse/core/signature-pad'
+
+export interface SignaturePadProps {
+
+  onChange?: (event: { empty: boolean; dataUrl: string }) => void
+}
+
+export function SignaturePad(props: SignaturePadProps) {
+  const [controller] = useState(() => createSignaturePad({  }))
+  const state = useSyncExternalStore(controller.subscribe, controller.getState, controller.getState)
+  const root = useRef<HTMLElementTagNameMap['div']>(null)
+
+  // Latest handlers on every render, so callers can pass inline functions.
+  useEffect(() => {
+    controller.setOptions({ onChange: props.onChange })
+  })
+
+  useEffect(() => {
+    controller.mount(root.current!)
+    return () => controller.destroy()
+  }, [controller])
+
+  return (
+    <div data-slot="signature-pad" ref={root} data-empty-pad={state.empty ? '' : undefined}>
+      <canvas data-slot="signature-pad-canvas" role="img" aria-label="Signature"></canvas>
+      {state.empty ? (
+        <span data-slot="signature-pad-hint" aria-hidden="true">Sign here</span>
+      ) : null}
+      <span data-slot="signature-pad-line" aria-hidden="true"></span>
+      <div data-slot="signature-pad-actions">
+        <button type="button" data-slot="signature-pad-undo" disabled={state.empty} onClick={() => controller.undo()}>Undo</button>
+        <button type="button" data-slot="signature-pad-clear" disabled={state.empty} onClick={() => controller.clear()}>Clear</button>
+      </div>
+    </div>
+  )
+}

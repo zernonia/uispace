@@ -41,9 +41,9 @@ export function Skeleton(props: SkeletonProps) {
             <span data-slot="skeleton" data-shape="circle"></span>
           </Show>
           <div data-slot="skeleton-lines">
-            <For each={state().bars}>
-              {(bar) => (
-                <span data-slot="skeleton" style={{ '--skeleton-width': bar.width }}></span>
+            <For each={state().bars} keyed={(bar: any) => bar.id}>
+              {(bar$: () => any) => (
+                <span data-slot="skeleton" style={{ '--skeleton-width': bar$().width }}></span>
               )}
             </For>
           </div>

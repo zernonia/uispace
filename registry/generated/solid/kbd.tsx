@@ -27,9 +27,9 @@ export function Kbd(props: KbdProps) {
 
   return (
     <span data-slot="kbd-group" ref={root} data-pressed={state().pressed ? '' : undefined}>
-      <For each={state().keys}>
-        {(key) => (
-          <kbd data-slot="kbd">{key.label}</kbd>
+      <For each={state().keys} keyed={(key: any) => key.id}>
+        {(key$: () => any) => (
+          <kbd data-slot="kbd">{key$().label}</kbd>
         )}
       </For>
     </span>

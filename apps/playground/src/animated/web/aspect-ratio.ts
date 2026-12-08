@@ -5,7 +5,7 @@ export function mount(root: HTMLElement) {
   defineAspectRatio()
   let ratio = 16 / 9
   const el = document.createElement('uv-aspect-ratio') as AspectRatioElement
-  el.innerHTML = "<div class=\"ratio-demo\">16 : 9</div>"
+  el.innerHTML = "<div class=\"ratio-demo\"></div>"
   const apply = () => {
     el.ratio = ratio
   }

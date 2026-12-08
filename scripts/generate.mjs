@@ -238,7 +238,10 @@ ${markup(spec.template, f)}
 
 function solid(spec) {
   const N = spec.name
-  const x = (e) => e.replace(/\bstate\./g, 'state().')
+  // List items are keyed by id, so each row keeps its DOM when the list is rebuilt; Solid then
+  // hands the row in as an accessor, read as \`item$()\` inside the row.
+  const rows = []
+  const x = (e) => rows.reduce((out, item) => out.replace(new RegExp(`(?<![.\\w$'"])${item}\\b(?![$'"])`, 'g'), `${item}$()`), e.replace(/\bstate\./g, 'state().'))
   const f = {
     literal: (s) => esc(s).replace(/[{}]/g, (c) => `{'${c}'}`),
     text: (e) => `{${x(e)}}`,
@@ -249,9 +252,15 @@ function solid(spec) {
       ...p.events.map(([k, v]) => `on${REACT_EVENTS[k] ?? cap(k)}={() => ${x(v)}}`),
       ...(p.vars.length ? [`style={{ ${p.vars.map(([k, v]) => `'${k}': ${x(v)}`).join(', ')} }}`] : []),
     ],
-    each: (n) => `<For each={${x(n.list)}}>\n  {(${n.item}) => (\n${indent(markup(n.body, f), 4)}\n  )}\n</For>`,
+    each: (n) => {
+      const list = x(n.list)
+      rows.push(n.item)
+      const body = markup(n.body, f)
+      rows.pop()
+      return `<For each={${list}} keyed={(${n.item}: any) => ${n.key}}>\n  {(${n.item}$: () => any) => (\n${indent(body, 4)}\n  )}\n</For>`
+    },
     when: (n) => `<Show when={${x(n.cond)}}${n.else.length ? ` fallback={${frag(n.else)}}` : ''}>\n${indent(children(n.then, f), 2)}\n</Show>`,
-    slot: (n) => jsxSlot(n, frag),
+    slot: (n) => jsxSlot(n.arg ? { ...n, arg: x(n.arg) } : n, frag),
   }
   const frag = (list) => (list.length === 1 && typeof list[0] === 'string' ? `'${list[0].replace(/'/g, "\\'")}'` : list.length === 1 && list[0].t === 'el' ? markup(list[0], f) : `<>\n${indent(children(list, f), 2)}\n</>`)
   const types = spec.controller.types

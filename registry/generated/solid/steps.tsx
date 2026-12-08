@@ -31,11 +31,11 @@ export function Steps(props: StepsProps) {
   return (
     <ol data-slot="steps" ref={root}>
       <span data-slot="steps-line" aria-hidden="true"></span>
-      <For each={state().steps}>
-        {(step) => (
-          <li data-slot="steps-item" data-status={step.status} aria-current={step.status === 'current' ? 'step' : undefined}>
-            <span data-slot="steps-dot">{step.number}</span>
-            <span data-slot="steps-label">{step.label}</span>
+      <For each={state().steps} keyed={(step: any) => step.id}>
+        {(step$: () => any) => (
+          <li data-slot="steps-item" data-status={step$().status} aria-current={step$().status === 'current' ? 'step' : undefined}>
+            <span data-slot="steps-dot">{step$().number}</span>
+            <span data-slot="steps-label">{step$().label}</span>
           </li>
         )}
       </For>

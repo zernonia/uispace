@@ -132,7 +132,7 @@ export function card(e: Entry) {
       <span class="card-title">${esc(e.title)}</span>
       <i class="${e.pro ? 'tag-pro' : 'tag-free'}">${e.pro ? 'PRO' : 'FREE'}</i>
     </div>
-    <div class="card-tags"><span class="tag-kind">${kindIcon(e.kind)}${kindOf(e.kind).label}</span>${fwMarks()}</div>
+    <div class="card-tags"><span class="tag-kind">${kindIcon(e.kind)}${kindOf(e.kind).label}</span></div>
   </a>`
 }
 

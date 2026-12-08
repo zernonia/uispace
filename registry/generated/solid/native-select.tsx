@@ -39,9 +39,9 @@ export function NativeSelect(props: NativeSelectProps) {
         <Show when={state().placeholder}>
           <option value="" disabled="">{state().placeholder}</option>
         </Show>
-        <For each={state().options}>
-          {(option) => (
-            <option value={option.value} disabled={option.disabled}>{option.label}</option>
+        <For each={state().options} keyed={(option: any) => option.value}>
+          {(option$: () => any) => (
+            <option value={option$().value} disabled={option$().disabled}>{option$().label}</option>
           )}
         </For>
       </select>

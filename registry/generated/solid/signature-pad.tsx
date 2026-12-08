@@ -1,0 +1,42 @@
+// Generated from registry/signature-pad/signature-pad.spec.mjs: edit the spec, then run `pnpm generate`.
+// Sign with a mouse, pen or finger: smoothed strokes that thin with speed and follow pen pressure; undo and clear.
+import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
+import type { JSX } from '@solidjs/web'
+import { createSignaturePad } from '@uiverse/core/signature-pad'
+
+export interface SignaturePadProps {
+
+  onChange?: (event: { empty: boolean; dataUrl: string }) => void
+}
+
+export function SignaturePad(props: SignaturePadProps) {
+  const controller = createSignaturePad({
+
+    onChange: (event) => props.onChange?.(event),
+  })
+  const [state, setState] = createSignal(controller.getState())
+  const unsubscribe = controller.subscribe(() => setState(controller.getState()))
+  let root!: HTMLElementTagNameMap['div']
+
+  onSettled(() => {
+    controller.mount(root)
+    return () => {
+      unsubscribe()
+      controller.destroy()
+    }
+  })
+
+  return (
+    <div data-slot="signature-pad" ref={root} data-empty-pad={state().empty ? '' : undefined}>
+      <canvas data-slot="signature-pad-canvas" role="img" aria-label="Signature"></canvas>
+      <Show when={state().empty}>
+        <span data-slot="signature-pad-hint" aria-hidden="true">Sign here</span>
+      </Show>
+      <span data-slot="signature-pad-line" aria-hidden="true"></span>
+      <div data-slot="signature-pad-actions">
+        <button type="button" data-slot="signature-pad-undo" disabled={state().empty} onClick={() => controller.undo()}>Undo</button>
+        <button type="button" data-slot="signature-pad-clear" disabled={state().empty} onClick={() => controller.clear()}>Clear</button>
+      </div>
+    </div>
+  )
+}

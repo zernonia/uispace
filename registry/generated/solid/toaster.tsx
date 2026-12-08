@@ -27,14 +27,14 @@ export function Toaster(props: ToasterProps) {
 
   return (
     <section data-slot="toaster" aria-label="Notifications" aria-live="polite" ref={root} data-expanded={state().expanded ? '' : undefined}>
-      <For each={state().toasts}>
-        {(item) => (
-          <div data-slot="toaster-toast" role="status" data-toast-id={item.id} data-leaving={item.leaving ? '' : undefined}>
-            <div data-slot="toaster-toast-title">{item.title}</div>
-            <Show when={item.description}>
-              <div data-slot="toaster-toast-description">{item.description}</div>
+      <For each={state().toasts} keyed={(item: any) => item.id}>
+        {(item$: () => any) => (
+          <div data-slot="toaster-toast" role="status" data-toast-id={item$().id} data-leaving={item$().leaving ? '' : undefined}>
+            <div data-slot="toaster-toast-title">{item$().title}</div>
+            <Show when={item$().description}>
+              <div data-slot="toaster-toast-description">{item$().description}</div>
             </Show>
-            <button type="button" data-slot="toaster-toast-close" aria-label="Dismiss" onClick={() => controller.dismiss(item.id)}>×</button>
+            <button type="button" data-slot="toaster-toast-close" aria-label="Dismiss" onClick={() => controller.dismiss(item$().id)}>×</button>
           </div>
         )}
       </For>

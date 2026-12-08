@@ -30,9 +30,9 @@ export function Coverflow(props: CoverflowProps) {
   return (
     <div data-slot="coverflow" tabindex="0" role="group" aria-roledescription="carousel" ref={root}>
       <div data-slot="coverflow-stage">
-        <For each={state().items}>
-          {(item) => (
-            <div data-slot="coverflow-item" data-id={item.id} aria-label={item.title} style={{ '--coverflow-color': item.color }}><span data-slot="coverflow-title">{item.title}</span></div>
+        <For each={state().items} keyed={(item: any) => item.id}>
+          {(item$: () => any) => (
+            <div data-slot="coverflow-item" data-id={item$().id} aria-label={item$().title} style={{ '--coverflow-color': item$().color }}><span data-slot="coverflow-title">{item$().title}</span></div>
           )}
         </For>
       </div>

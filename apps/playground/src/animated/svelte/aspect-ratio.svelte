@@ -6,6 +6,6 @@
 </script>
 
 <div data-slot="stack">
-  <AspectRatio ratio={ratio}><div class="ratio-demo">16 : 9</div></AspectRatio>
+  <AspectRatio ratio={ratio}><div class="ratio-demo"></div></AspectRatio>
   <div data-slot="controls"><button type="button" onclick={() => (ratio = 1)}>Square</button><button type="button" onclick={() => (ratio = 16 / 9)}>Wide</button></div>
 </div>

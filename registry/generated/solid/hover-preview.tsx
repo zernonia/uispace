@@ -28,12 +28,12 @@ export function HoverPreview(props: HoverPreviewProps) {
   return (
     <div data-slot="hover-preview" ref={root}>
       <ul data-slot="hover-preview-list">
-        <For each={state().items}>
-          {(item) => (
-            <li data-slot="hover-preview-item" data-id={item.id} data-active={state().active?.id === item.id ? '' : undefined}>
-              <span data-slot="hover-preview-title">{item.title}</span>
-              <Show when={item.meta}>
-                <span data-slot="hover-preview-meta">{item.meta}</span>
+        <For each={state().items} keyed={(item: any) => item.id}>
+          {(item$: () => any) => (
+            <li data-slot="hover-preview-item" data-id={item$().id} data-active={state().active?.id === item$().id ? '' : undefined}>
+              <span data-slot="hover-preview-title">{item$().title}</span>
+              <Show when={item$().meta}>
+                <span data-slot="hover-preview-meta">{item$().meta}</span>
               </Show>
             </li>
           )}
