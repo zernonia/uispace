@@ -53,6 +53,7 @@ export class AreaChartElement extends HTMLElement {
 
   connectedCallback() {
     if (this.#unsubscribe) return
+
     const controller = this.#controller
     // Children the page put inside the element fill its slots.
     const given = (this.#given ??= [...this.childNodes])
@@ -113,117 +114,145 @@ export class AreaChartElement extends HTMLElement {
     n10.setAttribute('viewBox', "0 0 100 100")
     n10.setAttribute('preserveAspectRatio', "none")
     n10.setAttribute('aria-hidden', "true")
-    const n11 = document.createComment('each')
-    const n11list = keyed(n11, (p: any) => p.id, (p: any) => {
-      const n12 = document.createElementNS('http://www.w3.org/2000/svg', 'g')
-      n12.setAttribute('data-slot', "area-chart-series")
-      const n13 = document.createElementNS('http://www.w3.org/2000/svg', 'path')
-      n13.setAttribute('data-slot', "area-chart-area")
-      n12.append(n13)
-      const n14 = document.createElementNS('http://www.w3.org/2000/svg', 'path')
-      n14.setAttribute('data-slot', "area-chart-line")
-      n12.append(n14)
+    const n11 = document.createElementNS('http://www.w3.org/2000/svg', 'defs')
+    const n12 = document.createComment('each')
+    const n12list = keyed(n12, (p: any) => p.id, (p: any) => {
+      const n13 = document.createElementNS('http://www.w3.org/2000/svg', 'linearGradient')
+      n13.setAttribute('x1', "0")
+      n13.setAttribute('y1', "0")
+      n13.setAttribute('x2', "0")
+      n13.setAttribute('y2', "1")
+      const n14 = document.createElementNS('http://www.w3.org/2000/svg', 'stop')
+      n14.setAttribute('data-slot', "area-chart-stop-top")
+      n14.setAttribute('offset', "0")
+      n13.append(n14)
+      const n15 = document.createElementNS('http://www.w3.org/2000/svg', 'stop')
+      n15.setAttribute('data-slot', "area-chart-stop-bottom")
+      n15.setAttribute('offset', "1")
+      n13.append(n15)
       const update = (next: any) => {
         p = next
-        attr(n12, 'data-off', p.on ? undefined : '')
-        n12.style.setProperty('--c', text(p.color))
-        attr(n13, 'd', p.area)
-        attr(n14, 'd', p.line)
+        attr(n13, 'id', p.grad)
+        n13.style.setProperty('--c', text(p.color))
       }
       update(p)
-      return { node: n12, update }
+      return { node: n13, update }
     })
+    n11.append(n12)
     n10.append(n11)
+    const n16 = document.createComment('each')
+    const n16list = keyed(n16, (p: any) => p.id, (p: any) => {
+      const n17 = document.createElementNS('http://www.w3.org/2000/svg', 'g')
+      n17.setAttribute('data-slot', "area-chart-series")
+      const n18 = document.createElementNS('http://www.w3.org/2000/svg', 'path')
+      n18.setAttribute('data-slot', "area-chart-area")
+      n17.append(n18)
+      const n19 = document.createElementNS('http://www.w3.org/2000/svg', 'path')
+      n19.setAttribute('data-slot', "area-chart-line")
+      n17.append(n19)
+      const update = (next: any) => {
+        p = next
+        attr(n17, 'data-off', p.on ? undefined : '')
+        n17.style.setProperty('--c', text(p.color))
+        attr(n18, 'd', p.area)
+        attr(n18, 'fill', p.fill)
+        attr(n19, 'd', p.line)
+      }
+      update(p)
+      return { node: n17, update }
+    })
+    n10.append(n16)
     n6.append(n10)
-    const n15 = document.createComment('if')
-    const n15show = toggle(n15, () => {
-      const n16 = document.createElement('div')
-      n16.setAttribute('data-slot', "area-chart-cursor")
-      n16.setAttribute('aria-hidden', "true")
-      const n17 = document.createComment('each')
-      const n17list = keyed(n17, (r: any) => r.id, (r: any) => {
-        const n18 = document.createElement('span')
-        n18.setAttribute('data-slot', "area-chart-dot")
-        const update = (next: any) => {
-          r = next
-          n18.style.setProperty('--y', text(r.y + '%'))
-          n18.style.setProperty('--c', text(r.color))
-        }
-        update(r)
-        return { node: n18, update }
-      })
-      n16.append(n17)
-      const n19 = document.createElement('div')
-      n19.setAttribute('data-slot', "area-chart-tip")
-      const n20 = document.createElement('small')
-      const n21 = document.createTextNode('')
-      n20.append(n21)
-      n19.append(n20)
+    const n20 = document.createComment('if')
+    const n20show = toggle(n20, () => {
+      const n21 = document.createElement('div')
+      n21.setAttribute('data-slot', "area-chart-cursor")
+      n21.setAttribute('aria-hidden', "true")
       const n22 = document.createComment('each')
       const n22list = keyed(n22, (r: any) => r.id, (r: any) => {
-        const n23 = document.createElement('p')
-        n23.setAttribute('data-slot', "area-chart-tip-row")
-        const n24 = document.createElement('i')
-        n24.setAttribute('aria-hidden', "true")
-        n23.append(n24)
-        const n25 = document.createElement('span')
-        const n26 = document.createTextNode('')
-        n25.append(n26)
-        n23.append(n25)
-        const n27 = document.createElement('b')
-        const n28 = document.createTextNode('')
-        n27.append(n28)
-        n23.append(n27)
+        const n23 = document.createElement('span')
+        n23.setAttribute('data-slot', "area-chart-dot")
         const update = (next: any) => {
           r = next
+          n23.style.setProperty('--y', text(r.y + '%'))
           n23.style.setProperty('--c', text(r.color))
-          n26.data = text(r.label)
-          n28.data = text(r.value)
         }
         update(r)
         return { node: n23, update }
       })
-      n19.append(n22)
-      n16.append(n19)
-      return { nodes: [n16], update: () => {
-        attr(n16, 'data-side', state.tip?.side ?? 'right')
-        n16.style.setProperty('--x', text((state.tip?.x ?? 0) + '%'))
-        n17list((state.tip?.rows ?? []))
-        n21.data = text(state.tip?.label ?? '')
+      n21.append(n22)
+      const n24 = document.createElement('div')
+      n24.setAttribute('data-slot', "area-chart-tip")
+      const n25 = document.createElement('small')
+      const n26 = document.createTextNode('')
+      n25.append(n26)
+      n24.append(n25)
+      const n27 = document.createComment('each')
+      const n27list = keyed(n27, (r: any) => r.id, (r: any) => {
+        const n28 = document.createElement('p')
+        n28.setAttribute('data-slot', "area-chart-tip-row")
+        const n29 = document.createElement('i')
+        n29.setAttribute('aria-hidden', "true")
+        n28.append(n29)
+        const n30 = document.createElement('span')
+        const n31 = document.createTextNode('')
+        n30.append(n31)
+        n28.append(n30)
+        const n32 = document.createElement('b')
+        const n33 = document.createTextNode('')
+        n32.append(n33)
+        n28.append(n32)
+        const update = (next: any) => {
+          r = next
+          n28.style.setProperty('--c', text(r.color))
+          n31.data = text(r.label)
+          n33.data = text(r.value)
+        }
+        update(r)
+        return { node: n28, update }
+      })
+      n24.append(n27)
+      n21.append(n24)
+      return { nodes: [n21], update: () => {
+        attr(n21, 'data-side', state.tip?.side ?? 'right')
+        n21.style.setProperty('--x', text((state.tip?.x ?? 0) + '%'))
         n22list((state.tip?.rows ?? []))
+        n26.data = text(state.tip?.label ?? '')
+        n27list((state.tip?.rows ?? []))
       } }
     }, undefined)
-    n6.append(n15)
+    n6.append(n20)
     n0.append(n6)
-    const n29 = document.createElement('div')
-    n29.setAttribute('data-slot', "area-chart-labels")
-    n29.setAttribute('aria-hidden', "true")
-    const n30 = document.createComment('each')
-    const n30list = keyed(n30, (l: any) => l.id, (l: any) => {
-      const n31 = document.createElement('span')
-      n31.setAttribute('data-slot', "area-chart-label")
-      const n32 = document.createTextNode('')
-      n31.append(n32)
+    const n34 = document.createElement('div')
+    n34.setAttribute('data-slot', "area-chart-labels")
+    n34.setAttribute('aria-hidden', "true")
+    const n35 = document.createComment('each')
+    const n35list = keyed(n35, (l: any) => l.id, (l: any) => {
+      const n36 = document.createElement('span')
+      n36.setAttribute('data-slot', "area-chart-label")
+      const n37 = document.createTextNode('')
+      n36.append(n37)
       const update = (next: any) => {
         l = next
-        attr(n31, 'data-edge', l.edge)
-        attr(n31, 'data-minor', l.minor ? '' : undefined)
-        n31.style.setProperty('--x', text(l.x + '%'))
-        n32.data = text(l.label)
+        attr(n36, 'data-edge', l.edge)
+        attr(n36, 'data-minor', l.minor ? '' : undefined)
+        n36.style.setProperty('--x', text(l.x + '%'))
+        n37.data = text(l.label)
       }
       update(l)
-      return { node: n31, update }
+      return { node: n36, update }
     })
-    n29.append(n30)
-    n0.append(n29)
+    n34.append(n35)
+    n0.append(n34)
     const update = () => {
       state = controller.getState()
       n2list(state.legend)
       attr(n6, 'aria-label', state.summary)
       n7list(state.ticks)
-      n11list(state.paths)
-      n15show(Boolean(state.tip))
-      n30list(state.labels)
+      n12list(state.paths)
+      n16list(state.paths)
+      n20show(Boolean(state.tip))
+      n35list(state.labels)
     }
     update()
     this.replaceChildren(n0)

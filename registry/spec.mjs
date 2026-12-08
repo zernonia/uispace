@@ -19,6 +19,8 @@ export const text = (expr) => ({ t: 'text', expr })
 export const each = (item, list, key, body) => ({ t: 'each', item, list, key, body })
 export const when = (cond, then, otherwise = []) => ({ t: 'if', cond, then: [].concat(then), else: [].concat(otherwise) })
 export const slot = (name, arg, fallback = []) => ({ t: 'slot', name, arg, fallback: [].concat(fallback) })
+/** Another uiverse component inside this one: `use(AreaChartSpec, { ':data': 'state.rows' })`. */
+export const use = (component, props = {}) => ({ t: 'use', component, props })
 
 /**
  * @param {{

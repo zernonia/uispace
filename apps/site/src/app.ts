@@ -8,6 +8,9 @@ import { highlight } from 'sugar-high'
 import catalog from 'virtual:catalog'
 import docs from 'virtual:docs'
 import { setupCustomize } from './customize'
+import { setupThemePanel, applyUserTheme } from './theme-panel'
+
+applyUserTheme()
 import { promptFor } from '../prompt'
 import { FRAMEWORKS, mounter, loader, EXT, type Framework } from '../../playground/src/components/mount'
 import { parse, page, sidebar, meta, card, type Route } from './render'
@@ -617,6 +620,7 @@ addEventListener('popstate', () => void render(parse(location.pathname, location
 
 // ---------------------------------------------------------------- sidebar: search, theme, mobile menu
 
+let themeTimer: ReturnType<typeof setTimeout> | undefined
 function wireSidebar() {
   const search = $<HTMLInputElement>('#side-search', side)!
   search.addEventListener('input', () => {
@@ -647,6 +651,14 @@ function wireSidebar() {
     b.setAttribute('aria-checked', String(b.dataset.themeChoice === choice))
     b.addEventListener('click', () => applyTheme(b.dataset.themeChoice as 'light' | 'dark' | 'system'))
   }
+  setupThemePanel(side, {
+    toast,
+    // WebGL scenes read the colours when they mount: re-mount once the sliders settle.
+    onChange: () => {
+      clearTimeout(themeTimer)
+      themeTimer = setTimeout(remountPreviews, 450)
+    },
+  })
   side.querySelector('[aria-current="page"].side-item')?.scrollIntoView({ block: 'center' })
 }
 

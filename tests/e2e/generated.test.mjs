@@ -1431,3 +1431,51 @@ for (const fw of FRAMEWORKS) {
     assert.deepEqual(b.errors, [])
   })
 }
+
+for (const fw of FRAMEWORKS) {
+  test(`${fw}: dashboard blocks (KPIs, revenue, traffic)`, async () => {
+    b.errors.length = 0
+    await b.page.setViewport({ width: 1300, height: 900 })
+    const p = b.page
+    const visit = async (c) => {
+      await p.goto(b.url(`components.html?fw=${fw}&c=${c}`))
+      await p.waitForSelector('body[data-ready]')
+      await p.$eval(`#${c}`, (e) => e.scrollIntoView({ block: 'center' }))
+      await p.mouse.move(2, 2)
+      await wait(1600)
+    }
+    const count = async (sel) => (await p.$$(sel)).length
+    const textOf = (sel) => p.$eval(sel, (e) => e.textContent.trim())
+    const attr = (sel, a) => p.$eval(sel, (e, a) => e.getAttribute(a), a)
+
+    await visit('dashboard-kpis')
+    assert.equal(await count('#dashboard-kpis [data-slot=dashboard-kpis-card]'), 4)
+    assert.equal(await textOf('#dashboard-kpis [data-slot=dashboard-kpis-card]:first-child [data-slot=dashboard-kpis-value] [aria-hidden]'), '$48,210', 'the number counts up to its value')
+    assert.equal(await count('#dashboard-kpis [data-slot=sparkline]'), 4)
+    assert.match(await textOf('#dashboard-kpis [data-slot=dashboard-kpis-card]:nth-child(3) [data-slot=dashboard-delta]'), /down 0\.6%/)
+
+    await visit('dashboard-revenue')
+    const area = () => attr('#dashboard-revenue [data-slot=area-chart-line]', 'd')
+    const before = await area()
+    await pressText('#dashboard-revenue', '12M')
+    await wait(1400)
+    assert.equal(await attr('#dashboard-revenue [data-slot=dashboard-range]:nth-child(3)', 'aria-pressed'), 'true')
+    assert.equal(await textOf('#dashboard-revenue [data-slot=dashboard-total] b'), '$1,824,000', 'the total counts to the new range')
+    assert.notEqual(await area(), before, 'the area chart morphs to the new rows')
+    assert.equal(await count('#dashboard-revenue [data-slot=area-chart-label]'), 12)
+    assert.match(await p.$eval('#log', (e) => e.textContent), /Showing 12m/)
+
+    await visit('dashboard-traffic')
+    assert.equal(await count('#dashboard-traffic [data-slot=column-chart-group]'), 7, 'a column per day')
+    await pressText('#dashboard-traffic', 'Sources')
+    await wait(600)
+    assert.equal(await attr('#dashboard-traffic [role=tab]:nth-child(2)', 'aria-selected'), 'true')
+    assert.match(await textOf('#dashboard-traffic [data-slot=bar-list-row]'), /Google/)
+    await p.keyboard.press('ArrowRight')
+    await wait(500)
+    assert.equal(await attr('#dashboard-traffic [role=tab]:nth-child(3)', 'aria-selected'), 'true', 'arrow keys move between tabs')
+    assert.match(await textOf('#dashboard-traffic [data-slot=bar-list-row]'), /United States/)
+
+    assert.deepEqual(b.errors, [])
+  })
+}

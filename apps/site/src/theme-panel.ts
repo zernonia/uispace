@@ -1,0 +1,138 @@
+// The site-wide theme customizer: accent, radius and font for every preview (and the site
+// itself), kept across visits, with the CSS to paste into your own app.
+import { icon } from './icons'
+
+export interface UserTheme { hue: number | null; chroma: number; radius: number | null; font: string | null }
+const KEY = 'uv-user-theme'
+const DEFAULT: UserTheme = { hue: null, chroma: 1, radius: null, font: null }
+
+export const SWATCHES: [string, number | null][] = [['Indigo (default)', null], ['Blue', 250], ['Sky', 225], ['Teal', 190], ['Green', 150], ['Lime', 125], ['Amber', 70], ['Orange', 45], ['Rose', 15], ['Pink', 350], ['Violet', 305], ['Neutral', -1]]
+export const FONTS: [string, string | null][] = [['Inter', null], ['System', 'ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif'], ['Serif', 'ui-serif, "New York", Charter, Georgia, serif'], ['Rounded', 'ui-rounded, "SF Pro Rounded", "Nunito", ui-sans-serif, system-ui, sans-serif'], ['Mono', 'ui-monospace, "SF Mono", "JetBrains Mono", Menlo, monospace']]
+
+function load(): UserTheme {
+  try {
+    return { ...DEFAULT, ...JSON.parse(localStorage.getItem(KEY) ?? '{}') }
+  } catch {
+    return { ...DEFAULT }
+  }
+}
+let theme = load()
+
+/** The tokens this theme changes, as declarations. */
+export function themeVars(t: UserTheme = theme): [string, string][] {
+  const out: [string, string][] = []
+  if (t.hue !== null) {
+    // Neutral: an ink accent (near-black in light, near-white in dark).
+    const [l1, c1, l2, c2, h] = t.hue < 0 ? [0.28, 0.01, 0.92, 0.01, 275] : [0.53, 0.2 * t.chroma, 0.72, 0.15 * t.chroma, t.hue]
+    out.push(['--ui-primary', `light-dark(oklch(${l1} ${c1.toFixed(3)} ${h}), oklch(${l2} ${c2.toFixed(3)} ${h}))`])
+    out.push(['--ui-primary-foreground', t.hue < 0 ? 'light-dark(oklch(0.99 0 0), oklch(0.2 0.01 275))' : `light-dark(oklch(0.99 0.004 ${h}), oklch(0.2 0.04 ${h}))`])
+    out.push(['--ui-ring', `light-dark(oklch(${l1} ${c1.toFixed(3)} ${h} / 0.22), oklch(${l2} ${c2.toFixed(3)} ${h} / 0.32))`])
+    out.push(['--ui-ring-border', `light-dark(oklch(${l1} ${c1.toFixed(3)} ${h} / 0.7), oklch(${l2} ${c2.toFixed(3)} ${h} / 0.8))`])
+    out.push(['--uv-chart-1', 'var(--ui-primary)'])
+  }
+  if (t.radius !== null) out.push(['--ui-radius', `${t.radius}px`])
+  if (t.font) out.push(['--ui-font-sans', t.font])
+  return out
+}
+
+/** CSS to paste after `@uiverse/theme`. */
+export function themeCss(t: UserTheme = theme) {
+  const vars = themeVars(t)
+  return vars.length ? `/* After import '@uiverse/theme' */\n:root,\n[data-uv-scheme] {\n${vars.map(([k, v]) => `  ${k}: ${v};`).join('\n')}\n}\n` : ''
+}
+
+/** Apply the saved theme to the page; call once at start-up. */
+export function applyUserTheme(t: UserTheme = theme) {
+  let style = document.getElementById('uv-user-theme') as HTMLStyleElement | null
+  if (!style) {
+    style = document.createElement('style')
+    style.id = 'uv-user-theme'
+    document.head.append(style)
+  }
+  const vars = themeVars(t)
+  document.documentElement.toggleAttribute('data-user-theme', vars.length > 0)
+  // [data-uv-scheme] redeclares the tokens, so it needs them too; a template's own brand
+  // (set inline on its page) still wins.
+  // html:root[data-user-theme] outranks the site's own "accent follows the framework" rule.
+  const decl = vars.map(([k, v]) => `  ${k}: ${v};`).join('\n')
+  const focus = t.hue !== null ? '\n  --uv-focus: var(--ui-primary);' : ''
+  const font = t.font ? `\n[data-stage], [data-preview], [data-demo-stage], .preview-page { font-family: var(--ui-font-sans); }` : ''
+  style.textContent = vars.length ? `html:root[data-user-theme], html:root[data-user-theme] [data-uv-scheme] {\n${decl}${focus}\n}${font}` : ''
+}
+
+export function setupThemePanel(root: HTMLElement, opts: { toast: (s: string) => void; onChange?: () => void }) {
+  const button = root.querySelector<HTMLButtonElement>('[data-theme-panel-toggle]')
+  const panel = root.querySelector<HTMLElement>('[data-theme-panel]')
+  if (!button || !panel) return
+  const save = () => {
+    try { localStorage.setItem(KEY, JSON.stringify(theme)) } catch {}
+    applyUserTheme()
+    sync()
+    opts.onChange?.()
+  }
+  const sync = () => {
+    for (const b of panel.querySelectorAll<HTMLElement>('[data-hue]')) b.setAttribute('aria-pressed', String((b.dataset.hue === '' ? null : Number(b.dataset.hue)) === theme.hue))
+    for (const b of panel.querySelectorAll<HTMLElement>('[data-font]')) b.setAttribute('aria-pressed', String((b.dataset.font || null) === theme.font))
+    const hue = panel.querySelector<HTMLInputElement>('[data-hue-range]')!
+    if (theme.hue !== null && theme.hue >= 0) hue.value = String(theme.hue)
+    panel.querySelector<HTMLInputElement>('[data-chroma]')!.value = String(theme.chroma)
+    panel.querySelector<HTMLInputElement>('[data-radius]')!.value = String(theme.radius ?? 10)
+    panel.querySelector('[data-radius-out]')!.textContent = theme.radius === null ? 'default' : `${theme.radius}px`
+    button.toggleAttribute('data-active', themeVars().length > 0)
+  }
+  panel.innerHTML = `
+    <header class="tp-head"><strong>${icon('palette')}Theme</strong><button type="button" class="tp-reset" data-tp-reset>${icon('reset')}Reset</button></header>
+    <p class="tp-lede">Applies to every preview on the site. Copy the CSS to use it in your app.</p>
+    <div class="tp-field"><span class="tp-label">Accent</span>
+      <div class="tp-swatches" role="group" aria-label="Accent colour">${SWATCHES.map(([n, h]) => `<button type="button" data-hue="${h ?? ''}" aria-label="${n}" title="${n}" style="--h:${h === null ? 277 : h < 0 ? 275 : h};${h !== null && h < 0 ? '--c:0.01' : ''}"></button>`).join('')}</div>
+      <label class="tp-range"><span>Hue</span><input type="range" min="0" max="360" step="1" value="${theme.hue !== null && theme.hue >= 0 ? theme.hue : 277}" data-hue-range aria-label="Accent hue"></label>
+      <label class="tp-range"><span>Vivid</span><input type="range" min="0.3" max="1.2" step="0.05" value="${theme.chroma}" data-chroma aria-label="Accent strength"></label>
+    </div>
+    <div class="tp-field"><label class="tp-label" for="tp-radius">Radius <output data-radius-out></output></label><input id="tp-radius" type="range" min="0" max="22" step="1" value="${theme.radius ?? 10}" data-radius></div>
+    <div class="tp-field"><span class="tp-label">Font</span><div class="tp-fonts" role="group" aria-label="Font">${FONTS.map(([n, f]) => `<button type="button" data-font="${f ? f.replace(/"/g, '&quot;') : ''}" style="font-family:${f ? f.replace(/"/g, "'") : 'Inter, sans-serif'}">${n}</button>`).join('')}</div></div>
+    <button type="button" class="btn primary tp-copy" data-tp-copy>${icon('copy')}Copy theme CSS</button>`
+  sync()
+  panel.addEventListener('input', (e) => {
+    const t = e.target as HTMLInputElement
+    if (t.dataset.hueRange !== undefined) theme.hue = Number(t.value)
+    else if (t.dataset.chroma !== undefined) {
+      theme.chroma = Number(t.value)
+      if (theme.hue === null) theme.hue = 277
+    } else if (t.dataset.radius !== undefined) theme.radius = Number(t.value)
+    else return
+    save()
+  })
+  panel.addEventListener('click', async (e) => {
+    const b = (e.target as HTMLElement).closest('button')
+    if (!b) return
+    if (b.dataset.hue !== undefined) theme.hue = b.dataset.hue === '' ? null : Number(b.dataset.hue)
+    else if (b.dataset.font !== undefined) theme.font = b.dataset.font || null
+    else if (b.hasAttribute('data-tp-reset')) theme = { ...DEFAULT }
+    else if (b.hasAttribute('data-tp-copy')) {
+      const css = themeCss()
+      if (!css) return opts.toast('Change the accent, radius or font first')
+      try {
+        await navigator.clipboard.writeText(css)
+        opts.toast('Copied theme CSS')
+      } catch {
+        opts.toast('Copy failed')
+      }
+      return
+    } else return
+    save()
+  })
+  const setOpen = (open: boolean) => {
+    panel.hidden = !open
+    button.setAttribute('aria-expanded', String(open))
+  }
+  button.addEventListener('click', () => setOpen(panel.hidden))
+  addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && !panel.hidden) {
+      setOpen(false)
+      button.focus()
+    }
+  })
+  addEventListener('pointerdown', (e) => {
+    if (!panel.hidden && !panel.contains(e.target as Node) && !button.contains(e.target as Node)) setOpen(false)
+  })
+}

@@ -29,6 +29,7 @@ export class FeaturesAlternatingElement extends HTMLElement {
 
   connectedCallback() {
     if (this.#unsubscribe) return
+
     const controller = this.#controller
     // Children the page put inside the element fill its slots.
     const given = (this.#given ??= [...this.childNodes])

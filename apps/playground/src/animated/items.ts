@@ -526,3 +526,25 @@ export const topPages = [
   { label: '/blocks', value: 4380 }, { label: '/docs/installation', value: 3290 }, { label: '/c/swipe-deck', value: 2160 }, { label: '/blog/springs', value: 1240 }, { label: '/changelog', value: 860 },
 ]
 export const sparkSets = [[12, 14, 13, 17, 16, 19, 22, 21, 25, 28], [40, 38, 41, 36, 33, 35, 30, 28, 29, 24], [20, 21, 19, 22, 20, 21, 22, 20]]
+
+// Dashboard blocks
+export const kpis = [
+  { id: 'mrr', label: 'Monthly recurring revenue', value: 48210, prefix: '$', delta: 12.4, trend: [31, 33, 34, 36, 38, 41, 43, 44, 46, 48] },
+  { id: 'users', label: 'Active users', value: 12840, delta: 8.1, trend: [80, 82, 85, 84, 90, 94, 96, 101, 104, 108] },
+  { id: 'churn', label: 'Churn', value: 2.4, suffix: '%', decimals: 1, delta: -0.6, trend: [3.4, 3.2, 3.3, 3.0, 2.9, 2.8, 2.7, 2.6, 2.5, 2.4], better: 'down' },
+  { id: 'nps', label: 'NPS', value: 61, delta: 4, trend: [52, 54, 53, 55, 57, 56, 58, 59, 60, 61] },
+]
+export const revenueStreams = [{ id: 'subscriptions', label: 'Subscriptions' }, { id: 'services', label: 'Services' }, { id: 'marketplace', label: 'Marketplace' }]
+export const streamRows = (labels: string[], scale: number) => labels.map((label, i) => ({ label, values: { subscriptions: Math.round(scale * (40 + i * 3 + Math.sin(i) * 6)), services: Math.round(scale * (14 + Math.cos(i * 0.8) * 4)), marketplace: Math.round(scale * (8 + i * 1.2 + Math.sin(i * 1.7) * 3)) } }))
+export const revenueRanges = [
+  { id: '7d', label: '7D', total: 38420, delta: 4.2, rows: streamRows(['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'], 70), breakdown: [{ label: 'Subscriptions', value: 26400 }, { label: 'Services', value: 7310 }, { label: 'Marketplace', value: 4710 }] },
+  { id: '30d', label: '30D', total: 162880, delta: 9.8, rows: streamRows(['1', '5', '10', '15', '20', '25', '30'], 290), breakdown: [{ label: 'Subscriptions', value: 109300 }, { label: 'Services', value: 31200 }, { label: 'Marketplace', value: 22380 }] },
+  { id: '12m', label: '12M', total: 1824000, delta: 21.5, rows: streamRows(['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], 2600), breakdown: [{ label: 'Subscriptions', value: 1190000 }, { label: 'Services', value: 352000 }, { label: 'Marketplace', value: 282000 }] },
+]
+export const deviceSeries = [{ id: 'desktop', label: 'Desktop' }, { id: 'mobile', label: 'Mobile' }]
+export const weekDays = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map((label, i) => ({ label, values: { desktop: Math.round(3200 + Math.sin(i * 0.9) * 700 - (i > 4 ? 1400 : 0)), mobile: Math.round(2100 + Math.cos(i * 0.7) * 500 + (i > 4 ? 600 : 0)) } }))
+export const trafficLists = [
+  { id: 'pages', label: 'Pages', items: [{ label: '/', value: 18420 }, { label: '/pricing', value: 7210 }, { label: '/blocks', value: 5130 }, { label: '/c/pricing-slider', value: 4380 }, { label: '/docs/installation', value: 3290 }, { label: '/blog/springs', value: 2160 }, { label: '/changelog', value: 860 }] },
+  { id: 'sources', label: 'Sources', items: [{ label: 'Google', value: 21300 }, { label: 'Direct', value: 9800 }, { label: 'X', value: 4120 }, { label: 'GitHub', value: 3650 }, { label: 'Hacker News', value: 2210 }, { label: 'Newsletter', value: 1180 }] },
+  { id: 'countries', label: 'Countries', items: [{ label: 'United States', value: 14200 }, { label: 'Germany', value: 5100 }, { label: 'India', value: 4800 }, { label: 'United Kingdom', value: 3900 }, { label: 'Malaysia', value: 2650 }, { label: 'Japan', value: 2100 }, { label: 'Brazil', value: 1700 }] },
+]

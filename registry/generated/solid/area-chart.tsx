@@ -56,10 +56,20 @@ export function AreaChart(props: AreaChartProps) {
           )}
         </For>
         <svg data-slot="area-chart-svg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+          <defs>
+            <For each={state().paths} keyed={(p: any) => p.id}>
+              {(p$: () => any) => (
+                <linearGradient x1="0" y1="0" x2="0" y2="1" id={p$().grad} style={{ '--c': p$().color }}>
+                  <stop data-slot="area-chart-stop-top" offset="0"></stop>
+                  <stop data-slot="area-chart-stop-bottom" offset="1"></stop>
+                </linearGradient>
+              )}
+            </For>
+          </defs>
           <For each={state().paths} keyed={(p: any) => p.id}>
             {(p$: () => any) => (
               <g data-slot="area-chart-series" data-off={p$().on ? undefined : ''} style={{ '--c': p$().color }}>
-                <path data-slot="area-chart-area" d={p$().area}></path>
+                <path data-slot="area-chart-area" d={p$().area} fill={p$().fill}></path>
                 <path data-slot="area-chart-line" d={p$().line}></path>
               </g>
             )}

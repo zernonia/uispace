@@ -1,6 +1,7 @@
-// The Customize panel on a component page: controls for the component's props (open
-// components without slots), the theme (accent, radius, light or dark) for every preview, a
-// log of the events it fires, and code that always matches what you see.
+// The props panel on a component page: a control for every prop of an open component without
+// slots (lists and objects get row editors), the preview re-rendered live as they change, a log
+// of the events it fires, and code that always matches what you see. The theme is site-wide:
+// see theme-panel.ts.
 import type { Framework } from '../../playground/src/components/mount'
 import { knobs } from '../../playground/src/animated/knobs'
 import { mountLive, canLive, type Live } from './live'
@@ -94,30 +95,47 @@ export function codeFor(fw: Framework, slug: string, N: string, props: Record<st
   }
 }
 
-// ---------------------------------------------------------------- theme
+// ---------------------------------------------------------------- structured editors
 
-const SWATCHES: [string, number | null][] = [['Default', null], ['Indigo', 277], ['Blue', 245], ['Teal', 190], ['Green', 150], ['Amber', 70], ['Rose', 15], ['Violet', 305]]
-interface Theme { hue: number | null; radius: number | null; mode: 'auto' | 'light' | 'dark' }
-const theme: Theme = { hue: null, radius: null, mode: 'auto' }
+type Path = (string | number)[]
+const isPlain = (v: unknown): v is Record<string, unknown> => !!v && typeof v === 'object' && !Array.isArray(v)
+const pathAttr = (p: Path) => esc(JSON.stringify(p))
+function getAt(v: unknown, p: Path): unknown {
+  return p.reduce<unknown>((o, k) => (o == null ? undefined : (o as any)[k]), v)
+}
+function setAt(v: unknown, p: Path, next: unknown): unknown {
+  if (!p.length) return next
+  const [k, ...rest] = p
+  const copy: any = Array.isArray(v) ? [...v] : { ...(v as object) }
+  copy[k] = setAt(copy[k], rest, next)
+  return copy
+}
+function removeAt(v: unknown[], i: number) {
+  return v.filter((_, j) => j !== i)
+}
+const titleOf = (o: unknown, i: number) => {
+  if (!isPlain(o)) return `Item ${i + 1}`
+  const key = ['label', 'title', 'name', 'question', 'text', 'id'].find((k) => typeof o[k] === 'string' && o[k])
+  return key ? String(o[key]) : `Item ${i + 1}`
+}
 
-function themeStyle(t: Theme) {
-  const out: Record<string, string> = {}
-  if (t.hue !== null) {
-    out['--ui-primary'] = `light-dark(oklch(0.52 0.19 ${t.hue}), oklch(0.8 0.14 ${t.hue}))`
-    out['--ui-ring'] = out['--ui-primary']
+/** A form for a value: lists get rows you can add to and remove, objects get a field per key. */
+function editor(prop: string, value: unknown, path: Path, depth = 0): string {
+  const at = pathAttr(path)
+  if (typeof value === 'string') return value.length > 48 ? `<textarea rows="3" data-prop="${prop}" data-path="${at}" data-kind="string">${esc(value)}</textarea>` : `<input type="text" data-prop="${prop}" data-path="${at}" data-kind="string" value="${esc(value)}">`
+  if (typeof value === 'number') return `<input type="number" step="any" data-prop="${prop}" data-path="${at}" data-kind="number" value="${value}">`
+  if (typeof value === 'boolean') return `<button type="button" role="switch" class="cz-switch" data-prop="${prop}" data-path="${at}" data-kind="boolean" aria-checked="${value}"><span></span></button>`
+  if (Array.isArray(value) && value.every((x) => typeof x === 'number')) return `<input type="text" data-prop="${prop}" data-path="${at}" data-kind="numbers" value="${value.join(', ')}" spellcheck="false"><p class="cz-hint">Numbers, separated by commas.</p>`
+  if (Array.isArray(value) && depth < 2 && value.every((x) => typeof x === 'string')) {
+    return `<ol class="cz-list">${value.map((x, i) => `<li><input type="text" data-prop="${prop}" data-path="${pathAttr([...path, i])}" data-kind="string" value="${esc(x)}" aria-label="${esc(prop)} ${i + 1}"><button type="button" class="cz-icon" data-remove="${prop}" data-path="${pathAttr([...path, i])}" aria-label="Remove">${icon('close')}</button></li>`).join('')}</ol><button type="button" class="cz-add" data-add="${prop}" data-path="${at}">${icon('plus')}Add</button>`
   }
-  if (t.radius !== null) out['--ui-radius'] = `${t.radius}px`
-  return out
-}
-export function themeCss() {
-  const vars = Object.entries(themeStyle(theme))
-  return vars.length ? `:root {\n${vars.map(([k, v]) => `  ${k}: ${v};`).join('\n')}\n}` : ''
-}
-function applyTheme(stage: HTMLElement) {
-  for (const k of ['--ui-primary', '--ui-ring', '--ui-radius']) stage.style.removeProperty(k)
-  for (const [k, v] of Object.entries(themeStyle(theme))) stage.style.setProperty(k, v)
-  if (theme.mode === 'auto') delete stage.dataset.uvScheme
-  else stage.dataset.uvScheme = theme.mode
+  if (Array.isArray(value) && depth < 2 && value.every(isPlain)) {
+    return `<ol class="cz-items">${value.map((x, i) => `<li><details class="cz-item"${value.length <= 1 ? ' open' : ''}><summary><span>${esc(titleOf(x, i))}</span><button type="button" class="cz-icon" data-dup="${prop}" data-path="${pathAttr([...path, i])}" aria-label="Duplicate">${icon('copy')}</button><button type="button" class="cz-icon" data-remove="${prop}" data-path="${pathAttr([...path, i])}" aria-label="Remove">${icon('close')}</button></summary><div class="cz-sub">${editor(prop, x, [...path, i], depth + 1)}</div></details></li>`).join('')}</ol><button type="button" class="cz-add" data-add="${prop}" data-path="${at}">${icon('plus')}Add item</button>`
+  }
+  if (isPlain(value) && depth < 3) {
+    return Object.entries(value).map(([k, x]) => `<label class="cz-subfield"><span>${esc(k)}</span>${editor(prop, x, [...path, k], depth + 1)}</label>`).join('')
+  }
+  return `<textarea rows="5" spellcheck="false" data-prop="${prop}" data-path="${at}" data-kind="json">${esc(JSON.stringify(value, null, 2) ?? '')}</textarea><p class="cz-error" data-error="${esc(JSON.stringify(path))}" hidden>Not valid JSON yet.</p>`
 }
 
 // ---------------------------------------------------------------- the panel
@@ -125,8 +143,8 @@ function applyTheme(stage: HTMLElement) {
 export function setupCustomize(o: CustomizeOptions) {
   const button = o.root.querySelector<HTMLButtonElement>('[data-customize]')
   const panel = o.root.querySelector<HTMLElement>('[data-customize-panel]')
-  if (!button || !panel) return { active: () => false, code: () => '' }
-  const start = () => (o.live ? knobs[o.slug]?.() ?? {} : {})
+  if (!button || !panel) return { active: () => false, code: () => '', refresh: () => undefined, isOpen: () => false }
+  const start = () => (o.live ? structuredClone(knobs[o.slug]?.() ?? {}) : {})
   let values: Record<string, unknown> = start()
   let live: Live | undefined
   let token = 0
@@ -148,7 +166,7 @@ export function setupCustomize(o: CustomizeOptions) {
     const fw = o.fw()
     if (!canLive(fw, o.slug)) return o.remountDemo()
     try {
-      const l = await mountLive(fw, frame, o.slug, o.name, { ...values }, o.events, (event, detail) => {
+      const l = await mountLive(fw, frame, o.slug, o.name, structuredClone(values), o.events, (event, detail) => {
         log.unshift(`${event}${detail && typeof detail === 'object' ? ` ${JSON.stringify(detail).slice(0, 80)}` : ''}`)
         log.length = Math.min(log.length, 5)
         renderLog()
@@ -178,33 +196,45 @@ export function setupCustomize(o: CustomizeOptions) {
     if (v === undefined || v === '') delete values[name]
     else values[name] = v
     touched = true
-    if (live) live.update({ ...values })
+    if (live) live.update(structuredClone(values))
     else void mount()
     o.onChange()
   }
+  const setPath = (name: string, path: Path, v: unknown) => set(name, path.length ? setAt(values[name], path, v) : v)
 
+  // A field for one prop: a typed control, or an editor for its list or object.
   const field = (c: { p: PropDoc; kind: Kind }) => {
     const { p, kind } = c
     const v = values[p.name]
     const id = `cz-${p.name}`
     const label = `<label for="${id}"><code>${p.name}</code>${p.required ? '' : '<small>optional</small>'}</label>`
     const hint = p.desc ? `<p class="cz-hint">${esc(p.desc.replace(/`/g, ''))}</p>` : ''
+    const path = '[]'
     switch (kind) {
       case 'boolean':
-        return `<div class="cz-field cz-row">${label}<button type="button" role="switch" id="${id}" data-prop="${p.name}" data-kind="boolean" aria-checked="${v === true}" class="cz-switch"><span></span></button>${hint}</div>`
+        return `<div class="cz-field cz-row">${label}<button type="button" role="switch" id="${id}" data-prop="${p.name}" data-path="${path}" data-kind="boolean" aria-checked="${v === true}" class="cz-switch"><span></span></button>${hint}</div>`
       case 'number':
-        return `<div class="cz-field">${label}<input id="${id}" type="number" data-prop="${p.name}" data-kind="number" value="${typeof v === 'number' ? v : ''}" placeholder="${esc(p.default.replace(/'/g, ''))}">${hint}</div>`
+        return `<div class="cz-field">${label}<input id="${id}" type="number" step="any" data-prop="${p.name}" data-path="${path}" data-kind="number" value="${typeof v === 'number' ? v : ''}" placeholder="${esc(p.default.replace(/'/g, ''))}">${hint}</div>`
       case 'union': {
-        const options = p.type.split('|').map((s) => s.trim().replace(/^'|'$/g, ''))
-        return `<div class="cz-field">${label}<select id="${id}" data-prop="${p.name}" data-kind="union">${p.required ? '' : '<option value="">(default)</option>'}${options.map((x) => `<option${x === v ? ' selected' : ''}>${esc(x)}</option>`).join('')}</select>${hint}</div>`
+        const options = p.type.split('|').map((x) => x.trim().replace(/^'|'$/g, ''))
+        return `<div class="cz-field">${label}<div class="cz-seg" role="group" aria-label="${p.name}">${p.required ? '' : `<button type="button" data-union="${p.name}" data-value="" aria-pressed="${v === undefined}">default</button>`}${options.map((x) => `<button type="button" data-union="${p.name}" data-value="${esc(x)}" aria-pressed="${x === v}">${esc(x)}</button>`).join('')}</div>${hint}</div>`
       }
-      case 'json':
-        return `<div class="cz-field">${label}<details class="cz-json"><summary>${Array.isArray(v) ? `${v.length} items` : v === undefined ? 'Not set' : 'Edit value'}</summary><textarea id="${id}" data-prop="${p.name}" data-kind="json" rows="8" spellcheck="false">${v === undefined ? '' : esc(JSON.stringify(v, null, 2))}</textarea><p class="cz-error" data-error="${p.name}" hidden>Not valid JSON yet.</p></details>${hint}</div>`
+      case 'json': {
+        if (v === undefined) return `<div class="cz-field">${label}<p class="cz-hint">Not set. ${esc(p.desc.replace(/`/g, ''))}</p></div>`
+        const count = Array.isArray(v) ? `<small class="cz-count">${v.length}</small>` : ''
+        return `<div class="cz-field cz-structured" data-field="${p.name}"><div class="cz-label-row">${label}${count}<button type="button" class="cz-raw" data-raw="${p.name}" aria-pressed="false">JSON</button></div>${hint}<div class="cz-editor" data-editor="${p.name}">${editor(p.name, v, [])}</div></div>`
+      }
       default: {
         const text = v === undefined ? '' : String(v)
-        return `<div class="cz-field">${label}${text.length > 48 ? `<textarea id="${id}" data-prop="${p.name}" data-kind="${kind}" rows="3">${esc(text)}</textarea>` : `<input id="${id}" type="text" data-prop="${p.name}" data-kind="${kind}" value="${esc(text)}" placeholder="${esc(p.default.replace(/^'|'$/g, ''))}">`}${hint}</div>`
+        return `<div class="cz-field">${label}${text.length > 48 ? `<textarea id="${id}" data-prop="${p.name}" data-path="${path}" data-kind="${kind}" rows="3">${esc(text)}</textarea>` : `<input id="${id}" type="text" data-prop="${p.name}" data-path="${path}" data-kind="${kind}" value="${esc(text)}" placeholder="${esc(p.default.replace(/^'|'$/g, ''))}">`}${hint}</div>`
       }
     }
+  }
+  const refreshField = (name: string) => {
+    const box = panel.querySelector<HTMLElement>(`[data-editor="${name}"]`)
+    if (box) box.innerHTML = editor(name, values[name], [])
+    const count = panel.querySelector(`[data-field="${name}"] .cz-count`)
+    if (count && Array.isArray(values[name])) count.textContent = String((values[name] as unknown[]).length)
   }
 
   const renderLog = () => {
@@ -214,57 +244,41 @@ export function setupCustomize(o: CustomizeOptions) {
 
   const render = () => {
     panel.innerHTML = `
-      <header class="cz-head"><strong>${icon('props')}Customize</strong><button type="button" class="cz-reset" data-cz-reset>${icon('reset')}Reset</button></header>
-      ${controls.length ? `<section class="cz-section"><h3>Props</h3>${controls.map(field).join('')}</section>` : `<section class="cz-section"><h3>Props</h3><p class="cz-hint">${o.live ? 'This component takes no props to tweak here.' : 'This one takes content inside it, so edit its props in code. The theme below still applies.'}</p></section>`}
-      <section class="cz-section"><h3>Theme</h3>
-        <div class="cz-field"><span class="cz-label">Accent</span><div class="cz-swatches" role="group" aria-label="Accent colour">${SWATCHES.map(([n, h]) => `<button type="button" data-hue="${h ?? ''}" aria-label="${n}" title="${n}" aria-pressed="${theme.hue === h}" style="--h:${h ?? 'none'}"></button>`).join('')}</div>
-          <input type="range" min="0" max="360" step="1" value="${theme.hue ?? 277}" data-hue-range aria-label="Accent hue"></div>
-        <div class="cz-field"><label for="cz-radius" class="cz-label">Radius <output data-radius-out>${theme.radius ?? 'default'}${theme.radius !== null ? 'px' : ''}</output></label><input id="cz-radius" type="range" min="0" max="20" step="1" value="${theme.radius ?? 8}" data-radius></div>
-        <div class="cz-field"><span class="cz-label">Mode</span><div class="seg cz-mode" role="group" aria-label="Preview mode">${(['auto', 'light', 'dark'] as const).map((m) => `<button type="button" data-mode="${m}" aria-pressed="${theme.mode === m}">${m === 'auto' ? 'Site' : cap(m)}</button>`).join('')}</div></div>
-        <button type="button" class="btn cz-copy" data-copy-theme>${icon('palette')}Copy theme CSS</button>
-      </section>
-      ${o.events.length && o.live ? `<section class="cz-section"><h3>Events</h3><ul class="cz-log" data-cz-log aria-live="polite"></ul></section>` : ''}
+      <header class="cz-head"><strong>${icon('props')}Props</strong>${o.live ? `<button type="button" class="cz-reset" data-cz-reset>${icon('reset')}Reset</button>` : ''}</header>
+      ${controls.length ? `<p class="cz-lede">Change any prop and the preview updates. The code view shows the code for what you see.</p><section class="cz-section">${controls.map(field).join('')}</section>` : `<section class="cz-section"><p class="cz-hint">${o.live ? 'This component takes no props.' : 'This component wraps content of yours, so its props are set in code: see Usage and the API reference below.'}</p></section>`}
+      ${o.events.length && o.live ? `<section class="cz-section"><h3>${icon('events')}Events</h3><ul class="cz-log" data-cz-log aria-live="polite"></ul></section>` : ''}
       ${o.live ? `<footer class="cz-foot"><button type="button" class="btn primary" data-copy-live>${icon('copy')}Copy this code</button></footer>` : ''}`
     renderLog()
   }
 
+  const parsePath = (el: HTMLElement): Path => {
+    try { return JSON.parse(el.dataset.path ?? '[]') } catch { return [] }
+  }
+
   panel.addEventListener('input', (e) => {
     const t = e.target as HTMLInputElement
-    if (t.dataset.hueRange !== undefined) {
-      theme.hue = Number(t.value)
-      for (const b of panel.querySelectorAll('[data-hue]')) b.setAttribute('aria-pressed', 'false')
-      return applyTheme(o.stage)
-    }
-    if (t.dataset.radius !== undefined) {
-      theme.radius = Number(t.value)
-      panel.querySelector('[data-radius-out]')!.textContent = `${t.value}px`
-      return applyTheme(o.stage)
-    }
     const name = t.dataset.prop
     if (!name) return
-    const kind = t.dataset.kind as Kind
-    if (kind === 'number') return set(name, t.value === '' ? undefined : Number(t.value))
-    if (kind === 'numstr') return set(name, t.value !== '' && !Number.isNaN(Number(t.value)) ? Number(t.value) : t.value)
+    const path = parsePath(t)
+    const kind = t.dataset.kind as Kind | 'numbers'
+    if (kind === 'number') return setPath(name, path, t.value === '' ? undefined : Number(t.value))
+    if (kind === 'numstr') return setPath(name, path, t.value !== '' && !Number.isNaN(Number(t.value)) ? Number(t.value) : t.value)
+    if (kind === 'numbers') return setPath(name, path, t.value.split(/[\s,]+/).filter(Boolean).map(Number).filter((n) => !Number.isNaN(n)))
     if (kind === 'json') {
-      const err = panel.querySelector<HTMLElement>(`[data-error="${name}"]`)
-      if (t.value.trim() === '') {
-        if (err) err.hidden = true
-        return set(name, undefined)
-      }
+      const err = t.parentElement?.querySelector<HTMLElement>('.cz-error')
       try {
-        const v = JSON.parse(t.value)
+        const v = t.value.trim() === '' ? undefined : JSON.parse(t.value)
         if (err) err.hidden = true
-        return set(name, v)
+        return setPath(name, path, v)
       } catch {
         if (err) err.hidden = false
         return
       }
     }
-    set(name, t.value)
-  })
-  panel.addEventListener('change', (e) => {
-    const t = e.target as HTMLSelectElement
-    if (t.dataset.kind === 'union') set(t.dataset.prop!, t.value || undefined)
+    setPath(name, path, t.value)
+    // Keep a list item's title in step with what you type.
+    const summary = t.closest('details.cz-item')?.querySelector('summary > span')
+    if (summary && path.length >= 2) summary.textContent = titleOf(getAt(values[name], path.slice(0, -1)), Number(path.at(-2)))
   })
   panel.addEventListener('click', async (e) => {
     const b = (e.target as HTMLElement).closest('button')
@@ -272,40 +286,48 @@ export function setupCustomize(o: CustomizeOptions) {
     if (b.dataset.kind === 'boolean') {
       const on = b.getAttribute('aria-checked') !== 'true'
       b.setAttribute('aria-checked', String(on))
-      return set(b.dataset.prop!, on)
+      return setPath(b.dataset.prop!, parsePath(b), on)
     }
-    if (b.dataset.hue !== undefined) {
-      theme.hue = b.dataset.hue === '' ? null : Number(b.dataset.hue)
-      for (const x of panel.querySelectorAll('[data-hue]')) x.setAttribute('aria-pressed', String(x === b))
-      if (theme.hue !== null) panel.querySelector<HTMLInputElement>('[data-hue-range]')!.value = String(theme.hue)
-      return applyTheme(o.stage)
+    if (b.dataset.union !== undefined) {
+      for (const x of panel.querySelectorAll(`[data-union="${b.dataset.union}"]`)) x.setAttribute('aria-pressed', String(x === b))
+      return set(b.dataset.union, b.dataset.value || undefined)
     }
-    if (b.dataset.mode) {
-      theme.mode = b.dataset.mode as Theme['mode']
-      for (const x of panel.querySelectorAll('[data-mode]')) x.setAttribute('aria-pressed', String(x === b))
-      return applyTheme(o.stage)
+    const listOp = b.dataset.add ?? b.dataset.remove ?? b.dataset.dup
+    if (listOp) {
+      e.preventDefault()
+      const path = parsePath(b)
+      if (b.dataset.add) {
+        const list = (getAt(values[listOp], path) as unknown[]) ?? []
+        const last = list.at(-1)
+        const fresh = typeof last === 'string' ? 'New item' : isPlain(last) ? { ...structuredClone(last), ...('id' in last ? { id: `${String(last.id)}-${Date.now().toString(36).slice(-4)}` } : {}) } : last
+        setPath(listOp, path, [...list, fresh])
+      } else {
+        const listPath = path.slice(0, -1)
+        const i = Number(path.at(-1))
+        const list = getAt(values[listOp], listPath) as unknown[]
+        if (b.dataset.remove) setPath(listOp, listPath, removeAt(list, i))
+        else {
+          const item = structuredClone(list[i]) as Record<string, unknown>
+          if (isPlain(item) && 'id' in item) item.id = `${String(item.id)}-${Date.now().toString(36).slice(-4)}`
+          setPath(listOp, listPath, [...list.slice(0, i + 1), item, ...list.slice(i + 1)])
+        }
+      }
+      return refreshField(listOp)
+    }
+    if (b.dataset.raw) {
+      const name = b.dataset.raw
+      const box = panel.querySelector<HTMLElement>(`[data-editor="${name}"]`)!
+      const raw = b.getAttribute('aria-pressed') !== 'true'
+      b.setAttribute('aria-pressed', String(raw))
+      box.innerHTML = raw ? `<textarea rows="10" spellcheck="false" data-prop="${name}" data-path="[]" data-kind="json">${esc(JSON.stringify(values[name], null, 2))}</textarea><p class="cz-error" hidden>Not valid JSON yet.</p>` : editor(name, values[name], [])
+      return
     }
     if (b.hasAttribute('data-cz-reset')) {
       values = start()
       touched = false
-      theme.hue = null
-      theme.radius = null
-      theme.mode = 'auto'
-      applyTheme(o.stage)
       render()
       if (o.live) await mount()
       o.onChange()
-      return
-    }
-    if (b.hasAttribute('data-copy-theme')) {
-      const css = themeCss()
-      if (!css) return o.toast('Pick an accent or radius first')
-      try {
-        await navigator.clipboard.writeText(css)
-        o.toast('Copied theme CSS')
-      } catch {
-        o.toast('Copy failed')
-      }
       return
     }
     if (b.hasAttribute('data-copy-live')) {
@@ -325,14 +347,11 @@ export function setupCustomize(o: CustomizeOptions) {
     o.root.querySelector('.stage')?.toggleAttribute('data-customizing', open)
     if (open) {
       render()
-      applyTheme(o.stage)
       if (o.live) await mount()
     } else {
       token++
       live?.destroy()
       live = undefined
-      for (const k of ['--ui-primary', '--ui-ring', '--ui-radius']) o.stage.style.removeProperty(k)
-      delete o.stage.dataset.uvScheme
       o.remountDemo()
     }
     o.onChange()

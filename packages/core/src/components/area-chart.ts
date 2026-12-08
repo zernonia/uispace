@@ -4,7 +4,7 @@
 // series' value.
 import { store } from '../store'
 import { formatter } from './chart-scale'
-import { scale, tweener, legendOf, toggleSeries, navigate, whenVisible, smoothPath, seriesColor, type ChartSeries, type ChartRow } from './chart-kit'
+import { chartId, scale, tweener, legendOf, toggleSeries, navigate, whenVisible, smoothPath, seriesColor, type ChartSeries, type ChartRow } from './chart-kit'
 export type { ChartSeries, ChartRow } from './chart-kit'
 
 type Options = { series: ChartSeries[]; data: ChartRow[]; stacked?: boolean; curve?: 'smooth' | 'linear'; format?: Intl.NumberFormatOptions }
@@ -19,6 +19,7 @@ export function createAreaChart(options: Options) {
   let root: HTMLElement | undefined
   let stops: (() => void)[] = []
   let started = false
+  const gid = chartId('uv-area')
   // The values being drawn, flattened row by row (series inner), hidden series at zero.
   const target = () => data.flatMap((r) => series.map((s) => (hidden.has(s.id) ? 0 : r.values[s.id] ?? 0)))
   const build = (flat: number[]) => {
@@ -39,7 +40,7 @@ export function createAreaChart(options: Options) {
       const smooth = (opts.curve ?? 'smooth') === 'smooth'
       const line = smoothPath(top, smooth)
       const area = top.length ? `${line} L${bottom.map((p) => `${p.x.toFixed(2)},${p.y.toFixed(2)}`).join(' L')} Z` : ''
-      return { id: s.id, color: seriesColor(si, s.color), line, area, on: !hidden.has(s.id), index: si }
+      return { id: s.id, color: seriesColor(si, s.color), line, area, on: !hidden.has(s.id), index: si, grad: `${gid}-${si}`, fill: `url(#${gid}-${si})` }
     })
     const row = data[active]
     const tip = row

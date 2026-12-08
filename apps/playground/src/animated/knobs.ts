@@ -2,7 +2,7 @@
 // Starting props for the docs' Customize panel.
 /* eslint-disable */
 // @ts-nocheck
-import { actions, activity, addReply, alignOptions, beamFrom, beamTo, bentoTiles, browsers, chatMessages, codeSample, comparePlans, compareRows, contactDetails, cookieKinds, covers, crumbs, cycle, dataEntries, dealPoints, dealSeries, demoTone, faqs, featureList, featureRows, featureTabs, features, fileNodes, footerColumns, frameworks, gaugeZones, goals, heroPoints, heroWords, hoursAgo, howSteps, integrations, jiggle, kanbanColumns, limelightItems, lines, loginProviders, logoNames, lostLinks, monthly, navLinks, nextLine, nextScore, people, phrases, pinItems, plans, posts, priceStops, projects, promptModels, releases, revenueRows, revenueSeries, reviews, selectOptions, shuffle, shuffleFunnel, shuffleGoals, shuffleRows, sidebarGroups, signupFunnel, signupPlans, signupRoles, skillRows, skillSeries, sliderFeatures, sourceLinks, sparkSets, statCards, statList, statuses, stepsList, tableColumns, tableRows, tabs, teamMembers, terminalLines, testimonials, thought, todos, tooltipPeople, topPages, tracksList, traffic, trafficRows, trafficSeries, visitors, zoomImage } from './items'
+import { actions, activity, addReply, alignOptions, beamFrom, beamTo, bentoTiles, browsers, chatMessages, codeSample, comparePlans, compareRows, contactDetails, cookieKinds, covers, crumbs, cycle, dataEntries, dealPoints, dealSeries, demoTone, deviceSeries, faqs, featureList, featureRows, featureTabs, features, fileNodes, footerColumns, frameworks, gaugeZones, goals, heroPoints, heroWords, hoursAgo, howSteps, integrations, jiggle, kanbanColumns, kpis, limelightItems, lines, loginProviders, logoNames, lostLinks, monthly, navLinks, nextLine, nextScore, people, phrases, pinItems, plans, posts, priceStops, projects, promptModels, releases, revenueRanges, revenueRows, revenueSeries, revenueStreams, reviews, selectOptions, shuffle, shuffleFunnel, shuffleGoals, shuffleRows, sidebarGroups, signupFunnel, signupPlans, signupRoles, skillRows, skillSeries, sliderFeatures, sourceLinks, sparkSets, statCards, statList, statuses, stepsList, tableColumns, tableRows, tabs, teamMembers, terminalLines, testimonials, thought, todos, tooltipPeople, topPages, tracksList, traffic, trafficLists, trafficRows, trafficSeries, visitors, weekDays, zoomImage } from './items'
 
 export const knobs: Record<string, () => Record<string, unknown>> = {
   'angle-slider': () => { return { "value": 45, "step": 1 } },
@@ -28,6 +28,9 @@ export const knobs: Record<string, () => Record<string, unknown>> = {
   'cta-banner': () => { return { "title": 'Ship motion you’re proud of', "subtitle": 'Start with the open components today. Upgrade to Pro when you want the WebGL scenes.', "primary": 'Start building', "secondary": 'Talk to us' } },
   'cta-countdown': () => { return { "title": 'uiverse Pro 2.0 launches soon', "subtitle": 'Forty new WebGL scenes and a block builder. Get a reminder when it’s out.', "until": Date.now() + 3 * 864e5 + 5 * 36e5 + 17 * 6e4 } },
   'cta-email': () => { return { "title": 'Be first to try uiverse Pro', "subtitle": 'New WebGL scenes and blocks every month. No spam, unsubscribe any time.' } },
+  'dashboard-kpis': () => { return { "items": kpis } },
+  'dashboard-revenue': () => { return { "heading": 'Revenue', "series": revenueStreams, "ranges": revenueRanges } },
+  'dashboard-traffic': () => { return { "heading": 'Visitors', "subtitle": 'last 7 days', "series": deviceSeries, "days": weekDays, "lists": trafficLists } },
   'data-list': () => { return { "items": dataEntries } },
   'data-table': () => { return { "columns": tableColumns, "rows": tableRows } },
   'donut-chart': () => { return { "data": traffic, "label": 'Visits' } },

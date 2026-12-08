@@ -17,7 +17,13 @@ export default defineComponent({
     el('div', { 'data-slot': 'line-chart-plot', tabindex: '0', role: 'img', ':aria-label': 'state.summary' }, [
       each('tick', 'state.ticks', 'tick.id', el('span', { 'data-slot': 'line-chart-tick', '--y': "tick.y + '%'", 'aria-hidden': 'true' }, [text('tick.label')])),
       el('svg', { 'data-slot': 'line-chart-svg', viewBox: '0 0 600 240', preserveAspectRatio: 'none', 'aria-hidden': 'true' }, [
-        el('path', { 'data-slot': 'line-chart-area', ':d': 'state.area' }),
+        el('defs', {}, [
+          el('linearGradient', { ':id': 'state.grad', x1: '0', y1: '0', x2: '0', y2: '1' }, [
+            el('stop', { 'data-slot': 'line-chart-stop-top', offset: '0' }),
+            el('stop', { 'data-slot': 'line-chart-stop-bottom', offset: '1' }),
+          ]),
+        ]),
+        el('path', { 'data-slot': 'line-chart-area', ':d': 'state.area', ':fill': 'state.fill' }),
         el('path', { 'data-slot': 'line-chart-line', ':d': 'state.line' }),
       ]),
       when('state.tip', el('div', { 'data-slot': 'line-chart-cursor', '--x': "(state.tip?.x ?? 0) + '%'", '--y': "(state.tip?.y ?? 0) + '%'", 'aria-hidden': 'true' }, [

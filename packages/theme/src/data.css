@@ -358,8 +358,17 @@
   }
 
   [data-slot="line-chart-area"] {
-    fill: color-mix(in oklab, var(--ui-primary) 16%, transparent);
     animation: uv-fade 900ms ease 300ms both;
+  }
+
+  [data-slot="line-chart-stop-top"] {
+    stop-color: var(--ui-primary);
+    stop-opacity: 0.38;
+  }
+
+  [data-slot="line-chart-stop-bottom"] {
+    stop-color: var(--ui-primary);
+    stop-opacity: 0;
   }
 
   [data-slot="line-chart-cursor"] {

@@ -293,4 +293,26 @@ export default {
     pairs: ['banner-announcement', 'footer-columns'],
     related: ['banner-announcement', 'switch', 'dialog', 'toast'],
   }),
+  'dashboard-kpis': b({
+    intro: ['A row of metric cards for the top of a dashboard. When the row scrolls into view each number counts up to its value, and every card shows its change on the period before and a sparkline of the trend.'],
+    a11y: ['Each card is a list item; the final number and a sentence like "up 12% on the period before" are in the accessible text, so screen readers never hear the count-up.', 'Under reduced motion the numbers start at their final value.'],
+    props: { heading: ['', 'An optional heading above the row.'], items: ['', 'Cards: `id`, `label`, `value`, and optional `prefix`, `suffix`, `decimals`, `delta` (percent), `trend` (numbers for the sparkline), `hint`, and `better` (set `'down'` when a fall is good news, like churn: it turns the change green).'] },
+    pairs: ['dashboard-revenue', 'dashboard-traffic', 'sparkline'],
+    related: ['stats-cards', 'stats-counters', 'number-ticker'],
+  }),
+  'dashboard-revenue': b({
+    intro: ['A revenue panel: the total, its change, a stacked area chart of each revenue stream and a pie of the breakdown. Switch the range (7 days, 30 days, 12 months) and the total counts to the new value while both charts morph to the new data.'],
+    a11y: ['The range switch is a group of toggle buttons with `aria-pressed`.', 'The total is read as its final value, not the animated one; the charts keep their own keyboard and screen-reader support.'],
+    props: { heading: ['', 'The panel heading.'], series: ['', 'The revenue streams: `id`, `label` and an optional `color`.'], ranges: ['', 'One per range: `id`, `label`, `total`, `delta`, `rows` for the area chart and `breakdown` for the pie.'], range: ['', 'The id of the range shown first.'], currency: ["'USD'", 'The currency used to format the total.'] },
+    events: { rangeChange: 'When another range is chosen, with its `id`.' },
+    pairs: ['dashboard-kpis', 'area-chart', 'pie-chart'],
+    related: ['dashboard-traffic', 'area-chart', 'pie-chart'],
+  }),
+  'dashboard-traffic': b({
+    intro: ['A traffic panel: visitors per day as stacked columns, beside a ranked list with tabs for top pages, sources and countries. Switching tabs eases every bar to its new length.'],
+    a11y: ['The list switch is a real tablist: arrow keys move between tabs and the panel is labelled by the list it shows.', 'The ranked list announces each value with its label.'],
+    props: { heading: ['', 'The panel heading.'], subtitle: ['', 'A note next to the visitor total, such as the period.'], series: ['', 'The kinds of visit stacked in each column.'], days: ['', 'One row per day with a value for each series.'], lists: ['', 'The lists behind the tabs: `id`, `label` and `items` (`label`, `value`).'] },
+    pairs: ['dashboard-kpis', 'column-chart', 'bar-list'],
+    related: ['dashboard-revenue', 'column-chart', 'bar-list'],
+  }),
 }

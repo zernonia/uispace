@@ -3,19 +3,21 @@
 import { animate } from 'animejs'
 import { store } from '../store'
 import { niceMax, ticks, formatter } from './chart-scale'
+import { chartId } from './chart-kit'
 import type { ChartDatum } from './bar-chart'
 export type { ChartDatum } from './bar-chart'
 
 const W = 600
 const H = 240
 
-export interface LineChartState { line: string; area: string; ticks: { id: string; label: string; y: number }[]; labels: { id: string; label: string; x: number }[]; active: number; tip: { x: number; y: number; label: string; value: string } | null; summary: string }
+export interface LineChartState { grad: string; fill: string; line: string; area: string; ticks: { id: string; label: string; y: number }[]; labels: { id: string; label: string; x: number }[]; active: number; tip: { x: number; y: number; label: string; value: string } | null; summary: string }
 
 export function createLineChart(options: { data: ChartDatum[]; format?: Intl.NumberFormatOptions }) {
   let data = options.data ?? []
   let fmt = formatter(options.format)
   let root: HTMLElement | undefined
   let active = -1
+  const gid = chartId('uv-line')
   const points = () => {
     const top = niceMax(Math.max(0, ...data.map((d) => d.value)))
     return { top, pts: data.map((d, i) => ({ x: data.length > 1 ? (i / (data.length - 1)) * W : W / 2, y: H - (Math.max(0, d.value) / top) * H })) }
@@ -33,6 +35,8 @@ export function createLineChart(options: { data: ChartDatum[]; format?: Intl.Num
     const line = curve(pts)
     const tip = active >= 0 && pts[active] ? { x: (pts[active].x / W) * 100, y: (pts[active].y / H) * 100, label: data[active].label, value: fmt(data[active].value) } : null
     return {
+      grad: gid,
+      fill: `url(#${gid})`,
       line,
       area: pts.length ? `${line} L${pts.at(-1)!.x},${H} L${pts[0].x},${H} Z` : '',
       ticks: ticks(top).map((t) => ({ id: String(t), label: fmt(t), y: 100 - (t / top) * 100 })),

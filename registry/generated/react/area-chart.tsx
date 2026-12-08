@@ -42,9 +42,17 @@ export function AreaChart(props: AreaChartProps) {
           <span key={tick.id} data-slot="area-chart-tick" aria-hidden="true" style={{ '--y': tick.y + '%' } as CSSProperties}>{tick.label}</span>
         ))}
         <svg data-slot="area-chart-svg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+          <defs>
+            {state.paths.map((p) => (
+              <linearGradient key={p.id} x1="0" y1="0" x2="0" y2="1" id={p.grad} style={{ '--c': p.color } as CSSProperties}>
+                <stop data-slot="area-chart-stop-top" offset="0"></stop>
+                <stop data-slot="area-chart-stop-bottom" offset="1"></stop>
+              </linearGradient>
+            ))}
+          </defs>
           {state.paths.map((p) => (
             <g key={p.id} data-slot="area-chart-series" data-off={p.on ? undefined : ''} style={{ '--c': p.color } as CSSProperties}>
-              <path data-slot="area-chart-area" d={p.area}></path>
+              <path data-slot="area-chart-area" d={p.area} fill={p.fill}></path>
               <path data-slot="area-chart-line" d={p.line}></path>
             </g>
           ))}

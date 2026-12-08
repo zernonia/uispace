@@ -131,3 +131,7 @@ export function smoothPath(pts: { x: number; y: number }[], smooth = true) {
     return `${d} C${(a.x + c).toFixed(2)},${a.y.toFixed(2)} ${(p.x - c).toFixed(2)},${p.y.toFixed(2)} ${p.x.toFixed(2)},${p.y.toFixed(2)}`
   }, '')
 }
+
+let ids = 0
+/** A page-unique id, for SVG gradients that each chart instance defines for itself. */
+export const chartId = (prefix = 'uv-chart') => `${prefix}-${(++ids).toString(36)}`

@@ -556,6 +556,18 @@
     "./blocks/cookie-consent": {
       "types": "./dist/blocks/cookie-consent.d.ts",
       "import": "./dist/blocks/cookie-consent.js"
+    },
+    "./blocks/dashboard-kpis": {
+      "types": "./dist/blocks/dashboard-kpis.d.ts",
+      "import": "./dist/blocks/dashboard-kpis.js"
+    },
+    "./blocks/dashboard-revenue": {
+      "types": "./dist/blocks/dashboard-revenue.d.ts",
+      "import": "./dist/blocks/dashboard-revenue.js"
+    },
+    "./blocks/dashboard-traffic": {
+      "types": "./dist/blocks/dashboard-traffic.d.ts",
+      "import": "./dist/blocks/dashboard-traffic.js"
     }
   },
   "scripts": {

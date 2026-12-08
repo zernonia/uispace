@@ -47,6 +47,7 @@ const jsxSlot = (n, frag) => (!n.arg && !n.fallback.length ? `{props.${slotProp(
   ? `{props.render${cap(n.name)} ? props.render${cap(n.name)}(${n.arg}) : (\n${indent(frag(n.fallback), 2)}\n)}`
   : `{props.${slotProp(n.name)} ?? (\n${indent(frag(n.fallback), 2)}\n)}`)
 const lower = (s) => s.toLowerCase()
+const kebab = (s) => s.replace(/[A-Z]/g, (c) => `-${c.toLowerCase()}`)
 // Angular and Web Components create the controller before inputs arrive.
 const blank = (p) => (p.optional ? 'undefined' : p.type.endsWith('[]') ? `[] as ${p.type}` : `undefined as unknown as ${p.type}`)
 
@@ -59,6 +60,7 @@ function markup(node, f) {
     case 'each': return f.each(node)
     case 'if': return f.when(node)
     case 'slot': return f.slot(node)
+    case 'use': return f.use(node)
     case 'el': {
       const p = parts(node.props)
       const open = [node.tag, ...f.attrs(p)].join(' ')
@@ -73,6 +75,18 @@ function markup(node, f) {
 }
 
 const children = (list, f) => list.map((c) => markup(c, f)).join('\n')
+
+/** The other uiverse components a template uses, once each. */
+function usesOf(node, out = new Map()) {
+  if (!node || typeof node === 'string') return out
+  if (node.t === 'use') out.set(node.component.slug, node.component)
+  for (const c of [...(node.children ?? []), ...(node.then ?? []), ...(node.else ?? []), ...(node.fallback ?? []), ...(node.body ? [node.body] : [])]) usesOf(c, out)
+  return [...out.values()]
+}
+const useParts = (n) => {
+  const p = parts(n.props)
+  return { binds: p.binds, attrs: p.attrs }
+}
 
 // ---------------------------------------------------------------- React
 
@@ -91,14 +105,19 @@ function react(spec) {
     each: (n) => `{${n.list}.map((${n.item}) => (\n${indent(markup(n.body, f).replace(/^<([\w.-]+)/, `<$1 key={${n.key}}`), 2)}\n))}`,
     when: (n) => `{${n.cond} ? (\n${indent(frag(n.then), 2)}\n) : ${n.else.length ? `(\n${indent(frag(n.else), 2)}\n)` : 'null'}}`,
     slot: (n) => jsxSlot(n, frag),
+    use: (n) => {
+      const p = useParts(n)
+      return `<${n.component.name} ${[...p.attrs.map(([k, v]) => `${k}="${attrEsc(v)}"`), ...p.binds.map(([k, v]) => `${k}={${v}}`)].join(' ')} />`
+    },
   }
-  const frag = (list) => (list.length === 1 && typeof list[0] === 'string' ? `'${list[0].replace(/'/g, "\\'")}'` : list.length === 1 && list[0].t === 'el' ? markup(list[0], f) : `<>\n${indent(children(list, f), 2)}\n</>`)
+  const frag = (list) => (list.length === 1 && typeof list[0] === 'string' ? `'${list[0].replace(/'/g, "\\'")}'` : list.length === 1 && (list[0].t === 'el' || list[0].t === 'use') ? markup(list[0], f) : `<>\n${indent(children(list, f), 2)}\n</>`)
   const types = spec.controller.types
   return `'use client'
 // ${header(spec)}
 // ${spec.description}
 import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from 'react'
 ${spec.controller.flush ? "import { flushSync } from 'react-dom'\n" : ''}import { ${[spec.controller.create, ...types.map((t) => `type ${t}`)].join(', ')} } from '${spec.controller.from}'
+${usesOf(spec.template).map((c) => `import { ${c.name} } from './${c.slug}'`).join('\n')}
 
 export interface ${N}Props {
 ${spec.props.map((p) => `  ${p.name}${opt(p)}: ${p.type}`).join('\n')}
@@ -147,6 +166,10 @@ function vue(spec) {
       : `<template v-if="${attrEsc(n.cond)}">\n${indent(children(n.then, f), 2)}\n</template>` +
       (n.else.length ? `\n<template v-else>\n${indent(children(n.else, f), 2)}\n</template>` : ''),
     slot: (n) => `<slot${n.name === 'default' ? '' : ` name="${n.name}"`}${n.arg ? ` :${slotOf(spec, n.name).arg.name}="${n.arg}"` : ''}>\n${indent(children(n.fallback, f), 2)}\n</slot>`,
+    use: (n) => {
+      const p = useParts(n)
+      return `<${n.component.name} ${[...p.attrs.map(([k, v]) => `${kebab(k)}="${attrEsc(v)}"`), ...p.binds.map(([k, v]) => `:${kebab(k)}="${attrEsc(v)}"`)].join(' ')} />`
+    },
   }
   const types = spec.controller.types
   return `<script setup lang="ts">
@@ -154,6 +177,7 @@ function vue(spec) {
 // ${spec.description}
 import { ${spec.controller.flush ? 'nextTick, ' : ''}onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
 import { ${[spec.controller.create, ...types.map((t) => `type ${t}`)].join(', ')} } from '${spec.controller.from}'
+${usesOf(spec.template).map((c) => `import ${c.name} from './${c.slug}.vue'`).join('\n')}
 
 const props = defineProps<{ ${spec.props.map((p) => `${p.name}${opt(p)}: ${p.type}`).join('; ')} }>()
 ${spec.events.length ? `const emit = defineEmits<{ ${spec.events.map((e) => `${e.name}: [event: ${e.type}]`).join('; ')} }>()\n` : ''}${spec.slots.length ? `defineSlots<{ ${spec.slots.map((s) => `${s.name}?(props: { ${s.arg ? `${s.arg.name}: ${s.arg.type}` : ''} }): unknown`).join('; ')} }>()` : ''}
@@ -197,6 +221,10 @@ function svelte(spec) {
     each: (n) => `{#each ${n.list} as ${n.item} (${n.key})}\n${indent(markup(n.body, f), 2)}\n{/each}`,
     when: (n) => `{#if ${n.cond}}\n${indent(children(n.then, f), 2)}\n` + (n.else.length ? `{:else}\n${indent(children(n.else, f), 2)}\n` : '') + '{/if}',
     slot: (n) => !n.fallback.length ? `{@render ${sv(n.name)}?.(${n.arg ?? ''})}` : `{#if ${sv(n.name)}}\n  {@render ${sv(n.name)}(${n.arg ?? ''})}\n{:else}\n${indent(children(n.fallback, f), 2)}\n{/if}`,
+    use: (n) => {
+      const p = useParts(n)
+      return `<${n.component.name} ${[...p.attrs.map(([k, v]) => `${k}="${attrEsc(v)}"`), ...p.binds.map(([k, v]) => `${k}={${v}}`)].join(' ')} />`
+    },
   }
   const types = spec.controller.types
   const propsType = [
@@ -209,6 +237,7 @@ function svelte(spec) {
   // ${spec.description}
   import { ${spec.controller.flush ? 'flushSync, ' : ''}onMount, untrack, type Snippet } from 'svelte'
   import { ${[spec.controller.create, ...types.map((t) => `type ${t}`)].join(', ')} } from '${spec.controller.from}'
+${usesOf(spec.template).map((c) => `  import ${c.name} from './${c.slug}.svelte'`).join('\n')}
 
   let { ${[...spec.props.map((p) => p.name), ...spec.events.map((e) => `on${lower(e.name)}`), ...spec.slots.map((s) => sv(s.name))].join(', ')} }: {
     ${propsType.join('\n    ')}
@@ -263,14 +292,19 @@ function solid(spec) {
     },
     when: (n) => `<Show when={${x(n.cond)}}${n.else.length ? ` fallback={${frag(n.else)}}` : ''}>\n${indent(children(n.then, f), 2)}\n</Show>`,
     slot: (n) => jsxSlot(n.arg ? { ...n, arg: x(n.arg) } : n, frag),
+    use: (n) => {
+      const p = useParts(n)
+      return `<${n.component.name} ${[...p.attrs.map(([k, v]) => `${k}="${attrEsc(v)}"`), ...p.binds.map(([k, v]) => `${k}={${x(v)}}`)].join(' ')} />`
+    },
   }
-  const frag = (list) => (list.length === 1 && typeof list[0] === 'string' ? `'${list[0].replace(/'/g, "\\'")}'` : list.length === 1 && list[0].t === 'el' ? markup(list[0], f) : `<>\n${indent(children(list, f), 2)}\n</>`)
+  const frag = (list) => (list.length === 1 && typeof list[0] === 'string' ? `'${list[0].replace(/'/g, "\\'")}'` : list.length === 1 && (list[0].t === 'el' || list[0].t === 'use') ? markup(list[0], f) : `<>\n${indent(children(list, f), 2)}\n</>`)
   const types = spec.controller.types
   return `// ${header(spec)}
 // ${spec.description}
 import { createEffect, createSignal, ${spec.controller.flush ? 'flush, ' : ''}For, onSettled, Show } from 'solid-js'
 import type { JSX } from '@solidjs/web'
 import { ${[spec.controller.create, ...types.map((t) => `type ${t}`)].join(', ')} } from '${spec.controller.from}'
+${usesOf(spec.template).map((c) => `import { ${c.name} } from './${c.slug}'`).join('\n')}
 
 export interface ${N}Props {
 ${spec.props.map((p) => `  ${p.name}${opt(p)}: ${p.type}`).join('\n')}
@@ -322,6 +356,10 @@ function angular(spec) {
     slot: (n) => !n.arg
       ? `<ng-content${n.name === 'default' ? '' : ` select="[slot=${n.name}]"`}>\n${indent(children(n.fallback, f), 2)}\n</ng-content>`
       : `@if (${n.name}Template(); as template) {\n  <ng-container *ngTemplateOutlet="template${n.arg ? `; context: { $implicit: ${n.arg} }` : ''}" />\n} @else {\n${indent(children(n.fallback, f), 2)}\n}`,
+    use: (n) => {
+      const p = useParts(n)
+      return `<uv-${n.component.slug} ${[...p.attrs.map(([k, v]) => `${k}="${attrEsc(v)}"`), ...p.binds.map(([k, v]) => `[${k}]="${attrEsc(x(v))}"`)].join(' ')}></uv-${n.component.slug}>`
+    },
   }
   const types = spec.controller.types
   return `// ${header(spec)}
@@ -330,10 +368,11 @@ ${spec.slots.map((s) => `// ${s.name === 'default' ? 'Content' : `Slot "${s.name
 import { afterNextRender, ChangeDetectorRef, Component, contentChild, DestroyRef, ElementRef, effect, inject, input, output, signal, TemplateRef } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
 import { ${[spec.controller.create, ...types.map((t) => `type ${t}`)].join(', ')} } from '${spec.controller.from}'
+${usesOf(spec.template).map((c) => `import { ${c.name} } from './${c.slug}'`).join('\n')}
 
 @Component({
   selector: 'uv-${spec.slug}',
-  imports: [NgTemplateOutlet],
+  imports: [${['NgTemplateOutlet', ...usesOf(spec.template).map((c) => c.name)].join(', ')}],
   host: { style: 'display: contents' },
   template: \`
 ${indent(markup(spec.template, f).replace(/`/g, '\\`'), 4)}
@@ -441,6 +480,15 @@ ${indent(bu.join('\n'), 4)}
         u.push(`${v}show(Boolean(${node.cond}))`)
         return v
       }
+      case 'use': {
+        // Another uiverse element: props are properties, set only when they change, so a
+        // parent update never restarts the child's animations.
+        const p = useParts(node)
+        lines.push(`const ${v} = document.createElement('uv-${node.component.slug}') as any`)
+        for (const [k, val] of p.attrs) lines.push(`${v}.${k} = ${JSON.stringify(val)}`)
+        for (const [k, e] of p.binds) u.push(`if (${v}.${k} !== (${e})) ${v}.${k} = ${e}`)
+        return v
+      }
       case 'slot': {
         const fb = [], fu = []
         const vars = node.fallback.map((c) => build(c, fb, fu))
@@ -461,6 +509,7 @@ ${indent(bu.join('\n'), 4)}
 // <uv-${spec.slug}>: set ${spec.props.map((p) => `\`${p.name}\``).join(', ')} as properties, listen for ${spec.events.map((e) => `"${lower(e.name)}"`).join(', ')} (the event's detail)${spec.slots.some((s) => !s.arg) ? `; children fill ${spec.slots.filter((s) => !s.arg).map((s) => (s.name === 'default' ? 'the content' : `slot="${s.name}"`)).join(', ')}` : ''}.
 import { ${[spec.controller.create, ...types.map((t) => `type ${t}`)].join(', ')} } from '${spec.controller.from}'
 import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+${usesOf(spec.template).map((c) => `import { define${c.name} } from './${c.slug}'`).join('\n')}
 
 export class ${N}Element extends HTMLElement {
 ${spec.slots.filter((s) => s.arg).map((s) => `  render${cap(s.name)}?: (${s.arg.name}: ${s.arg.type}) => Node | string`).join('\n')}
@@ -480,6 +529,7 @@ ${spec.props.map((p) => `
 
   connectedCallback() {
     if (this.#unsubscribe) return
+${usesOf(spec.template).map((c) => `    define${c.name}()`).join('\n')}
     const controller = this.#controller
     // Children the page put inside the element fill its slots.
     const given = (this.#given ??= [...this.childNodes])

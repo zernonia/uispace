@@ -23,8 +23,14 @@ export default defineComponent({
     el('div', { 'data-slot': 'area-chart-plot', tabindex: '0', role: 'img', ':aria-label': 'state.summary' }, [
       each('tick', 'state.ticks', 'tick.id', el('span', { 'data-slot': 'area-chart-tick', '--y': "tick.y + '%'", 'aria-hidden': 'true' }, [text('tick.label')])),
       el('svg', { 'data-slot': 'area-chart-svg', viewBox: '0 0 100 100', preserveAspectRatio: 'none', 'aria-hidden': 'true' }, [
+        el('defs', {}, [
+          each('p', 'state.paths', 'p.id', el('linearGradient', { ':id': 'p.grad', x1: '0', y1: '0', x2: '0', y2: '1', '--c': 'p.color' }, [
+            el('stop', { 'data-slot': 'area-chart-stop-top', offset: '0' }),
+            el('stop', { 'data-slot': 'area-chart-stop-bottom', offset: '1' }),
+          ])),
+        ]),
         each('p', 'state.paths', 'p.id', el('g', { 'data-slot': 'area-chart-series', ':data-off': "p.on ? undefined : ''", '--c': 'p.color' }, [
-          el('path', { 'data-slot': 'area-chart-area', ':d': 'p.area' }),
+          el('path', { 'data-slot': 'area-chart-area', ':d': 'p.area', ':fill': 'p.fill' }),
           el('path', { 'data-slot': 'area-chart-line', ':d': 'p.line' }),
         ])),
       ]),

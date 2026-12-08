@@ -27,6 +27,8 @@ function slotTree(node, flags = {}) {
   if (node.t === 'each') return slotTree(node.body, { ...flags, repeat: true })
   if (node.t === 'if') return [...node.then, ...node.else].flatMap((n) => slotTree(n, { ...flags, cond: true }))
   if (node.t === 'slot') return [{ user: node.name, arg: !!node.arg, ...flags, children: node.fallback.flatMap((n) => slotTree(n)) }]
+  // Another component used inside this one: its root part, which has an anatomy of its own.
+  if (node.t === 'use') return [{ slot: node.component.template.props['data-slot'], tag: node.component.template.tag, ...flags, children: [] }]
   const kids = node.children.flatMap((n) => slotTree(n))
   const name = node.props['data-slot']
   if (!name) return kids.map((k) => ({ ...flags, ...k }))
@@ -381,8 +383,10 @@ export async function buildDocs(catalog) {
         code[f] = partsCode(t, f)
         imports[f] = sdkImports(src)
       }
-      const toNodes = (list) => list.map((n) => ({ slot: n.part, tag: '', children: toNodes(n.children) }))
-      anatomy = { tree: toNodes(tree), code, sdk: true }
+      // Shown by data-slot, like every other anatomy: UI SDK names each part's slot after the
+      // part in kebab case (DialogContent renders data-slot="dialog-content").
+      const toNodes = (list) => list.map((n) => ({ slot: n.part.replace(/\./g, '').replace(/(?<=[a-z0-9])([A-Z])/g, '-$1').toLowerCase(), tag: '', children: toNodes(n.children) }))
+      anatomy = { tree: toNodes(tree), code: {}, sdk: true }
       usageCode = Object.fromEntries(FWS.filter((f) => code[f]).map((f) => [f, `${imports[f].join('\n')}\n\n${code[f]}`]))
     }
     const comments = specComments(specSrc)

@@ -28,7 +28,13 @@ export function LineChart(props: LineChartProps) {
           <span key={tick.id} data-slot="line-chart-tick" aria-hidden="true" style={{ '--y': tick.y + '%' } as CSSProperties}>{tick.label}</span>
         ))}
         <svg data-slot="line-chart-svg" viewBox="0 0 600 240" preserveAspectRatio="none" aria-hidden="true">
-          <path data-slot="line-chart-area" d={state.area}></path>
+          <defs>
+            <linearGradient x1="0" y1="0" x2="0" y2="1" id={state.grad}>
+              <stop data-slot="line-chart-stop-top" offset="0"></stop>
+              <stop data-slot="line-chart-stop-bottom" offset="1"></stop>
+            </linearGradient>
+          </defs>
+          <path data-slot="line-chart-area" d={state.area} fill={state.fill}></path>
           <path data-slot="line-chart-line" d={state.line}></path>
         </svg>
         {state.tip ? (

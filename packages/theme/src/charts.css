@@ -178,14 +178,20 @@
     }
   }
 
-  [data-slot="area-chart-area"] {
-    fill: color-mix(in oklab, var(--c) 22%, transparent);
+  [data-slot="area-chart-stop-top"] {
+    stop-color: var(--c);
+    stop-opacity: 0.42;
+  }
+
+  [data-slot="area-chart-stop-bottom"] {
+    stop-color: var(--c);
+    stop-opacity: 0.02;
   }
 
   [data-slot="area-chart-line"] {
     fill: none;
     stroke: var(--c);
-    stroke-width: 2;
+    stroke-width: 2.5;
     stroke-linejoin: round;
     vector-effect: non-scaling-stroke;
   }
@@ -574,8 +580,8 @@
     stroke-width: 4 !important;
 
     &[data-tone="good"] { stroke: var(--uv-chart-5); }
-    &[data-tone="warn"] { stroke: var(--uv-chart-3); }
-    &[data-tone="bad"] { stroke: var(--uv-chart-4); }
+    &[data-tone="warn"] { stroke: var(--uv-chart-2); }
+    &[data-tone="bad"] { stroke: var(--uv-chart-3); }
     &[data-tone="neutral"] { stroke: var(--uv-chart-6); }
   }
 
@@ -584,8 +590,8 @@
     stroke-linecap: round;
 
     [data-tone="good"] & { stroke: var(--uv-chart-5); }
-    [data-tone="warn"] & { stroke: var(--uv-chart-3); }
-    [data-tone="bad"] & { stroke: var(--uv-chart-4); }
+    [data-tone="warn"] & { stroke: var(--uv-chart-2); }
+    [data-tone="bad"] & { stroke: var(--uv-chart-3); }
   }
 
   [data-slot="gauge-chart-needle"] {
@@ -1066,7 +1072,7 @@
     }
 
     &[data-tone="down"] {
-      --c: var(--uv-chart-4);
+      --c: var(--uv-chart-3);
     }
   }
 
@@ -1127,5 +1133,157 @@
       transition-duration: 0ms !important;
       transition-delay: 0ms !important;
     }
+  }
+
+  /* ---------------------------------------------------------------- surfaces and sizes */
+  /* Every chart sits on its own soft card with a definite width, so it never collapses in a
+     shrink-to-fit parent. Inside a card of your own, turn the surface off:
+     --uv-chart-surface: transparent; --uv-chart-shadow: none; --uv-chart-pad: 0px. */
+  [data-slot="bar-chart"],
+  [data-slot="line-chart"],
+  [data-slot="donut-chart"],
+  [data-slot="area-chart"],
+  [data-slot="column-chart"],
+  [data-slot="radar-chart"],
+  [data-slot="radial-bar-chart"],
+  [data-slot="gauge-chart"],
+  [data-slot="pie-chart"],
+  [data-slot="scatter-chart"],
+  [data-slot="heatmap-chart"],
+  [data-slot="funnel-chart"],
+  [data-slot="bar-list"] {
+    --uv-chart-pad: 22px;
+    box-sizing: border-box;
+    max-width: 100%;
+    border-radius: calc(var(--ui-radius) + 10px);
+    background: var(--uv-chart-surface, var(--uv-raised));
+    box-shadow: var(--uv-chart-shadow, var(--uv-inset), var(--uv-shadow-md));
+  }
+
+  [data-slot="area-chart"],
+  [data-slot="column-chart"],
+  [data-slot="line-chart"] {
+    width: 40rem;
+    padding: var(--uv-chart-pad) var(--uv-chart-pad) calc(var(--uv-chart-pad) - 6px) calc(44px + var(--uv-chart-pad));
+  }
+
+  [data-slot="area-chart-plot"],
+  [data-slot="column-chart-plot"],
+  [data-slot="line-chart-plot"] {
+    height: 16rem;
+  }
+
+  [data-slot="bar-chart"] {
+    width: 36rem;
+    height: calc(17rem + var(--uv-chart-pad) * 2);
+    padding: calc(14px + var(--uv-chart-pad)) var(--uv-chart-pad) calc(26px + var(--uv-chart-pad)) calc(40px + var(--uv-chart-pad));
+  }
+
+  [data-slot="bar-chart-grid"] {
+    inset: calc(14px + var(--uv-chart-pad)) var(--uv-chart-pad) calc(26px + var(--uv-chart-pad)) var(--uv-chart-pad);
+  }
+
+  [data-slot="bar-chart-bars"] {
+    gap: clamp(6px, 2.5%, 16px);
+  }
+
+  [data-slot="bar-chart-bar"] {
+    border-radius: 8px 8px 3px 3px;
+    background: linear-gradient(to top, var(--ui-primary), color-mix(in oklab, var(--ui-primary) 65%, white));
+    box-shadow: inset 0 1px 0 color-mix(in oklab, white 35%, transparent), 0 6px 14px -6px color-mix(in oklab, var(--ui-primary) 60%, transparent);
+  }
+
+  [data-slot="scatter-chart"] {
+    width: 40rem;
+    padding: var(--uv-chart-pad);
+  }
+
+  [data-slot="radar-chart"] {
+    width: 28rem;
+    padding: var(--uv-chart-pad);
+  }
+
+  [data-slot="radial-bar-chart"],
+  [data-slot="pie-chart"],
+  [data-slot="donut-chart"] {
+    width: 32rem;
+    padding: calc(var(--uv-chart-pad) + 4px);
+  }
+
+  [data-slot="gauge-chart"] {
+    width: 20rem;
+    padding: var(--uv-chart-pad) var(--uv-chart-pad) calc(var(--uv-chart-pad) - 4px);
+  }
+
+  [data-slot="gauge-chart-range"] {
+    top: calc(56cqi + var(--uv-chart-pad) + 10px);
+    left: var(--uv-chart-pad);
+    right: var(--uv-chart-pad);
+  }
+
+  [data-slot="heatmap-chart"] {
+    width: 52rem;
+    padding: var(--uv-chart-pad);
+  }
+
+  [data-slot="funnel-chart"],
+  [data-slot="bar-list"] {
+    width: 36rem;
+    padding: var(--uv-chart-pad);
+  }
+
+  /* Richer marks */
+  [data-slot="column-chart-bar"] {
+    background: linear-gradient(to top, var(--c), color-mix(in oklab, var(--c) 72%, white));
+    box-shadow: inset 0 1px 0 color-mix(in oklab, white 35%, transparent);
+
+    [data-slot="column-chart-group"][data-active] & {
+      filter: brightness(1.06) saturate(1.1);
+    }
+  }
+
+  [data-slot="column-chart-group"][data-active] {
+    background: color-mix(in oklab, var(--ui-primary) 7%, transparent);
+  }
+
+  [data-slot="area-chart-dot"],
+  [data-slot="line-chart-dot"] {
+    width: 12px;
+    height: 12px;
+    border-width: 2.5px;
+    box-shadow: 0 0 0 5px color-mix(in oklab, var(--c, var(--ui-primary)) 22%, transparent), var(--uv-shadow-sm);
+  }
+
+  [data-slot="line-chart-line"] {
+    stroke-width: 2.75;
+    filter: drop-shadow(0 4px 6px color-mix(in oklab, var(--ui-primary) 30%, transparent));
+  }
+
+  [data-slot="area-chart-series"]:first-child [data-slot="area-chart-line"] {
+    filter: drop-shadow(0 4px 6px color-mix(in oklab, var(--c) 28%, transparent));
+  }
+
+  [data-slot="pie-chart-svg"],
+  [data-slot="radial-bar-chart-svg"] {
+    filter: drop-shadow(0 6px 14px color-mix(in oklab, var(--ui-foreground) 10%, transparent));
+  }
+
+  [data-slot="pie-chart-slice"] {
+    stroke: var(--uv-chart-surface, var(--uv-raised));
+    stroke-width: 3;
+  }
+
+  [data-slot="radar-chart-shape"] polygon {
+    fill: color-mix(in oklab, var(--c) 26%, transparent);
+    stroke-width: 2.5;
+  }
+
+  [data-slot="funnel-chart-bar"] {
+    background: linear-gradient(90deg, color-mix(in oklab, var(--ui-primary) 70%, white), var(--ui-primary) 50%, color-mix(in oklab, var(--ui-primary) 70%, white));
+    box-shadow: inset 0 1px 0 color-mix(in oklab, white 30%, transparent), 0 4px 10px color-mix(in oklab, var(--ui-primary) 22%, transparent);
+  }
+
+  [data-slot="bar-list-bar"] {
+    background: linear-gradient(90deg, color-mix(in oklab, var(--ui-primary) 22%, transparent), color-mix(in oklab, var(--ui-primary) 12%, transparent));
   }
 }

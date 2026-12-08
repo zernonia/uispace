@@ -125,6 +125,8 @@ export function sidebar(catalog: Entry[], route: Route) {
       <button type="button" role="radio" data-theme-choice="dark">${icon('moon')}Dark</button>
       <button type="button" role="radio" data-theme-choice="system">${icon('monitor')}Auto</button>
     </div>
+    <button type="button" class="theme-custom" data-theme-panel-toggle aria-expanded="false" aria-controls="theme-panel">${icon('palette')}<span>Customize theme</span><i class="theme-dot" aria-hidden="true"></i></button>
+    <div class="theme-panel" id="theme-panel" data-theme-panel role="dialog" aria-label="Theme" hidden></div>
   </div>`
 }
 
@@ -158,7 +160,7 @@ export function browse(catalog: Entry[], route: Extract<Route, { page: 'browse' 
     ? `<h1 class="with-icon"><span class="h-icon">${kindIcon(route.kind)}</span>${kindOf(route.kind).label}</h1><p class="lede">${kindOf(route.kind).blurb} ${catalog.filter((c) => c.kind === route.kind).length} ${route.kind === 'block' ? 'blocks' : route.kind === 'template' ? 'pages' : 'components'}, each in React, Vue, Svelte, Solid, Angular and Web Components.</p>`
     : `<h1>Motion-first components, Three.js shaders and WebGL for every framework</h1><p class="lede">${catalog.length} components that feel the same in React, Vue, Svelte, Solid, Angular and Web Components: one behaviour core, springs from anime.js, generated adapters. Search the library or browse a category.</p>`
   // Blocks: one wide grid in the order a page reads, with a filter per category.
-  const ORDER = ['Banner', 'Navbar', 'Hero', 'Logos', 'Features', 'Stats', 'Testimonials', 'Pricing', 'FAQ', 'Team', 'Blog', 'Changelog', 'Integrations', 'Contact', 'CTA', 'Login', 'Error', 'Footer']
+  const ORDER = ['Banner', 'Navbar', 'Hero', 'Logos', 'Features', 'Stats', 'Testimonials', 'Pricing', 'FAQ', 'Team', 'Blog', 'Changelog', 'Integrations', 'Dashboard', 'Contact', 'CTA', 'Login', 'Error', 'Footer']
   const byCategory = (list: Entry[]) => {
     const sorted = [...list].sort((a, b) => ORDER.indexOf(a.category ?? '') - ORDER.indexOf(b.category ?? '') || a.title.localeCompare(b.title))
     const cats = ORDER.filter((c) => list.some((e) => e.category === c))
@@ -278,10 +280,10 @@ export function detail(catalog: Entry[], slug: string, d?: Doc) {
         <li><b>Load the theme once</b>: <code>import '@uiverse/theme'</code>${e.pro ? ' and <code>import \'@uiverse/pro/styles.css\'</code>' : ''}.</li>
         ${e.kind === 'primitive' ? '<li><b>Import the parts</b> from UI SDK, as in Usage below; the theme styles them by their <code>data-slot</code>.</li>' : `<li><b>Copy the component</b> with <a href="#top" data-copy-source>Copy code</a> into <code data-fw-code-inline>${FWS.map((f) => `<span data-fw-code="${f}">${esc(fileOf(f))}</span>`).join('')}</code>.</li>`}
       </ol>`)
-    section('anatomy', 'Anatomy', 'anatomy', `<p class="section-lede">${d.anatomy.sdk ? 'The UI SDK parts this example puts together, outermost first.' : 'Every part carries a <code>data-slot</code>, so you can style any of them with plain CSS.'}</p>
+    section('anatomy', 'Anatomy', 'anatomy', `<p class="section-lede">Every part carries a <code>data-slot</code>, so you can style any of them with plain CSS.${d.anatomy.sdk ? ' The slot is the UI SDK part’s name in kebab case: the part you import in Usage below as <code>DialogContent</code> renders <code>data-slot="dialog-content"</code>.' : ''}</p>
       <figure class="anatomy">${anatomyDiagram(d.anatomy.tree)}</figure>
-      ${d.anatomy.code.html ? `<div class="snippet"><div class="snippet-head"><span>${icon('file')}Rendered parts</span></div><pre class="code"><code>${esc(d.anatomy.code.html)}</code></pre></div>` : fwCode(d.anatomy.code, (f) => `${FRAMEWORK_LABELS[f]} parts`)}`)
-    section('usage', 'Usage', 'code', fwCode(d.usage, (f) => (e.kind === 'primitive' ? `${FRAMEWORK_LABELS[f]}` : `${FRAMEWORK_LABELS[f]} · ${f === 'vue' ? 'App.vue' : f === 'svelte' ? 'App.svelte' : f === 'angular' ? 'app.component.ts' : f === 'web' ? 'main.ts' : 'App.tsx'}`)))
+      ${d.anatomy.code.html ? `<div class="snippet"><div class="snippet-head"><span>${icon('file')}Rendered parts</span></div><pre class="code"><code>${esc(d.anatomy.code.html)}</code></pre></div>` : ''}`)
+    section('usage', 'Usage', 'code', fwCode(d.usage, (f) => `${FRAMEWORK_LABELS[f]} · ${f === 'vue' ? 'App.vue' : f === 'svelte' ? 'App.svelte' : f === 'angular' ? 'app.component.ts' : f === 'web' ? 'main.ts' : 'App.tsx'}`))
     section('accessibility', 'Accessibility', 'a11y', `<ul class="notes">${d.a11y.map((a) => `<li>${inline(a, catalog)}</li>`).join('')}</ul>${d.keys.length ? `<h3>${icon('keyboard')}Keyboard</h3>${table(['Key', 'Action'], d.keys.map(([key, act]) => [key.split(' / ').map((alt) => alt.split(' + ').map((x) => `<kbd>${esc(x)}</kbd>`).join(' + ')).join(' <span class="muted">/</span> '), inline(act, catalog)]), 'keys')}` : ''}`)
     if (d.demos.length) section('demos', 'Demos', 'play', d.demos.map((v) => `<div class="demo-item" id="demo-${slugId(v.name)}"><h3>${esc(v.name)}</h3>${v.text ? `<p>${inline(v.text, catalog)}</p>` : ''}${demoBlock(v.id, e.kind)}</div>`).join(''), d.demos.map((v) => ({ id: `demo-${slugId(v.name)}`, label: v.name })))
     if (d.faq.length) section('faq', 'FAQ', 'faq', `<div class="faq">${d.faq.map(([q, a], i) => `<details class="faq-item"${i === 0 ? ' open' : ''}><summary>${inline(q, catalog)}${icon('chevron', 'faq-chevron')}</summary><div>${a.split('\n\n').map((p) => `<p>${inline(p, catalog)}</p>`).join('')}</div></details>`).join('')}</div>`)
@@ -328,11 +330,11 @@ export function detail(catalog: Entry[], slug: string, d?: Doc) {
       ${fwSwitch()}
       ${e.kind === 'block' || e.kind === 'template' ? `<div class="seg viewport" role="group" aria-label="Preview width"><button type="button" data-viewport="desktop" aria-pressed="true">${icon('monitor')}Desktop</button><button type="button" data-viewport="tablet" aria-pressed="false">${icon('tablet')}Tablet</button><button type="button" data-viewport="mobile" aria-pressed="false">${icon('phone')}Mobile</button></div>` : ''}
       <div class="seg" role="group" aria-label="View"><button type="button" data-view="preview" aria-pressed="true">${icon('eye')}Preview</button><button type="button" data-view="code" aria-pressed="false">${icon('code')}Code</button></div>
-      ${d ? `<button type="button" class="btn customize-toggle" data-customize aria-pressed="false" aria-controls="customize-panel">${icon('props')}Customize</button>` : ''}
+      ${d?.live ? `<button type="button" class="btn customize-toggle" data-customize aria-pressed="false" aria-controls="customize-panel">${icon('props')}Edit props</button>` : ''}
     </div>
     <section class="stage" data-view="preview">
       <div class="stage-preview" data-stage></div>
-      <aside class="customize" id="customize-panel" data-customize-panel aria-label="Customize" hidden></aside>
+      <aside class="customize" id="customize-panel" data-customize-panel aria-label="Props" hidden></aside>
       <div class="stage-code" hidden>
         <div class="code-tabs" role="tablist">
           <button type="button" role="tab" data-file="usage" aria-selected="true">${icon('file')}${e.kind === 'template' ? 'Page' : 'Example'}</button>
