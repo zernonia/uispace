@@ -2628,22 +2628,13 @@ kbd {
 }
 
 /* ---------------------------------------------------------------- blocks */
-/* Cards: the block renders at desktop width, scaled to the card. */
+/* Cards: the block renders at desktop width, scaled to the card (fitCard). */
 .card:is([data-kind="block"], [data-kind="template"]) .card-preview {
   position: relative;
   display: block;
-  overflow: hidden;
+  overflow: clip;
   padding: 0;
   background: var(--ui-background, var(--panel));
-
-  & > .frame {
-    position: absolute;
-    top: 0;
-    left: 0;
-    display: block;
-    width: 1280px;
-    zoom: var(--fit, 0.25);
-  }
 }
 
 .detail:is([data-kind="block"], [data-kind="template"]) .stage-preview {
@@ -2659,10 +2650,20 @@ kbd {
     margin: 0 auto;
   }
 
-  /* Desktop: a real 1280px layout, zoomed to fit the stage. */
-  &:not([data-viewport="tablet"], [data-viewport="mobile"]) > .frame {
-    width: 1280px;
-    zoom: var(--fit, 1);
+  /* Desktop: a real 1280px layout, scaled to fit the stage (fitDesktop). */
+  &:not([data-viewport="tablet"], [data-viewport="mobile"]) {
+    height: var(--fit-h, auto);
+    overflow: clip;
+
+    & > .frame {
+      width: 1280px;
+      margin-inline: 0;
+      margin-top: 0;
+      justify-self: start;
+      align-self: start;
+      transform-origin: 0 0;
+      scale: var(--fit, 1);
+    }
   }
 
   &[data-viewport="tablet"] > .frame {
@@ -2684,10 +2685,16 @@ kbd {
   padding: 0;
   background: var(--ui-background, var(--panel));
 
+  height: var(--fit-h, auto);
+  overflow: clip;
+
   & > .frame {
     display: block;
     width: 1280px;
-    zoom: var(--fit, 1);
+    justify-self: start;
+    align-self: start;
+    transform-origin: 0 0;
+    scale: var(--fit, 1);
   }
 }
 
@@ -3067,6 +3074,10 @@ kbd {
 .detail[data-kind="template"] .stage-preview {
   max-height: 78vh;
   overscroll-behavior: contain;
+
+  &:not([data-viewport="tablet"], [data-viewport="mobile"]) {
+    overflow: hidden auto;
+  }
 }
 
 /* ---------------------------------------------------------------- AI and MCP page */
@@ -3695,14 +3706,13 @@ kbd {
 }
 
 /* Block cards fit like component cards, on a desktop-wide canvas (fitCard with 1280). */
-.card[data-kind="block"] .card-preview[data-fit="block"] > .frame {
+.card:is([data-kind="block"], [data-kind="template"]) .card-preview[data-fit="block"] > .frame {
   position: absolute;
   top: 50%;
   left: 50%;
   width: 1280px;
   height: calc(1280px * 10.5 / 16);
   padding: 0;
-  zoom: 1;
   translate: calc(-50% + var(--dx, 0px) * var(--s, 0.2)) calc(-50% + var(--dy, 0px) * var(--s, 0.2));
   scale: var(--s, 0.2);
 }
@@ -3710,10 +3720,15 @@ kbd {
 /* On a phone a block or template is shown at the phone's own width: blocks are responsive, so
    this is what visitors on phones will see, at a size you can read. */
 @media (max-width: 700px) {
+  .detail:is([data-kind="block"], [data-kind="template"]) .stage-preview:not([data-viewport="tablet"]),
+  .demo:is([data-kind="block"], [data-kind="template"]) .demo-preview {
+    height: auto !important;
+  }
+
   .detail:is([data-kind="block"], [data-kind="template"]) .stage-preview:not([data-viewport="tablet"]) > .frame,
   .demo:is([data-kind="block"], [data-kind="template"]) .demo-preview > .frame {
     width: 100% !important;
-    zoom: 1 !important;
+    scale: 1 !important;
   }
 }
 
@@ -3726,4 +3741,19 @@ kbd {
   .stage {
     margin-inline: -8px;
   }
+}
+
+/* Template cards: the page at 1280px, scaled to the card's width, top showing. */
+.card[data-kind="template"] .card-preview[data-fit="page"] > .frame {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1280px;
+  height: auto;
+  min-height: 0;
+  padding: 0;
+  margin: 0;
+  translate: none;
+  transform-origin: 0 0;
+  scale: var(--s, 0.27);
 }

@@ -6,6 +6,7 @@ import type { Framework } from '../../playground/src/components/mount'
 import { knobs } from '../../playground/src/animated/knobs'
 import { mountLive, canLive, type Live } from './live'
 import { icon } from './icons'
+import { fitDesktop } from './fit'
 
 export interface PropDoc { name: string; type: string; required: boolean; default: string; desc: string }
 export interface CustomizeOptions {
@@ -180,11 +181,7 @@ export function setupCustomize(o: CustomizeOptions) {
         }
       })
       if (o.root.dataset.kind === 'block' || o.root.dataset.kind === 'template') {
-        const fit = () => frame.style.setProperty('--fit', String(Math.min(1, o.stage.clientWidth / 1280)))
-        fit()
-        const ro = new ResizeObserver(fit)
-        ro.observe(o.stage)
-        o.keep(() => ro.disconnect())
+        o.keep(fitDesktop(o.stage, frame))
       }
     } catch (error) {
       console.error(error)

@@ -8,6 +8,7 @@ import { highlight } from 'sugar-high'
 import catalog from 'virtual:catalog'
 import docs from 'virtual:docs'
 import { setupCustomize } from './customize'
+import { fitDesktop } from './fit'
 import { setupThemePanel, applyUserTheme } from './theme-panel'
 
 applyUserTheme()
@@ -187,8 +188,12 @@ async function mountInto(el: HTMLElement, slug: string, f: Framework, bucket: ((
     bucket.push(() => { try { stop() } catch {} })
     // Blocks render at desktop width and scale down to fit a card.
     const kind = catalog.find((c) => c.slug === slug.split('--')[0])?.kind
-    if ((kind === 'block' && !el.classList.contains('card-preview')) || kind === 'template') {
-      const fit = () => frame.style.setProperty('--fit', String(Math.min(1, el.clientWidth / 1280)))
+    if ((kind === 'block' || kind === 'template') && !el.classList.contains('card-preview')) {
+      bucket.push(fitDesktop(el, frame))
+    } else if (el.classList.contains('card-preview') && kind === 'template') {
+      // A whole page: its desktop width fills the card, its top shows.
+      el.dataset.fit = 'page'
+      const fit = () => frame.style.setProperty('--s', String(el.clientWidth / 1280))
       fit()
       const ro = new ResizeObserver(fit)
       ro.observe(el)
