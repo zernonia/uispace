@@ -45,7 +45,7 @@ export function FileUpload(props: FileUploadProps) {
           {state.files.map((f) => (
             <li key={f.id} data-slot="file-upload-file" data-status={f.status} style={{ '--pct': f.pct, '--i': f.i } as CSSProperties}>
               <span data-slot="file-upload-glyph" aria-hidden="true"></span>
-              <span data-slot="file-upload-name"><b>{f.name}</b><small>{f.size} · {f.note}</small></span>
+              <span data-slot="file-upload-name"><b>{f.name}</b><small>{f.size}{' · '}{f.note}</small></span>
               <span data-slot="file-upload-bar" aria-hidden="true"></span>
               <button type="button" data-slot="file-upload-remove" aria-label="Remove" onClick={() => controller.remove(f.id)}>×</button>
             </li>

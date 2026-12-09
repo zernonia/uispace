@@ -39,7 +39,7 @@ export function CommitList(props: CommitListProps) {
       <For each={state().days} keyed={(d: any) => d.id}>
         {(d$: () => any) => (
           <div data-slot="commit-list-day">
-            <h4>Commits on {d$().label}</h4>
+            <h4>{'Commits on '}{d$().label}</h4>
             <ol>
               <For each={d$().commits} keyed={(c: any) => c.id}>
                 {(c$: () => any) => (
@@ -57,7 +57,7 @@ export function CommitList(props: CommitListProps) {
                       <p data-slot="commit-list-meta">
                         <span data-slot="commit-list-avatar" aria-hidden="true">{c$().initials}</span>
                         <b>{c$().author}</b>
-                         committed 
+                        {' committed '}
                         {c$().time}
                       </p>
                     </div>

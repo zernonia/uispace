@@ -49,7 +49,7 @@ export function InviteForm(props: InviteFormProps) {
       {state.anySent ? (
         <ul data-slot="invite-form-sent">
           {state.sent.map((s) => (
-            <li key={s.id} style={{ '--i': s.i } as CSSProperties}><span>{s.email}</span><small>{s.role} · pending</small></li>
+            <li key={s.id} style={{ '--i': s.i } as CSSProperties}><span>{s.email}</span><small>{s.role}{' · pending'}</small></li>
           ))}
         </ul>
       ) : null}

@@ -169,8 +169,10 @@ export function browse(catalog: Entry[], route: Extract<Route, { page: 'browse' 
     ? `<h1 class="with-icon"><span class="h-icon">${kindIcon(route.kind)}</span>${kindOf(route.kind).label}</h1><p class="lede">${kindOf(route.kind).blurb} ${catalog.filter((c) => c.kind === route.kind).length} ${route.kind === 'block' ? 'blocks' : route.kind === 'template' ? 'pages' : 'components'}, each in React, Vue, Svelte, Solid, Angular and Web Components.</p>`
     : `<h1>Motion-first components, Three.js shaders and WebGL for every framework</h1><p class="lede">${catalog.length} components that feel the same in React, Vue, Svelte, Solid, Angular and Web Components: one behaviour core, springs from anime.js, generated adapters. Search the library or browse a category.</p>`
   // Blocks: one wide grid in the order a page reads, with a filter per category.
-  const ORDER = ['Banner', 'Navbar', 'Hero', 'Logos', 'Features', 'Stats', 'Testimonials', 'Pricing', 'FAQ', 'Team', 'Blog', 'Changelog', 'Integrations', 'Dashboard', 'Contact', 'CTA', 'Login', 'Error', 'Footer']
+  const READS = ['Banner', 'Navbar', 'Hero', 'Logos', 'Features', 'Stats', 'Testimonials', 'Pricing', 'Commerce', 'FAQ', 'Team', 'Careers', 'Blog', 'Resources', 'Media', 'Events', 'Changelog', 'Integrations', 'Onboarding', 'Dashboard', 'Application', 'Settings', 'Status', 'Contact', 'CTA', 'Login', 'Error', 'Footer']
   const byCategory = (list: Entry[]) => {
+    // A category not placed above still shows, after the rest.
+    const ORDER = [...READS, ...new Set(list.map((e) => e.category ?? '').filter((c) => c && !READS.includes(c)))]
     const sorted = [...list].sort((a, b) => ORDER.indexOf(a.category ?? '') - ORDER.indexOf(b.category ?? '') || a.title.localeCompare(b.title))
     const cats = ORDER.filter((c) => list.some((e) => e.category === c))
     return `<nav class="chips block-cats" aria-label="Block categories"><button type="button" class="chip" data-block-cat="" aria-current="page">All ${list.length}</button>${cats.map((c) => `<button type="button" class="chip" data-block-cat="${esc(c)}">${esc(c)} <small>${list.filter((e) => e.category === c).length}</small></button>`).join('')}</nav><div class="grid blocks">${sorted.map(card).join('')}</div>`

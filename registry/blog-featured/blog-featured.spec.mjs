@@ -1,0 +1,38 @@
+import { defineComponent, el, text, each } from '../spec.mjs'
+
+export default defineComponent({
+  name: 'BlogFeatured',
+  slug: 'blog-featured',
+  block: 'Blog',
+  description: 'A blog front page: one post featured large beside the next few; choosing a side post brings it to the front with a cross-fade.',
+  controller: { create: 'createBlogFeatured', from: '@uiverse/core/blocks/blog-featured', types: ['FeaturedPost'] },
+  props: [
+    { name: 'heading', type: 'string', sync: 'setHeading' },
+    { name: 'subheading', type: 'string', sync: 'setSubheading', optional: true },
+    { name: 'posts', type: 'FeaturedPost[]', sync: 'setPosts' },
+  ],
+  events: [{ name: 'open', type: '{ id: string }', option: 'onOpen' }],
+  slots: [],
+  mount: 'root',
+  template: el('section', { 'data-slot': 'blog-featured', 'data-block': '', ref: 'root', ':data-visible': "state.visible ? '' : undefined" }, [
+    el('header', { 'data-slot': 'block-head' }, [el('h2', {}, [text('state.heading')]), el('p', {}, [text('state.subheading')])]),
+    el('div', { 'data-slot': 'blog-featured-grid' }, [
+      each('p', 'state.lead', 'p.id', el('article', { 'data-slot': 'blog-featured-lead', '--hue': 'p.hue' }, [
+        el('div', { 'data-slot': 'blog-featured-cover', 'aria-hidden': 'true' }, [el('i'), el('i'), el('span', {}, [text('p.category')])]),
+        el('p', { 'data-slot': 'blog-featured-meta' }, [text('p.category'), ' · ', text('p.date'), ' · ', text('p.read')]),
+        el('h3', {}, [el('button', { type: 'button', 'data-slot': 'blog-featured-link', '@click': 'controller.open(p.id)' }, [text('p.title')])]),
+        el('p', {}, [text('p.excerpt')]),
+        el('p', { 'data-slot': 'blog-featured-author' }, [el('span', { 'aria-hidden': 'true' }, [text('p.initials')]), text('p.author')]),
+      ])),
+      el('ul', { 'data-slot': 'blog-featured-side' }, [
+        each('p', 'state.side', 'p.id', el('li', { '--hue': 'p.hue', '--i': 'p.i' }, [
+          el('button', { type: 'button', 'data-slot': 'blog-featured-item', '@click': 'controller.feature(p.id)' }, [
+            el('span', { 'data-slot': 'blog-featured-thumb', 'aria-hidden': 'true' }),
+            el('span', {}, [el('small', {}, [text('p.category'), ' · ', text('p.read')]), el('b', {}, [text('p.title')])]),
+          ]),
+        ])),
+      ]),
+    ]),
+  ]),
+  demo: { imports: ['featuredPosts'], props: { heading: "'The uiverse journal'", subheading: "'Field notes on motion design, physics and shipping one library to six frameworks.'", posts: 'featuredPosts' }, events: { open: '`Opened ${e.id}`' } },
+})

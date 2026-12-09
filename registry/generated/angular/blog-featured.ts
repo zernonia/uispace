@@ -1,0 +1,76 @@
+// Generated from registry/blog-featured/blog-featured.spec.mjs: edit the spec, then run `pnpm generate`.
+// A blog front page: one post featured large beside the next few; choosing a side post brings it to the front with a cross-fade.
+
+import { afterNextRender, ChangeDetectorRef, Component, contentChild, DestroyRef, ElementRef, effect, inject, input, output, signal, TemplateRef } from '@angular/core'
+import { NgTemplateOutlet } from '@angular/common'
+import { createBlogFeatured, type FeaturedPost } from '@uiverse/core/blocks/blog-featured'
+
+@Component({
+  selector: 'uv-blog-featured',
+  imports: [NgTemplateOutlet],
+  host: { style: 'display: contents' },
+  template: `
+    <section data-slot="blog-featured" data-block [attr.data-visible]="state().visible ? '' : undefined">
+      <header data-slot="block-head">
+        <h2>{{ state().heading }}</h2>
+        <p>{{ state().subheading }}</p>
+      </header>
+      <div data-slot="blog-featured-grid">
+        @for (p of state().lead; track p.id) {
+          <article data-slot="blog-featured-lead" [style.--hue]="p.hue">
+            <div data-slot="blog-featured-cover" aria-hidden="true"><i></i><i></i><span>{{ p.category }}</span></div>
+            <p data-slot="blog-featured-meta">{{ p.category }} · {{ p.date }} · {{ p.read }}</p>
+            <h3>
+              <button type="button" data-slot="blog-featured-link" (click)="controller.open(p.id)">{{ p.title }}</button>
+            </h3>
+            <p>{{ p.excerpt }}</p>
+            <p data-slot="blog-featured-author">
+              <span aria-hidden="true">{{ p.initials }}</span>
+              {{ p.author }}
+            </p>
+          </article>
+        }
+        <ul data-slot="blog-featured-side">
+          @for (p of state().side; track p.id) {
+            <li [style.--hue]="p.hue" [style.--i]="p.i">
+              <button type="button" data-slot="blog-featured-item" (click)="controller.feature(p.id)">
+                <span data-slot="blog-featured-thumb" aria-hidden="true"></span>
+                <span>
+                  <small>{{ p.category }} · {{ p.read }}</small>
+                  <b>{{ p.title }}</b>
+                </span>
+              </button>
+            </li>
+          }
+        </ul>
+      </div>
+    </section>
+  `,
+})
+export class BlogFeatured {
+  readonly heading = input.required<string>()
+  readonly subheading = input<string>()
+  readonly posts = input.required<FeaturedPost[]>()
+  readonly open = output<{ id: string }>()
+
+  protected readonly controller = createBlogFeatured({
+    heading: undefined as unknown as string,
+    subheading: undefined,
+    posts: [] as FeaturedPost[],
+    onOpen: (event) => this.open.emit(event),
+  })
+  protected readonly state = signal(this.controller.getState())
+
+  constructor() {
+    const unsubscribe = this.controller.subscribe(() => this.state.set(this.controller.getState()))
+    const host: HTMLElement = inject(ElementRef).nativeElement
+    effect(() => this.controller.setHeading(this.heading()))
+    effect(() => this.controller.setSubheading(this.subheading()))
+    effect(() => this.controller.setPosts(this.posts()))
+    afterNextRender(() => this.controller.mount(host.querySelector<HTMLElement>('[data-slot="blog-featured"]')!))
+    inject(DestroyRef).onDestroy(() => {
+      unsubscribe()
+      this.controller.destroy()
+    })
+  }
+}

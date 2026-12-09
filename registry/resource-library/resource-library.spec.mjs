@@ -1,0 +1,33 @@
+import { defineComponent, el, text, each } from '../spec.mjs'
+
+export default defineComponent({
+  name: 'ResourceLibrary',
+  slug: 'resource-library',
+  block: 'Resources',
+  description: 'Guides, videos and templates under tabs with a sliding indicator; switching tabs lets the cards go and the new ones rise in.',
+  controller: { create: 'createResourceLibrary', from: '@uiverse/core/blocks/resource-library', types: ['Resource'] },
+  props: [
+    { name: 'heading', type: 'string', sync: 'setHeading' },
+    { name: 'subheading', type: 'string', sync: 'setSubheading', optional: true },
+    { name: 'resources', type: 'Resource[]', sync: 'setResources' },
+  ],
+  events: [{ name: 'open', type: '{ id: string }', option: 'onOpen' }],
+  slots: [],
+  mount: 'root',
+  template: el('section', { 'data-slot': 'resource-library', 'data-block': '', ref: 'root', ':data-visible': "state.visible ? '' : undefined" }, [
+    el('header', { 'data-slot': 'block-head' }, [el('h2', {}, [text('state.heading')]), el('p', {}, [text('state.subheading')])]),
+    el('div', { 'data-slot': 'resource-library-tabs', role: 'tablist', 'aria-label': 'Kind', '--at': 'state.at', '--n': 'state.count' }, [
+      each('t', 'state.tabs', 't.id', el('button', { type: 'button', role: 'tab', ':aria-selected': "t.on ? 'true' : 'false'", '@click': 'controller.tab(t.id)' }, [text('t.label')])),
+      el('span', { 'data-slot': 'resource-library-pill', 'aria-hidden': 'true' }),
+    ]),
+    el('ul', { 'data-slot': 'resource-library-grid', role: 'tabpanel' }, [
+      each('r', 'state.cards', 'r.key', el('li', { 'data-slot': 'resource-library-card', '--hue': 'r.hue', '--i': 'r.i', ':data-kind': 'r.kindId' }, [
+        el('div', { 'data-slot': 'resource-library-art', 'aria-hidden': 'true' }, [el('i')]),
+        el('small', {}, [text('r.kind'), ' · ', text('r.meta')]),
+        el('h3', {}, [el('button', { type: 'button', '@click': 'controller.open(r.id)' }, [text('r.title')])]),
+        el('p', {}, [text('r.text')]),
+      ])),
+    ]),
+  ]),
+  demo: { imports: ['resources'], props: { heading: "'Learn motion, one piece at a time'", subheading: "'Guides, recorded workshops and starter templates from the team.'", resources: 'resources' }, events: { open: '`Opened ${e.id}`' } },
+})

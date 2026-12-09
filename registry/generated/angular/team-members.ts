@@ -1,0 +1,65 @@
+// Generated from registry/team-members/team-members.spec.mjs: edit the spec, then run `pnpm generate`.
+// The team as cards dealt in one after another; each flips over to say what the person does and where they are.
+
+import { afterNextRender, ChangeDetectorRef, Component, contentChild, DestroyRef, ElementRef, effect, inject, input, output, signal, TemplateRef } from '@angular/core'
+import { NgTemplateOutlet } from '@angular/common'
+import { createTeamMembers, type Person } from '@uiverse/core/blocks/team-members'
+
+@Component({
+  selector: 'uv-team-members',
+  imports: [NgTemplateOutlet],
+  host: { style: 'display: contents' },
+  template: `
+    <section data-slot="team-members" data-block [attr.data-visible]="state().visible ? '' : undefined">
+      <header data-slot="block-head">
+        <h2>{{ state().heading }}</h2>
+        <p>{{ state().subheading }}</p>
+      </header>
+      <ul data-slot="team-members-grid">
+        @for (x of state().people; track x.id) {
+          <li data-slot="team-members-card" [attr.data-flipped]="x.flipped ? '' : undefined" [style.--i]="x.i" [style.--hue]="x.hue">
+            <button type="button" [attr.aria-pressed]="x.flipped ? 'true' : 'false'" [attr.aria-label]="x.label" (click)="controller.flip(x.id)">
+              <span data-slot="team-members-front">
+                <span data-slot="team-members-photo" aria-hidden="true"><i></i><b>{{ x.initials }}</b></span>
+                <b>{{ x.name }}</b>
+                <small>{{ x.role }}</small>
+              </span>
+              <span data-slot="team-members-back">
+                <b>{{ x.name }}</b>
+                <span>{{ x.bio }}</span>
+                @if (x.location) {
+                  <small>📍 {{ x.location }}</small>
+                }
+              </span>
+            </button>
+          </li>
+        }
+      </ul>
+    </section>
+  `,
+})
+export class TeamMembers {
+  readonly heading = input.required<string>()
+  readonly subheading = input<string>()
+  readonly people = input.required<Person[]>()
+
+  protected readonly controller = createTeamMembers({
+    heading: undefined as unknown as string,
+    subheading: undefined,
+    people: [] as Person[],
+  })
+  protected readonly state = signal(this.controller.getState())
+
+  constructor() {
+    const unsubscribe = this.controller.subscribe(() => this.state.set(this.controller.getState()))
+    const host: HTMLElement = inject(ElementRef).nativeElement
+    effect(() => this.controller.setHeading(this.heading()))
+    effect(() => this.controller.setSubheading(this.subheading()))
+    effect(() => this.controller.setPeople(this.people()))
+    afterNextRender(() => this.controller.mount(host.querySelector<HTMLElement>('[data-slot="team-members"]')!))
+    inject(DestroyRef).onDestroy(() => {
+      unsubscribe()
+      this.controller.destroy()
+    })
+  }
+}

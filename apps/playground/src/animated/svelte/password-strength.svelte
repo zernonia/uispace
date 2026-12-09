@@ -7,4 +7,4 @@
 
 </script>
 
-<PasswordStrength onchange={(e) => log(e.strong ? 'Strong password' : `Score ${e.score} of 4`)} />
+<PasswordStrength onscore={(e) => log(e.strong ? 'Strong password' : `Score ${e.score} of 4`)} />

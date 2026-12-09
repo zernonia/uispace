@@ -1,0 +1,75 @@
+<script lang="ts">
+  // Generated from registry/podcast-episodes/podcast-episodes.spec.mjs: edit the spec, then run `pnpm generate`.
+  // A podcast’s episodes: the latest leads large, and playing one lights an equaliser on its cover while its progress bar runs.
+  import { onMount, untrack, type Snippet } from 'svelte'
+  import { createPodcastEpisodes, type Episode } from '@uiverse/core/blocks/podcast-episodes'
+
+  let { show, heading, episodes, onplay }: {
+    show: string
+    heading?: string
+    episodes: Episode[]
+    onplay?: (event: { id: string; playing: boolean }) => void
+  } = $props()
+
+  const controller = createPodcastEpisodes({
+    show: untrack(() => show),
+    heading: untrack(() => heading),
+    episodes: untrack(() => episodes),
+    onPlay: (event) => onplay?.(event),
+  })
+  let state = $state.raw(controller.getState())
+  const unsubscribe = controller.subscribe(() => (state = controller.getState()))
+  let root: HTMLElement
+
+  $effect(() => controller.setShow(show))
+  $effect(() => controller.setHeading(heading))
+  $effect(() => controller.setEpisodes(episodes))
+  onMount(() => {
+    controller.mount(root)
+    return () => {
+      unsubscribe()
+      controller.destroy()
+    }
+  })
+</script>
+
+<section data-slot="podcast-episodes" data-block bind:this={root} data-visible={state.visible ? '' : undefined}>
+  <header data-slot="podcast-episodes-head">
+    <p data-slot="block-eyebrow">{state.show}</p>
+    <h2>{state.heading}</h2>
+  </header>
+  {#each state.lead as e (e.id)}
+    <article data-slot="podcast-episodes-lead" data-playing={e.on ? '' : undefined} style:--hue={e.hue}>
+      <div data-slot="podcast-episodes-cover">
+        <b>{e.number}</b>
+        <span data-slot="podcast-episodes-eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      </div>
+      <div data-slot="podcast-episodes-body">
+        <small>{e.no} · {e.date}</small>
+        <h3>{e.title}</h3>
+        <p>{e.text}</p>
+        <div data-slot="podcast-episodes-bar">
+          <button type="button" data-slot="podcast-episodes-play" aria-pressed={e.on ? 'true' : 'false'} aria-label={e.label} onclick={() => controller.toggle(e.id)}><i aria-hidden="true"></i></button>
+          <span data-slot="podcast-episodes-progress" style:--pct={e.pct}></span>
+          <small>{e.time}</small>
+        </div>
+      </div>
+    </article>
+  {/each}
+  <ol data-slot="podcast-episodes-list">
+    {#each state.rest as e (e.id)}
+      <li data-playing={e.on ? '' : undefined} style:--hue={e.hue} style:--i={e.i}>
+        <div data-slot="podcast-episodes-thumb">
+          <b>{e.number}</b>
+          <span data-slot="podcast-episodes-eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        </div>
+        <div data-slot="podcast-episodes-row">
+          <b>{e.title}</b>
+          <small>{e.date} · {e.time}</small>
+          <span data-slot="podcast-episodes-progress" style:--pct={e.pct}></span>
+        </div>
+        <button type="button" data-slot="podcast-episodes-play" aria-pressed={e.on ? 'true' : 'false'} aria-label={e.label} onclick={() => controller.toggle(e.id)}><i aria-hidden="true"></i></button>
+      </li>
+    {/each}
+  </ol>
+</section>

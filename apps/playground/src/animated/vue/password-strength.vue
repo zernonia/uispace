@@ -8,5 +8,5 @@ const log = useLog()
 </script>
 
 <template>
-  <PasswordStrength @change="(e) => log(e.strong ? 'Strong password' : `Score ${e.score} of 4`)" />
+  <PasswordStrength @score="(e) => log(e.strong ? 'Strong password' : `Score ${e.score} of 4`)" />
 </template>

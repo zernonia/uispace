@@ -1,0 +1,54 @@
+import { defineComponent, el, text, each, when } from '../spec.mjs'
+
+export default defineComponent({
+  name: 'DashboardOrders',
+  slug: 'dashboard-orders',
+  block: 'Dashboard',
+  description: 'Recent orders: status tabs with counts, sortable totals and dates, and rows that open in place to show what was bought, with a refund.',
+  controller: { create: 'createDashboardOrders', from: '@uiverse/core/blocks/dashboard-orders', types: ['Order'] },
+  props: [
+    { name: 'heading', type: 'string', sync: 'setHeading', optional: true },
+    { name: 'orders', type: 'Order[]', sync: 'setOrders' },
+    { name: 'currency', type: 'string', sync: 'setCurrency', optional: true },
+  ],
+  events: [{ name: 'refund', type: '{ id: string }', option: 'onRefund' }],
+  slots: [],
+  mount: 'root',
+  template: el('section', { 'data-slot': 'dashboard-orders', 'data-block': '', ref: 'root', ':data-visible': "state.visible ? '' : undefined" }, [
+    el('div', { 'data-slot': 'dashboard-orders-card' }, [
+      el('header', { 'data-slot': 'dashboard-orders-head' }, [
+        el('h2', {}, [text('state.heading')]),
+        el('div', { 'data-slot': 'dashboard-orders-tabs', role: 'tablist', 'aria-label': 'Status' }, [
+          each('t', 'state.tabs', 't.id', el('button', { type: 'button', role: 'tab', ':aria-selected': "t.on ? 'true' : 'false'", '@click': 'controller.status(t.id)' }, [text('t.label'), el('small', {}, [text('t.n')])])),
+        ]),
+      ]),
+      el('div', { 'data-slot': 'dashboard-orders-table', role: 'table', 'aria-label': 'Orders' }, [
+        el('div', { 'data-slot': 'dashboard-orders-row', 'data-head': '', role: 'row' }, [
+          el('span', { role: 'columnheader' }, ['Order']),
+          el('span', { role: 'columnheader' }, ['Customer']),
+          el('span', { role: 'columnheader' }, ['Status']),
+          el('span', { role: 'columnheader', ':aria-sort': 'state.sortDate' }, [el('button', { type: 'button', 'data-slot': 'dashboard-orders-sort', '@click': "controller.sort('date')" }, ['Date'])]),
+          el('span', { role: 'columnheader', ':aria-sort': 'state.sortTotal' }, [el('button', { type: 'button', 'data-slot': 'dashboard-orders-sort', '@click': "controller.sort('total')" }, ['Total'])]),
+        ]),
+        each('o', 'state.rows', 'o.id', el('div', { 'data-slot': 'dashboard-orders-group', role: 'rowgroup', '--i': 'o.i', ':data-open': "o.open ? '' : undefined" }, [
+          el('div', { 'data-slot': 'dashboard-orders-row', role: 'row', '@click': 'controller.toggle(o.id)' }, [
+            el('span', { role: 'cell' }, [el('button', { type: 'button', 'data-slot': 'dashboard-orders-id', ':aria-expanded': "o.open ? 'true' : 'false'" }, ['#', text('o.id')])]),
+            el('span', { role: 'cell', 'data-slot': 'dashboard-orders-who' }, [el('i', { 'aria-hidden': 'true' }, [text('o.initials')]), el('span', {}, [el('b', {}, [text('o.customer')]), el('small', {}, [text('o.email')])])]),
+            el('span', { role: 'cell' }, [el('span', { 'data-slot': 'dashboard-orders-status', ':data-status': 'o.status' }, [text('o.word')])]),
+            el('span', { role: 'cell', 'data-slot': 'dashboard-orders-date' }, [text('o.date')]),
+            el('span', { role: 'cell', 'data-slot': 'dashboard-orders-total' }, [text('o.money')]),
+          ]),
+          when('o.open', el('div', { 'data-slot': 'dashboard-orders-detail', role: 'row' }, [
+            el('div', { role: 'cell' }, [
+              el('small', {}, [text('o.count')]),
+              el('ul', {}, [each('it', 'o.list', 'it.id', el('li', {}, [text('it.t')]))]),
+              when('o.canRefund', el('button', { type: 'button', 'data-slot': 'button', 'data-variant': 'outline', 'data-size': 'sm', '@click': 'controller.refund(o.id)' }, ['Refund'])),
+            ]),
+          ])),
+        ])),
+        when('state.empty', el('p', { 'data-slot': 'dashboard-orders-empty' }, ['No orders with this status.'])),
+      ]),
+    ]),
+  ]),
+  demo: { imports: ['orders'], props: { orders: 'orders' }, events: { refund: '`Refunded #${e.id}`' } },
+})

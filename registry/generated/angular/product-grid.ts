@@ -1,0 +1,91 @@
+// Generated from registry/product-grid/product-grid.spec.mjs: edit the spec, then run `pnpm generate`.
+// A shop grid with category chips and a sort; cards lift with a quick-add sliding up and a heart to save, and settle into place when sorted.
+
+import { afterNextRender, ChangeDetectorRef, Component, contentChild, DestroyRef, ElementRef, effect, inject, input, output, signal, TemplateRef } from '@angular/core'
+import { NgTemplateOutlet } from '@angular/common'
+import { createProductGrid, type ShopItem } from '@uiverse/core/blocks/product-grid'
+
+@Component({
+  selector: 'uv-product-grid',
+  imports: [NgTemplateOutlet],
+  host: { style: 'display: contents' },
+  template: `
+    <section data-slot="product-grid" data-block [attr.data-visible]="state().visible ? '' : undefined">
+      <header data-slot="product-grid-head">
+        <div>
+          <h2>{{ state().heading }}</h2>
+          <p>{{ state().subheading }}</p>
+        </div>
+        <div data-slot="product-grid-sort" role="radiogroup" aria-label="Sort">
+          @for (s of state().sorts; track s.id) {
+            <button type="button" role="radio" [attr.aria-checked]="s.on ? 'true' : 'false'" (click)="controller.sort(s.id)">{{ s.label }}</button>
+          }
+        </div>
+      </header>
+      <div data-slot="product-grid-bar">
+        <div data-slot="product-grid-cats" role="radiogroup" aria-label="Category">
+          @for (c of state().cats; track c.id) {
+            <button type="button" role="radio" [attr.aria-checked]="c.on ? 'true' : 'false'" (click)="controller.cat(c.id)">{{ c.label }}</button>
+          }
+        </div>
+        <small aria-live="polite">{{ state().count }}</small>
+      </div>
+      <ul data-slot="product-grid-list">
+        @for (x of state().items; track x.key) {
+          <li data-slot="product-grid-card" [style.--i]="x.i" [style.--hue]="x.hue">
+            <div data-slot="product-grid-media">
+              <i aria-hidden="true"></i>
+              @if (x.badge) {
+                <span data-slot="product-grid-badge">{{ x.badge }}</span>
+              }
+              <button type="button" data-slot="product-grid-save" [attr.aria-pressed]="x.saved ? 'true' : 'false'" [attr.aria-label]="x.saveLabel" (click)="controller.save(x.id)"></button>
+              <button type="button" data-slot="product-grid-add" [attr.data-added]="x.added ? '' : undefined" (click)="controller.add(x.id)">{{ x.addLabel }}</button>
+            </div>
+            <div data-slot="product-grid-body">
+              <span>
+                <b>{{ x.name }}</b>
+                <small>
+                  {{ x.category }}
+                  @if (x.stars) {
+                    <span> · {{ x.stars }}</span>
+                  }
+                </small>
+              </span>
+              <b>{{ x.money }}</b>
+            </div>
+          </li>
+        }
+      </ul>
+    </section>
+  `,
+})
+export class ProductGrid {
+  readonly heading = input.required<string>()
+  readonly subheading = input<string>()
+  readonly items = input.required<ShopItem[]>()
+  readonly currency = input<string>()
+  readonly add = output<{ id: string }>()
+
+  protected readonly controller = createProductGrid({
+    heading: undefined as unknown as string,
+    subheading: undefined,
+    items: [] as ShopItem[],
+    currency: undefined,
+    onAdd: (event) => this.add.emit(event),
+  })
+  protected readonly state = signal(this.controller.getState())
+
+  constructor() {
+    const unsubscribe = this.controller.subscribe(() => this.state.set(this.controller.getState()))
+    const host: HTMLElement = inject(ElementRef).nativeElement
+    effect(() => this.controller.setHeading(this.heading()))
+    effect(() => this.controller.setSubheading(this.subheading()))
+    effect(() => this.controller.setItems(this.items()))
+    effect(() => this.controller.setCurrency(this.currency()))
+    afterNextRender(() => this.controller.mount(host.querySelector<HTMLElement>('[data-slot="product-grid"]')!))
+    inject(DestroyRef).onDestroy(() => {
+      unsubscribe()
+      this.controller.destroy()
+    })
+  }
+}

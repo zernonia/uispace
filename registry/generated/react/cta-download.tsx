@@ -1,0 +1,64 @@
+'use client'
+// Generated from registry/cta-download/cta-download.spec.mjs: edit the spec, then run `pnpm generate`.
+// A download call to action: choose the platform and the button fills like a progress bar before saying the download started, beside a floating app icon.
+import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from 'react'
+import { createCtaDownload, type Platform } from '@uiverse/core/blocks/cta-download'
+
+export interface CtaDownloadProps {
+  heading: string
+  subheading?: string
+  app?: string
+  version?: string
+  platforms: Platform[]
+  onDownload?: (event: { platform: string }) => void
+}
+
+export function CtaDownload(props: CtaDownloadProps) {
+  const [controller] = useState(() => createCtaDownload({ heading: props.heading, subheading: props.subheading, app: props.app, version: props.version, platforms: props.platforms }))
+  const state = useSyncExternalStore(controller.subscribe, controller.getState, controller.getState)
+  const root = useRef<HTMLElementTagNameMap['section']>(null)
+
+  // Latest handlers on every render, so callers can pass inline functions.
+  useEffect(() => {
+    controller.setOptions({ onDownload: props.onDownload })
+  })
+  useEffect(() => controller.setHeading(props.heading), [controller, props.heading])
+  useEffect(() => controller.setSubheading(props.subheading), [controller, props.subheading])
+  useEffect(() => controller.setApp(props.app), [controller, props.app])
+  useEffect(() => controller.setVersion(props.version), [controller, props.version])
+  useEffect(() => controller.setPlatforms(props.platforms), [controller, props.platforms])
+  useEffect(() => {
+    controller.mount(root.current!)
+    return () => controller.destroy()
+  }, [controller])
+
+  return (
+    <section data-slot="cta-download" data-block="" ref={root} data-visible={state.visible ? '' : undefined}>
+      <div data-slot="cta-download-panel">
+        <div data-slot="cta-download-icon" aria-hidden="true"><b>{state.mark}</b></div>
+        <div data-slot="cta-download-copy">
+          <h2>{state.heading}</h2>
+          <p>{state.subheading}</p>
+          <div data-slot="cta-download-platforms" role="radiogroup" aria-label="Platform">
+            {state.platforms.map((x) => (
+              <button key={x.id} type="button" role="radio" aria-checked={x.on ? 'true' : 'false'} onClick={() => controller.choose(x.id)}>{x.label}</button>
+            ))}
+          </div>
+          <button type="button" data-slot="cta-download-button" data-busy={state.busy ? '' : undefined} data-done={state.done ? '' : undefined} onClick={() => controller.download()}>
+            <i aria-hidden="true"></i>
+            <span aria-live="polite">{state.label}</span>
+          </button>
+          <small data-slot="cta-download-meta">
+            {state.app}
+            {state.version ? (
+              <span>{' '}{state.version}</span>
+            ) : null}
+            {state.detail ? (
+              <span>{' · '}{state.detail}</span>
+            ) : null}
+          </small>
+        </div>
+      </div>
+    </section>
+  )
+}

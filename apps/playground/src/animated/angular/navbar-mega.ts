@@ -1,0 +1,20 @@
+// Generated from the spec demo: edit registry spec, then run `pnpm generate`.
+import { Component } from '@angular/core'
+import { NavbarMega } from '@registry/angular/navbar-mega'
+import { useLog } from '../../components/angular/log'
+import { megaMenus } from '../items'
+
+@Component({
+  selector: 'demo-navbar-mega',
+  imports: [NavbarMega],
+  template: `
+    <uv-navbar-mega [brand]="'uiverse'" [menus]="megaMenus" [links]="['Pricing', 'Blog']" [cta]="'Get Pro'" (navigate)="onNavigate($event)"></uv-navbar-mega>
+  `,
+})
+export class Example {
+  protected readonly megaMenus = megaMenus
+  protected readonly log = useLog()
+  protected onNavigate(e: any) {
+    this.log(`Go to ${e.id}`)
+  }
+}

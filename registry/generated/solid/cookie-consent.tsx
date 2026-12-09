@@ -36,7 +36,7 @@ export function CookieConsent(props: CookieConsentProps) {
   return (
     <section data-slot="cookie-consent" data-block="" ref={root}>
       <Show when={!state().decided} fallback={<p data-slot="cookie-consent-saved" role="status">
-        Your cookie choices are saved. 
+        {'Your cookie choices are saved. '}
         <button type="button" onClick={() => controller.reopen()}>Change them</button>
       </p>}>
         <div data-slot="cookie-consent-card" role="region" aria-label={state().title} data-leaving={state().leaving ? '' : undefined} data-open={state().open ? '' : undefined}>

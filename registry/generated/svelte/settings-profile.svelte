@@ -1,0 +1,71 @@
+<script lang="ts">
+  // Generated from registry/settings-profile/settings-profile.spec.mjs: edit the spec, then run `pnpm generate`.
+  // A profile form: any edit brings up a bar from the bottom with Reset and Save, saving flashes a tick, and the avatar’s colour comes from swatches.
+  import { onMount, untrack, type Snippet } from 'svelte'
+  import { createSettingsProfile, type Profile } from '@uiverse/core/blocks/settings-profile'
+
+  let { profile, hues, onsave }: {
+    profile: Profile
+    hues?: number[]
+    onsave?: (event: Profile) => void
+  } = $props()
+
+  const controller = createSettingsProfile({
+    profile: untrack(() => profile),
+    hues: untrack(() => hues),
+    onSave: (event) => onsave?.(event),
+  })
+  let state = $state.raw(controller.getState())
+  const unsubscribe = controller.subscribe(() => (state = controller.getState()))
+  let root: HTMLElement
+
+  $effect(() => controller.setProfile(profile))
+  $effect(() => controller.setHues(hues))
+  onMount(() => {
+    controller.mount(root)
+    return () => {
+      unsubscribe()
+      controller.destroy()
+    }
+  })
+</script>
+
+<section data-slot="settings-profile" data-block bind:this={root} data-visible={state.visible ? '' : undefined}>
+  <form data-slot="settings-profile-card" data-dirty={state.dirty ? '' : undefined}>
+    <header>
+      <h2>Profile</h2>
+      <p>How others see you across the workspace.</p>
+    </header>
+    <div data-slot="settings-profile-avatar">
+      <span data-slot="settings-profile-face" aria-hidden="true" style:--hue={state.hue}>{state.initials}</span>
+      <div>
+        <b>{state.shown}</b>
+        <div data-slot="settings-profile-hues" role="radiogroup" aria-label="Avatar colour">
+          {#each state.hues as h (h.id)}
+            <button type="button" role="radio" aria-checked={h.on ? 'true' : 'false'} aria-label={h.label} onclick={() => controller.hue(h.h)} style:--hue={h.h}></button>
+          {/each}
+        </div>
+      </div>
+    </div>
+    <div data-slot="settings-profile-fields">
+      <label data-slot="settings-profile-field"><span>Name</span><input name="name" autocomplete="name" /></label>
+      <label data-slot="settings-profile-field">
+        <span>Username</span>
+        <span data-slot="settings-profile-at"><i>@</i><input name="username" autocomplete="username" /></span>
+      </label>
+      <label data-slot="settings-profile-field">
+        <span>Email</span>
+        <input name="email" type="email" autocomplete="email" />
+      </label>
+      <label data-slot="settings-profile-field" data-wide><span>Bio</span><textarea name="bio"></textarea></label>
+    </div>
+    <div data-slot="settings-profile-bar" role="region" aria-label="Unsaved changes">
+      <span>You have unsaved changes</span>
+      <button type="button" data-slot="button" data-variant="ghost" data-size="sm" onclick={() => controller.reset()}>Reset</button>
+      <button type="button" data-slot="button" data-variant="solid" data-size="sm" onclick={() => controller.save()}>Save</button>
+    </div>
+    {#if state.saved}
+      <p data-slot="settings-profile-saved" role="status"><i aria-hidden="true"></i>Profile saved</p>
+    {/if}
+  </form>
+</section>

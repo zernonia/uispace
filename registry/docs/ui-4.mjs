@@ -66,7 +66,7 @@ export default {
     intro: ['A new-password field that scores the password as it is typed: a four-part meter fills and turns from red to green, and each rule ticks off as it is met.'],
     a11y: ['The input has `autocomplete="new-password"`, so password managers offer to generate one.', 'The strength word is a polite live region; the show-password button is a toggle.'],
     props: { label: ["'Password'", 'The field’s label.'], minLength: ['12', 'The length rule.'] },
-    events: { change: 'As the password changes, with its score (0 to 4).' },
+    events: { score: 'As the password changes, with its `score` (0 to 4) and whether it is `strong`.' },
     faq: [['Is this real security?', 'It nudges people toward longer, varied passwords. Check strength and breaches on the server too.']],
     pairs: ['password-input', 'field', 'signup-steps'],
     related: ['password-input', 'otp-input', 'login-card'],

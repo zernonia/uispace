@@ -1,0 +1,89 @@
+'use client'
+// Generated from registry/onboarding-welcome/onboarding-welcome.spec.mjs: edit the spec, then run `pnpm generate`.
+// A three-step welcome: what you do, what you are here for, then a ready screen; steps slide sideways under a progress bar and the end bursts into dots.
+import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from 'react'
+import { createOnboardingWelcome, type Choice } from '@uiverse/core/blocks/onboarding-welcome'
+
+export interface OnboardingWelcomeProps {
+  product?: string
+  roles: Choice[]
+  interests: Choice[]
+  onFinish?: (event: { role: string; interests: string[] }) => void
+}
+
+export function OnboardingWelcome(props: OnboardingWelcomeProps) {
+  const [controller] = useState(() => createOnboardingWelcome({ product: props.product, roles: props.roles, interests: props.interests }))
+  const state = useSyncExternalStore(controller.subscribe, controller.getState, controller.getState)
+  const root = useRef<HTMLElementTagNameMap['section']>(null)
+
+  // Latest handlers on every render, so callers can pass inline functions.
+  useEffect(() => {
+    controller.setOptions({ onFinish: props.onFinish })
+  })
+  useEffect(() => controller.setProduct(props.product), [controller, props.product])
+  useEffect(() => controller.setRoles(props.roles), [controller, props.roles])
+  useEffect(() => controller.setInterests(props.interests), [controller, props.interests])
+  useEffect(() => {
+    controller.mount(root.current!)
+    return () => controller.destroy()
+  }, [controller])
+
+  return (
+    <section data-slot="onboarding-welcome" data-block="" ref={root} data-visible={state.visible ? '' : undefined}>
+      <div data-slot="onboarding-welcome-card" data-last={state.last ? '' : undefined}>
+        <div data-slot="onboarding-welcome-top">
+          <span data-slot="onboarding-welcome-progress" role="progressbar" aria-valuemin={1} aria-valuemax={3} aria-label="Progress" aria-valuenow={state.step + 1} style={{ '--pct': state.pct } as CSSProperties}></span>
+          <small>{state.count}</small>
+        </div>
+        <div data-slot="onboarding-welcome-viewport">
+          <div data-slot="onboarding-welcome-track" style={{ '--shift': state.shift } as CSSProperties}>
+            <div data-slot="onboarding-welcome-step" aria-hidden={state.step !== 0 ? 'true' : undefined}>
+              <h2>{'Welcome to '}{state.product}. What do you do?</h2>
+              <p>We’ll tune examples and templates to fit.</p>
+              <div data-slot="onboarding-welcome-chips" role="radiogroup" aria-label="Role">
+                {state.roles.map((r) => (
+                  <button key={r.id} type="button" role="radio" aria-checked={r.on ? 'true' : 'false'} onClick={() => controller.role(r.id)} style={{ '--i': r.i } as CSSProperties}>
+                    {r.emoji ? (
+                      <span aria-hidden="true">{r.emoji}</span>
+                    ) : null}
+                    {r.label}
+                  </button>
+                ))}
+              </div>
+            </div>
+            <div data-slot="onboarding-welcome-step" aria-hidden={state.step !== 1 ? 'true' : undefined}>
+              <h2>What are you building?</h2>
+              <p>{'Pick as many as you like. '}<b>{state.picked}</b></p>
+              <div data-slot="onboarding-welcome-chips" role="group" aria-label="Interests">
+                {state.interests.map((x) => (
+                  <button key={x.id} type="button" role="checkbox" aria-checked={x.on ? 'true' : 'false'} onClick={() => controller.interest(x.id)} style={{ '--i': x.i } as CSSProperties}>
+                    {x.emoji ? (
+                      <span aria-hidden="true">{x.emoji}</span>
+                    ) : null}
+                    {x.label}
+                  </button>
+                ))}
+              </div>
+            </div>
+            <div data-slot="onboarding-welcome-step" data-done="" aria-hidden={state.step !== 2 ? 'true' : undefined}>
+              <span data-slot="onboarding-welcome-burst" aria-hidden="true">
+                {state.dots.map((d) => (
+                  <i key={d.id} style={{ '--i': d.i, '--hue': d.hue } as CSSProperties}></i>
+                ))}
+              </span>
+              <h2>You’re all set</h2>
+              <p>{'We picked starters for '}{state.summary}.</p>
+              <button type="button" data-slot="button" data-variant="ghost" data-size="sm" onClick={() => controller.restart()}>Start over</button>
+            </div>
+          </div>
+        </div>
+        {!state.last ? (
+          <div data-slot="onboarding-welcome-nav">
+            <button type="button" data-slot="button" data-variant="ghost" disabled={state.first} onClick={() => controller.back()}>Back</button>
+            <button type="button" data-slot="button" data-variant="solid" disabled={!state.canNext} onClick={() => controller.next()}>{state.next}</button>
+          </div>
+        ) : null}
+      </div>
+    </section>
+  )
+}

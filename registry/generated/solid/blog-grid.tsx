@@ -52,12 +52,12 @@ export function BlogGrid(props: BlogGridProps) {
             <li data-slot="blog-grid-card" style={{ '--i': p$().index, '--hue': p$().hue }}>
               <div data-slot="blog-grid-cover" aria-hidden="true"><span>{p$().category}</span></div>
               <div data-slot="blog-grid-body">
-                <p data-slot="blog-grid-meta">{p$().when} · {p$().read}</p>
+                <p data-slot="blog-grid-meta">{p$().when}{' · '}{p$().read}</p>
                 <h3>
                   <button type="button" data-slot="blog-grid-link" onClick={() => controller.open(p$().id)}>{p$().title}</button>
                 </h3>
                 <p data-slot="blog-grid-excerpt">{p$().excerpt}</p>
-                <p data-slot="blog-grid-author">By {p$().author}</p>
+                <p data-slot="blog-grid-author">{'By '}{p$().author}</p>
               </div>
             </li>
           )}

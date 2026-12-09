@@ -9,7 +9,7 @@ export default defineComponent({
     { name: 'label', type: 'string', sync: 'setLabel', optional: true },
     { name: 'minLength', type: 'number', sync: 'setMinLength', optional: true },
   ],
-  events: [{ name: 'change', type: '{ score: number; strong: boolean }', option: 'onChange' }],
+  events: [{ name: 'score', type: '{ score: number; strong: boolean }', option: 'onScore' }],
   slots: [],
   mount: 'root',
   template: el('div', { 'data-slot': 'password-strength', ref: 'root', ':data-score': 'state.score' }, [
@@ -26,5 +26,5 @@ export default defineComponent({
       each('r', 'state.rules', 'r.id', el('li', { ':data-met': "r.met ? '' : undefined", '--i': 'r.i' }, [text('r.text')])),
     ]),
   ]),
-  demo: { events: { change: "e.strong ? 'Strong password' : `Score ${e.score} of 4`" } },
+  demo: { events: { score: "e.strong ? 'Strong password' : `Score ${e.score} of 4`" } },
 })

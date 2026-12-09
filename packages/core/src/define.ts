@@ -63,6 +63,10 @@ export function define<P extends object, L extends object, V extends object, A e
   }
   const stops: (() => void)[] = []
   const actions = def.actions?.(ctx) ?? ({} as A)
+  // An action named like a store or lifecycle method would silently replace it.
+  for (const name of ['getState', 'subscribe', 'set', 'mount', 'setOptions', 'destroy']) {
+    if (name in actions) throw new Error(`define: an action cannot be called "${name}"`)
+  }
   return {
     ...(s as Store<V & { visible: boolean }>),
     ...(setters as Setters<P>),

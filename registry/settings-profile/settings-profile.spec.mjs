@@ -1,0 +1,45 @@
+import { defineComponent, el, text, each, when } from '../spec.mjs'
+
+const field = (name, label, attrs = {}) => el('label', { 'data-slot': 'settings-profile-field' }, [el('span', {}, [label]), el('input', { name, ...attrs })])
+
+export default defineComponent({
+  name: 'SettingsProfile',
+  slug: 'settings-profile',
+  block: 'Settings',
+  description: 'A profile form: any edit brings up a bar from the bottom with Reset and Save, saving flashes a tick, and the avatar’s colour comes from swatches.',
+  controller: { create: 'createSettingsProfile', from: '@uiverse/core/blocks/settings-profile', types: ['Profile'] },
+  props: [
+    { name: 'profile', type: 'Profile', sync: 'setProfile' },
+    { name: 'hues', type: 'number[]', sync: 'setHues', optional: true },
+  ],
+  events: [{ name: 'save', type: 'Profile', option: 'onSave' }],
+  slots: [],
+  mount: 'root',
+  template: el('section', { 'data-slot': 'settings-profile', 'data-block': '', ref: 'root', ':data-visible': "state.visible ? '' : undefined" }, [
+    el('form', { 'data-slot': 'settings-profile-card', ':data-dirty': "state.dirty ? '' : undefined" }, [
+      el('header', {}, [el('h2', {}, ['Profile']), el('p', {}, ['How others see you across the workspace.'])]),
+      el('div', { 'data-slot': 'settings-profile-avatar' }, [
+        el('span', { 'data-slot': 'settings-profile-face', '--hue': 'state.hue', 'aria-hidden': 'true' }, [text('state.initials')]),
+        el('div', {}, [
+          el('b', {}, [text('state.shown')]),
+          el('div', { 'data-slot': 'settings-profile-hues', role: 'radiogroup', 'aria-label': 'Avatar colour' }, [
+            each('h', 'state.hues', 'h.id', el('button', { type: 'button', role: 'radio', '--hue': 'h.h', ':aria-checked': "h.on ? 'true' : 'false'", ':aria-label': 'h.label', '@click': 'controller.hue(h.h)' })),
+          ]),
+        ]),
+      ]),
+      el('div', { 'data-slot': 'settings-profile-fields' }, [
+        field('name', 'Name', { autocomplete: 'name' }),
+        el('label', { 'data-slot': 'settings-profile-field' }, [el('span', {}, ['Username']), el('span', { 'data-slot': 'settings-profile-at' }, [el('i', {}, ['@']), el('input', { name: 'username', autocomplete: 'username' })])]),
+        field('email', 'Email', { type: 'email', autocomplete: 'email' }),
+        el('label', { 'data-slot': 'settings-profile-field', 'data-wide': '' }, [el('span', {}, ['Bio']), el('textarea', { name: 'bio' })]),
+      ]),
+      el('div', { 'data-slot': 'settings-profile-bar', role: 'region', 'aria-label': 'Unsaved changes' }, [
+        el('span', {}, ['You have unsaved changes']),
+        el('button', { type: 'button', 'data-slot': 'button', 'data-variant': 'ghost', 'data-size': 'sm', '@click': 'controller.reset()' }, ['Reset']),
+        el('button', { type: 'button', 'data-slot': 'button', 'data-variant': 'solid', 'data-size': 'sm', '@click': 'controller.save()' }, ['Save']),
+      ]),
+      when('state.saved', el('p', { 'data-slot': 'settings-profile-saved', role: 'status' }, [el('i', { 'aria-hidden': 'true' }), 'Profile saved'])),
+    ]),
+  ]),
+  demo: { imports: ['profile'], props: { profile: 'profile' }, events: { save: '`Saved ${e.name}`' } },
+})

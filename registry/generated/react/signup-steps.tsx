@@ -92,7 +92,7 @@ export function SignupSteps(props: SignupStepsProps) {
         ) : (
           <div data-slot="signup-steps-done" role="status">
             <span data-slot="signup-steps-check" aria-hidden="true"></span>
-            <h3>Welcome, {state.name}</h3>
+            <h3>{'Welcome, '}{state.name}</h3>
             <p>
               Your account is ready. We sent a link to confirm your email.
             </p>

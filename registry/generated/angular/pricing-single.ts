@@ -1,0 +1,92 @@
+// Generated from registry/pricing-single/pricing-single.spec.mjs: edit the spec, then run `pnpm generate`.
+// One plan priced per seat: a monthly or yearly switch, a seat stepper and a total that follows, with what is included ticking in.
+
+import { afterNextRender, ChangeDetectorRef, Component, contentChild, DestroyRef, ElementRef, effect, inject, input, output, signal, TemplateRef } from '@angular/core'
+import { NgTemplateOutlet } from '@angular/common'
+import { createPricingSingle } from '@uiverse/core/blocks/pricing-single'
+
+@Component({
+  selector: 'uv-pricing-single',
+  imports: [NgTemplateOutlet],
+  host: { style: 'display: contents' },
+  template: `
+    <section data-slot="pricing-single" data-block [attr.data-visible]="state().visible ? '' : undefined">
+      <div data-slot="pricing-single-card">
+        <div data-slot="pricing-single-main">
+          <h2>{{ state().plan }}</h2>
+          <p>{{ state().text }}</p>
+          <div data-slot="pricing-single-period" role="radiogroup" aria-label="Billing period">
+            <button type="button" role="radio" [attr.aria-checked]="state().yearly ? 'false' : 'true'" (click)="controller.period(false)">Monthly</button>
+            <button type="button" role="radio" [attr.aria-checked]="state().yearly ? 'true' : 'false'" (click)="controller.period(true)">
+              Yearly
+              @if (state().save) {
+                <em>{{ state().save }}</em>
+              }
+            </button>
+          </div>
+          <ul data-slot="pricing-single-features">
+            @for (f of state().features; track f.id) {
+              <li [style.--i]="f.i">{{ f.f }}</li>
+            }
+          </ul>
+        </div>
+        <div data-slot="pricing-single-side">
+          <p data-slot="pricing-single-per"><b>{{ state().per }}</b><small> per seat / month</small></p>
+          <div data-slot="pricing-single-seats">
+            <span>Seats</span>
+            <div>
+              <button type="button" aria-label="Fewer seats" [disabled]="state().fewest" (click)="controller.seats(-1)">−</button>
+              <output aria-live="polite">{{ state().seats }}</output>
+              <button type="button" aria-label="More seats" (click)="controller.seats(1)">+</button>
+            </div>
+          </div>
+          <p data-slot="pricing-single-total">
+            <span>Total</span>
+            <b aria-live="polite">{{ state().total }}<small> / mo</small></b>
+          </p>
+          <small data-slot="pricing-single-billed">{{ state().billed }}</small>
+          <button type="button" data-slot="button" data-variant="solid" (click)="controller.choose()">Start free trial</button>
+        </div>
+      </div>
+    </section>
+  `,
+})
+export class PricingSingle {
+  readonly plan = input.required<string>()
+  readonly text = input<string>()
+  readonly monthly = input.required<number>()
+  readonly yearly = input.required<number>()
+  readonly currency = input<string>()
+  readonly features = input.required<string[]>()
+  readonly minSeats = input<number>()
+  readonly choose = output<{ seats: number; yearly: boolean; total: number }>()
+
+  protected readonly controller = createPricingSingle({
+    plan: undefined as unknown as string,
+    text: undefined,
+    monthly: undefined as unknown as number,
+    yearly: undefined as unknown as number,
+    currency: undefined,
+    features: [] as string[],
+    minSeats: undefined,
+    onChoose: (event) => this.choose.emit(event),
+  })
+  protected readonly state = signal(this.controller.getState())
+
+  constructor() {
+    const unsubscribe = this.controller.subscribe(() => this.state.set(this.controller.getState()))
+    const host: HTMLElement = inject(ElementRef).nativeElement
+    effect(() => this.controller.setPlan(this.plan()))
+    effect(() => this.controller.setText(this.text()))
+    effect(() => this.controller.setMonthly(this.monthly()))
+    effect(() => this.controller.setYearly(this.yearly()))
+    effect(() => this.controller.setCurrency(this.currency()))
+    effect(() => this.controller.setFeatures(this.features()))
+    effect(() => this.controller.setMinSeats(this.minSeats()))
+    afterNextRender(() => this.controller.mount(host.querySelector<HTMLElement>('[data-slot="pricing-single"]')!))
+    inject(DestroyRef).onDestroy(() => {
+      unsubscribe()
+      this.controller.destroy()
+    })
+  }
+}

@@ -708,6 +708,126 @@
     "./browser-tabs": {
       "types": "./dist/components/browser-tabs.d.ts",
       "import": "./dist/components/browser-tabs.js"
+    },
+    "./blocks/hero-waitlist": {
+      "types": "./dist/blocks/hero-waitlist.d.ts",
+      "import": "./dist/blocks/hero-waitlist.js"
+    },
+    "./blocks/hero-app": {
+      "types": "./dist/blocks/hero-app.d.ts",
+      "import": "./dist/blocks/hero-app.js"
+    },
+    "./blocks/hero-search": {
+      "types": "./dist/blocks/hero-search.d.ts",
+      "import": "./dist/blocks/hero-search.js"
+    },
+    "./blocks/features-scroll": {
+      "types": "./dist/blocks/features-scroll.d.ts",
+      "import": "./dist/blocks/features-scroll.js"
+    },
+    "./blocks/features-compare": {
+      "types": "./dist/blocks/features-compare.d.ts",
+      "import": "./dist/blocks/features-compare.js"
+    },
+    "./blocks/features-list": {
+      "types": "./dist/blocks/features-list.d.ts",
+      "import": "./dist/blocks/features-list.js"
+    },
+    "./blocks/case-study": {
+      "types": "./dist/blocks/case-study.d.ts",
+      "import": "./dist/blocks/case-study.js"
+    },
+    "./blocks/reviews-summary": {
+      "types": "./dist/blocks/reviews-summary.d.ts",
+      "import": "./dist/blocks/reviews-summary.js"
+    },
+    "./blocks/pricing-single": {
+      "types": "./dist/blocks/pricing-single.d.ts",
+      "import": "./dist/blocks/pricing-single.js"
+    },
+    "./blocks/cta-download": {
+      "types": "./dist/blocks/cta-download.d.ts",
+      "import": "./dist/blocks/cta-download.js"
+    },
+    "./blocks/blog-featured": {
+      "types": "./dist/blocks/blog-featured.d.ts",
+      "import": "./dist/blocks/blog-featured.js"
+    },
+    "./blocks/events-list": {
+      "types": "./dist/blocks/events-list.d.ts",
+      "import": "./dist/blocks/events-list.js"
+    },
+    "./blocks/careers-list": {
+      "types": "./dist/blocks/careers-list.d.ts",
+      "import": "./dist/blocks/careers-list.js"
+    },
+    "./blocks/podcast-episodes": {
+      "types": "./dist/blocks/podcast-episodes.d.ts",
+      "import": "./dist/blocks/podcast-episodes.js"
+    },
+    "./blocks/resource-library": {
+      "types": "./dist/blocks/resource-library.d.ts",
+      "import": "./dist/blocks/resource-library.js"
+    },
+    "./blocks/dashboard-orders": {
+      "types": "./dist/blocks/dashboard-orders.d.ts",
+      "import": "./dist/blocks/dashboard-orders.js"
+    },
+    "./blocks/dashboard-activity": {
+      "types": "./dist/blocks/dashboard-activity.d.ts",
+      "import": "./dist/blocks/dashboard-activity.js"
+    },
+    "./blocks/settings-profile": {
+      "types": "./dist/blocks/settings-profile.d.ts",
+      "import": "./dist/blocks/settings-profile.js"
+    },
+    "./blocks/settings-billing": {
+      "types": "./dist/blocks/settings-billing.d.ts",
+      "import": "./dist/blocks/settings-billing.js"
+    },
+    "./blocks/settings-notifications": {
+      "types": "./dist/blocks/settings-notifications.d.ts",
+      "import": "./dist/blocks/settings-notifications.js"
+    },
+    "./blocks/inbox-split": {
+      "types": "./dist/blocks/inbox-split.d.ts",
+      "import": "./dist/blocks/inbox-split.js"
+    },
+    "./blocks/team-members": {
+      "types": "./dist/blocks/team-members.d.ts",
+      "import": "./dist/blocks/team-members.js"
+    },
+    "./blocks/onboarding-welcome": {
+      "types": "./dist/blocks/onboarding-welcome.d.ts",
+      "import": "./dist/blocks/onboarding-welcome.js"
+    },
+    "./blocks/product-detail": {
+      "types": "./dist/blocks/product-detail.d.ts",
+      "import": "./dist/blocks/product-detail.js"
+    },
+    "./blocks/product-grid": {
+      "types": "./dist/blocks/product-grid.d.ts",
+      "import": "./dist/blocks/product-grid.js"
+    },
+    "./blocks/checkout-summary": {
+      "types": "./dist/blocks/checkout-summary.d.ts",
+      "import": "./dist/blocks/checkout-summary.js"
+    },
+    "./blocks/footer-newsletter": {
+      "types": "./dist/blocks/footer-newsletter.d.ts",
+      "import": "./dist/blocks/footer-newsletter.js"
+    },
+    "./blocks/navbar-mega": {
+      "types": "./dist/blocks/navbar-mega.d.ts",
+      "import": "./dist/blocks/navbar-mega.js"
+    },
+    "./blocks/contact-split": {
+      "types": "./dist/blocks/contact-split.d.ts",
+      "import": "./dist/blocks/contact-split.js"
+    },
+    "./blocks/status-page": {
+      "types": "./dist/blocks/status-page.d.ts",
+      "import": "./dist/blocks/status-page.js"
     }
   },
   "scripts": {

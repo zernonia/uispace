@@ -7,14 +7,14 @@ import { createPasswordStrength } from '@uiverse/core/password-strength'
 export interface PasswordStrengthProps {
   label?: string
   minLength?: number
-  onChange?: (event: { score: number; strong: boolean }) => void
+  onScore?: (event: { score: number; strong: boolean }) => void
 }
 
 export function PasswordStrength(props: PasswordStrengthProps) {
   const controller = createPasswordStrength({
     label: props.label,
     minLength: props.minLength,
-    onChange: (event) => props.onChange?.(event),
+    onScore: (event) => props.onScore?.(event),
   })
   const [state, setState] = createSignal(controller.getState())
   const unsubscribe = controller.subscribe(() => setState(controller.getState()))

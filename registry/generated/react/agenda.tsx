@@ -49,7 +49,7 @@ export function Agenda(props: AgendaProps) {
               {e.time}
               {e.where ? (
                 <>
-                   · 
+                  {' · '}
                   {e.where}
                 </>
               ) : null}

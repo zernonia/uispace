@@ -1,0 +1,41 @@
+import { defineComponent, el, text, each, when } from '../spec.mjs'
+
+export default defineComponent({
+  name: 'EventsList',
+  slug: 'events-list',
+  block: 'Events',
+  description: 'Upcoming events by month with date tiles; chips filter online from in person, and RSVP turns to Going while the seats left count down.',
+  controller: { create: 'createEventsList', from: '@uiverse/core/blocks/events-list', types: ['EventItem'] },
+  props: [
+    { name: 'heading', type: 'string', sync: 'setHeading' },
+    { name: 'subheading', type: 'string', sync: 'setSubheading', optional: true },
+    { name: 'events', type: 'EventItem[]', sync: 'setEvents' },
+  ],
+  events: [{ name: 'rsvp', type: '{ id: string; going: boolean }', option: 'onRsvp' }],
+  slots: [],
+  mount: 'root',
+  template: el('section', { 'data-slot': 'events-list', 'data-block': '', ref: 'root', ':data-visible': "state.visible ? '' : undefined" }, [
+    el('header', { 'data-slot': 'block-head' }, [el('h2', {}, [text('state.heading')]), el('p', {}, [text('state.subheading')])]),
+    el('div', { 'data-slot': 'events-list-chips', role: 'radiogroup', 'aria-label': 'Where' }, [
+      each('c', 'state.chips', 'c.id', el('button', { type: 'button', role: 'radio', ':aria-checked': "c.on ? 'true' : 'false'", '@click': 'controller.filter(c.id)' }, [text('c.label')])),
+    ]),
+    el('div', { 'data-slot': 'events-list-body' }, [
+      each('g', 'state.groups', 'g.id', el('section', { 'data-slot': 'events-list-month' }, [
+        el('h3', {}, [text('g.label')]),
+        el('ul', {}, [
+          each('e', 'g.items', 'e.id', el('li', { 'data-slot': 'events-list-event', '--hue': 'e.hue', '--i': 'e.i' }, [
+            el('div', { 'data-slot': 'events-list-date', 'aria-hidden': 'true' }, [el('small', {}, [text('e.month')]), el('b', {}, [text('e.day')])]),
+            el('div', { 'data-slot': 'events-list-what' }, [
+              el('b', {}, [text('e.title')]),
+              el('small', {}, [text('e.month'), ' ', text('e.day'), ' · ', text('e.time'), ' · ', el('span', { ':data-online': "e.online ? '' : undefined" }, [text('e.where')])]),
+            ]),
+            when('e.seats', el('span', { 'data-slot': 'events-list-seats', ':data-low': "e.low ? '' : undefined" }, [text('e.seats')])),
+            el('button', { type: 'button', 'data-slot': 'events-list-rsvp', ':aria-pressed': "e.going ? 'true' : 'false'", ':disabled': 'e.full', '@click': 'controller.rsvp(e.id)' }, [text('e.label')]),
+          ])),
+        ]),
+      ])),
+      when('state.empty', el('p', { 'data-slot': 'events-list-empty' }, ['Nothing here yet. Check back soon.'])),
+    ]),
+  ]),
+  demo: { imports: ['upcomingEvents'], props: { heading: "'Meet the team'", subheading: "'Workshops, office hours and meetups, online and in a city near you.'", events: 'upcomingEvents' }, events: { rsvp: '`${e.going ? "Going to" : "Not going to"} ${e.id}`' } },
+})

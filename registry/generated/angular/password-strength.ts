@@ -35,12 +35,12 @@ import { createPasswordStrength } from '@uiverse/core/password-strength'
 export class PasswordStrength {
   readonly label = input<string>()
   readonly minLength = input<number>()
-  readonly change = output<{ score: number; strong: boolean }>()
+  readonly score = output<{ score: number; strong: boolean }>()
 
   protected readonly controller = createPasswordStrength({
     label: undefined,
     minLength: undefined,
-    onChange: (event) => this.change.emit(event),
+    onScore: (event) => this.score.emit(event),
   })
   protected readonly state = signal(this.controller.getState())
 

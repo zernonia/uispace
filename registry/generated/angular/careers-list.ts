@@ -1,0 +1,79 @@
+// Generated from registry/careers-list/careers-list.spec.mjs: edit the spec, then run `pnpm generate`.
+// Open roles with team chips and a search that filter as you type, a count that follows, and rows whose arrow slides on hover.
+
+import { afterNextRender, ChangeDetectorRef, Component, contentChild, DestroyRef, ElementRef, effect, inject, input, output, signal, TemplateRef } from '@angular/core'
+import { NgTemplateOutlet } from '@angular/common'
+import { createCareersList, type Job } from '@uiverse/core/blocks/careers-list'
+
+@Component({
+  selector: 'uv-careers-list',
+  imports: [NgTemplateOutlet],
+  host: { style: 'display: contents' },
+  template: `
+    <section data-slot="careers-list" data-block [attr.data-visible]="state().visible ? '' : undefined">
+      <header data-slot="block-head">
+        <h2>{{ state().heading }}</h2>
+        <p>{{ state().subheading }}</p>
+      </header>
+      <div data-slot="careers-list-tools">
+        <div data-slot="careers-list-teams" role="radiogroup" aria-label="Team">
+          @for (t of state().teams; track t.id) {
+            <button type="button" role="radio" [attr.aria-checked]="t.on ? 'true' : 'false'" (click)="controller.team(t.id)">{{ t.label }}<small>{{ t.n }}</small></button>
+          }
+        </div>
+        <label data-slot="careers-list-search">
+          <span aria-hidden="true"></span>
+          <input type="search" placeholder="Search roles" aria-label="Search roles" />
+        </label>
+      </div>
+      <p data-slot="careers-list-count" aria-live="polite">{{ state().count }}</p>
+      <ul data-slot="careers-list-jobs">
+        @for (j of state().jobs; track j.id) {
+          <li [style.--i]="j.i">
+            <button type="button" data-slot="careers-list-job" (click)="controller.apply(j.id)">
+              <span data-slot="careers-list-title">
+                <b>{{ j.title }}</b>
+                @if (j.isNew) {
+                  <em>New</em>
+                }
+              </span>
+              <span data-slot="careers-list-team">{{ j.team }}</span>
+              <span data-slot="careers-list-where">{{ j.location }} · {{ j.type }}</span>
+              <i aria-hidden="true"></i>
+            </button>
+          </li>
+        }
+      </ul>
+      @if (state().empty) {
+        <p data-slot="careers-list-empty">No roles match. Try another team or search.</p>
+      }
+    </section>
+  `,
+})
+export class CareersList {
+  readonly heading = input.required<string>()
+  readonly subheading = input<string>()
+  readonly jobs = input.required<Job[]>()
+  readonly apply = output<{ id: string }>()
+
+  protected readonly controller = createCareersList({
+    heading: undefined as unknown as string,
+    subheading: undefined,
+    jobs: [] as Job[],
+    onApply: (event) => this.apply.emit(event),
+  })
+  protected readonly state = signal(this.controller.getState())
+
+  constructor() {
+    const unsubscribe = this.controller.subscribe(() => this.state.set(this.controller.getState()))
+    const host: HTMLElement = inject(ElementRef).nativeElement
+    effect(() => this.controller.setHeading(this.heading()))
+    effect(() => this.controller.setSubheading(this.subheading()))
+    effect(() => this.controller.setJobs(this.jobs()))
+    afterNextRender(() => this.controller.mount(host.querySelector<HTMLElement>('[data-slot="careers-list"]')!))
+    inject(DestroyRef).onDestroy(() => {
+      unsubscribe()
+      this.controller.destroy()
+    })
+  }
+}

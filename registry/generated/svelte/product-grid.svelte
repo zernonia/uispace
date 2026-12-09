@@ -1,0 +1,82 @@
+<script lang="ts">
+  // Generated from registry/product-grid/product-grid.spec.mjs: edit the spec, then run `pnpm generate`.
+  // A shop grid with category chips and a sort; cards lift with a quick-add sliding up and a heart to save, and settle into place when sorted.
+  import { onMount, untrack, type Snippet } from 'svelte'
+  import { createProductGrid, type ShopItem } from '@uiverse/core/blocks/product-grid'
+
+  let { heading, subheading, items, currency, onadd }: {
+    heading: string
+    subheading?: string
+    items: ShopItem[]
+    currency?: string
+    onadd?: (event: { id: string }) => void
+  } = $props()
+
+  const controller = createProductGrid({
+    heading: untrack(() => heading),
+    subheading: untrack(() => subheading),
+    items: untrack(() => items),
+    currency: untrack(() => currency),
+    onAdd: (event) => onadd?.(event),
+  })
+  let state = $state.raw(controller.getState())
+  const unsubscribe = controller.subscribe(() => (state = controller.getState()))
+  let root: HTMLElement
+
+  $effect(() => controller.setHeading(heading))
+  $effect(() => controller.setSubheading(subheading))
+  $effect(() => controller.setItems(items))
+  $effect(() => controller.setCurrency(currency))
+  onMount(() => {
+    controller.mount(root)
+    return () => {
+      unsubscribe()
+      controller.destroy()
+    }
+  })
+</script>
+
+<section data-slot="product-grid" data-block bind:this={root} data-visible={state.visible ? '' : undefined}>
+  <header data-slot="product-grid-head">
+    <div><h2>{state.heading}</h2><p>{state.subheading}</p></div>
+    <div data-slot="product-grid-sort" role="radiogroup" aria-label="Sort">
+      {#each state.sorts as s (s.id)}
+        <button type="button" role="radio" aria-checked={s.on ? 'true' : 'false'} onclick={() => controller.sort(s.id)}>{s.label}</button>
+      {/each}
+    </div>
+  </header>
+  <div data-slot="product-grid-bar">
+    <div data-slot="product-grid-cats" role="radiogroup" aria-label="Category">
+      {#each state.cats as c (c.id)}
+        <button type="button" role="radio" aria-checked={c.on ? 'true' : 'false'} onclick={() => controller.cat(c.id)}>{c.label}</button>
+      {/each}
+    </div>
+    <small aria-live="polite">{state.count}</small>
+  </div>
+  <ul data-slot="product-grid-list">
+    {#each state.items as x (x.key)}
+      <li data-slot="product-grid-card" style:--i={x.i} style:--hue={x.hue}>
+        <div data-slot="product-grid-media">
+          <i aria-hidden="true"></i>
+          {#if x.badge}
+            <span data-slot="product-grid-badge">{x.badge}</span>
+          {/if}
+          <button type="button" data-slot="product-grid-save" aria-pressed={x.saved ? 'true' : 'false'} aria-label={x.saveLabel} onclick={() => controller.save(x.id)}></button>
+          <button type="button" data-slot="product-grid-add" data-added={x.added ? '' : undefined} onclick={() => controller.add(x.id)}>{x.addLabel}</button>
+        </div>
+        <div data-slot="product-grid-body">
+          <span>
+            <b>{x.name}</b>
+            <small>
+              {x.category}
+              {#if x.stars}
+                <span> · {x.stars}</span>
+              {/if}
+            </small>
+          </span>
+          <b>{x.money}</b>
+        </div>
+      </li>
+    {/each}
+  </ul>
+</section>

@@ -36,7 +36,7 @@ export function MemberList(props: MemberListProps) {
               <b>
                 {m.name}
                 {m.you ? (
-                  <small> (you)</small>
+                  <small>{' (you)'}</small>
                 ) : null}
               </b>
               <small>{m.email}</small>
@@ -56,7 +56,7 @@ export function MemberList(props: MemberListProps) {
       </ul>
       {state.undo ? (
         <div data-slot="member-list-undo" role="status">
-          <span>{state.undoName} removed</span>
+          <span>{state.undoName}{' removed'}</span>
           <button type="button" onClick={() => controller.undo()}>Undo</button>
         </div>
       ) : null}

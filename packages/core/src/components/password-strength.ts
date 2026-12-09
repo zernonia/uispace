@@ -2,7 +2,7 @@
 // changes colour, and each rule ticks off as it is met.
 import { define } from '../define'
 
-type Options = { label?: string; minLength?: number; onChange?: (e: { score: number; strong: boolean }) => void }
+type Options = { label?: string; minLength?: number; onScore?: (e: { score: number; strong: boolean }) => void }
 const WORDS = ['Too short', 'Weak', 'Fair', 'Good', 'Strong']
 
 export function createPasswordStrength(options: Options) {
@@ -30,7 +30,7 @@ export function createPasswordStrength(options: Options) {
       type(value: string) {
         update({ value })
         const score = value ? [value.length >= 12, /[a-z]/.test(value) && /[A-Z]/.test(value), /\d/.test(value), /[^A-Za-z0-9]/.test(value)].filter(Boolean).length : 0
-        emit('change', { score, strong: score === 4 })
+        emit('score', { score, strong: score === 4 })
       },
       reveal() {
         update({ shown: !local().shown })

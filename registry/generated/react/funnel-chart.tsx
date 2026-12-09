@@ -27,7 +27,7 @@ export function FunnelChart(props: FunnelChartProps) {
         {state.stages.map((st) => (
           <li key={st.id} data-slot="funnel-chart-stage" style={{ '--i': st.index, '--w': st.width } as CSSProperties}>
             {st.step ? (
-              <p data-slot="funnel-chart-step"><b>{st.step}</b> continue · {st.drop}</p>
+              <p data-slot="funnel-chart-step"><b>{st.step}</b>{' continue · '}{st.drop}</p>
             ) : null}
             <div data-slot="funnel-chart-row">
               <span data-slot="funnel-chart-label">{st.label}</span>

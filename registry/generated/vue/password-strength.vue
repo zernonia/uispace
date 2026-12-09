@@ -5,12 +5,12 @@ import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'v
 import { createPasswordStrength } from '@uiverse/core/password-strength'
 
 const props = defineProps<{ label?: string; minLength?: number }>()
-const emit = defineEmits<{ change: [event: { score: number; strong: boolean }] }>()
+const emit = defineEmits<{ score: [event: { score: number; strong: boolean }] }>()
 
 const controller = createPasswordStrength({
   label: props.label,
   minLength: props.minLength,
-  onChange: (event) => emit('change', event),
+  onScore: (event) => emit('score', event),
 })
 const state = shallowRef(controller.getState())
 const unsubscribe = controller.subscribe(() => (state.value = controller.getState()))

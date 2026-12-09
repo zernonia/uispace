@@ -57,7 +57,7 @@ export function ProductCard(props: ProductCardProps) {
         <div data-slot="product-card-title">
           <h3>{state.name}</h3>
           {state.rating ? (
-            <small>{state.rating} {state.reviews}</small>
+            <small>{state.rating}{' '}{state.reviews}</small>
           ) : null}
         </div>
         <p data-slot="product-card-price">

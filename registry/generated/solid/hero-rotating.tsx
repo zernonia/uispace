@@ -48,7 +48,7 @@ export function HeroRotating(props: HeroRotatingProps) {
         <h1>
           <span aria-hidden="true">
             {state().title}
-
+            {' '}
             <span data-slot="hero-rotating-words">
               <For each={state().words} keyed={(w: any) => w.id}>
                 {(w$: () => any) => (

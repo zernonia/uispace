@@ -1,0 +1,70 @@
+<script lang="ts">
+  // Generated from registry/careers-list/careers-list.spec.mjs: edit the spec, then run `pnpm generate`.
+  // Open roles with team chips and a search that filter as you type, a count that follows, and rows whose arrow slides on hover.
+  import { onMount, untrack, type Snippet } from 'svelte'
+  import { createCareersList, type Job } from '@uiverse/core/blocks/careers-list'
+
+  let { heading, subheading, jobs, onapply }: {
+    heading: string
+    subheading?: string
+    jobs: Job[]
+    onapply?: (event: { id: string }) => void
+  } = $props()
+
+  const controller = createCareersList({
+    heading: untrack(() => heading),
+    subheading: untrack(() => subheading),
+    jobs: untrack(() => jobs),
+    onApply: (event) => onapply?.(event),
+  })
+  let state = $state.raw(controller.getState())
+  const unsubscribe = controller.subscribe(() => (state = controller.getState()))
+  let root: HTMLElement
+
+  $effect(() => controller.setHeading(heading))
+  $effect(() => controller.setSubheading(subheading))
+  $effect(() => controller.setJobs(jobs))
+  onMount(() => {
+    controller.mount(root)
+    return () => {
+      unsubscribe()
+      controller.destroy()
+    }
+  })
+</script>
+
+<section data-slot="careers-list" data-block bind:this={root} data-visible={state.visible ? '' : undefined}>
+  <header data-slot="block-head"><h2>{state.heading}</h2><p>{state.subheading}</p></header>
+  <div data-slot="careers-list-tools">
+    <div data-slot="careers-list-teams" role="radiogroup" aria-label="Team">
+      {#each state.teams as t (t.id)}
+        <button type="button" role="radio" aria-checked={t.on ? 'true' : 'false'} onclick={() => controller.team(t.id)}>{t.label}<small>{t.n}</small></button>
+      {/each}
+    </div>
+    <label data-slot="careers-list-search">
+      <span aria-hidden="true"></span>
+      <input type="search" placeholder="Search roles" aria-label="Search roles" />
+    </label>
+  </div>
+  <p data-slot="careers-list-count" aria-live="polite">{state.count}</p>
+  <ul data-slot="careers-list-jobs">
+    {#each state.jobs as j (j.id)}
+      <li style:--i={j.i}>
+        <button type="button" data-slot="careers-list-job" onclick={() => controller.apply(j.id)}>
+          <span data-slot="careers-list-title">
+            <b>{j.title}</b>
+            {#if j.isNew}
+              <em>New</em>
+            {/if}
+          </span>
+          <span data-slot="careers-list-team">{j.team}</span>
+          <span data-slot="careers-list-where">{j.location} · {j.type}</span>
+          <i aria-hidden="true"></i>
+        </button>
+      </li>
+    {/each}
+  </ul>
+  {#if state.empty}
+    <p data-slot="careers-list-empty">No roles match. Try another team or search.</p>
+  {/if}
+</section>

@@ -1,0 +1,92 @@
+<script lang="ts">
+  // Generated from registry/contact-split/contact-split.spec.mjs: edit the spec, then run `pnpm generate`.
+  // Contact in two halves: ways to reach the team over a map with a bouncing pin, and a form with topic chips that turns into a thank-you once sent.
+  import { onMount, untrack, type Snippet } from 'svelte'
+  import { createContactSplit, type ContactWay } from '@uiverse/core/blocks/contact-split'
+
+  let { heading, subheading, ways, topics, city, onsend }: {
+    heading: string
+    subheading?: string
+    ways: ContactWay[]
+    topics?: string[]
+    city?: string
+    onsend?: (event: { topic: string; name: string; email: string; message: string }) => void
+  } = $props()
+
+  const controller = createContactSplit({
+    heading: untrack(() => heading),
+    subheading: untrack(() => subheading),
+    ways: untrack(() => ways),
+    topics: untrack(() => topics),
+    city: untrack(() => city),
+    onSend: (event) => onsend?.(event),
+  })
+  let state = $state.raw(controller.getState())
+  const unsubscribe = controller.subscribe(() => (state = controller.getState()))
+  let root: HTMLElement
+
+  $effect(() => controller.setHeading(heading))
+  $effect(() => controller.setSubheading(subheading))
+  $effect(() => controller.setWays(ways))
+  $effect(() => controller.setTopics(topics))
+  $effect(() => controller.setCity(city))
+  onMount(() => {
+    controller.mount(root)
+    return () => {
+      unsubscribe()
+      controller.destroy()
+    }
+  })
+</script>
+
+<section data-slot="contact-split" data-block bind:this={root} data-visible={state.visible ? '' : undefined}>
+  <div data-slot="contact-split-card">
+    <div data-slot="contact-split-info">
+      <h2>{state.heading}</h2>
+      <p>{state.subheading}</p>
+      <dl>
+        {#each state.ways as w (w.id)}
+          <div data-way={w.id} style:--i={w.i}><dt>{w.label}</dt><dd>{w.value}</dd></div>
+        {/each}
+      </dl>
+      <div data-slot="contact-split-map" aria-hidden="true">
+        <i></i>
+        {#if state.city}
+          <span>{state.city}</span>
+        {/if}
+      </div>
+    </div>
+    <div data-slot="contact-split-side">
+      {#if !state.done}
+        <form data-slot="contact-split-form" novalidate>
+          <div data-slot="contact-split-topics" role="radiogroup" aria-label="Topic">
+            {#each state.topics as t (t.id)}
+              <button type="button" role="radio" aria-checked={t.on ? 'true' : 'false'} onclick={() => controller.topic(t.t)}>{t.t}</button>
+            {/each}
+          </div>
+          <label><span>Name</span><input name="name" autocomplete="name" /></label>
+          <label>
+            <span>Email</span>
+            <input name="email" type="email" autocomplete="email" />
+          </label>
+          <label><span>Message</span><textarea name="message"></textarea></label>
+          <p data-slot="contact-split-error" aria-live="polite">{state.error}</p>
+          <button type="submit" data-slot="button" data-variant="solid" disabled={state.busy}>
+            {#if state.busy}
+              <span>Sending…</span>
+            {:else}
+              <span>Send message</span>
+            {/if}
+          </button>
+        </form>
+      {:else}
+        <div data-slot="contact-split-done" role="status">
+          <span data-slot="contact-split-plane" aria-hidden="true"></span>
+          <h3>Thanks, {state.name}!</h3>
+          <p>We usually reply within a working day.</p>
+          <button type="button" data-slot="button" data-variant="outline" data-size="sm" onclick={() => controller.again()}>Send another</button>
+        </div>
+      {/if}
+    </div>
+  </div>
+</section>

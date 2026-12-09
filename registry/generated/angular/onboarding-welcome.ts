@@ -1,0 +1,97 @@
+// Generated from registry/onboarding-welcome/onboarding-welcome.spec.mjs: edit the spec, then run `pnpm generate`.
+// A three-step welcome: what you do, what you are here for, then a ready screen; steps slide sideways under a progress bar and the end bursts into dots.
+
+import { afterNextRender, ChangeDetectorRef, Component, contentChild, DestroyRef, ElementRef, effect, inject, input, output, signal, TemplateRef } from '@angular/core'
+import { NgTemplateOutlet } from '@angular/common'
+import { createOnboardingWelcome, type Choice } from '@uiverse/core/blocks/onboarding-welcome'
+
+@Component({
+  selector: 'uv-onboarding-welcome',
+  imports: [NgTemplateOutlet],
+  host: { style: 'display: contents' },
+  template: `
+    <section data-slot="onboarding-welcome" data-block [attr.data-visible]="state().visible ? '' : undefined">
+      <div data-slot="onboarding-welcome-card" [attr.data-last]="state().last ? '' : undefined">
+        <div data-slot="onboarding-welcome-top">
+          <span data-slot="onboarding-welcome-progress" role="progressbar" aria-valuemin="1" aria-valuemax="3" aria-label="Progress" [attr.aria-valuenow]="state().step + 1" [style.--pct]="state().pct"></span>
+          <small>{{ state().count }}</small>
+        </div>
+        <div data-slot="onboarding-welcome-viewport">
+          <div data-slot="onboarding-welcome-track" [style.--shift]="state().shift">
+            <div data-slot="onboarding-welcome-step" [attr.aria-hidden]="state().step !== 0 ? 'true' : undefined">
+              <h2>Welcome to {{ state().product }}. What do you do?</h2>
+              <p>We’ll tune examples and templates to fit.</p>
+              <div data-slot="onboarding-welcome-chips" role="radiogroup" aria-label="Role">
+                @for (r of state().roles; track r.id) {
+                  <button type="button" role="radio" [attr.aria-checked]="r.on ? 'true' : 'false'" (click)="controller.role(r.id)" [style.--i]="r.i">
+                    @if (r.emoji) {
+                      <span aria-hidden="true">{{ r.emoji }}</span>
+                    }
+                    {{ r.label }}
+                  </button>
+                }
+              </div>
+            </div>
+            <div data-slot="onboarding-welcome-step" [attr.aria-hidden]="state().step !== 1 ? 'true' : undefined">
+              <h2>What are you building?</h2>
+              <p>Pick as many as you like. <b>{{ state().picked }}</b></p>
+              <div data-slot="onboarding-welcome-chips" role="group" aria-label="Interests">
+                @for (x of state().interests; track x.id) {
+                  <button type="button" role="checkbox" [attr.aria-checked]="x.on ? 'true' : 'false'" (click)="controller.interest(x.id)" [style.--i]="x.i">
+                    @if (x.emoji) {
+                      <span aria-hidden="true">{{ x.emoji }}</span>
+                    }
+                    {{ x.label }}
+                  </button>
+                }
+              </div>
+            </div>
+            <div data-slot="onboarding-welcome-step" data-done [attr.aria-hidden]="state().step !== 2 ? 'true' : undefined">
+              <span data-slot="onboarding-welcome-burst" aria-hidden="true">
+                @for (d of state().dots; track d.id) {
+                  <i [style.--i]="d.i" [style.--hue]="d.hue"></i>
+                }
+              </span>
+              <h2>You’re all set</h2>
+              <p>We picked starters for {{ state().summary }}.</p>
+              <button type="button" data-slot="button" data-variant="ghost" data-size="sm" (click)="controller.restart()">Start over</button>
+            </div>
+          </div>
+        </div>
+        @if (!state().last) {
+          <div data-slot="onboarding-welcome-nav">
+            <button type="button" data-slot="button" data-variant="ghost" [disabled]="state().first" (click)="controller.back()">Back</button>
+            <button type="button" data-slot="button" data-variant="solid" [disabled]="!state().canNext" (click)="controller.next()">{{ state().next }}</button>
+          </div>
+        }
+      </div>
+    </section>
+  `,
+})
+export class OnboardingWelcome {
+  readonly product = input<string>()
+  readonly roles = input.required<Choice[]>()
+  readonly interests = input.required<Choice[]>()
+  readonly finish = output<{ role: string; interests: string[] }>()
+
+  protected readonly controller = createOnboardingWelcome({
+    product: undefined,
+    roles: [] as Choice[],
+    interests: [] as Choice[],
+    onFinish: (event) => this.finish.emit(event),
+  })
+  protected readonly state = signal(this.controller.getState())
+
+  constructor() {
+    const unsubscribe = this.controller.subscribe(() => this.state.set(this.controller.getState()))
+    const host: HTMLElement = inject(ElementRef).nativeElement
+    effect(() => this.controller.setProduct(this.product()))
+    effect(() => this.controller.setRoles(this.roles()))
+    effect(() => this.controller.setInterests(this.interests()))
+    afterNextRender(() => this.controller.mount(host.querySelector<HTMLElement>('[data-slot="onboarding-welcome"]')!))
+    inject(DestroyRef).onDestroy(() => {
+      unsubscribe()
+      this.controller.destroy()
+    })
+  }
+}

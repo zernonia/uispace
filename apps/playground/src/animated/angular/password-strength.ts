@@ -7,12 +7,12 @@ import { useLog } from '../../components/angular/log'
   selector: 'demo-password-strength',
   imports: [PasswordStrength],
   template: `
-    <uv-password-strength (change)="onChange($event)"></uv-password-strength>
+    <uv-password-strength (score)="onScore($event)"></uv-password-strength>
   `,
 })
 export class Example {
   protected readonly log = useLog()
-  protected onChange(e: any) {
+  protected onScore(e: any) {
     this.log(e.strong ? 'Strong password' : `Score ${e.score} of 4`)
   }
 }

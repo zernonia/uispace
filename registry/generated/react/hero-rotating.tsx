@@ -40,7 +40,7 @@ export function HeroRotating(props: HeroRotatingProps) {
         <h1>
           <span aria-hidden="true">
             {state.title}
-
+            {' '}
             <span data-slot="hero-rotating-words">
               {state.words.map((w) => (
                 <span key={w.id} data-slot="hero-rotating-word" data-active={w.active ? '' : undefined} data-leaving={w.leaving ? '' : undefined}>{w.text}</span>

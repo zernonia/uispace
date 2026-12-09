@@ -7,7 +7,7 @@ import { createPasswordStrength } from '@uiverse/core/password-strength'
 export interface PasswordStrengthProps {
   label?: string
   minLength?: number
-  onChange?: (event: { score: number; strong: boolean }) => void
+  onScore?: (event: { score: number; strong: boolean }) => void
 }
 
 export function PasswordStrength(props: PasswordStrengthProps) {
@@ -17,7 +17,7 @@ export function PasswordStrength(props: PasswordStrengthProps) {
 
   // Latest handlers on every render, so callers can pass inline functions.
   useEffect(() => {
-    controller.setOptions({ onChange: props.onChange })
+    controller.setOptions({ onScore: props.onScore })
   })
   useEffect(() => controller.setLabel(props.label), [controller, props.label])
   useEffect(() => controller.setMinLength(props.minLength), [controller, props.minLength])

@@ -36,7 +36,7 @@ export function OnboardingChecklist(props: OnboardingChecklistProps) {
         <span data-slot="onboarding-checklist-ring" aria-hidden="true" style={{ '--pct': state().pct }}></span>
         <div>
           <h3>{state().heading}</h3>
-          <small>{state().count} done</small>
+          <small>{state().count}{' done'}</small>
         </div>
       </header>
       <Show when={state().finished} fallback={<ol data-slot="onboarding-checklist-tasks">

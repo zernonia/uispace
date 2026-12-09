@@ -1,0 +1,64 @@
+<script setup lang="ts">
+// Generated from registry/hero-app/hero-app.spec.mjs: edit the spec, then run `pnpm generate`.
+// A hero for a phone app: store buttons beside a phone whose screens slide by on their own, pausing under the pointer, with dots to choose one.
+import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
+import { createHeroApp, type PhoneScreen } from '@uiverse/core/blocks/hero-app'
+
+const props = defineProps<{ heading: string; subheading?: string; screens: PhoneScreen[]; rating?: string; interval?: number }>()
+const emit = defineEmits<{ store: [event: { store: 'apple' | 'google' }] }>()
+
+const controller = createHeroApp({
+  heading: props.heading,
+  subheading: props.subheading,
+  screens: props.screens,
+  rating: props.rating,
+  interval: props.interval,
+  onStore: (event) => emit('store', event),
+})
+const state = shallowRef(controller.getState())
+const unsubscribe = controller.subscribe(() => (state.value = controller.getState()))
+const root = useTemplateRef<HTMLElement>('root')
+
+watch(() => props.heading, (value) => controller.setHeading(value))
+watch(() => props.subheading, (value) => controller.setSubheading(value))
+watch(() => props.screens, (value) => controller.setScreens(value))
+watch(() => props.rating, (value) => controller.setRating(value))
+watch(() => props.interval, (value) => controller.setInterval(value))
+onMounted(() => controller.mount(root.value!))
+onBeforeUnmount(() => {
+  unsubscribe()
+  controller.destroy()
+})
+</script>
+
+<template>
+  <section data-slot="hero-app" data-block ref="root" :data-visible="state.visible ? '' : undefined">
+    <div data-slot="hero-app-copy">
+      <h1>{{ state.heading }}</h1>
+      <p>{{ state.subheading }}</p>
+      <div data-slot="hero-app-stores">
+        <button type="button" data-slot="hero-app-store" data-store="apple" @click="controller.store('apple')"><small>Download on the</small><b>App Store</b></button>
+        <button type="button" data-slot="hero-app-store" data-store="google" @click="controller.store('google')"><small>Get it on</small><b>Google Play</b></button>
+      </div>
+      <p v-if="state.rating" data-slot="hero-app-rating"><span aria-hidden="true">★★★★★</span>{{ state.rating }}</p>
+    </div>
+    <div data-slot="hero-app-stage">
+      <div data-slot="hero-app-phone" role="group" aria-roledescription="carousel" aria-label="App screens">
+        <div data-slot="hero-app-strip" :style="{ '--shift': state.shift }">
+          <div v-for="s in state.screens" :key="s.id" data-slot="hero-app-screen" :aria-hidden="s.on ? undefined : 'true'" :style="{ '--hue': s.hue }">
+            <small>{{ s.title }}</small>
+            <b>{{ s.stat }}</b>
+            <span>{{ s.label }}</span>
+            <div data-slot="hero-app-bars" aria-hidden="true">
+              <i v-for="b in s.bars" :key="b.id" :style="{ '--h': b.h, '--j': b.j }"></i>
+            </div>
+            <div data-slot="hero-app-rows" aria-hidden="true"><i></i><i></i><i></i></div>
+          </div>
+        </div>
+      </div>
+      <div data-slot="hero-app-dots">
+        <button v-for="d in state.dots" :key="d.id" type="button" :aria-label="d.label" :aria-current="d.on ? 'true' : undefined" @click="controller.show(d.i)"></button>
+      </div>
+    </div>
+  </section>
+</template>

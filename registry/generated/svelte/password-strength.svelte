@@ -4,16 +4,16 @@
   import { onMount, untrack, type Snippet } from 'svelte'
   import { createPasswordStrength } from '@uiverse/core/password-strength'
 
-  let { label, minLength, onchange }: {
+  let { label, minLength, onscore }: {
     label?: string
     minLength?: number
-    onchange?: (event: { score: number; strong: boolean }) => void
+    onscore?: (event: { score: number; strong: boolean }) => void
   } = $props()
 
   const controller = createPasswordStrength({
     label: untrack(() => label),
     minLength: untrack(() => minLength),
-    onChange: (event) => onchange?.(event),
+    onScore: (event) => onscore?.(event),
   })
   let state = $state.raw(controller.getState())
   const unsubscribe = controller.subscribe(() => (state = controller.getState()))

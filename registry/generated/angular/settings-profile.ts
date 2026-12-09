@@ -1,0 +1,80 @@
+// Generated from registry/settings-profile/settings-profile.spec.mjs: edit the spec, then run `pnpm generate`.
+// A profile form: any edit brings up a bar from the bottom with Reset and Save, saving flashes a tick, and the avatar’s colour comes from swatches.
+
+import { afterNextRender, ChangeDetectorRef, Component, contentChild, DestroyRef, ElementRef, effect, inject, input, output, signal, TemplateRef } from '@angular/core'
+import { NgTemplateOutlet } from '@angular/common'
+import { createSettingsProfile, type Profile } from '@uiverse/core/blocks/settings-profile'
+
+@Component({
+  selector: 'uv-settings-profile',
+  imports: [NgTemplateOutlet],
+  host: { style: 'display: contents' },
+  template: `
+    <section data-slot="settings-profile" data-block [attr.data-visible]="state().visible ? '' : undefined">
+      <form data-slot="settings-profile-card" [attr.data-dirty]="state().dirty ? '' : undefined">
+        <header>
+          <h2>Profile</h2>
+          <p>How others see you across the workspace.</p>
+        </header>
+        <div data-slot="settings-profile-avatar">
+          <span data-slot="settings-profile-face" aria-hidden="true" [style.--hue]="state().hue">{{ state().initials }}</span>
+          <div>
+            <b>{{ state().shown }}</b>
+            <div data-slot="settings-profile-hues" role="radiogroup" aria-label="Avatar colour">
+              @for (h of state().hues; track h.id) {
+                <button type="button" role="radio" [attr.aria-checked]="h.on ? 'true' : 'false'" [attr.aria-label]="h.label" (click)="controller.hue(h.h)" [style.--hue]="h.h"></button>
+              }
+            </div>
+          </div>
+        </div>
+        <div data-slot="settings-profile-fields">
+          <label data-slot="settings-profile-field"><span>Name</span><input name="name" autocomplete="name" /></label>
+          <label data-slot="settings-profile-field">
+            <span>Username</span>
+            <span data-slot="settings-profile-at">
+              <i>{{ '@' }}</i>
+              <input name="username" autocomplete="username" />
+            </span>
+          </label>
+          <label data-slot="settings-profile-field">
+            <span>Email</span>
+            <input name="email" type="email" autocomplete="email" />
+          </label>
+          <label data-slot="settings-profile-field" data-wide><span>Bio</span><textarea name="bio"></textarea></label>
+        </div>
+        <div data-slot="settings-profile-bar" role="region" aria-label="Unsaved changes">
+          <span>You have unsaved changes</span>
+          <button type="button" data-slot="button" data-variant="ghost" data-size="sm" (click)="controller.reset()">Reset</button>
+          <button type="button" data-slot="button" data-variant="solid" data-size="sm" (click)="controller.save()">Save</button>
+        </div>
+        @if (state().saved) {
+          <p data-slot="settings-profile-saved" role="status"><i aria-hidden="true"></i>Profile saved</p>
+        }
+      </form>
+    </section>
+  `,
+})
+export class SettingsProfile {
+  readonly profile = input.required<Profile>()
+  readonly hues = input<number[]>()
+  readonly save = output<Profile>()
+
+  protected readonly controller = createSettingsProfile({
+    profile: undefined as unknown as Profile,
+    hues: undefined,
+    onSave: (event) => this.save.emit(event),
+  })
+  protected readonly state = signal(this.controller.getState())
+
+  constructor() {
+    const unsubscribe = this.controller.subscribe(() => this.state.set(this.controller.getState()))
+    const host: HTMLElement = inject(ElementRef).nativeElement
+    effect(() => this.controller.setProfile(this.profile()))
+    effect(() => this.controller.setHues(this.hues()))
+    afterNextRender(() => this.controller.mount(host.querySelector<HTMLElement>('[data-slot="settings-profile"]')!))
+    inject(DestroyRef).onDestroy(() => {
+      unsubscribe()
+      this.controller.destroy()
+    })
+  }
+}

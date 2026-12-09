@@ -1,0 +1,89 @@
+// Generated from registry/inbox-split/inbox-split.spec.mjs: edit the spec, then run `pnpm generate`.
+// A mail client in two panes: stars pop, archiving folds a message away, and on a narrow screen the message slides over the list.
+
+import { afterNextRender, ChangeDetectorRef, Component, contentChild, DestroyRef, ElementRef, effect, inject, input, output, signal, TemplateRef } from '@angular/core'
+import { NgTemplateOutlet } from '@angular/common'
+import { createInboxSplit, type Mail } from '@uiverse/core/blocks/inbox-split'
+
+@Component({
+  selector: 'uv-inbox-split',
+  imports: [NgTemplateOutlet],
+  host: { style: 'display: contents' },
+  template: `
+    <section data-slot="inbox-split" data-block [attr.data-visible]="state().visible ? '' : undefined">
+      <div data-slot="inbox-split-app" [attr.data-shown]="state().shown ? '' : undefined">
+        <div data-slot="inbox-split-list">
+          <header><h2>Inbox</h2><small>{{ state().unread }} unread</small></header>
+          <ul>
+            @for (m of state().mails; track m.id) {
+              <li data-slot="inbox-split-item" [attr.data-on]="m.on ? '' : undefined" [attr.data-unread]="m.unread ? '' : undefined" [style.--i]="m.i" [style.--hue]="m.hue">
+                <button type="button" data-slot="inbox-split-open" [attr.aria-current]="m.on ? 'true' : undefined" (click)="controller.open(m.id)">
+                  <span data-slot="inbox-split-avatar" aria-hidden="true">{{ m.initials }}</span>
+                  <span data-slot="inbox-split-text">
+                    <span><b>{{ m.from }}</b><small>{{ m.time }}</small></span>
+                    <span data-slot="inbox-split-subject">{{ m.subject }}</span>
+                    <small>{{ m.preview }}</small>
+                  </span>
+                </button>
+                <button type="button" data-slot="inbox-split-star" [attr.aria-pressed]="m.starred ? 'true' : 'false'" [attr.aria-label]="m.starLabel" (click)="controller.star(m.id)"></button>
+              </li>
+            }
+          </ul>
+          @if (state().empty) {
+            <p data-slot="inbox-split-zero">Inbox zero. Nice.</p>
+          }
+        </div>
+        <div data-slot="inbox-split-pane" aria-live="polite">
+          @for (o of state().open; track o.id) {
+            <article data-slot="inbox-split-message" [style.--hue]="o.hue">
+              <div data-slot="inbox-split-tools">
+                <button type="button" data-slot="inbox-split-back" (click)="controller.back()">← Inbox</button>
+                <button type="button" data-slot="button" data-variant="outline" data-size="sm" (click)="controller.archive(o.id)">Archive</button>
+                <button type="button" data-slot="button" data-variant="solid" data-size="sm" (click)="controller.reply(o.id)">Reply</button>
+              </div>
+              <h3>
+                {{ o.subject }}
+                @if (o.label) {
+                  <em>{{ o.label }}</em>
+                }
+              </h3>
+              <p data-slot="inbox-split-from">
+                <span data-slot="inbox-split-avatar" aria-hidden="true">{{ o.initials }}</span>
+                <span><b>{{ o.from }}</b><small>{{ o.email }}</small></span>
+                <small>{{ o.time }}</small>
+              </p>
+              <div data-slot="inbox-split-body">
+                @for (t of o.paragraphs; track t.id) {
+                  <p>{{ t.t }}</p>
+                }
+              </div>
+            </article>
+          }
+        </div>
+      </div>
+    </section>
+  `,
+})
+export class InboxSplit {
+  readonly mails = input.required<Mail[]>()
+  readonly archive = output<{ id: string }>()
+  readonly reply = output<{ id: string }>()
+
+  protected readonly controller = createInboxSplit({
+    mails: [] as Mail[],
+    onArchive: (event) => this.archive.emit(event),
+    onReply: (event) => this.reply.emit(event),
+  })
+  protected readonly state = signal(this.controller.getState())
+
+  constructor() {
+    const unsubscribe = this.controller.subscribe(() => this.state.set(this.controller.getState()))
+    const host: HTMLElement = inject(ElementRef).nativeElement
+    effect(() => this.controller.setMails(this.mails()))
+    afterNextRender(() => this.controller.mount(host.querySelector<HTMLElement>('[data-slot="inbox-split"]')!))
+    inject(DestroyRef).onDestroy(() => {
+      unsubscribe()
+      this.controller.destroy()
+    })
+  }
+}

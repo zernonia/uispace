@@ -1,0 +1,67 @@
+'use client'
+// Generated from registry/settings-notifications/settings-notifications.spec.mjs: edit the spec, then run `pnpm generate`.
+// Notification preferences as a grid of events by channel: a channel’s heading toggles its column, and Pause all dims the grid without losing the choices.
+import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from 'react'
+import { createSettingsNotifications, type NotifyEvent } from '@uiverse/core/blocks/settings-notifications'
+
+export interface SettingsNotificationsProps {
+  events: NotifyEvent[]
+  channels?: string[]
+  value?: Record<string, string[]>
+  onChange?: (event: { value: Record<string, string[]>; paused: boolean }) => void
+}
+
+export function SettingsNotifications(props: SettingsNotificationsProps) {
+  const [controller] = useState(() => createSettingsNotifications({ events: props.events, channels: props.channels, value: props.value }))
+  const state = useSyncExternalStore(controller.subscribe, controller.getState, controller.getState)
+  const root = useRef<HTMLElementTagNameMap['section']>(null)
+
+  // Latest handlers on every render, so callers can pass inline functions.
+  useEffect(() => {
+    controller.setOptions({ onChange: props.onChange })
+  })
+  useEffect(() => controller.setEvents(props.events), [controller, props.events])
+  useEffect(() => controller.setChannels(props.channels), [controller, props.channels])
+  useEffect(() => controller.setValue(props.value), [controller, props.value])
+  useEffect(() => {
+    controller.mount(root.current!)
+    return () => controller.destroy()
+  }, [controller])
+
+  return (
+    <section data-slot="settings-notifications" data-block="" ref={root} data-visible={state.visible ? '' : undefined} data-paused={state.paused ? '' : undefined}>
+      <div data-slot="settings-notifications-card">
+        <header>
+          <div>
+            <h2>Notifications</h2>
+            <p>Choose what reaches you, and where.</p>
+          </div>
+          <label data-slot="settings-notifications-pause">
+            Pause all
+            <button type="button" role="switch" aria-checked={state.paused ? 'true' : 'false'} onClick={() => controller.pause()}><i></i></button>
+          </label>
+        </header>
+        <div data-slot="settings-notifications-grid" role="table" aria-label="Notification channels">
+          <div data-slot="settings-notifications-row" data-head="" role="row">
+            <span role="columnheader">Event</span>
+            {state.channels.map((c) => (
+              <span key={c.id} role="columnheader">
+                <button type="button" aria-label={c.label} aria-pressed={c.all ? 'true' : 'false'} onClick={() => controller.column(c.c)}>{c.c}</button>
+              </span>
+            ))}
+          </div>
+          {state.rows.map((r) => (
+            <div key={r.id} data-slot="settings-notifications-row" role="row" style={{ '--i': r.i } as CSSProperties}>
+              <span role="rowheader"><b>{r.label}</b><small>{r.text}</small></span>
+              {r.cells.map((x) => (
+                <span key={x.id} role="cell">
+                  <button type="button" role="checkbox" data-slot="settings-notifications-check" aria-checked={x.on ? 'true' : 'false'} aria-label={x.label} disabled={state.paused} onClick={() => controller.flip(x.e, x.c)}></button>
+                </span>
+              ))}
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}

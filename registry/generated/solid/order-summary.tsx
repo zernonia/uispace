@@ -77,9 +77,9 @@ export function OrderSummary(props: OrderSummaryProps) {
         <Show when={state().hasDiscount}>
           <div data-slot="order-summary-discount">
             <dt>
-              Code 
+              {'Code '}
               {state().code}
-
+              {' '}
               <button type="button" aria-label="Remove code" onClick={() => controller.clearCode()}>×</button>
             </dt>
             <dd>{state().discount}</dd>

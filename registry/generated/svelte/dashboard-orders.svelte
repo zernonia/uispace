@@ -1,0 +1,96 @@
+<script lang="ts">
+  // Generated from registry/dashboard-orders/dashboard-orders.spec.mjs: edit the spec, then run `pnpm generate`.
+  // Recent orders: status tabs with counts, sortable totals and dates, and rows that open in place to show what was bought, with a refund.
+  import { onMount, untrack, type Snippet } from 'svelte'
+  import { createDashboardOrders, type Order } from '@uiverse/core/blocks/dashboard-orders'
+
+  let { heading, orders, currency, onrefund }: {
+    heading?: string
+    orders: Order[]
+    currency?: string
+    onrefund?: (event: { id: string }) => void
+  } = $props()
+
+  const controller = createDashboardOrders({
+    heading: untrack(() => heading),
+    orders: untrack(() => orders),
+    currency: untrack(() => currency),
+    onRefund: (event) => onrefund?.(event),
+  })
+  let state = $state.raw(controller.getState())
+  const unsubscribe = controller.subscribe(() => (state = controller.getState()))
+  let root: HTMLElement
+
+  $effect(() => controller.setHeading(heading))
+  $effect(() => controller.setOrders(orders))
+  $effect(() => controller.setCurrency(currency))
+  onMount(() => {
+    controller.mount(root)
+    return () => {
+      unsubscribe()
+      controller.destroy()
+    }
+  })
+</script>
+
+<section data-slot="dashboard-orders" data-block bind:this={root} data-visible={state.visible ? '' : undefined}>
+  <div data-slot="dashboard-orders-card">
+    <header data-slot="dashboard-orders-head">
+      <h2>{state.heading}</h2>
+      <div data-slot="dashboard-orders-tabs" role="tablist" aria-label="Status">
+        {#each state.tabs as t (t.id)}
+          <button type="button" role="tab" aria-selected={t.on ? 'true' : 'false'} onclick={() => controller.status(t.id)}>{t.label}<small>{t.n}</small></button>
+        {/each}
+      </div>
+    </header>
+    <div data-slot="dashboard-orders-table" role="table" aria-label="Orders">
+      <div data-slot="dashboard-orders-row" data-head role="row">
+        <span role="columnheader">Order</span>
+        <span role="columnheader">Customer</span>
+        <span role="columnheader">Status</span>
+        <span role="columnheader" aria-sort={state.sortDate}>
+          <button type="button" data-slot="dashboard-orders-sort" onclick={() => controller.sort('date')}>Date</button>
+        </span>
+        <span role="columnheader" aria-sort={state.sortTotal}>
+          <button type="button" data-slot="dashboard-orders-sort" onclick={() => controller.sort('total')}>Total</button>
+        </span>
+      </div>
+      {#each state.rows as o (o.id)}
+        <div data-slot="dashboard-orders-group" role="rowgroup" data-open={o.open ? '' : undefined} style:--i={o.i}>
+          <div data-slot="dashboard-orders-row" role="row" onclick={() => controller.toggle(o.id)}>
+            <span role="cell">
+              <button type="button" data-slot="dashboard-orders-id" aria-expanded={o.open ? 'true' : 'false'}>#{o.id}</button>
+            </span>
+            <span role="cell" data-slot="dashboard-orders-who">
+              <i aria-hidden="true">{o.initials}</i>
+              <span><b>{o.customer}</b><small>{o.email}</small></span>
+            </span>
+            <span role="cell">
+              <span data-slot="dashboard-orders-status" data-status={o.status}>{o.word}</span>
+            </span>
+            <span role="cell" data-slot="dashboard-orders-date">{o.date}</span>
+            <span role="cell" data-slot="dashboard-orders-total">{o.money}</span>
+          </div>
+          {#if o.open}
+            <div data-slot="dashboard-orders-detail" role="row">
+              <div role="cell">
+                <small>{o.count}</small>
+                <ul>
+                  {#each o.list as it (it.id)}
+                    <li>{it.t}</li>
+                  {/each}
+                </ul>
+                {#if o.canRefund}
+                  <button type="button" data-slot="button" data-variant="outline" data-size="sm" onclick={() => controller.refund(o.id)}>Refund</button>
+                {/if}
+              </div>
+            </div>
+          {/if}
+        </div>
+      {/each}
+      {#if state.empty}
+        <p data-slot="dashboard-orders-empty">No orders with this status.</p>
+      {/if}
+    </div>
+  </div>
+</section>

@@ -1,0 +1,61 @@
+<script lang="ts">
+  // Generated from registry/blog-featured/blog-featured.spec.mjs: edit the spec, then run `pnpm generate`.
+  // A blog front page: one post featured large beside the next few; choosing a side post brings it to the front with a cross-fade.
+  import { onMount, untrack, type Snippet } from 'svelte'
+  import { createBlogFeatured, type FeaturedPost } from '@uiverse/core/blocks/blog-featured'
+
+  let { heading, subheading, posts, onopen }: {
+    heading: string
+    subheading?: string
+    posts: FeaturedPost[]
+    onopen?: (event: { id: string }) => void
+  } = $props()
+
+  const controller = createBlogFeatured({
+    heading: untrack(() => heading),
+    subheading: untrack(() => subheading),
+    posts: untrack(() => posts),
+    onOpen: (event) => onopen?.(event),
+  })
+  let state = $state.raw(controller.getState())
+  const unsubscribe = controller.subscribe(() => (state = controller.getState()))
+  let root: HTMLElement
+
+  $effect(() => controller.setHeading(heading))
+  $effect(() => controller.setSubheading(subheading))
+  $effect(() => controller.setPosts(posts))
+  onMount(() => {
+    controller.mount(root)
+    return () => {
+      unsubscribe()
+      controller.destroy()
+    }
+  })
+</script>
+
+<section data-slot="blog-featured" data-block bind:this={root} data-visible={state.visible ? '' : undefined}>
+  <header data-slot="block-head"><h2>{state.heading}</h2><p>{state.subheading}</p></header>
+  <div data-slot="blog-featured-grid">
+    {#each state.lead as p (p.id)}
+      <article data-slot="blog-featured-lead" style:--hue={p.hue}>
+        <div data-slot="blog-featured-cover" aria-hidden="true"><i></i><i></i><span>{p.category}</span></div>
+        <p data-slot="blog-featured-meta">{p.category} · {p.date} · {p.read}</p>
+        <h3>
+          <button type="button" data-slot="blog-featured-link" onclick={() => controller.open(p.id)}>{p.title}</button>
+        </h3>
+        <p>{p.excerpt}</p>
+        <p data-slot="blog-featured-author"><span aria-hidden="true">{p.initials}</span>{p.author}</p>
+      </article>
+    {/each}
+    <ul data-slot="blog-featured-side">
+      {#each state.side as p (p.id)}
+        <li style:--hue={p.hue} style:--i={p.i}>
+          <button type="button" data-slot="blog-featured-item" onclick={() => controller.feature(p.id)}>
+            <span data-slot="blog-featured-thumb" aria-hidden="true"></span>
+            <span><small>{p.category} · {p.read}</small><b>{p.title}</b></span>
+          </button>
+        </li>
+      {/each}
+    </ul>
+  </div>
+</section>

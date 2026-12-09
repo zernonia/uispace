@@ -1,0 +1,85 @@
+// Generated from registry/events-list/events-list.spec.mjs: edit the spec, then run `pnpm generate`.
+// Upcoming events by month with date tiles; chips filter online from in person, and RSVP turns to Going while the seats left count down.
+
+import { afterNextRender, ChangeDetectorRef, Component, contentChild, DestroyRef, ElementRef, effect, inject, input, output, signal, TemplateRef } from '@angular/core'
+import { NgTemplateOutlet } from '@angular/common'
+import { createEventsList, type EventItem } from '@uiverse/core/blocks/events-list'
+
+@Component({
+  selector: 'uv-events-list',
+  imports: [NgTemplateOutlet],
+  host: { style: 'display: contents' },
+  template: `
+    <section data-slot="events-list" data-block [attr.data-visible]="state().visible ? '' : undefined">
+      <header data-slot="block-head">
+        <h2>{{ state().heading }}</h2>
+        <p>{{ state().subheading }}</p>
+      </header>
+      <div data-slot="events-list-chips" role="radiogroup" aria-label="Where">
+        @for (c of state().chips; track c.id) {
+          <button type="button" role="radio" [attr.aria-checked]="c.on ? 'true' : 'false'" (click)="controller.filter(c.id)">{{ c.label }}</button>
+        }
+      </div>
+      <div data-slot="events-list-body">
+        @for (g of state().groups; track g.id) {
+          <section data-slot="events-list-month">
+            <h3>{{ g.label }}</h3>
+            <ul>
+              @for (e of g.items; track e.id) {
+                <li data-slot="events-list-event" [style.--hue]="e.hue" [style.--i]="e.i">
+                  <div data-slot="events-list-date" aria-hidden="true"><small>{{ e.month }}</small><b>{{ e.day }}</b></div>
+                  <div data-slot="events-list-what">
+                    <b>{{ e.title }}</b>
+                    <small>
+                      {{ e.month }}
+
+                      {{ e.day }}
+                       · 
+                      {{ e.time }}
+                       · 
+                      <span [attr.data-online]="e.online ? '' : undefined">{{ e.where }}</span>
+                    </small>
+                  </div>
+                  @if (e.seats) {
+                    <span data-slot="events-list-seats" [attr.data-low]="e.low ? '' : undefined">{{ e.seats }}</span>
+                  }
+                  <button type="button" data-slot="events-list-rsvp" [attr.aria-pressed]="e.going ? 'true' : 'false'" [disabled]="e.full" (click)="controller.rsvp(e.id)">{{ e.label }}</button>
+                </li>
+              }
+            </ul>
+          </section>
+        }
+        @if (state().empty) {
+          <p data-slot="events-list-empty">Nothing here yet. Check back soon.</p>
+        }
+      </div>
+    </section>
+  `,
+})
+export class EventsList {
+  readonly heading = input.required<string>()
+  readonly subheading = input<string>()
+  readonly events = input.required<EventItem[]>()
+  readonly rsvp = output<{ id: string; going: boolean }>()
+
+  protected readonly controller = createEventsList({
+    heading: undefined as unknown as string,
+    subheading: undefined,
+    events: [] as EventItem[],
+    onRsvp: (event) => this.rsvp.emit(event),
+  })
+  protected readonly state = signal(this.controller.getState())
+
+  constructor() {
+    const unsubscribe = this.controller.subscribe(() => this.state.set(this.controller.getState()))
+    const host: HTMLElement = inject(ElementRef).nativeElement
+    effect(() => this.controller.setHeading(this.heading()))
+    effect(() => this.controller.setSubheading(this.subheading()))
+    effect(() => this.controller.setEvents(this.events()))
+    afterNextRender(() => this.controller.mount(host.querySelector<HTMLElement>('[data-slot="events-list"]')!))
+    inject(DestroyRef).onDestroy(() => {
+      unsubscribe()
+      this.controller.destroy()
+    })
+  }
+}

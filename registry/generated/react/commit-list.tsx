@@ -34,7 +34,7 @@ export function CommitList(props: CommitListProps) {
       </header>
       {state.days.map((d) => (
         <div key={d.id} data-slot="commit-list-day">
-          <h4>Commits on {d.label}</h4>
+          <h4>{'Commits on '}{d.label}</h4>
           <ol>
             {d.commits.map((c) => (
               <li key={c.id} data-slot="commit-list-commit" data-checks={c.checks} style={{ '--i': c.i } as CSSProperties}>
@@ -51,7 +51,7 @@ export function CommitList(props: CommitListProps) {
                   <p data-slot="commit-list-meta">
                     <span data-slot="commit-list-avatar" aria-hidden="true">{c.initials}</span>
                     <b>{c.author}</b>
-                     committed 
+                    {' committed '}
                     {c.time}
                   </p>
                 </div>

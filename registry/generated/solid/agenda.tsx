@@ -58,7 +58,7 @@ export function Agenda(props: AgendaProps) {
               <small>
                 {e$().time}
                 <Show when={e$().where}>
-                   · 
+                  {' · '}
                   {e$().where}
                 </Show>
               </small>

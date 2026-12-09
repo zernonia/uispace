@@ -1,0 +1,156 @@
+// Generated from registry/team-members/team-members.spec.mjs: edit the spec, then run `pnpm generate`.
+// The team as cards dealt in one after another; each flips over to say what the person does and where they are.
+// <uv-team-members>: set `heading`, `subheading`, `people` as properties, listen for  (the event's detail).
+import { createTeamMembers, type Person } from '@uiverse/core/blocks/team-members'
+import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+
+export class TeamMembersElement extends HTMLElement {
+
+  #given?: Node[]
+  #controller = createTeamMembers({
+    heading: undefined as unknown as string,
+    subheading: undefined,
+    people: [] as Person[],
+  })
+  #unsubscribe?: () => void
+
+  #heading: string = undefined as unknown as string
+  get heading(): string { return this.#heading }
+  set heading(value: string) {
+    this.#heading = value
+    this.#controller.setHeading(value)
+  }
+
+  #subheading?: string
+  get subheading(): string | undefined { return this.#subheading }
+  set subheading(value: string | undefined) {
+    this.#subheading = value
+    this.#controller.setSubheading(value)
+  }
+
+  #people: Person[] = [] as Person[]
+  get people(): Person[] { return this.#people }
+  set people(value: Person[]) {
+    this.#people = value
+    this.#controller.setPeople(value)
+  }
+
+  connectedCallback() {
+    if (this.#unsubscribe) return
+
+    const controller = this.#controller
+    // Children the page put inside the element fill its slots.
+    const given = (this.#given ??= [...this.childNodes])
+    let state = controller.getState()
+    let root!: HTMLElement
+    const n0 = document.createElement('section')
+    n0.setAttribute('data-slot', "team-members")
+    n0.setAttribute('data-block', "")
+    root = n0
+    const n1 = document.createElement('header')
+    n1.setAttribute('data-slot', "block-head")
+    const n2 = document.createElement('h2')
+    const n3 = document.createTextNode('')
+    n2.append(n3)
+    n1.append(n2)
+    const n4 = document.createElement('p')
+    const n5 = document.createTextNode('')
+    n4.append(n5)
+    n1.append(n4)
+    n0.append(n1)
+    const n6 = document.createElement('ul')
+    n6.setAttribute('data-slot', "team-members-grid")
+    const n7 = document.createComment('each')
+    const n7list = keyed(n7, (x: any) => x.id, (x: any) => {
+      const n8 = document.createElement('li')
+      n8.setAttribute('data-slot', "team-members-card")
+      const n9 = document.createElement('button')
+      n9.setAttribute('type', "button")
+      n9.addEventListener('click', () => controller.flip(x.id))
+      const n10 = document.createElement('span')
+      n10.setAttribute('data-slot', "team-members-front")
+      const n11 = document.createElement('span')
+      n11.setAttribute('data-slot', "team-members-photo")
+      n11.setAttribute('aria-hidden', "true")
+      const n12 = document.createElement('i')
+      n11.append(n12)
+      const n13 = document.createElement('b')
+      const n14 = document.createTextNode('')
+      n13.append(n14)
+      n11.append(n13)
+      n10.append(n11)
+      const n15 = document.createElement('b')
+      const n16 = document.createTextNode('')
+      n15.append(n16)
+      n10.append(n15)
+      const n17 = document.createElement('small')
+      const n18 = document.createTextNode('')
+      n17.append(n18)
+      n10.append(n17)
+      n9.append(n10)
+      const n19 = document.createElement('span')
+      n19.setAttribute('data-slot', "team-members-back")
+      const n20 = document.createElement('b')
+      const n21 = document.createTextNode('')
+      n20.append(n21)
+      n19.append(n20)
+      const n22 = document.createElement('span')
+      const n23 = document.createTextNode('')
+      n22.append(n23)
+      n19.append(n22)
+      const n24 = document.createComment('if')
+      const n24show = toggle(n24, () => {
+        const n25 = document.createElement('small')
+        const n26 = document.createTextNode("📍 ")
+        n25.append(n26)
+        const n27 = document.createTextNode('')
+        n25.append(n27)
+        return { nodes: [n25], update: () => {
+          n27.data = text(x.location)
+        } }
+      }, undefined)
+      n19.append(n24)
+      n9.append(n19)
+      n8.append(n9)
+      const update = (next: any) => {
+        x = next
+        attr(n8, 'data-flipped', x.flipped ? '' : undefined)
+        n8.style.setProperty('--i', text(x.i))
+        n8.style.setProperty('--hue', text(x.hue))
+        attr(n9, 'aria-pressed', x.flipped ? 'true' : 'false')
+        attr(n9, 'aria-label', x.label)
+        n14.data = text(x.initials)
+        n16.data = text(x.name)
+        n18.data = text(x.role)
+        n21.data = text(x.name)
+        n23.data = text(x.bio)
+        n24show(Boolean(x.location))
+      }
+      update(x)
+      return { node: n8, update }
+    })
+    n6.append(n7)
+    n0.append(n6)
+    const update = () => {
+      state = controller.getState()
+      attr(n0, 'data-visible', state.visible ? '' : undefined)
+      n3.data = text(state.heading)
+      n5.data = text(state.subheading)
+      n7list(state.people)
+    }
+    update()
+    this.replaceChildren(n0)
+    this.#unsubscribe = controller.subscribe(update)
+    controller.mount(root)
+  }
+
+  disconnectedCallback() {
+    this.#unsubscribe?.()
+    this.#unsubscribe = undefined
+    this.#controller.destroy()
+  }
+}
+
+export function defineTeamMembers(tag = 'uv-team-members') {
+  if (!customElements.get(tag)) customElements.define(tag, TeamMembersElement)
+}

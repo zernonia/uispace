@@ -60,7 +60,7 @@ export function InviteForm(props: InviteFormProps) {
             {(s$: () => any) => (
               <li style={{ '--i': s$().i }}>
                 <span>{s$().email}</span>
-                <small>{s$().role} · pending</small>
+                <small>{s$().role}{' · pending'}</small>
               </li>
             )}
           </For>

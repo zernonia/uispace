@@ -1,0 +1,57 @@
+'use client'
+// Generated from registry/features-scroll/features-scroll.spec.mjs: edit the spec, then run `pnpm generate`.
+// Features told as you scroll: steps pass on one side while a sticky panel on the other cross-fades to the one in the middle of the screen.
+import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from 'react'
+import { createFeaturesScroll, type ScrollFeature } from '@uiverse/core/blocks/features-scroll'
+
+export interface FeaturesScrollProps {
+  heading: string
+  subheading?: string
+  items: ScrollFeature[]
+}
+
+export function FeaturesScroll(props: FeaturesScrollProps) {
+  const [controller] = useState(() => createFeaturesScroll({ heading: props.heading, subheading: props.subheading, items: props.items }))
+  const state = useSyncExternalStore(controller.subscribe, controller.getState, controller.getState)
+  const root = useRef<HTMLElementTagNameMap['section']>(null)
+
+  useEffect(() => controller.setHeading(props.heading), [controller, props.heading])
+  useEffect(() => controller.setSubheading(props.subheading), [controller, props.subheading])
+  useEffect(() => controller.setItems(props.items), [controller, props.items])
+  useEffect(() => {
+    controller.mount(root.current!)
+    return () => controller.destroy()
+  }, [controller])
+
+  return (
+    <section data-slot="features-scroll" data-block="" ref={root}>
+      <header data-slot="block-head"><h2>{state.heading}</h2><p>{state.subheading}</p></header>
+      <div data-slot="features-scroll-body">
+        <ol data-slot="features-scroll-steps">
+          {state.items.map((it) => (
+            <li key={it.id} data-slot="features-scroll-step" data-index={it.i} data-active={it.on ? '' : undefined}>
+              <button type="button" aria-current={it.on ? 'step' : undefined} onClick={() => controller.show(it.i)}><span>{it.n}</span><b>{it.title}</b></button>
+              <p>{it.text}</p>
+            </li>
+          ))}
+        </ol>
+        <div data-slot="features-scroll-sticky">
+          <div data-slot="features-scroll-panel" aria-hidden="true">
+            {state.items.map((it) => (
+              <div key={it.id} data-slot="features-scroll-scene" data-active={it.on ? '' : undefined} style={{ '--hue': it.hue } as CSSProperties}>
+                <i></i>
+                <i></i>
+                <i></i>
+                {it.stat ? (
+                  <b>{it.stat}</b>
+                ) : null}
+                <span>{it.title}</span>
+              </div>
+            ))}
+            <span data-slot="features-scroll-progress" style={{ '--p': state.progress } as CSSProperties}></span>
+          </div>
+        </div>
+      </div>
+    </section>
+  )
+}

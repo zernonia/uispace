@@ -56,7 +56,7 @@ export function CookieConsent(props: CookieConsentProps) {
         </div>
       ) : (
         <p data-slot="cookie-consent-saved" role="status">
-          Your cookie choices are saved. 
+          {'Your cookie choices are saved. '}
           <button type="button" onClick={() => controller.reopen()}>Change them</button>
         </p>
       )}

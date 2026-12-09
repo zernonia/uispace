@@ -6,6 +6,6 @@ import { useLog } from '../../components/react/log'
 export function Example() {
   const log = useLog()
   return (
-    <PasswordStrength onChange={(e) => log(e.strong ? 'Strong password' : `Score ${e.score} of 4`)} />
+    <PasswordStrength onScore={(e) => log(e.strong ? 'Strong password' : `Score ${e.score} of 4`)} />
   )
 }

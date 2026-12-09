@@ -1,0 +1,270 @@
+// The fourth set of UI components, driven with a real mouse and keyboard in all six frameworks.
+import { test, beforeAll, afterAll } from 'vitest'
+import assert from 'node:assert/strict'
+import { startBrowser, wait } from './helpers.mjs'
+import { ctx, FRAMEWORKS } from './shared.mjs'
+
+// What these tests exercise, so `vitest run --changed` runs this file when one of them changes.
+import.meta.glob([
+  '../../packages/core/src/components/agenda.ts',
+  '../../packages/core/src/components/api-key.ts',
+  '../../packages/core/src/components/browser-tabs.ts',
+  '../../packages/core/src/components/color-palette.ts',
+  '../../packages/core/src/components/comment-thread.ts',
+  '../../packages/core/src/components/commit-list.ts',
+  '../../packages/core/src/components/deploy-pipeline.ts',
+  '../../packages/core/src/components/diff-viewer.ts',
+  '../../packages/core/src/components/event-ticket.ts',
+  '../../packages/core/src/components/file-upload.ts',
+  '../../packages/core/src/components/invite-form.ts',
+  '../../packages/core/src/components/json-viewer.ts',
+  '../../packages/core/src/components/live-cursors.ts',
+  '../../packages/core/src/components/log-viewer.ts',
+  '../../packages/core/src/components/member-list.ts',
+  '../../packages/core/src/components/notification-bell.ts',
+  '../../packages/core/src/components/notification-list.ts',
+  '../../packages/core/src/components/onboarding-checklist.ts',
+  '../../packages/core/src/components/order-summary.ts',
+  '../../packages/core/src/components/password-strength.ts',
+  '../../packages/core/src/components/product-card.ts',
+  '../../packages/core/src/components/rating-summary.ts',
+  '../../packages/core/src/components/reaction-bar.ts',
+  '../../packages/core/src/components/settings-list.ts',
+  '../../packages/core/src/components/shortcut-list.ts',
+  '../../packages/core/src/components/stat-card.ts',
+  '../../packages/core/src/components/uptime-bars.ts',
+  '../../packages/core/src/components/usage-meter.ts',
+  '../../packages/core/src/components/video-player.ts',
+  '../../packages/core/src/components/weather-card.ts',
+  '../../packages/core/src/define.ts',
+  '../../packages/theme/src/ui-4.css',
+  '../../registry/agenda/agenda.spec.mjs',
+  '../../registry/api-key/api-key.spec.mjs',
+  '../../registry/browser-tabs/browser-tabs.spec.mjs',
+  '../../registry/color-palette/color-palette.spec.mjs',
+  '../../registry/comment-thread/comment-thread.spec.mjs',
+  '../../registry/commit-list/commit-list.spec.mjs',
+  '../../registry/deploy-pipeline/deploy-pipeline.spec.mjs',
+  '../../registry/diff-viewer/diff-viewer.spec.mjs',
+  '../../registry/event-ticket/event-ticket.spec.mjs',
+  '../../registry/file-upload/file-upload.spec.mjs',
+  '../../registry/invite-form/invite-form.spec.mjs',
+  '../../registry/json-viewer/json-viewer.spec.mjs',
+  '../../registry/live-cursors/live-cursors.spec.mjs',
+  '../../registry/log-viewer/log-viewer.spec.mjs',
+  '../../registry/member-list/member-list.spec.mjs',
+  '../../registry/notification-bell/notification-bell.spec.mjs',
+  '../../registry/notification-list/notification-list.spec.mjs',
+  '../../registry/onboarding-checklist/onboarding-checklist.spec.mjs',
+  '../../registry/order-summary/order-summary.spec.mjs',
+  '../../registry/password-strength/password-strength.spec.mjs',
+  '../../registry/product-card/product-card.spec.mjs',
+  '../../registry/rating-summary/rating-summary.spec.mjs',
+  '../../registry/reaction-bar/reaction-bar.spec.mjs',
+  '../../registry/settings-list/settings-list.spec.mjs',
+  '../../registry/shortcut-list/shortcut-list.spec.mjs',
+  '../../registry/stat-card/stat-card.spec.mjs',
+  '../../registry/uptime-bars/uptime-bars.spec.mjs',
+  '../../registry/usage-meter/usage-meter.spec.mjs',
+  '../../registry/video-player/video-player.spec.mjs',
+  '../../registry/weather-card/weather-card.spec.mjs',
+])
+
+let b
+beforeAll(async () => { b = ctx.b = await startBrowser() })
+afterAll(() => b.close())
+
+const kit = (fw) => {
+  const p = b.page
+  const visit = async (c) => {
+    await p.goto(b.url(`components.html?fw=${fw}&c=${c}`))
+    await p.waitForSelector('body[data-ready]')
+    await p.$eval(`#${c}`, (e) => e.scrollIntoView({ block: 'center' }))
+    await p.mouse.move(2, 2)
+    await wait(900)
+  }
+  // Click the i-th match with the mouse, after bringing it into view.
+  const tap = async (sel, i = 0) => {
+    const at = await p.$$eval(sel, (l, i) => {
+      const e = l[i]
+      if (!e) return null
+      e.scrollIntoView({ block: 'center' })
+      const r = e.getBoundingClientRect()
+      return [r.x + r.width / 2, r.y + r.height / 2]
+    }, i)
+    assert.ok(at, `nothing matches ${sel} [${i}]`)
+    await p.mouse.click(...at)
+    await wait(350)
+  }
+  const tapText = async (scope, text) => {
+    const i = await p.$$eval(`${scope} button`, (l, t) => l.findIndex((e) => e.textContent.trim() === t), text)
+    assert.ok(i >= 0, `no button "${text}" in ${scope}`)
+    await tap(`${scope} button`, i)
+  }
+  const count = async (sel) => (await p.$$(sel)).length
+  const attr = (sel, a, i = 0) => p.$$eval(sel, (l, a, i) => l[i]?.getAttribute(a) ?? null, a, i)
+  const textOf = (sel) => p.$eval(sel, (e) => e.textContent.trim())
+  return { p, visit, tap, tapText, count, attr, textOf }
+}
+
+for (const fw of FRAMEWORKS) {
+  test(`${fw}: inbox, social and dev-tool components`, async () => {
+    b.errors.length = 0
+    await b.page.setViewport({ width: 1200, height: 900 })
+    const { p, visit, tap, tapText, count, attr, textOf } = kit(fw)
+
+    await visit('notification-list')
+    const unread = await count('#notification-list [data-slot=notification-list-item][data-unread]')
+    assert.ok(unread > 0, 'some notifications start unread')
+    const items = await count('#notification-list [data-slot=notification-list-item]')
+    await tap('#notification-list [data-slot=notification-list-dismiss]')
+    await wait(600)
+    assert.equal(await count('#notification-list [data-slot=notification-list-item]'), items - 1, 'dismiss removes one')
+    await tap('#notification-list [data-slot=notification-list-read-all]')
+    await wait(600)
+    assert.equal(await count('#notification-list [data-slot=notification-list-item][data-unread]'), 0, 'mark all read clears the dots')
+
+    await visit('comment-thread')
+    await tap('#comment-thread [data-slot=comment-thread-like]')
+    assert.equal(await attr('#comment-thread [data-slot=comment-thread-like]', 'aria-pressed'), 'true')
+
+    await visit('rating-summary')
+    await tap('#rating-summary [data-slot=rating-summary-row]')
+    assert.equal(await attr('#rating-summary [data-slot=rating-summary-row]', 'aria-pressed'), 'true')
+
+    await visit('stat-card')
+    assert.ok((await textOf('#stat-card [data-slot=stat-card-value]')).length > 0)
+
+    await visit('shortcut-list')
+    await tap('#shortcut-list [data-slot=shortcut-list-search]')
+    await p.keyboard.type('zzzz')
+    await wait(400)
+    assert.equal(await count('#shortcut-list [data-slot=shortcut-list-item]'), 0, 'typing filters the shortcuts')
+
+    await visit('agenda')
+    await tap('#agenda [data-slot=agenda-event]', 1)
+    assert.equal(await attr('#agenda [data-slot=agenda-event]', 'aria-pressed', 1), 'true')
+
+    await visit('weather-card')
+    const c = await textOf('#weather-card [data-slot=weather-card-temp]')
+    await tapText('#weather-card', '°F')
+    assert.notEqual(await textOf('#weather-card [data-slot=weather-card-temp]'), c, '°F changes the temperature')
+
+    await visit('password-strength')
+    await tap('#password-strength [data-slot=password-strength-input]')
+    await p.keyboard.type('Tr0ub4dor&3-horse')
+    await wait(400)
+    assert.match(await textOf('#password-strength [data-slot=password-strength-word]'), /strong/i)
+    await tap('#password-strength [data-slot=password-strength-reveal]')
+    assert.equal(await attr('#password-strength [data-slot=password-strength-input]', 'type'), 'text')
+
+    await visit('reaction-bar')
+    const was = await attr('#reaction-bar [data-slot=reaction-bar-pill]', 'aria-pressed')
+    await tap('#reaction-bar [data-slot=reaction-bar-pill]')
+    assert.notEqual(await attr('#reaction-bar [data-slot=reaction-bar-pill]', 'aria-pressed'), was)
+
+    await visit('diff-viewer')
+    await tapText('#diff-viewer', 'Split')
+    assert.equal(await count('#diff-viewer [data-slot=diff-viewer-modes] [aria-pressed=true]'), 1)
+
+    await visit('json-viewer')
+    const rows = await count('#json-viewer [data-slot=json-viewer-row]')
+    await tap('#json-viewer [data-slot=json-viewer-toggle]', 1)
+    assert.notEqual(await count('#json-viewer [data-slot=json-viewer-row]'), rows, 'a toggle folds or unfolds a branch')
+
+    await visit('log-viewer')
+    const lines = await count('#log-viewer [data-slot=log-viewer-line]')
+    await tap('#log-viewer [data-slot=log-viewer-levels] button', 3)
+    await wait(300)
+    assert.ok(await count('#log-viewer [data-slot=log-viewer-line]') < lines, 'the level filter hides lines')
+
+    await visit('api-key')
+    await tap('#api-key [data-slot=api-key-reveal]')
+    assert.equal(await attr('#api-key [data-slot=api-key-reveal]', 'aria-pressed'), 'true')
+
+    await visit('member-list')
+    const role = await attr('#member-list [data-slot=member-list-role]', 'aria-label', 1)
+    await tap('#member-list [data-slot=member-list-role]', 1)
+    assert.notEqual(await attr('#member-list [data-slot=member-list-role]', 'aria-label', 1), role, 'the badge cycles the role')
+
+    await visit('invite-form')
+    await tap('#invite-form [data-slot=invite-form-input]')
+    await p.keyboard.type('maya@tally.studio,')
+    await wait(300)
+    assert.equal(await count('#invite-form [data-slot=invite-form-chip]'), 1, 'a comma makes a chip')
+
+    assert.deepEqual(b.errors, [])
+  })
+
+  test(`${fw}: commerce, settings and team components`, async () => {
+    b.errors.length = 0
+    await b.page.setViewport({ width: 1200, height: 900 })
+    const { visit, tap, tapText, count, attr, textOf } = kit(fw)
+
+    await visit('order-summary')
+    const total = await textOf('#order-summary [data-slot=order-summary-total] dd')
+    await tap('#order-summary [data-slot=order-summary-qty] button', 1)
+    await wait(600)
+    assert.notEqual(await textOf('#order-summary [data-slot=order-summary-total] dd'), total, 'more of a line changes the total')
+
+    await visit('product-card')
+    await tap('#product-card [data-slot=product-card-add]')
+    assert.equal(await attr('#product-card [data-slot=product-card-sizes]', 'data-warn'), '', 'adding without a size warns')
+    await tap('#product-card [data-slot=product-card-sizes] button', 2)
+    await tap('#product-card [data-slot=product-card-add]')
+    assert.equal(await attr('#product-card [data-slot=product-card-add]', 'data-added'), '')
+    await tap('#product-card [data-slot=product-card-save]')
+    assert.equal(await attr('#product-card [data-slot=product-card-save]', 'aria-pressed'), 'true')
+
+    await visit('notification-bell')
+    await tap('#notification-bell [data-slot=notification-bell-button]')
+    assert.equal(await count('#notification-bell [data-slot=notification-bell-panel]'), 1, 'the bell opens its list')
+
+    await visit('settings-list')
+    const on = await attr('#settings-list [data-slot=settings-list-switch]', 'aria-checked')
+    await tap('#settings-list [data-slot=settings-list-switch]')
+    assert.notEqual(await attr('#settings-list [data-slot=settings-list-switch]', 'aria-checked'), on)
+    assert.equal(await count('#settings-list [data-slot=settings-list-saved]'), 1, 'a change says Saved')
+
+    await visit('uptime-bars')
+    assert.equal(await count('#uptime-bars [data-slot=uptime-bars-day]'), 135)
+
+    await visit('commit-list')
+    await tap('#commit-list [data-slot=commit-list-more]')
+    assert.equal(await count('#commit-list [data-slot=commit-list-body]'), 1, 'the message body unfolds')
+
+    await visit('deploy-pipeline')
+    await tap('#deploy-pipeline [data-slot=deploy-pipeline-head] [data-slot=button]')
+    await wait(400)
+    assert.equal(await attr('#deploy-pipeline [data-slot=deploy-pipeline]', 'data-running'), '', 'deploying runs the stages')
+
+    await visit('event-ticket')
+    await tap('#event-ticket [data-slot=event-ticket] > [data-slot=button]')
+    assert.equal(await attr('#event-ticket [data-slot=event-ticket]', 'data-torn'), '')
+
+    await visit('live-cursors')
+    assert.equal(await count('#live-cursors [data-slot=live-cursors-peer]'), 3)
+
+    await visit('browser-tabs')
+    const tabs = await count('#browser-tabs [data-slot=browser-tabs-tab]')
+    await tap('#browser-tabs [data-slot=browser-tabs-tab] [role=tab]', 1)
+    assert.equal(await attr('#browser-tabs [data-slot=browser-tabs-tab]', 'data-active', 1), '')
+    await tap('#browser-tabs [data-slot=browser-tabs-new]')
+    assert.equal(await count('#browser-tabs [data-slot=browser-tabs-tab]'), tabs + 1, 'the plus opens a tab')
+
+    await visit('usage-meter')
+    assert.ok(await count('#usage-meter [data-slot=usage-meter-item]') >= 3)
+
+    await visit('onboarding-checklist')
+    const ring = await attr('#onboarding-checklist [data-slot=onboarding-checklist-ring]', 'style')
+    await tap('#onboarding-checklist [data-slot=onboarding-checklist-detail] [data-slot=button]')
+    await wait(400)
+    assert.notEqual(await attr('#onboarding-checklist [data-slot=onboarding-checklist-ring]', 'style'), ring, 'finishing a task fills the ring')
+
+    await visit('video-player')
+    await tap('#video-player [data-slot=video-player-mute]')
+    assert.equal(await attr('#video-player [data-slot=video-player-mute]', 'aria-pressed'), 'true')
+
+    assert.deepEqual(b.errors, [])
+  })
+}

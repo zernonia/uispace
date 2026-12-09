@@ -42,7 +42,7 @@ export function LoginCard(props: LoginCardProps) {
       {state.providers.length > 0 ? (
         <div data-slot="login-card-providers">
           {state.providers.map((p) => (
-            <button key={p.id} type="button" data-slot="button" data-variant="outline" onClick={() => controller.provider(p.id)}>Continue with {p.label}</button>
+            <button key={p.id} type="button" data-slot="button" data-variant="outline" onClick={() => controller.provider(p.id)}>{'Continue with '}{p.label}</button>
           ))}
         </div>
       ) : null}
@@ -66,7 +66,7 @@ export function LoginCard(props: LoginCardProps) {
       <p data-slot="login-card-error" aria-live="polite">{state.error}</p>
       <button type="submit" data-slot="button" data-variant="solid" disabled={state.loading}>{state.loading ? 'Signing in…' : 'Sign in'}</button>
       <p data-slot="login-card-foot">
-        No account? 
+        {'No account? '}
         <button type="button" data-slot="login-card-link" onClick={() => controller.link('signup')}>Create one</button>
       </p>
     </form>

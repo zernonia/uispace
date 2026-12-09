@@ -1,0 +1,98 @@
+// Generated from registry/contact-split/contact-split.spec.mjs: edit the spec, then run `pnpm generate`.
+// Contact in two halves: ways to reach the team over a map with a bouncing pin, and a form with topic chips that turns into a thank-you once sent.
+
+import { afterNextRender, ChangeDetectorRef, Component, contentChild, DestroyRef, ElementRef, effect, inject, input, output, signal, TemplateRef } from '@angular/core'
+import { NgTemplateOutlet } from '@angular/common'
+import { createContactSplit, type ContactWay } from '@uiverse/core/blocks/contact-split'
+
+@Component({
+  selector: 'uv-contact-split',
+  imports: [NgTemplateOutlet],
+  host: { style: 'display: contents' },
+  template: `
+    <section data-slot="contact-split" data-block [attr.data-visible]="state().visible ? '' : undefined">
+      <div data-slot="contact-split-card">
+        <div data-slot="contact-split-info">
+          <h2>{{ state().heading }}</h2>
+          <p>{{ state().subheading }}</p>
+          <dl>
+            @for (w of state().ways; track w.id) {
+              <div [attr.data-way]="w.id" [style.--i]="w.i"><dt>{{ w.label }}</dt><dd>{{ w.value }}</dd></div>
+            }
+          </dl>
+          <div data-slot="contact-split-map" aria-hidden="true">
+            <i></i>
+            @if (state().city) {
+              <span>{{ state().city }}</span>
+            }
+          </div>
+        </div>
+        <div data-slot="contact-split-side">
+          @if (!state().done) {
+            <form data-slot="contact-split-form" novalidate>
+              <div data-slot="contact-split-topics" role="radiogroup" aria-label="Topic">
+                @for (t of state().topics; track t.id) {
+                  <button type="button" role="radio" [attr.aria-checked]="t.on ? 'true' : 'false'" (click)="controller.topic(t.t)">{{ t.t }}</button>
+                }
+              </div>
+              <label><span>Name</span><input name="name" autocomplete="name" /></label>
+              <label>
+                <span>Email</span>
+                <input name="email" type="email" autocomplete="email" />
+              </label>
+              <label><span>Message</span><textarea name="message"></textarea></label>
+              <p data-slot="contact-split-error" aria-live="polite">{{ state().error }}</p>
+              <button type="submit" data-slot="button" data-variant="solid" [disabled]="state().busy">
+                @if (state().busy) {
+                  <span>Sending…</span>
+                } @else {
+                  <span>Send message</span>
+                }
+              </button>
+            </form>
+          } @else {
+            <div data-slot="contact-split-done" role="status">
+              <span data-slot="contact-split-plane" aria-hidden="true"></span>
+              <h3>Thanks, {{ state().name }}!</h3>
+              <p>We usually reply within a working day.</p>
+              <button type="button" data-slot="button" data-variant="outline" data-size="sm" (click)="controller.again()">Send another</button>
+            </div>
+          }
+        </div>
+      </div>
+    </section>
+  `,
+})
+export class ContactSplit {
+  readonly heading = input.required<string>()
+  readonly subheading = input<string>()
+  readonly ways = input.required<ContactWay[]>()
+  readonly topics = input<string[]>()
+  readonly city = input<string>()
+  readonly send = output<{ topic: string; name: string; email: string; message: string }>()
+
+  protected readonly controller = createContactSplit({
+    heading: undefined as unknown as string,
+    subheading: undefined,
+    ways: [] as ContactWay[],
+    topics: undefined,
+    city: undefined,
+    onSend: (event) => this.send.emit(event),
+  })
+  protected readonly state = signal(this.controller.getState())
+
+  constructor() {
+    const unsubscribe = this.controller.subscribe(() => this.state.set(this.controller.getState()))
+    const host: HTMLElement = inject(ElementRef).nativeElement
+    effect(() => this.controller.setHeading(this.heading()))
+    effect(() => this.controller.setSubheading(this.subheading()))
+    effect(() => this.controller.setWays(this.ways()))
+    effect(() => this.controller.setTopics(this.topics()))
+    effect(() => this.controller.setCity(this.city()))
+    afterNextRender(() => this.controller.mount(host.querySelector<HTMLElement>('[data-slot="contact-split"]')!))
+    inject(DestroyRef).onDestroy(() => {
+      unsubscribe()
+      this.controller.destroy()
+    })
+  }
+}

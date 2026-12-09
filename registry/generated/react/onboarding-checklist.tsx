@@ -30,7 +30,10 @@ export function OnboardingChecklist(props: OnboardingChecklistProps) {
     <section data-slot="onboarding-checklist" ref={root} data-finished={state.finished ? '' : undefined}>
       <header data-slot="onboarding-checklist-head">
         <span data-slot="onboarding-checklist-ring" aria-hidden="true" style={{ '--pct': state.pct } as CSSProperties}></span>
-        <div><h3>{state.heading}</h3><small>{state.count} done</small></div>
+        <div>
+          <h3>{state.heading}</h3>
+          <small>{state.count}{' done'}</small>
+        </div>
       </header>
       {state.finished ? (
         <div data-slot="onboarding-checklist-done">

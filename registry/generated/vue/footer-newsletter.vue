@@ -1,0 +1,84 @@
+<script setup lang="ts">
+// Generated from registry/footer-newsletter/footer-newsletter.spec.mjs: edit the spec, then run `pnpm generate`.
+// A footer led by a newsletter sign-up that shakes on a bad address and thanks you on a good one, then link columns and a back-to-top button.
+import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
+import { createFooterNewsletter, type FooterColumn } from '@uiverse/core/blocks/footer-newsletter'
+
+const props = defineProps<{ brand: string; tagline?: string; columns: FooterColumn[]; note?: string }>()
+const emit = defineEmits<{ subscribe: [event: { email: string }]; navigate: [event: { label: string }] }>()
+
+const controller = createFooterNewsletter({
+  brand: props.brand,
+  tagline: props.tagline,
+  columns: props.columns,
+  note: props.note,
+  onSubscribe: (event) => emit('subscribe', event),
+  onNavigate: (event) => emit('navigate', event),
+})
+const state = shallowRef(controller.getState())
+const unsubscribe = controller.subscribe(() => (state.value = controller.getState()))
+const root = useTemplateRef<HTMLElement>('root')
+
+watch(() => props.brand, (value) => controller.setBrand(value))
+watch(() => props.tagline, (value) => controller.setTagline(value))
+watch(() => props.columns, (value) => controller.setColumns(value))
+watch(() => props.note, (value) => controller.setNote(value))
+onMounted(() => controller.mount(root.value!))
+onBeforeUnmount(() => {
+  unsubscribe()
+  controller.destroy()
+})
+</script>
+
+<template>
+  <footer data-slot="footer-newsletter" data-block ref="root" :data-visible="state.visible ? '' : undefined">
+    <div data-slot="footer-newsletter-signup">
+      <div>
+        <h2>Get the monthly drop</h2>
+        <p>
+          New components, blocks and the stories behind them. One email a month.
+        </p>
+      </div>
+      <template v-if="!state.done">
+        <form data-slot="footer-newsletter-form" novalidate>
+          <input type="email" name="email" autocomplete="email" placeholder="you@company.com" aria-label="Email address" :aria-invalid="state.error ? 'true' : undefined" />
+          <button type="submit" data-slot="button" data-variant="solid">Subscribe</button>
+          <small aria-live="polite">{{ state.error }}</small>
+        </form>
+      </template>
+      <template v-else>
+        <p data-slot="footer-newsletter-thanks" role="status">
+          <i aria-hidden="true"></i>
+          Thanks! Check your inbox to confirm.
+        </p>
+      </template>
+    </div>
+    <div data-slot="footer-newsletter-links">
+      <div data-slot="footer-newsletter-brand">
+        <p>
+          <i aria-hidden="true">{{ state.mark }}</i>
+          <b>{{ state.brand }}</b>
+        </p>
+        <p>{{ state.tagline }}</p>
+      </div>
+      <nav v-for="c in state.columns" :key="c.id" :aria-label="c.title" :style="{ '--i': c.i }">
+        <h3>{{ c.title }}</h3>
+        <ul>
+          <li v-for="l in c.links" :key="l.id">
+            <button type="button" @click="controller.navigate(l.t)">{{ l.t }}</button>
+          </li>
+        </ul>
+      </nav>
+    </div>
+    <div data-slot="footer-newsletter-bottom">
+      <small>
+        © 
+        {{ state.year }}
+
+        {{ state.brand }}
+        <span v-if="state.note"> · {{ state.note }}</span>
+      </small>
+      <button type="button" data-slot="footer-newsletter-top" @click="controller.top()">Back to top<i aria-hidden="true"></i></button>
+    </div>
+  </footer>
+</template>

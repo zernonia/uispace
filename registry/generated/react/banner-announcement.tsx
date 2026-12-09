@@ -41,7 +41,7 @@ export function BannerAnnouncement(props: BannerAnnouncementProps) {
             ) : null}
             <p>{state.text}</p>
             {state.link ? (
-              <button type="button" data-slot="banner-announcement-link" onClick={() => controller.act()}>{state.link}<span aria-hidden="true"> →</span></button>
+              <button type="button" data-slot="banner-announcement-link" onClick={() => controller.act()}>{state.link}<span aria-hidden="true">{' →'}</span></button>
             ) : null}
             {!state.persistent ? (
               <button type="button" data-slot="banner-announcement-close" aria-label="Dismiss announcement" onClick={() => controller.dismiss()}>
@@ -53,7 +53,7 @@ export function BannerAnnouncement(props: BannerAnnouncementProps) {
       ) : null}
       {state.closed ? (
         <p data-slot="banner-announcement-gone" role="status">
-          Announcement dismissed. 
+          {'Announcement dismissed. '}
           <button type="button" onClick={() => controller.show()}>Show it again</button>
         </p>
       ) : null}

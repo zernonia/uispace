@@ -1,0 +1,74 @@
+// Generated from registry/blog-featured/blog-featured.spec.mjs: edit the spec, then run `pnpm generate`.
+// A blog front page: one post featured large beside the next few; choosing a side post brings it to the front with a cross-fade.
+import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
+import type { JSX } from '@solidjs/web'
+import { createBlogFeatured, type FeaturedPost } from '@uiverse/core/blocks/blog-featured'
+
+export interface BlogFeaturedProps {
+  heading: string
+  subheading?: string
+  posts: FeaturedPost[]
+  onOpen?: (event: { id: string }) => void
+}
+
+export function BlogFeatured(props: BlogFeaturedProps) {
+  const controller = createBlogFeatured({
+    heading: props.heading,
+    subheading: props.subheading,
+    posts: props.posts,
+    onOpen: (event) => props.onOpen?.(event),
+  })
+  const [state, setState] = createSignal(controller.getState())
+  const unsubscribe = controller.subscribe(() => setState(controller.getState()))
+  let root!: HTMLElementTagNameMap['section']
+
+  createEffect(() => props.heading, (value) => controller.setHeading(value))
+  createEffect(() => props.subheading, (value) => controller.setSubheading(value))
+  createEffect(() => props.posts, (value) => controller.setPosts(value))
+  onSettled(() => {
+    controller.mount(root)
+    return () => {
+      unsubscribe()
+      controller.destroy()
+    }
+  })
+
+  return (
+    <section data-slot="blog-featured" data-block="" ref={root} data-visible={state().visible ? '' : undefined}>
+      <header data-slot="block-head"><h2>{state().heading}</h2><p>{state().subheading}</p></header>
+      <div data-slot="blog-featured-grid">
+        <For each={state().lead} keyed={(p: any) => p.id}>
+          {(p$: () => any) => (
+            <article data-slot="blog-featured-lead" style={{ '--hue': p$().hue }}>
+              <div data-slot="blog-featured-cover" aria-hidden="true"><i></i><i></i><span>{p$().category}</span></div>
+              <p data-slot="blog-featured-meta">{p$().category}{' · '}{p$().date}{' · '}{p$().read}</p>
+              <h3>
+                <button type="button" data-slot="blog-featured-link" onClick={() => controller.open(p$().id)}>{p$().title}</button>
+              </h3>
+              <p>{p$().excerpt}</p>
+              <p data-slot="blog-featured-author">
+                <span aria-hidden="true">{p$().initials}</span>
+                {p$().author}
+              </p>
+            </article>
+          )}
+        </For>
+        <ul data-slot="blog-featured-side">
+          <For each={state().side} keyed={(p: any) => p.id}>
+            {(p$: () => any) => (
+              <li style={{ '--hue': p$().hue, '--i': p$().i }}>
+                <button type="button" data-slot="blog-featured-item" onClick={() => controller.feature(p$().id)}>
+                  <span data-slot="blog-featured-thumb" aria-hidden="true"></span>
+                  <span>
+                    <small>{p$().category}{' · '}{p$().read}</small>
+                    <b>{p$().title}</b>
+                  </span>
+                </button>
+              </li>
+            )}
+          </For>
+        </ul>
+      </div>
+    </section>
+  )
+}

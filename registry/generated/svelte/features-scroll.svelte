@@ -1,0 +1,62 @@
+<script lang="ts">
+  // Generated from registry/features-scroll/features-scroll.spec.mjs: edit the spec, then run `pnpm generate`.
+  // Features told as you scroll: steps pass on one side while a sticky panel on the other cross-fades to the one in the middle of the screen.
+  import { onMount, untrack, type Snippet } from 'svelte'
+  import { createFeaturesScroll, type ScrollFeature } from '@uiverse/core/blocks/features-scroll'
+
+  let { heading, subheading, items }: {
+    heading: string
+    subheading?: string
+    items: ScrollFeature[]
+  } = $props()
+
+  const controller = createFeaturesScroll({
+    heading: untrack(() => heading),
+    subheading: untrack(() => subheading),
+    items: untrack(() => items),
+  })
+  let state = $state.raw(controller.getState())
+  const unsubscribe = controller.subscribe(() => (state = controller.getState()))
+  let root: HTMLElement
+
+  $effect(() => controller.setHeading(heading))
+  $effect(() => controller.setSubheading(subheading))
+  $effect(() => controller.setItems(items))
+  onMount(() => {
+    controller.mount(root)
+    return () => {
+      unsubscribe()
+      controller.destroy()
+    }
+  })
+</script>
+
+<section data-slot="features-scroll" data-block bind:this={root}>
+  <header data-slot="block-head"><h2>{state.heading}</h2><p>{state.subheading}</p></header>
+  <div data-slot="features-scroll-body">
+    <ol data-slot="features-scroll-steps">
+      {#each state.items as it (it.id)}
+        <li data-slot="features-scroll-step" data-index={it.i} data-active={it.on ? '' : undefined}>
+          <button type="button" aria-current={it.on ? 'step' : undefined} onclick={() => controller.show(it.i)}><span>{it.n}</span><b>{it.title}</b></button>
+          <p>{it.text}</p>
+        </li>
+      {/each}
+    </ol>
+    <div data-slot="features-scroll-sticky">
+      <div data-slot="features-scroll-panel" aria-hidden="true">
+        {#each state.items as it (it.id)}
+          <div data-slot="features-scroll-scene" data-active={it.on ? '' : undefined} style:--hue={it.hue}>
+            <i></i>
+            <i></i>
+            <i></i>
+            {#if it.stat}
+              <b>{it.stat}</b>
+            {/if}
+            <span>{it.title}</span>
+          </div>
+        {/each}
+        <span data-slot="features-scroll-progress" style:--p={state.progress}></span>
+      </div>
+    </div>
+  </div>
+</section>

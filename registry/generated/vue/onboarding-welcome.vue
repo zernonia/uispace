@@ -1,0 +1,75 @@
+<script setup lang="ts">
+// Generated from registry/onboarding-welcome/onboarding-welcome.spec.mjs: edit the spec, then run `pnpm generate`.
+// A three-step welcome: what you do, what you are here for, then a ready screen; steps slide sideways under a progress bar and the end bursts into dots.
+import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
+import { createOnboardingWelcome, type Choice } from '@uiverse/core/blocks/onboarding-welcome'
+
+const props = defineProps<{ product?: string; roles: Choice[]; interests: Choice[] }>()
+const emit = defineEmits<{ finish: [event: { role: string; interests: string[] }] }>()
+
+const controller = createOnboardingWelcome({
+  product: props.product,
+  roles: props.roles,
+  interests: props.interests,
+  onFinish: (event) => emit('finish', event),
+})
+const state = shallowRef(controller.getState())
+const unsubscribe = controller.subscribe(() => (state.value = controller.getState()))
+const root = useTemplateRef<HTMLElement>('root')
+
+watch(() => props.product, (value) => controller.setProduct(value))
+watch(() => props.roles, (value) => controller.setRoles(value))
+watch(() => props.interests, (value) => controller.setInterests(value))
+onMounted(() => controller.mount(root.value!))
+onBeforeUnmount(() => {
+  unsubscribe()
+  controller.destroy()
+})
+</script>
+
+<template>
+  <section data-slot="onboarding-welcome" data-block ref="root" :data-visible="state.visible ? '' : undefined">
+    <div data-slot="onboarding-welcome-card" :data-last="state.last ? '' : undefined">
+      <div data-slot="onboarding-welcome-top">
+        <span data-slot="onboarding-welcome-progress" role="progressbar" aria-valuemin="1" aria-valuemax="3" aria-label="Progress" :aria-valuenow="state.step + 1" :style="{ '--pct': state.pct }"></span>
+        <small>{{ state.count }}</small>
+      </div>
+      <div data-slot="onboarding-welcome-viewport">
+        <div data-slot="onboarding-welcome-track" :style="{ '--shift': state.shift }">
+          <div data-slot="onboarding-welcome-step" :aria-hidden="state.step !== 0 ? 'true' : undefined">
+            <h2>Welcome to {{ state.product }}. What do you do?</h2>
+            <p>We’ll tune examples and templates to fit.</p>
+            <div data-slot="onboarding-welcome-chips" role="radiogroup" aria-label="Role">
+              <button v-for="r in state.roles" :key="r.id" type="button" role="radio" :aria-checked="r.on ? 'true' : 'false'" @click="controller.role(r.id)" :style="{ '--i': r.i }">
+                <span v-if="r.emoji" aria-hidden="true">{{ r.emoji }}</span>
+                {{ r.label }}
+              </button>
+            </div>
+          </div>
+          <div data-slot="onboarding-welcome-step" :aria-hidden="state.step !== 1 ? 'true' : undefined">
+            <h2>What are you building?</h2>
+            <p>Pick as many as you like. <b>{{ state.picked }}</b></p>
+            <div data-slot="onboarding-welcome-chips" role="group" aria-label="Interests">
+              <button v-for="x in state.interests" :key="x.id" type="button" role="checkbox" :aria-checked="x.on ? 'true' : 'false'" @click="controller.interest(x.id)" :style="{ '--i': x.i }">
+                <span v-if="x.emoji" aria-hidden="true">{{ x.emoji }}</span>
+                {{ x.label }}
+              </button>
+            </div>
+          </div>
+          <div data-slot="onboarding-welcome-step" data-done :aria-hidden="state.step !== 2 ? 'true' : undefined">
+            <span data-slot="onboarding-welcome-burst" aria-hidden="true">
+              <i v-for="d in state.dots" :key="d.id" :style="{ '--i': d.i, '--hue': d.hue }"></i>
+            </span>
+            <h2>You’re all set</h2>
+            <p>We picked starters for {{ state.summary }}.</p>
+            <button type="button" data-slot="button" data-variant="ghost" data-size="sm" @click="controller.restart()">Start over</button>
+          </div>
+        </div>
+      </div>
+      <div v-if="!state.last" data-slot="onboarding-welcome-nav">
+        <button type="button" data-slot="button" data-variant="ghost" :disabled="state.first" @click="controller.back()">Back</button>
+        <button type="button" data-slot="button" data-variant="solid" :disabled="!state.canNext" @click="controller.next()">{{ state.next }}</button>
+      </div>
+    </div>
+  </section>
+</template>

@@ -1,0 +1,71 @@
+<script setup lang="ts">
+// Generated from registry/pricing-single/pricing-single.spec.mjs: edit the spec, then run `pnpm generate`.
+// One plan priced per seat: a monthly or yearly switch, a seat stepper and a total that follows, with what is included ticking in.
+import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
+import { createPricingSingle } from '@uiverse/core/blocks/pricing-single'
+
+const props = defineProps<{ plan: string; text?: string; monthly: number; yearly: number; currency?: string; features: string[]; minSeats?: number }>()
+const emit = defineEmits<{ choose: [event: { seats: number; yearly: boolean; total: number }] }>()
+
+const controller = createPricingSingle({
+  plan: props.plan,
+  text: props.text,
+  monthly: props.monthly,
+  yearly: props.yearly,
+  currency: props.currency,
+  features: props.features,
+  minSeats: props.minSeats,
+  onChoose: (event) => emit('choose', event),
+})
+const state = shallowRef(controller.getState())
+const unsubscribe = controller.subscribe(() => (state.value = controller.getState()))
+const root = useTemplateRef<HTMLElement>('root')
+
+watch(() => props.plan, (value) => controller.setPlan(value))
+watch(() => props.text, (value) => controller.setText(value))
+watch(() => props.monthly, (value) => controller.setMonthly(value))
+watch(() => props.yearly, (value) => controller.setYearly(value))
+watch(() => props.currency, (value) => controller.setCurrency(value))
+watch(() => props.features, (value) => controller.setFeatures(value))
+watch(() => props.minSeats, (value) => controller.setMinSeats(value))
+onMounted(() => controller.mount(root.value!))
+onBeforeUnmount(() => {
+  unsubscribe()
+  controller.destroy()
+})
+</script>
+
+<template>
+  <section data-slot="pricing-single" data-block ref="root" :data-visible="state.visible ? '' : undefined">
+    <div data-slot="pricing-single-card">
+      <div data-slot="pricing-single-main">
+        <h2>{{ state.plan }}</h2>
+        <p>{{ state.text }}</p>
+        <div data-slot="pricing-single-period" role="radiogroup" aria-label="Billing period">
+          <button type="button" role="radio" :aria-checked="state.yearly ? 'false' : 'true'" @click="controller.period(false)">Monthly</button>
+          <button type="button" role="radio" :aria-checked="state.yearly ? 'true' : 'false'" @click="controller.period(true)">Yearly<em v-if="state.save">{{ state.save }}</em></button>
+        </div>
+        <ul data-slot="pricing-single-features">
+          <li v-for="f in state.features" :key="f.id" :style="{ '--i': f.i }">{{ f.f }}</li>
+        </ul>
+      </div>
+      <div data-slot="pricing-single-side">
+        <p data-slot="pricing-single-per"><b>{{ state.per }}</b><small> per seat / month</small></p>
+        <div data-slot="pricing-single-seats">
+          <span>Seats</span>
+          <div>
+            <button type="button" aria-label="Fewer seats" :disabled="state.fewest" @click="controller.seats(-1)">−</button>
+            <output aria-live="polite">{{ state.seats }}</output>
+            <button type="button" aria-label="More seats" @click="controller.seats(1)">+</button>
+          </div>
+        </div>
+        <p data-slot="pricing-single-total">
+          <span>Total</span>
+          <b aria-live="polite">{{ state.total }}<small> / mo</small></b>
+        </p>
+        <small data-slot="pricing-single-billed">{{ state.billed }}</small>
+        <button type="button" data-slot="button" data-variant="solid" @click="controller.choose()">Start free trial</button>
+      </div>
+    </div>
+  </section>
+</template>

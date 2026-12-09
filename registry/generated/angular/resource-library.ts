@@ -1,0 +1,65 @@
+// Generated from registry/resource-library/resource-library.spec.mjs: edit the spec, then run `pnpm generate`.
+// Guides, videos and templates under tabs with a sliding indicator; switching tabs lets the cards go and the new ones rise in.
+
+import { afterNextRender, ChangeDetectorRef, Component, contentChild, DestroyRef, ElementRef, effect, inject, input, output, signal, TemplateRef } from '@angular/core'
+import { NgTemplateOutlet } from '@angular/common'
+import { createResourceLibrary, type Resource } from '@uiverse/core/blocks/resource-library'
+
+@Component({
+  selector: 'uv-resource-library',
+  imports: [NgTemplateOutlet],
+  host: { style: 'display: contents' },
+  template: `
+    <section data-slot="resource-library" data-block [attr.data-visible]="state().visible ? '' : undefined">
+      <header data-slot="block-head">
+        <h2>{{ state().heading }}</h2>
+        <p>{{ state().subheading }}</p>
+      </header>
+      <div data-slot="resource-library-tabs" role="tablist" aria-label="Kind" [style.--at]="state().at" [style.--n]="state().count">
+        @for (t of state().tabs; track t.id) {
+          <button type="button" role="tab" [attr.aria-selected]="t.on ? 'true' : 'false'" (click)="controller.tab(t.id)">{{ t.label }}</button>
+        }
+        <span data-slot="resource-library-pill" aria-hidden="true"></span>
+      </div>
+      <ul data-slot="resource-library-grid" role="tabpanel">
+        @for (r of state().cards; track r.key) {
+          <li data-slot="resource-library-card" [attr.data-kind]="r.kindId" [style.--hue]="r.hue" [style.--i]="r.i">
+            <div data-slot="resource-library-art" aria-hidden="true"><i></i></div>
+            <small>{{ r.kind }} · {{ r.meta }}</small>
+            <h3>
+              <button type="button" (click)="controller.open(r.id)">{{ r.title }}</button>
+            </h3>
+            <p>{{ r.text }}</p>
+          </li>
+        }
+      </ul>
+    </section>
+  `,
+})
+export class ResourceLibrary {
+  readonly heading = input.required<string>()
+  readonly subheading = input<string>()
+  readonly resources = input.required<Resource[]>()
+  readonly open = output<{ id: string }>()
+
+  protected readonly controller = createResourceLibrary({
+    heading: undefined as unknown as string,
+    subheading: undefined,
+    resources: [] as Resource[],
+    onOpen: (event) => this.open.emit(event),
+  })
+  protected readonly state = signal(this.controller.getState())
+
+  constructor() {
+    const unsubscribe = this.controller.subscribe(() => this.state.set(this.controller.getState()))
+    const host: HTMLElement = inject(ElementRef).nativeElement
+    effect(() => this.controller.setHeading(this.heading()))
+    effect(() => this.controller.setSubheading(this.subheading()))
+    effect(() => this.controller.setResources(this.resources()))
+    afterNextRender(() => this.controller.mount(host.querySelector<HTMLElement>('[data-slot="resource-library"]')!))
+    inject(DestroyRef).onDestroy(() => {
+      unsubscribe()
+      this.controller.destroy()
+    })
+  }
+}

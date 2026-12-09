@@ -1,0 +1,56 @@
+<script lang="ts">
+  // Generated from registry/team-members/team-members.spec.mjs: edit the spec, then run `pnpm generate`.
+  // The team as cards dealt in one after another; each flips over to say what the person does and where they are.
+  import { onMount, untrack, type Snippet } from 'svelte'
+  import { createTeamMembers, type Person } from '@uiverse/core/blocks/team-members'
+
+  let { heading, subheading, people }: {
+    heading: string
+    subheading?: string
+    people: Person[]
+  } = $props()
+
+  const controller = createTeamMembers({
+    heading: untrack(() => heading),
+    subheading: untrack(() => subheading),
+    people: untrack(() => people),
+  })
+  let state = $state.raw(controller.getState())
+  const unsubscribe = controller.subscribe(() => (state = controller.getState()))
+  let root: HTMLElement
+
+  $effect(() => controller.setHeading(heading))
+  $effect(() => controller.setSubheading(subheading))
+  $effect(() => controller.setPeople(people))
+  onMount(() => {
+    controller.mount(root)
+    return () => {
+      unsubscribe()
+      controller.destroy()
+    }
+  })
+</script>
+
+<section data-slot="team-members" data-block bind:this={root} data-visible={state.visible ? '' : undefined}>
+  <header data-slot="block-head"><h2>{state.heading}</h2><p>{state.subheading}</p></header>
+  <ul data-slot="team-members-grid">
+    {#each state.people as x (x.id)}
+      <li data-slot="team-members-card" data-flipped={x.flipped ? '' : undefined} style:--i={x.i} style:--hue={x.hue}>
+        <button type="button" aria-pressed={x.flipped ? 'true' : 'false'} aria-label={x.label} onclick={() => controller.flip(x.id)}>
+          <span data-slot="team-members-front">
+            <span data-slot="team-members-photo" aria-hidden="true"><i></i><b>{x.initials}</b></span>
+            <b>{x.name}</b>
+            <small>{x.role}</small>
+          </span>
+          <span data-slot="team-members-back">
+            <b>{x.name}</b>
+            <span>{x.bio}</span>
+            {#if x.location}
+              <small>📍 {x.location}</small>
+            {/if}
+          </span>
+        </button>
+      </li>
+    {/each}
+  </ul>
+</section>

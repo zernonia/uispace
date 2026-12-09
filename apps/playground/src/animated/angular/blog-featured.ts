@@ -1,0 +1,20 @@
+// Generated from the spec demo: edit registry spec, then run `pnpm generate`.
+import { Component } from '@angular/core'
+import { BlogFeatured } from '@registry/angular/blog-featured'
+import { useLog } from '../../components/angular/log'
+import { featuredPosts } from '../items'
+
+@Component({
+  selector: 'demo-blog-featured',
+  imports: [BlogFeatured],
+  template: `
+    <uv-blog-featured [heading]="'The uiverse journal'" [subheading]="'Field notes on motion design, physics and shipping one library to six frameworks.'" [posts]="featuredPosts" (open)="onOpen($event)"></uv-blog-featured>
+  `,
+})
+export class Example {
+  protected readonly featuredPosts = featuredPosts
+  protected readonly log = useLog()
+  protected onOpen(e: any) {
+    this.log(`Opened ${e.id}`)
+  }
+}

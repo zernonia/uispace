@@ -44,7 +44,7 @@ export function VideoPlayer(props: VideoPlayerProps) {
       <div data-slot="video-player-controls">
         <button type="button" data-slot="video-player-play" aria-label={state.label} onClick={() => controller.toggle()}></button>
         <div data-slot="video-player-scrubber" role="slider" tabIndex={0} aria-label="Seek" aria-valuemin={0} aria-valuemax={state.max} aria-valuenow={state.value} aria-valuetext={state.valueText} style={{ '--progress': state.progress } as CSSProperties}><span data-slot="video-player-thumb"></span></div>
-        <span data-slot="video-player-time">{state.now} / {state.total}</span>
+        <span data-slot="video-player-time">{state.now}{' / '}{state.total}</span>
         <button type="button" data-slot="video-player-mute" aria-label={state.muteLabel} aria-pressed={state.muted ? 'true' : 'false'} onClick={() => controller.mute()}></button>
         <button type="button" data-slot="video-player-full" aria-label="Full screen" onClick={() => controller.fullscreen()}></button>
       </div>

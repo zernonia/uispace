@@ -1,0 +1,56 @@
+<script lang="ts">
+  // Generated from registry/resource-library/resource-library.spec.mjs: edit the spec, then run `pnpm generate`.
+  // Guides, videos and templates under tabs with a sliding indicator; switching tabs lets the cards go and the new ones rise in.
+  import { onMount, untrack, type Snippet } from 'svelte'
+  import { createResourceLibrary, type Resource } from '@uiverse/core/blocks/resource-library'
+
+  let { heading, subheading, resources, onopen }: {
+    heading: string
+    subheading?: string
+    resources: Resource[]
+    onopen?: (event: { id: string }) => void
+  } = $props()
+
+  const controller = createResourceLibrary({
+    heading: untrack(() => heading),
+    subheading: untrack(() => subheading),
+    resources: untrack(() => resources),
+    onOpen: (event) => onopen?.(event),
+  })
+  let state = $state.raw(controller.getState())
+  const unsubscribe = controller.subscribe(() => (state = controller.getState()))
+  let root: HTMLElement
+
+  $effect(() => controller.setHeading(heading))
+  $effect(() => controller.setSubheading(subheading))
+  $effect(() => controller.setResources(resources))
+  onMount(() => {
+    controller.mount(root)
+    return () => {
+      unsubscribe()
+      controller.destroy()
+    }
+  })
+</script>
+
+<section data-slot="resource-library" data-block bind:this={root} data-visible={state.visible ? '' : undefined}>
+  <header data-slot="block-head"><h2>{state.heading}</h2><p>{state.subheading}</p></header>
+  <div data-slot="resource-library-tabs" role="tablist" aria-label="Kind" style:--at={state.at} style:--n={state.count}>
+    {#each state.tabs as t (t.id)}
+      <button type="button" role="tab" aria-selected={t.on ? 'true' : 'false'} onclick={() => controller.tab(t.id)}>{t.label}</button>
+    {/each}
+    <span data-slot="resource-library-pill" aria-hidden="true"></span>
+  </div>
+  <ul data-slot="resource-library-grid" role="tabpanel">
+    {#each state.cards as r (r.key)}
+      <li data-slot="resource-library-card" data-kind={r.kindId} style:--hue={r.hue} style:--i={r.i}>
+        <div data-slot="resource-library-art" aria-hidden="true"><i></i></div>
+        <small>{r.kind} · {r.meta}</small>
+        <h3>
+          <button type="button" onclick={() => controller.open(r.id)}>{r.title}</button>
+        </h3>
+        <p>{r.text}</p>
+      </li>
+    {/each}
+  </ul>
+</section>

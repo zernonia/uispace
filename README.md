@@ -60,12 +60,21 @@ long-press or Shift+F10, full keyboard), **prose**, **input group**, **toggle gr
 **editable**, **angle slider**, **data list**, **device frame**, **audio player**, **bar / line /
 donut charts** (draw in on first view), **animated beam**, **sidebar**, and the AI set:
 **prompt input** (model picker, send/stop), **reasoning** (streams then folds) and **sources**.
+A fourth set covers app chrome and tools: **notification list** and **bell**, **comment thread**,
+**reaction bar**, **rating summary**, **stat card**, **usage meter**, **file upload**, **password
+strength**, **shortcut list**, **agenda**, **weather card**, **video player**, **diff viewer**,
+**JSON viewer**, **log viewer**, **API key** (scrambles into a new key), **colour palette**,
+**onboarding checklist**, **invite form**, **member list** (undo on remove), **order summary**,
+**product card**, **settings list**, **uptime bars**, **commit list**, **deploy pipeline**, **event
+ticket** (tear the stub), **live cursors** and **browser tabs**. Small prop-driven controllers use
+`define` (`@uiverse/core/define`): a setter per prop, a view of props plus local state, and `on<Event>`
+callbacks.
 Presentational ones share `createView` (`@uiverse/core/view`): props as state, a setter each,
 and empty parts collapsed.
 
 ## Blocks
 
-Page sections (`@uiverse/core/blocks/<name>`, spec field `block: '<Category>'`), 42 in all:
+Page sections (`@uiverse/core/blocks/<name>`, spec field `block: '<Category>'`), 72 in all:
 announcement bar and cookie notice; navbar; heroes (centered, split, terminal, rotating word,
 and **product**: a window of your app drawn in markup that rises and un-tilts as it scrolls in);
 logos (cycle and marquee); features (grid, bento, tabs, steps, alternating rows, a **showcase**
@@ -73,7 +82,12 @@ whose app screens slide in per feature, and a **product bento** of live interfac
 and cards with sparklines); testimonials (marquee, carousel, review wall); pricing (toggle,
 compare, usage slider); FAQ (split and search); team; blog; changelog timeline; integrations;
 contact; CTA (email, banner, countdown); login and sign-up steps; 404; footer; and a dashboard
-set built from the charts (KPI row, revenue panel, traffic panel). Each block is a container-query
+set built from the charts (KPI row, revenue panel, traffic panel). The fourth set adds heroes for a
+waitlist, a phone app and search; features told on scroll, compared and listed; a case study, review
+summary, single-plan pricing and a download CTA; a featured blog, events, careers, podcast episodes
+and a resource library; orders and live activity dashboards; profile, billing and notification
+settings; a two-pane inbox, flipping team cards and a three-step welcome; product page, shop grid
+and checkout; a newsletter footer, a mega-menu navbar, split contact and a status page. Each block is a container-query
 root, so it lays itself out by its own width; the site previews them at desktop, tablet and
 mobile widths and filters them by category.
 

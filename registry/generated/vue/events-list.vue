@@ -1,0 +1,62 @@
+<script setup lang="ts">
+// Generated from registry/events-list/events-list.spec.mjs: edit the spec, then run `pnpm generate`.
+// Upcoming events by month with date tiles; chips filter online from in person, and RSVP turns to Going while the seats left count down.
+import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
+import { createEventsList, type EventItem } from '@uiverse/core/blocks/events-list'
+
+const props = defineProps<{ heading: string; subheading?: string; events: EventItem[] }>()
+const emit = defineEmits<{ rsvp: [event: { id: string; going: boolean }] }>()
+
+const controller = createEventsList({
+  heading: props.heading,
+  subheading: props.subheading,
+  events: props.events,
+  onRsvp: (event) => emit('rsvp', event),
+})
+const state = shallowRef(controller.getState())
+const unsubscribe = controller.subscribe(() => (state.value = controller.getState()))
+const root = useTemplateRef<HTMLElement>('root')
+
+watch(() => props.heading, (value) => controller.setHeading(value))
+watch(() => props.subheading, (value) => controller.setSubheading(value))
+watch(() => props.events, (value) => controller.setEvents(value))
+onMounted(() => controller.mount(root.value!))
+onBeforeUnmount(() => {
+  unsubscribe()
+  controller.destroy()
+})
+</script>
+
+<template>
+  <section data-slot="events-list" data-block ref="root" :data-visible="state.visible ? '' : undefined">
+    <header data-slot="block-head"><h2>{{ state.heading }}</h2><p>{{ state.subheading }}</p></header>
+    <div data-slot="events-list-chips" role="radiogroup" aria-label="Where">
+      <button v-for="c in state.chips" :key="c.id" type="button" role="radio" :aria-checked="c.on ? 'true' : 'false'" @click="controller.filter(c.id)">{{ c.label }}</button>
+    </div>
+    <div data-slot="events-list-body">
+      <section v-for="g in state.groups" :key="g.id" data-slot="events-list-month">
+        <h3>{{ g.label }}</h3>
+        <ul>
+          <li v-for="e in g.items" :key="e.id" data-slot="events-list-event" :style="{ '--hue': e.hue, '--i': e.i }">
+            <div data-slot="events-list-date" aria-hidden="true"><small>{{ e.month }}</small><b>{{ e.day }}</b></div>
+            <div data-slot="events-list-what">
+              <b>{{ e.title }}</b>
+              <small>
+                {{ e.month }}
+
+                {{ e.day }}
+                 · 
+                {{ e.time }}
+                 · 
+                <span :data-online="e.online ? '' : undefined">{{ e.where }}</span>
+              </small>
+            </div>
+            <span v-if="e.seats" data-slot="events-list-seats" :data-low="e.low ? '' : undefined">{{ e.seats }}</span>
+            <button type="button" data-slot="events-list-rsvp" :aria-pressed="e.going ? 'true' : 'false'" :disabled="e.full" @click="controller.rsvp(e.id)">{{ e.label }}</button>
+          </li>
+        </ul>
+      </section>
+      <p v-if="state.empty" data-slot="events-list-empty">Nothing here yet. Check back soon.</p>
+    </div>
+  </section>
+</template>

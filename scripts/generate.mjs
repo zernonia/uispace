@@ -93,7 +93,8 @@ const useParts = (n) => {
 function react(spec) {
   const N = spec.name
   const f = {
-    literal: (s) => esc(s).replace(/[{}]/g, (c) => `{'${c}'}`),
+    // JSX drops whitespace at the edge of a text line, so edge spaces are kept as a string.
+    literal: (s) => (/^\s|\s$/.test(s) ? `{'${s.replace(/\\/g, '\\\\').replace(/'/g, "\\'")}'}` : esc(s).replace(/[{}]/g, (c) => `{'${c}'}`)),
     text: (e) => `{${e}}`,
     attrs: (p) => [
       ...p.attrs.map(([k, v]) => (REACT_NUMBERS.has(k) ? `${REACT_NAMES[k] ?? k}={${Number(v)}}` : BOOLEAN.has(k) ? (REACT_NAMES[k] ?? k) : `${REACT_NAMES[k] ?? k}="${attrEsc(v)}"`)),
@@ -274,7 +275,8 @@ function solid(spec) {
   const rows = []
   const x = (e) => rows.reduce((out, item) => out.replace(new RegExp(`(?<![.\\w$'"])${item}\\b(?![$'"])`, 'g'), `${item}$()`), e.replace(/\bstate\./g, 'state().'))
   const f = {
-    literal: (s) => esc(s).replace(/[{}]/g, (c) => `{'${c}'}`),
+    // JSX drops whitespace at the edge of a text line, so edge spaces are kept as a string.
+    literal: (s) => (/^\s|\s$/.test(s) ? `{'${s.replace(/\\/g, '\\\\').replace(/'/g, "\\'")}'}` : esc(s).replace(/[{}]/g, (c) => `{'${c}'}`)),
     text: (e) => `{${x(e)}}`,
     attrs: (p) => [
       ...p.attrs.map(([k, v]) => `${k}="${attrEsc(v)}"`),

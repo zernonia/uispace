@@ -1,6 +1,6 @@
 // Generated from registry/password-strength/password-strength.spec.mjs: edit the spec, then run `pnpm generate`.
 // A new-password field scored as it is typed: a four-part meter fills and changes colour, and each rule ticks off once met.
-// <uv-password-strength>: set `label`, `minLength` as properties, listen for "change" (the event's detail).
+// <uv-password-strength>: set `label`, `minLength` as properties, listen for "score" (the event's detail).
 import { createPasswordStrength } from '@uiverse/core/password-strength'
 import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
 
@@ -10,7 +10,7 @@ export class PasswordStrengthElement extends HTMLElement {
   #controller = createPasswordStrength({
     label: undefined,
     minLength: undefined,
-    onChange: (detail) => this.dispatchEvent(new CustomEvent('change', { detail })),
+    onScore: (detail) => this.dispatchEvent(new CustomEvent('score', { detail })),
   })
   #unsubscribe?: () => void
 

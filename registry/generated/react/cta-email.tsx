@@ -43,7 +43,7 @@ export function CtaEmail(props: CtaEmailProps) {
         ) : (
           <p data-slot="cta-email-done" role="status">
             <span data-slot="cta-email-check" aria-hidden="true"></span>
-            You’re on the list. We sent a confirmation to 
+            {'You’re on the list. We sent a confirmation to '}
             <b>{state.email}</b>
             .
           </p>
