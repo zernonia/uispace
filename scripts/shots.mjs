@@ -1,5 +1,5 @@
 // Card images for blocks and templates: each one mounted at 1280px in the built site, in light
-// and dark, saved as apps/site/public/shots/<slug>-<scheme>.webp (1280x720).
+// and dark, saved as apps/site/public/shots/<slug>-<scheme>.webp (1280x880).
 //
 //   pnpm shots            only what changed since the last run (sources hashed in manifest.json)
 //   pnpm shots --all      everything
@@ -19,7 +19,7 @@ const DIST = join(ROOT, 'apps/site/dist')
 const OUT = join(ROOT, 'apps/site/public/shots')
 const MANIFEST = join(OUT, 'manifest.json')
 const W = 1280
-const H = 720
+const H = 880 // the shape of the window on the card (see .card-shot)
 const SCHEMES = ['light', 'dark']
 
 if (!existsSync(join(DIST, 'index.html'))) {
@@ -112,8 +112,43 @@ for (const scheme of SCHEMES) {
       return { x: Math.max(0, x0), y: Math.max(0, y0), w: Math.min(1280, x1) - Math.max(0, x0), h: y1 - Math.max(0, y0) }
     })
     let box = await measure()
+    // A wide, thin block (a navbar, a banner, a logo strip, a footer) would be a sliver across the
+    // card. It is shown whole instead, at 960px, in a faint mock page: at the top, the bottom or
+    // between sections, where it would sit on a site.
+    let mock = null
+    let mockW = 960
+    if (e.kind === 'block' && box.w > 640 && box.h < 260) {
+      const at = /navbar|banner/.test(e.slug) ? 'top' : /footer/.test(e.slug) ? 'bottom' : 'middle'
+      mock = await page.evaluate((at, banner) => {
+        const shot = document.querySelector('#uv-shot')
+        const frame = shot.querySelector('.frame')
+        shot.style.width = frame.style.width = '960px'
+        shot.style.paddingTop = '0px'
+        const ink = (p) => `color-mix(in oklab, var(--ui-foreground, currentColor) ${p}%, transparent)`
+        const bar = (w, h, p = 9, r = 6) => `<i style="display:block;width:${w}px;height:${h}px;border-radius:${r}px;background:${ink(p)}"></i>`
+        const hero = `<div style="display:grid;justify-items:center;gap:14px;padding:56px 0 40px">${bar(120, 22, 7, 99)}${bar(520, 34, 12)}${bar(380, 34, 12)}<div style="height:6px"></div>${bar(440, 11)}${bar(360, 11)}<div style="display:flex;gap:10px;margin-top:14px">${bar(116, 36, 16, 8)}${bar(100, 36, 8, 8)}</div></div>`
+        const cards = `<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:20px;padding:24px 48px">${[0, 1, 2].map(() => `<div style="display:grid;gap:10px;align-content:start;height:150px;padding:20px;border-radius:14px;border:1px solid ${ink(10)}">${bar(36, 36, 9, 10)}${bar(140, 13, 12)}${bar(200, 10)}${bar(170, 10)}</div>`).join('')}</div>`
+        const nav = `<div style="display:flex;align-items:center;gap:22px;padding:18px 48px">${bar(110, 18, 12)}<span style="flex:1"></span>${bar(56, 10)}${bar(56, 10)}${bar(56, 10)}<span style="flex:1"></span>${bar(96, 34, 14, 8)}</div>`
+        const wrap = (html) => { const d = document.createElement('div'); d.className = 'uv-shot-mock'; d.innerHTML = html; return d }
+        // A banner sits above a navbar; a navbar above the page.
+        const before = { top: '', middle: hero, bottom: hero + cards }[at]
+        const after = { top: (banner ? nav : '') + hero + cards, middle: cards, bottom: '' }[at]
+        if (before) frame.before(wrap(before))
+        if (after) frame.after(wrap(after))
+        return at
+      }, at, /banner/.test(e.slug))
+      await new Promise((r) => setTimeout(r, 400))
+      box = await measure()
+      // Too wide for 960 (a fixed-width layout): back to the full width.
+      if (box.x + box.w > 962) {
+        await page.evaluate(() => { const shot = document.querySelector('#uv-shot'); shot.style.width = shot.querySelector('.frame').style.width = '1280px' })
+        await new Promise((r) => setTimeout(r, 300))
+        box = await measure()
+      }
+      mockW = await page.evaluate(() => document.querySelector('#uv-shot').offsetWidth)
+    }
     // A short block is moved down to the middle of the 1280x720 view, so its window stays on screen.
-    if (e.kind === 'block' && box.h < H - 112 && box.y + box.h / 2 < H / 2) {
+    if (!mock && e.kind === 'block' && box.h < H - 112 && box.y + box.h / 2 < H / 2) {
       await page.evaluate((d) => { document.querySelector('#uv-shot').style.paddingTop = `${d}px` }, Math.round(H / 2 - (box.y + box.h / 2)))
       await new Promise((r) => setTimeout(r, 300))
       box = await measure()
@@ -121,13 +156,23 @@ for (const scheme of SCHEMES) {
     if (process.env.SHOTS_DEBUG) console.log(e.slug, box)
     let clip
     if (e.kind === 'template') clip = { x: 0, y: 0, width: W, height: H, scale: 1 }
+    else if (mock) {
+      // The whole 960px page width; the window at the top, the bottom, or round the block.
+      const w = mockW, h = w * (H / W)
+      const total = await page.evaluate(() => document.querySelector('#uv-shot').scrollHeight)
+      const y = mock === 'top' ? 0 : mock === 'bottom' ? Math.max(0, Math.min(H - h, total - h)) : Math.max(0, Math.min(H - h, box.y + box.h / 2 - h / 2))
+      clip = { x: 0, y, width: w, height: h, scale: W / w }
+    }
     else {
-      // A 16:9 window around the content with room to breathe, never more than 2x zoom; a tall
-      // block shows its top.
+      // A window around the content with room to breathe, zoomed up to 2x. A wide, thin
+      // block (a navbar, a banner, a logo strip) would be a sliver across a whole-width window:
+      // its window is cropped round its middle instead, so it fills at least a third of the height.
+      // A tall block shows its top.
       const pad = 56
-      let w = Math.max(640, box.w + pad * 2, (box.h + pad * 2) * (16 / 9))
-      w = Math.min(W, w)
-      const h = w * (9 / 16)
+      const fit = Math.max(box.w + pad * 2, (box.h + pad * 2) * (W / H))
+      const thin = (box.h / 0.34) * (W / H)
+      const w = Math.min(W, Math.max(640, Math.min(fit, Math.max(thin, (box.h + pad * 2) * (W / H)))))
+      const h = w * (H / W)
       const cx = box.x + box.w / 2
       const x = Math.min(Math.max(0, cx - w / 2), W - w)
       const y = Math.min(H - h, box.h + pad * 2 > h ? Math.max(0, box.y - pad) : Math.max(0, box.y + box.h / 2 - h / 2))
