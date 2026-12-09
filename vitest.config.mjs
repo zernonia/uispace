@@ -10,12 +10,19 @@
 // touch every component run everything (forceRerunTriggers).
 import { defineConfig } from 'vitest/config'
 
+// Gesture and motion timings (flings, springs, velocity windows) are measured against the clock:
+// they run first, one file at a time, before the rest run in parallel.
+const TIMING = ['tests/e2e/{gestures,motion,motion-deck,motion-pointer,motion-more}.test.mjs']
+
 export default defineConfig({
   test: {
-    include: ['tests/e2e/*.test.mjs'],
+    projects: [
+      { extends: true, test: { name: 'timing', include: TIMING, fileParallelism: false, sequence: { groupOrder: 0 } } },
+      { extends: true, test: { name: 'browser', include: ['tests/e2e/*.test.mjs'], exclude: TIMING, sequence: { groupOrder: 1 } } },
+    ],
     testTimeout: 10 * 60_000,
     hookTimeout: 2 * 60_000,
-    // Each file drives its own headless Chrome; a few at a time keeps the timing honest.
+    // Each file drives its own headless Chrome; a few at a time.
     maxWorkers: 3,
     forceRerunTriggers: [
       '**/package.json',
