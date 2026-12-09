@@ -471,7 +471,7 @@ h3 {
   filter: grayscale(1) brightness(1.9) opacity(0.75);
 }
 
-:is([data-fw-logo], [data-slot="select-item"]:is([aria-selected="true"], [data-highlighted], :hover) > .fw-logo) svg {
+:is([data-fw-logo], .fw-menu .fw-logo) svg {
   filter: none;
 }
 
