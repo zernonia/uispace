@@ -1,6 +1,10 @@
 // The site in the browser: routes between pre-rendered pages without reloading, mounts live
 // previews in any framework, and wires search, code views and the theme switch.
 import '@uiverse/theme'
+import '@ui-sdk/web/segmented-control'
+import '@ui-sdk/web/collapsible'
+import '@ui-sdk/web/accordion'
+import '@ui-sdk/web/select'
 import '@uiverse/pro/styles.css'
 import '../../playground/src/components/demos.css'
 import './site.css'
@@ -9,7 +13,6 @@ import catalog from 'virtual:catalog'
 import docs from 'virtual:docs'
 import { setupCustomize } from './customize'
 import { fitDesktop } from './fit'
-import { animateSideGroups } from './side-motion'
 import { setupThemePanel, applyUserTheme } from './theme-panel'
 
 applyUserTheme()
@@ -21,8 +24,14 @@ import { icon } from './icons'
 
 const CHECK = icon('check')
 
+/** Follows the segmented controls whose items carry `data-<attr>` (render.ts `seg`). */
+type Seg = HTMLElement & { value: string | null }
+const segs = (root: ParentNode, attr: string) => [...root.querySelectorAll<Seg>('ui-segmented-control')].filter((c) => c.querySelector(`[data-${attr}]`))
+function onSeg(root: ParentNode, attr: string, fn: (value: string, control: Seg) => void) {
+  for (const c of segs(root, attr)) c.addEventListener('valuechange', (e) => fn((e as CustomEvent<{ value: string }>).detail.value, c))
+}
+
 const side = document.getElementById('side')!
-animateSideGroups(side)
 const view = document.getElementById('view')!
 const $ = <T extends Element = HTMLElement>(sel: string, root: ParentNode = document) => root.querySelector<T>(sel)
 const $$ = <T extends Element = HTMLElement>(sel: string, root: ParentNode = document) => [...root.querySelectorAll<T>(sel)]
@@ -54,8 +63,8 @@ const setFw = (next: Framework) => {
 document.documentElement.dataset.fw = fw
 paintFavicon()
 const syncFwButtons = () => {
-  for (const o of document.querySelectorAll<HTMLElement>('[role=option][data-fw]')) o.setAttribute('aria-selected', String(o.dataset.fw === fw))
-  const chosen = document.querySelector<HTMLElement>(`[role=option][data-fw="${fw}"]`)
+  for (const s of document.querySelectorAll<HTMLElement & { value: string | null }>('ui-select[data-fw-select]')) if (s.value !== fw) s.value = fw
+  const chosen = document.querySelector<HTMLElement>(`ui-select-item[data-fw="${fw}"]`)
   for (const l of document.querySelectorAll<HTMLElement>('[data-fw-label]')) l.textContent = FRAMEWORK_LABELS[fw]
   for (const d of document.querySelectorAll<HTMLElement>('[data-fw-logo]')) {
     d.style.setProperty('--fw', chosen?.dataset.color ?? '')
@@ -88,74 +97,12 @@ function remountPreviews() {
   onStageFw?.(fw)
 }
 
-// The framework dropdowns: one choice for the whole site, re-mounting every preview in it.
-let openMenu: HTMLElement | null = null
-function closeFwMenu(focusTrigger = false) {
-  if (!openMenu) return
-  const menu = openMenu.querySelector<HTMLElement>('[role=listbox]')!
-  const trigger = openMenu.querySelector<HTMLElement>('.fw-trigger')!
-  menu.hidden = true
-  trigger.setAttribute('aria-expanded', 'false')
-  if (focusTrigger) trigger.focus()
-  openMenu = null
-}
-function openFwMenu(box: HTMLElement) {
-  closeFwMenu()
-  openMenu = box
-  const menu = box.querySelector<HTMLElement>('[role=listbox]')!
-  box.querySelector('.fw-trigger')!.setAttribute('aria-expanded', 'true')
-  // Open upward when there is no room below.
-  const r = box.getBoundingClientRect()
-  box.dataset.up = String(r.bottom + 240 > innerHeight && r.top > 240)
-  menu.hidden = false
-  for (const o of menu.querySelectorAll('[data-active]')) o.removeAttribute('data-active')
-  menu.querySelector<HTMLElement>(`[data-fw="${fw}"]`)?.setAttribute('data-active', '')
-  menu.focus()
-}
-document.addEventListener('click', (e) => {
-  const target = e.target as Element
-  const option = target.closest?.<HTMLElement>('[role=option][data-fw]')
-  if (option) {
-    changeFw(option.dataset.fw as Framework)
-    closeFwMenu(true)
-    return
-  }
-  const trigger = target.closest?.<HTMLElement>('.fw-trigger')
-  if (trigger) {
-    const box = trigger.closest<HTMLElement>('[data-fw-select]')!
-    if (openMenu === box) closeFwMenu()
-    else openFwMenu(box)
-    return
-  }
-  if (openMenu && !openMenu.contains(target)) closeFwMenu()
-})
-document.addEventListener('keydown', (e) => {
-  if (!openMenu) {
-    const trigger = (e.target as Element).closest?.<HTMLElement>('.fw-trigger')
-    if (trigger && (e.key === 'ArrowDown' || e.key === 'ArrowUp')) {
-      e.preventDefault()
-      openFwMenu(trigger.closest<HTMLElement>('[data-fw-select]')!)
-    }
-    return
-  }
-  const options = [...openMenu.querySelectorAll<HTMLElement>('[role=option]')]
-  const at = options.findIndex((o) => o.hasAttribute('data-active'))
-  const move = (i: number) => {
-    options.forEach((o) => o.removeAttribute('data-active'))
-    options[(i + options.length) % options.length].setAttribute('data-active', '')
-  }
-  if (e.key === 'ArrowDown') move(at + 1)
-  else if (e.key === 'ArrowUp') move(at - 1)
-  else if (e.key === 'Home') move(0)
-  else if (e.key === 'End') move(options.length - 1)
-  else if (e.key === 'Enter' || e.key === ' ') {
-    const chosen = options[at]
-    if (chosen) changeFw(chosen.dataset.fw as Framework)
-    closeFwMenu(true)
-  } else if (e.key === 'Escape' || e.key === 'Tab') closeFwMenu(e.key === 'Escape')
-  else return
-  e.preventDefault()
-})
+// The framework selects: one choice for the whole site, re-mounting every preview in it.
+document.addEventListener('valuechange', (e) => {
+  const select = (e.target as Element).closest?.('ui-select[data-fw-select]')
+  const value = (e as CustomEvent<{ value: string | null }>).detail?.value
+  if (select && value) changeFw(value as Framework)
+}, true) // capture: the event doesn't bubble
 
 // ---------------------------------------------------------------- mounting previews
 
@@ -293,8 +240,9 @@ function fitCard(el: HTMLElement, frame: HTMLElement, canvas = CANVAS, narrow = 
       return
     }
     const room = 0.86
-    // Small demos (a button, a toggle) grow to be read on a phone.
-    const k = Math.min(2.2, (canvas * room) / w, (tall * room) / h)
+    // Small demos (a button, a toggle) grow a little on desktop; on the phone canvas the card is
+    // already about 1:1, and they stay at their real size.
+    const k = Math.min(canvas === PHONE_CANVAS ? 1 : 1.6, (canvas * room) / w, (tall * room) / h)
     frame.style.setProperty('--s', String(base * k))
     // Centre what is drawn, even when it sits off-centre on the canvas.
     frame.style.setProperty('--dx', `${-cx}px`)
@@ -454,21 +402,12 @@ function enhanceDetail(root: HTMLElement) {
     })
   })()
   // Blocks: preview at desktop, tablet or phone width.
-  for (const b of $$('[data-viewport]', root)) {
-    b.addEventListener('click', () => {
-      for (const o of $$('[data-viewport]', root)) o.setAttribute('aria-pressed', String(o === b))
-      stage.dataset.viewport = b.dataset.viewport
-    })
-  }
-  for (const b of $$('button[data-view]', root)) {
-    b.addEventListener('click', () => {
-      const v = b.dataset.view!
-      for (const o of $$('button[data-view]', root)) o.setAttribute('aria-pressed', String(o === b))
-      $('.stage', root)!.dataset.view = v
-      stage.hidden = v !== 'preview'
-      codeBox.hidden = v !== 'code'
-    })
-  }
+  onSeg(root, 'viewport', (v) => (stage.dataset.viewport = v))
+  onSeg(root, 'view', (v) => {
+    $('.stage', root)!.dataset.view = v
+    stage.hidden = v !== 'preview'
+    codeBox.hidden = v !== 'code'
+  })
   for (const t of $$('[data-file]', root)) {
     t.addEventListener('click', () => {
       file = t.dataset.file as 'usage' | 'source'
@@ -515,12 +454,13 @@ function enhanceDetail(root: HTMLElement) {
 // on-this-page outline that follows the scroll.
 function enhanceDocs(root: HTMLElement, slug: string) {
   let pm = (() => { try { return localStorage.getItem('uv-pm') ?? 'pnpm' } catch { return 'pnpm' } })()
+  // Every install snippet on the page follows the last package manager picked.
   const showPm = () => {
-    for (const b of $$('[data-pm]', root)) b.setAttribute('aria-selected', String(b.dataset.pm === pm))
+    for (const c of segs(root, 'pm')) if (c.value !== pm) c.value = pm
     for (const c of $$('[data-pm-code]', root)) c.hidden = c.dataset.pmCode !== pm
   }
-  for (const b of $$('[data-pm]', root)) b.addEventListener('click', () => {
-    pm = b.dataset.pm!
+  onSeg(root, 'pm', (v) => {
+    pm = v
     try { localStorage.setItem('uv-pm', pm) } catch {}
     showPm()
   })
@@ -555,9 +495,7 @@ function enhanceDocs(root: HTMLElement, slug: string) {
     stage.dataset.preview = id
     const codeBox = $('.demo-code', demo)!
     const code = $('[data-demo-code]', demo)!
-    for (const b of $$('[data-demo-view]', demo)) b.addEventListener('click', async () => {
-      const v = b.dataset.demoView
-      for (const o of $$('[data-demo-view]', demo)) o.setAttribute('aria-pressed', String(o === b))
+    onSeg(demo, 'demo-view', async (v) => {
       stage.hidden = v !== 'preview'
       codeBox.hidden = v !== 'code'
       if (v === 'code') {
@@ -645,13 +583,10 @@ function enhanceBrowse(root: HTMLElement) {
     history.replaceState(history.state, '', url)
   }
   input.addEventListener('input', update)
-  for (const b of $$('[data-sort]', root)) {
-    b.addEventListener('click', () => {
-      sort = b.dataset.sort as 'recent' | 'az'
-      for (const o of $$('[data-sort]', root)) o.setAttribute('aria-pressed', String(o === b))
-      update()
-    })
-  }
+  onSeg(root, 'sort', (v) => {
+    sort = v as 'recent' | 'az'
+    update()
+  })
   if (input.value) update()
   // Block categories filter the grid in place.
   for (const b of $$('[data-block-cat]', root)) {
@@ -734,7 +669,7 @@ function wireSidebar() {
   const search = $<HTMLInputElement>('#side-search', side)!
   search.addEventListener('input', () => {
     const q = search.value.trim().toLowerCase()
-    for (const g of $$<HTMLDetailsElement>('.side-group', side)) {
+    for (const g of $$<HTMLElement & { open: boolean }>('.side-group', side)) {
       let any = false
       for (const item of $$('.side-item', g)) {
         const hit = !q || item.dataset.search!.includes(q)
@@ -756,10 +691,8 @@ function wireSidebar() {
     }
   })
   const choice = document.documentElement.dataset.themeChoice ?? 'system'
-  for (const b of $$('[data-theme-choice]', side)) {
-    b.setAttribute('aria-checked', String(b.dataset.themeChoice === choice))
-    b.addEventListener('click', () => applyTheme(b.dataset.themeChoice as 'light' | 'dark' | 'system'))
-  }
+  for (const c of segs(side, 'theme-choice')) c.value = choice
+  onSeg(side, 'theme-choice', (v) => applyTheme(v as 'light' | 'dark' | 'system'))
   setupThemePanel(side, {
     toast,
     // WebGL scenes read the colours when they mount: re-mount once the sliders settle.
@@ -775,7 +708,7 @@ function applyTheme(choice: 'light' | 'dark' | 'system') {
   try { localStorage.setItem('uv-theme', choice) } catch {}
   document.documentElement.dataset.themeChoice = choice
   document.documentElement.dataset.theme = choice === 'system' ? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : choice
-  for (const b of $$('[data-theme-choice]', side)) b.setAttribute('aria-checked', String(b.dataset.themeChoice === choice))
+  for (const c of segs(side, 'theme-choice')) if (c.value !== choice) c.value = choice
   paintFavicon()
   // Pro scenes read the theme's colours when they mount: re-mount them in the new theme.
   remountPreviews()

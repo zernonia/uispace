@@ -301,19 +301,21 @@ h3 {
 }
 
 .side-group {
-  & summary {
+  display: block;
+
+  & .side-summary {
     display: flex;
+    width: 100%;
+    border: 0;
+    background: none;
+    font: inherit;
+    text-align: left;
     align-items: center;
     justify-content: space-between;
     padding: 6px 10px;
     border-radius: 7px;
     color: var(--text);
     cursor: pointer;
-    list-style: none;
-
-    &::-webkit-details-marker {
-      display: none;
-    }
 
     &::after {
       content: "";
@@ -340,7 +342,7 @@ h3 {
     }
   }
 
-  &[open] summary::after {
+  &[data-open] .side-summary::after {
     rotate: 45deg;
   }
 }
@@ -371,7 +373,7 @@ h3 {
   }
 }
 
-.side-group[open]:has([aria-current="page"]) > summary {
+.side-group[data-open]:has([aria-current="page"]) .side-summary {
   color: var(--accent-ink);
 }
 
@@ -435,29 +437,6 @@ h3 {
   }
 }
 
-.theme-switch {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  padding: 3px;
-  border: 1px solid var(--line);
-  border-radius: 9px;
-
-  & button {
-    padding: 5px 0;
-    border: 0;
-    border-radius: 6px;
-    background: none;
-    color: var(--dim);
-    font: 12px var(--sans);
-    cursor: pointer;
-
-    &[aria-checked="true"] {
-      background: var(--accent);
-      color: var(--accent-text);
-    }
-  }
-}
-
 /* ---------------------------------------------------------------- icons */
 .i {
   flex: none;
@@ -492,7 +471,7 @@ h3 {
   filter: grayscale(1) brightness(1.9) opacity(0.75);
 }
 
-:is([data-fw-logo], [role="option"][aria-selected="true"] > .fw-logo, [role="option"]:hover > .fw-logo, [role="option"][data-active] > .fw-logo) svg {
+:is([data-fw-logo], [data-slot="select-item"]:is([aria-selected="true"], [data-highlighted], :hover) > .fw-logo) svg {
   filter: none;
 }
 
@@ -509,7 +488,7 @@ h3 {
 }
 
 .side-link,
-.side-group summary {
+.side-group .side-summary {
   & .i {
     width: 16px;
     height: 16px;
@@ -531,7 +510,7 @@ h3 {
   }
 }
 
-.side-group summary {
+.side-group .side-summary {
   gap: 10px;
 
   & > span {
@@ -539,8 +518,8 @@ h3 {
   }
 }
 
-.side-group:has([aria-current="page"]) summary .i,
-.side-group[open] summary .i {
+.side-group:has([aria-current="page"]) .side-summary .i,
+.side-group[data-open] .side-summary .i {
   color: var(--accent-ink);
 }
 
@@ -548,20 +527,7 @@ h3 {
   color: var(--pro);
 }
 
-.theme-switch button {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 5px;
-
-  & .i {
-    width: 13px;
-    height: 13px;
-  }
-}
-
 .chip,
-.seg button,
 .code-tabs button,
 .btn,
 .snippet-copy,
@@ -576,7 +542,6 @@ h3 {
 }
 
 .chip .i,
-.seg button .i,
 .code-tabs button .i {
   width: 14px;
   height: 14px;
@@ -755,26 +720,7 @@ h1.with-icon {
   align-items: center;
   gap: 8px;
   width: 100%;
-  height: 32px;
-  padding: 0 10px;
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  background: var(--panel);
-  color: var(--text);
-  font: 500 13px var(--sans);
-  cursor: pointer;
-  transition: border-color 120ms ease, box-shadow 120ms ease;
-
-  &:hover {
-    border-color: var(--line-2);
-  }
-
-  &[aria-expanded="true"],
-  &:focus-visible {
-    outline: none;
-    border-color: var(--accent-line);
-    box-shadow: 0 0 0 3px var(--accent-soft);
-  }
+  font-size: 13px;
 
   & [data-fw-label] {
     flex: 1;
@@ -792,7 +738,8 @@ h1.with-icon {
   translate: 0 -2px;
   transition: rotate 160ms ease, translate 160ms ease;
 
-  [aria-expanded="true"] > & {
+  [aria-expanded="true"] > &,
+  [data-popup-open] > & {
     rotate: 225deg;
     translate: 0 2px;
   }
@@ -808,75 +755,25 @@ h1.with-icon {
   box-shadow: 0 0 0 3px color-mix(in oklab, var(--fw) 18%, transparent);
 }
 
+/* The popup is the theme's select content; the site only lays out its framework rows. */
 .fw-menu {
-  position: absolute;
-  top: calc(100% + 6px);
-  left: 0;
-  z-index: 30;
-  min-width: max(100%, 190px);
-  margin: 0;
-  padding: 5px;
-  border: 1px solid var(--line);
-  border-radius: 10px;
-  background: var(--panel);
-  box-shadow: 0 16px 40px -12px rgb(0 0 0 / 0.35), 0 2px 6px rgb(0 0 0 / 0.08);
-  list-style: none;
-  outline: none;
-  transform-origin: top left;
-  animation: fw-pop 160ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  min-width: max(var(--anchor-width, 0px), 200px);
 
-  [data-up="true"] > & {
-    top: auto;
-    bottom: calc(100% + 6px);
-    transform-origin: bottom left;
-  }
-
-  & li {
+  & [data-slot="select-item"] {
     display: flex;
     align-items: center;
     gap: 10px;
-    padding: 7px 10px;
-
-    & .fw-logo {
-      width: 16px;
-      height: 16px;
-    }
-
-    border-radius: 7px;
-    color: var(--dim);
-    font-size: 13px;
     white-space: nowrap;
-    cursor: pointer;
+  }
 
-    &:hover,
-    &[data-active] {
-      background: color-mix(in oklab, var(--text) 6%, transparent);
-      color: var(--text);
-    }
-
-    &[aria-selected="true"] {
-      background: var(--accent-soft);
-      color: var(--accent-ink);
-      font-weight: 500;
-    }
+  & .fw-logo {
+    width: 16px;
+    height: 16px;
   }
 
   & .check {
     width: 14px;
     height: 14px;
-    margin-left: auto;
-    opacity: 0;
-  }
-
-  & [aria-selected="true"] .check {
-    opacity: 1;
-  }
-}
-
-@keyframes fw-pop {
-  from {
-    opacity: 0;
-    scale: 0.96;
   }
 }
 
@@ -971,35 +868,6 @@ h1.with-icon {
 
   & .field-search {
     width: 260px;
-  }
-}
-
-.seg {
-  display: inline-flex;
-  padding: 3px;
-  border: 1px solid var(--line);
-  border-radius: 9px;
-  background: var(--panel);
-
-  & button {
-    padding: 5px 11px;
-    border: 0;
-    border-radius: 6px;
-    background: none;
-    color: var(--dim);
-    font: 12px var(--sans);
-    white-space: nowrap;
-    cursor: pointer;
-    transition: color 120ms ease;
-
-    &:hover {
-      color: var(--text);
-    }
-
-    &[aria-pressed="true"] {
-      background: var(--accent);
-      color: var(--accent-text);
-    }
   }
 }
 
@@ -2113,26 +1981,6 @@ h1.with-icon {
   display: none;
 }
 
-.pm-tabs {
-  display: flex;
-  gap: 2px;
-
-  & button {
-    padding: 3px 9px;
-    border: 0;
-    border-radius: 6px;
-    background: none;
-    color: var(--dim);
-    font: 12px var(--mono);
-    cursor: pointer;
-
-    &[aria-selected="true"] {
-      background: var(--accent-soft);
-      color: var(--accent-ink);
-    }
-  }
-}
-
 .install .code {
   padding: 14px 18px;
 }
@@ -2400,33 +2248,11 @@ kbd {
 }
 
 /* FAQ */
+/* The FAQ is uiverse's own accordion (@uiverse/theme draws and animates it). */
 .faq {
-  display: grid;
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  background: var(--panel);
-}
-
-.faq-item {
-  border-bottom: 1px solid var(--line);
-
-  &:last-child {
-    border-bottom: 0;
-  }
-
-  & summary {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    padding: 13px 16px;
-    font-weight: 500;
-    cursor: pointer;
-    list-style: none;
-
-    &::-webkit-details-marker {
-      display: none;
-    }
+  & h3 {
+    margin: 0;
+    font: inherit;
   }
 
   & .faq-chevron {
@@ -2437,23 +2263,16 @@ kbd {
     transition: rotate 200ms ease;
   }
 
-  &[open] .faq-chevron {
+  & [data-slot="accordion-item"][data-open] .faq-chevron {
     rotate: 180deg;
   }
 
-  & > div {
-    padding: 0 16px 6px;
+  & [data-slot="accordion-panel"] p {
+    margin: 0 0 10px;
     color: var(--dim);
-
-    & p {
-      margin: 0 0 10px;
-    }
-
-    & a {
-      color: var(--accent-ink);
-    }
   }
 }
+
 
 .all-link {
   margin: 16px 0 0;
@@ -3770,4 +3589,48 @@ kbd {
   .card-preview:not(.card-shot) {
     aspect-ratio: 5 / 4;
   }
+}
+
+/* The site's segmented controls are uiverse's own (render.ts `seg`): the theme draws them and
+   slides their indicator. The site only sizes them for its chrome. */
+.seg {
+  font-size: 12px;
+
+  & [data-slot="segmented-control-item"] {
+    padding-inline: 10px;
+    font-size: 12.5px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    white-space: nowrap;
+  }
+
+  & .i {
+    width: 14px;
+    height: 14px;
+  }
+}
+
+.theme-switch {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  width: 100%;
+
+  & .i {
+    width: 13px;
+    height: 13px;
+  }
+}
+
+.pm-tabs {
+  font-family: var(--mono);
+}
+
+/* A demo's own layers (a sheet, a toast, a popover) stay inside its preview, under the site's
+   menus and drawers. */
+.card-preview,
+.stage-preview,
+.demo-preview {
+  isolation: isolate;
 }

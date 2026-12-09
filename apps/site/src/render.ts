@@ -60,20 +60,28 @@ export function meta(catalog: Entry[], route: Route) {
   return { title: 'uiverse · Motion-first components, Three.js shaders and WebGL for every framework', description: `${count} components (motion, UI, WebGL and Three.js shaders) that work the same in React, Vue, Svelte, Solid, Angular and Web Components.` }
 }
 
+/** A uiverse segmented control (UI SDK's, styled and animated by @uiverse/theme): the site uses
+ *  the same primitives it documents. Each item keeps a data attribute for the page script. */
+export const seg = (label: string, attr: string, items: [value: string, text: string, ic?: IconName][], value = items[0][0], cls = '') =>
+  `<ui-segmented-control class="seg${cls ? ` ${cls}` : ''}" aria-label="${label}" default-value="${value}"><ui-segmented-control-indicator></ui-segmented-control-indicator>${items
+    .map(([v, text, ic]) => `<ui-segmented-control-item value="${v}" data-${attr}="${v}">${ic ? icon(ic) : ''}<span>${text}</span></ui-segmented-control-item>`)
+    .join('')}</ui-segmented-control>`
+
 // ---------------------------------------------------------------- framework switch
 
 const FW_COLORS: Record<string, string> = { react: '#58c4dc', vue: '#42b883', svelte: '#ff3e00', solid: '#4f88c6', angular: '#e23237', web: '#e0b63e' }
 
-/** The framework picker: a dropdown; the browser marks the chosen one (remembered per visitor). */
+/** The framework picker: uiverse's own select (UI SDK's, drawn and animated by @uiverse/theme).
+ *  One choice for the whole site; the script marks the visitor's (remembered) framework. */
 export const fwSwitch = (label = 'Framework') =>
-  `<div class="fw-select" data-fw-select>
-    <button type="button" class="fw-trigger" aria-haspopup="listbox" aria-expanded="false" aria-label="${label}">
-      <span class="fw-logo" data-fw-logo style="--fw:${FW_COLORS.react}">${fwMark('react')}</span><span data-fw-label>React</span><span class="chevron" aria-hidden="true"></span>
-    </button>
-    <ul class="fw-menu" role="listbox" aria-label="${label}" tabindex="-1" hidden>${Object.entries(FRAMEWORK_LABELS)
-      .map(([id, name]) => `<li role="option" data-fw="${id}" data-color="${FW_COLORS[id]}" aria-selected="${id === 'react'}"><span class="fw-logo" style="--fw:${FW_COLORS[id]}">${fwMark(id)}</span>${id === 'web' ? 'Web Components' : name}${icon('check', 'check')}</li>`)
-      .join('')}</ul>
-  </div>`
+  `<ui-select class="fw-select" data-fw-select default-value="react" aria-label="${label}">
+    <ui-select-trigger><button type="button" class="fw-trigger" aria-label="${label}">
+      <span class="fw-logo" data-fw-logo style="--fw:${FW_COLORS.react}">${fwMark('react')}</span><span data-fw-label>React</span>
+    </button></ui-select-trigger>
+    <ui-select-content class="fw-menu">${Object.entries(FRAMEWORK_LABELS)
+      .map(([id, name]) => `<ui-select-item value="${id}" data-fw="${id}" data-color="${FW_COLORS[id]}"><span class="fw-logo" style="--fw:${FW_COLORS[id]}">${fwMark(id)}</span><span>${id === 'web' ? 'Web Components' : name}</span><ui-select-item-indicator>${icon('check', 'check')}</ui-select-item-indicator></ui-select-item>`)
+      .join('')}</ui-select-content>
+  </ui-select>`
 
 /** The six framework marks in a row, each in its colour. */
 export const fwMarks = (cls = 'fw-row-marks') =>
@@ -92,12 +100,13 @@ export function sidebar(catalog: Entry[], route: Route) {
   const groups = KINDS.map((k) => {
     const items = catalog.filter((c) => c.kind === k.id)
     const open = route.page === 'browse' ? route.kind === k.id : items.some((i) => i.slug === active)
-    return `<details class="side-group" data-kind="${k.id}"${open ? ' open' : ''}>
-      <summary>${kindIcon(k.id)}<span>${k.label}</span><small>${items.length}</small></summary>
-      <div class="side-items">${items
+    // uiverse's own collapsible (UI SDK's, animated by @uiverse/theme).
+    return `<ui-collapsible class="side-group" data-kind="${k.id}"${open ? ' default-open data-open' : ''}>
+      <ui-collapsible-trigger><button type="button" class="side-summary" aria-expanded="${open}">${kindIcon(k.id)}<span>${k.label}</span><small>${items.length}</small></button></ui-collapsible-trigger>
+      <ui-collapsible-panel${open ? '' : ' hidden'}><div class="side-items">${items
         .map((i) => `<a class="side-item" href="${href.detail(i.slug)}" data-search="${esc(`${i.title} ${i.slug} ${k.label}`.toLowerCase())}"${i.slug === active ? ' aria-current="page"' : ''}><span>${esc(i.title)}</span>${i.pro ? '<i class="tag-pro">PRO</i>' : ''}</a>`)
-        .join('')}</div>
-    </details>`
+        .join('')}</div></ui-collapsible-panel>
+    </ui-collapsible>`
   }).join('')
   return `${FW_DEFS}<div class="side-top">
     <a class="brand" href="/"><span class="brand-mark" aria-hidden="true"></span>uiverse</a>
@@ -120,11 +129,7 @@ export function sidebar(catalog: Entry[], route: Route) {
   </nav>
   <div class="side-bottom">
     <a class="side-pro" href="/pricing/">${icon('gem')} Get Pro <b>$99 lifetime</b></a>
-    <div class="theme-switch" role="radiogroup" aria-label="Theme">
-      <button type="button" role="radio" data-theme-choice="light">${icon('sun')}Light</button>
-      <button type="button" role="radio" data-theme-choice="dark">${icon('moon')}Dark</button>
-      <button type="button" role="radio" data-theme-choice="system">${icon('monitor')}Auto</button>
-    </div>
+    ${seg('Theme', 'theme-choice', [['light', 'Light', 'sun'], ['dark', 'Dark', 'moon'], ['system', 'Auto', 'monitor']], 'system', 'theme-switch')}
     <button type="button" class="theme-custom" data-theme-panel-toggle aria-expanded="false" aria-controls="theme-panel">${icon('palette')}<span>Customize theme</span><i class="theme-dot" aria-hidden="true"></i></button>
     <div class="theme-panel" id="theme-panel" data-theme-panel role="dialog" aria-label="Theme" hidden></div>
   </div>`
@@ -158,7 +163,7 @@ export function browse(catalog: Entry[], route: Extract<Route, { page: 'browse' 
   </nav>`
   const search = `<div class="browse-tools">
     <label class="field-search">${icon('search', 'search-icon')}<input id="browse-search" type="search" placeholder="Search ${catalog.length} components" value="${esc(route.q ?? '')}" autocomplete="off"></label>
-    <div class="seg" role="radiogroup" aria-label="Sort"><button type="button" data-sort="recent" aria-pressed="true">${icon('clock')}Recent</button><button type="button" data-sort="az" aria-pressed="false">${icon('az')}A–Z</button></div>
+    ${seg('Sort', 'sort', [['recent', 'Recent', 'clock'], ['az', 'A–Z', 'az']])}
   </div>`
   const head = route.kind
     ? `<h1 class="with-icon"><span class="h-icon">${kindIcon(route.kind)}</span>${kindOf(route.kind).label}</h1><p class="lede">${kindOf(route.kind).blurb} ${catalog.filter((c) => c.kind === route.kind).length} ${route.kind === 'block' ? 'blocks' : route.kind === 'template' ? 'pages' : 'components'}, each in React, Vue, Svelte, Solid, Angular and Web Components.</p>`
@@ -218,7 +223,7 @@ function installBlock(d: Doc) {
     FWS.map((f) => `<pre class="code" data-pm-code="${pm}" data-fw-code="${f}"${pm === 'pnpm' ? '' : ' hidden'}><code>${esc(`${cmd} ${d.install[f].join(' ')}`)}</code></pre>`).join(''),
   ).join('')
   return `<div class="snippet install">
-    <div class="snippet-head"><div class="pm-tabs" role="tablist" aria-label="Package manager">${PMS.map(([pm], i) => `<button type="button" role="tab" data-pm="${pm}" aria-selected="${i === 0}">${pm}</button>`).join('')}</div><button type="button" class="snippet-copy" data-copy-install>${icon('copy')}<span>Copy</span></button></div>
+    <div class="snippet-head">${seg('Package manager', 'pm', PMS.map(([pm]) => [pm, pm] as [string, string]), PMS[0][0], 'pm-tabs')}<button type="button" class="snippet-copy" data-copy-install>${icon('copy')}<span>Copy</span></button></div>
     ${cmds}
   </div>`
 }
@@ -236,7 +241,7 @@ function anatomyDiagram(nodes: AnatomyNode[]): string {
 
 const demoBlock = (id: string, kind: Kind) =>
   `<div class="demo" data-demo="${id}" data-kind="${kind}">
-    <div class="demo-bar"><div class="seg" role="group" aria-label="View"><button type="button" data-demo-view="preview" aria-pressed="true">${icon('eye')}Preview</button><button type="button" data-demo-view="code" aria-pressed="false">${icon('code')}Code</button></div><a class="demo-open" href="${href.preview(id)}" target="_blank" rel="noopener" data-demo-open>${icon('expand')}<span>Full screen</span></a></div>
+    <div class="demo-bar">${seg('View', 'demo-view', [['preview', 'Preview', 'eye'], ['code', 'Code', 'code']])}<a class="demo-open" href="${href.preview(id)}" target="_blank" rel="noopener" data-demo-open>${icon('expand')}<span>Full screen</span></a></div>
     <div class="stage-preview demo-preview" data-demo-stage><span class="card-loading" aria-hidden="true"></span></div>
     <div class="stage-code demo-code" hidden><pre class="code"><code data-demo-code>Loading…</code></pre></div>
   </div>`
@@ -290,7 +295,7 @@ export function detail(catalog: Entry[], slug: string, d?: Doc) {
     section('usage', 'Usage', 'code', fwCode(d.usage, (f) => `${FRAMEWORK_LABELS[f]} · ${f === 'vue' ? 'App.vue' : f === 'svelte' ? 'App.svelte' : f === 'angular' ? 'app.component.ts' : f === 'web' ? 'main.ts' : 'App.tsx'}`))
     section('accessibility', 'Accessibility', 'a11y', `<ul class="notes">${d.a11y.map((a) => `<li>${inline(a, catalog)}</li>`).join('')}</ul>${d.keys.length ? `<h3>${icon('keyboard')}Keyboard</h3>${table(['Key', 'Action'], d.keys.map(([key, act]) => [key.split(' / ').map((alt) => alt.split(' + ').map((x) => `<kbd>${esc(x)}</kbd>`).join(' + ')).join(' <span class="muted">/</span> '), inline(act, catalog)]), 'keys')}` : ''}`)
     if (d.demos.length) section('demos', 'Demos', 'play', d.demos.map((v) => `<div class="demo-item" id="demo-${slugId(v.name)}"><h3>${esc(v.name)}</h3>${v.text ? `<p>${inline(v.text, catalog)}</p>` : ''}${demoBlock(v.id, e.kind)}</div>`).join(''), d.demos.map((v) => ({ id: `demo-${slugId(v.name)}`, label: v.name })))
-    if (d.faq.length) section('faq', 'FAQ', 'faq', `<div class="faq">${d.faq.map(([q, a], i) => `<details class="faq-item"${i === 0 ? ' open' : ''}><summary>${inline(q, catalog)}${icon('chevron', 'faq-chevron')}</summary><div>${a.split('\n\n').map((p) => `<p>${inline(p, catalog)}</p>`).join('')}</div></details>`).join('')}</div>`)
+    if (d.faq.length) section('faq', 'FAQ', 'faq', `<ui-accordion class="faq" default-value="q0">${d.faq.map(([q, a], i) => `<ui-accordion-item value="q${i}"><ui-accordion-header><h3><ui-accordion-trigger><button type="button" aria-expanded="${i === 0}">${inline(q, catalog)}${icon('chevron', 'faq-chevron')}</button></ui-accordion-trigger></h3></ui-accordion-header><ui-accordion-panel${i === 0 ? '' : ' hidden'}>${a.split('\n\n').map((p) => `<p>${inline(p, catalog)}</p>`).join('')}</ui-accordion-panel></ui-accordion-item>`).join('')}</ui-accordion>`)
     const api: string[] = []
     const apiKids: { id: string; label: string }[] = []
     const sub = (id: string, label: string, ic: IconName, body: string) => {
@@ -332,8 +337,8 @@ export function detail(catalog: Entry[], slug: string, d?: Doc) {
     ${d ? `<div class="intro">${d.intro.map((p) => `<p>${inline(p, catalog)}</p>`).join('')}</div>` : ''}
     <div class="stage-bar">
       ${fwSwitch()}
-      ${e.kind === 'block' || e.kind === 'template' ? `<div class="seg viewport" role="group" aria-label="Preview width"><button type="button" data-viewport="desktop" aria-pressed="true">${icon('monitor')}Desktop</button><button type="button" data-viewport="tablet" aria-pressed="false">${icon('tablet')}Tablet</button><button type="button" data-viewport="mobile" aria-pressed="false">${icon('phone')}Mobile</button></div>` : ''}
-      <div class="seg" role="group" aria-label="View"><button type="button" data-view="preview" aria-pressed="true">${icon('eye')}Preview</button><button type="button" data-view="code" aria-pressed="false">${icon('code')}Code</button></div>
+      ${e.kind === 'block' || e.kind === 'template' ? `${seg('Preview width', 'viewport', [['desktop', 'Desktop', 'monitor'], ['tablet', 'Tablet', 'tablet'], ['mobile', 'Mobile', 'phone']], 'desktop', 'viewport')}` : ''}
+      ${seg('View', 'view', [['preview', 'Preview', 'eye'], ['code', 'Code', 'code']])}
       ${d?.live ? `<button type="button" class="btn customize-toggle" data-customize aria-pressed="false" aria-controls="customize-panel">${icon('props')}Edit props</button>` : ''}
     </div>
     <section class="stage" data-view="preview">
