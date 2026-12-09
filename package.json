@@ -8,18 +8,21 @@
     "typecheck": "pnpm -r --filter \"./packages/**\" run typecheck",
     "dev": "pnpm --filter playground dev",
     "build:playground": "pnpm --filter playground build",
-    "test:e2e": "node --test \"tests/e2e/*.test.mjs\"",
+    "test:e2e": "vitest run",
     "test": "pnpm build && pnpm build:playground && pnpm test:e2e",
     "examples": "node scripts/extract-examples.mjs",
     "generate": "node scripts/generate.mjs && node scripts/generate-demos.mjs && node scripts/generate-templates.mjs && node scripts/check-generated.mjs",
     "build:site": "pnpm build && pnpm --filter site build",
-    "deploy:site": "pnpm --filter site exec wrangler deploy"
+    "deploy:site": "pnpm --filter site exec wrangler deploy",
+    "test:changed": "pnpm build && pnpm build:playground && vitest run --changed",
+    "test:since": "pnpm build && pnpm build:playground && vitest run --since-last-run"
   },
   "devDependencies": {
     "axe-core": "^4.14.1",
     "esbuild": "^0.25.12",
     "puppeteer-core": "^24.0.0",
     "tsdown": "^0.15.0",
-    "typescript": "^5.9.0"
+    "typescript": "^5.9.0",
+    "vitest": "^5.1.2"
   }
 }

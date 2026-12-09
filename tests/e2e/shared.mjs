@@ -1,0 +1,55 @@
+// Shared by the generated-component tests: the browser session (set by each test file) and
+// small helpers that read from it.
+import { wait } from './helpers.mjs'
+
+export const FRAMEWORKS = ['react', 'vue', 'svelte', 'solid', 'angular', 'web']
+export const ctx = { b: null }
+
+export const TOP = '#swipe-deck [data-slot=swipe-deck-card]'
+export const titles = () => ctx.b.page.$$eval('#swipe-deck [data-slot=swipe-deck-card]', (l) => l.map((c) => c.textContent.trim().split(/\s{2,}|\n/)[0]))
+export const button = (label) => ctx.b.page.evaluate((label) => {
+  const el = [...document.querySelectorAll('#swipe-deck [data-slot=swipe-deck-actions] button')].find((e) => e.textContent.trim() === label)
+  const r = el.getBoundingClientRect()
+  return { at: [r.x + r.width / 2, r.y + r.height / 2], disabled: el.disabled }
+}, label)
+export const click = async (label) => ctx.b.page.mouse.click(...(await button(label)).at)
+export const lastLog = () => ctx.b.page.$eval('#log', (e) => e.textContent)
+export const settle = (ms = 900) => wait(ms)
+
+export const rect = (sel) => ctx.b.page.$eval(sel, (e) => { const r = e.getBoundingClientRect(); return { x: r.x, y: r.y, w: r.width, h: r.height, bottom: r.bottom } })
+export const pressText = async (scope, text) => {
+  const p = await ctx.b.page.evaluate((scope, text) => {
+    const el = [...document.querySelectorAll(`${scope} button`)].find((e) => e.textContent.trim() === text)
+    el.scrollIntoView({ block: 'nearest' })
+    const r = el.getBoundingClientRect()
+    return [r.x + r.width / 2, r.y + r.height / 2]
+  }, scope, text)
+  await ctx.b.page.mouse.click(...p)
+}
+
+
+export const centerOf = async (sel, i = 0) => ctx.b.page.$$eval(sel, (l, i) => { const r = l[i].getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2] }, i)
+
+/** Snapshot of a WebGL canvas, downsampled: lit pixel count and a coarse fingerprint. */
+export const sampleCanvas = (sel) => ctx.b.page.$eval(sel, (c) => {
+  const t = document.createElement('canvas')
+  t.width = t.height = 48
+  const x = t.getContext('2d')
+  x.drawImage(c, 0, 0, 48, 48)
+  const d = x.getImageData(0, 0, 48, 48).data
+  let lit = 0
+  const print = []
+  for (let i = 0; i < d.length; i += 4) {
+    if (d[i + 3] > 10) lit++
+    print.push(d[i] + d[i + 1] + d[i + 2] + d[i + 3])
+  }
+  return { lit, print, frames: Number(c.dataset.frames ?? 0) }
+})
+export const differs = (a, b) => a.print.reduce((n, v, i) => n + (Math.abs(v - b.print[i]) > 24 ? 1 : 0), 0)
+
+export const cssVar = (sel, name) => ctx.b.page.$eval(sel, (e, name) => parseFloat(getComputedStyle(e).getPropertyValue(name)) || 0, name)
+export const box = (sel) => ctx.b.page.$eval(sel, (e) => { e.scrollIntoView({ block: 'nearest' }); const r = e.getBoundingClientRect(); return { x: r.x, y: r.y, w: r.width, h: r.height } })
+
+export const THREE_SHADERS = ['glass-blob', 'iridescent-knot', 'particle-morph', 'synth-terrain', 'silk', 'warp-tunnel', 'crystal', 'galaxy', 'breathing-sphere', 'neon-grid', 'hologram-card', 'gradient-mesh', 'caustics', 'voronoi', 'plasma', 'ink-smoke', 'liquid-chrome', 'kaleidoscope', 'ripple-rings', 'dna-helix', 'black-hole', 'code-rain', 'topography', 'fireflies', 'light-ribbons', 'low-poly-planet', 'god-rays', 'dither-gradient', 'julia-fractal', 'bar-field', 'nebula', 'truchet', 'flow-lines', 'rain-glass', 'flames', 'hex-grid', 'bubbles', 'ocean', 'plasma-ball', 'ferrofluid']
+
+export const TEMPLATES = { 'saas-landing': [11, 'light'], 'developer-tool': [10, 'dark'], 'product-launch': [9, 'light'], company: [7, 'light'], 'blog-and-changelog': [5, 'dark'], 'auth-pages': [4, 'light'], 'analytics-dashboard': [3, 'dark'] }

@@ -191,10 +191,16 @@ pnpm typecheck
 pnpm dev                # playground: motion (index.html), gestures (gestures.html), components (components.html?fw=react|vue|svelte|solid|angular|web)
 pnpm generate           # registry/*/*.spec.mjs → registry/generated/<framework>/, then strict-typecheck the output
 pnpm examples           # refresh the 55 component examples × 6 frameworks from UI SDK's docs
-pnpm test               # build + playground + real-mouse browser tests in all six frameworks
+pnpm test               # build + playground + real-mouse browser tests in all six frameworks (Vitest)
+pnpm test:changed       # same, but only the test files affected by uncommitted changes (vitest --changed)
+pnpm test:since         # only the test files whose code changed since they last ran (vitest --since-last-run)
 ```
 
 Browser tests use headless Chrome; set `CHROME_PATH` if it is not at `/usr/bin/google-chrome`.
+Each test file names the sources it exercises with a lazy `import.meta.glob([...])`, so Vitest's
+module graph knows which tests a change reaches: editing a chart's controller runs the chart tests
+(and the gallery smoke test), not the whole suite. Changes every component depends on (tokens,
+generators, adapters, demo data) run everything; see `vitest.config.mjs`.
 
 ## License
 

@@ -1,15 +1,18 @@
 // Motion core through every adapter: springs, exit animations, sibling reflow, shared layout.
-import { test, before, after } from 'node:test'
+import { test, beforeAll, afterAll } from 'vitest'
 import assert from 'node:assert/strict'
 import { FRAMEWORKS, startBrowser, wait } from './helpers.mjs'
 
+// What these tests exercise, so `vitest run --changed` picks them when it changes.
+import.meta.glob(['../../packages/core/src/{motion,layout,physics,follow,store}.ts', '../../apps/playground/src/shared/data.ts'])
+
 let b
-before(async () => {
+beforeAll(async () => {
   b = await startBrowser()
   await b.page.goto(b.url('index.html'), { waitUntil: 'networkidle0' })
   await wait(1500)
 })
-after(() => b.close())
+afterAll(() => b.close())
 
 const rotation = (c) => b.page.$eval(`#${c} .blob`, (e) => Number(e.style.transform.match(/rotate\(([-\d.]+)/)?.[1] ?? 0))
 const notes = (c) => b.page.$$eval(`#${c} .note`, (l) => l.map((n) => ({

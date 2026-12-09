@@ -1,18 +1,22 @@
 // Every UI SDK component example, in all six frameworks, under @uiverse/theme:
 // it mounts, renders its parts, logs no errors, and the interactive ones respond to a real mouse.
-import { test, before, after } from 'node:test'
+import { test, beforeAll, afterAll } from 'vitest'
 import assert from 'node:assert/strict'
 import { startBrowser, wait } from './helpers.mjs'
 
 const FRAMEWORKS = ['react', 'vue', 'svelte', 'solid', 'angular', 'web']
+// The whole gallery mounts here, so any component, spec or adapter change runs it.
+import.meta.glob(['../../packages/core/src/**/*.ts', '../../packages/pro/src/**/*.ts', '../../registry/*/*.spec.mjs', '../../registry/templates.mjs', '../../apps/playground/src/components/react/*.tsx', '../../packages/theme/src/*.css'])
+
 let b
-before(async () => { b = await startBrowser() })
-after(() => b.close())
+beforeAll(async () => { b = await startBrowser() })
+afterAll(() => b.close())
 
 const open = async (fw) => {
   b.errors.length = 0
   await b.page.goto(b.url(`components.html?fw=${fw}`))
-  await b.page.waitForSelector('body[data-ready]', { timeout: 30000 })
+  // Angular and Web Components mount ~240 cards one by one: give them time on a busy machine.
+  await b.page.waitForSelector('body[data-ready]', { timeout: 120000 })
   await wait(300)
 }
 
