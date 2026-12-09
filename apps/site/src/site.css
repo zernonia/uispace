@@ -3688,12 +3688,14 @@ kbd {
 /* A gallery gets the width it would have on a page; the toast and sheet demos are pressed
    once when their card mounts (CARD_PRESS in app.ts), so they show themselves working. */
 
-.card-preview [data-slot="lightbox"] {
-  width: 26rem;
+/* Demos that have no width of their own would shrink to their buttons in a centred preview: a
+   lightbox grid to one column, a sheet or toast stage to a sliver. */
+:is(.card-preview, .stage-preview, .demo-preview) [data-slot="lightbox"] {
+  width: min(100%, 26rem);
 }
 
-.card-preview :is(.toast-demo, .sheet-demo) {
-  width: 24rem;
+:is(.card-preview, .stage-preview, .demo-preview) :is(.toast-demo, .sheet-demo) {
+  width: min(100%, 24rem);
 }
 
 /* On a phone a block or template is shown at the phone's own width: blocks are responsive, so

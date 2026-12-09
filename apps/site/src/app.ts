@@ -9,6 +9,7 @@ import catalog from 'virtual:catalog'
 import docs from 'virtual:docs'
 import { setupCustomize } from './customize'
 import { fitDesktop } from './fit'
+import { animateSideGroups } from './side-motion'
 import { setupThemePanel, applyUserTheme } from './theme-panel'
 
 applyUserTheme()
@@ -21,6 +22,7 @@ import { icon } from './icons'
 const CHECK = icon('check')
 
 const side = document.getElementById('side')!
+animateSideGroups(side)
 const view = document.getElementById('view')!
 const $ = <T extends Element = HTMLElement>(sel: string, root: ParentNode = document) => root.querySelector<T>(sel)
 const $$ = <T extends Element = HTMLElement>(sel: string, root: ParentNode = document) => [...root.querySelectorAll<T>(sel)]
@@ -217,6 +219,13 @@ async function mountInto(el: HTMLElement, slug: string, f: Framework, bucket: ((
         bucket.push(() => clearTimeout(t))
       }
     }
+    // On the page itself too, a sheet or a toast stack starts out showing, not as an empty stage.
+    if (el.classList.contains('stage-preview') && STAGE_PRESS[slug]) {
+      const t = setTimeout(() => {
+        for (const label of STAGE_PRESS[slug]) [...frame.querySelectorAll<HTMLButtonElement>('button')].find((b) => b.textContent?.trim() === label)?.click()
+      }, 600)
+      bucket.push(() => clearTimeout(t))
+    }
     el.dataset.mounted = f
   } catch (error) {
     frame.textContent = 'This preview failed to load.'
@@ -229,6 +238,7 @@ async function mountInto(el: HTMLElement, slug: string, f: Framework, bucket: ((
 const CANVAS = 440
 const PHONE_CANVAS = 340
 const CARD_PRESS: Record<string, string[]> = { toaster: ['Show a toast', 'Show a toast', 'Show a toast'], sheet: ['Open'] }
+const STAGE_PRESS: Record<string, string[]> = { toaster: ['Show a toast', 'Show a toast'], sheet: ['Open'] }
 // Blocks use a desktop-wide canvas: what they draw fills the card's width, short ones sit in
 // the middle and tall ones show their top.
 function fitCard(el: HTMLElement, frame: HTMLElement, canvas = CANVAS, narrow = true) {
