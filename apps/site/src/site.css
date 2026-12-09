@@ -3263,8 +3263,8 @@ kbd {
   position: absolute;
   top: 50%;
   left: 50%;
-  width: 440px;
-  height: calc(440px * 10.5 / 16);
+  width: var(--canvas, 440px);
+  height: var(--tall, calc(440px * 10.5 / 16));
   padding: 16px;
   translate: calc(-50% + var(--dx, 0px) * var(--s, 0.5)) calc(-50% + var(--dy, 0px) * var(--s, 0.5));
   scale: var(--s, 0.5);
@@ -3750,5 +3750,13 @@ kbd {
 @media (hover: hover) {
   .card:hover .card-shot > img {
     scale: 1.02;
+  }
+}
+
+/* Phones: one card per row, so live cards get a taller shape: most demos are as tall as they are
+   wide, and a wide card would leave them in the middle of empty space. */
+@media (max-width: 700px) {
+  .card-preview:not(.card-shot) {
+    aspect-ratio: 5 / 4;
   }
 }

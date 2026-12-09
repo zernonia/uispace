@@ -205,7 +205,7 @@ async function mountInto(el: HTMLElement, slug: string, f: Framework, bucket: ((
     if ((kind === 'block' || kind === 'template') && !el.classList.contains('card-preview')) {
       bucket.push(fitDesktop(el, frame))
     } else if (el.classList.contains('card-preview') && kind !== 'three' && kind !== 'webgl') {
-      bucket.push(fitCard(el, frame))
+      bucket.push(fitCard(el, frame, CANVAS, kind !== 'chart'))
       // Demos that show nothing until asked: press their buttons once, so the card shows them working.
       const press = CARD_PRESS[slug]
       if (press) {
@@ -227,15 +227,26 @@ async function mountInto(el: HTMLElement, slug: string, f: Framework, bucket: ((
 // Card previews lay the example out on a fixed 440px canvas, then scale it so the whole thing
 // fits the card with a margin: big examples shrink, tiny ones (a badge, a key) grow a little.
 const CANVAS = 440
+const PHONE_CANVAS = 340
 const CARD_PRESS: Record<string, string[]> = { toaster: ['Show a toast', 'Show a toast', 'Show a toast'], sheet: ['Open'] }
 // Blocks use a desktop-wide canvas: what they draw fills the card's width, short ones sit in
 // the middle and tall ones show their top.
-function fitCard(el: HTMLElement, frame: HTMLElement, canvas = CANVAS) {
+function fitCard(el: HTMLElement, frame: HTMLElement, canvas = CANVAS, narrow = true) {
   const block = canvas !== CANVAS
   el.dataset.fit = block ? 'block' : ''
-  const tall = (canvas * 10.5) / 16
+  // A phone's one-column card is narrower than the canvas: lay the demo out at about that width
+  // so it shows near 1:1 instead of shrinking.
+  // (Charts keep the wide canvas: they draw at a set width.)
+  if (!block && narrow && el.clientWidth && el.clientWidth < 480) canvas = PHONE_CANVAS
+  frame.style.setProperty('--canvas', `${canvas}px`)
+  let tall = (canvas * 10.5) / 16
   const measure = () => {
     if (!frame.isConnected) return
+    // The card's own shape (taller on phones): the canvas is as tall as the card.
+    if (!block && el.clientWidth) {
+      tall = (canvas * el.clientHeight) / el.clientWidth
+      frame.style.setProperty('--tall', `${tall}px`)
+    }
     const base = el.clientWidth / canvas
     const now = Number(frame.style.getPropertyValue('--s')) || base
     const f = frame.getBoundingClientRect()
@@ -272,7 +283,8 @@ function fitCard(el: HTMLElement, frame: HTMLElement, canvas = CANVAS) {
       return
     }
     const room = 0.86
-    const k = Math.min(1.6, (canvas * room) / w, (tall * room) / h)
+    // Small demos (a button, a toggle) grow to be read on a phone.
+    const k = Math.min(2.2, (canvas * room) / w, (tall * room) / h)
     frame.style.setProperty('--s', String(base * k))
     // Centre what is drawn, even when it sits off-centre on the canvas.
     frame.style.setProperty('--dx', `${-cx}px`)

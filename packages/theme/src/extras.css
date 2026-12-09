@@ -41,6 +41,11 @@
     min-width: min(20rem, 100%);
   }
 
+  /* A centred field shrinks to its content, and a percentage of that is a word: size the field. */
+  [data-slot="field"]:has([data-slot="token-input-host"], [data-slot="token-input-editor"]) {
+    width: min(20rem, 100%);
+  }
+
   label[data-slot="card"] {
     flex-direction: row;
     align-items: center;
