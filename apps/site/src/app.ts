@@ -164,6 +164,19 @@ const getMounter = (f: Framework) => {
 }
 // Live mounts, kept apart so the stage can change framework without touching the cards.
 const cards: (() => void)[] = []
+
+// For `pnpm shots`: one block or template mounted alone at desktop width, on top of the page.
+;(window as unknown as { __uvShot: (slug: string) => Promise<HTMLElement> }).__uvShot = async (slug) => {
+  document.querySelector('#uv-shot')?.remove()
+  const box = document.createElement('div')
+  box.id = 'uv-shot'
+  box.style.cssText = 'position:absolute;top:0;left:0;width:1280px;min-height:100vh;box-sizing:border-box;z-index:2147483647;background:var(--ui-background,var(--bg))'
+  document.body.append(box)
+  await mountInto(box, slug, 'react', [])
+  const frame = box.querySelector<HTMLElement>('.frame')!
+  frame.style.cssText = 'width:1280px;scale:none;margin:0'
+  return frame
+}
 const stageMounts: (() => void)[] = []
 let observer: IntersectionObserver | undefined
 let onStageFw: ((f: Framework) => void) | undefined
@@ -186,20 +199,11 @@ async function mountInto(el: HTMLElement, slug: string, f: Framework, bucket: ((
     if (!frame.isConnected) return
     const stop = mount(frame, mod)
     bucket.push(() => { try { stop() } catch {} })
-    // Blocks render at desktop width and scale down to fit a card.
+    // Blocks and templates render at desktop width and scale down to their stage (their cards
+    // are screenshots: see render.ts).
     const kind = catalog.find((c) => c.slug === slug.split('--')[0])?.kind
     if ((kind === 'block' || kind === 'template') && !el.classList.contains('card-preview')) {
       bucket.push(fitDesktop(el, frame))
-    } else if (el.classList.contains('card-preview') && kind === 'template') {
-      // A whole page: its desktop width fills the card, its top shows.
-      el.dataset.fit = 'page'
-      const fit = () => frame.style.setProperty('--s', String(el.clientWidth / 1280))
-      fit()
-      const ro = new ResizeObserver(fit)
-      ro.observe(el)
-      bucket.push(() => ro.disconnect())
-    } else if (el.classList.contains('card-preview') && kind === 'block') {
-      bucket.push(fitCard(el, frame, 1280))
     } else if (el.classList.contains('card-preview') && kind !== 'three' && kind !== 'webgl') {
       bucket.push(fitCard(el, frame))
       // Demos that show nothing until asked: press their buttons once, so the card shows them working.

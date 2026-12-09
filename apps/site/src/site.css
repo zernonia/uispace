@@ -2628,15 +2628,6 @@ kbd {
 }
 
 /* ---------------------------------------------------------------- blocks */
-/* Cards: the block renders at desktop width, scaled to the card (fitCard). */
-.card:is([data-kind="block"], [data-kind="template"]) .card-preview {
-  position: relative;
-  display: block;
-  overflow: clip;
-  padding: 0;
-  background: var(--ui-background, var(--panel));
-}
-
 .detail:is([data-kind="block"], [data-kind="template"]) .stage-preview {
   display: block;
   min-height: 0;
@@ -3705,18 +3696,6 @@ kbd {
   width: 24rem;
 }
 
-/* Block cards fit like component cards, on a desktop-wide canvas (fitCard with 1280). */
-.card:is([data-kind="block"], [data-kind="template"]) .card-preview[data-fit="block"] > .frame {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 1280px;
-  height: calc(1280px * 10.5 / 16);
-  padding: 0;
-  translate: calc(-50% + var(--dx, 0px) * var(--s, 0.2)) calc(-50% + var(--dy, 0px) * var(--s, 0.2));
-  scale: var(--s, 0.2);
-}
-
 /* On a phone a block or template is shown at the phone's own width: blocks are responsive, so
    this is what visitors on phones will see, at a size you can read. */
 @media (max-width: 700px) {
@@ -3743,17 +3722,33 @@ kbd {
   }
 }
 
-/* Template cards: the page at 1280px, scaled to the card's width, top showing. */
-.card[data-kind="template"] .card-preview[data-fit="page"] > .frame {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 1280px;
-  height: auto;
-  min-height: 0;
+/* Block and template cards: a screenshot per colour scheme (pnpm shots). */
+.card-preview.card-shot {
+  position: relative;
+  display: block;
+  overflow: clip;
   padding: 0;
-  margin: 0;
-  translate: none;
-  transform-origin: 0 0;
-  scale: var(--s, 0.27);
+  aspect-ratio: 16 / 9;
+  height: auto;
+  background: var(--panel);
+
+  & > img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top center;
+    transition: scale 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+}
+
+:root:not([data-theme="dark"]) .card-shot > .shot-dark,
+:root[data-theme="dark"] .card-shot > .shot-light {
+  display: none;
+}
+
+@media (hover: hover) {
+  .card:hover .card-shot > img {
+    scale: 1.02;
+  }
 }

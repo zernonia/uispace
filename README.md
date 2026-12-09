@@ -194,6 +194,7 @@ pnpm examples           # refresh the 55 component examples × 6 frameworks from
 pnpm test               # build + playground + real-mouse browser tests in all six frameworks (Vitest)
 pnpm test:changed       # same, but only the test files affected by uncommitted changes (vitest --changed)
 pnpm test:since         # only the test files whose code changed since they last ran (vitest --since-last-run)
+pnpm shots              # card images for changed blocks and templates (needs pnpm build:site first)
 ```
 
 Browser tests use headless Chrome; set `CHROME_PATH` if it is not at `/usr/bin/google-chrome`.

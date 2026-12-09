@@ -7,3 +7,4 @@
 - A new test file declares the sources it exercises with a lazy `import.meta.glob([...])` (spec, controller, styles), so `--changed` can find it; see `vitest.config.mjs`.
 - Angular builds with ng-packagr (partial compilation) and needs TypeScript 6.0 (pinned in `packages/angular` only).
 - Solid adapter is written without JSX so it ships as plain JS.
+- Block and template cards on the site are screenshots (`apps/site/public/shots`, light and dark). After a block, template or theme change: `pnpm build:site && pnpm shots` (only changed ones; `--all` for every one), then rebuild the site and commit the images.

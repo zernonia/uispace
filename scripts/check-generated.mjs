@@ -44,4 +44,14 @@ try {
 } finally {
   rmSync(check, { recursive: true, force: true })
 }
+
+// Block and template cards on the site are screenshots: say which are missing (`pnpm shots`).
+{
+  const { buildCatalog } = await import('../apps/site/catalog.mjs')
+  const missing = (await buildCatalog())
+    .filter((e) => e.kind === 'block' || e.kind === 'template')
+    .filter((e) => ['light', 'dark'].some((s) => !existsSync(join(root, 'apps/site/public/shots', `${e.slug}-${s}.webp`))))
+    .map((e) => e.slug)
+  if (missing.length) console.warn(`! No card image for ${missing.join(', ')}: run \`pnpm build:site && pnpm shots\`.`)
+}
 process.exit(failed ? 1 : 0)

@@ -132,9 +132,13 @@ export function sidebar(catalog: Entry[], route: Route) {
 
 // ---------------------------------------------------------------- cards
 
+// Blocks and templates are whole desktop layouts: their cards show a screenshot (light and dark,
+// made by `pnpm shots`) instead of mounting the page, so a grid of them stays light on a phone.
+const shot = (e: Entry) => `<div class="card-preview card-shot" inert>${(['light', 'dark'] as const).map((s) => `<img class="shot-${s}" src="/shots/${e.slug}-${s}.webp" alt="" loading="lazy" decoding="async" width="1280" height="720">`).join('')}</div>`
+
 export function card(e: Entry) {
   return `<a class="card" href="${href.detail(e.slug)}" data-slug="${e.slug}" data-kind="${e.kind}">
-    <div class="card-preview" data-preview="${e.slug}" inert><span class="card-loading" aria-hidden="true"></span></div>
+    ${e.kind === 'block' || e.kind === 'template' ? shot(e) : `<div class="card-preview" data-preview="${e.slug}" inert><span class="card-loading" aria-hidden="true"></span></div>`}
     <div class="card-meta">
       <span class="card-title">${esc(e.title)}</span>
       <i class="${e.pro ? 'tag-pro' : 'tag-free'}">${e.pro ? 'PRO' : 'FREE'}</i>
