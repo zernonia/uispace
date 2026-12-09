@@ -1,0 +1,33 @@
+import { Navbar } from './components/uiverse/navbar'
+import { HeroCentered } from './components/uiverse/hero-centered'
+import { EventsList } from './components/uiverse/events-list'
+import { FeaturesAlternating } from './components/uiverse/features-alternating'
+import { TeamGrid } from './components/uiverse/team-grid'
+import { PricingCompare } from './components/uiverse/pricing-compare'
+import { CtaCountdown } from './components/uiverse/cta-countdown'
+import { FooterColumns } from './components/uiverse/footer-columns'
+import { Orrery } from './components/uiverse-pro/orrery'
+import { RingedPlanet } from './components/uiverse-pro/ringed-planet'
+import { compare, exhibits, footer, nav, shows, team, tiers, theme } from './content'
+
+// Planetarium: Orrery, a city planetarium: a brass orrery turning behind the hero, tonight’s shows, the exhibits, the people under the dome, memberships compared and a countdown beside a ringed planet.
+export function PlanetariumPage() {
+  return (
+    <main data-template="planetarium" data-uv-scheme="dark" style={theme}>
+      <div data-slot="template-section"><Navbar brand={'Orrery'} links={nav} value={'shows'} cta={'Book tickets'} /></div>
+      <div data-slot="template-section" data-backdrop="orrery">
+        <Orrery speed={0.5} />
+        <HeroCentered badge={'Open late every Friday'} title={'The whole sky, under one roof'} subtitle={'Live shows in a twenty-one-metre dome, a brass solar system three storeys tall and telescopes on the roof.'} primary={'See tonight’s shows'} secondary={'Plan a visit'} />
+      </div>
+      <div data-slot="template-section"><EventsList heading={'Shows this week'} subheading={'Relaxed sessions every Sunday morning.'} events={shows} /></div>
+      <div data-slot="template-section"><FeaturesAlternating heading={'Inside the building'} items={exhibits} /></div>
+      <div data-slot="template-section"><TeamGrid title={'Under the dome'} subtitle={'The people who run the sky.'} members={team} /></div>
+      <div data-slot="template-section"><PricingCompare title={'Become a member'} plans={tiers} rows={compare} /></div>
+      <div data-slot="template-section" data-backdrop="ringed-planet">
+        <RingedPlanet speed={0.5} />
+        <CtaCountdown title={'Saturn is at its best in'} subtitle={'Roof telescopes open for members first.'} until={Date.now() + 3 * 864e5 + 5 * 36e5 + 17 * 6e4} button={'Get a reminder'} />
+      </div>
+      <div data-slot="template-section"><FooterColumns brand={'Orrery'} tagline={'The city’s planetarium since 1891.'} columns={footer} legal={'© 2026 Orrery Trust. Registered charity 1180412.'} /></div>
+    </main>
+  )
+}

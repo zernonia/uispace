@@ -1,0 +1,60 @@
+// Keystroke: mechanical keyboards. Replace the boards, the prices and the reviews.
+import type { MegaMenu } from '@uiverse/core/blocks/navbar-mega'
+import type { ShopItem } from '@uiverse/core/blocks/product-grid'
+import type { CompareRow } from '@uiverse/core/blocks/features-compare'
+import type { Review } from '@uiverse/core/blocks/reviews-summary'
+import type { CheckoutLine, Delivery } from '@uiverse/core/blocks/checkout-summary'
+import type { FooterColumn } from '@uiverse/core/blocks/footer-newsletter'
+
+export const menus: MegaMenu[] = [
+  { id: 'boards', label: 'Boards', items: [
+    { id: 'k65', title: 'K65', text: 'Sixty-five percent, gasket mounted', hue: 190 },
+    { id: 'k75', title: 'K75', text: 'A knob, a function row, no compromises', hue: 260 },
+    { id: 'split', title: 'Split', text: 'Two halves, tented, for long days', hue: 150 },
+  ] },
+  { id: 'parts', label: 'Parts', items: [
+    { id: 'switches', title: 'Switches', text: 'Linear, tactile and silent, sold in tens', hue: 40 },
+    { id: 'caps', title: 'Keycaps', text: 'PBT, dye-sublimated, never shiny', hue: 330 },
+  ] },
+]
+
+export const points = ['Hot-swap: change switches without solder', 'Aluminium case, gasket mounted', 'Wired, 2.4 GHz and Bluetooth']
+
+export const boards: ShopItem[] = [
+  { id: 'b1', name: 'K65 Midnight', price: 189, category: 'Boards', hue: 230, badge: 'New', rating: 4.9 },
+  { id: 'b2', name: 'K75 Sand', price: 219, category: 'Boards', hue: 60, rating: 4.8 },
+  { id: 'b3', name: 'Split Moss', price: 249, category: 'Boards', hue: 140, rating: 4.9 },
+  { id: 'b4', name: 'Cream linears ×70', price: 39, category: 'Switches', hue: 50, rating: 4.7 },
+  { id: 'b5', name: 'Arctic keycap set', price: 79, category: 'Keycaps', hue: 200, badge: 'Restocked' },
+  { id: 'b6', name: 'Coiled cable', price: 29, category: 'Cables', hue: 330 },
+]
+
+export const versus: CompareRow[] = [
+  { id: 'c1', label: 'Change switches without a soldering iron', us: true, them: false },
+  { id: 'c2', label: 'Case', us: 'Milled aluminium', them: 'Plastic' },
+  { id: 'c3', label: 'Keycaps', us: 'Thick PBT', them: 'Thin ABS' },
+  { id: 'c4', label: 'Remap every key in the browser', us: true, them: false },
+  { id: 'c5', label: 'Warranty', us: '3 years', them: '1 year' },
+]
+
+export const reviews: Review[] = [
+  { id: 'r1', author: 'Dev P.', rating: 5, title: 'The sound is ridiculous', text: 'Deep, quiet thock. My video calls stopped complaining.', date: 'Dec 3', helpful: 41, verified: true },
+  { id: 'r2', author: 'Anna W.', rating: 5, title: 'My wrists thank you', text: 'The split board fixed a year of aches in a fortnight.', date: 'Nov 25', helpful: 22, verified: true },
+  { id: 'r3', author: 'Jun H.', rating: 4, title: 'Heavy in the best way', text: 'Does not move on the desk. Bluetooth pairing could be quicker.', date: 'Nov 14', helpful: 7 },
+]
+
+export const cart: CheckoutLine[] = [
+  { id: 'l1', name: 'K65 Midnight', variant: 'Cream linears · ANSI', price: 189, qty: 1, hue: 230 },
+  { id: 'l2', name: 'Coiled cable', variant: 'Aviator · Purple', price: 29, qty: 1, hue: 330 },
+]
+
+export const shipping: Delivery[] = [
+  { id: 'std', label: 'Standard', days: 'Mon, Dec 14', price: 0 },
+  { id: 'exp', label: 'Express', days: 'Fri, Dec 11', price: 12 },
+]
+
+export const footer: FooterColumn[] = [
+  { id: 'shop', title: 'Shop', links: ['Boards', 'Switches', 'Keycaps', 'Cables'] },
+  { id: 'help', title: 'Help', links: ['Configurator', 'Swapping switches', 'Warranty', 'Returns'] },
+  { id: 'us', title: 'Keystroke', links: ['Sound tests', 'Discord', 'About', 'Contact'] },
+]

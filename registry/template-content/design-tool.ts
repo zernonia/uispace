@@ -1,0 +1,58 @@
+// Prismatic: a design tool for motion and 3D. Replace the features, the people and the prices.
+import type { MegaMenu } from '@uiverse/core/blocks/navbar-mega'
+import type { BentoTile } from '@uiverse/core/blocks/features-bento'
+import type { ScrollFeature } from '@uiverse/core/blocks/features-scroll'
+import type { Platform } from '@uiverse/core/blocks/cta-download'
+import type { FooterColumn } from '@uiverse/core/blocks/footer-newsletter'
+
+export const menus: MegaMenu[] = [
+  { id: 'product', label: 'Product', items: [
+    { id: 'canvas', title: 'Canvas', text: 'Vectors, 3D and video on one board', hue: 300 },
+    { id: 'motion', title: 'Motion', text: 'Springs and timelines, no keyframe hell', hue: 260 },
+    { id: 'handoff', title: 'Handoff', text: 'Exports to CSS, Swift and Lottie', hue: 190 },
+  ] },
+  { id: 'resources', label: 'Resources', items: [
+    { id: 'learn', title: 'Learn', text: 'Short lessons from people who ship', hue: 40 },
+    { id: 'community', title: 'Community files', text: 'Thousands of remixable designs', hue: 150 },
+  ] },
+]
+
+export const studios = ['Lumière', 'Northbound', 'Oddfellow', 'Paperplane', 'Halcyon', 'Stellar', 'Mosaic', 'Kinfolk', 'Blue Hour', 'Tangent']
+
+export const tiles: BentoTile[] = [
+  { id: 'b1', size: 'wide', stat: '120 fps', title: 'Motion on the canvas', text: 'Springs, physics and scroll-linked timelines, previewed live.' },
+  { id: 'b2', stat: '3D', title: 'Real materials', text: 'Glass, metal and iridescence, lit in the browser.' },
+  { id: 'b3', stat: '1 click', title: 'To code', text: 'CSS, SwiftUI and Lottie that engineers keep.' },
+  { id: 'b4', size: 'wide', stat: '40', title: 'People on one file', text: 'Multiplayer that stays smooth on a 400-frame board.' },
+]
+
+export const story: ScrollFeature[] = [
+  { id: 's1', title: 'Sketch the idea', text: 'Draw in vectors or drop in a 3D model. Everything lives on one canvas.', hue: 300, stat: 'Draw' },
+  { id: 's2', title: 'Make it move', text: 'Add springs instead of keyframes, and let physics do the timing.', hue: 260, stat: 'Animate' },
+  { id: 's3', title: 'Ship it', text: 'Send a link, or export code your engineers will not rewrite.', hue: 190, stat: 'Ship' },
+]
+
+export const voices = [
+  { id: 't1', quote: 'We prototype every interaction in Prismatic now. Engineers copy the springs straight out.', name: 'Aiko Mori', role: 'Design lead, Paperplane' },
+  { id: 't2', quote: 'The glass material alone saved our launch film.', name: 'Jonas Berg', role: 'Motion designer, Northbound' },
+  { id: 't3', quote: 'Forty people in one file and it still runs at 120.', name: 'Clara Diaz', role: 'Design ops, Halcyon' },
+  { id: 't4', quote: 'Finally a tool that treats motion as design.', name: 'Femi Ade', role: 'Founder, Oddfellow' },
+]
+
+export const plans = [
+  { id: 'free', name: 'Starter', monthly: 0, yearly: 0, blurb: 'Three files, everything unlocked.', features: ['3 files', 'Motion and 3D', 'Share links'], cta: 'Start designing' },
+  { id: 'pro', name: 'Pro', monthly: 18, yearly: 168, blurb: 'Unlimited files and exports.', features: ['Unlimited files', 'Code export', 'Version history', 'Fonts'], cta: 'Go Pro', featured: true },
+  { id: 'team', name: 'Team', monthly: 32, yearly: 312, blurb: 'Per editor, viewers free.', features: ['Everything in Pro', 'Shared libraries', 'SSO', 'Branching'], cta: 'Start a trial' },
+]
+
+export const platforms: Platform[] = [
+  { id: 'mac', label: 'macOS', detail: 'Apple silicon · 140 MB' },
+  { id: 'win', label: 'Windows', detail: 'Windows 10 and 11' },
+  { id: 'web', label: 'Browser', detail: 'Chrome, Safari, Firefox' },
+]
+
+export const footer: FooterColumn[] = [
+  { id: 'product', title: 'Product', links: ['Canvas', 'Motion', '3D', 'Handoff'] },
+  { id: 'learn', title: 'Learn', links: ['Lessons', 'Community', 'Changelog', 'Docs'] },
+  { id: 'company', title: 'Company', links: ['About', 'Careers', 'Brand', 'Contact'] },
+]

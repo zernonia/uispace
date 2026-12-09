@@ -15,8 +15,9 @@ afterAll(() => b.close())
 const open = async (fw) => {
   b.errors.length = 0
   await b.page.goto(b.url(`components.html?fw=${fw}`))
-  // Angular and Web Components mount ~240 cards one by one: give them time on a busy machine.
-  await b.page.waitForSelector('body[data-ready]', { timeout: 120000 })
+  // Angular and Web Components mount ~380 cards one by one, 47 of them whole pages with live
+  // scenes (about 90 s for Web Components alone): give them time on a busy machine.
+  await b.page.waitForSelector('body[data-ready]', { timeout: 300000 })
   await wait(300)
 }
 
@@ -49,7 +50,7 @@ for (const fw of FRAMEWORKS) {
       failed: [...document.querySelectorAll('[data-error]')].map((e) => e.id),
       bare: [...document.querySelectorAll('.frame')].filter((f) => !f.querySelector('[data-slot]')).map((f) => f.closest('.card').id),
     }))
-    assert.equal(r.cards, 364) // 55 UI SDK examples + 192 uiverse (incl. 72 blocks, 14 charts) + 27 templates + 90 Pro components
+    assert.equal(r.cards, 384) // 55 UI SDK examples + 192 uiverse (incl. 72 blocks, 14 charts) + 47 templates + 90 Pro components
     assert.deepEqual(r.failed, [])
     assert.equal(r.ready, r.cards)
     assert.deepEqual(r.bare, [])

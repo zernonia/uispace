@@ -122,6 +122,26 @@ ocean and jellyfish), ShaderConf (conference, neon rings and light ribbons), Emb
 (weather app, rain on glass and birds), Relay (API platform, flow lines and constellation),
 Afterlight (photographer, horizon sun and paper boat), Pulse (fitness app, plasma and ripples),
 Skyline (city rentals, isometric city) and Pebble (kids learning, bubbles and voxels).
+
+A second twenty go further:
+- Swell (surf school, wave lines and dunes), Ferro (speakers, ferrofluid and metaballs) and Hearth
+  (candles, flames and lanterns).
+- Lantern Row (night market, lanterns and fireflies), Keystroke (keyboards, keycaps and neon grid)
+  and Groove (record shop, dither gradient and a spinning record).
+- Meridian Freight (logistics, globe and dot field), Helixa (biotech, DNA helix and Voronoi cells)
+  and Fractal School (creative coding, Julia fractal and Truchet tiles).
+- Lava Lounge (cocktail bar, lava lamps and a neon sign), Beacon House (hotel, lighthouse and wave
+  lines) and Warpline (VPN, warp tunnel and neon grid).
+- Inkwell (print magazine, halftone), Prismatic (design tool, iridescent knot and gradient mesh)
+  and Orrery (planetarium, orrery and ringed planet).
+- Stormfront (storm tours, tornado), Whitepeak (ski resort, snow globe) and Facet (game engine,
+  low-poly planet and voxel text).
+- Volta (EV charging, plasma ball and liquid chrome) and Fold (origami, crane and morphing
+  particles).
+
+On a scene, the split hero's interface cards step aside so the scene is the picture, and the CTA
+banner turns to glass in the page's colours. On a plain section the banner takes the brand's
+colour.
 A section opts in with a third element, `[block, props, { backdrop: 'ocean', scene: { speed: '0.6' } }]`.
 The scene fills the section behind the block, takes the page's accent and background, and
 still answers the pointer wherever the block has nothing to press.

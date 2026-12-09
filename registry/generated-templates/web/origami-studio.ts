@@ -1,0 +1,83 @@
+import { defineNavbar } from './components/uiverse/navbar'
+import { defineHeroCentered } from './components/uiverse/hero-centered'
+import { defineProductGrid } from './components/uiverse/product-grid'
+import { defineFeaturesSteps } from './components/uiverse/features-steps'
+import { defineResourceLibrary } from './components/uiverse/resource-library'
+import { defineTestimonialsMarquee } from './components/uiverse/testimonials-marquee'
+import { defineCtaEmail } from './components/uiverse/cta-email'
+import { defineFooterNewsletter } from './components/uiverse/footer-newsletter'
+import { defineOrigamiCrane } from './components/uiverse-pro/origami-crane'
+import { defineParticleMorph } from './components/uiverse-pro/particle-morph'
+import { footer, how, kits, nav, tutorials, voices, themeStyle } from './content'
+
+// Craft shop: Fold, paper and lessons for origami: a crane folding itself behind the hero, the kits, three steps, a tutorial library, customers’ words and a sign-up over paper particles that change shape.
+const section = (el: HTMLElement, scene?: HTMLElement, name?: string) => {
+  const wrap = document.createElement('div')
+  wrap.dataset.slot = 'template-section'
+  if (scene && name) {
+    wrap.dataset.backdrop = name
+    wrap.append(scene)
+  }
+  wrap.append(el)
+  return wrap
+}
+
+export function mountOrigamiStudioPage(root: HTMLElement) {
+  const main = document.createElement('main')
+  main.dataset.template = 'origami-studio'
+  main.dataset.uvScheme = 'light'
+  main.setAttribute('style', themeStyle)
+  defineNavbar()
+  defineHeroCentered()
+  defineProductGrid()
+  defineFeaturesSteps()
+  defineResourceLibrary()
+  defineTestimonialsMarquee()
+  defineCtaEmail()
+  defineFooterNewsletter()
+  defineOrigamiCrane()
+  defineParticleMorph()
+  const b0 = document.createElement('uv-navbar')
+  Object.assign(b0, { brand: 'Fold' })
+  Object.assign(b0, { links: nav })
+  Object.assign(b0, { value: 'shop' })
+  Object.assign(b0, { cta: 'Shop kits' })
+  const b1 = document.createElement('uv-hero-centered')
+  Object.assign(b1, { badge: 'New: modular stars kit' })
+  Object.assign(b1, { title: 'One square of paper, a thousand things' })
+  Object.assign(b1, { subtitle: 'Japanese washi, kits cut to size and slow videos that show every crease. Your first crane takes twelve minutes.' })
+  Object.assign(b1, { primary: 'Shop kits' })
+  Object.assign(b1, { secondary: 'Fold a crane now' })
+  const s1 = document.createElement('uv-origami-crane')
+  Object.assign(s1, { speed: 0.5 })
+  const b2 = document.createElement('uv-product-grid')
+  Object.assign(b2, { heading: 'Kits and paper' })
+  Object.assign(b2, { subheading: 'Everything cut, printed and ready.' })
+  Object.assign(b2, { items: kits })
+  Object.assign(b2, { currency: 'GBP' })
+  const b3 = document.createElement('uv-features-steps')
+  Object.assign(b3, { title: 'How it works' })
+  Object.assign(b3, { subtitle: 'Calm, slow, and very satisfying.' })
+  Object.assign(b3, { items: how })
+  const b4 = document.createElement('uv-resource-library')
+  Object.assign(b4, { heading: 'Learn to fold' })
+  Object.assign(b4, { subheading: 'Free videos, guides and printable diagrams.' })
+  Object.assign(b4, { resources: tutorials })
+  const b5 = document.createElement('uv-testimonials-marquee')
+  Object.assign(b5, { title: 'Folders say' })
+  Object.assign(b5, { items: voices })
+  const b6 = document.createElement('uv-cta-email')
+  Object.assign(b6, { title: 'A new model every Sunday' })
+  Object.assign(b6, { subtitle: 'One diagram, one video, ten quiet minutes.' })
+  Object.assign(b6, { placeholder: 'you@email.com' })
+  Object.assign(b6, { button: 'Send me folds' })
+  const s6 = document.createElement('uv-particle-morph')
+  Object.assign(s6, { speed: 0.5 })
+  const b7 = document.createElement('uv-footer-newsletter')
+  Object.assign(b7, { brand: 'Fold' })
+  Object.assign(b7, { tagline: 'Paper, kits and lessons.' })
+  Object.assign(b7, { columns: footer })
+  Object.assign(b7, { note: 'Folded in Bath' })
+  main.append(section(b0), section(b1, s1, 'origami-crane'), section(b2), section(b3), section(b4), section(b5), section(b6, s6, 'particle-morph'), section(b7))
+  root.append(main)
+}

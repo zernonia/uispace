@@ -1,0 +1,46 @@
+import { Component } from '@angular/core'
+import { Navbar } from './components/uiverse/navbar'
+import { HeroCentered } from './components/uiverse/hero-centered'
+import { CtaCountdown } from './components/uiverse/cta-countdown'
+import { EventsList } from './components/uiverse/events-list'
+import { FeaturesGrid } from './components/uiverse/features-grid'
+import { TeamMembers } from './components/uiverse/team-members'
+import { FaqSplit } from './components/uiverse/faq-split'
+import { FooterNewsletter } from './components/uiverse/footer-newsletter'
+import { Lanterns } from './components/uiverse-pro/lanterns'
+import { Fireflies } from './components/uiverse-pro/fireflies'
+import { faqs, footer, nav, nights, stalls, traders, themeStyle } from './content'
+
+// Night market: Lantern Row, a monthly night market by the canal: lanterns rising behind the hero, a countdown to the next night, dates, what is on, the traders and fireflies over the footer.
+@Component({
+  selector: 'app-night-market',
+  imports: [Navbar, HeroCentered, CtaCountdown, EventsList, FeaturesGrid, TeamMembers, FaqSplit, FooterNewsletter, Lanterns, Fireflies],
+  template: `
+    <main data-template="night-market" data-uv-scheme="dark" [attr.style]="themeStyle">
+      <div data-slot="template-section"><uv-navbar [brand]="'Lantern Row'" [links]="nav" [value]="'nights'" [cta]="'Next night'"></uv-navbar></div>
+      <div data-slot="template-section" data-backdrop="lanterns">
+        <uv-lanterns [speed]="0.6"></uv-lanterns>
+        <uv-hero-centered [badge]="'Free entry · first Saturday of every month'" [title]="'Two thousand lanterns and forty kitchens'" [subtitle]="'Dumplings, live brass and lanterns along the canal, from five till eleven. Bring friends, bring the dog, bring cash for the churro van.'" [primary]="'Plan your night'" [secondary]="'Trade with us'"></uv-hero-centered>
+      </div>
+      <div data-slot="template-section"><uv-cta-countdown [title]="'The lanterns go up in'" [subtitle]="'Lunar New Year night, Canal Yard.'" [until]="Date.now() + 3 * 864e5 + 5 * 36e5 + 17 * 6e4" [button]="'Add to calendar'"></uv-cta-countdown></div>
+      <div data-slot="template-section"><uv-events-list [heading]="'Coming nights'" [subheading]="'Plus workshops to make your own lantern.'" [events]="nights"></uv-events-list></div>
+      <div data-slot="template-section"><uv-features-grid [title]="'What is on'" [subtitle]="'Every night, rain or shine.'" [items]="stalls"></uv-features-grid></div>
+      <div data-slot="template-section"><uv-team-members [heading]="'Meet the traders'" [subheading]="'Tap a card to see their stall.'" [people]="traders"></uv-team-members></div>
+      <div data-slot="template-section"><uv-faq-split [title]="'Before you come'" [subtitle]="'Anything else: hello@lanternrow.co'" [items]="faqs"></uv-faq-split></div>
+      <div data-slot="template-section" data-backdrop="fireflies">
+        <uv-fireflies></uv-fireflies>
+        <uv-footer-newsletter [brand]="'Lantern Row'" [tagline]="'A night market by the canal.'" [columns]="footer" [note]="'Manchester'"></uv-footer-newsletter>
+      </div>
+    </main>
+  `,
+})
+export class NightMarketPage {
+  protected readonly Date = Date
+  protected readonly faqs = faqs
+  protected readonly footer = footer
+  protected readonly nav = nav
+  protected readonly nights = nights
+  protected readonly stalls = stalls
+  protected readonly traders = traders
+  protected readonly themeStyle = themeStyle
+}

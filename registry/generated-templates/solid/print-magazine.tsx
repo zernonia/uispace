@@ -1,0 +1,27 @@
+import { Navbar } from './components/uiverse/navbar'
+import { HeroCentered } from './components/uiverse/hero-centered'
+import { BlogFeatured } from './components/uiverse/blog-featured'
+import { FeaturesBento } from './components/uiverse/features-bento'
+import { TestimonialsCarousel } from './components/uiverse/testimonials-carousel'
+import { PricingSingle } from './components/uiverse/pricing-single'
+import { FooterNewsletter } from './components/uiverse/footer-newsletter'
+import { Halftone } from './components/uiverse-pro/halftone'
+import { footer, nav, perks, stories, words, theme } from './content'
+
+// Print magazine: Inkwell, a printed quarterly about cities: a paper-white page with a moving halftone behind the hero, stories with a cover feature, why subscribe, readers’ words and one plan.
+export function PrintMagazinePage() {
+  return (
+    <main data-template="print-magazine" data-uv-scheme="light" data-template-look="guides" style={theme}>
+      <div data-slot="template-section"><Navbar brand={'Inkwell'} links={nav} value={'issues'} cta={'Subscribe'} /></div>
+      <div data-slot="template-section" data-backdrop="halftone">
+        <Halftone color={'oklch(0.86 0.05 15)'} />
+        <HeroCentered badge={'Issue 24: Night shifts'} title={'Cities, told by the people awake in them'} subtitle={'A printed quarterly of long stories, photographs and drawings. One hundred and ninety-six pages, no adverts.'} primary={'Subscribe'} secondary={'Read a story'} />
+      </div>
+      <div data-slot="template-section"><BlogFeatured heading={'From the latest issue'} subheading={'Three of the twelve stories.'} posts={stories} /></div>
+      <div data-slot="template-section"><FeaturesBento title={'Why print'} subtitle={'Because some things deserve paper.'} items={perks} /></div>
+      <div data-slot="template-section"><TestimonialsCarousel heading={'Readers'} items={words} /></div>
+      <div data-slot="template-section"><PricingSingle plan={'A year of Inkwell'} text={'Four issues, every back issue online and a seat at reader nights. Delivered anywhere.'} monthly={6} yearly={5} features={['4 printed issues', 'Back issues online', 'Reader nights', 'Free worldwide delivery']} minSeats={1} /></div>
+      <div data-slot="template-section"><FooterNewsletter brand={'Inkwell'} tagline={'Cities, in print.'} columns={footer} note={'Printed in Verona'} /></div>
+    </main>
+  )
+}

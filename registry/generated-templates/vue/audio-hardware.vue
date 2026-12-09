@@ -1,0 +1,33 @@
+<script setup lang="ts">
+// Hardware product: Ferro, a speaker with a magnetic-fluid driver: a dark page whose hero sits beside living ferrofluid, a bento of measured numbers, the product page, reviews, answers and a sign-up over drifting metaballs.
+import NavbarMega from './components/uiverse/navbar-mega.vue'
+import HeroSplit from './components/uiverse/hero-split.vue'
+import FeaturesBento from './components/uiverse/features-bento.vue'
+import ProductDetail from './components/uiverse/product-detail.vue'
+import ReviewsSummary from './components/uiverse/reviews-summary.vue'
+import FaqSplit from './components/uiverse/faq-split.vue'
+import CtaEmail from './components/uiverse/cta-email.vue'
+import FooterColumns from './components/uiverse/footer-columns.vue'
+import Ferrofluid from './components/uiverse-pro/ferrofluid.vue'
+import Metaballs from './components/uiverse-pro/metaballs.vue'
+import { details, faqs, footer, menus, points, reviews, shades, tiles, theme } from './content'
+</script>
+
+<template>
+  <main data-template="audio-hardware" data-uv-scheme="dark" data-template-look="guides" :style="theme">
+    <div data-slot="template-section"><NavbarMega :brand="'Ferro'" :menus="menus" :links="['Reviews', 'Support']" :cta="'Buy Ferro One'" /></div>
+    <div data-slot="template-section" data-backdrop="ferrofluid">
+      <Ferrofluid :speed="0.6" />
+      <HeroSplit :title="'Bass you can see moving'" :subtitle="'Ferro One uses a drop of magnetic fluid instead of rubber, so the driver moves further and stops cleaner. It is the deepest sound we have heard from a bookshelf.'" :points="points" :cta="'Buy Ferro One'" />
+    </div>
+    <div data-slot="template-section"><FeaturesBento :title="'Measured, then published'" :subtitle="'The numbers our lab and an independent one agree on.'" :items="tiles" /></div>
+    <div data-slot="template-section"><ProductDetail :name="'Ferro One'" :price="890" :description="'A powered bookshelf speaker with a ferrofluid-damped driver, room tuning and every input you need.'" :colors="shades" :sizes="['Single', 'Pair']" :details="details" :rating="4.9" :reviews="642" /></div>
+    <div data-slot="template-section"><ReviewsSummary :reviews="reviews" :heading="'From people who listen closely'" /></div>
+    <div data-slot="template-section"><FaqSplit :title="'How it works'" :subtitle="'Or book an hour in a listening room.'" :items="faqs" /></div>
+    <div data-slot="template-section" data-backdrop="metaballs">
+      <Metaballs />
+      <CtaEmail :title="'Engineering notes, when we have them'" :subtitle="'How the driver works, what we measured and what we got wrong.'" :placeholder="'you@email.com'" :button="'Subscribe'" />
+    </div>
+    <div data-slot="template-section"><FooterColumns :brand="'Ferro'" :tagline="'Speakers with a magnetic heart.'" :columns="footer" :legal="'© 2026 Ferro Audio GmbH'" /></div>
+  </main>
+</template>
