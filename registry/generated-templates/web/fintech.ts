@@ -1,0 +1,99 @@
+import { defineNavbar } from './components/uiverse/navbar'
+import { defineHeroSplit } from './components/uiverse/hero-split'
+import { defineLogosCycle } from './components/uiverse/logos-cycle'
+import { defineStatsCards } from './components/uiverse/stats-cards'
+import { defineFeaturesBento } from './components/uiverse/features-bento'
+import { defineCaseStudy } from './components/uiverse/case-study'
+import { definePricingSlider } from './components/uiverse/pricing-slider'
+import { defineFaqSplit } from './components/uiverse/faq-split'
+import { defineCtaEmail } from './components/uiverse/cta-email'
+import { defineFooterColumns } from './components/uiverse/footer-columns'
+import { defineSilk } from './components/uiverse-pro/silk'
+import { defineFlowLines } from './components/uiverse-pro/flow-lines'
+import { cards, clients, faqs, footer, included, nav, points, results, tiles, volume, themeStyle } from './content'
+
+// Fintech platform: Ledgerline, payouts for marketplaces: a teal page with a split hero on drifting silk, live volume cards, a bento, a customer story that counts its results, usage pricing and a sign-up over flowing lines.
+const section = (el: HTMLElement, scene?: HTMLElement, name?: string) => {
+  const wrap = document.createElement('div')
+  wrap.dataset.slot = 'template-section'
+  if (scene && name) {
+    wrap.dataset.backdrop = name
+    wrap.append(scene)
+  }
+  wrap.append(el)
+  return wrap
+}
+
+export function mountFintechPage(root: HTMLElement) {
+  const main = document.createElement('main')
+  main.dataset.template = 'fintech'
+  main.dataset.uvScheme = 'dark'
+  main.dataset.templateLook = 'guides'
+  main.setAttribute('style', themeStyle)
+  defineNavbar()
+  defineHeroSplit()
+  defineLogosCycle()
+  defineStatsCards()
+  defineFeaturesBento()
+  defineCaseStudy()
+  definePricingSlider()
+  defineFaqSplit()
+  defineCtaEmail()
+  defineFooterColumns()
+  defineSilk()
+  defineFlowLines()
+  const b0 = document.createElement('uv-navbar')
+  Object.assign(b0, { brand: 'Ledgerline' })
+  Object.assign(b0, { links: nav })
+  Object.assign(b0, { value: 'product' })
+  Object.assign(b0, { cta: 'Get API keys' })
+  const b1 = document.createElement('uv-hero-split')
+  Object.assign(b1, { title: 'Pay every seller, in every currency, on time' })
+  Object.assign(b1, { subtitle: 'Ledgerline is the payout and ledger layer for marketplaces. Two API calls, and your sellers are paid the same day.' })
+  Object.assign(b1, { points: points })
+  Object.assign(b1, { cta: 'Start in sandbox' })
+  const s1 = document.createElement('uv-silk')
+  Object.assign(s1, { speed: 0.5 })
+  const b2 = document.createElement('uv-logos-cycle')
+  Object.assign(b2, { heading: 'Moving money for' })
+  Object.assign(b2, { logos: clients })
+  const b3 = document.createElement('uv-stats-cards')
+  Object.assign(b3, { items: cards })
+  Object.assign(b3, { heading: 'This month on Ledgerline' })
+  const b4 = document.createElement('uv-features-bento')
+  Object.assign(b4, { title: 'Everything between checkout and payout' })
+  Object.assign(b4, { subtitle: 'Onboarding, ledger, payouts and the reports finance asks for.' })
+  Object.assign(b4, { items: tiles })
+  const b5 = document.createElement('uv-case-study')
+  Object.assign(b5, { company: 'Stallholder' })
+  Object.assign(b5, { quote: 'We moved forty thousand sellers to Ledgerline in a week. Payout tickets dropped by two thirds, and finance closes the month in a day.' })
+  Object.assign(b5, { author: 'Nadia Rahman' })
+  Object.assign(b5, { byline: 'CFO, Stallholder' })
+  Object.assign(b5, { metrics: results })
+  Object.assign(b5, { hue: 175 })
+  const b6 = document.createElement('uv-pricing-slider')
+  Object.assign(b6, { title: 'One price, by volume' })
+  Object.assign(b6, { subtitle: 'No per-payout fees on local rails. No minimums.' })
+  Object.assign(b6, { unit: 'dollars a month' })
+  Object.assign(b6, { stops: volume })
+  Object.assign(b6, { index: 2 })
+  Object.assign(b6, { features: included })
+  const b7 = document.createElement('uv-faq-split')
+  Object.assign(b7, { title: 'The questions finance asks' })
+  Object.assign(b7, { subtitle: 'Or email compliance@ledgerline.com.' })
+  Object.assign(b7, { items: faqs })
+  const b8 = document.createElement('uv-cta-email')
+  Object.assign(b8, { title: 'Get sandbox keys today' })
+  Object.assign(b8, { subtitle: 'Production access usually takes four days.' })
+  Object.assign(b8, { placeholder: 'you@marketplace.com' })
+  Object.assign(b8, { button: 'Get keys' })
+  const s8 = document.createElement('uv-flow-lines')
+
+  const b9 = document.createElement('uv-footer-columns')
+  Object.assign(b9, { brand: 'Ledgerline' })
+  Object.assign(b9, { tagline: 'Payouts and ledgers for marketplaces.' })
+  Object.assign(b9, { columns: footer })
+  Object.assign(b9, { legal: '© 2026 Ledgerline Ltd. Authorised by the FCA (FRN 912034).' })
+  main.append(section(b0), section(b1, s1, 'silk'), section(b2), section(b3), section(b4), section(b5), section(b6), section(b7), section(b8, s8, 'flow-lines'), section(b9))
+  root.append(main)
+}

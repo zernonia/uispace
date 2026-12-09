@@ -269,15 +269,18 @@ export function detail(catalog: Entry[], slug: string, d?: Doc) {
     sections.push(`<section class="doc-section" id="${id}"><h2><a href="#${id}">${icon(ic)}${label}</a></h2>${body}</section>`)
   }
   if (d && e.kind === 'template') {
-    const blocks = (e.blocks ?? []).map(find).filter(Boolean) as Entry[]
+    const blocks = (e.blocks ?? []).filter((b, i, l) => l.indexOf(b) === i).map(find).filter(Boolean) as Entry[]
+    const scenes = (e.scenes ?? []).map(find).filter(Boolean) as Entry[]
     section('installation', 'Installation', 'install', `
       ${installBlock(d)}
       <ol class="mini-steps">
         <li><b>Install the packages</b> above and load the theme once: <code>import '@uiverse/theme'</code>.</li>
-        <li><b>Copy the ${blocks.length} blocks</b> below into <code>components/uiverse/</code>; each block’s page has a Copy code button.</li>
+        <li><b>Copy the ${blocks.length} blocks</b> below into <code>components/uiverse/</code>; each block’s page has a Copy code button.</li>${scenes.length ? `
+        <li><b>Add the ${scenes.length} Pro scene${scenes.length > 1 ? 's' : ''}</b> behind the sections (<code>@uiverse/pro</code> and <code>three</code>) into <code>components/uiverse-pro/</code>.</li>` : ''}
         <li><b>Copy the page</b> with <a href="#top" data-copy-source>Copy code</a>, and <b>the content file</b> beside it, then replace the sample copy with yours.</li>
       </ol>`)
     section('blocks-used', 'Blocks on this page', 'blocks', `<p class="section-lede">Top to bottom. Each one works on its own, so swap any of them for another block from the same category.</p><div class="grid blocks">${blocks.map(card).join('')}</div>`)
+    if (scenes.length) section('scenes-used', 'Scenes behind it', 'gem', `<p class="section-lede">The Pro scenes the sections sit on. They take the page’s accent colour, so they match the brand.</p><div class="grid">${scenes.map(card).join('')}</div>`)
     section('usage', 'Page', 'code', fwCode(d.usage, (f) => `${FRAMEWORK_LABELS[f]} · ${f === 'vue' ? 'Page.vue' : f === 'svelte' ? 'Page.svelte' : f === 'angular' ? 'page.component.ts' : f === 'web' ? 'page.ts' : 'Page.tsx'}`))
     if (d.content) section('content', 'Content', 'file', `<p class="section-lede">The sample copy the page imports, kept apart so you can change the words without touching the layout.</p>${codeBlock(d.content, 'content.ts')}`)
     const others = siblings.filter((c) => c.slug !== slug)
@@ -349,7 +352,7 @@ export function detail(catalog: Entry[], slug: string, d?: Doc) {
       <div class="stage-code" hidden>
         <div class="code-tabs" role="tablist">
           <button type="button" role="tab" data-file="usage" aria-selected="true">${icon('file')}${e.kind === 'template' ? 'Page' : 'Example'}</button>
-          ${e.kind === 'primitive' ? '' : `<button type="button" role="tab" data-file="source" aria-selected="false">${icon('braces')}${e.kind === 'template' ? 'Content' : 'Component'}${e.pro ? ` ${icon('lock')}` : ''}</button>`}
+          ${e.kind === 'primitive' ? '' : `<button type="button" role="tab" data-file="source" aria-selected="false">${icon('braces')}${e.kind === 'template' ? 'Content' : 'Component'}${e.pro && e.kind !== 'template' ? ` ${icon('lock')}` : ''}</button>`}
           <span class="code-name" data-code-name></span>
         </div>
         <pre class="code"><code data-code>Loading…</code></pre>
@@ -442,7 +445,7 @@ ${SITE}/c/pricing-slider/index.md`, 'URLs')}</div>
 
 export function pricing(catalog: Entry[]) {
   const free = catalog.filter((c) => !c.pro).length
-  const pro = catalog.filter((c) => c.pro).length
+  const pro = catalog.filter((c) => c.pro && c.kind !== 'template').length
   return `<div class="page doc pricing">
     <header class="page-head"><h1>Pricing</h1><p class="lede">The core is free and MIT. Pro is one payment for every WebGL and Three.js scene, now and later.</p></header>
     <div class="plans">

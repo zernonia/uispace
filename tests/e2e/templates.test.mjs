@@ -14,13 +14,33 @@ import.meta.glob([
   '../../packages/theme/src/dashboard.css',
   '../../packages/theme/src/templates.css',
   '../../registry/_app-window.mjs',
+  '../../registry/template-content/ai-agent.ts',
   '../../registry/template-content/analytics-dashboard.ts',
+  '../../registry/template-content/api-platform.ts',
+  '../../registry/template-content/architecture.ts',
   '../../registry/template-content/auth-pages.ts',
   '../../registry/template-content/blog-and-changelog.ts',
+  '../../registry/template-content/city-rentals.ts',
+  '../../registry/template-content/coffee-roaster.ts',
   '../../registry/template-content/company.ts',
+  '../../registry/template-content/conference.ts',
+  '../../registry/template-content/creative-agency.ts',
   '../../registry/template-content/developer-tool.ts',
+  '../../registry/template-content/fintech.ts',
+  '../../registry/template-content/fitness-app.ts',
+  '../../registry/template-content/game-studio.ts',
+  '../../registry/template-content/japan-travel.ts',
+  '../../registry/template-content/kids-learning.ts',
+  '../../registry/template-content/meditation.ts',
+  '../../registry/template-content/music-app.ts',
+  '../../registry/template-content/ocean-charity.ts',
+  '../../registry/template-content/photography.ts',
   '../../registry/template-content/product-launch.ts',
   '../../registry/template-content/saas-landing.ts',
+  '../../registry/template-content/security.ts',
+  '../../registry/template-content/sneaker-shop.ts',
+  '../../registry/template-content/space-travel.ts',
+  '../../registry/template-content/weather-app.ts',
   '../../registry/templates.mjs',
   '../../scripts/generate-templates.mjs',
 ])
@@ -34,7 +54,7 @@ for (const fw of FRAMEWORKS) {
     b.errors.length = 0
     await b.page.setViewport({ width: 1300, height: 900 })
     const p = b.page
-    for (const [slug, [sections, scheme]] of Object.entries(TEMPLATES)) {
+    for (const [slug, [sections, scheme, backdrops = 0]] of Object.entries(TEMPLATES)) {
       await p.goto(b.url(`components.html?fw=${fw}&c=${slug}`))
       await p.waitForSelector('body[data-ready]')
       await p.waitForSelector(`#${slug} main[data-template="${slug}"]`)
@@ -45,10 +65,13 @@ for (const fw of FRAMEWORKS) {
         aside: !!m.querySelector('[data-slot="template-aside"]'),
         primary: getComputedStyle(m).getPropertyValue('--ui-primary'),
         colorScheme: getComputedStyle(m).colorScheme,
+        backdrops: [...m.querySelectorAll('[data-slot="template-section"][data-backdrop]')].map((s) => !!s.querySelector('canvas') && ((b) => b && getComputedStyle(b).zIndex === '1' && b.getBoundingClientRect().height > 40)(s.querySelector(':scope > :last-child[data-slot], :scope > :last-child > [data-slot]'))),
       }))
+      assert.equal(r.backdrops.length, backdrops, `${slug} has its scenes`)
+      assert.ok(r.backdrops.every(Boolean), `${slug}: each scene has a canvas behind a block`)
       assert.equal(r.scheme, scheme, `${slug} is ${scheme}`)
       assert.equal(r.colorScheme, scheme)
-      assert.equal(r.sections, slug === 'analytics-dashboard' ? sections : sections, `${slug} has its sections`)
+      assert.equal(r.sections, sections, `${slug} has its sections`)
       assert.match(r.primary, /oklch/, `${slug} sets its accent`)
       assert.equal(r.aside, slug === 'analytics-dashboard')
     }

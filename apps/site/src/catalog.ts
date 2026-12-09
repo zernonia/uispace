@@ -11,6 +11,8 @@ export interface Entry {
   category?: string
   /** Templates only: the blocks on the page, top to bottom. */
   blocks?: string[]
+  /** Pro scenes a template's sections sit on. */
+  scenes?: string[]
   pro: boolean
   added: string
   props: { name: string; type: string; optional: boolean }[]

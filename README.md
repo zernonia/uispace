@@ -111,6 +111,21 @@ pages, and Northstar (analytics dashboard, an app layout with a sidebar). A temp
 `pnpm generate` writes the page people copy (`registry/generated-templates/`: one page file that
 sets the brand on its `<main>`, plus `content.ts`) and the live demo, which is the same page.
 
+Twenty more are Pro: pages whose sections sit on live Pro scenes. They are Lumen (AI research
+agent, galaxy and nebula), Wavelength (music app, sound sphere), Orbital (space travel, black
+hole and starfield), Ledgerline (fintech, silk and flow lines), Pixel Forge (game studio,
+synthwave terrain), Still (meditation, breathing sphere and aurora), Kumo (travel in Japan,
+torii at dusk and sakura) and Stride (shop, glass cubes). The rest are Monograph (agency, ink
+smoke and kaleidoscope), Bastion (security, code rain and hex grid), Tidewater (ocean charity,
+ocean and jellyfish), ShaderConf (conference, neon rings and light ribbons), Ember & Bean
+(coffee roaster, god rays and caustics), Form & Field (architecture, topography), Nimbus
+(weather app, rain on glass and birds), Relay (API platform, flow lines and constellation),
+Afterlight (photographer, horizon sun and paper boat), Pulse (fitness app, plasma and ripples),
+Skyline (city rentals, isometric city) and Pebble (kids learning, bubbles and voxels).
+A section opts in with a third element, `[block, props, { backdrop: 'ocean', scene: { speed: '0.6' } }]`.
+The scene fills the section behind the block, takes the page's accent and background, and
+still answers the pointer wherever the block has nothing to press.
+
 ## Motion, focus and accessibility
 
 - `packages/theme/src/motion.css` gives every part an expected motion: press springs,

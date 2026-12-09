@@ -3,7 +3,8 @@
 //     a content file beside it with the page's data and its look (registry/generated-templates/…)
 //   - a live demo that is the same page, wired to the playground (apps/playground/src/animated/<fw>/<slug>.<ext>)
 // A template's brand becomes CSS variables and a colour scheme on its <main>, so the page keeps
-// its look wherever it is pasted.
+// its look wherever it is pasted. A section may sit on a Pro scene (`{ backdrop: 'galaxy' }`):
+// the scene fills the section behind the block, which goes see-through over it.
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs'
 import { join, dirname } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
@@ -93,15 +94,20 @@ const identifiers = (expr) => [...expr.replace(/'(?:[^'\\]|\\.)*'|"(?:[^"\\]|\\.
 function code(fw, t, sections, names, mode) {
   const demo = mode === 'demo'
   const b = t.brand ?? {}
-  const pathOf = (s) => (demo ? `@registry/${fw}/${s.slug}` : `./components/uiverse/${s.slug}`)
+  const pathOf = (s) => (s.pro ? (demo ? `@registry-pro/${fw}/${s.slug}` : `./components/uiverse-pro/${s.slug}`) : demo ? `@registry/${fw}/${s.slug}` : `./components/uiverse/${s.slug}`)
+  // Every component the page uses once: blocks, then the Pro scenes behind them.
+  const used_ = [...sections.map(({ spec }) => spec), ...sections.filter((x) => x.backdrop).map((x) => x.backdrop.spec)].filter((s, i, l) => l.findIndex((o) => o.slug === s.slug) === i)
   const contentPath = demo ? `../template-content/${t.slug}` : './content'
   const attrs = (styleAttr) => [`data-template="${t.slug}"`, b.scheme ? `data-uv-scheme="${b.scheme}"` : '', b.look ? `data-template-look="${b.look}"` : '', b.layout === 'app' ? 'data-template-layout="app"' : '', styleAttr].filter(Boolean).join(' ')
   const app = b.layout === 'app'
   // Each section in a wrapper; in an app layout the first one is the sidebar.
   const wrap = (tags, indent) => {
-    const sec = (tag) => `${indent}<div data-slot="template-section">${tag.trim()}</div>`
+    const sec = (tag) => {
+      const t = typeof tag === 'string' ? { tag } : tag
+      return t.bd ? `${indent}<div data-slot="template-section" data-backdrop="${t.bd.slug}">\n${indent}  ${t.bdTag.trim()}\n${indent}  ${t.tag.trim()}\n${indent}</div>` : `${indent}<div data-slot="template-section">${t.tag.trim()}</div>`
+    }
     if (!app) return tags.map(sec).join('\n')
-    return `${indent}<aside data-slot="template-aside">${tags[0].trim()}</aside>\n${indent}<div data-slot="template-main">\n${tags.slice(1).map((x) => sec(x).replace(indent, `${indent}  `)).join('\n')}\n${indent}</div>`
+    return `${indent}<aside data-slot="template-aside">${(tags[0].tag ?? tags[0]).trim()}</aside>\n${indent}<div data-slot="template-main">\n${tags.slice(1).map((x) => sec(x).replace(indent, `${indent}  `)).join('\n')}\n${indent}</div>`
   }
   const used = names.length ? names.join(', ') : ''
   const head = demo ? `// ${MARK}: edit it, then run \`pnpm generate\`.\n` : ''
@@ -109,40 +115,45 @@ function code(fw, t, sections, names, mode) {
   switch (fw) {
     case 'react':
     case 'solid': {
-      const tags = sections.map(({ spec, props }) => `<${spec.name} ${props.map(([k, e]) => `${k}={${e}}`).join(' ')} />`.replace(/ +\/>/, ' />'))
+      const one = (spec, props) => `<${spec.name} ${props.map(([k, e]) => `${k}={${e}}`).join(' ')} />`.replace(/ +\/>/, ' />')
+      const tags = sections.map(({ spec, props, backdrop }) => ({ tag: one(spec, props), bd: backdrop?.spec, bdTag: backdrop && one(backdrop.spec, backdrop.props) }))
       const typeImport = fw === 'react' ? "import type { CSSProperties } from 'react'\n" : ''
       const style = fw === 'react' ? 'style={theme as CSSProperties}' : 'style={theme}'
       const inner = wrap(tags, demo ? '        ' : '      ')
       const body = demo
         ? `    <div data-slot="template-page">\n      <main ${attrs(style)}>\n${inner}\n      </main>\n    </div>`
         : `    <main ${attrs(style)}>\n${inner}\n    </main>`
-      return `${fw === 'react' && demo ? '/** @jsxImportSource react */\n' : ''}${head}${typeImport}${sections.map(({ spec }) => `import { ${spec.name} } from '${pathOf(spec)}'`).join('\n')}\nimport { ${[used, 'theme'].filter(Boolean).join(', ')} } from '${contentPath}'\n\n${about}\nexport function ${demo ? 'Example' : `${pascal(t.slug)}Page`}() {\n  return (\n${body}\n  )\n}\n`
+      return `${fw === 'react' && demo ? '/** @jsxImportSource react */\n' : ''}${head}${typeImport}${used_.map((spec) => `import { ${spec.name} } from '${pathOf(spec)}'`).join('\n')}\nimport { ${[used, 'theme'].filter(Boolean).join(', ')} } from '${contentPath}'\n\n${about}\nexport function ${demo ? 'Example' : `${pascal(t.slug)}Page`}() {\n  return (\n${body}\n  )\n}\n`
     }
     case 'vue': {
-      const tags = sections.map(({ spec, props }) => `<${spec.name} ${props.map(([k, e]) => `:${kebab(k)}="${e.replace(/"/g, "'")}"`).join(' ')} />`.replace(/ +\/>/, ' />'))
+      const one = (spec, props) => `<${spec.name} ${props.map(([k, e]) => `:${kebab(k)}="${e.replace(/"/g, "'")}"`).join(' ')} />`.replace(/ +\/>/, ' />')
+      const tags = sections.map(({ spec, props, backdrop }) => ({ tag: one(spec, props), bd: backdrop?.spec, bdTag: backdrop && one(backdrop.spec, backdrop.props) }))
       const main = `<main ${attrs(':style="theme"')}>\n${wrap(tags, demo ? '      ' : '    ')}\n${demo ? '    ' : '  '}</main>`
-      return `<script setup lang="ts">\n${head}${about}\n${sections.map(({ spec }) => `import ${spec.name} from '${pathOf(spec)}.vue'`).join('\n')}\nimport { ${[used, 'theme'].filter(Boolean).join(', ')} } from '${contentPath}'\n</script>\n\n<template>\n${demo ? '  <div data-slot="template-page">\n    ' : '  '}${main}${demo ? '\n  </div>' : ''}\n</template>\n`
+      return `<script setup lang="ts">\n${head}${about}\n${used_.map((spec) => `import ${spec.name} from '${pathOf(spec)}.vue'`).join('\n')}\nimport { ${[used, 'theme'].filter(Boolean).join(', ')} } from '${contentPath}'\n</script>\n\n<template>\n${demo ? '  <div data-slot="template-page">\n    ' : '  '}${main}${demo ? '\n  </div>' : ''}\n</template>\n`
     }
     case 'svelte': {
-      const tags = sections.map(({ spec, props }) => `<${spec.name} ${props.map(([k, e]) => `${k}={${e}}`).join(' ')} />`.replace(/ +\/>/, ' />'))
+      const one = (spec, props) => `<${spec.name} ${props.map(([k, e]) => `${k}={${e}}`).join(' ')} />`.replace(/ +\/>/, ' />')
+      const tags = sections.map(({ spec, props, backdrop }) => ({ tag: one(spec, props), bd: backdrop?.spec, bdTag: backdrop && one(backdrop.spec, backdrop.props) }))
       const main = `<main ${attrs('style={themeStyle}')}>\n${wrap(tags, demo ? '    ' : '  ')}\n${demo ? '  ' : ''}</main>`
-      return `<script lang="ts">\n  ${head ? `${head.trim()}\n  ` : ''}${about}\n${sections.map(({ spec }) => `  import ${spec.name} from '${pathOf(spec)}.svelte'`).join('\n')}\n  import { ${[used, 'themeStyle'].filter(Boolean).join(', ')} } from '${contentPath}'\n</script>\n\n${demo ? '<div data-slot="template-page">\n  ' : ''}${main}${demo ? '\n</div>' : ''}\n`
+      return `<script lang="ts">\n  ${head ? `${head.trim()}\n  ` : ''}${about}\n${used_.map((spec) => `  import ${spec.name} from '${pathOf(spec)}.svelte'`).join('\n')}\n  import { ${[used, 'themeStyle'].filter(Boolean).join(', ')} } from '${contentPath}'\n</script>\n\n${demo ? '<div data-slot="template-page">\n  ' : ''}${main}${demo ? '\n</div>' : ''}\n`
     }
     case 'angular': {
       const globals = ['Math', 'JSON', 'Date'].filter((g) => sections.some(({ props }) => props.some(([, e]) => e.includes(`${g}.`))))
-      const tags = sections.map(({ spec, props }) => `<uv-${spec.slug} ${props.map(([k, e]) => `[${k}]="${e.replace(/"/g, "'")}"`).join(' ')}></uv-${spec.slug}>`.replace(/ +>/, '>'))
+      const one = (spec, props) => `<uv-${spec.slug} ${props.map(([k, e]) => `[${k}]="${e.replace(/"/g, "'")}"`).join(' ')}></uv-${spec.slug}>`.replace(/ +>/, '>')
+      const tags = sections.map(({ spec, props, backdrop }) => ({ tag: one(spec, props), bd: backdrop?.spec, bdTag: backdrop && one(backdrop.spec, backdrop.props) }))
       const main = `<main ${attrs('[attr.style]="themeStyle"')}>\n${wrap(tags, demo ? '        ' : '      ')}\n${demo ? '      ' : '    '}</main>`
       const fields = [...globals, ...names, 'themeStyle'].map((n) => `  protected readonly ${n} = ${n}`).join('\n')
-      return `${head}import { Component } from '@angular/core'\n${sections.map(({ spec }) => `import { ${spec.name} } from '${pathOf(spec)}'`).join('\n')}\nimport { ${[used, 'themeStyle'].filter(Boolean).join(', ')} } from '${contentPath}'\n\n${about}\n@Component({\n  selector: '${demo ? `demo-${t.slug}` : `app-${t.slug}`}',\n  imports: [${sections.map(({ spec }) => spec.name).join(', ')}],\n  template: \`\n    ${demo ? '<div data-slot="template-page">\n      ' : ''}${main}${demo ? '\n    </div>' : ''}\n  \`,\n})\nexport class ${demo ? 'Example' : `${pascal(t.slug)}Page`} {\n${fields}\n}\n`
+      return `${head}import { Component } from '@angular/core'\n${used_.map((spec) => `import { ${spec.name} } from '${pathOf(spec)}'`).join('\n')}\nimport { ${[used, 'themeStyle'].filter(Boolean).join(', ')} } from '${contentPath}'\n\n${about}\n@Component({\n  selector: '${demo ? `demo-${t.slug}` : `app-${t.slug}`}',\n  imports: [${used_.map((spec) => spec.name).join(', ')}],\n  template: \`\n    ${demo ? '<div data-slot="template-page">\n      ' : ''}${main}${demo ? '\n    </div>' : ''}\n  \`,\n})\nexport class ${demo ? 'Example' : `${pascal(t.slug)}Page`} {\n${fields}\n}\n`
     }
     case 'web': {
-      const make = sections.map(({ spec, props }, i) => `  define${spec.name}()\n  const b${i} = document.createElement('uv-${spec.slug}')\n${props.map(([k, e]) => `  Object.assign(b${i}, { ${k}: ${e} })`).join('\n')}`)
-      const section = (i) => `section(b${i})`
+      const one = (spec, props, v) => `  const ${v} = document.createElement('uv-${spec.slug}')\n${props.map(([k, e]) => `  Object.assign(${v}, { ${k}: ${e} })`).join('\n')}`
+      const make = [`  ${used_.map((spec) => `define${spec.name}()`).join('\n  ')}`, ...sections.map(({ spec, props, backdrop }, i) => [one(spec, props, `b${i}`), backdrop ? one(backdrop.spec, backdrop.props, `s${i}`) : ''].filter(Boolean).join('\n'))]
+      const section = (i) => (sections[i].backdrop ? `section(b${i}, s${i}, '${sections[i].backdrop.spec.slug}')` : `section(b${i})`)
       const place = app
         ? `  const aside = document.createElement('aside')\n  aside.dataset.slot = 'template-aside'\n  aside.append(b0)\n  const body = document.createElement('div')\n  body.dataset.slot = 'template-main'\n  body.append(${sections.slice(1).map((_, i) => section(i + 1)).join(', ')})\n  main.append(aside, body)`
         : `  main.append(${sections.map((_, i) => section(i)).join(', ')})`
       const setAttrs = [`  main.dataset.template = '${t.slug}'`, b.scheme ? `  main.dataset.uvScheme = '${b.scheme}'` : '', b.look ? `  main.dataset.templateLook = '${b.look}'` : '', app ? "  main.dataset.templateLayout = 'app'" : '', "  main.setAttribute('style', themeStyle)"].filter(Boolean).join('\n')
-      return `${head}${sections.map(({ spec }) => `import { define${spec.name} } from '${pathOf(spec)}'`).join('\n')}\nimport { ${[used, 'themeStyle'].filter(Boolean).join(', ')} } from '${contentPath}'\n\n${about}\nconst section = (el: HTMLElement) => {\n  const wrap = document.createElement('div')\n  wrap.dataset.slot = 'template-section'\n  wrap.append(el)\n  return wrap\n}\n\nexport function ${demo ? 'mount' : `mount${pascal(t.slug)}Page`}(root: HTMLElement) {\n  const main = document.createElement('main')\n${setAttrs}\n${make.join('\n')}\n${place}\n  ${demo ? "const page = document.createElement('div')\n  page.dataset.slot = 'template-page'\n  page.append(main)\n  root.append(page)" : 'root.append(main)'}\n}\n`
+      return `${head}${used_.map((spec) => `import { define${spec.name} } from '${pathOf(spec)}'`).join('\n')}\nimport { ${[used, 'themeStyle'].filter(Boolean).join(', ')} } from '${contentPath}'\n\n${about}\nconst section = (el: HTMLElement, scene?: HTMLElement, name?: string) => {\n  const wrap = document.createElement('div')\n  wrap.dataset.slot = 'template-section'\n  if (scene && name) {\n    wrap.dataset.backdrop = name\n    wrap.append(scene)\n  }\n  wrap.append(el)\n  return wrap\n}\n\nexport function ${demo ? 'mount' : `mount${pascal(t.slug)}Page`}(root: HTMLElement) {\n  const main = document.createElement('main')\n${setAttrs}\n${make.join('\n')}\n${place}\n  ${demo ? "const page = document.createElement('div')\n  page.dataset.slot = 'template-page'\n  page.append(main)\n  root.append(page)" : 'root.append(main)'}\n}\n`
     }
   }
 }
@@ -155,11 +166,16 @@ for (const t of templates) {
   const ownNames = new Set(exportsOf(own))
   const itemNames = new Set(exportsOf(items))
   const sections = []
-  for (const [slug, overrides = {}] of t.sections) {
+  for (const [slug, overrides = {}, opts = {}] of t.sections) {
     const spec = (await import(pathToFileURL(join(root, 'registry', slug, `${slug}.spec.mjs`)).href)).default
-    sections.push({ spec, props: propsOf(spec, overrides) })
+    let backdrop
+    if (opts.backdrop) {
+      const bd = { ...(await import(pathToFileURL(join(root, 'registry/pro', opts.backdrop, `${opts.backdrop}.spec.mjs`)).href)).default, pro: true }
+      backdrop = { spec: bd, props: Object.entries(opts.scene ?? {}) }
+    }
+    sections.push({ spec, props: propsOf(spec, overrides), backdrop })
   }
-  const refs = [...new Set(sections.flatMap(({ props }) => props.flatMap(([, e]) => identifiers(e))))]
+  const refs = [...new Set(sections.flatMap(({ props, backdrop }) => [...props, ...(backdrop?.props ?? [])].flatMap(([, e]) => identifiers(e))))]
   const fromContent = refs.filter((n) => ownNames.has(n))
   const fromShared = refs.filter((n) => !ownNames.has(n) && itemNames.has(n))
   if (fromShared.length) console.warn(`  ${t.slug}: uses shared sample data (${fromShared.join(', ')}); give it its own in registry/template-content/${t.slug}.ts`)

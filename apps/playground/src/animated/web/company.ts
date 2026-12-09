@@ -9,9 +9,13 @@ import { defineFooterColumns } from '@registry/web/footer-columns'
 import { clients, contact, footer, nav, numbers, team, themeStyle } from '../template-content/company'
 
 // Company and team: Fieldnote, a small research studio: an editorial about page in serif type and forest green, with the numbers that count up, the four people, the clients and a way to write to them.
-const section = (el: HTMLElement) => {
+const section = (el: HTMLElement, scene?: HTMLElement, name?: string) => {
   const wrap = document.createElement('div')
   wrap.dataset.slot = 'template-section'
+  if (scene && name) {
+    wrap.dataset.backdrop = name
+    wrap.append(scene)
+  }
   wrap.append(el)
   return wrap
 }
@@ -22,38 +26,38 @@ export function mount(root: HTMLElement) {
   main.dataset.uvScheme = 'light'
   main.setAttribute('style', themeStyle)
   defineNavbar()
+  defineHeroCentered()
+  defineStatsCounters()
+  defineTeamGrid()
+  defineLogosCycle()
+  defineContactForm()
+  defineFooterColumns()
   const b0 = document.createElement('uv-navbar')
   Object.assign(b0, { brand: 'Fieldnote' })
   Object.assign(b0, { links: nav })
   Object.assign(b0, { value: 'about' })
   Object.assign(b0, { cta: 'Start a project' })
-  defineHeroCentered()
   const b1 = document.createElement('uv-hero-centered')
   Object.assign(b1, { badge: 'Taking two projects for spring' })
   Object.assign(b1, { title: 'We go and ask the people you are building for' })
   Object.assign(b1, { subtitle: 'Fieldnote is a four-person research studio. We sit with your users, in their kitchens and clinics and depots, and come back with what to build next.' })
   Object.assign(b1, { primary: 'Start a project' })
   Object.assign(b1, { secondary: 'Read our method' })
-  defineStatsCounters()
   const b2 = document.createElement('uv-stats-counters')
   Object.assign(b2, { heading: 'Twelve years of fieldwork' })
   Object.assign(b2, { subtitle: 'Small numbers on purpose: we take six projects a year.' })
   Object.assign(b2, { items: numbers })
-  defineTeamGrid()
   const b3 = document.createElement('uv-team-grid')
   Object.assign(b3, { title: 'The whole studio' })
   Object.assign(b3, { subtitle: 'No juniors on your project and nobody you won’t meet.' })
   Object.assign(b3, { members: team })
-  defineLogosCycle()
   const b4 = document.createElement('uv-logos-cycle')
   Object.assign(b4, { heading: 'Recent fieldwork for' })
   Object.assign(b4, { logos: clients })
-  defineContactForm()
   const b5 = document.createElement('uv-contact-form')
   Object.assign(b5, { title: 'Tell us what you’re trying to learn' })
   Object.assign(b5, { subtitle: 'A paragraph is plenty. Imogen reads every message herself.' })
   Object.assign(b5, { details: contact })
-  defineFooterColumns()
   const b6 = document.createElement('uv-footer-columns')
   Object.assign(b6, { brand: 'Fieldnote' })
   Object.assign(b6, { tagline: 'Research studio, London and anywhere with a train station.' })

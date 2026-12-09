@@ -1,0 +1,28 @@
+<script lang="ts">
+  // Generated from registry/templates.mjs: edit it, then run `pnpm generate`.
+  // Online shop: Stride, running shoes: a bright shop with glass cubes tumbling behind the hero, a mega menu, a filterable grid with quick add, a full product page, reviews and a one-screen checkout.
+  import NavbarMega from '@registry/svelte/navbar-mega.svelte'
+  import HeroSplit from '@registry/svelte/hero-split.svelte'
+  import ProductGrid from '@registry/svelte/product-grid.svelte'
+  import ProductDetail from '@registry/svelte/product-detail.svelte'
+  import ReviewsSummary from '@registry/svelte/reviews-summary.svelte'
+  import CheckoutSummary from '@registry/svelte/checkout-summary.svelte'
+  import FooterNewsletter from '@registry/svelte/footer-newsletter.svelte'
+  import GlassCubes from '@registry-pro/svelte/glass-cubes.svelte'
+  import { bag, details, footer, menus, points, reviews, shades, shipping, shoes, themeStyle } from '../template-content/sneaker-shop'
+</script>
+
+<div data-slot="template-page">
+  <main data-template="sneaker-shop" data-uv-scheme="light" style={themeStyle}>
+    <div data-slot="template-section"><NavbarMega brand={'Stride'} menus={menus} links={['Run club', 'Stories']} cta={'Find your shoe'} /></div>
+    <div data-slot="template-section" data-backdrop="glass-cubes">
+      <GlassCubes speed={0.6} />
+      <HeroSplit title={'Run further, feel less of it'} subtitle={'The Glide 4 is lighter, softer and made from recycled bottles. Try it for 60 days; send it back if it is not right.'} points={points} cta={'Shop the Glide 4'} />
+    </div>
+    <div data-slot="template-section"><ProductGrid heading={'New this season'} subheading={'Road, trail, race and recovery.'} items={shoes} /></div>
+    <div data-slot="template-section"><ProductDetail name={'Stride Glide 4'} price={140} description={'A light daily trainer with a springy foam that lasts 800 km, and an upper knitted from 12 recycled bottles.'} colors={shades} sizes={['6', '7', '8', '9', '10', '11', '12']} details={details} rating={4.8} reviews={1284} /></div>
+    <div data-slot="template-section"><ReviewsSummary reviews={reviews} heading={'Runner reviews'} /></div>
+    <div data-slot="template-section"><CheckoutSummary lines={bag} deliveries={shipping} currency={'GBP'} tax={0} /></div>
+    <div data-slot="template-section"><FooterNewsletter brand={'Stride'} tagline={'Shoes for the long way round.'} columns={footer} note={'Made in Manchester'} /></div>
+  </main>
+</div>

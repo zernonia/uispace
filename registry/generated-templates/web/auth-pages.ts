@@ -5,9 +5,13 @@ import { defineCookieConsent } from './components/uiverse/cookie-consent'
 import { cookies, lost, plans, providers, roles, themeStyle } from './content'
 
 // Sign-in, sign-up and 404: Tally’s account pages: a sign-in card, sign-up in three steps, a 404 that leans toward the pointer and a cookie notice, all in the brand’s green.
-const section = (el: HTMLElement) => {
+const section = (el: HTMLElement, scene?: HTMLElement, name?: string) => {
   const wrap = document.createElement('div')
   wrap.dataset.slot = 'template-section'
+  if (scene && name) {
+    wrap.dataset.backdrop = name
+    wrap.append(scene)
+  }
   wrap.append(el)
   return wrap
 }
@@ -18,21 +22,21 @@ export function mountAuthPagesPage(root: HTMLElement) {
   main.dataset.uvScheme = 'light'
   main.setAttribute('style', themeStyle)
   defineLoginCard()
+  defineSignupSteps()
+  defineNotFound()
+  defineCookieConsent()
   const b0 = document.createElement('uv-login-card')
   Object.assign(b0, { providers: providers })
   Object.assign(b0, { heading: 'Welcome back to Tally' })
   Object.assign(b0, { subtitle: 'Your clients are waiting to pay you.' })
-  defineSignupSteps()
   const b1 = document.createElement('uv-signup-steps')
   Object.assign(b1, { title: 'Start your free month' })
   Object.assign(b1, { roles: roles })
   Object.assign(b1, { plans: plans })
-  defineNotFound()
   const b2 = document.createElement('uv-not-found')
   Object.assign(b2, { title: 'This invoice wandered off' })
   Object.assign(b2, { subtitle: 'The link may be old, or it was deleted. These usually help.' })
   Object.assign(b2, { links: lost })
-  defineCookieConsent()
   const b3 = document.createElement('uv-cookie-consent')
   Object.assign(b3, { title: 'Two kinds of cookie' })
   Object.assign(b3, { text: 'One keeps you signed in. The other tells us which screens confuse people. You choose.' })

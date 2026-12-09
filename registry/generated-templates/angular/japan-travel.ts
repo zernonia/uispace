@@ -1,0 +1,43 @@
+import { Component } from '@angular/core'
+import { Navbar } from './components/uiverse/navbar'
+import { HeroCentered } from './components/uiverse/hero-centered'
+import { FeaturesAlternating } from './components/uiverse/features-alternating'
+import { EventsList } from './components/uiverse/events-list'
+import { ReviewsSummary } from './components/uiverse/reviews-summary'
+import { ContactSplit } from './components/uiverse/contact-split'
+import { FooterNewsletter } from './components/uiverse/footer-newsletter'
+import { ToriiDusk } from './components/uiverse-pro/torii-dusk'
+import { Sakura } from './components/uiverse-pro/sakura'
+import { days, departures, footer, nav, reviews, ways, themeStyle } from './content'
+
+// Travel journeys: Kumo, small-group journeys through Japan: a serif page that opens on a torii gate at dusk, days told in alternating rows, departures with seats left, reviews, a contact half with a map and cherry blossom falling behind the footer.
+@Component({
+  selector: 'app-japan-travel',
+  imports: [Navbar, HeroCentered, FeaturesAlternating, EventsList, ReviewsSummary, ContactSplit, FooterNewsletter, ToriiDusk, Sakura],
+  template: `
+    <main data-template="japan-travel" data-uv-scheme="light" [attr.style]="themeStyle">
+      <div data-slot="template-section"><uv-navbar [brand]="'Kumo'" [links]="nav" [value]="'journeys'" [cta]="'Plan a journey'"></uv-navbar></div>
+      <div data-slot="template-section" data-backdrop="torii-dusk">
+        <uv-torii-dusk [speed]="0.6"></uv-torii-dusk>
+        <uv-hero-centered [badge]="'Spring 2027 departures open'" [title]="'Japan, slowly, with people who live there'" [subtitle]="'Ten travellers, two guides, no coaches. Temples at dawn, the old post road on foot and nights in family-run ryokan.'" [primary]="'See journeys'" [secondary]="'Read the journal'"></uv-hero-centered>
+      </div>
+      <div data-slot="template-section"><uv-features-alternating [heading]="'A few of the days'" [items]="days"></uv-features-alternating></div>
+      <div data-slot="template-section"><uv-events-list [heading]="'Departures'" [subheading]="'Small groups, so seats go. Private trips any time.'" [events]="departures"></uv-events-list></div>
+      <div data-slot="template-section"><uv-reviews-summary [reviews]="reviews" [heading]="'From our travellers'"></uv-reviews-summary></div>
+      <div data-slot="template-section"><uv-contact-split [heading]="'Plan with a guide'" [subheading]="'Tell us when and what you love. A guide in Kyoto writes back within a day.'" [ways]="ways" [city]="'Kyoto'" [topics]="['A journey', 'Private trip', 'Press', 'Other']"></uv-contact-split></div>
+      <div data-slot="template-section" data-backdrop="sakura">
+        <uv-sakura></uv-sakura>
+        <uv-footer-newsletter [brand]="'Kumo'" [tagline]="'Japan, slowly.'" [columns]="footer" [note]="'Kyoto and London'"></uv-footer-newsletter>
+      </div>
+    </main>
+  `,
+})
+export class JapanTravelPage {
+  protected readonly days = days
+  protected readonly departures = departures
+  protected readonly footer = footer
+  protected readonly nav = nav
+  protected readonly reviews = reviews
+  protected readonly ways = ways
+  protected readonly themeStyle = themeStyle
+}

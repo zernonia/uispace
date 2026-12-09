@@ -1,0 +1,36 @@
+<script lang="ts">
+  // Generated from registry/templates.mjs: edit it, then run `pnpm generate`.
+  // Space travel: Orbital, seats to space: a black-hole hero with lensed light, launch numbers that count up, the journey in three acts, launch dates with seats running out, tickets compared and a countdown under the stars.
+  import NavbarMega from '@registry/svelte/navbar-mega.svelte'
+  import HeroCentered from '@registry/svelte/hero-centered.svelte'
+  import StatsCounters from '@registry/svelte/stats-counters.svelte'
+  import FeaturesAlternating from '@registry/svelte/features-alternating.svelte'
+  import EventsList from '@registry/svelte/events-list.svelte'
+  import TestimonialsCarousel from '@registry/svelte/testimonials-carousel.svelte'
+  import PricingCompare from '@registry/svelte/pricing-compare.svelte'
+  import CtaCountdown from '@registry/svelte/cta-countdown.svelte'
+  import FooterColumns from '@registry/svelte/footer-columns.svelte'
+  import BlackHole from '@registry-pro/svelte/black-hole.svelte'
+  import Starfield from '@registry-pro/svelte/starfield.svelte'
+  import { compare, footer, journey, launches, menus, numbers, tiers, voices, themeStyle } from '../template-content/space-travel'
+</script>
+
+<div data-slot="template-page">
+  <main data-template="space-travel" data-uv-scheme="dark" style={themeStyle}>
+    <div data-slot="template-section"><NavbarMega brand={'ORBITAL'} menus={menus} links={['Safety', 'Crew']} cta={'Reserve a seat'} /></div>
+    <div data-slot="template-section" data-backdrop="black-hole">
+      <BlackHole speed={0.6} />
+      <HeroCentered badge={'Flight 31 boards in January'} title={'The view is worth the training'} subtitle={'Eleven minutes, three days or a week in orbit. Six weeks of training, a window seat and a crew who have flown it before.'} primary={'Reserve a seat'} secondary={'Watch flight 30'} />
+    </div>
+    <div data-slot="template-section"><StatsCounters heading={'Flown, and home safe'} subtitle={'Every number since our first flight in 2024.'} items={numbers} /></div>
+    <div data-slot="template-section"><FeaturesAlternating heading={'Your flight, start to splashdown'} items={journey} /></div>
+    <div data-slot="template-section"><EventsList heading={'Next launches'} subheading={'Seats are released three months out. Some go fast.'} events={launches} /></div>
+    <div data-slot="template-section"><TestimonialsCarousel heading={'From the window seat'} items={voices} /></div>
+    <div data-slot="template-section"><PricingCompare title={'Choose your trip'} plans={tiers} rows={compare} /></div>
+    <div data-slot="template-section" data-backdrop="starfield">
+      <Starfield />
+      <CtaCountdown title={'Flight 31 lifts off in'} subtitle={'Watch it live from the pad, or from the window.'} until={Date.now() + 3 * 864e5 + 5 * 36e5 + 17 * 6e4} button={'Get a reminder'} />
+    </div>
+    <div data-slot="template-section"><FooterColumns brand={'ORBITAL'} tagline={'Seats to space, with a window.'} columns={footer} legal={'© 2026 Orbital Flight Co. Licensed by the FAA and ESA.'} /></div>
+  </main>
+</div>

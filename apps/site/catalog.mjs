@@ -68,7 +68,7 @@ export async function buildCatalog() {
   ]
   // Whole pages built from blocks (registry/templates.mjs).
   const templates = (await import(pathToFileURL(join(root, 'registry/templates.mjs')).href + `?t=${Date.now()}`)).default
-  list.push(...templates.map((t) => ({ slug: t.slug, name: t.slug, title: t.title, description: t.description, kind: 'template', blocks: t.sections.map(([slug]) => slug), pro: false, added: '', props: [], events: [], slots: [] })))
+  list.push(...templates.map((t) => ({ slug: t.slug, name: t.slug, title: t.title, description: t.description, kind: 'template', blocks: t.sections.map(([slug]) => slug), pro: t.sections.some(([, , o]) => o?.backdrop), scenes: [...new Set(t.sections.map(([, , o]) => o?.backdrop).filter(Boolean))], added: '', props: [], events: [], slots: [] })))
   list.sort((a, b) => (b.added || '').localeCompare(a.added || '') || RANK[a.kind] - RANK[b.kind] || a.slug.localeCompare(b.slug))
   return list
 }

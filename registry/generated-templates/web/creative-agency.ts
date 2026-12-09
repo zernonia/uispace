@@ -1,0 +1,87 @@
+import { defineNavbar } from './components/uiverse/navbar'
+import { defineHeroRotating } from './components/uiverse/hero-rotating'
+import { defineCaseStudy } from './components/uiverse/case-study'
+import { defineFeaturesBento } from './components/uiverse/features-bento'
+import { defineTeamMembers } from './components/uiverse/team-members'
+import { defineTestimonialsMarquee } from './components/uiverse/testimonials-marquee'
+import { defineContactSplit } from './components/uiverse/contact-split'
+import { defineFooterColumns } from './components/uiverse/footer-columns'
+import { defineInkSmoke } from './components/uiverse-pro/ink-smoke'
+import { defineKaleidoscope } from './components/uiverse-pro/kaleidoscope'
+import { footer, nav, people, results, services, voices, ways, words, themeStyle } from './content'
+
+// Creative agency: Monograph, a four-person agency: black and red, ink smoke under a rotating headline, a case study whose numbers count up, services in a bento, flip-card people, voices and a contact half over a kaleidoscope.
+const section = (el: HTMLElement, scene?: HTMLElement, name?: string) => {
+  const wrap = document.createElement('div')
+  wrap.dataset.slot = 'template-section'
+  if (scene && name) {
+    wrap.dataset.backdrop = name
+    wrap.append(scene)
+  }
+  wrap.append(el)
+  return wrap
+}
+
+export function mountCreativeAgencyPage(root: HTMLElement) {
+  const main = document.createElement('main')
+  main.dataset.template = 'creative-agency'
+  main.dataset.uvScheme = 'dark'
+  main.dataset.templateLook = 'guides'
+  main.setAttribute('style', themeStyle)
+  defineNavbar()
+  defineHeroRotating()
+  defineCaseStudy()
+  defineFeaturesBento()
+  defineTeamMembers()
+  defineTestimonialsMarquee()
+  defineContactSplit()
+  defineFooterColumns()
+  defineInkSmoke()
+  defineKaleidoscope()
+  const b0 = document.createElement('uv-navbar')
+  Object.assign(b0, { brand: 'Monograph' })
+  Object.assign(b0, { links: nav })
+  Object.assign(b0, { value: 'work' })
+  Object.assign(b0, { cta: 'Start a project' })
+  const b1 = document.createElement('uv-hero-rotating')
+  Object.assign(b1, { title: 'We make' })
+  Object.assign(b1, { words: words })
+  Object.assign(b1, { subtitle: 'Monograph is a four-person studio in Porto. We name, draw, animate and launch things for people who care how they look.' })
+  Object.assign(b1, { secondary: 'Studio' })
+  Object.assign(b1, { primary: 'See the work' })
+  const s1 = document.createElement('uv-ink-smoke')
+
+  const b2 = document.createElement('uv-case-study')
+  Object.assign(b2, { company: 'Halcyon Audio' })
+  Object.assign(b2, { quote: 'They named us, drew us and launched us in six weeks. The motion is what people share; pre-orders did the rest.' })
+  Object.assign(b2, { author: 'Clara Voss' })
+  Object.assign(b2, { byline: 'Founder, Halcyon Audio' })
+  Object.assign(b2, { metrics: results })
+  Object.assign(b2, { hue: 25 })
+  const b3 = document.createElement('uv-features-bento')
+  Object.assign(b3, { title: 'What we do' })
+  Object.assign(b3, { subtitle: 'Four things, done properly.' })
+  Object.assign(b3, { items: services })
+  const b4 = document.createElement('uv-team-members')
+  Object.assign(b4, { heading: 'The studio' })
+  Object.assign(b4, { subheading: 'Four people. You meet all of us.' })
+  Object.assign(b4, { people: people })
+  const b5 = document.createElement('uv-testimonials-marquee')
+  Object.assign(b5, { title: 'Said about us' })
+  Object.assign(b5, { items: voices })
+  const b6 = document.createElement('uv-contact-split')
+  Object.assign(b6, { heading: 'Tell us about it' })
+  Object.assign(b6, { subheading: 'A paragraph is enough. We reply to every message.' })
+  Object.assign(b6, { ways: ways })
+  Object.assign(b6, { city: 'Porto' })
+  Object.assign(b6, { topics: ['Brand', 'Website', 'Motion', 'Launch'] })
+  const s6 = document.createElement('uv-kaleidoscope')
+  Object.assign(s6, { speed: 0.4 })
+  const b7 = document.createElement('uv-footer-columns')
+  Object.assign(b7, { brand: 'Monograph' })
+  Object.assign(b7, { tagline: 'Brands, motion and launches.' })
+  Object.assign(b7, { columns: footer })
+  Object.assign(b7, { legal: '© 2026 Monograph Studio Lda.' })
+  main.append(section(b0), section(b1, s1, 'ink-smoke'), section(b2), section(b3), section(b4), section(b5), section(b6, s6, 'kaleidoscope'), section(b7))
+  root.append(main)
+}

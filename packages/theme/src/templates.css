@@ -73,6 +73,21 @@
     }
   }
 
+  /* The mega menu in a page: no stand-in page under it, and its panels drop over the hero. */
+  [data-template] [data-slot="template-section"]:has([data-slot="navbar-mega"]) {
+    position: relative;
+    z-index: 5;
+  }
+
+  [data-template] [data-slot="navbar-mega"] {
+    min-height: 0;
+    overflow: visible;
+  }
+
+  [data-template] [data-slot="navbar-mega-page"] {
+    display: none;
+  }
+
   [data-slot="template-main"] {
     min-width: 0;
     padding: 12px 0 32px;
@@ -91,5 +106,70 @@
     & [data-slot="dashboard-kpis"] > [data-slot="dashboard-heading"] {
       max-width: none;
     }
+  }
+}
+
+/* A section on a Pro scene: the scene fills the section behind the block, the block goes
+   see-through over it, and the scene still gets the pointer everywhere the block has nothing to
+   press. The section's foot fades into the page. */
+@layer uiverse {
+  [data-template] [data-slot="template-section"][data-backdrop] {
+    position: relative;
+    isolation: isolate;
+    overflow: clip;
+
+    & > :first-child {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      min-height: 0;
+      border-radius: 0;
+      background: var(--ui-background);
+    }
+
+    & > :last-child:is([data-slot]),
+    & > :last-child:not([data-slot]) > [data-slot] {
+      position: relative;
+      z-index: 1;
+      pointer-events: none;
+      background: transparent;
+
+      & :is(a, button, input, select, textarea, label, summary, [role="button"], [role="tab"], [role="switch"], [role="radio"], [tabindex]) {
+        pointer-events: auto;
+      }
+    }
+
+    /* A veil: a soft pool of the page colour where the words sit, and the foot fading out. */
+    &::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      background:
+        linear-gradient(transparent 78%, var(--ui-background)),
+        radial-gradient(52% 46% at var(--backdrop-x, 50%) 50%, color-mix(in oklab, var(--ui-background) var(--backdrop-veil, 66%), transparent), transparent);
+      pointer-events: none;
+    }
+
+    &:has(> :last-child :is([data-slot="hero-split"], [data-slot="hero-app"], [data-slot="hero-terminal"])) {
+      --backdrop-x: 26%;
+    }
+
+    /* Text over a moving scene: a soft shadow keeps it readable. */
+    & :is(h1, h2, h3, p) {
+      text-shadow: 0 1px 18px color-mix(in oklab, var(--ui-background) 70%, transparent);
+    }
+  }
+
+  /* In the web adapter each component is an element wrapping its own root. */
+  [data-template] [data-slot="template-section"][data-backdrop] > :last-child:not([data-slot]) {
+    display: block;
+  }
+
+  [data-template] [data-slot="template-section"][data-backdrop] > :first-child > [data-slot] {
+    position: absolute;
+    inset: 0;
+    min-height: 0;
+    border-radius: 0;
   }
 }

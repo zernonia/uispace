@@ -5,9 +5,13 @@ import { defineDashboardTraffic } from './components/uiverse/dashboard-traffic'
 import { days, devices, kpis, lists, menu, ranges, streams, themeStyle } from './content'
 
 // Analytics dashboard: Northstar, product analytics: a dark app shell with a sidebar, a row of KPIs that count up, a revenue panel whose range morphs both charts and a traffic panel with ranked lists.
-const section = (el: HTMLElement) => {
+const section = (el: HTMLElement, scene?: HTMLElement, name?: string) => {
   const wrap = document.createElement('div')
   wrap.dataset.slot = 'template-section'
+  if (scene && name) {
+    wrap.dataset.backdrop = name
+    wrap.append(scene)
+  }
   wrap.append(el)
   return wrap
 }
@@ -19,20 +23,20 @@ export function mountAnalyticsDashboardPage(root: HTMLElement) {
   main.dataset.templateLayout = 'app'
   main.setAttribute('style', themeStyle)
   defineSidebar()
+  defineDashboardKpis()
+  defineDashboardRevenue()
+  defineDashboardTraffic()
   const b0 = document.createElement('uv-sidebar')
   Object.assign(b0, { groups: menu })
   Object.assign(b0, { value: 'overview' })
-  defineDashboardKpis()
   const b1 = document.createElement('uv-dashboard-kpis')
   Object.assign(b1, { items: kpis })
   Object.assign(b1, { heading: 'Good morning, Ada. Here’s the last 30 days.' })
-  defineDashboardRevenue()
   const b2 = document.createElement('uv-dashboard-revenue')
   Object.assign(b2, { heading: 'Revenue' })
   Object.assign(b2, { series: streams })
   Object.assign(b2, { ranges: ranges })
   Object.assign(b2, { range: '30d' })
-  defineDashboardTraffic()
   const b3 = document.createElement('uv-dashboard-traffic')
   Object.assign(b3, { heading: 'Visitors' })
   Object.assign(b3, { subtitle: 'last 7 days' })

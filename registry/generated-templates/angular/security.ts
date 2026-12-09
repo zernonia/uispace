@@ -1,0 +1,49 @@
+import { Component } from '@angular/core'
+import { Navbar } from './components/uiverse/navbar'
+import { HeroTerminal } from './components/uiverse/hero-terminal'
+import { LogosMarquee } from './components/uiverse/logos-marquee'
+import { FeaturesCompare } from './components/uiverse/features-compare'
+import { BentoProduct } from './components/uiverse/bento-product'
+import { StatusPage } from './components/uiverse/status-page'
+import { PricingToggle } from './components/uiverse/pricing-toggle'
+import { CtaEmail } from './components/uiverse/cta-email'
+import { FooterColumns } from './components/uiverse/footer-columns'
+import { CodeRain } from './components/uiverse-pro/code-rain'
+import { HexGrid } from './components/uiverse-pro/hex-grid'
+import { bento, footer, incidents, nav, plans, services, teams, versus, themeStyle } from './content'
+
+// Security platform: Bastion, runtime security: green on black, code raining behind a terminal hero, a comparison, a live product bento, the public status page and plans, signed off over a glowing hex grid.
+@Component({
+  selector: 'app-security',
+  imports: [Navbar, HeroTerminal, LogosMarquee, FeaturesCompare, BentoProduct, StatusPage, PricingToggle, CtaEmail, FooterColumns, CodeRain, HexGrid],
+  template: `
+    <main data-template="security" data-uv-scheme="dark" data-template-look="guides" [attr.style]="themeStyle">
+      <div data-slot="template-section"><uv-navbar [brand]="'bastion'" [links]="nav" [value]="'platform'" [cta]="'Protect an app'"></uv-navbar></div>
+      <div data-slot="template-section" data-backdrop="code-rain">
+        <uv-code-rain [speed]="0.6"></uv-code-rain>
+        <uv-hero-terminal [badge]="'New: leaked-key rotation'" [title]="'Stops the attack, not just the alert'" [subtitle]="'Bastion runs beside your services and blocks injection, SSRF and leaked keys as they happen, with under a millisecond of overhead.'" [command]="'curl -fsSL bastion.sh | sh'" [primary]="'Read the docs'"></uv-hero-terminal>
+      </div>
+      <div data-slot="template-section"><uv-logos-marquee [heading]="'Protecting production at'" [logos]="teams"></uv-logos-marquee></div>
+      <div data-slot="template-section"><uv-features-compare [heading]="'Scanners tell you. Bastion stops it.'" [subheading]="'Runtime protection against the tools you already have.'" [us]="'Bastion'" [them]="'Scanners'" [rows]="versus"></uv-features-compare></div>
+      <div data-slot="template-section"><uv-bento-product [eyebrow]="'Inside the console'" [title]="'Quiet until it matters'" [cards]="bento" [subtitle]="'Everything Bastion did today, on one screen.'"></uv-bento-product></div>
+      <div data-slot="template-section"><uv-status-page [brand]="'Bastion'" [components]="services" [incidents]="incidents"></uv-status-page></div>
+      <div data-slot="template-section"><uv-pricing-toggle [title]="'Priced by services, not requests'" [subtitle]="'Free for your first five. No overage fees.'" [plans]="plans"></uv-pricing-toggle></div>
+      <div data-slot="template-section" data-backdrop="hex-grid">
+        <uv-hex-grid></uv-hex-grid>
+        <uv-cta-email [title]="'Security notes, monthly'" [subtitle]="'What attackers tried this month, and what stopped them.'" [placeholder]="'you@company.dev'" [button]="'Subscribe'"></uv-cta-email>
+      </div>
+      <div data-slot="template-section"><uv-footer-columns [brand]="'bastion'" [tagline]="'Runtime security for cloud apps.'" [columns]="footer" [legal]="'© 2026 Bastion Security, Inc. SOC 2 Type II.'"></uv-footer-columns></div>
+    </main>
+  `,
+})
+export class SecurityPage {
+  protected readonly bento = bento
+  protected readonly footer = footer
+  protected readonly incidents = incidents
+  protected readonly nav = nav
+  protected readonly plans = plans
+  protected readonly services = services
+  protected readonly teams = teams
+  protected readonly versus = versus
+  protected readonly themeStyle = themeStyle
+}
