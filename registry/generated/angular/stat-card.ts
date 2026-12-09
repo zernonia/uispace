@@ -1,0 +1,66 @@
+// Generated from registry/stat-card/stat-card.spec.mjs: edit the spec, then run `pnpm generate`.
+// A stat card: a figure, its change against the last period coloured by whether up is good, and a sparkline that draws itself in.
+
+import { afterNextRender, ChangeDetectorRef, Component, contentChild, DestroyRef, ElementRef, effect, inject, input, output, signal, TemplateRef } from '@angular/core'
+import { NgTemplateOutlet } from '@angular/common'
+import { createStatCard } from '@uiverse/core/stat-card'
+
+@Component({
+  selector: 'uv-stat-card',
+  imports: [NgTemplateOutlet],
+  host: { style: 'display: contents' },
+  template: `
+    <article data-slot="stat-card" [attr.data-visible]="state().visible ? '' : undefined" [attr.data-tone]="state().tone">
+      <p data-slot="stat-card-label">{{ state().label }}</p>
+      <p data-slot="stat-card-value">{{ state().display }}</p>
+      <p data-slot="stat-card-delta" [attr.data-dir]="state().dir" [attr.aria-label]="state().deltaText">
+        <b aria-hidden="true">{{ state().delta }}</b>
+        <span aria-hidden="true">{{ state().period }}</span>
+      </p>
+      <svg data-slot="stat-card-spark" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true">
+        <path data-slot="stat-card-area" [attr.d]="state().area"></path>
+        <path data-slot="stat-card-line" pathLength="1" [attr.d]="state().line"></path>
+      </svg>
+    </article>
+  `,
+})
+export class StatCard {
+  readonly label = input.required<string>()
+  readonly value = input.required<number>()
+  readonly previous = input<number>()
+  readonly format = input<'number' | 'currency' | 'percent'>()
+  readonly currency = input<string>()
+  readonly points = input<number[]>()
+  readonly better = input<'up' | 'down'>()
+  readonly period = input<string>()
+
+  protected readonly controller = createStatCard({
+    label: undefined as unknown as string,
+    value: undefined as unknown as number,
+    previous: undefined,
+    format: undefined,
+    currency: undefined,
+    points: undefined,
+    better: undefined,
+    period: undefined,
+  })
+  protected readonly state = signal(this.controller.getState())
+
+  constructor() {
+    const unsubscribe = this.controller.subscribe(() => this.state.set(this.controller.getState()))
+    const host: HTMLElement = inject(ElementRef).nativeElement
+    effect(() => this.controller.setLabel(this.label()))
+    effect(() => this.controller.setValue(this.value()))
+    effect(() => this.controller.setPrevious(this.previous()))
+    effect(() => this.controller.setFormat(this.format()))
+    effect(() => this.controller.setCurrency(this.currency()))
+    effect(() => this.controller.setPoints(this.points()))
+    effect(() => this.controller.setBetter(this.better()))
+    effect(() => this.controller.setPeriod(this.period()))
+    afterNextRender(() => this.controller.mount(host.querySelector<HTMLElement>('[data-slot="stat-card"]')!))
+    inject(DestroyRef).onDestroy(() => {
+      unsubscribe()
+      this.controller.destroy()
+    })
+  }
+}

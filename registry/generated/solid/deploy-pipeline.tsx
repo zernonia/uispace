@@ -1,0 +1,52 @@
+// Generated from registry/deploy-pipeline/deploy-pipeline.spec.mjs: edit the spec, then run `pnpm generate`.
+// A deploy pipeline whose stages run one after another, each with a spinner and a clock and the connector filling as it finishes; a failed stage can be retried.
+import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
+import type { JSX } from '@solidjs/web'
+import { createDeployPipeline, type Stage } from '@uiverse/core/deploy-pipeline'
+
+export interface DeployPipelineProps {
+  stages: Stage[]
+  speed?: number
+  onFinish?: (event: { ok: boolean; stage?: string }) => void
+}
+
+export function DeployPipeline(props: DeployPipelineProps) {
+  const controller = createDeployPipeline({
+    stages: props.stages,
+    speed: props.speed,
+    onFinish: (event) => props.onFinish?.(event),
+  })
+  const [state, setState] = createSignal(controller.getState())
+  const unsubscribe = controller.subscribe(() => setState(controller.getState()))
+  let root!: HTMLElementTagNameMap['section']
+
+  createEffect(() => props.stages, (value) => controller.setStages(value))
+  createEffect(() => props.speed, (value) => controller.setSpeed(value))
+  onSettled(() => {
+    controller.mount(root)
+    return () => {
+      unsubscribe()
+      controller.destroy()
+    }
+  })
+
+  return (
+    <section data-slot="deploy-pipeline" ref={root} data-running={state().running ? '' : undefined} data-failed={state().failed ? '' : undefined} data-done={state().done ? '' : undefined}>
+      <header data-slot="deploy-pipeline-head">
+        <p aria-live="polite">{state().summary}</p>
+        <button type="button" data-slot="button" data-variant="solid" data-size="sm" disabled={state().running} onClick={() => controller.deploy()}>{state().action}</button>
+      </header>
+      <ol data-slot="deploy-pipeline-stages">
+        <For each={state().stages} keyed={(s: any) => s.id}>
+          {(s$: () => any) => (
+            <li data-slot="deploy-pipeline-stage" data-status={s$().status} aria-label={s$().label} style={{ '--i': s$().i }}>
+              <span data-slot="deploy-pipeline-dot" aria-hidden="true"></span>
+              <b>{s$().name}</b>
+              <small>{s$().time}</small>
+            </li>
+          )}
+        </For>
+      </ol>
+    </section>
+  )
+}

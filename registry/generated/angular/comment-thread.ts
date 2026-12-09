@@ -1,0 +1,72 @@
+// Generated from registry/comment-thread/comment-thread.spec.mjs: edit the spec, then run `pnpm generate`.
+// A comment thread with avatars, likes that pop and count up, and replies that unfold under their comment.
+
+import { afterNextRender, ChangeDetectorRef, Component, contentChild, DestroyRef, ElementRef, effect, inject, input, output, signal, TemplateRef } from '@angular/core'
+import { NgTemplateOutlet } from '@angular/common'
+import { createCommentThread, type ThreadComment } from '@uiverse/core/comment-thread'
+
+@Component({
+  selector: 'uv-comment-thread',
+  imports: [NgTemplateOutlet],
+  host: { style: 'display: contents' },
+  template: `
+    <ul data-slot="comment-thread">
+      @for (c of state().comments; track c.id) {
+        <li data-slot="comment-thread-item" [style.--i]="c.i">
+          <article data-slot="comment-thread-comment">
+            <span data-slot="comment-thread-avatar" aria-hidden="true" [style.--hue]="c.hue">{{ c.initials }}</span>
+            <div data-slot="comment-thread-body">
+              <p data-slot="comment-thread-meta"><b>{{ c.author }}</b><time>{{ c.time }}</time></p>
+              <p data-slot="comment-thread-text">{{ c.text }}</p>
+              <div data-slot="comment-thread-actions">
+                <button type="button" data-slot="comment-thread-like" [attr.aria-pressed]="c.liked ? 'true' : 'false'" (click)="controller.like(c.id)"><span aria-hidden="true">♥</span>{{ c.likes }}</button>
+                @if (c.hasReplies) {
+                  <button type="button" data-slot="comment-thread-toggle" [attr.aria-expanded]="c.open ? 'true' : 'false'" (click)="controller.toggle(c.id)">{{ c.toggleLabel }}</button>
+                }
+              </div>
+            </div>
+          </article>
+          @if (c.open) {
+            <ul data-slot="comment-thread-replies">
+              @for (r of c.replies; track r.id) {
+                <li data-slot="comment-thread-item" [style.--i]="r.i">
+                  <article data-slot="comment-thread-comment">
+                    <span data-slot="comment-thread-avatar" aria-hidden="true" [style.--hue]="r.hue">{{ r.initials }}</span>
+                    <div data-slot="comment-thread-body">
+                      <p data-slot="comment-thread-meta"><b>{{ r.author }}</b><time>{{ r.time }}</time></p>
+                      <p data-slot="comment-thread-text">{{ r.text }}</p>
+                      <div data-slot="comment-thread-actions">
+                        <button type="button" data-slot="comment-thread-like" [attr.aria-pressed]="r.liked ? 'true' : 'false'" (click)="controller.like(r.id)"><span aria-hidden="true">♥</span>{{ r.likes }}</button>
+                      </div>
+                    </div>
+                  </article>
+                </li>
+              }
+            </ul>
+          }
+        </li>
+      }
+    </ul>
+  `,
+})
+export class CommentThread {
+  readonly comments = input.required<ThreadComment[]>()
+  readonly like = output<{ id: string; liked: boolean }>()
+
+  protected readonly controller = createCommentThread({
+    comments: [] as ThreadComment[],
+    onLike: (event) => this.like.emit(event),
+  })
+  protected readonly state = signal(this.controller.getState())
+
+  constructor() {
+    const unsubscribe = this.controller.subscribe(() => this.state.set(this.controller.getState()))
+    const host: HTMLElement = inject(ElementRef).nativeElement
+    effect(() => this.controller.setComments(this.comments()))
+    afterNextRender(() => this.controller.mount(host.querySelector<HTMLElement>('[data-slot="comment-thread"]')!))
+    inject(DestroyRef).onDestroy(() => {
+      unsubscribe()
+      this.controller.destroy()
+    })
+  }
+}

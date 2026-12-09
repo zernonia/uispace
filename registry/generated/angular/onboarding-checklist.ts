@@ -1,0 +1,71 @@
+// Generated from registry/onboarding-checklist/onboarding-checklist.spec.mjs: edit the spec, then run `pnpm generate`.
+// An onboarding checklist: a ring fills as steps are done, the open step shows its detail and action, and finishing everything swaps in a well-done note.
+
+import { afterNextRender, ChangeDetectorRef, Component, contentChild, DestroyRef, ElementRef, effect, inject, input, output, signal, TemplateRef } from '@angular/core'
+import { NgTemplateOutlet } from '@angular/common'
+import { createOnboardingChecklist, type OnboardingTask } from '@uiverse/core/onboarding-checklist'
+
+@Component({
+  selector: 'uv-onboarding-checklist',
+  imports: [NgTemplateOutlet],
+  host: { style: 'display: contents' },
+  template: `
+    <section data-slot="onboarding-checklist" [attr.data-finished]="state().finished ? '' : undefined">
+      <header data-slot="onboarding-checklist-head">
+        <span data-slot="onboarding-checklist-ring" aria-hidden="true" [style.--pct]="state().pct"></span>
+        <div>
+          <h3>{{ state().heading }}</h3>
+          <small>{{ state().count }} done</small>
+        </div>
+      </header>
+      @if (state().finished) {
+        <div data-slot="onboarding-checklist-done">
+          <b>You’re all set</b>
+          <p>Everything is in place. Time to build something.</p>
+          <button type="button" data-slot="button" data-variant="ghost" (click)="controller.reset()">Start over</button>
+        </div>
+      } @else {
+        <ol data-slot="onboarding-checklist-tasks">
+          @for (t of state().tasks; track t.id) {
+            <li data-slot="onboarding-checklist-task" [attr.data-done]="t.done ? '' : undefined" [attr.data-open]="t.open ? '' : undefined" [style.--i]="t.i">
+              <button type="button" data-slot="onboarding-checklist-title" [attr.aria-expanded]="t.open ? 'true' : 'false'" [disabled]="t.done" (click)="controller.choose(t.id)">
+                <span data-slot="onboarding-checklist-check" aria-hidden="true"></span>
+                {{ t.title }}
+              </button>
+              @if (t.open) {
+                <div data-slot="onboarding-checklist-detail">
+                  <p>{{ t.text }}</p>
+                  <button type="button" data-slot="button" data-variant="solid" data-size="sm" (click)="controller.complete(t.id)">{{ t.action }}</button>
+                </div>
+              }
+            </li>
+          }
+        </ol>
+      }
+    </section>
+  `,
+})
+export class OnboardingChecklist {
+  readonly tasks = input.required<OnboardingTask[]>()
+  readonly heading = input<string>()
+  readonly complete = output<{ id: string }>()
+
+  protected readonly controller = createOnboardingChecklist({
+    tasks: [] as OnboardingTask[],
+    heading: undefined,
+    onComplete: (event) => this.complete.emit(event),
+  })
+  protected readonly state = signal(this.controller.getState())
+
+  constructor() {
+    const unsubscribe = this.controller.subscribe(() => this.state.set(this.controller.getState()))
+    const host: HTMLElement = inject(ElementRef).nativeElement
+    effect(() => this.controller.setTasks(this.tasks()))
+    effect(() => this.controller.setHeading(this.heading()))
+    afterNextRender(() => this.controller.mount(host.querySelector<HTMLElement>('[data-slot="onboarding-checklist"]')!))
+    inject(DestroyRef).onDestroy(() => {
+      unsubscribe()
+      this.controller.destroy()
+    })
+  }
+}

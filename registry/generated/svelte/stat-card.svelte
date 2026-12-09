@@ -1,0 +1,60 @@
+<script lang="ts">
+  // Generated from registry/stat-card/stat-card.spec.mjs: edit the spec, then run `pnpm generate`.
+  // A stat card: a figure, its change against the last period coloured by whether up is good, and a sparkline that draws itself in.
+  import { onMount, untrack, type Snippet } from 'svelte'
+  import { createStatCard } from '@uiverse/core/stat-card'
+
+  let { label, value, previous, format, currency, points, better, period }: {
+    label: string
+    value: number
+    previous?: number
+    format?: 'number' | 'currency' | 'percent'
+    currency?: string
+    points?: number[]
+    better?: 'up' | 'down'
+    period?: string
+  } = $props()
+
+  const controller = createStatCard({
+    label: untrack(() => label),
+    value: untrack(() => value),
+    previous: untrack(() => previous),
+    format: untrack(() => format),
+    currency: untrack(() => currency),
+    points: untrack(() => points),
+    better: untrack(() => better),
+    period: untrack(() => period),
+  })
+  let state = $state.raw(controller.getState())
+  const unsubscribe = controller.subscribe(() => (state = controller.getState()))
+  let root: HTMLElement
+
+  $effect(() => controller.setLabel(label))
+  $effect(() => controller.setValue(value))
+  $effect(() => controller.setPrevious(previous))
+  $effect(() => controller.setFormat(format))
+  $effect(() => controller.setCurrency(currency))
+  $effect(() => controller.setPoints(points))
+  $effect(() => controller.setBetter(better))
+  $effect(() => controller.setPeriod(period))
+  onMount(() => {
+    controller.mount(root)
+    return () => {
+      unsubscribe()
+      controller.destroy()
+    }
+  })
+</script>
+
+<article data-slot="stat-card" bind:this={root} data-visible={state.visible ? '' : undefined} data-tone={state.tone}>
+  <p data-slot="stat-card-label">{state.label}</p>
+  <p data-slot="stat-card-value">{state.display}</p>
+  <p data-slot="stat-card-delta" data-dir={state.dir} aria-label={state.deltaText}>
+    <b aria-hidden="true">{state.delta}</b>
+    <span aria-hidden="true">{state.period}</span>
+  </p>
+  <svg data-slot="stat-card-spark" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true">
+    <path data-slot="stat-card-area" d={state.area}></path>
+    <path data-slot="stat-card-line" pathLength="1" d={state.line}></path>
+  </svg>
+</article>

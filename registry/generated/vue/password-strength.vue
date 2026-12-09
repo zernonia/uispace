@@ -1,0 +1,45 @@
+<script setup lang="ts">
+// Generated from registry/password-strength/password-strength.spec.mjs: edit the spec, then run `pnpm generate`.
+// A new-password field scored as it is typed: a four-part meter fills and changes colour, and each rule ticks off once met.
+import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
+import { createPasswordStrength } from '@uiverse/core/password-strength'
+
+const props = defineProps<{ label?: string; minLength?: number }>()
+const emit = defineEmits<{ change: [event: { score: number; strong: boolean }] }>()
+
+const controller = createPasswordStrength({
+  label: props.label,
+  minLength: props.minLength,
+  onChange: (event) => emit('change', event),
+})
+const state = shallowRef(controller.getState())
+const unsubscribe = controller.subscribe(() => (state.value = controller.getState()))
+const root = useTemplateRef<HTMLElement>('root')
+
+watch(() => props.label, (value) => controller.setLabel(value))
+watch(() => props.minLength, (value) => controller.setMinLength(value))
+onMounted(() => controller.mount(root.value!))
+onBeforeUnmount(() => {
+  unsubscribe()
+  controller.destroy()
+})
+</script>
+
+<template>
+  <div data-slot="password-strength" ref="root" :data-score="state.score">
+    <label data-slot="password-strength-label">
+      {{ state.label }}
+      <span data-slot="password-strength-field">
+        <input data-slot="password-strength-input" autocomplete="new-password" :type="state.type" />
+        <button type="button" data-slot="password-strength-reveal" :aria-label="state.toggle" :aria-pressed="state.shown ? 'true' : 'false'" @click="controller.reveal()"></button>
+      </span>
+    </label>
+    <div data-slot="password-strength-meter" aria-hidden="true">
+      <i v-for="s in state.segments" :key="s.id" :data-on="s.on ? '' : undefined"></i>
+    </div>
+    <p data-slot="password-strength-word" aria-live="polite">{{ state.word }}</p>
+    <ul data-slot="password-strength-rules">
+      <li v-for="r in state.rules" :key="r.id" :data-met="r.met ? '' : undefined" :style="{ '--i': r.i }">{{ r.text }}</li>
+    </ul>
+  </div>
+</template>

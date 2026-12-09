@@ -1,0 +1,15 @@
+// Generated from the spec demo: edit registry spec, then run `pnpm generate`.
+import { Component } from '@angular/core'
+import { LiveCursors } from '@registry/angular/live-cursors'
+import { peers } from '../items'
+
+@Component({
+  selector: 'demo-live-cursors',
+  imports: [LiveCursors],
+  template: `
+    <uv-live-cursors [peers]="peers"><div class="scene-board"><b>Launch plan</b><span>Q3 · 4 people editing</span><i></i><i></i><i></i></div></uv-live-cursors>
+  `,
+})
+export class Example {
+  protected readonly peers = peers
+}

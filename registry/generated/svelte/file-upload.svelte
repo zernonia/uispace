@@ -1,0 +1,59 @@
+<script lang="ts">
+  // Generated from registry/file-upload/file-upload.spec.mjs: edit the spec, then run `pnpm generate`.
+  // A drop zone that lifts and glows as files are dragged over it; each dropped or chosen file uploads with its own progress bar and ends in a tick.
+  import { onMount, untrack, type Snippet } from 'svelte'
+  import { createFileUpload } from '@uiverse/core/file-upload'
+
+  let { accept, maxMb, hint, onupload }: {
+    accept?: string
+    maxMb?: number
+    hint?: string
+    onupload?: (event: { name: string }) => void
+  } = $props()
+
+  const controller = createFileUpload({
+    accept: untrack(() => accept),
+    maxMb: untrack(() => maxMb),
+    hint: untrack(() => hint),
+    onUpload: (event) => onupload?.(event),
+  })
+  let state = $state.raw(controller.getState())
+  const unsubscribe = controller.subscribe(() => (state = controller.getState()))
+  let root: HTMLElement
+
+  $effect(() => controller.setAccept(accept))
+  $effect(() => controller.setMaxMb(maxMb))
+  $effect(() => controller.setHint(hint))
+  onMount(() => {
+    controller.mount(root)
+    return () => {
+      unsubscribe()
+      controller.destroy()
+    }
+  })
+</script>
+
+<div data-slot="file-upload" bind:this={root}>
+  <div data-slot="file-upload-zone" data-over={state.over ? '' : undefined}>
+    <span data-slot="file-upload-icon" aria-hidden="true"></span>
+    <p data-slot="file-upload-prompt">
+      <b>Drop files here</b>
+      <span>or</span>
+      <button type="button" data-slot="file-upload-browse" onclick={() => controller.browse()}>browse</button>
+    </p>
+    <small>{state.hint}</small>
+    <input type="file" multiple hidden data-slot="file-upload-input" tabindex="-1" accept={state.accept} />
+  </div>
+  {#if state.any}
+    <ul data-slot="file-upload-list" aria-live="polite">
+      {#each state.files as f (f.id)}
+        <li data-slot="file-upload-file" data-status={f.status} style:--pct={f.pct} style:--i={f.i}>
+          <span data-slot="file-upload-glyph" aria-hidden="true"></span>
+          <span data-slot="file-upload-name"><b>{f.name}</b><small>{f.size} · {f.note}</small></span>
+          <span data-slot="file-upload-bar" aria-hidden="true"></span>
+          <button type="button" data-slot="file-upload-remove" aria-label="Remove" onclick={() => controller.remove(f.id)}>×</button>
+        </li>
+      {/each}
+    </ul>
+  {/if}
+</div>

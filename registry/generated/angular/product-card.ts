@@ -1,0 +1,101 @@
+// Generated from registry/product-card/product-card.spec.mjs: edit the spec, then run `pnpm generate`.
+// A product card: choosing a colour slides the picture to it, sizes are chips, the heart pops when saved, and Add to cart turns into a tick.
+
+import { afterNextRender, ChangeDetectorRef, Component, contentChild, DestroyRef, ElementRef, effect, inject, input, output, signal, TemplateRef } from '@angular/core'
+import { NgTemplateOutlet } from '@angular/common'
+import { createProductCard, type ProductColor } from '@uiverse/core/product-card'
+
+@Component({
+  selector: 'uv-product-card',
+  imports: [NgTemplateOutlet],
+  host: { style: 'display: contents' },
+  template: `
+    <article data-slot="product-card" [style.--hue]="state().hue">
+      <div data-slot="product-card-media">
+        <div data-slot="product-card-strip" aria-hidden="true" [style.--shift]="state().shift">
+          @for (c of state().colors; track c.id) {
+            <span data-slot="product-card-shot" [style.--hue]="c.hue"><i></i></span>
+          }
+        </div>
+        @if (state().badge) {
+          <span data-slot="product-card-badge">{{ state().badge }}</span>
+        }
+        <button type="button" data-slot="product-card-save" [attr.aria-label]="state().saveLabel" [attr.aria-pressed]="state().saved ? 'true' : 'false'" (click)="controller.save()"></button>
+      </div>
+      <div data-slot="product-card-body">
+        <div data-slot="product-card-title">
+          <h3>{{ state().name }}</h3>
+          @if (state().rating) {
+            <small>{{ state().rating }} {{ state().reviews }}</small>
+          }
+        </div>
+        <p data-slot="product-card-price">
+          <b>{{ state().price }}</b>
+          @if (state().was) {
+            <s>{{ state().was }}</s>
+            <em>{{ state().off }}</em>
+          }
+        </p>
+        <div data-slot="product-card-colors" role="radiogroup" aria-label="Colour">
+          @for (c of state().colors; track c.id) {
+            <button type="button" role="radio" [attr.aria-checked]="c.on ? 'true' : 'false'" [attr.aria-label]="c.name" (click)="controller.pickColor(c.i)" [style.--hue]="c.hue"></button>
+          }
+          <small>{{ state().colorName }}</small>
+        </div>
+        @if (state().hasSizes) {
+          <div data-slot="product-card-sizes" role="radiogroup" aria-label="Size" [attr.data-warn]="state().warn ? '' : undefined">
+            @for (s of state().sizes; track s.id) {
+              <button type="button" role="radio" [attr.aria-checked]="s.on ? 'true' : 'false'" (click)="controller.pickSize(s.id)">{{ s.label }}</button>
+            }
+          </div>
+        }
+        <button type="button" data-slot="product-card-add" [attr.data-added]="state().added ? '' : undefined" [attr.data-warn]="state().warn ? '' : undefined" (click)="controller.add()"><span aria-live="polite">{{ state().addLabel }}</span></button>
+      </div>
+    </article>
+  `,
+})
+export class ProductCard {
+  readonly name = input.required<string>()
+  readonly price = input.required<number>()
+  readonly compareAt = input<number>()
+  readonly currency = input<string>()
+  readonly colors = input.required<ProductColor[]>()
+  readonly sizes = input<string[]>()
+  readonly rating = input<number>()
+  readonly reviews = input<number>()
+  readonly badge = input<string>()
+  readonly add = output<{ color: string; size: string }>()
+
+  protected readonly controller = createProductCard({
+    name: undefined as unknown as string,
+    price: undefined as unknown as number,
+    compareAt: undefined,
+    currency: undefined,
+    colors: [] as ProductColor[],
+    sizes: undefined,
+    rating: undefined,
+    reviews: undefined,
+    badge: undefined,
+    onAdd: (event) => this.add.emit(event),
+  })
+  protected readonly state = signal(this.controller.getState())
+
+  constructor() {
+    const unsubscribe = this.controller.subscribe(() => this.state.set(this.controller.getState()))
+    const host: HTMLElement = inject(ElementRef).nativeElement
+    effect(() => this.controller.setName(this.name()))
+    effect(() => this.controller.setPrice(this.price()))
+    effect(() => this.controller.setCompareAt(this.compareAt()))
+    effect(() => this.controller.setCurrency(this.currency()))
+    effect(() => this.controller.setColors(this.colors()))
+    effect(() => this.controller.setSizes(this.sizes()))
+    effect(() => this.controller.setRating(this.rating()))
+    effect(() => this.controller.setReviews(this.reviews()))
+    effect(() => this.controller.setBadge(this.badge()))
+    afterNextRender(() => this.controller.mount(host.querySelector<HTMLElement>('[data-slot="product-card"]')!))
+    inject(DestroyRef).onDestroy(() => {
+      unsubscribe()
+      this.controller.destroy()
+    })
+  }
+}

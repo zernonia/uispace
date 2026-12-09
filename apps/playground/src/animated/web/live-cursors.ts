@@ -1,0 +1,16 @@
+// Generated from the spec demo: edit registry spec, then run `pnpm generate`.
+import { defineLiveCursors, type LiveCursorsElement } from '@registry/web/live-cursors'
+import { peers } from '../items'
+
+export function mount(root: HTMLElement) {
+  defineLiveCursors()
+
+  const el = document.createElement('uv-live-cursors') as LiveCursorsElement
+  el.innerHTML = "<div class=\"scene-board\"><b>Launch plan</b><span>Q3 · 4 people editing</span><i></i><i></i><i></i></div>"
+  const apply = () => {
+    el.peers = peers
+  }
+  apply()
+
+  root.append(el)
+}

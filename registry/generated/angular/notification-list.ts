@@ -1,0 +1,64 @@
+// Generated from registry/notification-list/notification-list.spec.mjs: edit the spec, then run `pnpm generate`.
+// Notifications with unread dots that shrink away as they are read, one at a time or all at once, and items that fold out when dismissed.
+
+import { afterNextRender, ChangeDetectorRef, Component, contentChild, DestroyRef, ElementRef, effect, inject, input, output, signal, TemplateRef } from '@angular/core'
+import { NgTemplateOutlet } from '@angular/common'
+import { createNotificationList, type Notice } from '@uiverse/core/notification-list'
+
+@Component({
+  selector: 'uv-notification-list',
+  imports: [NgTemplateOutlet],
+  host: { style: 'display: contents' },
+  template: `
+    <section data-slot="notification-list" aria-label="Notifications">
+      <header data-slot="notification-list-head">
+        <h3>{{ state().heading }}</h3>
+        <span data-slot="notification-list-count" [attr.data-unread]="state().unread ? '' : undefined">{{ state().count }}</span>
+        <button type="button" data-slot="notification-list-read-all" [disabled]="!state().unread" (click)="controller.readAll()">Mark all read</button>
+      </header>
+      <ul data-slot="notification-list-items">
+        @for (n of state().items; track n.id) {
+          <li data-slot="notification-list-item" [attr.data-unread]="n.unread ? '' : undefined" [attr.data-kind]="n.kind" [style.--i]="n.i">
+            <span data-slot="notification-list-mark" aria-hidden="true">{{ n.mark }}</span>
+            <button type="button" data-slot="notification-list-open" (click)="controller.open(n.id)">
+              <b>{{ n.title }}</b>
+              <span>{{ n.text }}</span>
+              <time>{{ n.time }}</time>
+            </button>
+            <span data-slot="notification-list-dot" aria-hidden="true"></span>
+            <button type="button" data-slot="notification-list-dismiss" aria-label="Dismiss" (click)="controller.dismiss(n.id)">×</button>
+          </li>
+        }
+      </ul>
+      @if (state().empty) {
+        <p data-slot="notification-list-empty">Nothing new. Enjoy the quiet.</p>
+      }
+    </section>
+  `,
+})
+export class NotificationList {
+  readonly items = input.required<Notice[]>()
+  readonly heading = input<string>()
+  readonly open = output<{ id: string }>()
+  readonly dismiss = output<{ id: string }>()
+
+  protected readonly controller = createNotificationList({
+    items: [] as Notice[],
+    heading: undefined,
+    onOpen: (event) => this.open.emit(event),
+    onDismiss: (event) => this.dismiss.emit(event),
+  })
+  protected readonly state = signal(this.controller.getState())
+
+  constructor() {
+    const unsubscribe = this.controller.subscribe(() => this.state.set(this.controller.getState()))
+    const host: HTMLElement = inject(ElementRef).nativeElement
+    effect(() => this.controller.setItems(this.items()))
+    effect(() => this.controller.setHeading(this.heading()))
+    afterNextRender(() => this.controller.mount(host.querySelector<HTMLElement>('[data-slot="notification-list"]')!))
+    inject(DestroyRef).onDestroy(() => {
+      unsubscribe()
+      this.controller.destroy()
+    })
+  }
+}

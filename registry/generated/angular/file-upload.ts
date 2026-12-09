@@ -1,0 +1,68 @@
+// Generated from registry/file-upload/file-upload.spec.mjs: edit the spec, then run `pnpm generate`.
+// A drop zone that lifts and glows as files are dragged over it; each dropped or chosen file uploads with its own progress bar and ends in a tick.
+
+import { afterNextRender, ChangeDetectorRef, Component, contentChild, DestroyRef, ElementRef, effect, inject, input, output, signal, TemplateRef } from '@angular/core'
+import { NgTemplateOutlet } from '@angular/common'
+import { createFileUpload } from '@uiverse/core/file-upload'
+
+@Component({
+  selector: 'uv-file-upload',
+  imports: [NgTemplateOutlet],
+  host: { style: 'display: contents' },
+  template: `
+    <div data-slot="file-upload">
+      <div data-slot="file-upload-zone" [attr.data-over]="state().over ? '' : undefined">
+        <span data-slot="file-upload-icon" aria-hidden="true"></span>
+        <p data-slot="file-upload-prompt">
+          <b>Drop files here</b>
+          <span>or</span>
+          <button type="button" data-slot="file-upload-browse" (click)="controller.browse()">browse</button>
+        </p>
+        <small>{{ state().hint }}</small>
+        <input type="file" multiple hidden data-slot="file-upload-input" tabindex="-1" [attr.accept]="state().accept" />
+      </div>
+      @if (state().any) {
+        <ul data-slot="file-upload-list" aria-live="polite">
+          @for (f of state().files; track f.id) {
+            <li data-slot="file-upload-file" [attr.data-status]="f.status" [style.--pct]="f.pct" [style.--i]="f.i">
+              <span data-slot="file-upload-glyph" aria-hidden="true"></span>
+              <span data-slot="file-upload-name">
+                <b>{{ f.name }}</b>
+                <small>{{ f.size }} · {{ f.note }}</small>
+              </span>
+              <span data-slot="file-upload-bar" aria-hidden="true"></span>
+              <button type="button" data-slot="file-upload-remove" aria-label="Remove" (click)="controller.remove(f.id)">×</button>
+            </li>
+          }
+        </ul>
+      }
+    </div>
+  `,
+})
+export class FileUpload {
+  readonly accept = input<string>()
+  readonly maxMb = input<number>()
+  readonly hint = input<string>()
+  readonly upload = output<{ name: string }>()
+
+  protected readonly controller = createFileUpload({
+    accept: undefined,
+    maxMb: undefined,
+    hint: undefined,
+    onUpload: (event) => this.upload.emit(event),
+  })
+  protected readonly state = signal(this.controller.getState())
+
+  constructor() {
+    const unsubscribe = this.controller.subscribe(() => this.state.set(this.controller.getState()))
+    const host: HTMLElement = inject(ElementRef).nativeElement
+    effect(() => this.controller.setAccept(this.accept()))
+    effect(() => this.controller.setMaxMb(this.maxMb()))
+    effect(() => this.controller.setHint(this.hint()))
+    afterNextRender(() => this.controller.mount(host.querySelector<HTMLElement>('[data-slot="file-upload"]')!))
+    inject(DestroyRef).onDestroy(() => {
+      unsubscribe()
+      this.controller.destroy()
+    })
+  }
+}

@@ -1,0 +1,180 @@
+// Generated from registry/commit-list/commit-list.spec.mjs: edit the spec, then run `pnpm generate`.
+// Commits grouped by day on a branch line, each with its check status, a copyable short hash and a body that unfolds.
+// <uv-commit-list>: set `commits`, `branch` as properties, listen for "copy" (the event's detail).
+import { createCommitList, type Commit } from '@uiverse/core/commit-list'
+import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+
+export class CommitListElement extends HTMLElement {
+
+  #given?: Node[]
+  #controller = createCommitList({
+    commits: [] as Commit[],
+    branch: undefined,
+    onCopy: (detail) => this.dispatchEvent(new CustomEvent('copy', { detail })),
+  })
+  #unsubscribe?: () => void
+
+  #commits: Commit[] = [] as Commit[]
+  get commits(): Commit[] { return this.#commits }
+  set commits(value: Commit[]) {
+    this.#commits = value
+    this.#controller.setCommits(value)
+  }
+
+  #branch?: string
+  get branch(): string | undefined { return this.#branch }
+  set branch(value: string | undefined) {
+    this.#branch = value
+    this.#controller.setBranch(value)
+  }
+
+  connectedCallback() {
+    if (this.#unsubscribe) return
+
+    const controller = this.#controller
+    // Children the page put inside the element fill its slots.
+    const given = (this.#given ??= [...this.childNodes])
+    let state = controller.getState()
+    let root!: HTMLElement
+    const n0 = document.createElement('section')
+    n0.setAttribute('data-slot', "commit-list")
+    root = n0
+    const n1 = document.createElement('header')
+    n1.setAttribute('data-slot', "commit-list-head")
+    const n2 = document.createElement('span')
+    n2.setAttribute('data-slot', "commit-list-branch")
+    const n3 = document.createTextNode('')
+    n2.append(n3)
+    n1.append(n2)
+    const n4 = document.createElement('small')
+    const n5 = document.createTextNode('')
+    n4.append(n5)
+    n1.append(n4)
+    n0.append(n1)
+    const n6 = document.createComment('each')
+    const n6list = keyed(n6, (d: any) => d.id, (d: any) => {
+      const n7 = document.createElement('div')
+      n7.setAttribute('data-slot', "commit-list-day")
+      const n8 = document.createElement('h4')
+      const n9 = document.createTextNode("Commits on ")
+      n8.append(n9)
+      const n10 = document.createTextNode('')
+      n8.append(n10)
+      n7.append(n8)
+      const n11 = document.createElement('ol')
+      const n12 = document.createComment('each')
+      const n12list = keyed(n12, (c: any) => c.id, (c: any) => {
+        const n13 = document.createElement('li')
+        n13.setAttribute('data-slot', "commit-list-commit")
+        const n14 = document.createElement('div')
+        n14.setAttribute('data-slot', "commit-list-main")
+        const n15 = document.createElement('p')
+        n15.setAttribute('data-slot', "commit-list-message")
+        const n16 = document.createTextNode('')
+        n15.append(n16)
+        const n17 = document.createComment('if')
+        const n17show = toggle(n17, () => {
+          const n18 = document.createElement('button')
+          n18.setAttribute('type', "button")
+          n18.setAttribute('data-slot', "commit-list-more")
+          n18.setAttribute('aria-label', "Show the message")
+          n18.addEventListener('click', () => controller.toggle(c.id))
+          const n19 = document.createTextNode("…")
+          n18.append(n19)
+          return { nodes: [n18], update: () => {
+            attr(n18, 'aria-expanded', c.open ? 'true' : 'false')
+          } }
+        }, undefined)
+        n15.append(n17)
+        n14.append(n15)
+        const n20 = document.createComment('if')
+        const n20show = toggle(n20, () => {
+          const n21 = document.createElement('pre')
+          n21.setAttribute('data-slot', "commit-list-body")
+          const n22 = document.createTextNode('')
+          n21.append(n22)
+          return { nodes: [n21], update: () => {
+            n22.data = text(c.body)
+          } }
+        }, undefined)
+        n14.append(n20)
+        const n23 = document.createElement('p')
+        n23.setAttribute('data-slot', "commit-list-meta")
+        const n24 = document.createElement('span')
+        n24.setAttribute('data-slot', "commit-list-avatar")
+        n24.setAttribute('aria-hidden', "true")
+        const n25 = document.createTextNode('')
+        n24.append(n25)
+        n23.append(n24)
+        const n26 = document.createElement('b')
+        const n27 = document.createTextNode('')
+        n26.append(n27)
+        n23.append(n26)
+        const n28 = document.createTextNode(" committed ")
+        n23.append(n28)
+        const n29 = document.createTextNode('')
+        n23.append(n29)
+        n14.append(n23)
+        n13.append(n14)
+        const n30 = document.createElement('span')
+        n30.setAttribute('data-slot', "commit-list-checks")
+        n30.setAttribute('role', "img")
+        n13.append(n30)
+        const n31 = document.createElement('button')
+        n31.setAttribute('type', "button")
+        n31.setAttribute('data-slot', "commit-list-sha")
+        n31.addEventListener('click', () => controller.copy(c.sha))
+        const n32 = document.createTextNode('')
+        n31.append(n32)
+        n13.append(n31)
+        const update = (next: any) => {
+          c = next
+          attr(n13, 'data-checks', c.checks)
+          n13.style.setProperty('--i', text(c.i))
+          n16.data = text(c.message)
+          n17show(Boolean(c.hasBody))
+          n20show(Boolean(c.open))
+          n25.data = text(c.initials)
+          n27.data = text(c.author)
+          n29.data = text(c.time)
+          attr(n30, 'aria-label', c.checksText)
+          attr(n31, 'data-copied', c.copied ? '' : undefined)
+          attr(n31, 'aria-label', 'Copy ' + c.sha)
+          n32.data = text(c.copyLabel)
+        }
+        update(c)
+        return { node: n13, update }
+      })
+      n11.append(n12)
+      n7.append(n11)
+      const update = (next: any) => {
+        d = next
+        n10.data = text(d.label)
+        n12list(d.commits)
+      }
+      update(d)
+      return { node: n7, update }
+    })
+    n0.append(n6)
+    const update = () => {
+      state = controller.getState()
+      n3.data = text(state.branch)
+      n5.data = text(state.count)
+      n6list(state.days)
+    }
+    update()
+    this.replaceChildren(n0)
+    this.#unsubscribe = controller.subscribe(update)
+    controller.mount(root)
+  }
+
+  disconnectedCallback() {
+    this.#unsubscribe?.()
+    this.#unsubscribe = undefined
+    this.#controller.destroy()
+  }
+}
+
+export function defineCommitList(tag = 'uv-commit-list') {
+  if (!customElements.get(tag)) customElements.define(tag, CommitListElement)
+}

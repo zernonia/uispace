@@ -1,0 +1,40 @@
+<script lang="ts">
+  // Generated from registry/live-cursors/live-cursors.spec.mjs: edit the spec, then run `pnpm generate`.
+  // Live cursors: teammates’ pointers drift over a shared canvas with their names, gliding on springs to wherever they look next; yours gets a label when you move in.
+  import { onMount, untrack, type Snippet } from 'svelte'
+  import { createLiveCursors, type Peer } from '@uiverse/core/live-cursors'
+
+  let { peers, you, children }: {
+    peers: Peer[]
+    you?: string
+    children?: Snippet
+  } = $props()
+
+  const controller = createLiveCursors({
+    peers: untrack(() => peers),
+    you: untrack(() => you),
+  })
+  let state = $state.raw(controller.getState())
+  const unsubscribe = controller.subscribe(() => (state = controller.getState()))
+  let root: HTMLElement
+
+  $effect(() => controller.setPeers(peers))
+  $effect(() => controller.setYou(you))
+  onMount(() => {
+    controller.mount(root)
+    return () => {
+      unsubscribe()
+      controller.destroy()
+    }
+  })
+</script>
+
+<div data-slot="live-cursors" bind:this={root}>
+  <div data-slot="live-cursors-area" data-me={state.me ? '' : undefined}>
+    {@render children?.()}
+    {#each state.peers as p (p.id)}
+      <span data-slot="live-cursors-peer" aria-hidden="true" style:--hue={p.hue}><i></i><b>{p.name}</b></span>
+    {/each}
+    <span data-slot="live-cursors-you" aria-hidden="true"><b>{state.you}</b></span>
+  </div>
+</div>

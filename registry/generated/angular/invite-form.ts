@@ -1,0 +1,68 @@
+// Generated from registry/invite-form/invite-form.spec.mjs: edit the spec, then run `pnpm generate`.
+// Invite teammates: addresses become chips as you type (bad ones turn red and shake), pick a role, send, and the invites slide into the pending list.
+
+import { afterNextRender, ChangeDetectorRef, Component, contentChild, DestroyRef, ElementRef, effect, inject, input, output, signal, TemplateRef } from '@angular/core'
+import { NgTemplateOutlet } from '@angular/common'
+import { createInviteForm } from '@uiverse/core/invite-form'
+
+@Component({
+  selector: 'uv-invite-form',
+  imports: [NgTemplateOutlet],
+  host: { style: 'display: contents' },
+  template: `
+    <section data-slot="invite-form">
+      <h3>Invite your team</h3>
+      <div data-slot="invite-form-box" [attr.data-bad]="state().bad ? '' : undefined">
+        @for (c of state().chips; track c.id) {
+          <span data-slot="invite-form-chip" [attr.data-bad]="c.bad ? '' : undefined">
+            {{ c.email }}
+            <button type="button" [attr.aria-label]="'Remove ' + c.email" (click)="controller.remove(c.email)">×</button>
+          </span>
+        }
+        <input type="email" data-slot="invite-form-input" aria-label="Email addresses" multiple [attr.placeholder]="state().placeholder" />
+      </div>
+      <div data-slot="invite-form-row">
+        <div data-slot="invite-form-roles" role="group" aria-label="Role">
+          @for (r of state().roles; track r.id) {
+            <button type="button" [attr.aria-pressed]="r.on ? 'true' : 'false'" (click)="controller.setRoleTo(r.id)">{{ r.label }}</button>
+          }
+        </div>
+        <button type="button" data-slot="button" data-variant="solid" [disabled]="!state().canSend" (click)="controller.send()">{{ state().sendLabel }}</button>
+      </div>
+      @if (state().anySent) {
+        <ul data-slot="invite-form-sent">
+          @for (s of state().sent; track s.id) {
+            <li [style.--i]="s.i">
+              <span>{{ s.email }}</span>
+              <small>{{ s.role }} · pending</small>
+            </li>
+          }
+        </ul>
+      }
+    </section>
+  `,
+})
+export class InviteForm {
+  readonly roles = input<('admin' | 'member' | 'viewer')[]>()
+  readonly domain = input<string>()
+  readonly invite = output<{ emails: string[]; role: 'admin' | 'member' | 'viewer' }>()
+
+  protected readonly controller = createInviteForm({
+    roles: undefined,
+    domain: undefined,
+    onInvite: (event) => this.invite.emit(event),
+  })
+  protected readonly state = signal(this.controller.getState())
+
+  constructor() {
+    const unsubscribe = this.controller.subscribe(() => this.state.set(this.controller.getState()))
+    const host: HTMLElement = inject(ElementRef).nativeElement
+    effect(() => this.controller.setRoles(this.roles()))
+    effect(() => this.controller.setDomain(this.domain()))
+    afterNextRender(() => this.controller.mount(host.querySelector<HTMLElement>('[data-slot="invite-form"]')!))
+    inject(DestroyRef).onDestroy(() => {
+      unsubscribe()
+      this.controller.destroy()
+    })
+  }
+}

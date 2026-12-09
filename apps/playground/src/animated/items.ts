@@ -582,3 +582,150 @@ export const ledgerBento: BentoCard[] = [
   { id: 'bars', eyebrow: 'REPORTS', title: 'Months, not spreadsheets', text: 'Revenue by month and client, with the slow payers flagged.', kind: 'bars', bars: [18, 22, 19, 27, 31, 26, 34, 38, 35, 43], caption: 'Revenue, last 10 months' },
   { id: 'feed', eyebrow: 'ACTIVITY', title: 'Every step, logged', text: 'Opened, viewed, paid. You know before you think to check.', kind: 'activity', lines: [{ id: 'a', label: 'Juno Ceramics', meta: 'paid #1039 · 2m', tone: 'good' }, { id: 'b', label: 'Marlow & Finch', meta: 'viewed #1041 · 1h', tone: 'accent' }, { id: 'c', label: 'Hollow Oak Coffee', meta: 'reminder sent · 3h', tone: 'warn' }] },
 ]
+
+// UI batch 4
+import type { Notice } from '@uiverse/core/notification-list'
+import type { AgendaEvent } from '@uiverse/core/agenda'
+import type { WeatherHour } from '@uiverse/core/weather-card'
+import type { ThreadComment } from '@uiverse/core/comment-thread'
+import type { ShortcutGroup } from '@uiverse/core/shortcut-list'
+import type { Reaction } from '@uiverse/core/reaction-bar'
+export const notices: Notice[] = [
+  { id: 'n1', kind: 'mention', title: 'Priya mentioned you', text: '“@you can we ship the sheet fix today?”', time: '2m', unread: true },
+  { id: 'n2', kind: 'deploy', title: 'Production deploy finished', text: 'uiverse.dev · 41s · 3 checks passed', time: '18m', unread: true },
+  { id: 'n3', kind: 'billing', title: 'Invoice paid', text: 'Northwind paid INV-1042 ($3,200)', time: '1h', unread: true },
+  { id: 'n4', kind: 'comment', title: 'Jonas replied in #motion', text: 'Springs feel right at 380ms now.', time: 'Yesterday' },
+]
+export const thread: ThreadComment[] = [
+  { id: 'c1', author: 'Maya Chen', text: 'The sheet now carries the fling into the spring. Try flicking it closed from halfway.', time: '2h', likes: 12, replies: [
+    { id: 'c1a', author: 'Jonas Weber', text: 'Feels native on iOS. Rubber-banding past the top is lovely.', time: '1h', likes: 4 },
+    { id: 'c1b', author: 'Priya Nair', text: 'Checked with reduced motion: it snaps without the bounce. 👍', time: '48m', likes: 2 },
+  ] },
+  { id: 'c2', author: 'Kofi Mensah', text: 'Can we get the same fling on the swipe deck?', time: '35m', likes: 3 },
+]
+export const shortcuts: ShortcutGroup[] = [
+  { id: 'nav', label: 'Navigation', items: [{ keys: ['⌘', 'K'], label: 'Open the command menu' }, { keys: ['G', 'I'], label: 'Go to inbox' }, { keys: ['G', 'P'], label: 'Go to projects' }] },
+  { id: 'edit', label: 'Editing', items: [{ keys: ['⌘', 'B'], label: 'Bold' }, { keys: ['⌘', 'I'], label: 'Italic' }, { keys: ['⌘', '⇧', 'X'], label: 'Strikethrough' }, { keys: ['⌘', 'Z'], label: 'Undo' }] },
+  { id: 'view', label: 'View', items: [{ keys: ['⌘', '\\'], label: 'Toggle the sidebar' }, { keys: ['⌘', '.'], label: 'Toggle dark mode' }] },
+]
+export const agendaEvents: AgendaEvent[] = [
+  { id: 'e1', title: 'Design review', start: '09:00', end: '10:00', where: 'Studio', tone: 'violet' },
+  { id: 'e2', title: 'Standup', start: '10:15', end: '10:30', tone: 'blue' },
+  { id: 'e3', title: 'Lunch with Kofi', start: '12:30', end: '13:30', where: 'Café Lua', tone: 'green' },
+  { id: 'e4', title: 'Ship v2.4', start: '14:00', end: '15:30', where: 'Release room', tone: 'amber' },
+  { id: 'e5', title: '1:1 with Priya', start: '16:00', end: '16:30', tone: 'rose' },
+]
+export const forecast: WeatherHour[] = [
+  { time: 'Now', temp: 17, sky: 'rain' }, { time: '2 PM', temp: 18, sky: 'rain' }, { time: '3 PM', temp: 19, sky: 'cloud' },
+  { time: '4 PM', temp: 19, sky: 'sun' }, { time: '5 PM', temp: 17, sky: 'cloud' }, { time: '6 PM', temp: 15, sky: 'cloud' },
+]
+export const reactions: Reaction[] = [
+  { emoji: '🎉', label: 'Party', count: 12, mine: true },
+  { emoji: '🚀', label: 'Rocket', count: 7 },
+  { emoji: '👀', label: 'Eyes', count: 3 },
+]
+
+// UI batch 5
+import type { LogLine } from '@uiverse/core/log-viewer'
+import type { Swatch } from '@uiverse/core/color-palette'
+import type { OnboardingTask } from '@uiverse/core/onboarding-checklist'
+import type { Member } from '@uiverse/core/member-list'
+import type { Usage } from '@uiverse/core/usage-meter'
+export const diffBefore = `import { animate } from 'animejs'
+
+export function settle(el: HTMLElement, to: number) {
+  // Ease into place.
+  return animate(el, {
+    translateX: to,
+    duration: 400,
+    ease: 'outCubic',
+  })
+}
+
+export const SPRING = { stiffness: 170, damping: 26 }
+export const SNAP = 12
+export const LIMIT = 80`
+export const diffAfter = `import { animate } from 'animejs'
+import { spring } from './physics'
+
+export function settle(el: HTMLElement, to: number, velocity = 0) {
+  // Carry the release velocity into the spring.
+  return animate(el, {
+    translateX: to,
+    ease: spring({ velocity }),
+  })
+}
+
+export const SPRING = { stiffness: 170, damping: 26 }
+export const SNAP = 12
+export const LIMIT = 96`
+export const jsonSample = { id: 'evt_1Q8', type: 'invoice.paid', live: true, created: 1773312000, data: { invoice: 'INV-1042', amount: 3200, currency: 'usd', customer: { name: 'Northwind', email: 'ap@northwind.dev' } }, attempts: [{ at: '10:02', status: 200 }, { at: '10:02', status: 200 }], note: null }
+let logN = 0
+const LOG: [LogLine['level'], string][] = [['info', 'Cloning github.com/zernonia/uiverse (main)'], ['info', 'Installing 412 packages with pnpm'], ['warn', 'peer dep: @angular/core 21 expects typescript ~5.9'], ['info', 'Building @uiverse/core (316 files)'], ['debug', 'tsdown: unbundle mode, 4 externals'], ['info', 'Generating adapters for six frameworks'], ['error', 'check: angular/notification-list.ts type error (retrying)'], ['info', 'Retry passed in 3.1s'], ['info', 'Prerendering 645 pages'], ['info', 'Deployed to uiverse.zernonia.workers.dev in 41s']]
+const logAt = (i: number) => { const [level, text] = LOG[i % LOG.length]; return { id: `l${logN++}`, time: `10:0${Math.floor(i / 6)}:${String((i * 7) % 60).padStart(2, '0')}`, level, text } }
+export const logLines: LogLine[] = Array.from({ length: 7 }, (_, i) => logAt(i))
+export const moreLog = (lines: LogLine[]) => [...lines, logAt(lines.length)]
+export const palette: Swatch[] = [{ name: 'Abyss', value: '#0b3954' }, { name: 'Tide', value: '#087e8b' }, { name: 'Foam', value: '#bfd7ea' }, { name: 'Coral', value: '#ff5a5f' }, { name: 'Sand', value: '#f4d6a0' }]
+export const onboarding: OnboardingTask[] = [
+  { id: 'install', title: 'Install the packages', text: 'pnpm add @uiverse/core @uiverse/theme animejs, then the adapter for your framework.', action: 'I’ve installed them', done: true },
+  { id: 'theme', title: 'Load the theme', text: 'Import @uiverse/theme once in your entry file. It sits in cascade layers, so your CSS still wins.', action: 'Done' },
+  { id: 'copy', title: 'Copy your first component', text: 'Pick one on the site, choose your framework and press Copy code.', action: 'Copied one' },
+  { id: 'ship', title: 'Ship it', text: 'Deploy and check it on a phone with reduced motion on and off.', action: 'Shipped' },
+]
+export const members: Member[] = [
+  { id: 'u1', name: 'Ada Lovelace', email: 'ada@tally.studio', role: 'owner', you: true },
+  { id: 'u2', name: 'Kofi Mensah', email: 'kofi@tally.studio', role: 'admin' },
+  { id: 'u3', name: 'Priya Nair', email: 'priya@tally.studio', role: 'member' },
+  { id: 'u4', name: 'Jonas Weber', email: 'jonas@tally.studio', role: 'viewer' },
+]
+export const usage: Usage[] = [
+  { id: 'req', label: 'API requests', used: 742000, limit: 1000000 },
+  { id: 'seats', label: 'Seats', used: 9, limit: 10 },
+  { id: 'storage', label: 'Storage', used: 48.2, limit: 50, unit: 'GB' },
+  { id: 'builds', label: 'Build minutes', used: 1210, limit: 6000, unit: 'min' },
+]
+
+// UI batch 6
+import type { OrderLine } from '@uiverse/core/order-summary'
+import type { ProductColor } from '@uiverse/core/product-card'
+import type { SettingsGroup } from '@uiverse/core/settings-list'
+import type { Service, Day } from '@uiverse/core/uptime-bars'
+import type { Commit } from '@uiverse/core/commit-list'
+import type { Stage } from '@uiverse/core/deploy-pipeline'
+import type { Peer } from '@uiverse/core/live-cursors'
+import type { BrowserTab } from '@uiverse/core/browser-tabs'
+export const cart: OrderLine[] = [
+  { id: 'o1', name: 'Trail Runner 2', variant: 'Moss · 9', price: 128, qty: 1, hue: 150 },
+  { id: 'o2', name: 'Merino crew socks', variant: 'Pack of 3', price: 24, qty: 2, hue: 30 },
+  { id: 'o3', name: 'Field cap', variant: 'Sand', price: 32, qty: 1, hue: 70 },
+]
+export const shoeColors: ProductColor[] = [{ name: 'Moss', hue: 150 }, { name: 'Ember', hue: 30 }, { name: 'Tide', hue: 220 }, { name: 'Dusk', hue: 300 }]
+let noticeN = 0
+const FRESH = [{ kind: 'comment', title: 'Kofi commented on Pricing page', time: 'now' }, { kind: 'deploy', title: 'Preview ready for #412', time: 'now' }, { kind: 'mention', title: 'Maya mentioned you in Launch', time: 'now' }] as const
+export const pushNotice = (items: Notice[]): Notice[] => [{ id: `fresh${noticeN}`, unread: true, ...FRESH[noticeN++ % FRESH.length] }, ...items]
+export const settings: SettingsGroup[] = [
+  { id: 'notify', label: 'Notifications', items: [
+    { id: 'email', label: 'Email digests', text: 'A summary of activity, once a day.', kind: 'switch', value: true },
+    { id: 'push', label: 'Push notifications', text: 'Mentions and replies on your phone.', kind: 'switch', value: false },
+  ] },
+  { id: 'look', label: 'Appearance', items: [
+    { id: 'theme', label: 'Theme', kind: 'choice', value: 'System', options: ['Light', 'Dark', 'System'] },
+    { id: 'density', label: 'Density', text: 'How much fits on screen.', kind: 'choice', value: 'Comfy', options: ['Compact', 'Comfy'] },
+    { id: 'motion', label: 'Reduce motion', text: 'Even when your system allows it.', kind: 'switch', value: false },
+  ] },
+]
+const days = (seed: number, bad: number[] = [], down: number[] = []): Day[] => Array.from({ length: 45 }, (_, i) => (i < seed ? 'none' : down.includes(i) ? 'down' : bad.includes(i) ? 'degraded' : 'up'))
+export const services: Service[] = [
+  { id: 'api', name: 'API', days: days(0, [12, 30]) },
+  { id: 'dash', name: 'Dashboard', days: days(0, [], [21]) },
+  { id: 'hooks', name: 'Webhooks', days: days(6, [40, 44]) },
+]
+export const commits: Commit[] = [
+  { id: 'k1', sha: 'a91f3c2e7b4d', message: 'Sheet: carry release velocity into the spring', body: 'Flicks now settle with the speed of the hand.\nReduced motion snaps without the bounce.', author: 'Maya Chen', time: '2 hours ago', day: 'Dec 9, 2026', checks: 'pass' },
+  { id: 'k2', sha: '4c0d81f9ae22', message: 'Theme: -webkit-backface-visibility for flip cards', author: 'Jonas Weber', time: '5 hours ago', day: 'Dec 9, 2026', checks: 'running' },
+  { id: 'k3', sha: 'e7b2219d03c5', message: 'Angular: name controller types for declaration emit', body: 'TS2742 on every new component; export ./define from core.', author: 'Priya Nair', time: 'yesterday', day: 'Dec 8, 2026', checks: 'fail' },
+  { id: 'k4', sha: '0f5aa6b318de', message: 'Site: block and template cards are screenshots', author: 'Kofi Mensah', time: 'yesterday', day: 'Dec 8, 2026', checks: 'pass' },
+]
+export const stages: Stage[] = [{ id: 'clone', name: 'Clone', seconds: 2 }, { id: 'install', name: 'Install', seconds: 6 }, { id: 'build', name: 'Build', seconds: 9 }, { id: 'test', name: 'Test', seconds: 7, fails: true }, { id: 'deploy', name: 'Deploy', seconds: 4 }]
+export const peers: Peer[] = [{ id: 'p1', name: 'Maya', hue: 300 }, { id: 'p2', name: 'Kofi', hue: 160 }, { id: 'p3', name: 'Priya', hue: 40 }]
+export const browserTabs: BrowserTab[] = [{ id: 't1', title: 'uiverse · Components', url: 'uiverse.dev/browse' }, { id: 't2', title: 'Pull request #412', url: 'github.com/zernonia/uiverse/pull/412' }, { id: 't3', title: 'Springs, explained', url: 'uiverse.dev/blog/springs' }]

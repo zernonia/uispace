@@ -1,0 +1,152 @@
+// Generated from registry/settings-list/settings-list.spec.mjs: edit the spec, then run `pnpm generate`.
+// A settings list of switches and choices in groups, each change confirmed with a small “Saved” that fades in beside it.
+// <uv-settings-list>: set `groups` as properties, listen for "change" (the event's detail).
+import { createSettingsList, type SettingsGroup, type Setting } from '@uiverse/core/settings-list'
+import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+
+export class SettingsListElement extends HTMLElement {
+
+  #given?: Node[]
+  #controller = createSettingsList({
+    groups: [] as SettingsGroup[],
+    onChange: (detail) => this.dispatchEvent(new CustomEvent('change', { detail })),
+  })
+  #unsubscribe?: () => void
+
+  #groups: SettingsGroup[] = [] as SettingsGroup[]
+  get groups(): SettingsGroup[] { return this.#groups }
+  set groups(value: SettingsGroup[]) {
+    this.#groups = value
+    this.#controller.setGroups(value)
+  }
+
+  connectedCallback() {
+    if (this.#unsubscribe) return
+
+    const controller = this.#controller
+    // Children the page put inside the element fill its slots.
+    const given = (this.#given ??= [...this.childNodes])
+    let state = controller.getState()
+    let root!: HTMLElement
+    const n0 = document.createElement('div')
+    n0.setAttribute('data-slot', "settings-list")
+    root = n0
+    const n1 = document.createComment('each')
+    const n1list = keyed(n1, (g: any) => g.id, (g: any) => {
+      const n2 = document.createElement('section')
+      n2.setAttribute('data-slot', "settings-list-group")
+      const n3 = document.createElement('h4')
+      const n4 = document.createTextNode('')
+      n3.append(n4)
+      n2.append(n3)
+      const n5 = document.createComment('each')
+      const n5list = keyed(n5, (s: any) => s.id, (s: any) => {
+        const n6 = document.createElement('div')
+        n6.setAttribute('data-slot', "settings-list-row")
+        const n7 = document.createElement('span')
+        n7.setAttribute('data-slot', "settings-list-text")
+        const n8 = document.createElement('b')
+        const n9 = document.createTextNode('')
+        n8.append(n9)
+        const n10 = document.createComment('if')
+        const n10show = toggle(n10, () => {
+          const n11 = document.createElement('em')
+          n11.setAttribute('data-slot', "settings-list-saved")
+          n11.setAttribute('role', "status")
+          const n12 = document.createTextNode("Saved")
+          n11.append(n12)
+          return { nodes: [n11], update: () => {
+          } }
+        }, undefined)
+        n8.append(n10)
+        n7.append(n8)
+        const n13 = document.createElement('small')
+        const n14 = document.createTextNode('')
+        n13.append(n14)
+        n7.append(n13)
+        n6.append(n7)
+        const n15 = document.createComment('if')
+        const n15show = toggle(n15, () => {
+          const n16 = document.createElement('button')
+          n16.setAttribute('type', "button")
+          n16.setAttribute('role', "switch")
+          n16.setAttribute('data-slot', "settings-list-switch")
+          n16.addEventListener('click', () => controller.flip(s.id))
+          const n17 = document.createElement('i')
+          n16.append(n17)
+          return { nodes: [n16], update: () => {
+            attr(n16, 'aria-checked', s.on ? 'true' : 'false')
+            attr(n16, 'aria-label', s.label)
+          } }
+        }, undefined)
+        n6.append(n15)
+        const n18 = document.createComment('if')
+        const n18show = toggle(n18, () => {
+          const n19 = document.createElement('span')
+          n19.setAttribute('data-slot', "settings-list-choice")
+          n19.setAttribute('role', "radiogroup")
+          const n20 = document.createComment('each')
+          const n20list = keyed(n20, (o: any) => o.id, (o: any) => {
+            const n21 = document.createElement('button')
+            n21.setAttribute('type', "button")
+            n21.setAttribute('role', "radio")
+            n21.addEventListener('click', () => controller.choose(s.id, o.id))
+            const n22 = document.createTextNode('')
+            n21.append(n22)
+            const update = (next: any) => {
+              o = next
+              attr(n21, 'aria-checked', o.on ? 'true' : 'false')
+              n22.data = text(o.label)
+            }
+            update(o)
+            return { node: n21, update }
+          })
+          n19.append(n20)
+          return { nodes: [n19], update: () => {
+            attr(n19, 'aria-label', s.label)
+            n20list(s.options)
+          } }
+        }, undefined)
+        n6.append(n18)
+        const update = (next: any) => {
+          s = next
+          n6.style.setProperty('--i', text(s.i))
+          n9.data = text(s.label)
+          n10show(Boolean(s.saved))
+          n14.data = text(s.text)
+          n15show(Boolean(s.isSwitch))
+          n18show(Boolean(s.isChoice))
+        }
+        update(s)
+        return { node: n6, update }
+      })
+      n2.append(n5)
+      const update = (next: any) => {
+        g = next
+        n4.data = text(g.label)
+        n5list(g.items)
+      }
+      update(g)
+      return { node: n2, update }
+    })
+    n0.append(n1)
+    const update = () => {
+      state = controller.getState()
+      n1list(state.groups)
+    }
+    update()
+    this.replaceChildren(n0)
+    this.#unsubscribe = controller.subscribe(update)
+    controller.mount(root)
+  }
+
+  disconnectedCallback() {
+    this.#unsubscribe?.()
+    this.#unsubscribe = undefined
+    this.#controller.destroy()
+  }
+}
+
+export function defineSettingsList(tag = 'uv-settings-list') {
+  if (!customElements.get(tag)) customElements.define(tag, SettingsListElement)
+}

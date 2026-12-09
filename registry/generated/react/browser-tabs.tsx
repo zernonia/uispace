@@ -1,0 +1,52 @@
+'use client'
+// Generated from registry/browser-tabs/browser-tabs.spec.mjs: edit the spec, then run `pnpm generate`.
+// A browser’s tab strip: tabs squeeze in and out as they open and close, the active one joins the toolbar below, and the address follows it.
+import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from 'react'
+import { createBrowserTabs, type BrowserTab } from '@uiverse/core/browser-tabs'
+
+export interface BrowserTabsProps {
+  tabs: BrowserTab[]
+  onSelect?: (event: { id: string }) => void
+}
+
+export function BrowserTabs(props: BrowserTabsProps) {
+  const [controller] = useState(() => createBrowserTabs({ tabs: props.tabs }))
+  const state = useSyncExternalStore(controller.subscribe, controller.getState, controller.getState)
+  const root = useRef<HTMLElementTagNameMap['div']>(null)
+
+  // Latest handlers on every render, so callers can pass inline functions.
+  useEffect(() => {
+    controller.setOptions({ onSelect: props.onSelect })
+  })
+  useEffect(() => controller.setTabs(props.tabs), [controller, props.tabs])
+  useEffect(() => {
+    controller.mount(root.current!)
+    return () => controller.destroy()
+  }, [controller])
+
+  return (
+    <div data-slot="browser-tabs" ref={root}>
+      <div data-slot="browser-tabs-strip" role="tablist" aria-label="Tabs">
+        <span data-slot="browser-tabs-lights" aria-hidden="true"><i></i><i></i><i></i></span>
+        {state.tabs.map((t) => (
+          <div key={t.id} data-slot="browser-tabs-tab" data-active={t.on ? '' : undefined} style={{ '--hue': t.hue, '--i': t.i } as CSSProperties}>
+            <button type="button" role="tab" aria-selected={t.on ? 'true' : 'false'} onClick={() => controller.select(t.id)}>
+              <span data-slot="browser-tabs-icon" aria-hidden="true">{t.initial}</span>
+              <span data-slot="browser-tabs-title">{t.title}</span>
+            </button>
+            <button type="button" data-slot="browser-tabs-close" aria-label={t.closeLabel} onClick={() => controller.close(t.id)}>×</button>
+          </div>
+        ))}
+        <button type="button" data-slot="browser-tabs-new" aria-label="New tab" onClick={() => controller.open()}>+</button>
+      </div>
+      <div data-slot="browser-tabs-bar"><span data-slot="browser-tabs-url">{state.url}</span></div>
+      <div data-slot="browser-tabs-page" role="tabpanel">
+        {state.empty ? (
+          <p>No tabs open. Press + for one.</p>
+        ) : (
+          <p><b>{state.title}</b></p>
+        )}
+      </div>
+    </div>
+  )
+}

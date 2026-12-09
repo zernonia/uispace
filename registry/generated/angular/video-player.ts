@@ -1,0 +1,62 @@
+// Generated from registry/video-player/video-player.spec.mjs: edit the spec, then run `pnpm generate`.
+// A video player with its own controls: a big play button that shrinks away, a scrubber to click or drag, time, mute and full screen.
+
+import { afterNextRender, ChangeDetectorRef, Component, contentChild, DestroyRef, ElementRef, effect, inject, input, output, signal, TemplateRef } from '@angular/core'
+import { NgTemplateOutlet } from '@angular/common'
+import { createVideoPlayer } from '@uiverse/core/video-player'
+
+@Component({
+  selector: 'uv-video-player',
+  imports: [NgTemplateOutlet],
+  host: { style: 'display: contents' },
+  template: `
+    <figure data-slot="video-player" [attr.data-playing]="state().playing ? '' : undefined" [attr.data-started]="state().started ? '' : undefined">
+      @if (state().hasSrc) {
+        <video data-slot="video-player-video" preload="metadata" [attr.src]="state().src" [attr.poster]="state().poster"></video>
+      } @else {
+        <div data-slot="video-player-stand-in" aria-hidden="true"><i></i><i></i><i></i></div>
+      }
+      @if (state().caption) {
+        <figcaption data-slot="video-player-caption">{{ state().caption }}</figcaption>
+      }
+      <button type="button" data-slot="video-player-big" [attr.aria-label]="state().label" (click)="controller.toggle()"></button>
+      <div data-slot="video-player-controls">
+        <button type="button" data-slot="video-player-play" [attr.aria-label]="state().label" (click)="controller.toggle()"></button>
+        <div data-slot="video-player-scrubber" role="slider" tabindex="0" aria-label="Seek" aria-valuemin="0" [attr.aria-valuemax]="state().max" [attr.aria-valuenow]="state().value" [attr.aria-valuetext]="state().valueText" [style.--progress]="state().progress"><span data-slot="video-player-thumb"></span></div>
+        <span data-slot="video-player-time">{{ state().now }} / {{ state().total }}</span>
+        <button type="button" data-slot="video-player-mute" [attr.aria-label]="state().muteLabel" [attr.aria-pressed]="state().muted ? 'true' : 'false'" (click)="controller.mute()"></button>
+        <button type="button" data-slot="video-player-full" aria-label="Full screen" (click)="controller.fullscreen()"></button>
+      </div>
+    </figure>
+  `,
+})
+export class VideoPlayer {
+  readonly src = input<string>()
+  readonly poster = input<string>()
+  readonly caption = input<string>()
+  readonly duration = input<number>()
+  readonly playChange = output<{ playing: boolean }>()
+
+  protected readonly controller = createVideoPlayer({
+    src: undefined,
+    poster: undefined,
+    caption: undefined,
+    duration: undefined,
+    onPlayChange: (event) => this.playChange.emit(event),
+  })
+  protected readonly state = signal(this.controller.getState())
+
+  constructor() {
+    const unsubscribe = this.controller.subscribe(() => this.state.set(this.controller.getState()))
+    const host: HTMLElement = inject(ElementRef).nativeElement
+    effect(() => this.controller.setSrc(this.src()))
+    effect(() => this.controller.setPoster(this.poster()))
+    effect(() => this.controller.setCaption(this.caption()))
+    effect(() => this.controller.setDuration(this.duration()))
+    afterNextRender(() => this.controller.mount(host.querySelector<HTMLElement>('[data-slot="video-player"]')!))
+    inject(DestroyRef).onDestroy(() => {
+      unsubscribe()
+      this.controller.destroy()
+    })
+  }
+}

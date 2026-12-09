@@ -23,7 +23,8 @@
     "./blocks.css": "./src/blocks.css",
     "./blocks-2.css": "./src/blocks-2.css",
     "./focus.css": "./src/focus.css",
-    "./motion.css": "./src/motion.css"
+    "./motion.css": "./src/motion.css",
+    "./ui-4.css": "./src/ui-4.css"
   },
   "scripts": {
     "springs": "node scripts/springs.mjs"

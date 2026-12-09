@@ -1415,6 +1415,7 @@
     border-radius: 18px;
     background: var(--uv-raised);
     box-shadow: var(--uv-inset), var(--uv-shadow-sm);
+    -webkit-backface-visibility: hidden;
     backface-visibility: hidden;
     text-align: center;
 

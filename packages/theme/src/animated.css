@@ -1479,6 +1479,7 @@
     border-radius: 0.375rem;
     background: linear-gradient(to bottom, var(--uv-raised), color-mix(in oklab, var(--uv-raised) 85%, var(--ui-foreground)));
     box-shadow: var(--uv-inset), var(--uv-shadow-sm);
+    -webkit-backface-visibility: hidden;
     backface-visibility: hidden;
   }
 

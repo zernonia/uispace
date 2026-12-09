@@ -1,0 +1,12 @@
+<script setup lang="ts">
+// Generated from the spec demo: edit registry spec, then run `pnpm generate`.
+import VideoPlayer from '@registry/vue/video-player.vue'
+import { useLog } from '../../components/vue/log'
+
+const log = useLog()
+
+</script>
+
+<template>
+  <VideoPlayer :caption="'Springs, explained in 90 seconds'" @play-change="(e) => log(e.playing ? 'Playing' : 'Paused')" />
+</template>

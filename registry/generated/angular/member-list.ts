@@ -1,0 +1,72 @@
+// Generated from registry/member-list/member-list.spec.mjs: edit the spec, then run `pnpm generate`.
+// Team members with roles: press a role to cycle it and the badge flips to the new one; remove someone and undo it for a few seconds.
+
+import { afterNextRender, ChangeDetectorRef, Component, contentChild, DestroyRef, ElementRef, effect, inject, input, output, signal, TemplateRef } from '@angular/core'
+import { NgTemplateOutlet } from '@angular/common'
+import { createMemberList, type Member } from '@uiverse/core/member-list'
+
+@Component({
+  selector: 'uv-member-list',
+  imports: [NgTemplateOutlet],
+  host: { style: 'display: contents' },
+  template: `
+    <section data-slot="member-list">
+      <header data-slot="member-list-head"><h3>Members</h3><small>{{ state().count }}</small></header>
+      <ul>
+        @for (m of state().members; track m.id) {
+          <li data-slot="member-list-member" [attr.data-removing]="m.removing ? '' : undefined" [style.--i]="m.i">
+            <span data-slot="member-list-avatar" aria-hidden="true" [style.--hue]="m.hue">{{ m.initials }}</span>
+            <span data-slot="member-list-who">
+              <b>
+                {{ m.name }}
+                @if (m.you) {
+                  <small> (you)</small>
+                }
+              </b>
+              <small>{{ m.email }}</small>
+            </span>
+            @if (m.editable) {
+              <button type="button" data-slot="member-list-role" [attr.data-role]="m.role" [attr.aria-label]="'Role for ' + m.name + ': ' + m.roleLabel + '. Change'" (click)="controller.cycle(m.id)"><span>{{ m.roleLabel }}</span></button>
+            } @else {
+              <span data-slot="member-list-badge" [attr.data-role]="m.role">{{ m.role }}</span>
+            }
+            @if (m.editable) {
+              <button type="button" data-slot="member-list-remove" [attr.aria-label]="'Remove ' + m.name" (click)="controller.remove(m.id)">Remove</button>
+            } @else {
+              <span></span>
+            }
+          </li>
+        }
+      </ul>
+      @if (state().undo) {
+        <div data-slot="member-list-undo" role="status">
+          <span>{{ state().undoName }} removed</span>
+          <button type="button" (click)="controller.undo()">Undo</button>
+        </div>
+      }
+    </section>
+  `,
+})
+export class MemberList {
+  readonly members = input.required<Member[]>()
+  readonly roleChange = output<{ id: string; role: string }>()
+  readonly remove = output<{ id: string }>()
+
+  protected readonly controller = createMemberList({
+    members: [] as Member[],
+    onRoleChange: (event) => this.roleChange.emit(event),
+    onRemove: (event) => this.remove.emit(event),
+  })
+  protected readonly state = signal(this.controller.getState())
+
+  constructor() {
+    const unsubscribe = this.controller.subscribe(() => this.state.set(this.controller.getState()))
+    const host: HTMLElement = inject(ElementRef).nativeElement
+    effect(() => this.controller.setMembers(this.members()))
+    afterNextRender(() => this.controller.mount(host.querySelector<HTMLElement>('[data-slot="member-list"]')!))
+    inject(DestroyRef).onDestroy(() => {
+      unsubscribe()
+      this.controller.destroy()
+    })
+  }
+}

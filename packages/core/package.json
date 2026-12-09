@@ -584,6 +584,130 @@
     "./blocks/bento-product": {
       "types": "./dist/blocks/bento-product.d.ts",
       "import": "./dist/blocks/bento-product.js"
+    },
+    "./notification-list": {
+      "types": "./dist/components/notification-list.d.ts",
+      "import": "./dist/components/notification-list.js"
+    },
+    "./comment-thread": {
+      "types": "./dist/components/comment-thread.d.ts",
+      "import": "./dist/components/comment-thread.js"
+    },
+    "./rating-summary": {
+      "types": "./dist/components/rating-summary.d.ts",
+      "import": "./dist/components/rating-summary.js"
+    },
+    "./stat-card": {
+      "types": "./dist/components/stat-card.d.ts",
+      "import": "./dist/components/stat-card.js"
+    },
+    "./file-upload": {
+      "types": "./dist/components/file-upload.d.ts",
+      "import": "./dist/components/file-upload.js"
+    },
+    "./shortcut-list": {
+      "types": "./dist/components/shortcut-list.d.ts",
+      "import": "./dist/components/shortcut-list.js"
+    },
+    "./agenda": {
+      "types": "./dist/components/agenda.d.ts",
+      "import": "./dist/components/agenda.js"
+    },
+    "./weather-card": {
+      "types": "./dist/components/weather-card.d.ts",
+      "import": "./dist/components/weather-card.js"
+    },
+    "./password-strength": {
+      "types": "./dist/components/password-strength.d.ts",
+      "import": "./dist/components/password-strength.js"
+    },
+    "./reaction-bar": {
+      "types": "./dist/components/reaction-bar.d.ts",
+      "import": "./dist/components/reaction-bar.js"
+    },
+    "./define": {
+      "types": "./dist/define.d.ts",
+      "import": "./dist/define.js"
+    },
+    "./video-player": {
+      "types": "./dist/components/video-player.d.ts",
+      "import": "./dist/components/video-player.js"
+    },
+    "./diff-viewer": {
+      "types": "./dist/components/diff-viewer.d.ts",
+      "import": "./dist/components/diff-viewer.js"
+    },
+    "./json-viewer": {
+      "types": "./dist/components/json-viewer.d.ts",
+      "import": "./dist/components/json-viewer.js"
+    },
+    "./log-viewer": {
+      "types": "./dist/components/log-viewer.d.ts",
+      "import": "./dist/components/log-viewer.js"
+    },
+    "./api-key": {
+      "types": "./dist/components/api-key.d.ts",
+      "import": "./dist/components/api-key.js"
+    },
+    "./color-palette": {
+      "types": "./dist/components/color-palette.d.ts",
+      "import": "./dist/components/color-palette.js"
+    },
+    "./onboarding-checklist": {
+      "types": "./dist/components/onboarding-checklist.d.ts",
+      "import": "./dist/components/onboarding-checklist.js"
+    },
+    "./invite-form": {
+      "types": "./dist/components/invite-form.d.ts",
+      "import": "./dist/components/invite-form.js"
+    },
+    "./member-list": {
+      "types": "./dist/components/member-list.d.ts",
+      "import": "./dist/components/member-list.js"
+    },
+    "./usage-meter": {
+      "types": "./dist/components/usage-meter.d.ts",
+      "import": "./dist/components/usage-meter.js"
+    },
+    "./order-summary": {
+      "types": "./dist/components/order-summary.d.ts",
+      "import": "./dist/components/order-summary.js"
+    },
+    "./product-card": {
+      "types": "./dist/components/product-card.d.ts",
+      "import": "./dist/components/product-card.js"
+    },
+    "./notification-bell": {
+      "types": "./dist/components/notification-bell.d.ts",
+      "import": "./dist/components/notification-bell.js"
+    },
+    "./settings-list": {
+      "types": "./dist/components/settings-list.d.ts",
+      "import": "./dist/components/settings-list.js"
+    },
+    "./uptime-bars": {
+      "types": "./dist/components/uptime-bars.d.ts",
+      "import": "./dist/components/uptime-bars.js"
+    },
+    "./commit-list": {
+      "types": "./dist/components/commit-list.d.ts",
+      "import": "./dist/components/commit-list.js"
+    },
+    "./deploy-pipeline": {
+      "types": "./dist/components/deploy-pipeline.d.ts",
+      "import": "./dist/components/deploy-pipeline.js"
+    },
+    "./event-ticket": {
+      "types": "./dist/components/event-ticket.d.ts",
+      "import": "./dist/components/event-ticket.js"
+    },
+    "./live-cursors": {
+      "types": "./dist/components/live-cursors.d.ts",
+      "import": "./dist/components/live-cursors.js"
+    },
+    "./browser-tabs": {
+      "types": "./dist/components/browser-tabs.d.ts",
+      "import": "./dist/components/browser-tabs.js"
     }
   },
   "scripts": {

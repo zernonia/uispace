@@ -1,0 +1,62 @@
+// Generated from registry/rating-summary/rating-summary.spec.mjs: edit the spec, then run `pnpm generate`.
+// A ratings summary: the average with partly filled stars and a bar per star that grows in; choosing a bar filters the reviews by it.
+
+import { afterNextRender, ChangeDetectorRef, Component, contentChild, DestroyRef, ElementRef, effect, inject, input, output, signal, TemplateRef } from '@angular/core'
+import { NgTemplateOutlet } from '@angular/common'
+import { createRatingSummary } from '@uiverse/core/rating-summary'
+
+@Component({
+  selector: 'uv-rating-summary',
+  imports: [NgTemplateOutlet],
+  host: { style: 'display: contents' },
+  template: `
+    <section data-slot="rating-summary" [attr.data-visible]="state().visible ? '' : undefined">
+      <div data-slot="rating-summary-score">
+        <b>{{ state().average }}</b>
+        <span data-slot="rating-summary-stars" role="img" [attr.aria-label]="state().aria">
+          @for (s of state().stars; track s.id) {
+            <i [style.--fill]="s.fill"></i>
+          }
+        </span>
+        <small>{{ state().total }}</small>
+      </div>
+      <ul data-slot="rating-summary-bars">
+        @for (r of state().rows; track r.stars) {
+          <li [style.--i]="r.i">
+            <button type="button" data-slot="rating-summary-row" [attr.aria-pressed]="r.on ? 'true' : 'false'" (click)="controller.filter(r.stars)">
+              <span>{{ r.label }}</span>
+              <span data-slot="rating-summary-track" aria-hidden="true">
+                <span data-slot="rating-summary-fill" [style.--pct]="r.pct"></span>
+              </span>
+              <span data-slot="rating-summary-count">{{ r.share }}</span>
+            </button>
+          </li>
+        }
+      </ul>
+    </section>
+  `,
+})
+export class RatingSummary {
+  readonly counts = input.required<number[]>()
+  readonly label = input<string>()
+  readonly filter = output<{ stars: number | null }>()
+
+  protected readonly controller = createRatingSummary({
+    counts: [] as number[],
+    label: undefined,
+    onFilter: (event) => this.filter.emit(event),
+  })
+  protected readonly state = signal(this.controller.getState())
+
+  constructor() {
+    const unsubscribe = this.controller.subscribe(() => this.state.set(this.controller.getState()))
+    const host: HTMLElement = inject(ElementRef).nativeElement
+    effect(() => this.controller.setCounts(this.counts()))
+    effect(() => this.controller.setLabel(this.label()))
+    afterNextRender(() => this.controller.mount(host.querySelector<HTMLElement>('[data-slot="rating-summary"]')!))
+    inject(DestroyRef).onDestroy(() => {
+      unsubscribe()
+      this.controller.destroy()
+    })
+  }
+}

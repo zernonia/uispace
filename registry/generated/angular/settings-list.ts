@@ -1,0 +1,65 @@
+// Generated from registry/settings-list/settings-list.spec.mjs: edit the spec, then run `pnpm generate`.
+// A settings list of switches and choices in groups, each change confirmed with a small “Saved” that fades in beside it.
+
+import { afterNextRender, ChangeDetectorRef, Component, contentChild, DestroyRef, ElementRef, effect, inject, input, output, signal, TemplateRef } from '@angular/core'
+import { NgTemplateOutlet } from '@angular/common'
+import { createSettingsList, type SettingsGroup, type Setting } from '@uiverse/core/settings-list'
+
+@Component({
+  selector: 'uv-settings-list',
+  imports: [NgTemplateOutlet],
+  host: { style: 'display: contents' },
+  template: `
+    <div data-slot="settings-list">
+      @for (g of state().groups; track g.id) {
+        <section data-slot="settings-list-group">
+          <h4>{{ g.label }}</h4>
+          @for (s of g.items; track s.id) {
+            <div data-slot="settings-list-row" [style.--i]="s.i">
+              <span data-slot="settings-list-text">
+                <b>
+                  {{ s.label }}
+                  @if (s.saved) {
+                    <em data-slot="settings-list-saved" role="status">Saved</em>
+                  }
+                </b>
+                <small>{{ s.text }}</small>
+              </span>
+              @if (s.isSwitch) {
+                <button type="button" role="switch" data-slot="settings-list-switch" [attr.aria-checked]="s.on ? 'true' : 'false'" [attr.aria-label]="s.label" (click)="controller.flip(s.id)"><i></i></button>
+              }
+              @if (s.isChoice) {
+                <span data-slot="settings-list-choice" role="radiogroup" [attr.aria-label]="s.label">
+                  @for (o of s.options; track o.id) {
+                    <button type="button" role="radio" [attr.aria-checked]="o.on ? 'true' : 'false'" (click)="controller.choose(s.id, o.id)">{{ o.label }}</button>
+                  }
+                </span>
+              }
+            </div>
+          }
+        </section>
+      }
+    </div>
+  `,
+})
+export class SettingsList {
+  readonly groups = input.required<SettingsGroup[]>()
+  readonly change = output<{ id: string; value: boolean | string }>()
+
+  protected readonly controller = createSettingsList({
+    groups: [] as SettingsGroup[],
+    onChange: (event) => this.change.emit(event),
+  })
+  protected readonly state = signal(this.controller.getState())
+
+  constructor() {
+    const unsubscribe = this.controller.subscribe(() => this.state.set(this.controller.getState()))
+    const host: HTMLElement = inject(ElementRef).nativeElement
+    effect(() => this.controller.setGroups(this.groups()))
+    afterNextRender(() => this.controller.mount(host.querySelector<HTMLElement>('[data-slot="settings-list"]')!))
+    inject(DestroyRef).onDestroy(() => {
+      unsubscribe()
+      this.controller.destroy()
+    })
+  }
+}
