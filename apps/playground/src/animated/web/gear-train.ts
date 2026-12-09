@@ -1,0 +1,15 @@
+// Generated from the spec demo: edit registry spec, then run `pnpm generate`.
+import { defineGearTrain, type GearTrainElement } from '@registry-pro/web/gear-train'
+
+export function mount(root: HTMLElement) {
+  defineGearTrain()
+
+  const el = document.createElement('uv-gear-train') as GearTrainElement
+  el.innerHTML = "<strong class=\"pro-label\">Drive the gears</strong>"
+  const apply = () => {
+    // no props
+  }
+  apply()
+
+  root.append(el)
+}

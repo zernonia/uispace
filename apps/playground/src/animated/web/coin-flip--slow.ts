@@ -1,0 +1,15 @@
+// Generated from the spec demo: edit registry spec, then run `pnpm generate`.
+import { defineCoinFlip, type CoinFlipElement } from '@registry-pro/web/coin-flip'
+
+export function mount(root: HTMLElement) {
+  defineCoinFlip()
+
+  const el = document.createElement('uv-coin-flip') as CoinFlipElement
+  el.innerHTML = "<strong class=\"pro-label\">Heads or tails</strong>"
+  const apply = () => {
+    el.speed = 0.3
+  }
+  apply()
+
+  root.append(el)
+}

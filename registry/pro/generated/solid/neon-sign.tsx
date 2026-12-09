@@ -1,0 +1,42 @@
+// Generated from registry/pro/neon-sign/neon-sign.spec.mjs: edit the spec, then run `pnpm generate`.
+// Your words in glowing glass tubes on a brick wall, humming and flickering with light washing the bricks; a click switches it off and it stutters back on.
+import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
+import type { JSX } from '@solidjs/web'
+import { createNeonSign } from '@uiverse/pro/neon-sign'
+
+export interface NeonSignProps {
+  colors?: string[]
+  speed?: number
+  text?: string
+
+  children?: JSX.Element
+}
+
+export function NeonSign(props: NeonSignProps) {
+  const controller = createNeonSign({
+    colors: props.colors,
+    speed: props.speed,
+    text: props.text,
+  })
+  const [state, setState] = createSignal(controller.getState())
+  const unsubscribe = controller.subscribe(() => setState(controller.getState()))
+  let root!: HTMLElementTagNameMap['div']
+
+  createEffect(() => props.colors, (value) => controller.setColors(value))
+  createEffect(() => props.speed, (value) => controller.setSpeed(value))
+  createEffect(() => props.text, (value) => controller.setText(value))
+  onSettled(() => {
+    controller.mount(root)
+    return () => {
+      unsubscribe()
+      controller.destroy()
+    }
+  })
+
+  return (
+    <div data-slot="neon-sign" ref={root}>
+      <canvas data-slot="neon-sign-canvas" aria-hidden="true"></canvas>
+      <div data-slot="neon-sign-content">{props.children}</div>
+    </div>
+  )
+}

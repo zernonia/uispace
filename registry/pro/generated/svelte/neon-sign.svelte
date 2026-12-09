@@ -1,0 +1,38 @@
+<script lang="ts">
+  // Generated from registry/pro/neon-sign/neon-sign.spec.mjs: edit the spec, then run `pnpm generate`.
+  // Your words in glowing glass tubes on a brick wall, humming and flickering with light washing the bricks; a click switches it off and it stutters back on.
+  import { onMount, untrack, type Snippet } from 'svelte'
+  import { createNeonSign } from '@uiverse/pro/neon-sign'
+
+  let { colors, speed, text, children }: {
+    colors?: string[]
+    speed?: number
+    text?: string
+    children?: Snippet
+  } = $props()
+
+  const controller = createNeonSign({
+    colors: untrack(() => colors),
+    speed: untrack(() => speed),
+    text: untrack(() => text),
+  })
+  let state = $state.raw(controller.getState())
+  const unsubscribe = controller.subscribe(() => (state = controller.getState()))
+  let root: HTMLElement
+
+  $effect(() => controller.setColors(colors))
+  $effect(() => controller.setSpeed(speed))
+  $effect(() => controller.setText(text))
+  onMount(() => {
+    controller.mount(root)
+    return () => {
+      unsubscribe()
+      controller.destroy()
+    }
+  })
+</script>
+
+<div data-slot="neon-sign" bind:this={root}>
+  <canvas data-slot="neon-sign-canvas" aria-hidden="true"></canvas>
+  <div data-slot="neon-sign-content">{@render children?.()}</div>
+</div>

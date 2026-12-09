@@ -1,0 +1,47 @@
+// Generated from registry/pro/neon-sign/neon-sign.spec.mjs: edit the spec, then run `pnpm generate`.
+// Your words in glowing glass tubes on a brick wall, humming and flickering with light washing the bricks; a click switches it off and it stutters back on.
+// Content: children of <uv-neon-sign>
+import { afterNextRender, ChangeDetectorRef, Component, contentChild, DestroyRef, ElementRef, effect, inject, input, output, signal, TemplateRef } from '@angular/core'
+import { NgTemplateOutlet } from '@angular/common'
+import { createNeonSign } from '@uiverse/pro/neon-sign'
+
+@Component({
+  selector: 'uv-neon-sign',
+  imports: [NgTemplateOutlet],
+  host: { style: 'display: contents' },
+  template: `
+    <div data-slot="neon-sign">
+      <canvas data-slot="neon-sign-canvas" aria-hidden="true"></canvas>
+      <div data-slot="neon-sign-content">
+        <ng-content>
+
+        </ng-content>
+      </div>
+    </div>
+  `,
+})
+export class NeonSign {
+  readonly colors = input<string[]>()
+  readonly speed = input<number>()
+  readonly text = input<string>()
+
+  protected readonly controller = createNeonSign({
+    colors: undefined,
+    speed: undefined,
+    text: undefined,
+  })
+  protected readonly state = signal(this.controller.getState())
+
+  constructor() {
+    const unsubscribe = this.controller.subscribe(() => this.state.set(this.controller.getState()))
+    const host: HTMLElement = inject(ElementRef).nativeElement
+    effect(() => this.controller.setColors(this.colors()))
+    effect(() => this.controller.setSpeed(this.speed()))
+    effect(() => this.controller.setText(this.text()))
+    afterNextRender(() => this.controller.mount(host.querySelector<HTMLElement>('[data-slot="neon-sign"]')!))
+    inject(DestroyRef).onDestroy(() => {
+      unsubscribe()
+      this.controller.destroy()
+    })
+  }
+}

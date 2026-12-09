@@ -299,6 +299,86 @@
     "./jellyfish": {
       "types": "./dist/jellyfish.d.ts",
       "import": "./dist/jellyfish.js"
+    },
+    "./torii-dusk": {
+      "types": "./dist/torii-dusk.d.ts",
+      "import": "./dist/torii-dusk.js"
+    },
+    "./lighthouse": {
+      "types": "./dist/lighthouse.d.ts",
+      "import": "./dist/lighthouse.js"
+    },
+    "./desk-lamp": {
+      "types": "./dist/desk-lamp.d.ts",
+      "import": "./dist/desk-lamp.js"
+    },
+    "./paper-boat": {
+      "types": "./dist/paper-boat.d.ts",
+      "import": "./dist/paper-boat.js"
+    },
+    "./retro-tv": {
+      "types": "./dist/retro-tv.d.ts",
+      "import": "./dist/retro-tv.js"
+    },
+    "./vinyl-player": {
+      "types": "./dist/vinyl-player.d.ts",
+      "import": "./dist/vinyl-player.js"
+    },
+    "./puzzle-cube": {
+      "types": "./dist/puzzle-cube.d.ts",
+      "import": "./dist/puzzle-cube.js"
+    },
+    "./hourglass": {
+      "types": "./dist/hourglass.d.ts",
+      "import": "./dist/hourglass.js"
+    },
+    "./origami-crane": {
+      "types": "./dist/origami-crane.d.ts",
+      "import": "./dist/origami-crane.js"
+    },
+    "./voxel-text": {
+      "types": "./dist/voxel-text.d.ts",
+      "import": "./dist/voxel-text.js"
+    },
+    "./neon-sign": {
+      "types": "./dist/neon-sign.d.ts",
+      "import": "./dist/neon-sign.js"
+    },
+    "./arcade-button": {
+      "types": "./dist/arcade-button.d.ts",
+      "import": "./dist/arcade-button.js"
+    },
+    "./keycaps": {
+      "types": "./dist/keycaps.d.ts",
+      "import": "./dist/keycaps.js"
+    },
+    "./card-fan": {
+      "types": "./dist/card-fan.d.ts",
+      "import": "./dist/card-fan.js"
+    },
+    "./coin-flip": {
+      "types": "./dist/coin-flip.d.ts",
+      "import": "./dist/coin-flip.js"
+    },
+    "./dice-roll": {
+      "types": "./dist/dice-roll.d.ts",
+      "import": "./dist/dice-roll.js"
+    },
+    "./orrery": {
+      "types": "./dist/orrery.d.ts",
+      "import": "./dist/orrery.js"
+    },
+    "./lava-lamp": {
+      "types": "./dist/lava-lamp.d.ts",
+      "import": "./dist/lava-lamp.js"
+    },
+    "./gear-train": {
+      "types": "./dist/gear-train.d.ts",
+      "import": "./dist/gear-train.js"
+    },
+    "./pendulum-wave": {
+      "types": "./dist/pendulum-wave.d.ts",
+      "import": "./dist/pendulum-wave.js"
     }
   },
   "scripts": {

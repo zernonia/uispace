@@ -53,7 +53,7 @@ export function meta(catalog: Entry[], route: Route) {
     case 'ai':
       return { title: 'AI and MCP | uiverse', description: 'Add uiverse components with your AI coding agent: a remote MCP server, Copy for AI on every page, a shadcn-compatible registry and llms.txt.' }
     case 'pricing':
-      return { title: 'Pricing | uiverse', description: 'Free MIT core; Pro adds 70 WebGL and Three.js scenes for $99 once.' }
+      return { title: 'Pricing | uiverse', description: 'Free MIT core; Pro adds 90 WebGL and Three.js scenes for $99 once.' }
     case 'missing':
       return { title: 'Not found | uiverse', description: 'This page does not exist.' }
   }

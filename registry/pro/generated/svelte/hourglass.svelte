@@ -1,0 +1,35 @@
+<script lang="ts">
+  // Generated from registry/pro/hourglass/hourglass.spec.mjs: edit the spec, then run `pnpm generate`.
+  // Sand pouring in a thin stream from one bulb to the other as a pile grows below; a click flips the glass with a spin.
+  import { onMount, untrack, type Snippet } from 'svelte'
+  import { createHourglass } from '@uiverse/pro/hourglass'
+
+  let { colors, speed, children }: {
+    colors?: string[]
+    speed?: number
+    children?: Snippet
+  } = $props()
+
+  const controller = createHourglass({
+    colors: untrack(() => colors),
+    speed: untrack(() => speed),
+  })
+  let state = $state.raw(controller.getState())
+  const unsubscribe = controller.subscribe(() => (state = controller.getState()))
+  let root: HTMLElement
+
+  $effect(() => controller.setColors(colors))
+  $effect(() => controller.setSpeed(speed))
+  onMount(() => {
+    controller.mount(root)
+    return () => {
+      unsubscribe()
+      controller.destroy()
+    }
+  })
+</script>
+
+<div data-slot="hourglass" bind:this={root}>
+  <canvas data-slot="hourglass-canvas" aria-hidden="true"></canvas>
+  <div data-slot="hourglass-content">{@render children?.()}</div>
+</div>

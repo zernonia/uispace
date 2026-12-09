@@ -1,0 +1,39 @@
+// Generated from registry/pro/coin-flip/coin-flip.spec.mjs: edit the spec, then run `pnpm generate`.
+// A heavy gold coin spinning on its edge on a dark table; a click tosses it high and it tumbles, lands and settles.
+import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
+import type { JSX } from '@solidjs/web'
+import { createCoinFlip } from '@uiverse/pro/coin-flip'
+
+export interface CoinFlipProps {
+  colors?: string[]
+  speed?: number
+
+  children?: JSX.Element
+}
+
+export function CoinFlip(props: CoinFlipProps) {
+  const controller = createCoinFlip({
+    colors: props.colors,
+    speed: props.speed,
+  })
+  const [state, setState] = createSignal(controller.getState())
+  const unsubscribe = controller.subscribe(() => setState(controller.getState()))
+  let root!: HTMLElementTagNameMap['div']
+
+  createEffect(() => props.colors, (value) => controller.setColors(value))
+  createEffect(() => props.speed, (value) => controller.setSpeed(value))
+  onSettled(() => {
+    controller.mount(root)
+    return () => {
+      unsubscribe()
+      controller.destroy()
+    }
+  })
+
+  return (
+    <div data-slot="coin-flip" ref={root}>
+      <canvas data-slot="coin-flip-canvas" aria-hidden="true"></canvas>
+      <div data-slot="coin-flip-content">{props.children}</div>
+    </div>
+  )
+}

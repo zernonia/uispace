@@ -5,9 +5,11 @@ const FAMILIES = {
   fluid: ['glass-blob', 'ferrofluid', 'liquid-chrome', 'ink-smoke', 'metaballs', 'silk', 'ocean', 'caustics', 'rain-glass', 'bubbles', 'jelly-cube', 'cloth-flag', 'jellyfish'],
   light: ['plasma', 'plasma-ball', 'flames', 'god-rays', 'light-ribbons', 'fireflies', 'aurora', 'cursor-trail', 'neon-rings', 'lanterns'],
   pattern: ['voronoi', 'truchet', 'hex-grid', 'kaleidoscope', 'julia-fractal', 'topography', 'flow-lines', 'wave-lines', 'dither-gradient', 'halftone', 'dot-field', 'gradient-mesh'],
-  object: ['crystal', 'iridescent-knot', 'dna-helix', 'breathing-sphere', 'orb', 'hologram-card', 'particle-morph', 'particle-text', 'glass-cubes', 'shatter-sphere', 'sound-sphere', 'gel-button', 'snow-globe'],
+  object: ['crystal', 'iridescent-knot', 'dna-helix', 'breathing-sphere', 'orb', 'hologram-card', 'particle-morph', 'particle-text', 'glass-cubes', 'shatter-sphere', 'sound-sphere', 'snow-globe'],
   retro: ['synth-terrain', 'neon-grid', 'code-rain', 'bar-field', 'ripple-rings', 'voxel-wave', 'point-wave'],
-  world: ['horizon-sun', 'sand-dunes', 'isometric-city', 'tornado', 'bird-flock', 'sakura'],
+  world: ['horizon-sun', 'sand-dunes', 'isometric-city', 'tornado', 'bird-flock', 'sakura', 'torii-dusk', 'lighthouse', 'paper-boat', 'origami-crane'],
+  craft: ['desk-lamp', 'retro-tv', 'vinyl-player', 'puzzle-cube', 'hourglass', 'coin-flip', 'dice-roll', 'orrery', 'lava-lamp', 'gear-train', 'pendulum-wave', 'card-fan'],
+  interface: ['arcade-button', 'keycaps', 'gel-button', 'voxel-text', 'neon-sign'],
 }
 const familyOf = (slug) => Object.values(FAMILIES).find((f) => f.includes(slug)) ?? []
 const PAIRS = {
@@ -18,13 +20,15 @@ const PAIRS = {
   object: ['tilt-card', 'card', 'button', 'badge'],
   retro: ['terminal', 'typewriter', 'button', 'scramble-text'],
   world: ['hero-waitlist', 'text-reveal', 'button', 'announcement'],
+  craft: ['tilt-card', 'card', 'button', 'text-reveal'],
+  interface: ['button', 'cta-banner', 'hero-centered', 'kbd'],
 }
 const PALETTE = "['#22d3ee', '#a78bfa', '#f472b6']"
 
 /**
  * @param {string} slug
  * @param {string[]} intro
- * @param {{ prop?: 'colors' | 'color' | 'none', speed?: boolean, demo?: boolean, faq?: [string, string][], keys?: [string, string][] }} o
+ * @param {{ props?: Record<string, [string, string]>, prop?: 'colors' | 'color' | 'none', speed?: boolean, demo?: boolean, faq?: [string, string][], keys?: [string, string][] }} o
  */
 function scene(slug, intro, o = {}) {
   const prop = o.prop ?? 'colors'
@@ -34,6 +38,7 @@ function scene(slug, intro, o = {}) {
   if (prop === 'colors') props.colors = ['theme', 'Up to three CSS colours. Without them the scene uses the theme’s primary colour and two partners.']
   if (prop === 'color') props.color = ['theme', 'One CSS colour; defaults to the theme’s primary colour.']
   if (speed) props.speed = ['1', '1 is the designed pace; 0 holds still while the pointer still answers.']
+  Object.assign(props, o.props ?? {})
   const demos = []
   if (o.demo !== false) {
     if (prop === 'colors') demos.push({ id: 'colors', name: 'Custom colours', text: 'Three colours of your own instead of the theme.', props: { colors: PALETTE } })
@@ -130,4 +135,24 @@ export default {
   sakura: scene('sakura', ['Cherry blossom petals tumbling down through soft spring light, each curling and turning as it falls.', 'The pointer’s breeze blows them aside; a click sends a gust through the whole air.']),
   'voxel-wave': scene('voxel-wave', ['A grid of little cubes rising and falling in a slow wave, shaded like a field of breathing pixels.', 'Cubes jump under the pointer, and a click drops a ripple that rolls outward across the grid.']),
   jellyfish: scene('jellyfish', ['Translucent jellyfish pulsing through deep water under shafts of light, their bells contracting to push them along while long tentacles trail behind.', 'They drift toward the pointer; a click makes them all pulse at once.']),
+  'torii-dusk': scene('torii-dusk', ['A vermilion shrine gate standing in still water at dusk: mist low on the surface, the gate reflected in the ripples, paper lanterns drifting past and the moon rising over distant hills.', 'The pointer swings the view around the gate; a click lights the lanterns brighter.']),
+  lighthouse: scene('lighthouse', ['A striped lighthouse on a rock at night, its beam sweeping through sea spray over a rolling dark sea and catching the waves where it lands.', 'The pointer turns the view; a click flashes the lamp.']),
+  'desk-lamp': scene('desk-lamp', ['An articulated desk lamp that turns its head to watch the pointer, its warm cone of light following across a wooden desk. Left alone, it looks around on its own.', 'A click switches it off and back on, with a little nod.']),
+  'paper-boat': scene('paper-boat', ['A folded paper boat bobbing on a rainy puddle, rings spreading wherever drops land and the sky reflected in the water.', 'Rain falls harder under the pointer; a click drops a big splash that rocks the boat.']),
+  'retro-tv': scene('retro-tv', ['A chunky wood-panelled television on a side table, rabbit ears and all. Its curved screen shows colour bars, a slow plasma or a bouncing logo, with scanlines and a rolling bar, and lights the wall behind.', 'The pointer turns the set; a click changes the channel through a burst of static.']),
+  'vinyl-player': scene('vinyl-player', ['A turntable seen from above at an angle: the record’s grooves catch a sheen that stays put as it spins, and the label turns underneath.', 'A click lifts the tonearm and the platter winds down, or drops it and spins back up. The pointer tilts the deck.']),
+  'puzzle-cube': scene('puzzle-cube', ['A 3×3 twisty puzzle cube in your colours, turning one layer at a time on its own with eased quarter turns.', 'The pointer turns the whole cube; a click twists the next layer straight away, and holding twists faster.']),
+  hourglass: scene('hourglass', ['An hourglass in a wooden frame, sand pouring in a thin stream from the top bulb as a pile grows in the bottom.', 'A click flips it over with a spin and the sand runs again.']),
+  'origami-crane': scene('origami-crane', ['A folded paper crane gliding in slow circles against a soft paper sky, wings beating, with a few small cranes passing far behind.', 'The pointer tilts its flight; holding down makes it flap harder and climb.']),
+  'voxel-text': scene('voxel-text', ['Your word built from little glossy blocks that tumble in from all directions and lock into place, coloured along the word.', 'The pointer pushes blocks out of the word like a magnet; a click blows it apart and it rebuilds itself.'], { props: { text: ["'uiverse'", 'The word to build; short words read best.'] }, faq: [['What can I write?', 'Any short text in the `text` prop. It is drawn with the system font and turned into blocks, so it changes instantly when the prop does.']] }),
+  'neon-sign': scene('neon-sign', ['Your words in glowing glass tubes on a brick wall, humming with a faint flicker and washing the bricks with coloured light.', 'A click switches it off and it stutters back on; the glow brightens near the pointer.'], { props: { text: ["'open late'", 'The words on the sign.'] }, faq: [['What can I write?', 'Any short text in the `text` prop; it is drawn in a script face as thin tubes.']] }),
+  'arcade-button': scene('arcade-button', ['A big glossy arcade button in a brushed metal bezel. It lifts a touch toward the pointer, sinks with a springy click, and a ring of light runs out across the floor.', 'Put a real button or link on top as content so it is focusable and labelled.']),
+  keycaps: scene('keycaps', ['A slice of a mechanical keyboard with tapered caps and glowing legends. Keys sink as the pointer passes over them and spring back up.', 'A click sends a ripple of keypresses across the whole board.']),
+  'card-fan': scene('card-fan', ['A hand of glossy cards fanned out in 3D, each face marked in a colour from along your palette and a patterned back.', 'The card under the pointer rises out of the fan and turns toward you; a click riffles the hand into a new order.']),
+  'coin-flip': scene('coin-flip', ['A heavy gold coin with a reeded edge and a star on its face, spinning on its edge on a dark table and wobbling as it slows.', 'A click tosses it high; it tumbles, lands with a bounce and settles.']),
+  'dice-roll': scene('dice-roll', ['Two dice with rounded corners on a felt tray framed in wood.', 'A click throws them: they tumble across the felt, bounce off the rim and settle flat on a random face. The pointer tilts the tray a little.']),
+  orrery: scene('orrery', ['A brass clockwork model of a solar system: planets on arms around a glowing sun, each at its own pace, with fine orbit rings and a ringed giant on the outside.', 'The pointer tilts the model; a click winds it up and the planets race round before slowing back.']),
+  'lava-lamp': scene('lava-lamp', ['A retro lava lamp: glowing wax rises in blobs, stretches, splits and sinks again inside the glass, ray-marched each frame so the blobs really merge.', 'The pointer warms the wax so it rises faster; a click sends up one big blob.']),
+  'gear-train': scene('gear-train', ['Brass and steel gears meshing on a dark brushed plate, each turning at the speed its tooth count demands and in the opposite direction to its neighbour.', 'The pointer drives the train, faster near the middle; a click reverses it.']),
+  'pendulum-wave': scene('pendulum-wave', ['A row of pendulums of slightly different lengths swinging together. They drift in and out of step, making snakes, waves and apparent chaos, then line up again every forty seconds.', 'The pointer tilts the frame; a click lets them all go again from one side.']),
 }

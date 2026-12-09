@@ -1,0 +1,32 @@
+'use client'
+// Generated from registry/pro/coin-flip/coin-flip.spec.mjs: edit the spec, then run `pnpm generate`.
+// A heavy gold coin spinning on its edge on a dark table; a click tosses it high and it tumbles, lands and settles.
+import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from 'react'
+import { createCoinFlip } from '@uiverse/pro/coin-flip'
+
+export interface CoinFlipProps {
+  colors?: string[]
+  speed?: number
+
+  children?: ReactNode
+}
+
+export function CoinFlip(props: CoinFlipProps) {
+  const [controller] = useState(() => createCoinFlip({ colors: props.colors, speed: props.speed }))
+  const state = useSyncExternalStore(controller.subscribe, controller.getState, controller.getState)
+  const root = useRef<HTMLElementTagNameMap['div']>(null)
+
+  useEffect(() => controller.setColors(props.colors), [controller, props.colors])
+  useEffect(() => controller.setSpeed(props.speed), [controller, props.speed])
+  useEffect(() => {
+    controller.mount(root.current!)
+    return () => controller.destroy()
+  }, [controller])
+
+  return (
+    <div data-slot="coin-flip" ref={root}>
+      <canvas data-slot="coin-flip-canvas" aria-hidden="true"></canvas>
+      <div data-slot="coin-flip-content">{props.children}</div>
+    </div>
+  )
+}

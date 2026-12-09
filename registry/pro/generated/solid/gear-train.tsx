@@ -1,0 +1,39 @@
+// Generated from registry/pro/gear-train/gear-train.spec.mjs: edit the spec, then run `pnpm generate`.
+// Brass and steel gears meshing on a dark plate, each turning at the speed its teeth demand; the pointer drives them and a click reverses the train.
+import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
+import type { JSX } from '@solidjs/web'
+import { createGearTrain } from '@uiverse/pro/gear-train'
+
+export interface GearTrainProps {
+  colors?: string[]
+  speed?: number
+
+  children?: JSX.Element
+}
+
+export function GearTrain(props: GearTrainProps) {
+  const controller = createGearTrain({
+    colors: props.colors,
+    speed: props.speed,
+  })
+  const [state, setState] = createSignal(controller.getState())
+  const unsubscribe = controller.subscribe(() => setState(controller.getState()))
+  let root!: HTMLElementTagNameMap['div']
+
+  createEffect(() => props.colors, (value) => controller.setColors(value))
+  createEffect(() => props.speed, (value) => controller.setSpeed(value))
+  onSettled(() => {
+    controller.mount(root)
+    return () => {
+      unsubscribe()
+      controller.destroy()
+    }
+  })
+
+  return (
+    <div data-slot="gear-train" ref={root}>
+      <canvas data-slot="gear-train-canvas" aria-hidden="true"></canvas>
+      <div data-slot="gear-train-content">{props.children}</div>
+    </div>
+  )
+}

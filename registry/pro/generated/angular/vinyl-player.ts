@@ -1,0 +1,44 @@
+// Generated from registry/pro/vinyl-player/vinyl-player.spec.mjs: edit the spec, then run `pnpm generate`.
+// A turntable with grooves catching a moving sheen as the record spins; a click lifts or drops the tonearm and the platter spins up or winds down.
+// Content: children of <uv-vinyl-player>
+import { afterNextRender, ChangeDetectorRef, Component, contentChild, DestroyRef, ElementRef, effect, inject, input, output, signal, TemplateRef } from '@angular/core'
+import { NgTemplateOutlet } from '@angular/common'
+import { createVinylPlayer } from '@uiverse/pro/vinyl-player'
+
+@Component({
+  selector: 'uv-vinyl-player',
+  imports: [NgTemplateOutlet],
+  host: { style: 'display: contents' },
+  template: `
+    <div data-slot="vinyl-player">
+      <canvas data-slot="vinyl-player-canvas" aria-hidden="true"></canvas>
+      <div data-slot="vinyl-player-content">
+        <ng-content>
+
+        </ng-content>
+      </div>
+    </div>
+  `,
+})
+export class VinylPlayer {
+  readonly colors = input<string[]>()
+  readonly speed = input<number>()
+
+  protected readonly controller = createVinylPlayer({
+    colors: undefined,
+    speed: undefined,
+  })
+  protected readonly state = signal(this.controller.getState())
+
+  constructor() {
+    const unsubscribe = this.controller.subscribe(() => this.state.set(this.controller.getState()))
+    const host: HTMLElement = inject(ElementRef).nativeElement
+    effect(() => this.controller.setColors(this.colors()))
+    effect(() => this.controller.setSpeed(this.speed()))
+    afterNextRender(() => this.controller.mount(host.querySelector<HTMLElement>('[data-slot="vinyl-player"]')!))
+    inject(DestroyRef).onDestroy(() => {
+      unsubscribe()
+      this.controller.destroy()
+    })
+  }
+}

@@ -1,0 +1,39 @@
+// Generated from registry/pro/desk-lamp/desk-lamp.spec.mjs: edit the spec, then run `pnpm generate`.
+// An articulated desk lamp that turns its head to watch the pointer, casting a warm pool of light on the desk; a click switches it off and on.
+import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
+import type { JSX } from '@solidjs/web'
+import { createDeskLamp } from '@uiverse/pro/desk-lamp'
+
+export interface DeskLampProps {
+  colors?: string[]
+  speed?: number
+
+  children?: JSX.Element
+}
+
+export function DeskLamp(props: DeskLampProps) {
+  const controller = createDeskLamp({
+    colors: props.colors,
+    speed: props.speed,
+  })
+  const [state, setState] = createSignal(controller.getState())
+  const unsubscribe = controller.subscribe(() => setState(controller.getState()))
+  let root!: HTMLElementTagNameMap['div']
+
+  createEffect(() => props.colors, (value) => controller.setColors(value))
+  createEffect(() => props.speed, (value) => controller.setSpeed(value))
+  onSettled(() => {
+    controller.mount(root)
+    return () => {
+      unsubscribe()
+      controller.destroy()
+    }
+  })
+
+  return (
+    <div data-slot="desk-lamp" ref={root}>
+      <canvas data-slot="desk-lamp-canvas" aria-hidden="true"></canvas>
+      <div data-slot="desk-lamp-content">{props.children}</div>
+    </div>
+  )
+}

@@ -1,0 +1,10 @@
+<script setup lang="ts">
+// Generated from the spec demo: edit registry spec, then run `pnpm generate`.
+import PaperBoat from '@registry-pro/vue/paper-boat.vue'
+
+
+</script>
+
+<template>
+  <PaperBoat><strong class="pro-label">Make it rain</strong></PaperBoat>
+</template>

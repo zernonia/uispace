@@ -1,0 +1,39 @@
+// Generated from registry/pro/card-fan/card-fan.spec.mjs: edit the spec, then run `pnpm generate`.
+// A hand of glossy cards fanned out in 3D; the card under the pointer rises toward you and a click riffles them into a new order.
+import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
+import type { JSX } from '@solidjs/web'
+import { createCardFan } from '@uiverse/pro/card-fan'
+
+export interface CardFanProps {
+  colors?: string[]
+  speed?: number
+
+  children?: JSX.Element
+}
+
+export function CardFan(props: CardFanProps) {
+  const controller = createCardFan({
+    colors: props.colors,
+    speed: props.speed,
+  })
+  const [state, setState] = createSignal(controller.getState())
+  const unsubscribe = controller.subscribe(() => setState(controller.getState()))
+  let root!: HTMLElementTagNameMap['div']
+
+  createEffect(() => props.colors, (value) => controller.setColors(value))
+  createEffect(() => props.speed, (value) => controller.setSpeed(value))
+  onSettled(() => {
+    controller.mount(root)
+    return () => {
+      unsubscribe()
+      controller.destroy()
+    }
+  })
+
+  return (
+    <div data-slot="card-fan" ref={root}>
+      <canvas data-slot="card-fan-canvas" aria-hidden="true"></canvas>
+      <div data-slot="card-fan-content">{props.children}</div>
+    </div>
+  )
+}

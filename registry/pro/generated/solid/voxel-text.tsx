@@ -1,0 +1,42 @@
+// Generated from registry/pro/voxel-text/voxel-text.spec.mjs: edit the spec, then run `pnpm generate`.
+// Your word built from glossy blocks that tumble in and lock into place; the pointer pushes blocks aside and a click blows the word apart.
+import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
+import type { JSX } from '@solidjs/web'
+import { createVoxelText } from '@uiverse/pro/voxel-text'
+
+export interface VoxelTextProps {
+  colors?: string[]
+  speed?: number
+  text?: string
+
+  children?: JSX.Element
+}
+
+export function VoxelText(props: VoxelTextProps) {
+  const controller = createVoxelText({
+    colors: props.colors,
+    speed: props.speed,
+    text: props.text,
+  })
+  const [state, setState] = createSignal(controller.getState())
+  const unsubscribe = controller.subscribe(() => setState(controller.getState()))
+  let root!: HTMLElementTagNameMap['div']
+
+  createEffect(() => props.colors, (value) => controller.setColors(value))
+  createEffect(() => props.speed, (value) => controller.setSpeed(value))
+  createEffect(() => props.text, (value) => controller.setText(value))
+  onSettled(() => {
+    controller.mount(root)
+    return () => {
+      unsubscribe()
+      controller.destroy()
+    }
+  })
+
+  return (
+    <div data-slot="voxel-text" ref={root}>
+      <canvas data-slot="voxel-text-canvas" aria-hidden="true"></canvas>
+      <div data-slot="voxel-text-content">{props.children}</div>
+    </div>
+  )
+}

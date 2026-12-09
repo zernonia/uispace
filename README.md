@@ -133,7 +133,7 @@ in particles that scatter from the pointer and re-form into the next word), **gl
 **dot field** (dots that swell near the pointer; clicks send ripples), **wave lines**,
 **orb**, **halftone**, **cursor trail** and **starfield** (hold to warp).
 
-Sixty more are Three.js shader scenes (`src/three/effect.ts` owns the renderer, camera,
+Eighty more are Three.js scenes (`src/three/effect.ts` owns the renderer, camera,
 theme palette, eased pointer / hover / press and disposal; each component describes only
 its scene and GLSL): **glass blob**, **iridescent knot**, **particle morph** (click for the
 next shape), **synth terrain**, **silk**, **warp tunnel**, **crystal**, **galaxy**,
@@ -146,7 +146,12 @@ and **DNA helix**, then **black hole**, **code rain**, **topography**, **firefli
 fuller scenes: **horizon sun**, **sand dunes**, **point wave**, **glass cubes**, **cloth flag**,
 **gel button**, **ringed planet**, **jelly cube**, **tornado**, **snow globe** (click to shake),
 **constellation**, **shatter sphere** (click to break), **sound sphere**, **bird flock**,
-**lanterns**, **isometric city**, **neon rings**, **sakura**, **voxel wave** and **jellyfish**. All take `colors` (up to three, default the theme's primary and two
+**lanterns**, **isometric city**, **neon rings**, **sakura**, **voxel wave** and **jellyfish**; and
+composed scenes built from geometry and the shared `three/shade` material: **torii at dusk**, **lighthouse**,
+**desk lamp** (watches the pointer), **paper boat**, **retro TV**, **vinyl player**, **puzzle cube**,
+**hourglass** (click to flip), **origami crane**, **voxel text** and **neon sign** (both take `text`),
+**arcade button**, **keycaps**, **card fan**, **coin flip**, **dice roll**, **orrery**, **lava lamp**,
+**gear train** and **pendulum wave**. All take `colors` (up to three, default the theme's primary and two
 partners) and `speed`.
 
 Every Pro component shares one runtime (`gl.ts`): DPR sizing, frames only while on screen,

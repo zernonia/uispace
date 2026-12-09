@@ -1,0 +1,8 @@
+// Generated from the spec demo: edit registry spec, then run `pnpm generate`.
+import { Keycaps } from '@registry-pro/solid/keycaps'
+
+export function Example() {
+  return (
+    <Keycaps><strong class="pro-label">Type something</strong></Keycaps>
+  )
+}

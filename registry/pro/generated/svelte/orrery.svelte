@@ -1,0 +1,35 @@
+<script lang="ts">
+  // Generated from registry/pro/orrery/orrery.spec.mjs: edit the spec, then run `pnpm generate`.
+  // A brass clockwork solar system with planets on arms turning around a glowing sun; the pointer tilts it and a click winds it up.
+  import { onMount, untrack, type Snippet } from 'svelte'
+  import { createOrrery } from '@uiverse/pro/orrery'
+
+  let { colors, speed, children }: {
+    colors?: string[]
+    speed?: number
+    children?: Snippet
+  } = $props()
+
+  const controller = createOrrery({
+    colors: untrack(() => colors),
+    speed: untrack(() => speed),
+  })
+  let state = $state.raw(controller.getState())
+  const unsubscribe = controller.subscribe(() => (state = controller.getState()))
+  let root: HTMLElement
+
+  $effect(() => controller.setColors(colors))
+  $effect(() => controller.setSpeed(speed))
+  onMount(() => {
+    controller.mount(root)
+    return () => {
+      unsubscribe()
+      controller.destroy()
+    }
+  })
+</script>
+
+<div data-slot="orrery" bind:this={root}>
+  <canvas data-slot="orrery-canvas" aria-hidden="true"></canvas>
+  <div data-slot="orrery-content">{@render children?.()}</div>
+</div>

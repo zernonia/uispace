@@ -1,0 +1,15 @@
+// Generated from the spec demo: edit registry spec, then run `pnpm generate`.
+import { definePaperBoat, type PaperBoatElement } from '@registry-pro/web/paper-boat'
+
+export function mount(root: HTMLElement) {
+  definePaperBoat()
+
+  const el = document.createElement('uv-paper-boat') as PaperBoatElement
+  el.innerHTML = "<strong class=\"pro-label\">Make it rain</strong>"
+  const apply = () => {
+    // no props
+  }
+  apply()
+
+  root.append(el)
+}
