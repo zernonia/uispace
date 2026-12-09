@@ -28,11 +28,17 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap">
 </head>
 <body>
+<header class="mobile-bar">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true"></span>uiverse</a>
+  <button type="button" class="mobile-search" id="mobile-search" aria-label="Search components"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
+  <button type="button" class="menu-toggle" id="menu-toggle" aria-label="Open navigation" aria-controls="side" aria-expanded="false"></button>
+</header>
+<div class="side-backdrop" id="side-backdrop" hidden></div>
 <div class="app">
   <aside class="side" id="side"></aside>
   <main class="main" id="view" data-route=""></main>
 </div>
-<button type="button" class="menu-toggle" id="menu-toggle" aria-label="Open navigation" aria-expanded="false"></button>
+
 <div class="log" id="log" role="status"></div>
 <script type="module" src="/src/app.ts"></script>
 </body>

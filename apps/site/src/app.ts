@@ -756,19 +756,33 @@ matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => {
 addEventListener('keydown', (e) => {
   if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
     e.preventDefault()
-    document.body.classList.add('menu-open')
+    if (matchMedia('(max-width: 900px)').matches) setMenu(true)
     $<HTMLInputElement>('#side-search')?.focus()
   }
 })
 
+// Small screens: the sidebar is a drawer behind the menu button, over a backdrop that closes it;
+// the page behind doesn't scroll while it is open.
 const menu = document.getElementById('menu-toggle')!
-const closeMenu = () => {
-  document.body.classList.remove('menu-open')
-  menu.setAttribute('aria-expanded', 'false')
-}
-menu.addEventListener('click', () => {
-  const open = document.body.classList.toggle('menu-open')
+const backdrop = document.getElementById('side-backdrop')!
+const setMenu = (open: boolean) => {
+  document.body.classList.toggle('menu-open', open)
   menu.setAttribute('aria-expanded', String(open))
+  menu.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation')
+  backdrop.hidden = !open
+}
+const closeMenu = () => setMenu(false)
+menu.addEventListener('click', () => setMenu(!document.body.classList.contains('menu-open')))
+backdrop.addEventListener('click', closeMenu)
+addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && document.body.classList.contains('menu-open')) {
+    closeMenu()
+    menu.focus()
+  }
+})
+document.getElementById('mobile-search')?.addEventListener('click', () => {
+  setMenu(true)
+  $<HTMLInputElement>('#side-search')?.focus()
 })
 
 // ---------------------------------------------------------------- start

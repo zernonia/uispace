@@ -1677,7 +1677,7 @@ h1.with-icon {
   }
 
   & .side,
-  & .menu-toggle {
+  & .mobile-bar {
     display: none;
   }
 
@@ -1740,7 +1740,8 @@ h1.with-icon {
 }
 
 /* ---------------------------------------------------------------- mobile */
-.menu-toggle {
+.mobile-bar,
+.side-backdrop {
   display: none;
 }
 
@@ -1749,45 +1750,118 @@ h1.with-icon {
     grid-template-columns: 1fr;
   }
 
+  /* A slim bar: the brand, search and the menu, always in reach. */
+  .mobile-bar {
+    position: sticky;
+    top: 0;
+    z-index: 49;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    height: 54px;
+    padding: 0 10px 0 16px;
+    border-bottom: 1px solid var(--line);
+    background: color-mix(in oklab, var(--bg) 82%, transparent);
+    backdrop-filter: blur(14px) saturate(1.4);
+
+    & .brand {
+      margin-right: auto;
+    }
+  }
+
+  .mobile-search,
+  .menu-toggle {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    border: 0;
+    border-radius: 10px;
+    background: none;
+    color: var(--text);
+    cursor: pointer;
+
+    &:active {
+      background: var(--sunk);
+    }
+  }
+
+  .mobile-search svg {
+    width: 19px;
+    height: 19px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+  }
+
+  .menu-toggle::before {
+    content: "";
+    width: 18px;
+    height: 11px;
+    border-block: 1.6px solid currentColor;
+    background: linear-gradient(currentColor, currentColor) center / 100% 1.6px no-repeat;
+    transition: rotate 220ms ease;
+  }
+
+  .menu-open .menu-toggle::before {
+    height: 1.6px;
+    border: 0;
+    background: currentColor;
+    rotate: 45deg;
+  }
+
+  .menu-open .menu-toggle::after {
+    content: "";
+    position: absolute;
+    width: 18px;
+    height: 1.6px;
+    background: currentColor;
+    rotate: -45deg;
+  }
+
+  .menu-toggle {
+    position: relative;
+  }
+
+  /* The drawer: hidden (not just moved) when closed, so no shadow peeks and focus can't land in it. */
   .side {
     position: fixed;
     inset: 0 auto 0 0;
-    z-index: 40;
-    width: min(86vw, 300px);
+    z-index: 50;
+    width: min(86vw, 320px);
+    height: 100dvh;
+    overflow-y: auto;
+    overscroll-behavior: contain;
     translate: -100% 0;
-    transition: translate 260ms cubic-bezier(0.2, 0.8, 0.2, 1);
-    box-shadow: 0 0 60px rgb(0 0 0 / 0.3);
+    visibility: hidden;
+    transition: translate 280ms cubic-bezier(0.2, 0.8, 0.2, 1), visibility 0s linear 280ms;
   }
 
   .menu-open .side {
     translate: 0 0;
+    visibility: visible;
+    box-shadow: 0 0 60px rgb(0 0 0 / 0.3);
+    transition: translate 280ms cubic-bezier(0.2, 0.8, 0.2, 1), visibility 0s;
   }
 
-  .menu-toggle {
+  .side-backdrop:not([hidden]) {
     position: fixed;
-    top: 12px;
-    right: 12px;
-    z-index: 50;
-    display: grid;
-    width: 38px;
-    height: 38px;
-    border: 1px solid var(--line);
-    border-radius: 9px;
-    background: var(--panel);
-    cursor: pointer;
+    inset: 0;
+    z-index: 48;
+    display: block;
+    background: rgb(0 0 0 / 0.35);
+    backdrop-filter: blur(2px);
+    animation: side-fade 220ms ease;
+  }
 
-    &::before {
-      content: "";
-      margin: auto;
-      width: 16px;
-      height: 10px;
-      border-block: 1.5px solid var(--text);
-      background: linear-gradient(var(--text), var(--text)) center / 100% 1.5px no-repeat;
-    }
+  body.menu-open {
+    overflow: hidden;
   }
 
   .page {
-    padding-top: 64px;
+    padding-top: 28px;
   }
 
   .detail-actions {
@@ -1797,23 +1871,59 @@ h1.with-icon {
     grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
   }
 
-  .browse-tools .field-search {
+  /* Categories: one row that scrolls sideways instead of three rows of chips. */
+  .chips {
+    flex-wrap: nowrap;
+    max-width: none;
+    margin-inline: -20px;
+    padding: 2px 20px 6px;
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+    scrollbar-width: none;
+
+    &::-webkit-scrollbar {
+      display: none;
+    }
+
+    & .chip {
+      flex: none;
+      scroll-snap-align: start;
+    }
+  }
+
+  .head-row {
     width: 100%;
   }
 
+  .browse-tools {
+    width: 100%;
+
+    & .field-search {
+      flex: 1;
+      width: auto;
+      min-width: 0;
+    }
+  }
+
   .fw-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px 12px;
-  align-items: center;
-  margin-top: 14px;
-  color: var(--faint);
-  font-size: 13px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 12px;
+    align-items: center;
+    margin-top: 14px;
+    color: var(--faint);
+    font-size: 13px;
+  }
+
+  /* A phone shows blocks at its own width: the preview width switch has nothing to do. */
+  .seg.viewport {
+    display: none;
+  }
 }
 
-
-.browse-tools {
-    width: 100%;
+@keyframes side-fade {
+  from {
+    opacity: 0;
   }
 }
 
@@ -3595,4 +3705,25 @@ kbd {
   zoom: 1;
   translate: calc(-50% + var(--dx, 0px) * var(--s, 0.2)) calc(-50% + var(--dy, 0px) * var(--s, 0.2));
   scale: var(--s, 0.2);
+}
+
+/* On a phone a block or template is shown at the phone's own width: blocks are responsive, so
+   this is what visitors on phones will see, at a size you can read. */
+@media (max-width: 700px) {
+  .detail:is([data-kind="block"], [data-kind="template"]) .stage-preview:not([data-viewport="tablet"]) > .frame,
+  .demo:is([data-kind="block"], [data-kind="template"]) .demo-preview > .frame {
+    width: 100% !important;
+    zoom: 1 !important;
+  }
+}
+
+@media (max-width: 700px) {
+  .stage-preview {
+    min-height: min(52vh, 400px);
+    padding: 28px 14px;
+  }
+
+  .stage {
+    margin-inline: -8px;
+  }
 }
