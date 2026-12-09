@@ -1,0 +1,15 @@
+// Generated from the spec demo: edit registry spec, then run `pnpm generate`.
+import { defineJellyfish, type JellyfishElement } from '@registry-pro/web/jellyfish'
+
+export function mount(root: HTMLElement) {
+  defineJellyfish()
+
+  const el = document.createElement('uv-jellyfish') as JellyfishElement
+  el.innerHTML = "<strong class=\"pro-label\">Follow the glow</strong>"
+  const apply = () => {
+    // no props
+  }
+  apply()
+
+  root.append(el)
+}

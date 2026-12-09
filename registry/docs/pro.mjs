@@ -1,12 +1,13 @@
 // Docs for the Pro scenes (WebGL and Three.js). Shared parts are filled in by `scene()`:
 // prop notes, a colour demo and a slow-motion demo, pairings, and related scenes by family.
 const FAMILIES = {
-  space: ['black-hole', 'galaxy', 'nebula', 'starfield', 'warp-tunnel', 'low-poly-planet', 'globe'],
-  fluid: ['glass-blob', 'ferrofluid', 'liquid-chrome', 'ink-smoke', 'metaballs', 'silk', 'ocean', 'caustics', 'rain-glass', 'bubbles'],
-  light: ['plasma', 'plasma-ball', 'flames', 'god-rays', 'light-ribbons', 'fireflies', 'aurora', 'cursor-trail'],
+  space: ['black-hole', 'galaxy', 'nebula', 'starfield', 'warp-tunnel', 'low-poly-planet', 'globe', 'ringed-planet', 'constellation'],
+  fluid: ['glass-blob', 'ferrofluid', 'liquid-chrome', 'ink-smoke', 'metaballs', 'silk', 'ocean', 'caustics', 'rain-glass', 'bubbles', 'jelly-cube', 'cloth-flag', 'jellyfish'],
+  light: ['plasma', 'plasma-ball', 'flames', 'god-rays', 'light-ribbons', 'fireflies', 'aurora', 'cursor-trail', 'neon-rings', 'lanterns'],
   pattern: ['voronoi', 'truchet', 'hex-grid', 'kaleidoscope', 'julia-fractal', 'topography', 'flow-lines', 'wave-lines', 'dither-gradient', 'halftone', 'dot-field', 'gradient-mesh'],
-  object: ['crystal', 'iridescent-knot', 'dna-helix', 'breathing-sphere', 'orb', 'hologram-card', 'particle-morph', 'particle-text'],
-  retro: ['synth-terrain', 'neon-grid', 'code-rain', 'bar-field', 'ripple-rings'],
+  object: ['crystal', 'iridescent-knot', 'dna-helix', 'breathing-sphere', 'orb', 'hologram-card', 'particle-morph', 'particle-text', 'glass-cubes', 'shatter-sphere', 'sound-sphere', 'gel-button', 'snow-globe'],
+  retro: ['synth-terrain', 'neon-grid', 'code-rain', 'bar-field', 'ripple-rings', 'voxel-wave', 'point-wave'],
+  world: ['horizon-sun', 'sand-dunes', 'isometric-city', 'tornado', 'bird-flock', 'sakura'],
 }
 const familyOf = (slug) => Object.values(FAMILIES).find((f) => f.includes(slug)) ?? []
 const PAIRS = {
@@ -16,6 +17,7 @@ const PAIRS = {
   pattern: ['card', 'button', 'badge', 'spotlight'],
   object: ['tilt-card', 'card', 'button', 'badge'],
   retro: ['terminal', 'typewriter', 'button', 'scramble-text'],
+  world: ['hero-waitlist', 'text-reveal', 'button', 'announcement'],
 }
 const PALETTE = "['#22d3ee', '#a78bfa', '#f472b6']"
 
@@ -106,4 +108,26 @@ export default {
   voronoi: scene('voronoi', ['Living cells with glowing seams. The cell under the pointer lights up, and holding makes them shiver.']),
   'warp-tunnel': scene('warp-tunnel', ['A ribbed tunnel of light rushing toward the viewer. The pointer bends it, and holding goes to warp.']),
   'wave-lines': scene('wave-lines', ['Rows of fine lines that undulate and bunch up around the pointer, like a field of thread.'], { prop: 'color' }),
+  'horizon-sun': scene('horizon-sun', ['A low sun over still water at dusk, the sky banded in your colours and the reflection broken into ripples, with a glitter path under the sun.', 'The sun follows the pointer along the horizon; holding down lets it flare. A calm hero for travel, wellness and launch pages.']),
+  'sand-dunes': scene('sand-dunes', ['Rolling dunes at golden hour, lit low from the side, with fine ripples in the sand and grains streaming off the crests as the camera glides over them.', 'The pointer steers the glide; holding down lifts the wind.']),
+  'point-wave': scene('point-wave', ['A sea of glowing points rolling in waves, seen from just above the surface.', 'A swell rises under the pointer, and each click drops a ring that spreads across the whole field.']),
+  'glass-cubes': scene('glass-cubes', ['A cloud of rounded glass cubes tumbling slowly, catching studio light along their edges and bending the colours behind them.', 'They drift out of the pointer’s way; a click scatters them and they spring back home.']),
+  'cloth-flag': scene('cloth-flag', ['A silk banner in three bands of your colours, pinned to its pole and rippling with soft light across the folds.', 'The pointer sets the wind; holding down gusts.']),
+  'gel-button': scene('gel-button', ['A glossy pill of coloured gel with light swirling inside it, sized to its box, so it works as a big call-to-action behind your label.', 'It swells toward the pointer, squashes when pressed and springs back on release.'], {
+    faq: [['Is it a real button?', 'The scene is decorative. Put a `<button>` (or link) in the default slot so it is focusable and labelled; the gel reacts to the pointer around it.']],
+  }),
+  'ringed-planet': scene('ringed-planet', ['A banded gas giant with a wide ring of dust and ice, the planet’s shadow falling across the far side of the ring, among faint stars.', 'The pointer tilts the view; holding down spins the rings faster.']),
+  'jelly-cube': scene('jelly-cube', ['A translucent gummy cube, lit through like jelly, wobbling gently as it turns.', 'Pressing dents it where the pointer is; letting go makes it jiggle back into shape.']),
+  tornado: scene('tornado', ['Nine thousand specks spiralling up a twisting funnel, narrow at the foot and wide at the top, over a dusty ground.', 'The funnel’s foot follows the pointer; holding down spins it up into a storm.']),
+  'snow-globe': scene('snow-globe', ['A glass globe around a tiny pine forest on a snowy mound, with snow drifting slowly down.', 'Click to shake it: the snow whirls up and settles again. The pointer turns the globe.']),
+  constellation: scene('constellation', ['Stars drifting in depth, joined by faint lines whenever two come close, like a living network.', 'Stars near the pointer light up and link to it; a click sends a pulse rippling out through the web.']),
+  'shatter-sphere': scene('shatter-sphere', ['A faceted sphere of flat-shaded triangles.', 'A click cracks it apart into shards that hang there turning, then pull back together. Shards lift toward the pointer as it passes.']),
+  'sound-sphere': scene('sound-sphere', ['A sphere pulsing to an unheard four-on-the-floor beat, its surface rippling in rings like a speaker cone.', 'It leans toward the pointer and kicks on every click. Good behind music, podcasts and voice AI.']),
+  'bird-flock': scene('bird-flock', ['A murmuration of paper birds wheeling across a dusk sky, each flapping to its own beat.', 'Without the pointer the flock loops a slow figure of eight; with it, the flock gives chase. A click startles it outward.']),
+  lanterns: scene('lanterns', ['Paper sky lanterns rising slowly through the night over a dark hill, each glowing warm and flickering.', 'They drift with the pointer’s breeze; a click releases more from the hill.']),
+  'isometric-city': scene('isometric-city', ['A block of towers seen from above at an angle, their windows lighting up at random as dusk falls, turning slowly.', 'The pointer turns the city; a click sends a wave of lights out from the centre.']),
+  'neon-rings': scene('neon-rings', ['Glowing dashed rings receding into the dark like a tunnel of light, each turning its own way.', 'The tunnel bends toward the pointer; a click sends a pulse of light down it.']),
+  sakura: scene('sakura', ['Cherry blossom petals tumbling down through soft spring light, each curling and turning as it falls.', 'The pointer’s breeze blows them aside; a click sends a gust through the whole air.']),
+  'voxel-wave': scene('voxel-wave', ['A grid of little cubes rising and falling in a slow wave, shaded like a field of breathing pixels.', 'Cubes jump under the pointer, and a click drops a ripple that rolls outward across the grid.']),
+  jellyfish: scene('jellyfish', ['Translucent jellyfish pulsing through deep water under shafts of light, their bells contracting to push them along while long tentacles trail behind.', 'They drift toward the pointer; a click makes them all pulse at once.']),
 }

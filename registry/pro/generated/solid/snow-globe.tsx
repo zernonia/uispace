@@ -1,0 +1,39 @@
+// Generated from registry/pro/snow-globe/snow-globe.spec.mjs: edit the spec, then run `pnpm generate`.
+// A glass globe around a tiny winter forest with snow drifting down; click to shake it and watch the snow settle.
+import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
+import type { JSX } from '@solidjs/web'
+import { createSnowGlobe } from '@uiverse/pro/snow-globe'
+
+export interface SnowGlobeProps {
+  colors?: string[]
+  speed?: number
+
+  children?: JSX.Element
+}
+
+export function SnowGlobe(props: SnowGlobeProps) {
+  const controller = createSnowGlobe({
+    colors: props.colors,
+    speed: props.speed,
+  })
+  const [state, setState] = createSignal(controller.getState())
+  const unsubscribe = controller.subscribe(() => setState(controller.getState()))
+  let root!: HTMLElementTagNameMap['div']
+
+  createEffect(() => props.colors, (value) => controller.setColors(value))
+  createEffect(() => props.speed, (value) => controller.setSpeed(value))
+  onSettled(() => {
+    controller.mount(root)
+    return () => {
+      unsubscribe()
+      controller.destroy()
+    }
+  })
+
+  return (
+    <div data-slot="snow-globe" ref={root}>
+      <canvas data-slot="snow-globe-canvas" aria-hidden="true"></canvas>
+      <div data-slot="snow-globe-content">{props.children}</div>
+    </div>
+  )
+}

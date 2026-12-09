@@ -1,0 +1,39 @@
+// Generated from registry/pro/tornado/tornado.spec.mjs: edit the spec, then run `pnpm generate`.
+// Thousands of specks spiralling up a twisting funnel whose foot follows the pointer; holding spins it into a storm.
+import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
+import type { JSX } from '@solidjs/web'
+import { createTornado } from '@uiverse/pro/tornado'
+
+export interface TornadoProps {
+  colors?: string[]
+  speed?: number
+
+  children?: JSX.Element
+}
+
+export function Tornado(props: TornadoProps) {
+  const controller = createTornado({
+    colors: props.colors,
+    speed: props.speed,
+  })
+  const [state, setState] = createSignal(controller.getState())
+  const unsubscribe = controller.subscribe(() => setState(controller.getState()))
+  let root!: HTMLElementTagNameMap['div']
+
+  createEffect(() => props.colors, (value) => controller.setColors(value))
+  createEffect(() => props.speed, (value) => controller.setSpeed(value))
+  onSettled(() => {
+    controller.mount(root)
+    return () => {
+      unsubscribe()
+      controller.destroy()
+    }
+  })
+
+  return (
+    <div data-slot="tornado" ref={root}>
+      <canvas data-slot="tornado-canvas" aria-hidden="true"></canvas>
+      <div data-slot="tornado-content">{props.children}</div>
+    </div>
+  )
+}

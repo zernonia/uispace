@@ -1,0 +1,39 @@
+// Generated from registry/pro/shatter-sphere/shatter-sphere.spec.mjs: edit the spec, then run `pnpm generate`.
+// A faceted sphere that cracks into turning shards on a click and pulls itself back together; shards lift toward the pointer.
+import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
+import type { JSX } from '@solidjs/web'
+import { createShatterSphere } from '@uiverse/pro/shatter-sphere'
+
+export interface ShatterSphereProps {
+  colors?: string[]
+  speed?: number
+
+  children?: JSX.Element
+}
+
+export function ShatterSphere(props: ShatterSphereProps) {
+  const controller = createShatterSphere({
+    colors: props.colors,
+    speed: props.speed,
+  })
+  const [state, setState] = createSignal(controller.getState())
+  const unsubscribe = controller.subscribe(() => setState(controller.getState()))
+  let root!: HTMLElementTagNameMap['div']
+
+  createEffect(() => props.colors, (value) => controller.setColors(value))
+  createEffect(() => props.speed, (value) => controller.setSpeed(value))
+  onSettled(() => {
+    controller.mount(root)
+    return () => {
+      unsubscribe()
+      controller.destroy()
+    }
+  })
+
+  return (
+    <div data-slot="shatter-sphere" ref={root}>
+      <canvas data-slot="shatter-sphere-canvas" aria-hidden="true"></canvas>
+      <div data-slot="shatter-sphere-content">{props.children}</div>
+    </div>
+  )
+}

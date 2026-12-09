@@ -1,0 +1,8 @@
+<script lang="ts">
+  // Generated from the spec demo: edit registry spec, then run `pnpm generate`.
+  import Jellyfish from '@registry-pro/svelte/jellyfish.svelte'
+
+
+</script>
+
+<Jellyfish><strong class="pro-label">Follow the glow</strong></Jellyfish>

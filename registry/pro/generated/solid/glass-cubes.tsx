@@ -1,0 +1,39 @@
+// Generated from registry/pro/glass-cubes/glass-cubes.spec.mjs: edit the spec, then run `pnpm generate`.
+// Rounded glass cubes tumbling in studio light; they drift away from the pointer and scatter on a click.
+import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
+import type { JSX } from '@solidjs/web'
+import { createGlassCubes } from '@uiverse/pro/glass-cubes'
+
+export interface GlassCubesProps {
+  colors?: string[]
+  speed?: number
+
+  children?: JSX.Element
+}
+
+export function GlassCubes(props: GlassCubesProps) {
+  const controller = createGlassCubes({
+    colors: props.colors,
+    speed: props.speed,
+  })
+  const [state, setState] = createSignal(controller.getState())
+  const unsubscribe = controller.subscribe(() => setState(controller.getState()))
+  let root!: HTMLElementTagNameMap['div']
+
+  createEffect(() => props.colors, (value) => controller.setColors(value))
+  createEffect(() => props.speed, (value) => controller.setSpeed(value))
+  onSettled(() => {
+    controller.mount(root)
+    return () => {
+      unsubscribe()
+      controller.destroy()
+    }
+  })
+
+  return (
+    <div data-slot="glass-cubes" ref={root}>
+      <canvas data-slot="glass-cubes-canvas" aria-hidden="true"></canvas>
+      <div data-slot="glass-cubes-content">{props.children}</div>
+    </div>
+  )
+}

@@ -1,0 +1,8 @@
+<script lang="ts">
+  // Generated from the spec demo: edit registry spec, then run `pnpm generate`.
+  import Tornado from '@registry-pro/svelte/tornado.svelte'
+
+
+</script>
+
+<Tornado><strong class="pro-label">Steer the storm</strong></Tornado>

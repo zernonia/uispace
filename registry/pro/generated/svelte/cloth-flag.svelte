@@ -1,0 +1,35 @@
+<script lang="ts">
+  // Generated from registry/pro/cloth-flag/cloth-flag.spec.mjs: edit the spec, then run `pnpm generate`.
+  // A silk banner pinned to its pole, rippling in a wind the pointer sets; holding down gusts.
+  import { onMount, untrack, type Snippet } from 'svelte'
+  import { createClothFlag } from '@uiverse/pro/cloth-flag'
+
+  let { colors, speed, children }: {
+    colors?: string[]
+    speed?: number
+    children?: Snippet
+  } = $props()
+
+  const controller = createClothFlag({
+    colors: untrack(() => colors),
+    speed: untrack(() => speed),
+  })
+  let state = $state.raw(controller.getState())
+  const unsubscribe = controller.subscribe(() => (state = controller.getState()))
+  let root: HTMLElement
+
+  $effect(() => controller.setColors(colors))
+  $effect(() => controller.setSpeed(speed))
+  onMount(() => {
+    controller.mount(root)
+    return () => {
+      unsubscribe()
+      controller.destroy()
+    }
+  })
+</script>
+
+<div data-slot="cloth-flag" bind:this={root}>
+  <canvas data-slot="cloth-flag-canvas" aria-hidden="true"></canvas>
+  <div data-slot="cloth-flag-content">{@render children?.()}</div>
+</div>

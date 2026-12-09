@@ -219,6 +219,86 @@
     "./ferrofluid": {
       "types": "./dist/ferrofluid.d.ts",
       "import": "./dist/ferrofluid.js"
+    },
+    "./horizon-sun": {
+      "types": "./dist/horizon-sun.d.ts",
+      "import": "./dist/horizon-sun.js"
+    },
+    "./sand-dunes": {
+      "types": "./dist/sand-dunes.d.ts",
+      "import": "./dist/sand-dunes.js"
+    },
+    "./point-wave": {
+      "types": "./dist/point-wave.d.ts",
+      "import": "./dist/point-wave.js"
+    },
+    "./glass-cubes": {
+      "types": "./dist/glass-cubes.d.ts",
+      "import": "./dist/glass-cubes.js"
+    },
+    "./cloth-flag": {
+      "types": "./dist/cloth-flag.d.ts",
+      "import": "./dist/cloth-flag.js"
+    },
+    "./gel-button": {
+      "types": "./dist/gel-button.d.ts",
+      "import": "./dist/gel-button.js"
+    },
+    "./ringed-planet": {
+      "types": "./dist/ringed-planet.d.ts",
+      "import": "./dist/ringed-planet.js"
+    },
+    "./jelly-cube": {
+      "types": "./dist/jelly-cube.d.ts",
+      "import": "./dist/jelly-cube.js"
+    },
+    "./tornado": {
+      "types": "./dist/tornado.d.ts",
+      "import": "./dist/tornado.js"
+    },
+    "./snow-globe": {
+      "types": "./dist/snow-globe.d.ts",
+      "import": "./dist/snow-globe.js"
+    },
+    "./constellation": {
+      "types": "./dist/constellation.d.ts",
+      "import": "./dist/constellation.js"
+    },
+    "./shatter-sphere": {
+      "types": "./dist/shatter-sphere.d.ts",
+      "import": "./dist/shatter-sphere.js"
+    },
+    "./sound-sphere": {
+      "types": "./dist/sound-sphere.d.ts",
+      "import": "./dist/sound-sphere.js"
+    },
+    "./bird-flock": {
+      "types": "./dist/bird-flock.d.ts",
+      "import": "./dist/bird-flock.js"
+    },
+    "./lanterns": {
+      "types": "./dist/lanterns.d.ts",
+      "import": "./dist/lanterns.js"
+    },
+    "./isometric-city": {
+      "types": "./dist/isometric-city.d.ts",
+      "import": "./dist/isometric-city.js"
+    },
+    "./neon-rings": {
+      "types": "./dist/neon-rings.d.ts",
+      "import": "./dist/neon-rings.js"
+    },
+    "./sakura": {
+      "types": "./dist/sakura.d.ts",
+      "import": "./dist/sakura.js"
+    },
+    "./voxel-wave": {
+      "types": "./dist/voxel-wave.d.ts",
+      "import": "./dist/voxel-wave.js"
+    },
+    "./jellyfish": {
+      "types": "./dist/jellyfish.d.ts",
+      "import": "./dist/jellyfish.js"
     }
   },
   "scripts": {

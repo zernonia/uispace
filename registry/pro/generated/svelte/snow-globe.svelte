@@ -1,0 +1,35 @@
+<script lang="ts">
+  // Generated from registry/pro/snow-globe/snow-globe.spec.mjs: edit the spec, then run `pnpm generate`.
+  // A glass globe around a tiny winter forest with snow drifting down; click to shake it and watch the snow settle.
+  import { onMount, untrack, type Snippet } from 'svelte'
+  import { createSnowGlobe } from '@uiverse/pro/snow-globe'
+
+  let { colors, speed, children }: {
+    colors?: string[]
+    speed?: number
+    children?: Snippet
+  } = $props()
+
+  const controller = createSnowGlobe({
+    colors: untrack(() => colors),
+    speed: untrack(() => speed),
+  })
+  let state = $state.raw(controller.getState())
+  const unsubscribe = controller.subscribe(() => (state = controller.getState()))
+  let root: HTMLElement
+
+  $effect(() => controller.setColors(colors))
+  $effect(() => controller.setSpeed(speed))
+  onMount(() => {
+    controller.mount(root)
+    return () => {
+      unsubscribe()
+      controller.destroy()
+    }
+  })
+</script>
+
+<div data-slot="snow-globe" bind:this={root}>
+  <canvas data-slot="snow-globe-canvas" aria-hidden="true"></canvas>
+  <div data-slot="snow-globe-content">{@render children?.()}</div>
+</div>

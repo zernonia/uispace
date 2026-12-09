@@ -1,0 +1,8 @@
+// Generated from the spec demo: edit registry spec, then run `pnpm generate`.
+import { HorizonSun } from '@registry-pro/solid/horizon-sun'
+
+export function Example() {
+  return (
+    <HorizonSun><strong class="pro-label">Chase the sunset</strong></HorizonSun>
+  )
+}
