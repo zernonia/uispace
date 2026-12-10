@@ -100,3 +100,10 @@
 /* A demo's buttons sit apart from the component they drive, not tucked under it. */
 [data-slot="stack"]>[data-slot="controls"]:last-child{margin-top:18px}
 .scene-cycle [data-slot="stack"]>[data-slot="controls"]:last-child{margin-top:0}
+/* A comment whose time has demo buttons: the time stays in the header, the buttons get a row of
+   their own under the comment. */
+.scene-comment>[data-slot="stack"]{display:contents}
+.scene-comment>[data-slot="stack"]>:first-child{align-self:center;color:var(--ui-muted-foreground)}
+.scene-comment>[data-slot="stack"]>[data-slot="controls"]{grid-row:3;grid-column:1/-1;margin-top:12px}
+/* Tool rows that sit above a component (aspect, view) get a little room from it. */
+[data-slot="stack"]>[data-slot="controls"]:first-child:not(:last-child){margin-bottom:6px}
