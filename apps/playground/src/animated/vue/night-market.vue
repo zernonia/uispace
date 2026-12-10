@@ -9,8 +9,8 @@ import FeaturesGrid from '@registry/vue/features-grid.vue'
 import TeamMembers from '@registry/vue/team-members.vue'
 import FaqSplit from '@registry/vue/faq-split.vue'
 import FooterNewsletter from '@registry/vue/footer-newsletter.vue'
-import Lanterns from '@registry-pro/vue/lanterns.vue'
-import Fireflies from '@registry-pro/vue/fireflies.vue'
+import Lanterns from '@registry/vue/lanterns.vue'
+import Fireflies from '@registry/vue/fireflies.vue'
 import { faqs, footer, nav, nights, stalls, traders, theme } from '../template-content/night-market'
 </script>
 

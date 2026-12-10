@@ -8,8 +8,8 @@
   import StatusPage from '@registry/svelte/status-page.svelte'
   import PricingSlider from '@registry/svelte/pricing-slider.svelte'
   import FooterColumns from '@registry/svelte/footer-columns.svelte'
-  import FlowLines from '@registry-pro/svelte/flow-lines.svelte'
-  import Constellation from '@registry-pro/svelte/constellation.svelte'
+  import FlowLines from '@registry/svelte/flow-lines.svelte'
+  import Constellation from '@registry/svelte/constellation.svelte'
   import { examples, footer, incidents, included, integrations, menus, popular, reasons, services, volume, themeStyle } from '../template-content/api-platform'
 </script>
 

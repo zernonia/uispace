@@ -10,7 +10,7 @@ import PricingToggle from './components/uiverse/pricing-toggle.vue'
 import CtaDownload from './components/uiverse/cta-download.vue'
 import FooterNewsletter from './components/uiverse/footer-newsletter.vue'
 import IridescentKnot from './components/uiverse-pro/iridescent-knot.vue'
-import GradientMesh from './components/uiverse-pro/gradient-mesh.vue'
+import GradientMesh from './components/uiverse/gradient-mesh.vue'
 import { footer, menus, plans, platforms, story, studios, tiles, voices, theme } from './content'
 </script>
 

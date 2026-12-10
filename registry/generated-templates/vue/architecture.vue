@@ -8,7 +8,7 @@ import TeamMembers from './components/uiverse/team-members.vue'
 import CareersList from './components/uiverse/careers-list.vue'
 import ContactSplit from './components/uiverse/contact-split.vue'
 import FooterColumns from './components/uiverse/footer-columns.vue'
-import Topography from './components/uiverse-pro/topography.vue'
+import Topography from './components/uiverse/topography.vue'
 import { footer, nav, people, principles, results, roles, ways, theme } from './content'
 </script>
 

@@ -9,7 +9,7 @@ import TeamMembers from '@registry/vue/team-members.vue'
 import CareersList from '@registry/vue/careers-list.vue'
 import ContactSplit from '@registry/vue/contact-split.vue'
 import FooterColumns from '@registry/vue/footer-columns.vue'
-import Topography from '@registry-pro/vue/topography.vue'
+import Topography from '@registry/vue/topography.vue'
 import { footer, nav, people, principles, results, roles, ways, theme } from '../template-content/architecture'
 </script>
 

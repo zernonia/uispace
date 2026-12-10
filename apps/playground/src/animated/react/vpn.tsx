@@ -10,7 +10,7 @@ import { FaqSplit } from '@registry/react/faq-split'
 import { CtaDownload } from '@registry/react/cta-download'
 import { FooterColumns } from '@registry/react/footer-columns'
 import { WarpTunnel } from '@registry-pro/react/warp-tunnel'
-import { NeonGrid } from '@registry-pro/react/neon-grid'
+import { NeonGrid } from '@registry/react/neon-grid'
 import { cards, faqs, footer, menus, plans, platforms, versus, theme } from '../template-content/vpn'
 
 // VPN: Warpline, a fast private VPN: a warp tunnel behind the hero, a comparison, live numbers, plans, answers and a download over a neon grid.

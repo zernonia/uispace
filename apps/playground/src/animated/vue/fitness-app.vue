@@ -10,7 +10,7 @@ import PricingToggle from '@registry/vue/pricing-toggle.vue'
 import CtaDownload from '@registry/vue/cta-download.vue'
 import FooterNewsletter from '@registry/vue/footer-newsletter.vue'
 import Plasma from '@registry-pro/vue/plasma.vue'
-import RippleRings from '@registry-pro/vue/ripple-rings.vue'
+import RippleRings from '@registry/vue/ripple-rings.vue'
 import { coach, feed, footer, incoming, numbers, plans, platforms, screens, theme } from '../template-content/fitness-app'
 </script>
 

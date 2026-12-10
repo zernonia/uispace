@@ -7,8 +7,8 @@ import { FeaturesGrid } from '@registry/solid/features-grid'
 import { TeamMembers } from '@registry/solid/team-members'
 import { FaqSplit } from '@registry/solid/faq-split'
 import { FooterNewsletter } from '@registry/solid/footer-newsletter'
-import { Lanterns } from '@registry-pro/solid/lanterns'
-import { Fireflies } from '@registry-pro/solid/fireflies'
+import { Lanterns } from '@registry/solid/lanterns'
+import { Fireflies } from '@registry/solid/fireflies'
 import { faqs, footer, nav, nights, stalls, traders, theme } from '../template-content/night-market'
 
 // Night market: Lantern Row, a monthly night market by the canal: lanterns rising behind the hero, a countdown to the next night, dates, what is on, the traders and fireflies over the footer.

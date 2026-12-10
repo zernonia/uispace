@@ -1,7 +1,7 @@
 // Horizon sun: a low sun over still water at dusk, its reflection broken into ripples and the
 // sky banded in the theme's colours. The sun follows the pointer along the horizon; holding
 // down lets it flare.
-import { threeEffect, fullscreenShader, type ThreeEffectOptions } from './three/effect'
+import { threeEffect, fullscreenShader, type ThreeEffectOptions } from '@uiverse/scenes/three/effect'
 
 const FRAGMENT = /* glsl */ `
 varying vec2 vUv;

@@ -8,7 +8,7 @@ import { TeamMembers } from '@registry/angular/team-members'
 import { CareersList } from '@registry/angular/careers-list'
 import { ContactSplit } from '@registry/angular/contact-split'
 import { FooterColumns } from '@registry/angular/footer-columns'
-import { Topography } from '@registry-pro/angular/topography'
+import { Topography } from '@registry/angular/topography'
 import { footer, nav, people, principles, results, roles, ways, themeStyle } from '../template-content/architecture'
 
 // Architecture practice: Form & Field, architects in timber: a quiet grey serif page over moving contour lines, a project whose numbers count up, principles that open on hover, the people, open roles and a contact half.

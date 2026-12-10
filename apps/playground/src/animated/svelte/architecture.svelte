@@ -9,7 +9,7 @@
   import CareersList from '@registry/svelte/careers-list.svelte'
   import ContactSplit from '@registry/svelte/contact-split.svelte'
   import FooterColumns from '@registry/svelte/footer-columns.svelte'
-  import Topography from '@registry-pro/svelte/topography.svelte'
+  import Topography from '@registry/svelte/topography.svelte'
   import { footer, nav, people, principles, results, roles, ways, themeStyle } from '../template-content/architecture'
 </script>
 

@@ -1,6 +1,4 @@
 // Types and labels for the catalogue (built at build time by catalog.mjs).
-import { PRO } from '../flags.mjs'
-
 export type Kind = 'ui' | 'block' | 'template' | 'chart' | 'animated' | 'three' | 'webgl' | 'primitive'
 
 export interface Entry {
@@ -13,7 +11,7 @@ export interface Entry {
   category?: string
   /** Templates only: the blocks on the page, top to bottom. */
   blocks?: string[]
-  /** Pro scenes a template's sections sit on. */
+  /** Scenes (open or Pro) a template's sections sit on. */
   scenes?: string[]
   pro: boolean
   added: string
@@ -33,8 +31,8 @@ const ALL_KINDS: { id: Kind; label: string; latest: string; blurb: string }[] = 
   { id: 'animated', label: 'Motion', latest: 'Latest Motion', blurb: 'Springs, gestures and physics: decks, docks, sheets and more.' },
 ]
 
-// The Three.js and WebGL categories are all Pro: they show only with Pro on the site.
-export const KINDS = PRO ? ALL_KINDS : ALL_KINDS.filter((k) => k.id !== 'three' && k.id !== 'webgl')
+// Every category has open entries: the Three.js and WebGL ones from @uiverse/scenes.
+export const KINDS = ALL_KINDS
 
 export const FRAMEWORK_LABELS: Record<string, string> = { react: 'React', vue: 'Vue', svelte: 'Svelte', solid: 'Solid', angular: 'Angular', web: 'Web' }
 

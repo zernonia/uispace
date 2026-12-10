@@ -1,7 +1,7 @@
 // Ocean: open water at dusk, long swells rolling under a low sun, foam on the crests. The
 // pointer moves the sun; holding down whips up the sea.
 import { PlaneGeometry, Mesh } from 'three'
-import { threeEffect, material, type ThreeEffectOptions } from './three/effect'
+import { threeEffect, material, type ThreeEffectOptions } from '@uiverse/scenes/three/effect'
 
 const VERTEX = /* glsl */ `
 uniform float uSwell;

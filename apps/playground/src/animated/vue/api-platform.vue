@@ -8,8 +8,8 @@ import IntegrationsGrid from '@registry/vue/integrations-grid.vue'
 import StatusPage from '@registry/vue/status-page.vue'
 import PricingSlider from '@registry/vue/pricing-slider.vue'
 import FooterColumns from '@registry/vue/footer-columns.vue'
-import FlowLines from '@registry-pro/vue/flow-lines.vue'
-import Constellation from '@registry-pro/vue/constellation.vue'
+import FlowLines from '@registry/vue/flow-lines.vue'
+import Constellation from '@registry/vue/constellation.vue'
 import { examples, footer, incidents, included, integrations, menus, popular, reasons, services, volume, theme } from '../template-content/api-platform'
 </script>
 

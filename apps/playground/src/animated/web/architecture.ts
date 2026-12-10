@@ -7,7 +7,7 @@ import { defineTeamMembers } from '@registry/web/team-members'
 import { defineCareersList } from '@registry/web/careers-list'
 import { defineContactSplit } from '@registry/web/contact-split'
 import { defineFooterColumns } from '@registry/web/footer-columns'
-import { defineTopography } from '@registry-pro/web/topography'
+import { defineTopography } from '@registry/web/topography'
 import { footer, nav, people, principles, results, roles, ways, themeStyle } from '../template-content/architecture'
 
 // Architecture practice: Form & Field, architects in timber: a quiet grey serif page over moving contour lines, a project whose numbers count up, principles that open on hover, the people, open roles and a contact half.

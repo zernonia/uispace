@@ -1,4 +1,4 @@
-import { Aurora } from '@registry-pro/solid/aurora'
+import { Aurora } from '@registry/solid/aurora'
 
 export function Example() {
   return (

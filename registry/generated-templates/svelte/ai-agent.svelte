@@ -11,8 +11,8 @@
   import FaqSearch from './components/uiverse/faq-search.svelte'
   import CtaDownload from './components/uiverse/cta-download.svelte'
   import FooterNewsletter from './components/uiverse/footer-newsletter.svelte'
-  import Galaxy from './components/uiverse-pro/galaxy.svelte'
-  import Nebula from './components/uiverse-pro/nebula.svelte'
+  import Galaxy from './components/uiverse/galaxy.svelte'
+  import Nebula from './components/uiverse/nebula.svelte'
   import { bento, faqs, footer, labs, menus, plans, platforms, steps, versus, voices, themeStyle } from './content'
 </script>
 

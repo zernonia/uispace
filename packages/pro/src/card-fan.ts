@@ -1,8 +1,8 @@
 // Card fan: a hand of glossy cards fanned out in 3D. The card under the pointer rises out of the
 // fan and turns toward you; a click shuffles the hand, the cards riffling into a new order.
 import { Mesh, BoxGeometry, Group, Vector3 } from 'three'
-import { threeEffect, type ThreeEffectOptions } from './three/effect'
-import { shade, backdrop } from './three/shade'
+import { threeEffect, type ThreeEffectOptions } from '@uiverse/scenes/three/effect'
+import { shade, backdrop } from '@uiverse/scenes/three/shade'
 
 const N = 7
 

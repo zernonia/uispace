@@ -9,7 +9,7 @@
   import CheckoutSummary from '@registry/svelte/checkout-summary.svelte'
   import FooterNewsletter from '@registry/svelte/footer-newsletter.svelte'
   import Keycaps from '@registry-pro/svelte/keycaps.svelte'
-  import NeonGrid from '@registry-pro/svelte/neon-grid.svelte'
+  import NeonGrid from '@registry/svelte/neon-grid.svelte'
   import { boards, cart, footer, menus, points, reviews, shipping, versus, themeStyle } from '../template-content/keyboard-shop'
 </script>
 

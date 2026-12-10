@@ -2,7 +2,7 @@
   "name": "@uiverse/pro",
   "version": "0.0.0",
   "private": true,
-  "description": "uiverse Pro: WebGL components. Not open source; moves to the private Pro repo before uiverse goes public.",
+  "description": "uiverse Pro: WebGL and Three.js components built on @uiverse/scenes. Not open source; moves to the private Pro repo before uiverse goes public.",
   "license": "UNLICENSED",
   "type": "module",
   "sideEffects": false,
@@ -14,10 +14,6 @@
     ".": {
       "types": "./dist/index.d.ts",
       "import": "./dist/index.js"
-    },
-    "./aurora": {
-      "types": "./dist/aurora.d.ts",
-      "import": "./dist/aurora.js"
     },
     "./particle-text": {
       "types": "./dist/particle-text.d.ts",
@@ -32,33 +28,13 @@
       "types": "./dist/metaballs.d.ts",
       "import": "./dist/metaballs.js"
     },
-    "./dot-field": {
-      "types": "./dist/dot-field.d.ts",
-      "import": "./dist/dot-field.js"
-    },
-    "./wave-lines": {
-      "types": "./dist/wave-lines.d.ts",
-      "import": "./dist/wave-lines.js"
-    },
     "./orb": {
       "types": "./dist/orb.d.ts",
       "import": "./dist/orb.js"
     },
-    "./halftone": {
-      "types": "./dist/halftone.d.ts",
-      "import": "./dist/halftone.js"
-    },
     "./cursor-trail": {
       "types": "./dist/cursor-trail.d.ts",
       "import": "./dist/cursor-trail.js"
-    },
-    "./starfield": {
-      "types": "./dist/starfield.d.ts",
-      "import": "./dist/starfield.js"
-    },
-    "./shader-background": {
-      "types": "./dist/shader-background.d.ts",
-      "import": "./dist/shader-background.js"
     },
     "./glass-blob": {
       "types": "./dist/glass-blob.d.ts",
@@ -76,10 +52,6 @@
       "types": "./dist/synth-terrain.d.ts",
       "import": "./dist/synth-terrain.js"
     },
-    "./silk": {
-      "types": "./dist/silk.d.ts",
-      "import": "./dist/silk.js"
-    },
     "./warp-tunnel": {
       "types": "./dist/warp-tunnel.d.ts",
       "import": "./dist/warp-tunnel.js"
@@ -88,25 +60,13 @@
       "types": "./dist/crystal.d.ts",
       "import": "./dist/crystal.js"
     },
-    "./galaxy": {
-      "types": "./dist/galaxy.d.ts",
-      "import": "./dist/galaxy.js"
-    },
     "./breathing-sphere": {
       "types": "./dist/breathing-sphere.d.ts",
       "import": "./dist/breathing-sphere.js"
     },
-    "./neon-grid": {
-      "types": "./dist/neon-grid.d.ts",
-      "import": "./dist/neon-grid.js"
-    },
     "./hologram-card": {
       "types": "./dist/hologram-card.d.ts",
       "import": "./dist/hologram-card.js"
-    },
-    "./gradient-mesh": {
-      "types": "./dist/gradient-mesh.d.ts",
-      "import": "./dist/gradient-mesh.js"
     },
     "./caustics": {
       "types": "./dist/caustics.d.ts",
@@ -132,10 +92,6 @@
       "types": "./dist/kaleidoscope.d.ts",
       "import": "./dist/kaleidoscope.js"
     },
-    "./ripple-rings": {
-      "types": "./dist/ripple-rings.d.ts",
-      "import": "./dist/ripple-rings.js"
-    },
     "./dna-helix": {
       "types": "./dist/dna-helix.d.ts",
       "import": "./dist/dna-helix.js"
@@ -147,14 +103,6 @@
     "./code-rain": {
       "types": "./dist/code-rain.d.ts",
       "import": "./dist/code-rain.js"
-    },
-    "./topography": {
-      "types": "./dist/topography.d.ts",
-      "import": "./dist/topography.js"
-    },
-    "./fireflies": {
-      "types": "./dist/fireflies.d.ts",
-      "import": "./dist/fireflies.js"
     },
     "./light-ribbons": {
       "types": "./dist/light-ribbons.d.ts",
@@ -180,17 +128,9 @@
       "types": "./dist/bar-field.d.ts",
       "import": "./dist/bar-field.js"
     },
-    "./nebula": {
-      "types": "./dist/nebula.d.ts",
-      "import": "./dist/nebula.js"
-    },
     "./truchet": {
       "types": "./dist/truchet.d.ts",
       "import": "./dist/truchet.js"
-    },
-    "./flow-lines": {
-      "types": "./dist/flow-lines.d.ts",
-      "import": "./dist/flow-lines.js"
     },
     "./rain-glass": {
       "types": "./dist/rain-glass.d.ts",
@@ -203,10 +143,6 @@
     "./hex-grid": {
       "types": "./dist/hex-grid.d.ts",
       "import": "./dist/hex-grid.js"
-    },
-    "./bubbles": {
-      "types": "./dist/bubbles.d.ts",
-      "import": "./dist/bubbles.js"
     },
     "./ocean": {
       "types": "./dist/ocean.d.ts",
@@ -223,10 +159,6 @@
     "./horizon-sun": {
       "types": "./dist/horizon-sun.d.ts",
       "import": "./dist/horizon-sun.js"
-    },
-    "./sand-dunes": {
-      "types": "./dist/sand-dunes.d.ts",
-      "import": "./dist/sand-dunes.js"
     },
     "./point-wave": {
       "types": "./dist/point-wave.d.ts",
@@ -260,10 +192,6 @@
       "types": "./dist/snow-globe.d.ts",
       "import": "./dist/snow-globe.js"
     },
-    "./constellation": {
-      "types": "./dist/constellation.d.ts",
-      "import": "./dist/constellation.js"
-    },
     "./shatter-sphere": {
       "types": "./dist/shatter-sphere.d.ts",
       "import": "./dist/shatter-sphere.js"
@@ -276,10 +204,6 @@
       "types": "./dist/bird-flock.d.ts",
       "import": "./dist/bird-flock.js"
     },
-    "./lanterns": {
-      "types": "./dist/lanterns.d.ts",
-      "import": "./dist/lanterns.js"
-    },
     "./isometric-city": {
       "types": "./dist/isometric-city.d.ts",
       "import": "./dist/isometric-city.js"
@@ -287,14 +211,6 @@
     "./neon-rings": {
       "types": "./dist/neon-rings.d.ts",
       "import": "./dist/neon-rings.js"
-    },
-    "./sakura": {
-      "types": "./dist/sakura.d.ts",
-      "import": "./dist/sakura.js"
-    },
-    "./voxel-wave": {
-      "types": "./dist/voxel-wave.d.ts",
-      "import": "./dist/voxel-wave.js"
     },
     "./jellyfish": {
       "types": "./dist/jellyfish.d.ts",
@@ -387,7 +303,8 @@
   },
   "dependencies": {
     "@uiverse/core": "workspace:*",
-    "three": "^0.187.0"
+    "three": "^0.187.0",
+    "@uiverse/scenes": "workspace:*"
   },
   "peerDependencies": {
     "@ui-sdk/core": "0.1.0-beta.24"

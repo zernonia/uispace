@@ -9,8 +9,8 @@
   import PricingToggle from './components/uiverse/pricing-toggle.svelte'
   import CtaBanner from './components/uiverse/cta-banner.svelte'
   import FooterNewsletter from './components/uiverse/footer-newsletter.svelte'
-  import WaveLines from './components/uiverse-pro/wave-lines.svelte'
-  import SandDunes from './components/uiverse-pro/sand-dunes.svelte'
+  import WaveLines from './components/uiverse/wave-lines.svelte'
+  import SandDunes from './components/uiverse/sand-dunes.svelte'
   import { coaches, footer, how, lessons, nav, plans, reviews, themeStyle } from './content'
 </script>
 

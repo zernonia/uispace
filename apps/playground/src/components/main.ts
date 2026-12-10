@@ -1,6 +1,7 @@
 // Gallery: every UI SDK component example in one framework at a time (?fw=react),
 // all styled by the single @uiverse/theme stylesheet.
 import '@uiverse/theme'
+import '@uiverse/scenes/styles.css'
 import '@uiverse/pro/styles.css'
 import './demos.css'
 import names from './names.json'

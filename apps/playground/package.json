@@ -27,6 +27,7 @@
     "@uiverse/core": "workspace:*",
     "@uiverse/pro": "workspace:*",
     "@uiverse/react": "workspace:*",
+    "@uiverse/scenes": "workspace:*",
     "@uiverse/solid": "workspace:*",
     "@uiverse/svelte": "workspace:*",
     "@uiverse/theme": "workspace:*",

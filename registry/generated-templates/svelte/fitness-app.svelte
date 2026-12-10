@@ -9,7 +9,7 @@
   import CtaDownload from './components/uiverse/cta-download.svelte'
   import FooterNewsletter from './components/uiverse/footer-newsletter.svelte'
   import Plasma from './components/uiverse-pro/plasma.svelte'
-  import RippleRings from './components/uiverse-pro/ripple-rings.svelte'
+  import RippleRings from './components/uiverse/ripple-rings.svelte'
   import { coach, feed, footer, incoming, numbers, plans, platforms, screens, themeStyle } from './content'
 </script>
 

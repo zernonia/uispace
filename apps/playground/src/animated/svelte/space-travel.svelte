@@ -11,7 +11,7 @@
   import CtaCountdown from '@registry/svelte/cta-countdown.svelte'
   import FooterColumns from '@registry/svelte/footer-columns.svelte'
   import BlackHole from '@registry-pro/svelte/black-hole.svelte'
-  import Starfield from '@registry-pro/svelte/starfield.svelte'
+  import Starfield from '@registry/svelte/starfield.svelte'
   import { compare, footer, journey, launches, menus, numbers, tiers, voices, themeStyle } from '../template-content/space-travel'
 </script>
 

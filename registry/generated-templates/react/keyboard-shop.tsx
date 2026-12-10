@@ -7,7 +7,7 @@ import { ReviewsSummary } from './components/uiverse/reviews-summary'
 import { CheckoutSummary } from './components/uiverse/checkout-summary'
 import { FooterNewsletter } from './components/uiverse/footer-newsletter'
 import { Keycaps } from './components/uiverse-pro/keycaps'
-import { NeonGrid } from './components/uiverse-pro/neon-grid'
+import { NeonGrid } from './components/uiverse/neon-grid'
 import { boards, cart, footer, menus, points, reviews, shipping, versus, theme } from './content'
 
 // Keyboard shop: Keystroke, mechanical keyboards: keycaps tumbling behind a split hero, a mega menu, the shop grid, a comparison, reviews and a one-screen checkout, on a neon grid at the end.

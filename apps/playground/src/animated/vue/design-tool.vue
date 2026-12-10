@@ -11,7 +11,7 @@ import PricingToggle from '@registry/vue/pricing-toggle.vue'
 import CtaDownload from '@registry/vue/cta-download.vue'
 import FooterNewsletter from '@registry/vue/footer-newsletter.vue'
 import IridescentKnot from '@registry-pro/vue/iridescent-knot.vue'
-import GradientMesh from '@registry-pro/vue/gradient-mesh.vue'
+import GradientMesh from '@registry/vue/gradient-mesh.vue'
 import { footer, menus, plans, platforms, story, studios, tiles, voices, theme } from '../template-content/design-tool'
 </script>
 

@@ -1,4 +1,4 @@
-// Docs for the Pro scenes (WebGL and Three.js). Shared parts are filled in by `scene()`:
+// Docs for the WebGL and Three.js scenes, open (@uiverse/scenes) and Pro. Shared parts are filled in by `scene()`:
 // prop notes, a colour demo and a slow-motion demo, pairings, and related scenes by family.
 const FAMILIES = {
   space: ['black-hole', 'galaxy', 'nebula', 'starfield', 'warp-tunnel', 'low-poly-planet', 'globe', 'ringed-planet', 'constellation'],

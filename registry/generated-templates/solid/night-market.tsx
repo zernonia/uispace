@@ -6,8 +6,8 @@ import { FeaturesGrid } from './components/uiverse/features-grid'
 import { TeamMembers } from './components/uiverse/team-members'
 import { FaqSplit } from './components/uiverse/faq-split'
 import { FooterNewsletter } from './components/uiverse/footer-newsletter'
-import { Lanterns } from './components/uiverse-pro/lanterns'
-import { Fireflies } from './components/uiverse-pro/fireflies'
+import { Lanterns } from './components/uiverse/lanterns'
+import { Fireflies } from './components/uiverse/fireflies'
 import { faqs, footer, nav, nights, stalls, traders, theme } from './content'
 
 // Night market: Lantern Row, a monthly night market by the canal: lanterns rising behind the hero, a countdown to the next night, dates, what is on, the traders and fireflies over the footer.

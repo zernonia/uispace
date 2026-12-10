@@ -2,9 +2,9 @@
 // lock into place. The pointer pushes blocks out of the word like a magnet; a click blows the
 // word apart and it rebuilds itself.
 import { InstancedMesh, BoxGeometry, Object3D, Vector3 } from 'three'
-import { threeEffect, type ThreeEffectOptions, type ThreeController } from './three/effect'
-import { shade } from './three/shade'
-import { textCells } from './three/text'
+import { threeEffect, type ThreeEffectOptions, type ThreeController } from '@uiverse/scenes/three/effect'
+import { shade } from '@uiverse/scenes/three/shade'
+import { textCells } from '@uiverse/scenes/three/text'
 
 export interface VoxelTextOptions extends ThreeEffectOptions {
   /** The word to build; short words read best. */

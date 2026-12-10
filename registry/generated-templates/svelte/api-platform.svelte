@@ -7,8 +7,8 @@
   import StatusPage from './components/uiverse/status-page.svelte'
   import PricingSlider from './components/uiverse/pricing-slider.svelte'
   import FooterColumns from './components/uiverse/footer-columns.svelte'
-  import FlowLines from './components/uiverse-pro/flow-lines.svelte'
-  import Constellation from './components/uiverse-pro/constellation.svelte'
+  import FlowLines from './components/uiverse/flow-lines.svelte'
+  import Constellation from './components/uiverse/constellation.svelte'
   import { examples, footer, incidents, included, integrations, menus, popular, reasons, services, volume, themeStyle } from './content'
 </script>
 

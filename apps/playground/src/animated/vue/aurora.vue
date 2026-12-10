@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import Aurora from '@registry-pro/vue/aurora.vue'
+import Aurora from '@registry/vue/aurora.vue'
 </script>
 
 <template>

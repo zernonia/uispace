@@ -8,7 +8,7 @@ import { defineFaqSplit } from './components/uiverse/faq-split'
 import { defineCtaBanner } from './components/uiverse/cta-banner'
 import { defineFooterColumns } from './components/uiverse/footer-columns'
 import { defineBreathingSphere } from './components/uiverse-pro/breathing-sphere'
-import { defineAurora } from './components/uiverse-pro/aurora'
+import { defineAurora } from './components/uiverse/aurora'
 import { faqs, footer, goals, moments, nav, plans, practices, reviews, themeStyle } from './content'
 
 // Meditation app: Still, three-minute meditations: a soft sage page that breathes, with a sphere that rises and settles behind the hero, practices that open as you hover, a welcome flow, reviews, two plans and aurora behind the sign-off.

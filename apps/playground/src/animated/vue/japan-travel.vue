@@ -9,7 +9,7 @@ import ReviewsSummary from '@registry/vue/reviews-summary.vue'
 import ContactSplit from '@registry/vue/contact-split.vue'
 import FooterNewsletter from '@registry/vue/footer-newsletter.vue'
 import ToriiDusk from '@registry-pro/vue/torii-dusk.vue'
-import Sakura from '@registry-pro/vue/sakura.vue'
+import Sakura from '@registry/vue/sakura.vue'
 import { days, departures, footer, nav, reviews, ways, theme } from '../template-content/japan-travel'
 </script>
 

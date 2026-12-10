@@ -8,7 +8,7 @@ import FeaturesBento from '@registry/vue/features-bento.vue'
 import TestimonialsCarousel from '@registry/vue/testimonials-carousel.vue'
 import PricingSingle from '@registry/vue/pricing-single.vue'
 import FooterNewsletter from '@registry/vue/footer-newsletter.vue'
-import Halftone from '@registry-pro/vue/halftone.vue'
+import Halftone from '@registry/vue/halftone.vue'
 import { footer, nav, perks, stories, words, theme } from '../template-content/print-magazine'
 </script>
 

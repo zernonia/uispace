@@ -8,7 +8,7 @@ import { FaqSplit } from './components/uiverse/faq-split'
 import { CtaDownload } from './components/uiverse/cta-download'
 import { FooterColumns } from './components/uiverse/footer-columns'
 import { WarpTunnel } from './components/uiverse-pro/warp-tunnel'
-import { NeonGrid } from './components/uiverse-pro/neon-grid'
+import { NeonGrid } from './components/uiverse/neon-grid'
 import { cards, faqs, footer, menus, plans, platforms, versus, themeStyle } from './content'
 
 // VPN: Warpline, a fast private VPN: a warp tunnel behind the hero, a comparison, live numbers, plans, answers and a download over a neon grid.

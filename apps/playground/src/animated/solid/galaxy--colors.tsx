@@ -1,8 +1,8 @@
 // Generated from the spec demo: edit registry spec, then run `pnpm generate`.
-import { Galaxy } from '@registry-pro/solid/galaxy'
+import { Galaxy } from '@registry/solid/galaxy'
 
 export function Example() {
   return (
-    <Galaxy colors={['#22d3ee', '#a78bfa', '#f472b6']}><strong class="pro-label">Tilt the disc</strong></Galaxy>
+    <Galaxy colors={['#22d3ee', '#a78bfa', '#f472b6']}><strong class="scene-label">Tilt the disc</strong></Galaxy>
   )
 }

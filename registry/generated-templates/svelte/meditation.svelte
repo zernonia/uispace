@@ -10,7 +10,7 @@
   import CtaBanner from './components/uiverse/cta-banner.svelte'
   import FooterColumns from './components/uiverse/footer-columns.svelte'
   import BreathingSphere from './components/uiverse-pro/breathing-sphere.svelte'
-  import Aurora from './components/uiverse-pro/aurora.svelte'
+  import Aurora from './components/uiverse/aurora.svelte'
   import { faqs, footer, goals, moments, nav, plans, practices, reviews, themeStyle } from './content'
 </script>
 

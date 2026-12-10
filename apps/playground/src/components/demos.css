@@ -16,7 +16,7 @@
 .aurora-copy{margin:.25rem 0 0;opacity:.85}
 .tilt-demo{display:grid;gap:4px;width:16rem;aspect-ratio:1.6;padding:20px;color:#fff;border-radius:16px;background:radial-gradient(120% 120% at 0 0,oklch(.7 .16 300),oklch(.45 .18 270))}
 .tilt-demo small{opacity:.8}.tilt-demo strong{font-size:1.4rem;align-self:end}.tilt-demo span{opacity:.8;letter-spacing:.2em}
-.pro-label{font-size:1.25rem;color:#fff;text-shadow:0 1px 10px rgb(0 0 0/.35)}
+.pro-label,.scene-label{font-size:1.25rem;color:#fff;text-shadow:0 1px 10px rgb(0 0 0/.35)}
 .shine-demo{display:grid;gap:4px;padding:18px 22px;min-width:15rem}.shine-demo span{color:var(--ui-muted-foreground);font-size:13px}
 .compare-demo{display:grid;place-items:center;width:20rem;max-width:100%;aspect-ratio:16/10;color:#fff;font-size:1.25rem}
 .compare-demo-before{place-items:center start;padding-inline:1.25rem;background:linear-gradient(135deg,oklch(.55 .02 260),oklch(.35 .02 260))}

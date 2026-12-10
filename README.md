@@ -111,7 +111,9 @@ pages, and Northstar (analytics dashboard, an app layout with a sidebar). A temp
 `pnpm generate` writes the page people copy (`registry/generated-templates/`: one page file that
 sets the brand on its `<main>`, plus `content.ts`) and the live demo, which is the same page.
 
-Twenty more are Pro: pages whose sections sit on live Pro scenes. They are Lumen (AI research
+Forty more sit on live WebGL and Three.js scenes. Eight of them use only open scenes and are free:
+Lumen, Ledgerline, Relay, Form & Field, Pebble, Swell, Lantern Row and Inkwell. The rest are Pro.
+The first twenty: They are Lumen (AI research
 agent, galaxy and nebula), Wavelength (music app, sound sphere), Orbital (space travel, black
 hole and starfield), Ledgerline (fintech, silk and flow lines), Pixel Forge (game studio,
 synthwave terrain), Still (meditation, breathing sphere and aurora), Kumo (travel in Japan,
@@ -159,10 +161,21 @@ still answers the pointer wherever the block has nothing to press.
   (`--ui-input`, `--uv-track`) keep 3:1 against the surface, text keeps 4.5:1, and animated
   text has a plain reading for screen readers.
 
+## Scenes (WebGL and Three.js)
+
+`packages/scenes` (`@uiverse/scenes`, MIT) holds the engine every scene shares (`gl.ts`, `three/*`)
+and twenty open scenes, specced in `registry/<slug>/` like any open component:
+- WebGL: **aurora**, **starfield**, **dot field**, **wave lines** and **halftone**.
+- Three.js: **galaxy**, **nebula**, **flow lines**, **silk**, **constellation**, **topography**,
+  **gradient mesh**, **bubbles**, **voxel wave**, **sand dunes**, **neon grid**, **fireflies**,
+  **lanterns**, **sakura** and **ripple rings**.
+
+Install `@uiverse/scenes three` and load `@uiverse/scenes/styles.css`.
+
 ## Pro (WebGL)
 
-`packages/pro` (`@uiverse/pro`, not open source) and `registry/pro/` hold the WebGL
-components: **aurora** (background of drifting colour curtains), **particle text** (a word
+`packages/pro` (`@uiverse/pro`, not open source) and `registry/pro/` hold the other seventy scenes,
+built on `@uiverse/scenes`. Of the components below, those named above are open; the rest are Pro: **aurora** (background of drifting colour curtains), **particle text** (a word
 in particles that scatter from the pointer and re-form into the next word), **globe**
 (dot globe you can spin), **metaballs** (liquid blobs that follow the pointer),
 **dot field** (dots that swell near the pointer; clicks send ripples), **wave lines**,
@@ -189,12 +202,13 @@ composed scenes built from geometry and the shared `three/shade` material: **tor
 **gear train** and **pendulum wave**. All take `colors` (up to three, default the theme's primary and two
 partners) and `speed`.
 
-Every Pro component shares one runtime (`gl.ts`): DPR sizing, frames only while on screen,
+Every scene, open or Pro, shares one runtime (`@uiverse/scenes/gl`): DPR sizing, frames only while on screen,
 a still frame under reduced motion, and ONE WebGL context for the whole page: browsers keep
 only about 16, so each component renders into a shared off-screen buffer and copies the
-frame onto its own canvas. Any number of Pro components can share a page. They generate into
+frame onto its own canvas. Any number of scenes can share a page. Pro ones generate into
 `registry/pro/generated/`.
-Both folders move to the private Pro repo before this repo goes public.
+`packages/pro` and `registry/pro/` move to the private Pro repo before this repo goes public;
+`packages/scenes` stays here.
 
 ## Site
 

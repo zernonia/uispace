@@ -14,7 +14,7 @@ export default defineConfig({
       '@registry-pro': fileURLToPath(new URL('../../registry/pro/generated', import.meta.url)),
       '@registry': fileURLToPath(new URL('../../registry/generated', import.meta.url)),
     },
-    dedupe: ['react', 'react-dom', 'vue', 'svelte', 'solid-js', '@solidjs/web', '@angular/core', '@angular/common', '@uiverse/core', '@uiverse/web', '@uiverse/pro'],
+    dedupe: ['react', 'react-dom', 'vue', 'svelte', 'solid-js', '@solidjs/web', '@angular/core', '@angular/common', '@uiverse/core', '@uiverse/web', '@uiverse/scenes', '@uiverse/pro', 'three'],
   },
   plugins: [
     angularJitSignals(/registry\/(pro\/)?generated\/angular\/.*\.ts$/),

@@ -1,8 +1,8 @@
 // Generated from the spec demo: edit registry spec, then run `pnpm generate`.
-import { Constellation } from '@registry-pro/solid/constellation'
+import { Constellation } from '@registry/solid/constellation'
 
 export function Example() {
   return (
-    <Constellation><strong class="pro-label">Connect the stars</strong></Constellation>
+    <Constellation><strong class="scene-label">Connect the stars</strong></Constellation>
   )
 }

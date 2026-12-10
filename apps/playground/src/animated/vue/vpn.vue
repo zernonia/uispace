@@ -10,7 +10,7 @@ import FaqSplit from '@registry/vue/faq-split.vue'
 import CtaDownload from '@registry/vue/cta-download.vue'
 import FooterColumns from '@registry/vue/footer-columns.vue'
 import WarpTunnel from '@registry-pro/vue/warp-tunnel.vue'
-import NeonGrid from '@registry-pro/vue/neon-grid.vue'
+import NeonGrid from '@registry/vue/neon-grid.vue'
 import { cards, faqs, footer, menus, plans, platforms, versus, theme } from '../template-content/vpn'
 </script>
 

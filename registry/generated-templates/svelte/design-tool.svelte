@@ -10,7 +10,7 @@
   import CtaDownload from './components/uiverse/cta-download.svelte'
   import FooterNewsletter from './components/uiverse/footer-newsletter.svelte'
   import IridescentKnot from './components/uiverse-pro/iridescent-knot.svelte'
-  import GradientMesh from './components/uiverse-pro/gradient-mesh.svelte'
+  import GradientMesh from './components/uiverse/gradient-mesh.svelte'
   import { footer, menus, plans, platforms, story, studios, tiles, voices, themeStyle } from './content'
 </script>
 

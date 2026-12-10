@@ -9,8 +9,8 @@ import TestimonialsGrid from './components/uiverse/testimonials-grid.vue'
 import PricingToggle from './components/uiverse/pricing-toggle.vue'
 import CtaBanner from './components/uiverse/cta-banner.vue'
 import FooterNewsletter from './components/uiverse/footer-newsletter.vue'
-import WaveLines from './components/uiverse-pro/wave-lines.vue'
-import SandDunes from './components/uiverse-pro/sand-dunes.vue'
+import WaveLines from './components/uiverse/wave-lines.vue'
+import SandDunes from './components/uiverse/sand-dunes.vue'
 import { coaches, footer, how, lessons, nav, plans, reviews, theme } from './content'
 </script>
 

@@ -9,7 +9,7 @@ import { ReviewsSummary } from '@registry/react/reviews-summary'
 import { ContactSplit } from '@registry/react/contact-split'
 import { FooterNewsletter } from '@registry/react/footer-newsletter'
 import { Lighthouse } from '@registry-pro/react/lighthouse'
-import { WaveLines } from '@registry-pro/react/wave-lines'
+import { WaveLines } from '@registry/react/wave-lines'
 import { footer, nav, reviews, rooms, stays, ways, theme } from '../template-content/coastal-hotel'
 
 // Boutique hotel: Beacon House, six rooms by a working lighthouse: the beam sweeping behind the hero, the rooms and the kitchen, stays to book, guest reviews, a contact half and waves drawn under the footer.

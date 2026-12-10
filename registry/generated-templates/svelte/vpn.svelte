@@ -9,7 +9,7 @@
   import CtaDownload from './components/uiverse/cta-download.svelte'
   import FooterColumns from './components/uiverse/footer-columns.svelte'
   import WarpTunnel from './components/uiverse-pro/warp-tunnel.svelte'
-  import NeonGrid from './components/uiverse-pro/neon-grid.svelte'
+  import NeonGrid from './components/uiverse/neon-grid.svelte'
   import { cards, faqs, footer, menus, plans, platforms, versus, themeStyle } from './content'
 </script>
 

@@ -1,6 +1,6 @@
 // Voronoi: living cells with glowing seams, drifting like a foam. The cell under the pointer
 // lights up; holding down makes the cells shiver apart.
-import { threeEffect, fullscreenShader, type ThreeEffectOptions } from './three/effect'
+import { threeEffect, fullscreenShader, type ThreeEffectOptions } from '@uiverse/scenes/three/effect'
 
 const FRAGMENT = /* glsl */ `
 varying vec2 vUv;

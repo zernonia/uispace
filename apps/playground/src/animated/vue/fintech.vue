@@ -11,8 +11,8 @@ import PricingSlider from '@registry/vue/pricing-slider.vue'
 import FaqSplit from '@registry/vue/faq-split.vue'
 import CtaEmail from '@registry/vue/cta-email.vue'
 import FooterColumns from '@registry/vue/footer-columns.vue'
-import Silk from '@registry-pro/vue/silk.vue'
-import FlowLines from '@registry-pro/vue/flow-lines.vue'
+import Silk from '@registry/vue/silk.vue'
+import FlowLines from '@registry/vue/flow-lines.vue'
 import { cards, clients, faqs, footer, included, nav, points, results, tiles, volume, theme } from '../template-content/fintech'
 </script>
 

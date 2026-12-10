@@ -1,8 +1,8 @@
 // Generated from the spec demo: edit registry spec, then run `pnpm generate`.
-import { Topography } from '@registry-pro/solid/topography'
+import { Topography } from '@registry/solid/topography'
 
 export function Example() {
   return (
-    <Topography><strong class="pro-label">Raise a hill</strong></Topography>
+    <Topography><strong class="scene-label">Raise a hill</strong></Topography>
   )
 }

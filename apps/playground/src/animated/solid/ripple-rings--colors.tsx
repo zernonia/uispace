@@ -1,8 +1,8 @@
 // Generated from the spec demo: edit registry spec, then run `pnpm generate`.
-import { RippleRings } from '@registry-pro/solid/ripple-rings'
+import { RippleRings } from '@registry/solid/ripple-rings'
 
 export function Example() {
   return (
-    <RippleRings colors={['#22d3ee', '#a78bfa', '#f472b6']}><strong class="pro-label">Click the water</strong></RippleRings>
+    <RippleRings colors={['#22d3ee', '#a78bfa', '#f472b6']}><strong class="scene-label">Click the water</strong></RippleRings>
   )
 }

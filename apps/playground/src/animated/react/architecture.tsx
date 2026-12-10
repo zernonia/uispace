@@ -9,7 +9,7 @@ import { TeamMembers } from '@registry/react/team-members'
 import { CareersList } from '@registry/react/careers-list'
 import { ContactSplit } from '@registry/react/contact-split'
 import { FooterColumns } from '@registry/react/footer-columns'
-import { Topography } from '@registry-pro/react/topography'
+import { Topography } from '@registry/react/topography'
 import { footer, nav, people, principles, results, roles, ways, theme } from '../template-content/architecture'
 
 // Architecture practice: Form & Field, architects in timber: a quiet grey serif page over moving contour lines, a project whose numbers count up, principles that open on hover, the people, open roles and a contact half.

@@ -11,7 +11,7 @@ import { FaqSplit } from '@registry/react/faq-split'
 import { CtaBanner } from '@registry/react/cta-banner'
 import { FooterColumns } from '@registry/react/footer-columns'
 import { BreathingSphere } from '@registry-pro/react/breathing-sphere'
-import { Aurora } from '@registry-pro/react/aurora'
+import { Aurora } from '@registry/react/aurora'
 import { faqs, footer, goals, moments, nav, plans, practices, reviews, theme } from '../template-content/meditation'
 
 // Meditation app: Still, three-minute meditations: a soft sage page that breathes, with a sphere that rises and settles behind the hero, practices that open as you hover, a welcome flow, reviews, two plans and aurora behind the sign-off.

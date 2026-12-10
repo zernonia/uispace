@@ -9,7 +9,7 @@ import ReviewsSummary from '@registry/vue/reviews-summary.vue'
 import ContactSplit from '@registry/vue/contact-split.vue'
 import FooterNewsletter from '@registry/vue/footer-newsletter.vue'
 import Lighthouse from '@registry-pro/vue/lighthouse.vue'
-import WaveLines from '@registry-pro/vue/wave-lines.vue'
+import WaveLines from '@registry/vue/wave-lines.vue'
 import { footer, nav, reviews, rooms, stays, ways, theme } from '../template-content/coastal-hotel'
 </script>
 

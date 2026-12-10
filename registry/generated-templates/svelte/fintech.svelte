@@ -10,8 +10,8 @@
   import FaqSplit from './components/uiverse/faq-split.svelte'
   import CtaEmail from './components/uiverse/cta-email.svelte'
   import FooterColumns from './components/uiverse/footer-columns.svelte'
-  import Silk from './components/uiverse-pro/silk.svelte'
-  import FlowLines from './components/uiverse-pro/flow-lines.svelte'
+  import Silk from './components/uiverse/silk.svelte'
+  import FlowLines from './components/uiverse/flow-lines.svelte'
   import { cards, clients, faqs, footer, included, nav, points, results, tiles, volume, themeStyle } from './content'
 </script>
 

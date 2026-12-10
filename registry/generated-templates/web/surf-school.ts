@@ -7,8 +7,8 @@ import { defineTestimonialsGrid } from './components/uiverse/testimonials-grid'
 import { definePricingToggle } from './components/uiverse/pricing-toggle'
 import { defineCtaBanner } from './components/uiverse/cta-banner'
 import { defineFooterNewsletter } from './components/uiverse/footer-newsletter'
-import { defineWaveLines } from './components/uiverse-pro/wave-lines'
-import { defineSandDunes } from './components/uiverse-pro/sand-dunes'
+import { defineWaveLines } from './components/uiverse/wave-lines'
+import { defineSandDunes } from './components/uiverse/sand-dunes'
 import { coaches, footer, how, lessons, nav, plans, reviews, themeStyle } from './content'
 
 // Surf school: Swell, a surf school in Portugal: a bright sea-blue page with drawn wave lines behind the hero, three steps to standing up, lessons with places left, coaches, reviews, prices and a sign-off over moving dunes.

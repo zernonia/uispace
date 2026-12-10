@@ -1,6 +1,6 @@
 // Code rain: columns of flickering glyphs falling at their own pace, each led by a bright
 // head. Columns near the pointer glow brighter; holding down floods the screen.
-import { threeEffect, fullscreenShader, type ThreeEffectOptions } from './three/effect'
+import { threeEffect, fullscreenShader, type ThreeEffectOptions } from '@uiverse/scenes/three/effect'
 
 const FRAGMENT = /* glsl */ `
 varying vec2 vUv;

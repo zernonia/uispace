@@ -6,7 +6,7 @@ import { FeaturesAlternating } from '@registry/solid/features-alternating'
 import { ReviewsSummary } from '@registry/solid/reviews-summary'
 import { FooterNewsletter } from '@registry/solid/footer-newsletter'
 import { Flames } from '@registry-pro/solid/flames'
-import { Lanterns } from '@registry-pro/solid/lanterns'
+import { Lanterns } from '@registry/solid/lanterns'
 import { candles, footer, nav, reviews, story, theme } from '../template-content/candle-shop'
 
 // Candle shop: Hearth, hand-poured candles: a warm dark page that opens on real flames, a shop grid, the story of the wax and the refills, reviews and a footer under drifting lanterns.

@@ -1,9 +1,9 @@
 /** @jsxImportSource react */
 // Generated from the spec demo: edit registry spec, then run `pnpm generate`.
-import { Lanterns } from '@registry-pro/react/lanterns'
+import { Lanterns } from '@registry/react/lanterns'
 
 export function Example() {
   return (
-    <Lanterns speed={0.3}><strong className="pro-label">Release a lantern</strong></Lanterns>
+    <Lanterns speed={0.3}><strong className="scene-label">Release a lantern</strong></Lanterns>
   )
 }

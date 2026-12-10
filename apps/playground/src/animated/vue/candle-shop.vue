@@ -8,7 +8,7 @@ import FeaturesAlternating from '@registry/vue/features-alternating.vue'
 import ReviewsSummary from '@registry/vue/reviews-summary.vue'
 import FooterNewsletter from '@registry/vue/footer-newsletter.vue'
 import Flames from '@registry-pro/vue/flames.vue'
-import Lanterns from '@registry-pro/vue/lanterns.vue'
+import Lanterns from '@registry/vue/lanterns.vue'
 import { candles, footer, nav, reviews, story, theme } from '../template-content/candle-shop'
 </script>
 

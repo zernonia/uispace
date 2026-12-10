@@ -9,7 +9,7 @@ import FaqSplit from './components/uiverse/faq-split.vue'
 import CtaDownload from './components/uiverse/cta-download.vue'
 import FooterColumns from './components/uiverse/footer-columns.vue'
 import WarpTunnel from './components/uiverse-pro/warp-tunnel.vue'
-import NeonGrid from './components/uiverse-pro/neon-grid.vue'
+import NeonGrid from './components/uiverse/neon-grid.vue'
 import { cards, faqs, footer, menus, plans, platforms, versus, theme } from './content'
 </script>
 

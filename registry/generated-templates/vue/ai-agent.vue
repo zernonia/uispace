@@ -11,8 +11,8 @@ import PricingToggle from './components/uiverse/pricing-toggle.vue'
 import FaqSearch from './components/uiverse/faq-search.vue'
 import CtaDownload from './components/uiverse/cta-download.vue'
 import FooterNewsletter from './components/uiverse/footer-newsletter.vue'
-import Galaxy from './components/uiverse-pro/galaxy.vue'
-import Nebula from './components/uiverse-pro/nebula.vue'
+import Galaxy from './components/uiverse/galaxy.vue'
+import Nebula from './components/uiverse/nebula.vue'
 import { bento, faqs, footer, labs, menus, plans, platforms, steps, versus, voices, theme } from './content'
 </script>
 

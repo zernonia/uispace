@@ -1,6 +1,6 @@
 // Warp tunnel: a ribbed tunnel of light rushing toward the viewer. The pointer bends the
 // vanishing point; holding down pushes to warp speed.
-import { threeEffect, fullscreenShader, type ThreeEffectOptions } from './three/effect'
+import { threeEffect, fullscreenShader, type ThreeEffectOptions } from '@uiverse/scenes/three/effect'
 
 const FRAGMENT = /* glsl */ `
 uniform float uTravel;

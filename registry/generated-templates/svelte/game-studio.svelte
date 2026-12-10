@@ -8,7 +8,7 @@
   import BlogFeatured from './components/uiverse/blog-featured.svelte'
   import FooterNewsletter from './components/uiverse/footer-newsletter.svelte'
   import SynthTerrain from './components/uiverse-pro/synth-terrain.svelte'
-  import VoxelWave from './components/uiverse-pro/voxel-wave.svelte'
+  import VoxelWave from './components/uiverse/voxel-wave.svelte'
   import { crew, devlog, footer, games, roles, words, themeStyle } from './content'
 </script>
 

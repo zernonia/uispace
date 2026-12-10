@@ -8,8 +8,8 @@ import { definePricingSlider } from './components/uiverse/pricing-slider'
 import { defineFaqSplit } from './components/uiverse/faq-split'
 import { defineCtaEmail } from './components/uiverse/cta-email'
 import { defineFooterColumns } from './components/uiverse/footer-columns'
-import { defineSilk } from './components/uiverse-pro/silk'
-import { defineFlowLines } from './components/uiverse-pro/flow-lines'
+import { defineSilk } from './components/uiverse/silk'
+import { defineFlowLines } from './components/uiverse/flow-lines'
 import { cards, clients, faqs, footer, included, nav, points, results, tiles, volume, themeStyle } from './content'
 
 // Fintech platform: Ledgerline, payouts for marketplaces: a teal page with a split hero on drifting silk, live volume cards, a bento, a customer story that counts its results, usage pricing and a sign-up over flowing lines.

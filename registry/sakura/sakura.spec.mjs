@@ -1,0 +1,22 @@
+import { defineComponent, el, slot } from '../spec.mjs'
+
+export default defineComponent({
+  name: 'Sakura',
+  slug: 'sakura',
+  description: 'Cherry blossom petals tumbling down through soft light; the pointer’s breeze blows them aside and a click sends a gust.',
+  controller: { create: 'createSakura', from: '@uiverse/scenes/sakura', types: [] },
+  props: [
+    // Up to three CSS colours; default the theme's primary and two partners.
+    { name: 'colors', type: 'string[]', sync: 'setColors', optional: true },
+    // 1 is the designed pace; 0 holds still (the pointer still answers).
+    { name: 'speed', type: 'number', sync: 'setSpeed', optional: true },
+  ],
+  events: [],
+  slots: [{ name: 'default' }],
+  mount: 'root',
+  template: el('div', { 'data-slot': 'sakura', ref: 'root' }, [
+    el('canvas', { 'data-slot': 'sakura-canvas', 'aria-hidden': 'true' }),
+    el('div', { 'data-slot': 'sakura-content' }, [slot('default', null)]),
+  ]),
+  demo: { content: '<strong class="scene-label">Make a breeze</strong>' },
+})

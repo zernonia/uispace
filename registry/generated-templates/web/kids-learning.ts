@@ -7,8 +7,8 @@ import { defineTestimonialsMarquee } from './components/uiverse/testimonials-mar
 import { definePricingToggle } from './components/uiverse/pricing-toggle'
 import { defineCtaBanner } from './components/uiverse/cta-banner'
 import { defineFooterNewsletter } from './components/uiverse/footer-newsletter'
-import { defineBubbles } from './components/uiverse-pro/bubbles'
-import { defineVoxelWave } from './components/uiverse-pro/voxel-wave'
+import { defineBubbles } from './components/uiverse/bubbles'
+import { defineVoxelWave } from './components/uiverse/voxel-wave'
 import { ages, footer, how, library, loves, nav, parents, plans, themeStyle } from './content'
 
 // Kids learning app: Pebble, maths games for curious kids: a bright, rounded page with bubbles rising behind the hero, three steps, a welcome flow for parents, a resource library, parents’ voices, plans and a banner over bouncing voxels.

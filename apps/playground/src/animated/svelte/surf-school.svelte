@@ -10,8 +10,8 @@
   import PricingToggle from '@registry/svelte/pricing-toggle.svelte'
   import CtaBanner from '@registry/svelte/cta-banner.svelte'
   import FooterNewsletter from '@registry/svelte/footer-newsletter.svelte'
-  import WaveLines from '@registry-pro/svelte/wave-lines.svelte'
-  import SandDunes from '@registry-pro/svelte/sand-dunes.svelte'
+  import WaveLines from '@registry/svelte/wave-lines.svelte'
+  import SandDunes from '@registry/svelte/sand-dunes.svelte'
   import { coaches, footer, how, lessons, nav, plans, reviews, themeStyle } from '../template-content/surf-school'
 </script>
 

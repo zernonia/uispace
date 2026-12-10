@@ -7,7 +7,7 @@ import FeaturesAlternating from './components/uiverse/features-alternating.vue'
 import ReviewsSummary from './components/uiverse/reviews-summary.vue'
 import FooterNewsletter from './components/uiverse/footer-newsletter.vue'
 import Flames from './components/uiverse-pro/flames.vue'
-import Lanterns from './components/uiverse-pro/lanterns.vue'
+import Lanterns from './components/uiverse/lanterns.vue'
 import { candles, footer, nav, reviews, story, theme } from './content'
 </script>
 

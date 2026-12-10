@@ -180,6 +180,7 @@ let THEME
 const themeDecls = () =>
   (THEME ??= [
     ...readdirSync(join(root, 'packages/theme/src')).filter((f) => f.endsWith('.css')).map((f) => read(join(root, 'packages/theme/src', f))),
+    read(join(root, 'packages/scenes/src/styles.css')),
     read(join(root, 'packages/pro/src/styles.css')),
   ].flatMap(cssBlocks))
 
@@ -275,7 +276,8 @@ function usage(spec, kind) {
 
 function install(kind, pro) {
   if (kind === 'primitive') return Object.fromEntries(FWS.map((f) => [f, [`@ui-sdk/${f}`, '@uiverse/theme']]))
-  const base = ['@uiverse/core', '@uiverse/theme', 'animejs', ...(pro ? ['@uiverse/pro'] : []), ...(kind === 'three' ? ['three'] : [])]
+  const scene = kind === 'three' || kind === 'webgl'
+  const base = ['@uiverse/core', '@uiverse/theme', 'animejs', ...(scene ? [pro ? '@uiverse/pro' : '@uiverse/scenes', 'three'] : [])]
   return Object.fromEntries(FWS.map((f) => [f, f === 'web' ? [...base, '@uiverse/web'] : base]))
 }
 
@@ -286,11 +288,11 @@ function autoFaq(e, spec, doc, reduced) {
   const visual = e.kind === 'three' || e.kind === 'webgl'
   if (visual) {
     faq.push(['Can I put my own content on top?', `Yes. Children go in the \`content\` layer above the canvas, so headings and buttons stay real, selectable HTML.`])
-    faq.push(['What happens with several Pro scenes on one page?', 'They share one WebGL context, so you can use as many as you like. Each scene only renders while it is on screen and the tab is visible.'])
+    faq.push(['What happens with several scenes on one page?', 'They share one WebGL context, so you can use as many as you like. Each scene only renders while it is on screen and the tab is visible.'])
     faq.push(['How do I change the colours?', 'Pass up to three CSS colours in `colors`. Without them the scene uses the theme’s primary colour and two partners, and follows the framework accent on this site.'])
   }
   if (e.kind !== 'primitive') {
-    faq.push(['Does it work the same in every framework?', 'Yes. The behaviour lives in one framework-free controller in `@uiverse/core`' + (e.pro ? ' (or `@uiverse/pro`)' : '') + '; the React, Vue, Svelte, Solid, Angular and Web Components files only mount it, pass props and forward events.'])
+    faq.push(['Does it work the same in every framework?', 'Yes. The behaviour lives in one framework-free controller in `@uiverse/core`' + (e.pro ? ' (or `@uiverse/pro`)' : e.kind === 'three' || e.kind === 'webgl' ? ' (or `@uiverse/scenes`)' : '') + '; the React, Vue, Svelte, Solid, Angular and Web Components files only mount it, pass props and forward events.'])
     faq.push(['What about reduced motion?', visual ? 'With “reduce motion” turned on, the scene renders one still frame and stops animating; the pointer still answers.' : reduced ? 'It checks `prefers-reduced-motion` and skips its animation, landing straight on the final state. CSS transitions use the theme’s spring tokens, which drop to 0ms too.' : 'Its CSS transitions use the theme’s spring tokens, which drop to 0ms when “reduce motion” is on.'])
     faq.push(['How do I restyle it?', 'Every part has a `data-slot` (see Anatomy) and states show up as data attributes, so plain CSS can target anything. The theme sits in cascade layers, so your rules win without `!important`.'])
   } else {
@@ -331,7 +333,7 @@ function templateDoc(e) {
   const usage = Object.fromEntries(FWS.map((f) => [f, read(join(root, 'registry/generated-templates', f, `${e.slug}.${EXT[f]}`)).trim()]))
   const content = read(join(root, 'registry/generated-templates/content', `${e.slug}.ts`)).trim()
   const d = {
-    name: '', live: false, intro: [`${e.blocks.length} sections art-directed as one product: a fictional brand with its own accent, scheme, type and copy, written so the page reads like a real launch rather than a block catalogue.`, `The page file sets the look on its \`main\` element (the brand's CSS variables and colour scheme) and imports everything it says from a content file beside it. Copy both, add the blocks it uses, then change the brand in one place and the words in the other. Every block still works on its own, so swap, reorder or drop them freely.`], install: install('block', false), anatomy: { tree: [], code: {} }, usage, content,
+    name: '', live: false, intro: [`${e.blocks.length} sections art-directed as one product: a fictional brand with its own accent, scheme, type and copy, written so the page reads like a real launch rather than a block catalogue.`, `The page file sets the look on its \`main\` element (the brand's CSS variables and colour scheme) and imports everything it says from a content file beside it. Copy both, add the blocks it uses, then change the brand in one place and the words in the other. Every block still works on its own, so swap, reorder or drop them freely.`], install: install(e.scenes?.length ? 'three' : 'block', e.pro), anatomy: { tree: [], code: {} }, usage, content,
     a11y: [], keys: [], demos: [], faq: [], props: [], events: [], slots: [], dataAttrs: [], cssVars: [], pairs: [], related: [], based: 'uiverse blocks',
   }
   d.markdown = [`# ${e.title}`, '', e.description, '', `Blocks, top to bottom: ${e.blocks.join(', ')}.`, '', '## Page (React)', '', '```tsx', usage.react, '```', '', '## content.ts', '', '```ts', content, '```', ''].join('\n')

@@ -2,8 +2,8 @@
 // in and out of step to make snakes, waves and chaos before lining up again. The pointer tilts
 // the frame; a click lets them all go again from one side.
 import { InstancedMesh, SphereGeometry, CylinderGeometry, Object3D, Mesh, BoxGeometry, Group } from 'three'
-import { threeEffect, type ThreeEffectOptions } from './three/effect'
-import { shade, backdrop } from './three/shade'
+import { threeEffect, type ThreeEffectOptions } from '@uiverse/scenes/three/effect'
+import { shade, backdrop } from '@uiverse/scenes/three/shade'
 
 const N = 18
 

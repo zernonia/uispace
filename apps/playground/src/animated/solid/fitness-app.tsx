@@ -8,7 +8,7 @@ import { PricingToggle } from '@registry/solid/pricing-toggle'
 import { CtaDownload } from '@registry/solid/cta-download'
 import { FooterNewsletter } from '@registry/solid/footer-newsletter'
 import { Plasma } from '@registry-pro/solid/plasma'
-import { RippleRings } from '@registry-pro/solid/ripple-rings'
+import { RippleRings } from '@registry/solid/ripple-rings'
 import { coach, feed, footer, incoming, numbers, plans, platforms, screens, theme } from '../template-content/fitness-app'
 
 // Fitness app: Pulse, strength training that adapts: red on black, the app hero on a plasma storm, numbers that count up, coaching told as you scroll, a live feed of PRs, plans and a download over spreading rings.

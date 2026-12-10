@@ -9,7 +9,7 @@
   import BlogFeatured from '@registry/svelte/blog-featured.svelte'
   import FooterNewsletter from '@registry/svelte/footer-newsletter.svelte'
   import SynthTerrain from '@registry-pro/svelte/synth-terrain.svelte'
-  import VoxelWave from '@registry-pro/svelte/voxel-wave.svelte'
+  import VoxelWave from '@registry/svelte/voxel-wave.svelte'
   import { crew, devlog, footer, games, roles, words, themeStyle } from '../template-content/game-studio'
 </script>
 

@@ -9,7 +9,7 @@ import { PricingToggle } from './components/uiverse/pricing-toggle'
 import { CtaDownload } from './components/uiverse/cta-download'
 import { FooterNewsletter } from './components/uiverse/footer-newsletter'
 import { IridescentKnot } from './components/uiverse-pro/iridescent-knot'
-import { GradientMesh } from './components/uiverse-pro/gradient-mesh'
+import { GradientMesh } from './components/uiverse/gradient-mesh'
 import { footer, menus, plans, platforms, story, studios, tiles, voices, theme } from './content'
 
 // Design tool: Prismatic, design for motion and 3D: an iridescent knot turning behind the hero, studios, a bento, the workflow told as you scroll, designers’ words, plans and a download over a gradient mesh.

@@ -9,7 +9,7 @@
   import ContactSplit from '@registry/svelte/contact-split.svelte'
   import FooterNewsletter from '@registry/svelte/footer-newsletter.svelte'
   import ToriiDusk from '@registry-pro/svelte/torii-dusk.svelte'
-  import Sakura from '@registry-pro/svelte/sakura.svelte'
+  import Sakura from '@registry/svelte/sakura.svelte'
   import { days, departures, footer, nav, reviews, ways, themeStyle } from '../template-content/japan-travel'
 </script>
 

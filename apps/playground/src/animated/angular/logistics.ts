@@ -10,7 +10,7 @@ import { PricingSlider } from '@registry/angular/pricing-slider'
 import { CtaEmail } from '@registry/angular/cta-email'
 import { FooterColumns } from '@registry/angular/footer-columns'
 import { Globe } from '@registry-pro/angular/globe'
-import { DotField } from '@registry-pro/angular/dot-field'
+import { DotField } from '@registry/angular/dot-field'
 import { carriers, footer, included, menus, numbers, results, steps, volume, themeStyle } from '../template-content/logistics'
 
 // Freight forwarder: Meridian Freight, shipping with live tracking: a globe turning behind the hero, carriers, numbers that count up, the journey told as you scroll, a customer story, volume pricing and a field of dots.

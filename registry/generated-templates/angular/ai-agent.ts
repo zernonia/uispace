@@ -10,8 +10,8 @@ import { PricingToggle } from './components/uiverse/pricing-toggle'
 import { FaqSearch } from './components/uiverse/faq-search'
 import { CtaDownload } from './components/uiverse/cta-download'
 import { FooterNewsletter } from './components/uiverse/footer-newsletter'
-import { Galaxy } from './components/uiverse-pro/galaxy'
-import { Nebula } from './components/uiverse-pro/nebula'
+import { Galaxy } from './components/uiverse/galaxy'
+import { Nebula } from './components/uiverse/nebula'
 import { bento, faqs, footer, labs, menus, plans, platforms, steps, versus, voices, themeStyle } from './content'
 
 // AI research agent: Lumen, an AI that reads 400 sources and cites every sentence: a deep violet page on a drifting galaxy, a mega menu, a waitlist hero, the method told as you scroll, a bento, a comparison and a download on a nebula.

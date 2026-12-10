@@ -9,8 +9,8 @@
   import PricingToggle from './components/uiverse/pricing-toggle.svelte'
   import CtaBanner from './components/uiverse/cta-banner.svelte'
   import FooterNewsletter from './components/uiverse/footer-newsletter.svelte'
-  import Bubbles from './components/uiverse-pro/bubbles.svelte'
-  import VoxelWave from './components/uiverse-pro/voxel-wave.svelte'
+  import Bubbles from './components/uiverse/bubbles.svelte'
+  import VoxelWave from './components/uiverse/voxel-wave.svelte'
   import { ages, footer, how, library, loves, nav, parents, plans, themeStyle } from './content'
 </script>
 

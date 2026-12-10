@@ -6,7 +6,7 @@ import { defineReviewsSummary } from './components/uiverse/reviews-summary'
 import { defineContactSplit } from './components/uiverse/contact-split'
 import { defineFooterNewsletter } from './components/uiverse/footer-newsletter'
 import { defineLighthouse } from './components/uiverse-pro/lighthouse'
-import { defineWaveLines } from './components/uiverse-pro/wave-lines'
+import { defineWaveLines } from './components/uiverse/wave-lines'
 import { footer, nav, reviews, rooms, stays, ways, themeStyle } from './content'
 
 // Boutique hotel: Beacon House, six rooms by a working lighthouse: the beam sweeping behind the hero, the rooms and the kitchen, stays to book, guest reviews, a contact half and waves drawn under the footer.

@@ -11,8 +11,8 @@
   import FaqSplit from '@registry/svelte/faq-split.svelte'
   import CtaEmail from '@registry/svelte/cta-email.svelte'
   import FooterColumns from '@registry/svelte/footer-columns.svelte'
-  import Silk from '@registry-pro/svelte/silk.svelte'
-  import FlowLines from '@registry-pro/svelte/flow-lines.svelte'
+  import Silk from '@registry/svelte/silk.svelte'
+  import FlowLines from '@registry/svelte/flow-lines.svelte'
   import { cards, clients, faqs, footer, included, nav, points, results, tiles, volume, themeStyle } from '../template-content/fintech'
 </script>
 

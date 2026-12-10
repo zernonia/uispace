@@ -80,7 +80,8 @@ function site(): Plugin {
 // and nothing then imports @uiverse/pro or three.
 async function withoutPro(): Promise<Plugin> {
   const templates = (await import('../../registry/templates.mjs')).default as { slug: string; sections: [string, unknown, { backdrop?: string }?][] }[]
-  const hidden = new Set([...readdirSync(here('../../registry/pro')), ...templates.filter((t) => t.sections.some(([, , o]) => o?.backdrop)).map((t) => t.slug)])
+  const pro = new Set(readdirSync(here('../../registry/pro')))
+  const hidden = new Set([...pro, ...templates.filter((t) => t.sections.some(([, , o]) => o?.backdrop && pro.has(o.backdrop))).map((t) => t.slug)])
   const demo = /\/(?:animated\/(?:react|vue|svelte|solid|angular|web|template-content)|generated-templates\/[a-z]+)\/([a-z0-9-]+?)(?:--[a-z0-9-]+)?\.(tsx|vue|svelte|ts)(\?.*)?$/
   return {
     name: 'uiverse-site-without-pro',

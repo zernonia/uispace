@@ -8,7 +8,7 @@
   import CheckoutSummary from './components/uiverse/checkout-summary.svelte'
   import FooterNewsletter from './components/uiverse/footer-newsletter.svelte'
   import Keycaps from './components/uiverse-pro/keycaps.svelte'
-  import NeonGrid from './components/uiverse-pro/neon-grid.svelte'
+  import NeonGrid from './components/uiverse/neon-grid.svelte'
   import { boards, cart, footer, menus, points, reviews, shipping, versus, themeStyle } from './content'
 </script>
 

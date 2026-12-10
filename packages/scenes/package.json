@@ -1,0 +1,140 @@
+{
+  "name": "@uiverse/scenes",
+  "version": "0.0.0",
+  "description": "uiverse scenes: open WebGL and Three.js backgrounds and objects, and the engine they share (one WebGL context for any number of scenes).",
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": [
+    "*.css"
+  ],
+  "files": [
+    "dist",
+    "src/styles.css"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./gl": {
+      "types": "./dist/gl.d.ts",
+      "import": "./dist/gl.js"
+    },
+    "./shader-background": {
+      "types": "./dist/shader-background.d.ts",
+      "import": "./dist/shader-background.js"
+    },
+    "./three/effect": {
+      "types": "./dist/three/effect.d.ts",
+      "import": "./dist/three/effect.js"
+    },
+    "./three/glsl": {
+      "types": "./dist/three/glsl.d.ts",
+      "import": "./dist/three/glsl.js"
+    },
+    "./three/shade": {
+      "types": "./dist/three/shade.d.ts",
+      "import": "./dist/three/shade.js"
+    },
+    "./three/text": {
+      "types": "./dist/three/text.d.ts",
+      "import": "./dist/three/text.js"
+    },
+    "./aurora": {
+      "types": "./dist/aurora.d.ts",
+      "import": "./dist/aurora.js"
+    },
+    "./starfield": {
+      "types": "./dist/starfield.d.ts",
+      "import": "./dist/starfield.js"
+    },
+    "./dot-field": {
+      "types": "./dist/dot-field.d.ts",
+      "import": "./dist/dot-field.js"
+    },
+    "./wave-lines": {
+      "types": "./dist/wave-lines.d.ts",
+      "import": "./dist/wave-lines.js"
+    },
+    "./halftone": {
+      "types": "./dist/halftone.d.ts",
+      "import": "./dist/halftone.js"
+    },
+    "./galaxy": {
+      "types": "./dist/galaxy.d.ts",
+      "import": "./dist/galaxy.js"
+    },
+    "./nebula": {
+      "types": "./dist/nebula.d.ts",
+      "import": "./dist/nebula.js"
+    },
+    "./flow-lines": {
+      "types": "./dist/flow-lines.d.ts",
+      "import": "./dist/flow-lines.js"
+    },
+    "./silk": {
+      "types": "./dist/silk.d.ts",
+      "import": "./dist/silk.js"
+    },
+    "./constellation": {
+      "types": "./dist/constellation.d.ts",
+      "import": "./dist/constellation.js"
+    },
+    "./topography": {
+      "types": "./dist/topography.d.ts",
+      "import": "./dist/topography.js"
+    },
+    "./gradient-mesh": {
+      "types": "./dist/gradient-mesh.d.ts",
+      "import": "./dist/gradient-mesh.js"
+    },
+    "./bubbles": {
+      "types": "./dist/bubbles.d.ts",
+      "import": "./dist/bubbles.js"
+    },
+    "./voxel-wave": {
+      "types": "./dist/voxel-wave.d.ts",
+      "import": "./dist/voxel-wave.js"
+    },
+    "./sand-dunes": {
+      "types": "./dist/sand-dunes.d.ts",
+      "import": "./dist/sand-dunes.js"
+    },
+    "./neon-grid": {
+      "types": "./dist/neon-grid.d.ts",
+      "import": "./dist/neon-grid.js"
+    },
+    "./fireflies": {
+      "types": "./dist/fireflies.d.ts",
+      "import": "./dist/fireflies.js"
+    },
+    "./lanterns": {
+      "types": "./dist/lanterns.d.ts",
+      "import": "./dist/lanterns.js"
+    },
+    "./sakura": {
+      "types": "./dist/sakura.d.ts",
+      "import": "./dist/sakura.js"
+    },
+    "./ripple-rings": {
+      "types": "./dist/ripple-rings.d.ts",
+      "import": "./dist/ripple-rings.js"
+    },
+    "./styles.css": "./src/styles.css"
+  },
+  "scripts": {
+    "build": "tsdown",
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "@uiverse/core": "workspace:*",
+    "three": "^0.187.0"
+  },
+  "peerDependencies": {
+    "@ui-sdk/core": "0.1.0-beta.24"
+  },
+  "devDependencies": {
+    "@types/three": "^0.187.0",
+    "@ui-sdk/core": "0.1.0-beta.24"
+  }
+}

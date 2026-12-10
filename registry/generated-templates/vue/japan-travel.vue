@@ -8,7 +8,7 @@ import ReviewsSummary from './components/uiverse/reviews-summary.vue'
 import ContactSplit from './components/uiverse/contact-split.vue'
 import FooterNewsletter from './components/uiverse/footer-newsletter.vue'
 import ToriiDusk from './components/uiverse-pro/torii-dusk.vue'
-import Sakura from './components/uiverse-pro/sakura.vue'
+import Sakura from './components/uiverse/sakura.vue'
 import { days, departures, footer, nav, reviews, ways, theme } from './content'
 </script>
 

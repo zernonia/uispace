@@ -9,7 +9,7 @@ import { ReviewsSummary } from '@registry/react/reviews-summary'
 import { CheckoutSummary } from '@registry/react/checkout-summary'
 import { FooterNewsletter } from '@registry/react/footer-newsletter'
 import { Keycaps } from '@registry-pro/react/keycaps'
-import { NeonGrid } from '@registry-pro/react/neon-grid'
+import { NeonGrid } from '@registry/react/neon-grid'
 import { boards, cart, footer, menus, points, reviews, shipping, versus, theme } from '../template-content/keyboard-shop'
 
 // Keyboard shop: Keystroke, mechanical keyboards: keycaps tumbling behind a split hero, a mega menu, the shop grid, a comparison, reviews and a one-screen checkout, on a neon grid at the end.

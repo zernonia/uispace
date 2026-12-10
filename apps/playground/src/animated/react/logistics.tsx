@@ -11,7 +11,7 @@ import { PricingSlider } from '@registry/react/pricing-slider'
 import { CtaEmail } from '@registry/react/cta-email'
 import { FooterColumns } from '@registry/react/footer-columns'
 import { Globe } from '@registry-pro/react/globe'
-import { DotField } from '@registry-pro/react/dot-field'
+import { DotField } from '@registry/react/dot-field'
 import { carriers, footer, included, menus, numbers, results, steps, volume, theme } from '../template-content/logistics'
 
 // Freight forwarder: Meridian Freight, shipping with live tracking: a globe turning behind the hero, carriers, numbers that count up, the journey told as you scroll, a customer story, volume pricing and a field of dots.

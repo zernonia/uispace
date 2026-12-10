@@ -1,7 +1,7 @@
 // Breathing sphere: a sphere of dots that slowly inhales and exhales, its surface stirred by
 // noise. Dots facing the pointer rise toward it; holding down makes it hold its breath.
 import { BufferGeometry, BufferAttribute, Points, Vector3 } from 'three'
-import { threeEffect, material, type ThreeEffectOptions } from './three/effect'
+import { threeEffect, material, type ThreeEffectOptions } from '@uiverse/scenes/three/effect'
 
 const COUNT = 5200
 

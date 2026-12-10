@@ -9,8 +9,8 @@ import TestimonialsMarquee from './components/uiverse/testimonials-marquee.vue'
 import PricingToggle from './components/uiverse/pricing-toggle.vue'
 import CtaBanner from './components/uiverse/cta-banner.vue'
 import FooterNewsletter from './components/uiverse/footer-newsletter.vue'
-import Bubbles from './components/uiverse-pro/bubbles.vue'
-import VoxelWave from './components/uiverse-pro/voxel-wave.vue'
+import Bubbles from './components/uiverse/bubbles.vue'
+import VoxelWave from './components/uiverse/voxel-wave.vue'
 import { ages, footer, how, library, loves, nav, parents, plans, theme } from './content'
 </script>
 

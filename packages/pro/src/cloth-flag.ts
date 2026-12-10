@@ -1,7 +1,7 @@
 // Cloth flag: a silk banner pinned along one edge, rippling in the wind with soft light across
 // its folds. The pointer sets the wind; holding down gusts.
 import { Mesh, PlaneGeometry, DoubleSide, Group } from 'three'
-import { threeEffect, material, type ThreeEffectOptions } from './three/effect'
+import { threeEffect, material, type ThreeEffectOptions } from '@uiverse/scenes/three/effect'
 
 const VERTEX = /* glsl */ `
 uniform float uWind;

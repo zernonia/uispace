@@ -6,7 +6,7 @@ import { defineFeaturesBento } from '@registry/web/features-bento'
 import { defineTestimonialsCarousel } from '@registry/web/testimonials-carousel'
 import { definePricingSingle } from '@registry/web/pricing-single'
 import { defineFooterNewsletter } from '@registry/web/footer-newsletter'
-import { defineHalftone } from '@registry-pro/web/halftone'
+import { defineHalftone } from '@registry/web/halftone'
 import { footer, nav, perks, stories, words, themeStyle } from '../template-content/print-magazine'
 
 // Print magazine: Inkwell, a printed quarterly about cities: a paper-white page with a moving halftone behind the hero, stories with a cover feature, why subscribe, readers’ words and one plan.

@@ -1,0 +1,35 @@
+<script lang="ts">
+  // Generated from registry/nebula/nebula.spec.mjs: edit the spec, then run `pnpm generate`.
+  // Layered clouds of glowing gas over a star field with pointer parallax; holding lights a new star.
+  import { onMount, untrack, type Snippet } from 'svelte'
+  import { createNebula } from '@uiverse/scenes/nebula'
+
+  let { colors, speed, children }: {
+    colors?: string[]
+    speed?: number
+    children?: Snippet
+  } = $props()
+
+  const controller = createNebula({
+    colors: untrack(() => colors),
+    speed: untrack(() => speed),
+  })
+  let state = $state.raw(controller.getState())
+  const unsubscribe = controller.subscribe(() => (state = controller.getState()))
+  let root: HTMLElement
+
+  $effect(() => controller.setColors(colors))
+  $effect(() => controller.setSpeed(speed))
+  onMount(() => {
+    controller.mount(root)
+    return () => {
+      unsubscribe()
+      controller.destroy()
+    }
+  })
+</script>
+
+<div data-slot="nebula" bind:this={root}>
+  <canvas data-slot="nebula-canvas" aria-hidden="true"></canvas>
+  <div data-slot="nebula-content">{@render children?.()}</div>
+</div>

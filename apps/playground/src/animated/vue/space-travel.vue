@@ -11,7 +11,7 @@ import PricingCompare from '@registry/vue/pricing-compare.vue'
 import CtaCountdown from '@registry/vue/cta-countdown.vue'
 import FooterColumns from '@registry/vue/footer-columns.vue'
 import BlackHole from '@registry-pro/vue/black-hole.vue'
-import Starfield from '@registry-pro/vue/starfield.vue'
+import Starfield from '@registry/vue/starfield.vue'
 import { compare, footer, journey, launches, menus, numbers, tiers, voices, theme } from '../template-content/space-travel'
 </script>
 

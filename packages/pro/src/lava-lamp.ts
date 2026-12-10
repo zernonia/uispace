@@ -1,8 +1,8 @@
 // Lava lamp: a retro lamp whose glowing wax rises in blobs, stretches, splits and sinks again
 // inside the glass. The pointer warms the wax so it rises faster; a click sends up a big blob.
 import { Mesh, LatheGeometry, Vector2, Group, CylinderGeometry, ConeGeometry } from 'three'
-import { threeEffect, type ThreeEffectOptions } from './three/effect'
-import { shade, backdrop, surface } from './three/shade'
+import { threeEffect, type ThreeEffectOptions } from '@uiverse/scenes/three/effect'
+import { shade, backdrop, surface } from '@uiverse/scenes/three/shade'
 
 const ROOM = /* glsl */ `
 varying vec2 vUv;

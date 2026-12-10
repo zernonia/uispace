@@ -10,7 +10,7 @@
   import CtaDownload from '@registry/svelte/cta-download.svelte'
   import FooterColumns from '@registry/svelte/footer-columns.svelte'
   import WarpTunnel from '@registry-pro/svelte/warp-tunnel.svelte'
-  import NeonGrid from '@registry-pro/svelte/neon-grid.svelte'
+  import NeonGrid from '@registry/svelte/neon-grid.svelte'
   import { cards, faqs, footer, menus, plans, platforms, versus, themeStyle } from '../template-content/vpn'
 </script>
 

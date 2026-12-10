@@ -1,29 +1,10 @@
 /* uiverse Pro: the shapes of the WebGL components. Layered with the theme (@layer uiverse). */
 @layer uiverse {
-  [data-slot="aurora"] {
-    position: relative;
-    isolation: isolate;
-    overflow: clip;
-    border-radius: calc(var(--ui-radius) + 6px);
-    min-height: 12rem;
-    color: white;
-  }
 
-  :is([data-slot="aurora-canvas"], [data-slot="particle-text-canvas"], [data-slot="globe-canvas"]) {
+  :is([data-slot="particle-text-canvas"], [data-slot="globe-canvas"]) {
     display: block;
     width: 100%;
     height: 100%;
-  }
-
-  [data-slot="aurora-canvas"] {
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-  }
-
-  [data-slot="aurora-content"] {
-    position: relative;
-    padding: calc(var(--ui-spacing) * 8) calc(var(--ui-spacing) * 6);
   }
 
   [data-slot="particle-text"] {
@@ -45,7 +26,7 @@
     }
   }
 
-  :is([data-slot="metaballs"], [data-slot="dot-field"]) {
+  [data-slot="metaballs"] {
     position: relative;
     isolation: isolate;
     display: grid;
@@ -59,12 +40,7 @@
     background: radial-gradient(120% 100% at 50% 0%, oklch(0.26 0.04 275), oklch(0.16 0.02 275));
   }
 
-  [data-slot="dot-field"] {
-    background: oklch(0.17 0.015 275);
-    cursor: crosshair;
-  }
-
-  :is([data-slot="metaballs-canvas"], [data-slot="dot-field-canvas"]) {
+  [data-slot="metaballs-canvas"] {
     position: absolute;
     inset: 0;
     z-index: -1;
@@ -73,12 +49,12 @@
     height: 100%;
   }
 
-  :is([data-slot="metaballs-content"], [data-slot="dot-field-content"]) {
+  [data-slot="metaballs-content"] {
     position: relative;
     pointer-events: none;
   }
 
-  :is([data-slot="wave-lines"], [data-slot="orb"], [data-slot="halftone"], [data-slot="cursor-trail"], [data-slot="starfield"]) {
+  :is([data-slot="orb"], [data-slot="cursor-trail"]) {
     position: relative;
     isolation: isolate;
     display: grid;
@@ -90,17 +66,11 @@
     color: white;
   }
 
-  [data-slot="starfield"] {
-    background: radial-gradient(120% 100% at 50% 50%, oklch(0.2 0.03 275), oklch(0.1 0.01 275));
-    cursor: crosshair;
-    user-select: none;
-  }
-
   [data-slot="cursor-trail"] {
     cursor: none;
   }
 
-  :is([data-slot="wave-lines-canvas"], [data-slot="orb-canvas"], [data-slot="halftone-canvas"], [data-slot="cursor-trail-canvas"], [data-slot="starfield-canvas"]) {
+  :is([data-slot="orb-canvas"], [data-slot="cursor-trail-canvas"]) {
     position: absolute;
     inset: 0;
     z-index: -1;
@@ -109,13 +79,13 @@
     height: 100%;
   }
 
-  :is([data-slot="wave-lines-content"], [data-slot="orb-content"], [data-slot="halftone-content"], [data-slot="cursor-trail-content"], [data-slot="starfield-content"]) {
+  :is([data-slot="orb-content"], [data-slot="cursor-trail-content"]) {
     position: relative;
     pointer-events: none;
   }
 
   /* Three.js shader components */
-  :is([data-slot="glass-blob"], [data-slot="iridescent-knot"], [data-slot="particle-morph"], [data-slot="synth-terrain"], [data-slot="silk"], [data-slot="warp-tunnel"], [data-slot="crystal"], [data-slot="galaxy"], [data-slot="breathing-sphere"], [data-slot="neon-grid"], [data-slot="hologram-card"], [data-slot="gradient-mesh"], [data-slot="caustics"], [data-slot="voronoi"], [data-slot="plasma"], [data-slot="ink-smoke"], [data-slot="liquid-chrome"], [data-slot="kaleidoscope"], [data-slot="ripple-rings"], [data-slot="dna-helix"], [data-slot="black-hole"], [data-slot="code-rain"], [data-slot="topography"], [data-slot="fireflies"], [data-slot="light-ribbons"], [data-slot="low-poly-planet"], [data-slot="god-rays"], [data-slot="dither-gradient"], [data-slot="julia-fractal"], [data-slot="bar-field"], [data-slot="nebula"], [data-slot="truchet"], [data-slot="flow-lines"], [data-slot="rain-glass"], [data-slot="flames"], [data-slot="hex-grid"], [data-slot="bubbles"], [data-slot="ocean"], [data-slot="plasma-ball"], [data-slot="ferrofluid"], [data-slot="horizon-sun"], [data-slot="sand-dunes"], [data-slot="point-wave"], [data-slot="glass-cubes"], [data-slot="cloth-flag"], [data-slot="gel-button"], [data-slot="ringed-planet"], [data-slot="jelly-cube"], [data-slot="tornado"], [data-slot="snow-globe"], [data-slot="constellation"], [data-slot="shatter-sphere"], [data-slot="sound-sphere"], [data-slot="bird-flock"], [data-slot="lanterns"], [data-slot="isometric-city"], [data-slot="neon-rings"], [data-slot="sakura"], [data-slot="voxel-wave"], [data-slot="jellyfish"], [data-slot="torii-dusk"], [data-slot="lighthouse"], [data-slot="desk-lamp"], [data-slot="paper-boat"], [data-slot="retro-tv"], [data-slot="vinyl-player"], [data-slot="puzzle-cube"], [data-slot="hourglass"], [data-slot="origami-crane"], [data-slot="voxel-text"], [data-slot="neon-sign"], [data-slot="arcade-button"], [data-slot="keycaps"], [data-slot="card-fan"], [data-slot="coin-flip"], [data-slot="dice-roll"], [data-slot="orrery"], [data-slot="lava-lamp"], [data-slot="gear-train"], [data-slot="pendulum-wave"]) {
+  :is([data-slot="glass-blob"], [data-slot="iridescent-knot"], [data-slot="particle-morph"], [data-slot="synth-terrain"], [data-slot="warp-tunnel"], [data-slot="crystal"], [data-slot="breathing-sphere"], [data-slot="hologram-card"], [data-slot="caustics"], [data-slot="voronoi"], [data-slot="plasma"], [data-slot="ink-smoke"], [data-slot="liquid-chrome"], [data-slot="kaleidoscope"], [data-slot="dna-helix"], [data-slot="black-hole"], [data-slot="code-rain"], [data-slot="light-ribbons"], [data-slot="low-poly-planet"], [data-slot="god-rays"], [data-slot="dither-gradient"], [data-slot="julia-fractal"], [data-slot="bar-field"], [data-slot="truchet"], [data-slot="rain-glass"], [data-slot="flames"], [data-slot="hex-grid"], [data-slot="ocean"], [data-slot="plasma-ball"], [data-slot="ferrofluid"], [data-slot="horizon-sun"], [data-slot="point-wave"], [data-slot="glass-cubes"], [data-slot="cloth-flag"], [data-slot="gel-button"], [data-slot="ringed-planet"], [data-slot="jelly-cube"], [data-slot="tornado"], [data-slot="snow-globe"], [data-slot="shatter-sphere"], [data-slot="sound-sphere"], [data-slot="bird-flock"], [data-slot="isometric-city"], [data-slot="neon-rings"], [data-slot="jellyfish"], [data-slot="torii-dusk"], [data-slot="lighthouse"], [data-slot="desk-lamp"], [data-slot="paper-boat"], [data-slot="retro-tv"], [data-slot="vinyl-player"], [data-slot="puzzle-cube"], [data-slot="hourglass"], [data-slot="origami-crane"], [data-slot="voxel-text"], [data-slot="neon-sign"], [data-slot="arcade-button"], [data-slot="keycaps"], [data-slot="card-fan"], [data-slot="coin-flip"], [data-slot="dice-roll"], [data-slot="orrery"], [data-slot="lava-lamp"], [data-slot="gear-train"], [data-slot="pendulum-wave"]) {
     position: relative;
     isolation: isolate;
     display: grid;
@@ -129,7 +99,7 @@
     user-select: none;
   }
 
-  :is([data-slot="glass-blob-canvas"], [data-slot="iridescent-knot-canvas"], [data-slot="particle-morph-canvas"], [data-slot="synth-terrain-canvas"], [data-slot="silk-canvas"], [data-slot="warp-tunnel-canvas"], [data-slot="crystal-canvas"], [data-slot="galaxy-canvas"], [data-slot="breathing-sphere-canvas"], [data-slot="neon-grid-canvas"], [data-slot="hologram-card-canvas"], [data-slot="gradient-mesh-canvas"], [data-slot="caustics-canvas"], [data-slot="voronoi-canvas"], [data-slot="plasma-canvas"], [data-slot="ink-smoke-canvas"], [data-slot="liquid-chrome-canvas"], [data-slot="kaleidoscope-canvas"], [data-slot="ripple-rings-canvas"], [data-slot="dna-helix-canvas"], [data-slot="black-hole-canvas"], [data-slot="code-rain-canvas"], [data-slot="topography-canvas"], [data-slot="fireflies-canvas"], [data-slot="light-ribbons-canvas"], [data-slot="low-poly-planet-canvas"], [data-slot="god-rays-canvas"], [data-slot="dither-gradient-canvas"], [data-slot="julia-fractal-canvas"], [data-slot="bar-field-canvas"], [data-slot="nebula-canvas"], [data-slot="truchet-canvas"], [data-slot="flow-lines-canvas"], [data-slot="rain-glass-canvas"], [data-slot="flames-canvas"], [data-slot="hex-grid-canvas"], [data-slot="bubbles-canvas"], [data-slot="ocean-canvas"], [data-slot="plasma-ball-canvas"], [data-slot="ferrofluid-canvas"], [data-slot="horizon-sun-canvas"], [data-slot="sand-dunes-canvas"], [data-slot="point-wave-canvas"], [data-slot="glass-cubes-canvas"], [data-slot="cloth-flag-canvas"], [data-slot="gel-button-canvas"], [data-slot="ringed-planet-canvas"], [data-slot="jelly-cube-canvas"], [data-slot="tornado-canvas"], [data-slot="snow-globe-canvas"], [data-slot="constellation-canvas"], [data-slot="shatter-sphere-canvas"], [data-slot="sound-sphere-canvas"], [data-slot="bird-flock-canvas"], [data-slot="lanterns-canvas"], [data-slot="isometric-city-canvas"], [data-slot="neon-rings-canvas"], [data-slot="sakura-canvas"], [data-slot="voxel-wave-canvas"], [data-slot="jellyfish-canvas"], [data-slot="torii-dusk-canvas"], [data-slot="lighthouse-canvas"], [data-slot="desk-lamp-canvas"], [data-slot="paper-boat-canvas"], [data-slot="retro-tv-canvas"], [data-slot="vinyl-player-canvas"], [data-slot="puzzle-cube-canvas"], [data-slot="hourglass-canvas"], [data-slot="origami-crane-canvas"], [data-slot="voxel-text-canvas"], [data-slot="neon-sign-canvas"], [data-slot="arcade-button-canvas"], [data-slot="keycaps-canvas"], [data-slot="card-fan-canvas"], [data-slot="coin-flip-canvas"], [data-slot="dice-roll-canvas"], [data-slot="orrery-canvas"], [data-slot="lava-lamp-canvas"], [data-slot="gear-train-canvas"], [data-slot="pendulum-wave-canvas"]) {
+  :is([data-slot="glass-blob-canvas"], [data-slot="iridescent-knot-canvas"], [data-slot="particle-morph-canvas"], [data-slot="synth-terrain-canvas"], [data-slot="warp-tunnel-canvas"], [data-slot="crystal-canvas"], [data-slot="breathing-sphere-canvas"], [data-slot="hologram-card-canvas"], [data-slot="caustics-canvas"], [data-slot="voronoi-canvas"], [data-slot="plasma-canvas"], [data-slot="ink-smoke-canvas"], [data-slot="liquid-chrome-canvas"], [data-slot="kaleidoscope-canvas"], [data-slot="dna-helix-canvas"], [data-slot="black-hole-canvas"], [data-slot="code-rain-canvas"], [data-slot="light-ribbons-canvas"], [data-slot="low-poly-planet-canvas"], [data-slot="god-rays-canvas"], [data-slot="dither-gradient-canvas"], [data-slot="julia-fractal-canvas"], [data-slot="bar-field-canvas"], [data-slot="truchet-canvas"], [data-slot="rain-glass-canvas"], [data-slot="flames-canvas"], [data-slot="hex-grid-canvas"], [data-slot="ocean-canvas"], [data-slot="plasma-ball-canvas"], [data-slot="ferrofluid-canvas"], [data-slot="horizon-sun-canvas"], [data-slot="point-wave-canvas"], [data-slot="glass-cubes-canvas"], [data-slot="cloth-flag-canvas"], [data-slot="gel-button-canvas"], [data-slot="ringed-planet-canvas"], [data-slot="jelly-cube-canvas"], [data-slot="tornado-canvas"], [data-slot="snow-globe-canvas"], [data-slot="shatter-sphere-canvas"], [data-slot="sound-sphere-canvas"], [data-slot="bird-flock-canvas"], [data-slot="isometric-city-canvas"], [data-slot="neon-rings-canvas"], [data-slot="jellyfish-canvas"], [data-slot="torii-dusk-canvas"], [data-slot="lighthouse-canvas"], [data-slot="desk-lamp-canvas"], [data-slot="paper-boat-canvas"], [data-slot="retro-tv-canvas"], [data-slot="vinyl-player-canvas"], [data-slot="puzzle-cube-canvas"], [data-slot="hourglass-canvas"], [data-slot="origami-crane-canvas"], [data-slot="voxel-text-canvas"], [data-slot="neon-sign-canvas"], [data-slot="arcade-button-canvas"], [data-slot="keycaps-canvas"], [data-slot="card-fan-canvas"], [data-slot="coin-flip-canvas"], [data-slot="dice-roll-canvas"], [data-slot="orrery-canvas"], [data-slot="lava-lamp-canvas"], [data-slot="gear-train-canvas"], [data-slot="pendulum-wave-canvas"]) {
     position: absolute;
     inset: 0;
     z-index: -1;
@@ -138,7 +108,7 @@
     height: 100%;
   }
 
-  :is([data-slot="glass-blob-content"], [data-slot="iridescent-knot-content"], [data-slot="particle-morph-content"], [data-slot="synth-terrain-content"], [data-slot="silk-content"], [data-slot="warp-tunnel-content"], [data-slot="crystal-content"], [data-slot="galaxy-content"], [data-slot="breathing-sphere-content"], [data-slot="neon-grid-content"], [data-slot="hologram-card-content"], [data-slot="gradient-mesh-content"], [data-slot="caustics-content"], [data-slot="voronoi-content"], [data-slot="plasma-content"], [data-slot="ink-smoke-content"], [data-slot="liquid-chrome-content"], [data-slot="kaleidoscope-content"], [data-slot="ripple-rings-content"], [data-slot="dna-helix-content"], [data-slot="black-hole-content"], [data-slot="code-rain-content"], [data-slot="topography-content"], [data-slot="fireflies-content"], [data-slot="light-ribbons-content"], [data-slot="low-poly-planet-content"], [data-slot="god-rays-content"], [data-slot="dither-gradient-content"], [data-slot="julia-fractal-content"], [data-slot="bar-field-content"], [data-slot="nebula-content"], [data-slot="truchet-content"], [data-slot="flow-lines-content"], [data-slot="rain-glass-content"], [data-slot="flames-content"], [data-slot="hex-grid-content"], [data-slot="bubbles-content"], [data-slot="ocean-content"], [data-slot="plasma-ball-content"], [data-slot="ferrofluid-content"], [data-slot="horizon-sun-content"], [data-slot="sand-dunes-content"], [data-slot="point-wave-content"], [data-slot="glass-cubes-content"], [data-slot="cloth-flag-content"], [data-slot="gel-button-content"], [data-slot="ringed-planet-content"], [data-slot="jelly-cube-content"], [data-slot="tornado-content"], [data-slot="snow-globe-content"], [data-slot="constellation-content"], [data-slot="shatter-sphere-content"], [data-slot="sound-sphere-content"], [data-slot="bird-flock-content"], [data-slot="lanterns-content"], [data-slot="isometric-city-content"], [data-slot="neon-rings-content"], [data-slot="sakura-content"], [data-slot="voxel-wave-content"], [data-slot="jellyfish-content"], [data-slot="torii-dusk-content"], [data-slot="lighthouse-content"], [data-slot="desk-lamp-content"], [data-slot="paper-boat-content"], [data-slot="retro-tv-content"], [data-slot="vinyl-player-content"], [data-slot="puzzle-cube-content"], [data-slot="hourglass-content"], [data-slot="origami-crane-content"], [data-slot="voxel-text-content"], [data-slot="neon-sign-content"], [data-slot="arcade-button-content"], [data-slot="keycaps-content"], [data-slot="card-fan-content"], [data-slot="coin-flip-content"], [data-slot="dice-roll-content"], [data-slot="orrery-content"], [data-slot="lava-lamp-content"], [data-slot="gear-train-content"], [data-slot="pendulum-wave-content"]) {
+  :is([data-slot="glass-blob-content"], [data-slot="iridescent-knot-content"], [data-slot="particle-morph-content"], [data-slot="synth-terrain-content"], [data-slot="warp-tunnel-content"], [data-slot="crystal-content"], [data-slot="breathing-sphere-content"], [data-slot="hologram-card-content"], [data-slot="caustics-content"], [data-slot="voronoi-content"], [data-slot="plasma-content"], [data-slot="ink-smoke-content"], [data-slot="liquid-chrome-content"], [data-slot="kaleidoscope-content"], [data-slot="dna-helix-content"], [data-slot="black-hole-content"], [data-slot="code-rain-content"], [data-slot="light-ribbons-content"], [data-slot="low-poly-planet-content"], [data-slot="god-rays-content"], [data-slot="dither-gradient-content"], [data-slot="julia-fractal-content"], [data-slot="bar-field-content"], [data-slot="truchet-content"], [data-slot="rain-glass-content"], [data-slot="flames-content"], [data-slot="hex-grid-content"], [data-slot="ocean-content"], [data-slot="plasma-ball-content"], [data-slot="ferrofluid-content"], [data-slot="horizon-sun-content"], [data-slot="point-wave-content"], [data-slot="glass-cubes-content"], [data-slot="cloth-flag-content"], [data-slot="gel-button-content"], [data-slot="ringed-planet-content"], [data-slot="jelly-cube-content"], [data-slot="tornado-content"], [data-slot="snow-globe-content"], [data-slot="shatter-sphere-content"], [data-slot="sound-sphere-content"], [data-slot="bird-flock-content"], [data-slot="isometric-city-content"], [data-slot="neon-rings-content"], [data-slot="jellyfish-content"], [data-slot="torii-dusk-content"], [data-slot="lighthouse-content"], [data-slot="desk-lamp-content"], [data-slot="paper-boat-content"], [data-slot="retro-tv-content"], [data-slot="vinyl-player-content"], [data-slot="puzzle-cube-content"], [data-slot="hourglass-content"], [data-slot="origami-crane-content"], [data-slot="voxel-text-content"], [data-slot="neon-sign-content"], [data-slot="arcade-button-content"], [data-slot="keycaps-content"], [data-slot="card-fan-content"], [data-slot="coin-flip-content"], [data-slot="dice-roll-content"], [data-slot="orrery-content"], [data-slot="lava-lamp-content"], [data-slot="gear-train-content"], [data-slot="pendulum-wave-content"]) {
     position: relative;
     padding: calc(var(--ui-spacing) * 4) calc(var(--ui-spacing) * 5);
     pointer-events: none;

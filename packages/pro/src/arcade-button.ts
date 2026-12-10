@@ -1,8 +1,8 @@
 // Arcade button: a big glossy arcade button in a metal bezel. It lifts a little toward the
 // pointer, sinks with a click, and the ring of light around it pulses outward on each press.
 import { Mesh, CylinderGeometry, TorusGeometry, SphereGeometry, Group, PlaneGeometry } from 'three'
-import { threeEffect, type ThreeEffectOptions } from './three/effect'
-import { shade, surface } from './three/shade'
+import { threeEffect, type ThreeEffectOptions } from '@uiverse/scenes/three/effect'
+import { shade, surface } from '@uiverse/scenes/three/shade'
 
 const FLOOR = /* glsl */ `
 uniform float uRing;

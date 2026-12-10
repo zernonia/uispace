@@ -9,7 +9,7 @@ import ReviewsSummary from '@registry/vue/reviews-summary.vue'
 import CheckoutSummary from '@registry/vue/checkout-summary.vue'
 import FooterNewsletter from '@registry/vue/footer-newsletter.vue'
 import Keycaps from '@registry-pro/vue/keycaps.vue'
-import NeonGrid from '@registry-pro/vue/neon-grid.vue'
+import NeonGrid from '@registry/vue/neon-grid.vue'
 import { boards, cart, footer, menus, points, reviews, shipping, versus, theme } from '../template-content/keyboard-shop'
 </script>
 

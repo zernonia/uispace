@@ -1,7 +1,7 @@
 // Bird flock: a murmuration of paper birds wheeling through the sky, each flapping its own
 // beat. The flock chases the pointer; a click startles it outward.
 import { InstancedMesh, BufferGeometry, BufferAttribute, Object3D, Vector3, InstancedBufferAttribute, DoubleSide, Mesh, PlaneGeometry } from 'three'
-import { threeEffect, material, type ThreeEffectOptions } from './three/effect'
+import { threeEffect, material, type ThreeEffectOptions } from '@uiverse/scenes/three/effect'
 
 const COUNT = 260
 

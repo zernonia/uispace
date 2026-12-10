@@ -1,5 +1,5 @@
 <script lang="ts">
-  import Aurora from '@registry-pro/svelte/aurora.svelte'
+  import Aurora from '@registry/svelte/aurora.svelte'
 </script>
 
 <Aurora>

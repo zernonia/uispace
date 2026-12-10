@@ -1,8 +1,8 @@
 // Desk lamp: an articulated desk lamp that turns its head to watch the pointer, casting a warm
 // pool of light on the desk. A click switches it off and on, with a little nod.
 import { Mesh, CylinderGeometry, SphereGeometry, ConeGeometry, Group, BoxGeometry, PlaneGeometry, Vector3 } from 'three'
-import { threeEffect, type ThreeEffectOptions } from './three/effect'
-import { shade, backdrop, surface } from './three/shade'
+import { threeEffect, type ThreeEffectOptions } from '@uiverse/scenes/three/effect'
+import { shade, backdrop, surface } from '@uiverse/scenes/three/shade'
 
 const WALL = /* glsl */ `
 varying vec2 vUv;

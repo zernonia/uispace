@@ -1,7 +1,7 @@
 // Glass cubes: a cloud of rounded glass cubes tumbling slowly, catching studio light along
 // their edges. They drift away from the pointer; a click scatters them and they settle back.
 import { InstancedMesh, BoxGeometry, Object3D, Vector3 } from 'three'
-import { threeEffect, material, type ThreeEffectOptions } from './three/effect'
+import { threeEffect, material, type ThreeEffectOptions } from '@uiverse/scenes/three/effect'
 
 const COUNT = 46
 

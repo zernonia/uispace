@@ -6,7 +6,7 @@ import { defineReviewsSummary } from './components/uiverse/reviews-summary'
 import { defineContactSplit } from './components/uiverse/contact-split'
 import { defineFooterNewsletter } from './components/uiverse/footer-newsletter'
 import { defineToriiDusk } from './components/uiverse-pro/torii-dusk'
-import { defineSakura } from './components/uiverse-pro/sakura'
+import { defineSakura } from './components/uiverse/sakura'
 import { days, departures, footer, nav, reviews, ways, themeStyle } from './content'
 
 // Travel journeys: Kumo, small-group journeys through Japan: a serif page that opens on a torii gate at dusk, days told in alternating rows, departures with seats left, reviews, a contact half with a map and cherry blossom falling behind the footer.

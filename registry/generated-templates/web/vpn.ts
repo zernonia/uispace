@@ -7,7 +7,7 @@ import { defineFaqSplit } from './components/uiverse/faq-split'
 import { defineCtaDownload } from './components/uiverse/cta-download'
 import { defineFooterColumns } from './components/uiverse/footer-columns'
 import { defineWarpTunnel } from './components/uiverse-pro/warp-tunnel'
-import { defineNeonGrid } from './components/uiverse-pro/neon-grid'
+import { defineNeonGrid } from './components/uiverse/neon-grid'
 import { cards, faqs, footer, menus, plans, platforms, versus, themeStyle } from './content'
 
 // VPN: Warpline, a fast private VPN: a warp tunnel behind the hero, a comparison, live numbers, plans, answers and a download over a neon grid.

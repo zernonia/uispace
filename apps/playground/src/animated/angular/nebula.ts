@@ -1,12 +1,12 @@
 // Generated from the spec demo: edit registry spec, then run `pnpm generate`.
 import { Component } from '@angular/core'
-import { Nebula } from '@registry-pro/angular/nebula'
+import { Nebula } from '@registry/angular/nebula'
 
 @Component({
   selector: 'demo-nebula',
   imports: [Nebula],
   template: `
-    <uv-nebula><strong class="pro-label">Hold for a star</strong></uv-nebula>
+    <uv-nebula><strong class="scene-label">Hold for a star</strong></uv-nebula>
   `,
 })
 export class Example {

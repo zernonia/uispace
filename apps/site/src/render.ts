@@ -288,13 +288,13 @@ export function detail(catalog: Entry[], slug: string, d?: Doc) {
     section('installation', 'Installation', 'install', `
       ${installBlock(d)}
       <ol class="mini-steps">
-        <li><b>Install the packages</b> above and load the theme once: <code>import '@uiverse/theme'</code>.</li>
+        <li><b>Install the packages</b> above and load the theme once: <code>import '@uiverse/theme'</code>${scenes.length ? ` and <code>import '@uiverse/scenes/styles.css'</code>${scenes.some((s) => s.pro) ? ` (plus <code>'@uiverse/pro/styles.css'</code>)` : ''}` : ''}.</li>
         <li><b>Copy the ${blocks.length} blocks</b> below into <code>components/uiverse/</code>; each block’s page has a Copy code button.</li>${scenes.length ? `
-        <li><b>Add the ${scenes.length} Pro scene${scenes.length > 1 ? 's' : ''}</b> behind the sections (<code>@uiverse/pro</code> and <code>three</code>) into <code>components/uiverse-pro/</code>.</li>` : ''}
+        <li><b>Add the ${scenes.length} scene${scenes.length > 1 ? 's' : ''}</b> behind the sections (<code>${scenes.some((s) => s.pro) ? '@uiverse/pro' : '@uiverse/scenes'}</code> and <code>three</code>) into <code>components/${scenes.some((s) => s.pro) ? 'uiverse-pro' : 'uiverse'}/</code>; each scene’s page has a Copy code button.</li>` : ''}
         <li><b>Copy the page</b> with <a href="#top" data-copy-source>Copy code</a>, and <b>the content file</b> beside it, then replace the sample copy with yours.</li>
       </ol>`)
     section('blocks-used', 'Blocks on this page', 'blocks', `<p class="section-lede">Top to bottom. Each one works on its own, so swap any of them for another block from the same category.</p><div class="grid blocks">${blocks.map(card).join('')}</div>`)
-    if (scenes.length) section('scenes-used', 'Scenes behind it', 'gem', `<p class="section-lede">The Pro scenes the sections sit on. They take the page’s accent colour, so they match the brand.</p><div class="grid">${scenes.map(card).join('')}</div>`)
+    if (scenes.length) section('scenes-used', 'Scenes behind it', 'gem', `<p class="section-lede">The scenes the sections sit on. They take the page’s accent colour, so they match the brand.</p><div class="grid">${scenes.map(card).join('')}</div>`)
     section('usage', 'Page', 'code', fwCode(d.usage, (f) => `${FRAMEWORK_LABELS[f]} · ${f === 'vue' ? 'Page.vue' : f === 'svelte' ? 'Page.svelte' : f === 'angular' ? 'page.component.ts' : f === 'web' ? 'page.ts' : 'Page.tsx'}`))
     if (d.content) section('content', 'Content', 'file', `<p class="section-lede">The sample copy the page imports, kept apart so you can change the words without touching the layout.</p>${codeBlock(d.content, 'content.ts')}`)
     const others = siblings.filter((c) => c.slug !== slug)
@@ -305,7 +305,7 @@ export function detail(catalog: Entry[], slug: string, d?: Doc) {
       ${installBlock(d)}
       <ol class="mini-steps">
         <li><b>Install the packages</b> above${e.pro ? ' (Pro needs your licence; see <a href="/pricing/">pricing</a>)' : ''}.</li>
-        <li><b>Load the theme once</b>: <code>import '@uiverse/theme'</code>${e.pro ? ' and <code>import \'@uiverse/pro/styles.css\'</code>' : ''}.</li>
+        <li><b>Load the theme once</b>: <code>import '@uiverse/theme'</code>${e.pro ? ' and <code>import \'@uiverse/pro/styles.css\'</code>' : e.kind === 'three' || e.kind === 'webgl' ? ' and <code>import \'@uiverse/scenes/styles.css\'</code>' : ''}.</li>
         ${e.kind === 'primitive' ? '<li><b>Import the parts</b> from UI SDK, as in Usage below; the theme styles them by their <code>data-slot</code>.</li>' : `<li><b>Copy the component</b> with <a href="#top" data-copy-source>Copy code</a> into <code data-fw-code-inline>${FWS.map((f) => `<span data-fw-code="${f}">${esc(fileOf(f))}</span>`).join('')}</code>.</li>`}
       </ol>`)
     section('anatomy', 'Anatomy', 'anatomy', `<p class="section-lede">Every part carries a <code>data-slot</code>, so you can style any of them with plain CSS.${d.anatomy.sdk ? ' The slot is the UI SDK part’s name in kebab case: the part you import in Usage below as <code>DialogContent</code> renders <code>data-slot="dialog-content"</code>.' : ''}</p>
@@ -389,7 +389,7 @@ const codeBlock = (code: string, label = '') => `<div class="snippet">${label ? 
 export function installation() {
   const steps = [
     ['Install the core and theme', 'Behaviour lives in @uiverse/core; the look in @uiverse/theme. Add the adapter runtime for your framework if it has one.', codeBlock('pnpm add @uiverse/core @uiverse/theme animejs', 'terminal')],
-    ['Load the theme once', 'One stylesheet styles every component in every framework. It sits in cascade layers, so your own CSS always wins.', codeBlock(PRO ? "import '@uiverse/theme'\n// Pro: import '@uiverse/pro/styles.css'" : "import '@uiverse/theme'", 'main.ts')],
+    ['Load the theme once', 'One stylesheet styles every component in every framework. It sits in cascade layers, so your own CSS always wins.', codeBlock(PRO ? "import '@uiverse/theme'\n// WebGL and Three.js scenes: import '@uiverse/scenes/styles.css'\n// Pro: import '@uiverse/pro/styles.css'" : "import '@uiverse/theme'\n// WebGL and Three.js scenes: import '@uiverse/scenes/styles.css'", 'main.ts')],
     ['Copy a component', 'Open any component, pick your framework and press Copy code. Each file is a thin adapter: it renders the template and wires the core controller.', codeBlock("import { SwipeDeck } from './components/uiverse/swipe-deck'\n\n<SwipeDeck items={trips} onSwipe={(e) => console.log(e.direction)} />", 'App.tsx')],
     ['Restyle with slots and variables', 'Every part has a data-slot and every motion a CSS variable, so you can change the look without touching behaviour.', codeBlock('[data-slot="swipe-deck-card"] {\n  border-radius: 28px;\n}\n:root {\n  --uv-spring-bouncy-duration: 900ms;\n}', 'styles.css')],
   ]

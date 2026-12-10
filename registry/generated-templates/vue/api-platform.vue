@@ -7,8 +7,8 @@ import IntegrationsGrid from './components/uiverse/integrations-grid.vue'
 import StatusPage from './components/uiverse/status-page.vue'
 import PricingSlider from './components/uiverse/pricing-slider.vue'
 import FooterColumns from './components/uiverse/footer-columns.vue'
-import FlowLines from './components/uiverse-pro/flow-lines.vue'
-import Constellation from './components/uiverse-pro/constellation.vue'
+import FlowLines from './components/uiverse/flow-lines.vue'
+import Constellation from './components/uiverse/constellation.vue'
 import { examples, footer, incidents, included, integrations, menus, popular, reasons, services, volume, theme } from './content'
 </script>
 

@@ -9,7 +9,7 @@ import PricingToggle from './components/uiverse/pricing-toggle.vue'
 import CtaDownload from './components/uiverse/cta-download.vue'
 import FooterNewsletter from './components/uiverse/footer-newsletter.vue'
 import Plasma from './components/uiverse-pro/plasma.vue'
-import RippleRings from './components/uiverse-pro/ripple-rings.vue'
+import RippleRings from './components/uiverse/ripple-rings.vue'
 import { coach, feed, footer, incoming, numbers, plans, platforms, screens, theme } from './content'
 </script>
 

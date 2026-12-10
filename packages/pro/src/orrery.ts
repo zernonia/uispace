@@ -2,8 +2,8 @@
 // sun at their own speeds, with thin orbit rings. The pointer tilts the model; a click winds
 // it up and the planets race round before slowing back.
 import { Mesh, SphereGeometry, TorusGeometry, CylinderGeometry, Group, BufferGeometry, BufferAttribute, Points, AdditiveBlending } from 'three'
-import { threeEffect, material, type ThreeEffectOptions } from './three/effect'
-import { shade, backdrop } from './three/shade'
+import { threeEffect, material, type ThreeEffectOptions } from '@uiverse/scenes/three/effect'
+import { shade, backdrop } from '@uiverse/scenes/three/shade'
 
 const PLANETS = [
   { r: 1.3, size: 0.12, speed: 1.6, tint: 'uColor2' },

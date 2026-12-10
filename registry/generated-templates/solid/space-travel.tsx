@@ -8,7 +8,7 @@ import { PricingCompare } from './components/uiverse/pricing-compare'
 import { CtaCountdown } from './components/uiverse/cta-countdown'
 import { FooterColumns } from './components/uiverse/footer-columns'
 import { BlackHole } from './components/uiverse-pro/black-hole'
-import { Starfield } from './components/uiverse-pro/starfield'
+import { Starfield } from './components/uiverse/starfield'
 import { compare, footer, journey, launches, menus, numbers, tiers, voices, theme } from './content'
 
 // Space travel: Orbital, seats to space: a black-hole hero with lensed light, launch numbers that count up, the journey in three acts, launch dates with seats running out, tickets compared and a countdown under the stars.

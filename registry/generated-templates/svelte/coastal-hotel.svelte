@@ -8,7 +8,7 @@
   import ContactSplit from './components/uiverse/contact-split.svelte'
   import FooterNewsletter from './components/uiverse/footer-newsletter.svelte'
   import Lighthouse from './components/uiverse-pro/lighthouse.svelte'
-  import WaveLines from './components/uiverse-pro/wave-lines.svelte'
+  import WaveLines from './components/uiverse/wave-lines.svelte'
   import { footer, nav, reviews, rooms, stays, ways, themeStyle } from './content'
 </script>
 

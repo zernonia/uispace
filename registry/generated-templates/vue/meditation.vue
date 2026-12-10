@@ -10,7 +10,7 @@ import FaqSplit from './components/uiverse/faq-split.vue'
 import CtaBanner from './components/uiverse/cta-banner.vue'
 import FooterColumns from './components/uiverse/footer-columns.vue'
 import BreathingSphere from './components/uiverse-pro/breathing-sphere.vue'
-import Aurora from './components/uiverse-pro/aurora.vue'
+import Aurora from './components/uiverse/aurora.vue'
 import { faqs, footer, goals, moments, nav, plans, practices, reviews, theme } from './content'
 </script>
 

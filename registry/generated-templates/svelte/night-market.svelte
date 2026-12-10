@@ -8,8 +8,8 @@
   import TeamMembers from './components/uiverse/team-members.svelte'
   import FaqSplit from './components/uiverse/faq-split.svelte'
   import FooterNewsletter from './components/uiverse/footer-newsletter.svelte'
-  import Lanterns from './components/uiverse-pro/lanterns.svelte'
-  import Fireflies from './components/uiverse-pro/fireflies.svelte'
+  import Lanterns from './components/uiverse/lanterns.svelte'
+  import Fireflies from './components/uiverse/fireflies.svelte'
   import { faqs, footer, nav, nights, stalls, traders, themeStyle } from './content'
 </script>
 

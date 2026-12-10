@@ -1,6 +1,6 @@
 // Dither gradient: a slow, glowing gradient rendered through an 8x8 ordered dither in big
 // retro pixels. The pointer is a spotlight; holding down shrinks the pixels.
-import { threeEffect, fullscreenShader, type ThreeEffectOptions } from './three/effect'
+import { threeEffect, fullscreenShader, type ThreeEffectOptions } from '@uiverse/scenes/three/effect'
 
 const FRAGMENT = /* glsl */ `
 varying vec2 vUv;

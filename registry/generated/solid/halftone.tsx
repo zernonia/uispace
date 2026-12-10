@@ -1,0 +1,36 @@
+// Generated from registry/halftone/halftone.spec.mjs: edit the spec, then run `pnpm generate`.
+// Print-style dots whose size follows a slow gradient and swells into a lens around the pointer.
+import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
+import type { JSX } from '@solidjs/web'
+import { createHalftone } from '@uiverse/scenes/halftone'
+
+export interface HalftoneProps {
+  color?: string
+
+  children?: JSX.Element
+}
+
+export function Halftone(props: HalftoneProps) {
+  const controller = createHalftone({
+    color: props.color,
+  })
+  const [state, setState] = createSignal(controller.getState())
+  const unsubscribe = controller.subscribe(() => setState(controller.getState()))
+  let root!: HTMLElementTagNameMap['div']
+
+  createEffect(() => props.color, (value) => controller.setColor(value))
+  onSettled(() => {
+    controller.mount(root)
+    return () => {
+      unsubscribe()
+      controller.destroy()
+    }
+  })
+
+  return (
+    <div data-slot="halftone" ref={root}>
+      <canvas data-slot="halftone-canvas" aria-hidden="true"></canvas>
+      <div data-slot="halftone-content">{props.children}</div>
+    </div>
+  )
+}

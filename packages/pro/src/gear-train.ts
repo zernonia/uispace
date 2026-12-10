@@ -1,8 +1,8 @@
 // Gear train: brass and steel gears meshing on a dark plate, each turning at the speed its
 // teeth demand. The pointer drives the first gear (faster near it); a click reverses the train.
 import { Mesh, ExtrudeGeometry, Shape, Group, CylinderGeometry, PlaneGeometry } from 'three'
-import { threeEffect, type ThreeEffectOptions } from './three/effect'
-import { shade, surface } from './three/shade'
+import { threeEffect, type ThreeEffectOptions } from '@uiverse/scenes/three/effect'
+import { shade, surface } from '@uiverse/scenes/three/shade'
 
 function gearShape(teeth: number, radius: number) {
   const s = new Shape()

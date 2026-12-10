@@ -10,8 +10,8 @@
   import PricingToggle from '@registry/svelte/pricing-toggle.svelte'
   import CtaBanner from '@registry/svelte/cta-banner.svelte'
   import FooterNewsletter from '@registry/svelte/footer-newsletter.svelte'
-  import Bubbles from '@registry-pro/svelte/bubbles.svelte'
-  import VoxelWave from '@registry-pro/svelte/voxel-wave.svelte'
+  import Bubbles from '@registry/svelte/bubbles.svelte'
+  import VoxelWave from '@registry/svelte/voxel-wave.svelte'
   import { ages, footer, how, library, loves, nav, parents, plans, themeStyle } from '../template-content/kids-learning'
 </script>
 

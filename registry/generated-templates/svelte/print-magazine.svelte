@@ -7,7 +7,7 @@
   import TestimonialsCarousel from './components/uiverse/testimonials-carousel.svelte'
   import PricingSingle from './components/uiverse/pricing-single.svelte'
   import FooterNewsletter from './components/uiverse/footer-newsletter.svelte'
-  import Halftone from './components/uiverse-pro/halftone.svelte'
+  import Halftone from './components/uiverse/halftone.svelte'
   import { footer, nav, perks, stories, words, themeStyle } from './content'
 </script>
 

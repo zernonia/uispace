@@ -9,8 +9,8 @@
   import TeamMembers from '@registry/svelte/team-members.svelte'
   import FaqSplit from '@registry/svelte/faq-split.svelte'
   import FooterNewsletter from '@registry/svelte/footer-newsletter.svelte'
-  import Lanterns from '@registry-pro/svelte/lanterns.svelte'
-  import Fireflies from '@registry-pro/svelte/fireflies.svelte'
+  import Lanterns from '@registry/svelte/lanterns.svelte'
+  import Fireflies from '@registry/svelte/fireflies.svelte'
   import { faqs, footer, nav, nights, stalls, traders, themeStyle } from '../template-content/night-market'
 </script>
 

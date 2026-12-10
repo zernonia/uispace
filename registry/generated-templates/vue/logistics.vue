@@ -10,7 +10,7 @@ import PricingSlider from './components/uiverse/pricing-slider.vue'
 import CtaEmail from './components/uiverse/cta-email.vue'
 import FooterColumns from './components/uiverse/footer-columns.vue'
 import Globe from './components/uiverse-pro/globe.vue'
-import DotField from './components/uiverse-pro/dot-field.vue'
+import DotField from './components/uiverse/dot-field.vue'
 import { carriers, footer, included, menus, numbers, results, steps, volume, theme } from './content'
 </script>
 

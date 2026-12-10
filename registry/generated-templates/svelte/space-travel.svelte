@@ -10,7 +10,7 @@
   import CtaCountdown from './components/uiverse/cta-countdown.svelte'
   import FooterColumns from './components/uiverse/footer-columns.svelte'
   import BlackHole from './components/uiverse-pro/black-hole.svelte'
-  import Starfield from './components/uiverse-pro/starfield.svelte'
+  import Starfield from './components/uiverse/starfield.svelte'
   import { compare, footer, journey, launches, menus, numbers, tiers, voices, themeStyle } from './content'
 </script>
 

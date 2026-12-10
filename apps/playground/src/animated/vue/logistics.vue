@@ -11,7 +11,7 @@ import PricingSlider from '@registry/vue/pricing-slider.vue'
 import CtaEmail from '@registry/vue/cta-email.vue'
 import FooterColumns from '@registry/vue/footer-columns.vue'
 import Globe from '@registry-pro/vue/globe.vue'
-import DotField from '@registry-pro/vue/dot-field.vue'
+import DotField from '@registry/vue/dot-field.vue'
 import { carriers, footer, included, menus, numbers, results, steps, volume, theme } from '../template-content/logistics'
 </script>
 

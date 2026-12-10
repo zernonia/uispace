@@ -1,6 +1,6 @@
 // Metaballs: soft blobs drift and merge like liquid; one follows the pointer and pulls
 // the others into it. A background: content goes on top.
-import { createStage, program, fullscreen, rgb, cssColor, FULLSCREEN_VERTEX, type Stage } from './gl'
+import { createStage, program, fullscreen, rgb, cssColor, FULLSCREEN_VERTEX, type Stage } from '@uiverse/scenes/gl'
 
 export interface MetaballsOptions {
   /** Two CSS colours for the gradient across the blobs; default from the theme's primary. */

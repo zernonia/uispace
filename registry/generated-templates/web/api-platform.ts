@@ -5,8 +5,8 @@ import { defineIntegrationsGrid } from './components/uiverse/integrations-grid'
 import { defineStatusPage } from './components/uiverse/status-page'
 import { definePricingSlider } from './components/uiverse/pricing-slider'
 import { defineFooterColumns } from './components/uiverse/footer-columns'
-import { defineFlowLines } from './components/uiverse-pro/flow-lines'
-import { defineConstellation } from './components/uiverse-pro/constellation'
+import { defineFlowLines } from './components/uiverse/flow-lines'
+import { defineConstellation } from './components/uiverse/constellation'
 import { examples, footer, incidents, included, integrations, menus, popular, reasons, services, volume, themeStyle } from './content'
 
 // API platform: Relay, one API for SMS, WhatsApp, email and push: a search-first developer hero over flowing lines, a mega menu, reasons that open on hover, integrations, the live status page and volume pricing over a constellation.

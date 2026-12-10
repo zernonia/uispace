@@ -2,8 +2,8 @@
 // sheen as it spins; a click lifts or drops the tonearm, and the platter spins up or winds
 // down. The pointer tilts the deck.
 import { Mesh, CylinderGeometry, BoxGeometry, Group, SphereGeometry } from 'three'
-import { threeEffect, type ThreeEffectOptions } from './three/effect'
-import { shade, backdrop, surface } from './three/shade'
+import { threeEffect, type ThreeEffectOptions } from '@uiverse/scenes/three/effect'
+import { shade, backdrop, surface } from '@uiverse/scenes/three/shade'
 
 const RECORD = /* glsl */ `
 uniform float uSpin;

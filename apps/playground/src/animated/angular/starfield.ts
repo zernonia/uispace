@@ -1,12 +1,12 @@
 // Generated from the spec demo: edit registry spec, then run `pnpm generate`.
 import { Component } from '@angular/core'
-import { Starfield } from '@registry-pro/angular/starfield'
+import { Starfield } from '@registry/angular/starfield'
 
 @Component({
   selector: 'demo-starfield',
   imports: [Starfield],
   template: `
-    <uv-starfield><strong class="pro-label">Hold to warp</strong></uv-starfield>
+    <uv-starfield><strong class="scene-label">Hold to warp</strong></uv-starfield>
   `,
 })
 export class Example {

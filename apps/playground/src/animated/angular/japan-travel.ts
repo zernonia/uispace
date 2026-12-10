@@ -8,7 +8,7 @@ import { ReviewsSummary } from '@registry/angular/reviews-summary'
 import { ContactSplit } from '@registry/angular/contact-split'
 import { FooterNewsletter } from '@registry/angular/footer-newsletter'
 import { ToriiDusk } from '@registry-pro/angular/torii-dusk'
-import { Sakura } from '@registry-pro/angular/sakura'
+import { Sakura } from '@registry/angular/sakura'
 import { days, departures, footer, nav, reviews, ways, themeStyle } from '../template-content/japan-travel'
 
 // Travel journeys: Kumo, small-group journeys through Japan: a serif page that opens on a torii gate at dusk, days told in alternating rows, departures with seats left, reviews, a contact half with a map and cherry blossom falling behind the footer.

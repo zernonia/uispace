@@ -10,7 +10,7 @@
   import CtaEmail from './components/uiverse/cta-email.svelte'
   import FooterColumns from './components/uiverse/footer-columns.svelte'
   import Globe from './components/uiverse-pro/globe.svelte'
-  import DotField from './components/uiverse-pro/dot-field.svelte'
+  import DotField from './components/uiverse/dot-field.svelte'
   import { carriers, footer, included, menus, numbers, results, steps, volume, themeStyle } from './content'
 </script>
 

@@ -8,8 +8,8 @@ import { defineTestimonialsMarquee } from '@registry/web/testimonials-marquee'
 import { definePricingToggle } from '@registry/web/pricing-toggle'
 import { defineCtaBanner } from '@registry/web/cta-banner'
 import { defineFooterNewsletter } from '@registry/web/footer-newsletter'
-import { defineBubbles } from '@registry-pro/web/bubbles'
-import { defineVoxelWave } from '@registry-pro/web/voxel-wave'
+import { defineBubbles } from '@registry/web/bubbles'
+import { defineVoxelWave } from '@registry/web/voxel-wave'
 import { ages, footer, how, library, loves, nav, parents, plans, themeStyle } from '../template-content/kids-learning'
 
 // Kids learning app: Pebble, maths games for curious kids: a bright, rounded page with bubbles rising behind the hero, three steps, a welcome flow for parents, a resource library, parents’ voices, plans and a banner over bouncing voxels.

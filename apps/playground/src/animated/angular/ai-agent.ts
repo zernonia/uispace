@@ -11,8 +11,8 @@ import { PricingToggle } from '@registry/angular/pricing-toggle'
 import { FaqSearch } from '@registry/angular/faq-search'
 import { CtaDownload } from '@registry/angular/cta-download'
 import { FooterNewsletter } from '@registry/angular/footer-newsletter'
-import { Galaxy } from '@registry-pro/angular/galaxy'
-import { Nebula } from '@registry-pro/angular/nebula'
+import { Galaxy } from '@registry/angular/galaxy'
+import { Nebula } from '@registry/angular/nebula'
 import { bento, faqs, footer, labs, menus, plans, platforms, steps, versus, voices, themeStyle } from '../template-content/ai-agent'
 
 // AI research agent: Lumen, an AI that reads 400 sources and cites every sentence: a deep violet page on a drifting galaxy, a mega menu, a waitlist hero, the method told as you scroll, a bento, a comparison and a download on a nebula.

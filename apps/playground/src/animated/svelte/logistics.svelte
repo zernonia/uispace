@@ -11,7 +11,7 @@
   import CtaEmail from '@registry/svelte/cta-email.svelte'
   import FooterColumns from '@registry/svelte/footer-columns.svelte'
   import Globe from '@registry-pro/svelte/globe.svelte'
-  import DotField from '@registry-pro/svelte/dot-field.svelte'
+  import DotField from '@registry/svelte/dot-field.svelte'
   import { carriers, footer, included, menus, numbers, results, steps, volume, themeStyle } from '../template-content/logistics'
 </script>
 

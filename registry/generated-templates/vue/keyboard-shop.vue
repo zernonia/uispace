@@ -8,7 +8,7 @@ import ReviewsSummary from './components/uiverse/reviews-summary.vue'
 import CheckoutSummary from './components/uiverse/checkout-summary.vue'
 import FooterNewsletter from './components/uiverse/footer-newsletter.vue'
 import Keycaps from './components/uiverse-pro/keycaps.vue'
-import NeonGrid from './components/uiverse-pro/neon-grid.vue'
+import NeonGrid from './components/uiverse/neon-grid.vue'
 import { boards, cart, footer, menus, points, reviews, shipping, versus, theme } from './content'
 </script>
 

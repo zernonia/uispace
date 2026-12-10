@@ -1,11 +1,11 @@
 // Generated from the spec demo: edit registry spec, then run `pnpm generate`.
-import { defineTopography, type TopographyElement } from '@registry-pro/web/topography'
+import { defineTopography, type TopographyElement } from '@registry/web/topography'
 
 export function mount(root: HTMLElement) {
   defineTopography()
 
   const el = document.createElement('uv-topography') as TopographyElement
-  el.innerHTML = "<strong class=\"pro-label\">Raise a hill</strong>"
+  el.innerHTML = "<strong class=\"scene-label\">Raise a hill</strong>"
   const apply = () => {
     el.speed = 0.3
   }

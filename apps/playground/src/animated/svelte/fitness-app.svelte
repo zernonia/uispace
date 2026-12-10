@@ -10,7 +10,7 @@
   import CtaDownload from '@registry/svelte/cta-download.svelte'
   import FooterNewsletter from '@registry/svelte/footer-newsletter.svelte'
   import Plasma from '@registry-pro/svelte/plasma.svelte'
-  import RippleRings from '@registry-pro/svelte/ripple-rings.svelte'
+  import RippleRings from '@registry/svelte/ripple-rings.svelte'
   import { coach, feed, footer, incoming, numbers, plans, platforms, screens, themeStyle } from '../template-content/fitness-app'
 </script>
 

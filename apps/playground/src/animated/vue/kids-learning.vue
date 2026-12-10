@@ -10,8 +10,8 @@ import TestimonialsMarquee from '@registry/vue/testimonials-marquee.vue'
 import PricingToggle from '@registry/vue/pricing-toggle.vue'
 import CtaBanner from '@registry/vue/cta-banner.vue'
 import FooterNewsletter from '@registry/vue/footer-newsletter.vue'
-import Bubbles from '@registry-pro/vue/bubbles.vue'
-import VoxelWave from '@registry-pro/vue/voxel-wave.vue'
+import Bubbles from '@registry/vue/bubbles.vue'
+import VoxelWave from '@registry/vue/voxel-wave.vue'
 import { ages, footer, how, library, loves, nav, parents, plans, theme } from '../template-content/kids-learning'
 </script>
 

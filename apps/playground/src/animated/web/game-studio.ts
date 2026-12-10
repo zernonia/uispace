@@ -7,7 +7,7 @@ import { defineCareersList } from '@registry/web/careers-list'
 import { defineBlogFeatured } from '@registry/web/blog-featured'
 import { defineFooterNewsletter } from '@registry/web/footer-newsletter'
 import { defineSynthTerrain } from '@registry-pro/web/synth-terrain'
-import { defineVoxelWave } from '@registry-pro/web/voxel-wave'
+import { defineVoxelWave } from '@registry/web/voxel-wave'
 import { crew, devlog, footer, games, roles, words, themeStyle } from '../template-content/game-studio'
 
 // Indie game studio: Pixel Forge, a four-person game studio: a synthwave terrain hero with a rotating word, games in tabs, flip-card team, open roles, the devlog and a newsletter over a wave of voxels.

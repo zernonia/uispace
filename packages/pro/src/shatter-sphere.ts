@@ -1,7 +1,7 @@
 // Shatter sphere: a faceted sphere that cracks apart into shards when clicked, hangs there
 // turning, then pulls itself back together. Shards lift toward the pointer as it passes.
 import { IcosahedronGeometry, Mesh, BufferAttribute, Vector3 } from 'three'
-import { threeEffect, material, type ThreeEffectOptions } from './three/effect'
+import { threeEffect, material, type ThreeEffectOptions } from '@uiverse/scenes/three/effect'
 
 const VERTEX = /* glsl */ `
 attribute vec3 aCenter;

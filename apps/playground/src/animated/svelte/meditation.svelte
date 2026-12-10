@@ -11,7 +11,7 @@
   import CtaBanner from '@registry/svelte/cta-banner.svelte'
   import FooterColumns from '@registry/svelte/footer-columns.svelte'
   import BreathingSphere from '@registry-pro/svelte/breathing-sphere.svelte'
-  import Aurora from '@registry-pro/svelte/aurora.svelte'
+  import Aurora from '@registry/svelte/aurora.svelte'
   import { faqs, footer, goals, moments, nav, plans, practices, reviews, themeStyle } from '../template-content/meditation'
 </script>
 

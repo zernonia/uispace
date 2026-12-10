@@ -8,7 +8,7 @@ import ReviewsSummary from './components/uiverse/reviews-summary.vue'
 import ContactSplit from './components/uiverse/contact-split.vue'
 import FooterNewsletter from './components/uiverse/footer-newsletter.vue'
 import Lighthouse from './components/uiverse-pro/lighthouse.vue'
-import WaveLines from './components/uiverse-pro/wave-lines.vue'
+import WaveLines from './components/uiverse/wave-lines.vue'
 import { footer, nav, reviews, rooms, stays, ways, theme } from './content'
 </script>
 

@@ -1,12 +1,12 @@
 // Generated from the spec demo: edit registry spec, then run `pnpm generate`.
 import { Component } from '@angular/core'
-import { Sakura } from '@registry-pro/angular/sakura'
+import { Sakura } from '@registry/angular/sakura'
 
 @Component({
   selector: 'demo-sakura',
   imports: [Sakura],
   template: `
-    <uv-sakura><strong class="pro-label">Make a breeze</strong></uv-sakura>
+    <uv-sakura><strong class="scene-label">Make a breeze</strong></uv-sakura>
   `,
 })
 export class Example {

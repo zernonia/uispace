@@ -1,7 +1,7 @@
 // Rain glass: raindrops on a window at night, city lights blurred behind. Drops slide down
 // leaving trails, and each one is a tiny lens showing the lights sharp. The pointer wipes
 // the mist away; holding down brings heavier rain.
-import { threeEffect, fullscreenShader, type ThreeEffectOptions } from './three/effect'
+import { threeEffect, fullscreenShader, type ThreeEffectOptions } from '@uiverse/scenes/three/effect'
 
 const FRAGMENT = /* glsl */ `
 varying vec2 vUv;

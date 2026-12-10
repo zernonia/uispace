@@ -7,7 +7,7 @@ import { TeamMembers } from './components/uiverse/team-members'
 import { CareersList } from './components/uiverse/careers-list'
 import { ContactSplit } from './components/uiverse/contact-split'
 import { FooterColumns } from './components/uiverse/footer-columns'
-import { Topography } from './components/uiverse-pro/topography'
+import { Topography } from './components/uiverse/topography'
 import { footer, nav, people, principles, results, roles, ways, theme } from './content'
 
 // Architecture practice: Form & Field, architects in timber: a quiet grey serif page over moving contour lines, a project whose numbers count up, principles that open on hover, the people, open roles and a contact half.

@@ -1,5 +1,5 @@
 /** @jsxImportSource react */
-import { Aurora } from '@registry-pro/react/aurora'
+import { Aurora } from '@registry/react/aurora'
 
 export function Example() {
   return (

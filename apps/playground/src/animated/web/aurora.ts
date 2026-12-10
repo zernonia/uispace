@@ -1,4 +1,4 @@
-import { defineAurora } from '@registry-pro/web/aurora'
+import { defineAurora } from '@registry/web/aurora'
 
 export function mount(root: HTMLElement) {
   defineAurora()

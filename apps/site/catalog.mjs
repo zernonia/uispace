@@ -41,8 +41,10 @@ async function specs(dir, pro) {
     const file = join(dir, slug, `${slug}.spec.mjs`)
     if (!existsSync(file)) continue
     const spec = (await import(pathToFileURL(file).href + `?t=${Date.now()}`)).default
-    const src = join(root, 'packages/pro/src', `${slug}.ts`)
-    const kind = pro ? (existsSync(src) && readFileSync(src, 'utf8').includes('./three/effect') ? 'three' : 'webgl') : spec.block ? 'block' : CHARTS.has(slug) ? 'chart' : UI.has(slug) ? 'ui' : 'animated'
+    // Scenes: Pro ones in packages/pro, open ones in packages/scenes. Three.js if built on threeEffect.
+    const scene = pro || spec.controller?.from?.startsWith('@uiverse/scenes/')
+    const src = join(root, pro ? 'packages/pro/src' : 'packages/scenes/src', `${slug}.ts`)
+    const kind = scene ? (existsSync(src) && /three\/effect'/.test(readFileSync(src, 'utf8')) ? 'three' : 'webgl') : spec.block ? 'block' : CHARTS.has(slug) ? 'chart' : UI.has(slug) ? 'ui' : 'animated'
     out.push({
       slug,
       name: spec.name,
@@ -69,7 +71,7 @@ export async function buildCatalog() {
   ]
   // Whole pages built from blocks (registry/templates.mjs).
   const templates = (await import(pathToFileURL(join(root, 'registry/templates.mjs')).href + `?t=${Date.now()}`)).default
-  list.push(...templates.map((t) => ({ slug: t.slug, name: t.slug, title: t.title, description: t.description, kind: 'template', blocks: t.sections.map(([slug]) => slug), pro: t.sections.some(([, , o]) => o?.backdrop), scenes: [...new Set(t.sections.map(([, , o]) => o?.backdrop).filter(Boolean))], added: '', props: [], events: [], slots: [] })))
+  list.push(...templates.map((t) => ({ slug: t.slug, name: t.slug, title: t.title, description: t.description, kind: 'template', blocks: t.sections.map(([slug]) => slug), pro: t.sections.some(([, , o]) => o?.backdrop && existsSync(join(root, 'registry/pro', o.backdrop))), scenes: [...new Set(t.sections.map(([, , o]) => o?.backdrop).filter(Boolean))], added: '', props: [], events: [], slots: [] })))
   list.sort((a, b) => (b.added || '').localeCompare(a.added || '') || RANK[a.kind] - RANK[b.kind] || a.slug.localeCompare(b.slug))
   // Without Pro on the site, every Pro entry (scenes and the templates on them) stays out of the
   // pages, search, registry, llms.txt and sitemap.

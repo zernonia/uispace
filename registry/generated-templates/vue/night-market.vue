@@ -8,8 +8,8 @@ import FeaturesGrid from './components/uiverse/features-grid.vue'
 import TeamMembers from './components/uiverse/team-members.vue'
 import FaqSplit from './components/uiverse/faq-split.vue'
 import FooterNewsletter from './components/uiverse/footer-newsletter.vue'
-import Lanterns from './components/uiverse-pro/lanterns.vue'
-import Fireflies from './components/uiverse-pro/fireflies.vue'
+import Lanterns from './components/uiverse/lanterns.vue'
+import Fireflies from './components/uiverse/fireflies.vue'
 import { faqs, footer, nav, nights, stalls, traders, theme } from './content'
 </script>
 

@@ -9,7 +9,7 @@ import CareersList from '@registry/vue/careers-list.vue'
 import BlogFeatured from '@registry/vue/blog-featured.vue'
 import FooterNewsletter from '@registry/vue/footer-newsletter.vue'
 import SynthTerrain from '@registry-pro/vue/synth-terrain.vue'
-import VoxelWave from '@registry-pro/vue/voxel-wave.vue'
+import VoxelWave from '@registry/vue/voxel-wave.vue'
 import { crew, devlog, footer, games, roles, words, theme } from '../template-content/game-studio'
 </script>
 

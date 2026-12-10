@@ -1,6 +1,6 @@
 // Flames: a fire licking upward from the bottom edge, in the theme's colours rising to a
 // white-hot core. The flames lean toward the pointer; holding down stokes them.
-import { threeEffect, fullscreenShader, type ThreeEffectOptions } from './three/effect'
+import { threeEffect, fullscreenShader, type ThreeEffectOptions } from '@uiverse/scenes/three/effect'
 
 const FRAGMENT = /* glsl */ `
 varying vec2 vUv;

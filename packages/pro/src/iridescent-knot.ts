@@ -1,7 +1,7 @@
 // Iridescent knot: a torus knot in thin-film colours, like oil on chrome. The pointer tilts
 // it; holding down winds it up.
 import { TorusKnotGeometry, Mesh } from 'three'
-import { threeEffect, material, type ThreeEffectOptions } from './three/effect'
+import { threeEffect, material, type ThreeEffectOptions } from '@uiverse/scenes/three/effect'
 
 const FRAGMENT = /* glsl */ `
 varying vec2 vUv;

@@ -1,8 +1,8 @@
 // Lighthouse: a striped lighthouse on a rock at night, its beam sweeping through sea spray
 // over a rolling dark sea. The pointer turns the view; a click makes the lamp flash.
 import { Mesh, CylinderGeometry, ConeGeometry, Group, PlaneGeometry, DodecahedronGeometry, AdditiveBlending, DoubleSide } from 'three'
-import { threeEffect, material, type ThreeEffectOptions } from './three/effect'
-import { shade, backdrop, surface } from './three/shade'
+import { threeEffect, material, type ThreeEffectOptions } from '@uiverse/scenes/three/effect'
+import { shade, backdrop, surface } from '@uiverse/scenes/three/shade'
 
 const SKY = /* glsl */ `
 varying vec2 vUv;

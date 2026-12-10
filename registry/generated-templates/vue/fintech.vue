@@ -10,8 +10,8 @@ import PricingSlider from './components/uiverse/pricing-slider.vue'
 import FaqSplit from './components/uiverse/faq-split.vue'
 import CtaEmail from './components/uiverse/cta-email.vue'
 import FooterColumns from './components/uiverse/footer-columns.vue'
-import Silk from './components/uiverse-pro/silk.vue'
-import FlowLines from './components/uiverse-pro/flow-lines.vue'
+import Silk from './components/uiverse/silk.vue'
+import FlowLines from './components/uiverse/flow-lines.vue'
 import { cards, clients, faqs, footer, included, nav, points, results, tiles, volume, theme } from './content'
 </script>
 

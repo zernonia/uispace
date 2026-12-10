@@ -11,7 +11,7 @@ import FaqSplit from '@registry/vue/faq-split.vue'
 import CtaBanner from '@registry/vue/cta-banner.vue'
 import FooterColumns from '@registry/vue/footer-columns.vue'
 import BreathingSphere from '@registry-pro/vue/breathing-sphere.vue'
-import Aurora from '@registry-pro/vue/aurora.vue'
+import Aurora from '@registry/vue/aurora.vue'
 import { faqs, footer, goals, moments, nav, plans, practices, reviews, theme } from '../template-content/meditation'
 </script>
 

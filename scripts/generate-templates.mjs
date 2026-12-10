@@ -170,7 +170,9 @@ for (const t of templates) {
     const spec = (await import(pathToFileURL(join(root, 'registry', slug, `${slug}.spec.mjs`)).href)).default
     let backdrop
     if (opts.backdrop) {
-      const bd = { ...(await import(pathToFileURL(join(root, 'registry/pro', opts.backdrop, `${opts.backdrop}.spec.mjs`)).href)).default, pro: true }
+      // A scene is open (registry/<slug>, @uiverse/scenes) or Pro (registry/pro/<slug>).
+      const open = existsSync(join(root, 'registry', opts.backdrop, `${opts.backdrop}.spec.mjs`))
+      const bd = { ...(await import(pathToFileURL(join(root, open ? 'registry' : 'registry/pro', opts.backdrop, `${opts.backdrop}.spec.mjs`)).href)).default, pro: !open }
       backdrop = { spec: bd, props: Object.entries(opts.scene ?? {}) }
     }
     sections.push({ spec, props: propsOf(spec, overrides), backdrop })

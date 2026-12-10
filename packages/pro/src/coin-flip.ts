@@ -1,8 +1,8 @@
 // Coin flip: a heavy gold coin spinning on its edge on a dark table, wobbling as it slows. A
 // click tosses it high; it tumbles, lands, and settles with a ringing wobble.
 import { Mesh, CylinderGeometry, PlaneGeometry, Group, Vector3 } from 'three'
-import { threeEffect, type ThreeEffectOptions } from './three/effect'
-import { shade, surface } from './three/shade'
+import { threeEffect, type ThreeEffectOptions } from '@uiverse/scenes/three/effect'
+import { shade, surface } from '@uiverse/scenes/three/shade'
 
 const TABLE = /* glsl */ `
 uniform vec3 uCoin;

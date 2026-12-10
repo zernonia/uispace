@@ -1,8 +1,8 @@
 // Hourglass: sand pouring in a thin stream from the top bulb to the bottom, the top emptying
 // as a pile grows below. A click flips the glass over with a spin, and the sand runs again.
 import { Mesh, LatheGeometry, Vector2, Group, CylinderGeometry, BufferGeometry, BufferAttribute, Points } from 'three'
-import { threeEffect, material, type ThreeEffectOptions } from './three/effect'
-import { shade, backdrop } from './three/shade'
+import { threeEffect, material, type ThreeEffectOptions } from '@uiverse/scenes/three/effect'
+import { shade, backdrop } from '@uiverse/scenes/three/shade'
 
 const GRAINS = 2600
 

@@ -1,0 +1,35 @@
+<script lang="ts">
+  // Generated from registry/fireflies/fireflies.spec.mjs: edit the spec, then run `pnpm generate`.
+  // Soft lights drifting and blinking in the dark; they swarm around the pointer and flare while held.
+  import { onMount, untrack, type Snippet } from 'svelte'
+  import { createFireflies } from '@uiverse/scenes/fireflies'
+
+  let { colors, speed, children }: {
+    colors?: string[]
+    speed?: number
+    children?: Snippet
+  } = $props()
+
+  const controller = createFireflies({
+    colors: untrack(() => colors),
+    speed: untrack(() => speed),
+  })
+  let state = $state.raw(controller.getState())
+  const unsubscribe = controller.subscribe(() => (state = controller.getState()))
+  let root: HTMLElement
+
+  $effect(() => controller.setColors(colors))
+  $effect(() => controller.setSpeed(speed))
+  onMount(() => {
+    controller.mount(root)
+    return () => {
+      unsubscribe()
+      controller.destroy()
+    }
+  })
+</script>
+
+<div data-slot="fireflies" bind:this={root}>
+  <canvas data-slot="fireflies-canvas" aria-hidden="true"></canvas>
+  <div data-slot="fireflies-content">{@render children?.()}</div>
+</div>

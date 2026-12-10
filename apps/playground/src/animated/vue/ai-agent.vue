@@ -12,8 +12,8 @@ import PricingToggle from '@registry/vue/pricing-toggle.vue'
 import FaqSearch from '@registry/vue/faq-search.vue'
 import CtaDownload from '@registry/vue/cta-download.vue'
 import FooterNewsletter from '@registry/vue/footer-newsletter.vue'
-import Galaxy from '@registry-pro/vue/galaxy.vue'
-import Nebula from '@registry-pro/vue/nebula.vue'
+import Galaxy from '@registry/vue/galaxy.vue'
+import Nebula from '@registry/vue/nebula.vue'
 import { bento, faqs, footer, labs, menus, plans, platforms, steps, versus, voices, theme } from '../template-content/ai-agent'
 </script>
 

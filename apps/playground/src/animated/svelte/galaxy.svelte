@@ -1,8 +1,8 @@
 <script lang="ts">
   // Generated from the spec demo: edit registry spec, then run `pnpm generate`.
-  import Galaxy from '@registry-pro/svelte/galaxy.svelte'
+  import Galaxy from '@registry/svelte/galaxy.svelte'
 
 
 </script>
 
-<Galaxy><strong class="pro-label">Tilt the disc</strong></Galaxy>
+<Galaxy><strong class="scene-label">Tilt the disc</strong></Galaxy>

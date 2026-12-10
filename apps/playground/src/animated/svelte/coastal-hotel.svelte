@@ -9,7 +9,7 @@
   import ContactSplit from '@registry/svelte/contact-split.svelte'
   import FooterNewsletter from '@registry/svelte/footer-newsletter.svelte'
   import Lighthouse from '@registry-pro/svelte/lighthouse.svelte'
-  import WaveLines from '@registry-pro/svelte/wave-lines.svelte'
+  import WaveLines from '@registry/svelte/wave-lines.svelte'
   import { footer, nav, reviews, rooms, stays, ways, themeStyle } from '../template-content/coastal-hotel'
 </script>
 

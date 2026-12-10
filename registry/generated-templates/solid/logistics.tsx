@@ -8,7 +8,7 @@ import { PricingSlider } from './components/uiverse/pricing-slider'
 import { CtaEmail } from './components/uiverse/cta-email'
 import { FooterColumns } from './components/uiverse/footer-columns'
 import { Globe } from './components/uiverse-pro/globe'
-import { DotField } from './components/uiverse-pro/dot-field'
+import { DotField } from './components/uiverse/dot-field'
 import { carriers, footer, included, menus, numbers, results, steps, volume, theme } from './content'
 
 // Freight forwarder: Meridian Freight, shipping with live tracking: a globe turning behind the hero, carriers, numbers that count up, the journey told as you scroll, a customer story, volume pricing and a field of dots.

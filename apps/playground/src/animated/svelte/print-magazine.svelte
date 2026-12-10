@@ -8,7 +8,7 @@
   import TestimonialsCarousel from '@registry/svelte/testimonials-carousel.svelte'
   import PricingSingle from '@registry/svelte/pricing-single.svelte'
   import FooterNewsletter from '@registry/svelte/footer-newsletter.svelte'
-  import Halftone from '@registry-pro/svelte/halftone.svelte'
+  import Halftone from '@registry/svelte/halftone.svelte'
   import { footer, nav, perks, stories, words, themeStyle } from '../template-content/print-magazine'
 </script>
 

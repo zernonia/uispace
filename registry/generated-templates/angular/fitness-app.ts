@@ -8,7 +8,7 @@ import { PricingToggle } from './components/uiverse/pricing-toggle'
 import { CtaDownload } from './components/uiverse/cta-download'
 import { FooterNewsletter } from './components/uiverse/footer-newsletter'
 import { Plasma } from './components/uiverse-pro/plasma'
-import { RippleRings } from './components/uiverse-pro/ripple-rings'
+import { RippleRings } from './components/uiverse/ripple-rings'
 import { coach, feed, footer, incoming, numbers, plans, platforms, screens, themeStyle } from './content'
 
 // Fitness app: Pulse, strength training that adapts: red on black, the app hero on a plasma storm, numbers that count up, coaching told as you scroll, a live feed of PRs, plans and a download over spreading rings.

@@ -8,7 +8,7 @@ import { FaqSplit } from '@registry/solid/faq-split'
 import { CtaDownload } from '@registry/solid/cta-download'
 import { FooterColumns } from '@registry/solid/footer-columns'
 import { WarpTunnel } from '@registry-pro/solid/warp-tunnel'
-import { NeonGrid } from '@registry-pro/solid/neon-grid'
+import { NeonGrid } from '@registry/solid/neon-grid'
 import { cards, faqs, footer, menus, plans, platforms, versus, theme } from '../template-content/vpn'
 
 // VPN: Warpline, a fast private VPN: a warp tunnel behind the hero, a comparison, live numbers, plans, answers and a download over a neon grid.

@@ -7,8 +7,8 @@ import { IntegrationsGrid } from '@registry/angular/integrations-grid'
 import { StatusPage } from '@registry/angular/status-page'
 import { PricingSlider } from '@registry/angular/pricing-slider'
 import { FooterColumns } from '@registry/angular/footer-columns'
-import { FlowLines } from '@registry-pro/angular/flow-lines'
-import { Constellation } from '@registry-pro/angular/constellation'
+import { FlowLines } from '@registry/angular/flow-lines'
+import { Constellation } from '@registry/angular/constellation'
 import { examples, footer, incidents, included, integrations, menus, popular, reasons, services, volume, themeStyle } from '../template-content/api-platform'
 
 // API platform: Relay, one API for SMS, WhatsApp, email and push: a search-first developer hero over flowing lines, a mega menu, reasons that open on hover, integrations, the live status page and volume pricing over a constellation.

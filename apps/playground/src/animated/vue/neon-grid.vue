@@ -1,10 +1,10 @@
 <script setup lang="ts">
 // Generated from the spec demo: edit registry spec, then run `pnpm generate`.
-import NeonGrid from '@registry-pro/vue/neon-grid.vue'
+import NeonGrid from '@registry/vue/neon-grid.vue'
 
 
 </script>
 
 <template>
-  <NeonGrid><strong class="pro-label">Click the floor</strong></NeonGrid>
+  <NeonGrid><strong class="scene-label">Click the floor</strong></NeonGrid>
 </template>

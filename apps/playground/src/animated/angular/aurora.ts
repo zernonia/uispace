@@ -1,5 +1,5 @@
 import { Component } from '@angular/core'
-import { Aurora } from '@registry-pro/angular/aurora'
+import { Aurora } from '@registry/angular/aurora'
 
 @Component({
   imports: [Aurora],

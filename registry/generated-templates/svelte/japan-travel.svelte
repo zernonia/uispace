@@ -8,7 +8,7 @@
   import ContactSplit from './components/uiverse/contact-split.svelte'
   import FooterNewsletter from './components/uiverse/footer-newsletter.svelte'
   import ToriiDusk from './components/uiverse-pro/torii-dusk.svelte'
-  import Sakura from './components/uiverse-pro/sakura.svelte'
+  import Sakura from './components/uiverse/sakura.svelte'
   import { days, departures, footer, nav, reviews, ways, themeStyle } from './content'
 </script>
 

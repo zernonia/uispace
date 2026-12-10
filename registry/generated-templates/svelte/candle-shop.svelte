@@ -7,7 +7,7 @@
   import ReviewsSummary from './components/uiverse/reviews-summary.svelte'
   import FooterNewsletter from './components/uiverse/footer-newsletter.svelte'
   import Flames from './components/uiverse-pro/flames.svelte'
-  import Lanterns from './components/uiverse-pro/lanterns.svelte'
+  import Lanterns from './components/uiverse/lanterns.svelte'
   import { candles, footer, nav, reviews, story, themeStyle } from './content'
 </script>
 

@@ -8,7 +8,7 @@
   import CareersList from './components/uiverse/careers-list.svelte'
   import ContactSplit from './components/uiverse/contact-split.svelte'
   import FooterColumns from './components/uiverse/footer-columns.svelte'
-  import Topography from './components/uiverse-pro/topography.svelte'
+  import Topography from './components/uiverse/topography.svelte'
   import { footer, nav, people, principles, results, roles, ways, themeStyle } from './content'
 </script>
 

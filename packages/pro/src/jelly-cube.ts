@@ -1,7 +1,7 @@
 // Jelly cube: a translucent gummy cube that wobbles like jelly. It dents where the pointer
 // presses and, when let go, jiggles back into shape.
 import { Mesh, BoxGeometry, Vector3 } from 'three'
-import { threeEffect, material, type ThreeEffectOptions } from './three/effect'
+import { threeEffect, material, type ThreeEffectOptions } from '@uiverse/scenes/three/effect'
 
 const VERTEX = /* glsl */ `
 uniform vec3 uPoke;

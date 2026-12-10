@@ -11,7 +11,7 @@ import { PricingToggle } from '@registry/react/pricing-toggle'
 import { CtaDownload } from '@registry/react/cta-download'
 import { FooterNewsletter } from '@registry/react/footer-newsletter'
 import { IridescentKnot } from '@registry-pro/react/iridescent-knot'
-import { GradientMesh } from '@registry-pro/react/gradient-mesh'
+import { GradientMesh } from '@registry/react/gradient-mesh'
 import { footer, menus, plans, platforms, story, studios, tiles, voices, theme } from '../template-content/design-tool'
 
 // Design tool: Prismatic, design for motion and 3D: an iridescent knot turning behind the hero, studios, a bento, the workflow told as you scroll, designers’ words, plans and a download over a gradient mesh.

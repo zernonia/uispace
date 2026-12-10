@@ -1,7 +1,7 @@
 // Glass blob: a noise-displaced sphere with an iridescent, fresnel-lit skin. It leans
 // toward the pointer, swells where the pointer is, and holding it down makes it churn.
 import { IcosahedronGeometry, Mesh, Vector3 } from 'three'
-import { threeEffect, material, type ThreeEffectOptions } from './three/effect'
+import { threeEffect, material, type ThreeEffectOptions } from '@uiverse/scenes/three/effect'
 
 const VERTEX = /* glsl */ `
 uniform vec3 uFocus;

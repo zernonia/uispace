@@ -10,7 +10,7 @@ import PricingCompare from './components/uiverse/pricing-compare.vue'
 import CtaCountdown from './components/uiverse/cta-countdown.vue'
 import FooterColumns from './components/uiverse/footer-columns.vue'
 import BlackHole from './components/uiverse-pro/black-hole.vue'
-import Starfield from './components/uiverse-pro/starfield.vue'
+import Starfield from './components/uiverse/starfield.vue'
 import { compare, footer, journey, launches, menus, numbers, tiers, voices, theme } from './content'
 </script>
 

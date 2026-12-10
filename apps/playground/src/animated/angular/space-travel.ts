@@ -10,7 +10,7 @@ import { PricingCompare } from '@registry/angular/pricing-compare'
 import { CtaCountdown } from '@registry/angular/cta-countdown'
 import { FooterColumns } from '@registry/angular/footer-columns'
 import { BlackHole } from '@registry-pro/angular/black-hole'
-import { Starfield } from '@registry-pro/angular/starfield'
+import { Starfield } from '@registry/angular/starfield'
 import { compare, footer, journey, launches, menus, numbers, tiers, voices, themeStyle } from '../template-content/space-travel'
 
 // Space travel: Orbital, seats to space: a black-hole hero with lensed light, launch numbers that count up, the journey in three acts, launch dates with seats running out, tickets compared and a countdown under the stars.

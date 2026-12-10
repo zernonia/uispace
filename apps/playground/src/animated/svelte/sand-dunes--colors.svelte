@@ -1,8 +1,8 @@
 <script lang="ts">
   // Generated from the spec demo: edit registry spec, then run `pnpm generate`.
-  import SandDunes from '@registry-pro/svelte/sand-dunes.svelte'
+  import SandDunes from '@registry/svelte/sand-dunes.svelte'
 
 
 </script>
 
-<SandDunes colors={['#22d3ee', '#a78bfa', '#f472b6']}><strong class="pro-label">Cross the dunes</strong></SandDunes>
+<SandDunes colors={['#22d3ee', '#a78bfa', '#f472b6']}><strong class="scene-label">Cross the dunes</strong></SandDunes>

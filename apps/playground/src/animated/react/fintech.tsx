@@ -11,8 +11,8 @@ import { PricingSlider } from '@registry/react/pricing-slider'
 import { FaqSplit } from '@registry/react/faq-split'
 import { CtaEmail } from '@registry/react/cta-email'
 import { FooterColumns } from '@registry/react/footer-columns'
-import { Silk } from '@registry-pro/react/silk'
-import { FlowLines } from '@registry-pro/react/flow-lines'
+import { Silk } from '@registry/react/silk'
+import { FlowLines } from '@registry/react/flow-lines'
 import { cards, clients, faqs, footer, included, nav, points, results, tiles, volume, theme } from '../template-content/fintech'
 
 // Fintech platform: Ledgerline, payouts for marketplaces: a teal page with a split hero on drifting silk, live volume cards, a bento, a customer story that counts its results, usage pricing and a sign-up over flowing lines.

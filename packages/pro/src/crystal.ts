@@ -2,7 +2,7 @@
 // theme's colours (each channel refracts a little differently), with sparkles flashing as
 // facets catch the light. It turns toward the pointer; holding down spins it.
 import { Mesh, PlaneGeometry, DoubleSide, BufferGeometry, BufferAttribute, Points, AdditiveBlending } from 'three'
-import { threeEffect, material, type ThreeEffectOptions } from './three/effect'
+import { threeEffect, material, type ThreeEffectOptions } from '@uiverse/scenes/three/effect'
 
 const FRAGMENT = /* glsl */ `
 varying vec3 vNormal;

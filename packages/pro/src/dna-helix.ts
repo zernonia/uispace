@@ -1,7 +1,7 @@
 // DNA helix: a double helix of glossy beads and rungs, turning slowly. The pointer tilts
 // it; holding down unwinds the twist.
 import { InstancedMesh, SphereGeometry, CylinderGeometry, Object3D, Group, Vector3, Quaternion, InstancedBufferAttribute } from 'three'
-import { threeEffect, material, type ThreeEffectOptions } from './three/effect'
+import { threeEffect, material, type ThreeEffectOptions } from '@uiverse/scenes/three/effect'
 
 const PAIRS = 28
 

@@ -6,7 +6,7 @@ import { FeaturesBento } from './components/uiverse/features-bento'
 import { TestimonialsCarousel } from './components/uiverse/testimonials-carousel'
 import { PricingSingle } from './components/uiverse/pricing-single'
 import { FooterNewsletter } from './components/uiverse/footer-newsletter'
-import { Halftone } from './components/uiverse-pro/halftone'
+import { Halftone } from './components/uiverse/halftone'
 import { footer, nav, perks, stories, words, themeStyle } from './content'
 
 // Print magazine: Inkwell, a printed quarterly about cities: a paper-white page with a moving halftone behind the hero, stories with a cover feature, why subscribe, readers’ words and one plan.

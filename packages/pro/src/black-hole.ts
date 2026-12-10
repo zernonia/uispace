@@ -2,7 +2,7 @@
 // shows up as an arc over the top and under the bottom of the shadow, with a thin photon ring
 // at the edge and the side spinning toward us beamed brighter. The pointer tilts the view;
 // holding down feeds it and the disk flares.
-import { threeEffect, fullscreenShader, type ThreeEffectOptions } from './three/effect'
+import { threeEffect, fullscreenShader, type ThreeEffectOptions } from '@uiverse/scenes/three/effect'
 
 const FRAGMENT = /* glsl */ `
 varying vec2 vUv;

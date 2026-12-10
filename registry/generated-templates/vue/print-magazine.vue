@@ -7,7 +7,7 @@ import FeaturesBento from './components/uiverse/features-bento.vue'
 import TestimonialsCarousel from './components/uiverse/testimonials-carousel.vue'
 import PricingSingle from './components/uiverse/pricing-single.vue'
 import FooterNewsletter from './components/uiverse/footer-newsletter.vue'
-import Halftone from './components/uiverse-pro/halftone.vue'
+import Halftone from './components/uiverse/halftone.vue'
 import { footer, nav, perks, stories, words, theme } from './content'
 </script>
 

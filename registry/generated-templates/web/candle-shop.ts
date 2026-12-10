@@ -5,7 +5,7 @@ import { defineFeaturesAlternating } from './components/uiverse/features-alterna
 import { defineReviewsSummary } from './components/uiverse/reviews-summary'
 import { defineFooterNewsletter } from './components/uiverse/footer-newsletter'
 import { defineFlames } from './components/uiverse-pro/flames'
-import { defineLanterns } from './components/uiverse-pro/lanterns'
+import { defineLanterns } from './components/uiverse/lanterns'
 import { candles, footer, nav, reviews, story, themeStyle } from './content'
 
 // Candle shop: Hearth, hand-poured candles: a warm dark page that opens on real flames, a shop grid, the story of the wax and the refills, reviews and a footer under drifting lanterns.

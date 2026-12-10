@@ -12,8 +12,8 @@
   import FaqSearch from '@registry/svelte/faq-search.svelte'
   import CtaDownload from '@registry/svelte/cta-download.svelte'
   import FooterNewsletter from '@registry/svelte/footer-newsletter.svelte'
-  import Galaxy from '@registry-pro/svelte/galaxy.svelte'
-  import Nebula from '@registry-pro/svelte/nebula.svelte'
+  import Galaxy from '@registry/svelte/galaxy.svelte'
+  import Nebula from '@registry/svelte/nebula.svelte'
   import { bento, faqs, footer, labs, menus, plans, platforms, steps, versus, voices, themeStyle } from '../template-content/ai-agent'
 </script>
 

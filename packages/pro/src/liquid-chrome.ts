@@ -1,7 +1,7 @@
 // Liquid chrome: a slow-rolling molten mirror. Long bright light strips slide over its
 // curves, with a thin-film tint of the theme where the surface turns away. The pointer dents
 // the metal; holding down makes it ripple.
-import { threeEffect, fullscreenShader, type ThreeEffectOptions } from './three/effect'
+import { threeEffect, fullscreenShader, type ThreeEffectOptions } from '@uiverse/scenes/three/effect'
 
 const FRAGMENT = /* glsl */ `
 varying vec2 vUv;

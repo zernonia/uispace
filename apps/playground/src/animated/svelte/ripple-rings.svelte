@@ -1,8 +1,8 @@
 <script lang="ts">
   // Generated from the spec demo: edit registry spec, then run `pnpm generate`.
-  import RippleRings from '@registry-pro/svelte/ripple-rings.svelte'
+  import RippleRings from '@registry/svelte/ripple-rings.svelte'
 
 
 </script>
 
-<RippleRings><strong class="pro-label">Click the water</strong></RippleRings>
+<RippleRings><strong class="scene-label">Click the water</strong></RippleRings>

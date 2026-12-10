@@ -8,7 +8,7 @@ import CareersList from './components/uiverse/careers-list.vue'
 import BlogFeatured from './components/uiverse/blog-featured.vue'
 import FooterNewsletter from './components/uiverse/footer-newsletter.vue'
 import SynthTerrain from './components/uiverse-pro/synth-terrain.vue'
-import VoxelWave from './components/uiverse-pro/voxel-wave.vue'
+import VoxelWave from './components/uiverse/voxel-wave.vue'
 import { crew, devlog, footer, games, roles, words, theme } from './content'
 </script>
 

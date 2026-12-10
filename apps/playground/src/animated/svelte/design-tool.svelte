@@ -11,7 +11,7 @@
   import CtaDownload from '@registry/svelte/cta-download.svelte'
   import FooterNewsletter from '@registry/svelte/footer-newsletter.svelte'
   import IridescentKnot from '@registry-pro/svelte/iridescent-knot.svelte'
-  import GradientMesh from '@registry-pro/svelte/gradient-mesh.svelte'
+  import GradientMesh from '@registry/svelte/gradient-mesh.svelte'
   import { footer, menus, plans, platforms, story, studios, tiles, voices, themeStyle } from '../template-content/design-tool'
 </script>
 

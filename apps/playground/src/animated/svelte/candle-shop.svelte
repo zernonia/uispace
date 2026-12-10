@@ -8,7 +8,7 @@
   import ReviewsSummary from '@registry/svelte/reviews-summary.svelte'
   import FooterNewsletter from '@registry/svelte/footer-newsletter.svelte'
   import Flames from '@registry-pro/svelte/flames.svelte'
-  import Lanterns from '@registry-pro/svelte/lanterns.svelte'
+  import Lanterns from '@registry/svelte/lanterns.svelte'
   import { candles, footer, nav, reviews, story, themeStyle } from '../template-content/candle-shop'
 </script>
 

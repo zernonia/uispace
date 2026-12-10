@@ -10,8 +10,8 @@ import TestimonialsGrid from '@registry/vue/testimonials-grid.vue'
 import PricingToggle from '@registry/vue/pricing-toggle.vue'
 import CtaBanner from '@registry/vue/cta-banner.vue'
 import FooterNewsletter from '@registry/vue/footer-newsletter.vue'
-import WaveLines from '@registry-pro/vue/wave-lines.vue'
-import SandDunes from '@registry-pro/vue/sand-dunes.vue'
+import WaveLines from '@registry/vue/wave-lines.vue'
+import SandDunes from '@registry/vue/sand-dunes.vue'
 import { coaches, footer, how, lessons, nav, plans, reviews, theme } from '../template-content/surf-school'
 </script>
 
