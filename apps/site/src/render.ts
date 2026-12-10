@@ -202,7 +202,7 @@ export function browse(catalog: Entry[], route: Extract<Route, { page: 'browse' 
         return `<section class="shelf"><header class="shelf-head"><h2>${kindIcon(k.id)}${k.latest}</h2><a href="${href.browse(k.id)}">View all ${items.length}${icon('arrow')}</a></header>${k.id === 'block' || k.id === 'template' ? `<div class="grid blocks">${items.slice(0, 4).map(card).join('')}</div>` : grid(items.slice(0, 4))}</section>`
       }).join('')
   return `<div class="page browse">
-    <header class="page-head">${head}<div class="head-row">${chips}${search}</div><div class="fw-row">${icon('eye')}<span>Previews and code in</span>${fwSwitch('Preview framework')}</div></header>
+    <header class="page-head">${head}<div class="head-row">${chips}${search}</div></header>
     <div id="browse-body" data-mode="${route.kind ? 'kind' : 'shelves'}">${body}</div>
     <div id="browse-results" hidden></div>
   </div>`
