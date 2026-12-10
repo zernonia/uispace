@@ -1,6 +1,6 @@
 # uiverse
 
-Primitives, UI components, blocks, charts and page templates, ready for **React, Vue, Svelte, Solid, Angular and plain Web Components**, with motion built in.
+**Every component, every framework.** Primitives, UI components, blocks, charts and page templates, ready for **React, Vue, Svelte, Solid, Angular and plain Web Components**, with motion built in.
 Every behaviour is written once in a framework-free core; each framework gets a thin adapter.
 
 ```
