@@ -97,3 +97,6 @@
 .scene-cycle [data-slot="stack"]{gap:20px;justify-items:center}
 .scene-cycle [data-slot="stack"]>:first-child{display:grid;place-items:center;min-width:12rem;min-height:7rem}
 .scene-cycle [data-slot="controls"]{justify-content:center}
+/* A demo's buttons sit apart from the component they drive, not tucked under it. */
+[data-slot="stack"]>[data-slot="controls"]:last-child{margin-top:18px}
+.scene-cycle [data-slot="stack"]>[data-slot="controls"]:last-child{margin-top:0}
