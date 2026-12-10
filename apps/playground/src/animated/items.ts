@@ -954,3 +954,7 @@ export const incidents: Incident[] = [
     { id: 'v1', time: '16:02 UTC', state: 'investigating', text: 'Some API requests are failing with 500 errors.' },
   ] },
 ]
+
+import { LOADERS, type LoaderVariant } from '@uiverse/core/loader'
+
+export const LOADER_CYCLE = Object.keys(LOADERS) as LoaderVariant[]

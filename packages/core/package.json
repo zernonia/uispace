@@ -185,6 +185,10 @@
       "types": "./dist/components/skeleton.d.ts",
       "import": "./dist/components/skeleton.js"
     },
+    "./loader": {
+      "types": "./dist/components/loader.d.ts",
+      "import": "./dist/components/loader.js"
+    },
     "./spinner": {
       "types": "./dist/components/spinner.d.ts",
       "import": "./dist/components/spinner.js"

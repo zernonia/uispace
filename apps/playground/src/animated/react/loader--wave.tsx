@@ -1,0 +1,15 @@
+/** @jsxImportSource react */
+// Generated from the spec demo: edit registry spec, then run `pnpm generate`.
+import { useState } from 'react'
+import { Loader } from '@registry/react/loader'
+import { LOADER_CYCLE } from '../items'
+
+export function Example() {
+  const [variant, setVariant] = useState('siri-wave')
+  return (
+    <div className="demo-scene scene-loaders">
+      <span className="scene-who"><b>Generating your report</b><small>Usually under a minute</small></span>
+      <Loader variant={variant} />
+    </div>
+  )
+}

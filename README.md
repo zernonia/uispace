@@ -1,6 +1,6 @@
 # uiverse
 
-Motion-first UI components for **React, Vue, Svelte, Solid, Angular and plain Web Components**.
+Primitives, UI components, blocks, charts and page templates, ready for **React, Vue, Svelte, Solid, Angular and plain Web Components**, with motion built in.
 Every behaviour is written once in a framework-free core; each framework gets a thin adapter.
 
 ```
@@ -280,3 +280,6 @@ generators, adapters, demo data) run everything; see `vitest.config.mjs`.
 MIT for everything in this repository.
 
 Component examples in `apps/playground/src/components` come from [UI SDK](https://github.com/vercel-labs/ui)'s docs (MIT).
+
+The Loader styles and the other components marked "Ported from Amicro" are ported from
+[Amicro](https://github.com/Subhan-code/Amicro--Micro-transitions-) by Syed Subhan Uddin (MIT, © 2026).

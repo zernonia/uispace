@@ -10,5 +10,6 @@ import blocks from './blocks.mjs'
 import blocks4 from './blocks-4.mjs'
 import charts from './charts.mjs'
 import ui4 from './ui-4.mjs'
+import amicro from './amicro.mjs'
 
-export default { ...primitives, ...ui, ...ui3, ...ui4, ...charts, ...blocks, ...blocks4, ...motion, ...pro }
+export default { ...primitives, ...ui, ...ui3, ...ui4, ...amicro, ...charts, ...blocks, ...blocks4, ...motion, ...pro }
