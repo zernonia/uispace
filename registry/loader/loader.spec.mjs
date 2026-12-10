@@ -22,7 +22,7 @@ export default defineComponent({
     el('span', { 'data-slot': 'loader-label' }, [text('state.label')]),
   ]),
   demo: {
-    scene: { class: 'scene-loaders', before: '<span class="scene-who"><b>Generating your report</b><small>Usually under a minute</small></span>' },
+    scene: { class: 'scene-loaders scene-cycle', before: '<span class="scene-who"><b>Generating your report</b><small>Usually under a minute</small></span>' },
     state: { variant: "'bounce-dots'" },
     props: { variant: 'variant' },
     controls: [{ label: 'Next style', set: ['variant', "LOADER_CYCLE[(LOADER_CYCLE.indexOf(variant) + 1) % LOADER_CYCLE.length]"] }],

@@ -6,7 +6,7 @@
   let variant = $state('bounce-dots')
 </script>
 
-<div class="demo-scene scene-loaders">
+<div class="demo-scene scene-loaders scene-cycle">
   <span class="scene-who"><b>Generating your report</b><small>Usually under a minute</small></span>
   <div data-slot="stack">
     <Loader variant={variant} />

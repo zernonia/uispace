@@ -7,7 +7,7 @@ import { LOADER_CYCLE } from '../items'
 export function Example() {
   const [variant, setVariant] = useState('morph')
   return (
-    <div className="demo-scene scene-loaders">
+    <div className="demo-scene scene-loaders scene-cycle">
       <span className="scene-who"><b>Generating your report</b><small>Usually under a minute</small></span>
       <Loader variant={variant} />
     </div>

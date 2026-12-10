@@ -7,7 +7,7 @@ import { LOADER_CYCLE } from '../items'
 export function Example() {
   const [variant, setVariant] = useState('bounce-dots')
   return (
-    <div className="demo-scene scene-loaders">
+    <div className="demo-scene scene-loaders scene-cycle">
       <span className="scene-who"><b>Generating your report</b><small>Usually under a minute</small></span>
       <div data-slot="stack">
         <Loader variant={variant} />

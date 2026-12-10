@@ -91,3 +91,9 @@
 .scene-post{grid-template-columns:auto 1fr;align-items:start}.scene-post>:last-child{grid-column:1/-1}
 .scene-board{display:grid;gap:6px;align-content:start;min-height:13rem;padding:18px;border-radius:12px;background:var(--uv-raised);box-shadow:var(--uv-inset),var(--uv-shadow-sm)}.scene-board span{color:var(--ui-muted-foreground);font-size:12px}.scene-board i{display:block;height:10px;border-radius:5px;background:var(--ui-muted)}.scene-board i:nth-of-type(1){width:80%;margin-top:10px}.scene-board i:nth-of-type(2){width:65%}.scene-board i:nth-of-type(3){width:72%}
 .scene-loaders{display:grid;justify-items:center;gap:18px;min-width:18rem;padding:28px 24px;text-align:center}.scene-loaders .scene-who{display:grid;gap:2px}.scene-loaders .scene-who small{color:var(--ui-muted-foreground);font-size:12px}
+/* Demos that cycle a component through its variants (the Amicro ports): the component gets a
+   fixed-height stage of its own, so the button below keeps clear space and stays put while the
+   variants change size. */
+.scene-cycle [data-slot="stack"]{gap:20px;justify-items:center}
+.scene-cycle [data-slot="stack"]>:first-child{display:grid;place-items:center;min-width:12rem;min-height:7rem}
+.scene-cycle [data-slot="controls"]{justify-content:center}

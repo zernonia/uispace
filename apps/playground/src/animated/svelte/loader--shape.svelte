@@ -6,7 +6,7 @@
   let variant = $state('morph')
 </script>
 
-<div class="demo-scene scene-loaders">
+<div class="demo-scene scene-loaders scene-cycle">
   <span class="scene-who"><b>Generating your report</b><small>Usually under a minute</small></span>
   <Loader variant={variant} />
 </div>

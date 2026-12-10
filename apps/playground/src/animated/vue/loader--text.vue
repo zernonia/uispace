@@ -8,7 +8,7 @@ const variant = ref('text-shimmer')
 </script>
 
 <template>
-  <div class="demo-scene scene-loaders">
+  <div class="demo-scene scene-loaders scene-cycle">
     <span class="scene-who"><b>Generating your report</b><small>Usually under a minute</small></span>
     <Loader :variant="variant" :text="'Thinking it through'" />
   </div>
