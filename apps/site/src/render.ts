@@ -181,7 +181,7 @@ export function browse(catalog: Entry[], route: Extract<Route, { page: 'browse' 
   </div>`
   const head = route.kind
     ? `<h1 class="with-icon"><span class="h-icon">${kindIcon(route.kind)}</span>${kindOf(route.kind).label}</h1><p class="lede">${kindOf(route.kind).blurb} ${catalog.filter((c) => c.kind === route.kind).length} ${route.kind === 'block' ? 'blocks' : route.kind === 'template' ? 'pages' : 'components'}, each in React, Vue, Svelte, Solid, Angular and Web Components.</p>`
-    : `<h1>${PRO ? 'Every component, every framework, now with WebGL' : 'Every component, every framework'}</h1><p class="lede">${catalog.length} primitives, UI components, blocks, charts and page templates, ready for React, Vue, Svelte, Solid, Angular and Web Components. One behaviour core, motion from anime.js, generated adapters. Search the library or browse a category.</p>`
+    : hero(catalog.length)
   // Blocks: one wide grid in the order a page reads, with a filter per category.
   const READS = ['Banner', 'Navbar', 'Hero', 'Logos', 'Features', 'Stats', 'Testimonials', 'Pricing', 'Commerce', 'FAQ', 'Team', 'Careers', 'Blog', 'Resources', 'Media', 'Events', 'Changelog', 'Integrations', 'Onboarding', 'Dashboard', 'Application', 'Settings', 'Status', 'Contact', 'CTA', 'Login', 'Error', 'Footer']
   const byCategory = (list: Entry[]) => {
@@ -207,6 +207,37 @@ export function browse(catalog: Entry[], route: Extract<Route, { page: 'browse' 
     <div id="browse-results" hidden></div>
   </div>`
 }
+
+// ---------------------------------------------------------------- home hero
+
+/** Where each framework's tile sits around the headline (% of the hero), its size and when it
+ *  builds. The label is the same component's file in that framework. */
+const HERO_TILES: { id: string; file: string; x: number; y: number; size: number; at: number }[] = [
+  { id: 'react', file: 'Button.tsx', x: 9, y: 20, size: 116, at: 0.15 },
+  { id: 'vue', file: 'Button.vue', x: 50, y: 0, size: 100, at: 0.45 },
+  { id: 'svelte', file: 'Button.svelte', x: 91, y: 22, size: 112, at: 0.3 },
+  { id: 'solid', file: 'Button.jsx', x: 10, y: 80, size: 100, at: 0.6 },
+  { id: 'angular', file: 'button.component.ts', x: 50, y: 100, size: 92, at: 0.9 },
+  { id: 'web', file: 'uv-button.ts', x: 88, y: 80, size: 96, at: 0.75 },
+]
+
+/** The home page's top: six framework tiles that draw in as blueprints and build into their
+ *  logos around the headline. Pure CSS (site.css, "home hero"), so it runs before any script and
+ *  reserves its height; under reduced motion the tiles are simply there. */
+const hero = (count: number) => `<div class="hero-wrap"><section class="hero" aria-labelledby="hero-title">
+    <div class="hero-tiles" aria-hidden="true">${HERO_TILES.map((t, i) => `
+      <span class="ht" style="--x:${t.x}%;--y:${t.y}%;--size:${t.size}px;--at:${t.at}s;--fw:${FW_COLORS[t.id]};--float:${(5.2 + i * 0.7).toFixed(1)}s">
+        <span class="ht-label">${t.file}<i>${t.size} × ${t.size} · t+${t.at.toFixed(2)}s</i></span>
+        <span class="ht-frame"><span class="ht-tile"><span class="ht-logo">${fwMark(t.id)}</span></span></span>
+      </span>`).join('')}
+    </div>
+    <div class="hero-copy">
+      <p class="hero-badge"><b>${count}</b> components · 6 frameworks · MIT</p>
+      <h1 id="hero-title">${PRO ? 'Every component, every framework, now with WebGL' : 'Every component, every framework'}</h1>
+      <p class="hero-lede">Primitives, UI components, blocks, charts and page templates, ready for React, Vue, Svelte, Solid, Angular and Web Components, with motion built in.</p>
+      <p class="hero-actions"><a class="btn primary" href="/installation/">${icon('install')}Get started</a><a class="btn" href="#browse-body">${icon('browse')}Browse components</a></p>
+    </div>
+  </section></div>`
 
 // ---------------------------------------------------------------- detail
 

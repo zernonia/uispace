@@ -3697,3 +3697,312 @@ kbd {
   }
 }
 
+
+/* ---------------------------------------------------------------- home hero
+   Six framework tiles around the headline. Each draws in as a blueprint (guide lines, a dashed
+   frame on a dot grid, a file label), then builds into a solid tile with its logo, and floats.
+   Every step is a CSS animation delayed by the tile's --at, so it runs before any script and the
+   hero's height is fixed from the first paint. */
+.hero {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 680px;
+  margin: -12px 0 8px;
+  text-align: center;
+}
+
+.hero-tiles {
+  position: absolute;
+  inset: 84px 64px 76px;
+  pointer-events: none;
+}
+
+.hero-copy {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  justify-items: center;
+  max-width: 34rem;
+  padding: 40px 0 20px;
+
+  /* A soft clearing behind the words, so a tile's guide lines never run through them. */
+  &::before {
+    content: "";
+    position: absolute;
+    inset: -10% -14%;
+    z-index: -1;
+    background: radial-gradient(closest-side, var(--bg) 62%, transparent);
+  }
+
+  & h1 {
+    max-width: none;
+    margin: 16px 0 0;
+    font-size: clamp(34px, 4.6vw, 58px);
+    font-weight: 650;
+    line-height: 1.04;
+    letter-spacing: -0.035em;
+    text-wrap: balance;
+  }
+}
+
+.hero-badge {
+  margin: 0;
+  padding: 4px 12px;
+  border: 1px solid var(--line);
+  border-radius: 99px;
+  background: var(--panel);
+  color: var(--dim);
+  font: 12px var(--mono);
+
+  & b {
+    color: var(--text);
+    font-weight: 600;
+  }
+}
+
+.hero-lede {
+  max-width: 30rem;
+  margin: 16px 0 0;
+  color: var(--dim);
+  font-size: 15px;
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+  margin: 26px 0 0;
+
+  & .btn {
+    height: 38px;
+    padding: 0 16px;
+    font-size: 13px;
+  }
+}
+
+/* One tile, centred on its spot. */
+.ht {
+  --spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --guide: color-mix(in oklab, var(--faint) 55%, transparent);
+  position: absolute;
+  top: var(--y);
+  left: var(--x);
+  width: var(--size);
+  height: var(--size);
+  translate: -50% -50%;
+
+  /* Guide lines along the frame's top and left edges, running past it like a drafting sheet. */
+  &::before,
+  &::after {
+    content: "";
+    position: absolute;
+    opacity: 0;
+    animation: ht-guide 1.6s var(--at) cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  }
+
+  &::before {
+    top: 0;
+    left: -44px;
+    right: -44px;
+    height: 1px;
+    background: repeating-linear-gradient(90deg, var(--guide) 0 3px, transparent 3px 7px);
+    --from: scale(0, 1);
+  }
+
+  &::after {
+    top: -40px;
+    bottom: -40px;
+    left: 0;
+    width: 1px;
+    background: repeating-linear-gradient(180deg, var(--guide) 0 3px, transparent 3px 7px);
+    --from: scale(1, 0);
+  }
+}
+
+@keyframes ht-guide {
+  0% { opacity: 1; transform: var(--from); }
+  45% { opacity: 1; transform: none; }
+  100% { opacity: 0.45; transform: none; }
+}
+
+.ht-label {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 0;
+  display: flex;
+  gap: 8px;
+  color: var(--faint);
+  font: 10px/1 var(--mono);
+  white-space: nowrap;
+  clip-path: inset(0 100% 0 0);
+  animation: ht-type 0.7s calc(var(--at) + 0.15s) steps(14, end) both;
+
+  & i {
+    font-style: normal;
+    opacity: 0.6;
+  }
+}
+
+@keyframes ht-type {
+  to { clip-path: inset(0 0 0 0); }
+}
+
+/* The blueprint: a dashed frame on a dot grid, with corner marks. It fades back once built. */
+.ht-frame {
+  position: absolute;
+  inset: 0;
+  border: 1px dashed var(--line-2);
+  border-radius: 28%;
+  background: radial-gradient(circle, var(--guide) 1px, transparent 1.4px) center / 10px 10px;
+  opacity: 0;
+  animation: ht-blueprint 2.4s calc(var(--at) + 0.2s) ease both;
+
+  &::before,
+  &::after {
+    content: "";
+    position: absolute;
+    top: -3px;
+    width: 5px;
+    height: 5px;
+    border: 1px solid var(--faint);
+    background: var(--bg);
+  }
+
+  &::before { left: -3px; }
+  &::after { right: -3px; }
+}
+
+@keyframes ht-blueprint {
+  0% { opacity: 0; scale: 0.92; }
+  20% { opacity: 1; scale: 1; }
+  55% { opacity: 1; border-color: var(--line-2); }
+  100% { opacity: 1; border-color: transparent; background-size: 10px 10px; }
+}
+
+/* The built tile, springing up from the grid. */
+.ht-tile {
+  position: absolute;
+  inset: 11%;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 26%;
+  background: linear-gradient(180deg, var(--panel), color-mix(in oklab, var(--panel) 70%, var(--sunk)));
+  box-shadow: 0 1px 0 rgb(255 255 255 / 0.05) inset, 0 12px 28px -14px rgb(0 0 0 / 0.45), 0 0 0 1px color-mix(in oklab, var(--fw) 0%, transparent);
+  opacity: 0;
+  animation:
+    ht-build 0.9s calc(var(--at) + 1s) var(--spring) both,
+    ht-float var(--float) calc(var(--at) + 2.2s) ease-in-out infinite;
+}
+
+@keyframes ht-build {
+  0% { opacity: 0; scale: 0.7; box-shadow: 0 0 0 0 color-mix(in oklab, var(--fw) 60%, transparent); }
+  60% { opacity: 1; box-shadow: 0 0 0 10px color-mix(in oklab, var(--fw) 0%, transparent); }
+  100% { opacity: 1; scale: 1; }
+}
+
+@keyframes ht-float {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -5px; }
+}
+
+/* The logo comes into focus a beat after its tile. React's keeps turning, slowly. */
+.ht-logo {
+  display: grid;
+  width: 46%;
+  opacity: 0;
+  filter: blur(8px) drop-shadow(0 4px 14px color-mix(in oklab, var(--fw) 45%, transparent));
+  animation: ht-logo 0.8s calc(var(--at) + 1.3s) var(--spring) both;
+
+  & svg {
+    width: 100%;
+    height: auto;
+  }
+}
+
+@keyframes ht-logo {
+  0% { opacity: 0; scale: 0.4; filter: blur(8px) drop-shadow(0 4px 14px color-mix(in oklab, var(--fw) 45%, transparent)); }
+  100% { opacity: 1; scale: 1; filter: blur(0) drop-shadow(0 4px 14px color-mix(in oklab, var(--fw) 45%, transparent)); }
+}
+
+.ht:first-child .ht-logo svg {
+  animation: l-react-turn 24s calc(var(--at) + 2.2s) linear infinite;
+}
+
+@keyframes l-react-turn {
+  to { rotate: 1turn; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ht::before,
+  .ht::after,
+  .ht-label,
+  .ht-frame,
+  .ht-tile,
+  .ht-logo,
+  .ht:first-child .ht-logo svg {
+    animation: none;
+  }
+
+  .ht::before,
+  .ht::after { opacity: 0.45; }
+  .ht-label { clip-path: none; }
+  .ht-frame { opacity: 1; border-color: transparent; }
+  .ht-tile,
+  .ht-logo { opacity: 1; filter: none; }
+}
+
+/* A narrow hero (judged by its own width, so the sidebar counts): the tiles line up in a row
+   above the words, without the drafting marks. */
+.hero-wrap {
+  container-type: inline-size;
+}
+
+/* Mid widths: the labels keep just the file name. */
+@container (max-width: 1080px) {
+  .ht-label i { display: none; }
+}
+
+@container (max-width: 880px) {
+  .hero {
+    min-height: 0;
+    gap: 8px;
+    margin-top: 0;
+  }
+
+  .hero-tiles {
+    position: static;
+    display: flex;
+    flex-wrap: nowrap;
+    gap: clamp(6px, 2cqi, 12px);
+    justify-content: center;
+  }
+
+  .ht {
+    position: relative;
+    top: auto;
+    left: auto;
+    width: clamp(40px, 11cqi, 60px);
+    height: clamp(40px, 11cqi, 60px);
+    translate: none;
+
+    &::before,
+    &::after { display: none; }
+  }
+
+  .ht-label { display: none; }
+  .ht-frame { border-radius: 30%; }
+  .ht-frame::before,
+  .ht-frame::after { display: none; }
+  .ht-tile { inset: 0; }
+
+  .hero-copy {
+    padding-top: 12px;
+
+    &::before { display: none; }
+  }
+}
