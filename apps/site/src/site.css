@@ -4101,3 +4101,164 @@ kbd {
 @media (prefers-reduced-motion: reduce) {
   .ht-tile { transition: none; }
 }
+
+/* ---------------------------------------------------------------- drafting marks
+   The hero tiles' marks, reused across the site: a dashed guide line, outlined corner squares
+   and an accent dot. They stay quiet at rest and take the accent (the chosen framework's colour)
+   when something is active. */
+:root {
+  --mark-guide: color-mix(in oklab, var(--faint) 45%, transparent);
+  --mark-ink: color-mix(in oklab, var(--faint) 80%, transparent);
+}
+
+/* Two outlined squares on a box's top corners, drawn as layered gradients in one pseudo-element:
+   an ink square with a background square inside. */
+@property --mark {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+
+/* A framed box (the stage, each demo): the guide line runs past its top edge and the squares
+   sit on its top corners. */
+.drafted {
+  --mark: var(--mark-ink);
+  position: relative;
+
+  &::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -28px;
+    right: -28px;
+    height: 1px;
+    background: repeating-linear-gradient(90deg, var(--mark-guide) 0 3px, transparent 3px 7px);
+    /* Only where it runs past the box: over the box it would hide the border. */
+    mask: linear-gradient(90deg, transparent, #000 10px, #000 27px, transparent 27px, transparent calc(100% - 27px), #000 calc(100% - 27px), #000 calc(100% - 10px), transparent);
+    pointer-events: none;
+  }
+
+  &::after {
+    content: "";
+    position: absolute;
+    z-index: 2;
+    top: -3px;
+    left: -3px;
+    right: -3px;
+    height: 7px;
+    background:
+      linear-gradient(var(--bg), var(--bg)) 1px 1px / 5px 5px no-repeat,
+      linear-gradient(var(--mark), var(--mark)) 0 0 / 7px 7px no-repeat,
+      linear-gradient(var(--bg), var(--bg)) calc(100% - 1px) 1px / 5px 5px no-repeat,
+      linear-gradient(var(--mark), var(--mark)) 100% 0 / 7px 7px no-repeat;
+    transition: --mark 240ms ease;
+    pointer-events: none;
+  }
+
+  &:hover,
+  &:focus-within {
+    --mark: var(--accent);
+  }
+}
+
+/* Cards: the marks appear on hover, on the preview's top edge. */
+.card {
+  --mark: transparent;
+  position: relative;
+
+  &::before,
+  &::after {
+    content: "";
+    position: absolute;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 200ms ease, translate 200ms ease;
+  }
+
+  &::before {
+    z-index: 1;
+    top: 0;
+    left: -10px;
+    right: -10px;
+    height: 1px;
+    background: repeating-linear-gradient(90deg, color-mix(in oklab, var(--accent) 55%, transparent) 0 3px, transparent 3px 7px);
+  }
+
+  &::after {
+    z-index: 2;
+    top: -3px;
+    left: -3px;
+    right: -3px;
+    height: 7px;
+    background:
+      linear-gradient(var(--bg), var(--bg)) 1px 1px / 5px 5px no-repeat,
+      linear-gradient(var(--accent), var(--accent)) 0 0 / 7px 7px no-repeat,
+      linear-gradient(var(--bg), var(--bg)) calc(100% - 1px) 1px / 5px 5px no-repeat,
+      linear-gradient(var(--accent), var(--accent)) 100% 0 / 7px 7px no-repeat;
+  }
+
+  &:is(:hover, :focus-visible) {
+    &::before,
+    &::after {
+      opacity: 1;
+      translate: 0 -2px;
+    }
+  }
+}
+
+/* Section headings: a guide line runs from the heading to the edge, capped with a square. */
+.doc-section > h2,
+.shelf-head h2 {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+
+  &::after {
+    content: "";
+    flex: 1;
+    min-width: 24px;
+    height: 7px;
+    background:
+      linear-gradient(var(--bg), var(--bg)) right 1px top 1px / 5px 5px no-repeat,
+      linear-gradient(var(--mark-ink), var(--mark-ink)) right top / 7px 7px no-repeat,
+      repeating-linear-gradient(90deg, var(--mark-guide) 0 3px, transparent 3px 7px) left center / calc(100% - 10px) 1px no-repeat;
+  }
+}
+
+.shelf-head {
+  gap: 14px;
+
+  & h2 {
+    flex: 1;
+  }
+}
+
+/* An accent dot where a page names what it is, glowing like the chosen hero tile's. */
+.eyebrow::before,
+.hero-badge::before {
+  content: "";
+  flex: none;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 8px var(--accent);
+}
+
+.hero-badge {
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.eyebrow::before {
+  margin-right: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .drafted::after,
+  .card::before,
+  .card::after {
+    transition: none;
+  }
+}

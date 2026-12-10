@@ -294,11 +294,11 @@ function anatomyDiagram(nodes: AnatomyNode[]): string {
 const reserve = (e: Entry) => (e.kind === 'block' && e.h ? ` style="--ar: 1280 / ${e.h}"` : '')
 
 const demoBlock = (id: string, kind: Kind, h?: number) =>
-  `<div class="demo" data-demo="${id}" data-kind="${kind}">
+  `<div class="drafted"><div class="demo" data-demo="${id}" data-kind="${kind}">
     <div class="demo-bar">${seg('View', 'demo-view', [['preview', 'Preview', 'eye'], ['code', 'Code', 'code']])}<a class="demo-open" href="${href.preview(id)}" target="_blank" rel="noopener" data-demo-open>${icon('expand')}<span>Full screen</span></a></div>
     <div class="stage-preview demo-preview" data-demo-stage${kind === 'block' && h ? ` style="--ar: 1280 / ${h}"` : ''}><span class="card-loading" aria-hidden="true"></span></div>
     <div class="stage-code demo-code" hidden><pre class="code"><code data-demo-code>Loading…</code></pre></div>
-  </div>`
+  </div></div>`
 
 type TocItem = { id: string; label: string; kids?: { id: string; label: string }[] }
 const slugId = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
@@ -398,7 +398,7 @@ export function detail(catalog: Entry[], slug: string, d?: Doc) {
       ${seg('View', 'view', [['preview', 'Preview', 'eye'], ['code', 'Code', 'code']])}
       ${d?.live ? `<button type="button" class="btn customize-toggle" data-customize aria-pressed="false" aria-controls="customize-panel">${icon('props')}Edit props</button>` : ''}
     </div>
-    <section class="stage" data-view="preview">
+    <div class="drafted"><section class="stage" data-view="preview">
       <div class="stage-preview" data-stage${reserve(e)}></div>
       <aside class="customize" id="customize-panel" data-customize-panel aria-label="Props" hidden></aside>
       <div class="stage-code" hidden>
@@ -409,7 +409,7 @@ export function detail(catalog: Entry[], slug: string, d?: Doc) {
         </div>
         <pre class="code"><code data-code>Loading…</code></pre>
       </div>
-    </section>
+    </section></div>
     ${sections.join('')}
     <nav class="pager" aria-label="Previous and next">
       <a href="${href.detail(prev.slug)}"><small>${icon('prev')}Previous</small><b>${esc(prev.title)}</b></a>
