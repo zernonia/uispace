@@ -1,7 +1,7 @@
 // Generated from registry/integrations-grid/integrations-grid.spec.mjs: edit the spec, then run `pnpm generate`.
 // A searchable grid of integrations filtered by category; each Connect button turns into a ticked "Connected".
 
-import { afterNextRender, ChangeDetectorRef, Component, contentChild, DestroyRef, ElementRef, effect, inject, input, output, signal, TemplateRef } from '@angular/core'
+import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
 import { createIntegrationsGrid, type Integration } from '@uiverse/core/blocks/integrations-grid'
 

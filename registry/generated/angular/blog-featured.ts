@@ -1,7 +1,7 @@
 // Generated from registry/blog-featured/blog-featured.spec.mjs: edit the spec, then run `pnpm generate`.
 // A blog front page: one post featured large beside the next few; choosing a side post brings it to the front with a cross-fade.
 
-import { afterNextRender, ChangeDetectorRef, Component, contentChild, DestroyRef, ElementRef, effect, inject, input, output, signal, TemplateRef } from '@angular/core'
+import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
 import { createBlogFeatured, type FeaturedPost } from '@uiverse/core/blocks/blog-featured'
 

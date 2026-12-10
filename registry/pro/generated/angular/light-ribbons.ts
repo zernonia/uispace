@@ -1,7 +1,7 @@
 // Generated from registry/pro/light-ribbons/light-ribbons.spec.mjs: edit the spec, then run `pnpm generate`.
 // Silky ribbons of light weaving and twisting; they bend toward the pointer and dance while held.
 // Content: children of <uv-light-ribbons>
-import { afterNextRender, ChangeDetectorRef, Component, contentChild, DestroyRef, ElementRef, effect, inject, input, output, signal, TemplateRef } from '@angular/core'
+import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
 import { createLightRibbons } from '@uiverse/pro/light-ribbons'
 

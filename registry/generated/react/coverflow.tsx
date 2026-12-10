@@ -1,7 +1,7 @@
 'use client'
 // Generated from registry/coverflow/coverflow.spec.mjs: edit the spec, then run `pnpm generate`.
 // Covers in 3D: drag or flick to browse and it lands on the cover the throw carries it to; click one or use the arrow keys.
-import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from 'react'
+import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties } from 'react'
 import { createCoverflow, type CoverflowItem } from '@uiverse/core/coverflow'
 
 export interface CoverflowProps {

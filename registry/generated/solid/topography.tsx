@@ -1,6 +1,6 @@
 // Generated from registry/topography/topography.spec.mjs: edit the spec, then run `pnpm generate`.
 // An animated contour map with heavier index lines; the pointer raises a hill, holding raises it higher.
-import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
+import { createEffect, createSignal, onSettled } from 'solid-js'
 import type { JSX } from '@solidjs/web'
 import { createTopography } from '@uiverse/scenes/topography'
 

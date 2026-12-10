@@ -1,7 +1,7 @@
 // Generated from registry/pro/ink-smoke/ink-smoke.spec.mjs: edit the spec, then run `pnpm generate`.
 // Coloured ink curling through water from folded noise; the pointer stirs it, holding pours more.
 // Content: children of <uv-ink-smoke>
-import { afterNextRender, ChangeDetectorRef, Component, contentChild, DestroyRef, ElementRef, effect, inject, input, output, signal, TemplateRef } from '@angular/core'
+import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
 import { createInkSmoke } from '@uiverse/pro/ink-smoke'
 

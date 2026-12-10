@@ -1,6 +1,6 @@
 // Generated from registry/file-tree/file-tree.spec.mjs: edit the spec, then run `pnpm generate`.
 // Folders and files; folders open with a smooth reveal, arrow keys move and open, Enter picks a file.
-import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
+import { createEffect, createSignal, For, onSettled } from 'solid-js'
 import type { JSX } from '@solidjs/web'
 import { createFileTree, type FileNode } from '@uiverse/core/file-tree'
 

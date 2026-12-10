@@ -28,7 +28,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <section data-slot="contact-form" data-block ref="root">
+  <section data-slot="contact-form" data-block="" ref="root">
     <div data-slot="contact-form-layout">
       <div data-slot="contact-form-info">
         <h2>{{ state.title }}</h2>

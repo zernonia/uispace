@@ -1,7 +1,7 @@
 // Generated from registry/expanding-search/expanding-search.spec.mjs: edit the spec, then run `pnpm generate`.
 // A search button that springs open into a field; Escape or leaving it empty closes it, Enter searches.
 
-import { afterNextRender, ChangeDetectorRef, Component, contentChild, DestroyRef, ElementRef, effect, inject, input, output, signal, TemplateRef } from '@angular/core'
+import { afterNextRender, Component, DestroyRef, ElementRef, inject, input, output, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
 import { createExpandingSearch } from '@uiverse/core/expanding-search'
 

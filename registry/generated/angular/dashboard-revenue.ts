@@ -1,7 +1,7 @@
 // Generated from registry/dashboard-revenue/dashboard-revenue.spec.mjs: edit the spec, then run `pnpm generate`.
 // A revenue panel: switch the range and the total counts to its new value while the stacked area chart and the breakdown pie morph with it.
 
-import { afterNextRender, ChangeDetectorRef, Component, contentChild, DestroyRef, ElementRef, effect, inject, input, output, signal, TemplateRef } from '@angular/core'
+import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
 import { createDashboardRevenue, type RevenueRange, type ChartSeries } from '@uiverse/core/blocks/dashboard-revenue'
 import { AreaChart } from './area-chart'

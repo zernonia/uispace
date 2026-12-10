@@ -1,7 +1,7 @@
 <script lang="ts">
   // Generated from registry/team-grid/team-grid.spec.mjs: edit the spec, then run `pnpm generate`.
   // The people behind the product, as cards that turn over on hover or focus to show a line about each person.
-  import { onMount, untrack, type Snippet } from 'svelte'
+  import { onMount, untrack } from 'svelte'
   import { createTeamGrid, type Member } from '@uiverse/core/blocks/team-grid'
 
   let { title, subtitle, members }: {
@@ -15,8 +15,8 @@
     subtitle: untrack(() => subtitle),
     members: untrack(() => members),
   })
-  let state = $state.raw(controller.getState())
-  const unsubscribe = controller.subscribe(() => (state = controller.getState()))
+  let view = $state.raw(controller.getState())
+  const unsubscribe = controller.subscribe(() => (view = controller.getState()))
   let root: HTMLElement
 
   $effect(() => controller.setTitle(title))
@@ -31,10 +31,10 @@
   })
 </script>
 
-<section data-slot="team-grid" data-block bind:this={root}>
-  <header data-slot="block-head"><h2>{state.title}</h2><p>{state.subtitle}</p></header>
+<section data-slot="team-grid" data-block="" bind:this={root}>
+  <header data-slot="block-head"><h2>{view.title}</h2><p>{view.subtitle}</p></header>
   <ul data-slot="team-grid-list">
-    {#each state.members as m (m.id)}
+    {#each view.members as m (m.id)}
       <li data-slot="team-grid-card" style:--member-color={m.color}>
         <button type="button" data-slot="team-grid-inner" aria-label={m.name + ', ' + m.role + '. ' + m.bio}>
           <div data-slot="team-grid-front">

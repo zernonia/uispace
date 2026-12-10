@@ -479,12 +479,18 @@ function enhanceDocs(root: HTMLElement, slug: string) {
     showPm()
   })
   showPm()
-  $('[data-copy-install]', root)?.addEventListener('click', async (e) => {
-    const code = $(`[data-pm-code="${pm}"][data-fw-code="${fw}"]`, root)?.textContent ?? ''
+  // Each install box copies its own command (the CLI and the manual install both have one).
+  for (const button of $$('[data-copy-install]', root)) button.addEventListener('click', async () => {
+    const box = button.closest<HTMLElement>('.snippet') ?? root
+    const code = $(`[data-pm-code="${pm}"][data-fw-code="${fw}"]`, box)?.textContent ?? ''
     const ok = await copyText(code)
-    const label = (e.currentTarget as HTMLElement).querySelector('span')!
+    const label = button.querySelector('span')!
     label.textContent = ok ? 'Copied' : 'Failed'
     setTimeout(() => (label.textContent = 'Copy'), 1400)
+  })
+  // Installation: the CLI or the manual steps.
+  onSeg(root, 'install-way', (v) => {
+    for (const w of $$('.install-ways', root)) w.dataset.installWay = v
   })
   $('[data-copy-source]', root)?.addEventListener('click', (e) => {
     e.preventDefault()
@@ -625,7 +631,9 @@ function enhanceSnippets(root: HTMLElement) {
       setTimeout(() => (label.textContent = 'Copy'), 1400)
     })
   }
-  for (const c of $$('.snippet code', root)) c.innerHTML = highlight(c.textContent ?? '')
+  // Shell commands stay plain: the highlighter reads them as JavaScript (`//` in a URL would
+  // start a comment).
+  for (const c of $$('.snippet:not(.install, [data-plain]) code', root)) c.innerHTML = highlight(c.textContent ?? '')
 }
 
 function enhance(route: Route) {

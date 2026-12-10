@@ -1,7 +1,7 @@
 // Generated from registry/bubbles/bubbles.spec.mjs: edit the spec, then run `pnpm generate`.
 // Soap bubbles rising and swaying, their films swirling with colour; click one to pop it.
 // Content: children of <uv-bubbles>
-import { afterNextRender, ChangeDetectorRef, Component, contentChild, DestroyRef, ElementRef, effect, inject, input, output, signal, TemplateRef } from '@angular/core'
+import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
 import { createBubbles } from '@uiverse/scenes/bubbles'
 

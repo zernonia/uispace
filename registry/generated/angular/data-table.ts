@@ -1,7 +1,7 @@
 // Generated from registry/data-table/data-table.spec.mjs: edit the spec, then run `pnpm generate`.
 // A table sortable by any column (again to reverse, again to clear); rows glide to their new places.
 
-import { afterNextRender, ChangeDetectorRef, Component, contentChild, DestroyRef, ElementRef, effect, inject, input, output, signal, TemplateRef } from '@angular/core'
+import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
 import { createDataTable, type TableColumn, type TableRow } from '@uiverse/core/data-table'
 

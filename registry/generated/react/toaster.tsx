@@ -1,7 +1,7 @@
 'use client'
 // Generated from registry/toaster/toaster.spec.mjs: edit the spec, then run `pnpm generate`.
 // Stacked toasts: older ones tuck behind the newest, hovering fans them out and pauses their timers, and each swipes away sideways. Call toast({ title }) from anywhere.
-import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from 'react'
+import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
 import { createToaster, type ToastStore } from '@uiverse/core/toaster'
 
 export interface ToasterProps {

@@ -1,7 +1,7 @@
 'use client'
 // Generated from registry/file-tree/file-tree.spec.mjs: edit the spec, then run `pnpm generate`.
 // Folders and files; folders open with a smooth reveal, arrow keys move and open, Enter picks a file.
-import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from 'react'
+import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties } from 'react'
 import { createFileTree, type FileNode } from '@uiverse/core/file-tree'
 
 export interface FileTreeProps {

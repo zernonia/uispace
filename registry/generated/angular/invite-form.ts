@@ -1,7 +1,7 @@
 // Generated from registry/invite-form/invite-form.spec.mjs: edit the spec, then run `pnpm generate`.
 // Invite teammates: addresses become chips as you type (bad ones turn red and shake), pick a role, send, and the invites slide into the pending list.
 
-import { afterNextRender, ChangeDetectorRef, Component, contentChild, DestroyRef, ElementRef, effect, inject, input, output, signal, TemplateRef } from '@angular/core'
+import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
 import { createInviteForm } from '@uiverse/core/invite-form'
 

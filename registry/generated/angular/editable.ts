@@ -1,7 +1,7 @@
 // Generated from registry/editable/editable.spec.mjs: edit the spec, then run `pnpm generate`.
 // Text that becomes a field when clicked: Enter or leaving saves, Escape cancels.
 
-import { afterNextRender, ChangeDetectorRef, Component, contentChild, DestroyRef, ElementRef, effect, inject, input, output, signal, TemplateRef } from '@angular/core'
+import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
 import { createEditable } from '@uiverse/core/editable'
 

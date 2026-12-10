@@ -1,7 +1,7 @@
 <script lang="ts">
   // Generated from registry/comment-thread/comment-thread.spec.mjs: edit the spec, then run `pnpm generate`.
   // A comment thread with avatars, likes that pop and count up, and replies that unfold under their comment.
-  import { onMount, untrack, type Snippet } from 'svelte'
+  import { onMount, untrack } from 'svelte'
   import { createCommentThread, type ThreadComment } from '@uiverse/core/comment-thread'
 
   let { comments, onlike }: {
@@ -13,8 +13,8 @@
     comments: untrack(() => comments),
     onLike: (event) => onlike?.(event),
   })
-  let state = $state.raw(controller.getState())
-  const unsubscribe = controller.subscribe(() => (state = controller.getState()))
+  let view = $state.raw(controller.getState())
+  const unsubscribe = controller.subscribe(() => (view = controller.getState()))
   let root: HTMLElement
 
   $effect(() => controller.setComments(comments))
@@ -28,7 +28,7 @@
 </script>
 
 <ul data-slot="comment-thread" bind:this={root}>
-  {#each state.comments as c (c.id)}
+  {#each view.comments as c (c.id)}
     <li data-slot="comment-thread-item" style:--i={c.i}>
       <article data-slot="comment-thread-comment">
         <span data-slot="comment-thread-avatar" aria-hidden="true" style:--hue={c.hue}>{c.initials}</span>

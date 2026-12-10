@@ -1,7 +1,7 @@
 'use client'
 // Generated from registry/empty/empty.spec.mjs: edit the spec, then run `pnpm generate`.
 // The state shown when there is nothing yet: an icon, a title, a line and actions.
-import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from 'react'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { createEmpty } from '@uiverse/core/empty'
 
 export interface EmptyProps {
@@ -14,7 +14,6 @@ export interface EmptyProps {
 
 export function Empty(props: EmptyProps) {
   const [controller] = useState(() => createEmpty({  }))
-  const state = useSyncExternalStore(controller.subscribe, controller.getState, controller.getState)
   const root = useRef<HTMLElementTagNameMap['div']>(null)
 
   useEffect(() => {

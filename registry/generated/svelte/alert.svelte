@@ -14,8 +14,8 @@
   const controller = createAlert({
     variant: untrack(() => variant),
   })
-  let state = $state.raw(controller.getState())
-  const unsubscribe = controller.subscribe(() => (state = controller.getState()))
+  let view = $state.raw(controller.getState())
+  const unsubscribe = controller.subscribe(() => (view = controller.getState()))
   let root: HTMLElement
 
   $effect(() => controller.setVariant(variant))
@@ -28,7 +28,7 @@
   })
 </script>
 
-<div role="alert" data-slot="alert" bind:this={root} data-variant={state.variant ?? 'default'}>
+<div role="alert" data-slot="alert" bind:this={root} data-variant={view.variant ?? 'default'}>
   <span data-slot="alert-icon" aria-hidden="true">{@render icon?.()}</span>
   <div data-slot="alert-title">{@render title?.()}</div>
   <div data-slot="alert-description">{@render children?.()}</div>

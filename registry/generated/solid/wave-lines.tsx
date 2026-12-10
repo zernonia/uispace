@@ -1,6 +1,6 @@
 // Generated from registry/wave-lines/wave-lines.spec.mjs: edit the spec, then run `pnpm generate`.
 // Rows of fine lines that undulate and bunch up around the pointer.
-import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
+import { createEffect, createSignal, onSettled } from 'solid-js'
 import type { JSX } from '@solidjs/web'
 import { createWaveLines } from '@uiverse/scenes/wave-lines'
 

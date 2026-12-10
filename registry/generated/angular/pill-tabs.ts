@@ -1,7 +1,7 @@
 // Generated from registry/pill-tabs/pill-tabs.spec.mjs: edit the spec, then run `pnpm generate`.
 // Tabs with a raised pill that springs to the chosen one, and a faint pill that follows the pointer.
 
-import { afterNextRender, ChangeDetectorRef, Component, contentChild, DestroyRef, ElementRef, effect, inject, input, output, signal, TemplateRef } from '@angular/core'
+import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
 import { createPillTabs, type PillTab } from '@uiverse/core/pill-tabs'
 

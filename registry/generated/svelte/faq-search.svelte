@@ -1,7 +1,7 @@
 <script lang="ts">
   // Generated from registry/faq-search/faq-search.spec.mjs: edit the spec, then run `pnpm generate`.
   // Questions with a search field: typing filters them and marks the words that matched; answers ease open and shut.
-  import { onMount, untrack, type Snippet } from 'svelte'
+  import { onMount, untrack } from 'svelte'
   import { createFaqSearch, type FaqEntry } from '@uiverse/core/blocks/faq-search'
 
   let { title, subtitle, items, placeholder }: {
@@ -17,8 +17,8 @@
     items: untrack(() => items),
     placeholder: untrack(() => placeholder),
   })
-  let state = $state.raw(controller.getState())
-  const unsubscribe = controller.subscribe(() => (state = controller.getState()))
+  let view = $state.raw(controller.getState())
+  const unsubscribe = controller.subscribe(() => (view = controller.getState()))
   let root: HTMLElement
 
   $effect(() => controller.setTitle(title))
@@ -34,22 +34,22 @@
   })
 </script>
 
-<section data-slot="faq-search" data-block bind:this={root}>
-  <header data-slot="block-head"><h2>{state.title}</h2><p>{state.subtitle}</p></header>
+<section data-slot="faq-search" data-block="" bind:this={root}>
+  <header data-slot="block-head"><h2>{view.title}</h2><p>{view.subtitle}</p></header>
   <div data-slot="faq-search-body">
     <div data-slot="faq-search-field">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
         <circle cx="11" cy="11" r="7"></circle>
         <path d="m20 20-3.5-3.5"></path>
       </svg>
-      <input type="search" data-slot="faq-search-input" aria-label="Search questions" autocomplete="off" placeholder={state.placeholder} />
-      {#if state.query}
+      <input type="search" data-slot="faq-search-input" aria-label="Search questions" autocomplete="off" placeholder={view.placeholder} />
+      {#if view.query}
         <button type="button" data-slot="faq-search-clear" aria-label="Clear search" onclick={() => controller.clear()}>×</button>
       {/if}
     </div>
-    <p data-slot="faq-search-count" role="status">{state.count}</p>
+    <p data-slot="faq-search-count" role="status">{view.count}</p>
     <div data-slot="faq-search-list">
-      {#each state.rows as f (f.id)}
+      {#each view.rows as f (f.id)}
         <div data-slot="faq-search-item" data-open={f.open ? '' : undefined} style:--i={f.index}>
           <h3>
             <button type="button" data-slot="faq-search-question" aria-expanded={f.open ? 'true' : 'false'} onclick={() => controller.toggle(f.id)}>
@@ -73,9 +73,9 @@
         </div>
       {/each}
     </div>
-    {#if state.empty}
+    {#if view.empty}
       <div data-slot="faq-search-empty">
-        <p>No questions match “{state.query}”.</p>
+        <p>No questions match “{view.query}”.</p>
         <button type="button" data-slot="button" data-variant="outline" onclick={() => controller.clear()}>Clear search</button>
       </div>
     {/if}

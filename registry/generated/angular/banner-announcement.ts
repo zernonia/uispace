@@ -1,7 +1,7 @@
 // Generated from registry/banner-announcement/banner-announcement.spec.mjs: edit the spec, then run `pnpm generate`.
 // An announcement bar for the top of a page: a tag with a sheen, a line and a link; closing it folds the bar away.
 
-import { afterNextRender, ChangeDetectorRef, Component, contentChild, DestroyRef, ElementRef, effect, inject, input, output, signal, TemplateRef } from '@angular/core'
+import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
 import { createBannerAnnouncement } from '@uiverse/core/blocks/banner-announcement'
 

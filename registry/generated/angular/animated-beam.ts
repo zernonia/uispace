@@ -1,7 +1,7 @@
 // Generated from registry/animated-beam/animated-beam.spec.mjs: edit the spec, then run `pnpm generate`.
 // Sources, a hub and targets joined by curved paths that pulses of light run along, for “how it connects” diagrams.
 
-import { afterNextRender, ChangeDetectorRef, Component, contentChild, DestroyRef, ElementRef, effect, inject, input, output, signal, TemplateRef } from '@angular/core'
+import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
 import { createAnimatedBeam, type BeamNode } from '@uiverse/core/animated-beam'
 

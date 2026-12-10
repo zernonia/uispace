@@ -1,7 +1,7 @@
 // Generated from registry/hero-product/hero-product.spec.mjs: edit the spec, then run `pnpm generate`.
 // A hero with the product in it: a tight headline with one phrase underlined by hand, then a window of the real app that rises and un-tilts as it scrolls in, its rows arriving one by one.
 
-import { afterNextRender, ChangeDetectorRef, Component, contentChild, DestroyRef, ElementRef, effect, inject, input, output, signal, TemplateRef } from '@angular/core'
+import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
 import { createHeroProduct, type HeroAction, type AppScreen } from '@uiverse/core/blocks/hero-product'
 

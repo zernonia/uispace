@@ -1,7 +1,7 @@
 <script lang="ts">
   // Generated from registry/commit-list/commit-list.spec.mjs: edit the spec, then run `pnpm generate`.
   // Commits grouped by day on a branch line, each with its check status, a copyable short hash and a body that unfolds.
-  import { onMount, untrack, type Snippet } from 'svelte'
+  import { onMount, untrack } from 'svelte'
   import { createCommitList, type Commit } from '@uiverse/core/commit-list'
 
   let { commits, branch, oncopy }: {
@@ -15,8 +15,8 @@
     branch: untrack(() => branch),
     onCopy: (event) => oncopy?.(event),
   })
-  let state = $state.raw(controller.getState())
-  const unsubscribe = controller.subscribe(() => (state = controller.getState()))
+  let view = $state.raw(controller.getState())
+  const unsubscribe = controller.subscribe(() => (view = controller.getState()))
   let root: HTMLElement
 
   $effect(() => controller.setCommits(commits))
@@ -32,10 +32,10 @@
 
 <section data-slot="commit-list" bind:this={root}>
   <header data-slot="commit-list-head">
-    <span data-slot="commit-list-branch">{state.branch}</span>
-    <small>{state.count}</small>
+    <span data-slot="commit-list-branch">{view.branch}</span>
+    <small>{view.count}</small>
   </header>
-  {#each state.days as d (d.id)}
+  {#each view.days as d (d.id)}
     <div data-slot="commit-list-day">
       <h4>Commits on {d.label}</h4>
       <ol>

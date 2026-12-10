@@ -1,7 +1,7 @@
 'use client'
 // Generated from registry/team-members/team-members.spec.mjs: edit the spec, then run `pnpm generate`.
 // The team as cards dealt in one after another; each flips over to say what the person does and where they are.
-import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from 'react'
+import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties } from 'react'
 import { createTeamMembers, type Person } from '@uiverse/core/blocks/team-members'
 
 export interface TeamMembersProps {

@@ -1,7 +1,7 @@
 'use client'
 // Generated from registry/sand-dunes/sand-dunes.spec.mjs: edit the spec, then run `pnpm generate`.
 // Rolling dunes at golden hour with sand streaming off the crests as the camera glides over them; the pointer steers and holding lifts the wind.
-import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from 'react'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { createSandDunes } from '@uiverse/scenes/sand-dunes'
 
 export interface SandDunesProps {
@@ -13,7 +13,6 @@ export interface SandDunesProps {
 
 export function SandDunes(props: SandDunesProps) {
   const [controller] = useState(() => createSandDunes({ colors: props.colors, speed: props.speed }))
-  const state = useSyncExternalStore(controller.subscribe, controller.getState, controller.getState)
   const root = useRef<HTMLElementTagNameMap['div']>(null)
 
   useEffect(() => controller.setColors(props.colors), [controller, props.colors])

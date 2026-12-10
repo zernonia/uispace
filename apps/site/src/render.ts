@@ -278,6 +278,42 @@ function installBlock(d: Doc) {
   </div>`
 }
 
+// ---------------------------------------------------------------- shadcn CLI install
+// React, Vue and Svelte install through the shadcn CLIs from uiverse's registries (shadcn.mjs);
+// Solid, Angular and Web Components copy by hand until uiverse's own CLI.
+const CLI_FWS = ['react', 'vue', 'svelte']
+const RUNNERS: [string, string][] = [['pnpm', 'pnpm dlx'], ['npm', 'npx'], ['yarn', 'yarn dlx'], ['bun', 'bunx --bun']]
+const CLI_NAME: Record<string, string> = { react: 'shadcn', vue: 'shadcn-vue', svelte: 'shadcn-svelte' }
+/** The registry's URL template, for components.json "registries". */
+export const registryUrl = (f: string, name = '{name}') => `${SITE}/r/${f === 'react' ? '' : `shadcn-${f}/`}${name}.json`
+/** shadcn-svelte has no `@namespace` names yet, so Svelte installs by URL. */
+const cliCommand = (f: string, runner: string, slug: string) => `${runner} ${CLI_NAME[f]}@latest add ${f === 'svelte' ? registryUrl(f, slug) : `@uiverse/${slug}`}`
+export const registriesJson = (f: string) => `"registries": {\n  "@uiverse": "${registryUrl(f)}"\n}`
+
+function cliBlock(slug: string) {
+  const cmds = RUNNERS.map(([pm, runner]) =>
+    CLI_FWS.map((f) => `<pre class="code" data-pm-code="${pm}" data-fw-code="${f}"${pm === 'pnpm' ? '' : ' hidden'}><code>${esc(cliCommand(f, runner, slug))}</code></pre>`).join(''),
+  ).join('')
+  const setup = CLI_FWS.map((f) => f === 'svelte'
+    ? `<p class="install-note" data-fw-code="svelte">Installs with the shadcn-svelte CLI from uiverse’s registry, with the theme and packages. It asks before adding the theme’s import to your CSS.</p>`
+    : `<p class="install-note" data-fw-code="${f}">Adds the component to <code>components/uiverse/</code>, with the theme and packages. First time? Add uiverse to <code>components.json</code> once: <button type="button" class="link-btn" data-copy-text="${esc(registriesJson(f))}">copy the registries entry</button>, or see <a href="/installation/#cli">Installation</a>.</p>`).join('')
+  return `<div class="snippet install">
+    <div class="snippet-head">${seg('Package manager', 'pm', RUNNERS.map(([pm]) => [pm, pm] as [string, string]), RUNNERS[0][0], 'pm-tabs')}<button type="button" class="snippet-copy" data-copy-install>${icon('copy')}<span>Copy</span></button></div>
+    ${cmds}
+  </div>${setup}`
+}
+
+/** Installation: the CLI and the manual steps, switched; frameworks without a CLI see the steps. */
+function installWays(slug: string, manual: string, cli: boolean) {
+  if (!cli) return manual
+  return `<div class="install-ways" data-install-way="cli">
+    ${seg('Install with', 'install-way', [['cli', 'CLI', 'terminal'], ['manual', 'Manual', 'file']], 'cli', 'install-way-tabs')}
+    <div class="install-cli">${cliBlock(slug)}</div>
+    <div class="install-manual">${manual}</div>
+    <p class="install-note install-soon">A uiverse CLI for Solid, Angular and Web Components is on the way. For now, copy it in with these steps.</p>
+  </div>`
+}
+
 /** The anatomy as nested boxes: one box per part, lists and conditions marked. */
 function anatomyDiagram(nodes: AnatomyNode[]): string {
   return nodes
@@ -323,14 +359,14 @@ export function detail(catalog: Entry[], slug: string, d?: Doc) {
   if (d && e.kind === 'template') {
     const blocks = (e.blocks ?? []).filter((b, i, l) => l.indexOf(b) === i).map(find).filter(Boolean) as Entry[]
     const scenes = (e.scenes ?? []).map(find).filter(Boolean) as Entry[]
-    section('installation', 'Installation', 'install', `
+    section('installation', 'Installation', 'install', installWays(slug, `
       ${installBlock(d)}
       <ol class="mini-steps">
         <li><b>Install the packages</b> above and load the theme once: <code>import '@uiverse/theme'</code>${scenes.length ? ` and <code>import '@uiverse/scenes/styles.css'</code>${scenes.some((s) => s.pro) ? ` (plus <code>'@uiverse/pro/styles.css'</code>)` : ''}` : ''}.</li>
         <li><b>Copy the ${blocks.length} blocks</b> below into <code>components/uiverse/</code>; each block’s page has a Copy code button.</li>${scenes.length ? `
         <li><b>Add the ${scenes.length} scene${scenes.length > 1 ? 's' : ''}</b> behind the sections (<code>${scenes.some((s) => s.pro) ? '@uiverse/pro' : '@uiverse/scenes'}</code> and <code>three</code>) into <code>components/${scenes.some((s) => s.pro) ? 'uiverse-pro' : 'uiverse'}/</code>; each scene’s page has a Copy code button.</li>` : ''}
         <li><b>Copy the page</b> with <a href="#top" data-copy-source>Copy code</a>, and <b>the content file</b> beside it, then replace the sample copy with yours.</li>
-      </ol>`)
+      </ol>`, !e.pro))
     section('blocks-used', 'Blocks on this page', 'blocks', `<p class="section-lede">Top to bottom. Each one works on its own, so swap any of them for another block from the same category.</p><div class="grid blocks">${blocks.map(card).join('')}</div>`)
     if (scenes.length) section('scenes-used', 'Scenes behind it', 'gem', `<p class="section-lede">The scenes the sections sit on. They take the page’s accent colour, so they match the brand.</p><div class="grid">${scenes.map(card).join('')}</div>`)
     section('usage', 'Page', 'code', fwCode(d.usage, (f) => `${FRAMEWORK_LABELS[f]} · ${f === 'vue' ? 'Page.vue' : f === 'svelte' ? 'Page.svelte' : f === 'angular' ? 'page.component.ts' : f === 'web' ? 'page.ts' : 'Page.tsx'}`))
@@ -339,13 +375,13 @@ export function detail(catalog: Entry[], slug: string, d?: Doc) {
     if (others.length) section('related', 'More templates', 'template', `<div class="grid blocks">${others.slice(0, 4).map(card).join('')}</div>`)
   } else if (d) {
     const fileOf = (f: string) => (e.kind === 'primitive' ? `@ui-sdk/${f}` : `components/uiverse/${slug}.${LANG[f] === 'tsx' ? 'tsx' : LANG[f]}`)
-    section('installation', 'Installation', 'install', `
+    section('installation', 'Installation', 'install', installWays(slug, `
       ${installBlock(d)}
       <ol class="mini-steps">
         <li><b>Install the packages</b> above${e.pro ? ' (Pro needs your licence; see <a href="/pricing/">pricing</a>)' : ''}.</li>
         <li><b>Load the theme once</b>: <code>import '@uiverse/theme'</code>${e.pro ? ' and <code>import \'@uiverse/pro/styles.css\'</code>' : e.kind === 'three' || e.kind === 'webgl' ? ' and <code>import \'@uiverse/scenes/styles.css\'</code>' : ''}.</li>
         ${e.kind === 'primitive' ? '<li><b>Import the parts</b> from UI SDK, as in Usage below; the theme styles them by their <code>data-slot</code>.</li>' : `<li><b>Copy the component</b> with <a href="#top" data-copy-source>Copy code</a> into <code data-fw-code-inline>${FWS.map((f) => `<span data-fw-code="${f}">${esc(fileOf(f))}</span>`).join('')}</code>.</li>`}
-      </ol>`)
+      </ol>`, !e.pro))
     section('anatomy', 'Anatomy', 'anatomy', `<p class="section-lede">Every part carries a <code>data-slot</code>, so you can style any of them with plain CSS.${d.anatomy.sdk ? ' The slot is the UI SDK part’s name in kebab case: the part you import in Usage below as <code>DialogContent</code> renders <code>data-slot="dialog-content"</code>.' : ''}</p>
       <figure class="anatomy">${anatomyDiagram(d.anatomy.tree)}</figure>
       ${d.anatomy.code.html ? `<div class="snippet"><div class="snippet-head"><span>${icon('file')}Rendered parts</span></div><pre class="code"><code>${esc(d.anatomy.code.html)}</code></pre></div>` : ''}`)
@@ -421,7 +457,7 @@ export function detail(catalog: Entry[], slug: string, d?: Doc) {
 
 // ---------------------------------------------------------------- docs pages
 
-const codeBlock = (code: string, label = '') => `<div class="snippet">${label ? `<div class="snippet-head"><span>${icon(label === 'terminal' ? 'terminal' : 'file')}${label}</span><button type="button" class="snippet-copy" data-copy-text="${esc(code)}">${icon('copy')}<span>Copy</span></button></div>` : ''}<pre class="code"><code>${esc(code)}</code></pre></div>`
+const codeBlock = (code: string, label = '') => `<div class="snippet"${label === 'terminal' ? ' data-plain' : ''}>${label ? `<div class="snippet-head"><span>${icon(label === 'terminal' ? 'terminal' : 'file')}${label}</span><button type="button" class="snippet-copy" data-copy-text="${esc(code)}">${icon('copy')}<span>Copy</span></button></div>` : ''}<pre class="code"><code>${esc(code)}</code></pre></div>`
 
 export function installation() {
   const steps = [
@@ -431,7 +467,7 @@ export function installation() {
     ['Restyle with slots and variables', 'Every part has a data-slot and every motion a CSS variable, so you can change the look without touching behaviour.', codeBlock('[data-slot="swipe-deck-card"] {\n  border-radius: 28px;\n}\n:root {\n  --uv-spring-bouncy-duration: 900ms;\n}', 'styles.css')],
   ]
   return `<div class="page doc">
-    <header class="page-head"><h1>Installation</h1><p class="lede">uiverse works the same in React, Vue, Svelte, Solid, Angular and plain Web Components. Four steps, whichever you use.</p></header>
+    <header class="page-head"><h1>Installation</h1><p class="lede">uiverse works the same in React, Vue, Svelte, Solid, Angular and plain Web Components. Add components with the shadcn CLI, or in four steps by hand.</p></header>
     <figure class="doc-figure" aria-label="How uiverse fits together">
       <div class="flow">
         <div class="flow-node">${icon('command')}<b>@uiverse/core</b><small>controllers · springs · gestures</small></div>
@@ -441,6 +477,20 @@ export function installation() {
         <div class="flow-node">${icon('palette')}<b>@uiverse/theme</b><small>one stylesheet, cascade layers</small></div>
       </div>
     </figure>
+    <section class="doc-cli" id="cli">
+      <h2 class="doc-subhead">${icon('terminal')}With the shadcn CLI <small>React, Vue and Svelte</small></h2>
+      <p>uiverse is a shadcn registry. One command adds a component, block or whole page template to <code>components/uiverse/</code>, installs its packages and adds the theme to your CSS. Pick your framework in the sidebar.</p>
+      <ol class="mini-steps">
+        <li data-fw-code="react"><b>Add uiverse to <code>components.json</code></b>, once per project:${codeBlock(registriesJson('react'), 'components.json')}</li>
+        <li data-fw-code="vue"><b>Add uiverse to <code>components.json</code></b>, once per project:${codeBlock(registriesJson('vue'), 'components.json')}</li>
+        <li data-fw-code="react"><b>Add what you need</b>, by name:${codeBlock('npx shadcn@latest add @uiverse/number-ticker @uiverse/pricing-toggle', 'terminal')}</li>
+        <li data-fw-code="vue"><b>Add what you need</b>, by name:${codeBlock('npx shadcn-vue@latest add @uiverse/number-ticker @uiverse/pricing-toggle', 'terminal')}</li>
+        <li data-fw-code="svelte"><b>Add what you need</b> by its URL (shadcn-svelte doesn’t read <code>@uiverse/</code> names yet):${codeBlock(`npx shadcn-svelte@latest add ${registryUrl('svelte', 'number-ticker')}`, 'terminal')}</li>
+        <li class="install-soon-item">A uiverse CLI for Solid, Angular and Web Components is on the way. Until then, follow the steps below.</li>
+      </ol>
+      <p class="install-note">Every component page has its own command under <b>Installation</b>. The whole registry is listed at ${CLI_FWS.map((f) => `<a data-fw-code="${f}" href="${registryUrl(f, 'registry')}"><code>${registryUrl(f, 'registry').replace(SITE, '')}</code></a>`).join('')}.</p>
+    </section>
+    <h2 class="doc-subhead">${icon('file')}By hand <small>every framework</small></h2>
     <ol class="steps">${steps.map(([t, d, c], i) => `<li><span class="step-n">${i + 1}</span><div><h2>${icon((['install', 'palette', 'copy', 'sparkles'] as IconName[])[i])}${t}</h2><p>${d}</p>${c}</div></li>`).join('')}</ol>
     ${PRO ? `<div class="callout">${icon('gem')}<div><b>Pro components</b> need <code>@uiverse/pro</code> (and <code>three</code> for the Three.js scenes). Every Pro component on a page shares one WebGL context, so you can use as many as you like. <a href="/pricing/">See pricing →</a></div></div>` : ''}
   </div>`

@@ -1,7 +1,7 @@
 'use client'
 // Generated from registry/expanding-search/expanding-search.spec.mjs: edit the spec, then run `pnpm generate`.
 // A search button that springs open into a field; Escape or leaving it empty closes it, Enter searches.
-import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from 'react'
+import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
 import { createExpandingSearch } from '@uiverse/core/expanding-search'
 
 export interface ExpandingSearchProps {

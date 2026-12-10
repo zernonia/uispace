@@ -1,7 +1,7 @@
 'use client'
 // Generated from registry/card/card.spec.mjs: edit the spec, then run `pnpm generate`.
 // A surface with a header (title, description, action), content and a footer.
-import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from 'react'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { createCard } from '@uiverse/core/card'
 
 export interface CardProps {
@@ -15,7 +15,6 @@ export interface CardProps {
 
 export function Card(props: CardProps) {
   const [controller] = useState(() => createCard({  }))
-  const state = useSyncExternalStore(controller.subscribe, controller.getState, controller.getState)
   const root = useRef<HTMLElementTagNameMap['div']>(null)
 
   useEffect(() => {

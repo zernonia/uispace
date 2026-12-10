@@ -32,7 +32,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <section data-slot="contact-split" data-block ref="root" :data-visible="state.visible ? '' : undefined">
+  <section data-slot="contact-split" data-block="" ref="root" :data-visible="state.visible ? '' : undefined">
     <div data-slot="contact-split-card">
       <div data-slot="contact-split-info">
         <h2>{{ state.heading }}</h2>

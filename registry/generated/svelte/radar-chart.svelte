@@ -1,7 +1,7 @@
 <script lang="ts">
   // Generated from registry/radar-chart/radar-chart.spec.mjs: edit the spec, then run `pnpm generate`.
   // Series as shapes over shared axes: they grow out from the centre, morph to new data, hide from the legend, and the axis under the pointer shows each value.
-  import { onMount, untrack, type Snippet } from 'svelte'
+  import { onMount, untrack } from 'svelte'
   import { createRadarChart, type ChartSeries, type ChartRow } from '@uiverse/core/radar-chart'
 
   let { series, data, max, format }: {
@@ -17,8 +17,8 @@
     max: untrack(() => max),
     format: untrack(() => format),
   })
-  let state = $state.raw(controller.getState())
-  const unsubscribe = controller.subscribe(() => (state = controller.getState()))
+  let view = $state.raw(controller.getState())
+  const unsubscribe = controller.subscribe(() => (view = controller.getState()))
   let root: HTMLElement
 
   $effect(() => controller.setSeries(series))
@@ -36,22 +36,22 @@
 
 <figure data-slot="radar-chart" bind:this={root}>
   <div data-slot="radar-chart-legend" role="group" aria-label="Series">
-    {#each state.legend as l (l.id)}
+    {#each view.legend as l (l.id)}
       <button type="button" data-slot="radar-chart-legend-item" aria-pressed={l.on ? 'true' : 'false'} onclick={() => controller.toggle(l.id)} style:--c={l.color}>
         <span data-slot="radar-chart-swatch" aria-hidden="true"></span>
         {l.label}
       </button>
     {/each}
   </div>
-  <div data-slot="radar-chart-plot" tabindex="0" role="img" aria-label={state.summary}>
+  <div data-slot="radar-chart-plot" tabindex="0" role="img" aria-label={view.summary}>
     <svg data-slot="radar-chart-svg" viewBox="0 0 200 200" aria-hidden="true">
-      {#each state.rings as r (r.id)}
+      {#each view.rings as r (r.id)}
         <polygon data-slot="radar-chart-ring" points={r.points}></polygon>
       {/each}
-      {#each state.spokes as s (s.id)}
+      {#each view.spokes as s (s.id)}
         <line data-slot="radar-chart-spoke" x1="100" y1="100" x2={s.x2} y2={s.y2}></line>
       {/each}
-      {#each state.shapes as sh (sh.id)}
+      {#each view.shapes as sh (sh.id)}
         <g data-slot="radar-chart-shape" data-off={sh.on ? undefined : ''} style:--c={sh.color}>
           <polygon points={sh.points}></polygon>
           {#each sh.dots as d (d.id)}
@@ -60,13 +60,13 @@
         </g>
       {/each}
     </svg>
-    {#each state.axes as a (a.id)}
+    {#each view.axes as a (a.id)}
       <span data-slot="radar-chart-axis" aria-hidden="true" data-align={a.align} data-active={a.active ? '' : undefined} style:--x={a.x} style:--y={a.y}>{a.label}</span>
     {/each}
-    {#if state.tip}
+    {#if view.tip}
       <div data-slot="radar-chart-tip" aria-hidden="true">
-        <small>{state.tip?.label ?? ''}</small>
-        {#each (state.tip?.rows ?? []) as r (r.id)}
+        <small>{view.tip?.label ?? ''}</small>
+        {#each (view.tip?.rows ?? []) as r (r.id)}
           <p data-slot="radar-chart-tip-row" style:--c={r.color}>
             <i aria-hidden="true"></i>
             <span>{r.label}</span>

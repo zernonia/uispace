@@ -1,7 +1,7 @@
 // Generated from registry/cta-email/cta-email.spec.mjs: edit the spec, then run `pnpm generate`.
 // A call to action with an email field that checks the address, shakes when it is wrong and turns into a thank-you with a drawn check.
 
-import { afterNextRender, ChangeDetectorRef, Component, contentChild, DestroyRef, ElementRef, effect, inject, input, output, signal, TemplateRef } from '@angular/core'
+import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
 import { createCtaEmail } from '@uiverse/core/blocks/cta-email'
 

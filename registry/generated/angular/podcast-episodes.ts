@@ -1,7 +1,7 @@
 // Generated from registry/podcast-episodes/podcast-episodes.spec.mjs: edit the spec, then run `pnpm generate`.
 // A podcast’s episodes: the latest leads large, and playing one lights an equaliser on its cover while its progress bar runs.
 
-import { afterNextRender, ChangeDetectorRef, Component, contentChild, DestroyRef, ElementRef, effect, inject, input, output, signal, TemplateRef } from '@angular/core'
+import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
 import { createPodcastEpisodes, type Episode } from '@uiverse/core/blocks/podcast-episodes'
 

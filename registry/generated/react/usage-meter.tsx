@@ -1,7 +1,7 @@
 'use client'
 // Generated from registry/usage-meter/usage-meter.spec.mjs: edit the spec, then run `pnpm generate`.
 // Plan usage: a meter per limit that fills as it scrolls in, turning amber near the limit and red past it, with what is left and when it resets.
-import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from 'react'
+import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties } from 'react'
 import { createUsageMeter, type Usage } from '@uiverse/core/usage-meter'
 
 export interface UsageMeterProps {

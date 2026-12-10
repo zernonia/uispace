@@ -1,6 +1,6 @@
 // Generated from registry/navbar/navbar.spec.mjs: edit the spec, then run `pnpm generate`.
 // Brand, links and a call to action; a soft pill follows the pointer across the links, and on narrow screens a menu button opens them.
-import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
+import { createEffect, createSignal, For, onSettled } from 'solid-js'
 import type { JSX } from '@solidjs/web'
 import { createNavbar, type NavLink } from '@uiverse/core/blocks/navbar'
 

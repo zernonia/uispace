@@ -1,7 +1,7 @@
 // Generated from registry/toaster/toaster.spec.mjs: edit the spec, then run `pnpm generate`.
 // Stacked toasts: older ones tuck behind the newest, hovering fans them out and pauses their timers, and each swipes away sideways. Call toast({ title }) from anywhere.
 
-import { afterNextRender, ChangeDetectorRef, Component, contentChild, DestroyRef, ElementRef, effect, inject, input, output, signal, TemplateRef } from '@angular/core'
+import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
 import { createToaster, type ToastStore } from '@uiverse/core/toaster'
 

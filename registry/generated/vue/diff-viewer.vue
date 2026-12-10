@@ -46,7 +46,7 @@ onBeforeUnmount(() => {
         </template>
         <template v-else>
           <template v-if="state.split">
-            <div data-slot="diff-viewer-row" data-split>
+            <div data-slot="diff-viewer-row" data-split="">
               <span data-slot="diff-viewer-num">{{ r.a }}</span>
               <code :data-kind="r.leftKind">{{ r.left }}</code>
               <span data-slot="diff-viewer-num">{{ r.b }}</span>

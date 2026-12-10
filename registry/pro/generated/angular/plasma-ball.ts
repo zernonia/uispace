@@ -1,7 +1,7 @@
 // Generated from registry/pro/plasma-ball/plasma-ball.spec.mjs: edit the spec, then run `pnpm generate`.
 // A glass globe of lightning tendrils; one reaches for the pointer and holding makes them crackle.
 // Content: children of <uv-plasma-ball>
-import { afterNextRender, ChangeDetectorRef, Component, contentChild, DestroyRef, ElementRef, effect, inject, input, output, signal, TemplateRef } from '@angular/core'
+import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
 import { createPlasmaBall } from '@uiverse/pro/plasma-ball'
 

@@ -1,7 +1,7 @@
 // Generated from registry/resource-library/resource-library.spec.mjs: edit the spec, then run `pnpm generate`.
 // Guides, videos and templates under tabs with a sliding indicator; switching tabs lets the cards go and the new ones rise in.
 
-import { afterNextRender, ChangeDetectorRef, Component, contentChild, DestroyRef, ElementRef, effect, inject, input, output, signal, TemplateRef } from '@angular/core'
+import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
 import { createResourceLibrary, type Resource } from '@uiverse/core/blocks/resource-library'
 

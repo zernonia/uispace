@@ -1,7 +1,7 @@
 <script lang="ts">
   // Generated from registry/pricing-toggle/pricing-toggle.spec.mjs: edit the spec, then run `pnpm generate`.
   // Pricing plans with a monthly / yearly switch: the pill slides, prices count to their new amounts and the featured plan stands forward.
-  import { onMount, untrack, type Snippet } from 'svelte'
+  import { onMount, untrack } from 'svelte'
   import { createPricingToggle, type Plan } from '@uiverse/core/blocks/pricing-toggle'
 
   let { title, subtitle, plans, yearly, currency, onselect }: {
@@ -21,8 +21,8 @@
     currency: untrack(() => currency),
     onSelect: (event) => onselect?.(event),
   })
-  let state = $state.raw(controller.getState())
-  const unsubscribe = controller.subscribe(() => (state = controller.getState()))
+  let view = $state.raw(controller.getState())
+  const unsubscribe = controller.subscribe(() => (view = controller.getState()))
   let root: HTMLElement
 
   $effect(() => controller.setTitle(title))
@@ -39,15 +39,15 @@
   })
 </script>
 
-<section data-slot="pricing-toggle" data-block bind:this={root}>
-  <header data-slot="block-head"><h2>{state.title}</h2><p>{state.subtitle}</p></header>
-  <div data-slot="pricing-toggle-switch" role="radiogroup" aria-label="Billing period" data-yearly={state.yearly ? '' : undefined}>
+<section data-slot="pricing-toggle" data-block="" bind:this={root}>
+  <header data-slot="block-head"><h2>{view.title}</h2><p>{view.subtitle}</p></header>
+  <div data-slot="pricing-toggle-switch" role="radiogroup" aria-label="Billing period" data-yearly={view.yearly ? '' : undefined}>
     <span data-slot="pricing-toggle-pill" aria-hidden="true"></span>
-    <button type="button" role="radio" aria-checked={state.yearly ? 'false' : 'true'} onclick={() => controller.toggle(false)}>Monthly</button>
-    <button type="button" role="radio" aria-checked={state.yearly ? 'true' : 'false'} onclick={() => controller.toggle(true)}>Yearly<i>−20%</i></button>
+    <button type="button" role="radio" aria-checked={view.yearly ? 'false' : 'true'} onclick={() => controller.toggle(false)}>Monthly</button>
+    <button type="button" role="radio" aria-checked={view.yearly ? 'true' : 'false'} onclick={() => controller.toggle(true)}>Yearly<i>−20%</i></button>
   </div>
   <div data-slot="pricing-toggle-plans">
-    {#each state.cards as c (c.id)}
+    {#each view.cards as c (c.id)}
       <article data-slot="pricing-toggle-plan" data-featured={c.featured ? '' : undefined}>
         {#if c.featured}
           <span data-slot="pricing-toggle-flag">Most popular</span>

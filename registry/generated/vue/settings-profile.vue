@@ -26,7 +26,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <section data-slot="settings-profile" data-block ref="root" :data-visible="state.visible ? '' : undefined">
+  <section data-slot="settings-profile" data-block="" ref="root" :data-visible="state.visible ? '' : undefined">
     <form data-slot="settings-profile-card" :data-dirty="state.dirty ? '' : undefined">
       <header>
         <h2>Profile</h2>
@@ -51,7 +51,7 @@ onBeforeUnmount(() => {
           <span>Email</span>
           <input name="email" type="email" autocomplete="email" />
         </label>
-        <label data-slot="settings-profile-field" data-wide><span>Bio</span><textarea name="bio"></textarea></label>
+        <label data-slot="settings-profile-field" data-wide=""><span>Bio</span><textarea name="bio"></textarea></label>
       </div>
       <div data-slot="settings-profile-bar" role="region" aria-label="Unsaved changes">
         <span>You have unsaved changes</span>

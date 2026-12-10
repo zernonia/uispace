@@ -1,7 +1,7 @@
 <script lang="ts">
   // Generated from registry/dashboard-orders/dashboard-orders.spec.mjs: edit the spec, then run `pnpm generate`.
   // Recent orders: status tabs with counts, sortable totals and dates, and rows that open in place to show what was bought, with a refund.
-  import { onMount, untrack, type Snippet } from 'svelte'
+  import { onMount, untrack } from 'svelte'
   import { createDashboardOrders, type Order } from '@uiverse/core/blocks/dashboard-orders'
 
   let { heading, orders, currency, onrefund }: {
@@ -17,8 +17,8 @@
     currency: untrack(() => currency),
     onRefund: (event) => onrefund?.(event),
   })
-  let state = $state.raw(controller.getState())
-  const unsubscribe = controller.subscribe(() => (state = controller.getState()))
+  let view = $state.raw(controller.getState())
+  const unsubscribe = controller.subscribe(() => (view = controller.getState()))
   let root: HTMLElement
 
   $effect(() => controller.setHeading(heading))
@@ -33,29 +33,29 @@
   })
 </script>
 
-<section data-slot="dashboard-orders" data-block bind:this={root} data-visible={state.visible ? '' : undefined}>
+<section data-slot="dashboard-orders" data-block="" bind:this={root} data-visible={view.visible ? '' : undefined}>
   <div data-slot="dashboard-orders-card">
     <header data-slot="dashboard-orders-head">
-      <h2>{state.heading}</h2>
+      <h2>{view.heading}</h2>
       <div data-slot="dashboard-orders-tabs" role="tablist" aria-label="Status">
-        {#each state.tabs as t (t.id)}
+        {#each view.tabs as t (t.id)}
           <button type="button" role="tab" aria-selected={t.on ? 'true' : 'false'} onclick={() => controller.status(t.id)}>{t.label}<small>{t.n}</small></button>
         {/each}
       </div>
     </header>
     <div data-slot="dashboard-orders-table" role="table" aria-label="Orders">
-      <div data-slot="dashboard-orders-row" data-head role="row">
+      <div data-slot="dashboard-orders-row" data-head="" role="row">
         <span role="columnheader">Order</span>
         <span role="columnheader">Customer</span>
         <span role="columnheader">Status</span>
-        <span role="columnheader" aria-sort={state.sortDate}>
+        <span role="columnheader" aria-sort={view.sortDate}>
           <button type="button" data-slot="dashboard-orders-sort" onclick={() => controller.sort('date')}>Date</button>
         </span>
-        <span role="columnheader" aria-sort={state.sortTotal}>
+        <span role="columnheader" aria-sort={view.sortTotal}>
           <button type="button" data-slot="dashboard-orders-sort" onclick={() => controller.sort('total')}>Total</button>
         </span>
       </div>
-      {#each state.rows as o (o.id)}
+      {#each view.rows as o (o.id)}
         <div data-slot="dashboard-orders-group" role="rowgroup" data-open={o.open ? '' : undefined} style:--i={o.i}>
           <div data-slot="dashboard-orders-row" role="row" onclick={() => controller.toggle(o.id)}>
             <span role="cell">
@@ -88,7 +88,7 @@
           {/if}
         </div>
       {/each}
-      {#if state.empty}
+      {#if view.empty}
         <p data-slot="dashboard-orders-empty">No orders with this status.</p>
       {/if}
     </div>

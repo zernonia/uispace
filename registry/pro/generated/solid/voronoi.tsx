@@ -1,6 +1,6 @@
 // Generated from registry/pro/voronoi/voronoi.spec.mjs: edit the spec, then run `pnpm generate`.
 // Living cells with glowing seams; the cell under the pointer lights up, holding makes them shiver.
-import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
+import { createEffect, createSignal, onSettled } from 'solid-js'
 import type { JSX } from '@solidjs/web'
 import { createVoronoi } from '@uiverse/pro/voronoi'
 

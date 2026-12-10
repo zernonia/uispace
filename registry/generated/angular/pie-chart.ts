@@ -1,7 +1,7 @@
 // Generated from registry/pie-chart/pie-chart.spec.mjs: edit the spec, then run `pnpm generate`.
 // Slices open like a fan as the chart appears and re-divide smoothly on new data; pointing at a slice or its entry pulls it out and shows its share.
 
-import { afterNextRender, ChangeDetectorRef, Component, contentChild, DestroyRef, ElementRef, effect, inject, input, output, signal, TemplateRef } from '@angular/core'
+import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
 import { createPieChart, type PieDatum } from '@uiverse/core/pie-chart'
 

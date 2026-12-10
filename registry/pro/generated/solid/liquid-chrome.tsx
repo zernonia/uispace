@@ -1,6 +1,6 @@
 // Generated from registry/pro/liquid-chrome/liquid-chrome.spec.mjs: edit the spec, then run `pnpm generate`.
 // A molten chrome surface reflecting the theme colours; the pointer dents it, holding ripples it.
-import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
+import { createEffect, createSignal, onSettled } from 'solid-js'
 import type { JSX } from '@solidjs/web'
 import { createLiquidChrome } from '@uiverse/pro/liquid-chrome'
 

@@ -1,7 +1,7 @@
 <script lang="ts">
   // Generated from registry/contact-split/contact-split.spec.mjs: edit the spec, then run `pnpm generate`.
   // Contact in two halves: ways to reach the team over a map with a bouncing pin, and a form with topic chips that turns into a thank-you once sent.
-  import { onMount, untrack, type Snippet } from 'svelte'
+  import { onMount, untrack } from 'svelte'
   import { createContactSplit, type ContactWay } from '@uiverse/core/blocks/contact-split'
 
   let { heading, subheading, ways, topics, city, onsend }: {
@@ -21,8 +21,8 @@
     city: untrack(() => city),
     onSend: (event) => onsend?.(event),
   })
-  let state = $state.raw(controller.getState())
-  const unsubscribe = controller.subscribe(() => (state = controller.getState()))
+  let view = $state.raw(controller.getState())
+  const unsubscribe = controller.subscribe(() => (view = controller.getState()))
   let root: HTMLElement
 
   $effect(() => controller.setHeading(heading))
@@ -39,28 +39,28 @@
   })
 </script>
 
-<section data-slot="contact-split" data-block bind:this={root} data-visible={state.visible ? '' : undefined}>
+<section data-slot="contact-split" data-block="" bind:this={root} data-visible={view.visible ? '' : undefined}>
   <div data-slot="contact-split-card">
     <div data-slot="contact-split-info">
-      <h2>{state.heading}</h2>
-      <p>{state.subheading}</p>
+      <h2>{view.heading}</h2>
+      <p>{view.subheading}</p>
       <dl>
-        {#each state.ways as w (w.id)}
+        {#each view.ways as w (w.id)}
           <div data-way={w.id} style:--i={w.i}><dt>{w.label}</dt><dd>{w.value}</dd></div>
         {/each}
       </dl>
       <div data-slot="contact-split-map" aria-hidden="true">
         <i></i>
-        {#if state.city}
-          <span>{state.city}</span>
+        {#if view.city}
+          <span>{view.city}</span>
         {/if}
       </div>
     </div>
     <div data-slot="contact-split-side">
-      {#if !state.done}
+      {#if !view.done}
         <form data-slot="contact-split-form" novalidate>
           <div data-slot="contact-split-topics" role="radiogroup" aria-label="Topic">
-            {#each state.topics as t (t.id)}
+            {#each view.topics as t (t.id)}
               <button type="button" role="radio" aria-checked={t.on ? 'true' : 'false'} onclick={() => controller.topic(t.t)}>{t.t}</button>
             {/each}
           </div>
@@ -70,9 +70,9 @@
             <input name="email" type="email" autocomplete="email" />
           </label>
           <label><span>Message</span><textarea name="message"></textarea></label>
-          <p data-slot="contact-split-error" aria-live="polite">{state.error}</p>
-          <button type="submit" data-slot="button" data-variant="solid" disabled={state.busy}>
-            {#if state.busy}
+          <p data-slot="contact-split-error" aria-live="polite">{view.error}</p>
+          <button type="submit" data-slot="button" data-variant="solid" disabled={view.busy}>
+            {#if view.busy}
               <span>Sending…</span>
             {:else}
               <span>Send message</span>
@@ -82,7 +82,7 @@
       {:else}
         <div data-slot="contact-split-done" role="status">
           <span data-slot="contact-split-plane" aria-hidden="true"></span>
-          <h3>Thanks, {state.name}!</h3>
+          <h3>Thanks, {view.name}!</h3>
           <p>We usually reply within a working day.</p>
           <button type="button" data-slot="button" data-variant="outline" data-size="sm" onclick={() => controller.again()}>Send another</button>
         </div>

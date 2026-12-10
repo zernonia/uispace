@@ -1,6 +1,6 @@
 // Generated from registry/tour/tour.spec.mjs: edit the spec, then run `pnpm generate`.
 // A guided walk through an interface: a spotlight glides from target to target with a card explaining each.
-import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
+import { createEffect, createSignal, onSettled, Show } from 'solid-js'
 import type { JSX } from '@solidjs/web'
 import { createTour, type TourStep } from '@uiverse/core/tour'
 

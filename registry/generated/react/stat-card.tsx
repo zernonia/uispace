@@ -1,7 +1,7 @@
 'use client'
 // Generated from registry/stat-card/stat-card.spec.mjs: edit the spec, then run `pnpm generate`.
 // A stat card: a figure, its change against the last period coloured by whether up is good, and a sparkline that draws itself in.
-import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from 'react'
+import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
 import { createStatCard } from '@uiverse/core/stat-card'
 
 export interface StatCardProps {

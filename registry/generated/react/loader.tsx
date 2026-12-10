@@ -1,7 +1,7 @@
 'use client'
 // Generated from registry/loader/loader.spec.mjs: edit the spec, then run `pnpm generate`.
 // A loading indicator in 130-odd styles: dots, bars, rings, spinners, morphing shapes, Apple-style and text loaders. Pure CSS, announced once by its label.
-import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from 'react'
+import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties } from 'react'
 import { createLoader, type LoaderVariant } from '@uiverse/core/loader'
 
 export interface LoaderProps {

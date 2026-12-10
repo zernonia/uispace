@@ -1,7 +1,7 @@
 <script lang="ts">
   // Generated from registry/checkout-summary/checkout-summary.spec.mjs: edit the spec, then run `pnpm generate`.
   // Checkout on one screen: delivery choices beside the order, a total that includes the chosen delivery, and Place order turning into a drawn tick.
-  import { onMount, untrack, type Snippet } from 'svelte'
+  import { onMount, untrack } from 'svelte'
   import { createCheckoutSummary, type CheckoutLine, type Delivery } from '@uiverse/core/blocks/checkout-summary'
 
   let { lines, deliveries, currency, tax, onplace }: {
@@ -19,8 +19,8 @@
     tax: untrack(() => tax),
     onPlace: (event) => onplace?.(event),
   })
-  let state = $state.raw(controller.getState())
-  const unsubscribe = controller.subscribe(() => (state = controller.getState()))
+  let view = $state.raw(controller.getState())
+  const unsubscribe = controller.subscribe(() => (view = controller.getState()))
   let root: HTMLElement
 
   $effect(() => controller.setLines(lines))
@@ -36,10 +36,10 @@
   })
 </script>
 
-<section data-slot="checkout-summary" data-block bind:this={root} data-visible={state.visible ? '' : undefined}>
-  <div data-slot="checkout-summary-grid" data-done={state.done ? '' : undefined}>
+<section data-slot="checkout-summary" data-block="" bind:this={root} data-visible={view.visible ? '' : undefined}>
+  <div data-slot="checkout-summary-grid" data-done={view.done ? '' : undefined}>
     <div data-slot="checkout-summary-main">
-      {#if !state.done}
+      {#if !view.done}
         <div data-slot="checkout-summary-form">
           <h2>Delivery</h2>
           <div data-slot="checkout-summary-address">
@@ -48,15 +48,15 @@
             <button type="button">Change</button>
           </div>
           <div data-slot="checkout-summary-options" role="radiogroup" aria-label="Delivery speed">
-            {#each state.deliveries as d (d.id)}
-              <button type="button" role="radio" aria-checked={d.on ? 'true' : 'false'} disabled={state.busy} onclick={() => controller.delivery(d.id)}>
+            {#each view.deliveries as d (d.id)}
+              <button type="button" role="radio" aria-checked={d.on ? 'true' : 'false'} disabled={view.busy} onclick={() => controller.delivery(d.id)}>
                 <i aria-hidden="true"></i>
                 <span><b>{d.label}</b><small>{d.days}</small></span>
                 <span>{d.money}</span>
               </button>
             {/each}
           </div>
-          <button type="button" data-slot="checkout-summary-place" data-busy={state.busy ? '' : undefined} onclick={() => controller.place()}>{state.button}</button>
+          <button type="button" data-slot="checkout-summary-place" data-busy={view.busy ? '' : undefined} onclick={() => controller.place()}>{view.button}</button>
         </div>
       {:else}
         <div data-slot="checkout-summary-done" role="status">
@@ -67,9 +67,9 @@
           <h2>Order placed</h2>
           <p>
             Order 
-            <b>{state.order}</b>
+            <b>{view.order}</b>
              arrives 
-            {state.when}
+            {view.when}
             . A receipt is on its way.
           </p>
           <button type="button" data-slot="button" data-variant="outline" data-size="sm" onclick={() => controller.reset()}>Back to checkout</button>
@@ -79,7 +79,7 @@
     <aside data-slot="checkout-summary-order">
       <h3>Your order</h3>
       <ul>
-        {#each state.lines as x (x.id)}
+        {#each view.lines as x (x.id)}
           <li style:--i={x.i} style:--hue={x.hue}>
             <span data-slot="checkout-summary-thumb" aria-hidden="true">{x.mark}<small>{x.qty}</small></span>
             <span><b>{x.name}</b><small>{x.variant}</small></span>
@@ -88,13 +88,13 @@
         {/each}
       </ul>
       <dl>
-        <div><dt>Subtotal</dt><dd>{state.sub}</dd></div>
+        <div><dt>Subtotal</dt><dd>{view.sub}</dd></div>
         <div>
           <dt>Delivery</dt>
-          <dd data-slot="checkout-summary-tick">{state.ship}</dd>
+          <dd data-slot="checkout-summary-tick">{view.ship}</dd>
         </div>
-        <div><dt>Tax</dt><dd>{state.tax}</dd></div>
-        <div data-slot="checkout-summary-total"><dt>Total</dt><dd aria-live="polite">{state.total}</dd></div>
+        <div><dt>Tax</dt><dd>{view.tax}</dd></div>
+        <div data-slot="checkout-summary-total"><dt>Total</dt><dd aria-live="polite">{view.total}</dd></div>
       </dl>
     </aside>
   </div>

@@ -30,7 +30,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <header data-slot="navbar" data-block ref="root" :data-open="state.open ? '' : undefined">
+  <header data-slot="navbar" data-block="" ref="root" :data-open="state.open ? '' : undefined">
     <div data-slot="navbar-bar">
       <span data-slot="navbar-brand"><i aria-hidden="true"></i>{{ state.brand }}</span>
       <nav data-slot="navbar-nav" aria-label="Main">

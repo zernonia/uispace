@@ -34,14 +34,14 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <form data-slot="login-card" data-block novalidate ref="root">
+  <form data-slot="login-card" data-block="" novalidate ref="root">
     <span data-slot="login-card-logo" aria-hidden="true"></span>
     <h2>{{ state.heading }}</h2>
     <p data-slot="login-card-subtitle">{{ state.subtitle }}</p>
-    <div v-if="state.providers.length &gt; 0" data-slot="login-card-providers">
+    <div v-if="state.providers.length > 0" data-slot="login-card-providers">
       <button v-for="p in state.providers" :key="p.id" type="button" data-slot="button" data-variant="outline" @click="controller.provider(p.id)">Continue with {{ p.label }}</button>
     </div>
-    <p v-if="state.providers.length &gt; 0" data-slot="login-card-or"><span>or</span></p>
+    <p v-if="state.providers.length > 0" data-slot="login-card-or"><span>or</span></p>
     <label data-slot="contact-form-field">
       <span>Email</span>
       <input name="email" type="email" autocomplete="email" data-slot="input" />

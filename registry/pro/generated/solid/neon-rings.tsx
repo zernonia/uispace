@@ -1,6 +1,6 @@
 // Generated from registry/pro/neon-rings/neon-rings.spec.mjs: edit the spec, then run `pnpm generate`.
 // Glowing rings receding like a tunnel of light; the tunnel bends toward the pointer and a click sends a pulse down it.
-import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
+import { createEffect, createSignal, onSettled } from 'solid-js'
 import type { JSX } from '@solidjs/web'
 import { createNeonRings } from '@uiverse/pro/neon-rings'
 

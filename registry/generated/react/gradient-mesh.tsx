@@ -1,7 +1,7 @@
 'use client'
 // Generated from registry/gradient-mesh/gradient-mesh.spec.mjs: edit the spec, then run `pnpm generate`.
 // Soft blobs of the theme colours drifting and folding together with fine grain; one follows the pointer.
-import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from 'react'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { createGradientMesh } from '@uiverse/scenes/gradient-mesh'
 
 export interface GradientMeshProps {
@@ -13,7 +13,6 @@ export interface GradientMeshProps {
 
 export function GradientMesh(props: GradientMeshProps) {
   const [controller] = useState(() => createGradientMesh({ colors: props.colors, speed: props.speed }))
-  const state = useSyncExternalStore(controller.subscribe, controller.getState, controller.getState)
   const root = useRef<HTMLElementTagNameMap['div']>(null)
 
   useEffect(() => controller.setColors(props.colors), [controller, props.colors])

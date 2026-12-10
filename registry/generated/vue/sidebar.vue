@@ -40,7 +40,7 @@ onBeforeUnmount(() => {
         <p data-slot="sidebar-label">{{ group.label }}</p>
         <ul>
           <li v-for="row in group.rows" :key="row.id" data-slot="sidebar-item" :data-open="row.open ? '' : undefined">
-            <button type="button" data-slot="sidebar-link" :title="row.label" :aria-current="row.active &amp;&amp; !row.hasChildren ? 'page' : undefined" :aria-expanded="row.hasChildren ? (row.open ? 'true' : 'false') : undefined" :data-active="row.active ? '' : undefined" @click="controller.select(row.id)">
+            <button type="button" data-slot="sidebar-link" :title="row.label" :aria-current="row.active && !row.hasChildren ? 'page' : undefined" :aria-expanded="row.hasChildren ? (row.open ? 'true' : 'false') : undefined" :data-active="row.active ? '' : undefined" @click="controller.select(row.id)">
               <span data-slot="sidebar-icon" aria-hidden="true">{{ row.icon }}</span>
               <span data-slot="sidebar-text">{{ row.label }}</span>
               <span v-if="row.badge" data-slot="sidebar-badge">{{ row.badge }}</span>

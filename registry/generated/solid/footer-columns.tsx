@@ -1,6 +1,6 @@
 // Generated from registry/footer-columns/footer-columns.spec.mjs: edit the spec, then run `pnpm generate`.
 // A footer with the brand and a line about it, columns of links, and a bottom row with the legal line and social links.
-import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
+import { createEffect, createSignal, For, onSettled } from 'solid-js'
 import type { JSX } from '@solidjs/web'
 import { createFooterColumns, type FooterColumn } from '@uiverse/core/blocks/footer-columns'
 

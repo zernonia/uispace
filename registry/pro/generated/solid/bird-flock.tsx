@@ -1,6 +1,6 @@
 // Generated from registry/pro/bird-flock/bird-flock.spec.mjs: edit the spec, then run `pnpm generate`.
 // A murmuration of paper birds wheeling across a dusk sky; the flock chases the pointer and startles on a click.
-import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
+import { createEffect, createSignal, onSettled } from 'solid-js'
 import type { JSX } from '@solidjs/web'
 import { createBirdFlock } from '@uiverse/pro/bird-flock'
 

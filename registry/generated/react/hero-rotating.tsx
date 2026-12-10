@@ -1,7 +1,7 @@
 'use client'
 // Generated from registry/hero-rotating/hero-rotating.spec.mjs: edit the spec, then run `pnpm generate`.
 // A hero whose headline ends in a word that keeps changing, each word rolling up and out as the next rolls in.
-import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from 'react'
+import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
 import { createHeroRotating } from '@uiverse/core/blocks/hero-rotating'
 
 export interface HeroRotatingProps {

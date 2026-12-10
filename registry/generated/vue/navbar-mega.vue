@@ -30,7 +30,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <section data-slot="navbar-mega" data-block ref="root" :data-open="state.open ? '' : undefined" :data-mobile="state.mobile ? '' : undefined">
+  <section data-slot="navbar-mega" data-block="" ref="root" :data-open="state.open ? '' : undefined" :data-mobile="state.mobile ? '' : undefined">
     <nav data-slot="navbar-mega-bar" aria-label="Main" @pointerleave="controller.leave()">
       <button type="button" data-slot="navbar-mega-brand" @click="controller.navigate('home')"><i aria-hidden="true">{{ state.mark }}</i>{{ state.brand }}</button>
       <ul data-slot="navbar-mega-menus">

@@ -1,6 +1,6 @@
 // Generated from registry/pro/low-poly-planet/low-poly-planet.spec.mjs: edit the spec, then run `pnpm generate`.
 // A faceted little world with seas, peaks, clouds and an atmosphere; the pointer turns it, holding spins it.
-import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
+import { createEffect, createSignal, onSettled } from 'solid-js'
 import type { JSX } from '@solidjs/web'
 import { createLowPolyPlanet } from '@uiverse/pro/low-poly-planet'
 

@@ -1,7 +1,7 @@
 'use client'
 // Generated from registry/event-ticket/event-ticket.spec.mjs: edit the spec, then run `pnpm generate`.
 // An event ticket with a perforated stub that tears off and swings away, a scannable-looking pattern from its code and a gentle tilt under the pointer.
-import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from 'react'
+import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties } from 'react'
 import { createEventTicket } from '@uiverse/core/event-ticket'
 
 export interface EventTicketProps {

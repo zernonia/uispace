@@ -1,7 +1,7 @@
 // Generated from registry/product-card/product-card.spec.mjs: edit the spec, then run `pnpm generate`.
 // A product card: choosing a colour slides the picture to it, sizes are chips, the heart pops when saved, and Add to cart turns into a tick.
 
-import { afterNextRender, ChangeDetectorRef, Component, contentChild, DestroyRef, ElementRef, effect, inject, input, output, signal, TemplateRef } from '@angular/core'
+import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
 import { createProductCard, type ProductColor } from '@uiverse/core/product-card'
 

@@ -1,7 +1,7 @@
 'use client'
 // Generated from registry/pro/glass-cubes/glass-cubes.spec.mjs: edit the spec, then run `pnpm generate`.
 // Rounded glass cubes tumbling in studio light; they drift away from the pointer and scatter on a click.
-import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from 'react'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { createGlassCubes } from '@uiverse/pro/glass-cubes'
 
 export interface GlassCubesProps {
@@ -13,7 +13,6 @@ export interface GlassCubesProps {
 
 export function GlassCubes(props: GlassCubesProps) {
   const [controller] = useState(() => createGlassCubes({ colors: props.colors, speed: props.speed }))
-  const state = useSyncExternalStore(controller.subscribe, controller.getState, controller.getState)
   const root = useRef<HTMLElementTagNameMap['div']>(null)
 
   useEffect(() => controller.setColors(props.colors), [controller, props.colors])

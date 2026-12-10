@@ -1,7 +1,7 @@
 <script lang="ts">
   // Generated from registry/logos-marquee/logos-marquee.spec.mjs: edit the spec, then run `pnpm generate`.
   // Customer names in a strip that scrolls on its own, fading at both edges and pausing under the pointer.
-  import { onMount, untrack, type Snippet } from 'svelte'
+  import { onMount, untrack } from 'svelte'
   import { createLogosMarquee } from '@uiverse/core/blocks/logos-marquee'
 
   let { heading, logos, duration }: {
@@ -15,8 +15,8 @@
     logos: untrack(() => logos),
     duration: untrack(() => duration),
   })
-  let state = $state.raw(controller.getState())
-  const unsubscribe = controller.subscribe(() => (state = controller.getState()))
+  let view = $state.raw(controller.getState())
+  const unsubscribe = controller.subscribe(() => (view = controller.getState()))
   let root: HTMLElement
 
   $effect(() => controller.setHeading(heading))
@@ -31,13 +31,13 @@
   })
 </script>
 
-<section data-slot="logos-marquee" data-block bind:this={root} style:--duration={state.duration}>
-  {#if state.heading}
-    <p data-slot="logos-marquee-heading">{state.heading}</p>
+<section data-slot="logos-marquee" data-block="" bind:this={root} style:--duration={view.duration}>
+  {#if view.heading}
+    <p data-slot="logos-marquee-heading">{view.heading}</p>
   {/if}
   <div data-slot="logos-marquee-viewport">
     <ul data-slot="logos-marquee-track">
-      {#each state.cells as c (c.id)}
+      {#each view.cells as c (c.id)}
         <li data-slot="logos-marquee-logo" aria-hidden={c.copy ? 'true' : undefined}>{c.name}</li>
       {/each}
     </ul>

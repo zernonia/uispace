@@ -4,7 +4,7 @@
 // Slot "title": an element with slot="title"
 // Content: children of <uv-empty>
 // Slot "actions": an element with slot="actions"
-import { afterNextRender, ChangeDetectorRef, Component, contentChild, DestroyRef, ElementRef, effect, inject, input, output, signal, TemplateRef } from '@angular/core'
+import { afterNextRender, Component, DestroyRef, ElementRef, inject, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
 import { createEmpty } from '@uiverse/core/empty'
 

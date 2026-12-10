@@ -1,7 +1,7 @@
 <script lang="ts">
   // Generated from registry/animated-tooltip/animated-tooltip.spec.mjs: edit the spec, then run `pnpm generate`.
   // A row of avatars; hovering one springs up a name card that swings with the pointer like it hangs from a thread.
-  import { onMount, untrack, type Snippet } from 'svelte'
+  import { onMount, untrack } from 'svelte'
   import { createAnimatedTooltip, type TooltipPerson } from '@uiverse/core/animated-tooltip'
 
   let { items }: {
@@ -11,8 +11,8 @@
   const controller = createAnimatedTooltip({
     items: untrack(() => items),
   })
-  let state = $state.raw(controller.getState())
-  const unsubscribe = controller.subscribe(() => (state = controller.getState()))
+  let view = $state.raw(controller.getState())
+  const unsubscribe = controller.subscribe(() => (view = controller.getState()))
   let root: HTMLElement
 
   $effect(() => controller.setItems(items))
@@ -26,10 +26,10 @@
 </script>
 
 <div data-slot="animated-tooltip" bind:this={root}>
-  {#each state.items as person (person.id)}
+  {#each view.items as person (person.id)}
     <button type="button" data-slot="animated-tooltip-item" data-id={person.id} aria-label={person.name + ', ' + person.role} onfocus={() => controller.focusItem(person.id)} onblur={() => controller.focusItem(null)} style:--person-color={person.color}>
       {person.initials}
-      {#if state.hovered === person.id}
+      {#if view.hovered === person.id}
         <span data-slot="animated-tooltip-card" role="tooltip"><b>{person.name}</b><small>{person.role}</small></span>
       {/if}
     </button>

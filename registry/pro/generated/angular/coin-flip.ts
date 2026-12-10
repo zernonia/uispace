@@ -1,7 +1,7 @@
 // Generated from registry/pro/coin-flip/coin-flip.spec.mjs: edit the spec, then run `pnpm generate`.
 // A heavy gold coin spinning on its edge on a dark table; a click tosses it high and it tumbles, lands and settles.
 // Content: children of <uv-coin-flip>
-import { afterNextRender, ChangeDetectorRef, Component, contentChild, DestroyRef, ElementRef, effect, inject, input, output, signal, TemplateRef } from '@angular/core'
+import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
 import { createCoinFlip } from '@uiverse/pro/coin-flip'
 

@@ -1,7 +1,7 @@
 // Generated from registry/pro/dice-roll/dice-roll.spec.mjs: edit the spec, then run `pnpm generate`.
 // Two dice on a felt tray; a click throws them tumbling across the felt to bounce off the rim and settle on a face.
 // Content: children of <uv-dice-roll>
-import { afterNextRender, ChangeDetectorRef, Component, contentChild, DestroyRef, ElementRef, effect, inject, input, output, signal, TemplateRef } from '@angular/core'
+import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
 import { createDiceRoll } from '@uiverse/pro/dice-roll'
 

@@ -1,7 +1,7 @@
 <script lang="ts">
   // Generated from registry/member-list/member-list.spec.mjs: edit the spec, then run `pnpm generate`.
   // Team members with roles: press a role to cycle it and the badge flips to the new one; remove someone and undo it for a few seconds.
-  import { onMount, untrack, type Snippet } from 'svelte'
+  import { onMount, untrack } from 'svelte'
   import { createMemberList, type Member } from '@uiverse/core/member-list'
 
   let { members, onrolechange, onremove }: {
@@ -15,8 +15,8 @@
     onRoleChange: (event) => onrolechange?.(event),
     onRemove: (event) => onremove?.(event),
   })
-  let state = $state.raw(controller.getState())
-  const unsubscribe = controller.subscribe(() => (state = controller.getState()))
+  let view = $state.raw(controller.getState())
+  const unsubscribe = controller.subscribe(() => (view = controller.getState()))
   let root: HTMLElement
 
   $effect(() => controller.setMembers(members))
@@ -30,9 +30,9 @@
 </script>
 
 <section data-slot="member-list" bind:this={root}>
-  <header data-slot="member-list-head"><h3>Members</h3><small>{state.count}</small></header>
+  <header data-slot="member-list-head"><h3>Members</h3><small>{view.count}</small></header>
   <ul>
-    {#each state.members as m (m.id)}
+    {#each view.members as m (m.id)}
       <li data-slot="member-list-member" data-removing={m.removing ? '' : undefined} style:--i={m.i}>
         <span data-slot="member-list-avatar" aria-hidden="true" style:--hue={m.hue}>{m.initials}</span>
         <span data-slot="member-list-who">
@@ -57,9 +57,9 @@
       </li>
     {/each}
   </ul>
-  {#if state.undo}
+  {#if view.undo}
     <div data-slot="member-list-undo" role="status">
-      <span>{state.undoName} removed</span>
+      <span>{view.undoName} removed</span>
       <button type="button" onclick={() => controller.undo()}>Undo</button>
     </div>
   {/if}

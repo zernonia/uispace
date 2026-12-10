@@ -1,7 +1,7 @@
 'use client'
 // Generated from registry/sortable-list/sortable-list.spec.mjs: edit the spec, then run `pnpm generate`.
 // Drag a row by its handle; the others slide aside, and everything springs into its new place. Alt+Arrow moves a row too.
-import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from 'react'
+import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
 import { flushSync } from 'react-dom'
 import { createSortableList, type SortableItem } from '@uiverse/core/sortable-list'
 

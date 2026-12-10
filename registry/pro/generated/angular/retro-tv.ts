@@ -1,7 +1,7 @@
 // Generated from registry/pro/retro-tv/retro-tv.spec.mjs: edit the spec, then run `pnpm generate`.
 // A chunky old television on a side table, its curved screen flickering with colour bars and scanlines; a click changes the channel through static.
 // Content: children of <uv-retro-tv>
-import { afterNextRender, ChangeDetectorRef, Component, contentChild, DestroyRef, ElementRef, effect, inject, input, output, signal, TemplateRef } from '@angular/core'
+import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
 import { createRetroTv } from '@uiverse/pro/retro-tv'
 

@@ -1,7 +1,7 @@
 // Generated from registry/scramble-text/scramble-text.spec.mjs: edit the spec, then run `pnpm generate`.
 // Letters churn through random glyphs and settle into the text, on show, on change and on hover.
 
-import { afterNextRender, ChangeDetectorRef, Component, contentChild, DestroyRef, ElementRef, effect, inject, input, output, signal, TemplateRef } from '@angular/core'
+import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
 import { createScrambleText } from '@uiverse/core/scramble-text'
 

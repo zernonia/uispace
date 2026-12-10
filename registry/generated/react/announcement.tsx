@@ -1,7 +1,7 @@
 'use client'
 // Generated from registry/announcement/announcement.spec.mjs: edit the spec, then run `pnpm generate`.
 // A pill that links to news ("New · Page templates are here →"), with a light running across it.
-import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from 'react'
+import { useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from 'react'
 import { createAnnouncement } from '@uiverse/core/announcement'
 
 export interface AnnouncementProps {

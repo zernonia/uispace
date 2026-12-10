@@ -1,7 +1,7 @@
 'use client'
 // Generated from registry/pro/kaleidoscope/kaleidoscope.spec.mjs: edit the spec, then run `pnpm generate`.
 // A pattern folded into mirrored wedges, always turning; the pointer zooms and turns, holding adds wedges.
-import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from 'react'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { createKaleidoscope } from '@uiverse/pro/kaleidoscope'
 
 export interface KaleidoscopeProps {
@@ -13,7 +13,6 @@ export interface KaleidoscopeProps {
 
 export function Kaleidoscope(props: KaleidoscopeProps) {
   const [controller] = useState(() => createKaleidoscope({ colors: props.colors, speed: props.speed }))
-  const state = useSyncExternalStore(controller.subscribe, controller.getState, controller.getState)
   const root = useRef<HTMLElementTagNameMap['div']>(null)
 
   useEffect(() => controller.setColors(props.colors), [controller, props.colors])

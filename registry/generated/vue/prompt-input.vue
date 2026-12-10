@@ -36,7 +36,7 @@ onBeforeUnmount(() => {
 
 <template>
   <form data-slot="prompt-input" ref="root" :data-loading="state.loading ? '' : undefined">
-    <ul v-if="state.files.length &gt; 0" data-slot="prompt-input-files">
+    <ul v-if="state.files.length > 0" data-slot="prompt-input-files">
       <li v-for="file in state.files" :key="file.id" data-slot="prompt-input-chip">
         <span>{{ file.name }}</span>
         <button type="button" :aria-label="'Remove ' + file.name" @click="controller.detach(file.id)"></button>
@@ -46,10 +46,10 @@ onBeforeUnmount(() => {
     <div data-slot="prompt-input-bar">
       <button type="button" data-slot="prompt-input-attach" aria-label="Attach files" @click="controller.browse()"></button>
       <input type="file" multiple data-slot="prompt-input-file" tabindex="-1" />
-      <select v-if="state.models.length &gt; 0" data-slot="prompt-input-model" aria-label="Model">
+      <select v-if="state.models.length > 0" data-slot="prompt-input-model" aria-label="Model">
         <option v-for="m in state.models" :key="m.id" :value="m.id">{{ m.label }}</option>
       </select>
-      <button type="submit" data-slot="prompt-input-send" :aria-label="state.loading ? 'Stop' : 'Send'" :disabled="!state.loading &amp;&amp; !state.canSend"></button>
+      <button type="submit" data-slot="prompt-input-send" :aria-label="state.loading ? 'Stop' : 'Send'" :disabled="!state.loading && !state.canSend"></button>
     </div>
   </form>
 </template>

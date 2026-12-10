@@ -1,7 +1,7 @@
 <script lang="ts">
   // Generated from registry/pricing-single/pricing-single.spec.mjs: edit the spec, then run `pnpm generate`.
   // One plan priced per seat: a monthly or yearly switch, a seat stepper and a total that follows, with what is included ticking in.
-  import { onMount, untrack, type Snippet } from 'svelte'
+  import { onMount, untrack } from 'svelte'
   import { createPricingSingle } from '@uiverse/core/blocks/pricing-single'
 
   let { plan, text, monthly, yearly, currency, features, minSeats, onchoose }: {
@@ -25,8 +25,8 @@
     minSeats: untrack(() => minSeats),
     onChoose: (event) => onchoose?.(event),
   })
-  let state = $state.raw(controller.getState())
-  const unsubscribe = controller.subscribe(() => (state = controller.getState()))
+  let view = $state.raw(controller.getState())
+  const unsubscribe = controller.subscribe(() => (view = controller.getState()))
   let root: HTMLElement
 
   $effect(() => controller.setPlan(plan))
@@ -45,41 +45,41 @@
   })
 </script>
 
-<section data-slot="pricing-single" data-block bind:this={root} data-visible={state.visible ? '' : undefined}>
+<section data-slot="pricing-single" data-block="" bind:this={root} data-visible={view.visible ? '' : undefined}>
   <div data-slot="pricing-single-card">
     <div data-slot="pricing-single-main">
-      <h2>{state.plan}</h2>
-      <p>{state.text}</p>
+      <h2>{view.plan}</h2>
+      <p>{view.text}</p>
       <div data-slot="pricing-single-period" role="radiogroup" aria-label="Billing period">
-        <button type="button" role="radio" aria-checked={state.yearly ? 'false' : 'true'} onclick={() => controller.period(false)}>Monthly</button>
-        <button type="button" role="radio" aria-checked={state.yearly ? 'true' : 'false'} onclick={() => controller.period(true)}>
+        <button type="button" role="radio" aria-checked={view.yearly ? 'false' : 'true'} onclick={() => controller.period(false)}>Monthly</button>
+        <button type="button" role="radio" aria-checked={view.yearly ? 'true' : 'false'} onclick={() => controller.period(true)}>
           Yearly
-          {#if state.save}
-            <em>{state.save}</em>
+          {#if view.save}
+            <em>{view.save}</em>
           {/if}
         </button>
       </div>
       <ul data-slot="pricing-single-features">
-        {#each state.features as f (f.id)}
+        {#each view.features as f (f.id)}
           <li style:--i={f.i}>{f.f}</li>
         {/each}
       </ul>
     </div>
     <div data-slot="pricing-single-side">
-      <p data-slot="pricing-single-per"><b>{state.per}</b><small> per seat / month</small></p>
+      <p data-slot="pricing-single-per"><b>{view.per}</b><small> per seat / month</small></p>
       <div data-slot="pricing-single-seats">
         <span>Seats</span>
         <div>
-          <button type="button" aria-label="Fewer seats" disabled={state.fewest} onclick={() => controller.seats(-1)}>−</button>
-          <output aria-live="polite">{state.seats}</output>
+          <button type="button" aria-label="Fewer seats" disabled={view.fewest} onclick={() => controller.seats(-1)}>−</button>
+          <output aria-live="polite">{view.seats}</output>
           <button type="button" aria-label="More seats" onclick={() => controller.seats(1)}>+</button>
         </div>
       </div>
       <p data-slot="pricing-single-total">
         <span>Total</span>
-        <b aria-live="polite">{state.total}<small> / mo</small></b>
+        <b aria-live="polite">{view.total}<small> / mo</small></b>
       </p>
-      <small data-slot="pricing-single-billed">{state.billed}</small>
+      <small data-slot="pricing-single-billed">{view.billed}</small>
       <button type="button" data-slot="button" data-variant="solid" onclick={() => controller.choose()}>Start free trial</button>
     </div>
   </div>

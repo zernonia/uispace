@@ -1,7 +1,7 @@
 // Generated from registry/lanterns/lanterns.spec.mjs: edit the spec, then run `pnpm generate`.
 // Paper sky lanterns rising through the night over a dark hill; they drift with the pointer’s breeze and a click lets more go.
 // Content: children of <uv-lanterns>
-import { afterNextRender, ChangeDetectorRef, Component, contentChild, DestroyRef, ElementRef, effect, inject, input, output, signal, TemplateRef } from '@angular/core'
+import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
 import { createLanterns } from '@uiverse/scenes/lanterns'
 

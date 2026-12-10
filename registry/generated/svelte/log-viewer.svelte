@@ -1,7 +1,7 @@
 <script lang="ts">
   // Generated from registry/log-viewer/log-viewer.spec.mjs: edit the spec, then run `pnpm generate`.
   // A log viewer that follows new lines as they stream in until you scroll up, filtered by level and search with the matches marked.
-  import { onMount, untrack, type Snippet } from 'svelte'
+  import { onMount, untrack } from 'svelte'
   import { createLogViewer, type LogLine } from '@uiverse/core/log-viewer'
 
   let { lines, heading }: {
@@ -13,8 +13,8 @@
     lines: untrack(() => lines),
     heading: untrack(() => heading),
   })
-  let state = $state.raw(controller.getState())
-  const unsubscribe = controller.subscribe(() => (state = controller.getState()))
+  let view = $state.raw(controller.getState())
+  const unsubscribe = controller.subscribe(() => (view = controller.getState()))
   let root: HTMLElement
 
   $effect(() => controller.setLines(lines))
@@ -30,16 +30,16 @@
 
 <section data-slot="log-viewer" bind:this={root}>
   <header data-slot="log-viewer-head">
-    <b>{state.heading}</b>
+    <b>{view.heading}</b>
     <div data-slot="log-viewer-levels" role="group" aria-label="Level">
-      {#each state.levels as v (v.id)}
+      {#each view.levels as v (v.id)}
         <button type="button" data-level={v.id} aria-pressed={v.on ? 'true' : 'false'} onclick={() => controller.filter(v.id)}>{v.label}</button>
       {/each}
     </div>
     <input type="search" data-slot="log-viewer-search" placeholder="Search logs" aria-label="Search logs" />
   </header>
   <ol data-slot="log-viewer-lines" tabindex="0" aria-live="polite">
-    {#each state.lines as ln (ln.id)}
+    {#each view.lines as ln (ln.id)}
       <li data-slot="log-viewer-line" data-level={ln.level}>
         <time>{ln.time}</time>
         <span data-slot="log-viewer-level">{ln.level}</span>
@@ -47,10 +47,10 @@
       </li>
     {/each}
   </ol>
-  {#if state.none}
+  {#if view.none}
     <p data-slot="log-viewer-empty">No lines match.</p>
   {/if}
-  {#if state.paused}
+  {#if view.paused}
     <button type="button" data-slot="log-viewer-resume" onclick={() => controller.resume()}>↓ Follow new lines</button>
   {/if}
 </section>

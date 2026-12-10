@@ -1,6 +1,6 @@
 // Generated from registry/pro/ferrofluid/ferrofluid.spec.mjs: edit the spec, then run `pnpm generate`.
 // A glossy drop of magnetic fluid growing spikes toward the pointer; holding pulls harder.
-import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
+import { createEffect, createSignal, onSettled } from 'solid-js'
 import type { JSX } from '@solidjs/web'
 import { createFerrofluid } from '@uiverse/pro/ferrofluid'
 

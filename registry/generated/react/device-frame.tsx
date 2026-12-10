@@ -1,7 +1,7 @@
 'use client'
 // Generated from registry/device-frame/device-frame.spec.mjs: edit the spec, then run `pnpm generate`.
 // An iPhone, an Android phone or a browser window around whatever you put inside, for screenshots and live demos.
-import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from 'react'
+import { useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from 'react'
 import { createDeviceFrame, type Device } from '@uiverse/core/device-frame'
 
 export interface DeviceFrameProps {

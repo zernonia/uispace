@@ -25,7 +25,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <section data-slot="inbox-split" data-block ref="root" :data-visible="state.visible ? '' : undefined">
+  <section data-slot="inbox-split" data-block="" ref="root" :data-visible="state.visible ? '' : undefined">
     <div data-slot="inbox-split-app" :data-shown="state.shown ? '' : undefined">
       <div data-slot="inbox-split-list">
         <header><h2>Inbox</h2><small>{{ state.unread }} unread</small></header>

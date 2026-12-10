@@ -1,6 +1,6 @@
 // Generated from registry/pro/gel-button/gel-button.spec.mjs: edit the spec, then run `pnpm generate`.
 // A glossy pill of coloured gel with light swirling inside, swelling toward the pointer and squashing when pressed.
-import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
+import { createEffect, createSignal, onSettled } from 'solid-js'
 import type { JSX } from '@solidjs/web'
 import { createGelButton } from '@uiverse/pro/gel-button'
 

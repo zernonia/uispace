@@ -1,7 +1,7 @@
 // Generated from registry/json-viewer/json-viewer.spec.mjs: edit the spec, then run `pnpm generate`.
 // A JSON tree whose objects and arrays fold and unfold with a turning caret, values coloured by type and folded nodes previewing their size.
 
-import { afterNextRender, ChangeDetectorRef, Component, contentChild, DestroyRef, ElementRef, effect, inject, input, output, signal, TemplateRef } from '@angular/core'
+import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
 import { createJsonViewer } from '@uiverse/core/json-viewer'
 

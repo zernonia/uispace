@@ -1,7 +1,7 @@
 'use client'
 // Generated from registry/contact-form/contact-form.spec.mjs: edit the spec, then run `pnpm generate`.
 // Contact details beside a form that checks each field on submit, shows what to fix, and thanks the sender when it is sent.
-import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from 'react'
+import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
 import { createContactForm, type ContactDetail } from '@uiverse/core/blocks/contact-form'
 
 export interface ContactFormProps {

@@ -1,7 +1,7 @@
 'use client'
 // Generated from registry/product-card/product-card.spec.mjs: edit the spec, then run `pnpm generate`.
 // A product card: choosing a colour slides the picture to it, sizes are chips, the heart pops when saved, and Add to cart turns into a tick.
-import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from 'react'
+import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties } from 'react'
 import { createProductCard, type ProductColor } from '@uiverse/core/product-card'
 
 export interface ProductCardProps {

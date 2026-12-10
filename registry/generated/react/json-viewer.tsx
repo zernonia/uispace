@@ -1,7 +1,7 @@
 'use client'
 // Generated from registry/json-viewer/json-viewer.spec.mjs: edit the spec, then run `pnpm generate`.
 // A JSON tree whose objects and arrays fold and unfold with a turning caret, values coloured by type and folded nodes previewing their size.
-import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from 'react'
+import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties } from 'react'
 import { createJsonViewer } from '@uiverse/core/json-viewer'
 
 export interface JsonViewerProps {

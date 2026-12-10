@@ -1,7 +1,7 @@
 // Generated from registry/coverflow/coverflow.spec.mjs: edit the spec, then run `pnpm generate`.
 // Covers in 3D: drag or flick to browse and it lands on the cover the throw carries it to; click one or use the arrow keys.
 
-import { afterNextRender, ChangeDetectorRef, Component, contentChild, DestroyRef, ElementRef, effect, inject, input, output, signal, TemplateRef } from '@angular/core'
+import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
 import { createCoverflow, type CoverflowItem } from '@uiverse/core/coverflow'
 

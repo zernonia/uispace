@@ -1,7 +1,7 @@
 <script lang="ts">
   // Generated from registry/inbox-split/inbox-split.spec.mjs: edit the spec, then run `pnpm generate`.
   // A mail client in two panes: stars pop, archiving folds a message away, and on a narrow screen the message slides over the list.
-  import { onMount, untrack, type Snippet } from 'svelte'
+  import { onMount, untrack } from 'svelte'
   import { createInboxSplit, type Mail } from '@uiverse/core/blocks/inbox-split'
 
   let { mails, onarchive, onreply }: {
@@ -15,8 +15,8 @@
     onArchive: (event) => onarchive?.(event),
     onReply: (event) => onreply?.(event),
   })
-  let state = $state.raw(controller.getState())
-  const unsubscribe = controller.subscribe(() => (state = controller.getState()))
+  let view = $state.raw(controller.getState())
+  const unsubscribe = controller.subscribe(() => (view = controller.getState()))
   let root: HTMLElement
 
   $effect(() => controller.setMails(mails))
@@ -29,12 +29,12 @@
   })
 </script>
 
-<section data-slot="inbox-split" data-block bind:this={root} data-visible={state.visible ? '' : undefined}>
-  <div data-slot="inbox-split-app" data-shown={state.shown ? '' : undefined}>
+<section data-slot="inbox-split" data-block="" bind:this={root} data-visible={view.visible ? '' : undefined}>
+  <div data-slot="inbox-split-app" data-shown={view.shown ? '' : undefined}>
     <div data-slot="inbox-split-list">
-      <header><h2>Inbox</h2><small>{state.unread} unread</small></header>
+      <header><h2>Inbox</h2><small>{view.unread} unread</small></header>
       <ul>
-        {#each state.mails as m (m.id)}
+        {#each view.mails as m (m.id)}
           <li data-slot="inbox-split-item" data-on={m.on ? '' : undefined} data-unread={m.unread ? '' : undefined} style:--i={m.i} style:--hue={m.hue}>
             <button type="button" data-slot="inbox-split-open" aria-current={m.on ? 'true' : undefined} onclick={() => controller.open(m.id)}>
               <span data-slot="inbox-split-avatar" aria-hidden="true">{m.initials}</span>
@@ -48,12 +48,12 @@
           </li>
         {/each}
       </ul>
-      {#if state.empty}
+      {#if view.empty}
         <p data-slot="inbox-split-zero">Inbox zero. Nice.</p>
       {/if}
     </div>
     <div data-slot="inbox-split-pane" aria-live="polite">
-      {#each state.open as o (o.id)}
+      {#each view.open as o (o.id)}
         <article data-slot="inbox-split-message" style:--hue={o.hue}>
           <div data-slot="inbox-split-tools">
             <button type="button" data-slot="inbox-split-back" onclick={() => controller.back()}>← Inbox</button>

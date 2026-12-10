@@ -1,7 +1,7 @@
 'use client'
 // Generated from registry/pro/retro-tv/retro-tv.spec.mjs: edit the spec, then run `pnpm generate`.
 // A chunky old television on a side table, its curved screen flickering with colour bars and scanlines; a click changes the channel through static.
-import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from 'react'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { createRetroTv } from '@uiverse/pro/retro-tv'
 
 export interface RetroTvProps {
@@ -13,7 +13,6 @@ export interface RetroTvProps {
 
 export function RetroTv(props: RetroTvProps) {
   const [controller] = useState(() => createRetroTv({ colors: props.colors, speed: props.speed }))
-  const state = useSyncExternalStore(controller.subscribe, controller.getState, controller.getState)
   const root = useRef<HTMLElementTagNameMap['div']>(null)
 
   useEffect(() => controller.setColors(props.colors), [controller, props.colors])

@@ -1,7 +1,7 @@
 'use client'
 // Generated from registry/pro/cloth-flag/cloth-flag.spec.mjs: edit the spec, then run `pnpm generate`.
 // A silk banner pinned to its pole, rippling in a wind the pointer sets; holding down gusts.
-import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from 'react'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { createClothFlag } from '@uiverse/pro/cloth-flag'
 
 export interface ClothFlagProps {
@@ -13,7 +13,6 @@ export interface ClothFlagProps {
 
 export function ClothFlag(props: ClothFlagProps) {
   const [controller] = useState(() => createClothFlag({ colors: props.colors, speed: props.speed }))
-  const state = useSyncExternalStore(controller.subscribe, controller.getState, controller.getState)
   const root = useRef<HTMLElementTagNameMap['div']>(null)
 
   useEffect(() => controller.setColors(props.colors), [controller, props.colors])

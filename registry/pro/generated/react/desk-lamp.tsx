@@ -1,7 +1,7 @@
 'use client'
 // Generated from registry/pro/desk-lamp/desk-lamp.spec.mjs: edit the spec, then run `pnpm generate`.
 // An articulated desk lamp that turns its head to watch the pointer, casting a warm pool of light on the desk; a click switches it off and on.
-import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from 'react'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { createDeskLamp } from '@uiverse/pro/desk-lamp'
 
 export interface DeskLampProps {
@@ -13,7 +13,6 @@ export interface DeskLampProps {
 
 export function DeskLamp(props: DeskLampProps) {
   const [controller] = useState(() => createDeskLamp({ colors: props.colors, speed: props.speed }))
-  const state = useSyncExternalStore(controller.subscribe, controller.getState, controller.getState)
   const root = useRef<HTMLElementTagNameMap['div']>(null)
 
   useEffect(() => controller.setColors(props.colors), [controller, props.colors])

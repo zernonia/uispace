@@ -28,7 +28,7 @@ onBeforeUnmount(() => {
     <div data-slot="lightbox-grid">
       <div v-for="item in state.items" :key="item.id" data-slot="lightbox-cell" :data-id="item.id">
         <button v-if="!state.isOpen || state.current.id !== item.id" type="button" data-slot="lightbox-tile" :aria-label="item.title" @click="controller.open(item.id)" :style="{ '--lightbox-color': item.color }">
-          <img v-if="item.src" alt draggable="false" :src="item.src" />
+          <img v-if="item.src" alt="" draggable="false" :src="item.src" />
         </button>
       </div>
     </div>

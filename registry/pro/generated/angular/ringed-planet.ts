@@ -1,7 +1,7 @@
 // Generated from registry/pro/ringed-planet/ringed-planet.spec.mjs: edit the spec, then run `pnpm generate`.
 // A banded gas giant with a wide ring of dust and ice; the pointer tilts the view and holding spins the rings faster.
 // Content: children of <uv-ringed-planet>
-import { afterNextRender, ChangeDetectorRef, Component, contentChild, DestroyRef, ElementRef, effect, inject, input, output, signal, TemplateRef } from '@angular/core'
+import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
 import { createRingedPlanet } from '@uiverse/pro/ringed-planet'
 

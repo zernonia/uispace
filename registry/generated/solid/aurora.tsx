@@ -1,6 +1,6 @@
 // Generated from registry/aurora/aurora.spec.mjs: edit the spec, then run `pnpm generate`.
 // A WebGL background of slow, folded colour curtains that lean toward the pointer. Content sits on top.
-import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
+import { createEffect, createSignal, onSettled } from 'solid-js'
 import type { JSX } from '@solidjs/web'
 import { createAurora } from '@uiverse/scenes/aurora'
 

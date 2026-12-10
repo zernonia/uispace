@@ -1,6 +1,6 @@
 // Generated from registry/pro/god-rays/god-rays.spec.mjs: edit the spec, then run `pnpm generate`.
 // Shafts of light breaking through a drifting canopy with dust in the beams; the pointer moves the light.
-import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
+import { createEffect, createSignal, onSettled } from 'solid-js'
 import type { JSX } from '@solidjs/web'
 import { createGodRays } from '@uiverse/pro/god-rays'
 

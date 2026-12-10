@@ -1,7 +1,7 @@
 'use client'
 // Generated from registry/faq-search/faq-search.spec.mjs: edit the spec, then run `pnpm generate`.
 // Questions with a search field: typing filters them and marks the words that matched; answers ease open and shut.
-import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from 'react'
+import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties } from 'react'
 import { createFaqSearch, type FaqEntry } from '@uiverse/core/blocks/faq-search'
 
 export interface FaqSearchProps {

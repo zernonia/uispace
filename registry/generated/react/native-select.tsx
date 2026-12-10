@@ -1,7 +1,7 @@
 'use client'
 // Generated from registry/native-select/native-select.spec.mjs: edit the spec, then run `pnpm generate`.
 // The platform's own select, styled to match: best for forms and phones.
-import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from 'react'
+import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
 import { createNativeSelect, type SelectOption } from '@uiverse/core/native-select'
 
 export interface NativeSelectProps {

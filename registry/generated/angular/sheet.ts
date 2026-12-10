@@ -1,7 +1,7 @@
 // Generated from registry/sheet/sheet.spec.mjs: edit the spec, then run `pnpm generate`.
 // A bottom sheet with snap points: drag or flick it between them, it rubber-bands past the ends, and its content scrolls only once it is fully open.
 // Content: children of <uv-sheet>
-import { afterNextRender, ChangeDetectorRef, Component, contentChild, DestroyRef, ElementRef, effect, inject, input, output, signal, TemplateRef } from '@angular/core'
+import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
 import { createSheet } from '@uiverse/core/sheet'
 

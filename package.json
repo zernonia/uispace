@@ -16,7 +16,9 @@
     "shots": "node scripts/shots.mjs",
     "deploy:site": "pnpm --filter site exec wrangler deploy",
     "test:changed": "pnpm build && pnpm build:playground && vitest run --changed",
-    "test:since": "pnpm build && pnpm build:playground && vitest run --since-last-run"
+    "test:since": "pnpm build && pnpm build:playground && vitest run --since-last-run",
+    "release:check": "pnpm build && pnpm -r --filter \"./packages/{core,theme,scenes,web}\" exec pnpm pack --pack-destination ../../.release",
+    "release": "pnpm build && pnpm -r --filter \"./packages/{core,theme,scenes,web}\" publish --access public"
   },
   "devDependencies": {
     "axe-core": "^4.14.1",

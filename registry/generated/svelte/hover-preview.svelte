@@ -1,7 +1,7 @@
 <script lang="ts">
   // Generated from registry/hover-preview/hover-preview.spec.mjs: edit the spec, then run `pnpm generate`.
   // A list whose rows show a preview card that trails the pointer and leans with its speed.
-  import { onMount, untrack, type Snippet } from 'svelte'
+  import { onMount, untrack } from 'svelte'
   import { createHoverPreview, type PreviewItem } from '@uiverse/core/hover-preview'
 
   let { items }: {
@@ -11,8 +11,8 @@
   const controller = createHoverPreview({
     items: untrack(() => items),
   })
-  let state = $state.raw(controller.getState())
-  const unsubscribe = controller.subscribe(() => (state = controller.getState()))
+  let view = $state.raw(controller.getState())
+  const unsubscribe = controller.subscribe(() => (view = controller.getState()))
   let root: HTMLElement
 
   $effect(() => controller.setItems(items))
@@ -27,8 +27,8 @@
 
 <div data-slot="hover-preview" bind:this={root}>
   <ul data-slot="hover-preview-list">
-    {#each state.items as item (item.id)}
-      <li data-slot="hover-preview-item" data-id={item.id} data-active={state.active?.id === item.id ? '' : undefined}>
+    {#each view.items as item (item.id)}
+      <li data-slot="hover-preview-item" data-id={item.id} data-active={view.active?.id === item.id ? '' : undefined}>
         <span data-slot="hover-preview-title">{item.title}</span>
         {#if item.meta}
           <span data-slot="hover-preview-meta">{item.meta}</span>
@@ -36,5 +36,5 @@
       </li>
     {/each}
   </ul>
-  <div data-slot="hover-preview-card" aria-hidden="true" data-open={state.open ? '' : undefined} style:--preview-color={state.current.color}>{state.current.title}</div>
+  <div data-slot="hover-preview-card" aria-hidden="true" data-open={view.open ? '' : undefined} style:--preview-color={view.current.color}>{view.current.title}</div>
 </div>

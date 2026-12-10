@@ -1,7 +1,7 @@
 // Generated from registry/aspect-ratio/aspect-ratio.spec.mjs: edit the spec, then run `pnpm generate`.
 // Keeps its content at a ratio (16 / 9 by default) at any width.
 // Content: children of <uv-aspect-ratio>
-import { afterNextRender, ChangeDetectorRef, Component, contentChild, DestroyRef, ElementRef, effect, inject, input, output, signal, TemplateRef } from '@angular/core'
+import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
 import { createAspectRatio } from '@uiverse/core/aspect-ratio'
 

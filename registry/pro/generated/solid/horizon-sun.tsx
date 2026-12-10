@@ -1,6 +1,6 @@
 // Generated from registry/pro/horizon-sun/horizon-sun.spec.mjs: edit the spec, then run `pnpm generate`.
 // A low sun over still water at dusk, its reflection broken into ripples; the sun follows the pointer along the horizon and flares when held.
-import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
+import { createEffect, createSignal, onSettled } from 'solid-js'
 import type { JSX } from '@solidjs/web'
 import { createHorizonSun } from '@uiverse/pro/horizon-sun'
 

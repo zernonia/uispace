@@ -33,7 +33,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <section data-slot="not-found" data-block ref="root">
+  <section data-slot="not-found" data-block="" ref="root">
     <div data-slot="not-found-layout">
       <p data-slot="not-found-code">
         <span data-slot="sr-only">{{ 'Error ' + state.code }}</span>

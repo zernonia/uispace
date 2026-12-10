@@ -1,7 +1,7 @@
 <script lang="ts">
   // Generated from registry/prose/prose.spec.mjs: edit the spec, then run `pnpm generate`.
   // Readable typography for rich text you don't control: headings, lists, quotes, code and tables.
-  import { onMount, untrack, type Snippet } from 'svelte'
+  import { onMount, type Snippet } from 'svelte'
   import { createProse } from '@uiverse/core/prose'
 
   let { children }: {
@@ -10,8 +10,8 @@
 
   const controller = createProse({
   })
-  let state = $state.raw(controller.getState())
-  const unsubscribe = controller.subscribe(() => (state = controller.getState()))
+  let view = $state.raw(controller.getState())
+  const unsubscribe = controller.subscribe(() => (view = controller.getState()))
   let root: HTMLElement
 
   onMount(() => {

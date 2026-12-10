@@ -1,7 +1,7 @@
 // Generated from registry/settings-billing/settings-billing.spec.mjs: edit the spec, then run `pnpm generate`.
 // Billing settings: the current plan with a switcher whose highlight slides across the plans, the card on file, and invoices to download.
 
-import { afterNextRender, ChangeDetectorRef, Component, contentChild, DestroyRef, ElementRef, effect, inject, input, output, signal, TemplateRef } from '@angular/core'
+import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
 import { createSettingsBilling, type BillingPlan, type Invoice } from '@uiverse/core/blocks/settings-billing'
 

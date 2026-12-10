@@ -1,7 +1,7 @@
 // Generated from registry/password-strength/password-strength.spec.mjs: edit the spec, then run `pnpm generate`.
 // A new-password field scored as it is typed: a four-part meter fills and changes colour, and each rule ticks off once met.
 
-import { afterNextRender, ChangeDetectorRef, Component, contentChild, DestroyRef, ElementRef, effect, inject, input, output, signal, TemplateRef } from '@angular/core'
+import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
 import { createPasswordStrength } from '@uiverse/core/password-strength'
 

@@ -34,7 +34,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <section data-slot="hero-rotating" data-block ref="root" :data-visible="state.visible ? '' : undefined">
+  <section data-slot="hero-rotating" data-block="" ref="root" :data-visible="state.visible ? '' : undefined">
     <div data-slot="hero-rotating-layout">
       <h1>
         <span aria-hidden="true">

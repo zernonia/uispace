@@ -1,7 +1,7 @@
 'use client'
 // Generated from registry/features-showcase/features-showcase.spec.mjs: edit the spec, then run `pnpm generate`.
 // Features beside the product: pick one and the app’s screen for it slides in. It moves on by itself, a bar filling under the current feature, and pauses while you look.
-import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from 'react'
+import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties } from 'react'
 import { createFeaturesShowcase, type ShowcaseItem } from '@uiverse/core/blocks/features-showcase'
 
 export interface FeaturesShowcaseProps {

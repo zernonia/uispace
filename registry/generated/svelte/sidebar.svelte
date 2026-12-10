@@ -1,7 +1,7 @@
 <script lang="ts">
   // Generated from registry/sidebar/sidebar.spec.mjs: edit the spec, then run `pnpm generate`.
   // App navigation in labelled groups, with nested items that unfold, an active pill that glides to the current page, and a collapse to icons.
-  import { onMount, untrack, type Snippet } from 'svelte'
+  import { onMount, untrack } from 'svelte'
   import { createSidebar, type SidebarGroup } from '@uiverse/core/sidebar'
 
   let { groups, value, collapsed, onvaluechange, oncollapsedchange }: {
@@ -19,8 +19,8 @@
     onValueChange: (event) => onvaluechange?.(event),
     onCollapsedChange: (event) => oncollapsedchange?.(event),
   })
-  let state = $state.raw(controller.getState())
-  const unsubscribe = controller.subscribe(() => (state = controller.getState()))
+  let view = $state.raw(controller.getState())
+  const unsubscribe = controller.subscribe(() => (view = controller.getState()))
   let root: HTMLElement
 
   $effect(() => controller.setGroups(groups))
@@ -35,14 +35,14 @@
   })
 </script>
 
-<aside data-slot="sidebar" bind:this={root} data-collapsed={state.collapsed ? '' : undefined}>
+<aside data-slot="sidebar" bind:this={root} data-collapsed={view.collapsed ? '' : undefined}>
   <div data-slot="sidebar-head">
     <span data-slot="sidebar-brand"><i aria-hidden="true"></i><b>Northwind</b></span>
-    <button type="button" data-slot="sidebar-toggle" aria-label={state.toggleLabel} aria-expanded={state.collapsed ? 'false' : 'true'} onclick={() => controller.toggle()}></button>
+    <button type="button" data-slot="sidebar-toggle" aria-label={view.toggleLabel} aria-expanded={view.collapsed ? 'false' : 'true'} onclick={() => controller.toggle()}></button>
   </div>
   <nav data-slot="sidebar-nav" aria-label="Main">
     <span data-slot="sidebar-pill" aria-hidden="true"></span>
-    {#each state.groups as group (group.id)}
+    {#each view.groups as group (group.id)}
       <div data-slot="sidebar-group">
         <p data-slot="sidebar-label">{group.label}</p>
         <ul>

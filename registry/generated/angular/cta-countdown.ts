@@ -1,7 +1,7 @@
 // Generated from registry/cta-countdown/cta-countdown.spec.mjs: edit the spec, then run `pnpm generate`.
 // A launch countdown whose digits roll as they change, with a button; when the time comes it turns into a "we’re live" line.
 
-import { afterNextRender, ChangeDetectorRef, Component, contentChild, DestroyRef, ElementRef, effect, inject, input, output, signal, TemplateRef } from '@angular/core'
+import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
 import { createCtaCountdown } from '@uiverse/core/blocks/cta-countdown'
 

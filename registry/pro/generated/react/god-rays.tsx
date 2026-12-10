@@ -1,7 +1,7 @@
 'use client'
 // Generated from registry/pro/god-rays/god-rays.spec.mjs: edit the spec, then run `pnpm generate`.
 // Shafts of light breaking through a drifting canopy with dust in the beams; the pointer moves the light.
-import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from 'react'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { createGodRays } from '@uiverse/pro/god-rays'
 
 export interface GodRaysProps {
@@ -13,7 +13,6 @@ export interface GodRaysProps {
 
 export function GodRays(props: GodRaysProps) {
   const [controller] = useState(() => createGodRays({ colors: props.colors, speed: props.speed }))
-  const state = useSyncExternalStore(controller.subscribe, controller.getState, controller.getState)
   const root = useRef<HTMLElementTagNameMap['div']>(null)
 
   useEffect(() => controller.setColors(props.colors), [controller, props.colors])

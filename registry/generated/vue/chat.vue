@@ -30,9 +30,9 @@ onBeforeUnmount(() => {
     <div data-slot="chat-list" role="log" aria-live="polite">
       <div v-for="row in state.rows" :key="row.id" data-slot="chat-message" :data-from="row.from" :data-first="row.first ? '' : undefined" :data-last="row.last ? '' : undefined">
         <span data-slot="chat-bubble">{{ row.text }}</span>
-        <span v-if="row.last &amp;&amp; row.time" data-slot="chat-time">{{ row.time ?? '' }}</span>
+        <span v-if="row.last && row.time" data-slot="chat-time">{{ row.time ?? '' }}</span>
       </div>
-      <div v-if="state.typing" data-slot="chat-message" data-from="them" data-first data-last>
+      <div v-if="state.typing" data-slot="chat-message" data-from="them" data-first="" data-last="">
         <span data-slot="chat-typing" role="img" aria-label="Typing"><i></i><i></i><i></i></span>
       </div>
     </div>

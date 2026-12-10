@@ -1,6 +1,6 @@
 // Generated from registry/bar-chart/bar-chart.spec.mjs: edit the spec, then run `pnpm generate`.
 // Bars that grow in one after another on a rounded scale, with the value over the bar you point at.
-import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
+import { createEffect, createSignal, For, onSettled } from 'solid-js'
 import type { JSX } from '@solidjs/web'
 import { createBarChart, type ChartDatum } from '@uiverse/core/bar-chart'
 

@@ -26,7 +26,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <section data-slot="features-bento" data-block ref="root" :data-visible="state.visible ? '' : undefined">
+  <section data-slot="features-bento" data-block="" ref="root" :data-visible="state.visible ? '' : undefined">
     <header data-slot="block-head"><h2>{{ state.title }}</h2><p>{{ state.subtitle }}</p></header>
     <div data-slot="features-bento-grid">
       <article v-for="t in state.items" :key="t.id" data-slot="features-bento-tile" :data-size="t.size" :style="{ '--i': t.index }">

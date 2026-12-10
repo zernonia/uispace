@@ -1,7 +1,7 @@
 // Generated from registry/cta-banner/cta-banner.spec.mjs: edit the spec, then run `pnpm generate`.
 // A bold call-to-action panel with a glow that follows the pointer, a line of copy and two buttons.
 
-import { afterNextRender, ChangeDetectorRef, Component, contentChild, DestroyRef, ElementRef, effect, inject, input, output, signal, TemplateRef } from '@angular/core'
+import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
 import { createCtaBanner } from '@uiverse/core/blocks/cta-banner'
 

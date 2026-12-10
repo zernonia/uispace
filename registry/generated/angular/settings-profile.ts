@@ -1,7 +1,7 @@
 // Generated from registry/settings-profile/settings-profile.spec.mjs: edit the spec, then run `pnpm generate`.
 // A profile form: any edit brings up a bar from the bottom with Reset and Save, saving flashes a tick, and the avatar’s colour comes from swatches.
 
-import { afterNextRender, ChangeDetectorRef, Component, contentChild, DestroyRef, ElementRef, effect, inject, input, output, signal, TemplateRef } from '@angular/core'
+import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
 import { createSettingsProfile, type Profile } from '@uiverse/core/blocks/settings-profile'
 

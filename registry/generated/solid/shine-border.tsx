@@ -1,6 +1,6 @@
 // Generated from registry/shine-border/shine-border.spec.mjs: edit the spec, then run `pnpm generate`.
 // A light that runs around the border of whatever is inside.
-import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
+import { createSignal, onSettled } from 'solid-js'
 import type { JSX } from '@solidjs/web'
 import { createShineBorder } from '@uiverse/core/shine-border'
 

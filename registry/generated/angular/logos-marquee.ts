@@ -1,7 +1,7 @@
 // Generated from registry/logos-marquee/logos-marquee.spec.mjs: edit the spec, then run `pnpm generate`.
 // Customer names in a strip that scrolls on its own, fading at both edges and pausing under the pointer.
 
-import { afterNextRender, ChangeDetectorRef, Component, contentChild, DestroyRef, ElementRef, effect, inject, input, output, signal, TemplateRef } from '@angular/core'
+import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
 import { createLogosMarquee } from '@uiverse/core/blocks/logos-marquee'
 

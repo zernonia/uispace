@@ -1,7 +1,7 @@
 'use client'
 // Generated from registry/shortcut-list/shortcut-list.spec.mjs: edit the spec, then run `pnpm generate`.
 // A keyboard shortcut sheet in groups, filtered as you type with the matching words marked.
-import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from 'react'
+import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties } from 'react'
 import { createShortcutList, type ShortcutGroup } from '@uiverse/core/shortcut-list'
 
 export interface ShortcutListProps {

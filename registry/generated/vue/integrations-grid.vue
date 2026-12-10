@@ -28,7 +28,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <section data-slot="integrations-grid" data-block ref="root" :data-visible="state.visible ? '' : undefined">
+  <section data-slot="integrations-grid" data-block="" ref="root" :data-visible="state.visible ? '' : undefined">
     <header data-slot="block-head"><h2>{{ state.title }}</h2><p>{{ state.subtitle }}</p></header>
     <div data-slot="integrations-grid-toolbar">
       <div data-slot="integrations-grid-field">

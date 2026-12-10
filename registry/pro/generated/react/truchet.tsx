@@ -1,7 +1,7 @@
 'use client'
 // Generated from registry/pro/truchet/truchet.spec.mjs: edit the spec, then run `pnpm generate`.
 // A woven maze of arcs whose tiles keep turning to rewire the paths; tiles turn as the pointer passes.
-import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from 'react'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { createTruchet } from '@uiverse/pro/truchet'
 
 export interface TruchetProps {
@@ -13,7 +13,6 @@ export interface TruchetProps {
 
 export function Truchet(props: TruchetProps) {
   const [controller] = useState(() => createTruchet({ colors: props.colors, speed: props.speed }))
-  const state = useSyncExternalStore(controller.subscribe, controller.getState, controller.getState)
   const root = useRef<HTMLElementTagNameMap['div']>(null)
 
   useEffect(() => controller.setColors(props.colors), [controller, props.colors])

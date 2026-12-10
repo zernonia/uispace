@@ -1,15 +1,37 @@
 {
   "name": "@uiverse/scenes",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "uiverse scenes: open WebGL and Three.js backgrounds and objects, and the engine they share (one WebGL context for any number of scenes).",
   "license": "MIT",
+  "author": "zernonia",
+  "homepage": "https://uiverse.zernonia.workers.dev",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/zernonia/uiverse.git",
+    "directory": "packages/scenes"
+  },
+  "bugs": "https://github.com/zernonia/uiverse/issues",
+  "keywords": [
+    "uiverse",
+    "ui-sdk",
+    "components",
+    "motion",
+    "animation",
+    "react",
+    "vue",
+    "svelte",
+    "solid",
+    "angular",
+    "web-components"
+  ],
   "type": "module",
   "sideEffects": [
     "*.css"
   ],
   "files": [
     "dist",
-    "src/styles.css"
+    "src/styles.css",
+    "README.md"
   ],
   "exports": {
     ".": {
@@ -131,10 +153,13 @@
     "three": "^0.187.0"
   },
   "peerDependencies": {
-    "@ui-sdk/core": "0.1.0-beta.24"
+    "@ui-sdk/core": ">=0.1.0-beta.24"
   },
   "devDependencies": {
     "@types/three": "^0.187.0",
     "@ui-sdk/core": "0.1.0-beta.24"
+  },
+  "publishConfig": {
+    "access": "public"
   }
 }

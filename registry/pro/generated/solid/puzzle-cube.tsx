@@ -1,6 +1,6 @@
 // Generated from registry/pro/puzzle-cube/puzzle-cube.spec.mjs: edit the spec, then run `pnpm generate`.
 // A 3×3 twisty cube turning one layer at a time on its own; the pointer turns the cube and a click twists faster.
-import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
+import { createEffect, createSignal, onSettled } from 'solid-js'
 import type { JSX } from '@solidjs/web'
 import { createPuzzleCube } from '@uiverse/pro/puzzle-cube'
 

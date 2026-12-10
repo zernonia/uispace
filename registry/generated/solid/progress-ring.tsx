@@ -1,6 +1,6 @@
 // Generated from registry/progress-ring/progress-ring.spec.mjs: edit the spec, then run `pnpm generate`.
 // A circular meter whose arc springs to the value while the number counts along.
-import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
+import { createEffect, createSignal, onSettled } from 'solid-js'
 import type { JSX } from '@solidjs/web'
 import { createProgressRing } from '@uiverse/core/progress-ring'
 

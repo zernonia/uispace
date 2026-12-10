@@ -1,7 +1,7 @@
 'use client'
 // Generated from registry/pro/hourglass/hourglass.spec.mjs: edit the spec, then run `pnpm generate`.
 // Sand pouring in a thin stream from one bulb to the other as a pile grows below; a click flips the glass with a spin.
-import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from 'react'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { createHourglass } from '@uiverse/pro/hourglass'
 
 export interface HourglassProps {
@@ -13,7 +13,6 @@ export interface HourglassProps {
 
 export function Hourglass(props: HourglassProps) {
   const [controller] = useState(() => createHourglass({ colors: props.colors, speed: props.speed }))
-  const state = useSyncExternalStore(controller.subscribe, controller.getState, controller.getState)
   const root = useRef<HTMLElementTagNameMap['div']>(null)
 
   useEffect(() => controller.setColors(props.colors), [controller, props.colors])

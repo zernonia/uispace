@@ -1,7 +1,7 @@
 <script lang="ts">
   // Generated from registry/event-ticket/event-ticket.spec.mjs: edit the spec, then run `pnpm generate`.
   // An event ticket with a perforated stub that tears off and swings away, a scannable-looking pattern from its code and a gentle tilt under the pointer.
-  import { onMount, untrack, type Snippet } from 'svelte'
+  import { onMount, untrack } from 'svelte'
   import { createEventTicket } from '@uiverse/core/event-ticket'
 
   let { event, date, venue, seat, holder, code, hue, ontear }: {
@@ -25,8 +25,8 @@
     hue: untrack(() => hue),
     onTear: (event) => ontear?.(event),
   })
-  let state = $state.raw(controller.getState())
-  const unsubscribe = controller.subscribe(() => (state = controller.getState()))
+  let view = $state.raw(controller.getState())
+  const unsubscribe = controller.subscribe(() => (view = controller.getState()))
   let root: HTMLElement
 
   $effect(() => controller.setEvent(event))
@@ -45,30 +45,30 @@
   })
 </script>
 
-<div data-slot="event-ticket" bind:this={root} data-torn={state.torn ? '' : undefined} style:--hue={state.hue}>
+<div data-slot="event-ticket" bind:this={root} data-torn={view.torn ? '' : undefined} style:--hue={view.hue}>
   <div data-slot="event-ticket-card">
     <div data-slot="event-ticket-main">
       <small data-slot="event-ticket-kicker">Admit one</small>
-      <h3>{state.event}</h3>
+      <h3>{view.event}</h3>
       <dl>
-        <div><dt>Date</dt><dd>{state.date}</dd></div>
-        <div><dt>Venue</dt><dd>{state.venue}</dd></div>
-        {#if state.seat}
-          <div><dt>Seat</dt><dd>{state.seat}</dd></div>
+        <div><dt>Date</dt><dd>{view.date}</dd></div>
+        <div><dt>Venue</dt><dd>{view.venue}</dd></div>
+        {#if view.seat}
+          <div><dt>Seat</dt><dd>{view.seat}</dd></div>
         {/if}
-        {#if state.holder}
-          <div><dt>Name</dt><dd>{state.holder}</dd></div>
+        {#if view.holder}
+          <div><dt>Name</dt><dd>{view.holder}</dd></div>
         {/if}
       </dl>
     </div>
     <div data-slot="event-ticket-stub">
       <span data-slot="event-ticket-code" aria-hidden="true">
-        {#each state.cells as c (c.id)}
+        {#each view.cells as c (c.id)}
           <i data-on={c.on ? '' : undefined}></i>
         {/each}
       </span>
-      <small>{state.code}</small>
+      <small>{view.code}</small>
     </div>
   </div>
-  <button type="button" data-slot="button" data-variant="outline" data-size="sm" onclick={() => controller.tear()}>{state.action}</button>
+  <button type="button" data-slot="button" data-variant="outline" data-size="sm" onclick={() => controller.tear()}>{view.action}</button>
 </div>

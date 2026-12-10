@@ -1,7 +1,7 @@
 <script lang="ts">
   // Generated from registry/radial-bar-chart/radial-bar-chart.spec.mjs: edit the spec, then run `pnpm generate`.
   // Each value an arc on its own ring: the arcs sweep round as the chart appears and ease to new values; pointing at an entry lifts its ring and shows it in the middle.
-  import { onMount, untrack, type Snippet } from 'svelte'
+  import { onMount, untrack } from 'svelte'
   import { createRadialBarChart, type RadialDatum } from '@uiverse/core/radial-bar-chart'
 
   let { data, max, label, format }: {
@@ -17,8 +17,8 @@
     label: untrack(() => label),
     format: untrack(() => format),
   })
-  let state = $state.raw(controller.getState())
-  const unsubscribe = controller.subscribe(() => (state = controller.getState()))
+  let view = $state.raw(controller.getState())
+  const unsubscribe = controller.subscribe(() => (view = controller.getState()))
   let root: HTMLElement
 
   $effect(() => controller.setData(data))
@@ -35,19 +35,19 @@
 </script>
 
 <figure data-slot="radial-bar-chart" bind:this={root}>
-  <div data-slot="radial-bar-chart-plot" role="img" aria-label={state.summary}>
+  <div data-slot="radial-bar-chart-plot" role="img" aria-label={view.summary}>
     <svg data-slot="radial-bar-chart-svg" viewBox="0 0 200 200" aria-hidden="true">
-      {#each state.rings as r (r.id)}
+      {#each view.rings as r (r.id)}
         <g data-slot="radial-bar-chart-ring" data-active={r.active ? '' : undefined} data-dim={r.dim ? '' : undefined} style:--c={r.color}>
           <circle data-slot="radial-bar-chart-track" cx="100" cy="100" r={r.r} stroke-width={r.width} stroke-dasharray={r.track}></circle>
           <circle data-slot="radial-bar-chart-arc" cx="100" cy="100" r={r.r} stroke-width={r.width} stroke-dasharray={r.dash}></circle>
         </g>
       {/each}
     </svg>
-    <div data-slot="radial-bar-chart-center" aria-hidden="true"><b>{state.center}</b><small>{state.caption}</small></div>
+    <div data-slot="radial-bar-chart-center" aria-hidden="true"><b>{view.center}</b><small>{view.caption}</small></div>
   </div>
   <ul data-slot="radial-bar-chart-legend">
-    {#each state.rings as r (r.id)}
+    {#each view.rings as r (r.id)}
       <li>
         <button type="button" data-slot="radial-bar-chart-entry" data-active={r.active ? '' : undefined} onpointerenter={() => controller.highlight(r.id)} onpointerleave={() => controller.highlight(null)} onfocus={() => controller.highlight(r.id)} onblur={() => controller.highlight(null)} style:--c={r.color}>
           <i aria-hidden="true"></i>

@@ -1,7 +1,7 @@
 'use client'
 // Generated from registry/audio-player/audio-player.spec.mjs: edit the spec, then run `pnpm generate`.
 // Play and pause, a waveform you click or drag to seek that fills as it plays, and the time.
-import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from 'react'
+import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties } from 'react'
 import { createAudioPlayer } from '@uiverse/core/audio-player'
 
 export interface AudioPlayerProps {

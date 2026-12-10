@@ -1,6 +1,6 @@
 // Generated from registry/button-group/button-group.spec.mjs: edit the spec, then run `pnpm generate`.
 // Buttons joined into one control, horizontal or vertical.
-import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
+import { createEffect, createSignal, onSettled } from 'solid-js'
 import type { JSX } from '@solidjs/web'
 import { createButtonGroup } from '@uiverse/core/button-group'
 

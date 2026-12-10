@@ -1,7 +1,7 @@
 'use client'
 // Generated from registry/sparkline/sparkline.spec.mjs: edit the spec, then run `pnpm generate`.
 // A word-sized trend line for tables and stat cards: it draws itself in, ends on a dot that breathes, and colours itself by direction.
-import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from 'react'
+import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties } from 'react'
 import { createSparkline } from '@uiverse/core/sparkline'
 
 export interface SparklineProps {

@@ -1,7 +1,7 @@
 'use client'
 // Generated from registry/pin-list/pin-list.spec.mjs: edit the spec, then run `pnpm generate`.
 // Pin an item and it flies up into the pinned group (unpin sends it back), with the rest making room.
-import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from 'react'
+import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
 import { createPinList, type PinItem } from '@uiverse/core/pin-list'
 
 export interface PinListProps {

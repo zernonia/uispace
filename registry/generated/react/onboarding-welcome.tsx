@@ -1,7 +1,7 @@
 'use client'
 // Generated from registry/onboarding-welcome/onboarding-welcome.spec.mjs: edit the spec, then run `pnpm generate`.
 // A three-step welcome: what you do, what you are here for, then a ready screen; steps slide sideways under a progress bar and the end bursts into dots.
-import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from 'react'
+import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties } from 'react'
 import { createOnboardingWelcome, type Choice } from '@uiverse/core/blocks/onboarding-welcome'
 
 export interface OnboardingWelcomeProps {

@@ -1,7 +1,7 @@
 'use client'
 // Generated from registry/wave-lines/wave-lines.spec.mjs: edit the spec, then run `pnpm generate`.
 // Rows of fine lines that undulate and bunch up around the pointer.
-import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from 'react'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { createWaveLines } from '@uiverse/scenes/wave-lines'
 
 export interface WaveLinesProps {
@@ -12,7 +12,6 @@ export interface WaveLinesProps {
 
 export function WaveLines(props: WaveLinesProps) {
   const [controller] = useState(() => createWaveLines({ color: props.color }))
-  const state = useSyncExternalStore(controller.subscribe, controller.getState, controller.getState)
   const root = useRef<HTMLElementTagNameMap['div']>(null)
 
   useEffect(() => controller.setColor(props.color), [controller, props.color])

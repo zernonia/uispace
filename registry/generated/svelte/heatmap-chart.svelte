@@ -1,7 +1,7 @@
 <script lang="ts">
   // Generated from registry/heatmap-chart/heatmap-chart.spec.mjs: edit the spec, then run `pnpm generate`.
   // Days as a grid of weeks shaded by value, like a contribution graph: columns ripple in, and the day under the pointer or the arrow keys shows its date and value.
-  import { onMount, untrack, type Snippet } from 'svelte'
+  import { onMount, untrack } from 'svelte'
   import { createHeatmapChart, type HeatDatum } from '@uiverse/core/heatmap-chart'
 
   let { data, unit, levels, format }: {
@@ -17,8 +17,8 @@
     levels: untrack(() => levels),
     format: untrack(() => format),
   })
-  let state = $state.raw(controller.getState())
-  const unsubscribe = controller.subscribe(() => (state = controller.getState()))
+  let view = $state.raw(controller.getState())
+  const unsubscribe = controller.subscribe(() => (view = controller.getState()))
   let root: HTMLElement
 
   $effect(() => controller.setData(data))
@@ -34,10 +34,10 @@
   })
 </script>
 
-<figure data-slot="heatmap-chart" bind:this={root} data-shown={state.shown ? '' : undefined} style:--weeks={state.weeks}>
+<figure data-slot="heatmap-chart" bind:this={root} data-shown={view.shown ? '' : undefined} style:--weeks={view.weeks}>
   <div data-slot="heatmap-chart-scroll">
     <div data-slot="heatmap-chart-months" aria-hidden="true">
-      {#each state.months as m (m.id)}
+      {#each view.months as m (m.id)}
         <span style:--col={m.col}>{m.label}</span>
       {/each}
     </div>
@@ -51,24 +51,24 @@
         <span>Fri</span>
         <span></span>
       </div>
-      <div data-slot="heatmap-chart-plot" tabindex="0" role="img" aria-label={state.summary}>
-        {#each state.cells as c (c.id)}
+      <div data-slot="heatmap-chart-plot" tabindex="0" role="img" aria-label={view.summary}>
+        {#each view.cells as c (c.id)}
           <span data-slot="heatmap-chart-cell" aria-hidden="true" data-level={c.level} data-active={c.active ? '' : undefined} style:--col={c.col} style:--row={c.row} style:--p={c.p} style:--delay={c.delay}></span>
         {/each}
-        {#if state.tip}
-          <div data-slot="heatmap-chart-tip" aria-hidden="true" data-side={state.tip?.side ?? 'right'} style:--col={state.tip?.col ?? 1} style:--row={state.tip?.row ?? 1}>
-            <b>{state.tip?.text ?? ''}</b>
-            <small>{state.tip?.date ?? ''}</small>
+        {#if view.tip}
+          <div data-slot="heatmap-chart-tip" aria-hidden="true" data-side={view.tip?.side ?? 'right'} style:--col={view.tip?.col ?? 1} style:--row={view.tip?.row ?? 1}>
+            <b>{view.tip?.text ?? ''}</b>
+            <small>{view.tip?.date ?? ''}</small>
           </div>
         {/if}
       </div>
     </div>
   </div>
   <figcaption data-slot="heatmap-chart-footer">
-    <span>{state.total}</span>
+    <span>{view.total}</span>
     <span data-slot="heatmap-chart-key" aria-hidden="true">
       Less
-      {#each state.scale as k (k.id)}
+      {#each view.scale as k (k.id)}
         <i style:--p={k.p}></i>
       {/each}
       More

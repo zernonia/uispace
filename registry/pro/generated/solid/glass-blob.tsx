@@ -1,6 +1,6 @@
 // Generated from registry/pro/glass-blob/glass-blob.spec.mjs: edit the spec, then run `pnpm generate`.
 // A liquid glass blob in iridescent colours; it swells toward the pointer and churns while held.
-import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
+import { createEffect, createSignal, onSettled } from 'solid-js'
 import type { JSX } from '@solidjs/web'
 import { createGlassBlob } from '@uiverse/pro/glass-blob'
 

@@ -1,7 +1,7 @@
 'use client'
 // Generated from registry/pro/horizon-sun/horizon-sun.spec.mjs: edit the spec, then run `pnpm generate`.
 // A low sun over still water at dusk, its reflection broken into ripples; the sun follows the pointer along the horizon and flares when held.
-import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from 'react'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { createHorizonSun } from '@uiverse/pro/horizon-sun'
 
 export interface HorizonSunProps {
@@ -13,7 +13,6 @@ export interface HorizonSunProps {
 
 export function HorizonSun(props: HorizonSunProps) {
   const [controller] = useState(() => createHorizonSun({ colors: props.colors, speed: props.speed }))
-  const state = useSyncExternalStore(controller.subscribe, controller.getState, controller.getState)
   const root = useRef<HTMLElementTagNameMap['div']>(null)
 
   useEffect(() => controller.setColors(props.colors), [controller, props.colors])

@@ -1,7 +1,7 @@
 <script lang="ts">
   // Generated from registry/pro/globe/globe.spec.mjs: edit the spec, then run `pnpm generate`.
   // A WebGL globe of dots that turns on its own; drag to spin it and it keeps your spin before easing back.
-  import { onMount, untrack, type Snippet } from 'svelte'
+  import { onMount, untrack } from 'svelte'
   import { createGlobe } from '@uiverse/pro/globe'
 
   let { color, speed }: {
@@ -13,8 +13,8 @@
     color: untrack(() => color),
     speed: untrack(() => speed),
   })
-  let state = $state.raw(controller.getState())
-  const unsubscribe = controller.subscribe(() => (state = controller.getState()))
+  let view = $state.raw(controller.getState())
+  const unsubscribe = controller.subscribe(() => (view = controller.getState()))
   let root: HTMLElement
 
   $effect(() => controller.setColor(color))

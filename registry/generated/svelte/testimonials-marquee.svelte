@@ -1,7 +1,7 @@
 <script lang="ts">
   // Generated from registry/testimonials-marquee/testimonials-marquee.spec.mjs: edit the spec, then run `pnpm generate`.
   // Testimonials in two rows drifting in opposite directions; hovering a row eases it to a stop so a quote can be read.
-  import { onMount, untrack, type Snippet } from 'svelte'
+  import { onMount, untrack } from 'svelte'
   import { createTestimonialsMarquee, type Testimonial } from '@uiverse/core/blocks/testimonials-marquee'
 
   let { title, items }: {
@@ -13,8 +13,8 @@
     title: untrack(() => title),
     items: untrack(() => items),
   })
-  let state = $state.raw(controller.getState())
-  const unsubscribe = controller.subscribe(() => (state = controller.getState()))
+  let view = $state.raw(controller.getState())
+  const unsubscribe = controller.subscribe(() => (view = controller.getState()))
   let root: HTMLElement
 
   $effect(() => controller.setTitle(title))
@@ -28,9 +28,9 @@
   })
 </script>
 
-<section data-slot="testimonials-marquee" data-block bind:this={root}>
-  <header data-slot="block-head"><h2>{state.title}</h2></header>
-  {#each state.rows as row (row.id)}
+<section data-slot="testimonials-marquee" data-block="" bind:this={root}>
+  <header data-slot="block-head"><h2>{view.title}</h2></header>
+  {#each view.rows as row (row.id)}
     <div data-slot="testimonials-marquee-row" data-row={row.id}>
       <ul data-slot="testimonials-marquee-track">
         {#each row.cards as t (t.key)}

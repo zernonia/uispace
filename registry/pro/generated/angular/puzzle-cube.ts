@@ -1,7 +1,7 @@
 // Generated from registry/pro/puzzle-cube/puzzle-cube.spec.mjs: edit the spec, then run `pnpm generate`.
 // A 3×3 twisty cube turning one layer at a time on its own; the pointer turns the cube and a click twists faster.
 // Content: children of <uv-puzzle-cube>
-import { afterNextRender, ChangeDetectorRef, Component, contentChild, DestroyRef, ElementRef, effect, inject, input, output, signal, TemplateRef } from '@angular/core'
+import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
 import { createPuzzleCube } from '@uiverse/pro/puzzle-cube'
 

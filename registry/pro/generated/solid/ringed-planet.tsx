@@ -1,6 +1,6 @@
 // Generated from registry/pro/ringed-planet/ringed-planet.spec.mjs: edit the spec, then run `pnpm generate`.
 // A banded gas giant with a wide ring of dust and ice; the pointer tilts the view and holding spins the rings faster.
-import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
+import { createEffect, createSignal, onSettled } from 'solid-js'
 import type { JSX } from '@solidjs/web'
 import { createRingedPlanet } from '@uiverse/pro/ringed-planet'
 

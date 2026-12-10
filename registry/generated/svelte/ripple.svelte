@@ -1,7 +1,7 @@
 <script lang="ts">
   // Generated from registry/ripple/ripple.spec.mjs: edit the spec, then run `pnpm generate`.
   // Wrap a button: each press sends a ripple out from the point you pressed.
-  import { onMount, untrack, type Snippet } from 'svelte'
+  import { onMount, type Snippet } from 'svelte'
   import { createRipple } from '@uiverse/core/ripple'
 
   let { children }: {
@@ -10,8 +10,8 @@
 
   const controller = createRipple({
   })
-  let state = $state.raw(controller.getState())
-  const unsubscribe = controller.subscribe(() => (state = controller.getState()))
+  let view = $state.raw(controller.getState())
+  const unsubscribe = controller.subscribe(() => (view = controller.getState()))
   let root: HTMLElement
 
   onMount(() => {

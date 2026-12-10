@@ -1,7 +1,7 @@
 'use client'
 // Generated from registry/pro/neon-sign/neon-sign.spec.mjs: edit the spec, then run `pnpm generate`.
 // Your words in glowing glass tubes on a brick wall, humming and flickering with light washing the bricks; a click switches it off and it stutters back on.
-import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from 'react'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { createNeonSign } from '@uiverse/pro/neon-sign'
 
 export interface NeonSignProps {
@@ -14,7 +14,6 @@ export interface NeonSignProps {
 
 export function NeonSign(props: NeonSignProps) {
   const [controller] = useState(() => createNeonSign({ colors: props.colors, speed: props.speed, text: props.text }))
-  const state = useSyncExternalStore(controller.subscribe, controller.getState, controller.getState)
   const root = useRef<HTMLElementTagNameMap['div']>(null)
 
   useEffect(() => controller.setColors(props.colors), [controller, props.colors])

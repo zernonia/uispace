@@ -1,7 +1,7 @@
 'use client'
 // Generated from registry/cta-countdown/cta-countdown.spec.mjs: edit the spec, then run `pnpm generate`.
 // A launch countdown whose digits roll as they change, with a button; when the time comes it turns into a "we’re live" line.
-import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from 'react'
+import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
 import { createCtaCountdown } from '@uiverse/core/blocks/cta-countdown'
 
 export interface CtaCountdownProps {

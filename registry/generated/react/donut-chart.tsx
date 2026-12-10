@@ -1,7 +1,7 @@
 'use client'
 // Generated from registry/donut-chart/donut-chart.spec.mjs: edit the spec, then run `pnpm generate`.
 // Segments that sweep in around a ring; point at one, or its legend entry, to lift it and see its share in the middle.
-import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from 'react'
+import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties } from 'react'
 import { createDonutChart, type DonutDatum } from '@uiverse/core/donut-chart'
 
 export interface DonutChartProps {

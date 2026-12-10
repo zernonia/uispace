@@ -1,7 +1,7 @@
 'use client'
 // Generated from registry/clipboard/clipboard.spec.mjs: edit the spec, then run `pnpm generate`.
 // A value (a command, a key, a link) with a copy button whose icon morphs into a check.
-import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from 'react'
+import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
 import { createClipboard } from '@uiverse/core/clipboard'
 
 export interface ClipboardProps {

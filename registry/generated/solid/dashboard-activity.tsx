@@ -1,6 +1,6 @@
 // Generated from registry/dashboard-activity/dashboard-activity.spec.mjs: edit the spec, then run `pnpm generate`.
 // A live activity feed: while Live is on, new events slide in at the top and the counters tick up; pausing holds it still.
-import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
+import { createEffect, createSignal, For, onSettled } from 'solid-js'
 import type { JSX } from '@solidjs/web'
 import { createDashboardActivity, type Activity } from '@uiverse/core/blocks/dashboard-activity'
 

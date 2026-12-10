@@ -1,7 +1,7 @@
 // Generated from registry/hero-rotating/hero-rotating.spec.mjs: edit the spec, then run `pnpm generate`.
 // A hero whose headline ends in a word that keeps changing, each word rolling up and out as the next rolls in.
 
-import { afterNextRender, ChangeDetectorRef, Component, contentChild, DestroyRef, ElementRef, effect, inject, input, output, signal, TemplateRef } from '@angular/core'
+import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
 import { createHeroRotating } from '@uiverse/core/blocks/hero-rotating'
 

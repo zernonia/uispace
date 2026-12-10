@@ -1,6 +1,6 @@
 // Generated from registry/announcement/announcement.spec.mjs: edit the spec, then run `pnpm generate`.
 // A pill that links to news ("New · Page templates are here →"), with a light running across it.
-import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
+import { createEffect, createSignal, onSettled } from 'solid-js'
 import type { JSX } from '@solidjs/web'
 import { createAnnouncement } from '@uiverse/core/announcement'
 

@@ -3,7 +3,7 @@
 // Slot "icon": an element with slot="icon"
 // Slot "title": an element with slot="title"
 // Content: children of <uv-alert>
-import { afterNextRender, ChangeDetectorRef, Component, contentChild, DestroyRef, ElementRef, effect, inject, input, output, signal, TemplateRef } from '@angular/core'
+import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
 import { createAlert, type AlertVariant } from '@uiverse/core/alert'
 

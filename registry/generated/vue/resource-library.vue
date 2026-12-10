@@ -28,7 +28,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <section data-slot="resource-library" data-block ref="root" :data-visible="state.visible ? '' : undefined">
+  <section data-slot="resource-library" data-block="" ref="root" :data-visible="state.visible ? '' : undefined">
     <header data-slot="block-head"><h2>{{ state.heading }}</h2><p>{{ state.subheading }}</p></header>
     <div data-slot="resource-library-tabs" role="tablist" aria-label="Kind" :style="{ '--at': state.at, '--n': state.count }">
       <button v-for="t in state.tabs" :key="t.id" type="button" role="tab" :aria-selected="t.on ? 'true' : 'false'" @click="controller.tab(t.id)">{{ t.label }}</button>

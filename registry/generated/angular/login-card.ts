@@ -1,7 +1,7 @@
 // Generated from registry/login-card/login-card.spec.mjs: edit the spec, then run `pnpm generate`.
 // Sign in with email and password (with a show / hide toggle) or another provider; it shakes when the details are wrong.
 
-import { afterNextRender, ChangeDetectorRef, Component, contentChild, DestroyRef, ElementRef, effect, inject, input, output, signal, TemplateRef } from '@angular/core'
+import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
 import { createLoginCard } from '@uiverse/core/blocks/login-card'
 

@@ -1,7 +1,7 @@
 <script lang="ts">
   // Generated from registry/status/status.spec.mjs: edit the spec, then run `pnpm generate`.
   // A live dot and label for operational, degraded, down and maintenance states.
-  import { onMount, untrack, type Snippet } from 'svelte'
+  import { onMount, untrack } from 'svelte'
   import { createStatus, type StatusKind } from '@uiverse/core/status'
 
   let { status, label }: {
@@ -13,8 +13,8 @@
     status: untrack(() => status),
     label: untrack(() => label),
   })
-  let state = $state.raw(controller.getState())
-  const unsubscribe = controller.subscribe(() => (state = controller.getState()))
+  let view = $state.raw(controller.getState())
+  const unsubscribe = controller.subscribe(() => (view = controller.getState()))
   let root: HTMLElement
 
   $effect(() => controller.setStatus(status))
@@ -28,7 +28,7 @@
   })
 </script>
 
-<span data-slot="status" bind:this={root} data-status={state.status}>
+<span data-slot="status" bind:this={root} data-status={view.status}>
   <span data-slot="status-dot" aria-hidden="true"></span>
-  <span data-slot="status-label">{state.text}</span>
+  <span data-slot="status-label">{view.text}</span>
 </span>

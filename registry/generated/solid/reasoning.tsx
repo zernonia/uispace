@@ -1,6 +1,6 @@
 // Generated from registry/reasoning/reasoning.spec.mjs: edit the spec, then run `pnpm generate`.
 // An AI model’s thinking, folded away: a shimmering “Thinking…” while it streams, then “Thought for 4 seconds” and it folds itself closed.
-import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
+import { createEffect, createSignal, onSettled } from 'solid-js'
 import type { JSX } from '@solidjs/web'
 import { createReasoning } from '@uiverse/core/reasoning'
 

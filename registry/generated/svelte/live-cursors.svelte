@@ -14,8 +14,8 @@
     peers: untrack(() => peers),
     you: untrack(() => you),
   })
-  let state = $state.raw(controller.getState())
-  const unsubscribe = controller.subscribe(() => (state = controller.getState()))
+  let view = $state.raw(controller.getState())
+  const unsubscribe = controller.subscribe(() => (view = controller.getState()))
   let root: HTMLElement
 
   $effect(() => controller.setPeers(peers))
@@ -30,11 +30,11 @@
 </script>
 
 <div data-slot="live-cursors" bind:this={root}>
-  <div data-slot="live-cursors-area" data-me={state.me ? '' : undefined}>
+  <div data-slot="live-cursors-area" data-me={view.me ? '' : undefined}>
     {@render children?.()}
-    {#each state.peers as p (p.id)}
+    {#each view.peers as p (p.id)}
       <span data-slot="live-cursors-peer" aria-hidden="true" style:--hue={p.hue}><i></i><b>{p.name}</b></span>
     {/each}
-    <span data-slot="live-cursors-you" aria-hidden="true"><b>{state.you}</b></span>
+    <span data-slot="live-cursors-you" aria-hidden="true"><b>{view.you}</b></span>
   </div>
 </div>

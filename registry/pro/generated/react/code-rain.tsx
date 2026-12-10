@@ -1,7 +1,7 @@
 'use client'
 // Generated from registry/pro/code-rain/code-rain.spec.mjs: edit the spec, then run `pnpm generate`.
 // Columns of flickering glyphs falling, each led by a bright head; columns near the pointer glow, holding floods it.
-import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from 'react'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { createCodeRain } from '@uiverse/pro/code-rain'
 
 export interface CodeRainProps {
@@ -13,7 +13,6 @@ export interface CodeRainProps {
 
 export function CodeRain(props: CodeRainProps) {
   const [controller] = useState(() => createCodeRain({ colors: props.colors, speed: props.speed }))
-  const state = useSyncExternalStore(controller.subscribe, controller.getState, controller.getState)
   const root = useRef<HTMLElementTagNameMap['div']>(null)
 
   useEffect(() => controller.setColors(props.colors), [controller, props.colors])

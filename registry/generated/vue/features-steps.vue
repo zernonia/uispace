@@ -26,7 +26,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <section data-slot="features-steps" data-block ref="root" :data-visible="state.visible ? '' : undefined" :style="{ '--count': state.count }">
+  <section data-slot="features-steps" data-block="" ref="root" :data-visible="state.visible ? '' : undefined" :style="{ '--count': state.count }">
     <header data-slot="block-head"><h2>{{ state.title }}</h2><p>{{ state.subtitle }}</p></header>
     <ol data-slot="features-steps-list">
       <li v-for="s in state.items" :key="s.id" data-slot="features-steps-item" :style="{ '--i': s.index }">

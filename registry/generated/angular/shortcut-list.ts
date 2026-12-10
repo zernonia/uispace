@@ -1,7 +1,7 @@
 // Generated from registry/shortcut-list/shortcut-list.spec.mjs: edit the spec, then run `pnpm generate`.
 // A keyboard shortcut sheet in groups, filtered as you type with the matching words marked.
 
-import { afterNextRender, ChangeDetectorRef, Component, contentChild, DestroyRef, ElementRef, effect, inject, input, output, signal, TemplateRef } from '@angular/core'
+import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
 import { createShortcutList, type ShortcutGroup } from '@uiverse/core/shortcut-list'
 

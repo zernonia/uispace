@@ -1,7 +1,7 @@
 <script lang="ts">
   // Generated from registry/login-card/login-card.spec.mjs: edit the spec, then run `pnpm generate`.
   // Sign in with email and password (with a show / hide toggle) or another provider; it shakes when the details are wrong.
-  import { onMount, untrack, type Snippet } from 'svelte'
+  import { onMount, untrack } from 'svelte'
   import { createLoginCard } from '@uiverse/core/blocks/login-card'
 
   let { heading, subtitle, providers, error, loading, onlogin, onprovider, onlink }: {
@@ -25,8 +25,8 @@
     onProvider: (event) => onprovider?.(event),
     onLink: (event) => onlink?.(event),
   })
-  let state = $state.raw(controller.getState())
-  const unsubscribe = controller.subscribe(() => (state = controller.getState()))
+  let view = $state.raw(controller.getState())
+  const unsubscribe = controller.subscribe(() => (view = controller.getState()))
   let root: HTMLElement
 
   $effect(() => controller.setHeading(heading))
@@ -43,18 +43,18 @@
   })
 </script>
 
-<form data-slot="login-card" data-block novalidate bind:this={root}>
+<form data-slot="login-card" data-block="" novalidate bind:this={root}>
   <span data-slot="login-card-logo" aria-hidden="true"></span>
-  <h2>{state.heading}</h2>
-  <p data-slot="login-card-subtitle">{state.subtitle}</p>
-  {#if state.providers.length > 0}
+  <h2>{view.heading}</h2>
+  <p data-slot="login-card-subtitle">{view.subtitle}</p>
+  {#if view.providers.length > 0}
     <div data-slot="login-card-providers">
-      {#each state.providers as p (p.id)}
+      {#each view.providers as p (p.id)}
         <button type="button" data-slot="button" data-variant="outline" onclick={() => controller.provider(p.id)}>Continue with {p.label}</button>
       {/each}
     </div>
   {/if}
-  {#if state.providers.length > 0}
+  {#if view.providers.length > 0}
     <p data-slot="login-card-or"><span>or</span></p>
   {/if}
   <label data-slot="contact-form-field">
@@ -67,12 +67,12 @@
       <button type="button" data-slot="login-card-link" onclick={() => controller.link('forgot')}>Forgot?</button>
     </span>
     <span data-slot="login-card-password">
-      <input id="login-card-password" name="password" autocomplete="current-password" data-slot="input" type={state.reveal ? 'text' : 'password'} />
-      <button type="button" data-slot="login-card-reveal" aria-label={state.reveal ? 'Hide password' : 'Show password'} aria-pressed={state.reveal ? 'true' : 'false'} onclick={() => controller.toggleReveal()}></button>
+      <input id="login-card-password" name="password" autocomplete="current-password" data-slot="input" type={view.reveal ? 'text' : 'password'} />
+      <button type="button" data-slot="login-card-reveal" aria-label={view.reveal ? 'Hide password' : 'Show password'} aria-pressed={view.reveal ? 'true' : 'false'} onclick={() => controller.toggleReveal()}></button>
     </span>
   </div>
-  <p data-slot="login-card-error" aria-live="polite">{state.error}</p>
-  <button type="submit" data-slot="button" data-variant="solid" disabled={state.loading}>{state.loading ? 'Signing in…' : 'Sign in'}</button>
+  <p data-slot="login-card-error" aria-live="polite">{view.error}</p>
+  <button type="submit" data-slot="button" data-variant="solid" disabled={view.loading}>{view.loading ? 'Signing in…' : 'Sign in'}</button>
   <p data-slot="login-card-foot">
     No account? 
     <button type="button" data-slot="login-card-link" onclick={() => controller.link('signup')}>Create one</button>

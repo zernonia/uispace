@@ -1,7 +1,7 @@
 // Generated from registry/bar-chart/bar-chart.spec.mjs: edit the spec, then run `pnpm generate`.
 // Bars that grow in one after another on a rounded scale, with the value over the bar you point at.
 
-import { afterNextRender, ChangeDetectorRef, Component, contentChild, DestroyRef, ElementRef, effect, inject, input, output, signal, TemplateRef } from '@angular/core'
+import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
 import { createBarChart, type ChartDatum } from '@uiverse/core/bar-chart'
 

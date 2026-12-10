@@ -1,7 +1,7 @@
 // Generated from registry/pro/tornado/tornado.spec.mjs: edit the spec, then run `pnpm generate`.
 // Thousands of specks spiralling up a twisting funnel whose foot follows the pointer; holding spins it into a storm.
 // Content: children of <uv-tornado>
-import { afterNextRender, ChangeDetectorRef, Component, contentChild, DestroyRef, ElementRef, effect, inject, input, output, signal, TemplateRef } from '@angular/core'
+import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
 import { createTornado } from '@uiverse/pro/tornado'
 

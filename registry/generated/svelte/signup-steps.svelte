@@ -1,7 +1,7 @@
 <script lang="ts">
   // Generated from registry/signup-steps/signup-steps.spec.mjs: edit the spec, then run `pnpm generate`.
   // Sign-up in three steps (account, profile, plan): each checks its fields, the panels slide the way you are going and the bar fills to match.
-  import { onMount, untrack, type Snippet } from 'svelte'
+  import { onMount, untrack } from 'svelte'
   import { createSignupSteps, type SignupPlan, type SignupDone } from '@uiverse/core/blocks/signup-steps'
 
   let { title, roles, plans, oncomplete }: {
@@ -17,8 +17,8 @@
     plans: untrack(() => plans),
     onComplete: (event) => oncomplete?.(event),
   })
-  let state = $state.raw(controller.getState())
-  const unsubscribe = controller.subscribe(() => (state = controller.getState()))
+  let view = $state.raw(controller.getState())
+  const unsubscribe = controller.subscribe(() => (view = controller.getState()))
   let root: HTMLElement
 
   $effect(() => controller.setTitle(title))
@@ -33,19 +33,19 @@
   })
 </script>
 
-<section data-slot="signup-steps" data-block bind:this={root} data-direction={state.direction}>
+<section data-slot="signup-steps" data-block="" bind:this={root} data-direction={view.direction}>
   <div data-slot="signup-steps-card">
-    <h2>{state.title}</h2>
+    <h2>{view.title}</h2>
     <ol data-slot="signup-steps-progress">
-      {#each state.steps as st (st.id)}
+      {#each view.steps as st (st.id)}
         <li data-current={st.current ? '' : undefined} data-done={st.done ? '' : undefined} aria-current={st.current ? 'step' : undefined}><span aria-hidden="true">{st.n}</span>{st.label}</li>
       {/each}
     </ol>
-    <div data-slot="signup-steps-bar" aria-hidden="true" style:--fill={state.fill}></div>
-    <p data-slot="sr-only" role="status">{state.stepText}</p>
-    {#if !state.done}
+    <div data-slot="signup-steps-bar" aria-hidden="true" style:--fill={view.fill}></div>
+    <p data-slot="sr-only" role="status">{view.stepText}</p>
+    {#if !view.done}
       <form data-slot="signup-steps-form" novalidate>
-        <fieldset data-slot="signup-steps-panel" data-current={state.step === 0 ? '' : undefined}>
+        <fieldset data-slot="signup-steps-panel" data-current={view.step === 0 ? '' : undefined}>
           <legend data-slot="sr-only">Account</legend>
           <label data-slot="signup-steps-field">
             <span>Email</span>
@@ -57,7 +57,7 @@
             <small>At least 8 characters.</small>
           </label>
         </fieldset>
-        <fieldset data-slot="signup-steps-panel" data-current={state.step === 1 ? '' : undefined}>
+        <fieldset data-slot="signup-steps-panel" data-current={view.step === 1 ? '' : undefined}>
           <legend data-slot="sr-only">Profile</legend>
           <label data-slot="signup-steps-field">
             <span>Full name</span>
@@ -65,7 +65,7 @@
           </label>
           <fieldset data-slot="signup-steps-choices">
             <legend>What do you do?</legend>
-            {#each state.roles as r (r.id)}
+            {#each view.roles as r (r.id)}
               <label data-slot="signup-steps-chip">
                 <input type="radio" name="role" value={r.id} />
                 <span>{r.label}</span>
@@ -73,10 +73,10 @@
             {/each}
           </fieldset>
         </fieldset>
-        <fieldset data-slot="signup-steps-panel" data-current={state.step === 2 ? '' : undefined}>
+        <fieldset data-slot="signup-steps-panel" data-current={view.step === 2 ? '' : undefined}>
           <legend data-slot="sr-only">Plan</legend>
           <div data-slot="signup-steps-plans">
-            {#each state.plans as p (p.id)}
+            {#each view.plans as p (p.id)}
               <label data-slot="signup-steps-plan">
                 <input type="radio" name="plan" value={p.id} />
                 <span><strong>{p.name}</strong><span>{p.text}</span></span>
@@ -85,18 +85,18 @@
             {/each}
           </div>
         </fieldset>
-        <p data-slot="signup-steps-error" aria-live="polite">{state.error}</p>
+        <p data-slot="signup-steps-error" aria-live="polite">{view.error}</p>
         <div data-slot="signup-steps-actions">
-          {#if state.step > 0}
+          {#if view.step > 0}
             <button type="button" data-slot="button" data-variant="ghost" onclick={() => controller.back()}>Back</button>
           {/if}
-          <button type="submit" data-slot="button" data-variant="solid">{state.last ? 'Create account' : 'Continue'}</button>
+          <button type="submit" data-slot="button" data-variant="solid">{view.last ? 'Create account' : 'Continue'}</button>
         </div>
       </form>
     {:else}
       <div data-slot="signup-steps-done" role="status">
         <span data-slot="signup-steps-check" aria-hidden="true"></span>
-        <h3>Welcome, {state.name}</h3>
+        <h3>Welcome, {view.name}</h3>
         <p>
           Your account is ready. We sent a link to confirm your email.
         </p>

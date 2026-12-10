@@ -1,7 +1,7 @@
 <script lang="ts">
   // Generated from registry/editable/editable.spec.mjs: edit the spec, then run `pnpm generate`.
   // Text that becomes a field when clicked: Enter or leaving saves, Escape cancels.
-  import { onMount, untrack, type Snippet } from 'svelte'
+  import { onMount, untrack } from 'svelte'
   import { createEditable } from '@uiverse/core/editable'
 
   let { value, placeholder, onvaluechange }: {
@@ -15,8 +15,8 @@
     placeholder: untrack(() => placeholder),
     onValueChange: (event) => onvaluechange?.(event),
   })
-  let state = $state.raw(controller.getState())
-  const unsubscribe = controller.subscribe(() => (state = controller.getState()))
+  let view = $state.raw(controller.getState())
+  const unsubscribe = controller.subscribe(() => (view = controller.getState()))
   let root: HTMLElement
 
   $effect(() => controller.setValue(value))
@@ -30,12 +30,12 @@
   })
 </script>
 
-<div data-slot="editable" bind:this={root} data-editing={state.editing ? '' : undefined}>
-  {#if state.editing}
-    <input data-slot="editable-input" aria-label={state.placeholder} />
+<div data-slot="editable" bind:this={root} data-editing={view.editing ? '' : undefined}>
+  {#if view.editing}
+    <input data-slot="editable-input" aria-label={view.placeholder} />
   {:else}
-    <button type="button" data-slot="editable-preview" data-placeholder={state.value ? undefined : ''} onclick={() => controller.edit()}>
-      {state.value || state.placeholder}
+    <button type="button" data-slot="editable-preview" data-placeholder={view.value ? undefined : ''} onclick={() => controller.edit()}>
+      {view.value || view.placeholder}
       <span data-slot="editable-icon" aria-hidden="true"></span>
     </button>
   {/if}

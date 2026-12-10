@@ -1,6 +1,6 @@
 // Generated from registry/case-study/case-study.spec.mjs: edit the spec, then run `pnpm generate`.
 // A customer story: the quote and who said it beside the results, as figures that count up when the section scrolls in.
-import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
+import { createEffect, createSignal, For, onSettled } from 'solid-js'
 import type { JSX } from '@solidjs/web'
 import { createCaseStudy, type CaseMetric } from '@uiverse/core/blocks/case-study'
 

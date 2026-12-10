@@ -2,7 +2,7 @@
 // Two layers, before and after: drag anywhere (or use the arrow keys) to wipe between them.
 // Slot "before": an element with slot="before"
 // Slot "after": an element with slot="after"
-import { afterNextRender, ChangeDetectorRef, Component, contentChild, DestroyRef, ElementRef, effect, inject, input, output, signal, TemplateRef } from '@angular/core'
+import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
 import { createCompareSlider } from '@uiverse/core/compare-slider'
 

@@ -1,6 +1,6 @@
 // Generated from registry/pro/glass-cubes/glass-cubes.spec.mjs: edit the spec, then run `pnpm generate`.
 // Rounded glass cubes tumbling in studio light; they drift away from the pointer and scatter on a click.
-import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
+import { createEffect, createSignal, onSettled } from 'solid-js'
 import type { JSX } from '@solidjs/web'
 import { createGlassCubes } from '@uiverse/pro/glass-cubes'
 

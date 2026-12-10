@@ -1,6 +1,6 @@
 // Generated from registry/pro/cursor-trail/cursor-trail.spec.mjs: edit the spec, then run `pnpm generate`.
 // A glowing ribbon of light that follows the pointer and fades behind it.
-import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
+import { createEffect, createSignal, onSettled } from 'solid-js'
 import type { JSX } from '@solidjs/web'
 import { createCursorTrail } from '@uiverse/pro/cursor-trail'
 

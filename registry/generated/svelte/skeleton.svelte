@@ -16,8 +16,8 @@
     lines: untrack(() => lines),
     avatar: untrack(() => avatar),
   })
-  let state = $state.raw(controller.getState())
-  const unsubscribe = controller.subscribe(() => (state = controller.getState()))
+  let view = $state.raw(controller.getState())
+  const unsubscribe = controller.subscribe(() => (view = controller.getState()))
   let root: HTMLElement
 
   $effect(() => controller.setLoading(loading))
@@ -32,14 +32,14 @@
   })
 </script>
 
-<div data-slot="skeleton-block" bind:this={root} aria-busy={state.loading ? 'true' : 'false'}>
-  {#if state.loading}
+<div data-slot="skeleton-block" bind:this={root} aria-busy={view.loading ? 'true' : 'false'}>
+  {#if view.loading}
     <div data-slot="skeleton-placeholder" aria-hidden="true">
-      {#if state.avatar}
+      {#if view.avatar}
         <span data-slot="skeleton" data-shape="circle"></span>
       {/if}
       <div data-slot="skeleton-lines">
-        {#each state.bars as bar (bar.id)}
+        {#each view.bars as bar (bar.id)}
           <span data-slot="skeleton" style:--skeleton-width={bar.width}></span>
         {/each}
       </div>

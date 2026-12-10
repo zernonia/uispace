@@ -1,7 +1,7 @@
 // Generated from registry/log-viewer/log-viewer.spec.mjs: edit the spec, then run `pnpm generate`.
 // A log viewer that follows new lines as they stream in until you scroll up, filtered by level and search with the matches marked.
 
-import { afterNextRender, ChangeDetectorRef, Component, contentChild, DestroyRef, ElementRef, effect, inject, input, output, signal, TemplateRef } from '@angular/core'
+import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
 import { createLogViewer, type LogLine } from '@uiverse/core/log-viewer'
 

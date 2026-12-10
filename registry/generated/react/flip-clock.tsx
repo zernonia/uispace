@@ -1,7 +1,7 @@
 'use client'
 // Generated from registry/flip-clock/flip-clock.spec.mjs: edit the spec, then run `pnpm generate`.
 // Split-flap digits for the time (or a countdown); each digit flips down when it changes.
-import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from 'react'
+import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
 import { createFlipClock } from '@uiverse/core/flip-clock'
 
 export interface FlipClockProps {

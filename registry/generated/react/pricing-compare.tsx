@@ -1,7 +1,7 @@
 'use client'
 // Generated from registry/pricing-compare/pricing-compare.spec.mjs: edit the spec, then run `pnpm generate`.
 // A plan comparison table: plans across the top, features down the side, ticks and values in the cells; the column under the pointer lights up.
-import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from 'react'
+import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
 import { createPricingCompare, type CompareRow } from '@uiverse/core/blocks/pricing-compare'
 
 export interface PricingCompareProps {

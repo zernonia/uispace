@@ -15,8 +15,8 @@
     position: untrack(() => position),
     onChange: (event) => onchange?.(event),
   })
-  let state = $state.raw(controller.getState())
-  const unsubscribe = controller.subscribe(() => (state = controller.getState()))
+  let view = $state.raw(controller.getState())
+  const unsubscribe = controller.subscribe(() => (view = controller.getState()))
   let root: HTMLElement
 
   $effect(() => controller.setPosition(position))
@@ -29,7 +29,7 @@
   })
 </script>
 
-<div data-slot="compare-slider" tabindex="0" role="slider" aria-label="Before and after" aria-valuemin="0" aria-valuemax="100" bind:this={root} aria-valuenow={state.rounded} aria-valuetext={state.label}>
+<div data-slot="compare-slider" tabindex="0" role="slider" aria-label="Before and after" aria-valuemin="0" aria-valuemax="100" bind:this={root} aria-valuenow={view.rounded} aria-valuetext={view.label}>
   <div data-slot="compare-slider-after">{@render after?.()}</div>
   <div data-slot="compare-slider-before">{@render before?.()}</div>
   <span data-slot="compare-slider-handle" aria-hidden="true"></span>

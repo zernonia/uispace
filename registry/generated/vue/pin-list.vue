@@ -27,7 +27,7 @@ onBeforeUnmount(() => {
   <div data-slot="pin-list" ref="root">
     <p v-if="state.pinned.length" data-slot="pin-list-heading">Pinned</p>
     <ul data-slot="pin-list-group" data-group="pinned">
-      <li v-for="item in state.pinned" :key="item.id" data-slot="pin-list-item" data-pinned :data-id="item.id">
+      <li v-for="item in state.pinned" :key="item.id" data-slot="pin-list-item" data-pinned="" :data-id="item.id">
         <div data-slot="pin-list-text"><b>{{ item.title }}</b><small>{{ item.meta ?? '' }}</small></div>
         <button type="button" data-slot="pin-list-pin" aria-pressed="true" :aria-label="'Unpin ' + item.title" @click="controller.toggle(item.id)"></button>
       </li>

@@ -1,7 +1,7 @@
 'use client'
 // Generated from registry/mini-calendar/mini-calendar.spec.mjs: edit the spec, then run `pnpm generate`.
 // A week strip: step a week at a time with the days sliding across, pick a day; today is marked.
-import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from 'react'
+import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
 import { createMiniCalendar } from '@uiverse/core/mini-calendar'
 
 export interface MiniCalendarProps {

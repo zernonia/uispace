@@ -1,7 +1,7 @@
 'use client'
 // Generated from registry/order-summary/order-summary.spec.mjs: edit the spec, then run `pnpm generate`.
 // An order summary whose totals follow the quantities as they step up and down; lines can be removed, a promo code takes its discount off, and shipping turns free past a threshold.
-import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from 'react'
+import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties } from 'react'
 import { createOrderSummary, type OrderLine } from '@uiverse/core/order-summary'
 
 export interface OrderSummaryProps {

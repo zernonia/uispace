@@ -1,6 +1,6 @@
 // Generated from registry/pro/particle-text/particle-text.spec.mjs: edit the spec, then run `pnpm generate`.
 // A word drawn in WebGL particles that spring into place, scatter from the pointer, and fly into the next word when the text changes.
-import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
+import { createEffect, createSignal, onSettled } from 'solid-js'
 import type { JSX } from '@solidjs/web'
 import { createParticleText } from '@uiverse/pro/particle-text'
 

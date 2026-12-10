@@ -1,6 +1,6 @@
 // Generated from registry/gradient-mesh/gradient-mesh.spec.mjs: edit the spec, then run `pnpm generate`.
 // Soft blobs of the theme colours drifting and folding together with fine grain; one follows the pointer.
-import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
+import { createEffect, createSignal, onSettled } from 'solid-js'
 import type { JSX } from '@solidjs/web'
 import { createGradientMesh } from '@uiverse/scenes/gradient-mesh'
 

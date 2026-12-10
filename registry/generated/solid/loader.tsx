@@ -1,6 +1,6 @@
 // Generated from registry/loader/loader.spec.mjs: edit the spec, then run `pnpm generate`.
 // A loading indicator in 130-odd styles: dots, bars, rings, spinners, morphing shapes, Apple-style and text loaders. Pure CSS, announced once by its label.
-import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
+import { createEffect, createSignal, For, onSettled } from 'solid-js'
 import type { JSX } from '@solidjs/web'
 import { createLoader, type LoaderVariant } from '@uiverse/core/loader'
 

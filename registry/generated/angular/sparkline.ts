@@ -1,7 +1,7 @@
 // Generated from registry/sparkline/sparkline.spec.mjs: edit the spec, then run `pnpm generate`.
 // A word-sized trend line for tables and stat cards: it draws itself in, ends on a dot that breathes, and colours itself by direction.
 
-import { afterNextRender, ChangeDetectorRef, Component, contentChild, DestroyRef, ElementRef, effect, inject, input, output, signal, TemplateRef } from '@angular/core'
+import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
 import { createSparkline } from '@uiverse/core/sparkline'
 

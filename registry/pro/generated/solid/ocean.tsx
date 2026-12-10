@@ -1,6 +1,6 @@
 // Generated from registry/pro/ocean/ocean.spec.mjs: edit the spec, then run `pnpm generate`.
 // Open water at dusk with long swells and foam under a low sun; the pointer moves the sun, holding whips up the sea.
-import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
+import { createEffect, createSignal, onSettled } from 'solid-js'
 import type { JSX } from '@solidjs/web'
 import { createOcean } from '@uiverse/pro/ocean'
 

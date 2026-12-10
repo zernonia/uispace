@@ -1,7 +1,7 @@
 // Generated from registry/reviews-summary/reviews-summary.spec.mjs: edit the spec, then run `pnpm generate`.
 // Product reviews: the average and a bar per star count that grow in and filter the reviews when chosen, each review with a Helpful count.
 
-import { afterNextRender, ChangeDetectorRef, Component, contentChild, DestroyRef, ElementRef, effect, inject, input, output, signal, TemplateRef } from '@angular/core'
+import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
 import { createReviewsSummary, type Review } from '@uiverse/core/blocks/reviews-summary'
 

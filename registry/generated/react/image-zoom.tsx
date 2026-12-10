@@ -1,7 +1,7 @@
 'use client'
 // Generated from registry/image-zoom/image-zoom.spec.mjs: edit the spec, then run `pnpm generate`.
 // Hover an image and a lens magnifies what is under the pointer; scroll to change the zoom. Hold on touch.
-import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from 'react'
+import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
 import { createImageZoom } from '@uiverse/core/image-zoom'
 
 export interface ImageZoomProps {

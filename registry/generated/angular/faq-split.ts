@@ -1,7 +1,7 @@
 // Generated from registry/faq-split/faq-split.spec.mjs: edit the spec, then run `pnpm generate`.
 // A heading on one side and questions on the other; one answer opens at a time, its height easing open.
 
-import { afterNextRender, ChangeDetectorRef, Component, contentChild, DestroyRef, ElementRef, effect, inject, input, output, signal, TemplateRef } from '@angular/core'
+import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
 import { createFaqSplit, type Faq } from '@uiverse/core/blocks/faq-split'
 

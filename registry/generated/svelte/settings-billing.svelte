@@ -1,7 +1,7 @@
 <script lang="ts">
   // Generated from registry/settings-billing/settings-billing.spec.mjs: edit the spec, then run `pnpm generate`.
   // Billing settings: the current plan with a switcher whose highlight slides across the plans, the card on file, and invoices to download.
-  import { onMount, untrack, type Snippet } from 'svelte'
+  import { onMount, untrack } from 'svelte'
   import { createSettingsBilling, type BillingPlan, type Invoice } from '@uiverse/core/blocks/settings-billing'
 
   let { plans, plan, card, invoices, renews, currency, onchangeplan, ondownload }: {
@@ -25,8 +25,8 @@
     onChangePlan: (event) => onchangeplan?.(event),
     onDownload: (event) => ondownload?.(event),
   })
-  let state = $state.raw(controller.getState())
-  const unsubscribe = controller.subscribe(() => (state = controller.getState()))
+  let view = $state.raw(controller.getState())
+  const unsubscribe = controller.subscribe(() => (view = controller.getState()))
   let root: HTMLElement
 
   $effect(() => controller.setPlans(plans))
@@ -44,34 +44,34 @@
   })
 </script>
 
-<section data-slot="settings-billing" data-block bind:this={root} data-visible={state.visible ? '' : undefined}>
+<section data-slot="settings-billing" data-block="" bind:this={root} data-visible={view.visible ? '' : undefined}>
   <div data-slot="settings-billing-grid">
-    <div data-slot="settings-billing-plan" data-changing={state.changing ? '' : undefined}>
+    <div data-slot="settings-billing-plan" data-changing={view.changing ? '' : undefined}>
       <div data-slot="settings-billing-current">
         <span>
           <small>Current plan</small>
-          <b>{state.name}</b>
+          <b>{view.name}</b>
           <small>
-            {state.price}
+            {view.price}
              per month
-            {#if state.renews}
-              <span> · renews {state.renews}</span>
+            {#if view.renews}
+              <span> · renews {view.renews}</span>
             {/if}
           </small>
         </span>
-        <button type="button" data-slot="button" data-variant="outline" data-size="sm" aria-expanded={state.changing ? 'true' : 'false'} onclick={() => controller.change()}>
-          {#if state.changing}
+        <button type="button" data-slot="button" data-variant="outline" data-size="sm" aria-expanded={view.changing ? 'true' : 'false'} onclick={() => controller.change()}>
+          {#if view.changing}
             <span>Cancel</span>
           {:else}
             <span>Change plan</span>
           {/if}
         </button>
       </div>
-      {#if state.changing}
+      {#if view.changing}
         <div data-slot="settings-billing-choose">
-          <div data-slot="settings-billing-plans" role="radiogroup" aria-label="Plan" style:--at={state.at} style:--n={state.count}>
+          <div data-slot="settings-billing-plans" role="radiogroup" aria-label="Plan" style:--at={view.at} style:--n={view.count}>
             <span data-slot="settings-billing-glow" aria-hidden="true"></span>
-            {#each state.plans as x (x.id)}
+            {#each view.plans as x (x.id)}
               <button type="button" role="radio" aria-checked={x.on ? 'true' : 'false'} onclick={() => controller.pick(x.id)}>
                 <b>{x.name}</b>
                 <span>{x.money}<small>/mo</small></span>
@@ -82,11 +82,11 @@
               </button>
             {/each}
           </div>
-          <button type="button" data-slot="button" data-variant="solid" disabled={state.same} onclick={() => controller.confirm()}>Switch plan</button>
+          <button type="button" data-slot="button" data-variant="solid" disabled={view.same} onclick={() => controller.confirm()}>Switch plan</button>
         </div>
       {/if}
     </div>
-    {#each state.card as c (c.id)}
+    {#each view.card as c (c.id)}
       <div data-slot="settings-billing-card">
         <small>Payment method</small>
         <div data-slot="settings-billing-cc" data-brand={c.brandId}>
@@ -99,7 +99,7 @@
     <div data-slot="settings-billing-invoices">
       <h3>Invoices</h3>
       <ul>
-        {#each state.invoices as v (v.id)}
+        {#each view.invoices as v (v.id)}
           <li style:--i={v.i}>
             <span>{v.date}</span>
             <span data-slot="settings-billing-status" data-due={v.due ? '' : undefined}>{v.word}</span>

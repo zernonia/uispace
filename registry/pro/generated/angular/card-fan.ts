@@ -1,7 +1,7 @@
 // Generated from registry/pro/card-fan/card-fan.spec.mjs: edit the spec, then run `pnpm generate`.
 // A hand of glossy cards fanned out in 3D; the card under the pointer rises toward you and a click riffles them into a new order.
 // Content: children of <uv-card-fan>
-import { afterNextRender, ChangeDetectorRef, Component, contentChild, DestroyRef, ElementRef, effect, inject, input, output, signal, TemplateRef } from '@angular/core'
+import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
 import { createCardFan } from '@uiverse/pro/card-fan'
 

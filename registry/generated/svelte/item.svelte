@@ -15,8 +15,8 @@
   const controller = createItem({
     variant: untrack(() => variant),
   })
-  let state = $state.raw(controller.getState())
-  const unsubscribe = controller.subscribe(() => (state = controller.getState()))
+  let view = $state.raw(controller.getState())
+  const unsubscribe = controller.subscribe(() => (view = controller.getState()))
   let root: HTMLElement
 
   $effect(() => controller.setVariant(variant))
@@ -29,7 +29,7 @@
   })
 </script>
 
-<div data-slot="item" bind:this={root} data-variant={state.variant ?? 'outline'}>
+<div data-slot="item" bind:this={root} data-variant={view.variant ?? 'outline'}>
   <div data-slot="item-media">{@render media?.()}</div>
   <div data-slot="item-content">
     <div data-slot="item-title">{@render title?.()}</div>

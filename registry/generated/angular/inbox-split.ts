@@ -1,7 +1,7 @@
 // Generated from registry/inbox-split/inbox-split.spec.mjs: edit the spec, then run `pnpm generate`.
 // A mail client in two panes: stars pop, archiving folds a message away, and on a narrow screen the message slides over the list.
 
-import { afterNextRender, ChangeDetectorRef, Component, contentChild, DestroyRef, ElementRef, effect, inject, input, output, signal, TemplateRef } from '@angular/core'
+import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
 import { createInboxSplit, type Mail } from '@uiverse/core/blocks/inbox-split'
 

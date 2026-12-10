@@ -32,7 +32,7 @@ onBeforeUnmount(() => {
     </div>
     <div data-slot="terminal-body" role="log" aria-live="polite">
       <div v-for="row in state.rows" :key="row.id" data-slot="terminal-line" :data-kind="row.kind" :data-typing="row.typing ? '' : undefined">{{ row.text }}</div>
-      <div v-if="state.done" data-slot="terminal-line" data-kind="command" data-typing></div>
+      <div v-if="state.done" data-slot="terminal-line" data-kind="command" data-typing=""></div>
     </div>
   </div>
 </template>

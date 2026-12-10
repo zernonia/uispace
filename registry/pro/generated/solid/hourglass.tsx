@@ -1,6 +1,6 @@
 // Generated from registry/pro/hourglass/hourglass.spec.mjs: edit the spec, then run `pnpm generate`.
 // Sand pouring in a thin stream from one bulb to the other as a pile grows below; a click flips the glass with a spin.
-import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
+import { createEffect, createSignal, onSettled } from 'solid-js'
 import type { JSX } from '@solidjs/web'
 import { createHourglass } from '@uiverse/pro/hourglass'
 

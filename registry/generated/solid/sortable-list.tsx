@@ -1,6 +1,6 @@
 // Generated from registry/sortable-list/sortable-list.spec.mjs: edit the spec, then run `pnpm generate`.
 // Drag a row by its handle; the others slide aside, and everything springs into its new place. Alt+Arrow moves a row too.
-import { createEffect, createSignal, flush, For, onSettled, Show } from 'solid-js'
+import { createEffect, createSignal, flush, For, onSettled } from 'solid-js'
 import type { JSX } from '@solidjs/web'
 import { createSortableList, type SortableItem } from '@uiverse/core/sortable-list'
 

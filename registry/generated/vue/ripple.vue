@@ -1,7 +1,7 @@
 <script setup lang="ts">
 // Generated from registry/ripple/ripple.spec.mjs: edit the spec, then run `pnpm generate`.
 // Wrap a button: each press sends a ripple out from the point you pressed.
-import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
+import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef } from 'vue'
 import { createRipple } from '@uiverse/core/ripple'
 
 const props = defineProps<{  }>()

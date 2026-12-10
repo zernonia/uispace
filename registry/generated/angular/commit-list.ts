@@ -1,7 +1,7 @@
 // Generated from registry/commit-list/commit-list.spec.mjs: edit the spec, then run `pnpm generate`.
 // Commits grouped by day on a branch line, each with its check status, a copyable short hash and a body that unfolds.
 
-import { afterNextRender, ChangeDetectorRef, Component, contentChild, DestroyRef, ElementRef, effect, inject, input, output, signal, TemplateRef } from '@angular/core'
+import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
 import { createCommitList, type Commit } from '@uiverse/core/commit-list'
 

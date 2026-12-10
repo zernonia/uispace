@@ -1,7 +1,7 @@
 'use client'
 // Generated from registry/marquee/marquee.spec.mjs: edit the spec, then run `pnpm generate`.
 // An endless row that drifts sideways and eases to a crawl while hovered.
-import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from 'react'
+import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
 import { createMarquee } from '@uiverse/core/marquee'
 
 export interface MarqueeProps {

@@ -1,6 +1,6 @@
 // Generated from registry/starfield/starfield.spec.mjs: edit the spec, then run `pnpm generate`.
 // Stars rushing past; the pointer steers, and holding it down engages warp.
-import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
+import { createEffect, createSignal, onSettled } from 'solid-js'
 import type { JSX } from '@solidjs/web'
 import { createStarfield } from '@uiverse/scenes/starfield'
 

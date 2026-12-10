@@ -1,7 +1,7 @@
 <script lang="ts">
   // Generated from registry/hero-search/hero-search.spec.mjs: edit the spec, then run `pnpm generate`.
   // A search-first hero whose placeholder types out example searches until you focus it, with popular searches below that fill it in.
-  import { onMount, untrack, type Snippet } from 'svelte'
+  import { onMount, untrack } from 'svelte'
   import { createHeroSearch } from '@uiverse/core/blocks/hero-search'
 
   let { heading, subheading, examples, popular, button, onsearch }: {
@@ -21,8 +21,8 @@
     button: untrack(() => button),
     onSearch: (event) => onsearch?.(event),
   })
-  let state = $state.raw(controller.getState())
-  const unsubscribe = controller.subscribe(() => (state = controller.getState()))
+  let view = $state.raw(controller.getState())
+  const unsubscribe = controller.subscribe(() => (view = controller.getState()))
   let root: HTMLElement
 
   $effect(() => controller.setHeading(heading))
@@ -39,23 +39,23 @@
   })
 </script>
 
-<section data-slot="hero-search" data-block bind:this={root} data-visible={state.visible ? '' : undefined}>
-  <h1>{state.heading}</h1>
-  <p data-slot="hero-search-sub">{state.subheading}</p>
+<section data-slot="hero-search" data-block="" bind:this={root} data-visible={view.visible ? '' : undefined}>
+  <h1>{view.heading}</h1>
+  <p data-slot="hero-search-sub">{view.subheading}</p>
   <form data-slot="hero-search-form" role="search">
     <span data-slot="hero-search-icon" aria-hidden="true"></span>
-    <input type="search" name="q" aria-label="Search" autocomplete="off" placeholder={state.hint} />
-    <button type="submit" data-slot="button" data-variant="solid">{state.button}</button>
+    <input type="search" name="q" aria-label="Search" autocomplete="off" placeholder={view.hint} />
+    <button type="submit" data-slot="button" data-variant="solid">{view.button}</button>
   </form>
   <div data-slot="hero-search-popular">
     <span>Popular:</span>
-    {#each state.popular as p (p.id)}
+    {#each view.popular as p (p.id)}
       <button type="button" onclick={() => controller.pick(p.q)} style:--i={p.i}>{p.q}</button>
     {/each}
   </div>
   <p data-slot="hero-search-result" aria-live="polite">
-    {#if state.searched}
-      <span>Searching for “{state.searched}”…</span>
+    {#if view.searched}
+      <span>Searching for “{view.searched}”…</span>
     {/if}
   </p>
 </section>

@@ -1,7 +1,7 @@
 'use client'
 // Generated from registry/pro/orrery/orrery.spec.mjs: edit the spec, then run `pnpm generate`.
 // A brass clockwork solar system with planets on arms turning around a glowing sun; the pointer tilts it and a click winds it up.
-import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from 'react'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { createOrrery } from '@uiverse/pro/orrery'
 
 export interface OrreryProps {
@@ -13,7 +13,6 @@ export interface OrreryProps {
 
 export function Orrery(props: OrreryProps) {
   const [controller] = useState(() => createOrrery({ colors: props.colors, speed: props.speed }))
-  const state = useSyncExternalStore(controller.subscribe, controller.getState, controller.getState)
   const root = useRef<HTMLElementTagNameMap['div']>(null)
 
   useEffect(() => controller.setColors(props.colors), [controller, props.colors])

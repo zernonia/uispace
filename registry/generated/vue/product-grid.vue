@@ -30,7 +30,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <section data-slot="product-grid" data-block ref="root" :data-visible="state.visible ? '' : undefined">
+  <section data-slot="product-grid" data-block="" ref="root" :data-visible="state.visible ? '' : undefined">
     <header data-slot="product-grid-head">
       <div><h2>{{ state.heading }}</h2><p>{{ state.subheading }}</p></div>
       <div data-slot="product-grid-sort" role="radiogroup" aria-label="Sort">

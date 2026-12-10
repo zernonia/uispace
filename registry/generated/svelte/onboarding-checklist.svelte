@@ -1,7 +1,7 @@
 <script lang="ts">
   // Generated from registry/onboarding-checklist/onboarding-checklist.spec.mjs: edit the spec, then run `pnpm generate`.
   // An onboarding checklist: a ring fills as steps are done, the open step shows its detail and action, and finishing everything swaps in a well-done note.
-  import { onMount, untrack, type Snippet } from 'svelte'
+  import { onMount, untrack } from 'svelte'
   import { createOnboardingChecklist, type OnboardingTask } from '@uiverse/core/onboarding-checklist'
 
   let { tasks, heading, oncomplete }: {
@@ -15,8 +15,8 @@
     heading: untrack(() => heading),
     onComplete: (event) => oncomplete?.(event),
   })
-  let state = $state.raw(controller.getState())
-  const unsubscribe = controller.subscribe(() => (state = controller.getState()))
+  let view = $state.raw(controller.getState())
+  const unsubscribe = controller.subscribe(() => (view = controller.getState()))
   let root: HTMLElement
 
   $effect(() => controller.setTasks(tasks))
@@ -30,12 +30,12 @@
   })
 </script>
 
-<section data-slot="onboarding-checklist" bind:this={root} data-finished={state.finished ? '' : undefined}>
+<section data-slot="onboarding-checklist" bind:this={root} data-finished={view.finished ? '' : undefined}>
   <header data-slot="onboarding-checklist-head">
-    <span data-slot="onboarding-checklist-ring" aria-hidden="true" style:--pct={state.pct}></span>
-    <div><h3>{state.heading}</h3><small>{state.count} done</small></div>
+    <span data-slot="onboarding-checklist-ring" aria-hidden="true" style:--pct={view.pct}></span>
+    <div><h3>{view.heading}</h3><small>{view.count} done</small></div>
   </header>
-  {#if state.finished}
+  {#if view.finished}
     <div data-slot="onboarding-checklist-done">
       <b>You’re all set</b>
       <p>Everything is in place. Time to build something.</p>
@@ -43,7 +43,7 @@
     </div>
   {:else}
     <ol data-slot="onboarding-checklist-tasks">
-      {#each state.tasks as t (t.id)}
+      {#each view.tasks as t (t.id)}
         <li data-slot="onboarding-checklist-task" data-done={t.done ? '' : undefined} data-open={t.open ? '' : undefined} style:--i={t.i}>
           <button type="button" data-slot="onboarding-checklist-title" aria-expanded={t.open ? 'true' : 'false'} disabled={t.done} onclick={() => controller.choose(t.id)}>
             <span data-slot="onboarding-checklist-check" aria-hidden="true"></span>

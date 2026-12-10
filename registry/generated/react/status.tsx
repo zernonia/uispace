@@ -1,7 +1,7 @@
 'use client'
 // Generated from registry/status/status.spec.mjs: edit the spec, then run `pnpm generate`.
 // A live dot and label for operational, degraded, down and maintenance states.
-import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from 'react'
+import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
 import { createStatus, type StatusKind } from '@uiverse/core/status'
 
 export interface StatusProps {

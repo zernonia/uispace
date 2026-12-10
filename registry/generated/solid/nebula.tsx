@@ -1,6 +1,6 @@
 // Generated from registry/nebula/nebula.spec.mjs: edit the spec, then run `pnpm generate`.
 // Layered clouds of glowing gas over a star field with pointer parallax; holding lights a new star.
-import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
+import { createEffect, createSignal, onSettled } from 'solid-js'
 import type { JSX } from '@solidjs/web'
 import { createNebula } from '@uiverse/scenes/nebula'
 

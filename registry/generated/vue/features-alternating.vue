@@ -24,7 +24,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <section data-slot="features-alternating" data-block ref="root">
+  <section data-slot="features-alternating" data-block="" ref="root">
     <header v-if="state.heading" data-slot="block-head"><h2>{{ state.heading }}</h2></header>
     <div data-slot="features-alternating-list">
       <article v-for="r in state.rows" :key="r.id" data-slot="features-alternating-row" :data-id="r.id" :data-flip="r.flip ? '' : undefined" :data-visible="r.visible ? '' : undefined">

@@ -1,6 +1,6 @@
 // Generated from registry/pro/light-ribbons/light-ribbons.spec.mjs: edit the spec, then run `pnpm generate`.
 // Silky ribbons of light weaving and twisting; they bend toward the pointer and dance while held.
-import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
+import { createEffect, createSignal, onSettled } from 'solid-js'
 import type { JSX } from '@solidjs/web'
 import { createLightRibbons } from '@uiverse/pro/light-ribbons'
 

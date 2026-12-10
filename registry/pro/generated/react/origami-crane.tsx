@@ -1,7 +1,7 @@
 'use client'
 // Generated from registry/pro/origami-crane/origami-crane.spec.mjs: edit the spec, then run `pnpm generate`.
 // A folded paper crane gliding in slow circles against a paper sky; the pointer tilts its flight and holding makes it climb.
-import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from 'react'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { createOrigamiCrane } from '@uiverse/pro/origami-crane'
 
 export interface OrigamiCraneProps {
@@ -13,7 +13,6 @@ export interface OrigamiCraneProps {
 
 export function OrigamiCrane(props: OrigamiCraneProps) {
   const [controller] = useState(() => createOrigamiCrane({ colors: props.colors, speed: props.speed }))
-  const state = useSyncExternalStore(controller.subscribe, controller.getState, controller.getState)
   const root = useRef<HTMLElementTagNameMap['div']>(null)
 
   useEffect(() => controller.setColors(props.colors), [controller, props.colors])

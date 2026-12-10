@@ -1,7 +1,7 @@
 // Generated from registry/tilt-card/tilt-card.spec.mjs: edit the spec, then run `pnpm generate`.
 // A card that turns toward the pointer in 3D, with glare where the light catches it.
 // Content: children of <uv-tilt-card>
-import { afterNextRender, ChangeDetectorRef, Component, contentChild, DestroyRef, ElementRef, effect, inject, input, output, signal, TemplateRef } from '@angular/core'
+import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
 import { createTiltCard } from '@uiverse/core/tilt-card'
 

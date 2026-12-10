@@ -1,7 +1,7 @@
 <script lang="ts">
   // Generated from registry/color-palette/color-palette.spec.mjs: edit the spec, then run `pnpm generate`.
   // A colour palette whose swatches widen under the pointer to show their name and value, copied with a click.
-  import { onMount, untrack, type Snippet } from 'svelte'
+  import { onMount, untrack } from 'svelte'
   import { createColorPalette, type Swatch } from '@uiverse/core/color-palette'
 
   let { colors, heading, oncopy }: {
@@ -15,8 +15,8 @@
     heading: untrack(() => heading),
     onCopy: (event) => oncopy?.(event),
   })
-  let state = $state.raw(controller.getState())
-  const unsubscribe = controller.subscribe(() => (state = controller.getState()))
+  let view = $state.raw(controller.getState())
+  const unsubscribe = controller.subscribe(() => (view = controller.getState()))
   let root: HTMLElement
 
   $effect(() => controller.setColors(colors))
@@ -31,11 +31,11 @@
 </script>
 
 <div data-slot="color-palette" bind:this={root}>
-  {#if state.heading}
-    <p data-slot="color-palette-title">{state.heading}</p>
+  {#if view.heading}
+    <p data-slot="color-palette-title">{view.heading}</p>
   {/if}
   <div data-slot="color-palette-swatches">
-    {#each state.swatches as c (c.id)}
+    {#each view.swatches as c (c.id)}
       <button type="button" data-slot="color-palette-swatch" aria-label={c.label} data-copied={c.copied ? '' : undefined} onclick={() => controller.copy(c.value)} style:--swatch={c.value} style:--i={c.i}>
         <span data-slot="color-palette-name"><b>{c.name}</b><small>{c.note}</small></span>
       </button>

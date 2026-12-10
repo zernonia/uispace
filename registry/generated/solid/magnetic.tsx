@@ -1,6 +1,6 @@
 // Generated from registry/magnetic/magnetic.spec.mjs: edit the spec, then run `pnpm generate`.
 // Whatever you put inside leans toward a nearby pointer and springs back when it leaves.
-import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
+import { createEffect, createSignal, onSettled } from 'solid-js'
 import type { JSX } from '@solidjs/web'
 import { createMagnetic } from '@uiverse/core/magnetic'
 

@@ -1,6 +1,6 @@
 // Generated from registry/device-frame/device-frame.spec.mjs: edit the spec, then run `pnpm generate`.
 // An iPhone, an Android phone or a browser window around whatever you put inside, for screenshots and live demos.
-import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
+import { createEffect, createSignal, onSettled, Show } from 'solid-js'
 import type { JSX } from '@solidjs/web'
 import { createDeviceFrame, type Device } from '@uiverse/core/device-frame'
 

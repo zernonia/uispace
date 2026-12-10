@@ -1,6 +1,6 @@
 // Generated from registry/input-group/input-group.spec.mjs: edit the spec, then run `pnpm generate`.
 // A text field with addons inside its border: an icon, a prefix like https://, a unit or a button.
-import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
+import { createEffect, createSignal, onSettled } from 'solid-js'
 import type { JSX } from '@solidjs/web'
 import { createInputGroup } from '@uiverse/core/input-group'
 

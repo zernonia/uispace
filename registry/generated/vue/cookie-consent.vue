@@ -28,7 +28,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <section data-slot="cookie-consent" data-block ref="root">
+  <section data-slot="cookie-consent" data-block="" ref="root">
     <template v-if="!state.decided">
       <div data-slot="cookie-consent-card" role="region" :aria-label="state.title" :data-leaving="state.leaving ? '' : undefined" :data-open="state.open ? '' : undefined">
         <h2>{{ state.title }}</h2>

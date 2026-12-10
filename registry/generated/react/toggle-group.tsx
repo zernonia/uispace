@@ -1,7 +1,7 @@
 'use client'
 // Generated from registry/toggle-group/toggle-group.spec.mjs: edit the spec, then run `pnpm generate`.
 // Options where one (or several) can be on; a pill springs to the chosen one. Arrow keys move between them.
-import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from 'react'
+import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
 import { createToggleGroup, type ToggleOption } from '@uiverse/core/toggle-group'
 
 export interface ToggleGroupProps {

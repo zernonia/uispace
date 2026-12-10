@@ -1,7 +1,7 @@
 <script lang="ts">
   // Generated from registry/column-chart/column-chart.spec.mjs: edit the spec, then run `pnpm generate`.
   // Columns for several series, grouped or stacked: they grow in turn, spring to new values, re-flow when a series is hidden, and show every value for the group under the pointer.
-  import { onMount, untrack, type Snippet } from 'svelte'
+  import { onMount, untrack } from 'svelte'
   import { createColumnChart, type ChartSeries, type ChartRow } from '@uiverse/core/column-chart'
 
   let { series, data, stacked, format }: {
@@ -17,8 +17,8 @@
     stacked: untrack(() => stacked),
     format: untrack(() => format),
   })
-  let state = $state.raw(controller.getState())
-  const unsubscribe = controller.subscribe(() => (state = controller.getState()))
+  let view = $state.raw(controller.getState())
+  const unsubscribe = controller.subscribe(() => (view = controller.getState()))
   let root: HTMLElement
 
   $effect(() => controller.setSeries(series))
@@ -34,21 +34,21 @@
   })
 </script>
 
-<figure data-slot="column-chart" bind:this={root} data-stacked={state.stacked ? '' : undefined}>
+<figure data-slot="column-chart" bind:this={root} data-stacked={view.stacked ? '' : undefined}>
   <div data-slot="column-chart-legend" role="group" aria-label="Series">
-    {#each state.legend as l (l.id)}
+    {#each view.legend as l (l.id)}
       <button type="button" data-slot="column-chart-legend-item" aria-pressed={l.on ? 'true' : 'false'} onclick={() => controller.toggle(l.id)} style:--c={l.color}>
         <span data-slot="column-chart-swatch" aria-hidden="true"></span>
         {l.label}
       </button>
     {/each}
   </div>
-  <div data-slot="column-chart-plot" tabindex="0" role="img" aria-label={state.summary}>
-    {#each state.ticks as tick (tick.id)}
+  <div data-slot="column-chart-plot" tabindex="0" role="img" aria-label={view.summary}>
+    {#each view.ticks as tick (tick.id)}
       <span data-slot="column-chart-tick" aria-hidden="true" style:--y={tick.y + '%'}>{tick.label}</span>
     {/each}
     <div data-slot="column-chart-groups" aria-hidden="true">
-      {#each state.groups as g (g.id)}
+      {#each view.groups as g (g.id)}
         <div data-slot="column-chart-group" data-active={g.active ? '' : undefined} data-dim={g.dim ? '' : undefined} style:--i={g.index}>
           <div data-slot="column-chart-bars">
             {#each g.bars as b (b.id)}
@@ -59,10 +59,10 @@
         </div>
       {/each}
     </div>
-    {#if state.tip}
-      <div data-slot="column-chart-tip" aria-hidden="true" data-side={state.tip?.side ?? 'right'} style:--x={(state.tip?.x ?? 0) + '%'}>
-        <small>{state.tip?.label ?? ''}</small>
-        {#each (state.tip?.rows ?? []) as r (r.id)}
+    {#if view.tip}
+      <div data-slot="column-chart-tip" aria-hidden="true" data-side={view.tip?.side ?? 'right'} style:--x={(view.tip?.x ?? 0) + '%'}>
+        <small>{view.tip?.label ?? ''}</small>
+        {#each (view.tip?.rows ?? []) as r (r.id)}
           <p data-slot="column-chart-tip-row" style:--c={r.color}>
             <i aria-hidden="true"></i>
             <span>{r.label}</span>

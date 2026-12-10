@@ -1,7 +1,7 @@
 <script lang="ts">
   // Generated from registry/product-grid/product-grid.spec.mjs: edit the spec, then run `pnpm generate`.
   // A shop grid with category chips and a sort; cards lift with a quick-add sliding up and a heart to save, and settle into place when sorted.
-  import { onMount, untrack, type Snippet } from 'svelte'
+  import { onMount, untrack } from 'svelte'
   import { createProductGrid, type ShopItem } from '@uiverse/core/blocks/product-grid'
 
   let { heading, subheading, items, currency, onadd }: {
@@ -19,8 +19,8 @@
     currency: untrack(() => currency),
     onAdd: (event) => onadd?.(event),
   })
-  let state = $state.raw(controller.getState())
-  const unsubscribe = controller.subscribe(() => (state = controller.getState()))
+  let view = $state.raw(controller.getState())
+  const unsubscribe = controller.subscribe(() => (view = controller.getState()))
   let root: HTMLElement
 
   $effect(() => controller.setHeading(heading))
@@ -36,25 +36,25 @@
   })
 </script>
 
-<section data-slot="product-grid" data-block bind:this={root} data-visible={state.visible ? '' : undefined}>
+<section data-slot="product-grid" data-block="" bind:this={root} data-visible={view.visible ? '' : undefined}>
   <header data-slot="product-grid-head">
-    <div><h2>{state.heading}</h2><p>{state.subheading}</p></div>
+    <div><h2>{view.heading}</h2><p>{view.subheading}</p></div>
     <div data-slot="product-grid-sort" role="radiogroup" aria-label="Sort">
-      {#each state.sorts as s (s.id)}
+      {#each view.sorts as s (s.id)}
         <button type="button" role="radio" aria-checked={s.on ? 'true' : 'false'} onclick={() => controller.sort(s.id)}>{s.label}</button>
       {/each}
     </div>
   </header>
   <div data-slot="product-grid-bar">
     <div data-slot="product-grid-cats" role="radiogroup" aria-label="Category">
-      {#each state.cats as c (c.id)}
+      {#each view.cats as c (c.id)}
         <button type="button" role="radio" aria-checked={c.on ? 'true' : 'false'} onclick={() => controller.cat(c.id)}>{c.label}</button>
       {/each}
     </div>
-    <small aria-live="polite">{state.count}</small>
+    <small aria-live="polite">{view.count}</small>
   </div>
   <ul data-slot="product-grid-list">
-    {#each state.items as x (x.key)}
+    {#each view.items as x (x.key)}
       <li data-slot="product-grid-card" style:--i={x.i} style:--hue={x.hue}>
         <div data-slot="product-grid-media">
           <i aria-hidden="true"></i>

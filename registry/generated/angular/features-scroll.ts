@@ -1,7 +1,7 @@
 // Generated from registry/features-scroll/features-scroll.spec.mjs: edit the spec, then run `pnpm generate`.
 // Features told as you scroll: steps pass on one side while a sticky panel on the other cross-fades to the one in the middle of the screen.
 
-import { afterNextRender, ChangeDetectorRef, Component, contentChild, DestroyRef, ElementRef, effect, inject, input, output, signal, TemplateRef } from '@angular/core'
+import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
 import { createFeaturesScroll, type ScrollFeature } from '@uiverse/core/blocks/features-scroll'
 

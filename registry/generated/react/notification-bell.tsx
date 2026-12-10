@@ -1,7 +1,7 @@
 'use client'
 // Generated from registry/notification-bell/notification-bell.spec.mjs: edit the spec, then run `pnpm generate`.
 // A notification bell that swings and bumps its badge when something new arrives; it opens to the latest, and the count clears once they are seen.
-import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from 'react'
+import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties } from 'react'
 import { createNotificationBell, type Notice } from '@uiverse/core/notification-bell'
 
 export interface NotificationBellProps {

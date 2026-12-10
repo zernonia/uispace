@@ -1,12 +1,34 @@
 {
   "name": "@uiverse/web",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "uiverse adapter for Web Components (no framework).",
   "license": "MIT",
+  "author": "zernonia",
+  "homepage": "https://uiverse.zernonia.workers.dev",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/zernonia/uiverse.git",
+    "directory": "packages/web"
+  },
+  "bugs": "https://github.com/zernonia/uiverse/issues",
+  "keywords": [
+    "uiverse",
+    "ui-sdk",
+    "components",
+    "motion",
+    "animation",
+    "react",
+    "vue",
+    "svelte",
+    "solid",
+    "angular",
+    "web-components"
+  ],
   "type": "module",
   "sideEffects": false,
   "files": [
-    "dist"
+    "dist",
+    "README.md"
   ],
   "exports": {
     ".": {
@@ -26,5 +48,8 @@
     "@uiverse/core": "workspace:*"
   },
   "peerDependencies": {},
-  "devDependencies": {}
+  "devDependencies": {},
+  "publishConfig": {
+    "access": "public"
+  }
 }

@@ -1,7 +1,7 @@
 // Generated from registry/radar-chart/radar-chart.spec.mjs: edit the spec, then run `pnpm generate`.
 // Series as shapes over shared axes: they grow out from the centre, morph to new data, hide from the legend, and the axis under the pointer shows each value.
 
-import { afterNextRender, ChangeDetectorRef, Component, contentChild, DestroyRef, ElementRef, effect, inject, input, output, signal, TemplateRef } from '@angular/core'
+import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
 import { createRadarChart, type ChartSeries, type ChartRow } from '@uiverse/core/radar-chart'
 

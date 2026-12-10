@@ -1,7 +1,7 @@
 // Generated from registry/pro/globe/globe.spec.mjs: edit the spec, then run `pnpm generate`.
 // A WebGL globe of dots that turns on its own; drag to spin it and it keeps your spin before easing back.
 
-import { afterNextRender, ChangeDetectorRef, Component, contentChild, DestroyRef, ElementRef, effect, inject, input, output, signal, TemplateRef } from '@angular/core'
+import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
 import { createGlobe } from '@uiverse/pro/globe'
 

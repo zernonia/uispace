@@ -1,7 +1,7 @@
 // Generated from registry/team-members/team-members.spec.mjs: edit the spec, then run `pnpm generate`.
 // The team as cards dealt in one after another; each flips over to say what the person does and where they are.
 
-import { afterNextRender, ChangeDetectorRef, Component, contentChild, DestroyRef, ElementRef, effect, inject, input, output, signal, TemplateRef } from '@angular/core'
+import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
 import { createTeamMembers, type Person } from '@uiverse/core/blocks/team-members'
 

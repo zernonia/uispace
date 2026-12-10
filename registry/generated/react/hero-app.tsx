@@ -1,7 +1,7 @@
 'use client'
 // Generated from registry/hero-app/hero-app.spec.mjs: edit the spec, then run `pnpm generate`.
 // A hero for a phone app: store buttons beside a phone whose screens slide by on their own, pausing under the pointer, with dots to choose one.
-import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from 'react'
+import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties } from 'react'
 import { createHeroApp, type PhoneScreen } from '@uiverse/core/blocks/hero-app'
 
 export interface HeroAppProps {

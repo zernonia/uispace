@@ -1,7 +1,7 @@
 // Generated from registry/signup-steps/signup-steps.spec.mjs: edit the spec, then run `pnpm generate`.
 // Sign-up in three steps (account, profile, plan): each checks its fields, the panels slide the way you are going and the bar fills to match.
 
-import { afterNextRender, ChangeDetectorRef, Component, contentChild, DestroyRef, ElementRef, effect, inject, input, output, signal, TemplateRef } from '@angular/core'
+import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
 import { createSignupSteps, type SignupPlan, type SignupDone } from '@uiverse/core/blocks/signup-steps'
 

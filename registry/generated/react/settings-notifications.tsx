@@ -1,7 +1,7 @@
 'use client'
 // Generated from registry/settings-notifications/settings-notifications.spec.mjs: edit the spec, then run `pnpm generate`.
 // Notification preferences as a grid of events by channel: a channel’s heading toggles its column, and Pause all dims the grid without losing the choices.
-import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from 'react'
+import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties } from 'react'
 import { createSettingsNotifications, type NotifyEvent } from '@uiverse/core/blocks/settings-notifications'
 
 export interface SettingsNotificationsProps {

@@ -1,7 +1,7 @@
 // Generated from registry/not-found/not-found.spec.mjs: edit the spec, then run `pnpm generate`.
 // A 404 page with big digits that lean toward the pointer, a search field and a few places to go instead.
 
-import { afterNextRender, ChangeDetectorRef, Component, contentChild, DestroyRef, ElementRef, effect, inject, input, output, signal, TemplateRef } from '@angular/core'
+import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
 import { createNotFound, type PageLink } from '@uiverse/core/blocks/not-found'
 

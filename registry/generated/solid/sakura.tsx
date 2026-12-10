@@ -1,6 +1,6 @@
 // Generated from registry/sakura/sakura.spec.mjs: edit the spec, then run `pnpm generate`.
 // Cherry blossom petals tumbling down through soft light; the pointer’s breeze blows them aside and a click sends a gust.
-import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
+import { createEffect, createSignal, onSettled } from 'solid-js'
 import type { JSX } from '@solidjs/web'
 import { createSakura } from '@uiverse/scenes/sakura'
 

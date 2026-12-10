@@ -1,6 +1,6 @@
 // Generated from registry/pro/dice-roll/dice-roll.spec.mjs: edit the spec, then run `pnpm generate`.
 // Two dice on a felt tray; a click throws them tumbling across the felt to bounce off the rim and settle on a face.
-import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
+import { createEffect, createSignal, onSettled } from 'solid-js'
 import type { JSX } from '@solidjs/web'
 import { createDiceRoll } from '@uiverse/pro/dice-roll'
 

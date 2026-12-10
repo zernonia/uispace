@@ -26,7 +26,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <section data-slot="logos-marquee" data-block ref="root" :style="{ '--duration': state.duration }">
+  <section data-slot="logos-marquee" data-block="" ref="root" :style="{ '--duration': state.duration }">
     <p v-if="state.heading" data-slot="logos-marquee-heading">{{ state.heading }}</p>
     <div data-slot="logos-marquee-viewport">
       <ul data-slot="logos-marquee-track">

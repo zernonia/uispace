@@ -1,6 +1,6 @@
 // Generated from registry/todo-check/todo-check.spec.mjs: edit the spec, then run `pnpm generate`.
 // A checklist: ticks draw themselves and a line sweeps through finished items.
-import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
+import { createEffect, createSignal, For, onSettled } from 'solid-js'
 import type { JSX } from '@solidjs/web'
 import { createTodoCheck, type Todo } from '@uiverse/core/todo-check'
 

@@ -1,7 +1,7 @@
 // Generated from registry/blog-grid/blog-grid.spec.mjs: edit the spec, then run `pnpm generate`.
 // Blog posts in a grid with category chips: choosing one lets the other posts go and the rest settle in.
 
-import { afterNextRender, ChangeDetectorRef, Component, contentChild, DestroyRef, ElementRef, effect, inject, input, output, signal, TemplateRef } from '@angular/core'
+import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
 import { createBlogGrid, type Post } from '@uiverse/core/blocks/blog-grid'
 

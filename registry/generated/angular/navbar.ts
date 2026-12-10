@@ -1,7 +1,7 @@
 // Generated from registry/navbar/navbar.spec.mjs: edit the spec, then run `pnpm generate`.
 // Brand, links and a call to action; a soft pill follows the pointer across the links, and on narrow screens a menu button opens them.
 
-import { afterNextRender, ChangeDetectorRef, Component, contentChild, DestroyRef, ElementRef, effect, inject, input, output, signal, TemplateRef } from '@angular/core'
+import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
 import { createNavbar, type NavLink } from '@uiverse/core/blocks/navbar'
 

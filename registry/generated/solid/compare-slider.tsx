@@ -1,6 +1,6 @@
 // Generated from registry/compare-slider/compare-slider.spec.mjs: edit the spec, then run `pnpm generate`.
 // Two layers, before and after: drag anywhere (or use the arrow keys) to wipe between them.
-import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
+import { createEffect, createSignal, onSettled } from 'solid-js'
 import type { JSX } from '@solidjs/web'
 import { createCompareSlider } from '@uiverse/core/compare-slider'
 

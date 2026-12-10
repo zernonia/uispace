@@ -26,7 +26,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <section data-slot="features-scroll" data-block ref="root">
+  <section data-slot="features-scroll" data-block="" ref="root">
     <header data-slot="block-head"><h2>{{ state.heading }}</h2><p>{{ state.subheading }}</p></header>
     <div data-slot="features-scroll-body">
       <ol data-slot="features-scroll-steps">

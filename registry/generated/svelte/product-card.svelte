@@ -1,7 +1,7 @@
 <script lang="ts">
   // Generated from registry/product-card/product-card.spec.mjs: edit the spec, then run `pnpm generate`.
   // A product card: choosing a colour slides the picture to it, sizes are chips, the heart pops when saved, and Add to cart turns into a tick.
-  import { onMount, untrack, type Snippet } from 'svelte'
+  import { onMount, untrack } from 'svelte'
   import { createProductCard, type ProductColor } from '@uiverse/core/product-card'
 
   let { name, price, compareAt, currency, colors, sizes, rating, reviews, badge, onadd }: {
@@ -29,8 +29,8 @@
     badge: untrack(() => badge),
     onAdd: (event) => onadd?.(event),
   })
-  let state = $state.raw(controller.getState())
-  const unsubscribe = controller.subscribe(() => (state = controller.getState()))
+  let view = $state.raw(controller.getState())
+  const unsubscribe = controller.subscribe(() => (view = controller.getState()))
   let root: HTMLElement
 
   $effect(() => controller.setName(name))
@@ -51,45 +51,45 @@
   })
 </script>
 
-<article data-slot="product-card" bind:this={root} style:--hue={state.hue}>
+<article data-slot="product-card" bind:this={root} style:--hue={view.hue}>
   <div data-slot="product-card-media">
-    <div data-slot="product-card-strip" aria-hidden="true" style:--shift={state.shift}>
-      {#each state.colors as c (c.id)}
+    <div data-slot="product-card-strip" aria-hidden="true" style:--shift={view.shift}>
+      {#each view.colors as c (c.id)}
         <span data-slot="product-card-shot" style:--hue={c.hue}><i></i></span>
       {/each}
     </div>
-    {#if state.badge}
-      <span data-slot="product-card-badge">{state.badge}</span>
+    {#if view.badge}
+      <span data-slot="product-card-badge">{view.badge}</span>
     {/if}
-    <button type="button" data-slot="product-card-save" aria-label={state.saveLabel} aria-pressed={state.saved ? 'true' : 'false'} onclick={() => controller.save()}></button>
+    <button type="button" data-slot="product-card-save" aria-label={view.saveLabel} aria-pressed={view.saved ? 'true' : 'false'} onclick={() => controller.save()}></button>
   </div>
   <div data-slot="product-card-body">
     <div data-slot="product-card-title">
-      <h3>{state.name}</h3>
-      {#if state.rating}
-        <small>{state.rating} {state.reviews}</small>
+      <h3>{view.name}</h3>
+      {#if view.rating}
+        <small>{view.rating} {view.reviews}</small>
       {/if}
     </div>
     <p data-slot="product-card-price">
-      <b>{state.price}</b>
-      {#if state.was}
-        <s>{state.was}</s>
-        <em>{state.off}</em>
+      <b>{view.price}</b>
+      {#if view.was}
+        <s>{view.was}</s>
+        <em>{view.off}</em>
       {/if}
     </p>
     <div data-slot="product-card-colors" role="radiogroup" aria-label="Colour">
-      {#each state.colors as c (c.id)}
+      {#each view.colors as c (c.id)}
         <button type="button" role="radio" aria-checked={c.on ? 'true' : 'false'} aria-label={c.name} onclick={() => controller.pickColor(c.i)} style:--hue={c.hue}></button>
       {/each}
-      <small>{state.colorName}</small>
+      <small>{view.colorName}</small>
     </div>
-    {#if state.hasSizes}
-      <div data-slot="product-card-sizes" role="radiogroup" aria-label="Size" data-warn={state.warn ? '' : undefined}>
-        {#each state.sizes as s (s.id)}
+    {#if view.hasSizes}
+      <div data-slot="product-card-sizes" role="radiogroup" aria-label="Size" data-warn={view.warn ? '' : undefined}>
+        {#each view.sizes as s (s.id)}
           <button type="button" role="radio" aria-checked={s.on ? 'true' : 'false'} onclick={() => controller.pickSize(s.id)}>{s.label}</button>
         {/each}
       </div>
     {/if}
-    <button type="button" data-slot="product-card-add" data-added={state.added ? '' : undefined} data-warn={state.warn ? '' : undefined} onclick={() => controller.add()}><span aria-live="polite">{state.addLabel}</span></button>
+    <button type="button" data-slot="product-card-add" data-added={view.added ? '' : undefined} data-warn={view.warn ? '' : undefined} onclick={() => controller.add()}><span aria-live="polite">{view.addLabel}</span></button>
   </div>
 </article>

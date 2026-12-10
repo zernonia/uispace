@@ -1,7 +1,7 @@
 <script lang="ts">
   // Generated from registry/bento-product/bento-product.spec.mjs: edit the spec, then run `pnpm generate`.
   // A bento of product moments: each card carries a fragment of real interface — a number counting up, bars growing, a command palette typing, a list and a feed filling in — as the grid scrolls into view.
-  import { onMount, untrack, type Snippet } from 'svelte'
+  import { onMount, untrack } from 'svelte'
   import { createBentoProduct, type BentoCard } from '@uiverse/core/blocks/bento-product'
 
   let { eyebrow, title, subtitle, cards }: {
@@ -17,8 +17,8 @@
     subtitle: untrack(() => subtitle),
     cards: untrack(() => cards),
   })
-  let state = $state.raw(controller.getState())
-  const unsubscribe = controller.subscribe(() => (state = controller.getState()))
+  let view = $state.raw(controller.getState())
+  const unsubscribe = controller.subscribe(() => (view = controller.getState()))
   let root: HTMLElement
 
   $effect(() => controller.setEyebrow(eyebrow))
@@ -34,18 +34,18 @@
   })
 </script>
 
-<section data-slot="bento-product" data-block bind:this={root} data-visible={state.visible ? '' : undefined}>
+<section data-slot="bento-product" data-block="" bind:this={root} data-visible={view.visible ? '' : undefined}>
   <header data-slot="bento-product-head">
-    {#if state.eyebrow}
-      <p data-slot="block-eyebrow">{state.eyebrow}</p>
+    {#if view.eyebrow}
+      <p data-slot="block-eyebrow">{view.eyebrow}</p>
     {/if}
-    <h2>{state.title}</h2>
-    {#if state.subtitle}
-      <p>{state.subtitle}</p>
+    <h2>{view.title}</h2>
+    {#if view.subtitle}
+      <p>{view.subtitle}</p>
     {/if}
   </header>
   <ul data-slot="bento-product-grid">
-    {#each state.cards as c (c.id)}
+    {#each view.cards as c (c.id)}
       <li data-slot="bento-product-card" data-kind={c.kind} style:--i={c.index}>
         <div data-slot="bento-product-ui" aria-hidden="true">
           {#if c.kind === 'metric'}

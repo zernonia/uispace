@@ -1,7 +1,7 @@
 <script lang="ts">
   // Generated from registry/changelog-timeline/changelog-timeline.spec.mjs: edit the spec, then run `pnpm generate`.
   // Releases on a timeline whose line fills as you scroll down it, lighting each release as it passes; older ones load in below.
-  import { onMount, untrack, type Snippet } from 'svelte'
+  import { onMount, untrack } from 'svelte'
   import { createChangelogTimeline, type Release } from '@uiverse/core/blocks/changelog-timeline'
 
   let { title, subtitle, items, limit }: {
@@ -17,8 +17,8 @@
     items: untrack(() => items),
     limit: untrack(() => limit),
   })
-  let state = $state.raw(controller.getState())
-  const unsubscribe = controller.subscribe(() => (state = controller.getState()))
+  let view = $state.raw(controller.getState())
+  const unsubscribe = controller.subscribe(() => (view = controller.getState()))
   let root: HTMLElement
 
   $effect(() => controller.setTitle(title))
@@ -34,10 +34,10 @@
   })
 </script>
 
-<section data-slot="changelog-timeline" data-block bind:this={root} style:--progress={state.progress}>
-  <header data-slot="block-head"><h2>{state.title}</h2><p>{state.subtitle}</p></header>
+<section data-slot="changelog-timeline" data-block="" bind:this={root} style:--progress={view.progress}>
+  <header data-slot="block-head"><h2>{view.title}</h2><p>{view.subtitle}</p></header>
   <ol data-slot="changelog-timeline-list">
-    {#each state.entries as e (e.id)}
+    {#each view.entries as e (e.id)}
       <li data-slot="changelog-timeline-entry" data-id={e.id} data-passed={e.passed ? '' : undefined}>
         <div data-slot="changelog-timeline-when"><time datetime={e.date}>{e.when}</time></div>
         <span data-slot="changelog-timeline-dot" aria-hidden="true"></span>
@@ -56,9 +56,9 @@
       </li>
     {/each}
   </ol>
-  {#if state.more}
+  {#if view.more}
     <div data-slot="changelog-timeline-more">
-      <button type="button" data-slot="button" data-variant="outline" onclick={() => controller.more()}>{state.rest}</button>
+      <button type="button" data-slot="button" data-variant="outline" onclick={() => controller.more()}>{view.rest}</button>
     </div>
   {/if}
 </section>

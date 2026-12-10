@@ -1,6 +1,6 @@
 // Generated from registry/pro/kaleidoscope/kaleidoscope.spec.mjs: edit the spec, then run `pnpm generate`.
 // A pattern folded into mirrored wedges, always turning; the pointer zooms and turns, holding adds wedges.
-import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
+import { createEffect, createSignal, onSettled } from 'solid-js'
 import type { JSX } from '@solidjs/web'
 import { createKaleidoscope } from '@uiverse/pro/kaleidoscope'
 

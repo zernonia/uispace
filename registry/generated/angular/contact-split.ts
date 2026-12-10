@@ -1,7 +1,7 @@
 // Generated from registry/contact-split/contact-split.spec.mjs: edit the spec, then run `pnpm generate`.
 // Contact in two halves: ways to reach the team over a map with a bouncing pin, and a form with topic chips that turns into a thank-you once sent.
 
-import { afterNextRender, ChangeDetectorRef, Component, contentChild, DestroyRef, ElementRef, effect, inject, input, output, signal, TemplateRef } from '@angular/core'
+import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
 import { createContactSplit, type ContactWay } from '@uiverse/core/blocks/contact-split'
 

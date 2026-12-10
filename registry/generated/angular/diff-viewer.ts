@@ -1,7 +1,7 @@
 // Generated from registry/diff-viewer/diff-viewer.spec.mjs: edit the spec, then run `pnpm generate`.
 // A code diff in one column or side by side: removed and added lines in red and green, long unchanged runs folded into a bar that opens in place.
 
-import { afterNextRender, ChangeDetectorRef, Component, contentChild, DestroyRef, ElementRef, effect, inject, input, output, signal, TemplateRef } from '@angular/core'
+import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
 import { createDiffViewer } from '@uiverse/core/diff-viewer'
 

@@ -1,7 +1,7 @@
 'use client'
 // Generated from registry/reviews-summary/reviews-summary.spec.mjs: edit the spec, then run `pnpm generate`.
 // Product reviews: the average and a bar per star count that grow in and filter the reviews when chosen, each review with a Helpful count.
-import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from 'react'
+import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties } from 'react'
 import { createReviewsSummary, type Review } from '@uiverse/core/blocks/reviews-summary'
 
 export interface ReviewsSummaryProps {

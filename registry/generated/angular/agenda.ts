@@ -1,7 +1,7 @@
 // Generated from registry/agenda/agenda.spec.mjs: edit the spec, then run `pnpm generate`.
 // A day agenda: events placed on an hour grid by their times, a line for now, and the chosen event lifted with its details.
 
-import { afterNextRender, ChangeDetectorRef, Component, contentChild, DestroyRef, ElementRef, effect, inject, input, output, signal, TemplateRef } from '@angular/core'
+import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
 import { createAgenda, type AgendaEvent } from '@uiverse/core/agenda'
 

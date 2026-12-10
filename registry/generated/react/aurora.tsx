@@ -1,7 +1,7 @@
 'use client'
 // Generated from registry/aurora/aurora.spec.mjs: edit the spec, then run `pnpm generate`.
 // A WebGL background of slow, folded colour curtains that lean toward the pointer. Content sits on top.
-import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from 'react'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { createAurora } from '@uiverse/scenes/aurora'
 
 export interface AuroraProps {
@@ -13,7 +13,6 @@ export interface AuroraProps {
 
 export function Aurora(props: AuroraProps) {
   const [controller] = useState(() => createAurora({ colors: props.colors, speed: props.speed }))
-  const state = useSyncExternalStore(controller.subscribe, controller.getState, controller.getState)
   const root = useRef<HTMLElementTagNameMap['div']>(null)
 
   useEffect(() => controller.setColors(props.colors), [controller, props.colors])

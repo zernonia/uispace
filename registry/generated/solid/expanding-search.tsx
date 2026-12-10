@@ -1,6 +1,6 @@
 // Generated from registry/expanding-search/expanding-search.spec.mjs: edit the spec, then run `pnpm generate`.
 // A search button that springs open into a field; Escape or leaving it empty closes it, Enter searches.
-import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
+import { createSignal, onSettled } from 'solid-js'
 import type { JSX } from '@solidjs/web'
 import { createExpandingSearch } from '@uiverse/core/expanding-search'
 

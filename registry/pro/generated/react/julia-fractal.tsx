@@ -1,7 +1,7 @@
 'use client'
 // Generated from registry/pro/julia-fractal/julia-fractal.spec.mjs: edit the spec, then run `pnpm generate`.
 // An endlessly shifting Julia set; the pointer sets its constant and holding zooms in.
-import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from 'react'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { createJuliaFractal } from '@uiverse/pro/julia-fractal'
 
 export interface JuliaFractalProps {
@@ -13,7 +13,6 @@ export interface JuliaFractalProps {
 
 export function JuliaFractal(props: JuliaFractalProps) {
   const [controller] = useState(() => createJuliaFractal({ colors: props.colors, speed: props.speed }))
-  const state = useSyncExternalStore(controller.subscribe, controller.getState, controller.getState)
   const root = useRef<HTMLElementTagNameMap['div']>(null)
 
   useEffect(() => controller.setColors(props.colors), [controller, props.colors])

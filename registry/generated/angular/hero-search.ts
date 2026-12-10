@@ -1,7 +1,7 @@
 // Generated from registry/hero-search/hero-search.spec.mjs: edit the spec, then run `pnpm generate`.
 // A search-first hero whose placeholder types out example searches until you focus it, with popular searches below that fill it in.
 
-import { afterNextRender, ChangeDetectorRef, Component, contentChild, DestroyRef, ElementRef, effect, inject, input, output, signal, TemplateRef } from '@angular/core'
+import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
 import { createHeroSearch } from '@uiverse/core/blocks/hero-search'
 

@@ -1,7 +1,7 @@
 // Generated from registry/pro/low-poly-planet/low-poly-planet.spec.mjs: edit the spec, then run `pnpm generate`.
 // A faceted little world with seas, peaks, clouds and an atmosphere; the pointer turns it, holding spins it.
 // Content: children of <uv-low-poly-planet>
-import { afterNextRender, ChangeDetectorRef, Component, contentChild, DestroyRef, ElementRef, effect, inject, input, output, signal, TemplateRef } from '@angular/core'
+import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
 import { createLowPolyPlanet } from '@uiverse/pro/low-poly-planet'
 

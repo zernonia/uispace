@@ -1,6 +1,6 @@
 // Generated from registry/galaxy/galaxy.spec.mjs: edit the spec, then run `pnpm generate`.
 // A spiral galaxy of glowing stars, inner ones orbiting faster; the pointer tilts the disc.
-import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
+import { createEffect, createSignal, onSettled } from 'solid-js'
 import type { JSX } from '@solidjs/web'
 import { createGalaxy } from '@uiverse/scenes/galaxy'
 

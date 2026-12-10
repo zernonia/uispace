@@ -1,7 +1,7 @@
 'use client'
 // Generated from registry/api-key/api-key.spec.mjs: edit the spec, then run `pnpm generate`.
 // An API key field: masked until revealed, copied with a tick, and rolled into a new key whose characters scramble into place.
-import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from 'react'
+import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
 import { createApiKey } from '@uiverse/core/api-key'
 
 export interface ApiKeyProps {

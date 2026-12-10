@@ -17,8 +17,8 @@
     onSwipe: (event) => onswipe?.(event),
     onUndo: (event) => onundo?.(event),
   })
-  let state = $state.raw(controller.getState())
-  const unsubscribe = controller.subscribe(() => (state = controller.getState()))
+  let view = $state.raw(controller.getState())
+  const unsubscribe = controller.subscribe(() => (view = controller.getState()))
   let stack: HTMLElement
 
   $effect(() => controller.setItems(items))
@@ -33,8 +33,8 @@
 
 <div data-slot="swipe-deck">
   <div data-slot="swipe-deck-stack" bind:this={stack}>
-    {#each state.cards as item (item.id)}
-      <article data-slot="swipe-deck-card" data-card data-id={item.id} style:--swipe-deck-card-color={item.color}>
+    {#each view.cards as item (item.id)}
+      <article data-slot="swipe-deck-card" data-card="" data-id={item.id} style:--swipe-deck-card-color={item.color}>
         {#if card}
           {@render card(item)}
         {:else}
@@ -43,7 +43,7 @@
         {/if}
       </article>
     {/each}
-    {#if state.cards.length === 0}
+    {#if view.cards.length === 0}
       <p data-slot="swipe-deck-empty">
         {#if empty}
           {@render empty()}
@@ -54,8 +54,8 @@
     {/if}
   </div>
   <div data-slot="swipe-deck-actions">
-    <button type="button" data-slot="button" disabled={state.cards.length === 0} onclick={() => controller.fling(-1)}>Nope</button>
-    <button type="button" data-slot="button" data-variant="ghost" disabled={!state.canUndo} onclick={() => controller.undo()}>Undo</button>
-    <button type="button" data-slot="button" data-variant="solid" disabled={state.cards.length === 0} onclick={() => controller.fling(1)}>Like</button>
+    <button type="button" data-slot="button" disabled={view.cards.length === 0} onclick={() => controller.fling(-1)}>Nope</button>
+    <button type="button" data-slot="button" data-variant="ghost" disabled={!view.canUndo} onclick={() => controller.undo()}>Undo</button>
+    <button type="button" data-slot="button" data-variant="solid" disabled={view.cards.length === 0} onclick={() => controller.fling(1)}>Like</button>
   </div>
 </div>

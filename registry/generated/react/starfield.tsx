@@ -1,7 +1,7 @@
 'use client'
 // Generated from registry/starfield/starfield.spec.mjs: edit the spec, then run `pnpm generate`.
 // Stars rushing past; the pointer steers, and holding it down engages warp.
-import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from 'react'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { createStarfield } from '@uiverse/scenes/starfield'
 
 export interface StarfieldProps {
@@ -12,7 +12,6 @@ export interface StarfieldProps {
 
 export function Starfield(props: StarfieldProps) {
   const [controller] = useState(() => createStarfield({ color: props.color }))
-  const state = useSyncExternalStore(controller.subscribe, controller.getState, controller.getState)
   const root = useRef<HTMLElementTagNameMap['div']>(null)
 
   useEffect(() => controller.setColor(props.color), [controller, props.color])

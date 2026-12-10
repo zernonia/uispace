@@ -1,6 +1,6 @@
 // Generated from registry/cta-banner/cta-banner.spec.mjs: edit the spec, then run `pnpm generate`.
 // A bold call-to-action panel with a glow that follows the pointer, a line of copy and two buttons.
-import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
+import { createEffect, createSignal, onSettled, Show } from 'solid-js'
 import type { JSX } from '@solidjs/web'
 import { createCtaBanner } from '@uiverse/core/blocks/cta-banner'
 

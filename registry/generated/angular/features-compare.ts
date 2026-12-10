@@ -1,7 +1,7 @@
 // Generated from registry/features-compare/features-compare.spec.mjs: edit the spec, then run `pnpm generate`.
 // You against the usual way: a two-column comparison whose ticks and crosses land row by row, with a switch for only the rows that differ.
 
-import { afterNextRender, ChangeDetectorRef, Component, contentChild, DestroyRef, ElementRef, effect, inject, input, output, signal, TemplateRef } from '@angular/core'
+import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
 import { createFeaturesCompare, type CompareRow } from '@uiverse/core/blocks/features-compare'
 

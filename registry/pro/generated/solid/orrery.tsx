@@ -1,6 +1,6 @@
 // Generated from registry/pro/orrery/orrery.spec.mjs: edit the spec, then run `pnpm generate`.
 // A brass clockwork solar system with planets on arms turning around a glowing sun; the pointer tilts it and a click winds it up.
-import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
+import { createEffect, createSignal, onSettled } from 'solid-js'
 import type { JSX } from '@solidjs/web'
 import { createOrrery } from '@uiverse/pro/orrery'
 

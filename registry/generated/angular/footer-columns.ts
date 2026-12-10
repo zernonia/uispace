@@ -1,7 +1,7 @@
 // Generated from registry/footer-columns/footer-columns.spec.mjs: edit the spec, then run `pnpm generate`.
 // A footer with the brand and a line about it, columns of links, and a bottom row with the legal line and social links.
 
-import { afterNextRender, ChangeDetectorRef, Component, contentChild, DestroyRef, ElementRef, effect, inject, input, output, signal, TemplateRef } from '@angular/core'
+import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
 import { createFooterColumns, type FooterColumn } from '@uiverse/core/blocks/footer-columns'
 

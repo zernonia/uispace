@@ -1,7 +1,7 @@
 // Generated from registry/dashboard-orders/dashboard-orders.spec.mjs: edit the spec, then run `pnpm generate`.
 // Recent orders: status tabs with counts, sortable totals and dates, and rows that open in place to show what was bought, with a refund.
 
-import { afterNextRender, ChangeDetectorRef, Component, contentChild, DestroyRef, ElementRef, effect, inject, input, output, signal, TemplateRef } from '@angular/core'
+import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
 import { createDashboardOrders, type Order } from '@uiverse/core/blocks/dashboard-orders'
 

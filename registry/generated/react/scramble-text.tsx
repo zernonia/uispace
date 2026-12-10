@@ -1,7 +1,7 @@
 'use client'
 // Generated from registry/scramble-text/scramble-text.spec.mjs: edit the spec, then run `pnpm generate`.
 // Letters churn through random glyphs and settle into the text, on show, on change and on hover.
-import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from 'react'
+import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
 import { createScrambleText } from '@uiverse/core/scramble-text'
 
 export interface ScrambleTextProps {

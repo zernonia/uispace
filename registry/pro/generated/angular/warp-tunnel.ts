@@ -1,7 +1,7 @@
 // Generated from registry/pro/warp-tunnel/warp-tunnel.spec.mjs: edit the spec, then run `pnpm generate`.
 // A ribbed tunnel of light rushing toward the viewer; the pointer bends it, holding goes to warp.
 // Content: children of <uv-warp-tunnel>
-import { afterNextRender, ChangeDetectorRef, Component, contentChild, DestroyRef, ElementRef, effect, inject, input, output, signal, TemplateRef } from '@angular/core'
+import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
 import { createWarpTunnel } from '@uiverse/pro/warp-tunnel'
 

@@ -1,7 +1,7 @@
 // Generated from registry/hero-centered/hero-centered.spec.mjs: edit the spec, then run `pnpm generate`.
 // A centred hero: an announcement pill, a headline whose words rise in one after another, a line of copy and two buttons over a soft grid.
 
-import { afterNextRender, ChangeDetectorRef, Component, contentChild, DestroyRef, ElementRef, effect, inject, input, output, signal, TemplateRef } from '@angular/core'
+import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
 import { createHeroCentered, type HeroAction } from '@uiverse/core/blocks/hero-centered'
 

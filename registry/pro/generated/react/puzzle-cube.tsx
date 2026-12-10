@@ -1,7 +1,7 @@
 'use client'
 // Generated from registry/pro/puzzle-cube/puzzle-cube.spec.mjs: edit the spec, then run `pnpm generate`.
 // A 3×3 twisty cube turning one layer at a time on its own; the pointer turns the cube and a click twists faster.
-import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from 'react'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { createPuzzleCube } from '@uiverse/pro/puzzle-cube'
 
 export interface PuzzleCubeProps {
@@ -13,7 +13,6 @@ export interface PuzzleCubeProps {
 
 export function PuzzleCube(props: PuzzleCubeProps) {
   const [controller] = useState(() => createPuzzleCube({ colors: props.colors, speed: props.speed }))
-  const state = useSyncExternalStore(controller.subscribe, controller.getState, controller.getState)
   const root = useRef<HTMLElementTagNameMap['div']>(null)
 
   useEffect(() => controller.setColors(props.colors), [controller, props.colors])

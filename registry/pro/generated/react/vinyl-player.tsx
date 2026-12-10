@@ -1,7 +1,7 @@
 'use client'
 // Generated from registry/pro/vinyl-player/vinyl-player.spec.mjs: edit the spec, then run `pnpm generate`.
 // A turntable with grooves catching a moving sheen as the record spins; a click lifts or drops the tonearm and the platter spins up or winds down.
-import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from 'react'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { createVinylPlayer } from '@uiverse/pro/vinyl-player'
 
 export interface VinylPlayerProps {
@@ -13,7 +13,6 @@ export interface VinylPlayerProps {
 
 export function VinylPlayer(props: VinylPlayerProps) {
   const [controller] = useState(() => createVinylPlayer({ colors: props.colors, speed: props.speed }))
-  const state = useSyncExternalStore(controller.subscribe, controller.getState, controller.getState)
   const root = useRef<HTMLElementTagNameMap['div']>(null)
 
   useEffect(() => controller.setColors(props.colors), [controller, props.colors])

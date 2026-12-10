@@ -1,9 +1,9 @@
 // Generated from registry/uptime-bars/uptime-bars.spec.mjs: edit the spec, then run `pnpm generate`.
 // A status page’s uptime: a bar per day per service that rises in one after another and tells its day and state on hover or focus.
 
-import { afterNextRender, ChangeDetectorRef, Component, contentChild, DestroyRef, ElementRef, effect, inject, input, output, signal, TemplateRef } from '@angular/core'
+import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { createUptimeBars, type Service, type Day } from '@uiverse/core/uptime-bars'
+import { createUptimeBars, type Service } from '@uiverse/core/uptime-bars'
 
 @Component({
   selector: 'uv-uptime-bars',

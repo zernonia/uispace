@@ -1,7 +1,7 @@
 // Generated from registry/features-steps/features-steps.spec.mjs: edit the spec, then run `pnpm generate`.
 // How it works, in numbered steps joined by a line that draws from one to the next as the section comes into view.
 
-import { afterNextRender, ChangeDetectorRef, Component, contentChild, DestroyRef, ElementRef, effect, inject, input, output, signal, TemplateRef } from '@angular/core'
+import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
 import { createFeaturesSteps, type Step } from '@uiverse/core/blocks/features-steps'
 

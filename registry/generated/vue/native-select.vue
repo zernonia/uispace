@@ -30,7 +30,7 @@ onBeforeUnmount(() => {
 <template>
   <div data-slot="native-select" ref="root">
     <select data-slot="native-select-field" :aria-label="state.placeholder ?? 'Choose'">
-      <option v-if="state.placeholder" value disabled>{{ state.placeholder }}</option>
+      <option v-if="state.placeholder" value="" disabled>{{ state.placeholder }}</option>
       <option v-for="option in state.options" :key="option.value" :value="option.value" :disabled="option.disabled">{{ option.label }}</option>
     </select>
   </div>

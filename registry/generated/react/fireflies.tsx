@@ -1,7 +1,7 @@
 'use client'
 // Generated from registry/fireflies/fireflies.spec.mjs: edit the spec, then run `pnpm generate`.
 // Soft lights drifting and blinking in the dark; they swarm around the pointer and flare while held.
-import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from 'react'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { createFireflies } from '@uiverse/scenes/fireflies'
 
 export interface FirefliesProps {
@@ -13,7 +13,6 @@ export interface FirefliesProps {
 
 export function Fireflies(props: FirefliesProps) {
   const [controller] = useState(() => createFireflies({ colors: props.colors, speed: props.speed }))
-  const state = useSyncExternalStore(controller.subscribe, controller.getState, controller.getState)
   const root = useRef<HTMLElementTagNameMap['div']>(null)
 
   useEffect(() => controller.setColors(props.colors), [controller, props.colors])

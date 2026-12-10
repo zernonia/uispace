@@ -1,7 +1,7 @@
 // Generated from registry/pro/dna-helix/dna-helix.spec.mjs: edit the spec, then run `pnpm generate`.
 // A double helix of glossy beads and rungs; the pointer tilts it and holding unwinds it.
 // Content: children of <uv-dna-helix>
-import { afterNextRender, ChangeDetectorRef, Component, contentChild, DestroyRef, ElementRef, effect, inject, input, output, signal, TemplateRef } from '@angular/core'
+import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
 import { createDnaHelix } from '@uiverse/pro/dna-helix'
 

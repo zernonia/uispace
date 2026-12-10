@@ -1,7 +1,7 @@
 'use client'
 // Generated from registry/lightbox/lightbox.spec.mjs: edit the spec, then run `pnpm generate`.
 // A grid of photos; one opens by growing out of its tile, and drags away to shrink back into it.
-import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from 'react'
+import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties } from 'react'
 import { flushSync } from 'react-dom'
 import { createLightbox, type LightboxItem } from '@uiverse/core/lightbox'
 

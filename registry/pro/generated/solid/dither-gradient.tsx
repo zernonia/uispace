@@ -1,6 +1,6 @@
 // Generated from registry/pro/dither-gradient/dither-gradient.spec.mjs: edit the spec, then run `pnpm generate`.
 // A glowing gradient through an 8x8 ordered dither in retro pixels; the pointer is a spotlight.
-import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
+import { createEffect, createSignal, onSettled } from 'solid-js'
 import type { JSX } from '@solidjs/web'
 import { createDitherGradient } from '@uiverse/pro/dither-gradient'
 

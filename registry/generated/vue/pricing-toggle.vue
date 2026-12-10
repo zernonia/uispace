@@ -32,7 +32,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <section data-slot="pricing-toggle" data-block ref="root">
+  <section data-slot="pricing-toggle" data-block="" ref="root">
     <header data-slot="block-head"><h2>{{ state.title }}</h2><p>{{ state.subtitle }}</p></header>
     <div data-slot="pricing-toggle-switch" role="radiogroup" aria-label="Billing period" :data-yearly="state.yearly ? '' : undefined">
       <span data-slot="pricing-toggle-pill" aria-hidden="true"></span>

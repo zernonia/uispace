@@ -1,7 +1,7 @@
 'use client'
 // Generated from registry/blog-featured/blog-featured.spec.mjs: edit the spec, then run `pnpm generate`.
 // A blog front page: one post featured large beside the next few; choosing a side post brings it to the front with a cross-fade.
-import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from 'react'
+import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties } from 'react'
 import { createBlogFeatured, type FeaturedPost } from '@uiverse/core/blocks/blog-featured'
 
 export interface BlogFeaturedProps {

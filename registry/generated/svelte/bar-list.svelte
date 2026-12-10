@@ -1,7 +1,7 @@
 <script lang="ts">
   // Generated from registry/bar-list/bar-list.spec.mjs: edit the spec, then run `pnpm generate`.
   // Ranked rows (pages, sources, countries) with a bar behind each label: bars grow in one after another and ease to new widths, with a button for the rest.
-  import { onMount, untrack, type Snippet } from 'svelte'
+  import { onMount, untrack } from 'svelte'
   import { createBarList, type BarListItem } from '@uiverse/core/bar-list'
 
   let { data, limit, valueLabel, format }: {
@@ -17,8 +17,8 @@
     valueLabel: untrack(() => valueLabel),
     format: untrack(() => format),
   })
-  let state = $state.raw(controller.getState())
-  const unsubscribe = controller.subscribe(() => (state = controller.getState()))
+  let view = $state.raw(controller.getState())
+  const unsubscribe = controller.subscribe(() => (view = controller.getState()))
   let root: HTMLElement
 
   $effect(() => controller.setData(data))
@@ -35,8 +35,8 @@
 </script>
 
 <figure data-slot="bar-list" bind:this={root}>
-  <ol data-slot="bar-list-rows" aria-label={'Ranked by ' + state.valueLabel}>
-    {#each state.rows as r (r.id)}
+  <ol data-slot="bar-list-rows" aria-label={'Ranked by ' + view.valueLabel}>
+    {#each view.rows as r (r.id)}
       <li data-slot="bar-list-row" style:--w={r.width} style:--i={r.index}>
         <span data-slot="bar-list-bar" aria-hidden="true"></span>
         <span data-slot="bar-list-label">
@@ -49,7 +49,7 @@
       </li>
     {/each}
   </ol>
-  {#if state.more}
-    <button type="button" data-slot="bar-list-more" onclick={() => controller.showAll()}>{state.rest}</button>
+  {#if view.more}
+    <button type="button" data-slot="bar-list-more" onclick={() => controller.showAll()}>{view.rest}</button>
   {/if}
 </figure>

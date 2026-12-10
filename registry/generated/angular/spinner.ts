@@ -1,7 +1,7 @@
 // Generated from registry/spinner/spinner.spec.mjs: edit the spec, then run `pnpm generate`.
 // A loading indicator, announced to screen readers by its label.
 
-import { afterNextRender, ChangeDetectorRef, Component, contentChild, DestroyRef, ElementRef, effect, inject, input, output, signal, TemplateRef } from '@angular/core'
+import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
 import { createSpinner } from '@uiverse/core/spinner'
 

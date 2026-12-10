@@ -1,6 +1,6 @@
 // Generated from registry/pro/ink-smoke/ink-smoke.spec.mjs: edit the spec, then run `pnpm generate`.
 // Coloured ink curling through water from folded noise; the pointer stirs it, holding pours more.
-import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
+import { createEffect, createSignal, onSettled } from 'solid-js'
 import type { JSX } from '@solidjs/web'
 import { createInkSmoke } from '@uiverse/pro/ink-smoke'
 

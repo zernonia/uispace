@@ -1,8 +1,8 @@
 <script lang="ts">
   // Generated from registry/settings-list/settings-list.spec.mjs: edit the spec, then run `pnpm generate`.
   // A settings list of switches and choices in groups, each change confirmed with a small “Saved” that fades in beside it.
-  import { onMount, untrack, type Snippet } from 'svelte'
-  import { createSettingsList, type SettingsGroup, type Setting } from '@uiverse/core/settings-list'
+  import { onMount, untrack } from 'svelte'
+  import { createSettingsList, type SettingsGroup } from '@uiverse/core/settings-list'
 
   let { groups, onchange }: {
     groups: SettingsGroup[]
@@ -13,8 +13,8 @@
     groups: untrack(() => groups),
     onChange: (event) => onchange?.(event),
   })
-  let state = $state.raw(controller.getState())
-  const unsubscribe = controller.subscribe(() => (state = controller.getState()))
+  let view = $state.raw(controller.getState())
+  const unsubscribe = controller.subscribe(() => (view = controller.getState()))
   let root: HTMLElement
 
   $effect(() => controller.setGroups(groups))
@@ -28,7 +28,7 @@
 </script>
 
 <div data-slot="settings-list" bind:this={root}>
-  {#each state.groups as g (g.id)}
+  {#each view.groups as g (g.id)}
     <section data-slot="settings-list-group">
       <h4>{g.label}</h4>
       {#each g.items as s (s.id)}

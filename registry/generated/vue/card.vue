@@ -1,7 +1,7 @@
 <script setup lang="ts">
 // Generated from registry/card/card.spec.mjs: edit the spec, then run `pnpm generate`.
 // A surface with a header (title, description, action), content and a footer.
-import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
+import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef } from 'vue'
 import { createCard } from '@uiverse/core/card'
 
 const props = defineProps<{  }>()

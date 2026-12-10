@@ -1,6 +1,6 @@
 // Generated from registry/pro/plasma-ball/plasma-ball.spec.mjs: edit the spec, then run `pnpm generate`.
 // A glass globe of lightning tendrils; one reaches for the pointer and holding makes them crackle.
-import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
+import { createEffect, createSignal, onSettled } from 'solid-js'
 import type { JSX } from '@solidjs/web'
 import { createPlasmaBall } from '@uiverse/pro/plasma-ball'
 

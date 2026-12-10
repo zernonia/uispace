@@ -1,7 +1,7 @@
 <script lang="ts">
   // Generated from registry/stat-card/stat-card.spec.mjs: edit the spec, then run `pnpm generate`.
   // A stat card: a figure, its change against the last period coloured by whether up is good, and a sparkline that draws itself in.
-  import { onMount, untrack, type Snippet } from 'svelte'
+  import { onMount, untrack } from 'svelte'
   import { createStatCard } from '@uiverse/core/stat-card'
 
   let { label, value, previous, format, currency, points, better, period }: {
@@ -25,8 +25,8 @@
     better: untrack(() => better),
     period: untrack(() => period),
   })
-  let state = $state.raw(controller.getState())
-  const unsubscribe = controller.subscribe(() => (state = controller.getState()))
+  let view = $state.raw(controller.getState())
+  const unsubscribe = controller.subscribe(() => (view = controller.getState()))
   let root: HTMLElement
 
   $effect(() => controller.setLabel(label))
@@ -46,15 +46,15 @@
   })
 </script>
 
-<article data-slot="stat-card" bind:this={root} data-visible={state.visible ? '' : undefined} data-tone={state.tone}>
-  <p data-slot="stat-card-label">{state.label}</p>
-  <p data-slot="stat-card-value">{state.display}</p>
-  <p data-slot="stat-card-delta" data-dir={state.dir} aria-label={state.deltaText}>
-    <b aria-hidden="true">{state.delta}</b>
-    <span aria-hidden="true">{state.period}</span>
+<article data-slot="stat-card" bind:this={root} data-visible={view.visible ? '' : undefined} data-tone={view.tone}>
+  <p data-slot="stat-card-label">{view.label}</p>
+  <p data-slot="stat-card-value">{view.display}</p>
+  <p data-slot="stat-card-delta" data-dir={view.dir} aria-label={view.deltaText}>
+    <b aria-hidden="true">{view.delta}</b>
+    <span aria-hidden="true">{view.period}</span>
   </p>
   <svg data-slot="stat-card-spark" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true">
-    <path data-slot="stat-card-area" d={state.area}></path>
-    <path data-slot="stat-card-line" pathLength="1" d={state.line}></path>
+    <path data-slot="stat-card-area" d={view.area}></path>
+    <path data-slot="stat-card-line" pathLength="1" d={view.line}></path>
   </svg>
 </article>

@@ -1,6 +1,6 @@
 // Generated from registry/flip-clock/flip-clock.spec.mjs: edit the spec, then run `pnpm generate`.
 // Split-flap digits for the time (or a countdown); each digit flips down when it changes.
-import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
+import { createEffect, createSignal, For, onSettled } from 'solid-js'
 import type { JSX } from '@solidjs/web'
 import { createFlipClock } from '@uiverse/core/flip-clock'
 

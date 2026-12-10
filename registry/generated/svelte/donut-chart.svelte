@@ -1,7 +1,7 @@
 <script lang="ts">
   // Generated from registry/donut-chart/donut-chart.spec.mjs: edit the spec, then run `pnpm generate`.
   // Segments that sweep in around a ring; point at one, or its legend entry, to lift it and see its share in the middle.
-  import { onMount, untrack, type Snippet } from 'svelte'
+  import { onMount, untrack } from 'svelte'
   import { createDonutChart, type DonutDatum } from '@uiverse/core/donut-chart'
 
   let { data, label, format }: {
@@ -15,8 +15,8 @@
     label: untrack(() => label),
     format: untrack(() => format),
   })
-  let state = $state.raw(controller.getState())
-  const unsubscribe = controller.subscribe(() => (state = controller.getState()))
+  let view = $state.raw(controller.getState())
+  const unsubscribe = controller.subscribe(() => (view = controller.getState()))
   let root: HTMLElement
 
   $effect(() => controller.setData(data))
@@ -33,16 +33,16 @@
 
 <figure data-slot="donut-chart" bind:this={root}>
   <div data-slot="donut-chart-ring">
-    <svg viewBox="0 0 100 100" role="img" aria-label={state.summary}>
+    <svg viewBox="0 0 100 100" role="img" aria-label={view.summary}>
       <circle data-slot="donut-chart-track" cx="50" cy="50" r="40"></circle>
-      {#each state.segments as seg (seg.id)}
+      {#each view.segments as seg (seg.id)}
         <circle data-slot="donut-chart-segment" role="presentation" cx="50" cy="50" r="40" stroke-dasharray={seg.dash} stroke-dashoffset={seg.offset} data-active={seg.active ? '' : undefined} data-dim={seg.dim ? '' : undefined} onpointerenter={() => controller.focus(seg.id)} onpointerleave={() => controller.focus(null)} style:--seg-color={seg.color}></circle>
       {/each}
     </svg>
-    <div data-slot="donut-chart-center" aria-hidden="true"><b>{state.center}</b><small>{state.caption}</small></div>
+    <div data-slot="donut-chart-center" aria-hidden="true"><b>{view.center}</b><small>{view.caption}</small></div>
   </div>
   <ul data-slot="donut-chart-legend">
-    {#each state.segments as seg (seg.id)}
+    {#each view.segments as seg (seg.id)}
       <li>
         <button type="button" data-slot="donut-chart-key" data-dim={seg.dim ? '' : undefined} onpointerenter={() => controller.focus(seg.id)} onpointerleave={() => controller.focus(null)} onfocus={() => controller.focus(seg.id)} onblur={() => controller.focus(null)} style:--seg-color={seg.color}>
           <i aria-hidden="true"></i>

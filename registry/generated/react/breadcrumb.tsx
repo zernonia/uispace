@@ -1,7 +1,7 @@
 'use client'
 // Generated from registry/breadcrumb/breadcrumb.spec.mjs: edit the spec, then run `pnpm generate`.
 // A trail of links to the current page; long trails fold their middle into an ellipsis.
-import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from 'react'
+import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
 import { createBreadcrumb, type Crumb } from '@uiverse/core/breadcrumb'
 
 export interface BreadcrumbProps {

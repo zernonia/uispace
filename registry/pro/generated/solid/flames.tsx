@@ -1,6 +1,6 @@
 // Generated from registry/pro/flames/flames.spec.mjs: edit the spec, then run `pnpm generate`.
 // A fire licking up from the bottom edge to a white-hot core; it leans toward the pointer, holding stokes it.
-import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
+import { createEffect, createSignal, onSettled } from 'solid-js'
 import type { JSX } from '@solidjs/web'
 import { createFlames } from '@uiverse/pro/flames'
 

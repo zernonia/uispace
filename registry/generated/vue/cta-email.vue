@@ -30,7 +30,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <section data-slot="cta-email" data-block ref="root" :data-done="state.done ? '' : undefined">
+  <section data-slot="cta-email" data-block="" ref="root" :data-done="state.done ? '' : undefined">
     <div data-slot="cta-email-panel">
       <h2>{{ state.title }}</h2>
       <p>{{ state.subtitle }}</p>

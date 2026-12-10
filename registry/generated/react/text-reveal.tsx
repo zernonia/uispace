@@ -1,7 +1,7 @@
 'use client'
 // Generated from registry/text-reveal/text-reveal.spec.mjs: edit the spec, then run `pnpm generate`.
 // Text that rises into place word by word (or letter by letter) when it scrolls into view, and again when it changes.
-import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from 'react'
+import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties } from 'react'
 import { createTextReveal } from '@uiverse/core/text-reveal'
 
 export interface TextRevealProps {

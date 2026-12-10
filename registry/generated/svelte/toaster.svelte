@@ -1,7 +1,7 @@
 <script lang="ts">
   // Generated from registry/toaster/toaster.spec.mjs: edit the spec, then run `pnpm generate`.
   // Stacked toasts: older ones tuck behind the newest, hovering fans them out and pauses their timers, and each swipes away sideways. Call toast({ title }) from anywhere.
-  import { onMount, untrack, type Snippet } from 'svelte'
+  import { onMount, untrack } from 'svelte'
   import { createToaster, type ToastStore } from '@uiverse/core/toaster'
 
   let { store }: {
@@ -11,8 +11,8 @@
   const controller = createToaster({
     store: untrack(() => store),
   })
-  let state = $state.raw(controller.getState())
-  const unsubscribe = controller.subscribe(() => (state = controller.getState()))
+  let view = $state.raw(controller.getState())
+  const unsubscribe = controller.subscribe(() => (view = controller.getState()))
   let root: HTMLElement
 
   $effect(() => controller.setStore(store))
@@ -25,8 +25,8 @@
   })
 </script>
 
-<section data-slot="toaster" aria-label="Notifications" aria-live="polite" bind:this={root} data-expanded={state.expanded ? '' : undefined}>
-  {#each state.toasts as item (item.id)}
+<section data-slot="toaster" aria-label="Notifications" aria-live="polite" bind:this={root} data-expanded={view.expanded ? '' : undefined}>
+  {#each view.toasts as item (item.id)}
     <div data-slot="toaster-toast" role="status" data-toast-id={item.id} data-leaving={item.leaving ? '' : undefined}>
       <div data-slot="toaster-toast-title">{item.title}</div>
       {#if item.description}

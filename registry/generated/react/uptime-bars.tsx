@@ -1,8 +1,8 @@
 'use client'
 // Generated from registry/uptime-bars/uptime-bars.spec.mjs: edit the spec, then run `pnpm generate`.
 // A status page’s uptime: a bar per day per service that rises in one after another and tells its day and state on hover or focus.
-import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from 'react'
-import { createUptimeBars, type Service, type Day } from '@uiverse/core/uptime-bars'
+import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties } from 'react'
+import { createUptimeBars, type Service } from '@uiverse/core/uptime-bars'
 
 export interface UptimeBarsProps {
   services: Service[]

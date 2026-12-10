@@ -1,7 +1,7 @@
 <script lang="ts">
   // Generated from registry/card/card.spec.mjs: edit the spec, then run `pnpm generate`.
   // A surface with a header (title, description, action), content and a footer.
-  import { onMount, untrack, type Snippet } from 'svelte'
+  import { onMount, type Snippet } from 'svelte'
   import { createCard } from '@uiverse/core/card'
 
   let { title, description, action, children, footer }: {
@@ -14,8 +14,8 @@
 
   const controller = createCard({
   })
-  let state = $state.raw(controller.getState())
-  const unsubscribe = controller.subscribe(() => (state = controller.getState()))
+  let view = $state.raw(controller.getState())
+  const unsubscribe = controller.subscribe(() => (view = controller.getState()))
   let root: HTMLElement
 
   onMount(() => {

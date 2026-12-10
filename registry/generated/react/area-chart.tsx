@@ -1,7 +1,7 @@
 'use client'
 // Generated from registry/area-chart/area-chart.spec.mjs: edit the spec, then run `pnpm generate`.
 // Series as soft areas, stacked or overlapping: they grow from the baseline, morph to new data, hide from the legend, and a crosshair glides between points.
-import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from 'react'
+import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties } from 'react'
 import { createAreaChart, type ChartSeries, type ChartRow } from '@uiverse/core/area-chart'
 
 export interface AreaChartProps {

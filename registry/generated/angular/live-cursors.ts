@@ -1,7 +1,7 @@
 // Generated from registry/live-cursors/live-cursors.spec.mjs: edit the spec, then run `pnpm generate`.
 // Live cursors: teammates’ pointers drift over a shared canvas with their names, gliding on springs to wherever they look next; yours gets a label when you move in.
 // Content: children of <uv-live-cursors>
-import { afterNextRender, ChangeDetectorRef, Component, contentChild, DestroyRef, ElementRef, effect, inject, input, output, signal, TemplateRef } from '@angular/core'
+import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
 import { createLiveCursors, type Peer } from '@uiverse/core/live-cursors'
 

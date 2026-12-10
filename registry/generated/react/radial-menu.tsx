@@ -1,7 +1,7 @@
 'use client'
 // Generated from registry/radial-menu/radial-menu.spec.mjs: edit the spec, then run `pnpm generate`.
 // A round button that fans its actions out in an arc, one after another.
-import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from 'react'
+import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties } from 'react'
 import { createRadialMenu, type RadialItem } from '@uiverse/core/radial-menu'
 
 export interface RadialMenuProps {

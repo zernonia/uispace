@@ -1,7 +1,7 @@
 // Generated from registry/testimonials-grid/testimonials-grid.spec.mjs: edit the spec, then run `pnpm generate`.
 // A wall of reviews in staggered columns, each with its stars; a button brings in the rest, rising into place one by one.
 
-import { afterNextRender, ChangeDetectorRef, Component, contentChild, DestroyRef, ElementRef, effect, inject, input, output, signal, TemplateRef } from '@angular/core'
+import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
 import { createTestimonialsGrid, type Review } from '@uiverse/core/blocks/testimonials-grid'
 

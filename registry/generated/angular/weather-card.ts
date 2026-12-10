@@ -1,7 +1,7 @@
 // Generated from registry/weather-card/weather-card.spec.mjs: edit the spec, then run `pnpm generate`.
 // A weather card with an animated sky (turning sun, falling rain, drifting snow), the temperature in °C or °F, and the next hours with a bar for how warm each is.
 
-import { afterNextRender, ChangeDetectorRef, Component, contentChild, DestroyRef, ElementRef, effect, inject, input, output, signal, TemplateRef } from '@angular/core'
+import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
 import { createWeatherCard, type Sky, type WeatherHour } from '@uiverse/core/weather-card'
 

@@ -1,7 +1,7 @@
 <script lang="ts">
   // Generated from registry/agenda/agenda.spec.mjs: edit the spec, then run `pnpm generate`.
   // A day agenda: events placed on an hour grid by their times, a line for now, and the chosen event lifted with its details.
-  import { onMount, untrack, type Snippet } from 'svelte'
+  import { onMount, untrack } from 'svelte'
   import { createAgenda, type AgendaEvent } from '@uiverse/core/agenda'
 
   let { events, day, from, to, now, onselect }: {
@@ -21,8 +21,8 @@
     now: untrack(() => now),
     onSelect: (event) => onselect?.(event),
   })
-  let state = $state.raw(controller.getState())
-  const unsubscribe = controller.subscribe(() => (state = controller.getState()))
+  let view = $state.raw(controller.getState())
+  const unsubscribe = controller.subscribe(() => (view = controller.getState()))
   let root: HTMLElement
 
   $effect(() => controller.setEvents(events))
@@ -40,15 +40,15 @@
 </script>
 
 <section data-slot="agenda" bind:this={root}>
-  <header data-slot="agenda-head"><h3>{state.day}</h3><small>{state.count}</small></header>
+  <header data-slot="agenda-head"><h3>{view.day}</h3><small>{view.count}</small></header>
   <div data-slot="agenda-grid">
-    {#each state.hours as h (h.id)}
+    {#each view.hours as h (h.id)}
       <span data-slot="agenda-hour" style:--top={h.top}>{h.label}</span>
     {/each}
-    {#if state.hasNow}
-      <span data-slot="agenda-now" aria-hidden="true" style:--top={state.now}><i>{state.nowLabel}</i></span>
+    {#if view.hasNow}
+      <span data-slot="agenda-now" aria-hidden="true" style:--top={view.now}><i>{view.nowLabel}</i></span>
     {/if}
-    {#each state.events as e (e.id)}
+    {#each view.events as e (e.id)}
       <button type="button" data-slot="agenda-event" data-tone={e.tone} aria-pressed={e.on ? 'true' : 'false'} onclick={() => controller.select(e.id)} style:--top={e.top} style:--h={e.height} style:--i={e.i}>
         <b>{e.title}</b>
         <small>

@@ -1,7 +1,7 @@
 'use client'
 // Generated from registry/voxel-wave/voxel-wave.spec.mjs: edit the spec, then run `pnpm generate`.
 // A field of little cubes rising and falling in a wave; cubes jump under the pointer and a click rolls a ripple outward.
-import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from 'react'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { createVoxelWave } from '@uiverse/scenes/voxel-wave'
 
 export interface VoxelWaveProps {
@@ -13,7 +13,6 @@ export interface VoxelWaveProps {
 
 export function VoxelWave(props: VoxelWaveProps) {
   const [controller] = useState(() => createVoxelWave({ colors: props.colors, speed: props.speed }))
-  const state = useSyncExternalStore(controller.subscribe, controller.getState, controller.getState)
   const root = useRef<HTMLElementTagNameMap['div']>(null)
 
   useEffect(() => controller.setColors(props.colors), [controller, props.colors])

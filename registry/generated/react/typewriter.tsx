@@ -1,7 +1,7 @@
 'use client'
 // Generated from registry/typewriter/typewriter.spec.mjs: edit the spec, then run `pnpm generate`.
 // Types a phrase, pauses, deletes it and types the next, with a blinking caret.
-import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from 'react'
+import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
 import { createTypewriter } from '@uiverse/core/typewriter'
 
 export interface TypewriterProps {

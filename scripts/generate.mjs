@@ -22,6 +22,13 @@ const BOOLEAN = new Set(['disabled', 'hidden', 'checked', 'inert', 'multiple', '
 const indent = (s, n) => s.split('\n').map((l) => (l ? ' '.repeat(n) + l : l)).join('\n')
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
 const attrEsc = (s) => esc(s).replace(/"/g, '&quot;')
+// A Vue expression in a quoted attribute: the compiler decodes entities but type-checkers
+// (vue-tsc) read them literally, so `&&` stays as written; a double quote becomes a single one.
+const exprEsc = (s) => {
+  if (!s.includes('"')) return s
+  if (s.includes("'")) throw new Error(`Vue expression with both quote kinds: ${s}`)
+  return s.replace(/"/g, "'")
+}
 const header = (spec) => `Generated from ${spec.source}: edit the spec, then run \`pnpm generate\`.`
 
 /** Split element props into static attributes, bindings, events, CSS variables and the ref. */
@@ -155,21 +162,21 @@ function vue(spec) {
     literal: (s) => esc(s).replace(/\{\{/g, '{ {'),
     text: (e) => `{{ ${e} }}`,
     attrs: (p) => [
-      ...p.attrs.map(([k, v]) => (v === '' ? k : `${k}="${attrEsc(v)}"`)),
+      ...p.attrs.map(([k, v]) => (v === '' && BOOLEAN.has(k) ? k : `${k}="${attrEsc(v)}"`)),
       ...(p.ref ? [`ref="${p.ref}"`] : []),
-      ...p.binds.map(([k, v]) => `:${k}="${attrEsc(v)}"`),
-      ...p.events.map(([k, v]) => `@${k}="${attrEsc(v)}"`),
-      ...(p.vars.length ? [`:style="{ ${p.vars.map(([k, v]) => `'${k}': ${attrEsc(v)}`).join(', ')} }"`] : []),
+      ...p.binds.map(([k, v]) => `:${k}="${exprEsc(v)}"`),
+      ...p.events.map(([k, v]) => `@${k}="${exprEsc(v)}"`),
+      ...(p.vars.length ? [`:style="{ ${p.vars.map(([k, v]) => `'${k}': ${exprEsc(v)}`).join(', ')} }"`] : []),
     ],
     each: (n) => markup(n.body, f).replace(/^<([\w.-]+)/, `<$1 v-for="${n.item} in ${n.list}" :key="${n.key}"`),
     when: (n) => n.then.length === 1 && n.then[0].t === 'el' && !n.else.length
-      ? markup(n.then[0], f).replace(/^<([\w.-]+)/, `<$1 v-if="${attrEsc(n.cond)}"`)
-      : `<template v-if="${attrEsc(n.cond)}">\n${indent(children(n.then, f), 2)}\n</template>` +
+      ? markup(n.then[0], f).replace(/^<([\w.-]+)/, `<$1 v-if="${exprEsc(n.cond)}"`)
+      : `<template v-if="${exprEsc(n.cond)}">\n${indent(children(n.then, f), 2)}\n</template>` +
       (n.else.length ? `\n<template v-else>\n${indent(children(n.else, f), 2)}\n</template>` : ''),
     slot: (n) => `<slot${n.name === 'default' ? '' : ` name="${n.name}"`}${n.arg ? ` :${slotOf(spec, n.name).arg.name}="${n.arg}"` : ''}>\n${indent(children(n.fallback, f), 2)}\n</slot>`,
     use: (n) => {
       const p = useParts(n)
-      return `<${n.component.name} ${[...p.attrs.map(([k, v]) => `${kebab(k)}="${attrEsc(v)}"`), ...p.binds.map(([k, v]) => `:${kebab(k)}="${attrEsc(v)}"`)].join(' ')} />`
+      return `<${n.component.name} ${[...p.attrs.map(([k, v]) => `${kebab(k)}="${attrEsc(v)}"`), ...p.binds.map(([k, v]) => `:${kebab(k)}="${exprEsc(v)}"`)].join(' ')} />`
     },
   }
   const types = spec.controller.types
@@ -213,7 +220,7 @@ function svelte(spec) {
     literal: (s) => esc(s).replace(/[{}]/g, (c) => (c === '{' ? '&#123;' : '&#125;')),
     text: (e) => `{${e}}`,
     attrs: (p) => [
-      ...p.attrs.map(([k, v]) => (v === '' ? k : `${k}="${attrEsc(v)}"`)),
+      ...p.attrs.map(([k, v]) => (v === '' && BOOLEAN.has(k) ? k : `${k}="${attrEsc(v)}"`)),
       ...(p.ref ? [`bind:this={${p.ref}}`] : []),
       ...p.binds.map(([k, v]) => `${k}={${v}}`),
       ...p.events.map(([k, v]) => `on${k}={() => ${v}}`),
@@ -564,7 +571,32 @@ export function define${N}(tag = 'uv-${spec.slug}') {
 // ---------------------------------------------------------------- run
 
 /** Drop the blank lines empty lists leave behind (no events, no slots, …). */
-const tidy = (code) => code
+// Each emitter imports its framework's full toolkit; keep only what the file uses, so copied
+// files pass strict checks such as noUnusedLocals.
+const FRAMEWORK_MODULES = ['react', 'vue', 'svelte', 'solid-js', 'solid-js/web', '@angular/core']
+const pruneImports = (code) => code.replace(/^(\s*)import \{([^}]*)\} from '([^']+)'\n/gm, (line, pad, names, from) => {
+  const rest = code.replace(line, '')
+  const framework = FRAMEWORK_MODULES.includes(from)
+  // From a framework, any name; from elsewhere, only type imports (a value import may matter).
+  const kept = names.split(',').map((n) => n.trim()).filter(Boolean).filter((n) => {
+    if (!framework && !/^type\s/.test(n)) return true
+    const id = n.replace(/^type\s+/, '').split(/\s+as\s+/).pop()
+    return new RegExp(`\\b${id}\\b`).test(rest)
+  })
+  return kept.length ? `${pad}import { ${kept.join(', ')} } from '${from}'\n` : ''
+})
+
+// A component that never reads its state needs no subscription to it.
+const pruneState = (code) => {
+  const line = code.match(/^[ \t]*const state = useSyncExternalStore\([^\n]*\n/m)?.[0]
+  return line && !/\bstate(\?\.|\.|\[)/.test(code.replace(line, '')) ? code.replace(line, '') : code
+}
+
+// Svelte 5: a variable named `state` makes `$state` read as that store's value in type
+// checkers (svelte-check), so the Svelte files call their snapshot `view`.
+const renameSvelteState = (code) => code.replace(/(?<![\w$.'"-])state(?=\s*(?:\.|\?\.|\[|=|\)))/g, 'view')
+
+const tidy = (code) => pruneImports(pruneState(code))
   .replace(/^[ \t]+$/gm, '')
   .replace(/\n\n+(?=[ \t]*[}\]])/g, '\n')
   .replace(/\n{3,}/g, '\n\n')
@@ -582,7 +614,7 @@ for (const [base, target] of [[registry, out], [join(registry, 'pro'), join(regi
     spec.source = relative(root, join(base, slug, `${slug}.spec.mjs`))
     for (const [fw, [emit, ext]] of Object.entries(EMITTERS)) {
       mkdirSync(join(target, fw), { recursive: true })
-      writeFileSync(join(target, fw, `${slug}.${ext}`), tidy(emit(spec)))
+      writeFileSync(join(target, fw, `${slug}.${ext}`), tidy(fw === 'svelte' ? renameSvelteState(emit(spec)) : emit(spec)))
     }
     total++
   }

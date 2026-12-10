@@ -1,7 +1,7 @@
 <script lang="ts">
   // Generated from registry/password-strength/password-strength.spec.mjs: edit the spec, then run `pnpm generate`.
   // A new-password field scored as it is typed: a four-part meter fills and changes colour, and each rule ticks off once met.
-  import { onMount, untrack, type Snippet } from 'svelte'
+  import { onMount, untrack } from 'svelte'
   import { createPasswordStrength } from '@uiverse/core/password-strength'
 
   let { label, minLength, onscore }: {
@@ -15,8 +15,8 @@
     minLength: untrack(() => minLength),
     onScore: (event) => onscore?.(event),
   })
-  let state = $state.raw(controller.getState())
-  const unsubscribe = controller.subscribe(() => (state = controller.getState()))
+  let view = $state.raw(controller.getState())
+  const unsubscribe = controller.subscribe(() => (view = controller.getState()))
   let root: HTMLElement
 
   $effect(() => controller.setLabel(label))
@@ -30,22 +30,22 @@
   })
 </script>
 
-<div data-slot="password-strength" bind:this={root} data-score={state.score}>
+<div data-slot="password-strength" bind:this={root} data-score={view.score}>
   <label data-slot="password-strength-label">
-    {state.label}
+    {view.label}
     <span data-slot="password-strength-field">
-      <input data-slot="password-strength-input" autocomplete="new-password" type={state.type} />
-      <button type="button" data-slot="password-strength-reveal" aria-label={state.toggle} aria-pressed={state.shown ? 'true' : 'false'} onclick={() => controller.reveal()}></button>
+      <input data-slot="password-strength-input" autocomplete="new-password" type={view.type} />
+      <button type="button" data-slot="password-strength-reveal" aria-label={view.toggle} aria-pressed={view.shown ? 'true' : 'false'} onclick={() => controller.reveal()}></button>
     </span>
   </label>
   <div data-slot="password-strength-meter" aria-hidden="true">
-    {#each state.segments as s (s.id)}
+    {#each view.segments as s (s.id)}
       <i data-on={s.on ? '' : undefined}></i>
     {/each}
   </div>
-  <p data-slot="password-strength-word" aria-live="polite">{state.word}</p>
+  <p data-slot="password-strength-word" aria-live="polite">{view.word}</p>
   <ul data-slot="password-strength-rules">
-    {#each state.rules as r (r.id)}
+    {#each view.rules as r (r.id)}
       <li data-met={r.met ? '' : undefined} style:--i={r.i}>{r.text}</li>
     {/each}
   </ul>

@@ -1,7 +1,7 @@
 <script lang="ts">
   // Generated from registry/team-members/team-members.spec.mjs: edit the spec, then run `pnpm generate`.
   // The team as cards dealt in one after another; each flips over to say what the person does and where they are.
-  import { onMount, untrack, type Snippet } from 'svelte'
+  import { onMount, untrack } from 'svelte'
   import { createTeamMembers, type Person } from '@uiverse/core/blocks/team-members'
 
   let { heading, subheading, people }: {
@@ -15,8 +15,8 @@
     subheading: untrack(() => subheading),
     people: untrack(() => people),
   })
-  let state = $state.raw(controller.getState())
-  const unsubscribe = controller.subscribe(() => (state = controller.getState()))
+  let view = $state.raw(controller.getState())
+  const unsubscribe = controller.subscribe(() => (view = controller.getState()))
   let root: HTMLElement
 
   $effect(() => controller.setHeading(heading))
@@ -31,10 +31,10 @@
   })
 </script>
 
-<section data-slot="team-members" data-block bind:this={root} data-visible={state.visible ? '' : undefined}>
-  <header data-slot="block-head"><h2>{state.heading}</h2><p>{state.subheading}</p></header>
+<section data-slot="team-members" data-block="" bind:this={root} data-visible={view.visible ? '' : undefined}>
+  <header data-slot="block-head"><h2>{view.heading}</h2><p>{view.subheading}</p></header>
   <ul data-slot="team-members-grid">
-    {#each state.people as x (x.id)}
+    {#each view.people as x (x.id)}
       <li data-slot="team-members-card" data-flipped={x.flipped ? '' : undefined} style:--i={x.i} style:--hue={x.hue}>
         <button type="button" aria-pressed={x.flipped ? 'true' : 'false'} aria-label={x.label} onclick={() => controller.flip(x.id)}>
           <span data-slot="team-members-front">

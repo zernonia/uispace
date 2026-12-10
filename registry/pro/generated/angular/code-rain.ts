@@ -1,7 +1,7 @@
 // Generated from registry/pro/code-rain/code-rain.spec.mjs: edit the spec, then run `pnpm generate`.
 // Columns of flickering glyphs falling, each led by a bright head; columns near the pointer glow, holding floods it.
 // Content: children of <uv-code-rain>
-import { afterNextRender, ChangeDetectorRef, Component, contentChild, DestroyRef, ElementRef, effect, inject, input, output, signal, TemplateRef } from '@angular/core'
+import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
 import { createCodeRain } from '@uiverse/pro/code-rain'
 

@@ -1,6 +1,6 @@
 // Generated from registry/rating-summary/rating-summary.spec.mjs: edit the spec, then run `pnpm generate`.
 // A ratings summary: the average with partly filled stars and a bar per star that grows in; choosing a bar filters the reviews by it.
-import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
+import { createEffect, createSignal, For, onSettled } from 'solid-js'
 import type { JSX } from '@solidjs/web'
 import { createRatingSummary } from '@uiverse/core/rating-summary'
 

@@ -1,4 +1,5 @@
 // Sidequest: a level editor's blog and changelog. Replace the posts and releases with yours.
+import type { Release } from '@uiverse/core/blocks/changelog-timeline'
 export const nav = [{ id: 'editor', label: 'Editor' }, { id: 'blog', label: 'Blog' }, { id: 'changelog', label: 'Changelog' }, { id: 'discord', label: 'Discord' }]
 
 export const posts = [
@@ -10,7 +11,7 @@ export const posts = [
   { id: 'p6', title: 'Exporting to Steam Deck, finally', excerpt: 'One button, a verified badge and the bug that only happened at 30% battery.', category: 'Engineering', date: '2026-10-19', minutes: 7, author: 'Dev Patel', hue: 260 },
 ]
 
-export const releases = [
+export const releases: Release[] = [
   { id: 'v32', version: 'v3.2', date: '2026-12-08', title: 'Multiplayer editing', tag: 'new', changes: ['Edit the same level with up to eight people', 'Cursors, follow mode and per-layer locks', 'Comments pinned to tiles'] },
   { id: 'v31', version: 'v3.1', date: '2026-11-25', title: 'Lua scripting leaves beta', tag: 'improved', changes: ['Breakpoints that pause the game loop', 'Autocomplete for every built-in', 'Scripts hot-reload while you play'] },
   { id: 'v302', version: 'v3.0.2', date: '2026-11-18', title: 'Tile painting fixes', tag: 'fixed', changes: ['Flood fill no longer leaks through diagonals', 'Undo after resize restores the old bounds'] },

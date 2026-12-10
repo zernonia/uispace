@@ -31,7 +31,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <footer data-slot="footer-newsletter" data-block ref="root" :data-visible="state.visible ? '' : undefined">
+  <footer data-slot="footer-newsletter" data-block="" ref="root" :data-visible="state.visible ? '' : undefined">
     <div data-slot="footer-newsletter-signup">
       <div>
         <h2>Get the monthly drop</h2>

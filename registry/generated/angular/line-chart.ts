@@ -1,7 +1,7 @@
 // Generated from registry/line-chart/line-chart.spec.mjs: edit the spec, then run `pnpm generate`.
 // A line that draws itself in over a soft area, with a crosshair and value that follow the pointer or the arrow keys.
 
-import { afterNextRender, ChangeDetectorRef, Component, contentChild, DestroyRef, ElementRef, effect, inject, input, output, signal, TemplateRef } from '@angular/core'
+import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
 import { createLineChart, type ChartDatum } from '@uiverse/core/line-chart'
 

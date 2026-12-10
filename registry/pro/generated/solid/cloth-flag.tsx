@@ -1,6 +1,6 @@
 // Generated from registry/pro/cloth-flag/cloth-flag.spec.mjs: edit the spec, then run `pnpm generate`.
 // A silk banner pinned to its pole, rippling in a wind the pointer sets; holding down gusts.
-import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
+import { createEffect, createSignal, onSettled } from 'solid-js'
 import type { JSX } from '@solidjs/web'
 import { createClothFlag } from '@uiverse/pro/cloth-flag'
 

@@ -1,7 +1,7 @@
 'use client'
 // Generated from registry/pro/point-wave/point-wave.spec.mjs: edit the spec, then run `pnpm generate`.
 // A sea of glowing points rolling in waves; a swell rises under the pointer and each click drops a spreading ring.
-import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from 'react'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { createPointWave } from '@uiverse/pro/point-wave'
 
 export interface PointWaveProps {
@@ -13,7 +13,6 @@ export interface PointWaveProps {
 
 export function PointWave(props: PointWaveProps) {
   const [controller] = useState(() => createPointWave({ colors: props.colors, speed: props.speed }))
-  const state = useSyncExternalStore(controller.subscribe, controller.getState, controller.getState)
   const root = useRef<HTMLElementTagNameMap['div']>(null)
 
   useEffect(() => controller.setColors(props.colors), [controller, props.colors])

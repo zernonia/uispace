@@ -2,7 +2,7 @@
 // A text field with addons inside its border: an icon, a prefix like https://, a unit or a button.
 // Slot "prefix": an element with slot="prefix"
 // Slot "suffix": an element with slot="suffix"
-import { afterNextRender, ChangeDetectorRef, Component, contentChild, DestroyRef, ElementRef, effect, inject, input, output, signal, TemplateRef } from '@angular/core'
+import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
 import { createInputGroup } from '@uiverse/core/input-group'
 

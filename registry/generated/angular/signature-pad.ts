@@ -1,7 +1,7 @@
 // Generated from registry/signature-pad/signature-pad.spec.mjs: edit the spec, then run `pnpm generate`.
 // Sign with a mouse, pen or finger: smoothed strokes that thin with speed and follow pen pressure; undo and clear.
 
-import { afterNextRender, ChangeDetectorRef, Component, contentChild, DestroyRef, ElementRef, effect, inject, input, output, signal, TemplateRef } from '@angular/core'
+import { afterNextRender, Component, DestroyRef, ElementRef, inject, output, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
 import { createSignaturePad } from '@uiverse/core/signature-pad'
 

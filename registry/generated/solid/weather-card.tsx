@@ -1,6 +1,6 @@
 // Generated from registry/weather-card/weather-card.spec.mjs: edit the spec, then run `pnpm generate`.
 // A weather card with an animated sky (turning sun, falling rain, drifting snow), the temperature in °C or °F, and the next hours with a bar for how warm each is.
-import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
+import { createEffect, createSignal, For, onSettled } from 'solid-js'
 import type { JSX } from '@solidjs/web'
 import { createWeatherCard, type Sky, type WeatherHour } from '@uiverse/core/weather-card'
 

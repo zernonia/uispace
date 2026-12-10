@@ -1,6 +1,6 @@
 // Generated from registry/pro/caustics/caustics.spec.mjs: edit the spec, then run `pnpm generate`.
 // The shifting web of light on a pool floor; the pointer drags a ripple through the water.
-import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
+import { createEffect, createSignal, onSettled } from 'solid-js'
 import type { JSX } from '@solidjs/web'
 import { createCaustics } from '@uiverse/pro/caustics'
 

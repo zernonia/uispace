@@ -1,7 +1,7 @@
 'use client'
 // Generated from registry/ripple-rings/ripple-rings.spec.mjs: edit the spec, then run `pnpm generate`.
 // A dark pool where every click drops a stone; rings spread, cross and catch the light.
-import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from 'react'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { createRippleRings } from '@uiverse/scenes/ripple-rings'
 
 export interface RippleRingsProps {
@@ -13,7 +13,6 @@ export interface RippleRingsProps {
 
 export function RippleRings(props: RippleRingsProps) {
   const [controller] = useState(() => createRippleRings({ colors: props.colors, speed: props.speed }))
-  const state = useSyncExternalStore(controller.subscribe, controller.getState, controller.getState)
   const root = useRef<HTMLElementTagNameMap['div']>(null)
 
   useEffect(() => controller.setColors(props.colors), [controller, props.colors])

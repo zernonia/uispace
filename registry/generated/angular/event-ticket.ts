@@ -1,7 +1,7 @@
 // Generated from registry/event-ticket/event-ticket.spec.mjs: edit the spec, then run `pnpm generate`.
 // An event ticket with a perforated stub that tears off and swings away, a scannable-looking pattern from its code and a gentle tilt under the pointer.
 
-import { afterNextRender, ChangeDetectorRef, Component, contentChild, DestroyRef, ElementRef, effect, inject, input, output, signal, TemplateRef } from '@angular/core'
+import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
 import { createEventTicket } from '@uiverse/core/event-ticket'
 

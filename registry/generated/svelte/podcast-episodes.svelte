@@ -1,7 +1,7 @@
 <script lang="ts">
   // Generated from registry/podcast-episodes/podcast-episodes.spec.mjs: edit the spec, then run `pnpm generate`.
   // A podcast’s episodes: the latest leads large, and playing one lights an equaliser on its cover while its progress bar runs.
-  import { onMount, untrack, type Snippet } from 'svelte'
+  import { onMount, untrack } from 'svelte'
   import { createPodcastEpisodes, type Episode } from '@uiverse/core/blocks/podcast-episodes'
 
   let { show, heading, episodes, onplay }: {
@@ -17,8 +17,8 @@
     episodes: untrack(() => episodes),
     onPlay: (event) => onplay?.(event),
   })
-  let state = $state.raw(controller.getState())
-  const unsubscribe = controller.subscribe(() => (state = controller.getState()))
+  let view = $state.raw(controller.getState())
+  const unsubscribe = controller.subscribe(() => (view = controller.getState()))
   let root: HTMLElement
 
   $effect(() => controller.setShow(show))
@@ -33,12 +33,12 @@
   })
 </script>
 
-<section data-slot="podcast-episodes" data-block bind:this={root} data-visible={state.visible ? '' : undefined}>
+<section data-slot="podcast-episodes" data-block="" bind:this={root} data-visible={view.visible ? '' : undefined}>
   <header data-slot="podcast-episodes-head">
-    <p data-slot="block-eyebrow">{state.show}</p>
-    <h2>{state.heading}</h2>
+    <p data-slot="block-eyebrow">{view.show}</p>
+    <h2>{view.heading}</h2>
   </header>
-  {#each state.lead as e (e.id)}
+  {#each view.lead as e (e.id)}
     <article data-slot="podcast-episodes-lead" data-playing={e.on ? '' : undefined} style:--hue={e.hue}>
       <div data-slot="podcast-episodes-cover">
         <b>{e.number}</b>
@@ -57,7 +57,7 @@
     </article>
   {/each}
   <ol data-slot="podcast-episodes-list">
-    {#each state.rest as e (e.id)}
+    {#each view.rest as e (e.id)}
       <li data-playing={e.on ? '' : undefined} style:--hue={e.hue} style:--i={e.i}>
         <div data-slot="podcast-episodes-thumb">
           <b>{e.number}</b>

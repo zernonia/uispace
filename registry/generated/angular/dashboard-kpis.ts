@@ -1,7 +1,7 @@
 // Generated from registry/dashboard-kpis/dashboard-kpis.spec.mjs: edit the spec, then run `pnpm generate`.
 // A row of metric cards for a dashboard: numbers count up as it appears, each with its change and a sparkline of the trend.
 
-import { afterNextRender, ChangeDetectorRef, Component, contentChild, DestroyRef, ElementRef, effect, inject, input, output, signal, TemplateRef } from '@angular/core'
+import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
 import { createDashboardKpis, type Kpi } from '@uiverse/core/blocks/dashboard-kpis'
 import { Sparkline } from './sparkline'

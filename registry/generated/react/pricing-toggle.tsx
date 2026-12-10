@@ -1,7 +1,7 @@
 'use client'
 // Generated from registry/pricing-toggle/pricing-toggle.spec.mjs: edit the spec, then run `pnpm generate`.
 // Pricing plans with a monthly / yearly switch: the pill slides, prices count to their new amounts and the featured plan stands forward.
-import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from 'react'
+import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
 import { createPricingToggle, type Plan } from '@uiverse/core/blocks/pricing-toggle'
 
 export interface PricingToggleProps {

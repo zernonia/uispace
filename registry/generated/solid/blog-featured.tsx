@@ -1,6 +1,6 @@
 // Generated from registry/blog-featured/blog-featured.spec.mjs: edit the spec, then run `pnpm generate`.
 // A blog front page: one post featured large beside the next few; choosing a side post brings it to the front with a cross-fade.
-import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
+import { createEffect, createSignal, For, onSettled } from 'solid-js'
 import type { JSX } from '@solidjs/web'
 import { createBlogFeatured, type FeaturedPost } from '@uiverse/core/blocks/blog-featured'
 

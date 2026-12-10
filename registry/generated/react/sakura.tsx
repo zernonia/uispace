@@ -1,7 +1,7 @@
 'use client'
 // Generated from registry/sakura/sakura.spec.mjs: edit the spec, then run `pnpm generate`.
 // Cherry blossom petals tumbling down through soft light; the pointer’s breeze blows them aside and a click sends a gust.
-import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from 'react'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { createSakura } from '@uiverse/scenes/sakura'
 
 export interface SakuraProps {
@@ -13,7 +13,6 @@ export interface SakuraProps {
 
 export function Sakura(props: SakuraProps) {
   const [controller] = useState(() => createSakura({ colors: props.colors, speed: props.speed }))
-  const state = useSyncExternalStore(controller.subscribe, controller.getState, controller.getState)
   const root = useRef<HTMLElementTagNameMap['div']>(null)
 
   useEffect(() => controller.setColors(props.colors), [controller, props.colors])

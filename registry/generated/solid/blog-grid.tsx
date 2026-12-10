@@ -1,6 +1,6 @@
 // Generated from registry/blog-grid/blog-grid.spec.mjs: edit the spec, then run `pnpm generate`.
 // Blog posts in a grid with category chips: choosing one lets the other posts go and the rest settle in.
-import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
+import { createEffect, createSignal, For, onSettled } from 'solid-js'
 import type { JSX } from '@solidjs/web'
 import { createBlogGrid, type Post } from '@uiverse/core/blocks/blog-grid'
 

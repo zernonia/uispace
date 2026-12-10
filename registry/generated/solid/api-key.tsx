@@ -1,6 +1,6 @@
 // Generated from registry/api-key/api-key.spec.mjs: edit the spec, then run `pnpm generate`.
 // An API key field: masked until revealed, copied with a tick, and rolled into a new key whose characters scramble into place.
-import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
+import { createEffect, createSignal, onSettled, Show } from 'solid-js'
 import type { JSX } from '@solidjs/web'
 import { createApiKey } from '@uiverse/core/api-key'
 

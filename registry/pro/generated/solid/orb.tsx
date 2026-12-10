@@ -1,6 +1,6 @@
 // Generated from registry/pro/orb/orb.spec.mjs: edit the spec, then run `pnpm generate`.
 // A glossy, slowly churning sphere that turns to face the pointer.
-import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
+import { createEffect, createSignal, onSettled } from 'solid-js'
 import type { JSX } from '@solidjs/web'
 import { createOrb } from '@uiverse/pro/orb'
 

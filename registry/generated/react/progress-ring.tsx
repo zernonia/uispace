@@ -1,7 +1,7 @@
 'use client'
 // Generated from registry/progress-ring/progress-ring.spec.mjs: edit the spec, then run `pnpm generate`.
 // A circular meter whose arc springs to the value while the number counts along.
-import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from 'react'
+import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
 import { createProgressRing } from '@uiverse/core/progress-ring'
 
 export interface ProgressRingProps {

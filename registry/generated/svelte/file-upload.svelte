@@ -1,7 +1,7 @@
 <script lang="ts">
   // Generated from registry/file-upload/file-upload.spec.mjs: edit the spec, then run `pnpm generate`.
   // A drop zone that lifts and glows as files are dragged over it; each dropped or chosen file uploads with its own progress bar and ends in a tick.
-  import { onMount, untrack, type Snippet } from 'svelte'
+  import { onMount, untrack } from 'svelte'
   import { createFileUpload } from '@uiverse/core/file-upload'
 
   let { accept, maxMb, hint, onupload }: {
@@ -17,8 +17,8 @@
     hint: untrack(() => hint),
     onUpload: (event) => onupload?.(event),
   })
-  let state = $state.raw(controller.getState())
-  const unsubscribe = controller.subscribe(() => (state = controller.getState()))
+  let view = $state.raw(controller.getState())
+  const unsubscribe = controller.subscribe(() => (view = controller.getState()))
   let root: HTMLElement
 
   $effect(() => controller.setAccept(accept))
@@ -34,19 +34,19 @@
 </script>
 
 <div data-slot="file-upload" bind:this={root}>
-  <div data-slot="file-upload-zone" data-over={state.over ? '' : undefined}>
+  <div data-slot="file-upload-zone" data-over={view.over ? '' : undefined}>
     <span data-slot="file-upload-icon" aria-hidden="true"></span>
     <p data-slot="file-upload-prompt">
       <b>Drop files here</b>
       <span>or</span>
       <button type="button" data-slot="file-upload-browse" onclick={() => controller.browse()}>browse</button>
     </p>
-    <small>{state.hint}</small>
-    <input type="file" multiple hidden data-slot="file-upload-input" tabindex="-1" accept={state.accept} />
+    <small>{view.hint}</small>
+    <input type="file" multiple hidden data-slot="file-upload-input" tabindex="-1" accept={view.accept} />
   </div>
-  {#if state.any}
+  {#if view.any}
     <ul data-slot="file-upload-list" aria-live="polite">
-      {#each state.files as f (f.id)}
+      {#each view.files as f (f.id)}
         <li data-slot="file-upload-file" data-status={f.status} style:--pct={f.pct} style:--i={f.i}>
           <span data-slot="file-upload-glyph" aria-hidden="true"></span>
           <span data-slot="file-upload-name"><b>{f.name}</b><small>{f.size} · {f.note}</small></span>

@@ -1,7 +1,7 @@
 'use client'
 // Generated from registry/pro/ink-smoke/ink-smoke.spec.mjs: edit the spec, then run `pnpm generate`.
 // Coloured ink curling through water from folded noise; the pointer stirs it, holding pours more.
-import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from 'react'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { createInkSmoke } from '@uiverse/pro/ink-smoke'
 
 export interface InkSmokeProps {
@@ -13,7 +13,6 @@ export interface InkSmokeProps {
 
 export function InkSmoke(props: InkSmokeProps) {
   const [controller] = useState(() => createInkSmoke({ colors: props.colors, speed: props.speed }))
-  const state = useSyncExternalStore(controller.subscribe, controller.getState, controller.getState)
   const root = useRef<HTMLElementTagNameMap['div']>(null)
 
   useEffect(() => controller.setColors(props.colors), [controller, props.colors])

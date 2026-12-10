@@ -1,6 +1,6 @@
 // Generated from registry/text-reveal/text-reveal.spec.mjs: edit the spec, then run `pnpm generate`.
 // Text that rises into place word by word (or letter by letter) when it scrolls into view, and again when it changes.
-import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
+import { createEffect, createSignal, For, onSettled } from 'solid-js'
 import type { JSX } from '@solidjs/web'
 import { createTextReveal } from '@uiverse/core/text-reveal'
 

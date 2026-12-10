@@ -1,7 +1,7 @@
 // Generated from registry/pro/liquid-chrome/liquid-chrome.spec.mjs: edit the spec, then run `pnpm generate`.
 // A molten chrome surface reflecting the theme colours; the pointer dents it, holding ripples it.
 // Content: children of <uv-liquid-chrome>
-import { afterNextRender, ChangeDetectorRef, Component, contentChild, DestroyRef, ElementRef, effect, inject, input, output, signal, TemplateRef } from '@angular/core'
+import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
 import { createLiquidChrome } from '@uiverse/pro/liquid-chrome'
 

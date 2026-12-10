@@ -1,6 +1,6 @@
 // Generated from registry/pill-tabs/pill-tabs.spec.mjs: edit the spec, then run `pnpm generate`.
 // Tabs with a raised pill that springs to the chosen one, and a faint pill that follows the pointer.
-import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
+import { createEffect, createSignal, For, onSettled } from 'solid-js'
 import type { JSX } from '@solidjs/web'
 import { createPillTabs, type PillTab } from '@uiverse/core/pill-tabs'
 

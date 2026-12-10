@@ -13,6 +13,37 @@ adapters: @uiverse/react · vue · svelte · solid · angular · web   (mount, u
 UI SDK (reads gestures) · anime.js (runs motion)
 ```
 
+## Install with the shadcn CLI
+
+uiverse is a [shadcn registry](https://ui.shadcn.com/docs/registry). One command adds a component, block or whole page template to `components/uiverse/`, installs its packages and adds `@import "@uiverse/theme"` to your CSS.
+
+**React** (`shadcn`) and **Vue** (`shadcn-vue`): add uiverse to `components.json` once, then add by name.
+
+```jsonc
+// components.json
+"registries": {
+  "@uiverse": "https://uiverse.zernonia.workers.dev/r/{name}.json"            // React
+  // "@uiverse": "https://uiverse.zernonia.workers.dev/r/shadcn-vue/{name}.json"  // Vue
+}
+```
+
+```bash
+npx shadcn@latest add @uiverse/number-ticker @uiverse/pricing-toggle
+npx shadcn-vue@latest add @uiverse/number-ticker
+```
+
+**Svelte** (`shadcn-svelte`, which doesn't read `@namespace` names yet): add by URL.
+
+```bash
+npx shadcn-svelte@latest add https://uiverse.zernonia.workers.dev/r/shadcn-svelte/number-ticker.json
+```
+
+The registries are built with the site (`apps/site/shadcn.mjs`): `/r/registry.json`, `/r/shadcn-vue/registry.json` and `/r/shadcn-svelte/registry.json` list every item. Solid, Angular and Web Components install by hand (below) until uiverse's own CLI.
+
+### Publishing the packages
+
+The registry items depend on `@uiverse/core`, `@uiverse/theme` and (for scenes) `@uiverse/scenes` from npm. `pnpm release:check` builds and packs them into `.release/` to inspect; `pnpm release` builds and publishes them (pnpm turns `workspace:*` into real versions). Bump `version` in `packages/{core,theme,scenes,web}/package.json` first.
+
 ## Packages
 
 | Package | What it exports |

@@ -1,7 +1,7 @@
 'use client'
 // Generated from registry/data-list/data-list.spec.mjs: edit the spec, then run `pnpm generate`.
 // Label and value pairs for details panels, with a copy button on values marked copyable.
-import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from 'react'
+import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
 import { createDataList, type DataEntry } from '@uiverse/core/data-list'
 
 export interface DataListProps {

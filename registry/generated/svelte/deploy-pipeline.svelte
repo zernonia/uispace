@@ -1,7 +1,7 @@
 <script lang="ts">
   // Generated from registry/deploy-pipeline/deploy-pipeline.spec.mjs: edit the spec, then run `pnpm generate`.
   // A deploy pipeline whose stages run one after another, each with a spinner and a clock and the connector filling as it finishes; a failed stage can be retried.
-  import { onMount, untrack, type Snippet } from 'svelte'
+  import { onMount, untrack } from 'svelte'
   import { createDeployPipeline, type Stage } from '@uiverse/core/deploy-pipeline'
 
   let { stages, speed, onfinish }: {
@@ -15,8 +15,8 @@
     speed: untrack(() => speed),
     onFinish: (event) => onfinish?.(event),
   })
-  let state = $state.raw(controller.getState())
-  const unsubscribe = controller.subscribe(() => (state = controller.getState()))
+  let view = $state.raw(controller.getState())
+  const unsubscribe = controller.subscribe(() => (view = controller.getState()))
   let root: HTMLElement
 
   $effect(() => controller.setStages(stages))
@@ -30,13 +30,13 @@
   })
 </script>
 
-<section data-slot="deploy-pipeline" bind:this={root} data-running={state.running ? '' : undefined} data-failed={state.failed ? '' : undefined} data-done={state.done ? '' : undefined}>
+<section data-slot="deploy-pipeline" bind:this={root} data-running={view.running ? '' : undefined} data-failed={view.failed ? '' : undefined} data-done={view.done ? '' : undefined}>
   <header data-slot="deploy-pipeline-head">
-    <p aria-live="polite">{state.summary}</p>
-    <button type="button" data-slot="button" data-variant="solid" data-size="sm" disabled={state.running} onclick={() => controller.deploy()}>{state.action}</button>
+    <p aria-live="polite">{view.summary}</p>
+    <button type="button" data-slot="button" data-variant="solid" data-size="sm" disabled={view.running} onclick={() => controller.deploy()}>{view.action}</button>
   </header>
   <ol data-slot="deploy-pipeline-stages">
-    {#each state.stages as s (s.id)}
+    {#each view.stages as s (s.id)}
       <li data-slot="deploy-pipeline-stage" data-status={s.status} aria-label={s.label} style:--i={s.i}>
         <span data-slot="deploy-pipeline-dot" aria-hidden="true"></span>
         <b>{s.name}</b>

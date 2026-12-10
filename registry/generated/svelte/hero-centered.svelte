@@ -1,7 +1,7 @@
 <script lang="ts">
   // Generated from registry/hero-centered/hero-centered.spec.mjs: edit the spec, then run `pnpm generate`.
   // A centred hero: an announcement pill, a headline whose words rise in one after another, a line of copy and two buttons over a soft grid.
-  import { onMount, untrack, type Snippet } from 'svelte'
+  import { onMount, untrack } from 'svelte'
   import { createHeroCentered, type HeroAction } from '@uiverse/core/blocks/hero-centered'
 
   let { badge, title, subtitle, primary, secondary, onaction }: {
@@ -21,8 +21,8 @@
     secondary: untrack(() => secondary),
     onAction: (event) => onaction?.(event),
   })
-  let state = $state.raw(controller.getState())
-  const unsubscribe = controller.subscribe(() => (state = controller.getState()))
+  let view = $state.raw(controller.getState())
+  const unsubscribe = controller.subscribe(() => (view = controller.getState()))
   let root: HTMLElement
 
   $effect(() => controller.setBadge(badge))
@@ -39,23 +39,23 @@
   })
 </script>
 
-<section data-slot="hero-centered" data-block bind:this={root} data-visible={state.visible ? '' : undefined}>
+<section data-slot="hero-centered" data-block="" bind:this={root} data-visible={view.visible ? '' : undefined}>
   <div data-slot="hero-centered-inner">
-    {#if state.badge}
-      <span data-slot="hero-centered-badge"><i>New</i>{state.badge}</span>
+    {#if view.badge}
+      <span data-slot="hero-centered-badge"><i>New</i>{view.badge}</span>
     {/if}
-    <h1 data-slot="hero-centered-title" aria-label={state.title}>
-      {#each state.words as w (w.id)}
+    <h1 data-slot="hero-centered-title" aria-label={view.title}>
+      {#each view.words as w (w.id)}
         <span aria-hidden="true" style:--i={w.index}>{w.word}</span>
       {/each}
     </h1>
-    {#if state.subtitle}
-      <p data-slot="hero-centered-subtitle">{state.subtitle}</p>
+    {#if view.subtitle}
+      <p data-slot="hero-centered-subtitle">{view.subtitle}</p>
     {/if}
     <div data-slot="hero-centered-actions">
-      <button type="button" data-slot="button" data-variant="solid" data-size="lg" onclick={() => controller.act('primary')}>{state.primary}</button>
-      {#if state.secondary}
-        <button type="button" data-slot="button" data-variant="outline" data-size="lg" onclick={() => controller.act('secondary')}>{state.secondary}</button>
+      <button type="button" data-slot="button" data-variant="solid" data-size="lg" onclick={() => controller.act('primary')}>{view.primary}</button>
+      {#if view.secondary}
+        <button type="button" data-slot="button" data-variant="outline" data-size="lg" onclick={() => controller.act('secondary')}>{view.secondary}</button>
       {/if}
     </div>
   </div>

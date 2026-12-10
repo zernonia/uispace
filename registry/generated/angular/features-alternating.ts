@@ -1,7 +1,7 @@
 // Generated from registry/features-alternating/features-alternating.spec.mjs: edit the spec, then run `pnpm generate`.
 // Features in rows that swap sides, words on one side and a chart on the other, each row sliding in from its own side.
 
-import { afterNextRender, ChangeDetectorRef, Component, contentChild, DestroyRef, ElementRef, effect, inject, input, output, signal, TemplateRef } from '@angular/core'
+import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
 import { createFeaturesAlternating, type FeatureRow } from '@uiverse/core/blocks/features-alternating'
 

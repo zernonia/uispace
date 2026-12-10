@@ -1,7 +1,7 @@
 'use client'
 // Generated from registry/testimonials-marquee/testimonials-marquee.spec.mjs: edit the spec, then run `pnpm generate`.
 // Testimonials in two rows drifting in opposite directions; hovering a row eases it to a stop so a quote can be read.
-import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from 'react'
+import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
 import { createTestimonialsMarquee, type Testimonial } from '@uiverse/core/blocks/testimonials-marquee'
 
 export interface TestimonialsMarqueeProps {

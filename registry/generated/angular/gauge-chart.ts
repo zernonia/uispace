@@ -1,7 +1,7 @@
 // Generated from registry/gauge-chart/gauge-chart.spec.mjs: edit the spec, then run `pnpm generate`.
 // A half dial with coloured zones: the needle springs to the value, overshooting a touch like a real one, and the number counts to match.
 
-import { afterNextRender, ChangeDetectorRef, Component, contentChild, DestroyRef, ElementRef, effect, inject, input, output, signal, TemplateRef } from '@angular/core'
+import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
 import { createGaugeChart, type GaugeZone } from '@uiverse/core/gauge-chart'
 

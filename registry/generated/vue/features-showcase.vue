@@ -30,7 +30,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <section data-slot="features-showcase" data-block ref="root" :data-visible="state.visible ? '' : undefined" :data-paused="state.paused ? '' : undefined" :data-auto="state.auto ? '' : undefined" :style="{ '--duration': state.duration }">
+  <section data-slot="features-showcase" data-block="" ref="root" :data-visible="state.visible ? '' : undefined" :data-paused="state.paused ? '' : undefined" :data-auto="state.auto ? '' : undefined" :style="{ '--duration': state.duration }">
     <header data-slot="features-showcase-head">
       <p v-if="state.eyebrow" data-slot="block-eyebrow">{{ state.eyebrow }}</p>
       <h2>{{ state.title }}</h2>
@@ -71,7 +71,7 @@ onBeforeUnmount(() => {
                   </div>
                 </div>
                 <div data-slot="app-table">
-                  <div data-slot="app-row" data-head>
+                  <div data-slot="app-row" data-head="">
                     <span v-for="co in sc.app.columns" :key="co.id">{{ co.label }}</span>
                   </div>
                   <div v-for="rw in sc.app.rows" :key="rw.id" data-slot="app-row" :style="{ '--i': rw.index }">

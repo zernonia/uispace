@@ -1,7 +1,7 @@
 // Generated from registry/notification-bell/notification-bell.spec.mjs: edit the spec, then run `pnpm generate`.
 // A notification bell that swings and bumps its badge when something new arrives; it opens to the latest, and the count clears once they are seen.
 
-import { afterNextRender, ChangeDetectorRef, Component, contentChild, DestroyRef, ElementRef, effect, inject, input, output, signal, TemplateRef } from '@angular/core'
+import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
 import { createNotificationBell, type Notice } from '@uiverse/core/notification-bell'
 

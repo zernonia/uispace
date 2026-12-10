@@ -1,7 +1,7 @@
 'use client'
 // Generated from registry/spinner/spinner.spec.mjs: edit the spec, then run `pnpm generate`.
 // A loading indicator, announced to screen readers by its label.
-import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from 'react'
+import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
 import { createSpinner } from '@uiverse/core/spinner'
 
 export interface SpinnerProps {

@@ -1,6 +1,6 @@
 // Generated from registry/pro/code-rain/code-rain.spec.mjs: edit the spec, then run `pnpm generate`.
 // Columns of flickering glyphs falling, each led by a bright head; columns near the pointer glow, holding floods it.
-import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
+import { createEffect, createSignal, onSettled } from 'solid-js'
 import type { JSX } from '@solidjs/web'
 import { createCodeRain } from '@uiverse/pro/code-rain'
 

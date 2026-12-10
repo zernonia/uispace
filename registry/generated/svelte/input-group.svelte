@@ -19,8 +19,8 @@
     type: untrack(() => type),
     onValueChange: (event) => onvaluechange?.(event),
   })
-  let state = $state.raw(controller.getState())
-  const unsubscribe = controller.subscribe(() => (state = controller.getState()))
+  let view = $state.raw(controller.getState())
+  const unsubscribe = controller.subscribe(() => (view = controller.getState()))
   let root: HTMLElement
 
   $effect(() => controller.setValue(value))
@@ -37,6 +37,6 @@
 
 <label data-slot="input-group" bind:this={root}>
   <span data-slot="input-group-addon" data-side="start">{@render prefix?.()}</span>
-  <input data-slot="input" type={state.type} placeholder={state.placeholder} />
+  <input data-slot="input" type={view.type} placeholder={view.placeholder} />
   <span data-slot="input-group-addon" data-side="end">{@render suffix?.()}</span>
 </label>

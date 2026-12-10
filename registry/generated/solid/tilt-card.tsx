@@ -1,6 +1,6 @@
 // Generated from registry/tilt-card/tilt-card.spec.mjs: edit the spec, then run `pnpm generate`.
 // A card that turns toward the pointer in 3D, with glare where the light catches it.
-import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
+import { createEffect, createSignal, onSettled } from 'solid-js'
 import type { JSX } from '@solidjs/web'
 import { createTiltCard } from '@uiverse/core/tilt-card'
 

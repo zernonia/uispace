@@ -12,8 +12,8 @@
   const controller = createAspectRatio({
     ratio: untrack(() => ratio),
   })
-  let state = $state.raw(controller.getState())
-  const unsubscribe = controller.subscribe(() => (state = controller.getState()))
+  let view = $state.raw(controller.getState())
+  const unsubscribe = controller.subscribe(() => (view = controller.getState()))
   let root: HTMLElement
 
   $effect(() => controller.setRatio(ratio))
@@ -26,4 +26,4 @@
   })
 </script>
 
-<div data-slot="aspect-ratio" bind:this={root} style:--aspect-ratio={state.ratio ?? 16 / 9}>{@render children?.()}</div>
+<div data-slot="aspect-ratio" bind:this={root} style:--aspect-ratio={view.ratio ?? 16 / 9}>{@render children?.()}</div>

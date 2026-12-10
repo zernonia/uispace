@@ -1,7 +1,7 @@
 <script lang="ts">
   // Generated from registry/mini-calendar/mini-calendar.spec.mjs: edit the spec, then run `pnpm generate`.
   // A week strip: step a week at a time with the days sliding across, pick a day; today is marked.
-  import { onMount, untrack, type Snippet } from 'svelte'
+  import { onMount, untrack } from 'svelte'
   import { createMiniCalendar } from '@uiverse/core/mini-calendar'
 
   let { value, locale, onvaluechange }: {
@@ -15,8 +15,8 @@
     locale: untrack(() => locale),
     onValueChange: (event) => onvaluechange?.(event),
   })
-  let state = $state.raw(controller.getState())
-  const unsubscribe = controller.subscribe(() => (state = controller.getState()))
+  let view = $state.raw(controller.getState())
+  const unsubscribe = controller.subscribe(() => (view = controller.getState()))
   let root: HTMLElement
 
   $effect(() => controller.setValue(value))
@@ -32,7 +32,7 @@
 
 <div data-slot="mini-calendar" bind:this={root}>
   <div data-slot="mini-calendar-head">
-    <span data-slot="mini-calendar-month" aria-live="polite">{state.month}</span>
+    <span data-slot="mini-calendar-month" aria-live="polite">{view.month}</span>
     <div data-slot="mini-calendar-nav">
       <button type="button" data-slot="mini-calendar-prev" aria-label="Previous week" onclick={() => controller.previous()}>‹</button>
       <button type="button" data-slot="mini-calendar-today" onclick={() => controller.today()}>Today</button>
@@ -40,7 +40,7 @@
     </div>
   </div>
   <div data-slot="mini-calendar-days">
-    {#each state.days as day (day.iso)}
+    {#each view.days as day (day.iso)}
       <button type="button" data-slot="mini-calendar-day" data-iso={day.iso} aria-label={day.label} aria-pressed={day.selected ? 'true' : 'false'} data-today={day.today ? '' : undefined} onclick={() => controller.select(day.iso)}>
         <span data-slot="mini-calendar-weekday">{day.weekday}</span>
         <span data-slot="mini-calendar-date">{day.day}</span>

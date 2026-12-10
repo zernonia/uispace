@@ -1,7 +1,7 @@
 // Generated from registry/faq-search/faq-search.spec.mjs: edit the spec, then run `pnpm generate`.
 // Questions with a search field: typing filters them and marks the words that matched; answers ease open and shut.
 
-import { afterNextRender, ChangeDetectorRef, Component, contentChild, DestroyRef, ElementRef, effect, inject, input, output, signal, TemplateRef } from '@angular/core'
+import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
 import { createFaqSearch, type FaqEntry } from '@uiverse/core/blocks/faq-search'
 

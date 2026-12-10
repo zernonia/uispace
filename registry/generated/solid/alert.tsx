@@ -1,6 +1,6 @@
 // Generated from registry/alert/alert.spec.mjs: edit the spec, then run `pnpm generate`.
 // A callout with an optional icon, a title and a description, in five tones.
-import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
+import { createEffect, createSignal, onSettled } from 'solid-js'
 import type { JSX } from '@solidjs/web'
 import { createAlert, type AlertVariant } from '@uiverse/core/alert'
 

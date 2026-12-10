@@ -1,7 +1,7 @@
 <script lang="ts">
   // Generated from registry/faq-split/faq-split.spec.mjs: edit the spec, then run `pnpm generate`.
   // A heading on one side and questions on the other; one answer opens at a time, its height easing open.
-  import { onMount, untrack, type Snippet } from 'svelte'
+  import { onMount, untrack } from 'svelte'
   import { createFaqSplit, type Faq } from '@uiverse/core/blocks/faq-split'
 
   let { title, subtitle, items, open }: {
@@ -17,8 +17,8 @@
     items: untrack(() => items),
     open: untrack(() => open),
   })
-  let state = $state.raw(controller.getState())
-  const unsubscribe = controller.subscribe(() => (state = controller.getState()))
+  let view = $state.raw(controller.getState())
+  const unsubscribe = controller.subscribe(() => (view = controller.getState()))
   let root: HTMLElement
 
   $effect(() => controller.setTitle(title))
@@ -34,11 +34,11 @@
   })
 </script>
 
-<section data-slot="faq-split" data-block bind:this={root}>
+<section data-slot="faq-split" data-block="" bind:this={root}>
   <div data-slot="faq-split-layout">
-    <header data-slot="faq-split-head"><h2>{state.title}</h2><p>{state.subtitle}</p></header>
+    <header data-slot="faq-split-head"><h2>{view.title}</h2><p>{view.subtitle}</p></header>
     <div data-slot="faq-split-list">
-      {#each state.rows as f (f.id)}
+      {#each view.rows as f (f.id)}
         <div data-slot="faq-split-item" data-open={f.open ? '' : undefined}>
           <h3>
             <button type="button" data-slot="faq-split-question" aria-expanded={f.open ? 'true' : 'false'} onclick={() => controller.toggle(f.id)}><span>{f.question}</span><i aria-hidden="true"></i></button>

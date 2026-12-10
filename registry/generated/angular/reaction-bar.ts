@@ -1,7 +1,7 @@
 // Generated from registry/reaction-bar/reaction-bar.spec.mjs: edit the spec, then run `pnpm generate`.
 // Emoji reactions: pills with counts that pop when you add yours, and a picker that springs open to add a new one.
 
-import { afterNextRender, ChangeDetectorRef, Component, contentChild, DestroyRef, ElementRef, effect, inject, input, output, signal, TemplateRef } from '@angular/core'
+import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
 import { createReactionBar, type Reaction } from '@uiverse/core/reaction-bar'
 

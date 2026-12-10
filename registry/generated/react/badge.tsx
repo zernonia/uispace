@@ -1,7 +1,7 @@
 'use client'
 // Generated from registry/badge/badge.spec.mjs: edit the spec, then run `pnpm generate`.
 // A small label for status, counts and tags.
-import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from 'react'
+import { useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from 'react'
 import { createBadge, type BadgeVariant } from '@uiverse/core/badge'
 
 export interface BadgeProps {

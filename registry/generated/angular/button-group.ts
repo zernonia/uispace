@@ -1,7 +1,7 @@
 // Generated from registry/button-group/button-group.spec.mjs: edit the spec, then run `pnpm generate`.
 // Buttons joined into one control, horizontal or vertical.
 // Content: children of <uv-button-group>
-import { afterNextRender, ChangeDetectorRef, Component, contentChild, DestroyRef, ElementRef, effect, inject, input, output, signal, TemplateRef } from '@angular/core'
+import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
 import { createButtonGroup } from '@uiverse/core/button-group'
 

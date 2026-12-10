@@ -1,7 +1,7 @@
 'use client'
 // Generated from registry/status-page/status-page.spec.mjs: edit the spec, then run `pnpm generate`.
 // A public status page: the overall state, each component with uptime bars that rise in, and incidents whose earlier updates unfold as a timeline.
-import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from 'react'
+import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties } from 'react'
 import { createStatusPage, type StatusComponent, type Incident } from '@uiverse/core/blocks/status-page'
 
 export interface StatusPageProps {

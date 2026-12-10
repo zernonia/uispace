@@ -1,7 +1,7 @@
 <script setup lang="ts">
 // Generated from registry/empty/empty.spec.mjs: edit the spec, then run `pnpm generate`.
 // The state shown when there is nothing yet: an icon, a title, a line and actions.
-import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
+import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef } from 'vue'
 import { createEmpty } from '@uiverse/core/empty'
 
 const props = defineProps<{  }>()

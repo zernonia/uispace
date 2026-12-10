@@ -28,7 +28,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <section data-slot="testimonials-grid" data-block ref="root" :data-visible="state.visible ? '' : undefined">
+  <section data-slot="testimonials-grid" data-block="" ref="root" :data-visible="state.visible ? '' : undefined">
     <header data-slot="block-head"><h2>{{ state.title }}</h2><p>{{ state.subtitle }}</p></header>
     <div data-slot="testimonials-grid-wall">
       <figure v-for="c in state.cards" :key="c.id" data-slot="testimonials-grid-card" :style="{ '--i': c.index }">

@@ -1,6 +1,6 @@
 // Generated from registry/pro/truchet/truchet.spec.mjs: edit the spec, then run `pnpm generate`.
 // A woven maze of arcs whose tiles keep turning to rewire the paths; tiles turn as the pointer passes.
-import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
+import { createEffect, createSignal, onSettled } from 'solid-js'
 import type { JSX } from '@solidjs/web'
 import { createTruchet } from '@uiverse/pro/truchet'
 

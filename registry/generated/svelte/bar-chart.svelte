@@ -1,7 +1,7 @@
 <script lang="ts">
   // Generated from registry/bar-chart/bar-chart.spec.mjs: edit the spec, then run `pnpm generate`.
   // Bars that grow in one after another on a rounded scale, with the value over the bar you point at.
-  import { onMount, untrack, type Snippet } from 'svelte'
+  import { onMount, untrack } from 'svelte'
   import { createBarChart, type ChartDatum } from '@uiverse/core/bar-chart'
 
   let { data, format }: {
@@ -13,8 +13,8 @@
     data: untrack(() => data),
     format: untrack(() => format),
   })
-  let state = $state.raw(controller.getState())
-  const unsubscribe = controller.subscribe(() => (state = controller.getState()))
+  let view = $state.raw(controller.getState())
+  const unsubscribe = controller.subscribe(() => (view = controller.getState()))
   let root: HTMLElement
 
   $effect(() => controller.setData(data))
@@ -30,12 +30,12 @@
 
 <figure data-slot="bar-chart" bind:this={root}>
   <div data-slot="bar-chart-grid" aria-hidden="true">
-    {#each state.ticks as tick (tick.id)}
+    {#each view.ticks as tick (tick.id)}
       <span data-slot="bar-chart-tick">{tick.label}</span>
     {/each}
   </div>
   <div data-slot="bar-chart-bars" role="list">
-    {#each state.bars as bar (bar.id)}
+    {#each view.bars as bar (bar.id)}
       <div data-slot="bar-chart-col" role="listitem" tabindex="0" aria-label={bar.aria} style:--pct={bar.pct} style:--i={bar.index}>
         <span data-slot="bar-chart-bar" aria-hidden="true"><span data-slot="bar-chart-value">{bar.value}</span></span>
         <span data-slot="bar-chart-label" aria-hidden="true">{bar.label}</span>

@@ -1,7 +1,7 @@
 // Generated from registry/pricing-single/pricing-single.spec.mjs: edit the spec, then run `pnpm generate`.
 // One plan priced per seat: a monthly or yearly switch, a seat stepper and a total that follows, with what is included ticking in.
 
-import { afterNextRender, ChangeDetectorRef, Component, contentChild, DestroyRef, ElementRef, effect, inject, input, output, signal, TemplateRef } from '@angular/core'
+import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
 import { createPricingSingle } from '@uiverse/core/blocks/pricing-single'
 

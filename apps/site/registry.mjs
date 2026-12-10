@@ -1,12 +1,13 @@
 // The machine-readable registry, written into the site at build time:
 //   /r/index.json                  every component, block and template
 //   /r/<framework>/<slug>.json     one item: dependencies, the files to add, usage, docs
-//   /r/<slug>.json                 React items in shadcn's registry-item format, so
-//                                  `npx shadcn add <site>/r/<slug>.json` works
+//   /r/<slug>.json, /r/shadcn-vue/<slug>.json, /r/shadcn-svelte/<slug>.json
+//                                  shadcn registries for React, Vue and Svelte (shadcn.mjs)
 // The MCP server (worker.ts) and "Copy for AI" read the same files.
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs'
 import { join, dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { buildShadcn, aliasBlocks, SHADCN } from './shadcn.mjs'
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '../..')
 const FWS = ['react', 'vue', 'svelte', 'solid', 'angular', 'web']
@@ -69,20 +70,23 @@ export function buildRegistry(catalog, docs, out, site) {
         markdown: `${site}/c/${c.slug}/index.md`,
       }
       writeFileSync(join(dir, f, `${c.slug}.json`), JSON.stringify(item, null, 2))
-      // shadcn's registry-item format, for React.
-      if (f === 'react' && files.length && c.kind !== 'template') {
-        writeFileSync(join(dir, `${c.slug}.json`), JSON.stringify({
-          $schema: 'https://ui.shadcn.com/schema/registry-item.json',
-          name: c.slug,
-          type: c.kind === 'block' ? 'registry:block' : 'registry:ui',
-          title: c.title,
-          description: c.description,
-          dependencies: item.dependencies,
-          files: files.map((x) => ({ path: x.path, content: x.content, type: c.kind === 'block' ? 'registry:block' : 'registry:ui', target: x.path })),
-          docs: `Import '@uiverse/theme' once in your app. Docs: ${site}/c/${c.slug}/`,
-        }, null, 2))
-      }
     }
   }
+  // The shadcn registries: the same files, in each CLI's format.
+  buildShadcn(catalog, docs, out, site, (fw, c) => {
+    const ext = SHADCN[fw].ext
+    if (c.kind === 'primitive') return { files: [] }
+    if (c.kind === 'template') {
+      const page = read(join(root, 'registry/generated-templates', fw, `${c.slug}.${EXT[fw]}`))
+      const content = read(join(root, 'registry/generated-templates/content', `${c.slug}.ts`))
+      if (!page) return null
+      return { files: [
+        { name: `templates/${c.slug}/${SHADCN[fw].page}`, content: aliasBlocks(page) },
+        { name: `templates/${c.slug}/content.ts`, content },
+      ] }
+    }
+    const content = read(join(root, 'registry/generated', fw, `${c.slug}.${ext}`))
+    return content ? { files: [{ name: `${c.slug}.${ext}`, content }] } : null
+  })
   return index.length
 }

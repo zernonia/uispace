@@ -1,7 +1,7 @@
 <script lang="ts">
   // Generated from registry/status-page/status-page.spec.mjs: edit the spec, then run `pnpm generate`.
   // A public status page: the overall state, each component with uptime bars that rise in, and incidents whose earlier updates unfold as a timeline.
-  import { onMount, untrack, type Snippet } from 'svelte'
+  import { onMount, untrack } from 'svelte'
   import { createStatusPage, type StatusComponent, type Incident } from '@uiverse/core/blocks/status-page'
 
   let { brand, components, incidents, onsubscribe }: {
@@ -17,8 +17,8 @@
     incidents: untrack(() => incidents),
     onSubscribe: (event) => onsubscribe?.(event),
   })
-  let state = $state.raw(controller.getState())
-  const unsubscribe = controller.subscribe(() => (state = controller.getState()))
+  let view = $state.raw(controller.getState())
+  const unsubscribe = controller.subscribe(() => (view = controller.getState()))
   let root: HTMLElement
 
   $effect(() => controller.setBrand(brand))
@@ -33,20 +33,20 @@
   })
 </script>
 
-<section data-slot="status-page" data-block bind:this={root} data-visible={state.visible ? '' : undefined}>
+<section data-slot="status-page" data-block="" bind:this={root} data-visible={view.visible ? '' : undefined}>
   <header data-slot="status-page-head">
-    <b>{state.brand} status</b>
-    <button type="button" data-slot="button" data-variant="outline" data-size="sm" disabled={state.subscribed} onclick={() => controller.follow()}>
-      {#if state.subscribed}
+    <b>{view.brand} status</b>
+    <button type="button" data-slot="button" data-variant="outline" data-size="sm" disabled={view.subscribed} onclick={() => controller.follow()}>
+      {#if view.subscribed}
         <span>✓ Subscribed</span>
       {:else}
         <span>Subscribe to updates</span>
       {/if}
     </button>
   </header>
-  <p data-slot="status-page-banner" role="status" data-state={state.state}><i aria-hidden="true"></i>{state.headline}</p>
+  <p data-slot="status-page-banner" role="status" data-state={view.state}><i aria-hidden="true"></i>{view.headline}</p>
   <ul data-slot="status-page-components">
-    {#each state.components as c (c.id)}
+    {#each view.components as c (c.id)}
       <li style:--i={c.i}>
         <p>
           <b>{c.name}</b>
@@ -63,10 +63,10 @@
   </ul>
   <div data-slot="status-page-incidents">
     <h3>Past incidents</h3>
-    {#if state.quiet}
+    {#if view.quiet}
       <p data-slot="status-page-quiet">No incidents in the last 90 days.</p>
     {/if}
-    {#each state.incidents as x (x.id)}
+    {#each view.incidents as x (x.id)}
       <article data-slot="status-page-incident" style:--i={x.i}>
         <p data-slot="status-page-when">{x.date}</p>
         <h4>{x.title}</h4>

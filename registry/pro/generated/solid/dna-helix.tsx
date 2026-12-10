@@ -1,6 +1,6 @@
 // Generated from registry/pro/dna-helix/dna-helix.spec.mjs: edit the spec, then run `pnpm generate`.
 // A double helix of glossy beads and rungs; the pointer tilts it and holding unwinds it.
-import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
+import { createEffect, createSignal, onSettled } from 'solid-js'
 import type { JSX } from '@solidjs/web'
 import { createDnaHelix } from '@uiverse/pro/dna-helix'
 

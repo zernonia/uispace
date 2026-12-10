@@ -1,7 +1,7 @@
 // Generated from registry/starfield/starfield.spec.mjs: edit the spec, then run `pnpm generate`.
 // Stars rushing past; the pointer steers, and holding it down engages warp.
 // Content: children of <uv-starfield>
-import { afterNextRender, ChangeDetectorRef, Component, contentChild, DestroyRef, ElementRef, effect, inject, input, output, signal, TemplateRef } from '@angular/core'
+import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
 import { createStarfield } from '@uiverse/scenes/starfield'
 

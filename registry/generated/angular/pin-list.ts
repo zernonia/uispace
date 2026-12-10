@@ -1,7 +1,7 @@
 // Generated from registry/pin-list/pin-list.spec.mjs: edit the spec, then run `pnpm generate`.
 // Pin an item and it flies up into the pinned group (unpin sends it back), with the rest making room.
 
-import { afterNextRender, ChangeDetectorRef, Component, contentChild, DestroyRef, ElementRef, effect, inject, input, output, signal, TemplateRef } from '@angular/core'
+import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
 import { createPinList, type PinItem } from '@uiverse/core/pin-list'
 

@@ -1,7 +1,7 @@
 <script lang="ts">
   // Generated from registry/stats-cards/stats-cards.spec.mjs: edit the spec, then run `pnpm generate`.
   // Stat cards whose numbers count up as they come into view, with a sparkline that draws itself and the change in a coloured pill.
-  import { onMount, untrack, type Snippet } from 'svelte'
+  import { onMount, untrack } from 'svelte'
   import { createStatsCards, type StatCard } from '@uiverse/core/blocks/stats-cards'
 
   let { heading, items }: {
@@ -13,8 +13,8 @@
     heading: untrack(() => heading),
     items: untrack(() => items),
   })
-  let state = $state.raw(controller.getState())
-  const unsubscribe = controller.subscribe(() => (state = controller.getState()))
+  let view = $state.raw(controller.getState())
+  const unsubscribe = controller.subscribe(() => (view = controller.getState()))
   let root: HTMLElement
 
   $effect(() => controller.setHeading(heading))
@@ -28,12 +28,12 @@
   })
 </script>
 
-<section data-slot="stats-cards" data-block bind:this={root} data-visible={state.visible ? '' : undefined}>
-  {#if state.heading}
-    <header data-slot="block-head"><h2>{state.heading}</h2></header>
+<section data-slot="stats-cards" data-block="" bind:this={root} data-visible={view.visible ? '' : undefined}>
+  {#if view.heading}
+    <header data-slot="block-head"><h2>{view.heading}</h2></header>
   {/if}
   <ul data-slot="stats-cards-list">
-    {#each state.items as c (c.id)}
+    {#each view.items as c (c.id)}
       <li data-slot="stats-cards-card" style:--i={c.index}>
         <p data-slot="stats-cards-label">{c.label}</p>
         <p data-slot="stats-cards-value">

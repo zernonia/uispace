@@ -1,6 +1,6 @@
 // Generated from registry/aspect-ratio/aspect-ratio.spec.mjs: edit the spec, then run `pnpm generate`.
 // Keeps its content at a ratio (16 / 9 by default) at any width.
-import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
+import { createEffect, createSignal, onSettled } from 'solid-js'
 import type { JSX } from '@solidjs/web'
 import { createAspectRatio } from '@uiverse/core/aspect-ratio'
 

@@ -1,7 +1,7 @@
 // Generated from registry/donut-chart/donut-chart.spec.mjs: edit the spec, then run `pnpm generate`.
 // Segments that sweep in around a ring; point at one, or its legend entry, to lift it and see its share in the middle.
 
-import { afterNextRender, ChangeDetectorRef, Component, contentChild, DestroyRef, ElementRef, effect, inject, input, output, signal, TemplateRef } from '@angular/core'
+import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
 import { createDonutChart, type DonutDatum } from '@uiverse/core/donut-chart'
 

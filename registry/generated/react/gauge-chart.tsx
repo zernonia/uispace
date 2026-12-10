@@ -1,7 +1,7 @@
 'use client'
 // Generated from registry/gauge-chart/gauge-chart.spec.mjs: edit the spec, then run `pnpm generate`.
 // A half dial with coloured zones: the needle springs to the value, overshooting a touch like a real one, and the number counts to match.
-import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from 'react'
+import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties } from 'react'
 import { createGaugeChart, type GaugeZone } from '@uiverse/core/gauge-chart'
 
 export interface GaugeChartProps {

@@ -1,6 +1,6 @@
 // Generated from registry/pro/rain-glass/rain-glass.spec.mjs: edit the spec, then run `pnpm generate`.
 // Raindrops sliding down a misted window over blurred city lights; the pointer wipes the mist away.
-import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
+import { createEffect, createSignal, onSettled } from 'solid-js'
 import type { JSX } from '@solidjs/web'
 import { createRainGlass } from '@uiverse/pro/rain-glass'
 

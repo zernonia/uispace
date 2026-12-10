@@ -28,7 +28,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <section data-slot="dashboard-orders" data-block ref="root" :data-visible="state.visible ? '' : undefined">
+  <section data-slot="dashboard-orders" data-block="" ref="root" :data-visible="state.visible ? '' : undefined">
     <div data-slot="dashboard-orders-card">
       <header data-slot="dashboard-orders-head">
         <h2>{{ state.heading }}</h2>
@@ -37,7 +37,7 @@ onBeforeUnmount(() => {
         </div>
       </header>
       <div data-slot="dashboard-orders-table" role="table" aria-label="Orders">
-        <div data-slot="dashboard-orders-row" data-head role="row">
+        <div data-slot="dashboard-orders-row" data-head="" role="row">
           <span role="columnheader">Order</span>
           <span role="columnheader">Customer</span>
           <span role="columnheader">Status</span>

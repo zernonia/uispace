@@ -1,6 +1,6 @@
 // Generated from registry/pro/retro-tv/retro-tv.spec.mjs: edit the spec, then run `pnpm generate`.
 // A chunky old television on a side table, its curved screen flickering with colour bars and scanlines; a click changes the channel through static.
-import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
+import { createEffect, createSignal, onSettled } from 'solid-js'
 import type { JSX } from '@solidjs/web'
 import { createRetroTv } from '@uiverse/pro/retro-tv'
 

@@ -28,7 +28,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <section data-slot="signup-steps" data-block ref="root" :data-direction="state.direction">
+  <section data-slot="signup-steps" data-block="" ref="root" :data-direction="state.direction">
     <div data-slot="signup-steps-card">
       <h2>{{ state.title }}</h2>
       <ol data-slot="signup-steps-progress">
@@ -76,7 +76,7 @@ onBeforeUnmount(() => {
           </fieldset>
           <p data-slot="signup-steps-error" aria-live="polite">{{ state.error }}</p>
           <div data-slot="signup-steps-actions">
-            <button v-if="state.step &gt; 0" type="button" data-slot="button" data-variant="ghost" @click="controller.back()">Back</button>
+            <button v-if="state.step > 0" type="button" data-slot="button" data-variant="ghost" @click="controller.back()">Back</button>
             <button type="submit" data-slot="button" data-variant="solid">{{ state.last ? 'Create account' : 'Continue' }}</button>
           </div>
         </form>

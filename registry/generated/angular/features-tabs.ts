@@ -1,7 +1,7 @@
 // Generated from registry/features-tabs/features-tabs.spec.mjs: edit the spec, then run `pnpm generate`.
 // Features as tabs with a preview beside them; it moves on by itself, a bar filling under the current tab, and pauses while you look.
 
-import { afterNextRender, ChangeDetectorRef, Component, contentChild, DestroyRef, ElementRef, effect, inject, input, output, signal, TemplateRef } from '@angular/core'
+import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
 import { createFeaturesTabs, type FeatureTab } from '@uiverse/core/blocks/features-tabs'
 

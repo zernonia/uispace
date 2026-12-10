@@ -1,7 +1,7 @@
 'use client'
 // Generated from registry/testimonials-carousel/testimonials-carousel.spec.mjs: edit the spec, then run `pnpm generate`.
 // One big quote at a time, sliding in from the side you are heading; it moves on by itself and pauses while you read.
-import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from 'react'
+import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
 import { createTestimonialsCarousel, type Quote } from '@uiverse/core/blocks/testimonials-carousel'
 
 export interface TestimonialsCarouselProps {

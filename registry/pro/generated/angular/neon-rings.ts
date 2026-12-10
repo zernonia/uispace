@@ -1,7 +1,7 @@
 // Generated from registry/pro/neon-rings/neon-rings.spec.mjs: edit the spec, then run `pnpm generate`.
 // Glowing rings receding like a tunnel of light; the tunnel bends toward the pointer and a click sends a pulse down it.
 // Content: children of <uv-neon-rings>
-import { afterNextRender, ChangeDetectorRef, Component, contentChild, DestroyRef, ElementRef, effect, inject, input, output, signal, TemplateRef } from '@angular/core'
+import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
 import { createNeonRings } from '@uiverse/pro/neon-rings'
 

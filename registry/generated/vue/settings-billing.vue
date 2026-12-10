@@ -35,7 +35,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <section data-slot="settings-billing" data-block ref="root" :data-visible="state.visible ? '' : undefined">
+  <section data-slot="settings-billing" data-block="" ref="root" :data-visible="state.visible ? '' : undefined">
     <div data-slot="settings-billing-grid">
       <div data-slot="settings-billing-plan" :data-changing="state.changing ? '' : undefined">
         <div data-slot="settings-billing-current">

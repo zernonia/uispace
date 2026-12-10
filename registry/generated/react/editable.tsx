@@ -1,7 +1,7 @@
 'use client'
 // Generated from registry/editable/editable.spec.mjs: edit the spec, then run `pnpm generate`.
 // Text that becomes a field when clicked: Enter or leaving saves, Escape cancels.
-import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from 'react'
+import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
 import { createEditable } from '@uiverse/core/editable'
 
 export interface EditableProps {

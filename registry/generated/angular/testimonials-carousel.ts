@@ -1,7 +1,7 @@
 // Generated from registry/testimonials-carousel/testimonials-carousel.spec.mjs: edit the spec, then run `pnpm generate`.
 // One big quote at a time, sliding in from the side you are heading; it moves on by itself and pauses while you read.
 
-import { afterNextRender, ChangeDetectorRef, Component, contentChild, DestroyRef, ElementRef, effect, inject, input, output, signal, TemplateRef } from '@angular/core'
+import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
 import { createTestimonialsCarousel, type Quote } from '@uiverse/core/blocks/testimonials-carousel'
 

@@ -1,7 +1,7 @@
 // Generated from registry/dot-field/dot-field.spec.mjs: edit the spec, then run `pnpm generate`.
 // A WebGL grid of dots that swells around the pointer; a click sends a ripple rolling across it.
 // Content: children of <uv-dot-field>
-import { afterNextRender, ChangeDetectorRef, Component, contentChild, DestroyRef, ElementRef, effect, inject, input, output, signal, TemplateRef } from '@angular/core'
+import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
 import { createDotField } from '@uiverse/scenes/dot-field'
 

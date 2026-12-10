@@ -1,7 +1,7 @@
 // Generated from registry/funnel-chart/funnel-chart.spec.mjs: edit the spec, then run `pnpm generate`.
 // Stages as bars as wide as their share of the first, growing out from the centre one after another, with the conversion between each pair.
 
-import { afterNextRender, ChangeDetectorRef, Component, contentChild, DestroyRef, ElementRef, effect, inject, input, output, signal, TemplateRef } from '@angular/core'
+import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
 import { createFunnelChart, type ChartDatum } from '@uiverse/core/funnel-chart'
 

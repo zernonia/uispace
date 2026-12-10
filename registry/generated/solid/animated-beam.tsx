@@ -1,6 +1,6 @@
 // Generated from registry/animated-beam/animated-beam.spec.mjs: edit the spec, then run `pnpm generate`.
 // Sources, a hub and targets joined by curved paths that pulses of light run along, for “how it connects” diagrams.
-import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
+import { createEffect, createSignal, For, onSettled } from 'solid-js'
 import type { JSX } from '@solidjs/web'
 import { createAnimatedBeam, type BeamNode } from '@uiverse/core/animated-beam'
 

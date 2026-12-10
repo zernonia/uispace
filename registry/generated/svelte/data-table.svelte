@@ -1,7 +1,7 @@
 <script lang="ts">
   // Generated from registry/data-table/data-table.spec.mjs: edit the spec, then run `pnpm generate`.
   // A table sortable by any column (again to reverse, again to clear); rows glide to their new places.
-  import { onMount, untrack, type Snippet } from 'svelte'
+  import { onMount, untrack } from 'svelte'
   import { createDataTable, type TableColumn, type TableRow } from '@uiverse/core/data-table'
 
   let { columns, rows, onsort }: {
@@ -15,8 +15,8 @@
     rows: untrack(() => rows),
     onSort: (event) => onsort?.(event),
   })
-  let state = $state.raw(controller.getState())
-  const unsubscribe = controller.subscribe(() => (state = controller.getState()))
+  let view = $state.raw(controller.getState())
+  const unsubscribe = controller.subscribe(() => (view = controller.getState()))
   let root: HTMLElement
 
   $effect(() => controller.setColumns(columns))
@@ -34,7 +34,7 @@
   <table data-slot="table">
     <thead>
       <tr>
-        {#each state.heads as head (head.key)}
+        {#each view.heads as head (head.key)}
           <th scope="col" aria-sort={head.sortable ? head.sort : undefined} data-align={head.align}>
             {#if head.sortable}
               <button type="button" data-slot="data-table-sort" data-sort={head.sort} onclick={() => controller.sort(head.key)}>
@@ -49,7 +49,7 @@
       </tr>
     </thead>
     <tbody>
-      {#each state.lines as line (line.id)}
+      {#each view.lines as line (line.id)}
         <tr data-id={line.id}>
           {#each line.cells as cell (cell.key)}
             <td data-align={cell.align}>{cell.text}</td>

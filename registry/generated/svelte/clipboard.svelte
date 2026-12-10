@@ -1,7 +1,7 @@
 <script lang="ts">
   // Generated from registry/clipboard/clipboard.spec.mjs: edit the spec, then run `pnpm generate`.
   // A value (a command, a key, a link) with a copy button whose icon morphs into a check.
-  import { onMount, untrack, type Snippet } from 'svelte'
+  import { onMount, untrack } from 'svelte'
   import { createClipboard } from '@uiverse/core/clipboard'
 
   let { value, oncopied }: {
@@ -13,8 +13,8 @@
     value: untrack(() => value),
     onCopy: (event) => oncopied?.(event),
   })
-  let state = $state.raw(controller.getState())
-  const unsubscribe = controller.subscribe(() => (state = controller.getState()))
+  let view = $state.raw(controller.getState())
+  const unsubscribe = controller.subscribe(() => (view = controller.getState()))
   let root: HTMLElement
 
   $effect(() => controller.setValue(value))
@@ -27,8 +27,8 @@
   })
 </script>
 
-<div data-slot="clipboard" bind:this={root} data-copied={state.copied ? '' : undefined}>
-  <code data-slot="clipboard-value">{state.value}</code>
-  <button type="button" data-slot="clipboard-button" aria-label={state.label} onclick={() => controller.copy()}><span data-slot="clipboard-icon" aria-hidden="true"></span></button>
-  <span data-slot="clipboard-status" aria-live="polite">{state.copied ? 'Copied' : ''}</span>
+<div data-slot="clipboard" bind:this={root} data-copied={view.copied ? '' : undefined}>
+  <code data-slot="clipboard-value">{view.value}</code>
+  <button type="button" data-slot="clipboard-button" aria-label={view.label} onclick={() => controller.copy()}><span data-slot="clipboard-icon" aria-hidden="true"></span></button>
+  <span data-slot="clipboard-status" aria-live="polite">{view.copied ? 'Copied' : ''}</span>
 </div>

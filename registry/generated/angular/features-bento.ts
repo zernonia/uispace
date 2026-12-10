@@ -1,7 +1,7 @@
 // Generated from registry/features-bento/features-bento.spec.mjs: edit the spec, then run `pnpm generate`.
 // A bento grid of feature tiles in different sizes that rise in one after another as the section comes into view.
 
-import { afterNextRender, ChangeDetectorRef, Component, contentChild, DestroyRef, ElementRef, effect, inject, input, output, signal, TemplateRef } from '@angular/core'
+import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
 import { createFeaturesBento, type BentoTile } from '@uiverse/core/blocks/features-bento'
 

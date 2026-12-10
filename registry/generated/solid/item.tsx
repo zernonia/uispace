@@ -1,6 +1,6 @@
 // Generated from registry/item/item.spec.mjs: edit the spec, then run `pnpm generate`.
 // A row with media, a title and description, and actions, for lists, settings and results.
-import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
+import { createEffect, createSignal, onSettled } from 'solid-js'
 import type { JSX } from '@solidjs/web'
 import { createItem } from '@uiverse/core/item'
 

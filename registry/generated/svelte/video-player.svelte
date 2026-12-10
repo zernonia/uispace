@@ -1,7 +1,7 @@
 <script lang="ts">
   // Generated from registry/video-player/video-player.spec.mjs: edit the spec, then run `pnpm generate`.
   // A video player with its own controls: a big play button that shrinks away, a scrubber to click or drag, time, mute and full screen.
-  import { onMount, untrack, type Snippet } from 'svelte'
+  import { onMount, untrack } from 'svelte'
   import { createVideoPlayer } from '@uiverse/core/video-player'
 
   let { src, poster, caption, duration, onplaychange }: {
@@ -19,8 +19,8 @@
     duration: untrack(() => duration),
     onPlayChange: (event) => onplaychange?.(event),
   })
-  let state = $state.raw(controller.getState())
-  const unsubscribe = controller.subscribe(() => (state = controller.getState()))
+  let view = $state.raw(controller.getState())
+  const unsubscribe = controller.subscribe(() => (view = controller.getState()))
   let root: HTMLElement
 
   $effect(() => controller.setSrc(src))
@@ -36,21 +36,21 @@
   })
 </script>
 
-<figure data-slot="video-player" bind:this={root} data-playing={state.playing ? '' : undefined} data-started={state.started ? '' : undefined}>
-  {#if state.hasSrc}
-    <video data-slot="video-player-video" preload="metadata" src={state.src} poster={state.poster}></video>
+<figure data-slot="video-player" bind:this={root} data-playing={view.playing ? '' : undefined} data-started={view.started ? '' : undefined}>
+  {#if view.hasSrc}
+    <video data-slot="video-player-video" preload="metadata" src={view.src} poster={view.poster}></video>
   {:else}
     <div data-slot="video-player-stand-in" aria-hidden="true"><i></i><i></i><i></i></div>
   {/if}
-  {#if state.caption}
-    <figcaption data-slot="video-player-caption">{state.caption}</figcaption>
+  {#if view.caption}
+    <figcaption data-slot="video-player-caption">{view.caption}</figcaption>
   {/if}
-  <button type="button" data-slot="video-player-big" aria-label={state.label} onclick={() => controller.toggle()}></button>
+  <button type="button" data-slot="video-player-big" aria-label={view.label} onclick={() => controller.toggle()}></button>
   <div data-slot="video-player-controls">
-    <button type="button" data-slot="video-player-play" aria-label={state.label} onclick={() => controller.toggle()}></button>
-    <div data-slot="video-player-scrubber" role="slider" tabindex="0" aria-label="Seek" aria-valuemin="0" aria-valuemax={state.max} aria-valuenow={state.value} aria-valuetext={state.valueText} style:--progress={state.progress}><span data-slot="video-player-thumb"></span></div>
-    <span data-slot="video-player-time">{state.now} / {state.total}</span>
-    <button type="button" data-slot="video-player-mute" aria-label={state.muteLabel} aria-pressed={state.muted ? 'true' : 'false'} onclick={() => controller.mute()}></button>
+    <button type="button" data-slot="video-player-play" aria-label={view.label} onclick={() => controller.toggle()}></button>
+    <div data-slot="video-player-scrubber" role="slider" tabindex="0" aria-label="Seek" aria-valuemin="0" aria-valuemax={view.max} aria-valuenow={view.value} aria-valuetext={view.valueText} style:--progress={view.progress}><span data-slot="video-player-thumb"></span></div>
+    <span data-slot="video-player-time">{view.now} / {view.total}</span>
+    <button type="button" data-slot="video-player-mute" aria-label={view.muteLabel} aria-pressed={view.muted ? 'true' : 'false'} onclick={() => controller.mute()}></button>
     <button type="button" data-slot="video-player-full" aria-label="Full screen" onclick={() => controller.fullscreen()}></button>
   </div>
 </figure>

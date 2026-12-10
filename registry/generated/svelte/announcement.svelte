@@ -13,8 +13,8 @@
   const controller = createAnnouncement({
     href: untrack(() => href),
   })
-  let state = $state.raw(controller.getState())
-  const unsubscribe = controller.subscribe(() => (state = controller.getState()))
+  let view = $state.raw(controller.getState())
+  const unsubscribe = controller.subscribe(() => (view = controller.getState()))
   let root: HTMLElement
 
   $effect(() => controller.setHref(href))
@@ -27,7 +27,7 @@
   })
 </script>
 
-<a data-slot="announcement" bind:this={root} href={state.href ?? '#'}>
+<a data-slot="announcement" bind:this={root} href={view.href ?? '#'}>
   <span data-slot="announcement-tag">{@render tag?.()}</span>
   <span data-slot="announcement-title">{@render children?.()}</span>
   <span data-slot="announcement-arrow" aria-hidden="true">→</span>

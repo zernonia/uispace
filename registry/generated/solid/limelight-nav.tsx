@@ -1,6 +1,6 @@
 // Generated from registry/limelight-nav/limelight-nav.spec.mjs: edit the spec, then run `pnpm generate`.
 // A bar of icon tabs with a lamp over the active one; the lamp and its cone of light glide to whichever you pick.
-import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
+import { createEffect, createSignal, For, onSettled } from 'solid-js'
 import type { JSX } from '@solidjs/web'
 import { createLimelightNav, type LimelightItem } from '@uiverse/core/limelight-nav'
 

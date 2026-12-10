@@ -1,7 +1,7 @@
 'use client'
 // Generated from registry/diff-viewer/diff-viewer.spec.mjs: edit the spec, then run `pnpm generate`.
 // A code diff in one column or side by side: removed and added lines in red and green, long unchanged runs folded into a bar that opens in place.
-import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from 'react'
+import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
 import { createDiffViewer } from '@uiverse/core/diff-viewer'
 
 export interface DiffViewerProps {

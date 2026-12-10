@@ -1,7 +1,7 @@
 // Generated from registry/notification-list/notification-list.spec.mjs: edit the spec, then run `pnpm generate`.
 // Notifications with unread dots that shrink away as they are read, one at a time or all at once, and items that fold out when dismissed.
 
-import { afterNextRender, ChangeDetectorRef, Component, contentChild, DestroyRef, ElementRef, effect, inject, input, output, signal, TemplateRef } from '@angular/core'
+import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
 import { createNotificationList, type Notice } from '@uiverse/core/notification-list'
 

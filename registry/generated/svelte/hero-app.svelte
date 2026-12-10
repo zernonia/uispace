@@ -1,7 +1,7 @@
 <script lang="ts">
   // Generated from registry/hero-app/hero-app.spec.mjs: edit the spec, then run `pnpm generate`.
   // A hero for a phone app: store buttons beside a phone whose screens slide by on their own, pausing under the pointer, with dots to choose one.
-  import { onMount, untrack, type Snippet } from 'svelte'
+  import { onMount, untrack } from 'svelte'
   import { createHeroApp, type PhoneScreen } from '@uiverse/core/blocks/hero-app'
 
   let { heading, subheading, screens, rating, interval, onstore }: {
@@ -21,8 +21,8 @@
     interval: untrack(() => interval),
     onStore: (event) => onstore?.(event),
   })
-  let state = $state.raw(controller.getState())
-  const unsubscribe = controller.subscribe(() => (state = controller.getState()))
+  let view = $state.raw(controller.getState())
+  const unsubscribe = controller.subscribe(() => (view = controller.getState()))
   let root: HTMLElement
 
   $effect(() => controller.setHeading(heading))
@@ -39,22 +39,22 @@
   })
 </script>
 
-<section data-slot="hero-app" data-block bind:this={root} data-visible={state.visible ? '' : undefined}>
+<section data-slot="hero-app" data-block="" bind:this={root} data-visible={view.visible ? '' : undefined}>
   <div data-slot="hero-app-copy">
-    <h1>{state.heading}</h1>
-    <p>{state.subheading}</p>
+    <h1>{view.heading}</h1>
+    <p>{view.subheading}</p>
     <div data-slot="hero-app-stores">
       <button type="button" data-slot="hero-app-store" data-store="apple" onclick={() => controller.store('apple')}><small>Download on the</small><b>App Store</b></button>
       <button type="button" data-slot="hero-app-store" data-store="google" onclick={() => controller.store('google')}><small>Get it on</small><b>Google Play</b></button>
     </div>
-    {#if state.rating}
-      <p data-slot="hero-app-rating"><span aria-hidden="true">★★★★★</span>{state.rating}</p>
+    {#if view.rating}
+      <p data-slot="hero-app-rating"><span aria-hidden="true">★★★★★</span>{view.rating}</p>
     {/if}
   </div>
   <div data-slot="hero-app-stage">
     <div data-slot="hero-app-phone" role="group" aria-roledescription="carousel" aria-label="App screens">
-      <div data-slot="hero-app-strip" style:--shift={state.shift}>
-        {#each state.screens as s (s.id)}
+      <div data-slot="hero-app-strip" style:--shift={view.shift}>
+        {#each view.screens as s (s.id)}
           <div data-slot="hero-app-screen" aria-hidden={s.on ? undefined : 'true'} style:--hue={s.hue}>
             <small>{s.title}</small>
             <b>{s.stat}</b>
@@ -70,7 +70,7 @@
       </div>
     </div>
     <div data-slot="hero-app-dots">
-      {#each state.dots as d (d.id)}
+      {#each view.dots as d (d.id)}
         <button type="button" aria-label={d.label} aria-current={d.on ? 'true' : undefined} onclick={() => controller.show(d.i)}></button>
       {/each}
     </div>

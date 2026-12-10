@@ -28,7 +28,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <section data-slot="settings-notifications" data-block ref="root" :data-visible="state.visible ? '' : undefined" :data-paused="state.paused ? '' : undefined">
+  <section data-slot="settings-notifications" data-block="" ref="root" :data-visible="state.visible ? '' : undefined" :data-paused="state.paused ? '' : undefined">
     <div data-slot="settings-notifications-card">
       <header>
         <div>
@@ -41,7 +41,7 @@ onBeforeUnmount(() => {
         </label>
       </header>
       <div data-slot="settings-notifications-grid" role="table" aria-label="Notification channels">
-        <div data-slot="settings-notifications-row" data-head role="row">
+        <div data-slot="settings-notifications-row" data-head="" role="row">
           <span role="columnheader">Event</span>
           <span v-for="c in state.channels" :key="c.id" role="columnheader">
             <button type="button" :aria-label="c.label" :aria-pressed="c.all ? 'true' : 'false'" @click="controller.column(c.c)">{{ c.c }}</button>

@@ -1,7 +1,7 @@
 // Generated from registry/pro/point-wave/point-wave.spec.mjs: edit the spec, then run `pnpm generate`.
 // A sea of glowing points rolling in waves; a swell rises under the pointer and each click drops a spreading ring.
 // Content: children of <uv-point-wave>
-import { afterNextRender, ChangeDetectorRef, Component, contentChild, DestroyRef, ElementRef, effect, inject, input, output, signal, TemplateRef } from '@angular/core'
+import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
 import { createPointWave } from '@uiverse/pro/point-wave'
 

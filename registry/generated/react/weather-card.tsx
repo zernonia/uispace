@@ -1,7 +1,7 @@
 'use client'
 // Generated from registry/weather-card/weather-card.spec.mjs: edit the spec, then run `pnpm generate`.
 // A weather card with an animated sky (turning sun, falling rain, drifting snow), the temperature in °C or °F, and the next hours with a bar for how warm each is.
-import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from 'react'
+import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties } from 'react'
 import { createWeatherCard, type Sky, type WeatherHour } from '@uiverse/core/weather-card'
 
 export interface WeatherCardProps {

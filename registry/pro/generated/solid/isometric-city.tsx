@@ -1,6 +1,6 @@
 // Generated from registry/pro/isometric-city/isometric-city.spec.mjs: edit the spec, then run `pnpm generate`.
 // A block of towers whose windows light up at dusk, turning slowly; the pointer turns it and a click sends a wave of lights.
-import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
+import { createEffect, createSignal, onSettled } from 'solid-js'
 import type { JSX } from '@solidjs/web'
 import { createIsometricCity } from '@uiverse/pro/isometric-city'
 

@@ -1,7 +1,7 @@
 'use client'
 // Generated from registry/dock/dock.spec.mjs: edit the spec, then run `pnpm generate`.
 // A macOS-style dock: icons swell as the pointer passes and push their neighbours aside; a click bounces.
-import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from 'react'
+import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties } from 'react'
 import { createDock, type DockItem } from '@uiverse/core/dock'
 
 export interface DockProps {

@@ -1,7 +1,7 @@
 <script lang="ts">
   // Generated from registry/case-study/case-study.spec.mjs: edit the spec, then run `pnpm generate`.
   // A customer story: the quote and who said it beside the results, as figures that count up when the section scrolls in.
-  import { onMount, untrack, type Snippet } from 'svelte'
+  import { onMount, untrack } from 'svelte'
   import { createCaseStudy, type CaseMetric } from '@uiverse/core/blocks/case-study'
 
   let { company, quote, author, byline, metrics, hue, link, onread }: {
@@ -25,8 +25,8 @@
     link: untrack(() => link),
     onRead: (event) => onread?.(event),
   })
-  let state = $state.raw(controller.getState())
-  const unsubscribe = controller.subscribe(() => (state = controller.getState()))
+  let view = $state.raw(controller.getState())
+  const unsubscribe = controller.subscribe(() => (view = controller.getState()))
   let root: HTMLElement
 
   $effect(() => controller.setCompany(company))
@@ -45,20 +45,20 @@
   })
 </script>
 
-<section data-slot="case-study" data-block bind:this={root} data-visible={state.visible ? '' : undefined} style:--hue={state.hue}>
+<section data-slot="case-study" data-block="" bind:this={root} data-visible={view.visible ? '' : undefined} style:--hue={view.hue}>
   <div data-slot="case-study-card">
     <figure data-slot="case-study-quote">
-      <p data-slot="case-study-company"><i aria-hidden="true">{state.mark}</i>{state.company}</p>
-      <blockquote><p>{state.quote}</p></blockquote>
+      <p data-slot="case-study-company"><i aria-hidden="true">{view.mark}</i>{view.company}</p>
+      <blockquote><p>{view.quote}</p></blockquote>
       <figcaption>
-        <span aria-hidden="true">{state.initials}</span>
-        <b>{state.author}</b>
-        <small>{state.byline}</small>
+        <span aria-hidden="true">{view.initials}</span>
+        <b>{view.author}</b>
+        <small>{view.byline}</small>
       </figcaption>
-      <button type="button" data-slot="case-study-link" onclick={() => controller.read()}>{state.link}<i aria-hidden="true">→</i></button>
+      <button type="button" data-slot="case-study-link" onclick={() => controller.read()}>{view.link}<i aria-hidden="true">→</i></button>
     </figure>
     <dl data-slot="case-study-metrics">
-      {#each state.metrics as m (m.id)}
+      {#each view.metrics as m (m.id)}
         <div data-slot="case-study-metric" style:--i={m.i} style:--n={m.n}>
           <dt>{m.label}</dt>
           <dd aria-label={m.spoken}><span aria-hidden="true">{m.prefix}<b></b>{m.suffix}</span></dd>

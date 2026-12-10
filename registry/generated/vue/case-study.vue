@@ -36,7 +36,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <section data-slot="case-study" data-block ref="root" :data-visible="state.visible ? '' : undefined" :style="{ '--hue': state.hue }">
+  <section data-slot="case-study" data-block="" ref="root" :data-visible="state.visible ? '' : undefined" :style="{ '--hue': state.hue }">
     <div data-slot="case-study-card">
       <figure data-slot="case-study-quote">
         <p data-slot="case-study-company">

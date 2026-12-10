@@ -1,7 +1,7 @@
 <script lang="ts">
   // Generated from registry/prompt-input/prompt-input.spec.mjs: edit the spec, then run `pnpm generate`.
   // The message box of an AI chat: it grows as you write, Enter sends, files show as chips, a model picker, and Stop while a reply streams.
-  import { onMount, untrack, type Snippet } from 'svelte'
+  import { onMount, untrack } from 'svelte'
   import { createPromptInput, type PromptModel } from '@uiverse/core/prompt-input'
 
   let { value, placeholder, loading, models, model, onsend, onstop, onvaluechange, onmodelchange }: {
@@ -27,8 +27,8 @@
     onValueChange: (event) => onvaluechange?.(event),
     onModelChange: (event) => onmodelchange?.(event),
   })
-  let state = $state.raw(controller.getState())
-  const unsubscribe = controller.subscribe(() => (state = controller.getState()))
+  let view = $state.raw(controller.getState())
+  const unsubscribe = controller.subscribe(() => (view = controller.getState()))
   let root: HTMLElement
 
   $effect(() => controller.setValue(value))
@@ -45,10 +45,10 @@
   })
 </script>
 
-<form data-slot="prompt-input" bind:this={root} data-loading={state.loading ? '' : undefined}>
-  {#if state.files.length > 0}
+<form data-slot="prompt-input" bind:this={root} data-loading={view.loading ? '' : undefined}>
+  {#if view.files.length > 0}
     <ul data-slot="prompt-input-files">
-      {#each state.files as file (file.id)}
+      {#each view.files as file (file.id)}
         <li data-slot="prompt-input-chip">
           <span>{file.name}</span>
           <button type="button" aria-label={'Remove ' + file.name} onclick={() => controller.detach(file.id)}></button>
@@ -56,17 +56,17 @@
       {/each}
     </ul>
   {/if}
-  <textarea data-slot="prompt-input-field" aria-label="Message" placeholder={state.placeholder}></textarea>
+  <textarea data-slot="prompt-input-field" aria-label="Message" placeholder={view.placeholder}></textarea>
   <div data-slot="prompt-input-bar">
     <button type="button" data-slot="prompt-input-attach" aria-label="Attach files" onclick={() => controller.browse()}></button>
     <input type="file" multiple data-slot="prompt-input-file" tabindex="-1" />
-    {#if state.models.length > 0}
+    {#if view.models.length > 0}
       <select data-slot="prompt-input-model" aria-label="Model">
-        {#each state.models as m (m.id)}
+        {#each view.models as m (m.id)}
           <option value={m.id}>{m.label}</option>
         {/each}
       </select>
     {/if}
-    <button type="submit" data-slot="prompt-input-send" aria-label={state.loading ? 'Stop' : 'Send'} disabled={!state.loading && !state.canSend}></button>
+    <button type="submit" data-slot="prompt-input-send" aria-label={view.loading ? 'Stop' : 'Send'} disabled={!view.loading && !view.canSend}></button>
   </div>
 </form>

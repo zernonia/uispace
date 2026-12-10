@@ -1,7 +1,7 @@
 // Generated from registry/fireflies/fireflies.spec.mjs: edit the spec, then run `pnpm generate`.
 // Soft lights drifting and blinking in the dark; they swarm around the pointer and flare while held.
 // Content: children of <uv-fireflies>
-import { afterNextRender, ChangeDetectorRef, Component, contentChild, DestroyRef, ElementRef, effect, inject, input, output, signal, TemplateRef } from '@angular/core'
+import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
 import { createFireflies } from '@uiverse/scenes/fireflies'
 

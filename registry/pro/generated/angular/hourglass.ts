@@ -1,7 +1,7 @@
 // Generated from registry/pro/hourglass/hourglass.spec.mjs: edit the spec, then run `pnpm generate`.
 // Sand pouring in a thin stream from one bulb to the other as a pile grows below; a click flips the glass with a spin.
 // Content: children of <uv-hourglass>
-import { afterNextRender, ChangeDetectorRef, Component, contentChild, DestroyRef, ElementRef, effect, inject, input, output, signal, TemplateRef } from '@angular/core'
+import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
 import { createHourglass } from '@uiverse/pro/hourglass'
 

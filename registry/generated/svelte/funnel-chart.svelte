@@ -1,7 +1,7 @@
 <script lang="ts">
   // Generated from registry/funnel-chart/funnel-chart.spec.mjs: edit the spec, then run `pnpm generate`.
   // Stages as bars as wide as their share of the first, growing out from the centre one after another, with the conversion between each pair.
-  import { onMount, untrack, type Snippet } from 'svelte'
+  import { onMount, untrack } from 'svelte'
   import { createFunnelChart, type ChartDatum } from '@uiverse/core/funnel-chart'
 
   let { data, format }: {
@@ -13,8 +13,8 @@
     data: untrack(() => data),
     format: untrack(() => format),
   })
-  let state = $state.raw(controller.getState())
-  const unsubscribe = controller.subscribe(() => (state = controller.getState()))
+  let view = $state.raw(controller.getState())
+  const unsubscribe = controller.subscribe(() => (view = controller.getState()))
   let root: HTMLElement
 
   $effect(() => controller.setData(data))
@@ -30,7 +30,7 @@
 
 <figure data-slot="funnel-chart" bind:this={root}>
   <ol data-slot="funnel-chart-stages">
-    {#each state.stages as st (st.id)}
+    {#each view.stages as st (st.id)}
       <li data-slot="funnel-chart-stage" style:--i={st.index} style:--w={st.width}>
         {#if st.step}
           <p data-slot="funnel-chart-step"><b>{st.step}</b> continue · {st.drop}</p>
@@ -43,7 +43,7 @@
       </li>
     {/each}
   </ol>
-  {#if state.overall}
-    <figcaption data-slot="funnel-chart-overall">{state.overall + ' of the first stage reach the last'}</figcaption>
+  {#if view.overall}
+    <figcaption data-slot="funnel-chart-overall">{view.overall + ' of the first stage reach the last'}</figcaption>
   {/if}
 </figure>

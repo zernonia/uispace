@@ -1,7 +1,7 @@
 'use client'
 // Generated from registry/features-alternating/features-alternating.spec.mjs: edit the spec, then run `pnpm generate`.
 // Features in rows that swap sides, words on one side and a chart on the other, each row sliding in from its own side.
-import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from 'react'
+import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties } from 'react'
 import { createFeaturesAlternating, type FeatureRow } from '@uiverse/core/blocks/features-alternating'
 
 export interface FeaturesAlternatingProps {

@@ -1,7 +1,7 @@
 <script lang="ts">
   // Generated from registry/shine-border/shine-border.spec.mjs: edit the spec, then run `pnpm generate`.
   // A light that runs around the border of whatever is inside.
-  import { onMount, untrack, type Snippet } from 'svelte'
+  import { onMount, type Snippet } from 'svelte'
   import { createShineBorder } from '@uiverse/core/shine-border'
 
   let { children }: {
@@ -10,8 +10,8 @@
 
   const controller = createShineBorder({
   })
-  let state = $state.raw(controller.getState())
-  const unsubscribe = controller.subscribe(() => (state = controller.getState()))
+  let view = $state.raw(controller.getState())
+  const unsubscribe = controller.subscribe(() => (view = controller.getState()))
   let root: HTMLElement
 
   onMount(() => {

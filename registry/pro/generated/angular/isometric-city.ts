@@ -1,7 +1,7 @@
 // Generated from registry/pro/isometric-city/isometric-city.spec.mjs: edit the spec, then run `pnpm generate`.
 // A block of towers whose windows light up at dusk, turning slowly; the pointer turns it and a click sends a wave of lights.
 // Content: children of <uv-isometric-city>
-import { afterNextRender, ChangeDetectorRef, Component, contentChild, DestroyRef, ElementRef, effect, inject, input, output, signal, TemplateRef } from '@angular/core'
+import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
 import { createIsometricCity } from '@uiverse/pro/isometric-city'
 

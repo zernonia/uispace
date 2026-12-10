@@ -1,7 +1,7 @@
 <script lang="ts">
   // Generated from registry/cta-email/cta-email.spec.mjs: edit the spec, then run `pnpm generate`.
   // A call to action with an email field that checks the address, shakes when it is wrong and turns into a thank-you with a drawn check.
-  import { onMount, untrack, type Snippet } from 'svelte'
+  import { onMount, untrack } from 'svelte'
   import { createCtaEmail } from '@uiverse/core/blocks/cta-email'
 
   let { title, subtitle, placeholder, button, onsubscribe }: {
@@ -19,8 +19,8 @@
     button: untrack(() => button),
     onSubscribe: (event) => onsubscribe?.(event),
   })
-  let state = $state.raw(controller.getState())
-  const unsubscribe = controller.subscribe(() => (state = controller.getState()))
+  let view = $state.raw(controller.getState())
+  const unsubscribe = controller.subscribe(() => (view = controller.getState()))
   let root: HTMLElement
 
   $effect(() => controller.setTitle(title))
@@ -36,23 +36,23 @@
   })
 </script>
 
-<section data-slot="cta-email" data-block bind:this={root} data-done={state.done ? '' : undefined}>
+<section data-slot="cta-email" data-block="" bind:this={root} data-done={view.done ? '' : undefined}>
   <div data-slot="cta-email-panel">
-    <h2>{state.title}</h2>
-    <p>{state.subtitle}</p>
-    {#if !state.done}
+    <h2>{view.title}</h2>
+    <p>{view.subtitle}</p>
+    {#if !view.done}
       <form data-slot="cta-email-form" novalidate>
-        <input data-slot="cta-email-input" type="email" name="email" autocomplete="email" aria-label="Email address" placeholder={state.placeholder} aria-invalid={state.error ? 'true' : undefined} />
-        <button type="submit" data-slot="button" data-variant="solid">{state.button}</button>
+        <input data-slot="cta-email-input" type="email" name="email" autocomplete="email" aria-label="Email address" placeholder={view.placeholder} aria-invalid={view.error ? 'true' : undefined} />
+        <button type="submit" data-slot="button" data-variant="solid">{view.button}</button>
       </form>
     {:else}
       <p data-slot="cta-email-done" role="status">
         <span data-slot="cta-email-check" aria-hidden="true"></span>
         You’re on the list. We sent a confirmation to 
-        <b>{state.email}</b>
+        <b>{view.email}</b>
         .
       </p>
     {/if}
-    <p data-slot="cta-email-error" aria-live="polite">{state.error}</p>
+    <p data-slot="cta-email-error" aria-live="polite">{view.error}</p>
   </div>
 </section>

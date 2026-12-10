@@ -1,7 +1,7 @@
 'use client'
 // Generated from registry/features-tabs/features-tabs.spec.mjs: edit the spec, then run `pnpm generate`.
 // Features as tabs with a preview beside them; it moves on by itself, a bar filling under the current tab, and pauses while you look.
-import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from 'react'
+import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties } from 'react'
 import { createFeaturesTabs, type FeatureTab } from '@uiverse/core/blocks/features-tabs'
 
 export interface FeaturesTabsProps {

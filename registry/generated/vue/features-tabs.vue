@@ -28,7 +28,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <section data-slot="features-tabs" data-block ref="root" :data-visible="state.visible ? '' : undefined" :data-paused="state.paused ? '' : undefined" :data-auto="state.auto ? '' : undefined" :style="{ '--duration': state.duration }">
+  <section data-slot="features-tabs" data-block="" ref="root" :data-visible="state.visible ? '' : undefined" :data-paused="state.paused ? '' : undefined" :data-auto="state.auto ? '' : undefined" :style="{ '--duration': state.duration }">
     <header data-slot="block-head"><h2>{{ state.title }}</h2><p>{{ state.subtitle }}</p></header>
     <div data-slot="features-tabs-layout">
       <div data-slot="features-tabs-list" role="tablist" aria-label="Features" aria-orientation="vertical">

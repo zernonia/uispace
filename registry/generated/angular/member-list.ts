@@ -1,7 +1,7 @@
 // Generated from registry/member-list/member-list.spec.mjs: edit the spec, then run `pnpm generate`.
 // Team members with roles: press a role to cycle it and the badge flips to the new one; remove someone and undo it for a few seconds.
 
-import { afterNextRender, ChangeDetectorRef, Component, contentChild, DestroyRef, ElementRef, effect, inject, input, output, signal, TemplateRef } from '@angular/core'
+import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
 import { createMemberList, type Member } from '@uiverse/core/member-list'
 

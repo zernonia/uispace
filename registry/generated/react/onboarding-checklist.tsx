@@ -1,7 +1,7 @@
 'use client'
 // Generated from registry/onboarding-checklist/onboarding-checklist.spec.mjs: edit the spec, then run `pnpm generate`.
 // An onboarding checklist: a ring fills as steps are done, the open step shows its detail and action, and finishing everything swaps in a well-done note.
-import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from 'react'
+import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties } from 'react'
 import { createOnboardingChecklist, type OnboardingTask } from '@uiverse/core/onboarding-checklist'
 
 export interface OnboardingChecklistProps {

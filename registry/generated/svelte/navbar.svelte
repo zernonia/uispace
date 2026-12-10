@@ -1,7 +1,7 @@
 <script lang="ts">
   // Generated from registry/navbar/navbar.spec.mjs: edit the spec, then run `pnpm generate`.
   // Brand, links and a call to action; a soft pill follows the pointer across the links, and on narrow screens a menu button opens them.
-  import { onMount, untrack, type Snippet } from 'svelte'
+  import { onMount, untrack } from 'svelte'
   import { createNavbar, type NavLink } from '@uiverse/core/blocks/navbar'
 
   let { brand, links, cta, value, onnavigate }: {
@@ -19,8 +19,8 @@
     value: untrack(() => value),
     onNavigate: (event) => onnavigate?.(event),
   })
-  let state = $state.raw(controller.getState())
-  const unsubscribe = controller.subscribe(() => (state = controller.getState()))
+  let view = $state.raw(controller.getState())
+  const unsubscribe = controller.subscribe(() => (view = controller.getState()))
   let root: HTMLElement
 
   $effect(() => controller.setBrand(brand))
@@ -36,13 +36,13 @@
   })
 </script>
 
-<header data-slot="navbar" data-block bind:this={root} data-open={state.open ? '' : undefined}>
+<header data-slot="navbar" data-block="" bind:this={root} data-open={view.open ? '' : undefined}>
   <div data-slot="navbar-bar">
-    <span data-slot="navbar-brand"><i aria-hidden="true"></i>{state.brand}</span>
+    <span data-slot="navbar-brand"><i aria-hidden="true"></i>{view.brand}</span>
     <nav data-slot="navbar-nav" aria-label="Main">
       <ul data-slot="navbar-links">
         <li data-slot="navbar-hover" aria-hidden="true"></li>
-        {#each state.links as l (l.id)}
+        {#each view.links as l (l.id)}
           <li>
             <button type="button" data-slot="navbar-link" aria-current={l.active ? 'page' : undefined} onclick={() => controller.go(l.id)}>{l.label}</button>
           </li>
@@ -50,8 +50,8 @@
       </ul>
     </nav>
     <div data-slot="navbar-end">
-      <button type="button" data-slot="button" data-variant="solid" data-size="sm">{state.cta}</button>
-      <button type="button" data-slot="navbar-burger" aria-label="Menu" aria-expanded={state.open ? 'true' : 'false'} onclick={() => controller.toggleMenu()}><i></i><i></i></button>
+      <button type="button" data-slot="button" data-variant="solid" data-size="sm">{view.cta}</button>
+      <button type="button" data-slot="navbar-burger" aria-label="Menu" aria-expanded={view.open ? 'true' : 'false'} onclick={() => controller.toggleMenu()}><i></i><i></i></button>
     </div>
   </div>
 </header>

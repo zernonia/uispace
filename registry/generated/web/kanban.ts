@@ -1,7 +1,7 @@
 // Generated from registry/kanban/kanban.spec.mjs: edit the spec, then run `pnpm generate`.
 // Columns of cards you drag within and between columns; the others make room with a spring. Space and arrows work too.
 // <uv-kanban>: set `columns` as properties, listen for "move" (the event's detail).
-import { createKanban, type KanbanColumn, type KanbanCard } from '@uiverse/core/kanban'
+import { createKanban, type KanbanColumn } from '@uiverse/core/kanban'
 import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
 
 export class KanbanElement extends HTMLElement {

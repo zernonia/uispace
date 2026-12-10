@@ -1,6 +1,6 @@
 // Generated from registry/cta-email/cta-email.spec.mjs: edit the spec, then run `pnpm generate`.
 // A call to action with an email field that checks the address, shakes when it is wrong and turns into a thank-you with a drawn check.
-import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
+import { createEffect, createSignal, onSettled, Show } from 'solid-js'
 import type { JSX } from '@solidjs/web'
 import { createCtaEmail } from '@uiverse/core/blocks/cta-email'
 

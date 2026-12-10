@@ -1,7 +1,7 @@
 // Generated from registry/halftone/halftone.spec.mjs: edit the spec, then run `pnpm generate`.
 // Print-style dots whose size follows a slow gradient and swells into a lens around the pointer.
 // Content: children of <uv-halftone>
-import { afterNextRender, ChangeDetectorRef, Component, contentChild, DestroyRef, ElementRef, effect, inject, input, output, signal, TemplateRef } from '@angular/core'
+import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
 import { createHalftone } from '@uiverse/scenes/halftone'
 

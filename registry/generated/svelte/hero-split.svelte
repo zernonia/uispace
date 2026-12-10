@@ -1,7 +1,7 @@
 <script lang="ts">
   // Generated from registry/hero-split/hero-split.spec.mjs: edit the spec, then run `pnpm generate`.
   // A split hero: copy, a checklist and a call to action on one side; a stack of interface cards on the other that leans toward the pointer.
-  import { onMount, untrack, type Snippet } from 'svelte'
+  import { onMount, untrack } from 'svelte'
   import { createHeroSplit } from '@uiverse/core/blocks/hero-split'
 
   let { title, subtitle, points, cta, onaction }: {
@@ -19,8 +19,8 @@
     cta: untrack(() => cta),
     onAction: (event) => onaction?.(event),
   })
-  let state = $state.raw(controller.getState())
-  const unsubscribe = controller.subscribe(() => (state = controller.getState()))
+  let view = $state.raw(controller.getState())
+  const unsubscribe = controller.subscribe(() => (view = controller.getState()))
   let root: HTMLElement
 
   $effect(() => controller.setTitle(title))
@@ -36,17 +36,17 @@
   })
 </script>
 
-<section data-slot="hero-split" data-block bind:this={root} data-visible={state.visible ? '' : undefined}>
+<section data-slot="hero-split" data-block="" bind:this={root} data-visible={view.visible ? '' : undefined}>
   <div data-slot="hero-split-layout">
     <div data-slot="hero-split-copy">
-      <h1 data-slot="hero-split-title">{state.title}</h1>
-      <p data-slot="hero-split-subtitle">{state.subtitle}</p>
+      <h1 data-slot="hero-split-title">{view.title}</h1>
+      <p data-slot="hero-split-subtitle">{view.subtitle}</p>
       <ul data-slot="hero-split-points">
-        {#each state.points as p (p.id)}
+        {#each view.points as p (p.id)}
           <li style:--i={p.index}>{p.text}</li>
         {/each}
       </ul>
-      <button type="button" data-slot="button" data-variant="solid" data-size="lg" onclick={() => controller.act()}>{state.cta}</button>
+      <button type="button" data-slot="button" data-variant="solid" data-size="lg" onclick={() => controller.act()}>{view.cta}</button>
     </div>
     <div data-slot="hero-split-art" aria-hidden="true">
       <div data-slot="hero-split-stack">

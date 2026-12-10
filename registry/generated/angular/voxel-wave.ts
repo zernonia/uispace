@@ -1,7 +1,7 @@
 // Generated from registry/voxel-wave/voxel-wave.spec.mjs: edit the spec, then run `pnpm generate`.
 // A field of little cubes rising and falling in a wave; cubes jump under the pointer and a click rolls a ripple outward.
 // Content: children of <uv-voxel-wave>
-import { afterNextRender, ChangeDetectorRef, Component, contentChild, DestroyRef, ElementRef, effect, inject, input, output, signal, TemplateRef } from '@angular/core'
+import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
 import { createVoxelWave } from '@uiverse/scenes/voxel-wave'
 

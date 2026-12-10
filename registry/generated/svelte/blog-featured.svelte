@@ -1,7 +1,7 @@
 <script lang="ts">
   // Generated from registry/blog-featured/blog-featured.spec.mjs: edit the spec, then run `pnpm generate`.
   // A blog front page: one post featured large beside the next few; choosing a side post brings it to the front with a cross-fade.
-  import { onMount, untrack, type Snippet } from 'svelte'
+  import { onMount, untrack } from 'svelte'
   import { createBlogFeatured, type FeaturedPost } from '@uiverse/core/blocks/blog-featured'
 
   let { heading, subheading, posts, onopen }: {
@@ -17,8 +17,8 @@
     posts: untrack(() => posts),
     onOpen: (event) => onopen?.(event),
   })
-  let state = $state.raw(controller.getState())
-  const unsubscribe = controller.subscribe(() => (state = controller.getState()))
+  let view = $state.raw(controller.getState())
+  const unsubscribe = controller.subscribe(() => (view = controller.getState()))
   let root: HTMLElement
 
   $effect(() => controller.setHeading(heading))
@@ -33,10 +33,10 @@
   })
 </script>
 
-<section data-slot="blog-featured" data-block bind:this={root} data-visible={state.visible ? '' : undefined}>
-  <header data-slot="block-head"><h2>{state.heading}</h2><p>{state.subheading}</p></header>
+<section data-slot="blog-featured" data-block="" bind:this={root} data-visible={view.visible ? '' : undefined}>
+  <header data-slot="block-head"><h2>{view.heading}</h2><p>{view.subheading}</p></header>
   <div data-slot="blog-featured-grid">
-    {#each state.lead as p (p.id)}
+    {#each view.lead as p (p.id)}
       <article data-slot="blog-featured-lead" style:--hue={p.hue}>
         <div data-slot="blog-featured-cover" aria-hidden="true"><i></i><i></i><span>{p.category}</span></div>
         <p data-slot="blog-featured-meta">{p.category} · {p.date} · {p.read}</p>
@@ -48,7 +48,7 @@
       </article>
     {/each}
     <ul data-slot="blog-featured-side">
-      {#each state.side as p (p.id)}
+      {#each view.side as p (p.id)}
         <li style:--hue={p.hue} style:--i={p.i}>
           <button type="button" data-slot="blog-featured-item" onclick={() => controller.feature(p.id)}>
             <span data-slot="blog-featured-thumb" aria-hidden="true"></span>

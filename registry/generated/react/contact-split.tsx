@@ -1,7 +1,7 @@
 'use client'
 // Generated from registry/contact-split/contact-split.spec.mjs: edit the spec, then run `pnpm generate`.
 // Contact in two halves: ways to reach the team over a map with a bouncing pin, and a form with topic chips that turns into a thank-you once sent.
-import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from 'react'
+import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties } from 'react'
 import { createContactSplit, type ContactWay } from '@uiverse/core/blocks/contact-split'
 
 export interface ContactSplitProps {

@@ -1,7 +1,7 @@
 'use client'
 // Generated from registry/pro/hologram-card/hologram-card.spec.mjs: edit the spec, then run `pnpm generate`.
 // A floating holographic card with foil, scanlines and glitches; it tilts toward the pointer.
-import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from 'react'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { createHologramCard } from '@uiverse/pro/hologram-card'
 
 export interface HologramCardProps {
@@ -13,7 +13,6 @@ export interface HologramCardProps {
 
 export function HologramCard(props: HologramCardProps) {
   const [controller] = useState(() => createHologramCard({ colors: props.colors, speed: props.speed }))
-  const state = useSyncExternalStore(controller.subscribe, controller.getState, controller.getState)
   const root = useRef<HTMLElementTagNameMap['div']>(null)
 
   useEffect(() => controller.setColors(props.colors), [controller, props.colors])

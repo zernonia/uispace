@@ -1,7 +1,7 @@
 'use client'
 // Generated from registry/pro/snow-globe/snow-globe.spec.mjs: edit the spec, then run `pnpm generate`.
 // A glass globe around a tiny winter forest with snow drifting down; click to shake it and watch the snow settle.
-import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from 'react'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { createSnowGlobe } from '@uiverse/pro/snow-globe'
 
 export interface SnowGlobeProps {
@@ -13,7 +13,6 @@ export interface SnowGlobeProps {
 
 export function SnowGlobe(props: SnowGlobeProps) {
   const [controller] = useState(() => createSnowGlobe({ colors: props.colors, speed: props.speed }))
-  const state = useSyncExternalStore(controller.subscribe, controller.getState, controller.getState)
   const root = useRef<HTMLElementTagNameMap['div']>(null)
 
   useEffect(() => controller.setColors(props.colors), [controller, props.colors])

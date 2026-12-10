@@ -14,8 +14,8 @@
     device: untrack(() => device),
     url: untrack(() => url),
   })
-  let state = $state.raw(controller.getState())
-  const unsubscribe = controller.subscribe(() => (state = controller.getState()))
+  let view = $state.raw(controller.getState())
+  const unsubscribe = controller.subscribe(() => (view = controller.getState()))
   let root: HTMLElement
 
   $effect(() => controller.setDevice(device))
@@ -29,11 +29,11 @@
   })
 </script>
 
-<div data-slot="device-frame" bind:this={root} data-device={state.device}>
-  {#if state.device === 'browser'}
+<div data-slot="device-frame" bind:this={root} data-device={view.device}>
+  {#if view.device === 'browser'}
     <div data-slot="device-frame-bar">
       <span data-slot="device-frame-dots" aria-hidden="true"></span>
-      <span data-slot="device-frame-url">{state.url}</span>
+      <span data-slot="device-frame-url">{view.url}</span>
     </div>
   {:else}
     <span data-slot="device-frame-notch" aria-hidden="true"></span>

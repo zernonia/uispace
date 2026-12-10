@@ -1,7 +1,7 @@
 'use client'
 // Generated from registry/pro/glass-blob/glass-blob.spec.mjs: edit the spec, then run `pnpm generate`.
 // A liquid glass blob in iridescent colours; it swells toward the pointer and churns while held.
-import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from 'react'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { createGlassBlob } from '@uiverse/pro/glass-blob'
 
 export interface GlassBlobProps {
@@ -13,7 +13,6 @@ export interface GlassBlobProps {
 
 export function GlassBlob(props: GlassBlobProps) {
   const [controller] = useState(() => createGlassBlob({ colors: props.colors, speed: props.speed }))
-  const state = useSyncExternalStore(controller.subscribe, controller.getState, controller.getState)
   const root = useRef<HTMLElementTagNameMap['div']>(null)
 
   useEffect(() => controller.setColors(props.colors), [controller, props.colors])

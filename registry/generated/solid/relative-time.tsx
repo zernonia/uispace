@@ -1,6 +1,6 @@
 // Generated from registry/relative-time/relative-time.spec.mjs: edit the spec, then run `pnpm generate`.
 // "3 minutes ago" that stays true: it updates only when the wording changes, and the new words slide in.
-import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
+import { createEffect, createSignal, onSettled } from 'solid-js'
 import type { JSX } from '@solidjs/web'
 import { createRelativeTime } from '@uiverse/core/relative-time'
 

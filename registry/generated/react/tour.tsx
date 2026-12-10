@@ -1,7 +1,7 @@
 'use client'
 // Generated from registry/tour/tour.spec.mjs: edit the spec, then run `pnpm generate`.
 // A guided walk through an interface: a spotlight glides from target to target with a card explaining each.
-import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from 'react'
+import { useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from 'react'
 import { createTour, type TourStep } from '@uiverse/core/tour'
 
 export interface TourProps {

@@ -1,7 +1,7 @@
 // Generated from registry/pro/breathing-sphere/breathing-sphere.spec.mjs: edit the spec, then run `pnpm generate`.
 // A sphere of dots that slowly breathes; dots rise toward the pointer, holding makes it hold its breath.
 // Content: children of <uv-breathing-sphere>
-import { afterNextRender, ChangeDetectorRef, Component, contentChild, DestroyRef, ElementRef, effect, inject, input, output, signal, TemplateRef } from '@angular/core'
+import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
 import { createBreathingSphere } from '@uiverse/pro/breathing-sphere'
 

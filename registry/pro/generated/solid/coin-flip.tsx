@@ -1,6 +1,6 @@
 // Generated from registry/pro/coin-flip/coin-flip.spec.mjs: edit the spec, then run `pnpm generate`.
 // A heavy gold coin spinning on its edge on a dark table; a click tosses it high and it tumbles, lands and settles.
-import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
+import { createEffect, createSignal, onSettled } from 'solid-js'
 import type { JSX } from '@solidjs/web'
 import { createCoinFlip } from '@uiverse/pro/coin-flip'
 

@@ -32,7 +32,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <section data-slot="cta-download" data-block ref="root" :data-visible="state.visible ? '' : undefined">
+  <section data-slot="cta-download" data-block="" ref="root" :data-visible="state.visible ? '' : undefined">
     <div data-slot="cta-download-panel">
       <div data-slot="cta-download-icon" aria-hidden="true"><b>{{ state.mark }}</b></div>
       <div data-slot="cta-download-copy">

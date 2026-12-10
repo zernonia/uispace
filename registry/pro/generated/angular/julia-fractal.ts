@@ -1,7 +1,7 @@
 // Generated from registry/pro/julia-fractal/julia-fractal.spec.mjs: edit the spec, then run `pnpm generate`.
 // An endlessly shifting Julia set; the pointer sets its constant and holding zooms in.
 // Content: children of <uv-julia-fractal>
-import { afterNextRender, ChangeDetectorRef, Component, contentChild, DestroyRef, ElementRef, effect, inject, input, output, signal, TemplateRef } from '@angular/core'
+import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
 import { createJuliaFractal } from '@uiverse/pro/julia-fractal'
 

@@ -1,7 +1,7 @@
 <script lang="ts">
   // Generated from registry/testimonials-grid/testimonials-grid.spec.mjs: edit the spec, then run `pnpm generate`.
   // A wall of reviews in staggered columns, each with its stars; a button brings in the rest, rising into place one by one.
-  import { onMount, untrack, type Snippet } from 'svelte'
+  import { onMount, untrack } from 'svelte'
   import { createTestimonialsGrid, type Review } from '@uiverse/core/blocks/testimonials-grid'
 
   let { title, subtitle, items, limit }: {
@@ -17,8 +17,8 @@
     items: untrack(() => items),
     limit: untrack(() => limit),
   })
-  let state = $state.raw(controller.getState())
-  const unsubscribe = controller.subscribe(() => (state = controller.getState()))
+  let view = $state.raw(controller.getState())
+  const unsubscribe = controller.subscribe(() => (view = controller.getState()))
   let root: HTMLElement
 
   $effect(() => controller.setTitle(title))
@@ -34,10 +34,10 @@
   })
 </script>
 
-<section data-slot="testimonials-grid" data-block bind:this={root} data-visible={state.visible ? '' : undefined}>
-  <header data-slot="block-head"><h2>{state.title}</h2><p>{state.subtitle}</p></header>
+<section data-slot="testimonials-grid" data-block="" bind:this={root} data-visible={view.visible ? '' : undefined}>
+  <header data-slot="block-head"><h2>{view.title}</h2><p>{view.subtitle}</p></header>
   <div data-slot="testimonials-grid-wall">
-    {#each state.cards as c (c.id)}
+    {#each view.cards as c (c.id)}
       <figure data-slot="testimonials-grid-card" style:--i={c.index}>
         <p data-slot="testimonials-grid-stars">
           <span aria-hidden="true">{c.stars}</span>
@@ -51,9 +51,9 @@
       </figure>
     {/each}
   </div>
-  {#if state.more}
+  {#if view.more}
     <div data-slot="testimonials-grid-more">
-      <button type="button" data-slot="button" data-variant="outline" onclick={() => controller.showAll()}>{state.rest}</button>
+      <button type="button" data-slot="button" data-variant="outline" onclick={() => controller.showAll()}>{view.rest}</button>
     </div>
   {/if}
 </section>

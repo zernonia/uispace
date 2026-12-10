@@ -1,6 +1,6 @@
 // Generated from registry/pro/hex-grid/hex-grid.spec.mjs: edit the spec, then run `pnpm generate`.
 // A honeycomb lighting up in slow waves; cells glow near the pointer and a click sends a shockwave.
-import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
+import { createEffect, createSignal, onSettled } from 'solid-js'
 import type { JSX } from '@solidjs/web'
 import { createHexGrid } from '@uiverse/pro/hex-grid'
 

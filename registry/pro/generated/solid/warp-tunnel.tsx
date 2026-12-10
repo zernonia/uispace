@@ -1,6 +1,6 @@
 // Generated from registry/pro/warp-tunnel/warp-tunnel.spec.mjs: edit the spec, then run `pnpm generate`.
 // A ribbed tunnel of light rushing toward the viewer; the pointer bends it, holding goes to warp.
-import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
+import { createEffect, createSignal, onSettled } from 'solid-js'
 import type { JSX } from '@solidjs/web'
 import { createWarpTunnel } from '@uiverse/pro/warp-tunnel'
 

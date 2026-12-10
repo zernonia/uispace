@@ -1,8 +1,8 @@
 <script lang="ts">
   // Generated from registry/uptime-bars/uptime-bars.spec.mjs: edit the spec, then run `pnpm generate`.
   // A status page’s uptime: a bar per day per service that rises in one after another and tells its day and state on hover or focus.
-  import { onMount, untrack, type Snippet } from 'svelte'
-  import { createUptimeBars, type Service, type Day } from '@uiverse/core/uptime-bars'
+  import { onMount, untrack } from 'svelte'
+  import { createUptimeBars, type Service } from '@uiverse/core/uptime-bars'
 
   let { services, label }: {
     services: Service[]
@@ -13,8 +13,8 @@
     services: untrack(() => services),
     label: untrack(() => label),
   })
-  let state = $state.raw(controller.getState())
-  const unsubscribe = controller.subscribe(() => (state = controller.getState()))
+  let view = $state.raw(controller.getState())
+  const unsubscribe = controller.subscribe(() => (view = controller.getState()))
   let root: HTMLElement
 
   $effect(() => controller.setServices(services))
@@ -28,9 +28,9 @@
   })
 </script>
 
-<section data-slot="uptime-bars" bind:this={root} data-visible={state.visible ? '' : undefined}>
-  <header data-slot="uptime-bars-head" data-ok={state.ok ? '' : undefined}><span aria-hidden="true"></span><b>{state.all}</b></header>
-  {#each state.services as s (s.id)}
+<section data-slot="uptime-bars" bind:this={root} data-visible={view.visible ? '' : undefined}>
+  <header data-slot="uptime-bars-head" data-ok={view.ok ? '' : undefined}><span aria-hidden="true"></span><b>{view.all}</b></header>
+  {#each view.services as s (s.id)}
     <div data-slot="uptime-bars-service">
       <p data-slot="uptime-bars-name">
         <b>{s.name}</b>

@@ -1,7 +1,7 @@
 // Generated from registry/case-study/case-study.spec.mjs: edit the spec, then run `pnpm generate`.
 // A customer story: the quote and who said it beside the results, as figures that count up when the section scrolls in.
 
-import { afterNextRender, ChangeDetectorRef, Component, contentChild, DestroyRef, ElementRef, effect, inject, input, output, signal, TemplateRef } from '@angular/core'
+import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
 import { createCaseStudy, type CaseMetric } from '@uiverse/core/blocks/case-study'
 

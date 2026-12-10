@@ -1,7 +1,7 @@
 <script lang="ts">
   // Generated from registry/image-zoom/image-zoom.spec.mjs: edit the spec, then run `pnpm generate`.
   // Hover an image and a lens magnifies what is under the pointer; scroll to change the zoom. Hold on touch.
-  import { onMount, untrack, type Snippet } from 'svelte'
+  import { onMount, untrack } from 'svelte'
   import { createImageZoom } from '@uiverse/core/image-zoom'
 
   let { src, alt, zoom }: {
@@ -15,8 +15,8 @@
     alt: untrack(() => alt),
     zoom: untrack(() => zoom),
   })
-  let state = $state.raw(controller.getState())
-  const unsubscribe = controller.subscribe(() => (state = controller.getState()))
+  let view = $state.raw(controller.getState())
+  const unsubscribe = controller.subscribe(() => (view = controller.getState()))
   let root: HTMLElement
 
   $effect(() => controller.setSrc(src))
@@ -31,9 +31,9 @@
   })
 </script>
 
-<div data-slot="image-zoom" bind:this={root} data-active={state.active ? '' : undefined}>
-  <img data-slot="image-zoom-image" draggable="false" src={state.src} alt={state.alt} />
-  {#if state.active}
-    <div data-slot="image-zoom-lens" aria-hidden="true"><span data-slot="image-zoom-level">{state.zoom}×</span></div>
+<div data-slot="image-zoom" bind:this={root} data-active={view.active ? '' : undefined}>
+  <img data-slot="image-zoom-image" draggable="false" src={view.src} alt={view.alt} />
+  {#if view.active}
+    <div data-slot="image-zoom-lens" aria-hidden="true"><span data-slot="image-zoom-level">{view.zoom}×</span></div>
   {/if}
 </div>

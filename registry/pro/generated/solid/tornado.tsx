@@ -1,6 +1,6 @@
 // Generated from registry/pro/tornado/tornado.spec.mjs: edit the spec, then run `pnpm generate`.
 // Thousands of specks spiralling up a twisting funnel whose foot follows the pointer; holding spins it into a storm.
-import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
+import { createEffect, createSignal, onSettled } from 'solid-js'
 import type { JSX } from '@solidjs/web'
 import { createTornado } from '@uiverse/pro/tornado'
 

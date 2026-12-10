@@ -1,7 +1,7 @@
 <script lang="ts">
   // Generated from registry/api-key/api-key.spec.mjs: edit the spec, then run `pnpm generate`.
   // An API key field: masked until revealed, copied with a tick, and rolled into a new key whose characters scramble into place.
-  import { onMount, untrack, type Snippet } from 'svelte'
+  import { onMount, untrack } from 'svelte'
   import { createApiKey } from '@uiverse/core/api-key'
 
   let { value, name, created, keyPrefix, onrotate, oncopy }: {
@@ -21,8 +21,8 @@
     onRotate: (event) => onrotate?.(event),
     onCopy: (event) => oncopy?.(event),
   })
-  let state = $state.raw(controller.getState())
-  const unsubscribe = controller.subscribe(() => (state = controller.getState()))
+  let view = $state.raw(controller.getState())
+  const unsubscribe = controller.subscribe(() => (view = controller.getState()))
   let root: HTMLElement
 
   $effect(() => controller.setValue(value))
@@ -38,17 +38,17 @@
   })
 </script>
 
-<div data-slot="api-key" bind:this={root} data-rolling={state.rolling ? '' : undefined}>
+<div data-slot="api-key" bind:this={root} data-rolling={view.rolling ? '' : undefined}>
   <div data-slot="api-key-head">
-    <b>{state.name}</b>
-    {#if state.created}
-      <small>{state.created}</small>
+    <b>{view.name}</b>
+    {#if view.created}
+      <small>{view.created}</small>
     {/if}
   </div>
   <div data-slot="api-key-field">
-    <code data-slot="api-key-value" data-shown={state.shown ? '' : undefined}>{state.display}</code>
-    <button type="button" data-slot="api-key-reveal" aria-label={state.toggle} aria-pressed={state.shown ? 'true' : 'false'} onclick={() => controller.reveal()}></button>
-    <button type="button" data-slot="api-key-copy" data-copied={state.copied ? '' : undefined} onclick={() => controller.copy()}><span aria-live="polite">{state.copyLabel}</span></button>
+    <code data-slot="api-key-value" data-shown={view.shown ? '' : undefined}>{view.display}</code>
+    <button type="button" data-slot="api-key-reveal" aria-label={view.toggle} aria-pressed={view.shown ? 'true' : 'false'} onclick={() => controller.reveal()}></button>
+    <button type="button" data-slot="api-key-copy" data-copied={view.copied ? '' : undefined} onclick={() => controller.copy()}><span aria-live="polite">{view.copyLabel}</span></button>
   </div>
   <button type="button" data-slot="api-key-rotate" onclick={() => controller.rotate()}>Roll a new key</button>
 </div>

@@ -1,7 +1,7 @@
 // Generated from registry/product-grid/product-grid.spec.mjs: edit the spec, then run `pnpm generate`.
 // A shop grid with category chips and a sort; cards lift with a quick-add sliding up and a heart to save, and settle into place when sorted.
 
-import { afterNextRender, ChangeDetectorRef, Component, contentChild, DestroyRef, ElementRef, effect, inject, input, output, signal, TemplateRef } from '@angular/core'
+import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
 import { createProductGrid, type ShopItem } from '@uiverse/core/blocks/product-grid'
 

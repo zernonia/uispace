@@ -1,7 +1,7 @@
 // Generated from registry/timer/timer.spec.mjs: edit the spec, then run `pnpm generate`.
 // A countdown with a draining ring, start, pause and reset, and a pulse when time is up.
 
-import { afterNextRender, ChangeDetectorRef, Component, contentChild, DestroyRef, ElementRef, effect, inject, input, output, signal, TemplateRef } from '@angular/core'
+import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
 import { createTimer } from '@uiverse/core/timer'
 

@@ -1,7 +1,7 @@
 // Generated from registry/confetti/confetti.spec.mjs: edit the spec, then run `pnpm generate`.
 // Wrap a button: clicking it bursts confetti from the click, tumbling and falling around it.
 // Content: children of <uv-confetti>
-import { afterNextRender, ChangeDetectorRef, Component, contentChild, DestroyRef, ElementRef, effect, inject, input, output, signal, TemplateRef } from '@angular/core'
+import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
 import { createConfetti } from '@uiverse/core/confetti'
 

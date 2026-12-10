@@ -1,7 +1,7 @@
 <script lang="ts">
   // Generated from registry/events-list/events-list.spec.mjs: edit the spec, then run `pnpm generate`.
   // Upcoming events by month with date tiles; chips filter online from in person, and RSVP turns to Going while the seats left count down.
-  import { onMount, untrack, type Snippet } from 'svelte'
+  import { onMount, untrack } from 'svelte'
   import { createEventsList, type EventItem } from '@uiverse/core/blocks/events-list'
 
   let { heading, subheading, events, onrsvp }: {
@@ -17,8 +17,8 @@
     events: untrack(() => events),
     onRsvp: (event) => onrsvp?.(event),
   })
-  let state = $state.raw(controller.getState())
-  const unsubscribe = controller.subscribe(() => (state = controller.getState()))
+  let view = $state.raw(controller.getState())
+  const unsubscribe = controller.subscribe(() => (view = controller.getState()))
   let root: HTMLElement
 
   $effect(() => controller.setHeading(heading))
@@ -33,15 +33,15 @@
   })
 </script>
 
-<section data-slot="events-list" data-block bind:this={root} data-visible={state.visible ? '' : undefined}>
-  <header data-slot="block-head"><h2>{state.heading}</h2><p>{state.subheading}</p></header>
+<section data-slot="events-list" data-block="" bind:this={root} data-visible={view.visible ? '' : undefined}>
+  <header data-slot="block-head"><h2>{view.heading}</h2><p>{view.subheading}</p></header>
   <div data-slot="events-list-chips" role="radiogroup" aria-label="Where">
-    {#each state.chips as c (c.id)}
+    {#each view.chips as c (c.id)}
       <button type="button" role="radio" aria-checked={c.on ? 'true' : 'false'} onclick={() => controller.filter(c.id)}>{c.label}</button>
     {/each}
   </div>
   <div data-slot="events-list-body">
-    {#each state.groups as g (g.id)}
+    {#each view.groups as g (g.id)}
       <section data-slot="events-list-month">
         <h3>{g.label}</h3>
         <ul>
@@ -69,7 +69,7 @@
         </ul>
       </section>
     {/each}
-    {#if state.empty}
+    {#if view.empty}
       <p data-slot="events-list-empty">Nothing here yet. Check back soon.</p>
     {/if}
   </div>

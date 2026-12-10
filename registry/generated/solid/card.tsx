@@ -1,6 +1,6 @@
 // Generated from registry/card/card.spec.mjs: edit the spec, then run `pnpm generate`.
 // A surface with a header (title, description, action), content and a footer.
-import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
+import { createSignal, onSettled } from 'solid-js'
 import type { JSX } from '@solidjs/web'
 import { createCard } from '@uiverse/core/card'
 

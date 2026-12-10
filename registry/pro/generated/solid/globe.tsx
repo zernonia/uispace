@@ -1,6 +1,6 @@
 // Generated from registry/pro/globe/globe.spec.mjs: edit the spec, then run `pnpm generate`.
 // A WebGL globe of dots that turns on its own; drag to spin it and it keeps your spin before easing back.
-import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
+import { createEffect, createSignal, onSettled } from 'solid-js'
 import type { JSX } from '@solidjs/web'
 import { createGlobe } from '@uiverse/pro/globe'
 

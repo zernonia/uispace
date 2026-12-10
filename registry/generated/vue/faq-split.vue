@@ -28,7 +28,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <section data-slot="faq-split" data-block ref="root">
+  <section data-slot="faq-split" data-block="" ref="root">
     <div data-slot="faq-split-layout">
       <header data-slot="faq-split-head"><h2>{{ state.title }}</h2><p>{{ state.subtitle }}</p></header>
       <div data-slot="faq-split-list">

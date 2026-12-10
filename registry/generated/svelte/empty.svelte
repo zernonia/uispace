@@ -1,7 +1,7 @@
 <script lang="ts">
   // Generated from registry/empty/empty.spec.mjs: edit the spec, then run `pnpm generate`.
   // The state shown when there is nothing yet: an icon, a title, a line and actions.
-  import { onMount, untrack, type Snippet } from 'svelte'
+  import { onMount, type Snippet } from 'svelte'
   import { createEmpty } from '@uiverse/core/empty'
 
   let { icon, title, children, actions }: {
@@ -13,8 +13,8 @@
 
   const controller = createEmpty({
   })
-  let state = $state.raw(controller.getState())
-  const unsubscribe = controller.subscribe(() => (state = controller.getState()))
+  let view = $state.raw(controller.getState())
+  const unsubscribe = controller.subscribe(() => (view = controller.getState()))
   let root: HTMLElement
 
   onMount(() => {

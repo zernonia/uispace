@@ -1,7 +1,7 @@
 'use client'
 // Generated from registry/hero-product/hero-product.spec.mjs: edit the spec, then run `pnpm generate`.
 // A hero with the product in it: a tight headline with one phrase underlined by hand, then a window of the real app that rises and un-tilts as it scrolls in, its rows arriving one by one.
-import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from 'react'
+import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties } from 'react'
 import { createHeroProduct, type HeroAction, type AppScreen } from '@uiverse/core/blocks/hero-product'
 
 export interface HeroProductProps {

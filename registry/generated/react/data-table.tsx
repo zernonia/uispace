@@ -1,7 +1,7 @@
 'use client'
 // Generated from registry/data-table/data-table.spec.mjs: edit the spec, then run `pnpm generate`.
 // A table sortable by any column (again to reverse, again to clear); rows glide to their new places.
-import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from 'react'
+import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
 import { createDataTable, type TableColumn, type TableRow } from '@uiverse/core/data-table'
 
 export interface DataTableProps {

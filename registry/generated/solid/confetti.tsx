@@ -1,6 +1,6 @@
 // Generated from registry/confetti/confetti.spec.mjs: edit the spec, then run `pnpm generate`.
 // Wrap a button: clicking it bursts confetti from the click, tumbling and falling around it.
-import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
+import { createEffect, createSignal, onSettled } from 'solid-js'
 import type { JSX } from '@solidjs/web'
 import { createConfetti } from '@uiverse/core/confetti'
 

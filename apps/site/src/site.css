@@ -4261,3 +4261,107 @@ kbd {
     transition: none;
   }
 }
+
+/* ---------------------------------------------------------------- installation: CLI or manual
+   React, Vue and Svelte install with the shadcn CLIs; the switch shows the CLI or the manual
+   steps. Solid, Angular and Web Components have no CLI yet, so they see the steps and a note,
+   straight from <html data-fw>. */
+.install-ways {
+  display: grid;
+  gap: 12px;
+
+  & .install-way-tabs {
+    justify-self: start;
+  }
+
+  &[data-install-way="cli"] .install-manual,
+  &[data-install-way="manual"] .install-cli {
+    display: none;
+  }
+
+  & .install-soon {
+    display: none;
+  }
+}
+
+.install-cli {
+  display: grid;
+  gap: 10px;
+}
+
+.install-note {
+  margin: 0;
+  color: var(--dim);
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+.link-btn {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--accent-ink);
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+
+:root:is([data-fw="solid"], [data-fw="angular"], [data-fw="web"]) .install-ways {
+  & .install-way-tabs,
+  & .install-cli {
+    display: none;
+  }
+
+  & .install-manual {
+    display: block;
+  }
+
+  & .install-soon {
+    display: block;
+    order: -1;
+  }
+}
+
+/* Installation page: the CLI first, then the steps by hand. */
+.doc-cli {
+  margin: 28px 0 8px;
+
+  & > p {
+    max-width: 46rem;
+    color: var(--dim);
+  }
+
+  & .mini-steps li > .snippet,
+  & .mini-steps li > pre {
+    margin-top: 8px;
+  }
+}
+
+.doc-subhead {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 36px 0 12px;
+  font-size: 19px;
+
+  & .i {
+    width: 18px;
+    height: 18px;
+    color: var(--accent-ink);
+  }
+
+  & small {
+    color: var(--faint);
+    font-size: 12px;
+    font-weight: 500;
+  }
+}
+
+.install-soon-item {
+  display: none;
+}
+
+:root:is([data-fw="solid"], [data-fw="angular"], [data-fw="web"]) .install-soon-item {
+  display: list-item;
+}

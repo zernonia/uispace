@@ -1,7 +1,7 @@
 'use client'
 // Generated from registry/button-group/button-group.spec.mjs: edit the spec, then run `pnpm generate`.
 // Buttons joined into one control, horizontal or vertical.
-import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from 'react'
+import { useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from 'react'
 import { createButtonGroup } from '@uiverse/core/button-group'
 
 export interface ButtonGroupProps {

@@ -1,7 +1,7 @@
 <script lang="ts">
   // Generated from registry/integrations-grid/integrations-grid.spec.mjs: edit the spec, then run `pnpm generate`.
   // A searchable grid of integrations filtered by category; each Connect button turns into a ticked "Connected".
-  import { onMount, untrack, type Snippet } from 'svelte'
+  import { onMount, untrack } from 'svelte'
   import { createIntegrationsGrid, type Integration } from '@uiverse/core/blocks/integrations-grid'
 
   let { title, subtitle, items, onconnect }: {
@@ -17,8 +17,8 @@
     items: untrack(() => items),
     onConnect: (event) => onconnect?.(event),
   })
-  let state = $state.raw(controller.getState())
-  const unsubscribe = controller.subscribe(() => (state = controller.getState()))
+  let view = $state.raw(controller.getState())
+  const unsubscribe = controller.subscribe(() => (view = controller.getState()))
   let root: HTMLElement
 
   $effect(() => controller.setTitle(title))
@@ -33,8 +33,8 @@
   })
 </script>
 
-<section data-slot="integrations-grid" data-block bind:this={root} data-visible={state.visible ? '' : undefined}>
-  <header data-slot="block-head"><h2>{state.title}</h2><p>{state.subtitle}</p></header>
+<section data-slot="integrations-grid" data-block="" bind:this={root} data-visible={view.visible ? '' : undefined}>
+  <header data-slot="block-head"><h2>{view.title}</h2><p>{view.subtitle}</p></header>
   <div data-slot="integrations-grid-toolbar">
     <div data-slot="integrations-grid-field">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
@@ -44,13 +44,13 @@
       <input type="search" data-slot="integrations-grid-search" aria-label="Search integrations" placeholder="Search integrations" autocomplete="off" />
     </div>
     <div data-slot="integrations-grid-chips" role="group" aria-label="Categories">
-      {#each state.chips as c (c.id)}
+      {#each view.chips as c (c.id)}
         <button type="button" data-slot="integrations-grid-chip" aria-pressed={c.on ? 'true' : 'false'} onclick={() => controller.filter(c.id)}>{c.label}</button>
       {/each}
     </div>
   </div>
   <ul data-slot="integrations-grid-list">
-    {#each state.cards as i (i.id)}
+    {#each view.cards as i (i.id)}
       <li data-slot="integrations-grid-card" style:--i={i.index} style:--hue={i.hue}>
         <span data-slot="integrations-grid-logo" aria-hidden="true">{i.initial}</span>
         <div data-slot="integrations-grid-copy">
@@ -65,7 +65,7 @@
       </li>
     {/each}
   </ul>
-  {#if state.empty}
-    <p data-slot="integrations-grid-empty">No integrations match “{state.query}”.</p>
+  {#if view.empty}
+    <p data-slot="integrations-grid-empty">No integrations match “{view.query}”.</p>
   {/if}
 </section>

@@ -1,7 +1,7 @@
 'use client'
 // Generated from registry/pro/dither-gradient/dither-gradient.spec.mjs: edit the spec, then run `pnpm generate`.
 // A glowing gradient through an 8x8 ordered dither in retro pixels; the pointer is a spotlight.
-import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from 'react'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { createDitherGradient } from '@uiverse/pro/dither-gradient'
 
 export interface DitherGradientProps {
@@ -13,7 +13,6 @@ export interface DitherGradientProps {
 
 export function DitherGradient(props: DitherGradientProps) {
   const [controller] = useState(() => createDitherGradient({ colors: props.colors, speed: props.speed }))
-  const state = useSyncExternalStore(controller.subscribe, controller.getState, controller.getState)
   const root = useRef<HTMLElementTagNameMap['div']>(null)
 
   useEffect(() => controller.setColors(props.colors), [controller, props.colors])

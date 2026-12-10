@@ -1,7 +1,7 @@
 'use client'
 // Generated from registry/not-found/not-found.spec.mjs: edit the spec, then run `pnpm generate`.
 // A 404 page with big digits that lean toward the pointer, a search field and a few places to go instead.
-import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from 'react'
+import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties } from 'react'
 import { createNotFound, type PageLink } from '@uiverse/core/blocks/not-found'
 
 export interface NotFoundProps {

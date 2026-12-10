@@ -1,7 +1,7 @@
 'use client'
 // Generated from registry/pricing-slider/pricing-slider.spec.mjs: edit the spec, then run `pnpm generate`.
 // Usage-based pricing: drag the slider to your volume and the price counts to match.
-import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from 'react'
+import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties } from 'react'
 import { createPricingSlider, type PriceStop } from '@uiverse/core/blocks/pricing-slider'
 
 export interface PricingSliderProps {

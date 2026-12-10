@@ -1,7 +1,7 @@
 'use client'
 // Generated from registry/alert/alert.spec.mjs: edit the spec, then run `pnpm generate`.
 // A callout with an optional icon, a title and a description, in five tones.
-import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from 'react'
+import { useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from 'react'
 import { createAlert, type AlertVariant } from '@uiverse/core/alert'
 
 export interface AlertProps {

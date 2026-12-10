@@ -16,8 +16,8 @@
     snap: untrack(() => snap),
     onSnapChange: (event) => onsnapchange?.(event),
   })
-  let state = $state.raw(controller.getState())
-  const unsubscribe = controller.subscribe(() => (state = controller.getState()))
+  let view = $state.raw(controller.getState())
+  const unsubscribe = controller.subscribe(() => (view = controller.getState()))
   let root: HTMLElement
 
   $effect(() => controller.setSnaps(snaps))
@@ -31,10 +31,10 @@
   })
 </script>
 
-<div data-slot="sheet" bind:this={root} data-snap={state.snap}>
+<div data-slot="sheet" bind:this={root} data-snap={view.snap}>
   <div data-slot="sheet-backdrop"></div>
   <div data-slot="sheet-panel" role="dialog" aria-modal="false">
     <div data-slot="sheet-handle" aria-hidden="true"></div>
-    <div data-slot="sheet-content" data-sheet-scroll>{@render children?.()}</div>
+    <div data-slot="sheet-content" data-sheet-scroll="">{@render children?.()}</div>
   </div>
 </div>

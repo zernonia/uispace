@@ -1,7 +1,7 @@
 // Generated from registry/pro/black-hole/black-hole.spec.mjs: edit the spec, then run `pnpm generate`.
 // A black hole whose accretion disk bends over and under its shadow; the pointer tilts the view, holding feeds it.
 // Content: children of <uv-black-hole>
-import { afterNextRender, ChangeDetectorRef, Component, contentChild, DestroyRef, ElementRef, effect, inject, input, output, signal, TemplateRef } from '@angular/core'
+import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
 import { createBlackHole } from '@uiverse/pro/black-hole'
 

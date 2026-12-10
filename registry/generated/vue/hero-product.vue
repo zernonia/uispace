@@ -38,7 +38,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <section data-slot="hero-product" data-block ref="root" :data-visible="state.visible ? '' : undefined">
+  <section data-slot="hero-product" data-block="" ref="root" :data-visible="state.visible ? '' : undefined">
     <div data-slot="hero-product-copy">
       <span v-if="state.badge" data-slot="hero-product-badge">{{ state.badge }}</span>
       <h1 data-slot="hero-product-title">
@@ -87,7 +87,7 @@ onBeforeUnmount(() => {
               </div>
             </div>
             <div data-slot="app-table">
-              <div data-slot="app-row" data-head>
+              <div data-slot="app-row" data-head="">
                 <span v-for="co in state.app.columns" :key="co.id">{{ co.label }}</span>
               </div>
               <div v-for="rw in state.app.rows" :key="rw.id" data-slot="app-row" :style="{ '--i': rw.index }">

@@ -1,7 +1,7 @@
 // Generated from registry/team-grid/team-grid.spec.mjs: edit the spec, then run `pnpm generate`.
 // The people behind the product, as cards that turn over on hover or focus to show a line about each person.
 
-import { afterNextRender, ChangeDetectorRef, Component, contentChild, DestroyRef, ElementRef, effect, inject, input, output, signal, TemplateRef } from '@angular/core'
+import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
 import { createTeamGrid, type Member } from '@uiverse/core/blocks/team-grid'
 

@@ -14,8 +14,8 @@
     items: untrack(() => items),
     onNavigate: (event) => onnavigate?.(event),
   })
-  let state = $state.raw(controller.getState())
-  const unsubscribe = controller.subscribe(() => (state = controller.getState()))
+  let view = $state.raw(controller.getState())
+  const unsubscribe = controller.subscribe(() => (view = controller.getState()))
   let root: HTMLElement
 
   $effect(() => controller.setItems(items))
@@ -34,7 +34,7 @@
     <p data-slot="toc-heading">On this page</p>
     <div data-slot="toc-rail">
       <span data-slot="toc-marker" aria-hidden="true"></span>
-      {#each state.rows as row (row.id)}
+      {#each view.rows as row (row.id)}
         <button type="button" data-slot="toc-link" data-id={row.id} aria-current={row.active ? 'location' : undefined} onclick={() => controller.go(row.id)} style:--depth={row.depth}>{row.label}</button>
       {/each}
     </div>

@@ -1,6 +1,6 @@
 // Generated from registry/pro/bar-field/bar-field.spec.mjs: edit the spec, then run `pnpm generate`.
 // A city of glowing bars rising and falling in waves; bars swell under the pointer, holding makes them jump.
-import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
+import { createEffect, createSignal, onSettled } from 'solid-js'
 import type { JSX } from '@solidjs/web'
 import { createBarField } from '@uiverse/pro/bar-field'
 

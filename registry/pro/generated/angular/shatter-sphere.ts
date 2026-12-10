@@ -1,7 +1,7 @@
 // Generated from registry/pro/shatter-sphere/shatter-sphere.spec.mjs: edit the spec, then run `pnpm generate`.
 // A faceted sphere that cracks into turning shards on a click and pulls itself back together; shards lift toward the pointer.
 // Content: children of <uv-shatter-sphere>
-import { afterNextRender, ChangeDetectorRef, Component, contentChild, DestroyRef, ElementRef, effect, inject, input, output, signal, TemplateRef } from '@angular/core'
+import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
 import { createShatterSphere } from '@uiverse/pro/shatter-sphere'
 

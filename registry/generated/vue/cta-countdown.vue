@@ -32,7 +32,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <section data-slot="cta-countdown" data-block ref="root" :data-done="state.done ? '' : undefined">
+  <section data-slot="cta-countdown" data-block="" ref="root" :data-done="state.done ? '' : undefined">
     <div data-slot="cta-countdown-panel">
       <h2>{{ state.title }}</h2>
       <p>{{ state.subtitle }}</p>

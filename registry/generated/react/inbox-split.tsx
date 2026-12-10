@@ -1,7 +1,7 @@
 'use client'
 // Generated from registry/inbox-split/inbox-split.spec.mjs: edit the spec, then run `pnpm generate`.
 // A mail client in two panes: stars pop, archiving folds a message away, and on a narrow screen the message slides over the list.
-import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from 'react'
+import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties } from 'react'
 import { createInboxSplit, type Mail } from '@uiverse/core/blocks/inbox-split'
 
 export interface InboxSplitProps {

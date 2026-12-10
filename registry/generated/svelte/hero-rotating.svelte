@@ -1,7 +1,7 @@
 <script lang="ts">
   // Generated from registry/hero-rotating/hero-rotating.spec.mjs: edit the spec, then run `pnpm generate`.
   // A hero whose headline ends in a word that keeps changing, each word rolling up and out as the next rolls in.
-  import { onMount, untrack, type Snippet } from 'svelte'
+  import { onMount, untrack } from 'svelte'
   import { createHeroRotating } from '@uiverse/core/blocks/hero-rotating'
 
   let { title, words, subtitle, primary, secondary, interval, onaction }: {
@@ -23,8 +23,8 @@
     interval: untrack(() => interval),
     onAction: (event) => onaction?.(event),
   })
-  let state = $state.raw(controller.getState())
-  const unsubscribe = controller.subscribe(() => (state = controller.getState()))
+  let view = $state.raw(controller.getState())
+  const unsubscribe = controller.subscribe(() => (view = controller.getState()))
   let root: HTMLElement
 
   $effect(() => controller.setTitle(title))
@@ -42,25 +42,25 @@
   })
 </script>
 
-<section data-slot="hero-rotating" data-block bind:this={root} data-visible={state.visible ? '' : undefined}>
+<section data-slot="hero-rotating" data-block="" bind:this={root} data-visible={view.visible ? '' : undefined}>
   <div data-slot="hero-rotating-layout">
     <h1>
       <span aria-hidden="true">
-        {state.title}
+        {view.title}
 
         <span data-slot="hero-rotating-words">
-          {#each state.words as w (w.id)}
+          {#each view.words as w (w.id)}
             <span data-slot="hero-rotating-word" data-active={w.active ? '' : undefined} data-leaving={w.leaving ? '' : undefined}>{w.text}</span>
           {/each}
         </span>
       </span>
-      <span data-slot="sr-only">{state.title + ' ' + state.current}</span>
+      <span data-slot="sr-only">{view.title + ' ' + view.current}</span>
     </h1>
-    <p>{state.subtitle}</p>
+    <p>{view.subtitle}</p>
     <div data-slot="hero-rotating-actions">
-      <button type="button" data-slot="button" data-variant="solid" onclick={() => controller.act('primary')}>{state.primary}</button>
-      {#if state.secondary}
-        <button type="button" data-slot="button" data-variant="outline" onclick={() => controller.act('secondary')}>{state.secondary}</button>
+      <button type="button" data-slot="button" data-variant="solid" onclick={() => controller.act('primary')}>{view.primary}</button>
+      {#if view.secondary}
+        <button type="button" data-slot="button" data-variant="outline" onclick={() => controller.act('secondary')}>{view.secondary}</button>
       {/if}
     </div>
   </div>

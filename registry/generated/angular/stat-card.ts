@@ -1,7 +1,7 @@
 // Generated from registry/stat-card/stat-card.spec.mjs: edit the spec, then run `pnpm generate`.
 // A stat card: a figure, its change against the last period coloured by whether up is good, and a sparkline that draws itself in.
 
-import { afterNextRender, ChangeDetectorRef, Component, contentChild, DestroyRef, ElementRef, effect, inject, input, output, signal, TemplateRef } from '@angular/core'
+import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
 import { createStatCard } from '@uiverse/core/stat-card'
 

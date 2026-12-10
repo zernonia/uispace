@@ -1,6 +1,6 @@
 // Generated from registry/pro/particle-morph/particle-morph.spec.mjs: edit the spec, then run `pnpm generate`.
 // Thousands of particles flowing between a sphere, torus, helix and cube; click for the next shape.
-import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
+import { createEffect, createSignal, onSettled } from 'solid-js'
 import type { JSX } from '@solidjs/web'
 import { createParticleMorph } from '@uiverse/pro/particle-morph'
 

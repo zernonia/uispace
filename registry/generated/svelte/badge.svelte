@@ -12,8 +12,8 @@
   const controller = createBadge({
     variant: untrack(() => variant),
   })
-  let state = $state.raw(controller.getState())
-  const unsubscribe = controller.subscribe(() => (state = controller.getState()))
+  let view = $state.raw(controller.getState())
+  const unsubscribe = controller.subscribe(() => (view = controller.getState()))
   let root: HTMLElement
 
   $effect(() => controller.setVariant(variant))
@@ -26,4 +26,4 @@
   })
 </script>
 
-<span data-slot="badge" bind:this={root} data-variant={state.variant ?? 'default'}>{@render children?.()}</span>
+<span data-slot="badge" bind:this={root} data-variant={view.variant ?? 'default'}>{@render children?.()}</span>

@@ -1,7 +1,7 @@
 // Generated from registry/audio-player/audio-player.spec.mjs: edit the spec, then run `pnpm generate`.
 // Play and pause, a waveform you click or drag to seek that fills as it plays, and the time.
 
-import { afterNextRender, ChangeDetectorRef, Component, contentChild, DestroyRef, ElementRef, effect, inject, input, output, signal, TemplateRef } from '@angular/core'
+import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
 import { createAudioPlayer } from '@uiverse/core/audio-player'
 

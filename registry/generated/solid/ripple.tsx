@@ -1,6 +1,6 @@
 // Generated from registry/ripple/ripple.spec.mjs: edit the spec, then run `pnpm generate`.
 // Wrap a button: each press sends a ripple out from the point you pressed.
-import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
+import { createSignal, onSettled } from 'solid-js'
 import type { JSX } from '@solidjs/web'
 import { createRipple } from '@uiverse/core/ripple'
 

@@ -1,7 +1,7 @@
 <script lang="ts">
   // Generated from registry/native-select/native-select.spec.mjs: edit the spec, then run `pnpm generate`.
   // The platform's own select, styled to match: best for forms and phones.
-  import { onMount, untrack, type Snippet } from 'svelte'
+  import { onMount, untrack } from 'svelte'
   import { createNativeSelect, type SelectOption } from '@uiverse/core/native-select'
 
   let { options, value, placeholder, onvaluechange }: {
@@ -17,8 +17,8 @@
     placeholder: untrack(() => placeholder),
     onChange: (event) => onvaluechange?.(event),
   })
-  let state = $state.raw(controller.getState())
-  const unsubscribe = controller.subscribe(() => (state = controller.getState()))
+  let view = $state.raw(controller.getState())
+  const unsubscribe = controller.subscribe(() => (view = controller.getState()))
   let root: HTMLElement
 
   $effect(() => controller.setItems(options))
@@ -34,11 +34,11 @@
 </script>
 
 <div data-slot="native-select" bind:this={root}>
-  <select data-slot="native-select-field" aria-label={state.placeholder ?? 'Choose'}>
-    {#if state.placeholder}
-      <option value disabled>{state.placeholder}</option>
+  <select data-slot="native-select-field" aria-label={view.placeholder ?? 'Choose'}>
+    {#if view.placeholder}
+      <option value="" disabled>{view.placeholder}</option>
     {/if}
-    {#each state.options as option (option.value)}
+    {#each view.options as option (option.value)}
       <option value={option.value} disabled={option.disabled}>{option.label}</option>
     {/each}
   </select>

@@ -1,7 +1,7 @@
 <script lang="ts">
   // Generated from registry/code-block/code-block.spec.mjs: edit the spec, then run `pnpm generate`.
   // Code with a file name, line numbers, highlighted lines and a copy button; long blocks fold with Show more.
-  import { onMount, untrack, type Snippet } from 'svelte'
+  import { onMount, untrack } from 'svelte'
   import { createCodeBlock } from '@uiverse/core/code-block'
 
   let { code, filename, highlight, oncopied }: {
@@ -17,8 +17,8 @@
     highlight: untrack(() => highlight),
     onCopy: (event) => oncopied?.(event),
   })
-  let state = $state.raw(controller.getState())
-  const unsubscribe = controller.subscribe(() => (state = controller.getState()))
+  let view = $state.raw(controller.getState())
+  const unsubscribe = controller.subscribe(() => (view = controller.getState()))
   let root: HTMLElement
 
   $effect(() => controller.setCode(code))
@@ -33,14 +33,14 @@
   })
 </script>
 
-<figure data-slot="code-block" bind:this={root} data-clipped={state.clipped ? '' : undefined}>
+<figure data-slot="code-block" bind:this={root} data-clipped={view.clipped ? '' : undefined}>
   <figcaption data-slot="code-block-head">
-    <span data-slot="code-block-name">{state.filename}</span>
-    <button type="button" data-slot="code-block-copy" aria-label={state.copied ? 'Copied' : 'Copy code'} data-copied={state.copied ? '' : undefined} onclick={() => controller.copy()}><span data-slot="clipboard-icon" aria-hidden="true"></span></button>
+    <span data-slot="code-block-name">{view.filename}</span>
+    <button type="button" data-slot="code-block-copy" aria-label={view.copied ? 'Copied' : 'Copy code'} data-copied={view.copied ? '' : undefined} onclick={() => controller.copy()}><span data-slot="clipboard-icon" aria-hidden="true"></span></button>
   </figcaption>
   <pre data-slot="code-block-pre" tabindex="0">
     <code>
-      {#each state.lines as line (line.n)}
+      {#each view.lines as line (line.n)}
         <span data-slot="code-block-line" data-marked={line.marked ? '' : undefined}>
           <span data-slot="code-block-number" aria-hidden="true">{line.n}</span>
           <span data-slot="code-block-text">{line.text}</span>
@@ -48,7 +48,7 @@
       {/each}
     </code>
   </pre>
-  {#if state.long}
-    <button type="button" data-slot="code-block-more" onclick={() => controller.toggleExpand()}>{state.expanded ? 'Show less' : 'Show more'}</button>
+  {#if view.long}
+    <button type="button" data-slot="code-block-more" onclick={() => controller.toggleExpand()}>{view.expanded ? 'Show less' : 'Show more'}</button>
   {/if}
 </figure>

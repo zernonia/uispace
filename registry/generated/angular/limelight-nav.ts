@@ -1,7 +1,7 @@
 // Generated from registry/limelight-nav/limelight-nav.spec.mjs: edit the spec, then run `pnpm generate`.
 // A bar of icon tabs with a lamp over the active one; the lamp and its cone of light glide to whichever you pick.
 
-import { afterNextRender, ChangeDetectorRef, Component, contentChild, DestroyRef, ElementRef, effect, inject, input, output, signal, TemplateRef } from '@angular/core'
+import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
 import { createLimelightNav, type LimelightItem } from '@uiverse/core/limelight-nav'
 

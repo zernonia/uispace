@@ -1,7 +1,7 @@
 // Generated from registry/skeleton/skeleton.spec.mjs: edit the spec, then run `pnpm generate`.
 // A shimmering placeholder shaped like what is loading; the real content fades in when it arrives.
 // Content: children of <uv-skeleton>
-import { afterNextRender, ChangeDetectorRef, Component, contentChild, DestroyRef, ElementRef, effect, inject, input, output, signal, TemplateRef } from '@angular/core'
+import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
 import { createSkeleton } from '@uiverse/core/skeleton'
 

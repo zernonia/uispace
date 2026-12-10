@@ -1,7 +1,7 @@
 // Generated from registry/contact-form/contact-form.spec.mjs: edit the spec, then run `pnpm generate`.
 // Contact details beside a form that checks each field on submit, shows what to fix, and thanks the sender when it is sent.
 
-import { afterNextRender, ChangeDetectorRef, Component, contentChild, DestroyRef, ElementRef, effect, inject, input, output, signal, TemplateRef } from '@angular/core'
+import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
 import { createContactForm, type ContactDetail } from '@uiverse/core/blocks/contact-form'
 

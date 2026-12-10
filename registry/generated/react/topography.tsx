@@ -1,7 +1,7 @@
 'use client'
 // Generated from registry/topography/topography.spec.mjs: edit the spec, then run `pnpm generate`.
 // An animated contour map with heavier index lines; the pointer raises a hill, holding raises it higher.
-import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from 'react'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { createTopography } from '@uiverse/scenes/topography'
 
 export interface TopographyProps {
@@ -13,7 +13,6 @@ export interface TopographyProps {
 
 export function Topography(props: TopographyProps) {
   const [controller] = useState(() => createTopography({ colors: props.colors, speed: props.speed }))
-  const state = useSyncExternalStore(controller.subscribe, controller.getState, controller.getState)
   const root = useRef<HTMLElementTagNameMap['div']>(null)
 
   useEffect(() => controller.setColors(props.colors), [controller, props.colors])

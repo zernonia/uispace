@@ -12,8 +12,8 @@
   const controller = createButtonGroup({
     orientation: untrack(() => orientation),
   })
-  let state = $state.raw(controller.getState())
-  const unsubscribe = controller.subscribe(() => (state = controller.getState()))
+  let view = $state.raw(controller.getState())
+  const unsubscribe = controller.subscribe(() => (view = controller.getState()))
   let root: HTMLElement
 
   $effect(() => controller.setOrientation(orientation))
@@ -26,4 +26,4 @@
   })
 </script>
 
-<div role="group" data-slot="button-group" bind:this={root} data-orientation={state.orientation ?? 'horizontal'}>{@render children?.()}</div>
+<div role="group" data-slot="button-group" bind:this={root} data-orientation={view.orientation ?? 'horizontal'}>{@render children?.()}</div>

@@ -1,6 +1,6 @@
 // Generated from registry/kbd/kbd.spec.mjs: edit the spec, then run `pnpm generate`.
 // A keyboard shortcut as keycaps ("mod+k" shows ⌘ K on a Mac); the keys press down when it is typed.
-import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
+import { createEffect, createSignal, For, onSettled } from 'solid-js'
 import type { JSX } from '@solidjs/web'
 import { createKbd } from '@uiverse/core/kbd'
 

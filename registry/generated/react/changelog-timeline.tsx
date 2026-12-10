@@ -1,7 +1,7 @@
 'use client'
 // Generated from registry/changelog-timeline/changelog-timeline.spec.mjs: edit the spec, then run `pnpm generate`.
 // Releases on a timeline whose line fills as you scroll down it, lighting each release as it passes; older ones load in below.
-import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from 'react'
+import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties } from 'react'
 import { createChangelogTimeline, type Release } from '@uiverse/core/blocks/changelog-timeline'
 
 export interface ChangelogTimelineProps {

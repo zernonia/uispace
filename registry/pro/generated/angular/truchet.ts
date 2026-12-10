@@ -1,7 +1,7 @@
 // Generated from registry/pro/truchet/truchet.spec.mjs: edit the spec, then run `pnpm generate`.
 // A woven maze of arcs whose tiles keep turning to rewire the paths; tiles turn as the pointer passes.
 // Content: children of <uv-truchet>
-import { afterNextRender, ChangeDetectorRef, Component, contentChild, DestroyRef, ElementRef, effect, inject, input, output, signal, TemplateRef } from '@angular/core'
+import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
 import { createTruchet } from '@uiverse/pro/truchet'
 

@@ -1,7 +1,7 @@
 <script lang="ts">
   // Generated from registry/dashboard-kpis/dashboard-kpis.spec.mjs: edit the spec, then run `pnpm generate`.
   // A row of metric cards for a dashboard: numbers count up as it appears, each with its change and a sparkline of the trend.
-  import { onMount, untrack, type Snippet } from 'svelte'
+  import { onMount, untrack } from 'svelte'
   import { createDashboardKpis, type Kpi } from '@uiverse/core/blocks/dashboard-kpis'
   import Sparkline from './sparkline.svelte'
 
@@ -14,8 +14,8 @@
     heading: untrack(() => heading),
     items: untrack(() => items),
   })
-  let state = $state.raw(controller.getState())
-  const unsubscribe = controller.subscribe(() => (state = controller.getState()))
+  let view = $state.raw(controller.getState())
+  const unsubscribe = controller.subscribe(() => (view = controller.getState()))
   let root: HTMLElement
 
   $effect(() => controller.setHeading(heading))
@@ -29,12 +29,12 @@
   })
 </script>
 
-<section data-slot="dashboard-kpis" data-block bind:this={root} data-visible={state.visible ? '' : undefined}>
-  {#if state.heading}
-    <h2 data-slot="dashboard-heading">{state.heading}</h2>
+<section data-slot="dashboard-kpis" data-block="" bind:this={root} data-visible={view.visible ? '' : undefined}>
+  {#if view.heading}
+    <h2 data-slot="dashboard-heading">{view.heading}</h2>
   {/if}
   <ul data-slot="dashboard-kpis-list">
-    {#each state.items as k (k.id)}
+    {#each view.items as k (k.id)}
       <li data-slot="dashboard-kpis-card" style:--i={k.index}>
         <p data-slot="dashboard-kpis-label">{k.label}</p>
         <p data-slot="dashboard-kpis-value">

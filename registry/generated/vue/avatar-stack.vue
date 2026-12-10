@@ -26,6 +26,6 @@ onBeforeUnmount(() => {
 <template>
   <div data-slot="avatar-stack" ref="root">
     <span v-for="person in state.shown" :key="person.id" data-slot="avatar-stack-item" role="img" :title="person.name" :aria-label="person.name" :style="{ '--avatar-color': person.color }">{{ person.initials }}</span>
-    <span v-if="state.more &gt; 0" data-slot="avatar-stack-more">{{ state.moreLabel }}</span>
+    <span v-if="state.more > 0" data-slot="avatar-stack-more">{{ state.moreLabel }}</span>
   </div>
 </template>

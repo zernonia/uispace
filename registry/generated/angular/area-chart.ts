@@ -1,7 +1,7 @@
 // Generated from registry/area-chart/area-chart.spec.mjs: edit the spec, then run `pnpm generate`.
 // Series as soft areas, stacked or overlapping: they grow from the baseline, morph to new data, hide from the legend, and a crosshair glides between points.
 
-import { afterNextRender, ChangeDetectorRef, Component, contentChild, DestroyRef, ElementRef, effect, inject, input, output, signal, TemplateRef } from '@angular/core'
+import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
 import { createAreaChart, type ChartSeries, type ChartRow } from '@uiverse/core/area-chart'
 

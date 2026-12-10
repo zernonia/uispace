@@ -1,7 +1,7 @@
 'use client'
 // Generated from registry/features-steps/features-steps.spec.mjs: edit the spec, then run `pnpm generate`.
 // How it works, in numbered steps joined by a line that draws from one to the next as the section comes into view.
-import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from 'react'
+import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties } from 'react'
 import { createFeaturesSteps, type Step } from '@uiverse/core/blocks/features-steps'
 
 export interface FeaturesStepsProps {

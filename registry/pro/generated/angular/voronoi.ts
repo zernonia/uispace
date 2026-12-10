@@ -1,7 +1,7 @@
 // Generated from registry/pro/voronoi/voronoi.spec.mjs: edit the spec, then run `pnpm generate`.
 // Living cells with glowing seams; the cell under the pointer lights up, holding makes them shiver.
 // Content: children of <uv-voronoi>
-import { afterNextRender, ChangeDetectorRef, Component, contentChild, DestroyRef, ElementRef, effect, inject, input, output, signal, TemplateRef } from '@angular/core'
+import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
 import { createVoronoi } from '@uiverse/pro/voronoi'
 

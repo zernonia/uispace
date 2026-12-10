@@ -14,8 +14,8 @@
     items: untrack(() => items),
     onSelect: (event) => onselect?.(event),
   })
-  let state = $state.raw(controller.getState())
-  const unsubscribe = controller.subscribe(() => (state = controller.getState()))
+  let view = $state.raw(controller.getState())
+  const unsubscribe = controller.subscribe(() => (view = controller.getState()))
   let root: HTMLElement
 
   $effect(() => controller.setItems(items))
@@ -30,9 +30,9 @@
 
 <div data-slot="context-menu" bind:this={root}>
   <div data-slot="context-menu-target" tabindex="0" aria-haspopup="menu">{@render children?.()}</div>
-  {#if state.open}
-    <div role="menu" tabindex="-1" data-slot="context-menu-content" style:--menu-x={state.x + 'px'} style:--menu-y={state.y + 'px'}>
-      {#each state.rows as row (row.id)}
+  {#if view.open}
+    <div role="menu" tabindex="-1" data-slot="context-menu-content" style:--menu-x={view.x + 'px'} style:--menu-y={view.y + 'px'}>
+      {#each view.rows as row (row.id)}
         <div role="none" data-slot="context-menu-row">
           {#if row.separator}
             <div role="separator" data-slot="context-menu-separator"></div>

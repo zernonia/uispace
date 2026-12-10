@@ -1,7 +1,7 @@
 'use client'
 // Generated from registry/podcast-episodes/podcast-episodes.spec.mjs: edit the spec, then run `pnpm generate`.
 // A podcast’s episodes: the latest leads large, and playing one lights an equaliser on its cover while its progress bar runs.
-import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from 'react'
+import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties } from 'react'
 import { createPodcastEpisodes, type Episode } from '@uiverse/core/blocks/podcast-episodes'
 
 export interface PodcastEpisodesProps {

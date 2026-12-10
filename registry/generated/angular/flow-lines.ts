@@ -1,7 +1,7 @@
 // Generated from registry/flow-lines/flow-lines.spec.mjs: edit the spec, then run `pnpm generate`.
 // Fine streaks combed along a slowly turning current; the pointer stirs a vortex into the flow.
 // Content: children of <uv-flow-lines>
-import { afterNextRender, ChangeDetectorRef, Component, contentChild, DestroyRef, ElementRef, effect, inject, input, output, signal, TemplateRef } from '@angular/core'
+import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
 import { createFlowLines } from '@uiverse/scenes/flow-lines'
 

@@ -1,7 +1,7 @@
 'use client'
 // Generated from registry/pro/dice-roll/dice-roll.spec.mjs: edit the spec, then run `pnpm generate`.
 // Two dice on a felt tray; a click throws them tumbling across the felt to bounce off the rim and settle on a face.
-import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from 'react'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { createDiceRoll } from '@uiverse/pro/dice-roll'
 
 export interface DiceRollProps {
@@ -13,7 +13,6 @@ export interface DiceRollProps {
 
 export function DiceRoll(props: DiceRollProps) {
   const [controller] = useState(() => createDiceRoll({ colors: props.colors, speed: props.speed }))
-  const state = useSyncExternalStore(controller.subscribe, controller.getState, controller.getState)
   const root = useRef<HTMLElementTagNameMap['div']>(null)
 
   useEffect(() => controller.setColors(props.colors), [controller, props.colors])

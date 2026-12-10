@@ -1,6 +1,6 @@
 // Generated from registry/empty/empty.spec.mjs: edit the spec, then run `pnpm generate`.
 // The state shown when there is nothing yet: an icon, a title, a line and actions.
-import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
+import { createSignal, onSettled } from 'solid-js'
 import type { JSX } from '@solidjs/web'
 import { createEmpty } from '@uiverse/core/empty'
 

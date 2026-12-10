@@ -1,6 +1,6 @@
 // Generated from registry/toc/toc.spec.mjs: edit the spec, then run `pnpm generate`.
 // A table of contents that follows your scroll: the current section lights up and a marker slides to it.
-import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
+import { createEffect, createSignal, For, onSettled } from 'solid-js'
 import type { JSX } from '@solidjs/web'
 import { createToc, type TocEntry } from '@uiverse/core/toc'
 

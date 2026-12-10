@@ -1,7 +1,7 @@
 'use client'
 // Generated from registry/features-grid/features-grid.spec.mjs: edit the spec, then run `pnpm generate`.
 // A grid of feature cards with icons; a soft light follows the pointer across them, lighting each border as it passes.
-import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from 'react'
+import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties } from 'react'
 import { createFeaturesGrid, type Feature } from '@uiverse/core/blocks/features-grid'
 
 export interface FeaturesGridProps {

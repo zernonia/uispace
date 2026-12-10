@@ -1,7 +1,7 @@
 'use client'
 // Generated from registry/banner-announcement/banner-announcement.spec.mjs: edit the spec, then run `pnpm generate`.
 // An announcement bar for the top of a page: a tag with a sheen, a line and a link; closing it folds the bar away.
-import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from 'react'
+import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
 import { createBannerAnnouncement } from '@uiverse/core/blocks/banner-announcement'
 
 export interface BannerAnnouncementProps {

@@ -1,7 +1,7 @@
 <script lang="ts">
   // Generated from registry/data-list/data-list.spec.mjs: edit the spec, then run `pnpm generate`.
   // Label and value pairs for details panels, with a copy button on values marked copyable.
-  import { onMount, untrack, type Snippet } from 'svelte'
+  import { onMount, untrack } from 'svelte'
   import { createDataList, type DataEntry } from '@uiverse/core/data-list'
 
   let { items, orientation }: {
@@ -13,8 +13,8 @@
     items: untrack(() => items),
     orientation: untrack(() => orientation),
   })
-  let state = $state.raw(controller.getState())
-  const unsubscribe = controller.subscribe(() => (state = controller.getState()))
+  let view = $state.raw(controller.getState())
+  const unsubscribe = controller.subscribe(() => (view = controller.getState()))
   let root: HTMLElement
 
   $effect(() => controller.setItems(items))
@@ -28,8 +28,8 @@
   })
 </script>
 
-<dl data-slot="data-list" bind:this={root} data-orientation={state.orientation}>
-  {#each state.rows as row (row.id)}
+<dl data-slot="data-list" bind:this={root} data-orientation={view.orientation}>
+  {#each view.rows as row (row.id)}
     <div data-slot="data-list-item">
       <dt data-slot="data-list-label">{row.label}</dt>
       <dd data-slot="data-list-value">

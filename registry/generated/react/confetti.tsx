@@ -1,7 +1,7 @@
 'use client'
 // Generated from registry/confetti/confetti.spec.mjs: edit the spec, then run `pnpm generate`.
 // Wrap a button: clicking it bursts confetti from the click, tumbling and falling around it.
-import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from 'react'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { createConfetti } from '@uiverse/core/confetti'
 
 export interface ConfettiProps {
@@ -12,7 +12,6 @@ export interface ConfettiProps {
 
 export function Confetti(props: ConfettiProps) {
   const [controller] = useState(() => createConfetti({ colors: props.colors }))
-  const state = useSyncExternalStore(controller.subscribe, controller.getState, controller.getState)
   const root = useRef<HTMLElementTagNameMap['span']>(null)
 
   useEffect(() => controller.setColors(props.colors), [controller, props.colors])

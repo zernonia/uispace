@@ -1,7 +1,7 @@
 'use client'
 // Generated from registry/chat/chat.spec.mjs: edit the spec, then run `pnpm generate`.
 // Message bubbles grouped by sender, a typing indicator, and new messages that spring in from their side.
-import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from 'react'
+import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
 import { createChat, type ChatMessage } from '@uiverse/core/chat'
 
 export interface ChatProps {

@@ -1,7 +1,7 @@
 <script lang="ts">
   // Generated from registry/limelight-nav/limelight-nav.spec.mjs: edit the spec, then run `pnpm generate`.
   // A bar of icon tabs with a lamp over the active one; the lamp and its cone of light glide to whichever you pick.
-  import { onMount, untrack, type Snippet } from 'svelte'
+  import { onMount, untrack } from 'svelte'
   import { createLimelightNav, type LimelightItem } from '@uiverse/core/limelight-nav'
 
   let { items, value, onvaluechange }: {
@@ -15,8 +15,8 @@
     value: untrack(() => value),
     onValueChange: (event) => onvaluechange?.(event),
   })
-  let state = $state.raw(controller.getState())
-  const unsubscribe = controller.subscribe(() => (state = controller.getState()))
+  let view = $state.raw(controller.getState())
+  const unsubscribe = controller.subscribe(() => (view = controller.getState()))
   let root: HTMLElement
 
   $effect(() => controller.setItems(items))
@@ -32,7 +32,7 @@
 
 <nav data-slot="limelight-nav" bind:this={root}>
   <span data-slot="limelight-nav-light" aria-hidden="true"></span>
-  {#each state.tabs as tab (tab.id)}
+  {#each view.tabs as tab (tab.id)}
     <button type="button" data-slot="limelight-nav-tab" data-id={tab.id} aria-label={tab.label} aria-current={tab.active ? 'page' : undefined} onclick={() => controller.select(tab.id)}>
       <span data-slot="limelight-nav-icon" aria-hidden="true">{tab.icon}</span>
     </button>

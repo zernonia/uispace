@@ -1,7 +1,7 @@
 'use client'
 // Generated from registry/lanterns/lanterns.spec.mjs: edit the spec, then run `pnpm generate`.
 // Paper sky lanterns rising through the night over a dark hill; they drift with the pointer’s breeze and a click lets more go.
-import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from 'react'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { createLanterns } from '@uiverse/scenes/lanterns'
 
 export interface LanternsProps {
@@ -13,7 +13,6 @@ export interface LanternsProps {
 
 export function Lanterns(props: LanternsProps) {
   const [controller] = useState(() => createLanterns({ colors: props.colors, speed: props.speed }))
-  const state = useSyncExternalStore(controller.subscribe, controller.getState, controller.getState)
   const root = useRef<HTMLElementTagNameMap['div']>(null)
 
   useEffect(() => controller.setColors(props.colors), [controller, props.colors])

@@ -1,7 +1,7 @@
 'use client'
 // Generated from registry/hero-terminal/hero-terminal.spec.mjs: edit the spec, then run `pnpm generate`.
 // A hero with a terminal: the install command types itself out as the section comes into view, and a button copies it.
-import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from 'react'
+import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
 import { createHeroTerminal } from '@uiverse/core/blocks/hero-terminal'
 
 export interface HeroTerminalProps {

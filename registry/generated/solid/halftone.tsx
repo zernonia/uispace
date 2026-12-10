@@ -1,6 +1,6 @@
 // Generated from registry/halftone/halftone.spec.mjs: edit the spec, then run `pnpm generate`.
 // Print-style dots whose size follows a slow gradient and swells into a lens around the pointer.
-import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
+import { createEffect, createSignal, onSettled } from 'solid-js'
 import type { JSX } from '@solidjs/web'
 import { createHalftone } from '@uiverse/scenes/halftone'
 

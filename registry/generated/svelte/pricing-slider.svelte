@@ -1,7 +1,7 @@
 <script lang="ts">
   // Generated from registry/pricing-slider/pricing-slider.spec.mjs: edit the spec, then run `pnpm generate`.
   // Usage-based pricing: drag the slider to your volume and the price counts to match.
-  import { onMount, untrack, type Snippet } from 'svelte'
+  import { onMount, untrack } from 'svelte'
   import { createPricingSlider, type PriceStop } from '@uiverse/core/blocks/pricing-slider'
 
   let { title, subtitle, unit, stops, index, currency, cta, features, onselect }: {
@@ -27,8 +27,8 @@
     features: untrack(() => features),
     onSelect: (event) => onselect?.(event),
   })
-  let state = $state.raw(controller.getState())
-  const unsubscribe = controller.subscribe(() => (state = controller.getState()))
+  let view = $state.raw(controller.getState())
+  const unsubscribe = controller.subscribe(() => (view = controller.getState()))
   let root: HTMLElement
 
   $effect(() => controller.setTitle(title))
@@ -48,24 +48,24 @@
   })
 </script>
 
-<section data-slot="pricing-slider" data-block bind:this={root}>
-  <header data-slot="block-head"><h2>{state.title}</h2><p>{state.subtitle}</p></header>
+<section data-slot="pricing-slider" data-block="" bind:this={root}>
+  <header data-slot="block-head"><h2>{view.title}</h2><p>{view.subtitle}</p></header>
   <div data-slot="pricing-slider-card">
     <div data-slot="pricing-slider-top">
-      <p data-slot="pricing-slider-amount"><strong>{state.amount}</strong><span>{state.unit}</span></p>
-      <p data-slot="pricing-slider-price" aria-live="polite"><strong>{state.price}</strong><span>/ month</span></p>
+      <p data-slot="pricing-slider-amount"><strong>{view.amount}</strong><span>{view.unit}</span></p>
+      <p data-slot="pricing-slider-price" aria-live="polite"><strong>{view.price}</strong><span>/ month</span></p>
     </div>
-    <input type="range" data-slot="pricing-slider-range" min="0" step="1" max={state.max} aria-label={state.unit} aria-valuetext={state.valueText} style:--fill={state.fill} />
+    <input type="range" data-slot="pricing-slider-range" min="0" step="1" max={view.max} aria-label={view.unit} aria-valuetext={view.valueText} style:--fill={view.fill} />
     <div data-slot="pricing-slider-ticks" aria-hidden="true">
-      {#each state.ticks as t (t.id)}
+      {#each view.ticks as t (t.id)}
         <span data-on={t.on ? '' : undefined}>{t.label}</span>
       {/each}
     </div>
     <ul data-slot="pricing-slider-features">
-      {#each state.features as f (f.id)}
+      {#each view.features as f (f.id)}
         <li>{f.text}</li>
       {/each}
     </ul>
-    <button type="button" data-slot="button" data-variant="solid" onclick={() => controller.choose()}>{state.cta}</button>
+    <button type="button" data-slot="button" data-variant="solid" onclick={() => controller.choose()}>{view.cta}</button>
   </div>
 </section>

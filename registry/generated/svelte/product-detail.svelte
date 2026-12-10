@@ -1,7 +1,7 @@
 <script lang="ts">
   // Generated from registry/product-detail/product-detail.spec.mjs: edit the spec, then run `pnpm generate`.
   // A product page: thumbnails slide the gallery, colours retint it, sizes are required, and Add to bag sends a dot flying to the bag count.
-  import { onMount, untrack, type Snippet } from 'svelte'
+  import { onMount, untrack } from 'svelte'
   import { createProductDetail, type ProductInfo, type ProductShade } from '@uiverse/core/blocks/product-detail'
 
   let { name, price, compareAt, currency, description, colors, sizes, details, rating, reviews, onadd }: {
@@ -31,8 +31,8 @@
     reviews: untrack(() => reviews),
     onAdd: (event) => onadd?.(event),
   })
-  let state = $state.raw(controller.getState())
-  const unsubscribe = controller.subscribe(() => (state = controller.getState()))
+  let view = $state.raw(controller.getState())
+  const unsubscribe = controller.subscribe(() => (view = controller.getState()))
   let root: HTMLElement
 
   $effect(() => controller.setName(name))
@@ -54,47 +54,47 @@
   })
 </script>
 
-<section data-slot="product-detail" data-block bind:this={root} data-visible={state.visible ? '' : undefined} style:--hue={state.hue}>
+<section data-slot="product-detail" data-block="" bind:this={root} data-visible={view.visible ? '' : undefined} style:--hue={view.hue}>
   <div data-slot="product-detail-gallery">
     <div data-slot="product-detail-stage" role="group" aria-roledescription="carousel" aria-label="Product photos">
-      <div data-slot="product-detail-strip" style:--shift={state.shift}>
-        {#each state.shots as s (s.id)}
+      <div data-slot="product-detail-strip" style:--shift={view.shift}>
+        {#each view.shots as s (s.id)}
           <div data-slot="product-detail-shot" data-view={s.s} aria-hidden={s.on ? undefined : 'true'}><i aria-hidden="true"></i></div>
         {/each}
       </div>
     </div>
     <div data-slot="product-detail-thumbs">
-      {#each state.shots as s (s.id)}
+      {#each view.shots as s (s.id)}
         <button type="button" data-view={s.s} aria-current={s.on ? 'true' : undefined} aria-label={s.label} onclick={() => controller.shot(s.i)}><i aria-hidden="true"></i></button>
       {/each}
     </div>
   </div>
   <div data-slot="product-detail-info">
     <div data-slot="product-detail-top">
-      {#if state.rating}
+      {#if view.rating}
         <p data-slot="product-detail-rating">
-          <span aria-hidden="true" style:--fill={state.stars}></span>
-          {state.rating}
+          <span aria-hidden="true" style:--fill={view.stars}></span>
+          {view.rating}
         </p>
       {/if}
-      <span data-slot="product-detail-bag" aria-live="polite" data-full={state.hasBag ? '' : undefined}>
+      <span data-slot="product-detail-bag" aria-live="polite" data-full={view.hasBag ? '' : undefined}>
         <i aria-hidden="true"></i>
-        <b>{state.bag}</b>
+        <b>{view.bag}</b>
         <span data-slot="sr-only"> in bag</span>
       </span>
     </div>
-    <h2>{state.name}</h2>
+    <h2>{view.name}</h2>
     <p data-slot="product-detail-price">
-      <b>{state.price}</b>
-      {#if state.compare}
-        <s>{state.compare}</s>
+      <b>{view.price}</b>
+      {#if view.compare}
+        <s>{view.compare}</s>
       {/if}
     </p>
-    <p data-slot="product-detail-text">{state.description}</p>
+    <p data-slot="product-detail-text">{view.description}</p>
     <div data-slot="product-detail-pick">
-      <span>Colour <b>{state.colorName}</b></span>
+      <span>Colour <b>{view.colorName}</b></span>
       <div data-slot="product-detail-colors" role="radiogroup" aria-label="Colour">
-        {#each state.colors as c (c.name)}
+        {#each view.colors as c (c.name)}
           <button type="button" role="radio" aria-checked={c.on ? 'true' : 'false'} aria-label={c.label} onclick={() => controller.color(c.i)} style:--c={c.hue}></button>
         {/each}
       </div>
@@ -102,26 +102,26 @@
     <div data-slot="product-detail-pick">
       <span>
         Size
-        {#if state.warn}
+        {#if view.warn}
           <em role="alert"> · choose a size</em>
         {/if}
       </span>
-      <div data-slot="product-detail-sizes" role="radiogroup" aria-label="Size" data-warn={state.warn ? '' : undefined}>
-        {#each state.sizes as s (s.id)}
+      <div data-slot="product-detail-sizes" role="radiogroup" aria-label="Size" data-warn={view.warn ? '' : undefined}>
+        {#each view.sizes as s (s.id)}
           <button type="button" role="radio" aria-checked={s.on ? 'true' : 'false'} onclick={() => controller.size(s.s)}>{s.s}</button>
         {/each}
       </div>
     </div>
     <div data-slot="product-detail-buy">
       <div data-slot="product-detail-qty">
-        <button type="button" aria-label="Fewer" disabled={state.fewest} onclick={() => controller.qty(-1)}>−</button>
-        <output aria-label="Quantity">{state.qty}</output>
+        <button type="button" aria-label="Fewer" disabled={view.fewest} onclick={() => controller.qty(-1)}>−</button>
+        <output aria-label="Quantity">{view.qty}</output>
         <button type="button" aria-label="More" onclick={() => controller.qty(1)}>+</button>
       </div>
       <button type="button" data-slot="product-detail-add" onclick={() => controller.add()}>Add to bag</button>
     </div>
     <div data-slot="product-detail-details">
-      {#each state.details as d (d.id)}
+      {#each view.details as d (d.id)}
         <div data-open={d.open ? '' : undefined}>
           <button type="button" aria-expanded={d.open ? 'true' : 'false'} onclick={() => controller.detail(d.id)}>{d.title}<i aria-hidden="true"></i></button>
           <div data-slot="product-detail-more"><p>{d.text}</p></div>

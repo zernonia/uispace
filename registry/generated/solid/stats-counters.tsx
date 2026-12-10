@@ -1,6 +1,6 @@
 // Generated from registry/stats-counters/stats-counters.spec.mjs: edit the spec, then run `pnpm generate`.
 // Big numbers that count up from zero when the section scrolls into view, each with a label.
-import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
+import { createEffect, createSignal, For, onSettled } from 'solid-js'
 import type { JSX } from '@solidjs/web'
 import { createStatsCounters, type Stat } from '@uiverse/core/blocks/stats-counters'
 

@@ -1,7 +1,7 @@
 <script lang="ts">
   // Generated from registry/spotlight/spotlight.spec.mjs: edit the spec, then run `pnpm generate`.
   // A grid of cards a soft light follows across, lighting borders and surfaces as it passes.
-  import { onMount, untrack, type Snippet } from 'svelte'
+  import { onMount, untrack } from 'svelte'
   import { createSpotlight, type SpotlightItem } from '@uiverse/core/spotlight'
 
   let { items }: {
@@ -11,8 +11,8 @@
   const controller = createSpotlight({
     items: untrack(() => items),
   })
-  let state = $state.raw(controller.getState())
-  const unsubscribe = controller.subscribe(() => (state = controller.getState()))
+  let view = $state.raw(controller.getState())
+  const unsubscribe = controller.subscribe(() => (view = controller.getState()))
   let root: HTMLElement
 
   $effect(() => controller.setItems(items))
@@ -26,7 +26,7 @@
 </script>
 
 <div data-slot="spotlight" bind:this={root}>
-  {#each state.items as item (item.id)}
+  {#each view.items as item (item.id)}
     <article data-slot="spotlight-card">
       <h3 data-slot="spotlight-title">{item.title}</h3>
       {#if item.body}

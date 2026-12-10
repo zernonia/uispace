@@ -1,7 +1,7 @@
 // Generated from registry/stats-cards/stats-cards.spec.mjs: edit the spec, then run `pnpm generate`.
 // Stat cards whose numbers count up as they come into view, with a sparkline that draws itself and the change in a coloured pill.
 
-import { afterNextRender, ChangeDetectorRef, Component, contentChild, DestroyRef, ElementRef, effect, inject, input, output, signal, TemplateRef } from '@angular/core'
+import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
 import { createStatsCards, type StatCard } from '@uiverse/core/blocks/stats-cards'
 

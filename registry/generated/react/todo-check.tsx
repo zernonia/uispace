@@ -1,7 +1,7 @@
 'use client'
 // Generated from registry/todo-check/todo-check.spec.mjs: edit the spec, then run `pnpm generate`.
 // A checklist: ticks draw themselves and a line sweeps through finished items.
-import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from 'react'
+import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
 import { createTodoCheck, type Todo } from '@uiverse/core/todo-check'
 
 export interface TodoCheckProps {
