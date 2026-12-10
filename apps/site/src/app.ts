@@ -39,7 +39,12 @@ const $$ = <T extends Element = HTMLElement>(sel: string, root: ParentNode = doc
 
 // ---------------------------------------------------------------- framework preference
 
-const stored = (() => { try { return localStorage.getItem('uv-fw') } catch { return null } })()
+// Kept in a cookie (uv-fw, a year, the whole site) so the choice travels with every request and a
+// server can render in it; a choice from before the cookie, in localStorage, still counts once.
+const FW_COOKIE = 'uv-fw'
+const readFwCookie = () => document.cookie.match(new RegExp(`(?:^|; )${FW_COOKIE}=([a-z]+)`))?.[1] ?? null
+const writeFwCookie = (value: string) => { document.cookie = `${FW_COOKIE}=${value}; Path=/; Max-Age=31536000; SameSite=Lax${location.protocol === 'https:' ? '; Secure' : ''}` }
+const stored = readFwCookie() ?? (() => { try { return localStorage.getItem('uv-fw') } catch { return null } })()
 let fw: Framework = (FRAMEWORKS as readonly string[]).includes(new URLSearchParams(location.search).get('fw') ?? '') ? (new URLSearchParams(location.search).get('fw') as Framework) : (FRAMEWORKS as readonly string[]).includes(stored ?? '') ? (stored as Framework) : 'react'
 // The favicon is the logo in the current accent colour.
 const paintFavicon = () => {
@@ -59,9 +64,11 @@ const setFw = (next: Framework) => {
   fw = next
   document.documentElement.dataset.fw = next
   paintFavicon()
-  try { localStorage.setItem('uv-fw', next) } catch {}
+  writeFwCookie(next)
 }
 document.documentElement.dataset.fw = fw
+// Move a localStorage choice into the cookie.
+if (stored && !readFwCookie() && (FRAMEWORKS as readonly string[]).includes(stored)) { writeFwCookie(stored); try { localStorage.removeItem('uv-fw') } catch {} }
 paintFavicon()
 const syncFwButtons = () => {
   for (const s of document.querySelectorAll<HTMLElement & { value: string | null }>('ui-select[data-fw-select]')) if (s.value !== fw) s.value = fw

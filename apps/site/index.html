@@ -19,7 +19,9 @@
     document.documentElement.dataset.theme = (t === 'system' || !t) ? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : t
     document.documentElement.dataset.themeChoice = t || 'system'
     // The accent follows the chosen framework.
-    const fw = new URLSearchParams(location.search).get('fw') || localStorage.getItem('uv-fw')
+    // The framework is kept in a cookie (uv-fw), so a server can read it too; older visits kept it in localStorage.
+    const cookieFw = (document.cookie.match(/(?:^|; )uv-fw=([a-z]+)/) || [])[1]
+    const fw = new URLSearchParams(location.search).get('fw') || cookieFw || localStorage.getItem('uv-fw')
     document.documentElement.dataset.fw = ['react', 'vue', 'svelte', 'solid', 'angular', 'web'].includes(fw) ? fw : 'react'
     void dark
   } catch {}
