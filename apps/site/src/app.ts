@@ -16,6 +16,7 @@ import { setupCustomize } from './customize'
 import { fitDesktop } from './fit'
 import { setupThemePanel, applyUserTheme } from './theme-panel'
 import { remembered, setCookie } from './cookies'
+import { setupAnatomy } from './anatomy'
 
 applyUserTheme()
 import { promptFor } from '../prompt'
@@ -460,6 +461,7 @@ function enhanceDetail(root: HTMLElement) {
   select(fw)
   enhanceSnippets(root)
   enhanceDocs(root, slug)
+  setupAnatomy(root)
 }
 
 // The docs sections: package-manager tabs, demo code views, Copy Markdown and the

@@ -4365,3 +4365,247 @@ kbd {
 :root:is([data-fw="solid"], [data-fw="angular"], [data-fw="web"]) .install-soon-item {
   display: list-item;
 }
+
+/* ---------------------------------------------------------------- anatomy map
+   The live component with a label and leader line for each part (anatomy.ts draws them). The
+   stage is tinted with the accent; lines and labels draw in one after another, and hovering a
+   label lights its part. */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.anatomy-map {
+  --anat: var(--accent);
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  place-items: center;
+  min-height: 340px;
+  margin: 0;
+  border: 1px solid var(--line-2);
+  border-radius: 14px;
+  background:
+    radial-gradient(circle at 1px 1px, color-mix(in oklab, var(--text) 10%, transparent) 1px, transparent 0) 0 0 / 18px 18px,
+    radial-gradient(120% 90% at 0% 0%, color-mix(in oklab, var(--accent) 22%, transparent), transparent 60%),
+    linear-gradient(135deg, color-mix(in oklab, var(--accent) 16%, var(--panel)), color-mix(in oklab, var(--accent) 6%, var(--panel)));
+  overflow: hidden;
+  isolation: isolate;
+}
+
+/* The component: centred, with room either side for the labels. */
+.anatomy-live {
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  padding: 56px clamp(120px, 22%, 210px);
+  font: 14px/1.5 var(--sans);
+
+  & > .frame {
+    display: grid;
+    place-items: center;
+    max-width: 100%;
+  }
+
+  & [data-slot="controls"] {
+    display: none;
+  }
+}
+
+.anatomy-lines {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.anatomy-line {
+  fill: none;
+  stroke: var(--anat);
+  stroke-width: 1.25;
+  stroke-dasharray: 600;
+  stroke-dashoffset: 600;
+}
+
+.anatomy-dot {
+  fill: var(--anat);
+  opacity: 0;
+}
+
+.anatomy-root {
+  fill: none;
+  stroke: color-mix(in oklab, var(--anat) 75%, transparent);
+  stroke-width: 1.25;
+  stroke-dasharray: 5 5;
+  opacity: 0;
+}
+
+.anatomy-label {
+  position: absolute;
+  z-index: 2;
+  translate: 0 -50%;
+  padding: 2px 4px;
+  border-radius: 5px;
+  color: var(--text);
+  font: 500 12.5px/1.2 var(--mono);
+  white-space: nowrap;
+  cursor: default;
+  opacity: 0;
+  transition: background 160ms ease, color 160ms ease;
+
+  &.on {
+    background: var(--accent);
+    color: var(--accent-text, #fff);
+  }
+}
+
+.anatomy-line.on {
+  stroke-width: 2;
+}
+
+.anatomy-hit {
+  position: absolute;
+  z-index: 1;
+  border: 1.5px solid var(--accent);
+  border-radius: 6px;
+  background: color-mix(in oklab, var(--accent) 12%, transparent);
+  pointer-events: none;
+}
+
+/* Drawn: lines trace in, then their dot and label, one part after another. */
+.anatomy-map[data-drawn] {
+  & .anatomy-line {
+    animation: anatomy-draw 700ms calc(var(--i) * 70ms) cubic-bezier(0.3, 0.7, 0.2, 1) forwards;
+  }
+
+  & .anatomy-dot,
+  & .anatomy-label {
+    animation: anatomy-in 300ms calc(var(--i) * 70ms + 350ms) ease forwards;
+  }
+
+  & .anatomy-root {
+    animation: anatomy-in 400ms ease forwards;
+  }
+}
+
+@keyframes anatomy-draw {
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes anatomy-in {
+  to { opacity: 1; }
+}
+
+/* Redrawn (it moved or resized): no replay. */
+.anatomy-map[data-drawn][data-still] :is(.anatomy-line, .anatomy-dot, .anatomy-label, .anatomy-root) {
+  animation: none;
+  stroke-dashoffset: 0;
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .anatomy-map[data-drawn] :is(.anatomy-line, .anatomy-dot, .anatomy-label, .anatomy-root) {
+    animation: none;
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+}
+
+/* Narrow: labels need the room, so the component gets less side space and smaller labels. */
+@media (max-width: 720px) {
+  .anatomy-live {
+    padding: 48px 96px;
+  }
+
+  .anatomy-label {
+    font-size: 11px;
+  }
+}
+
+/* Legend mode (narrow figures): numbered markers on the parts, the names listed below. */
+.anatomy-map[data-mode="legend"] {
+  & .anatomy-live {
+    padding: 36px 18px 20px;
+  }
+
+  & .anatomy-labels {
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 12px;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 0 16px 16px;
+  }
+
+  & .anatomy-label {
+    position: static;
+    translate: none;
+    display: inline-flex;
+    gap: 6px;
+    align-items: center;
+    font-size: 11.5px;
+
+    & b {
+      display: grid;
+      place-items: center;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: var(--anat);
+      color: var(--accent-text, #fff);
+      font-size: 10px;
+    }
+  }
+}
+
+.anatomy-marker {
+  opacity: 0;
+
+  & circle {
+    fill: var(--anat);
+    stroke: var(--panel);
+    stroke-width: 1.5;
+  }
+
+  & text {
+    fill: var(--accent-text, #fff);
+    font: 700 9.5px var(--mono);
+  }
+
+  &.on circle {
+    r: 9px;
+  }
+}
+
+.anatomy-map[data-drawn] .anatomy-marker {
+  animation: anatomy-in 300ms calc(var(--i) * 60ms + 200ms) ease forwards;
+}
+
+.anatomy-map[data-drawn][data-still] .anatomy-marker {
+  animation: none;
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .anatomy-map[data-drawn] .anatomy-marker {
+    animation: none;
+    opacity: 1;
+  }
+}
+
+.anatomy-wrap {
+  margin: 0 0 18px;
+
+  &[hidden] {
+    display: none;
+  }
+}
