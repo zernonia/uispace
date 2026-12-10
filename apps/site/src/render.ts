@@ -157,7 +157,7 @@ const shot = (e: Entry) => `<div class="card-preview card-shot" inert>${(['light
 
 export function card(e: Entry) {
   return `<a class="card" href="${href.detail(e.slug)}" data-slug="${e.slug}" data-kind="${e.kind}">
-    ${e.kind === 'block' || e.kind === 'template' ? shot(e) : `<div class="card-preview" data-preview="${e.slug}" inert><span class="card-loading" aria-hidden="true"></span></div>`}
+    <div class="card-frame">${e.kind === 'block' || e.kind === 'template' ? shot(e) : `<div class="card-preview" data-preview="${e.slug}" inert><span class="card-loading" aria-hidden="true"></span></div>`}</div>
     <div class="card-meta">
       <span class="card-title">${esc(e.title)}</span>
       ${PRO ? `<i class="${e.pro ? 'tag-pro' : 'tag-free'}">${e.pro ? 'PRO' : 'FREE'}</i>` : ''}
