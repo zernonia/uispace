@@ -3784,8 +3784,16 @@ kbd {
   }
 }
 
-/* One tile, centred on its spot. */
+/* One tile, centred on its spot. It is a button: choosing it picks the framework. */
 .ht {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  pointer-events: auto;
+  -webkit-tap-highlight-color: transparent;
   --spring: cubic-bezier(0.34, 1.56, 0.64, 1);
   --guide: color-mix(in oklab, var(--faint) 55%, transparent);
   position: absolute;
@@ -4005,4 +4013,91 @@ kbd {
 
     &::before { display: none; }
   }
+}
+
+/* ---------------------------------------------------------------- hero: the chosen framework
+   The tiles are the site's framework picker. <html data-fw> is set before first paint, so the
+   chosen tile is lit from the start. The others rest muted (a filter: the build animation holds
+   the tile's opacity) and wake on hover or focus. `transform` adds to the animated `scale`. */
+.ht-tile {
+  filter: grayscale(0.6) opacity(0.72);
+  transition: filter 260ms ease, transform 320ms var(--spring), border-color 260ms ease, box-shadow 260ms ease;
+}
+
+.ht:is(:hover, :focus-visible) .ht-tile {
+  filter: none;
+  transform: scale(1.05);
+}
+
+.ht:focus-visible {
+  outline: none;
+
+  & .ht-tile {
+    outline: 2px solid var(--fw);
+    outline-offset: 3px;
+  }
+}
+
+.ht:active .ht-tile {
+  transform: scale(0.97);
+}
+
+:root[data-fw="react"] .ht[data-fw-pick="react"],
+:root[data-fw="vue"] .ht[data-fw-pick="vue"],
+:root[data-fw="svelte"] .ht[data-fw-pick="svelte"],
+:root[data-fw="solid"] .ht[data-fw-pick="solid"],
+:root[data-fw="angular"] .ht[data-fw-pick="angular"],
+:root[data-fw="web"] .ht[data-fw-pick="web"] {
+  & .ht-tile {
+    border-color: color-mix(in oklab, var(--fw) 65%, var(--line));
+    box-shadow:
+      0 0 0 4px color-mix(in oklab, var(--fw) 18%, transparent),
+      0 14px 40px -12px color-mix(in oklab, var(--fw) 55%, transparent);
+    filter: none;
+    transform: scale(1.1);
+  }
+
+  & .ht-label {
+    color: var(--text);
+
+    &::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      margin-right: -2px;
+      border-radius: 50%;
+      background: var(--fw);
+      box-shadow: 0 0 8px var(--fw);
+    }
+  }
+
+}
+
+/* The line under the buttons names the chosen framework. CSS from <html data-fw>, so it is
+   right before any script runs. */
+.hero-fw {
+  margin: 18px 0 0;
+  color: var(--faint);
+  font-size: 12.5px;
+
+  & b {
+    color: var(--text);
+    font-weight: 600;
+  }
+}
+
+:root[data-fw="react"] .hero-fw-name::after { content: "React"; }
+:root[data-fw="vue"] .hero-fw-name::after { content: "Vue"; }
+:root[data-fw="svelte"] .hero-fw-name::after { content: "Svelte"; }
+:root[data-fw="solid"] .hero-fw-name::after { content: "Solid"; }
+:root[data-fw="angular"] .hero-fw-name::after { content: "Angular"; }
+:root[data-fw="web"] .hero-fw-name::after { content: "Web Components"; }
+
+/* The label row has room for the dot. */
+.ht-label {
+  align-items: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ht-tile { transition: none; }
 }

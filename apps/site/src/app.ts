@@ -74,6 +74,7 @@ const syncFwButtons = () => {
   for (const s of document.querySelectorAll<HTMLElement & { value: string | null }>('ui-select[data-fw-select]')) if (s.value !== fw) s.value = fw
   const chosen = document.querySelector<HTMLElement>(`ui-select-item[data-fw="${fw}"]`)
   for (const l of document.querySelectorAll<HTMLElement>('[data-fw-label]')) l.textContent = FRAMEWORK_LABELS[fw]
+  for (const b of document.querySelectorAll<HTMLElement>('[data-fw-pick]')) b.setAttribute('aria-pressed', String(b.dataset.fwPick === fw))
   for (const d of document.querySelectorAll<HTMLElement>('[data-fw-logo]')) {
     d.style.setProperty('--fw', chosen?.dataset.color ?? '')
     d.innerHTML = chosen?.querySelector('.fw-logo')?.innerHTML ?? ''
@@ -111,6 +112,12 @@ document.addEventListener('valuechange', (e) => {
   const value = (e as CustomEvent<{ value: string | null }>).detail?.value
   if (select && value) changeFw(value as Framework)
 }, true) // capture: the event doesn't bubble
+
+// The home hero's framework tiles pick too.
+document.addEventListener('click', (e) => {
+  const pick = (e.target as Element).closest?.<HTMLElement>('[data-fw-pick]')
+  if (pick?.dataset.fwPick) changeFw(pick.dataset.fwPick as Framework)
+})
 
 // ---------------------------------------------------------------- mounting previews
 

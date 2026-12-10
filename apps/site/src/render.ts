@@ -222,20 +222,23 @@ const HERO_TILES: { id: string; file: string; x: number; y: number; size: number
 ]
 
 /** The home page's top: six framework tiles that draw in as blueprints and build into their
- *  logos around the headline. Pure CSS (site.css, "home hero"), so it runs before any script and
- *  reserves its height; under reduced motion the tiles are simply there. */
+ *  logos around the headline, and double as the site's framework picker: the chosen one is lit
+ *  (from <html data-fw>, set before first paint) and choosing another switches every preview.
+ *  The build-in is pure CSS (site.css, "home hero"), so it runs before any script and reserves
+ *  its height; under reduced motion the tiles are simply there. */
 const hero = (count: number) => `<div class="hero-wrap"><section class="hero" aria-labelledby="hero-title">
-    <div class="hero-tiles" aria-hidden="true">${HERO_TILES.map((t, i) => `
-      <span class="ht" style="--x:${t.x}%;--y:${t.y}%;--size:${t.size}px;--at:${t.at}s;--fw:${FW_COLORS[t.id]};--float:${(5.2 + i * 0.7).toFixed(1)}s">
-        <span class="ht-label">${t.file}<i>${t.size} × ${t.size} · t+${t.at.toFixed(2)}s</i></span>
+    <div class="hero-tiles" role="group" aria-label="Framework for previews and code">${HERO_TILES.map((t, i) => `
+      <button type="button" class="ht" data-fw-pick="${t.id}" aria-pressed="false" aria-label="${t.id === 'web' ? 'Web Components' : FRAMEWORK_LABELS[t.id as keyof typeof FRAMEWORK_LABELS]}" style="--x:${t.x}%;--y:${t.y}%;--size:${t.size}px;--at:${t.at}s;--fw:${FW_COLORS[t.id]};--float:${(5.2 + i * 0.7).toFixed(1)}s">
+        <span class="ht-label" aria-hidden="true">${t.file}<i>${t.size} × ${t.size} · t+${t.at.toFixed(2)}s</i></span>
         <span class="ht-frame"><span class="ht-tile"><span class="ht-logo">${fwMark(t.id)}</span></span></span>
-      </span>`).join('')}
+      </button>`).join('')}
     </div>
     <div class="hero-copy">
       <p class="hero-badge"><b>${count}</b> components · 6 frameworks · MIT</p>
       <h1 id="hero-title">${PRO ? 'Every component, every framework, now with WebGL' : 'Every component, every framework'}</h1>
       <p class="hero-lede">Primitives, UI components, blocks, charts and page templates, ready for React, Vue, Svelte, Solid, Angular and Web Components, with motion built in.</p>
       <p class="hero-actions"><a class="btn primary" href="/installation/">${icon('install')}Get started</a><a class="btn" href="#browse-body">${icon('browse')}Browse components</a></p>
+      <p class="hero-fw">Previews and code in <b class="hero-fw-name"></b>. Pick a tile to switch.</p>
     </div>
   </section></div>`
 
