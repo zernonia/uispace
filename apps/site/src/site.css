@@ -4141,35 +4141,40 @@ kbd {
     inset: calc(var(--tick) * -1);
     --h: repeating-linear-gradient(90deg, var(--mark) 0 3px, transparent 3px 6px);
     --v: repeating-linear-gradient(180deg, var(--mark) 0 3px, transparent 3px 6px);
+    /* On the brackets' line, 5px outside the box. */
+    --o: calc(var(--tick) - 5px);
     background:
-      var(--h) left 0 top var(--tick) / calc(var(--tick) - 6px) 1px no-repeat,
-      var(--h) right 0 top var(--tick) / calc(var(--tick) - 6px) 1px no-repeat,
-      var(--h) left 0 bottom var(--tick) / calc(var(--tick) - 6px) 1px no-repeat,
-      var(--h) right 0 bottom var(--tick) / calc(var(--tick) - 6px) 1px no-repeat,
-      var(--v) left var(--tick) top 0 / 1px calc(var(--tick) - 6px) no-repeat,
-      var(--v) right var(--tick) top 0 / 1px calc(var(--tick) - 6px) no-repeat,
-      var(--v) left var(--tick) bottom 0 / 1px calc(var(--tick) - 6px) no-repeat,
-      var(--v) right var(--tick) bottom 0 / 1px calc(var(--tick) - 6px) no-repeat;
+      var(--h) left 0 top var(--o) / calc(var(--tick) - 8px) 1px no-repeat,
+      var(--h) right 0 top var(--o) / calc(var(--tick) - 8px) 1px no-repeat,
+      var(--h) left 0 bottom var(--o) / calc(var(--tick) - 8px) 1px no-repeat,
+      var(--h) right 0 bottom var(--o) / calc(var(--tick) - 8px) 1px no-repeat,
+      var(--v) left var(--o) top 0 / 1px calc(var(--tick) - 8px) no-repeat,
+      var(--v) right var(--o) top 0 / 1px calc(var(--tick) - 8px) no-repeat,
+      var(--v) left var(--o) bottom 0 / 1px calc(var(--tick) - 8px) no-repeat,
+      var(--v) right var(--o) bottom 0 / 1px calc(var(--tick) - 8px) no-repeat;
     opacity: 0.7;
   }
 
-  /* The squares: 7px of ink with 5px of page inside, on each corner. */
+  /* Corner brackets that follow the box's own radius, just outside its edge: a rounded outline
+     masked down to its four corners. */
   &::after {
     z-index: 2;
-    inset: -3px;
-    --sq: linear-gradient(var(--mark), var(--mark));
-    --in: linear-gradient(var(--bg), var(--bg));
-    background:
-      var(--in) left 1px top 1px / 5px 5px no-repeat,
-      var(--in) right 1px top 1px / 5px 5px no-repeat,
-      var(--in) left 1px bottom 1px / 5px 5px no-repeat,
-      var(--in) right 1px bottom 1px / 5px 5px no-repeat,
-      var(--sq) left top / 7px 7px no-repeat,
-      var(--sq) right top / 7px 7px no-repeat,
-      var(--sq) left bottom / 7px 7px no-repeat,
-      var(--sq) right bottom / 7px 7px no-repeat;
+    inset: -5px;
+    border: 1.5px solid var(--mark);
+    border-radius: calc(var(--r, 14px) + 5px);
+    --c: linear-gradient(#000 0 0);
+    --k: calc(var(--r, 14px) + 12px);
+    mask:
+      var(--c) left top / var(--k) var(--k) no-repeat,
+      var(--c) right top / var(--k) var(--k) no-repeat,
+      var(--c) left bottom / var(--k) var(--k) no-repeat,
+      var(--c) right bottom / var(--k) var(--k) no-repeat;
+    transition: border-color 240ms ease, opacity 200ms ease, scale 260ms cubic-bezier(0.34, 1.56, 0.64, 1);
   }
 }
+
+.drafted { --r: 14px; }
+.card-frame { --r: var(--radius); }
 
 /* The stage and each demo: always framed, in the accent while the pointer is on them. */
 .drafted:is(:hover, :focus-within) {
