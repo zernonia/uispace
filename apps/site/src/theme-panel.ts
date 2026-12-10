@@ -1,6 +1,7 @@
 // The site-wide theme customizer: accent, radius and font for every preview (and the site
 // itself), kept across visits, with the CSS to paste into your own app.
 import { icon } from './icons'
+import { remembered, setCookie } from './cookies'
 
 export interface UserTheme { hue: number | null; chroma: number; radius: number | null; font: string | null }
 const KEY = 'uv-user-theme'
@@ -11,7 +12,7 @@ export const FONTS: [string, string | null][] = [['Inter', null], ['System', 'ui
 
 function load(): UserTheme {
   try {
-    return { ...DEFAULT, ...JSON.parse(localStorage.getItem(KEY) ?? '{}') }
+    return { ...DEFAULT, ...JSON.parse(remembered(KEY) ?? '{}') }
   } catch {
     return { ...DEFAULT }
   }
@@ -58,6 +59,9 @@ export function applyUserTheme(t: UserTheme = theme) {
   const focus = t.hue !== null ? '\n  --uv-focus: var(--ui-primary);' : ''
   const font = t.font ? `\n[data-stage], [data-preview], [data-demo-stage], .preview-page { font-family: var(--ui-font-sans); }` : ''
   style.textContent = vars.length ? `html:root[data-user-theme], html:root[data-user-theme] [data-uv-scheme] {\n${decl}${focus}\n}${font}` : ''
+  // The stylesheet itself goes in a cookie too, for the inline script in index.html to apply
+  // before first paint.
+  setCookie(`${KEY}-css`, style.textContent || null)
 }
 
 export function setupThemePanel(root: HTMLElement, opts: { toast: (s: string) => void; onChange?: () => void }) {
@@ -65,7 +69,7 @@ export function setupThemePanel(root: HTMLElement, opts: { toast: (s: string) =>
   const panel = root.querySelector<HTMLElement>('[data-theme-panel]')
   if (!button || !panel) return
   const save = () => {
-    try { localStorage.setItem(KEY, JSON.stringify(theme)) } catch {}
+    setCookie(KEY, themeVars(theme).length ? JSON.stringify(theme) : null)
     applyUserTheme()
     sync()
     opts.onChange?.()

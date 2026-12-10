@@ -12,18 +12,78 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <script>
-  // Theme before first paint: saved choice, else the system's.
+  // Every remembered choice before first paint, so nothing flickers. They live in cookies
+  // (src/cookies.ts); an older visit's localStorage value still counts until the app moves it.
   try {
-    const t = localStorage.getItem('uv-theme')
-    const dark = t ? t === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches
-    document.documentElement.dataset.theme = (t === 'system' || !t) ? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : t
-    document.documentElement.dataset.themeChoice = t || 'system'
-    // The accent follows the chosen framework.
-    // The framework is kept in a cookie (uv-fw), so a server can read it too; older visits kept it in localStorage.
-    const cookieFw = (document.cookie.match(/(?:^|; )uv-fw=([a-z]+)/) || [])[1]
-    const fw = new URLSearchParams(location.search).get('fw') || cookieFw || localStorage.getItem('uv-fw')
-    document.documentElement.dataset.fw = ['react', 'vue', 'svelte', 'solid', 'angular', 'web'].includes(fw) ? fw : 'react'
-    void dark
+    const html = document.documentElement
+    const read = (k) => {
+      const m = document.cookie.match(new RegExp('(?:^|; )' + k + '=([^;]*)'))
+      if (m) try { return decodeURIComponent(m[1]) } catch {}
+      try { return localStorage.getItem(k) } catch { return null }
+    }
+    const pick = (v, list, fallback) => (list.includes(v) ? v : fallback)
+    const dark = matchMedia('(prefers-color-scheme: dark)').matches
+    const theme = pick(read('uv-theme'), ['light', 'dark', 'system'], 'system')
+    html.dataset.themeChoice = theme
+    html.dataset.theme = theme === 'system' ? (dark ? 'dark' : 'light') : theme
+    // The framework (the accent follows it) and the package manager.
+    const fws = ['react', 'vue', 'svelte', 'solid', 'angular', 'web']
+    const fw = pick(new URLSearchParams(location.search).get('fw') || read('uv-fw'), fws, 'react')
+    html.dataset.fw = fw
+    const pm = pick(read('uv-pm'), ['pnpm', 'npm', 'yarn', 'bun'], 'pnpm')
+    html.dataset.pm = pm
+    // A customized theme: the stylesheet the theme panel made.
+    const css = read('uv-user-theme-css')
+    if (css) {
+      const style = document.createElement('style')
+      style.id = 'uv-user-theme'
+      style.textContent = css
+      document.head.append(style)
+      html.setAttribute('data-user-theme', '')
+    }
+    // Controls are rendered with defaults (React, Auto, pnpm). As the page is parsed, and as the
+    // app renders later pages, set each one to the remembered choice before it is drawn or its
+    // component starts, so it never shows the default first.
+    const NAMES = { react: 'React', vue: 'Vue', svelte: 'Svelte', solid: 'Solid', angular: 'Angular', web: 'Web' }
+    const segTo = (seg, value) => {
+      seg.setAttribute('default-value', value)
+      for (const item of seg.querySelectorAll('ui-segmented-control-item')) {
+        const on = item.getAttribute('value') === value
+        item.toggleAttribute('data-checked', on)
+        item.toggleAttribute('data-unchecked', !on)
+      }
+    }
+    const fix = (el) => {
+      if (el.matches('ui-segmented-control')) {
+        if (el.querySelector('[data-theme-choice]')) segTo(el, html.dataset.themeChoice)
+        else if (el.querySelector('[data-pm]')) segTo(el, html.dataset.pm)
+      } else if (el.matches('ui-select[data-fw-select]')) {
+        const now = html.dataset.fw
+        el.setAttribute('default-value', now)
+        const item = el.querySelector('ui-select-item[data-fw="' + now + '"] .fw-logo')
+        const logo = el.querySelector('[data-fw-logo]')
+        if (item && logo && logo.dataset.fwNow !== now) {
+          logo.innerHTML = item.innerHTML
+          logo.style.setProperty('--fw', item.style.getPropertyValue('--fw'))
+          logo.dataset.fwNow = now
+        }
+        const label = el.querySelector('[data-fw-label]')
+        if (label) label.textContent = NAMES[now]
+      } else if (el.matches('[data-pm-code]')) {
+        el.hidden = el.dataset.pmCode !== html.dataset.pm
+      }
+    }
+    const SEL = 'ui-segmented-control, ui-select[data-fw-select], [data-pm-code]'
+    new MutationObserver((records) => {
+      const seen = new Set()
+      for (const r of records) for (const n of r.addedNodes) {
+        if (n.nodeType !== 1) continue
+        const own = n.closest(SEL)
+        if (own) seen.add(own)
+        for (const el of n.querySelectorAll(SEL)) seen.add(el)
+      }
+      for (const el of seen) fix(el)
+    }).observe(html, { childList: true, subtree: true })
   } catch {}
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">

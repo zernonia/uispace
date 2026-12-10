@@ -87,7 +87,7 @@ await page.setViewport({ width: W, height: H, deviceScaleFactor: 1 })
 await mkdir(OUT, { recursive: true })
 
 for (const scheme of heightsOnly ? ['light'] : SCHEMES) {
-  await page.evaluateOnNewDocument((s) => localStorage.setItem('uv-theme', s), scheme)
+  await page.evaluateOnNewDocument((s) => { document.cookie = `uv-theme=${s}; Path=/` }, scheme)
   await page.goto(`${base}installation/`, { waitUntil: 'networkidle0' })
   await page.evaluate((s) => { document.documentElement.dataset.theme = s }, scheme)
   for (const e of todo) {

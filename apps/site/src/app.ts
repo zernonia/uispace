@@ -15,6 +15,7 @@ import docs from 'virtual:docs'
 import { setupCustomize } from './customize'
 import { fitDesktop } from './fit'
 import { setupThemePanel, applyUserTheme } from './theme-panel'
+import { remembered, setCookie } from './cookies'
 
 applyUserTheme()
 import { promptFor } from '../prompt'
@@ -39,12 +40,10 @@ const $$ = <T extends Element = HTMLElement>(sel: string, root: ParentNode = doc
 
 // ---------------------------------------------------------------- framework preference
 
-// Kept in a cookie (uv-fw, a year, the whole site) so the choice travels with every request and a
-// server can render in it; a choice from before the cookie, in localStorage, still counts once.
-const FW_COOKIE = 'uv-fw'
-const readFwCookie = () => document.cookie.match(new RegExp(`(?:^|; )${FW_COOKIE}=([a-z]+)`))?.[1] ?? null
-const writeFwCookie = (value: string) => { document.cookie = `${FW_COOKIE}=${value}; Path=/; Max-Age=31536000; SameSite=Lax${location.protocol === 'https:' ? '; Secure' : ''}` }
-const stored = readFwCookie() ?? (() => { try { return localStorage.getItem('uv-fw') } catch { return null } })()
+// Kept in a cookie (uv-fw), like every remembered choice (see cookies.ts).
+const stored = remembered('uv-fw')
+// The theme choice is applied by index.html's inline script; this only moves an old one across.
+remembered('uv-theme')
 let fw: Framework = (FRAMEWORKS as readonly string[]).includes(new URLSearchParams(location.search).get('fw') ?? '') ? (new URLSearchParams(location.search).get('fw') as Framework) : (FRAMEWORKS as readonly string[]).includes(stored ?? '') ? (stored as Framework) : 'react'
 // The favicon is the logo in the current accent colour.
 const paintFavicon = () => {
@@ -64,11 +63,9 @@ const setFw = (next: Framework) => {
   fw = next
   document.documentElement.dataset.fw = next
   paintFavicon()
-  writeFwCookie(next)
+  setCookie('uv-fw', next)
 }
 document.documentElement.dataset.fw = fw
-// Move a localStorage choice into the cookie.
-if (stored && !readFwCookie() && (FRAMEWORKS as readonly string[]).includes(stored)) { writeFwCookie(stored); try { localStorage.removeItem('uv-fw') } catch {} }
 paintFavicon()
 const syncFwButtons = () => {
   for (const s of document.querySelectorAll<HTMLElement & { value: string | null }>('ui-select[data-fw-select]')) if (s.value !== fw) s.value = fw
@@ -468,7 +465,7 @@ function enhanceDetail(root: HTMLElement) {
 // The docs sections: package-manager tabs, demo code views, Copy Markdown and the
 // on-this-page outline that follows the scroll.
 function enhanceDocs(root: HTMLElement, slug: string) {
-  let pm = (() => { try { return localStorage.getItem('uv-pm') ?? 'pnpm' } catch { return 'pnpm' } })()
+  let pm = remembered('uv-pm') ?? 'pnpm'
   // Every install snippet on the page follows the last package manager picked.
   const showPm = () => {
     for (const c of segs(root, 'pm')) if (c.value !== pm) c.value = pm
@@ -476,7 +473,9 @@ function enhanceDocs(root: HTMLElement, slug: string) {
   }
   onSeg(root, 'pm', (v) => {
     pm = v
-    try { localStorage.setItem('uv-pm', pm) } catch {}
+    setCookie('uv-pm', pm)
+    // The inline script in index.html sets pages rendered later from this.
+    document.documentElement.dataset.pm = pm
     showPm()
   })
   showPm()
@@ -728,7 +727,7 @@ function wireSidebar() {
 }
 
 function applyTheme(choice: 'light' | 'dark' | 'system') {
-  try { localStorage.setItem('uv-theme', choice) } catch {}
+  setCookie('uv-theme', choice)
   document.documentElement.dataset.themeChoice = choice
   document.documentElement.dataset.theme = choice === 'system' ? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : choice
   for (const c of segs(side, 'theme-choice')) if (c.value !== choice) c.value = choice
