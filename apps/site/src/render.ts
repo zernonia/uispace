@@ -77,8 +77,8 @@ export function meta(catalog: Entry[], route: Route) {
 /** A uiverse segmented control (UI SDK's, styled and animated by @uiverse/theme): the site uses
  *  the same primitives it documents. Each item keeps a data attribute for the page script. */
 export const seg = (label: string, attr: string, items: [value: string, text: string, ic?: IconName][], value = items[0][0], cls = '') =>
-  `<ui-segmented-control class="seg${cls ? ` ${cls}` : ''}" aria-label="${label}" default-value="${value}"><ui-segmented-control-indicator></ui-segmented-control-indicator>${items
-    .map(([v, text, ic]) => `<ui-segmented-control-item value="${v}" data-${attr}="${v}">${ic ? icon(ic) : ''}<span>${text}</span></ui-segmented-control-item>`)
+  `<ui-segmented-control class="seg${cls ? ` ${cls}` : ''}" data-slot="segmented-control" aria-label="${label}" default-value="${value}"><ui-segmented-control-indicator data-slot="segmented-control-indicator"></ui-segmented-control-indicator>${items
+    .map(([v, text, ic]) => `<ui-segmented-control-item value="${v}" data-${attr}="${v}" data-slot="segmented-control-item"${v === value ? ' data-checked' : ' data-unchecked'}>${ic ? icon(ic) : ''}<span>${text}</span></ui-segmented-control-item>`)
     .join('')}</ui-segmented-control>`
 
 // ---------------------------------------------------------------- framework switch
@@ -88,11 +88,11 @@ const FW_COLORS: Record<string, string> = { react: '#58c4dc', vue: '#42b883', sv
 /** The framework picker: uiverse's own select (UI SDK's, drawn and animated by @uiverse/theme).
  *  One choice for the whole site; the script marks the visitor's (remembered) framework. */
 export const fwSwitch = (label = 'Framework') =>
-  `<ui-select class="fw-select" data-fw-select default-value="react" aria-label="${label}">
-    <ui-select-trigger><button type="button" class="fw-trigger" aria-label="${label}">
+  `<ui-select class="fw-select" data-slot="select" data-fw-select default-value="react" aria-label="${label}">
+    <ui-select-trigger><button type="button" class="fw-trigger" data-slot="select-trigger" aria-label="${label}">
       <span class="fw-logo" data-fw-logo style="--fw:${FW_COLORS.react}">${fwMark('react')}</span><span data-fw-label>React</span>
     </button></ui-select-trigger>
-    <ui-select-content class="fw-menu">${Object.entries(FRAMEWORK_LABELS)
+    <ui-select-content class="fw-menu" data-slot="select-content" hidden>${Object.entries(FRAMEWORK_LABELS)
       .map(([id, name]) => `<ui-select-item value="${id}" data-fw="${id}" data-color="${FW_COLORS[id]}"><span class="fw-logo" style="--fw:${FW_COLORS[id]}">${fwMark(id)}</span><span>${id === 'web' ? 'Web Components' : name}</span><ui-select-item-indicator>${icon('check', 'check')}</ui-select-item-indicator></ui-select-item>`)
       .join('')}</ui-select-content>
   </ui-select>`
@@ -255,10 +255,14 @@ function anatomyDiagram(nodes: AnatomyNode[]): string {
     .join('')
 }
 
-const demoBlock = (id: string, kind: Kind) =>
+// A block's stage keeps the block's shape (its height at 1280px, scaled with the width) until the
+// live block mounts and fitDesktop sets the real height, so nothing below it jumps.
+const reserve = (e: Entry) => (e.kind === 'block' && e.h ? ` style="--ar: 1280 / ${e.h}"` : '')
+
+const demoBlock = (id: string, kind: Kind, h?: number) =>
   `<div class="demo" data-demo="${id}" data-kind="${kind}">
     <div class="demo-bar">${seg('View', 'demo-view', [['preview', 'Preview', 'eye'], ['code', 'Code', 'code']])}<a class="demo-open" href="${href.preview(id)}" target="_blank" rel="noopener" data-demo-open>${icon('expand')}<span>Full screen</span></a></div>
-    <div class="stage-preview demo-preview" data-demo-stage><span class="card-loading" aria-hidden="true"></span></div>
+    <div class="stage-preview demo-preview" data-demo-stage${kind === 'block' && h ? ` style="--ar: 1280 / ${h}"` : ''}><span class="card-loading" aria-hidden="true"></span></div>
     <div class="stage-code demo-code" hidden><pre class="code"><code data-demo-code>Loading…</code></pre></div>
   </div>`
 
@@ -313,7 +317,7 @@ export function detail(catalog: Entry[], slug: string, d?: Doc) {
       ${d.anatomy.code.html ? `<div class="snippet"><div class="snippet-head"><span>${icon('file')}Rendered parts</span></div><pre class="code"><code>${esc(d.anatomy.code.html)}</code></pre></div>` : ''}`)
     section('usage', 'Usage', 'code', fwCode(d.usage, (f) => `${FRAMEWORK_LABELS[f]} · ${f === 'vue' ? 'App.vue' : f === 'svelte' ? 'App.svelte' : f === 'angular' ? 'app.component.ts' : f === 'web' ? 'main.ts' : 'App.tsx'}`))
     section('accessibility', 'Accessibility', 'a11y', `<ul class="notes">${d.a11y.map((a) => `<li>${inline(a, catalog)}</li>`).join('')}</ul>${d.keys.length ? `<h3>${icon('keyboard')}Keyboard</h3>${table(['Key', 'Action'], d.keys.map(([key, act]) => [key.split(' / ').map((alt) => alt.split(' + ').map((x) => `<kbd>${esc(x)}</kbd>`).join(' + ')).join(' <span class="muted">/</span> '), inline(act, catalog)]), 'keys')}` : ''}`)
-    if (d.demos.length) section('demos', 'Demos', 'play', d.demos.map((v) => `<div class="demo-item" id="demo-${slugId(v.name)}"><h3>${esc(v.name)}</h3>${v.text ? `<p>${inline(v.text, catalog)}</p>` : ''}${demoBlock(v.id, e.kind)}</div>`).join(''), d.demos.map((v) => ({ id: `demo-${slugId(v.name)}`, label: v.name })))
+    if (d.demos.length) section('demos', 'Demos', 'play', d.demos.map((v) => `<div class="demo-item" id="demo-${slugId(v.name)}"><h3>${esc(v.name)}</h3>${v.text ? `<p>${inline(v.text, catalog)}</p>` : ''}${demoBlock(v.id, e.kind, e.h)}</div>`).join(''), d.demos.map((v) => ({ id: `demo-${slugId(v.name)}`, label: v.name })))
     if (d.faq.length) section('faq', 'FAQ', 'faq', `<ui-accordion class="faq" default-value="q0">${d.faq.map(([q, a], i) => `<ui-accordion-item value="q${i}"><ui-accordion-header><h3><ui-accordion-trigger><button type="button" aria-expanded="${i === 0}">${inline(q, catalog)}${icon('chevron', 'faq-chevron')}</button></ui-accordion-trigger></h3></ui-accordion-header><ui-accordion-panel${i === 0 ? '' : ' hidden'}>${a.split('\n\n').map((p) => `<p>${inline(p, catalog)}</p>`).join('')}</ui-accordion-panel></ui-accordion-item>`).join('')}</ui-accordion>`)
     const api: string[] = []
     const apiKids: { id: string; label: string }[] = []
@@ -361,7 +365,7 @@ export function detail(catalog: Entry[], slug: string, d?: Doc) {
       ${d?.live ? `<button type="button" class="btn customize-toggle" data-customize aria-pressed="false" aria-controls="customize-panel">${icon('props')}Edit props</button>` : ''}
     </div>
     <section class="stage" data-view="preview">
-      <div class="stage-preview" data-stage></div>
+      <div class="stage-preview" data-stage${reserve(e)}></div>
       <aside class="customize" id="customize-panel" data-customize-panel aria-label="Props" hidden></aside>
       <div class="stage-code" hidden>
         <div class="code-tabs" role="tablist">

@@ -94,6 +94,21 @@ for (const fw of FRAMEWORKS) {
 
     await press('select', 'Pro')
     assert.ok(await until(() => shown('select-content')), 'select opens')
+    // The trigger's own chevron turns while open; an icon that isn't a chevron (the date picker's
+    // calendar, a logo inside the trigger's content) never does.
+    const turned = (sel) => b.page.$eval(sel, (e) => getComputedStyle(e).rotate)
+    assert.ok(await until(async () => (await turned('#select [data-slot=select-trigger] > svg')) === '180deg'), 'select chevron turns')
+    await b.page.keyboard.press('Escape')
+
+    const [dx, dy] = await b.page.$eval('#date-picker [data-slot=date-picker-trigger]', (e) => {
+      e.scrollIntoView({ block: 'center' })
+      const r = e.getBoundingClientRect()
+      return [r.x + r.width / 2, r.y + r.height / 2]
+    })
+    await b.page.mouse.click(dx, dy)
+    assert.ok(await until(() => b.page.$eval('#date-picker [data-slot=date-picker-trigger]', (e) => e.getAttribute('aria-expanded') === 'true')), 'date picker opens')
+    await wait(500)
+    assert.equal(await turned('#date-picker [data-slot=date-picker-trigger] svg'), 'none', 'calendar icon stays upright')
     await b.page.keyboard.press('Escape')
 
     await press('toast', 'Create Event')

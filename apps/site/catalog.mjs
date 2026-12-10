@@ -73,6 +73,8 @@ export async function buildCatalog() {
   const templates = (await import(pathToFileURL(join(root, 'registry/templates.mjs')).href + `?t=${Date.now()}`)).default
   list.push(...templates.map((t) => ({ slug: t.slug, name: t.slug, title: t.title, description: t.description, kind: 'template', blocks: t.sections.map(([slug]) => slug), pro: t.sections.some(([, , o]) => o?.backdrop && existsSync(join(root, 'registry/pro', o.backdrop))), scenes: [...new Set(t.sections.map(([, , o]) => o?.backdrop).filter(Boolean))], added: '', props: [], events: [], slots: [] })))
   list.sort((a, b) => (b.added || '').localeCompare(a.added || '') || RANK[a.kind] - RANK[b.kind] || a.slug.localeCompare(b.slug))
+  const heights = existsSync(join(here, 'public/shots/heights.json')) ? JSON.parse(readFileSync(join(here, 'public/shots/heights.json'), 'utf8')) : {}
+  for (const e of list) if (e.kind === 'block' && heights[e.slug]) e.h = heights[e.slug]
   // Without Pro on the site, every Pro entry (scenes and the templates on them) stays out of the
   // pages, search, registry, llms.txt and sitemap.
   return PRO ? list : list.filter((e) => !e.pro)

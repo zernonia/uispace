@@ -713,9 +713,13 @@ h1.with-icon {
   }
 }
 
+/* ui-select itself is display: contents, so the width has to sit on a box that renders. */
 .fw-row .fw-select,
 .stage-bar .fw-select {
+  display: block;
+  flex: none;
   width: 190px;
+  max-width: 100%;
 }
 
 .fw-select {
@@ -743,13 +747,7 @@ h1.with-icon {
   border-width: 0 1.5px 1.5px 0;
   rotate: 45deg;
   translate: 0 -2px;
-  transition: rotate 160ms ease, translate 160ms ease;
-
-  [aria-expanded="true"] > &,
-  [data-popup-open] > & {
-    rotate: 225deg;
-    translate: 0 2px;
-  }
+  /* Stays pointing down while the menu is open: the menu opens below it. */
 }
 
 .fw-icon {
@@ -830,9 +828,17 @@ h1.with-icon {
 
 .chips {
   display: flex;
-  flex-wrap: wrap;
+  /* One row that scrolls rather than wraps: wrapping changed with the fallback font and moved the
+     whole page when Geist arrived. */
+  flex-wrap: nowrap;
   gap: 6px;
-  max-width: 52rem;
+  max-width: 100%;
+  overflow-x: auto;
+  scrollbar-width: none;
+
+  & > * {
+    flex: none;
+  }
 }
 
 .chip {
@@ -2485,9 +2491,11 @@ kbd {
     margin: 0 auto;
   }
 
-  /* Desktop: a real 1280px layout, scaled to fit the stage (fitDesktop). */
+  /* Desktop: a real 1280px layout, scaled to fit the stage (fitDesktop). Until it is measured,
+     the stage keeps the block's shape (--ar, --h from pnpm shots) or a template's 78vh. */
   &:not([data-viewport="tablet"], [data-viewport="mobile"]) {
     height: var(--fit-h, auto);
+    aspect-ratio: var(--ar, auto);
     overflow: clip;
 
     & > .frame {
@@ -2521,6 +2529,7 @@ kbd {
   background: var(--ui-background, var(--panel));
 
   height: var(--fit-h, auto);
+  aspect-ratio: var(--ar, auto);
   overflow: clip;
 
   & > .frame {
@@ -2905,9 +2914,15 @@ kbd {
   }
 }
 
-/* Templates are whole pages: the stage scrolls through them. */
+/* Templates are whole pages: the stage scrolls through them. Always taller than the stage, so
+   it starts at its full 78vh before the page mounts. */
 .detail[data-kind="template"] .stage-preview {
   max-height: 78vh;
+
+  &:not([data-viewport="tablet"], [data-viewport="mobile"]) {
+    height: var(--fit-h, 78vh);
+  }
+
   overscroll-behavior: contain;
 
   &:not([data-viewport="tablet"], [data-viewport="mobile"]) {
@@ -3549,6 +3564,7 @@ kbd {
   .detail:is([data-kind="block"], [data-kind="template"]) .stage-preview:not([data-viewport="tablet"]),
   .demo:is([data-kind="block"], [data-kind="template"]) .demo-preview {
     height: auto !important;
+    aspect-ratio: auto !important;
   }
 
   .detail:is([data-kind="block"], [data-kind="template"]) .stage-preview:not([data-viewport="tablet"]) > .frame,
@@ -3682,5 +3698,24 @@ kbd {
 .detail-actions .btn.pro {
   grid-column: 1 / -1;
   white-space: nowrap;
+}
+
+/* Card previews rest in grayscale and take their colour on hover or keyboard focus. Only where
+   the device can hover: on touch screens they stay in colour. */
+@media (hover: hover) {
+  .card .card-preview {
+    filter: grayscale(1);
+    transition: filter 240ms ease;
+  }
+
+  .card:is(:hover, :focus-within) .card-preview {
+    filter: none;
+  }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: reduce) {
+  .card .card-preview {
+    transition: none;
+  }
 }
 

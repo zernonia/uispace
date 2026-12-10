@@ -18,6 +18,8 @@ const ROOT = new URL('..', import.meta.url).pathname
 const DIST = join(ROOT, 'apps/site/dist')
 const OUT = join(ROOT, 'apps/site/public/shots')
 const MANIFEST = join(OUT, 'manifest.json')
+// Each block's height at 1280px, so its page can reserve the stage before the live block mounts.
+const HEIGHTS = join(OUT, 'heights.json')
 const W = 1280
 const H = 880 // the shape of the window on the card (see .card-shot)
 const SCHEMES = ['light', 'dark']
@@ -29,6 +31,8 @@ if (!existsSync(join(DIST, 'index.html'))) {
 
 const args = process.argv.slice(2)
 const all = args.includes('--all')
+// --heights: only measure every block's height (no screenshots), e.g. after adding this file.
+const heightsOnly = args.includes('--heights')
 const only = args.filter((a) => !a.startsWith('--'))
 
 // Everything a card's picture depends on: the spec folder, its core file, the template content,
@@ -51,7 +55,9 @@ const hashOf = (slug) => {
 const catalog = await buildCatalog()
 const manifest = existsSync(MANIFEST) ? JSON.parse(readFileSync(MANIFEST, 'utf8')) : {}
 const entries = catalog.filter((e) => e.kind === 'block' || e.kind === 'template')
+const heights = existsSync(HEIGHTS) ? JSON.parse(readFileSync(HEIGHTS, 'utf8')) : {}
 const todo = entries.filter((e) => {
+  if (heightsOnly) return e.kind === 'block'
   if (only.length) return only.includes(e.slug)
   if (all) return true
   return manifest[e.slug] !== hashOf(e.slug) || SCHEMES.some((s) => !existsSync(join(OUT, `${e.slug}-${s}.webp`)))
@@ -80,7 +86,7 @@ const page = await browser.newPage()
 await page.setViewport({ width: W, height: H, deviceScaleFactor: 1 })
 await mkdir(OUT, { recursive: true })
 
-for (const scheme of SCHEMES) {
+for (const scheme of heightsOnly ? ['light'] : SCHEMES) {
   await page.evaluateOnNewDocument((s) => localStorage.setItem('uv-theme', s), scheme)
   await page.goto(`${base}installation/`, { waitUntil: 'networkidle0' })
   await page.evaluate((s) => { document.documentElement.dataset.theme = s }, scheme)
@@ -92,6 +98,8 @@ for (const scheme of SCHEMES) {
       await document.fonts.ready
       await new Promise((r) => setTimeout(r, 1800)) // entrance motion settles
     }, e.slug)
+    if (e.kind === 'block' && scheme === 'light') heights[e.slug] = await page.evaluate(() => Math.round(document.querySelector('#uv-shot .frame').getBoundingClientRect().height))
+    if (heightsOnly) continue
     const measure = () => page.evaluate(() => {
       scrollTo(0, 0)
       const frame = document.querySelector('#uv-shot .frame')
@@ -182,9 +190,10 @@ for (const scheme of SCHEMES) {
     process.stdout.write(`${e.slug}-${scheme} `)
   }
 }
-for (const e of todo) manifest[e.slug] = hashOf(e.slug)
+await writeFile(HEIGHTS, `${JSON.stringify(Object.fromEntries(Object.entries(heights).sort()), null, 2)}\n`)
+if (!heightsOnly) for (const e of todo) manifest[e.slug] = hashOf(e.slug)
 await writeFile(`${MANIFEST}.tmp`, `${JSON.stringify(Object.fromEntries(Object.entries(manifest).sort()), null, 2)}\n`)
 await rename(`${MANIFEST}.tmp`, MANIFEST)
 await browser.close()
 server.close()
-console.log(`\n${todo.length} card image pairs written.`)
+console.log(heightsOnly ? `\n${todo.length} block heights measured.` : `\n${todo.length} card image pairs written.`)

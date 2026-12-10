@@ -11,6 +11,8 @@ export interface Entry {
   category?: string
   /** Templates only: the blocks on the page, top to bottom. */
   blocks?: string[]
+  /** Blocks only: height at 1280px (pnpm shots), so the stage is reserved before the block mounts. */
+  h?: number
   /** Scenes (open or Pro) a template's sections sit on. */
   scenes?: string[]
   pro: boolean
