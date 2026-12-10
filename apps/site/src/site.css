@@ -2494,6 +2494,9 @@ kbd {
   /* Desktop: a real 1280px layout, scaled to fit the stage (fitDesktop). Until it is measured,
      the stage keeps the block's shape (--ar, --h from pnpm shots) or a template's 78vh. */
   &:not([data-viewport="tablet"], [data-viewport="mobile"]) {
+    /* A definite width too: with only the height set, aspect-ratio would derive the width from
+       it and push the stage wider than its column. */
+    width: 100%;
     height: var(--fit-h, auto);
     aspect-ratio: var(--ar, auto);
     overflow: clip;
@@ -2528,6 +2531,7 @@ kbd {
   padding: 0;
   background: var(--ui-background, var(--panel));
 
+  width: 100%;
   height: var(--fit-h, auto);
   aspect-ratio: var(--ar, auto);
   overflow: clip;

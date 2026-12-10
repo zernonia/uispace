@@ -70,8 +70,8 @@ export function meta(catalog: Entry[], route: Route) {
       return { title: 'Not found | uiverse', description: 'This page does not exist.' }
   }
   return PRO
-    ? { title: 'uiverse · Motion-first components, Three.js shaders and WebGL for every framework', description: `${count} components (motion, UI, WebGL and Three.js shaders) that work the same in React, Vue, Svelte, Solid, Angular and Web Components.` }
-    : { title: 'uiverse · Motion-first components for every framework', description: `${count} free, MIT components, blocks and page templates with motion built in, that work the same in React, Vue, Svelte, Solid, Angular and Web Components.` }
+    ? { title: 'uiverse · Components, blocks, charts, templates and WebGL for every framework', description: `${count} components (motion, UI, WebGL and Three.js shaders) that work the same in React, Vue, Svelte, Solid, Angular and Web Components.` }
+    : { title: 'uiverse · Components, blocks, charts and templates for every framework', description: `${count} free, MIT primitives, UI components, blocks, charts and page templates, ready for React, Vue, Svelte, Solid, Angular and Web Components, with motion built in.` }
 }
 
 /** A uiverse segmented control (UI SDK's, styled and animated by @uiverse/theme): the site uses
@@ -181,7 +181,7 @@ export function browse(catalog: Entry[], route: Extract<Route, { page: 'browse' 
   </div>`
   const head = route.kind
     ? `<h1 class="with-icon"><span class="h-icon">${kindIcon(route.kind)}</span>${kindOf(route.kind).label}</h1><p class="lede">${kindOf(route.kind).blurb} ${catalog.filter((c) => c.kind === route.kind).length} ${route.kind === 'block' ? 'blocks' : route.kind === 'template' ? 'pages' : 'components'}, each in React, Vue, Svelte, Solid, Angular and Web Components.</p>`
-    : `<h1>${PRO ? 'Motion-first components, Three.js shaders and WebGL for every framework' : 'Motion-first components for every framework'}</h1><p class="lede">${catalog.length} components that feel the same in React, Vue, Svelte, Solid, Angular and Web Components: one behaviour core, springs from anime.js, generated adapters. Search the library or browse a category.</p>`
+    : `<h1>${PRO ? 'Components, blocks, charts, templates and WebGL for every framework' : 'Components, blocks, charts and templates for every framework'}</h1><p class="lede">${catalog.length} primitives, UI components, blocks, charts and page templates, ready for React, Vue, Svelte, Solid, Angular and Web Components. One behaviour core, motion from anime.js, generated adapters. Search the library or browse a category.</p>`
   // Blocks: one wide grid in the order a page reads, with a filter per category.
   const READS = ['Banner', 'Navbar', 'Hero', 'Logos', 'Features', 'Stats', 'Testimonials', 'Pricing', 'Commerce', 'FAQ', 'Team', 'Careers', 'Blog', 'Resources', 'Media', 'Events', 'Changelog', 'Integrations', 'Onboarding', 'Dashboard', 'Application', 'Settings', 'Status', 'Contact', 'CTA', 'Login', 'Error', 'Footer']
   const byCategory = (list: Entry[]) => {
