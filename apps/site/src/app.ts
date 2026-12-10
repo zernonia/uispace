@@ -701,7 +701,15 @@ function wireSidebar() {
       themeTimer = setTimeout(remountPreviews, 450)
     },
   })
-  side.querySelector('[aria-current="page"].side-item')?.scrollIntoView({ block: 'center' })
+  // Centre the current page in the sidebar's own scroller. scrollIntoView would also scroll the
+  // window (the sidebar is sticky), opening every page 40-odd pixels down.
+  const current = side.querySelector<HTMLElement>('[aria-current="page"].side-item')
+  let scroller = current?.parentElement
+  while (scroller && scroller !== side.parentElement && !/(auto|scroll)/.test(getComputedStyle(scroller).overflowY)) scroller = scroller.parentElement
+  if (current && scroller && scroller !== side.parentElement) {
+    const top = current.getBoundingClientRect().top - scroller.getBoundingClientRect().top + scroller.scrollTop
+    scroller.scrollTop = top - scroller.clientHeight / 2 + current.offsetHeight / 2
+  }
 }
 
 function applyTheme(choice: 'light' | 'dark' | 'system') {

@@ -21,7 +21,7 @@ export default defineComponent({
   demo: {
     slots: {
       title: '<span>Upgrade to Pro</span>',
-      description: '<span>50 WebGL scenes, every framework.</span>',
+      description: '<span>90 WebGL scenes, every framework.</span>',
       action: '<span data-slot="badge" data-variant="solid">$99</span>',
       footer: '<button data-slot="button" type="button">Get Pro</button>',
     },

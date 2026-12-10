@@ -4,6 +4,6 @@ import { Announcement } from '@registry/react/announcement'
 
 export function Example() {
   return (
-    <Announcement tag={<span>New</span>}><span>50 Pro shaders are here</span></Announcement>
+    <Announcement tag={<span>New</span>}><span>90 Pro shaders are here</span></Announcement>
   )
 }

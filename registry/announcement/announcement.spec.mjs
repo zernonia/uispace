@@ -14,5 +14,5 @@ export default defineComponent({
     el('span', { 'data-slot': 'announcement-title' }, [slot('default', null)]),
     el('span', { 'data-slot': 'announcement-arrow', 'aria-hidden': 'true' }, ['→']),
   ]),
-  demo: { slots: { tag: '<span>New</span>' }, content: '<span>50 Pro shaders are here</span>' },
+  demo: { slots: { tag: '<span>New</span>' }, content: '<span>90 Pro shaders are here</span>' },
 })

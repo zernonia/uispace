@@ -5,4 +5,4 @@
 
 </script>
 
-<Announcement><span>50 Pro shaders are here</span>{#snippet tag()}<span>New</span>{/snippet}</Announcement>
+<Announcement><span>90 Pro shaders are here</span>{#snippet tag()}<span>New</span>{/snippet}</Announcement>

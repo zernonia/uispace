@@ -3,6 +3,6 @@ import { Announcement } from '@registry/solid/announcement'
 
 export function Example() {
   return (
-    <Announcement tag={<span>New</span>}><span>50 Pro shaders are here</span></Announcement>
+    <Announcement tag={<span>New</span>}><span>90 Pro shaders are here</span></Announcement>
   )
 }

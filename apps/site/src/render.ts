@@ -17,6 +17,17 @@ export type Route =
   | { page: 'preview'; slug: string }
   | { page: 'missing' }
 
+// Intro paragraphs that say something the lede has not: one that mostly repeats it is dropped.
+const words = (t: string) => t.replace(/`[^`]*`|\[[^\]]*\]\([^)]*\)/g, ' ').toLowerCase().replace(/[^a-z0-9 ]/g, ' ').split(/\s+/).filter((w) => w.length > 2)
+function fresh(intro: string[], lede: string) {
+  const seen = new Set(words(lede))
+  return intro.filter((p, i) => {
+    if (i > 0) return true
+    const ws = words(p)
+    return !ws.length || ws.filter((w) => seen.has(w)).length / ws.length < 0.75
+  })
+}
+
 export function parse(path: string, search = ''): Route {
   const parts = path.replace(/^\/+|\/+$/g, '').split('/').filter(Boolean)
   const q = new URLSearchParams(search).get('q') ?? undefined
@@ -53,7 +64,7 @@ export function meta(catalog: Entry[], route: Route) {
     case 'ai':
       return { title: 'AI and MCP | uiverse', description: 'Add uiverse components with your AI coding agent: a remote MCP server, Copy for AI on every page, a shadcn-compatible registry and llms.txt.' }
     case 'pricing':
-      return { title: 'Pricing | uiverse', description: 'Free MIT core; Pro adds 90 WebGL and Three.js scenes for $99 once.' }
+      return { title: 'Pricing | uiverse', description: 'Free MIT core; Pro adds 90 WebGL and Three.js scenes and 40 page templates built on them, for $99 once.' }
     case 'missing':
       return { title: 'Not found | uiverse', description: 'This page does not exist.' }
   }
@@ -339,7 +350,7 @@ export function detail(catalog: Entry[], slug: string, d?: Doc) {
         ${e.pro ? `<a class="btn pro" href="/pricing/">${icon('gem')} GET PRO <b>| $99 lifetime</b></a>` : ''}
       </div>
     </header>
-    ${d ? `<div class="intro">${d.intro.map((p) => `<p>${inline(p, catalog)}</p>`).join('')}</div>` : ''}
+    ${d && fresh(d.intro, e.description).length ? `<div class="intro">${fresh(d.intro, e.description).map((p) => `<p>${inline(p, catalog)}</p>`).join('')}</div>` : ''}
     <div class="stage-bar">
       ${fwSwitch()}
       ${e.kind === 'block' || e.kind === 'template' ? `${seg('Preview width', 'viewport', [['desktop', 'Desktop', 'monitor'], ['tablet', 'Tablet', 'tablet'], ['mobile', 'Mobile', 'phone']], 'desktop', 'viewport')}` : ''}
@@ -446,19 +457,20 @@ ${SITE}/c/pricing-slider/index.md`, 'URLs')}</div>
 export function pricing(catalog: Entry[]) {
   const free = catalog.filter((c) => !c.pro).length
   const pro = catalog.filter((c) => c.pro && c.kind !== 'template').length
+  const proPages = catalog.filter((c) => c.pro && c.kind === 'template').length
   return `<div class="page doc pricing">
-    <header class="page-head"><h1>Pricing</h1><p class="lede">The core is free and MIT. Pro is one payment for every WebGL and Three.js scene, now and later.</p></header>
+    <header class="page-head"><h1>Pricing</h1><p class="lede">The core is free and MIT. Pro is one payment for every WebGL and Three.js scene and every page template built on them, now and later.</p></header>
     <div class="plans">
       <article class="plan">
         <h2>${icon('blocks')}Open source</h2>
         <p class="price">Free <small>MIT</small></p>
-        <ul class="checks">${[`${free} components: UI, motion and primitives`, 'All six frameworks', 'Theme with spring tokens', 'Use in commercial projects'].map((t) => `<li>${icon('check')}${t}</li>`).join('')}</ul>
+        <ul class="checks">${[`${free} components, blocks and templates`, 'All six frameworks', 'Theme with spring tokens', 'Use in commercial projects'].map((t) => `<li>${icon('check')}${t}</li>`).join('')}</ul>
         <a class="btn" href="/">${icon('browse')}Browse components</a>
       </article>
       <article class="plan featured">
         <h2>${icon('gem')}Pro <i class="tag-pro">PRO</i></h2>
         <p class="price">$99 <small>once · lifetime updates</small></p>
-        <ul class="checks">${[`${pro} WebGL and Three.js scenes`, 'One shared WebGL context: any number per page', 'All six frameworks, full source', 'New scenes as they ship'].map((t) => `<li>${icon('check')}${t}</li>`).join('')}</ul>
+        <ul class="checks">${[`${pro} WebGL and Three.js scenes`, `${proPages} page templates on live scenes`, 'One shared WebGL context: any number per page', 'All six frameworks, full source', 'New scenes as they ship'].map((t) => `<li>${icon('check')}${t}</li>`).join('')}</ul>
         <a class="btn primary" href="https://x.com/zernonia" data-checkout>${icon('gem')}Get Pro</a>
       </article>
     </div>

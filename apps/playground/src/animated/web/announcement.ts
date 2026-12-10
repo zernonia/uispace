@@ -5,7 +5,7 @@ export function mount(root: HTMLElement) {
   defineAnnouncement()
 
   const el = document.createElement('uv-announcement') as AnnouncementElement
-  el.innerHTML = "<span>50 Pro shaders are here</span><span slot=\"tag\">New</span>"
+  el.innerHTML = "<span>90 Pro shaders are here</span><span slot=\"tag\">New</span>"
   const apply = () => {
     // no props
   }
