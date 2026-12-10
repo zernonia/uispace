@@ -708,13 +708,6 @@ h1.with-icon {
   }
 }
 
-/* ui-select itself is display: contents, so the width has to sit on a box that renders. */
-.stage-bar .fw-select {
-  display: block;
-  flex: none;
-  width: 190px;
-  max-width: 100%;
-}
 
 .fw-select {
   position: relative;
@@ -1133,11 +1126,13 @@ h1.with-icon {
   }
 }
 
+/* The framework is picked in the sidebar only; the bar holds the view controls, on the right,
+   with a block's preview width on the left. */
 .stage-bar {
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
-  justify-content: space-between;
+  justify-content: flex-end;
   margin-bottom: 10px;
 }
 
@@ -2564,8 +2559,11 @@ kbd {
 }
 
 /* ---------------------------------------------------------------- Customize panel */
+.stage-bar .viewport-seg {
+  margin-right: auto;
+}
+
 .stage-bar .customize-toggle {
-  margin-left: auto;
 
   &[aria-pressed="true"] {
     border-color: var(--accent);

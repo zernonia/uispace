@@ -393,8 +393,7 @@ export function detail(catalog: Entry[], slug: string, d?: Doc) {
     </header>
     ${d && fresh(d.intro, e.description).length ? `<div class="intro">${fresh(d.intro, e.description).map((p) => `<p>${inline(p, catalog)}</p>`).join('')}</div>` : ''}
     <div class="stage-bar">
-      ${fwSwitch()}
-      ${e.kind === 'block' || e.kind === 'template' ? `${seg('Preview width', 'viewport', [['desktop', 'Desktop', 'monitor'], ['tablet', 'Tablet', 'tablet'], ['mobile', 'Mobile', 'phone']], 'desktop', 'viewport')}` : ''}
+      ${e.kind === 'block' || e.kind === 'template' ? `${seg('Preview width', 'viewport', [['desktop', 'Desktop', 'monitor'], ['tablet', 'Tablet', 'tablet'], ['mobile', 'Mobile', 'phone']], 'desktop', 'viewport viewport-seg')}` : ''}
       ${seg('View', 'view', [['preview', 'Preview', 'eye'], ['code', 'Code', 'code']])}
       ${d?.live ? `<button type="button" class="btn customize-toggle" data-customize aria-pressed="false" aria-controls="customize-panel">${icon('props')}Edit props</button>` : ''}
     </div>
