@@ -7,7 +7,7 @@ import { useLog } from '../../components/angular/log'
   selector: 'demo-hero-waitlist',
   imports: [HeroWaitlist],
   template: `
-    <uv-hero-waitlist [heading]="'Motion that ships to every framework'" [subheading]="'uiverse Pro adds WebGL scenes and new blocks every month. Join the list for early access and launch pricing.'" [badge]="'Pro is coming in January'" [count]="2418" [avatars]="['MC', 'JW', 'PN', 'KM', 'AL']" (join)="onJoin($event)"></uv-hero-waitlist>
+    <uv-hero-waitlist [heading]="'Motion that ships to every framework'" [subheading]="'uiverse adds new blocks and templates every month. Join the list for early access and launch pricing.'" [badge]="'Templates are coming in January'" [count]="2418" [avatars]="['MC', 'JW', 'PN', 'KM', 'AL']" (join)="onJoin($event)"></uv-hero-waitlist>
   `,
 })
 export class Example {

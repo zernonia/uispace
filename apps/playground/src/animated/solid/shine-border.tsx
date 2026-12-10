@@ -3,6 +3,6 @@ import { ShineBorder } from '@registry/solid/shine-border'
 
 export function Example() {
   return (
-    <ShineBorder><div class="shine-demo"><strong>Pro, lifetime</strong><span>$99 once. Every framework.</span></div></ShineBorder>
+    <ShineBorder><div class="shine-demo"><strong>Team, yearly</strong><span>$240 a year. Every framework.</span></div></ShineBorder>
   )
 }

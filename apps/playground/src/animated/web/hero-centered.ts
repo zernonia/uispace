@@ -7,7 +7,7 @@ export function mount(root: HTMLElement) {
 
   const el = document.createElement('uv-hero-centered') as HeroCenteredElement
   const apply = () => {
-    el.badge = '50 Pro shaders are here'
+    el.badge = 'Page templates are here'
     el.title = 'Motion that feels native, in every framework'
     el.subtitle = 'One behaviour core and generated adapters for React, Vue, Svelte, Solid, Angular and Web Components.'
     el.primary = 'Browse components'

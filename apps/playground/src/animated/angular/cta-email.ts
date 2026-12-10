@@ -7,7 +7,7 @@ import { useLog } from '../../components/angular/log'
   selector: 'demo-cta-email',
   imports: [CtaEmail],
   template: `
-    <uv-cta-email [title]="'Be first to try uiverse Pro'" [subtitle]="'New WebGL scenes and blocks every month. No spam, unsubscribe any time.'" (subscribe)="onSubscribe($event)"></uv-cta-email>
+    <uv-cta-email [title]="'Be first to see new blocks'" [subtitle]="'New components and blocks every month. No spam, unsubscribe any time.'" (subscribe)="onSubscribe($event)"></uv-cta-email>
   `,
 })
 export class Example {

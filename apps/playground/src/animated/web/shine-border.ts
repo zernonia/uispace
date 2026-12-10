@@ -5,7 +5,7 @@ export function mount(root: HTMLElement) {
   defineShineBorder()
 
   const el = document.createElement('uv-shine-border') as ShineBorderElement
-  el.innerHTML = "<div class=\"shine-demo\"><strong>Pro, lifetime</strong><span>$99 once. Every framework.</span></div>"
+  el.innerHTML = "<div class=\"shine-demo\"><strong>Team, yearly</strong><span>$240 a year. Every framework.</span></div>"
   const apply = () => {
     // no props
   }

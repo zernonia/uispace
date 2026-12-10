@@ -6,5 +6,5 @@ import Card from '@registry/vue/card.vue'
 </script>
 
 <template>
-  <Card><p class="card-demo">One purchase, lifetime updates, and new scenes as they ship.</p><template #title><span>Upgrade to Pro</span></template><template #description><span>90 WebGL scenes, every framework.</span></template><template #action><span data-slot="badge" data-variant="solid">$99</span></template><template #footer><button data-slot="button" type="button">Get Pro</button></template></Card>
+  <Card><p class="card-demo">Ten seats, shared libraries and a private Figma kit.</p><template #title><span>Upgrade to Team</span></template><template #description><span>Shared libraries for everyone, every framework.</span></template><template #action><span data-slot="badge" data-variant="solid">$24</span></template><template #footer><button data-slot="button" type="button">Upgrade</button></template></Card>
 </template>

@@ -18,7 +18,7 @@ export function mount(root: HTMLElement) {
 function place(root: HTMLElement, node: HTMLElement) {
   const scene = document.createElement('div')
   scene.className = "demo-scene scene-success"
-  scene.innerHTML = "<span class=\"scene-check\">✓</span><span class=\"scene-who\"><b>Payment received</b><small>$99 · uiverse Pro, lifetime</small></span><i data-demo-here></i>"
+  scene.innerHTML = "<span class=\"scene-check\">✓</span><span class=\"scene-who\"><b>Payment received</b><small>$24 · Team plan, monthly</small></span><i data-demo-here></i>"
   scene.querySelector('[data-demo-here]')!.replaceWith(node)
   root.append(scene)
 }

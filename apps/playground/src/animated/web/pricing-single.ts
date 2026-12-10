@@ -8,10 +8,10 @@ export function mount(root: HTMLElement) {
   const el = document.createElement('uv-pricing-single') as PricingSingleElement
   const apply = () => {
     el.plan = 'Team'
-    el.text = 'Everything in uiverse Pro for the whole team: WebGL scenes, every block and template, and updates for as long as you stay.'
+    el.text = 'Everything in uiverse for the whole team: every block and template, and updates for as long as you stay.'
     el.monthly = 24
     el.yearly = 19
-    el.features = ['All 240+ components', 'Every block and template', 'WebGL and Three.js scenes', 'Figma kit', 'Priority support']
+    el.features = ['All 240+ components', 'Every block and template', 'Private Figma kit', 'Priority support']
   }
   apply()
   el.addEventListener('choose', (event) => {

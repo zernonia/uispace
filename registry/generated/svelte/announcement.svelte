@@ -1,6 +1,6 @@
 <script lang="ts">
   // Generated from registry/announcement/announcement.spec.mjs: edit the spec, then run `pnpm generate`.
-  // A pill that links to news ("New · Pro shaders are here →"), with a light running across it.
+  // A pill that links to news ("New · Page templates are here →"), with a light running across it.
   import { onMount, untrack, type Snippet } from 'svelte'
   import { createAnnouncement } from '@uiverse/core/announcement'
 

@@ -16,5 +16,5 @@ export default defineComponent({
       el('span', { 'data-slot': 'tilt-card-glare', 'aria-hidden': 'true' }),
     ]),
   ]),
-  demo: { content: '<div class="tilt-demo"><small>Membership</small><strong>uiverse Pro</strong><span>•••• 2027</span></div>' },
+  demo: { content: '<div class="tilt-demo"><small>Membership</small><strong>uiverse Team</strong><span>•••• 2027</span></div>' },
 })

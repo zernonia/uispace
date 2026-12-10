@@ -46,5 +46,5 @@ export default defineComponent({
     ])),
     el('div', { 'data-slot': 'navbar-mega-page', 'aria-hidden': 'true' }, [el('i'), el('i'), el('i')]),
   ]),
-  demo: { imports: ['megaMenus'], props: { brand: "'uiverse'", menus: 'megaMenus', links: "['Pricing', 'Blog']", cta: "'Get Pro'" }, events: { navigate: '`Go to ${e.id}`' } },
+  demo: { imports: ['megaMenus'], props: { brand: "'uiverse'", menus: 'megaMenus', links: "['Pricing', 'Blog']", cta: "'Get started'" }, events: { navigate: '`Go to ${e.id}`' } },
 })

@@ -11,7 +11,7 @@ export function mount(root: HTMLElement) {
     el.brand = 'uiverse'
     el.menus = megaMenus
     el.links = ['Pricing', 'Blog']
-    el.cta = 'Get Pro'
+    el.cta = 'Get started'
   }
   apply()
   el.addEventListener('navigate', (event) => {

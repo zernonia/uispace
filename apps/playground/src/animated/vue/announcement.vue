@@ -6,5 +6,5 @@ import Announcement from '@registry/vue/announcement.vue'
 </script>
 
 <template>
-  <Announcement><span>90 Pro shaders are here</span><template #tag><span>New</span></template></Announcement>
+  <Announcement><span>Page templates are here</span><template #tag><span>New</span></template></Announcement>
 </template>

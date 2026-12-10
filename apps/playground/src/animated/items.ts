@@ -324,7 +324,7 @@ export const featureList = [
   { id: 'f6', icon: '⧉', title: 'Copy and own', text: 'Each component is a file you copy into your app and change as you like.' },
 ]
 export const bentoTiles = [
-  { id: 'b1', size: 'wide', stat: '174', title: 'Components', text: 'UI, motion, WebGL and Three.js, all in one library.' },
+  { id: 'b1', size: 'wide', stat: '174', title: 'Components', text: 'UI, motion, blocks and templates, all in one library.' },
   { id: 'b2', size: 'tall', stat: '6', title: 'Frameworks', text: 'React, Vue, Svelte, Solid, Angular and Web Components.' },
   { id: 'b3', title: 'Springs', text: 'Physics-based motion from anime.js.' },
   { id: 'b4', title: 'Gestures', text: 'Drag, flick and rubber-band from UI SDK.' },
@@ -332,13 +332,13 @@ export const bentoTiles = [
 ]
 export const plans = [
   { id: 'free', name: 'Starter', monthly: 0, yearly: 0, blurb: 'For side projects.', features: ['All open components', 'Six frameworks', 'Community support'], cta: 'Start free' },
-  { id: 'pro', name: 'Pro', monthly: 19, yearly: 182, blurb: 'For products in production.', features: ['Everything in Starter', '50 WebGL scenes', 'Blocks and templates', 'Priority email'], featured: true, cta: 'Get Pro' },
+  { id: 'pro', name: 'Pro', monthly: 19, yearly: 182, blurb: 'For products in production.', features: ['Everything in Starter', 'Blocks and templates', 'Figma kit', 'Priority email'], featured: true, cta: 'Get Pro' },
   { id: 'team', name: 'Team', monthly: 49, yearly: 470, blurb: 'For teams shipping together.', features: ['Everything in Pro', '10 seats', 'Private Figma kit', 'Shared licence'], cta: 'Contact sales' },
 ]
 export const comparePlans = ['Starter', 'Pro', 'Team']
 export const compareRows = [
   { feature: 'Open components', values: [true, true, true] },
-  { feature: 'WebGL & Three.js scenes', values: [false, true, true] },
+  { feature: 'Blocks and templates', values: [false, true, true] },
   { feature: 'Blocks', values: ['8', 'All', 'All'] },
   { feature: 'Seats', values: ['1', '1', '10'] },
   { feature: 'Figma kit', values: [false, false, true] },
@@ -349,14 +349,14 @@ export const testimonials = [
   { id: 't2', quote: 'The same component in our Vue app and our React app. It even feels the same.', name: 'Jonas Weber', role: 'Frontend lead, Northwind' },
   { id: 't3', quote: 'Keyboard support on every gesture. Our accessibility audit had nothing to say.', name: 'Priya Nair', role: 'Staff engineer, Lumen' },
   { id: 't4', quote: 'Copying a file instead of installing a black box is exactly what we wanted.', name: 'Tom Hardy', role: 'Founder, Shiplog' },
-  { id: 't5', quote: 'The WebGL scenes made our landing page. People ask how we built it.', name: 'Aiko Tanaka', role: 'Indie hacker' },
+  { id: 't5', quote: 'The blocks made our landing page. People ask how we built it.', name: 'Aiko Tanaka', role: 'Indie hacker' },
   { id: 't6', quote: 'Springs that respect reduced motion out of the box. Thank you.', name: 'Sam Ortiz', role: 'Product designer, Kite' },
 ]
 export const faqs = [
   { id: 'q1', question: 'Which frameworks are supported?', answer: 'React, Vue, Svelte, Solid, Angular and plain Web Components. Each component is generated for all six from one spec.' },
   { id: 'q2', question: 'Do I install a package or copy files?', answer: 'Both: install the small core and theme once, then copy the components you use into your app and change them freely.' },
-  { id: 'q3', question: 'What does Pro add?', answer: 'Every WebGL and Three.js scene, with lifetime updates, for one payment.' },
-  { id: 'q4', question: 'Can I use it in client work?', answer: 'Yes. The open components are MIT, and Pro may be used in unlimited projects for you or your clients.' },
+  { id: 'q3', question: 'Is it really free?', answer: 'Yes. Every component, block and template is MIT, with no account and no licence key.' },
+  { id: 'q4', question: 'Can I use it in client work?', answer: 'Yes. Everything is MIT, so use it in as many projects as you like, for you or your clients.' },
 ]
 export const navLinks = [{ id: 'product', label: 'Product' }, { id: 'pricing', label: 'Pricing' }, { id: 'docs', label: 'Docs' }, { id: 'blog', label: 'Blog' }]
 export const footerColumns = [
@@ -415,7 +415,7 @@ export const reviews = [
   { id: 'v4', quote: 'Same component in our Vue admin and our React marketing site. That alone paid for Pro.', name: 'Jonas Weber', role: 'CTO, Kettle', rating: 4 },
   { id: 'v5', quote: 'Reduced motion is handled everywhere without us thinking about it.', name: 'Priya Nair', role: 'Accessibility lead', rating: 5 },
   { id: 'v6', quote: 'Copy-and-own is the right model. We changed the markup and kept the behaviour.', name: 'Leo Martin', role: 'Frontend developer', rating: 4 },
-  { id: 'v7', quote: 'The WebGL scenes look like we hired a studio. Setup took ten minutes.', name: 'Hana Sato', role: 'Founder, Lumen', rating: 5 },
+  { id: 'v7', quote: 'The motion looks like we hired a studio. Setup took ten minutes.', name: 'Hana Sato', role: 'Founder, Lumen', rating: 5 },
   { id: 'v8', quote: 'Keyboard support on the kanban board is better than in the tools we pay for.', name: 'Sam Okafor', role: 'Product engineer', rating: 5 },
   { id: 'v9', quote: 'Our Angular team finally gets the nice components too.', name: 'Elena Rossi', role: 'Engineering manager', rating: 4 },
 ]
@@ -458,7 +458,7 @@ export const lostLinks = [
 export const signupRoles = ['Engineer', 'Designer', 'Founder', 'Other']
 export const signupPlans = [
   { id: 'free', name: 'Starter', price: 'Free', text: 'Every open component.' },
-  { id: 'pro', name: 'Pro', price: '$19 / mo', text: 'WebGL scenes and every block.' },
+  { id: 'pro', name: 'Pro', price: '$19 / mo', text: 'Every block and template.' },
   { id: 'team', name: 'Team', price: '$49 / mo', text: 'Ten seats and a shared licence.' },
 ]
 export const cookieKinds = [
@@ -756,7 +756,7 @@ export const compareFeatures: CompareRow[] = [
   { id: 'reduced', label: 'Reduced motion respected', us: true, them: true },
   { id: 'a11y', label: 'Keyboard and screen readers', us: true, them: true },
   { id: 'ssr', label: 'Server rendering', us: true, them: true },
-  { id: 'webgl', label: 'WebGL scenes', us: true, them: false },
+  { id: 'webgl', label: 'Spring physics built in', us: true, them: false },
   { id: 'tests', label: 'Real-mouse browser tests', us: true, them: false },
 ]
 export const listFeatures: ListFeature[] = [
@@ -924,7 +924,7 @@ export const megaMenus: MegaMenu[] = [
     { id: 'components', title: 'Components', text: '240+ motion-first pieces', hue: 265 },
     { id: 'blocks', title: 'Blocks', text: 'Whole sections, ready to drop in', hue: 200 },
     { id: 'templates', title: 'Templates', text: 'Full pages built from blocks', hue: 150 },
-    { id: 'webgl', title: 'WebGL scenes', text: 'Shaders and Three.js, in Pro', hue: 320 },
+    { id: 'webgl', title: 'Charts', text: 'Animated, keyboard-ready charts', hue: 320 },
   ] },
   { id: 'resources', label: 'Resources', items: [
     { id: 'docs', title: 'Docs', text: 'Install, theme, extend', hue: 40 },

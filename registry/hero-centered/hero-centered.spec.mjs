@@ -29,5 +29,5 @@ export default defineComponent({
       ]),
     ]),
   ]),
-  demo: { props: { badge: "'50 Pro shaders are here'", title: "'Motion that feels native, in every framework'", subtitle: "'One behaviour core and generated adapters for React, Vue, Svelte, Solid, Angular and Web Components.'", primary: "'Browse components'", secondary: "'Read the docs'" }, events: { action: '`Clicked ${e.action}`' } },
+  demo: { props: { badge: "'Page templates are here'", title: "'Motion that feels native, in every framework'", subtitle: "'One behaviour core and generated adapters for React, Vue, Svelte, Solid, Angular and Web Components.'", primary: "'Browse components'", secondary: "'Read the docs'" }, events: { action: '`Clicked ${e.action}`' } },
 })

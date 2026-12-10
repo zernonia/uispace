@@ -7,8 +7,8 @@ export function mount(root: HTMLElement) {
 
   const el = document.createElement('uv-cta-email') as CtaEmailElement
   const apply = () => {
-    el.title = 'Be first to try uiverse Pro'
-    el.subtitle = 'New WebGL scenes and blocks every month. No spam, unsubscribe any time.'
+    el.title = 'Be first to see new blocks'
+    el.subtitle = 'New components and blocks every month. No spam, unsubscribe any time.'
   }
   apply()
   el.addEventListener('subscribe', (event) => {

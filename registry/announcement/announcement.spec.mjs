@@ -3,7 +3,7 @@ import { defineComponent, el, slot } from '../spec.mjs'
 export default defineComponent({
   name: 'Announcement',
   slug: 'announcement',
-  description: 'A pill that links to news ("New · Pro shaders are here →"), with a light running across it.',
+  description: 'A pill that links to news ("New · Page templates are here →"), with a light running across it.',
   controller: { create: 'createAnnouncement', from: '@uiverse/core/announcement', types: [] },
   props: [{ name: 'href', type: 'string', sync: 'setHref', optional: true }],
   events: [],
@@ -14,5 +14,5 @@ export default defineComponent({
     el('span', { 'data-slot': 'announcement-title' }, [slot('default', null)]),
     el('span', { 'data-slot': 'announcement-arrow', 'aria-hidden': 'true' }, ['→']),
   ]),
-  demo: { slots: { tag: '<span>New</span>' }, content: '<span>90 Pro shaders are here</span>' },
+  demo: { slots: { tag: '<span>New</span>' }, content: '<span>Page templates are here</span>' },
 })

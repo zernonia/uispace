@@ -5,7 +5,7 @@ export function mount(root: HTMLElement) {
   defineCard()
 
   const el = document.createElement('uv-card') as CardElement
-  el.innerHTML = "<p class=\"card-demo\">One purchase, lifetime updates, and new scenes as they ship.</p><span slot=\"title\">Upgrade to Pro</span><span slot=\"description\">90 WebGL scenes, every framework.</span><span slot=\"action\" data-slot=\"badge\" data-variant=\"solid\">$99</span><button slot=\"footer\" data-slot=\"button\" type=\"button\">Get Pro</button>"
+  el.innerHTML = "<p class=\"card-demo\">Ten seats, shared libraries and a private Figma kit.</p><span slot=\"title\">Upgrade to Team</span><span slot=\"description\">Shared libraries for everyone, every framework.</span><span slot=\"action\" data-slot=\"badge\" data-variant=\"solid\">$24</span><button slot=\"footer\" data-slot=\"button\" type=\"button\">Upgrade</button>"
   const apply = () => {
     // no props
   }

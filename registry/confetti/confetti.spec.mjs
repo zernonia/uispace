@@ -13,5 +13,5 @@ export default defineComponent({
     el('canvas', { 'data-slot': 'confetti-canvas', 'aria-hidden': 'true' }),
     slot('default', null),
   ]),
-  demo: { scene: { class: 'scene-success', before: '<span class="scene-check">✓</span><span class="scene-who"><b>Payment received</b><small>$99 · uiverse Pro, lifetime</small></span>' }, content: '<button type="button" data-slot="button" data-variant="solid">Celebrate</button>' },
+  demo: { scene: { class: 'scene-success', before: '<span class="scene-check">✓</span><span class="scene-who"><b>Payment received</b><small>$24 · Team plan, monthly</small></span>' }, content: '<button type="button" data-slot="button" data-variant="solid">Celebrate</button>' },
 })

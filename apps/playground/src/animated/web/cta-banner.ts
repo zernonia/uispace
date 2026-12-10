@@ -8,7 +8,7 @@ export function mount(root: HTMLElement) {
   const el = document.createElement('uv-cta-banner') as CtaBannerElement
   const apply = () => {
     el.title = 'Ship motion you’re proud of'
-    el.subtitle = 'Start with the open components today. Upgrade to Pro when you want the WebGL scenes.'
+    el.subtitle = 'Start with the open components today. Copy a block, change the words, ship it.'
     el.primary = 'Start building'
     el.secondary = 'Talk to us'
   }

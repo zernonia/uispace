@@ -28,5 +28,5 @@ export default defineComponent({
       el('p', { 'data-slot': 'cta-email-error', 'aria-live': 'polite' }, [text('state.error')]),
     ]),
   ]),
-  demo: { props: { title: "'Be first to try uiverse Pro'", subtitle: "'New WebGL scenes and blocks every month. No spam, unsubscribe any time.'" }, events: { subscribe: '`Subscribed ${e.email}`' } },
+  demo: { props: { title: "'Be first to see new blocks'", subtitle: "'New components and blocks every month. No spam, unsubscribe any time.'" }, events: { subscribe: '`Subscribed ${e.email}`' } },
 })

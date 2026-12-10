@@ -12,5 +12,5 @@ export default defineComponent({
   template: el('div', { 'data-slot': 'shine-border', ref: 'root' }, [
     el('div', { 'data-slot': 'shine-border-content' }, [slot('default', null)]),
   ]),
-  demo: { content: '<div class="shine-demo"><strong>Pro, lifetime</strong><span>$99 once. Every framework.</span></div>' },
+  demo: { content: '<div class="shine-demo"><strong>Team, yearly</strong><span>$240 a year. Every framework.</span></div>' },
 })

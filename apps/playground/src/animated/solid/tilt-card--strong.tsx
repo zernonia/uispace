@@ -3,6 +3,6 @@ import { TiltCard } from '@registry/solid/tilt-card'
 
 export function Example() {
   return (
-    <TiltCard max={22}><div class="tilt-demo"><small>Membership</small><strong>uiverse Pro</strong><span>•••• 2027</span></div></TiltCard>
+    <TiltCard max={22}><div class="tilt-demo"><small>Membership</small><strong>uiverse Team</strong><span>•••• 2027</span></div></TiltCard>
   )
 }

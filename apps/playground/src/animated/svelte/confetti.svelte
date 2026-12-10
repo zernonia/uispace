@@ -6,6 +6,6 @@
 </script>
 
 <div class="demo-scene scene-success">
-  <span class="scene-check">✓</span><span class="scene-who"><b>Payment received</b><small>$99 · uiverse Pro, lifetime</small></span>
+  <span class="scene-check">✓</span><span class="scene-who"><b>Payment received</b><small>$24 · Team plan, monthly</small></span>
   <Confetti><button type="button" data-slot="button" data-variant="solid">Celebrate</button></Confetti>
 </div>

@@ -8,5 +8,5 @@ const log = useLog()
 </script>
 
 <template>
-  <CtaBanner :title="'Ship motion you’re proud of'" :subtitle="'Start with the open components today. Upgrade to Pro when you want the WebGL scenes.'" :primary="'Start building'" :secondary="'Talk to us'" @action="(e) => log(`Clicked ${e.action}`)" />
+  <CtaBanner :title="'Ship motion you’re proud of'" :subtitle="'Start with the open components today. Copy a block, change the words, ship it.'" :primary="'Start building'" :secondary="'Talk to us'" @action="(e) => log(`Clicked ${e.action}`)" />
 </template>

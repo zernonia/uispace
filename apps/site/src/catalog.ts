@@ -1,4 +1,6 @@
 // Types and labels for the catalogue (built at build time by catalog.mjs).
+import { PRO } from '../flags.mjs'
+
 export type Kind = 'ui' | 'block' | 'template' | 'chart' | 'animated' | 'three' | 'webgl' | 'primitive'
 
 export interface Entry {
@@ -20,7 +22,7 @@ export interface Entry {
   slots: { name: string; arg: string | null }[]
 }
 
-export const KINDS: { id: Kind; label: string; latest: string; blurb: string }[] = [
+const ALL_KINDS: { id: Kind; label: string; latest: string; blurb: string }[] = [
   { id: 'primitive', label: 'Primitives', latest: 'Primitives', blurb: 'Accessible building blocks from UI SDK, themed soft and tactile.' },
   { id: 'ui', label: 'UI Components', latest: 'Latest UI Components', blurb: 'Everyday components (alerts, cards, tables, menus) with motion built in.' },
   { id: 'template', label: 'Templates', latest: 'Page templates', blurb: 'Whole pages put together from blocks: copy one page file and its content, in any framework.' },
@@ -31,9 +33,12 @@ export const KINDS: { id: Kind; label: string; latest: string; blurb: string }[]
   { id: 'animated', label: 'Motion', latest: 'Latest Motion', blurb: 'Springs, gestures and physics: decks, docks, sheets and more.' },
 ]
 
+// The Three.js and WebGL categories are all Pro: they show only with Pro on the site.
+export const KINDS = PRO ? ALL_KINDS : ALL_KINDS.filter((k) => k.id !== 'three' && k.id !== 'webgl')
+
 export const FRAMEWORK_LABELS: Record<string, string> = { react: 'React', vue: 'Vue', svelte: 'Svelte', solid: 'Solid', angular: 'Angular', web: 'Web' }
 
-export const kindOf = (id: Kind) => KINDS.find((k) => k.id === id)!
+export const kindOf = (id: Kind) => ALL_KINDS.find((k) => k.id === id)!
 
 export interface AnatomyNode { slot?: string; tag?: string; user?: string; arg?: boolean; repeat?: boolean; cond?: boolean; count?: number; children: AnatomyNode[] }
 

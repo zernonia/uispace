@@ -2,6 +2,7 @@
 // with these, and the browser re-renders with them when navigating.
 import { KINDS, FRAMEWORK_LABELS, kindOf, type Entry, type Kind, type Doc, type AnatomyNode } from './catalog'
 import { icon, fwMark, FW_DEFS, type IconName } from './icons'
+import { PRO } from '../flags.mjs'
 
 export const REPO = 'https://github.com/zernonia/uiverse'
 export const SITE = 'https://uiverse.zernonia.workers.dev'
@@ -36,7 +37,7 @@ export function parse(path: string, search = ''): Route {
   if (parts[0] === 'c' && parts[1]) return { page: 'detail', slug: parts[1] }
   if (parts[0] === 'preview' && parts[1]) return { page: 'preview', slug: parts[1] }
   if (parts[0] === 'installation') return { page: 'installation' }
-  if (parts[0] === 'pricing') return { page: 'pricing' }
+  if (parts[0] === 'pricing' && PRO) return { page: 'pricing' }
   if (parts[0] === 'ai') return { page: 'ai' }
   return { page: 'missing' }
 }
@@ -68,7 +69,9 @@ export function meta(catalog: Entry[], route: Route) {
     case 'missing':
       return { title: 'Not found | uiverse', description: 'This page does not exist.' }
   }
-  return { title: 'uiverse · Motion-first components, Three.js shaders and WebGL for every framework', description: `${count} components (motion, UI, WebGL and Three.js shaders) that work the same in React, Vue, Svelte, Solid, Angular and Web Components.` }
+  return PRO
+    ? { title: 'uiverse · Motion-first components, Three.js shaders and WebGL for every framework', description: `${count} components (motion, UI, WebGL and Three.js shaders) that work the same in React, Vue, Svelte, Solid, Angular and Web Components.` }
+    : { title: 'uiverse · Motion-first components for every framework', description: `${count} free, MIT components, blocks and page templates with motion built in, that work the same in React, Vue, Svelte, Solid, Angular and Web Components.` }
 }
 
 /** A uiverse segmented control (UI SDK's, styled and animated by @uiverse/theme): the site uses
@@ -134,12 +137,12 @@ export function sidebar(catalog: Entry[], route: Route) {
     ${doc('Browse', '/', route.page === 'browse' && !route.kind && !route.q, 'browse')}
     ${doc('Installation', '/installation/', route.page === 'installation', 'terminal')}
     ${doc('AI and MCP', '/ai/', route.page === 'ai', 'bot')}
-    ${doc('Pricing', '/pricing/', route.page === 'pricing', 'pricing')}
+    ${PRO ? doc('Pricing', '/pricing/', route.page === 'pricing', 'pricing') : ''}
     <p class="side-heading">uiverse</p>
     ${groups}
   </nav>
   <div class="side-bottom">
-    <a class="side-pro" href="/pricing/">${icon('gem')} Get Pro <b>$99 lifetime</b></a>
+    ${PRO ? `<a class="side-pro" href="/pricing/">${icon('gem')} Get Pro <b>$99 lifetime</b></a>` : ''}
     ${seg('Theme', 'theme-choice', [['light', 'Light', 'sun'], ['dark', 'Dark', 'moon'], ['system', 'Auto', 'monitor']], 'system', 'theme-switch')}
     <button type="button" class="theme-custom" data-theme-panel-toggle aria-expanded="false" aria-controls="theme-panel">${icon('palette')}<span>Customize theme</span><i class="theme-dot" aria-hidden="true"></i></button>
     <div class="theme-panel" id="theme-panel" data-theme-panel role="dialog" aria-label="Theme" hidden></div>
@@ -157,7 +160,7 @@ export function card(e: Entry) {
     ${e.kind === 'block' || e.kind === 'template' ? shot(e) : `<div class="card-preview" data-preview="${e.slug}" inert><span class="card-loading" aria-hidden="true"></span></div>`}
     <div class="card-meta">
       <span class="card-title">${esc(e.title)}</span>
-      <i class="${e.pro ? 'tag-pro' : 'tag-free'}">${e.pro ? 'PRO' : 'FREE'}</i>
+      ${PRO ? `<i class="${e.pro ? 'tag-pro' : 'tag-free'}">${e.pro ? 'PRO' : 'FREE'}</i>` : ''}
     </div>
     <div class="card-tags"><span class="tag-kind">${kindIcon(e.kind)}${e.category ?? kindOf(e.kind).label}</span></div>
   </a>`
@@ -178,7 +181,7 @@ export function browse(catalog: Entry[], route: Extract<Route, { page: 'browse' 
   </div>`
   const head = route.kind
     ? `<h1 class="with-icon"><span class="h-icon">${kindIcon(route.kind)}</span>${kindOf(route.kind).label}</h1><p class="lede">${kindOf(route.kind).blurb} ${catalog.filter((c) => c.kind === route.kind).length} ${route.kind === 'block' ? 'blocks' : route.kind === 'template' ? 'pages' : 'components'}, each in React, Vue, Svelte, Solid, Angular and Web Components.</p>`
-    : `<h1>Motion-first components, Three.js shaders and WebGL for every framework</h1><p class="lede">${catalog.length} components that feel the same in React, Vue, Svelte, Solid, Angular and Web Components: one behaviour core, springs from anime.js, generated adapters. Search the library or browse a category.</p>`
+    : `<h1>${PRO ? 'Motion-first components, Three.js shaders and WebGL for every framework' : 'Motion-first components for every framework'}</h1><p class="lede">${catalog.length} components that feel the same in React, Vue, Svelte, Solid, Angular and Web Components: one behaviour core, springs from anime.js, generated adapters. Search the library or browse a category.</p>`
   // Blocks: one wide grid in the order a page reads, with a filter per category.
   const READS = ['Banner', 'Navbar', 'Hero', 'Logos', 'Features', 'Stats', 'Testimonials', 'Pricing', 'Commerce', 'FAQ', 'Team', 'Careers', 'Blog', 'Resources', 'Media', 'Events', 'Changelog', 'Integrations', 'Onboarding', 'Dashboard', 'Application', 'Settings', 'Status', 'Contact', 'CTA', 'Login', 'Error', 'Footer']
   const byCategory = (list: Entry[]) => {
@@ -337,7 +340,7 @@ export function detail(catalog: Entry[], slug: string, d?: Doc) {
     <div class="detail-main" id="top">
     <header class="detail-head">
       <div class="detail-copy">
-        <div class="eyebrow"><a class="kind-link" href="${href.browse(e.kind)}">${kindIcon(e.kind)}${k.label}</a>${e.category ? `<span class="based">${esc(e.category)}</span>` : ''}${e.pro ? `<span class="tag-pro">${icon('gem')}PRO</span>` : `<span class="tag-free">FREE · MIT</span>`}${d ? `<span class="based">Built on ${esc(d.based)}</span>` : ''}</div>
+        <div class="eyebrow"><a class="kind-link" href="${href.browse(e.kind)}">${kindIcon(e.kind)}${k.label}</a>${e.category ? `<span class="based">${esc(e.category)}</span>` : ''}${e.pro ? `<span class="tag-pro">${icon('gem')}PRO</span>` : `<span class="tag-free">${PRO ? 'FREE · MIT' : 'MIT'}</span>`}${d ? `<span class="based">Built on ${esc(d.based)}</span>` : ''}</div>
         <h1>${esc(e.title)}</h1>
         <p class="lede">${esc(e.description)}</p>
         <nav class="neighbours" aria-label="Neighbouring components"><a href="${href.detail(prev.slug)}">${icon('prev')}${esc(prev.title)}</a><a href="${href.detail(next.slug)}">${esc(next.title)}${icon('next')}</a></nav>
@@ -386,7 +389,7 @@ const codeBlock = (code: string, label = '') => `<div class="snippet">${label ? 
 export function installation() {
   const steps = [
     ['Install the core and theme', 'Behaviour lives in @uiverse/core; the look in @uiverse/theme. Add the adapter runtime for your framework if it has one.', codeBlock('pnpm add @uiverse/core @uiverse/theme animejs', 'terminal')],
-    ['Load the theme once', 'One stylesheet styles every component in every framework. It sits in cascade layers, so your own CSS always wins.', codeBlock("import '@uiverse/theme'\n// Pro: import '@uiverse/pro/styles.css'", 'main.ts')],
+    ['Load the theme once', 'One stylesheet styles every component in every framework. It sits in cascade layers, so your own CSS always wins.', codeBlock(PRO ? "import '@uiverse/theme'\n// Pro: import '@uiverse/pro/styles.css'" : "import '@uiverse/theme'", 'main.ts')],
     ['Copy a component', 'Open any component, pick your framework and press Copy code. Each file is a thin adapter: it renders the template and wires the core controller.', codeBlock("import { SwipeDeck } from './components/uiverse/swipe-deck'\n\n<SwipeDeck items={trips} onSwipe={(e) => console.log(e.direction)} />", 'App.tsx')],
     ['Restyle with slots and variables', 'Every part has a data-slot and every motion a CSS variable, so you can change the look without touching behaviour.', codeBlock('[data-slot="swipe-deck-card"] {\n  border-radius: 28px;\n}\n:root {\n  --uv-spring-bouncy-duration: 900ms;\n}', 'styles.css')],
   ]
@@ -402,7 +405,7 @@ export function installation() {
       </div>
     </figure>
     <ol class="steps">${steps.map(([t, d, c], i) => `<li><span class="step-n">${i + 1}</span><div><h2>${icon((['install', 'palette', 'copy', 'sparkles'] as IconName[])[i])}${t}</h2><p>${d}</p>${c}</div></li>`).join('')}</ol>
-    <div class="callout">${icon('gem')}<div><b>Pro components</b> need <code>@uiverse/pro</code> (and <code>three</code> for the Three.js scenes). Every Pro component on a page shares one WebGL context, so you can use as many as you like. <a href="/pricing/">See pricing →</a></div></div>
+    ${PRO ? `<div class="callout">${icon('gem')}<div><b>Pro components</b> need <code>@uiverse/pro</code> (and <code>three</code> for the Three.js scenes). Every Pro component on a page shares one WebGL context, so you can use as many as you like. <a href="/pricing/">See pricing →</a></div></div>` : ''}
   </div>`
 }
 

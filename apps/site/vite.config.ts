@@ -3,7 +3,7 @@
 // at build time, and every route is pre-rendered to its own HTML file for search engines.
 import { defineConfig, type Plugin } from 'vite'
 import { fileURLToPath } from 'node:url'
-import { readFileSync, writeFileSync, mkdirSync } from 'node:fs'
+import { readFileSync, writeFileSync, mkdirSync, readdirSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import playground from '../playground/vite.config.ts'
 import { buildCatalog } from './catalog.mjs'
@@ -11,6 +11,7 @@ import { buildDocs } from './docs.mjs'
 import { buildRegistry } from './registry.mjs'
 import { page, sidebar, meta, parse, SITE } from './src/render.ts'
 import { KINDS } from './src/catalog.ts'
+import { PRO } from './flags.mjs'
 
 const here = (path: string) => fileURLToPath(new URL(path, import.meta.url))
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;')
@@ -44,7 +45,7 @@ function site(): Plugin {
       const out = here('dist')
       const shell = readFileSync(join(out, 'index.html'), 'utf8')
       const variants = Object.values(docs).flatMap((d: any) => d.demos.map((v: any) => v.id))
-      const routes = ['/', ...KINDS.map((k) => `/browse/${k.id}/`), ...catalog.map((c) => `/c/${c.slug}/`), ...[...catalog.map((c) => c.slug), ...variants].map((s) => `/preview/${s}/`), '/installation/', '/ai/', '/pricing/']
+      const routes = ['/', ...KINDS.map((k) => `/browse/${k.id}/`), ...catalog.map((c) => `/c/${c.slug}/`), ...[...catalog.map((c) => c.slug), ...variants].map((s) => `/preview/${s}/`), '/installation/', '/ai/', ...(PRO ? ['/pricing/'] : [])]
       const write = (path: string, file: string) => {
         const route = parse(path)
         const m = meta(catalog as never, route)
@@ -65,11 +66,31 @@ function site(): Plugin {
       write('/404/', '404.html')
       // Markdown for every component (Copy Markdown, and for AI tools), plus an llms.txt index.
       for (const c of catalog) if (docs[c.slug]) writeFileSync(join(out, 'c', c.slug, 'index.md'), docs[c.slug].markdown)
-      writeFileSync(join(out, 'llms.txt'), `# uiverse\n\n> Motion-first components, Three.js shaders and WebGL for React, Vue, Svelte, Solid, Angular and Web Components.\n\n## Components\n\n${catalog.map((c) => `- [${c.title}](${SITE}/c/${c.slug}/index.md): ${c.description}`).join('\n')}\n`)
+      writeFileSync(join(out, 'llms.txt'), `# uiverse\n\n> ${PRO ? 'Motion-first components, Three.js shaders and WebGL' : 'Motion-first components, blocks and page templates'} for React, Vue, Svelte, Solid, Angular and Web Components.\n\n## Components\n\n${catalog.map((c) => `- [${c.title}](${SITE}/c/${c.slug}/index.md): ${c.description}`).join('\n')}\n`)
       buildRegistry(catalog, docs, out, SITE)
       const urls = routes.filter((r) => !r.startsWith('/preview/'))
       writeFileSync(join(out, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `  <url><loc>${SITE}${u}</loc></url>`).join('\n')}\n</urlset>\n`)
       writeFileSync(join(out, 'robots.txt'), `User-agent: *\nAllow: /\nDisallow: /preview/\nSitemap: ${SITE}/sitemap.xml\n`)
+    },
+  }
+}
+
+// Without Pro on the site, the Pro scenes and the templates built on them must not ship in its
+// bundle either: the playground's demo globs reach every demo, so their files load as empty stubs,
+// and nothing then imports @uiverse/pro or three.
+async function withoutPro(): Promise<Plugin> {
+  const templates = (await import('../../registry/templates.mjs')).default as { slug: string; sections: [string, unknown, { backdrop?: string }?][] }[]
+  const hidden = new Set([...readdirSync(here('../../registry/pro')), ...templates.filter((t) => t.sections.some(([, , o]) => o?.backdrop)).map((t) => t.slug)])
+  const demo = /\/(?:animated\/(?:react|vue|svelte|solid|angular|web|template-content)|generated-templates\/[a-z]+)\/([a-z0-9-]+?)(?:--[a-z0-9-]+)?\.(tsx|vue|svelte|ts)(\?.*)?$/
+  return {
+    name: 'uiverse-site-without-pro',
+    enforce: 'pre',
+    load(id) {
+      if (/@uiverse\/pro\/styles\.css$|packages\/pro\/.*\.css$/.test(id)) return ''
+      const m = demo.exec(id)
+      if (!m || !hidden.has(m[1])) return null
+      if (m[3]?.includes('raw')) return 'export default ""'
+      return m[2] === 'vue' ? '<template><div /></template>' : m[2] === 'svelte' ? '<div></div>' : 'export {}'
     },
   }
 }
@@ -80,7 +101,7 @@ export default defineConfig({
   base: '/',
   publicDir: here('public'),
   server: { fs: { allow: [here('../..')] } },
-  plugins: [site(), ...(playground.plugins ?? [])],
+  plugins: [site(), ...(PRO ? [] : [withoutPro()]), ...(playground.plugins ?? [])],
   build: {
     ...playground.build,
     outDir: here('dist'),
