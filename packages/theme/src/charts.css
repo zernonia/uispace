@@ -1189,7 +1189,7 @@
 
   [data-slot="bar-chart-bar"] {
     border-radius: 8px 8px 3px 3px;
-    background: var(--ui-primary);
+    background: linear-gradient(to top, var(--ui-primary), color-mix(in oklab, var(--ui-primary) 65%, white));
     box-shadow: inset 0 1px 0 color-mix(in oklab, white 35%, transparent), 0 6px 14px -6px color-mix(in oklab, var(--ui-primary) 60%, transparent);
   }
 
@@ -1234,7 +1234,7 @@
 
   /* Richer marks */
   [data-slot="column-chart-bar"] {
-    background: var(--c);
+    background: linear-gradient(to top, var(--c), color-mix(in oklab, var(--c) 72%, white));
     box-shadow: inset 0 1px 0 color-mix(in oklab, white 35%, transparent);
 
     [data-slot="column-chart-group"][data-active] & {
