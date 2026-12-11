@@ -128,4 +128,5 @@
   color: var(--ui-foreground); font: inherit; font-size: var(--ui-font-size); outline: none;
 }
 .frame[data-primitive] :is(input:not([data-slot]), [contenteditable="true"]:not([data-slot])):focus-visible { border-color: var(--uv-focus); outline: 3px solid var(--uv-focus-soft) }
-.scene-flow{width:min(60rem,100%)}
+.scene-flow{display:block;width:64rem;max-width:100%;padding:0;border:0;background:none;box-shadow:none}
+.scene-flow [data-slot="flow-canvas"]{height:28rem}

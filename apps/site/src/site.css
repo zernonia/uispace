@@ -1203,6 +1203,27 @@ h1.with-icon {
   }
 }
 
+/* The flow canvas is a whole workspace: it fills the stage, edge to edge. */
+.stage-preview:has(> .frame > .scene-flow) {
+  padding: 0;
+
+  & > .frame {
+    width: 100%;
+    align-self: stretch;
+  }
+
+  & .scene-flow {
+    width: 100%;
+    max-width: none;
+  }
+
+  & [data-slot="flow-canvas"] {
+    height: min(68vh, 560px);
+    border: 0;
+    border-radius: 0;
+  }
+}
+
 .stage-code {
   background: var(--sunk);
 }

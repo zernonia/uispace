@@ -409,9 +409,12 @@ export function createFlowCanvas(options: Options) {
       }
       readPane()
       // Nodes size to their content: measure them, and again when anything changes.
+      // Refit while the view is untouched: when nodes take their real size, and when the canvas
+      // itself is resized (a docs page lays out after mount, a window is resized).
       ro = new ResizeObserver(() => {
+        const was = `${pane.w}x${pane.h}`
         readPane()
-        const changed = measure()
+        const changed = measure() || was !== `${pane.w}x${pane.h}`
         if (changed && opts.fitView && !touched) fit(false)
         else refresh()
       })
