@@ -27,6 +27,25 @@ const HEIGHTS = join(OUT, 'heights.json')
 // Component pictures' sizes in CSS px (the files are twice that).
 const SIZES = join(OUT, 'sizes.json')
 const PICTURED = new Set(['ui', 'animated', 'chart', 'primitive'])
+// Components whose point is what opens: the picture shows them open. `alone` crops to what
+// opened (a dialog in the middle of the screen); otherwise the trigger is kept in the picture.
+const OPEN = {
+  dialog: { how: 'click', alone: true },
+  'alert-dialog': { how: 'click', alone: true },
+  drawer: { how: 'click', alone: true },
+  toast: { how: 'click', alone: true },
+  // The demo's own (hidden) Open button raises the sheet to its middle snap.
+  sheet: { how: 'press', sel: '[data-slot="controls"] button' },
+  popover: { how: 'click' },
+  menu: { how: 'click' },
+  menubar: { how: 'click' },
+  select: { how: 'click', sel: '[data-slot="select-trigger"], button' },
+  'navigation-menu': { how: 'click' },
+  'date-picker': { how: 'click', sel: '[data-slot$="trigger"], button' },
+  'hover-card': { how: 'hover', sel: '[data-slot$="trigger"], a, button' },
+  tooltip: { how: 'hover' },
+  'context-menu': { how: 'context', sel: '[data-slot="context-menu-trigger"], [data-slot$="trigger"], [data-slot="context-menu"] > *' },
+}
 const W = 1280
 const H = 880 // the shape of the window on the card (see .card-shot)
 const SCHEMES = ['light', 'dark']
@@ -100,6 +119,7 @@ await mkdir(OUT, { recursive: true })
 
 /** A component's picture: its demo at its own size, cropped round what it draws. */
 async function picture(e, scheme) {
+  const open = OPEN[e.slug]
   await page.setViewport({ width: W, height: H, deviceScaleFactor: 2 })
   await page.evaluate(async (slug) => {
     const frame = await window.__uvShot(slug)
@@ -108,11 +128,25 @@ async function picture(e, scheme) {
     document.documentElement.style.background = document.body.style.background = shot.style.background = 'transparent'
     for (const c of document.body.children) if (c !== shot) c.style.visibility = 'hidden'
     shot.style.minHeight = '0'
+    shot.style.font = '14px/1.5 var(--sans)'
     frame.style.cssText = 'width:1280px;scale:none;margin:0;padding:48px;display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;align-items:start;box-sizing:border-box'
     for (const c of frame.querySelectorAll('[data-slot="controls"]')) c.style.display = 'none'
     await document.fonts.ready
     await new Promise((r) => setTimeout(r, 2000)) // entrance motion settles
   }, e.slug)
+  // What opened: popups, menus and dialogs, wherever they were put in the page.
+  const popups = () => page.evaluate(() => {
+    const sel = '[data-slot$="-content"], [data-slot$="-popup"], [data-slot$="-viewport"], dialog[open], [role="dialog"], [role="alertdialog"], [role="menu"], [role="listbox"], [role="tooltip"], [data-slot$="-toast"], [data-slot="toast"], [data-slot^="sheet-"][data-slot$="panel"]'
+    let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity
+    for (const el of document.querySelectorAll(sel)) {
+      const r = el.getBoundingClientRect()
+      const cs = getComputedStyle(el)
+      if (r.width < 4 || r.height < 4 || cs.visibility === 'hidden' || cs.display === 'none' || +cs.opacity === 0) continue
+      if (r.width >= innerWidth - 2 && r.height >= innerHeight - 2) continue // a full-screen layer
+      x0 = Math.min(x0, r.left); y0 = Math.min(y0, r.top); x1 = Math.max(x1, r.right); y1 = Math.max(y1, r.bottom)
+    }
+    return x0 === Infinity ? null : { x: x0, y: y0, w: x1 - x0, h: y1 - y0 }
+  })
   const measure = () => page.evaluate(() => {
     scrollTo(0, 0)
     const frame = document.querySelector('#uv-shot .frame')
@@ -145,6 +179,34 @@ async function picture(e, scheme) {
     await new Promise((r) => setTimeout(r, 900))
     box = await measure()
   }
+  if (open) {
+    // Backdrops would tint the picture: what opened is shown on its own.
+    await page.addStyleTag({ content: '::backdrop{background:transparent!important;backdrop-filter:none!important}[data-slot$="backdrop"],[data-slot$="overlay"]{visibility:hidden!important}' })
+    // The first trigger that is drawn, pressed (or pointed at) with the mouse.
+    const at = await page.evaluate((sel) => {
+      for (const el of document.querySelectorAll(`#uv-shot .frame :is(${sel})`)) {
+        const r = el.getBoundingClientRect()
+        if (r.width > 2 && r.height > 2) return { x: r.left + r.width / 2, y: r.top + r.height / 2 }
+      }
+      return null
+    }, open.sel ?? 'button, [data-slot$="trigger"]')
+    if (open.how === 'press') {
+      await page.evaluate((sel) => document.querySelector(`#uv-shot .frame :is(${sel})`)?.click(), open.sel)
+      await new Promise((r) => setTimeout(r, 1400))
+      box = (await measure()) ?? box
+    } else if (at) {
+      await page.mouse.move(at.x, at.y, { steps: 4 })
+      if (open.how === 'context') await page.mouse.click(at.x, at.y, { button: 'right' })
+      else if (open.how === 'click') await page.mouse.click(at.x, at.y)
+      await new Promise((r) => setTimeout(r, 1400))
+      box = (await measure()) ?? box
+    } else console.warn(`\n${e.slug}: no trigger to open`)
+  }
+  if (open && open.how !== 'press') {
+    const pop = await popups()
+    if (pop) box = open.alone || !box ? pop : { x: Math.min(box.x, pop.x), y: Math.min(box.y, pop.y), w: Math.max(box.x + box.w, pop.x + pop.w) - Math.min(box.x, pop.x), h: Math.max(box.y + box.h, pop.y + pop.h) - Math.min(box.y, pop.y) }
+    else console.warn(`\n${e.slug}: nothing opened`)
+  }
   if (!box) {
     console.warn(`\n${e.slug}: nothing drawn`)
     return
@@ -154,6 +216,12 @@ async function picture(e, scheme) {
   const clip = { x: Math.max(0, Math.floor(box.x - pad)), y: Math.max(0, Math.floor(box.y - pad)), width: Math.ceil(Math.min(W, box.w + pad * 2)), height: Math.ceil(box.h + pad * 2) }
   await page.screenshot({ path: join(OUT, `${e.slug}-${scheme}.webp`), type: 'webp', quality: 86, clip, omitBackground: true, captureBeyondViewport: true })
   sizes[e.slug] = [clip.width, clip.height]
+  if (open) {
+    // What opened may have been put outside the shot: start the next one on a clean page.
+    await page.mouse.move(1, 1)
+    await page.goto(`${base}installation/`, { waitUntil: 'networkidle0' })
+    await page.evaluate((s) => { document.documentElement.dataset.theme = s }, scheme)
+  }
   await page.setViewport({ width: W, height: H, deviceScaleFactor: 1 })
   process.stdout.write(`${e.slug}-${scheme} `)
 }
