@@ -660,8 +660,13 @@ async function render(route: Route, scroll = true) {
   const m = meta(catalog, route)
   document.title = m.title
   $('meta[name=description]')?.setAttribute('content', m.description)
-  side.innerHTML = sidebar(catalog, route)
-  wireSidebar()
+  // The sidebar stays put between pages: re-rendering it would re-upgrade every collapsible
+  // and reset its scroll, which flickers. Only the current link and its group change.
+  if ($('.side-nav', side)) syncSidebar()
+  else {
+    side.innerHTML = sidebar(catalog, route)
+    wireSidebar()
+  }
   view.innerHTML = page(catalog, route, doc)
   view.dataset.route = location.pathname
   document.body.dataset.page = route.page
@@ -728,15 +733,34 @@ function wireSidebar() {
       themeTimer = setTimeout(remountPreviews, 450)
     },
   })
-  // Centre the current page in the sidebar's own scroller. scrollIntoView would also scroll the
-  // window (the sidebar is sticky), opening every page 40-odd pixels down.
+  revealCurrent(true)
+}
+
+/** Brings the current page's link into the sidebar's own scroller: centred on first load,
+ *  and after that only when it is out of sight. scrollIntoView would also scroll the window
+ *  (the sidebar is sticky), opening every page 40-odd pixels down. */
+function revealCurrent(center: boolean) {
   const current = side.querySelector<HTMLElement>('[aria-current="page"].side-item')
   let scroller = current?.parentElement
   while (scroller && scroller !== side.parentElement && !/(auto|scroll)/.test(getComputedStyle(scroller).overflowY)) scroller = scroller.parentElement
-  if (current && scroller && scroller !== side.parentElement) {
-    const top = current.getBoundingClientRect().top - scroller.getBoundingClientRect().top + scroller.scrollTop
-    scroller.scrollTop = top - scroller.clientHeight / 2 + current.offsetHeight / 2
+  if (!current || !scroller || scroller === side.parentElement) return
+  const box = scroller.getBoundingClientRect()
+  const r = current.getBoundingClientRect()
+  if (!center && r.top >= box.top && r.bottom <= box.bottom) return
+  scroller.scrollTop = r.top - box.top + scroller.scrollTop - scroller.clientHeight / 2 + current.offsetHeight / 2
+}
+
+/** Marks the link for the page now showing, and opens its group. */
+function syncSidebar() {
+  const here = location.pathname
+  for (const a of $$<HTMLAnchorElement>('.side-nav a', side)) {
+    const on = new URL(a.href, location.href).pathname === here
+    if (on) a.setAttribute('aria-current', 'page')
+    else a.removeAttribute('aria-current')
   }
+  const group = side.querySelector<HTMLElement & { open: boolean }>('.side-group:has([aria-current="page"])')
+  if (group && !group.open) group.open = true
+  requestAnimationFrame(() => revealCurrent(false))
 }
 
 function applyTheme(choice: 'light' | 'dark' | 'system') {
