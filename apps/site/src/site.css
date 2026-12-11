@@ -96,6 +96,9 @@
   --ui-ring: color-mix(in oklab, var(--accent) 28%, transparent);
   --ui-ring-border: color-mix(in oklab, var(--accent) 75%, transparent);
   --uv-focus: var(--accent);
+  /* So does the code: keywords and JSX/HTML tags take the framework's colour. */
+  --sh-keyword: var(--accent-ink);
+  --sh-entity: var(--accent-ink);
 }
 
 * {
