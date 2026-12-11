@@ -1,0 +1,74 @@
+// Generated from registry/calendar-planner/calendar-planner.spec.mjs: edit the spec, then run `pnpm generate`.
+// A planner: a week calendar beside the day’s agenda; picking a day shows its events.
+
+import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
+import { NgTemplateOutlet } from '@angular/common'
+import { createCalendarPlanner, type AgendaEvent } from '@uiverse/core/blocks/calendar-planner'
+import { MiniCalendar } from './mini-calendar'
+import { Agenda } from './agenda'
+
+@Component({
+  selector: 'uv-calendar-planner',
+  imports: [NgTemplateOutlet, MiniCalendar, Agenda],
+  host: { style: 'display: contents' },
+  template: `
+    <section data-slot="calendar-planner" data-block [attr.data-visible]="state().visible ? '' : undefined">
+      @if (state().heading) {
+        <header data-slot="block-head">
+          <h2>{{ state().heading }}</h2>
+          <p>{{ state().subheading }}</p>
+        </header>
+      }
+      <div data-slot="calendar-planner-grid">
+        <article data-slot="block-panel" data-panel="calendar">
+          <header data-slot="block-panel-head"><h3>This week</h3></header>
+          <uv-mini-calendar [value]="state().value" (valueChange)="controller.pick($event.value)"></uv-mini-calendar>
+          <ul data-slot="calendar-planner-busy">
+            @for (d of state().busy; track d.id) {
+              <li>
+                <button type="button" [attr.aria-current]="d.on ? 'date' : undefined" (click)="controller.pick(d.id)">{{ d.label }}<b>{{ d.count }}</b></button>
+              </li>
+            }
+          </ul>
+        </article>
+        <uv-agenda [events]="state().events" [day]="state().day" [from]="state().from" [to]="state().to"></uv-agenda>
+      </div>
+    </section>
+  `,
+})
+export class CalendarPlanner {
+  readonly heading = input<string>()
+  readonly subheading = input<string>()
+  readonly days = input.required<Record<string, AgendaEvent[]>>()
+  readonly value = input<string>()
+  readonly from = input<number>()
+  readonly to = input<number>()
+  readonly select = output<{ date: string }>()
+
+  protected readonly controller = createCalendarPlanner({
+    heading: undefined,
+    subheading: undefined,
+    days: undefined as unknown as Record<string, AgendaEvent[]>,
+    value: undefined,
+    from: undefined,
+    to: undefined,
+    onSelect: (event) => this.select.emit(event),
+  })
+  protected readonly state = signal(this.controller.getState())
+
+  constructor() {
+    const unsubscribe = this.controller.subscribe(() => this.state.set(this.controller.getState()))
+    const host: HTMLElement = inject(ElementRef).nativeElement
+    effect(() => this.controller.setHeading(this.heading()))
+    effect(() => this.controller.setSubheading(this.subheading()))
+    effect(() => this.controller.setDays(this.days()))
+    effect(() => this.controller.setValue(this.value()))
+    effect(() => this.controller.setFrom(this.from()))
+    effect(() => this.controller.setTo(this.to()))
+    afterNextRender(() => this.controller.mount(host.querySelector<HTMLElement>('[data-slot="calendar-planner"]')!))
+    inject(DestroyRef).onDestroy(() => {
+      unsubscribe()
+      this.controller.destroy()
+    })
+  }
+}

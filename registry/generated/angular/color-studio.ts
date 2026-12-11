@@ -1,0 +1,62 @@
+// Generated from registry/color-studio/color-studio.spec.mjs: edit the spec, then run `pnpm generate`.
+// A colour studio: pick and shade a colour on the blossom, add it to the palette, copy any swatch.
+
+import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
+import { NgTemplateOutlet } from '@angular/common'
+import { createColorStudio, type Swatch } from '@uiverse/core/blocks/color-studio'
+import { BlossomPicker } from './blossom-picker'
+import { ColorPalette } from './color-palette'
+
+@Component({
+  selector: 'uv-color-studio',
+  imports: [NgTemplateOutlet, BlossomPicker, ColorPalette],
+  host: { style: 'display: contents' },
+  template: `
+    <section data-slot="color-studio" data-block [attr.data-visible]="state().visible ? '' : undefined">
+      @if (state().heading) {
+        <header data-slot="block-head">
+          <h2>{{ state().heading }}</h2>
+          <p>{{ state().subheading }}</p>
+        </header>
+      }
+      <div data-slot="color-studio-grid">
+        <article data-slot="block-panel" data-panel="pick">
+          <header data-slot="block-panel-head"><h3>Pick a colour</h3></header>
+          <uv-blossom-picker (change)="controller.pick($event.hex)"></uv-blossom-picker>
+          <button type="button" data-slot="button" [disabled]="!state().canAdd" (click)="controller.add()" [style.--swatch]="state().hex"><i aria-hidden="true"></i>{{ state().addLabel }}</button>
+        </article>
+        <uv-color-palette [colors]="state().swatches" [heading]="state().paletteHeading"></uv-color-palette>
+      </div>
+    </section>
+  `,
+})
+export class ColorStudio {
+  readonly heading = input<string>()
+  readonly subheading = input<string>()
+  readonly colors = input<Swatch[]>()
+  readonly max = input<number>()
+  readonly add = output<{ value: string }>()
+
+  protected readonly controller = createColorStudio({
+    heading: undefined,
+    subheading: undefined,
+    colors: undefined,
+    max: undefined,
+    onAdd: (event) => this.add.emit(event),
+  })
+  protected readonly state = signal(this.controller.getState())
+
+  constructor() {
+    const unsubscribe = this.controller.subscribe(() => this.state.set(this.controller.getState()))
+    const host: HTMLElement = inject(ElementRef).nativeElement
+    effect(() => this.controller.setHeading(this.heading()))
+    effect(() => this.controller.setSubheading(this.subheading()))
+    effect(() => this.controller.setColors(this.colors()))
+    effect(() => this.controller.setMax(this.max()))
+    afterNextRender(() => this.controller.mount(host.querySelector<HTMLElement>('[data-slot="color-studio"]')!))
+    inject(DestroyRef).onDestroy(() => {
+      unsubscribe()
+      this.controller.destroy()
+    })
+  }
+}

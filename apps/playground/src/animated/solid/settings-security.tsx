@@ -1,0 +1,11 @@
+// Generated from the spec demo: edit registry spec, then run `pnpm generate`.
+import { SettingsSecurity } from '@registry/solid/settings-security'
+import { useLog } from '../../components/solid/log'
+import { securityGroups } from '../items'
+
+export function Example() {
+  const log = useLog()
+  return (
+    <SettingsSecurity heading={'Security'} subheading={'Keep the account yours.'} groups={securityGroups} onSave={(e) => log(`Saved (score ${e.score})`)} />
+  )
+}

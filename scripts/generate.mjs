@@ -14,7 +14,7 @@ const VOID = new Set(['img', 'input', 'br', 'hr', 'source', 'meta', 'link', 'are
 // HTML attributes React spells differently.
 // SVG elements: the Web Components output must create them in the SVG namespace.
 const SVG = new Set(['svg', 'path', 'circle', 'g', 'rect', 'line', 'polyline', 'polygon', 'defs', 'linearGradient', 'stop', 'ellipse'])
-const REACT_NAMES = { class: 'className', for: 'htmlFor', tabindex: 'tabIndex', readonly: 'readOnly', maxlength: 'maxLength', autocomplete: 'autoComplete', contenteditable: 'contentEditable', datetime: 'dateTime', 'stroke-dasharray': 'strokeDasharray', 'stroke-dashoffset': 'strokeDashoffset', 'stroke-width': 'strokeWidth', 'stop-color': 'stopColor', 'text-anchor': 'textAnchor', novalidate: 'noValidate' }
+const REACT_NAMES = { class: 'className', for: 'htmlFor', tabindex: 'tabIndex', readonly: 'readOnly', maxlength: 'maxLength', autocomplete: 'autoComplete', contenteditable: 'contentEditable', datetime: 'dateTime', 'stroke-dasharray': 'strokeDasharray', 'stroke-dashoffset': 'strokeDashoffset', 'stroke-width': 'strokeWidth', 'stop-color': 'stopColor', 'text-anchor': 'textAnchor', novalidate: 'noValidate', inputmode: 'inputMode' }
 const REACT_NUMBERS = new Set(['tabindex', 'rowspan', 'colspan', 'maxlength', 'aria-valuemin', 'aria-valuemax', 'aria-valuenow'])
 // React's camel-cased names for DOM events that aren't a single word.
 const REACT_EVENTS = { pointerenter: 'PointerEnter', pointerleave: 'PointerLeave', pointerdown: 'PointerDown', pointerup: 'PointerUp', pointermove: 'PointerMove', keydown: 'KeyDown', keyup: 'KeyUp', contextmenu: 'ContextMenu', mouseenter: 'MouseEnter', mouseleave: 'MouseLeave', dblclick: 'DoubleClick' }
@@ -90,9 +90,11 @@ function usesOf(node, out = new Map()) {
   for (const c of [...(node.children ?? []), ...(node.then ?? []), ...(node.else ?? []), ...(node.fallback ?? []), ...(node.body ? [node.body] : [])]) usesOf(c, out)
   return [...out.values()]
 }
+// A nested component's props, and its events: '@change': 'controller.pick($event.value)' — the
+// handler reads the child's event detail as `$event` in every framework.
 const useParts = (n) => {
   const p = parts(n.props)
-  return { binds: p.binds, attrs: p.attrs }
+  return { binds: p.binds, attrs: p.attrs, events: p.events }
 }
 
 // ---------------------------------------------------------------- React
@@ -115,7 +117,7 @@ function react(spec) {
     slot: (n) => jsxSlot(n, frag),
     use: (n) => {
       const p = useParts(n)
-      return `<${n.component.name} ${[...p.attrs.map(([k, v]) => `${k}="${attrEsc(v)}"`), ...p.binds.map(([k, v]) => `${k}={${v}}`)].join(' ')} />`
+      return `<${n.component.name} ${[...p.attrs.map(([k, v]) => `${k}="${attrEsc(v)}"`), ...p.binds.map(([k, v]) => `${k}={${v}}`), ...p.events.map(([k, v]) => `on${cap(k)}={($event) => ${v}}`)].join(' ')} />`
     },
   }
   const frag = (list) => (list.length === 1 && typeof list[0] === 'string' ? `'${list[0].replace(/'/g, "\\'")}'` : list.length === 1 && (list[0].t === 'el' || list[0].t === 'use') ? markup(list[0], f) : `<>\n${indent(children(list, f), 2)}\n</>`)
@@ -176,7 +178,7 @@ function vue(spec) {
     slot: (n) => `<slot${n.name === 'default' ? '' : ` name="${n.name}"`}${n.arg ? ` :${slotOf(spec, n.name).arg.name}="${n.arg}"` : ''}>\n${indent(children(n.fallback, f), 2)}\n</slot>`,
     use: (n) => {
       const p = useParts(n)
-      return `<${n.component.name} ${[...p.attrs.map(([k, v]) => `${kebab(k)}="${attrEsc(v)}"`), ...p.binds.map(([k, v]) => `:${kebab(k)}="${exprEsc(v)}"`)].join(' ')} />`
+      return `<${n.component.name} ${[...p.attrs.map(([k, v]) => `${kebab(k)}="${attrEsc(v)}"`), ...p.binds.map(([k, v]) => `:${kebab(k)}="${exprEsc(v)}"`), ...p.events.map(([k, v]) => `@${k}="${exprEsc(v)}"`)].join(' ')} />`
     },
   }
   const types = spec.controller.types
@@ -231,7 +233,7 @@ function svelte(spec) {
     slot: (n) => !n.fallback.length ? `{@render ${sv(n.name)}?.(${n.arg ?? ''})}` : `{#if ${sv(n.name)}}\n  {@render ${sv(n.name)}(${n.arg ?? ''})}\n{:else}\n${indent(children(n.fallback, f), 2)}\n{/if}`,
     use: (n) => {
       const p = useParts(n)
-      return `<${n.component.name} ${[...p.attrs.map(([k, v]) => `${k}="${attrEsc(v)}"`), ...p.binds.map(([k, v]) => `${k}={${v}}`)].join(' ')} />`
+      return `<${n.component.name} ${[...p.attrs.map(([k, v]) => `${k}="${attrEsc(v)}"`), ...p.binds.map(([k, v]) => `${k}={${v}}`), ...p.events.map(([k, v]) => `on${lower(k)}={($event) => ${v}}`)].join(' ')} />`
     },
   }
   const types = spec.controller.types
@@ -303,7 +305,7 @@ function solid(spec) {
     slot: (n) => jsxSlot(n.arg ? { ...n, arg: x(n.arg) } : n, frag),
     use: (n) => {
       const p = useParts(n)
-      return `<${n.component.name} ${[...p.attrs.map(([k, v]) => `${k}="${attrEsc(v)}"`), ...p.binds.map(([k, v]) => `${k}={${x(v)}}`)].join(' ')} />`
+      return `<${n.component.name} ${[...p.attrs.map(([k, v]) => `${k}="${attrEsc(v)}"`), ...p.binds.map(([k, v]) => `${k}={${x(v)}}`), ...p.events.map(([k, v]) => `on${cap(k)}={($event) => ${x(v)}}`)].join(' ')} />`
     },
   }
   const frag = (list) => (list.length === 1 && typeof list[0] === 'string' ? `'${list[0].replace(/'/g, "\\'")}'` : list.length === 1 && (list[0].t === 'el' || list[0].t === 'use') ? markup(list[0], f) : `<>\n${indent(children(list, f), 2)}\n</>`)
@@ -367,7 +369,7 @@ function angular(spec) {
       : `@if (${n.name}Template(); as template) {\n  <ng-container *ngTemplateOutlet="template${n.arg ? `; context: { $implicit: ${n.arg} }` : ''}" />\n} @else {\n${indent(children(n.fallback, f), 2)}\n}`,
     use: (n) => {
       const p = useParts(n)
-      return `<uv-${n.component.slug} ${[...p.attrs.map(([k, v]) => `${k}="${attrEsc(v)}"`), ...p.binds.map(([k, v]) => `[${k}]="${attrEsc(x(v))}"`)].join(' ')}></uv-${n.component.slug}>`
+      return `<uv-${n.component.slug} ${[...p.attrs.map(([k, v]) => `${k}="${attrEsc(v)}"`), ...p.binds.map(([k, v]) => `[${k}]="${attrEsc(x(v))}"`), ...p.events.map(([k, v]) => `(${k})="${attrEsc(x(v))}"`)].join(' ')}></uv-${n.component.slug}>`
     },
   }
   const types = spec.controller.types
@@ -496,6 +498,7 @@ ${indent(bu.join('\n'), 4)}
         lines.push(`const ${v} = document.createElement('uv-${node.component.slug}') as any`)
         for (const [k, val] of p.attrs) lines.push(`${v}.${k} = ${JSON.stringify(val)}`)
         for (const [k, e] of p.binds) u.push(`if (${v}.${k} !== (${e})) ${v}.${k} = ${e}`)
+        for (const [k, e] of p.events) lines.push(`${v}.addEventListener('${lower(k)}', (ev: Event) => { const $event = (ev as CustomEvent).detail; ${e} })`)
         return v
       }
       case 'slot': {

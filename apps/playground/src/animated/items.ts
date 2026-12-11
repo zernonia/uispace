@@ -1037,3 +1037,109 @@ export const tagsList = ['Springs', 'Gestures', 'Reduced motion', 'Six framework
 export const editableLong = 'Quarterly planning — motion, docs and the Angular adapter'
 /** Faces for the waitlist's "joined by" row. */
 export const waitlistFaces = ['Maya Chen', 'Jonas Weber', 'Priya Nair', 'Kofi Mensah', 'Ada Lovelace'].map((n) => who(n, 96) as string)
+
+// ---------------------------------------------------------------- Composed blocks
+import type { OverviewRange } from '@uiverse/core/blocks/dashboard-overview'
+import type { GoalItem } from '@uiverse/core/blocks/dashboard-goals'
+import type { ReviewItem } from '@uiverse/core/blocks/product-reviews'
+import type { PlayerEpisode } from '@uiverse/core/blocks/podcast-player'
+import type { GalleryItem } from '@uiverse/core/blocks/gallery-coverflow'
+import type { CityWeather } from '@uiverse/core/blocks/weather-board'
+import type { LogLine as IncidentLine } from '@uiverse/core/log-viewer'
+import type { SettingsGroup as SecurityGroup } from '@uiverse/core/settings-list'
+
+const rangeRows = (n: number, scale: number) => trafficRows.slice(-n).map((r) => ({ label: r.label, values: Object.fromEntries(Object.entries(r.values).map(([k, v]) => [k, Math.round(v * scale)])) }))
+export const overviewRanges: OverviewRange[] = [
+  { id: 'month', label: 'Month', series: trafficSeries, rows: rangeRows(6, 0.25), pages: topPages.slice(0, 5).map((p) => ({ ...p, value: Math.round(p.value * 0.3) })), stats: [
+    { id: 'visitors', label: 'Visitors', value: 18420, previous: 16210, points: [12, 14, 13, 16, 15, 18, 19] },
+    { id: 'revenue', label: 'Revenue', value: 12840, previous: 11920, format: 'currency', points: [8, 9, 9, 10, 11, 12, 13] },
+    { id: 'bounce', label: 'Bounce rate', value: 38.2, previous: 41.5, format: 'percent', better: 'down', points: [44, 43, 42, 41, 40, 39, 38] },
+  ] },
+  { id: 'quarter', label: 'Quarter', series: trafficSeries, rows: rangeRows(9, 0.8), pages: topPages.slice(0, 5), stats: [
+    { id: 'visitors', label: 'Visitors', value: 61200, previous: 49800, points: [30, 34, 38, 41, 45, 52, 61] },
+    { id: 'revenue', label: 'Revenue', value: 41380, previous: 36700, format: 'currency', points: [28, 30, 31, 34, 36, 39, 41] },
+    { id: 'bounce', label: 'Bounce rate', value: 39.6, previous: 40.1, format: 'percent', better: 'down', points: [42, 41, 41, 40, 40, 39, 39] },
+  ] },
+  { id: 'year', label: 'Year', series: trafficSeries, rows: trafficRows, pages: topPages.slice(0, 5).map((p) => ({ ...p, value: p.value * 4 })), stats: [
+    { id: 'visitors', label: 'Visitors', value: 228400, previous: 141900, points: [9, 12, 14, 15, 18, 20, 23] },
+    { id: 'revenue', label: 'Revenue', value: 152300, previous: 98200, format: 'currency', points: [6, 8, 9, 11, 12, 14, 15] },
+    { id: 'bounce', label: 'Bounce rate', value: 40.4, previous: 46.8, format: 'percent', better: 'down', points: [48, 47, 45, 44, 42, 41, 40] },
+  ] },
+]
+export const latency = ['00', '03', '06', '09', '12', '15', '18', '21'].map((h, i) => ({ label: `${h}:00`, value: Math.round(118 + Math.sin(i * 0.9) * 26 + (i === 4 ? 70 : 0)) }))
+export const signupSources = [{ label: 'Search', value: 1210 }, { label: 'Social', value: 640 }, { label: 'Referral', value: 420 }, { label: 'Direct', value: 330 }]
+export const languages = [{ label: 'TypeScript', value: 512 }, { label: 'CSS', value: 188 }, { label: 'Vue', value: 96 }, { label: 'Svelte', value: 61 }, { label: 'Shell', value: 23 }]
+export const quarterGoals: GoalItem[] = [
+  { id: 'mrr', label: 'Monthly revenue', value: 48200, target: 60000, unit: ' $' },
+  { id: 'users', label: 'Active users', value: 12840, target: 12000 },
+  { id: 'nps', label: 'NPS', value: 54, target: 60 },
+  { id: 'docs', label: 'Docs pages', value: 41, target: 80 },
+]
+export const securityGroups: SecurityGroup[] = [
+  { id: 'signin', label: 'Sign-in', items: [
+    { id: 'passkey', label: 'Passkeys', text: 'Sign in with Face ID or a security key.', kind: 'switch', value: true },
+    { id: 'alerts', label: 'New device alerts', text: 'Email me when a new device signs in.', kind: 'switch', value: true },
+    { id: 'timeout', label: 'Sign out after', kind: 'choice', value: '30 days', options: ['1 day', '30 days', 'Never'] },
+  ] },
+]
+export const assistantReplies = [
+  'Every component keeps its behaviour in one controller in @uiverse/core; the six adapters only mount it. See the first source.',
+  'Yes — reduced motion is respected everywhere: springs settle at once and nothing loops.',
+  'You can restyle anything through data-slot attributes and the theme’s CSS variables.',
+]
+export const researchAnswer = 'Put the behaviour in one framework-free controller and generate thin adapters from a single spec: each framework mounts the same controller, so a fix lands everywhere at once, and the tests drive every adapter with a real mouse.'
+export const fileContents: Record<string, string> = {
+  button: `export function Button(props: { label: string }) {\n  return <button data-slot="button">{props.label}</button>\n}\n`,
+  dialog: `import { Dialog } from '@ui-sdk/react'\n\nexport function Confirm() {\n  return <Dialog.Root>…</Dialog.Root>\n}\n`,
+  deck: codeSample,
+  main: `import './styles.css'\nimport { mount } from './app'\n\nmount(document.querySelector('#app')!)\n`,
+  styles: `@import "@uiverse/theme";\n\n:root {\n  --ui-radius: 10px;\n}\n`,
+  favicon: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">\n  <rect width="32" height="32" rx="8" fill="#0b7285"/>\n</svg>\n`,
+  pkg: `{\n  "name": "my-app",\n  "dependencies": {\n    "@uiverse/core": "^1.0.0",\n    "@uiverse/theme": "^1.0.0"\n  }\n}\n`,
+  readme: `# My app\n\nBuilt with uiverse.\n`,
+}
+export const incidentSteps = [{ id: 'investigating', label: 'Investigating' }, { id: 'identified', label: 'Identified' }, { id: 'monitoring', label: 'Monitoring' }, { id: 'resolved', label: 'Resolved' }]
+export const incidentLines: IncidentLine[] = [
+  { id: 'i1', time: '09:12:04', level: 'error', text: '5xx rate above 4% on api.eu-west' },
+  { id: 'i2', time: '09:14:31', level: 'warn', text: 'Paged on-call: Jonas Weber' },
+  { id: 'i3', time: '09:21:10', level: 'info', text: 'Cause found: connection pool exhausted after deploy 4c0d81f' },
+]
+export const incidentUpdates = ['Rolled back 4c0d81f; error rate falling', 'Error rate back under 0.1% for 30 minutes']
+export const incidentResponders = ['Jonas Weber', 'Priya Nair', 'Kofi Mensah'].map((n, i) => ({ id: `r${i}`, name: n, src: who(n, 96) }))
+export const boardPeople = ['Maya Chen', 'Jonas Weber', 'Priya Nair', 'Kofi Mensah', 'Ada Lovelace'].map((n, i) => ({ id: `p${i}`, name: n, src: who(n, 96) }))
+export const plannerDays: Record<string, AgendaEvent[]> = {
+  '2026-12-14': [{ id: 'a', title: 'Planning', start: '09:30', end: '10:30', where: 'Room 2', tone: 'violet' }, { id: 'b', title: '1:1 with Priya', start: '14:00', end: '14:30', tone: 'green' }],
+  '2026-12-15': [{ id: 'c', title: 'Design review', start: '10:00', end: '11:30', where: 'Figma', tone: 'blue' }, { id: 'd', title: 'Lunch with Kofi', start: '12:30', end: '13:30', tone: 'amber' }, { id: 'e', title: 'Ship 1.0 notes', start: '15:00', end: '16:30', tone: 'rose' }],
+  '2026-12-17': [{ id: 'f', title: 'Customer call', start: '11:00', end: '11:45', where: 'Zoom', tone: 'blue' }],
+  '2026-12-18': [{ id: 'g', title: 'Demo day', start: '16:00', end: '17:30', where: 'Main hall', tone: 'violet' }],
+}
+export const postImage = photo(P.kyoto, 1200, 700)
+export const postAvatar = who('Maya Chen', 96) as string
+export const reviewItems: ReviewItem[] = [
+  { id: 'r1', name: 'Tomás Rivera', rating: 5, title: 'Light and fast', text: 'Ran a half marathon in them the week they arrived. No break-in needed.', date: 'Nov 30', avatar: who('Tomás Rivera', 96) },
+  { id: 'r2', name: 'Aisha Bello', rating: 5, title: 'My new daily pair', text: 'Comfortable all day on my feet at work, and they still look new.', date: 'Nov 22', avatar: who('Aisha Bello', 96) },
+  { id: 'r3', name: 'Leo Martin', rating: 4, title: 'Runs a little small', text: 'Great grip on wet trails. Go half a size up.', date: 'Nov 18', avatar: who('Leo Martin', 96) },
+  { id: 'r4', name: 'Hana Sato', rating: 4, title: 'Good, not perfect', text: 'Love the cushioning; the laces are too short.', date: 'Nov 9', avatar: who('Hana Sato', 96) },
+  { id: 'r5', name: 'Sam Okafor', rating: 3, title: 'Fine for short runs', text: 'Past 15 km my arches start to complain.', date: 'Oct 28', avatar: who('Sam Okafor', 96) },
+  { id: 'r6', name: 'Elena Rossi', rating: 2, title: 'Colour faded', text: 'The red went pink after a few washes.', date: 'Oct 12', avatar: who('Elena Rossi', 96) },
+]
+export const playerEpisodes: PlayerEpisode[] = episodes.map((e) => ({ id: e.id, number: e.number, title: e.title, minutes: e.minutes, date: e.date, image: e.image }))
+export const galleryItems: GalleryItem[] = [
+  { id: 'kyoto', title: 'Kyoto', image: photo(P.kyoto, 480, 480), color: 'oklch(0.6 0.12 30)', meta: 'April', text: 'Lanterns at dusk in Higashiyama, the day before the rain.' },
+  { id: 'fuji', title: 'Fuji', image: photo(P.fuji, 480, 480), color: 'oklch(0.6 0.1 240)', meta: 'April', text: 'The mountain came out of the clouds for ten minutes.' },
+  { id: 'lisbon', title: 'Lisbon', image: photo(P.lisbon, 480, 480), color: 'oklch(0.7 0.12 70)', meta: 'June', text: 'Tram 28 at seven in the morning, before the crowds.' },
+  { id: 'vik', title: 'Vík', image: photo(P.vik, 480, 480), color: 'oklch(0.5 0.05 220)', meta: 'August', text: 'Black sand and a church on the hill.' },
+  { id: 'dunes', title: 'Erg Chebbi', image: photo(P.dunes, 480, 480), color: 'oklch(0.7 0.13 60)', meta: 'October', text: 'Up at four to walk the dunes before the heat.' },
+  { id: 'aurora', title: 'Tromsø', image: photo(P.aurora, 480, 480), color: 'oklch(0.5 0.12 160)', meta: 'December', text: 'The lights arrived at 1 a.m. and stayed for an hour.' },
+]
+export const docBody = [
+  'We ship 1.0 on January 20. Everything below is what stands between us and that date.',
+  'Docs: every component page needs its anatomy and two extra demos. Blocks need screenshots in light and dark.',
+  'Launch: a post, a short video and a thread. Templates go live behind the Pro flag a week later.',
+]
+export const studioColors = [{ name: 'Ink', value: '#1f1b1a' }, { name: 'Rose', value: '#df6aa6' }, { name: 'Sky', value: '#6ea8de' }]
+export const weatherCities: CityWeather[] = [
+  { id: 'kl', city: 'Kuala Lumpur', temp: 31, sky: 'storm', high: 33, low: 25, hours: [{ time: 'Now', temp: 31, sky: 'cloud' }, { time: '2 PM', temp: 32, sky: 'cloud' }, { time: '3 PM', temp: 30, sky: 'storm' }, { time: '4 PM', temp: 27, sky: 'storm' }, { time: '5 PM', temp: 27, sky: 'rain' }, { time: '6 PM', temp: 26, sky: 'cloud' }], summary: 'Afternoon storms, as usual.' },
+  { id: 'lisbon', city: 'Lisbon', temp: 16, sky: 'sun', high: 17, low: 10, hours: [{ time: 'Now', temp: 16, sky: 'sun' }, { time: '2 PM', temp: 17, sky: 'sun' }, { time: '3 PM', temp: 17, sky: 'sun' }, { time: '4 PM', temp: 16, sky: 'cloud' }, { time: '5 PM', temp: 14, sky: 'cloud' }, { time: '6 PM', temp: 12, sky: 'cloud' }], summary: 'Clear until the evening.' },
+  { id: 'berlin', city: 'Berlin', temp: 2, sky: 'snow', high: 3, low: -2, hours: [{ time: 'Now', temp: 2, sky: 'snow' }, { time: '2 PM', temp: 3, sky: 'snow' }, { time: '3 PM', temp: 2, sky: 'cloud' }, { time: '4 PM', temp: 1, sky: 'cloud' }, { time: '5 PM', temp: 0, sky: 'snow' }, { time: '6 PM', temp: -1, sky: 'snow' }], summary: 'Light snow on and off.' },
+]

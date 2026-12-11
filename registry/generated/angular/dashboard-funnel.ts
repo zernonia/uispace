@@ -1,0 +1,74 @@
+// Generated from registry/dashboard-funnel/dashboard-funnel.spec.mjs: edit the spec, then run `pnpm generate`.
+// A conversion funnel beside where sign-ups came from, with the conversion rate and the biggest drop worked out.
+
+import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
+import { NgTemplateOutlet } from '@angular/common'
+import { createDashboardFunnel, type ChartDatum, type DonutDatum } from '@uiverse/core/blocks/dashboard-funnel'
+import { FunnelChart } from './funnel-chart'
+import { DonutChart } from './donut-chart'
+
+@Component({
+  selector: 'uv-dashboard-funnel',
+  imports: [NgTemplateOutlet, FunnelChart, DonutChart],
+  host: { style: 'display: contents' },
+  template: `
+    <section data-slot="dashboard-funnel" data-block [attr.data-visible]="state().visible ? '' : undefined">
+      @if (state().heading) {
+        <header data-slot="block-head">
+          <h2>{{ state().heading }}</h2>
+          <p>{{ state().subheading }}</p>
+        </header>
+      }
+      <dl data-slot="block-figures" data-cards>
+        @for (f of state().figures; track f.id) {
+          <div>
+            <dt>{{ f.label }}</dt>
+            <dd>{{ f.value }}</dd>
+            <small>{{ f.note }}</small>
+          </div>
+        }
+      </dl>
+      <div data-slot="dashboard-funnel-grid">
+        <article data-slot="block-panel" data-panel="funnel">
+          <header data-slot="block-panel-head"><h3>Funnel</h3></header>
+          <uv-funnel-chart [data]="state().steps"></uv-funnel-chart>
+        </article>
+        <article data-slot="block-panel" data-panel="sources">
+          <header data-slot="block-panel-head"><h3>Where they came from</h3></header>
+          <uv-donut-chart [data]="state().sources" [label]="state().sourcesLabel"></uv-donut-chart>
+        </article>
+      </div>
+    </section>
+  `,
+})
+export class DashboardFunnel {
+  readonly heading = input<string>()
+  readonly subheading = input<string>()
+  readonly steps = input.required<ChartDatum[]>()
+  readonly sources = input.required<DonutDatum[]>()
+  readonly sourcesLabel = input<string>()
+
+  protected readonly controller = createDashboardFunnel({
+    heading: undefined,
+    subheading: undefined,
+    steps: [] as ChartDatum[],
+    sources: [] as DonutDatum[],
+    sourcesLabel: undefined,
+  })
+  protected readonly state = signal(this.controller.getState())
+
+  constructor() {
+    const unsubscribe = this.controller.subscribe(() => this.state.set(this.controller.getState()))
+    const host: HTMLElement = inject(ElementRef).nativeElement
+    effect(() => this.controller.setHeading(this.heading()))
+    effect(() => this.controller.setSubheading(this.subheading()))
+    effect(() => this.controller.setSteps(this.steps()))
+    effect(() => this.controller.setSources(this.sources()))
+    effect(() => this.controller.setSourcesLabel(this.sourcesLabel()))
+    afterNextRender(() => this.controller.mount(host.querySelector<HTMLElement>('[data-slot="dashboard-funnel"]')!))
+    inject(DestroyRef).onDestroy(() => {
+      unsubscribe()
+      this.controller.destroy()
+    })
+  }
+}

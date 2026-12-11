@@ -866,6 +866,126 @@
     "./blossom-picker": {
       "types": "./dist/components/blossom-picker.d.ts",
       "import": "./dist/components/blossom-picker.js"
+    },
+    "./blocks/dashboard-overview": {
+      "types": "./dist/blocks/dashboard-overview.d.ts",
+      "import": "./dist/blocks/dashboard-overview.js"
+    },
+    "./blocks/dashboard-uptime": {
+      "types": "./dist/blocks/dashboard-uptime.d.ts",
+      "import": "./dist/blocks/dashboard-uptime.js"
+    },
+    "./blocks/dashboard-deploys": {
+      "types": "./dist/blocks/dashboard-deploys.d.ts",
+      "import": "./dist/blocks/dashboard-deploys.js"
+    },
+    "./blocks/dashboard-funnel": {
+      "types": "./dist/blocks/dashboard-funnel.d.ts",
+      "import": "./dist/blocks/dashboard-funnel.js"
+    },
+    "./blocks/dashboard-contributions": {
+      "types": "./dist/blocks/dashboard-contributions.d.ts",
+      "import": "./dist/blocks/dashboard-contributions.js"
+    },
+    "./blocks/dashboard-goals": {
+      "types": "./dist/blocks/dashboard-goals.d.ts",
+      "import": "./dist/blocks/dashboard-goals.js"
+    },
+    "./blocks/settings-team": {
+      "types": "./dist/blocks/settings-team.d.ts",
+      "import": "./dist/blocks/settings-team.js"
+    },
+    "./blocks/settings-developer": {
+      "types": "./dist/blocks/settings-developer.d.ts",
+      "import": "./dist/blocks/settings-developer.js"
+    },
+    "./blocks/settings-appearance": {
+      "types": "./dist/blocks/settings-appearance.d.ts",
+      "import": "./dist/blocks/settings-appearance.js"
+    },
+    "./blocks/settings-security": {
+      "types": "./dist/blocks/settings-security.d.ts",
+      "import": "./dist/blocks/settings-security.js"
+    },
+    "./blocks/ai-chat": {
+      "types": "./dist/blocks/ai-chat.d.ts",
+      "import": "./dist/blocks/ai-chat.js"
+    },
+    "./blocks/ai-research": {
+      "types": "./dist/blocks/ai-research.d.ts",
+      "import": "./dist/blocks/ai-research.js"
+    },
+    "./blocks/dev-playground": {
+      "types": "./dist/blocks/dev-playground.d.ts",
+      "import": "./dist/blocks/dev-playground.js"
+    },
+    "./blocks/dev-review": {
+      "types": "./dist/blocks/dev-review.d.ts",
+      "import": "./dist/blocks/dev-review.js"
+    },
+    "./blocks/dev-explorer": {
+      "types": "./dist/blocks/dev-explorer.d.ts",
+      "import": "./dist/blocks/dev-explorer.js"
+    },
+    "./blocks/dev-incident": {
+      "types": "./dist/blocks/dev-incident.d.ts",
+      "import": "./dist/blocks/dev-incident.js"
+    },
+    "./blocks/kanban-board": {
+      "types": "./dist/blocks/kanban-board.d.ts",
+      "import": "./dist/blocks/kanban-board.js"
+    },
+    "./blocks/calendar-planner": {
+      "types": "./dist/blocks/calendar-planner.d.ts",
+      "import": "./dist/blocks/calendar-planner.js"
+    },
+    "./blocks/notification-center": {
+      "types": "./dist/blocks/notification-center.d.ts",
+      "import": "./dist/blocks/notification-center.js"
+    },
+    "./blocks/social-post": {
+      "types": "./dist/blocks/social-post.d.ts",
+      "import": "./dist/blocks/social-post.js"
+    },
+    "./blocks/product-reviews": {
+      "types": "./dist/blocks/product-reviews.d.ts",
+      "import": "./dist/blocks/product-reviews.js"
+    },
+    "./blocks/shop-cart": {
+      "types": "./dist/blocks/shop-cart.d.ts",
+      "import": "./dist/blocks/shop-cart.js"
+    },
+    "./blocks/ticket-checkout": {
+      "types": "./dist/blocks/ticket-checkout.d.ts",
+      "import": "./dist/blocks/ticket-checkout.js"
+    },
+    "./blocks/podcast-player": {
+      "types": "./dist/blocks/podcast-player.d.ts",
+      "import": "./dist/blocks/podcast-player.js"
+    },
+    "./blocks/gallery-coverflow": {
+      "types": "./dist/blocks/gallery-coverflow.d.ts",
+      "import": "./dist/blocks/gallery-coverflow.js"
+    },
+    "./blocks/collab-doc": {
+      "types": "./dist/blocks/collab-doc.d.ts",
+      "import": "./dist/blocks/collab-doc.js"
+    },
+    "./blocks/onboarding-setup": {
+      "types": "./dist/blocks/onboarding-setup.d.ts",
+      "import": "./dist/blocks/onboarding-setup.js"
+    },
+    "./blocks/color-studio": {
+      "types": "./dist/blocks/color-studio.d.ts",
+      "import": "./dist/blocks/color-studio.js"
+    },
+    "./blocks/weather-board": {
+      "types": "./dist/blocks/weather-board.d.ts",
+      "import": "./dist/blocks/weather-board.js"
+    },
+    "./blocks/file-manager": {
+      "types": "./dist/blocks/file-manager.d.ts",
+      "import": "./dist/blocks/file-manager.js"
     }
   },
   "scripts": {

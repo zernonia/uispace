@@ -1,0 +1,77 @@
+// Generated from registry/dashboard-contributions/dashboard-contributions.spec.mjs: edit the spec, then run `pnpm generate`.
+// A year of activity: a heatmap, the total counting up, streaks, the best day and a breakdown by language.
+
+import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
+import { NgTemplateOutlet } from '@angular/common'
+import { createDashboardContributions, type HeatDatum, type BarListItem } from '@uiverse/core/blocks/dashboard-contributions'
+import { NumberTicker } from './number-ticker'
+import { HeatmapChart } from './heatmap-chart'
+import { BarList } from './bar-list'
+
+@Component({
+  selector: 'uv-dashboard-contributions',
+  imports: [NgTemplateOutlet, NumberTicker, HeatmapChart, BarList],
+  host: { style: 'display: contents' },
+  template: `
+    <section data-slot="dashboard-contributions" data-block [attr.data-visible]="state().visible ? '' : undefined">
+      @if (state().heading) {
+        <header data-slot="block-head">
+          <h2>{{ state().heading }}</h2>
+          <p>{{ state().subheading }}</p>
+        </header>
+      }
+      <div data-slot="dashboard-contributions-top">
+        <p data-slot="dashboard-contributions-total">
+          <uv-number-ticker [value]="state().total"></uv-number-ticker>
+          <span>{{ state().unit }} this half-year</span>
+        </p>
+        <dl data-slot="block-figures">
+          @for (f of state().figures; track f.id) {
+            <div><dt>{{ f.label }}</dt><dd>{{ f.value }}</dd></div>
+          }
+        </dl>
+      </div>
+      <div data-slot="dashboard-contributions-grid">
+        <article data-slot="block-panel" data-panel="heatmap">
+          <header data-slot="block-panel-head"><h3>Activity</h3></header>
+          <uv-heatmap-chart [data]="state().days" [unit]="state().unit"></uv-heatmap-chart>
+        </article>
+        <article data-slot="block-panel" data-panel="languages">
+          <header data-slot="block-panel-head"><h3>Languages</h3></header>
+          <uv-bar-list valueLabel="Commits" [data]="state().languages"></uv-bar-list>
+        </article>
+      </div>
+    </section>
+  `,
+})
+export class DashboardContributions {
+  readonly heading = input<string>()
+  readonly subheading = input<string>()
+  readonly days = input.required<HeatDatum[]>()
+  readonly languages = input.required<BarListItem[]>()
+  readonly unit = input<string>()
+
+  protected readonly controller = createDashboardContributions({
+    heading: undefined,
+    subheading: undefined,
+    days: [] as HeatDatum[],
+    languages: [] as BarListItem[],
+    unit: undefined,
+  })
+  protected readonly state = signal(this.controller.getState())
+
+  constructor() {
+    const unsubscribe = this.controller.subscribe(() => this.state.set(this.controller.getState()))
+    const host: HTMLElement = inject(ElementRef).nativeElement
+    effect(() => this.controller.setHeading(this.heading()))
+    effect(() => this.controller.setSubheading(this.subheading()))
+    effect(() => this.controller.setDays(this.days()))
+    effect(() => this.controller.setLanguages(this.languages()))
+    effect(() => this.controller.setUnit(this.unit()))
+    afterNextRender(() => this.controller.mount(host.querySelector<HTMLElement>('[data-slot="dashboard-contributions"]')!))
+    inject(DestroyRef).onDestroy(() => {
+      unsubscribe()
+      this.controller.destroy()
+    })
+  }
+}

@@ -1,0 +1,68 @@
+// Generated from registry/settings-developer/settings-developer.spec.mjs: edit the spec, then run `pnpm generate`.
+// Developer settings: the API key (rotating it updates the example request), usage on the plan and a first request to copy.
+
+import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
+import { NgTemplateOutlet } from '@angular/common'
+import { createSettingsDeveloper, type Usage } from '@uiverse/core/blocks/settings-developer'
+import { ApiKey } from './api-key'
+import { CodeBlock } from './code-block'
+import { UsageMeter } from './usage-meter'
+
+@Component({
+  selector: 'uv-settings-developer',
+  imports: [NgTemplateOutlet, ApiKey, CodeBlock, UsageMeter],
+  host: { style: 'display: contents' },
+  template: `
+    <section data-slot="settings-developer" data-block [attr.data-visible]="state().visible ? '' : undefined">
+      @if (state().heading) {
+        <header data-slot="block-head">
+          <h2>{{ state().heading }}</h2>
+          <p>{{ state().subheading }}</p>
+        </header>
+      }
+      <div data-slot="settings-developer-grid">
+        <div data-slot="settings-developer-key">
+          <uv-api-key name="Production" [value]="state().key" (rotate)="controller.rotate($event.value)"></uv-api-key>
+          <uv-code-block filename="request.sh" [code]="state().code"></uv-code-block>
+        </div>
+        <uv-usage-meter [items]="state().usage" [plan]="state().plan"></uv-usage-meter>
+      </div>
+    </section>
+  `,
+})
+export class SettingsDeveloper {
+  readonly heading = input<string>()
+  readonly subheading = input<string>()
+  readonly apiKey = input.required<string>()
+  readonly usage = input.required<Usage[]>()
+  readonly endpoint = input<string>()
+  readonly plan = input<string>()
+  readonly rotate = output<{ value: string }>()
+
+  protected readonly controller = createSettingsDeveloper({
+    heading: undefined,
+    subheading: undefined,
+    apiKey: undefined as unknown as string,
+    usage: [] as Usage[],
+    endpoint: undefined,
+    plan: undefined,
+    onRotate: (event) => this.rotate.emit(event),
+  })
+  protected readonly state = signal(this.controller.getState())
+
+  constructor() {
+    const unsubscribe = this.controller.subscribe(() => this.state.set(this.controller.getState()))
+    const host: HTMLElement = inject(ElementRef).nativeElement
+    effect(() => this.controller.setHeading(this.heading()))
+    effect(() => this.controller.setSubheading(this.subheading()))
+    effect(() => this.controller.setApiKey(this.apiKey()))
+    effect(() => this.controller.setUsage(this.usage()))
+    effect(() => this.controller.setEndpoint(this.endpoint()))
+    effect(() => this.controller.setPlan(this.plan()))
+    afterNextRender(() => this.controller.mount(host.querySelector<HTMLElement>('[data-slot="settings-developer"]')!))
+    inject(DestroyRef).onDestroy(() => {
+      unsubscribe()
+      this.controller.destroy()
+    })
+  }
+}

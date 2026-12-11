@@ -1,0 +1,67 @@
+// Generated from registry/ai-chat/ai-chat.spec.mjs: edit the spec, then run `pnpm generate`.
+// An assistant chat: send a message and it answers after a moment of typing, with its sources listed beside the conversation.
+
+import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
+import { NgTemplateOutlet } from '@angular/common'
+import { createAiChat, type ChatMessage, type Source } from '@uiverse/core/blocks/ai-chat'
+import { Chat } from './chat'
+import { Sources } from './sources'
+
+@Component({
+  selector: 'uv-ai-chat',
+  imports: [NgTemplateOutlet, Chat, Sources],
+  host: { style: 'display: contents' },
+  template: `
+    <section data-slot="ai-chat" data-block [attr.data-visible]="state().visible ? '' : undefined">
+      @if (state().heading) {
+        <header data-slot="block-head">
+          <h2>{{ state().heading }}</h2>
+          <p>{{ state().subheading }}</p>
+        </header>
+      }
+      <div data-slot="ai-chat-grid">
+        <uv-chat [messages]="state().messages" [typing]="state().typing" (send)="controller.send($event.text)"></uv-chat>
+        <article data-slot="block-panel" data-panel="sources">
+          <header data-slot="block-panel-head">
+            <h3>Sources</h3>
+            <span data-slot="block-note">{{ state().count }}</span>
+          </header>
+          <uv-sources [items]="state().sources" [open]="true"></uv-sources>
+        </article>
+      </div>
+    </section>
+  `,
+})
+export class AiChat {
+  readonly heading = input<string>()
+  readonly subheading = input<string>()
+  readonly messages = input.required<ChatMessage[]>()
+  readonly replies = input<string[]>()
+  readonly sources = input<Source[]>()
+  readonly send = output<{ text: string }>()
+
+  protected readonly controller = createAiChat({
+    heading: undefined,
+    subheading: undefined,
+    messages: [] as ChatMessage[],
+    replies: undefined,
+    sources: undefined,
+    onSend: (event) => this.send.emit(event),
+  })
+  protected readonly state = signal(this.controller.getState())
+
+  constructor() {
+    const unsubscribe = this.controller.subscribe(() => this.state.set(this.controller.getState()))
+    const host: HTMLElement = inject(ElementRef).nativeElement
+    effect(() => this.controller.setHeading(this.heading()))
+    effect(() => this.controller.setSubheading(this.subheading()))
+    effect(() => this.controller.setMessages(this.messages()))
+    effect(() => this.controller.setReplies(this.replies()))
+    effect(() => this.controller.setSources(this.sources()))
+    afterNextRender(() => this.controller.mount(host.querySelector<HTMLElement>('[data-slot="ai-chat"]')!))
+    inject(DestroyRef).onDestroy(() => {
+      unsubscribe()
+      this.controller.destroy()
+    })
+  }
+}

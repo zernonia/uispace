@@ -1,0 +1,78 @@
+// Generated from registry/dashboard-goals/dashboard-goals.spec.mjs: edit the spec, then run `pnpm generate`.
+// Goals as rings that fill to how far along each is, and an overall score on a gauge.
+
+import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
+import { NgTemplateOutlet } from '@angular/common'
+import { createDashboardGoals, type GoalItem, type GaugeZone } from '@uiverse/core/blocks/dashboard-goals'
+import { GaugeChart } from './gauge-chart'
+import { ProgressRing } from './progress-ring'
+
+@Component({
+  selector: 'uv-dashboard-goals',
+  imports: [NgTemplateOutlet, GaugeChart, ProgressRing],
+  host: { style: 'display: contents' },
+  template: `
+    <section data-slot="dashboard-goals" data-block [attr.data-visible]="state().visible ? '' : undefined">
+      @if (state().heading) {
+        <header data-slot="block-head">
+          <h2>{{ state().heading }}</h2>
+          <p>{{ state().subheading }}</p>
+        </header>
+      }
+      <div data-slot="dashboard-goals-grid">
+        <article data-slot="block-panel" data-panel="score">
+          <header data-slot="block-panel-head"><h3>{{ state().scoreLabel }}</h3></header>
+          <uv-gauge-chart [value]="state().score" [zones]="state().zones" [label]="state().scoreLabel"></uv-gauge-chart>
+        </article>
+        <article data-slot="block-panel" data-panel="goals">
+          <header data-slot="block-panel-head">
+            <h3>Quarter goals</h3>
+            <span data-slot="block-note">{{ state().met }}</span>
+          </header>
+          <ul data-slot="dashboard-goals-list">
+            @for (g of state().goals; track g.id) {
+              <li [attr.data-met]="g.met ? '' : undefined">
+                <uv-progress-ring [value]="g.percent"></uv-progress-ring>
+                <div><b>{{ g.label }}</b><small>{{ g.text }}</small></div>
+              </li>
+            }
+          </ul>
+        </article>
+      </div>
+    </section>
+  `,
+})
+export class DashboardGoals {
+  readonly heading = input<string>()
+  readonly subheading = input<string>()
+  readonly goals = input.required<GoalItem[]>()
+  readonly score = input.required<number>()
+  readonly scoreLabel = input<string>()
+  readonly zones = input<GaugeZone[]>()
+
+  protected readonly controller = createDashboardGoals({
+    heading: undefined,
+    subheading: undefined,
+    goals: [] as GoalItem[],
+    score: undefined as unknown as number,
+    scoreLabel: undefined,
+    zones: undefined,
+  })
+  protected readonly state = signal(this.controller.getState())
+
+  constructor() {
+    const unsubscribe = this.controller.subscribe(() => this.state.set(this.controller.getState()))
+    const host: HTMLElement = inject(ElementRef).nativeElement
+    effect(() => this.controller.setHeading(this.heading()))
+    effect(() => this.controller.setSubheading(this.subheading()))
+    effect(() => this.controller.setGoals(this.goals()))
+    effect(() => this.controller.setScore(this.score()))
+    effect(() => this.controller.setScoreLabel(this.scoreLabel()))
+    effect(() => this.controller.setZones(this.zones()))
+    afterNextRender(() => this.controller.mount(host.querySelector<HTMLElement>('[data-slot="dashboard-goals"]')!))
+    inject(DestroyRef).onDestroy(() => {
+      unsubscribe()
+      this.controller.destroy()
+    })
+  }
+}

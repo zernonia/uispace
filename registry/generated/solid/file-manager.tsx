@@ -1,0 +1,69 @@
+// Generated from registry/file-manager/file-manager.spec.mjs: edit the spec, then run `pnpm generate`.
+// A file manager: the tree, details of the file picked, and an upload area whose files join an Uploads folder.
+import { createEffect, createSignal, onSettled, Show } from 'solid-js'
+import type { JSX } from '@solidjs/web'
+import { createFileManager, type FileNode } from '@uiverse/core/blocks/file-manager'
+import { FileTree } from './file-tree'
+import { DataList } from './data-list'
+import { FileUpload } from './file-upload'
+
+export interface FileManagerProps {
+  heading?: string
+  subheading?: string
+  files: FileNode[]
+  onUpload?: (event: { name: string }) => void
+  onOpen?: (event: { id: string; path: string }) => void
+}
+
+export function FileManager(props: FileManagerProps) {
+  const controller = createFileManager({
+    heading: props.heading,
+    subheading: props.subheading,
+    files: props.files,
+    onUpload: (event) => props.onUpload?.(event),
+    onOpen: (event) => props.onOpen?.(event),
+  })
+  const [state, setState] = createSignal(controller.getState())
+  const unsubscribe = controller.subscribe(() => setState(controller.getState()))
+  let root!: HTMLElementTagNameMap['section']
+
+  createEffect(() => props.heading, (value) => controller.setHeading(value))
+  createEffect(() => props.subheading, (value) => controller.setSubheading(value))
+  createEffect(() => props.files, (value) => controller.setFiles(value))
+  onSettled(() => {
+    controller.mount(root)
+    return () => {
+      unsubscribe()
+      controller.destroy()
+    }
+  })
+
+  return (
+    <section data-slot="file-manager" data-block="" ref={root} data-visible={state().visible ? '' : undefined}>
+      <Show when={state().heading}>
+        <header data-slot="block-head"><h2>{state().heading}</h2><p>{state().subheading}</p></header>
+      </Show>
+      <div data-slot="file-manager-grid">
+        <article data-slot="block-panel" data-panel="files">
+          <header data-slot="block-panel-head">
+            <h3>Files</h3>
+            <span data-slot="block-note">{state().count}</span>
+          </header>
+          <FileTree items={state().files} onSelect={($event) => controller.select($event.id, $event.path)} />
+        </article>
+        <div data-slot="file-manager-side">
+          <article data-slot="block-panel" data-panel="details">
+            <header data-slot="block-panel-head"><h3>Details</h3></header>
+            <Show when={state().picked} fallback={<p data-slot="block-note">Pick a file to see its details.</p>}>
+              <DataList items={state().details} />
+            </Show>
+          </article>
+          <article data-slot="block-panel" data-panel="upload">
+            <header data-slot="block-panel-head"><h3>Upload</h3></header>
+            <FileUpload hint="Anything up to 10 MB" onUpload={($event) => controller.upload($event.name)} />
+          </article>
+        </div>
+      </div>
+    </section>
+  )
+}

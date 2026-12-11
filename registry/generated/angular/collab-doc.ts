@@ -1,0 +1,84 @@
+// Generated from registry/collab-doc/collab-doc.spec.mjs: edit the spec, then run `pnpm generate`.
+// A shared document: rename it in place (it saves), see who is editing, react, and read the comments beside it.
+
+import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
+import { NgTemplateOutlet } from '@angular/common'
+import { createCollabDoc, type Avatar, type Reaction, type ThreadComment } from '@uiverse/core/blocks/collab-doc'
+import { Editable } from './editable'
+import { Status } from './status'
+import { AvatarStack } from './avatar-stack'
+import { ReactionBar } from './reaction-bar'
+import { CommentThread } from './comment-thread'
+
+@Component({
+  selector: 'uv-collab-doc',
+  imports: [NgTemplateOutlet, Editable, Status, AvatarStack, ReactionBar, CommentThread],
+  host: { style: 'display: contents' },
+  template: `
+    <section data-slot="collab-doc" data-block [attr.data-visible]="state().visible ? '' : undefined">
+      @if (state().heading) {
+        <header data-slot="block-head">
+          <h2>{{ state().heading }}</h2>
+          <p>{{ state().subheading }}</p>
+        </header>
+      }
+      <div data-slot="collab-doc-grid">
+        <article data-slot="collab-doc-page">
+          <header>
+            <uv-editable [value]="state().title" (valueChange)="controller.rename($event.value)"></uv-editable>
+            <div>
+              <uv-status [status]="state().status" [label]="state().statusLabel"></uv-status>
+              <uv-avatar-stack [items]="state().editors" [max]="4"></uv-avatar-stack>
+            </div>
+          </header>
+          @for (b of state().body; track b.id) {
+            <p>{{ b.t }}</p>
+          }
+          <footer>
+            <uv-reaction-bar [reactions]="state().reactions"></uv-reaction-bar>
+          </footer>
+        </article>
+        <uv-comment-thread [comments]="state().comments"></uv-comment-thread>
+      </div>
+    </section>
+  `,
+})
+export class CollabDoc {
+  readonly heading = input<string>()
+  readonly subheading = input<string>()
+  readonly title = input.required<string>()
+  readonly editors = input.required<Avatar[]>()
+  readonly reactions = input.required<Reaction[]>()
+  readonly comments = input.required<ThreadComment[]>()
+  readonly body = input<string[]>()
+  readonly rename = output<{ title: string }>()
+
+  protected readonly controller = createCollabDoc({
+    heading: undefined,
+    subheading: undefined,
+    title: undefined as unknown as string,
+    editors: [] as Avatar[],
+    reactions: [] as Reaction[],
+    comments: [] as ThreadComment[],
+    body: undefined,
+    onRename: (event) => this.rename.emit(event),
+  })
+  protected readonly state = signal(this.controller.getState())
+
+  constructor() {
+    const unsubscribe = this.controller.subscribe(() => this.state.set(this.controller.getState()))
+    const host: HTMLElement = inject(ElementRef).nativeElement
+    effect(() => this.controller.setHeading(this.heading()))
+    effect(() => this.controller.setSubheading(this.subheading()))
+    effect(() => this.controller.setTitle(this.title()))
+    effect(() => this.controller.setEditors(this.editors()))
+    effect(() => this.controller.setReactions(this.reactions()))
+    effect(() => this.controller.setComments(this.comments()))
+    effect(() => this.controller.setBody(this.body()))
+    afterNextRender(() => this.controller.mount(host.querySelector<HTMLElement>('[data-slot="collab-doc"]')!))
+    inject(DestroyRef).onDestroy(() => {
+      unsubscribe()
+      this.controller.destroy()
+    })
+  }
+}

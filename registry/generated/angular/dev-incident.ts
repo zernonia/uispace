@@ -1,0 +1,81 @@
+// Generated from registry/dev-incident/dev-incident.spec.mjs: edit the spec, then run `pnpm generate`.
+// An incident in progress: status and stage, responders, and a timeline; Post update moves it on until it is resolved.
+
+import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
+import { NgTemplateOutlet } from '@angular/common'
+import { createDevIncident, type Step, type LogLine, type Avatar } from '@uiverse/core/blocks/dev-incident'
+import { Status } from './status'
+import { AvatarStack } from './avatar-stack'
+import { Steps } from './steps'
+import { LogViewer } from './log-viewer'
+
+@Component({
+  selector: 'uv-dev-incident',
+  imports: [NgTemplateOutlet, Status, AvatarStack, Steps, LogViewer],
+  host: { style: 'display: contents' },
+  template: `
+    <section data-slot="dev-incident" data-block [attr.data-visible]="state().visible ? '' : undefined">
+      @if (state().heading) {
+        <header data-slot="block-head">
+          <h2>{{ state().heading }}</h2>
+          <p>{{ state().subheading }}</p>
+        </header>
+      }
+      <div data-slot="dev-incident-head">
+        <div>
+          <h3>{{ state().title }}</h3>
+          <uv-status [status]="state().status" [label]="state().statusLabel"></uv-status>
+        </div>
+        <uv-avatar-stack [items]="state().responders" [max]="4"></uv-avatar-stack>
+      </div>
+      <uv-steps [items]="state().steps" [current]="state().current"></uv-steps>
+      <div data-slot="block-actions">
+        <small>Timeline</small>
+        <button type="button" data-slot="button" [disabled]="state().resolved" (click)="controller.next()">{{ state().nextLabel }}</button>
+      </div>
+      <uv-log-viewer heading="incident" [lines]="state().lines"></uv-log-viewer>
+    </section>
+  `,
+})
+export class DevIncident {
+  readonly heading = input<string>()
+  readonly subheading = input<string>()
+  readonly title = input.required<string>()
+  readonly steps = input.required<Step[]>()
+  readonly current = input<number>()
+  readonly lines = input.required<LogLine[]>()
+  readonly responders = input.required<Avatar[]>()
+  readonly updates = input<string[]>()
+  readonly resolve = output<{ title: string }>()
+
+  protected readonly controller = createDevIncident({
+    heading: undefined,
+    subheading: undefined,
+    title: undefined as unknown as string,
+    steps: [] as Step[],
+    current: undefined,
+    lines: [] as LogLine[],
+    responders: [] as Avatar[],
+    updates: undefined,
+    onResolve: (event) => this.resolve.emit(event),
+  })
+  protected readonly state = signal(this.controller.getState())
+
+  constructor() {
+    const unsubscribe = this.controller.subscribe(() => this.state.set(this.controller.getState()))
+    const host: HTMLElement = inject(ElementRef).nativeElement
+    effect(() => this.controller.setHeading(this.heading()))
+    effect(() => this.controller.setSubheading(this.subheading()))
+    effect(() => this.controller.setTitle(this.title()))
+    effect(() => this.controller.setSteps(this.steps()))
+    effect(() => this.controller.setCurrent(this.current()))
+    effect(() => this.controller.setLines(this.lines()))
+    effect(() => this.controller.setResponders(this.responders()))
+    effect(() => this.controller.setUpdates(this.updates()))
+    afterNextRender(() => this.controller.mount(host.querySelector<HTMLElement>('[data-slot="dev-incident"]')!))
+    inject(DestroyRef).onDestroy(() => {
+      unsubscribe()
+      this.controller.destroy()
+    })
+  }
+}

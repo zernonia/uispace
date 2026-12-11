@@ -1,0 +1,67 @@
+// Generated from registry/dashboard-deploys/dashboard-deploys.spec.mjs: edit the spec, then run `pnpm generate`.
+// Deploys: run the pipeline, see the commits going out, and watch the result land in the build log.
+
+import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
+import { NgTemplateOutlet } from '@angular/common'
+import { createDashboardDeploys, type Stage, type Commit, type LogLine } from '@uiverse/core/blocks/dashboard-deploys'
+import { DeployPipeline } from './deploy-pipeline'
+import { CommitList } from './commit-list'
+import { LogViewer } from './log-viewer'
+
+@Component({
+  selector: 'uv-dashboard-deploys',
+  imports: [NgTemplateOutlet, DeployPipeline, CommitList, LogViewer],
+  host: { style: 'display: contents' },
+  template: `
+    <section data-slot="dashboard-deploys" data-block [attr.data-visible]="state().visible ? '' : undefined">
+      @if (state().heading) {
+        <header data-slot="block-head">
+          <h2>{{ state().heading }}</h2>
+          <p>{{ state().subheading }}</p>
+        </header>
+      }
+      <p data-slot="block-note" data-bar aria-live="polite" [attr.data-tone]="state().result">{{ state().resultText }}</p>
+      <div data-slot="dashboard-deploys-grid">
+        <uv-deploy-pipeline [stages]="state().stages" (finish)="controller.finish($event.ok, $event.stage)"></uv-deploy-pipeline>
+        <uv-commit-list [commits]="state().commits" [branch]="state().branch"></uv-commit-list>
+        <uv-log-viewer heading="production" [lines]="state().lines"></uv-log-viewer>
+      </div>
+    </section>
+  `,
+})
+export class DashboardDeploys {
+  readonly heading = input<string>()
+  readonly subheading = input<string>()
+  readonly stages = input.required<Stage[]>()
+  readonly commits = input.required<Commit[]>()
+  readonly lines = input.required<LogLine[]>()
+  readonly branch = input<string>()
+  readonly finish = output<{ ok: boolean; stage?: string }>()
+
+  protected readonly controller = createDashboardDeploys({
+    heading: undefined,
+    subheading: undefined,
+    stages: [] as Stage[],
+    commits: [] as Commit[],
+    lines: [] as LogLine[],
+    branch: undefined,
+    onFinish: (event) => this.finish.emit(event),
+  })
+  protected readonly state = signal(this.controller.getState())
+
+  constructor() {
+    const unsubscribe = this.controller.subscribe(() => this.state.set(this.controller.getState()))
+    const host: HTMLElement = inject(ElementRef).nativeElement
+    effect(() => this.controller.setHeading(this.heading()))
+    effect(() => this.controller.setSubheading(this.subheading()))
+    effect(() => this.controller.setStages(this.stages()))
+    effect(() => this.controller.setCommits(this.commits()))
+    effect(() => this.controller.setLines(this.lines()))
+    effect(() => this.controller.setBranch(this.branch()))
+    afterNextRender(() => this.controller.mount(host.querySelector<HTMLElement>('[data-slot="dashboard-deploys"]')!))
+    inject(DestroyRef).onDestroy(() => {
+      unsubscribe()
+      this.controller.destroy()
+    })
+  }
+}

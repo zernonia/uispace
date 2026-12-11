@@ -8,7 +8,7 @@ export interface ProgressRingState { value: number; max: number; label: string }
 export function createProgressRing(options: { value: number; max?: number }) {
   let max = options.max ?? 100
   const clampV = (v: number) => Math.max(0, Math.min(max, v ?? 0))
-  const s = store<ProgressRingState>({ value: clampV(options.value), max, label: `${Math.round(clampV(options.value))}%` })
+  const s = store<ProgressRingState>({ value: clampV(options.value), max, label: `${Math.round((clampV(options.value) / max) * 100)}%` })
   let root: HTMLElement | undefined
   // The label follows the arc's spring, so the number and the ring arrive together.
   const shown = follow({ v: clampV(options.value) }, ({ v }) => {

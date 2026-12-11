@@ -1,0 +1,50 @@
+<script setup lang="ts">
+// Generated from registry/kanban-board/kanban-board.spec.mjs: edit the spec, then run `pnpm generate`.
+// A project board: the people on it, a count per column and how much is done, and the kanban itself.
+import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
+import { createKanbanBoard, type KanbanColumn, type Avatar } from '@uiverse/core/blocks/kanban-board'
+import AvatarStack from './avatar-stack.vue'
+import Kanban from './kanban.vue'
+
+const props = defineProps<{ heading?: string; subheading?: string; columns: KanbanColumn[]; people?: Avatar[] }>()
+const emit = defineEmits<{ move: [event: { card: string; from: string; to: string }] }>()
+
+const controller = createKanbanBoard({
+  heading: props.heading,
+  subheading: props.subheading,
+  columns: props.columns,
+  people: props.people,
+  onMove: (event) => emit('move', event),
+})
+const state = shallowRef(controller.getState())
+const unsubscribe = controller.subscribe(() => (state.value = controller.getState()))
+const root = useTemplateRef<HTMLElement>('root')
+
+watch(() => props.heading, (value) => controller.setHeading(value))
+watch(() => props.subheading, (value) => controller.setSubheading(value))
+watch(() => props.columns, (value) => controller.setColumns(value))
+watch(() => props.people, (value) => controller.setPeople(value))
+onMounted(() => controller.mount(root.value!))
+onBeforeUnmount(() => {
+  unsubscribe()
+  controller.destroy()
+})
+</script>
+
+<template>
+  <section data-slot="kanban-board" data-block="" ref="root" :data-visible="state.visible ? '' : undefined">
+    <header v-if="state.heading" data-slot="block-head"><h2>{{ state.heading }}</h2><p>{{ state.subheading }}</p></header>
+    <div data-slot="kanban-board-bar">
+      <AvatarStack :items="state.people" :max="4" />
+      <ul>
+        <li v-for="c in state.summary" :key="c.id">{{ c.title }}<b>{{ c.count }}</b></li>
+      </ul>
+      <div data-slot="kanban-board-done">
+        <span data-slot="block-meter" aria-hidden="true" :style="{ '--used': state.done }"><i></i></span>
+        <small>{{ state.doneText }}</small>
+      </div>
+    </div>
+    <Kanban :columns="state.columns" @move="controller.move($event.card.title, $event.from, $event.to)" />
+    <p data-slot="block-note" aria-live="polite">{{ state.last }}</p>
+  </section>
+</template>

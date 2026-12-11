@@ -1,0 +1,162 @@
+// Generated from registry/settings-security/settings-security.spec.mjs: edit the spec, then run `pnpm generate`.
+// Security settings: a new password (Save waits for a strong one), an authenticator QR code and sign-in preferences.
+// <uv-settings-security>: set `heading`, `subheading`, `groups`, `issuer`, `account` as properties, listen for "save" (the event's detail).
+import { createSettingsSecurity, type SettingsGroup } from '@uiverse/core/blocks/settings-security'
+import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+import { definePasswordStrength } from './password-strength'
+import { defineQrCode } from './qr-code'
+import { defineSettingsList } from './settings-list'
+
+export class SettingsSecurityElement extends HTMLElement {
+
+  #given?: Node[]
+  #controller = createSettingsSecurity({
+    heading: undefined,
+    subheading: undefined,
+    groups: [] as SettingsGroup[],
+    issuer: undefined,
+    account: undefined,
+    onSave: (detail) => this.dispatchEvent(new CustomEvent('save', { detail })),
+  })
+  #unsubscribe?: () => void
+
+  #heading?: string
+  get heading(): string | undefined { return this.#heading }
+  set heading(value: string | undefined) {
+    this.#heading = value
+    this.#controller.setHeading(value)
+  }
+
+  #subheading?: string
+  get subheading(): string | undefined { return this.#subheading }
+  set subheading(value: string | undefined) {
+    this.#subheading = value
+    this.#controller.setSubheading(value)
+  }
+
+  #groups: SettingsGroup[] = [] as SettingsGroup[]
+  get groups(): SettingsGroup[] { return this.#groups }
+  set groups(value: SettingsGroup[]) {
+    this.#groups = value
+    this.#controller.setGroups(value)
+  }
+
+  #issuer?: string
+  get issuer(): string | undefined { return this.#issuer }
+  set issuer(value: string | undefined) {
+    this.#issuer = value
+    this.#controller.setIssuer(value)
+  }
+
+  #account?: string
+  get account(): string | undefined { return this.#account }
+  set account(value: string | undefined) {
+    this.#account = value
+    this.#controller.setAccount(value)
+  }
+
+  connectedCallback() {
+    if (this.#unsubscribe) return
+    definePasswordStrength()
+    defineQrCode()
+    defineSettingsList()
+    const controller = this.#controller
+    // Children the page put inside the element fill its slots.
+    const given = (this.#given ??= [...this.childNodes])
+    let state = controller.getState()
+    let root!: HTMLElement
+    const n0 = document.createElement('section')
+    n0.setAttribute('data-slot', "settings-security")
+    n0.setAttribute('data-block', "")
+    root = n0
+    const n1 = document.createComment('if')
+    const n1show = toggle(n1, () => {
+      const n2 = document.createElement('header')
+      n2.setAttribute('data-slot', "block-head")
+      const n3 = document.createElement('h2')
+      const n4 = document.createTextNode('')
+      n3.append(n4)
+      n2.append(n3)
+      const n5 = document.createElement('p')
+      const n6 = document.createTextNode('')
+      n5.append(n6)
+      n2.append(n5)
+      return { nodes: [n2], update: () => {
+        n4.data = text(state.heading)
+        n6.data = text(state.subheading)
+      } }
+    }, undefined)
+    n0.append(n1)
+    const n7 = document.createElement('div')
+    n7.setAttribute('data-slot', "settings-security-grid")
+    const n8 = document.createElement('div')
+    n8.setAttribute('data-slot', "settings-security-password")
+    const n9 = document.createElement('uv-password-strength') as any
+    n9.label = "New password"
+    n9.addEventListener('score', (ev: Event) => { const $event = (ev as CustomEvent).detail; controller.score($event.score, $event.strong) })
+    n8.append(n9)
+    const n10 = document.createElement('div')
+    n10.setAttribute('data-slot', "block-actions")
+    const n11 = document.createElement('small')
+    const n12 = document.createTextNode('')
+    n11.append(n12)
+    n10.append(n11)
+    const n13 = document.createElement('button')
+    n13.setAttribute('type', "button")
+    n13.setAttribute('data-slot', "button")
+    n13.addEventListener('click', () => controller.save())
+    const n14 = document.createTextNode('')
+    n13.append(n14)
+    n10.append(n13)
+    n8.append(n10)
+    n7.append(n8)
+    const n15 = document.createElement('article')
+    n15.setAttribute('data-slot', "block-panel")
+    n15.setAttribute('data-panel', "twofactor")
+    const n16 = document.createElement('header')
+    n16.setAttribute('data-slot', "block-panel-head")
+    const n17 = document.createElement('h3')
+    const n18 = document.createTextNode("Authenticator app")
+    n17.append(n18)
+    n16.append(n17)
+    n15.append(n16)
+    const n19 = document.createElement('uv-qr-code') as any
+    n19.label = "Scan to add the account"
+    n15.append(n19)
+    const n20 = document.createElement('p')
+    n20.setAttribute('data-slot', "block-note")
+    const n21 = document.createTextNode('')
+    n20.append(n21)
+    n15.append(n20)
+    n7.append(n15)
+    const n22 = document.createElement('uv-settings-list') as any
+    n7.append(n22)
+    n0.append(n7)
+    const update = () => {
+      state = controller.getState()
+      attr(n0, 'data-visible', state.visible ? '' : undefined)
+      n1show(Boolean(state.heading))
+      n12.data = text(state.hint)
+      n13.toggleAttribute('disabled', Boolean(!state.strong))
+      attr(n13, 'data-saved', state.saved ? '' : undefined)
+      n14.data = text(state.saveLabel)
+      if (n19.value !== (state.otp)) n19.value = state.otp
+      n21.data = text(state.account)
+      if (n22.groups !== (state.groups)) n22.groups = state.groups
+    }
+    update()
+    this.replaceChildren(n0)
+    this.#unsubscribe = controller.subscribe(update)
+    controller.mount(root)
+  }
+
+  disconnectedCallback() {
+    this.#unsubscribe?.()
+    this.#unsubscribe = undefined
+    this.#controller.destroy()
+  }
+}
+
+export function defineSettingsSecurity(tag = 'uv-settings-security') {
+  if (!customElements.get(tag)) customElements.define(tag, SettingsSecurityElement)
+}

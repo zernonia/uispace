@@ -1,0 +1,40 @@
+import { defineComponent, el, text, each, when, use } from '../spec.mjs'
+import { section, head, panel } from '../_block-parts.mjs'
+import PasswordStrength from '../password-strength/password-strength.spec.mjs'
+import QrCode from '../qr-code/qr-code.spec.mjs'
+import SettingsList from '../settings-list/settings-list.spec.mjs'
+
+export default defineComponent({
+  name: 'SettingsSecurity',
+  slug: 'settings-security',
+  block: 'Settings',
+  description: 'Security settings: a new password (Save waits for a strong one), an authenticator QR code and sign-in preferences.',
+  controller: { create: 'createSettingsSecurity', from: '@uiverse/core/blocks/settings-security', types: ['SettingsGroup'] },
+  props: [
+    { name: 'heading', type: 'string', sync: 'setHeading', optional: true },
+    { name: 'subheading', type: 'string', sync: 'setSubheading', optional: true },
+    { name: 'groups', type: 'SettingsGroup[]', sync: 'setGroups' },
+    { name: 'issuer', type: 'string', sync: 'setIssuer', optional: true },
+    { name: 'account', type: 'string', sync: 'setAccount', optional: true },
+  ],
+  events: [
+    { name: 'save', type: '{ score: number }', option: 'onSave' },
+  ],
+  slots: [],
+  mount: 'root',
+  template: section('settings-security', [
+    head(),
+    el('div', { 'data-slot': 'settings-security-grid' }, [
+      el('div', { 'data-slot': 'settings-security-password' }, [
+        use(PasswordStrength, { label: 'New password', '@score': 'controller.score($event.score, $event.strong)' }),
+        el('div', { 'data-slot': 'block-actions' }, [
+          el('small', {}, [text('state.hint')]),
+          el('button', { type: 'button', 'data-slot': 'button', ':disabled': '!state.strong', ':data-saved': "state.saved ? '' : undefined", '@click': 'controller.save()' }, [text('state.saveLabel')]),
+        ]),
+      ]),
+      panel('twofactor', 'Authenticator app', [use(QrCode, { ':value': 'state.otp', label: 'Scan to add the account' }), el('p', { 'data-slot': 'block-note' }, [text('state.account')])]),
+      use(SettingsList, { ':groups': 'state.groups' }),
+    ]),
+  ]),
+  demo: { imports: ['securityGroups'], props: { heading: "'Security'", subheading: "'Keep the account yours.'", groups: 'securityGroups' }, events: { save: '`Saved (score ${e.score})`' } },
+})

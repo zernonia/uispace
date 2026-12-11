@@ -1,0 +1,77 @@
+// Generated from registry/file-manager/file-manager.spec.mjs: edit the spec, then run `pnpm generate`.
+// A file manager: the tree, details of the file picked, and an upload area whose files join an Uploads folder.
+
+import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
+import { NgTemplateOutlet } from '@angular/common'
+import { createFileManager, type FileNode } from '@uiverse/core/blocks/file-manager'
+import { FileTree } from './file-tree'
+import { DataList } from './data-list'
+import { FileUpload } from './file-upload'
+
+@Component({
+  selector: 'uv-file-manager',
+  imports: [NgTemplateOutlet, FileTree, DataList, FileUpload],
+  host: { style: 'display: contents' },
+  template: `
+    <section data-slot="file-manager" data-block [attr.data-visible]="state().visible ? '' : undefined">
+      @if (state().heading) {
+        <header data-slot="block-head">
+          <h2>{{ state().heading }}</h2>
+          <p>{{ state().subheading }}</p>
+        </header>
+      }
+      <div data-slot="file-manager-grid">
+        <article data-slot="block-panel" data-panel="files">
+          <header data-slot="block-panel-head">
+            <h3>Files</h3>
+            <span data-slot="block-note">{{ state().count }}</span>
+          </header>
+          <uv-file-tree [items]="state().files" (select)="controller.select($event.id, $event.path)"></uv-file-tree>
+        </article>
+        <div data-slot="file-manager-side">
+          <article data-slot="block-panel" data-panel="details">
+            <header data-slot="block-panel-head"><h3>Details</h3></header>
+            @if (state().picked) {
+              <uv-data-list [items]="state().details"></uv-data-list>
+            } @else {
+              <p data-slot="block-note">Pick a file to see its details.</p>
+            }
+          </article>
+          <article data-slot="block-panel" data-panel="upload">
+            <header data-slot="block-panel-head"><h3>Upload</h3></header>
+            <uv-file-upload hint="Anything up to 10 MB" (upload)="controller.upload($event.name)"></uv-file-upload>
+          </article>
+        </div>
+      </div>
+    </section>
+  `,
+})
+export class FileManager {
+  readonly heading = input<string>()
+  readonly subheading = input<string>()
+  readonly files = input.required<FileNode[]>()
+  readonly upload = output<{ name: string }>()
+  readonly open = output<{ id: string; path: string }>()
+
+  protected readonly controller = createFileManager({
+    heading: undefined,
+    subheading: undefined,
+    files: [] as FileNode[],
+    onUpload: (event) => this.upload.emit(event),
+    onOpen: (event) => this.open.emit(event),
+  })
+  protected readonly state = signal(this.controller.getState())
+
+  constructor() {
+    const unsubscribe = this.controller.subscribe(() => this.state.set(this.controller.getState()))
+    const host: HTMLElement = inject(ElementRef).nativeElement
+    effect(() => this.controller.setHeading(this.heading()))
+    effect(() => this.controller.setSubheading(this.subheading()))
+    effect(() => this.controller.setFiles(this.files()))
+    afterNextRender(() => this.controller.mount(host.querySelector<HTMLElement>('[data-slot="file-manager"]')!))
+    inject(DestroyRef).onDestroy(() => {
+      unsubscribe()
+      this.controller.destroy()
+    })
+  }
+}

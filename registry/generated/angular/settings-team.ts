@@ -1,0 +1,71 @@
+// Generated from registry/settings-team/settings-team.spec.mjs: edit the spec, then run `pnpm generate`.
+// Team settings: invite people (they join the list at once), change roles, remove people, and see the seats used.
+
+import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
+import { NgTemplateOutlet } from '@angular/common'
+import { createSettingsTeam, type Member } from '@uiverse/core/blocks/settings-team'
+import { AvatarStack } from './avatar-stack'
+import { InviteForm } from './invite-form'
+import { MemberList } from './member-list'
+
+@Component({
+  selector: 'uv-settings-team',
+  imports: [NgTemplateOutlet, AvatarStack, InviteForm, MemberList],
+  host: { style: 'display: contents' },
+  template: `
+    <section data-slot="settings-team" data-block [attr.data-visible]="state().visible ? '' : undefined">
+      @if (state().heading) {
+        <header data-slot="block-head">
+          <h2>{{ state().heading }}</h2>
+          <p>{{ state().subheading }}</p>
+        </header>
+      }
+      <div data-slot="settings-team-seats">
+        <uv-avatar-stack [items]="state().avatars" [max]="5"></uv-avatar-stack>
+        <div>
+          <b>{{ state().seatsText }}</b>
+          <span data-slot="block-meter" aria-hidden="true" [attr.data-full]="state().full ? '' : undefined" [style.--used]="state().used"><i></i></span>
+        </div>
+      </div>
+      <div data-slot="settings-team-grid">
+        <uv-invite-form [domain]="state().domain" (invite)="controller.invite($event.emails, $event.role)"></uv-invite-form>
+        <uv-member-list [members]="state().members" (remove)="controller.remove($event.id)" (roleChange)="controller.role($event.id, $event.role)"></uv-member-list>
+      </div>
+    </section>
+  `,
+})
+export class SettingsTeam {
+  readonly heading = input<string>()
+  readonly subheading = input<string>()
+  readonly members = input.required<Member[]>()
+  readonly seats = input<number>()
+  readonly domain = input<string>()
+  readonly invite = output<{ emails: string[]; role: 'admin' | 'member' | 'viewer' }>()
+  readonly remove = output<{ id: string }>()
+
+  protected readonly controller = createSettingsTeam({
+    heading: undefined,
+    subheading: undefined,
+    members: [] as Member[],
+    seats: undefined,
+    domain: undefined,
+    onInvite: (event) => this.invite.emit(event),
+    onRemove: (event) => this.remove.emit(event),
+  })
+  protected readonly state = signal(this.controller.getState())
+
+  constructor() {
+    const unsubscribe = this.controller.subscribe(() => this.state.set(this.controller.getState()))
+    const host: HTMLElement = inject(ElementRef).nativeElement
+    effect(() => this.controller.setHeading(this.heading()))
+    effect(() => this.controller.setSubheading(this.subheading()))
+    effect(() => this.controller.setMembers(this.members()))
+    effect(() => this.controller.setSeats(this.seats()))
+    effect(() => this.controller.setDomain(this.domain()))
+    afterNextRender(() => this.controller.mount(host.querySelector<HTMLElement>('[data-slot="settings-team"]')!))
+    inject(DestroyRef).onDestroy(() => {
+      unsubscribe()
+      this.controller.destroy()
+    })
+  }
+}

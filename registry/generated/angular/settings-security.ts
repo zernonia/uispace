@@ -1,0 +1,73 @@
+// Generated from registry/settings-security/settings-security.spec.mjs: edit the spec, then run `pnpm generate`.
+// Security settings: a new password (Save waits for a strong one), an authenticator QR code and sign-in preferences.
+
+import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
+import { NgTemplateOutlet } from '@angular/common'
+import { createSettingsSecurity, type SettingsGroup } from '@uiverse/core/blocks/settings-security'
+import { PasswordStrength } from './password-strength'
+import { QrCode } from './qr-code'
+import { SettingsList } from './settings-list'
+
+@Component({
+  selector: 'uv-settings-security',
+  imports: [NgTemplateOutlet, PasswordStrength, QrCode, SettingsList],
+  host: { style: 'display: contents' },
+  template: `
+    <section data-slot="settings-security" data-block [attr.data-visible]="state().visible ? '' : undefined">
+      @if (state().heading) {
+        <header data-slot="block-head">
+          <h2>{{ state().heading }}</h2>
+          <p>{{ state().subheading }}</p>
+        </header>
+      }
+      <div data-slot="settings-security-grid">
+        <div data-slot="settings-security-password">
+          <uv-password-strength label="New password" (score)="controller.score($event.score, $event.strong)"></uv-password-strength>
+          <div data-slot="block-actions">
+            <small>{{ state().hint }}</small>
+            <button type="button" data-slot="button" [disabled]="!state().strong" [attr.data-saved]="state().saved ? '' : undefined" (click)="controller.save()">{{ state().saveLabel }}</button>
+          </div>
+        </div>
+        <article data-slot="block-panel" data-panel="twofactor">
+          <header data-slot="block-panel-head"><h3>Authenticator app</h3></header>
+          <uv-qr-code label="Scan to add the account" [value]="state().otp"></uv-qr-code>
+          <p data-slot="block-note">{{ state().account }}</p>
+        </article>
+        <uv-settings-list [groups]="state().groups"></uv-settings-list>
+      </div>
+    </section>
+  `,
+})
+export class SettingsSecurity {
+  readonly heading = input<string>()
+  readonly subheading = input<string>()
+  readonly groups = input.required<SettingsGroup[]>()
+  readonly issuer = input<string>()
+  readonly account = input<string>()
+  readonly save = output<{ score: number }>()
+
+  protected readonly controller = createSettingsSecurity({
+    heading: undefined,
+    subheading: undefined,
+    groups: [] as SettingsGroup[],
+    issuer: undefined,
+    account: undefined,
+    onSave: (event) => this.save.emit(event),
+  })
+  protected readonly state = signal(this.controller.getState())
+
+  constructor() {
+    const unsubscribe = this.controller.subscribe(() => this.state.set(this.controller.getState()))
+    const host: HTMLElement = inject(ElementRef).nativeElement
+    effect(() => this.controller.setHeading(this.heading()))
+    effect(() => this.controller.setSubheading(this.subheading()))
+    effect(() => this.controller.setGroups(this.groups()))
+    effect(() => this.controller.setIssuer(this.issuer()))
+    effect(() => this.controller.setAccount(this.account()))
+    afterNextRender(() => this.controller.mount(host.querySelector<HTMLElement>('[data-slot="settings-security"]')!))
+    inject(DestroyRef).onDestroy(() => {
+      unsubscribe()
+      this.controller.destroy()
+    })
+  }
+}

@@ -1,0 +1,56 @@
+// Generated from registry/color-studio/color-studio.spec.mjs: edit the spec, then run `pnpm generate`.
+// A colour studio: pick and shade a colour on the blossom, add it to the palette, copy any swatch.
+import { createEffect, createSignal, onSettled, Show } from 'solid-js'
+import type { JSX } from '@solidjs/web'
+import { createColorStudio, type Swatch } from '@uiverse/core/blocks/color-studio'
+import { BlossomPicker } from './blossom-picker'
+import { ColorPalette } from './color-palette'
+
+export interface ColorStudioProps {
+  heading?: string
+  subheading?: string
+  colors?: Swatch[]
+  max?: number
+  onAdd?: (event: { value: string }) => void
+}
+
+export function ColorStudio(props: ColorStudioProps) {
+  const controller = createColorStudio({
+    heading: props.heading,
+    subheading: props.subheading,
+    colors: props.colors,
+    max: props.max,
+    onAdd: (event) => props.onAdd?.(event),
+  })
+  const [state, setState] = createSignal(controller.getState())
+  const unsubscribe = controller.subscribe(() => setState(controller.getState()))
+  let root!: HTMLElementTagNameMap['section']
+
+  createEffect(() => props.heading, (value) => controller.setHeading(value))
+  createEffect(() => props.subheading, (value) => controller.setSubheading(value))
+  createEffect(() => props.colors, (value) => controller.setColors(value))
+  createEffect(() => props.max, (value) => controller.setMax(value))
+  onSettled(() => {
+    controller.mount(root)
+    return () => {
+      unsubscribe()
+      controller.destroy()
+    }
+  })
+
+  return (
+    <section data-slot="color-studio" data-block="" ref={root} data-visible={state().visible ? '' : undefined}>
+      <Show when={state().heading}>
+        <header data-slot="block-head"><h2>{state().heading}</h2><p>{state().subheading}</p></header>
+      </Show>
+      <div data-slot="color-studio-grid">
+        <article data-slot="block-panel" data-panel="pick">
+          <header data-slot="block-panel-head"><h3>Pick a colour</h3></header>
+          <BlossomPicker onChange={($event) => controller.pick($event.hex)} />
+          <button type="button" data-slot="button" disabled={!state().canAdd} onClick={() => controller.add()} style={{ '--swatch': state().hex }}><i aria-hidden="true"></i>{state().addLabel}</button>
+        </article>
+        <ColorPalette colors={state().swatches} heading={state().paletteHeading} />
+      </div>
+    </section>
+  )
+}
