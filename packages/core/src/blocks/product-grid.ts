@@ -2,7 +2,7 @@
 // heart to save. Sorting and filtering let the cards settle into place.
 import { define } from '../define'
 
-export interface ShopItem { id: string; name: string; price: number; category: string; hue: number; badge?: string; rating?: number }
+export interface ShopItem { id: string; name: string; price: number; category: string; hue: number; badge?: string; rating?: number; /** A product photo. */ image?: string }
 type Options = { heading: string; subheading?: string; items: ShopItem[]; currency?: string; onAdd?: (e: { id: string }) => void }
 type Sort = 'featured' | 'low' | 'high'
 

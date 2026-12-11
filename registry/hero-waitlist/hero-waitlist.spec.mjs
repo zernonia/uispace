@@ -35,10 +35,10 @@ export default defineComponent({
         ])),
       el('p', { 'data-slot': 'hero-waitlist-error', 'aria-live': 'polite' }, [text('state.error')]),
       el('div', { 'data-slot': 'hero-waitlist-people' }, [
-        el('span', { 'data-slot': 'hero-waitlist-avatars', 'aria-hidden': 'true' }, [each('a', 'state.avatars', 'a.id', el('i', { '--i': 'a.i', '--hue': 'a.hue' }, [text('a.text')]))]),
+        el('span', { 'data-slot': 'hero-waitlist-avatars', 'aria-hidden': 'true' }, [each('a', 'state.avatars', 'a.id', el('i', { '--i': 'a.i', '--hue': 'a.hue' }, [when('a.img', el('img', { 'data-slot': 'hero-waitlist-image', ':src': 'a.img', alt: '', draggable: 'false', decoding: 'async' })), text('a.text')]))]),
         el('small', {}, [text('state.people')]),
       ]),
     ]),
   ]),
-  demo: { props: { heading: "'Motion that ships to every framework'", subheading: "'uiverse adds new blocks and templates every month. Join the list for early access and launch pricing.'", badge: "'Templates are coming in January'", count: '2418', avatars: "['MC', 'JW', 'PN', 'KM', 'AL']" }, events: { join: '`Joined as #${e.position}`' } },
+  demo: { imports: ['waitlistFaces'], props: { heading: "'Motion that ships to every framework'", subheading: "'uiverse adds new blocks and templates every month. Join the list for early access and launch pricing.'", badge: "'Templates are coming in January'", count: '2418', avatars: 'waitlistFaces' }, events: { join: '`Joined as #${e.position}`' } },
 })

@@ -2,7 +2,7 @@
 // removed, a promo code takes its discount off, and shipping turns free past a threshold.
 import { define } from '../define'
 
-export interface OrderLine { id: string; name: string; variant?: string; price: number; qty: number; hue?: number }
+export interface OrderLine { id: string; name: string; variant?: string; price: number; qty: number; hue?: number; /** A product photo. */ image?: string }
 type Options = { lines: OrderLine[]; currency?: string; freeOver?: number; shipping?: number; codes?: Record<string, number>; onCheckout?: (e: { total: number }) => void }
 
 export function createOrderSummary(options: Options) {

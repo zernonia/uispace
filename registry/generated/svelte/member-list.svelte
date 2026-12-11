@@ -36,7 +36,7 @@
       <li data-slot="member-list-member" data-removing={m.removing ? '' : undefined} style:--i={m.i}>
         <span data-slot="member-list-avatar" aria-hidden="true" style:--hue={m.hue}>
           {#if m.avatar}
-            <img data-slot="member-list-photo" alt="" draggable="false" loading="lazy" src={m.avatar} />
+            <img data-slot="member-list-photo" alt="" draggable="false" decoding="async" src={m.avatar} />
           {/if}
           {m.initials}
         </span>

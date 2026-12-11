@@ -47,7 +47,7 @@ export function ProductCard(props: ProductCardProps) {
           {state.colors.map((c) => (
             <span key={c.id} data-slot="product-card-shot" style={{ '--hue': c.hue } as CSSProperties}>
               {c.image ? (
-                <img data-slot="product-card-image" alt="" draggable="false" loading="lazy" src={c.image} />
+                <img data-slot="product-card-image" alt="" draggable="false" decoding="async" src={c.image} />
               ) : null}
               <i></i>
             </span>

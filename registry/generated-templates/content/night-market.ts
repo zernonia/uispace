@@ -2,6 +2,8 @@
 import type { EventItem } from '@uiverse/core/blocks/events-list'
 import type { Person } from '@uiverse/core/blocks/team-members'
 import type { FooterColumn } from '@uiverse/core/blocks/footer-newsletter'
+// Portraits are from Unsplash (images.unsplash.com); swap in your own.
+const face = (id: string) => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=320&h=320&q=75&crop=faces`
 
 export const nav = [{ id: 'nights', label: 'Market nights' }, { id: 'traders', label: 'Traders' }, { id: 'visit', label: 'Visit' }]
 
@@ -21,10 +23,10 @@ export const stalls = [
 ]
 
 export const traders: Person[] = [
-  { id: 't1', name: 'Mei Chen', role: 'Dumpling Lane', bio: 'Hand-folds eight hundred dumplings before the gates open.', location: 'Stall 3', hue: 15 },
-  { id: 't2', name: 'Kwame Asare', role: 'Jollof & Smoke', bio: 'Cooks over wood; the queue is worth it.', location: 'Stall 18', hue: 30 },
-  { id: 't3', name: 'Lucía Ortiz', role: 'Arepa Bar', bio: 'Venezuelan arepas and the best hot sauce on the canal.', location: 'Stall 22', hue: 50 },
-  { id: 't4', name: 'Sam Rhodes', role: 'Paper & Light', bio: 'Makes the lanterns and teaches you to make one too.', location: 'Stall 40', hue: 340 },
+  { id: 't1', name: 'Mei Chen', role: 'Dumpling Lane', bio: 'Hand-folds eight hundred dumplings before the gates open.', location: 'Stall 3', hue: 15, avatar: face('1614204424926-196a80bf0be8') },
+  { id: 't2', name: 'Kwame Asare', role: 'Jollof & Smoke', bio: 'Cooks over wood; the queue is worth it.', location: 'Stall 18', hue: 30, avatar: face('1595211877493-41a4e5f236b3') },
+  { id: 't3', name: 'Lucía Ortiz', role: 'Arepa Bar', bio: 'Venezuelan arepas and the best hot sauce on the canal.', location: 'Stall 22', hue: 50, avatar: face('1627161683077-e34782c24d81') },
+  { id: 't4', name: 'Sam Rhodes', role: 'Paper & Light', bio: 'Makes the lanterns and teaches you to make one too.', location: 'Stall 40', hue: 340, avatar: face('1500648767791-00dcc994a43e') },
 ]
 
 export const faqs = [

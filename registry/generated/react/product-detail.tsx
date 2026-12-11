@@ -48,13 +48,23 @@ export function ProductDetail(props: ProductDetailProps) {
         <div data-slot="product-detail-stage" role="group" aria-roledescription="carousel" aria-label="Product photos">
           <div data-slot="product-detail-strip" style={{ '--shift': state.shift } as CSSProperties}>
             {state.shots.map((s) => (
-              <div key={s.id} data-slot="product-detail-shot" data-view={s.s} aria-hidden={s.on ? undefined : 'true'}><i aria-hidden="true"></i></div>
+              <div key={s.id} data-slot="product-detail-shot" data-view={s.s} aria-hidden={s.on ? undefined : 'true'}>
+                {s.image ? (
+                  <img data-slot="product-detail-image" alt="" draggable="false" decoding="async" src={s.image} />
+                ) : null}
+                <i aria-hidden="true"></i>
+              </div>
             ))}
           </div>
         </div>
         <div data-slot="product-detail-thumbs">
           {state.shots.map((s) => (
-            <button key={s.id} type="button" data-view={s.s} aria-current={s.on ? 'true' : undefined} aria-label={s.label} onClick={() => controller.shot(s.i)}><i aria-hidden="true"></i></button>
+            <button key={s.id} type="button" data-view={s.s} aria-current={s.on ? 'true' : undefined} aria-label={s.label} onClick={() => controller.shot(s.i)}>
+              {s.image ? (
+                <img data-slot="product-detail-image" alt="" draggable="false" decoding="async" src={s.image} />
+              ) : null}
+              <i aria-hidden="true"></i>
+            </button>
           ))}
         </div>
       </div>

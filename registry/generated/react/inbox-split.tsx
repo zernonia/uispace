@@ -34,7 +34,12 @@ export function InboxSplit(props: InboxSplitProps) {
             {state.mails.map((m) => (
               <li key={m.id} data-slot="inbox-split-item" data-on={m.on ? '' : undefined} data-unread={m.unread ? '' : undefined} style={{ '--i': m.i, '--hue': m.hue } as CSSProperties}>
                 <button type="button" data-slot="inbox-split-open" aria-current={m.on ? 'true' : undefined} onClick={() => controller.open(m.id)}>
-                  <span data-slot="inbox-split-avatar" aria-hidden="true">{m.initials}</span>
+                  <span data-slot="inbox-split-avatar" aria-hidden="true">
+                    {m.avatar ? (
+                      <img data-slot="inbox-split-image" alt="" draggable="false" decoding="async" src={m.avatar} />
+                    ) : null}
+                    {m.initials}
+                  </span>
                   <span data-slot="inbox-split-text">
                     <span><b>{m.from}</b><small>{m.time}</small></span>
                     <span data-slot="inbox-split-subject">{m.subject}</span>
@@ -64,7 +69,12 @@ export function InboxSplit(props: InboxSplitProps) {
                 ) : null}
               </h3>
               <p data-slot="inbox-split-from">
-                <span data-slot="inbox-split-avatar" aria-hidden="true">{o.initials}</span>
+                <span data-slot="inbox-split-avatar" aria-hidden="true">
+                  {o.avatar ? (
+                    <img data-slot="inbox-split-image" alt="" draggable="false" decoding="async" src={o.avatar} />
+                  ) : null}
+                  {o.initials}
+                </span>
                 <span><b>{o.from}</b><small>{o.email}</small></span>
                 <small>{o.time}</small>
               </p>

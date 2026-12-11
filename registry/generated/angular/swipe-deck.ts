@@ -16,7 +16,7 @@ import { createSwipeDeck, type SwipeDeckItem, type SwipeDeckSwipe } from '@uiver
         @for (item of state().cards; track item.id) {
           <article data-slot="swipe-deck-card" data-card [attr.data-id]="item.id" [style.--swipe-deck-card-color]="item.color">
             @if (item.image) {
-              <img data-slot="swipe-deck-card-image" alt draggable="false" loading="lazy" [attr.src]="item.image" />
+              <img data-slot="swipe-deck-card-image" alt draggable="false" decoding="async" [attr.src]="item.image" />
             }
             @if (cardTemplate(); as template) {
               <ng-container *ngTemplateOutlet="template; context: { $implicit: item }" />

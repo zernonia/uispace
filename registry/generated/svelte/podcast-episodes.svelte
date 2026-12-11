@@ -41,6 +41,9 @@
   {#each view.lead as e (e.id)}
     <article data-slot="podcast-episodes-lead" data-playing={e.on ? '' : undefined} style:--hue={e.hue}>
       <div data-slot="podcast-episodes-cover">
+        {#if e.image}
+          <img data-slot="podcast-episodes-image" alt="" draggable="false" decoding="async" src={e.image} />
+        {/if}
         <b>{e.number}</b>
         <span data-slot="podcast-episodes-eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
       </div>
@@ -60,6 +63,9 @@
     {#each view.rest as e (e.id)}
       <li data-playing={e.on ? '' : undefined} style:--hue={e.hue} style:--i={e.i}>
         <div data-slot="podcast-episodes-thumb">
+          {#if e.image}
+            <img data-slot="podcast-episodes-image" alt="" draggable="false" decoding="async" src={e.image} />
+          {/if}
           <b>{e.number}</b>
           <span data-slot="podcast-episodes-eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
         </div>

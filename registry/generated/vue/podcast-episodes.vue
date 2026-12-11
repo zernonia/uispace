@@ -35,6 +35,7 @@ onBeforeUnmount(() => {
     </header>
     <article v-for="e in state.lead" :key="e.id" data-slot="podcast-episodes-lead" :data-playing="e.on ? '' : undefined" :style="{ '--hue': e.hue }">
       <div data-slot="podcast-episodes-cover">
+        <img v-if="e.image" data-slot="podcast-episodes-image" alt="" draggable="false" decoding="async" :src="e.image" />
         <b>{{ e.number }}</b>
         <span data-slot="podcast-episodes-eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
       </div>
@@ -52,6 +53,7 @@ onBeforeUnmount(() => {
     <ol data-slot="podcast-episodes-list">
       <li v-for="e in state.rest" :key="e.id" :data-playing="e.on ? '' : undefined" :style="{ '--hue': e.hue, '--i': e.i }">
         <div data-slot="podcast-episodes-thumb">
+          <img v-if="e.image" data-slot="podcast-episodes-image" alt="" draggable="false" decoding="async" :src="e.image" />
           <b>{{ e.number }}</b>
           <span data-slot="podcast-episodes-eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
         </div>

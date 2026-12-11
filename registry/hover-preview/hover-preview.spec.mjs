@@ -17,7 +17,7 @@ export default defineComponent({
           when('item.meta', el('span', { 'data-slot': 'hover-preview-meta' }, [text('item.meta')])),
         ])),
     ]),
-    el('div', { 'data-slot': 'hover-preview-card', 'aria-hidden': 'true', ':data-open': "state.open ? '' : undefined", '--preview-color': 'state.current.color' }, [when('state.current.image', el('img', { 'data-slot': 'hover-preview-image', ':src': 'state.current.image', alt: '', draggable: 'false', loading: 'lazy' })), el('span', { 'data-slot': 'hover-preview-label' }, [text('state.current.title')])]),
+    el('div', { 'data-slot': 'hover-preview-card', 'aria-hidden': 'true', ':data-open': "state.open ? '' : undefined", '--preview-color': 'state.current.color' }, [when('state.current.image', el('img', { 'data-slot': 'hover-preview-image', ':src': 'state.current.image', alt: '', draggable: 'false', decoding: 'async' })), el('span', { 'data-slot': 'hover-preview-label' }, [text('state.current.title')])]),
   ]),
   demo: { imports: ['projects'], props: { items: 'projects' } },
 })

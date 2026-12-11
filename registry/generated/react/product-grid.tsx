@@ -52,6 +52,9 @@ export function ProductGrid(props: ProductGridProps) {
         {state.items.map((x) => (
           <li key={x.key} data-slot="product-grid-card" style={{ '--i': x.i, '--hue': x.hue } as CSSProperties}>
             <div data-slot="product-grid-media">
+              {x.image ? (
+                <img data-slot="product-grid-image" alt="" draggable="false" decoding="async" src={x.image} />
+              ) : null}
               <i aria-hidden="true"></i>
               {x.badge ? (
                 <span data-slot="product-grid-badge">{x.badge}</span>

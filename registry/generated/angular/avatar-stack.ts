@@ -14,7 +14,7 @@ import { createAvatarStack, type Avatar } from '@uiverse/core/avatar-stack'
       @for (person of state().shown; track person.id) {
         <span data-slot="avatar-stack-item" role="img" [attr.title]="person.name" [attr.aria-label]="person.name" [style.--avatar-color]="person.color">
           @if (person.src) {
-            <img data-slot="avatar-stack-image" alt draggable="false" loading="lazy" [attr.src]="person.src" />
+            <img data-slot="avatar-stack-image" alt draggable="false" decoding="async" [attr.src]="person.src" />
           }
           {{ person.initials }}
         </span>

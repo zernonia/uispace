@@ -1,4 +1,4 @@
-import { defineComponent, el, text, each } from '../spec.mjs'
+import { defineComponent, el, text, each, when } from '../spec.mjs'
 
 export default defineComponent({
   name: 'DashboardActivity',
@@ -26,7 +26,7 @@ export default defineComponent({
       ]),
       el('ul', { 'data-slot': 'dashboard-activity-feed', 'aria-live': 'polite' }, [
         each('a', 'state.items', 'a.id', el('li', { 'data-slot': 'dashboard-activity-item', ':data-kind': 'a.kind', ':data-fresh': "a.fresh ? '' : undefined", '--i': 'a.i' }, [
-          el('span', { 'data-slot': 'dashboard-activity-avatar', 'aria-hidden': 'true' }, [text('a.initials')]),
+          el('span', { 'data-slot': 'dashboard-activity-avatar', 'aria-hidden': 'true' }, [when('a.avatar', el('img', { 'data-slot': 'dashboard-activity-image', ':src': 'a.avatar', alt: '', draggable: 'false', decoding: 'async' })), text('a.initials')]),
           el('p', {}, [el('b', {}, [text('a.who')]), ' ', text('a.action'), ' ', el('b', {}, [text('a.target')])]),
           el('small', {}, [text('a.time')]),
         ])),

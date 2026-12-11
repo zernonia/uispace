@@ -36,7 +36,10 @@ onBeforeUnmount(() => {
     <header data-slot="order-summary-head"><h3>Your order</h3><small>{{ state.count }}</small></header>
     <ul data-slot="order-summary-lines">
       <li v-for="x in state.lines" :key="x.id" data-slot="order-summary-line" :style="{ '--hue': x.hue, '--i': x.i }">
-        <span data-slot="order-summary-thumb" aria-hidden="true">{{ x.initial }}</span>
+        <span data-slot="order-summary-thumb" aria-hidden="true">
+          <img v-if="x.image" data-slot="order-summary-image" alt="" draggable="false" decoding="async" :src="x.image" />
+          {{ x.initial }}
+        </span>
         <span data-slot="order-summary-what"><b>{{ x.name }}</b><small>{{ x.variant }}</small></span>
         <span data-slot="order-summary-qty" role="group" :aria-label="'Quantity of ' + x.name">
           <button type="button" aria-label="Fewer" :disabled="x.one" @click="controller.dec(x.id)">−</button>

@@ -1,4 +1,4 @@
-import { defineComponent, el, text, each } from '../spec.mjs'
+import { defineComponent, el, text, each, when } from '../spec.mjs'
 
 export default defineComponent({
   name: 'TeamGrid',
@@ -23,7 +23,7 @@ export default defineComponent({
       each('m', 'state.members', 'm.id', el('li', { 'data-slot': 'team-grid-card', '--member-color': 'm.color' }, [
         el('button', { type: 'button', 'data-slot': 'team-grid-inner', ':aria-label': "m.name + ', ' + m.role + '. ' + m.bio" }, [
           el('div', { 'data-slot': 'team-grid-front' }, [
-            el('span', { 'data-slot': 'team-grid-avatar', 'aria-hidden': 'true' }, [text('m.initials')]),
+            el('span', { 'data-slot': 'team-grid-avatar', 'aria-hidden': 'true' }, [when('m.avatar', el('img', { 'data-slot': 'team-grid-image', ':src': 'm.avatar', alt: '', draggable: 'false', decoding: 'async' })), text('m.initials')]),
             el('b', {}, [text('m.name')]),
             el('small', {}, [text('m.role')]),
           ]),

@@ -1,6 +1,6 @@
 // Generated from registry/resource-library/resource-library.spec.mjs: edit the spec, then run `pnpm generate`.
 // Guides, videos and templates under tabs with a sliding indicator; switching tabs lets the cards go and the new ones rise in.
-import { createEffect, createSignal, For, onSettled } from 'solid-js'
+import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
 import type { JSX } from '@solidjs/web'
 import { createResourceLibrary, type Resource } from '@uiverse/core/blocks/resource-library'
 
@@ -48,7 +48,12 @@ export function ResourceLibrary(props: ResourceLibraryProps) {
         <For each={state().cards} keyed={(r: any) => r.key}>
           {(r$: () => any) => (
             <li data-slot="resource-library-card" data-kind={r$().kindId} style={{ '--hue': r$().hue, '--i': r$().i }}>
-              <div data-slot="resource-library-art" aria-hidden="true"><i></i></div>
+              <div data-slot="resource-library-art" aria-hidden="true">
+                <Show when={r$().image}>
+                  <img data-slot="resource-library-image" alt="" draggable="false" decoding="async" src={r$().image} />
+                </Show>
+                <i></i>
+              </div>
               <small>{r$().kind}{' · '}{r$().meta}</small>
               <h3>
                 <button type="button" onClick={() => controller.open(r$().id)}>{r$().title}</button>

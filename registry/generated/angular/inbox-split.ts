@@ -18,7 +18,12 @@ import { createInboxSplit, type Mail } from '@uiverse/core/blocks/inbox-split'
             @for (m of state().mails; track m.id) {
               <li data-slot="inbox-split-item" [attr.data-on]="m.on ? '' : undefined" [attr.data-unread]="m.unread ? '' : undefined" [style.--i]="m.i" [style.--hue]="m.hue">
                 <button type="button" data-slot="inbox-split-open" [attr.aria-current]="m.on ? 'true' : undefined" (click)="controller.open(m.id)">
-                  <span data-slot="inbox-split-avatar" aria-hidden="true">{{ m.initials }}</span>
+                  <span data-slot="inbox-split-avatar" aria-hidden="true">
+                    @if (m.avatar) {
+                      <img data-slot="inbox-split-image" alt draggable="false" decoding="async" [attr.src]="m.avatar" />
+                    }
+                    {{ m.initials }}
+                  </span>
                   <span data-slot="inbox-split-text">
                     <span><b>{{ m.from }}</b><small>{{ m.time }}</small></span>
                     <span data-slot="inbox-split-subject">{{ m.subject }}</span>
@@ -48,7 +53,12 @@ import { createInboxSplit, type Mail } from '@uiverse/core/blocks/inbox-split'
                 }
               </h3>
               <p data-slot="inbox-split-from">
-                <span data-slot="inbox-split-avatar" aria-hidden="true">{{ o.initials }}</span>
+                <span data-slot="inbox-split-avatar" aria-hidden="true">
+                  @if (o.avatar) {
+                    <img data-slot="inbox-split-image" alt draggable="false" decoding="async" [attr.src]="o.avatar" />
+                  }
+                  {{ o.initials }}
+                </span>
                 <span><b>{{ o.from }}</b><small>{{ o.email }}</small></span>
                 <small>{{ o.time }}</small>
               </p>

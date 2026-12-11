@@ -40,7 +40,12 @@ export function DashboardActivity(props: DashboardActivityProps) {
         <ul data-slot="dashboard-activity-feed" aria-live="polite">
           {state.items.map((a) => (
             <li key={a.id} data-slot="dashboard-activity-item" data-kind={a.kind} data-fresh={a.fresh ? '' : undefined} style={{ '--i': a.i } as CSSProperties}>
-              <span data-slot="dashboard-activity-avatar" aria-hidden="true">{a.initials}</span>
+              <span data-slot="dashboard-activity-avatar" aria-hidden="true">
+                {a.avatar ? (
+                  <img data-slot="dashboard-activity-image" alt="" draggable="false" decoding="async" src={a.avatar} />
+                ) : null}
+                {a.initials}
+              </span>
               <p><b>{a.who}</b>{' '}{a.action}{' '}<b>{a.target}</b></p>
               <small>{a.time}</small>
             </li>

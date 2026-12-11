@@ -21,7 +21,7 @@ export default defineComponent({
     el('header', { 'data-slot': 'order-summary-head' }, [el('h3', {}, ['Your order']), el('small', {}, [text('state.count')])]),
     el('ul', { 'data-slot': 'order-summary-lines' }, [
       each('x', 'state.lines', 'x.id', el('li', { 'data-slot': 'order-summary-line', '--hue': 'x.hue', '--i': 'x.i' }, [
-        el('span', { 'data-slot': 'order-summary-thumb', 'aria-hidden': 'true' }, [text('x.initial')]),
+        el('span', { 'data-slot': 'order-summary-thumb', 'aria-hidden': 'true' }, [when('x.image', el('img', { 'data-slot': 'order-summary-image', ':src': 'x.image', alt: '', draggable: 'false', decoding: 'async' })), text('x.initial')]),
         el('span', { 'data-slot': 'order-summary-what' }, [el('b', {}, [text('x.name')]), el('small', {}, [text('x.variant')])]),
         el('span', { 'data-slot': 'order-summary-qty', role: 'group', ':aria-label': "'Quantity of ' + x.name" }, [
           el('button', { type: 'button', 'aria-label': 'Fewer', ':disabled': 'x.one', '@click': 'controller.dec(x.id)' }, ['−']),

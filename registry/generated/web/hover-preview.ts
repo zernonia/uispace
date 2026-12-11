@@ -73,7 +73,7 @@ export class HoverPreviewElement extends HTMLElement {
       n11.setAttribute('data-slot', "hover-preview-image")
       n11.setAttribute('alt', "")
       n11.setAttribute('draggable', "false")
-      n11.setAttribute('loading', "lazy")
+      n11.setAttribute('decoding', "async")
       return { nodes: [n11], update: () => {
         attr(n11, 'src', state.current.image)
       } }

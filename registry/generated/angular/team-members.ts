@@ -20,7 +20,13 @@ import { createTeamMembers, type Person } from '@uiverse/core/blocks/team-member
           <li data-slot="team-members-card" [attr.data-flipped]="x.flipped ? '' : undefined" [style.--i]="x.i" [style.--hue]="x.hue">
             <button type="button" [attr.aria-pressed]="x.flipped ? 'true' : 'false'" [attr.aria-label]="x.label" (click)="controller.flip(x.id)">
               <span data-slot="team-members-front">
-                <span data-slot="team-members-photo" aria-hidden="true"><i></i><b>{{ x.initials }}</b></span>
+                <span data-slot="team-members-photo" aria-hidden="true">
+                  <i></i>
+                  <b>{{ x.initials }}</b>
+                  @if (x.avatar) {
+                    <img data-slot="team-members-image" alt draggable="false" decoding="async" [attr.src]="x.avatar" />
+                  }
+                </span>
                 <b>{{ x.name }}</b>
                 <small>{{ x.role }}</small>
               </span>

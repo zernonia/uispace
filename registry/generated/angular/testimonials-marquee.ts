@@ -19,7 +19,12 @@ import { createTestimonialsMarquee, type Testimonial } from '@uiverse/core/block
               <li data-slot="testimonials-marquee-card" [attr.aria-hidden]="t.copy ? 'true' : undefined">
                 <blockquote>{{ t.quote }}</blockquote>
                 <footer>
-                  <span data-slot="testimonials-marquee-avatar" aria-hidden="true">{{ t.initials }}</span>
+                  <span data-slot="testimonials-marquee-avatar" aria-hidden="true">
+                    @if (t.avatar) {
+                      <img data-slot="testimonials-marquee-image" alt draggable="false" decoding="async" [attr.src]="t.avatar" />
+                    }
+                    {{ t.initials }}
+                  </span>
                   <span><b>{{ t.name }}</b><small>{{ t.role }}</small></span>
                 </footer>
               </li>

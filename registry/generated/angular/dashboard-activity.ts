@@ -24,7 +24,12 @@ import { createDashboardActivity, type Activity } from '@uiverse/core/blocks/das
         <ul data-slot="dashboard-activity-feed" aria-live="polite">
           @for (a of state().items; track a.id) {
             <li data-slot="dashboard-activity-item" [attr.data-kind]="a.kind" [attr.data-fresh]="a.fresh ? '' : undefined" [style.--i]="a.i">
-              <span data-slot="dashboard-activity-avatar" aria-hidden="true">{{ a.initials }}</span>
+              <span data-slot="dashboard-activity-avatar" aria-hidden="true">
+                @if (a.avatar) {
+                  <img data-slot="dashboard-activity-image" alt draggable="false" decoding="async" [attr.src]="a.avatar" />
+                }
+                {{ a.initials }}
+              </span>
               <p><b>{{ a.who }}</b> {{ a.action }} <b>{{ a.target }}</b></p>
               <small>{{ a.time }}</small>
             </li>

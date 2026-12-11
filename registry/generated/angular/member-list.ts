@@ -17,7 +17,7 @@ import { createMemberList, type Member } from '@uiverse/core/member-list'
           <li data-slot="member-list-member" [attr.data-removing]="m.removing ? '' : undefined" [style.--i]="m.i">
             <span data-slot="member-list-avatar" aria-hidden="true" [style.--hue]="m.hue">
               @if (m.avatar) {
-                <img data-slot="member-list-photo" alt draggable="false" loading="lazy" [attr.src]="m.avatar" />
+                <img data-slot="member-list-photo" alt draggable="false" decoding="async" [attr.src]="m.avatar" />
               }
               {{ m.initials }}
             </span>

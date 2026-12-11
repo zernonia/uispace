@@ -1,6 +1,6 @@
 // Generated from registry/team-grid/team-grid.spec.mjs: edit the spec, then run `pnpm generate`.
 // The people behind the product, as cards that turn over on hover or focus to show a line about each person.
-import { createEffect, createSignal, For, onSettled } from 'solid-js'
+import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
 import type { JSX } from '@solidjs/web'
 import { createTeamGrid, type Member } from '@uiverse/core/blocks/team-grid'
 
@@ -40,7 +40,12 @@ export function TeamGrid(props: TeamGridProps) {
             <li data-slot="team-grid-card" style={{ '--member-color': m$().color }}>
               <button type="button" data-slot="team-grid-inner" aria-label={m$().name + ', ' + m$().role + '. ' + m$().bio}>
                 <div data-slot="team-grid-front">
-                  <span data-slot="team-grid-avatar" aria-hidden="true">{m$().initials}</span>
+                  <span data-slot="team-grid-avatar" aria-hidden="true">
+                    <Show when={m$().avatar}>
+                      <img data-slot="team-grid-image" alt="" draggable="false" decoding="async" src={m$().avatar} />
+                    </Show>
+                    {m$().initials}
+                  </span>
                   <b>{m$().name}</b>
                   <small>{m$().role}</small>
                 </div>

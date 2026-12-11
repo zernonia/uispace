@@ -49,7 +49,7 @@ export class AvatarStackElement extends HTMLElement {
         n4.setAttribute('data-slot', "avatar-stack-image")
         n4.setAttribute('alt', "")
         n4.setAttribute('draggable', "false")
-        n4.setAttribute('loading', "lazy")
+        n4.setAttribute('decoding', "async")
         return { nodes: [n4], update: () => {
           attr(n4, 'src', person.src)
         } }

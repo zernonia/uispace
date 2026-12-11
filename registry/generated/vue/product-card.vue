@@ -44,7 +44,7 @@ onBeforeUnmount(() => {
     <div data-slot="product-card-media">
       <div data-slot="product-card-strip" aria-hidden="true" :style="{ '--shift': state.shift }">
         <span v-for="c in state.colors" :key="c.id" data-slot="product-card-shot" :style="{ '--hue': c.hue }">
-          <img v-if="c.image" data-slot="product-card-image" alt="" draggable="false" loading="lazy" :src="c.image" />
+          <img v-if="c.image" data-slot="product-card-image" alt="" draggable="false" decoding="async" :src="c.image" />
           <i></i>
         </span>
       </div>

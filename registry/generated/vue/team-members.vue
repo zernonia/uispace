@@ -32,7 +32,11 @@ onBeforeUnmount(() => {
       <li v-for="x in state.people" :key="x.id" data-slot="team-members-card" :data-flipped="x.flipped ? '' : undefined" :style="{ '--i': x.i, '--hue': x.hue }">
         <button type="button" :aria-pressed="x.flipped ? 'true' : 'false'" :aria-label="x.label" @click="controller.flip(x.id)">
           <span data-slot="team-members-front">
-            <span data-slot="team-members-photo" aria-hidden="true"><i></i><b>{{ x.initials }}</b></span>
+            <span data-slot="team-members-photo" aria-hidden="true">
+              <i></i>
+              <b>{{ x.initials }}</b>
+              <img v-if="x.avatar" data-slot="team-members-image" alt="" draggable="false" decoding="async" :src="x.avatar" />
+            </span>
             <b>{{ x.name }}</b>
             <small>{{ x.role }}</small>
           </span>

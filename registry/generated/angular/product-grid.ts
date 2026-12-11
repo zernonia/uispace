@@ -34,6 +34,9 @@ import { createProductGrid, type ShopItem } from '@uiverse/core/blocks/product-g
         @for (x of state().items; track x.key) {
           <li data-slot="product-grid-card" [style.--i]="x.i" [style.--hue]="x.hue">
             <div data-slot="product-grid-media">
+              @if (x.image) {
+                <img data-slot="product-grid-image" alt draggable="false" decoding="async" [attr.src]="x.image" />
+              }
               <i aria-hidden="true"></i>
               @if (x.badge) {
                 <span data-slot="product-grid-badge">{{ x.badge }}</span>

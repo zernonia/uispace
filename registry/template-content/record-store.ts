@@ -3,24 +3,26 @@ import type { ShopItem } from '@uiverse/core/blocks/product-grid'
 import type { Episode } from '@uiverse/core/blocks/podcast-episodes'
 import type { EventItem } from '@uiverse/core/blocks/events-list'
 import type { FooterColumn } from '@uiverse/core/blocks/footer-newsletter'
+// Photos are from Unsplash (images.unsplash.com); swap in your own.
+const photo = (id: string, w: number, h: number) => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}&h=${h}&q=75`
 
 export const nav = [{ id: 'records', label: 'Records' }, { id: 'sessions', label: 'Sessions' }, { id: 'gigs', label: 'In-store' }]
 
 export const words = ['jazz', 'soul', 'dub', 'ambient', 'Afrobeat']
 
 export const records: ShopItem[] = [
-  { id: 'r1', name: 'Night Swimming, LP', price: 28, category: 'Jazz', hue: 220, badge: 'Staff pick', rating: 4.9 },
-  { id: 'r2', name: 'Heatwave Soul Vol. 2', price: 24, category: 'Soul', hue: 25, rating: 4.8 },
-  { id: 'r3', name: 'Low Tide Dub', price: 22, category: 'Dub', hue: 150, rating: 4.7 },
-  { id: 'r4', name: 'Slow Weather', price: 30, category: 'Ambient', hue: 200, badge: 'Limited', rating: 4.9 },
-  { id: 'r5', name: 'Lagos Nights 1975', price: 32, category: 'Afrobeat', hue: 45, rating: 4.8 },
-  { id: 'r6', name: 'Gift card', price: 25, category: 'Gifts', hue: 330 },
+  { id: 'r1', name: 'Night Swimming, LP', price: 28, category: 'Jazz', hue: 220, badge: 'Staff pick', rating: 4.9, image: photo('1603048588665-791ca8aea617', 640, 800) },
+  { id: 'r2', name: 'Heatwave Soul Vol. 2', price: 24, category: 'Soul', hue: 25, rating: 4.8, image: photo('1616714109948-c74fe5029a4d', 640, 800) },
+  { id: 'r3', name: 'Low Tide Dub', price: 22, category: 'Dub', hue: 150, rating: 4.7, image: photo('1580656449278-e8381933522c', 640, 800) },
+  { id: 'r4', name: 'Slow Weather', price: 30, category: 'Ambient', hue: 200, badge: 'Limited', rating: 4.9, image: photo('1602848596718-45693ff58c78', 640, 800) },
+  { id: 'r5', name: 'Lagos Nights 1975', price: 32, category: 'Afrobeat', hue: 45, rating: 4.8, image: photo('1526394931762-90052e97b376', 640, 800) },
+  { id: 'r6', name: 'Gift card', price: 25, category: 'Gifts', hue: 330, image: photo('1602848597941-0d3d3a2c1241', 640, 800) },
 ]
 
 export const sessions: Episode[] = [
-  { id: 's1', number: 112, title: 'Spiritual jazz for a wet Sunday', text: 'Two hours from the back room, all vinyl, all from this week’s deliveries.', minutes: 118, date: 'Sunday', hue: 220 },
-  { id: 's2', number: 111, title: 'Dub plates with Ras Kofi', text: 'Pressings you cannot buy, played on the shop’s own system.', minutes: 96, date: 'Last week', hue: 150 },
-  { id: 's3', number: 110, title: 'Ambient for a long train', text: 'Soft synths and field recordings from the new-arrivals rack.', minutes: 74, date: 'Nov 29', hue: 200 },
+  { id: 's1', number: 112, title: 'Spiritual jazz for a wet Sunday', text: 'Two hours from the back room, all vinyl, all from this week’s deliveries.', minutes: 118, date: 'Sunday', hue: 220, image: photo('1459749411175-04bf5292ceea', 480, 480) },
+  { id: 's2', number: 111, title: 'Dub plates with Ras Kofi', text: 'Pressings you cannot buy, played on the shop’s own system.', minutes: 96, date: 'Last week', hue: 150, image: photo('1470229722913-7c0e2dbbafd3', 480, 480) },
+  { id: 's3', number: 110, title: 'Ambient for a long train', text: 'Soft synths and field recordings from the new-arrivals rack.', minutes: 74, date: 'Nov 29', hue: 200, image: photo('1514525253161-7a46d19cd819', 480, 480) },
 ]
 
 export const gigs: EventItem[] = [

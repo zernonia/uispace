@@ -34,7 +34,12 @@ import { createHeroWaitlist } from '@uiverse/core/blocks/hero-waitlist'
         <div data-slot="hero-waitlist-people">
           <span data-slot="hero-waitlist-avatars" aria-hidden="true">
             @for (a of state().avatars; track a.id) {
-              <i [style.--i]="a.i" [style.--hue]="a.hue">{{ a.text }}</i>
+              <i [style.--i]="a.i" [style.--hue]="a.hue">
+                @if (a.img) {
+                  <img data-slot="hero-waitlist-image" alt draggable="false" decoding="async" [attr.src]="a.img" />
+                }
+                {{ a.text }}
+              </i>
             }
           </span>
           <small>{{ state().people }}</small>

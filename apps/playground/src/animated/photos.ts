@@ -53,3 +53,22 @@ export const FACES = [
   '1627161683077-e34782c24d81', '1573496358961-3c82861ab8f4',
 ]
 export const faceN = (i: number, size = 160) => face(FACES[i % FACES.length], size)
+
+/** Shop, podcast and workspace photos for the blocks. */
+export const Q = {
+  socks: '1615486364462-ef6363adbc18', jacket: '1591047139829-d91aecb6caea', shell: '1624548140150-108c3287f551',
+  cap: '1521369909029-2afed882baee', sneakerLime: '1606107557195-0e29a4b5b4aa', sneakerDark: '1491553895911-0055eca6402d',
+  micGlow: '1511671782779-c97d3d27a1d4', micStudio: '1478737270239-2f02b77fc618', micBoom: '1590602847861-f357a9332bbc',
+  micDesk: '1589903308904-1010c2294adc', swatches: '1716471330463-f475b00f0506', studioDesk: '1502810190503-8303352d0dd1',
+  monitors: '1487338875411-8880f74114a2', deskPlants: '1549399905-5d1bad747576', designBook: '1676282831194-f7dcd46eafef',
+}
+/** A closer crop of the same photo, for a product's detail view. */
+export const zoom = (id: string, w = 800, h?: number, z = 2.2, x = 0.5, y = 0.5) =>
+  `${cdn(id, w, h)}&crop=focalpoint&fp-x=${x}&fp-y=${y}&fp-z=${z}`
+/** The same face for the same name everywhere in the demos. */
+const WHO: Record<string, number> = {
+  'Ada Lovelace': 0, 'Maya Chen': 2, 'Jonas Weber': 3, 'Priya Nair': 12, 'Kofi Mensah': 9, 'Tom Hardy': 5, 'Aiko Tanaka': 6,
+  'Sam Ortiz': 1, 'Tomás Rivera': 7, 'Aisha Bello': 13, 'Leo Martin': 1, 'Hana Sato': 11, 'Sam Okafor': 9, 'Elena Rossi': 8,
+  'Zernonia': 1, 'Lena Fischer': 10, 'Tom Okafor': 7, 'Ava Lim': 10, 'Kenji Chua': 7, 'Mia Tan': 4,
+}
+export const who = (name: string, size = 160) => (name in WHO ? faceN(WHO[name], size) : undefined)

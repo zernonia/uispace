@@ -23,7 +23,7 @@ import { createHoverPreview, type PreviewItem } from '@uiverse/core/hover-previe
       </ul>
       <div data-slot="hover-preview-card" aria-hidden="true" [attr.data-open]="state().open ? '' : undefined" [style.--preview-color]="state().current.color">
         @if (state().current.image) {
-          <img data-slot="hover-preview-image" alt draggable="false" loading="lazy" [attr.src]="state().current.image" />
+          <img data-slot="hover-preview-image" alt draggable="false" decoding="async" [attr.src]="state().current.image" />
         }
         <span data-slot="hover-preview-label">{{ state().current.title }}</span>
       </div>

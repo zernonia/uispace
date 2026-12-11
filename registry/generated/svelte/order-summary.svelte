@@ -44,7 +44,12 @@
   <ul data-slot="order-summary-lines">
     {#each view.lines as x (x.id)}
       <li data-slot="order-summary-line" style:--hue={x.hue} style:--i={x.i}>
-        <span data-slot="order-summary-thumb" aria-hidden="true">{x.initial}</span>
+        <span data-slot="order-summary-thumb" aria-hidden="true">
+          {#if x.image}
+            <img data-slot="order-summary-image" alt="" draggable="false" decoding="async" src={x.image} />
+          {/if}
+          {x.initial}
+        </span>
         <span data-slot="order-summary-what"><b>{x.name}</b><small>{x.variant}</small></span>
         <span data-slot="order-summary-qty" role="group" aria-label={'Quantity of ' + x.name}>
           <button type="button" aria-label="Fewer" disabled={x.one} onclick={() => controller.dec(x.id)}>−</button>

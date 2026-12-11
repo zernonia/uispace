@@ -2,7 +2,7 @@
 // one after another when the section scrolls in.
 import { define } from '../define'
 
-export interface Person { id: string; name: string; role: string; bio: string; location?: string; hue?: number }
+export interface Person { id: string; name: string; role: string; bio: string; location?: string; hue?: number; /** A portrait. */ avatar?: string }
 type Options = { heading: string; subheading?: string; people: Person[] }
 
 export function createTeamMembers(options: Options) {

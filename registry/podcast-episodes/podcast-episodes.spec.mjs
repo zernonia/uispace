@@ -1,4 +1,4 @@
-import { defineComponent, el, text, each } from '../spec.mjs'
+import { defineComponent, el, text, each, when } from '../spec.mjs'
 
 const play = (e) => el('button', { type: 'button', 'data-slot': 'podcast-episodes-play', ':aria-pressed': `${e}.on ? 'true' : 'false'`, ':aria-label': `${e}.label`, '@click': `controller.toggle(${e}.id)` }, [el('i', { 'aria-hidden': 'true' })])
 const eq = el('span', { 'data-slot': 'podcast-episodes-eq', 'aria-hidden': 'true' }, [el('i'), el('i'), el('i'), el('i')])
@@ -20,7 +20,7 @@ export default defineComponent({
   template: el('section', { 'data-slot': 'podcast-episodes', 'data-block': '', ref: 'root', ':data-visible': "state.visible ? '' : undefined" }, [
     el('header', { 'data-slot': 'podcast-episodes-head' }, [el('p', { 'data-slot': 'block-eyebrow' }, [text('state.show')]), el('h2', {}, [text('state.heading')])]),
     each('e', 'state.lead', 'e.id', el('article', { 'data-slot': 'podcast-episodes-lead', '--hue': 'e.hue', ':data-playing': "e.on ? '' : undefined" }, [
-      el('div', { 'data-slot': 'podcast-episodes-cover' }, [el('b', {}, [text('e.number')]), eq]),
+      el('div', { 'data-slot': 'podcast-episodes-cover' }, [when('e.image', el('img', { 'data-slot': 'podcast-episodes-image', ':src': 'e.image', alt: '', draggable: 'false', decoding: 'async' })), el('b', {}, [text('e.number')]), eq]),
       el('div', { 'data-slot': 'podcast-episodes-body' }, [
         el('small', {}, [text('e.no'), ' · ', text('e.date')]),
         el('h3', {}, [text('e.title')]),
@@ -30,7 +30,7 @@ export default defineComponent({
     ])),
     el('ol', { 'data-slot': 'podcast-episodes-list' }, [
       each('e', 'state.rest', 'e.id', el('li', { '--hue': 'e.hue', '--i': 'e.i', ':data-playing': "e.on ? '' : undefined" }, [
-        el('div', { 'data-slot': 'podcast-episodes-thumb' }, [el('b', {}, [text('e.number')]), eq]),
+        el('div', { 'data-slot': 'podcast-episodes-thumb' }, [when('e.image', el('img', { 'data-slot': 'podcast-episodes-image', ':src': 'e.image', alt: '', draggable: 'false', decoding: 'async' })), el('b', {}, [text('e.number')]), eq]),
         el('div', { 'data-slot': 'podcast-episodes-row' }, [
           el('b', {}, [text('e.title')]),
           el('small', {}, [text('e.date'), ' · ', text('e.time')]),

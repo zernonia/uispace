@@ -30,7 +30,7 @@ onBeforeUnmount(() => {
       </li>
     </ul>
     <div data-slot="hover-preview-card" aria-hidden="true" :data-open="state.open ? '' : undefined" :style="{ '--preview-color': state.current.color }">
-      <img v-if="state.current.image" data-slot="hover-preview-image" alt="" draggable="false" loading="lazy" :src="state.current.image" />
+      <img v-if="state.current.image" data-slot="hover-preview-image" alt="" draggable="false" decoding="async" :src="state.current.image" />
       <span data-slot="hover-preview-label">{{ state.current.title }}</span>
     </div>
   </div>

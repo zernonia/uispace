@@ -2,7 +2,7 @@
 // archiving folds a message away, and on a narrow screen the message slides over the list.
 import { define } from '../define'
 
-export interface Mail { id: string; from: string; email?: string; subject: string; preview: string; body?: string; time: string; unread?: boolean; starred?: boolean; label?: string }
+export interface Mail { id: string; from: string; email?: string; subject: string; preview: string; body?: string; time: string; unread?: boolean; starred?: boolean; label?: string; /** A photo of the sender. */ avatar?: string }
 type Options = { mails: Mail[]; onArchive?: (e: { id: string }) => void; onReply?: (e: { id: string }) => void }
 
 export function createInboxSplit(options: Options) {

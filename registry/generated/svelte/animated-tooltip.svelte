@@ -29,7 +29,7 @@
   {#each view.items as person (person.id)}
     <button type="button" data-slot="animated-tooltip-item" data-id={person.id} aria-label={person.name + ', ' + person.role} onfocus={() => controller.focusItem(person.id)} onblur={() => controller.focusItem(null)} style:--person-color={person.color}>
       {#if person.image}
-        <img data-slot="animated-tooltip-image" alt="" draggable="false" loading="lazy" src={person.image} />
+        <img data-slot="animated-tooltip-image" alt="" draggable="false" decoding="async" src={person.image} />
       {/if}
       {person.initials}
       {#if view.hovered === person.id}

@@ -81,7 +81,13 @@
       <ul>
         {#each view.lines as x (x.id)}
           <li style:--i={x.i} style:--hue={x.hue}>
-            <span data-slot="checkout-summary-thumb" aria-hidden="true">{x.mark}<small>{x.qty}</small></span>
+            <span data-slot="checkout-summary-thumb" aria-hidden="true">
+              {#if x.image}
+                <img data-slot="checkout-summary-image" alt="" draggable="false" decoding="async" src={x.image} />
+              {/if}
+              {x.mark}
+              <small>{x.qty}</small>
+            </span>
             <span><b>{x.name}</b><small>{x.variant}</small></span>
             <span>{x.money}</span>
           </li>

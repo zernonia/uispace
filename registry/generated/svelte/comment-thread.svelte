@@ -33,7 +33,7 @@
       <article data-slot="comment-thread-comment">
         <span data-slot="comment-thread-avatar" aria-hidden="true" style:--hue={c.hue}>
           {#if c.avatar}
-            <img data-slot="comment-thread-photo" alt="" draggable="false" loading="lazy" src={c.avatar} />
+            <img data-slot="comment-thread-photo" alt="" draggable="false" decoding="async" src={c.avatar} />
           {/if}
           {c.initials}
         </span>
@@ -55,7 +55,7 @@
               <article data-slot="comment-thread-comment">
                 <span data-slot="comment-thread-avatar" aria-hidden="true" style:--hue={r.hue}>
                   {#if r.avatar}
-                    <img data-slot="comment-thread-photo" alt="" draggable="false" loading="lazy" src={r.avatar} />
+                    <img data-slot="comment-thread-photo" alt="" draggable="false" decoding="async" src={r.avatar} />
                   {/if}
                   {r.initials}
                 </span>

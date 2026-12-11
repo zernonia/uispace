@@ -34,7 +34,7 @@ export function Coverflow(props: CoverflowProps) {
           {(item$: () => any) => (
             <div data-slot="coverflow-item" data-id={item$().id} aria-label={item$().title} style={{ '--coverflow-color': item$().color }}>
               <Show when={item$().image}>
-                <img data-slot="coverflow-image" alt="" draggable="false" loading="lazy" src={item$().image} />
+                <img data-slot="coverflow-image" alt="" draggable="false" decoding="async" src={item$().image} />
               </Show>
               <span data-slot="coverflow-title">{item$().title}</span>
             </div>

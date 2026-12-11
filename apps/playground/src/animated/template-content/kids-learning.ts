@@ -3,6 +3,8 @@
 import type { Choice } from '@uiverse/core/blocks/onboarding-welcome'
 import type { Resource } from '@uiverse/core/blocks/resource-library'
 import type { FooterColumn } from '@uiverse/core/blocks/footer-newsletter'
+// Photos are from Unsplash (images.unsplash.com); swap in your own.
+const photo = (id: string, w: number, h: number) => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}&h=${h}&q=75`
 
 export const nav = [{ id: 'games', label: 'Games' }, { id: 'parents', label: 'For parents' }, { id: 'schools', label: 'For schools' }]
 
@@ -20,12 +22,12 @@ export const loves: Choice[] = [
 ]
 
 export const library: Resource[] = [
-  { id: 'l1', title: 'Number bonds with the octopus', text: 'Eight arms, ten fish. Who gets fed?', kind: 'Video', minutes: 4 },
-  { id: 'l2', title: 'Times tables without tears', text: 'A guide for parents, with games for the car.', kind: 'Guide', minutes: 6 },
-  { id: 'l3', title: 'Printable pattern cards', text: 'Thirty cards for the kitchen table.', kind: 'Template' },
-  { id: 'l4', title: 'Fractions with pizza', text: 'A live lesson, with real pizza at the end.', kind: 'Webinar', minutes: 30 },
-  { id: 'l5', title: 'Shapes hunt around the house', text: 'How many hexagons can you find?', kind: 'Guide', minutes: 3 },
-  { id: 'l6', title: 'Counting songs', text: 'Six songs that sneak in skip-counting.', kind: 'Video', minutes: 12 },
+  { id: 'l1', title: 'Number bonds with the octopus', text: 'Eight arms, ten fish. Who gets fed?', kind: 'Video', minutes: 4, image: photo('1771765767087-ce71e4a7916a', 640, 400) },
+  { id: 'l2', title: 'Times tables without tears', text: 'A guide for parents, with games for the car.', kind: 'Guide', minutes: 6, image: photo('1503676260728-1c00da094a0b', 640, 400) },
+  { id: 'l3', title: 'Printable pattern cards', text: 'Thirty cards for the kitchen table.', kind: 'Template', image: photo('1605627079912-97c3810a11a4', 640, 400) },
+  { id: 'l4', title: 'Fractions with pizza', text: 'A live lesson, with real pizza at the end.', kind: 'Webinar', minutes: 30, image: photo('1613950190144-4f2a84c75e8c', 640, 400) },
+  { id: 'l5', title: 'Shapes hunt around the house', text: 'How many hexagons can you find?', kind: 'Guide', minutes: 3, image: photo('1541692641319-981cc79ee10a', 640, 400) },
+  { id: 'l6', title: 'Counting songs', text: 'Six songs that sneak in skip-counting.', kind: 'Video', minutes: 12, image: photo('1613950190144-4f2a84c75e8c', 640, 400) },
 ]
 
 export const parents = [

@@ -20,7 +20,7 @@ export default defineComponent({
         el('ul', {}, [
           each('m', 'state.mails', 'm.id', el('li', { 'data-slot': 'inbox-split-item', '--i': 'm.i', '--hue': 'm.hue', ':data-on': "m.on ? '' : undefined", ':data-unread': "m.unread ? '' : undefined" }, [
             el('button', { type: 'button', 'data-slot': 'inbox-split-open', ':aria-current': "m.on ? 'true' : undefined", '@click': 'controller.open(m.id)' }, [
-              el('span', { 'data-slot': 'inbox-split-avatar', 'aria-hidden': 'true' }, [text('m.initials')]),
+              el('span', { 'data-slot': 'inbox-split-avatar', 'aria-hidden': 'true' }, [when('m.avatar', el('img', { 'data-slot': 'inbox-split-image', ':src': 'm.avatar', alt: '', draggable: 'false', decoding: 'async' })), text('m.initials')]),
               el('span', { 'data-slot': 'inbox-split-text' }, [
                 el('span', {}, [el('b', {}, [text('m.from')]), el('small', {}, [text('m.time')])]),
                 el('span', { 'data-slot': 'inbox-split-subject' }, [text('m.subject')]),
@@ -40,7 +40,7 @@ export default defineComponent({
             el('button', { type: 'button', 'data-slot': 'button', 'data-variant': 'solid', 'data-size': 'sm', '@click': 'controller.reply(o.id)' }, ['Reply']),
           ]),
           el('h3', {}, [text('o.subject'), when('o.label', el('em', {}, [text('o.label')]))]),
-          el('p', { 'data-slot': 'inbox-split-from' }, [el('span', { 'data-slot': 'inbox-split-avatar', 'aria-hidden': 'true' }, [text('o.initials')]), el('span', {}, [el('b', {}, [text('o.from')]), el('small', {}, [text('o.email')])]), el('small', {}, [text('o.time')])]),
+          el('p', { 'data-slot': 'inbox-split-from' }, [el('span', { 'data-slot': 'inbox-split-avatar', 'aria-hidden': 'true' }, [when('o.avatar', el('img', { 'data-slot': 'inbox-split-image', ':src': 'o.avatar', alt: '', draggable: 'false', decoding: 'async' })), text('o.initials')]), el('span', {}, [el('b', {}, [text('o.from')]), el('small', {}, [text('o.email')])]), el('small', {}, [text('o.time')])]),
           el('div', { 'data-slot': 'inbox-split-body' }, [each('t', 'o.paragraphs', 't.id', el('p', {}, [text('t.t')]))]),
         ])),
       ]),

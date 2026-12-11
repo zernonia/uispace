@@ -110,7 +110,7 @@ export class ProductCardElement extends HTMLElement {
         n6.setAttribute('data-slot', "product-card-image")
         n6.setAttribute('alt', "")
         n6.setAttribute('draggable', "false")
-        n6.setAttribute('loading', "lazy")
+        n6.setAttribute('decoding', "async")
         return { nodes: [n6], update: () => {
           attr(n6, 'src', c.image)
         } }

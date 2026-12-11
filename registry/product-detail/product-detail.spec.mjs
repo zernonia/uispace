@@ -25,11 +25,11 @@ export default defineComponent({
     el('div', { 'data-slot': 'product-detail-gallery' }, [
       el('div', { 'data-slot': 'product-detail-stage', role: 'group', 'aria-roledescription': 'carousel', 'aria-label': 'Product photos' }, [
         el('div', { 'data-slot': 'product-detail-strip', '--shift': 'state.shift' }, [
-          each('s', 'state.shots', 's.id', el('div', { 'data-slot': 'product-detail-shot', ':data-view': 's.s', ':aria-hidden': "s.on ? undefined : 'true'" }, [el('i', { 'aria-hidden': 'true' })])),
+          each('s', 'state.shots', 's.id', el('div', { 'data-slot': 'product-detail-shot', ':data-view': 's.s', ':aria-hidden': "s.on ? undefined : 'true'" }, [when('s.image', el('img', { 'data-slot': 'product-detail-image', ':src': 's.image', alt: '', draggable: 'false', decoding: 'async' })), el('i', { 'aria-hidden': 'true' })])),
         ]),
       ]),
       el('div', { 'data-slot': 'product-detail-thumbs' }, [
-        each('s', 'state.shots', 's.id', el('button', { type: 'button', ':data-view': 's.s', ':aria-current': "s.on ? 'true' : undefined", ':aria-label': 's.label', '@click': 'controller.shot(s.i)' }, [el('i', { 'aria-hidden': 'true' })])),
+        each('s', 'state.shots', 's.id', el('button', { type: 'button', ':data-view': 's.s', ':aria-current': "s.on ? 'true' : undefined", ':aria-label': 's.label', '@click': 'controller.shot(s.i)' }, [when('s.image', el('img', { 'data-slot': 'product-detail-image', ':src': 's.image', alt: '', draggable: 'false', decoding: 'async' })), el('i', { 'aria-hidden': 'true' })])),
       ]),
     ]),
     el('div', { 'data-slot': 'product-detail-info' }, [

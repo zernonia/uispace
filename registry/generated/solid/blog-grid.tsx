@@ -1,6 +1,6 @@
 // Generated from registry/blog-grid/blog-grid.spec.mjs: edit the spec, then run `pnpm generate`.
 // Blog posts in a grid with category chips: choosing one lets the other posts go and the rest settle in.
-import { createEffect, createSignal, For, onSettled } from 'solid-js'
+import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
 import type { JSX } from '@solidjs/web'
 import { createBlogGrid, type Post } from '@uiverse/core/blocks/blog-grid'
 
@@ -50,7 +50,12 @@ export function BlogGrid(props: BlogGridProps) {
         <For each={state().cards} keyed={(p: any) => p.id}>
           {(p$: () => any) => (
             <li data-slot="blog-grid-card" style={{ '--i': p$().index, '--hue': p$().hue }}>
-              <div data-slot="blog-grid-cover" aria-hidden="true"><span>{p$().category}</span></div>
+              <div data-slot="blog-grid-cover" aria-hidden="true">
+                <Show when={p$().image}>
+                  <img data-slot="blog-grid-image" alt="" draggable="false" decoding="async" src={p$().image} />
+                </Show>
+                <span>{p$().category}</span>
+              </div>
               <div data-slot="blog-grid-body">
                 <p data-slot="blog-grid-meta">{p$().when}{' · '}{p$().read}</p>
                 <h3>

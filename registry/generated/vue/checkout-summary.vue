@@ -73,7 +73,11 @@ onBeforeUnmount(() => {
         <h3>Your order</h3>
         <ul>
           <li v-for="x in state.lines" :key="x.id" :style="{ '--i': x.i, '--hue': x.hue }">
-            <span data-slot="checkout-summary-thumb" aria-hidden="true">{{ x.mark }}<small>{{ x.qty }}</small></span>
+            <span data-slot="checkout-summary-thumb" aria-hidden="true">
+              <img v-if="x.image" data-slot="checkout-summary-image" alt="" draggable="false" decoding="async" :src="x.image" />
+              {{ x.mark }}
+              <small>{{ x.qty }}</small>
+            </span>
             <span><b>{{ x.name }}</b><small>{{ x.variant }}</small></span>
             <span>{{ x.money }}</span>
           </li>

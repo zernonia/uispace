@@ -17,7 +17,8 @@ export function createHeroWaitlist(options: Options) {
       const count = (p.count ?? 0) + (l.joined ? 1 : 0)
       return {
         heading: p.heading ?? '', subheading: p.subheading ?? '', badge: p.badge ?? '', button: p.button ?? '',
-        avatars: (p.avatars ?? []).slice(0, 5).map((a, i) => ({ id: `${i}${a}`, text: a, i, hue: (i * 67 + 20) % 360 })),
+        // An avatar is initials, or a photo's URL.
+        avatars: (p.avatars ?? []).slice(0, 5).map((a, i) => { const img = /^(https?:)?\/\//.test(a) || a.startsWith('/') ? a : ''; return { id: `${i}${a}`, text: img ? '' : a, img, i, hue: (i * 67 + 20) % 360 } }),
         people: `${new Intl.NumberFormat('en').format(count)} people already joined`,
         error: l.error, joined: l.joined, email: l.email, position: `#${new Intl.NumberFormat('en').format(l.position)}`, rawPosition: l.position,
       }

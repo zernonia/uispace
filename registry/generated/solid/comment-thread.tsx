@@ -35,7 +35,7 @@ export function CommentThread(props: CommentThreadProps) {
             <article data-slot="comment-thread-comment">
               <span data-slot="comment-thread-avatar" aria-hidden="true" style={{ '--hue': c$().hue }}>
                 <Show when={c$().avatar}>
-                  <img data-slot="comment-thread-photo" alt="" draggable="false" loading="lazy" src={c$().avatar} />
+                  <img data-slot="comment-thread-photo" alt="" draggable="false" decoding="async" src={c$().avatar} />
                 </Show>
                 {c$().initials}
               </span>
@@ -58,7 +58,7 @@ export function CommentThread(props: CommentThreadProps) {
                       <article data-slot="comment-thread-comment">
                         <span data-slot="comment-thread-avatar" aria-hidden="true" style={{ '--hue': r$().hue }}>
                           <Show when={r$().avatar}>
-                            <img data-slot="comment-thread-photo" alt="" draggable="false" loading="lazy" src={r$().avatar} />
+                            <img data-slot="comment-thread-photo" alt="" draggable="false" decoding="async" src={r$().avatar} />
                           </Show>
                           {r$().initials}
                         </span>

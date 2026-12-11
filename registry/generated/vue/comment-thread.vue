@@ -28,7 +28,7 @@ onBeforeUnmount(() => {
     <li v-for="c in state.comments" :key="c.id" data-slot="comment-thread-item" :style="{ '--i': c.i }">
       <article data-slot="comment-thread-comment">
         <span data-slot="comment-thread-avatar" aria-hidden="true" :style="{ '--hue': c.hue }">
-          <img v-if="c.avatar" data-slot="comment-thread-photo" alt="" draggable="false" loading="lazy" :src="c.avatar" />
+          <img v-if="c.avatar" data-slot="comment-thread-photo" alt="" draggable="false" decoding="async" :src="c.avatar" />
           {{ c.initials }}
         </span>
         <div data-slot="comment-thread-body">
@@ -44,7 +44,7 @@ onBeforeUnmount(() => {
         <li v-for="r in c.replies" :key="r.id" data-slot="comment-thread-item" :style="{ '--i': r.i }">
           <article data-slot="comment-thread-comment">
             <span data-slot="comment-thread-avatar" aria-hidden="true" :style="{ '--hue': r.hue }">
-              <img v-if="r.avatar" data-slot="comment-thread-photo" alt="" draggable="false" loading="lazy" :src="r.avatar" />
+              <img v-if="r.avatar" data-slot="comment-thread-photo" alt="" draggable="false" decoding="async" :src="r.avatar" />
               {{ r.initials }}
             </span>
             <div data-slot="comment-thread-body">

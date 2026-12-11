@@ -32,7 +32,7 @@
     {#each view.items as item (item.id)}
       <div data-slot="coverflow-item" data-id={item.id} aria-label={item.title} style:--coverflow-color={item.color}>
         {#if item.image}
-          <img data-slot="coverflow-image" alt="" draggable="false" loading="lazy" src={item.image} />
+          <img data-slot="coverflow-image" alt="" draggable="false" decoding="async" src={item.image} />
         {/if}
         <span data-slot="coverflow-title">{item.title}</span>
       </div>

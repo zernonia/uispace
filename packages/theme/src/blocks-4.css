@@ -4691,4 +4691,26 @@
       transition-delay: 0ms !important;
     }
   }
+
+  /* Photos: a block's cover, thumbnail or avatar can hold an <img>. It fills the box beneath the box's
+     own labels and controls; the colour and initials show until it loads. */
+  :is([data-slot="blog-featured-image"], [data-slot="blog-grid-image"], [data-slot="checkout-summary-image"], [data-slot="order-summary-image"], [data-slot="podcast-episodes-image"], [data-slot="product-grid-image"], [data-slot="resource-library-image"], [data-slot="team-members-image"], [data-slot="team-grid-image"], [data-slot="testimonials-carousel-image"], [data-slot="testimonials-grid-image"], [data-slot="testimonials-marquee-image"], [data-slot="inbox-split-image"], [data-slot="dashboard-activity-image"], [data-slot="settings-profile-image"], [data-slot="hero-waitlist-image"], [data-slot="product-detail-image"]) {
+    position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; object-fit: cover;
+    border-radius: inherit; pointer-events: none; user-select: none;
+  }
+  :is([data-slot="blog-featured-cover"], [data-slot="blog-featured-thumb"], [data-slot="blog-grid-cover"], [data-slot="checkout-summary-thumb"], [data-slot="order-summary-thumb"], [data-slot="podcast-episodes-cover"], [data-slot="podcast-episodes-thumb"], [data-slot="product-grid-media"], [data-slot="resource-library-art"], [data-slot="product-detail-shot"], [data-slot="team-members-photo"], [data-slot="team-grid-avatar"], [data-slot="testimonials-carousel-avatar"], [data-slot="testimonials-grid-avatar"], [data-slot="testimonials-marquee-avatar"], [data-slot="inbox-split-avatar"], [data-slot="dashboard-activity-avatar"], [data-slot="settings-profile-face"]):has(> img) { overflow: hidden; isolation: isolate; }
+  :is([data-slot="blog-featured-cover"], [data-slot="blog-featured-thumb"], [data-slot="blog-grid-cover"], [data-slot="checkout-summary-thumb"], [data-slot="order-summary-thumb"], [data-slot="podcast-episodes-cover"], [data-slot="podcast-episodes-thumb"], [data-slot="product-grid-media"], [data-slot="resource-library-art"], [data-slot="product-detail-shot"]):has(> img):not(:is([data-slot="product-grid-media"], [data-slot="product-detail-shot"])) { position: relative; }
+  :is([data-slot="blog-featured-cover"], [data-slot="blog-featured-thumb"], [data-slot="blog-grid-cover"], [data-slot="checkout-summary-thumb"], [data-slot="order-summary-thumb"], [data-slot="podcast-episodes-cover"], [data-slot="podcast-episodes-thumb"], [data-slot="product-grid-media"], [data-slot="resource-library-art"], [data-slot="product-detail-shot"]):has(> img) > :is(span, b):not([data-slot]) { text-shadow: 0 1px 2px rgb(0 0 0 / 0.5), 0 2px 14px rgb(0 0 0 / 0.4); }
+  /* The shapes drawn for the colour fallback step aside for the photo, and so do the initials. */
+  :is([data-slot="blog-featured-cover"], [data-slot="product-grid-media"], [data-slot="resource-library-art"], [data-slot="product-detail-shot"]):has(> img) > i:not([data-slot]) { display: none; }
+  :is([data-slot="team-members-photo"], [data-slot="team-grid-avatar"], [data-slot="testimonials-carousel-avatar"], [data-slot="testimonials-grid-avatar"], [data-slot="testimonials-marquee-avatar"], [data-slot="inbox-split-avatar"], [data-slot="dashboard-activity-avatar"], [data-slot="settings-profile-face"]):has(> img) { position: relative; color: transparent; text-shadow: none; }
+  :is([data-slot="team-members-photo"], [data-slot="team-grid-avatar"], [data-slot="testimonials-carousel-avatar"], [data-slot="testimonials-grid-avatar"], [data-slot="testimonials-marquee-avatar"], [data-slot="inbox-split-avatar"], [data-slot="dashboard-activity-avatar"], [data-slot="settings-profile-face"]):has(> img) > :not(img) { display: none; }
+  :is([data-slot="checkout-summary-thumb"], [data-slot="order-summary-thumb"]):has(> img) { color: transparent; }
+  /* The quantity badge sits over the thumbnail's corner, so that box keeps overflow visible. */
+  [data-slot="checkout-summary-thumb"]:has(> img) { overflow: visible; }
+  [data-slot="blog-featured-author"] > span:has(> img) { position: relative; overflow: hidden; color: transparent; }
+  [data-slot="blog-featured-avatar"] { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: inherit; }
+  [data-slot="hero-waitlist-avatars"] > i:has(> img) { overflow: hidden; isolation: isolate; }
+  [data-slot="product-detail-thumbs"] > button:has(> img) { position: relative; overflow: hidden; }
+  [data-slot="product-detail-thumbs"] > button:has(> img) > i { display: none; }
 }

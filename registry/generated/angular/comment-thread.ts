@@ -16,7 +16,7 @@ import { createCommentThread, type ThreadComment } from '@uiverse/core/comment-t
           <article data-slot="comment-thread-comment">
             <span data-slot="comment-thread-avatar" aria-hidden="true" [style.--hue]="c.hue">
               @if (c.avatar) {
-                <img data-slot="comment-thread-photo" alt draggable="false" loading="lazy" [attr.src]="c.avatar" />
+                <img data-slot="comment-thread-photo" alt draggable="false" decoding="async" [attr.src]="c.avatar" />
               }
               {{ c.initials }}
             </span>
@@ -38,7 +38,7 @@ import { createCommentThread, type ThreadComment } from '@uiverse/core/comment-t
                   <article data-slot="comment-thread-comment">
                     <span data-slot="comment-thread-avatar" aria-hidden="true" [style.--hue]="r.hue">
                       @if (r.avatar) {
-                        <img data-slot="comment-thread-photo" alt draggable="false" loading="lazy" [attr.src]="r.avatar" />
+                        <img data-slot="comment-thread-photo" alt draggable="false" decoding="async" [attr.src]="r.avatar" />
                       }
                       {{ r.initials }}
                     </span>

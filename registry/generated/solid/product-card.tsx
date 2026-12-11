@@ -59,7 +59,7 @@ export function ProductCard(props: ProductCardProps) {
             {(c$: () => any) => (
               <span data-slot="product-card-shot" style={{ '--hue': c$().hue }}>
                 <Show when={c$().image}>
-                  <img data-slot="product-card-image" alt="" draggable="false" loading="lazy" src={c$().image} />
+                  <img data-slot="product-card-image" alt="" draggable="false" decoding="async" src={c$().image} />
                 </Show>
                 <i></i>
               </span>

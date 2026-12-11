@@ -63,6 +63,9 @@ export function ProductGrid(props: ProductGridProps) {
           {(x$: () => any) => (
             <li data-slot="product-grid-card" style={{ '--i': x$().i, '--hue': x$().hue }}>
               <div data-slot="product-grid-media">
+                <Show when={x$().image}>
+                  <img data-slot="product-grid-image" alt="" draggable="false" decoding="async" src={x$().image} />
+                </Show>
                 <i aria-hidden="true"></i>
                 <Show when={x$().badge}>
                   <span data-slot="product-grid-badge">{x$().badge}</span>

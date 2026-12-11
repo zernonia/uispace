@@ -14,7 +14,7 @@ import { createAnimatedTooltip, type TooltipPerson } from '@uiverse/core/animate
       @for (person of state().items; track person.id) {
         <button type="button" data-slot="animated-tooltip-item" [attr.data-id]="person.id" [attr.aria-label]="person.name + ', ' + person.role" (focus)="controller.focusItem(person.id)" (blur)="controller.focusItem(null)" [style.--person-color]="person.color">
           @if (person.image) {
-            <img data-slot="animated-tooltip-image" alt draggable="false" loading="lazy" [attr.src]="person.image" />
+            <img data-slot="animated-tooltip-image" alt draggable="false" decoding="async" [attr.src]="person.image" />
           }
           {{ person.initials }}
           @if (state().hovered === person.id) {

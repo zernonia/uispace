@@ -23,7 +23,7 @@ export default defineComponent({
       each('q', 'state.items', 'q.id', el('figure', { 'data-slot': 'testimonials-carousel-slide', role: 'group', 'aria-roledescription': 'slide', ':aria-label': 'q.label', ':data-active': "q.active ? '' : undefined" }, [
         el('blockquote', {}, [el('p', {}, [text('q.quote')])]),
         el('figcaption', {}, [
-          el('span', { 'data-slot': 'testimonials-carousel-avatar', 'aria-hidden': 'true' }, [text('q.initials')]),
+          el('span', { 'data-slot': 'testimonials-carousel-avatar', 'aria-hidden': 'true' }, [when('q.avatar', el('img', { 'data-slot': 'testimonials-carousel-image', ':src': 'q.avatar', alt: '', draggable: 'false', decoding: 'async' })), text('q.initials')]),
           el('span', {}, [el('strong', {}, [text('q.name')]), el('span', {}, [text('q.role')])]),
         ]),
       ])),

@@ -6,6 +6,8 @@ import type { CompareRow } from '@uiverse/core/blocks/features-compare'
 import type { Review } from '@uiverse/core/blocks/reviews-summary'
 import type { CheckoutLine, Delivery } from '@uiverse/core/blocks/checkout-summary'
 import type { FooterColumn } from '@uiverse/core/blocks/footer-newsletter'
+// Photos are from Unsplash (images.unsplash.com); swap in your own.
+const photo = (id: string, w: number, h: number) => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}&h=${h}&q=75`
 
 export const menus: MegaMenu[] = [
   { id: 'boards', label: 'Boards', items: [
@@ -22,12 +24,12 @@ export const menus: MegaMenu[] = [
 export const points = ['Hot-swap: change switches without solder', 'Aluminium case, gasket mounted', 'Wired, 2.4 GHz and Bluetooth']
 
 export const boards: ShopItem[] = [
-  { id: 'b1', name: 'K65 Midnight', price: 189, category: 'Boards', hue: 230, badge: 'New', rating: 4.9 },
-  { id: 'b2', name: 'K75 Sand', price: 219, category: 'Boards', hue: 60, rating: 4.8 },
-  { id: 'b3', name: 'Split Moss', price: 249, category: 'Boards', hue: 140, rating: 4.9 },
-  { id: 'b4', name: 'Cream linears ×70', price: 39, category: 'Switches', hue: 50, rating: 4.7 },
-  { id: 'b5', name: 'Arctic keycap set', price: 79, category: 'Keycaps', hue: 200, badge: 'Restocked' },
-  { id: 'b6', name: 'Coiled cable', price: 29, category: 'Cables', hue: 330 },
+  { id: 'b1', name: 'K65 Midnight', price: 189, category: 'Boards', hue: 230, badge: 'New', rating: 4.9, image: photo('1589578228447-e1a4e481c6c8', 640, 800) },
+  { id: 'b2', name: 'K75 Sand', price: 219, category: 'Boards', hue: 60, rating: 4.8, image: photo('1760708551859-6559dc9640b8', 640, 800) },
+  { id: 'b3', name: 'Split Moss', price: 249, category: 'Boards', hue: 140, rating: 4.9, image: photo('1595044426077-d36d9236d54a', 640, 800) },
+  { id: 'b4', name: 'Cream linears ×70', price: 39, category: 'Switches', hue: 50, rating: 4.7, image: photo('1625130694338-4110ba634e59', 640, 800) },
+  { id: 'b5', name: 'Arctic keycap set', price: 79, category: 'Keycaps', hue: 200, badge: 'Restocked', image: photo('1601445638532-3c6f6c3aa1d6', 640, 800) },
+  { id: 'b6', name: 'Coiled cable', price: 29, category: 'Cables', hue: 330, image: photo('1618384887929-16ec33fab9ef', 640, 800) },
 ]
 
 export const versus: CompareRow[] = [
@@ -45,8 +47,8 @@ export const reviews: Review[] = [
 ]
 
 export const cart: CheckoutLine[] = [
-  { id: 'l1', name: 'K65 Midnight', variant: 'Cream linears · ANSI', price: 189, qty: 1, hue: 230 },
-  { id: 'l2', name: 'Coiled cable', variant: 'Aviator · Purple', price: 29, qty: 1, hue: 330 },
+  { id: 'l1', name: 'K65 Midnight', variant: 'Cream linears · ANSI', price: 189, qty: 1, hue: 230, image: photo('1589578228447-e1a4e481c6c8', 160, 160) },
+  { id: 'l2', name: 'Coiled cable', variant: 'Aviator · Purple', price: 29, qty: 1, hue: 330, image: photo('1618384887929-16ec33fab9ef', 160, 160) },
 ]
 
 export const shipping: Delivery[] = [

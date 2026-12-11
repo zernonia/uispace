@@ -109,7 +109,7 @@ export class CommitListElement extends HTMLElement {
           n26.setAttribute('data-slot', "commit-list-photo")
           n26.setAttribute('alt', "")
           n26.setAttribute('draggable', "false")
-          n26.setAttribute('loading', "lazy")
+          n26.setAttribute('decoding', "async")
           return { nodes: [n26], update: () => {
             attr(n26, 'src', c.avatar)
           } }

@@ -2,6 +2,8 @@
 import type { MegaMenu } from '@uiverse/core/blocks/navbar-mega'
 import type { ListFeature } from '@uiverse/core/blocks/features-list'
 import type { FeaturedPost } from '@uiverse/core/blocks/blog-featured'
+// Photos are from Unsplash (images.unsplash.com); swap in your own.
+const photo = (id: string, w: number, h: number) => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}&h=${h}&q=75`
 
 export const menus: MegaMenu[] = [
   { id: 'engine', label: 'Engine', items: [
@@ -32,9 +34,9 @@ export const integrations = [
 ]
 
 export const showcase: FeaturedPost[] = [
-  { id: 's1', title: 'Moss Garden, a browser game played by 2 million', excerpt: 'Two people, nine months, and a renderer that runs on school Chromebooks.', category: 'Showcase', date: 'Dec 3', minutes: 8, author: 'Facet team', hue: 140 },
-  { id: 's2', title: 'Facet 2.0: compute shaders for everyone', excerpt: 'GPU particles, clustered lights and a 30% smaller core.', category: 'Release', date: 'Nov 19', minutes: 6, author: 'Iris Lam', hue: 260 },
-  { id: 's3', title: 'Jam #31 winners: “Tiny Planets”', excerpt: 'Seventy entries, one very small world each.', category: 'Jam', date: 'Nov 2', minutes: 4, author: 'Facet team', hue: 330 },
+  { id: 's1', title: 'Moss Garden, a browser game played by 2 million', excerpt: 'Two people, nine months, and a renderer that runs on school Chromebooks.', category: 'Showcase', date: 'Dec 3', minutes: 8, author: 'Facet team', hue: 140, image: photo('1604038706886-0befcbbb273c', 900, 560) },
+  { id: 's2', title: 'Facet 2.0: compute shaders for everyone', excerpt: 'GPU particles, clustered lights and a 30% smaller core.', category: 'Release', date: 'Nov 19', minutes: 6, author: 'Iris Lam', hue: 260, image: photo('1672872476232-da16b45c9001', 900, 560) },
+  { id: 's3', title: 'Jam #31 winners: “Tiny Planets”', excerpt: 'Seventy entries, one very small world each.', category: 'Jam', date: 'Nov 2', minutes: 4, author: 'Facet team', hue: 330, image: photo('1614730321146-b6fa6a46bcb4', 900, 560) },
 ]
 
 export const plans = [

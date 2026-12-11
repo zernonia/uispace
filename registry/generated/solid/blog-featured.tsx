@@ -1,6 +1,6 @@
 // Generated from registry/blog-featured/blog-featured.spec.mjs: edit the spec, then run `pnpm generate`.
 // A blog front page: one post featured large beside the next few; choosing a side post brings it to the front with a cross-fade.
-import { createEffect, createSignal, For, onSettled } from 'solid-js'
+import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
 import type { JSX } from '@solidjs/web'
 import { createBlogFeatured, type FeaturedPost } from '@uiverse/core/blocks/blog-featured'
 
@@ -40,14 +40,26 @@ export function BlogFeatured(props: BlogFeaturedProps) {
         <For each={state().lead} keyed={(p: any) => p.id}>
           {(p$: () => any) => (
             <article data-slot="blog-featured-lead" style={{ '--hue': p$().hue }}>
-              <div data-slot="blog-featured-cover" aria-hidden="true"><i></i><i></i><span>{p$().category}</span></div>
+              <div data-slot="blog-featured-cover" aria-hidden="true">
+                <Show when={p$().image}>
+                  <img data-slot="blog-featured-image" alt="" draggable="false" decoding="async" src={p$().image} />
+                </Show>
+                <i></i>
+                <i></i>
+                <span>{p$().category}</span>
+              </div>
               <p data-slot="blog-featured-meta">{p$().category}{' · '}{p$().date}{' · '}{p$().read}</p>
               <h3>
                 <button type="button" data-slot="blog-featured-link" onClick={() => controller.open(p$().id)}>{p$().title}</button>
               </h3>
               <p>{p$().excerpt}</p>
               <p data-slot="blog-featured-author">
-                <span aria-hidden="true">{p$().initials}</span>
+                <span aria-hidden="true">
+                  <Show when={p$().avatar}>
+                    <img data-slot="blog-featured-avatar" alt="" draggable="false" decoding="async" src={p$().avatar} />
+                  </Show>
+                  {p$().initials}
+                </span>
                 {p$().author}
               </p>
             </article>
@@ -58,7 +70,11 @@ export function BlogFeatured(props: BlogFeaturedProps) {
             {(p$: () => any) => (
               <li style={{ '--hue': p$().hue, '--i': p$().i }}>
                 <button type="button" data-slot="blog-featured-item" onClick={() => controller.feature(p$().id)}>
-                  <span data-slot="blog-featured-thumb" aria-hidden="true"></span>
+                  <span data-slot="blog-featured-thumb" aria-hidden="true">
+                    <Show when={p$().image}>
+                      <img data-slot="blog-featured-image" alt="" draggable="false" decoding="async" src={p$().image} />
+                    </Show>
+                  </span>
                   <span>
                     <small>{p$().category}{' · '}{p$().read}</small>
                     <b>{p$().title}</b>

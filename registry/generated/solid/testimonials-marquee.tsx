@@ -1,6 +1,6 @@
 // Generated from registry/testimonials-marquee/testimonials-marquee.spec.mjs: edit the spec, then run `pnpm generate`.
 // Testimonials in two rows drifting in opposite directions; hovering a row eases it to a stop so a quote can be read.
-import { createEffect, createSignal, For, onSettled } from 'solid-js'
+import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
 import type { JSX } from '@solidjs/web'
 import { createTestimonialsMarquee, type Testimonial } from '@uiverse/core/blocks/testimonials-marquee'
 
@@ -40,7 +40,12 @@ export function TestimonialsMarquee(props: TestimonialsMarqueeProps) {
                   <li data-slot="testimonials-marquee-card" aria-hidden={t$().copy ? 'true' : undefined}>
                     <blockquote>{t$().quote}</blockquote>
                     <footer>
-                      <span data-slot="testimonials-marquee-avatar" aria-hidden="true">{t$().initials}</span>
+                      <span data-slot="testimonials-marquee-avatar" aria-hidden="true">
+                        <Show when={t$().avatar}>
+                          <img data-slot="testimonials-marquee-image" alt="" draggable="false" decoding="async" src={t$().avatar} />
+                        </Show>
+                        {t$().initials}
+                      </span>
                       <span><b>{t$().name}</b><small>{t$().role}</small></span>
                     </footer>
                   </li>

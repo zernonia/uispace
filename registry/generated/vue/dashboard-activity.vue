@@ -39,7 +39,10 @@ onBeforeUnmount(() => {
       </dl>
       <ul data-slot="dashboard-activity-feed" aria-live="polite">
         <li v-for="a in state.items" :key="a.id" data-slot="dashboard-activity-item" :data-kind="a.kind" :data-fresh="a.fresh ? '' : undefined" :style="{ '--i': a.i }">
-          <span data-slot="dashboard-activity-avatar" aria-hidden="true">{{ a.initials }}</span>
+          <span data-slot="dashboard-activity-avatar" aria-hidden="true">
+            <img v-if="a.avatar" data-slot="dashboard-activity-image" alt="" draggable="false" decoding="async" :src="a.avatar" />
+            {{ a.initials }}
+          </span>
           <p><b>{{ a.who }}</b> {{ a.action }} <b>{{ a.target }}</b></p>
           <small>{{ a.time }}</small>
         </li>

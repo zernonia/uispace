@@ -46,7 +46,12 @@
   <ul data-slot="blog-grid-list">
     {#each view.cards as p (p.id)}
       <li data-slot="blog-grid-card" style:--i={p.index} style:--hue={p.hue}>
-        <div data-slot="blog-grid-cover" aria-hidden="true"><span>{p.category}</span></div>
+        <div data-slot="blog-grid-cover" aria-hidden="true">
+          {#if p.image}
+            <img data-slot="blog-grid-image" alt="" draggable="false" decoding="async" src={p.image} />
+          {/if}
+          <span>{p.category}</span>
+        </div>
         <div data-slot="blog-grid-body">
           <p data-slot="blog-grid-meta">{p.when} · {p.read}</p>
           <h3>

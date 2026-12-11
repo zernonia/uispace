@@ -1,4 +1,4 @@
-import { defineComponent, el, text, each } from '../spec.mjs'
+import { defineComponent, el, text, each, when } from '../spec.mjs'
 
 export default defineComponent({
   name: 'TestimonialsMarquee',
@@ -20,7 +20,7 @@ export default defineComponent({
         each('t', 'row.cards', 't.key', el('li', { 'data-slot': 'testimonials-marquee-card', ':aria-hidden': "t.copy ? 'true' : undefined" }, [
           el('blockquote', {}, [text('t.quote')]),
           el('footer', {}, [
-            el('span', { 'data-slot': 'testimonials-marquee-avatar', 'aria-hidden': 'true' }, [text('t.initials')]),
+            el('span', { 'data-slot': 'testimonials-marquee-avatar', 'aria-hidden': 'true' }, [when('t.avatar', el('img', { 'data-slot': 'testimonials-marquee-image', ':src': 't.avatar', alt: '', draggable: 'false', decoding: 'async' })), text('t.initials')]),
             el('span', {}, [el('b', {}, [text('t.name')]), el('small', {}, [text('t.role')])]),
           ]),
         ])),

@@ -55,7 +55,13 @@ import { createCheckoutSummary, type CheckoutLine, type Delivery } from '@uivers
           <ul>
             @for (x of state().lines; track x.id) {
               <li [style.--i]="x.i" [style.--hue]="x.hue">
-                <span data-slot="checkout-summary-thumb" aria-hidden="true">{{ x.mark }}<small>{{ x.qty }}</small></span>
+                <span data-slot="checkout-summary-thumb" aria-hidden="true">
+                  @if (x.image) {
+                    <img data-slot="checkout-summary-image" alt draggable="false" decoding="async" [attr.src]="x.image" />
+                  }
+                  {{ x.mark }}
+                  <small>{{ x.qty }}</small>
+                </span>
                 <span><b>{{ x.name }}</b><small>{{ x.variant }}</small></span>
                 <span>{{ x.money }}</span>
               </li>

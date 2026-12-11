@@ -18,6 +18,9 @@ import { createPodcastEpisodes, type Episode } from '@uiverse/core/blocks/podcas
       @for (e of state().lead; track e.id) {
         <article data-slot="podcast-episodes-lead" [attr.data-playing]="e.on ? '' : undefined" [style.--hue]="e.hue">
           <div data-slot="podcast-episodes-cover">
+            @if (e.image) {
+              <img data-slot="podcast-episodes-image" alt draggable="false" decoding="async" [attr.src]="e.image" />
+            }
             <b>{{ e.number }}</b>
             <span data-slot="podcast-episodes-eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
           </div>
@@ -37,6 +40,9 @@ import { createPodcastEpisodes, type Episode } from '@uiverse/core/blocks/podcas
         @for (e of state().rest; track e.id) {
           <li [attr.data-playing]="e.on ? '' : undefined" [style.--hue]="e.hue" [style.--i]="e.i">
             <div data-slot="podcast-episodes-thumb">
+              @if (e.image) {
+                <img data-slot="podcast-episodes-image" alt draggable="false" decoding="async" [attr.src]="e.image" />
+              }
               <b>{{ e.number }}</b>
               <span data-slot="podcast-episodes-eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
             </div>

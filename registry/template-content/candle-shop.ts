@@ -2,16 +2,18 @@
 import type { ShopItem } from '@uiverse/core/blocks/product-grid'
 import type { Review } from '@uiverse/core/blocks/reviews-summary'
 import type { FooterColumn } from '@uiverse/core/blocks/footer-newsletter'
+// Photos are from Unsplash (images.unsplash.com); swap in your own.
+const photo = (id: string, w: number, h: number) => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}&h=${h}&q=75`
 
 export const nav = [{ id: 'shop', label: 'Shop' }, { id: 'refills', label: 'Refills' }, { id: 'story', label: 'Our story' }]
 
 export const candles: ShopItem[] = [
-  { id: 'c1', name: 'Woodsmoke & fig', price: 32, category: 'Candles', hue: 30, badge: 'Bestseller', rating: 4.9 },
-  { id: 'c2', name: 'Cedar & black tea', price: 32, category: 'Candles', hue: 60, rating: 4.8 },
-  { id: 'c3', name: 'Winter orange', price: 28, category: 'Candles', hue: 45, badge: 'Seasonal', rating: 4.9 },
-  { id: 'c4', name: 'Sea salt & rain', price: 28, category: 'Candles', hue: 200, rating: 4.7 },
-  { id: 'c5', name: 'Refill, any scent', price: 18, category: 'Refills', hue: 20 },
-  { id: 'c6', name: 'Brass snuffer', price: 24, category: 'Tools', hue: 70 },
+  { id: 'c1', name: 'Woodsmoke & fig', price: 32, category: 'Candles', hue: 30, badge: 'Bestseller', rating: 4.9, image: photo('1612293905607-b003de9e54fb', 640, 800) },
+  { id: 'c2', name: 'Cedar & black tea', price: 32, category: 'Candles', hue: 60, rating: 4.8, image: photo('1640095889747-2090ee12fa7d', 640, 800) },
+  { id: 'c3', name: 'Winter orange', price: 28, category: 'Candles', hue: 45, badge: 'Seasonal', rating: 4.9, image: photo('1561212856-44e9bae482aa', 640, 800) },
+  { id: 'c4', name: 'Sea salt & rain', price: 28, category: 'Candles', hue: 200, rating: 4.7, image: photo('1757688525739-8d1e13daf44f', 640, 800) },
+  { id: 'c5', name: 'Refill, any scent', price: 18, category: 'Refills', hue: 20, image: photo('1537948756265-406a522f1a45', 640, 800) },
+  { id: 'c6', name: 'Brass snuffer', price: 24, category: 'Tools', hue: 70, image: photo('1537948756265-406a522f1a45', 640, 800) },
 ]
 
 export const story = [

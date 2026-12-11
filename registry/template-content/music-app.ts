@@ -5,6 +5,8 @@ import type { Episode } from '@uiverse/core/blocks/podcast-episodes'
 import type { Review } from '@uiverse/core/blocks/reviews-summary'
 import type { Platform } from '@uiverse/core/blocks/cta-download'
 import type { FooterColumn } from '@uiverse/core/blocks/footer-newsletter'
+// Photos are from Unsplash (images.unsplash.com); swap in your own.
+const photo = (id: string, w: number, h: number) => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}&h=${h}&q=75`
 
 export const screens: PhoneScreen[] = [
   { id: 'now', title: 'Now playing · Deep focus', stat: '2:41:08', label: 'Focused this week', hue: 330, bars: [40, 70, 55, 90, 65, 80, 50] },
@@ -20,10 +22,10 @@ export const features: ListFeature[] = [
 ]
 
 export const sessions: Episode[] = [
-  { id: 's1', number: 48, title: 'Rain on a tin roof, slow piano', text: 'A soft, unhurried session for the first hour of deep work. Recorded live with Ola Brandt.', minutes: 62, date: 'Today', hue: 330 },
-  { id: 's2', number: 47, title: 'Night bus, lo-fi drums', text: '', minutes: 45, date: 'Mon', hue: 280 },
-  { id: 's3', number: 46, title: 'Cello and tape hiss', text: '', minutes: 51, date: 'Sat', hue: 210 },
-  { id: 's4', number: 45, title: 'Synths for spreadsheets', text: '', minutes: 38, date: 'Thu', hue: 40 },
+  { id: 's1', number: 48, title: 'Rain on a tin roof, slow piano', text: 'A soft, unhurried session for the first hour of deep work. Recorded live with Ola Brandt.', minutes: 62, date: 'Today', hue: 330, image: photo('1459749411175-04bf5292ceea', 480, 480) },
+  { id: 's2', number: 47, title: 'Night bus, lo-fi drums', text: '', minutes: 45, date: 'Mon', hue: 280, image: photo('1470229722913-7c0e2dbbafd3', 480, 480) },
+  { id: 's3', number: 46, title: 'Cello and tape hiss', text: '', minutes: 51, date: 'Sat', hue: 210, image: photo('1514525253161-7a46d19cd819', 480, 480) },
+  { id: 's4', number: 45, title: 'Synths for spreadsheets', text: '', minutes: 38, date: 'Thu', hue: 40, image: photo('1451187580459-43490279c0fa', 480, 480) },
 ]
 
 export const reviews: Review[] = [

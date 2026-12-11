@@ -37,7 +37,10 @@ onBeforeUnmount(() => {
     </div>
     <ul data-slot="blog-grid-list">
       <li v-for="p in state.cards" :key="p.id" data-slot="blog-grid-card" :style="{ '--i': p.index, '--hue': p.hue }">
-        <div data-slot="blog-grid-cover" aria-hidden="true"><span>{{ p.category }}</span></div>
+        <div data-slot="blog-grid-cover" aria-hidden="true">
+          <img v-if="p.image" data-slot="blog-grid-image" alt="" draggable="false" decoding="async" :src="p.image" />
+          <span>{{ p.category }}</span>
+        </div>
         <div data-slot="blog-grid-body">
           <p data-slot="blog-grid-meta">{{ p.when }} · {{ p.read }}</p>
           <h3>

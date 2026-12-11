@@ -19,7 +19,7 @@ export default defineComponent({
     el('form', { 'data-slot': 'settings-profile-card', ':data-dirty': "state.dirty ? '' : undefined" }, [
       el('header', {}, [el('h2', {}, ['Profile']), el('p', {}, ['How others see you across the workspace.'])]),
       el('div', { 'data-slot': 'settings-profile-avatar' }, [
-        el('span', { 'data-slot': 'settings-profile-face', '--hue': 'state.hue', 'aria-hidden': 'true' }, [text('state.initials')]),
+        el('span', { 'data-slot': 'settings-profile-face', '--hue': 'state.hue', 'aria-hidden': 'true' }, [when('state.avatar', el('img', { 'data-slot': 'settings-profile-image', ':src': 'state.avatar', alt: '', draggable: 'false', decoding: 'async' })), text('state.initials')]),
         el('div', {}, [
           el('b', {}, [text('state.shown')]),
           el('div', { 'data-slot': 'settings-profile-hues', role: 'radiogroup', 'aria-label': 'Avatar colour' }, [

@@ -1,6 +1,7 @@
 // Generated from the spec demo: edit registry spec, then run `pnpm generate`.
 import { defineHeroWaitlist, type HeroWaitlistElement } from '@registry/web/hero-waitlist'
 import { log } from '../../components/web/log'
+import { waitlistFaces } from '../items'
 
 export function mount(root: HTMLElement) {
   defineHeroWaitlist()
@@ -11,7 +12,7 @@ export function mount(root: HTMLElement) {
     el.subheading = 'uiverse adds new blocks and templates every month. Join the list for early access and launch pricing.'
     el.badge = 'Templates are coming in January'
     el.count = 2418
-    el.avatars = ['MC', 'JW', 'PN', 'KM', 'AL']
+    el.avatars = waitlistFaces
   }
   apply()
   el.addEventListener('join', (event) => {

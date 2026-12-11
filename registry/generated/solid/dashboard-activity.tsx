@@ -1,6 +1,6 @@
 // Generated from registry/dashboard-activity/dashboard-activity.spec.mjs: edit the spec, then run `pnpm generate`.
 // A live activity feed: while Live is on, new events slide in at the top and the counters tick up; pausing holds it still.
-import { createEffect, createSignal, For, onSettled } from 'solid-js'
+import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
 import type { JSX } from '@solidjs/web'
 import { createDashboardActivity, type Activity } from '@uiverse/core/blocks/dashboard-activity'
 
@@ -52,7 +52,12 @@ export function DashboardActivity(props: DashboardActivityProps) {
           <For each={state().items} keyed={(a: any) => a.id}>
             {(a$: () => any) => (
               <li data-slot="dashboard-activity-item" data-kind={a$().kind} data-fresh={a$().fresh ? '' : undefined} style={{ '--i': a$().i }}>
-                <span data-slot="dashboard-activity-avatar" aria-hidden="true">{a$().initials}</span>
+                <span data-slot="dashboard-activity-avatar" aria-hidden="true">
+                  <Show when={a$().avatar}>
+                    <img data-slot="dashboard-activity-image" alt="" draggable="false" decoding="async" src={a$().avatar} />
+                  </Show>
+                  {a$().initials}
+                </span>
                 <p>
                   <b>{a$().who}</b>
                   {' '}

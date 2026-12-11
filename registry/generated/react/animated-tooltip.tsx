@@ -24,7 +24,7 @@ export function AnimatedTooltip(props: AnimatedTooltipProps) {
       {state.items.map((person) => (
         <button key={person.id} type="button" data-slot="animated-tooltip-item" data-id={person.id} aria-label={person.name + ', ' + person.role} onFocus={() => controller.focusItem(person.id)} onBlur={() => controller.focusItem(null)} style={{ '--person-color': person.color } as CSSProperties}>
           {person.image ? (
-            <img data-slot="animated-tooltip-image" alt="" draggable="false" loading="lazy" src={person.image} />
+            <img data-slot="animated-tooltip-image" alt="" draggable="false" decoding="async" src={person.image} />
           ) : null}
           {person.initials}
           {state.hovered === person.id ? (

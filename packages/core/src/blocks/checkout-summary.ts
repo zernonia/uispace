@@ -2,7 +2,7 @@
 // chosen delivery, then Place order turns into a drawn tick and an order number.
 import { define } from '../define'
 
-export interface CheckoutLine { id: string; name: string; variant?: string; price: number; qty: number; hue?: number }
+export interface CheckoutLine { id: string; name: string; variant?: string; price: number; qty: number; hue?: number; /** A product photo. */ image?: string }
 export interface Delivery { id: string; label: string; days: string; price: number }
 type Options = { lines: CheckoutLine[]; deliveries: Delivery[]; currency?: string; tax?: number; onPlace?: (e: { total: number; delivery: string }) => void }
 

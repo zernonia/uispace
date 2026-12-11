@@ -24,7 +24,7 @@ export default defineComponent({
               when('c.hasBody', el('button', { type: 'button', 'data-slot': 'commit-list-more', ':aria-expanded': "c.open ? 'true' : 'false'", 'aria-label': 'Show the message', '@click': 'controller.toggle(c.id)' }, ['…'])),
             ]),
             when('c.open', el('pre', { 'data-slot': 'commit-list-body' }, [text('c.body')])),
-            el('p', { 'data-slot': 'commit-list-meta' }, [el('span', { 'data-slot': 'commit-list-avatar', 'aria-hidden': 'true' }, [when('c.avatar', el('img', { 'data-slot': 'commit-list-photo', ':src': 'c.avatar', alt: '', draggable: 'false', loading: 'lazy' })), text('c.initials')]), el('b', {}, [text('c.author')]), ' committed ', text('c.time')]),
+            el('p', { 'data-slot': 'commit-list-meta' }, [el('span', { 'data-slot': 'commit-list-avatar', 'aria-hidden': 'true' }, [when('c.avatar', el('img', { 'data-slot': 'commit-list-photo', ':src': 'c.avatar', alt: '', draggable: 'false', decoding: 'async' })), text('c.initials')]), el('b', {}, [text('c.author')]), ' committed ', text('c.time')]),
           ]),
           el('span', { 'data-slot': 'commit-list-checks', ':aria-label': 'c.checksText', role: 'img' }),
           el('button', { type: 'button', 'data-slot': 'commit-list-sha', ':data-copied': "c.copied ? '' : undefined", ':aria-label': "'Copy ' + c.sha", '@click': 'controller.copy(c.sha)' }, [text('c.copyLabel')]),

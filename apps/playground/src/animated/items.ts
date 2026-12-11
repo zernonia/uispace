@@ -1,4 +1,4 @@
-import { P, photo, faceN } from './photos'
+import { P, Q, photo, faceN, who, zoom } from './photos'
 import type { SwipeDeckItem } from '@uiverse/core/swipe-deck'
 import type { AppScreen } from '@uiverse/core/blocks/hero-product'
 import type { ShowcaseItem } from '@uiverse/core/blocks/features-showcase'
@@ -346,12 +346,12 @@ export const compareRows = [
   { feature: 'Support', values: ['Community', 'Email', 'Priority'] },
 ]
 export const testimonials = [
-  { id: 't1', quote: 'We replaced three animation libraries with one. The swipe deck alone saved us a week.', name: 'Maya Chen', role: 'Design engineer, Linear-ish' },
-  { id: 't2', quote: 'The same component in our Vue app and our React app. It even feels the same.', name: 'Jonas Weber', role: 'Frontend lead, Northwind' },
-  { id: 't3', quote: 'Keyboard support on every gesture. Our accessibility audit had nothing to say.', name: 'Priya Nair', role: 'Staff engineer, Lumen' },
-  { id: 't4', quote: 'Copying a file instead of installing a black box is exactly what we wanted.', name: 'Tom Hardy', role: 'Founder, Shiplog' },
-  { id: 't5', quote: 'The blocks made our landing page. People ask how we built it.', name: 'Aiko Tanaka', role: 'Indie hacker' },
-  { id: 't6', quote: 'Springs that respect reduced motion out of the box. Thank you.', name: 'Sam Ortiz', role: 'Product designer, Kite' },
+  { id: 't1', quote: 'We replaced three animation libraries with one. The swipe deck alone saved us a week.', name: 'Maya Chen', role: 'Design engineer, Linear-ish', avatar: who('Maya Chen', 96) },
+  { id: 't2', quote: 'The same component in our Vue app and our React app. It even feels the same.', name: 'Jonas Weber', role: 'Frontend lead, Northwind', avatar: who('Jonas Weber', 96) },
+  { id: 't3', quote: 'Keyboard support on every gesture. Our accessibility audit had nothing to say.', name: 'Priya Nair', role: 'Staff engineer, Lumen', avatar: who('Priya Nair', 96) },
+  { id: 't4', quote: 'Copying a file instead of installing a black box is exactly what we wanted.', name: 'Tom Hardy', role: 'Founder, Shiplog', avatar: who('Tom Hardy', 96) },
+  { id: 't5', quote: 'The blocks made our landing page. People ask how we built it.', name: 'Aiko Tanaka', role: 'Indie hacker', avatar: who('Aiko Tanaka', 96) },
+  { id: 't6', quote: 'Springs that respect reduced motion out of the box. Thank you.', name: 'Sam Ortiz', role: 'Product designer, Kite', avatar: who('Sam Ortiz', 96) },
 ]
 export const faqs = [
   { id: 'q1', question: 'Which frameworks are supported?', answer: 'React, Vue, Svelte, Solid, Angular and plain Web Components. Each component is generated for all six from one spec.' },
@@ -373,10 +373,10 @@ export const statList = [
   { id: 's4', value: 2.4, label: 'KB core per component', decimals: 1 },
 ]
 export const teamMembers = [
-  { id: 'm1', name: 'Zernonia', role: 'Founder', bio: 'Built Reka UI and shadcn-vue; now making motion feel native everywhere.' },
-  { id: 'm2', name: 'Ava Lim', role: 'Design', bio: 'Draws the parts, then argues with the springs until they feel right.' },
-  { id: 'm3', name: 'Kenji Chua', role: 'Engineering', bio: 'Owns the generator that turns one spec into six frameworks.' },
-  { id: 'm4', name: 'Mia Tan', role: 'Developer relations', bio: 'Writes the docs and the demos, and answers every question.' },
+  { id: 'm1', name: 'Zernonia', role: 'Founder', bio: 'Built Reka UI and shadcn-vue; now making motion feel native everywhere.', avatar: who('Zernonia', 96) },
+  { id: 'm2', name: 'Ava Lim', role: 'Design', bio: 'Draws the parts, then argues with the springs until they feel right.', avatar: who('Ava Lim', 96) },
+  { id: 'm3', name: 'Kenji Chua', role: 'Engineering', bio: 'Owns the generator that turns one spec into six frameworks.', avatar: who('Kenji Chua', 96) },
+  { id: 'm4', name: 'Mia Tan', role: 'Developer relations', bio: 'Writes the docs and the demos, and answers every question.', avatar: who('Mia Tan', 96) },
 ]
 export const contactDetails = [
   { id: 'c1', label: 'Email', value: 'hello@uiverse.dev' },
@@ -410,15 +410,15 @@ export const statCards = [
   { id: 'c4', label: 'Issues closed', value: 98, suffix: '%', delta: 2.3, trend: [80, 85, 84, 90, 92, 95, 96, 98] },
 ]
 export const reviews = [
-  { id: 'v1', quote: 'We replaced three animation libraries with one core and our bundle shrank by a third.', name: 'Maya Chen', role: 'Staff engineer, Northwind', rating: 5 },
-  { id: 'v2', quote: 'The drag-to-dismiss sheet feels exactly like iOS. Our users noticed before we told them.', name: 'Tomás Rivera', role: 'Mobile lead, Fieldnote', rating: 5 },
-  { id: 'v3', quote: 'Docs are excellent. Every part has its data attributes listed, so theming took an afternoon.', name: 'Aisha Bello', role: 'Design engineer', rating: 5 },
-  { id: 'v4', quote: 'Same component in our Vue admin and our React marketing site. That alone paid for Pro.', name: 'Jonas Weber', role: 'CTO, Kettle', rating: 4 },
-  { id: 'v5', quote: 'Reduced motion is handled everywhere without us thinking about it.', name: 'Priya Nair', role: 'Accessibility lead', rating: 5 },
-  { id: 'v6', quote: 'Copy-and-own is the right model. We changed the markup and kept the behaviour.', name: 'Leo Martin', role: 'Frontend developer', rating: 4 },
-  { id: 'v7', quote: 'The motion looks like we hired a studio. Setup took ten minutes.', name: 'Hana Sato', role: 'Founder, Lumen', rating: 5 },
-  { id: 'v8', quote: 'Keyboard support on the kanban board is better than in the tools we pay for.', name: 'Sam Okafor', role: 'Product engineer', rating: 5 },
-  { id: 'v9', quote: 'Our Angular team finally gets the nice components too.', name: 'Elena Rossi', role: 'Engineering manager', rating: 4 },
+  { id: 'v1', quote: 'We replaced three animation libraries with one core and our bundle shrank by a third.', name: 'Maya Chen', role: 'Staff engineer, Northwind', rating: 5, avatar: who('Maya Chen', 96) },
+  { id: 'v2', quote: 'The drag-to-dismiss sheet feels exactly like iOS. Our users noticed before we told them.', name: 'Tomás Rivera', role: 'Mobile lead, Fieldnote', rating: 5, avatar: who('Tomás Rivera', 96) },
+  { id: 'v3', quote: 'Docs are excellent. Every part has its data attributes listed, so theming took an afternoon.', name: 'Aisha Bello', role: 'Design engineer', rating: 5, avatar: who('Aisha Bello', 96) },
+  { id: 'v4', quote: 'Same component in our Vue admin and our React marketing site. That alone paid for Pro.', name: 'Jonas Weber', role: 'CTO, Kettle', rating: 4, avatar: who('Jonas Weber', 96) },
+  { id: 'v5', quote: 'Reduced motion is handled everywhere without us thinking about it.', name: 'Priya Nair', role: 'Accessibility lead', rating: 5, avatar: who('Priya Nair', 96) },
+  { id: 'v6', quote: 'Copy-and-own is the right model. We changed the markup and kept the behaviour.', name: 'Leo Martin', role: 'Frontend developer', rating: 4, avatar: who('Leo Martin', 96) },
+  { id: 'v7', quote: 'The motion looks like we hired a studio. Setup took ten minutes.', name: 'Hana Sato', role: 'Founder, Lumen', rating: 5, avatar: who('Hana Sato', 96) },
+  { id: 'v8', quote: 'Keyboard support on the kanban board is better than in the tools we pay for.', name: 'Sam Okafor', role: 'Product engineer', rating: 5, avatar: who('Sam Okafor', 96) },
+  { id: 'v9', quote: 'Our Angular team finally gets the nice components too.', name: 'Elena Rossi', role: 'Engineering manager', rating: 4, avatar: who('Elena Rossi', 96) },
 ]
 export const priceStops = [
   { value: 1000, price: 0 }, { value: 10000, price: 19 }, { value: 50000, price: 49 }, { value: 100000, price: 89 },
@@ -426,12 +426,12 @@ export const priceStops = [
 ]
 export const sliderFeatures = ['Every component and block', 'Unlimited projects', 'Email support', 'Cancel any time']
 export const posts = [
-  { id: 'p1', title: 'Why release velocity matters', excerpt: 'A drag that ends with a fling should keep moving. Here is how we carry velocity into springs.', category: 'Motion', date: '2026-11-28', minutes: 6, author: 'Maya Chen', hue: 265 },
-  { id: 'p2', title: 'One core, six frameworks', excerpt: 'How a framework-free controller keeps React, Vue and Angular behaving exactly the same.', category: 'Engineering', date: '2026-11-19', minutes: 9, author: 'Jonas Weber', hue: 200 },
-  { id: 'p3', title: 'Designing for reduced motion', excerpt: 'Turning animation off is not enough. What to show instead, and when to keep a fade.', category: 'Accessibility', date: '2026-11-10', minutes: 5, author: 'Priya Nair', hue: 150 },
-  { id: 'p4', title: 'Rubber-banding, explained', excerpt: 'The maths behind the stretch you feel at the end of a list, and how to tune it.', category: 'Motion', date: '2026-10-30', minutes: 7, author: 'Tomás Rivera', hue: 25 },
-  { id: 'p5', title: 'Shipping WebGL without the weight', excerpt: 'Lazy scenes, shared contexts and a fallback that still looks good.', category: 'Engineering', date: '2026-10-21', minutes: 8, author: 'Hana Sato', hue: 320 },
-  { id: 'p6', title: 'Focus rings people like', excerpt: 'A ring that snaps in, an inset for rows and a halo for fields.', category: 'Accessibility', date: '2026-10-12', minutes: 4, author: 'Aisha Bello', hue: 90 },
+  { id: 'p1', title: 'Why release velocity matters', excerpt: 'A drag that ends with a fling should keep moving. Here is how we carry velocity into springs.', category: 'Motion', date: '2026-11-28', minutes: 6, author: 'Maya Chen', hue: 265, image: photo(Q.swatches, 720, 450) },
+  { id: 'p2', title: 'One core, six frameworks', excerpt: 'How a framework-free controller keeps React, Vue and Angular behaving exactly the same.', category: 'Engineering', date: '2026-11-19', minutes: 9, author: 'Jonas Weber', hue: 200, image: photo(Q.monitors, 720, 450) },
+  { id: 'p3', title: 'Designing for reduced motion', excerpt: 'Turning animation off is not enough. What to show instead, and when to keep a fade.', category: 'Accessibility', date: '2026-11-10', minutes: 5, author: 'Priya Nair', hue: 150, image: photo(P.dawn, 720, 450) },
+  { id: 'p4', title: 'Rubber-banding, explained', excerpt: 'The maths behind the stretch you feel at the end of a list, and how to tune it.', category: 'Motion', date: '2026-10-30', minutes: 7, author: 'Tomás Rivera', hue: 25, image: photo(P.silk, 720, 450) },
+  { id: 'p5', title: 'Shipping WebGL without the weight', excerpt: 'Lazy scenes, shared contexts and a fallback that still looks good.', category: 'Engineering', date: '2026-10-21', minutes: 8, author: 'Hana Sato', hue: 320, image: photo(P.earth, 720, 450) },
+  { id: 'p6', title: 'Focus rings people like', excerpt: 'A ring that snaps in, an inset for rows and a halo for fields.', category: 'Accessibility', date: '2026-10-12', minutes: 4, author: 'Aisha Bello', hue: 90, image: photo(Q.deskPlants, 720, 450) },
 ]
 export const releases = [
   { id: 'v14', version: 'v1.4', date: '2026-12-08', title: 'Twenty new blocks', tag: 'new', changes: ['Pricing slider, cookie notice and sign-up steps', 'Blog, changelog and integrations sections', 'A 404 page that follows the pointer'] },
@@ -598,11 +598,11 @@ export const notices: Notice[] = [
   { id: 'n4', kind: 'comment', title: 'Jonas replied in #motion', text: 'Springs feel right at 380ms now.', time: 'Yesterday' },
 ]
 export const thread: ThreadComment[] = [
-  { id: 'c1', author: 'Maya Chen', avatar: faceN(2, 96), text: 'The sheet now carries the fling into the spring. Try flicking it closed from halfway.', time: '2h', likes: 12, replies: [
-    { id: 'c1a', author: 'Jonas Weber', avatar: faceN(3, 96), text: 'Feels native on iOS. Rubber-banding past the top is lovely.', time: '1h', likes: 4 },
-    { id: 'c1b', author: 'Priya Nair', avatar: faceN(4, 96), text: 'Checked with reduced motion: it snaps without the bounce. 👍', time: '48m', likes: 2 },
+  { id: 'c1', author: 'Maya Chen', avatar: who('Maya Chen', 96), text: 'The sheet now carries the fling into the spring. Try flicking it closed from halfway.', time: '2h', likes: 12, replies: [
+    { id: 'c1a', author: 'Jonas Weber', avatar: who('Jonas Weber', 96), text: 'Feels native on iOS. Rubber-banding past the top is lovely.', time: '1h', likes: 4 },
+    { id: 'c1b', author: 'Priya Nair', avatar: who('Priya Nair', 96), text: 'Checked with reduced motion: it snaps without the bounce. 👍', time: '48m', likes: 2 },
   ] },
-  { id: 'c2', author: 'Kofi Mensah', avatar: faceN(5, 96), text: 'Can we get the same fling on the swipe deck?', time: '35m', likes: 3 },
+  { id: 'c2', author: 'Kofi Mensah', avatar: who('Kofi Mensah', 96), text: 'Can we get the same fling on the swipe deck?', time: '35m', likes: 3 },
 ]
 export const shortcuts: ShortcutGroup[] = [
   { id: 'nav', label: 'Navigation', items: [{ keys: ['⌘', 'K'], label: 'Open the command menu' }, { keys: ['G', 'I'], label: 'Go to inbox' }, { keys: ['G', 'P'], label: 'Go to projects' }] },
@@ -674,10 +674,10 @@ export const onboarding: OnboardingTask[] = [
   { id: 'ship', title: 'Ship it', text: 'Deploy and check it on a phone with reduced motion on and off.', action: 'Shipped' },
 ]
 export const members: Member[] = [
-  { id: 'u1', name: 'Ada Lovelace', avatar: faceN(0, 96), email: 'ada@tally.studio', role: 'owner', you: true },
-  { id: 'u2', name: 'Kofi Mensah', avatar: faceN(5, 96), email: 'kofi@tally.studio', role: 'admin' },
-  { id: 'u3', name: 'Priya Nair', avatar: faceN(4, 96), email: 'priya@tally.studio', role: 'member' },
-  { id: 'u4', name: 'Jonas Weber', avatar: faceN(3, 96), email: 'jonas@tally.studio', role: 'viewer' },
+  { id: 'u1', name: 'Ada Lovelace', avatar: who('Ada Lovelace', 96), email: 'ada@tally.studio', role: 'owner', you: true },
+  { id: 'u2', name: 'Kofi Mensah', avatar: who('Kofi Mensah', 96), email: 'kofi@tally.studio', role: 'admin' },
+  { id: 'u3', name: 'Priya Nair', avatar: who('Priya Nair', 96), email: 'priya@tally.studio', role: 'member' },
+  { id: 'u4', name: 'Jonas Weber', avatar: who('Jonas Weber', 96), email: 'jonas@tally.studio', role: 'viewer' },
 ]
 export const usage: Usage[] = [
   { id: 'req', label: 'API requests', used: 742000, limit: 1000000 },
@@ -696,9 +696,9 @@ import type { Stage } from '@uiverse/core/deploy-pipeline'
 import type { Peer } from '@uiverse/core/live-cursors'
 import type { BrowserTab } from '@uiverse/core/browser-tabs'
 export const cart: OrderLine[] = [
-  { id: 'o1', name: 'Trail Runner 2', variant: 'Moss · 9', price: 128, qty: 1, hue: 150 },
-  { id: 'o2', name: 'Merino crew socks', variant: 'Pack of 3', price: 24, qty: 2, hue: 30 },
-  { id: 'o3', name: 'Field cap', variant: 'Sand', price: 32, qty: 1, hue: 70 },
+  { id: 'o1', name: 'Trail Runner 2', variant: 'Ember · 9', price: 128, qty: 1, hue: 150, image: photo(P.sneakerRed, 120, 120) },
+  { id: 'o2', name: 'Merino crew socks', variant: 'Pack of 3', price: 24, qty: 2, hue: 30, image: photo(Q.socks, 120, 120) },
+  { id: 'o3', name: 'Field cap', variant: 'Sand', price: 32, qty: 1, hue: 70, image: photo(Q.cap, 120, 120) },
 ]
 export const shoeColors: ProductColor[] = [{ name: 'Ember', hue: 25, image: photo(P.sneakerRed, 640, 480) }, { name: 'Cloud', hue: 220, image: photo(P.sneakerWhite, 640, 480) }, { name: 'Pastel', hue: 300, image: photo(P.sneakerPastel, 640, 480) }]
 let noticeN = 0
@@ -722,10 +722,10 @@ export const services: Service[] = [
   { id: 'hooks', name: 'Webhooks', days: days(6, [40, 44]) },
 ]
 export const commits: Commit[] = [
-  { id: 'k1', sha: 'a91f3c2e7b4d', message: 'Sheet: carry release velocity into the spring', body: 'Flicks now settle with the speed of the hand.\nReduced motion snaps without the bounce.', author: 'Maya Chen', avatar: faceN(2, 64), time: '2 hours ago', day: 'Dec 9, 2026', checks: 'pass' },
-  { id: 'k2', sha: '4c0d81f9ae22', message: 'Theme: -webkit-backface-visibility for flip cards', author: 'Jonas Weber', avatar: faceN(3, 64), time: '5 hours ago', day: 'Dec 9, 2026', checks: 'running' },
-  { id: 'k3', sha: 'e7b2219d03c5', message: 'Angular: name controller types for declaration emit', body: 'TS2742 on every new component; export ./define from core.', author: 'Priya Nair', avatar: faceN(4, 64), time: 'yesterday', day: 'Dec 8, 2026', checks: 'fail' },
-  { id: 'k4', sha: '0f5aa6b318de', message: 'Site: block and template cards are screenshots', author: 'Kofi Mensah', avatar: faceN(5, 64), time: 'yesterday', day: 'Dec 8, 2026', checks: 'pass' },
+  { id: 'k1', sha: 'a91f3c2e7b4d', message: 'Sheet: carry release velocity into the spring', body: 'Flicks now settle with the speed of the hand.\nReduced motion snaps without the bounce.', author: 'Maya Chen', avatar: who('Maya Chen', 64), time: '2 hours ago', day: 'Dec 9, 2026', checks: 'pass' },
+  { id: 'k2', sha: '4c0d81f9ae22', message: 'Theme: -webkit-backface-visibility for flip cards', author: 'Jonas Weber', avatar: who('Jonas Weber', 64), time: '5 hours ago', day: 'Dec 9, 2026', checks: 'running' },
+  { id: 'k3', sha: 'e7b2219d03c5', message: 'Angular: name controller types for declaration emit', body: 'TS2742 on every new component; export ./define from core.', author: 'Priya Nair', avatar: who('Priya Nair', 64), time: 'yesterday', day: 'Dec 8, 2026', checks: 'fail' },
+  { id: 'k4', sha: '0f5aa6b318de', message: 'Site: block and template cards are screenshots', author: 'Kofi Mensah', avatar: who('Kofi Mensah', 64), time: 'yesterday', day: 'Dec 8, 2026', checks: 'pass' },
 ]
 export const stages: Stage[] = [{ id: 'clone', name: 'Clone', seconds: 2 }, { id: 'install', name: 'Install', seconds: 6 }, { id: 'build', name: 'Build', seconds: 9 }, { id: 'test', name: 'Test', seconds: 7, fails: true }, { id: 'deploy', name: 'Deploy', seconds: 4 }]
 export const peers: Peer[] = [{ id: 'p1', name: 'Maya', hue: 300 }, { id: 'p2', name: 'Kofi', hue: 160 }, { id: 'p3', name: 'Priya', hue: 40 }]
@@ -795,10 +795,10 @@ import type { BillingPlan, Invoice } from '@uiverse/core/blocks/settings-billing
 import type { NotifyEvent } from '@uiverse/core/blocks/settings-notifications'
 
 export const featuredPosts: FeaturedPost[] = [
-  { id: 'springs', title: 'Springs, explained with your own hands', excerpt: 'Why a flick should keep its speed: carrying release velocity into a spring, and the three numbers that make it feel right.', category: 'Motion', date: 'Dec 4', minutes: 9, author: 'Maya Chen', hue: 265 },
-  { id: 'six', title: 'One spec, six frameworks', excerpt: 'How a single component file becomes React, Vue, Svelte, Solid, Angular and a Web Component.', category: 'Engineering', date: 'Nov 27', minutes: 7, author: 'Jonas Weber', hue: 200 },
-  { id: 'reduced', title: 'Designing the calm version first', excerpt: 'Reduced motion is not “no motion”. Here is how we choose what stays.', category: 'Accessibility', date: 'Nov 19', minutes: 5, author: 'Priya Nair', hue: 150 },
-  { id: 'mouse', title: 'Testing with a real mouse', excerpt: 'Scripted clicks hide pointer bugs. Our tests drag, flick and hover like a person.', category: 'Testing', date: 'Nov 12', minutes: 6, author: 'Kofi Mensah', hue: 30 },
+  { id: 'springs', title: 'Springs, explained with your own hands', excerpt: 'Why a flick should keep its speed: carrying release velocity into a spring, and the three numbers that make it feel right.', category: 'Motion', date: 'Dec 4', minutes: 9, author: 'Maya Chen', hue: 265, image: photo(Q.swatches, 1000, 640), avatar: who('Maya Chen', 64) },
+  { id: 'six', title: 'One spec, six frameworks', excerpt: 'How a single component file becomes React, Vue, Svelte, Solid, Angular and a Web Component.', category: 'Engineering', date: 'Nov 27', minutes: 7, author: 'Jonas Weber', hue: 200, image: photo(Q.monitors, 560, 360), avatar: who('Jonas Weber', 64) },
+  { id: 'reduced', title: 'Designing the calm version first', excerpt: 'Reduced motion is not “no motion”. Here is how we choose what stays.', category: 'Accessibility', date: 'Nov 19', minutes: 5, author: 'Priya Nair', hue: 150, image: photo(P.dawn, 560, 360), avatar: who('Priya Nair', 64) },
+  { id: 'mouse', title: 'Testing with a real mouse', excerpt: 'Scripted clicks hide pointer bugs. Our tests drag, flick and hover like a person.', category: 'Testing', date: 'Nov 12', minutes: 6, author: 'Kofi Mensah', hue: 30, image: photo(Q.studioDesk, 560, 360), avatar: who('Kofi Mensah', 64) },
 ]
 export const upcomingEvents: EventItem[] = [
   { id: 'hours', title: 'Office hours: theming', date: '2026-12-16', time: '17:00 UTC', place: '', online: true },
@@ -814,18 +814,18 @@ export const jobs: Job[] = [
   { id: 'writer', title: 'Technical writer', team: 'Community', location: 'Remote', type: 'Contract' },
 ]
 export const episodes: Episode[] = [
-  { id: 'e42', number: 42, title: 'What a good spring feels like', text: 'Stiffness, damping and the moment a UI feels alive, with the designer behind three of our favourite apps.', minutes: 48, date: 'Dec 5', hue: 285 },
-  { id: 'e41', number: 41, title: 'Shipping to six frameworks', text: '', minutes: 36, date: 'Nov 28', hue: 200 },
-  { id: 'e40', number: 40, title: 'Reduced motion, honestly', text: '', minutes: 41, date: 'Nov 21', hue: 150 },
-  { id: 'e39', number: 39, title: 'WebGL on a budget', text: '', minutes: 52, date: 'Nov 14', hue: 30 },
+  { id: 'e42', number: 42, title: 'What a good spring feels like', text: 'Stiffness, damping and the moment a UI feels alive, with the designer behind three of our favourite apps.', minutes: 48, date: 'Dec 5', hue: 285, image: photo(Q.micGlow, 640, 640) },
+  { id: 'e41', number: 41, title: 'Shipping to six frameworks', text: '', minutes: 36, date: 'Nov 28', hue: 200, image: photo(Q.micStudio, 320, 320) },
+  { id: 'e40', number: 40, title: 'Reduced motion, honestly', text: '', minutes: 41, date: 'Nov 21', hue: 150, image: photo(Q.micBoom, 320, 320) },
+  { id: 'e39', number: 39, title: 'WebGL on a budget', text: '', minutes: 52, date: 'Nov 14', hue: 30, image: photo(Q.micDesk, 320, 320) },
 ]
 export const resources: Resource[] = [
-  { id: 'r1', title: 'Theming uiverse with tokens', text: 'Colours, radius and type in twelve variables.', kind: 'Guide', minutes: 8 },
-  { id: 'r2', title: 'Springs from scratch', text: 'A recorded workshop on physics-based motion.', kind: 'Video', minutes: 42 },
-  { id: 'r3', title: 'SaaS landing starter', text: 'A whole page built from blocks, ready to fork.', kind: 'Template' },
-  { id: 'r4', title: 'Gestures that feel native', text: 'Drag, flick and rubber-banding, step by step.', kind: 'Guide', minutes: 11 },
-  { id: 'r5', title: 'Motion in design reviews', text: 'How our team talks about timing and easing.', kind: 'Webinar', minutes: 55 },
-  { id: 'r6', title: 'Dashboard starter', text: 'KPIs, charts and tables wired to sample data.', kind: 'Template' },
+  { id: 'r1', title: 'Theming uiverse with tokens', text: 'Colours, radius and type in twelve variables.', kind: 'Guide', minutes: 8, image: photo(Q.swatches, 640, 400) },
+  { id: 'r2', title: 'Springs from scratch', text: 'A recorded workshop on physics-based motion.', kind: 'Video', minutes: 42, image: photo(Q.studioDesk, 640, 400) },
+  { id: 'r3', title: 'SaaS landing starter', text: 'A whole page built from blocks, ready to fork.', kind: 'Template', image: photo(Q.monitors, 640, 400) },
+  { id: 'r4', title: 'Gestures that feel native', text: 'Drag, flick and rubber-banding, step by step.', kind: 'Guide', minutes: 11, image: photo(P.waves, 640, 400) },
+  { id: 'r5', title: 'Motion in design reviews', text: 'How our team talks about timing and easing.', kind: 'Webinar', minutes: 55, image: photo(Q.designBook, 640, 400) },
+  { id: 'r6', title: 'Dashboard starter', text: 'KPIs, charts and tables wired to sample data.', kind: 'Template', image: photo(Q.deskPlants, 640, 400) },
 ]
 export const orders: Order[] = [
   { id: '3210', customer: 'Ada Lovelace', email: 'ada@northwind.io', total: 248, status: 'paid', date: '2026-12-09', items: ['Pro licence × 2', 'Figma kit'] },
@@ -835,18 +835,18 @@ export const orders: Order[] = [
   { id: '3206', customer: 'Priya Nair', email: 'priya@acme.in', total: 49, status: 'failed', date: '2026-12-06', items: ['Figma kit'] },
 ]
 export const activityFeed: Activity[] = [
-  { id: 'a1', who: 'Maya Chen', action: 'deployed', target: 'site@a91f3c2', time: '2 min ago', kind: 'deploy' },
-  { id: 'a2', who: 'Ada Lovelace', action: 'bought', target: 'Team plan', time: '8 min ago', kind: 'purchase' },
-  { id: 'a3', who: 'Kofi Mensah', action: 'signed up from', target: 'Ghana', time: '12 min ago', kind: 'signup' },
-  { id: 'a4', who: 'Priya Nair', action: 'commented on', target: 'Pricing page', time: '20 min ago', kind: 'comment' },
+  { id: 'a1', who: 'Maya Chen', action: 'deployed', target: 'site@a91f3c2', time: '2 min ago', kind: 'deploy', avatar: who('Maya Chen', 96) },
+  { id: 'a2', who: 'Ada Lovelace', action: 'bought', target: 'Team plan', time: '8 min ago', kind: 'purchase', avatar: who('Ada Lovelace', 96) },
+  { id: 'a3', who: 'Kofi Mensah', action: 'signed up from', target: 'Ghana', time: '12 min ago', kind: 'signup', avatar: who('Kofi Mensah', 96) },
+  { id: 'a4', who: 'Priya Nair', action: 'commented on', target: 'Pricing page', time: '20 min ago', kind: 'comment', avatar: who('Priya Nair', 96) },
 ]
 export const incomingActivity: Omit<Activity, 'id' | 'time'>[] = [
-  { who: 'Lena Fischer', action: 'signed up from', target: 'Germany', kind: 'signup' },
-  { who: 'Tom Okafor', action: 'bought', target: 'Pro licence', kind: 'purchase' },
-  { who: 'Jonas Weber', action: 'deployed', target: 'api@4c0d81f', kind: 'deploy' },
+  { who: 'Lena Fischer', action: 'signed up from', target: 'Germany', kind: 'signup', avatar: who('Lena Fischer', 96) },
+  { who: 'Tom Okafor', action: 'bought', target: 'Pro licence', kind: 'purchase', avatar: who('Tom Okafor', 96) },
+  { who: 'Jonas Weber', action: 'deployed', target: 'api@4c0d81f', kind: 'deploy', avatar: who('Jonas Weber', 96) },
   { who: 'Status bot', action: 'flagged', target: 'slow webhooks', kind: 'alert' },
 ]
-export const profile: Profile = { name: 'Ada Lovelace', username: 'ada', email: 'ada@northwind.io', bio: 'Head of Product at Northwind. Writes about motion and engines.', hue: 250 }
+export const profile: Profile = { name: 'Ada Lovelace', username: 'ada', email: 'ada@northwind.io', avatar: who('Ada Lovelace', 240), bio: 'Head of Product at Northwind. Writes about motion and engines.', hue: 250 }
 export const billingPlans: BillingPlan[] = [
   { id: 'free', name: 'Free', price: 0, text: 'Core components' },
   { id: 'pro', name: 'Pro', price: 12, text: 'Every block' },
@@ -876,16 +876,16 @@ import type { ContactWay } from '@uiverse/core/blocks/contact-split'
 import type { StatusComponent, Incident, DayState } from '@uiverse/core/blocks/status-page'
 
 export const mails: Mail[] = [
-  { id: 'm1', from: 'Maya Chen', email: 'maya@uiverse.dev', subject: 'Sheet physics: ready for review', preview: 'I carried the release velocity into the spring, so a flick now keeps its speed…', body: 'Hi team,\n\nI carried the release velocity into the spring, so a flick now keeps its speed and a nudge settles gently. Reduced motion snaps without the bounce.\n\nCould someone try it on a phone before Friday?\n\nMaya', time: '9:41', unread: true, starred: true, label: 'Review' },
+  { id: 'm1', from: 'Maya Chen', email: 'maya@uiverse.dev', subject: 'Sheet physics: ready for review', preview: 'I carried the release velocity into the spring, so a flick now keeps its speed…', body: 'Hi team,\n\nI carried the release velocity into the spring, so a flick now keeps its speed and a nudge settles gently. Reduced motion snaps without the bounce.\n\nCould someone try it on a phone before Friday?\n\nMaya', time: '9:41', unread: true, starred: true, label: 'Review', avatar: who('Maya Chen', 96) },
   { id: 'm2', from: 'Stripe', email: 'receipts@stripe.com', subject: 'Your payout of $4,210.00 is on its way', preview: 'Expected to arrive in your account on Dec 11.', time: '8:02', unread: true },
-  { id: 'm3', from: 'Jonas Weber', email: 'jonas@uiverse.dev', subject: 'Angular build is green again', preview: 'TS2742 is gone after exporting ./define from core. Thanks for the pointer!', time: 'Yesterday' },
-  { id: 'm4', from: 'Priya Nair', email: 'priya@acme.in', subject: 'Invoice question', preview: 'Could you resend November’s invoice with our VAT number on it?', time: 'Mon', label: 'Billing' },
+  { id: 'm3', from: 'Jonas Weber', email: 'jonas@uiverse.dev', subject: 'Angular build is green again', preview: 'TS2742 is gone after exporting ./define from core. Thanks for the pointer!', time: 'Yesterday', avatar: who('Jonas Weber', 96) },
+  { id: 'm4', from: 'Priya Nair', email: 'priya@acme.in', subject: 'Invoice question', preview: 'Could you resend November’s invoice with our VAT number on it?', time: 'Mon', label: 'Billing', avatar: who('Priya Nair', 96) },
 ]
 export const teamPeople: Person[] = [
-  { id: 'p1', name: 'Maya Chen', role: 'Founder, motion', bio: 'Spent a decade making phones feel physical. Thinks every spring should be tuned by hand.', location: 'Kuala Lumpur', hue: 280 },
-  { id: 'p2', name: 'Jonas Weber', role: 'Engineering', bio: 'Owns the generator that turns one spec into six frameworks. Collects mechanical keyboards.', location: 'Berlin', hue: 200 },
-  { id: 'p3', name: 'Priya Nair', role: 'Design', bio: 'Draws the calm version of every component first. Runs the accessibility reviews.', location: 'Bengaluru', hue: 150 },
-  { id: 'p4', name: 'Kofi Mensah', role: 'Developer relations', bio: 'Writes the guides and the workshops, and answers most of the questions on Discord.', location: 'Accra', hue: 30 },
+  { id: 'p1', name: 'Maya Chen', role: 'Founder, motion', bio: 'Spent a decade making phones feel physical. Thinks every spring should be tuned by hand.', location: 'Kuala Lumpur', hue: 280, avatar: who('Maya Chen', 96) },
+  { id: 'p2', name: 'Jonas Weber', role: 'Engineering', bio: 'Owns the generator that turns one spec into six frameworks. Collects mechanical keyboards.', location: 'Berlin', hue: 200, avatar: who('Jonas Weber', 96) },
+  { id: 'p3', name: 'Priya Nair', role: 'Design', bio: 'Draws the calm version of every component first. Runs the accessibility reviews.', location: 'Bengaluru', hue: 150, avatar: who('Priya Nair', 96) },
+  { id: 'p4', name: 'Kofi Mensah', role: 'Developer relations', bio: 'Writes the guides and the workshops, and answers most of the questions on Discord.', location: 'Accra', hue: 30, avatar: who('Kofi Mensah', 96) },
 ]
 export const onboardRoles: Choice[] = [
   { id: 'dev', label: 'Developer', emoji: '💻' }, { id: 'design', label: 'Designer', emoji: '🎨' }, { id: 'pm', label: 'Product', emoji: '🧭' }, { id: 'founder', label: 'Founder', emoji: '🚀' },
@@ -893,22 +893,27 @@ export const onboardRoles: Choice[] = [
 export const onboardInterests: Choice[] = [
   { id: 'landing', label: 'Landing pages' }, { id: 'dash', label: 'Dashboards' }, { id: 'shop', label: 'Online shop' }, { id: 'app', label: 'Mobile web app' }, { id: 'docs', label: 'Docs site' }, { id: 'games', label: 'Playful toys' },
 ]
-export const productShades: ProductShade[] = [{ name: 'Moss', hue: 150 }, { name: 'Ember', hue: 35 }, { name: 'Tide', hue: 230 }, { name: 'Dusk', hue: 310 }]
+export const productShades: ProductShade[] = [
+  { name: 'Lime', hue: 120, images: [photo(Q.sneakerLime, 900, 900), zoom(Q.sneakerLime, 900, 900, 1.6, 0.5, 0.3), zoom(Q.sneakerLime, 900, 900, 1.8, 0.5, 0.75), zoom(Q.sneakerLime, 900, 900, 2.6, 0.4, 0.5)] },
+  { name: 'Ember', hue: 25, images: [photo(P.sneakerRed, 900, 900), zoom(P.sneakerRed, 900, 900, 1.6, 0.5, 0.3), zoom(P.sneakerRed, 900, 900, 1.8, 0.5, 0.75), zoom(P.sneakerRed, 900, 900, 2.6, 0.4, 0.5)] },
+  { name: 'Graphite', hue: 250, images: [photo(Q.sneakerDark, 900, 900), zoom(Q.sneakerDark, 900, 900, 1.6, 0.5, 0.3), zoom(Q.sneakerDark, 900, 900, 1.8, 0.5, 0.75), zoom(Q.sneakerDark, 900, 900, 2.6, 0.4, 0.5)] },
+  { name: 'Sorbet', hue: 310, images: [photo(P.sneakerPastel, 900, 900), zoom(P.sneakerPastel, 900, 900, 1.6, 0.5, 0.3), zoom(P.sneakerPastel, 900, 900, 1.8, 0.5, 0.75), zoom(P.sneakerPastel, 900, 900, 2.6, 0.4, 0.5)] },
+]
 export const productInfo: ProductInfo[] = [
   { id: 'fit', title: 'Fit and sizing', text: 'True to size with a roomy toe box. Between sizes? Go up half a size for long runs.' },
   { id: 'ship', title: 'Shipping and returns', text: 'Free shipping over $100. Returns are free within 60 days, even if you have run in them.' },
 ]
 export const shopItems: ShopItem[] = [
-  { id: 's1', name: 'Trail Runner 2', price: 128, category: 'Shoes', hue: 150, badge: 'New', rating: 4.7 },
-  { id: 's2', name: 'Merino crew socks', price: 18, category: 'Accessories', hue: 25, rating: 4.9 },
-  { id: 's3', name: 'Field jacket', price: 189, category: 'Outerwear', hue: 230, rating: 4.5 },
-  { id: 's4', name: 'Field cap', price: 32, category: 'Accessories', hue: 60 },
-  { id: 's5', name: 'Rain shell', price: 145, category: 'Outerwear', hue: 200, badge: '−20%' },
-  { id: 's6', name: 'Road Runner', price: 115, category: 'Shoes', hue: 310, rating: 4.4 },
+  { id: 's1', name: 'Trail Runner 2', price: 128, category: 'Shoes', hue: 25, badge: 'New', rating: 4.7, image: photo(P.sneakerRed, 640, 800) },
+  { id: 's2', name: 'Merino crew socks', price: 18, category: 'Accessories', hue: 25, rating: 4.9, image: photo(Q.socks, 640, 800) },
+  { id: 's3', name: 'Field jacket', price: 189, category: 'Outerwear', hue: 230, rating: 4.5, image: photo(Q.jacket, 640, 800) },
+  { id: 's4', name: 'Field cap', price: 32, category: 'Accessories', hue: 60, image: photo(Q.cap, 640, 800) },
+  { id: 's5', name: 'Rain shell', price: 145, category: 'Outerwear', hue: 200, badge: '−20%', image: photo(Q.shell, 640, 800) },
+  { id: 's6', name: 'Road Runner', price: 115, category: 'Shoes', hue: 310, rating: 4.4, image: photo(Q.sneakerLime, 640, 800) },
 ]
 export const checkoutLines: CheckoutLine[] = [
-  { id: 'c1', name: 'Trail Runner 2', variant: 'Moss · 9', price: 128, qty: 1, hue: 150 },
-  { id: 'c2', name: 'Merino crew socks', variant: 'Pack of 3', price: 18, qty: 2, hue: 25 },
+  { id: 'c1', name: 'Trail Runner 2', variant: 'Ember · 9', price: 128, qty: 1, hue: 150, image: photo(P.sneakerRed, 120, 120) },
+  { id: 'c2', name: 'Merino crew socks', variant: 'Pack of 3', price: 18, qty: 2, hue: 25, image: photo(Q.socks, 120, 120) },
 ]
 export const deliveries: Delivery[] = [
   { id: 'std', label: 'Standard', days: 'Thu, Dec 17', price: 0 },
@@ -1030,3 +1035,5 @@ export const todosDone = todos.map((t) => ({ ...t, done: true }))
 export const actionsMore = [...actions, { id: 'event', label: 'Event', icon: '◷' }, { id: 'task', label: 'Task', icon: '✓' }]
 export const tagsList = ['Springs', 'Gestures', 'Reduced motion', 'Six frameworks', 'One theme', 'Real-mouse tests', 'Open source']
 export const editableLong = 'Quarterly planning — motion, docs and the Angular adapter'
+/** Faces for the waitlist's "joined by" row. */
+export const waitlistFaces = ['Maya Chen', 'Jonas Weber', 'Priya Nair', 'Kofi Mensah', 'Ada Lovelace'].map((n) => who(n, 96) as string)

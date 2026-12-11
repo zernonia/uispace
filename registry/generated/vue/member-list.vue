@@ -30,7 +30,7 @@ onBeforeUnmount(() => {
     <ul>
       <li v-for="m in state.members" :key="m.id" data-slot="member-list-member" :data-removing="m.removing ? '' : undefined" :style="{ '--i': m.i }">
         <span data-slot="member-list-avatar" aria-hidden="true" :style="{ '--hue': m.hue }">
-          <img v-if="m.avatar" data-slot="member-list-photo" alt="" draggable="false" loading="lazy" :src="m.avatar" />
+          <img v-if="m.avatar" data-slot="member-list-photo" alt="" draggable="false" decoding="async" :src="m.avatar" />
           {{ m.initials }}
         </span>
         <span data-slot="member-list-who">

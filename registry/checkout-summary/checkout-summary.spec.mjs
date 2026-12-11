@@ -40,7 +40,7 @@ export default defineComponent({
         el('h3', {}, ['Your order']),
         el('ul', {}, [
           each('x', 'state.lines', 'x.id', el('li', { '--i': 'x.i', '--hue': 'x.hue' }, [
-            el('span', { 'data-slot': 'checkout-summary-thumb', 'aria-hidden': 'true' }, [text('x.mark'), el('small', {}, [text('x.qty')])]),
+            el('span', { 'data-slot': 'checkout-summary-thumb', 'aria-hidden': 'true' }, [when('x.image', el('img', { 'data-slot': 'checkout-summary-image', ':src': 'x.image', alt: '', draggable: 'false', decoding: 'async' })), text('x.mark'), el('small', {}, [text('x.qty')])]),
             el('span', {}, [el('b', {}, [text('x.name')]), el('small', {}, [text('x.variant')])]),
             el('span', {}, [text('x.money')]),
           ])),

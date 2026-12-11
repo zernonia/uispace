@@ -13,7 +13,7 @@ export default defineComponent({
     el('div', { 'data-slot': 'coverflow-stage' }, [
       each('item', 'state.items', 'item.id',
         el('div', { 'data-slot': 'coverflow-item', ':data-id': 'item.id', ':aria-label': 'item.title', '--coverflow-color': 'item.color' }, [
-          when('item.image', el('img', { 'data-slot': 'coverflow-image', ':src': 'item.image', alt: '', draggable: 'false', loading: 'lazy' })),
+          when('item.image', el('img', { 'data-slot': 'coverflow-image', ':src': 'item.image', alt: '', draggable: 'false', decoding: 'async' })),
           el('span', { 'data-slot': 'coverflow-title' }, [text('item.title')]),
         ])),
     ]),

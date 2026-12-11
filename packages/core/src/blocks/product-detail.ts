@@ -4,7 +4,7 @@ import { animate } from 'animejs'
 import { define } from '../define'
 
 export interface ProductInfo { id: string; title: string; text: string }
-export interface ProductShade { name: string; hue: number }
+export interface ProductShade { name: string; hue: number; /** Photos of the product in this colour, one per view (side, top, sole, detail). */ images?: string[] }
 type Options = { name: string; price: number; compareAt?: number; currency?: string; description: string; colors: ProductShade[]; sizes: string[]; details?: ProductInfo[]; rating?: number; reviews?: number; onAdd?: (e: { color: string; size: string; qty: number }) => void }
 const SHOTS = ['Side', 'Top', 'Sole', 'Detail']
 
@@ -24,7 +24,7 @@ export function createProductDetail(options: Options) {
         name: p.name ?? '', description: p.description ?? '', price: money(p.price ?? 0), compare: p.compareAt ? money(p.compareAt) : '', hue,
         rating: p.rating ? `${p.rating.toFixed(1)} · ${p.reviews} reviews` : '', stars: `${((p.rating ?? 0) / 5) * 100}%`,
         shift: `${l.shot * -100}%`, colorName: colors[l.color]?.name ?? '', qty: l.qty, fewest: l.qty <= 1, bag: l.bag, hasBag: l.bag > 0, warn: l.warn,
-        shots: SHOTS.map((s, i) => ({ id: s, s, i, on: i === l.shot, label: `${s} view` })),
+        shots: SHOTS.map((s, i) => ({ id: s, s, i, on: i === l.shot, label: `${s} view`, image: colors[l.color]?.images?.[i] ?? '' })),
         colors: colors.map((c, i) => ({ ...c, i, on: i === l.color, label: c.name })),
         sizes: (p.sizes ?? []).map((s) => ({ id: s, s, on: s === l.size })),
         details: (p.details ?? []).map((d) => ({ ...d, open: d.id === l.open })),

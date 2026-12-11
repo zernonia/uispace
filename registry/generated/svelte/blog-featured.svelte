@@ -38,20 +38,39 @@
   <div data-slot="blog-featured-grid">
     {#each view.lead as p (p.id)}
       <article data-slot="blog-featured-lead" style:--hue={p.hue}>
-        <div data-slot="blog-featured-cover" aria-hidden="true"><i></i><i></i><span>{p.category}</span></div>
+        <div data-slot="blog-featured-cover" aria-hidden="true">
+          {#if p.image}
+            <img data-slot="blog-featured-image" alt="" draggable="false" decoding="async" src={p.image} />
+          {/if}
+          <i></i>
+          <i></i>
+          <span>{p.category}</span>
+        </div>
         <p data-slot="blog-featured-meta">{p.category} · {p.date} · {p.read}</p>
         <h3>
           <button type="button" data-slot="blog-featured-link" onclick={() => controller.open(p.id)}>{p.title}</button>
         </h3>
         <p>{p.excerpt}</p>
-        <p data-slot="blog-featured-author"><span aria-hidden="true">{p.initials}</span>{p.author}</p>
+        <p data-slot="blog-featured-author">
+          <span aria-hidden="true">
+            {#if p.avatar}
+              <img data-slot="blog-featured-avatar" alt="" draggable="false" decoding="async" src={p.avatar} />
+            {/if}
+            {p.initials}
+          </span>
+          {p.author}
+        </p>
       </article>
     {/each}
     <ul data-slot="blog-featured-side">
       {#each view.side as p (p.id)}
         <li style:--hue={p.hue} style:--i={p.i}>
           <button type="button" data-slot="blog-featured-item" onclick={() => controller.feature(p.id)}>
-            <span data-slot="blog-featured-thumb" aria-hidden="true"></span>
+            <span data-slot="blog-featured-thumb" aria-hidden="true">
+              {#if p.image}
+                <img data-slot="blog-featured-image" alt="" draggable="false" decoding="async" src={p.image} />
+              {/if}
+            </span>
             <span><small>{p.category} · {p.read}</small><b>{p.title}</b></span>
           </button>
         </li>

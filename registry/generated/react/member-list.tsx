@@ -33,7 +33,7 @@ export function MemberList(props: MemberListProps) {
           <li key={m.id} data-slot="member-list-member" data-removing={m.removing ? '' : undefined} style={{ '--i': m.i } as CSSProperties}>
             <span data-slot="member-list-avatar" aria-hidden="true" style={{ '--hue': m.hue } as CSSProperties}>
               {m.avatar ? (
-                <img data-slot="member-list-photo" alt="" draggable="false" loading="lazy" src={m.avatar} />
+                <img data-slot="member-list-photo" alt="" draggable="false" decoding="async" src={m.avatar} />
               ) : null}
               {m.initials}
             </span>

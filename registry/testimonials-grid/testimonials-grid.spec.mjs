@@ -23,7 +23,7 @@ export default defineComponent({
         el('p', { 'data-slot': 'testimonials-grid-stars' }, [el('span', { 'aria-hidden': 'true' }, [text('c.stars')]), el('span', { 'data-slot': 'sr-only' }, [text('c.rated')])]),
         el('blockquote', {}, [el('p', {}, [text('c.quote')])]),
         el('figcaption', {}, [
-          el('span', { 'data-slot': 'testimonials-grid-avatar', 'aria-hidden': 'true' }, [text('c.initials')]),
+          el('span', { 'data-slot': 'testimonials-grid-avatar', 'aria-hidden': 'true' }, [when('c.avatar', el('img', { 'data-slot': 'testimonials-grid-image', ':src': 'c.avatar', alt: '', draggable: 'false', decoding: 'async' })), text('c.initials')]),
           el('span', {}, [el('strong', {}, [text('c.name')]), el('span', {}, [text('c.role')])]),
         ]),
       ])),

@@ -2,7 +2,7 @@
 // flashes a tick. The avatar's colour is picked from swatches.
 import { define } from '../define'
 
-export interface Profile { name: string; username: string; email: string; bio?: string; hue?: number }
+export interface Profile { name: string; username: string; email: string; bio?: string; hue?: number; /** A photo for the avatar. */ avatar?: string }
 type Options = { profile: Profile; hues?: number[]; onSave?: (e: Profile) => void }
 const FIELDS = ['name', 'username', 'email', 'bio'] as const
 
@@ -20,7 +20,7 @@ export function createSettingsProfile(options: Options) {
       const hue = l.hue >= 0 ? l.hue : pr.hue ?? (p.hues ?? [250])[0]
       const name = l.name || pr.name
       return {
-        name: pr.name, username: pr.username, email: pr.email, bio: pr.bio ?? '', hue, dirty: l.dirty, saved: l.saved,
+        name: pr.name, username: pr.username, email: pr.email, bio: pr.bio ?? '', avatar: pr.avatar ?? '', hue, dirty: l.dirty, saved: l.saved,
         initials: name.split(/\s+/).map((w) => w[0]).join('').slice(0, 2).toUpperCase(), shown: name,
         hues: (p.hues ?? []).map((h) => ({ id: String(h), h, on: h === hue, label: `Colour ${h}` })),
       }

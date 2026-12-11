@@ -30,7 +30,7 @@ export function Coverflow(props: CoverflowProps) {
         {state.items.map((item) => (
           <div key={item.id} data-slot="coverflow-item" data-id={item.id} aria-label={item.title} style={{ '--coverflow-color': item.color } as CSSProperties}>
             {item.image ? (
-              <img data-slot="coverflow-image" alt="" draggable="false" loading="lazy" src={item.image} />
+              <img data-slot="coverflow-image" alt="" draggable="false" decoding="async" src={item.image} />
             ) : null}
             <span data-slot="coverflow-title">{item.title}</span>
           </div>

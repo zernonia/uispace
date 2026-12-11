@@ -39,7 +39,12 @@ export function InboxSplit(props: InboxSplitProps) {
               {(m$: () => any) => (
                 <li data-slot="inbox-split-item" data-on={m$().on ? '' : undefined} data-unread={m$().unread ? '' : undefined} style={{ '--i': m$().i, '--hue': m$().hue }}>
                   <button type="button" data-slot="inbox-split-open" aria-current={m$().on ? 'true' : undefined} onClick={() => controller.open(m$().id)}>
-                    <span data-slot="inbox-split-avatar" aria-hidden="true">{m$().initials}</span>
+                    <span data-slot="inbox-split-avatar" aria-hidden="true">
+                      <Show when={m$().avatar}>
+                        <img data-slot="inbox-split-image" alt="" draggable="false" decoding="async" src={m$().avatar} />
+                      </Show>
+                      {m$().initials}
+                    </span>
                     <span data-slot="inbox-split-text">
                       <span><b>{m$().from}</b><small>{m$().time}</small></span>
                       <span data-slot="inbox-split-subject">{m$().subject}</span>
@@ -71,7 +76,12 @@ export function InboxSplit(props: InboxSplitProps) {
                   </Show>
                 </h3>
                 <p data-slot="inbox-split-from">
-                  <span data-slot="inbox-split-avatar" aria-hidden="true">{o$().initials}</span>
+                  <span data-slot="inbox-split-avatar" aria-hidden="true">
+                    <Show when={o$().avatar}>
+                      <img data-slot="inbox-split-image" alt="" draggable="false" decoding="async" src={o$().avatar} />
+                    </Show>
+                    {o$().initials}
+                  </span>
                   <span><b>{o$().from}</b><small>{o$().email}</small></span>
                   <small>{o$().time}</small>
                 </p>

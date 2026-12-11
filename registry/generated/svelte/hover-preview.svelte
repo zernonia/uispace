@@ -38,7 +38,7 @@
   </ul>
   <div data-slot="hover-preview-card" aria-hidden="true" data-open={view.open ? '' : undefined} style:--preview-color={view.current.color}>
     {#if view.current.image}
-      <img data-slot="hover-preview-image" alt="" draggable="false" loading="lazy" src={view.current.image} />
+      <img data-slot="hover-preview-image" alt="" draggable="false" decoding="async" src={view.current.image} />
     {/if}
     <span data-slot="hover-preview-label">{view.current.title}</span>
   </div>

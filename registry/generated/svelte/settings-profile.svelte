@@ -37,7 +37,12 @@
       <p>How others see you across the workspace.</p>
     </header>
     <div data-slot="settings-profile-avatar">
-      <span data-slot="settings-profile-face" aria-hidden="true" style:--hue={view.hue}>{view.initials}</span>
+      <span data-slot="settings-profile-face" aria-hidden="true" style:--hue={view.hue}>
+        {#if view.avatar}
+          <img data-slot="settings-profile-image" alt="" draggable="false" decoding="async" src={view.avatar} />
+        {/if}
+        {view.initials}
+      </span>
       <div>
         <b>{view.shown}</b>
         <div data-slot="settings-profile-hues" role="radiogroup" aria-label="Avatar colour">

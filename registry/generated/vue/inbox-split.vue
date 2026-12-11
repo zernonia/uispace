@@ -32,7 +32,10 @@ onBeforeUnmount(() => {
         <ul>
           <li v-for="m in state.mails" :key="m.id" data-slot="inbox-split-item" :data-on="m.on ? '' : undefined" :data-unread="m.unread ? '' : undefined" :style="{ '--i': m.i, '--hue': m.hue }">
             <button type="button" data-slot="inbox-split-open" :aria-current="m.on ? 'true' : undefined" @click="controller.open(m.id)">
-              <span data-slot="inbox-split-avatar" aria-hidden="true">{{ m.initials }}</span>
+              <span data-slot="inbox-split-avatar" aria-hidden="true">
+                <img v-if="m.avatar" data-slot="inbox-split-image" alt="" draggable="false" decoding="async" :src="m.avatar" />
+                {{ m.initials }}
+              </span>
               <span data-slot="inbox-split-text">
                 <span><b>{{ m.from }}</b><small>{{ m.time }}</small></span>
                 <span data-slot="inbox-split-subject">{{ m.subject }}</span>
@@ -53,7 +56,10 @@ onBeforeUnmount(() => {
           </div>
           <h3>{{ o.subject }}<em v-if="o.label">{{ o.label }}</em></h3>
           <p data-slot="inbox-split-from">
-            <span data-slot="inbox-split-avatar" aria-hidden="true">{{ o.initials }}</span>
+            <span data-slot="inbox-split-avatar" aria-hidden="true">
+              <img v-if="o.avatar" data-slot="inbox-split-image" alt="" draggable="false" decoding="async" :src="o.avatar" />
+              {{ o.initials }}
+            </span>
             <span><b>{{ o.from }}</b><small>{{ o.email }}</small></span>
             <small>{{ o.time }}</small>
           </p>

@@ -61,7 +61,12 @@ export function ProductDetail(props: ProductDetailProps) {
           <div data-slot="product-detail-strip" style={{ '--shift': state().shift }}>
             <For each={state().shots} keyed={(s: any) => s.id}>
               {(s$: () => any) => (
-                <div data-slot="product-detail-shot" data-view={s$().s} aria-hidden={s$().on ? undefined : 'true'}><i aria-hidden="true"></i></div>
+                <div data-slot="product-detail-shot" data-view={s$().s} aria-hidden={s$().on ? undefined : 'true'}>
+                  <Show when={s$().image}>
+                    <img data-slot="product-detail-image" alt="" draggable="false" decoding="async" src={s$().image} />
+                  </Show>
+                  <i aria-hidden="true"></i>
+                </div>
               )}
             </For>
           </div>
@@ -69,7 +74,12 @@ export function ProductDetail(props: ProductDetailProps) {
         <div data-slot="product-detail-thumbs">
           <For each={state().shots} keyed={(s: any) => s.id}>
             {(s$: () => any) => (
-              <button type="button" data-view={s$().s} aria-current={s$().on ? 'true' : undefined} aria-label={s$().label} onClick={() => controller.shot(s$().i)}><i aria-hidden="true"></i></button>
+              <button type="button" data-view={s$().s} aria-current={s$().on ? 'true' : undefined} aria-label={s$().label} onClick={() => controller.shot(s$().i)}>
+                <Show when={s$().image}>
+                  <img data-slot="product-detail-image" alt="" draggable="false" decoding="async" src={s$().image} />
+                </Show>
+                <i aria-hidden="true"></i>
+              </button>
             )}
           </For>
         </div>

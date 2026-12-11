@@ -40,7 +40,12 @@ export function ResourceLibrary(props: ResourceLibraryProps) {
       <ul data-slot="resource-library-grid" role="tabpanel">
         {state.cards.map((r) => (
           <li key={r.key} data-slot="resource-library-card" data-kind={r.kindId} style={{ '--hue': r.hue, '--i': r.i } as CSSProperties}>
-            <div data-slot="resource-library-art" aria-hidden="true"><i></i></div>
+            <div data-slot="resource-library-art" aria-hidden="true">
+              {r.image ? (
+                <img data-slot="resource-library-image" alt="" draggable="false" decoding="async" src={r.image} />
+              ) : null}
+              <i></i>
+            </div>
             <small>{r.kind}{' · '}{r.meta}</small>
             <h3>
               <button type="button" onClick={() => controller.open(r.id)}>{r.title}</button>

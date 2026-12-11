@@ -46,6 +46,7 @@ onBeforeUnmount(() => {
     <ul data-slot="product-grid-list">
       <li v-for="x in state.items" :key="x.key" data-slot="product-grid-card" :style="{ '--i': x.i, '--hue': x.hue }">
         <div data-slot="product-grid-media">
+          <img v-if="x.image" data-slot="product-grid-image" alt="" draggable="false" decoding="async" :src="x.image" />
           <i aria-hidden="true"></i>
           <span v-if="x.badge" data-slot="product-grid-badge">{{ x.badge }}</span>
           <button type="button" data-slot="product-grid-save" :aria-pressed="x.saved ? 'true' : 'false'" :aria-label="x.saveLabel" @click="controller.save(x.id)"></button>

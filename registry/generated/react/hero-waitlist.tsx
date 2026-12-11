@@ -59,7 +59,12 @@ export function HeroWaitlist(props: HeroWaitlistProps) {
         <div data-slot="hero-waitlist-people">
           <span data-slot="hero-waitlist-avatars" aria-hidden="true">
             {state.avatars.map((a) => (
-              <i key={a.id} style={{ '--i': a.i, '--hue': a.hue } as CSSProperties}>{a.text}</i>
+              <i key={a.id} style={{ '--i': a.i, '--hue': a.hue } as CSSProperties}>
+                {a.img ? (
+                  <img data-slot="hero-waitlist-image" alt="" draggable="false" decoding="async" src={a.img} />
+                ) : null}
+                {a.text}
+              </i>
             ))}
           </span>
           <small>{state.people}</small>

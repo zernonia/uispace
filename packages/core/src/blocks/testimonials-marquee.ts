@@ -2,7 +2,7 @@
 // so a quote can be read.
 import { store } from '../store'
 
-export interface Testimonial { id: string; quote: string; name: string; role: string }
+export interface Testimonial { id: string; quote: string; name: string; role: string; /** A portrait. */ avatar?: string }
 
 export function createTestimonialsMarquee(options: { title: string; items: Testimonial[] }) {
   // Each row is the list twice (the copy is hidden from assistive tech) for a seamless loop.

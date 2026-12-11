@@ -20,7 +20,7 @@ export default defineComponent({
     el('div', { 'data-slot': 'swipe-deck-stack', ref: 'stack' }, [
       each('item', 'state.cards', 'item.id',
         el('article', { 'data-slot': 'swipe-deck-card', 'data-card': '', ':data-id': 'item.id', '--swipe-deck-card-color': 'item.color' }, [
-          when('item.image', el('img', { 'data-slot': 'swipe-deck-card-image', ':src': 'item.image', alt: '', draggable: 'false', loading: 'lazy' })),
+          when('item.image', el('img', { 'data-slot': 'swipe-deck-card-image', ':src': 'item.image', alt: '', draggable: 'false', decoding: 'async' })),
           slot('card', 'item', [
             el('h3', { 'data-slot': 'swipe-deck-card-title' }, [text('item.title')]),
             el('p', { 'data-slot': 'swipe-deck-card-subtitle' }, [text('item.subtitle')]),

@@ -66,7 +66,12 @@
     <div data-slot="hero-waitlist-people">
       <span data-slot="hero-waitlist-avatars" aria-hidden="true">
         {#each view.avatars as a (a.id)}
-          <i style:--i={a.i} style:--hue={a.hue}>{a.text}</i>
+          <i style:--i={a.i} style:--hue={a.hue}>
+            {#if a.img}
+              <img data-slot="hero-waitlist-image" alt="" draggable="false" decoding="async" src={a.img} />
+            {/if}
+            {a.text}
+          </i>
         {/each}
       </span>
       <small>{view.people}</small>

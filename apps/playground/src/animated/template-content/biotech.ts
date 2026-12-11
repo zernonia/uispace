@@ -4,6 +4,9 @@ import type { ListFeature } from '@uiverse/core/blocks/features-list'
 import type { Person } from '@uiverse/core/blocks/team-members'
 import type { Job } from '@uiverse/core/blocks/careers-list'
 import type { FeaturedPost } from '@uiverse/core/blocks/blog-featured'
+// Photos are from Unsplash (images.unsplash.com); swap in your own.
+const photo = (id: string, w: number, h: number) => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}&h=${h}&q=75`
+const face = (id: string) => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=320&h=320&q=75&crop=faces`
 
 export const nav = [{ id: 'science', label: 'Science' }, { id: 'pipeline', label: 'Pipeline' }, { id: 'patients', label: 'Patients' }, { id: 'careers', label: 'Careers' }]
 
@@ -22,10 +25,10 @@ export const programmes: ListFeature[] = [
 ]
 
 export const people: Person[] = [
-  { id: 'a1', name: 'Dr. Priya Nair', role: 'Chief executive', bio: 'Ran gene-therapy trials for fifteen years before founding Helixa.', location: 'Cambridge', hue: 160 },
-  { id: 'a2', name: 'Dr. Tom Okoro', role: 'Chief medical officer', bio: 'Haematologist; still sees patients on Thursdays.', location: 'London', hue: 200 },
-  { id: 'a3', name: 'Dr. Lena Wolf', role: 'Head of platform', bio: 'Builds the capsid models; also the office ping-pong champion.', location: 'Cambridge', hue: 280 },
-  { id: 'a4', name: 'Marcus Bell', role: 'Patient advocacy', bio: 'Lives with sickle cell; makes sure every trial is designed with patients.', location: 'Boston', hue: 30 },
+  { id: 'a1', name: 'Dr. Priya Nair', role: 'Chief executive', bio: 'Ran gene-therapy trials for fifteen years before founding Helixa.', location: 'Cambridge', hue: 160, avatar: face('1632765854612-9b02b6ec2b15') },
+  { id: 'a2', name: 'Dr. Tom Okoro', role: 'Chief medical officer', bio: 'Haematologist; still sees patients on Thursdays.', location: 'London', hue: 200, avatar: face('1560250097-0b93528c311a') },
+  { id: 'a3', name: 'Dr. Lena Wolf', role: 'Head of platform', bio: 'Builds the capsid models; also the office ping-pong champion.', location: 'Cambridge', hue: 280, avatar: face('1531746020798-e6953c6e8e04') },
+  { id: 'a4', name: 'Marcus Bell', role: 'Patient advocacy', bio: 'Lives with sickle cell; makes sure every trial is designed with patients.', location: 'Boston', hue: 30, avatar: face('1629425733761-caae3b5f2e50') },
 ]
 
 export const roles: Job[] = [
@@ -36,9 +39,9 @@ export const roles: Job[] = [
 ]
 
 export const news: FeaturedPost[] = [
-  { id: 'd1', title: 'HLX-101 reaches its Phase 3 enrolment target', excerpt: 'One hundred and twenty patients across nine countries; first results in 2027.', category: 'Pipeline', date: 'Dec 1', minutes: 4, author: 'Helixa', hue: 160 },
-  { id: 'd2', title: 'How we design capsids with machine learning', excerpt: 'Forty million candidates, three weeks, and one that reached the heart.', category: 'Science', date: 'Nov 14', minutes: 9, author: 'Dr. Lena Wolf', hue: 280 },
-  { id: 'd3', title: 'What patients asked us to change', excerpt: 'Fewer hospital visits, clearer consent forms and travel paid upfront.', category: 'Patients', date: 'Oct 30', minutes: 6, author: 'Marcus Bell', hue: 30 },
+  { id: 'd1', title: 'HLX-101 reaches its Phase 3 enrolment target', excerpt: 'One hundred and twenty patients across nine countries; first results in 2027.', category: 'Pipeline', date: 'Dec 1', minutes: 4, author: 'Helixa', hue: 160, image: photo('1532187863486-abf9dbad1b69', 900, 560) },
+  { id: 'd2', title: 'How we design capsids with machine learning', excerpt: 'Forty million candidates, three weeks, and one that reached the heart.', category: 'Science', date: 'Nov 14', minutes: 9, author: 'Dr. Lena Wolf', hue: 280, image: photo('1628595351029-c2bf17511435', 900, 560) },
+  { id: 'd3', title: 'What patients asked us to change', excerpt: 'Fewer hospital visits, clearer consent forms and travel paid upfront.', category: 'Patients', date: 'Oct 30', minutes: 6, author: 'Marcus Bell', hue: 30, image: photo('1766297246931-7b861269dab0', 900, 560) },
 ]
 
 export const footer = [

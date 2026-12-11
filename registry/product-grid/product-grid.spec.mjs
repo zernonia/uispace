@@ -31,6 +31,7 @@ export default defineComponent({
     el('ul', { 'data-slot': 'product-grid-list' }, [
       each('x', 'state.items', 'x.key', el('li', { 'data-slot': 'product-grid-card', '--i': 'x.i', '--hue': 'x.hue' }, [
         el('div', { 'data-slot': 'product-grid-media' }, [
+          when('x.image', el('img', { 'data-slot': 'product-grid-image', ':src': 'x.image', alt: '', draggable: 'false', decoding: 'async' })),
           el('i', { 'aria-hidden': 'true' }),
           when('x.badge', el('span', { 'data-slot': 'product-grid-badge' }, [text('x.badge')])),
           el('button', { type: 'button', 'data-slot': 'product-grid-save', ':aria-pressed': "x.saved ? 'true' : 'false'", ':aria-label': 'x.saveLabel', '@click': 'controller.save(x.id)' }),

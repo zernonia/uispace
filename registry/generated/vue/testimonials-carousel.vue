@@ -32,7 +32,10 @@ onBeforeUnmount(() => {
       <figure v-for="q in state.items" :key="q.id" data-slot="testimonials-carousel-slide" role="group" aria-roledescription="slide" :aria-label="q.label" :data-active="q.active ? '' : undefined">
         <blockquote><p>{{ q.quote }}</p></blockquote>
         <figcaption>
-          <span data-slot="testimonials-carousel-avatar" aria-hidden="true">{{ q.initials }}</span>
+          <span data-slot="testimonials-carousel-avatar" aria-hidden="true">
+            <img v-if="q.avatar" data-slot="testimonials-carousel-image" alt="" draggable="false" decoding="async" :src="q.avatar" />
+            {{ q.initials }}
+          </span>
           <span><strong>{{ q.name }}</strong><span>{{ q.role }}</span></span>
         </figcaption>
       </figure>

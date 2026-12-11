@@ -47,7 +47,12 @@ export function TestimonialsGrid(props: TestimonialsGridProps) {
               </p>
               <blockquote><p>{c$().quote}</p></blockquote>
               <figcaption>
-                <span data-slot="testimonials-grid-avatar" aria-hidden="true">{c$().initials}</span>
+                <span data-slot="testimonials-grid-avatar" aria-hidden="true">
+                  <Show when={c$().avatar}>
+                    <img data-slot="testimonials-grid-image" alt="" draggable="false" decoding="async" src={c$().avatar} />
+                  </Show>
+                  {c$().initials}
+                </span>
                 <span><strong>{c$().name}</strong><span>{c$().role}</span></span>
               </figcaption>
             </figure>

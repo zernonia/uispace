@@ -31,7 +31,12 @@ export function TestimonialsMarquee(props: TestimonialsMarqueeProps) {
               <li key={t.key} data-slot="testimonials-marquee-card" aria-hidden={t.copy ? 'true' : undefined}>
                 <blockquote>{t.quote}</blockquote>
                 <footer>
-                  <span data-slot="testimonials-marquee-avatar" aria-hidden="true">{t.initials}</span>
+                  <span data-slot="testimonials-marquee-avatar" aria-hidden="true">
+                    {t.avatar ? (
+                      <img data-slot="testimonials-marquee-image" alt="" draggable="false" decoding="async" src={t.avatar} />
+                    ) : null}
+                    {t.initials}
+                  </span>
                   <span><b>{t.name}</b><small>{t.role}</small></span>
                 </footer>
               </li>

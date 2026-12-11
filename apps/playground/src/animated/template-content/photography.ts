@@ -3,14 +3,16 @@
 import type { FeaturedPost } from '@uiverse/core/blocks/blog-featured'
 import type { BentoTile } from '@uiverse/core/blocks/features-bento'
 import type { ContactWay } from '@uiverse/core/blocks/contact-split'
+// Photos are from Unsplash (images.unsplash.com); swap in your own.
+const photo = (id: string, w: number, h: number) => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}&h=${h}&q=75`
 
 export const nav = [{ id: 'stories', label: 'Stories' }, { id: 'prints', label: 'Prints' }, { id: 'workshops', label: 'Workshops' }]
 
 export const stories: FeaturedPost[] = [
-  { id: 's1', title: 'Forty mornings on the Isle of Skye', excerpt: 'Thirty-nine of them were grey. This is about the fortieth, and why I keep going back.', category: 'Story', date: 'Nov 30', minutes: 12, author: 'Elin Hart', hue: 25 },
-  { id: 's2', title: 'Chasing blue hour in Lofoten', excerpt: '', category: 'Story', date: 'Oct 12', minutes: 9, author: 'Elin Hart', hue: 220 },
-  { id: 's3', title: 'My kit for a week in the hills', excerpt: '', category: 'Gear', date: 'Sep 28', minutes: 6, author: 'Elin Hart', hue: 140 },
-  { id: 's4', title: 'Printing on cotton rag, explained', excerpt: '', category: 'Prints', date: 'Sep 3', minutes: 7, author: 'Elin Hart', hue: 40 },
+  { id: 's1', title: 'Forty mornings on the Isle of Skye', excerpt: 'Thirty-nine of them were grey. This is about the fortieth, and why I keep going back.', category: 'Story', date: 'Nov 30', minutes: 12, author: 'Elin Hart', hue: 25, image: photo('1504829857797-ddff29c27927', 900, 560) },
+  { id: 's2', title: 'Chasing blue hour in Lofoten', excerpt: '', category: 'Story', date: 'Oct 12', minutes: 9, author: 'Elin Hart', hue: 220, image: photo('1508592931388-95bc7b61033d', 900, 560) },
+  { id: 's3', title: 'My kit for a week in the hills', excerpt: '', category: 'Gear', date: 'Sep 28', minutes: 6, author: 'Elin Hart', hue: 140, image: photo('1533420896084-06d2bce5365f', 900, 560) },
+  { id: 's4', title: 'Printing on cotton rag, explained', excerpt: '', category: 'Prints', date: 'Sep 3', minutes: 7, author: 'Elin Hart', hue: 40, image: photo('1669295384050-a1d4357bd1d7', 900, 560) },
 ]
 
 export const offers: BentoTile[] = [

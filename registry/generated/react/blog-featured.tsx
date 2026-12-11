@@ -34,20 +34,39 @@ export function BlogFeatured(props: BlogFeaturedProps) {
       <div data-slot="blog-featured-grid">
         {state.lead.map((p) => (
           <article key={p.id} data-slot="blog-featured-lead" style={{ '--hue': p.hue } as CSSProperties}>
-            <div data-slot="blog-featured-cover" aria-hidden="true"><i></i><i></i><span>{p.category}</span></div>
+            <div data-slot="blog-featured-cover" aria-hidden="true">
+              {p.image ? (
+                <img data-slot="blog-featured-image" alt="" draggable="false" decoding="async" src={p.image} />
+              ) : null}
+              <i></i>
+              <i></i>
+              <span>{p.category}</span>
+            </div>
             <p data-slot="blog-featured-meta">{p.category}{' · '}{p.date}{' · '}{p.read}</p>
             <h3>
               <button type="button" data-slot="blog-featured-link" onClick={() => controller.open(p.id)}>{p.title}</button>
             </h3>
             <p>{p.excerpt}</p>
-            <p data-slot="blog-featured-author"><span aria-hidden="true">{p.initials}</span>{p.author}</p>
+            <p data-slot="blog-featured-author">
+              <span aria-hidden="true">
+                {p.avatar ? (
+                  <img data-slot="blog-featured-avatar" alt="" draggable="false" decoding="async" src={p.avatar} />
+                ) : null}
+                {p.initials}
+              </span>
+              {p.author}
+            </p>
           </article>
         ))}
         <ul data-slot="blog-featured-side">
           {state.side.map((p) => (
             <li key={p.id} style={{ '--hue': p.hue, '--i': p.i } as CSSProperties}>
               <button type="button" data-slot="blog-featured-item" onClick={() => controller.feature(p.id)}>
-                <span data-slot="blog-featured-thumb" aria-hidden="true"></span>
+                <span data-slot="blog-featured-thumb" aria-hidden="true">
+                  {p.image ? (
+                    <img data-slot="blog-featured-image" alt="" draggable="false" decoding="async" src={p.image} />
+                  ) : null}
+                </span>
                 <span><small>{p.category}{' · '}{p.read}</small><b>{p.title}</b></span>
               </button>
             </li>

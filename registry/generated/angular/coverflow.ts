@@ -15,7 +15,7 @@ import { createCoverflow, type CoverflowItem } from '@uiverse/core/coverflow'
         @for (item of state().items; track item.id) {
           <div data-slot="coverflow-item" [attr.data-id]="item.id" [attr.aria-label]="item.title" [style.--coverflow-color]="item.color">
             @if (item.image) {
-              <img data-slot="coverflow-image" alt draggable="false" loading="lazy" [attr.src]="item.image" />
+              <img data-slot="coverflow-image" alt draggable="false" decoding="async" [attr.src]="item.image" />
             }
             <span data-slot="coverflow-title">{{ item.title }}</span>
           </div>

@@ -1,4 +1,4 @@
-import { defineComponent, el, text, each } from '../spec.mjs'
+import { defineComponent, el, text, each, when } from '../spec.mjs'
 
 export default defineComponent({
   name: 'BlogGrid',
@@ -23,7 +23,7 @@ export default defineComponent({
     ]),
     el('ul', { 'data-slot': 'blog-grid-list' }, [
       each('p', 'state.cards', 'p.id', el('li', { 'data-slot': 'blog-grid-card', '--i': 'p.index', '--hue': 'p.hue' }, [
-        el('div', { 'data-slot': 'blog-grid-cover', 'aria-hidden': 'true' }, [el('span', {}, [text('p.category')])]),
+        el('div', { 'data-slot': 'blog-grid-cover', 'aria-hidden': 'true' }, [when('p.image', el('img', { 'data-slot': 'blog-grid-image', ':src': 'p.image', alt: '', draggable: 'false', decoding: 'async' })), el('span', {}, [text('p.category')])]),
         el('div', { 'data-slot': 'blog-grid-body' }, [
           el('p', { 'data-slot': 'blog-grid-meta' }, [text('p.when'), ' · ', text('p.read')]),
           el('h3', {}, [el('button', { type: 'button', 'data-slot': 'blog-grid-link', '@click': 'controller.open(p.id)' }, [text('p.title')])]),

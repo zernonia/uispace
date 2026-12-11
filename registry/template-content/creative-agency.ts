@@ -3,6 +3,8 @@ import type { CaseMetric } from '@uiverse/core/blocks/case-study'
 import type { BentoTile } from '@uiverse/core/blocks/features-bento'
 import type { Person } from '@uiverse/core/blocks/team-members'
 import type { ContactWay } from '@uiverse/core/blocks/contact-split'
+// Portraits are from Unsplash (images.unsplash.com); swap in your own.
+const face = (id: string) => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=320&h=320&q=75&crop=faces`
 
 export const nav = [{ id: 'work', label: 'Work' }, { id: 'studio', label: 'Studio' }, { id: 'contact', label: 'Contact' }]
 export const words = ['brands', 'launches', 'websites', 'motion']
@@ -21,10 +23,10 @@ export const services: BentoTile[] = [
 ]
 
 export const people: Person[] = [
-  { id: 'p1', name: 'Ines Rocha', role: 'Creative director', bio: 'Ran design at two record labels before starting Monograph.', location: 'Porto', hue: 0 },
-  { id: 'p2', name: 'Felix Brandt', role: 'Motion', bio: 'Believes every logo wants to move, and is usually right.', location: 'Berlin', hue: 260 },
-  { id: 'p3', name: 'Yuki Tanaka', role: 'Type', bio: 'Draws custom letters for brands that want to sound like themselves.', location: 'Tokyo', hue: 200 },
-  { id: 'p4', name: 'Sam Okoro', role: 'Engineering', bio: 'Turns the designs into sites that load before you blink.', location: 'Lagos', hue: 140 },
+  { id: 'p1', name: 'Ines Rocha', role: 'Creative director', bio: 'Ran design at two record labels before starting Monograph.', location: 'Porto', hue: 0, avatar: face('1531746020798-e6953c6e8e04') },
+  { id: 'p2', name: 'Felix Brandt', role: 'Motion', bio: 'Believes every logo wants to move, and is usually right.', location: 'Berlin', hue: 260, avatar: face('1560250097-0b93528c311a') },
+  { id: 'p3', name: 'Yuki Tanaka', role: 'Type', bio: 'Draws custom letters for brands that want to sound like themselves.', location: 'Tokyo', hue: 200, avatar: face('1573497019940-1c28c88b4f3e') },
+  { id: 'p4', name: 'Sam Okoro', role: 'Engineering', bio: 'Turns the designs into sites that load before you blink.', location: 'Lagos', hue: 140, avatar: face('1629425733761-caae3b5f2e50') },
 ]
 
 export const voices = [

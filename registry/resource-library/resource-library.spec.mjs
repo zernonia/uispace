@@ -1,4 +1,4 @@
-import { defineComponent, el, text, each } from '../spec.mjs'
+import { defineComponent, el, text, each, when } from '../spec.mjs'
 
 export default defineComponent({
   name: 'ResourceLibrary',
@@ -22,7 +22,7 @@ export default defineComponent({
     ]),
     el('ul', { 'data-slot': 'resource-library-grid', role: 'tabpanel' }, [
       each('r', 'state.cards', 'r.key', el('li', { 'data-slot': 'resource-library-card', '--hue': 'r.hue', '--i': 'r.i', ':data-kind': 'r.kindId' }, [
-        el('div', { 'data-slot': 'resource-library-art', 'aria-hidden': 'true' }, [el('i')]),
+        el('div', { 'data-slot': 'resource-library-art', 'aria-hidden': 'true' }, [when('r.image', el('img', { 'data-slot': 'resource-library-image', ':src': 'r.image', alt: '', draggable: 'false', decoding: 'async' })), el('i')]),
         el('small', {}, [text('r.kind'), ' · ', text('r.meta')]),
         el('h3', {}, [el('button', { type: 'button', '@click': 'controller.open(r.id)' }, [text('r.title')])]),
         el('p', {}, [text('r.text')]),

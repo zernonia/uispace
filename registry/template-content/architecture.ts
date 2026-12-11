@@ -4,6 +4,8 @@ import type { ListFeature } from '@uiverse/core/blocks/features-list'
 import type { Person } from '@uiverse/core/blocks/team-members'
 import type { Job } from '@uiverse/core/blocks/careers-list'
 import type { ContactWay } from '@uiverse/core/blocks/contact-split'
+// Portraits are from Unsplash (images.unsplash.com); swap in your own.
+const face = (id: string) => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=320&h=320&q=75&crop=faces`
 
 export const nav = [{ id: 'projects', label: 'Projects' }, { id: 'practice', label: 'Practice' }, { id: 'contact', label: 'Contact' }]
 
@@ -21,10 +23,10 @@ export const principles: ListFeature[] = [
 ]
 
 export const people: Person[] = [
-  { id: 'a1', name: 'Elsa Lind', role: 'Founding partner', bio: 'Builds in timber, teaches at the Bartlett, owns a lot of pencils.', location: 'London', hue: 30 },
-  { id: 'a2', name: 'Kwame Mensah', role: 'Partner', bio: 'Housing, schools and anything with a courtyard.', location: 'London', hue: 150 },
-  { id: 'a3', name: 'Haruto Mori', role: 'Associate', bio: 'Details, joints and the thousand drawings nobody sees.', location: 'Copenhagen', hue: 210 },
-  { id: 'a4', name: 'Bea Costa', role: 'Landscape', bio: 'Plants the gardens before the buildings go up.', location: 'Lisbon', hue: 100 },
+  { id: 'a1', name: 'Elsa Lind', role: 'Founding partner', bio: 'Builds in timber, teaches at the Bartlett, owns a lot of pencils.', location: 'London', hue: 30, avatar: face('1580489944761-15a19d654956') },
+  { id: 'a2', name: 'Kwame Mensah', role: 'Partner', bio: 'Housing, schools and anything with a courtyard.', location: 'London', hue: 150, avatar: face('1500648767791-00dcc994a43e') },
+  { id: 'a3', name: 'Haruto Mori', role: 'Associate', bio: 'Details, joints and the thousand drawings nobody sees.', location: 'Copenhagen', hue: 210, avatar: face('1506794778202-cad84cf45f1d') },
+  { id: 'a4', name: 'Bea Costa', role: 'Landscape', bio: 'Plants the gardens before the buildings go up.', location: 'Lisbon', hue: 100, avatar: face('1534528741775-53994a69daeb') },
 ]
 
 export const roles: Job[] = [

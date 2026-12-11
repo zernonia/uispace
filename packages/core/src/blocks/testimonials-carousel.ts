@@ -2,7 +2,7 @@
 // themselves (pausing under the pointer or focus), and the dots show where you are.
 import { store } from '../store'
 
-export interface Quote { id: string; quote: string; name: string; role: string }
+export interface Quote { id: string; quote: string; name: string; role: string; /** A portrait. */ avatar?: string }
 type Options = { heading?: string; items: Quote[]; interval?: number }
 
 export function createTestimonialsCarousel(options: Options) {

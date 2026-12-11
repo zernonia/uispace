@@ -2,7 +2,7 @@
 // brings it to the front, cross-fading the cover.
 import { define } from '../define'
 
-export interface FeaturedPost { id: string; title: string; excerpt: string; category: string; date: string; minutes: number; author: string; hue?: number }
+export interface FeaturedPost { id: string; title: string; excerpt: string; category: string; date: string; minutes: number; author: string; hue?: number; /** A cover photo. */ image?: string; /** A photo of the author. */ avatar?: string }
 type Options = { heading: string; subheading?: string; posts: FeaturedPost[]; onOpen?: (e: { id: string }) => void }
 
 export function createBlogFeatured(options: Options) {

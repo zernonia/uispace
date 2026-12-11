@@ -17,7 +17,12 @@ import { createTeamGrid, type Member } from '@uiverse/core/blocks/team-grid'
           <li data-slot="team-grid-card" [style.--member-color]="m.color">
             <button type="button" data-slot="team-grid-inner" [attr.aria-label]="m.name + ', ' + m.role + '. ' + m.bio">
               <div data-slot="team-grid-front">
-                <span data-slot="team-grid-avatar" aria-hidden="true">{{ m.initials }}</span>
+                <span data-slot="team-grid-avatar" aria-hidden="true">
+                  @if (m.avatar) {
+                    <img data-slot="team-grid-image" alt draggable="false" decoding="async" [attr.src]="m.avatar" />
+                  }
+                  {{ m.initials }}
+                </span>
                 <b>{{ m.name }}</b>
                 <small>{{ m.role }}</small>
               </div>

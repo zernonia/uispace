@@ -3,7 +3,7 @@
 import { store } from '../store'
 import { onVisible } from './reveal'
 
-export interface Review { id: string; quote: string; name: string; role: string; rating?: number }
+export interface Review { id: string; quote: string; name: string; role: string; rating?: number; /** A portrait. */ avatar?: string }
 
 export function createTestimonialsGrid(options: { title: string; subtitle?: string; items: Review[]; limit?: number }) {
   let items = options.items ?? []

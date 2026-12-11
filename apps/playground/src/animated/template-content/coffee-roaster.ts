@@ -4,6 +4,8 @@ import type { ShopItem } from '@uiverse/core/blocks/product-grid'
 import type { Review } from '@uiverse/core/blocks/reviews-summary'
 import type { EventItem } from '@uiverse/core/blocks/events-list'
 import type { FooterColumn } from '@uiverse/core/blocks/footer-newsletter'
+// Photos are from Unsplash (images.unsplash.com); swap in your own.
+const photo = (id: string, w: number, h: number) => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}&h=${h}&q=75`
 
 export const nav = [{ id: 'shop', label: 'Shop' }, { id: 'subscribe', label: 'Subscribe' }, { id: 'cafe', label: 'The café' }]
 
@@ -13,12 +15,12 @@ export const story = [
 ]
 
 export const coffees: ShopItem[] = [
-  { id: 'c1', name: 'Huila, Colombia', price: 14, category: 'Filter', hue: 30, badge: 'New crop', rating: 4.9 },
-  { id: 'c2', name: 'Yirgacheffe, Ethiopia', price: 16, category: 'Filter', hue: 50, rating: 4.8 },
-  { id: 'c3', name: 'House espresso', price: 13, category: 'Espresso', hue: 15, rating: 4.7 },
-  { id: 'c4', name: 'Decaf, Peru', price: 14, category: 'Espresso', hue: 70, rating: 4.6 },
-  { id: 'c5', name: 'Hario V60 kit', price: 38, category: 'Gear', hue: 200 },
-  { id: 'c6', name: 'Gift subscription', price: 42, category: 'Gear', hue: 340, badge: '3 months' },
+  { id: 'c1', name: 'Huila, Colombia', price: 14, category: 'Filter', hue: 30, badge: 'New crop', rating: 4.9, image: photo('1642437271884-fe1d3393eef9', 640, 800) },
+  { id: 'c2', name: 'Yirgacheffe, Ethiopia', price: 16, category: 'Filter', hue: 50, rating: 4.8, image: photo('1512372388054-a322888e67a6', 640, 800) },
+  { id: 'c3', name: 'House espresso', price: 13, category: 'Espresso', hue: 15, rating: 4.7, image: photo('1562051036-e0eea191d42f', 640, 800) },
+  { id: 'c4', name: 'Decaf, Peru', price: 14, category: 'Espresso', hue: 70, rating: 4.6, image: photo('1559056199-641a0ac8b55e', 640, 800) },
+  { id: 'c5', name: 'Hario V60 kit', price: 38, category: 'Gear', hue: 200, image: photo('1541469406036-71229832e06e', 640, 800) },
+  { id: 'c6', name: 'Gift subscription', price: 42, category: 'Gear', hue: 340, badge: '3 months', image: photo('1685798830559-c116586a0d33', 640, 800) },
 ]
 
 export const reviews: Review[] = [

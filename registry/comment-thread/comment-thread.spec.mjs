@@ -12,7 +12,7 @@ export default defineComponent({
   template: el('ul', { 'data-slot': 'comment-thread', ref: 'root' }, [
     each('c', 'state.comments', 'c.id', el('li', { 'data-slot': 'comment-thread-item', '--i': 'c.i' }, [
       el('article', { 'data-slot': 'comment-thread-comment' }, [
-        el('span', { 'data-slot': 'comment-thread-avatar', 'aria-hidden': 'true', '--hue': 'c.hue' }, [when('c.avatar', el('img', { 'data-slot': 'comment-thread-photo', ':src': 'c.avatar', alt: '', draggable: 'false', loading: 'lazy' })), text('c.initials')]),
+        el('span', { 'data-slot': 'comment-thread-avatar', 'aria-hidden': 'true', '--hue': 'c.hue' }, [when('c.avatar', el('img', { 'data-slot': 'comment-thread-photo', ':src': 'c.avatar', alt: '', draggable: 'false', decoding: 'async' })), text('c.initials')]),
         el('div', { 'data-slot': 'comment-thread-body' }, [
           el('p', { 'data-slot': 'comment-thread-meta' }, [el('b', {}, [text('c.author')]), el('time', {}, [text('c.time')])]),
           el('p', { 'data-slot': 'comment-thread-text' }, [text('c.text')]),
@@ -25,7 +25,7 @@ export default defineComponent({
       when('c.open', el('ul', { 'data-slot': 'comment-thread-replies' }, [
         each('r', 'c.replies', 'r.id', el('li', { 'data-slot': 'comment-thread-item', '--i': 'r.i' }, [
           el('article', { 'data-slot': 'comment-thread-comment' }, [
-            el('span', { 'data-slot': 'comment-thread-avatar', 'aria-hidden': 'true', '--hue': 'r.hue' }, [when('r.avatar', el('img', { 'data-slot': 'comment-thread-photo', ':src': 'r.avatar', alt: '', draggable: 'false', loading: 'lazy' })), text('r.initials')]),
+            el('span', { 'data-slot': 'comment-thread-avatar', 'aria-hidden': 'true', '--hue': 'r.hue' }, [when('r.avatar', el('img', { 'data-slot': 'comment-thread-photo', ':src': 'r.avatar', alt: '', draggable: 'false', decoding: 'async' })), text('r.initials')]),
             el('div', { 'data-slot': 'comment-thread-body' }, [
               el('p', { 'data-slot': 'comment-thread-meta' }, [el('b', {}, [text('r.author')]), el('time', {}, [text('r.time')])]),
               el('p', { 'data-slot': 'comment-thread-text' }, [text('r.text')]),

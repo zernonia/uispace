@@ -23,7 +23,7 @@ export default defineComponent({
   template: el('article', { 'data-slot': 'product-card', ref: 'root', '--hue': 'state.hue' }, [
     el('div', { 'data-slot': 'product-card-media' }, [
       el('div', { 'data-slot': 'product-card-strip', '--shift': 'state.shift', 'aria-hidden': 'true' }, [
-        each('c', 'state.colors', 'c.id', el('span', { 'data-slot': 'product-card-shot', '--hue': 'c.hue' }, [when('c.image', el('img', { 'data-slot': 'product-card-image', ':src': 'c.image', alt: '', draggable: 'false', loading: 'lazy' })), el('i')])),
+        each('c', 'state.colors', 'c.id', el('span', { 'data-slot': 'product-card-shot', '--hue': 'c.hue' }, [when('c.image', el('img', { 'data-slot': 'product-card-image', ':src': 'c.image', alt: '', draggable: 'false', decoding: 'async' })), el('i')])),
       ]),
       when('state.badge', el('span', { 'data-slot': 'product-card-badge' }, [text('state.badge')])),
       el('button', { type: 'button', 'data-slot': 'product-card-save', ':aria-label': 'state.saveLabel', ':aria-pressed': "state.saved ? 'true' : 'false'", '@click': 'controller.save()' }),

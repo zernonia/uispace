@@ -3,7 +3,7 @@
 import { store } from '../store'
 import { onVisible } from './reveal'
 
-export interface Post { id: string; title: string; excerpt: string; category: string; date: string; minutes: number; author: string; hue?: number }
+export interface Post { id: string; title: string; excerpt: string; category: string; date: string; minutes: number; author: string; hue?: number; /** A cover photo. */ image?: string }
 type Options = { title: string; subtitle?: string; posts: Post[]; all?: string; onOpen?: (e: { id: string }) => void }
 
 export function createBlogGrid(options: Options) {

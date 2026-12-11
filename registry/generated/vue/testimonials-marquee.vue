@@ -31,7 +31,10 @@ onBeforeUnmount(() => {
         <li v-for="t in row.cards" :key="t.key" data-slot="testimonials-marquee-card" :aria-hidden="t.copy ? 'true' : undefined">
           <blockquote>{{ t.quote }}</blockquote>
           <footer>
-            <span data-slot="testimonials-marquee-avatar" aria-hidden="true">{{ t.initials }}</span>
+            <span data-slot="testimonials-marquee-avatar" aria-hidden="true">
+              <img v-if="t.avatar" data-slot="testimonials-marquee-image" alt="" draggable="false" decoding="async" :src="t.avatar" />
+              {{ t.initials }}
+            </span>
             <span><b>{{ t.name }}</b><small>{{ t.role }}</small></span>
           </footer>
         </li>

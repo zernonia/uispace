@@ -3,7 +3,7 @@
 import { define } from '../define'
 
 export type ResourceKind = 'Guide' | 'Video' | 'Template' | 'Webinar'
-export interface Resource { id: string; title: string; text: string; kind: ResourceKind; minutes?: number; hue?: number }
+export interface Resource { id: string; title: string; text: string; kind: ResourceKind; minutes?: number; hue?: number; /** Cover art. */ image?: string }
 type Options = { heading: string; subheading?: string; resources: Resource[]; onOpen?: (e: { id: string }) => void }
 const KINDS: ResourceKind[] = ['Guide', 'Video', 'Template', 'Webinar']
 

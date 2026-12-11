@@ -46,7 +46,7 @@ export class CoverflowElement extends HTMLElement {
         n5.setAttribute('data-slot', "coverflow-image")
         n5.setAttribute('alt', "")
         n5.setAttribute('draggable', "false")
-        n5.setAttribute('loading', "lazy")
+        n5.setAttribute('decoding', "async")
         return { nodes: [n5], update: () => {
           attr(n5, 'src', item.image)
         } }

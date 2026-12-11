@@ -38,7 +38,13 @@
       <li data-slot="team-members-card" data-flipped={x.flipped ? '' : undefined} style:--i={x.i} style:--hue={x.hue}>
         <button type="button" aria-pressed={x.flipped ? 'true' : 'false'} aria-label={x.label} onclick={() => controller.flip(x.id)}>
           <span data-slot="team-members-front">
-            <span data-slot="team-members-photo" aria-hidden="true"><i></i><b>{x.initials}</b></span>
+            <span data-slot="team-members-photo" aria-hidden="true">
+              <i></i>
+              <b>{x.initials}</b>
+              {#if x.avatar}
+                <img data-slot="team-members-image" alt="" draggable="false" decoding="async" src={x.avatar} />
+              {/if}
+            </span>
             <b>{x.name}</b>
             <small>{x.role}</small>
           </span>

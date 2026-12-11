@@ -1,6 +1,6 @@
 // Generated from registry/podcast-episodes/podcast-episodes.spec.mjs: edit the spec, then run `pnpm generate`.
 // A podcast’s episodes: the latest leads large, and playing one lights an equaliser on its cover while its progress bar runs.
-import { createEffect, createSignal, For, onSettled } from 'solid-js'
+import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
 import type { JSX } from '@solidjs/web'
 import { createPodcastEpisodes, type Episode } from '@uiverse/core/blocks/podcast-episodes'
 
@@ -43,6 +43,9 @@ export function PodcastEpisodes(props: PodcastEpisodesProps) {
         {(e$: () => any) => (
           <article data-slot="podcast-episodes-lead" data-playing={e$().on ? '' : undefined} style={{ '--hue': e$().hue }}>
             <div data-slot="podcast-episodes-cover">
+              <Show when={e$().image}>
+                <img data-slot="podcast-episodes-image" alt="" draggable="false" decoding="async" src={e$().image} />
+              </Show>
               <b>{e$().number}</b>
               <span data-slot="podcast-episodes-eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
             </div>
@@ -64,6 +67,9 @@ export function PodcastEpisodes(props: PodcastEpisodesProps) {
           {(e$: () => any) => (
             <li data-playing={e$().on ? '' : undefined} style={{ '--hue': e$().hue, '--i': e$().i }}>
               <div data-slot="podcast-episodes-thumb">
+                <Show when={e$().image}>
+                  <img data-slot="podcast-episodes-image" alt="" draggable="false" decoding="async" src={e$().image} />
+                </Show>
                 <b>{e$().number}</b>
                 <span data-slot="podcast-episodes-eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
               </div>

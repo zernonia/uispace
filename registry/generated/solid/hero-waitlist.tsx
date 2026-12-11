@@ -66,7 +66,12 @@ export function HeroWaitlist(props: HeroWaitlistProps) {
           <span data-slot="hero-waitlist-avatars" aria-hidden="true">
             <For each={state().avatars} keyed={(a: any) => a.id}>
               {(a$: () => any) => (
-                <i style={{ '--i': a$().i, '--hue': a$().hue }}>{a$().text}</i>
+                <i style={{ '--i': a$().i, '--hue': a$().hue }}>
+                  <Show when={a$().img}>
+                    <img data-slot="hero-waitlist-image" alt="" draggable="false" decoding="async" src={a$().img} />
+                  </Show>
+                  {a$().text}
+                </i>
               )}
             </For>
           </span>

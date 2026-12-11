@@ -56,7 +56,10 @@ onBeforeUnmount(() => {
       <p data-slot="hero-waitlist-error" aria-live="polite">{{ state.error }}</p>
       <div data-slot="hero-waitlist-people">
         <span data-slot="hero-waitlist-avatars" aria-hidden="true">
-          <i v-for="a in state.avatars" :key="a.id" :style="{ '--i': a.i, '--hue': a.hue }">{{ a.text }}</i>
+          <i v-for="a in state.avatars" :key="a.id" :style="{ '--i': a.i, '--hue': a.hue }">
+            <img v-if="a.img" data-slot="hero-waitlist-image" alt="" draggable="false" decoding="async" :src="a.img" />
+            {{ a.text }}
+          </i>
         </span>
         <small>{{ state.people }}</small>
       </div>

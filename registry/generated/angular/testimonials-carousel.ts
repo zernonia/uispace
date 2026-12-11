@@ -19,7 +19,12 @@ import { createTestimonialsCarousel, type Quote } from '@uiverse/core/blocks/tes
           <figure data-slot="testimonials-carousel-slide" role="group" aria-roledescription="slide" [attr.aria-label]="q.label" [attr.data-active]="q.active ? '' : undefined">
             <blockquote><p>{{ q.quote }}</p></blockquote>
             <figcaption>
-              <span data-slot="testimonials-carousel-avatar" aria-hidden="true">{{ q.initials }}</span>
+              <span data-slot="testimonials-carousel-avatar" aria-hidden="true">
+                @if (q.avatar) {
+                  <img data-slot="testimonials-carousel-image" alt draggable="false" decoding="async" [attr.src]="q.avatar" />
+                }
+                {{ q.initials }}
+              </span>
               <span><strong>{{ q.name }}</strong><span>{{ q.role }}</span></span>
             </figcaption>
           </figure>

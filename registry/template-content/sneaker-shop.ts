@@ -5,6 +5,8 @@ import type { ProductShade, ProductInfo } from '@uiverse/core/blocks/product-det
 import type { Review } from '@uiverse/core/blocks/reviews-summary'
 import type { CheckoutLine, Delivery } from '@uiverse/core/blocks/checkout-summary'
 import type { FooterColumn } from '@uiverse/core/blocks/footer-newsletter'
+// Photos are from Unsplash (images.unsplash.com); swap in your own.
+const photo = (id: string, w: number, h: number) => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}&h=${h}&q=75`
 
 export const menus: MegaMenu[] = [
   { id: 'run', label: 'Run', items: [
@@ -22,12 +24,12 @@ export const menus: MegaMenu[] = [
 export const points = ['Free returns for 60 days, even worn', 'Carbon-neutral delivery', 'Recycled uppers on every shoe']
 
 export const shoes: ShopItem[] = [
-  { id: 'a', name: 'Stride Glide 4', price: 140, category: 'Road', hue: 200, badge: 'New', rating: 4.8 },
-  { id: 'b', name: 'Ridgeline', price: 155, category: 'Trail', hue: 140, rating: 4.7 },
-  { id: 'c', name: 'Apex Carbon', price: 240, category: 'Race', hue: 340, badge: 'Race day', rating: 4.9 },
-  { id: 'd', name: 'Drift Recovery', price: 110, category: 'Recovery', hue: 40, rating: 4.6 },
-  { id: 'e', name: 'Stride Glide 4 Wide', price: 140, category: 'Road', hue: 230, rating: 4.7 },
-  { id: 'f', name: 'Mudlark', price: 165, category: 'Trail', hue: 100, badge: '−15%', rating: 4.5 },
+  { id: 'a', name: 'Stride Glide 4', price: 140, category: 'Road', hue: 200, badge: 'New', rating: 4.8, image: photo('1606107557195-0e29a4b5b4aa', 640, 800) },
+  { id: 'b', name: 'Ridgeline', price: 155, category: 'Trail', hue: 140, rating: 4.7, image: photo('1491553895911-0055eca6402d', 640, 800) },
+  { id: 'c', name: 'Apex Carbon', price: 240, category: 'Race', hue: 340, badge: 'Race day', rating: 4.9, image: photo('1542291026-7eec264c27ff', 640, 800) },
+  { id: 'd', name: 'Drift Recovery', price: 110, category: 'Recovery', hue: 40, rating: 4.6, image: photo('1595950653106-6c9ebd614d3a', 640, 800) },
+  { id: 'e', name: 'Stride Glide 4 Wide', price: 140, category: 'Road', hue: 230, rating: 4.7, image: photo('1600185365926-3a2ce3cdb9eb', 640, 800) },
+  { id: 'f', name: 'Mudlark', price: 165, category: 'Trail', hue: 100, badge: '−15%', rating: 4.5, image: photo('1600185365483-26d7a4cc7519', 640, 800) },
 ]
 
 export const shades: ProductShade[] = [{ name: 'Lagoon', hue: 200 }, { name: 'Ember', hue: 25 }, { name: 'Moss', hue: 140 }, { name: 'Dusk', hue: 300 }]
@@ -43,8 +45,8 @@ export const reviews: Review[] = [
 ]
 
 export const bag: CheckoutLine[] = [
-  { id: 'l1', name: 'Stride Glide 4', variant: 'Lagoon · UK 8', price: 140, qty: 1, hue: 200 },
-  { id: 'l2', name: 'Merino run socks', variant: 'Pack of 3', price: 24, qty: 1, hue: 260 },
+  { id: 'l1', name: 'Stride Glide 4', variant: 'Lagoon · UK 8', price: 140, qty: 1, hue: 200, image: photo('1606107557195-0e29a4b5b4aa', 160, 160) },
+  { id: 'l2', name: 'Merino run socks', variant: 'Pack of 3', price: 24, qty: 1, hue: 260, image: photo('1615486364462-ef6363adbc18', 160, 160) },
 ]
 export const shipping: Delivery[] = [
   { id: 'std', label: 'Standard', days: 'Thu, Dec 17', price: 0 },

@@ -37,6 +37,9 @@ export function PodcastEpisodes(props: PodcastEpisodesProps) {
       {state.lead.map((e) => (
         <article key={e.id} data-slot="podcast-episodes-lead" data-playing={e.on ? '' : undefined} style={{ '--hue': e.hue } as CSSProperties}>
           <div data-slot="podcast-episodes-cover">
+            {e.image ? (
+              <img data-slot="podcast-episodes-image" alt="" draggable="false" decoding="async" src={e.image} />
+            ) : null}
             <b>{e.number}</b>
             <span data-slot="podcast-episodes-eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
           </div>
@@ -56,6 +59,9 @@ export function PodcastEpisodes(props: PodcastEpisodesProps) {
         {state.rest.map((e) => (
           <li key={e.id} data-playing={e.on ? '' : undefined} style={{ '--hue': e.hue, '--i': e.i } as CSSProperties}>
             <div data-slot="podcast-episodes-thumb">
+              {e.image ? (
+                <img data-slot="podcast-episodes-image" alt="" draggable="false" decoding="async" src={e.image} />
+              ) : null}
               <b>{e.number}</b>
               <span data-slot="podcast-episodes-eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
             </div>

@@ -167,23 +167,36 @@ export class HeroWaitlistElement extends HTMLElement {
     const n30 = document.createComment('each')
     const n30list = keyed(n30, (a: any) => a.id, (a: any) => {
       const n31 = document.createElement('i')
-      const n32 = document.createTextNode('')
+      const n32 = document.createComment('if')
+      const n32show = toggle(n32, () => {
+        const n33 = document.createElement('img')
+        n33.setAttribute('data-slot', "hero-waitlist-image")
+        n33.setAttribute('alt', "")
+        n33.setAttribute('draggable', "false")
+        n33.setAttribute('decoding', "async")
+        return { nodes: [n33], update: () => {
+          attr(n33, 'src', a.img)
+        } }
+      }, undefined)
       n31.append(n32)
+      const n34 = document.createTextNode('')
+      n31.append(n34)
       const update = (next: any) => {
         a = next
         n31.style.setProperty('--i', text(a.i))
         n31.style.setProperty('--hue', text(a.hue))
-        n32.data = text(a.text)
+        n32show(Boolean(a.img))
+        n34.data = text(a.text)
       }
       update(a)
       return { node: n31, update }
     })
     n29.append(n30)
     n28.append(n29)
-    const n33 = document.createElement('small')
-    const n34 = document.createTextNode('')
-    n33.append(n34)
-    n28.append(n33)
+    const n35 = document.createElement('small')
+    const n36 = document.createTextNode('')
+    n35.append(n36)
+    n28.append(n35)
     n1.append(n28)
     n0.append(n1)
     const update = () => {
@@ -196,7 +209,7 @@ export class HeroWaitlistElement extends HTMLElement {
       n10show(Boolean(!state.joined))
       n27.data = text(state.error)
       n30list(state.avatars)
-      n34.data = text(state.people)
+      n36.data = text(state.people)
     }
     update()
     this.replaceChildren(n0)

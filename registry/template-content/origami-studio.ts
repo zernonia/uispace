@@ -2,16 +2,18 @@
 import type { ShopItem } from '@uiverse/core/blocks/product-grid'
 import type { Resource } from '@uiverse/core/blocks/resource-library'
 import type { FooterColumn } from '@uiverse/core/blocks/footer-newsletter'
+// Photos are from Unsplash (images.unsplash.com); swap in your own.
+const photo = (id: string, w: number, h: number) => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}&h=${h}&q=75`
 
 export const nav = [{ id: 'shop', label: 'Shop' }, { id: 'learn', label: 'Learn' }, { id: 'classes', label: 'Classes' }]
 
 export const kits: ShopItem[] = [
-  { id: 'k1', name: 'A thousand cranes kit', price: 34, category: 'Kits', hue: 0, badge: 'Bestseller', rating: 4.9 },
-  { id: 'k2', name: 'Washi, 100 sheets', price: 18, category: 'Paper', hue: 30, rating: 4.8 },
-  { id: 'k3', name: 'Kami, rainbow pack', price: 9, category: 'Paper', hue: 280, rating: 4.7 },
-  { id: 'k4', name: 'Modular stars kit', price: 22, category: 'Kits', hue: 200, badge: 'New', rating: 4.9 },
-  { id: 'k5', name: 'Bone folder', price: 12, category: 'Tools', hue: 60 },
-  { id: 'k6', name: 'Gift box, three kits', price: 58, category: 'Gifts', hue: 340 },
+  { id: 'k1', name: 'A thousand cranes kit', price: 34, category: 'Kits', hue: 0, badge: 'Bestseller', rating: 4.9, image: photo('1776042448583-2304f9c7c490', 640, 800) },
+  { id: 'k2', name: 'Washi, 100 sheets', price: 18, category: 'Paper', hue: 30, rating: 4.8, image: photo('1785603408138-8fa8db4bf7c6', 640, 800) },
+  { id: 'k3', name: 'Kami, rainbow pack', price: 9, category: 'Paper', hue: 280, rating: 4.7, image: photo('1563261438-73168c06ae56', 640, 800) },
+  { id: 'k4', name: 'Modular stars kit', price: 22, category: 'Kits', hue: 200, badge: 'New', rating: 4.9, image: photo('1558244402-286dd748c593', 640, 800) },
+  { id: 'k5', name: 'Bone folder', price: 12, category: 'Tools', hue: 60, image: photo('1762553395027-7844da7dcdad', 640, 800) },
+  { id: 'k6', name: 'Gift box, three kits', price: 58, category: 'Gifts', hue: 340, image: photo('1563260797-cb5cd70254c8', 640, 800) },
 ]
 
 export const how = [
@@ -21,12 +23,12 @@ export const how = [
 ]
 
 export const tutorials: Resource[] = [
-  { id: 't1', title: 'The traditional crane, slowly', text: 'Twelve minutes, one perfect crane.', kind: 'Video', minutes: 12 },
-  { id: 't2', title: 'Valley, mountain, squash: the basics', text: 'Every fold you will ever need, named.', kind: 'Guide', minutes: 6 },
-  { id: 't3', title: 'Printable diagrams, beginner pack', text: 'Ten models, one page each.', kind: 'Template', minutes: 2 },
-  { id: 't4', title: 'Folding with kids under seven', text: 'Big paper, short steps, lots of praise.', kind: 'Guide', minutes: 5 },
-  { id: 't5', title: 'Modular star, from eight units', text: 'Satisfying, and no glue at all.', kind: 'Video', minutes: 24 },
-  { id: 't6', title: 'Choosing paper for wet folding', text: 'Why some paper curves like clay.', kind: 'Guide', minutes: 8 },
+  { id: 't1', title: 'The traditional crane, slowly', text: 'Twelve minutes, one perfect crane.', kind: 'Video', minutes: 12, image: photo('1764189450619-3d6b5ffccb60', 640, 400) },
+  { id: 't2', title: 'Valley, mountain, squash: the basics', text: 'Every fold you will ever need, named.', kind: 'Guide', minutes: 6, image: photo('1708878641346-c33c649a923f', 640, 400) },
+  { id: 't3', title: 'Printable diagrams, beginner pack', text: 'Ten models, one page each.', kind: 'Template', minutes: 2, image: photo('1563260797-cb5cd70254c8', 640, 400) },
+  { id: 't4', title: 'Folding with kids under seven', text: 'Big paper, short steps, lots of praise.', kind: 'Guide', minutes: 5, image: photo('1563261438-73168c06ae56', 640, 400) },
+  { id: 't5', title: 'Modular star, from eight units', text: 'Satisfying, and no glue at all.', kind: 'Video', minutes: 24, image: photo('1558244402-286dd748c593', 640, 400) },
+  { id: 't6', title: 'Choosing paper for wet folding', text: 'Why some paper curves like clay.', kind: 'Guide', minutes: 8, image: photo('1785603408138-8fa8db4bf7c6', 640, 400) },
 ]
 
 export const voices = [

@@ -16,7 +16,7 @@ export default defineComponent({
     el('header', { 'data-slot': 'member-list-head' }, [el('h3', {}, ['Members']), el('small', {}, [text('state.count')])]),
     el('ul', {}, [
       each('m', 'state.members', 'm.id', el('li', { 'data-slot': 'member-list-member', ':data-removing': "m.removing ? '' : undefined", '--i': 'm.i' }, [
-        el('span', { 'data-slot': 'member-list-avatar', '--hue': 'm.hue', 'aria-hidden': 'true' }, [when('m.avatar', el('img', { 'data-slot': 'member-list-photo', ':src': 'm.avatar', alt: '', draggable: 'false', loading: 'lazy' })), text('m.initials')]),
+        el('span', { 'data-slot': 'member-list-avatar', '--hue': 'm.hue', 'aria-hidden': 'true' }, [when('m.avatar', el('img', { 'data-slot': 'member-list-photo', ':src': 'm.avatar', alt: '', draggable: 'false', decoding: 'async' })), text('m.initials')]),
         el('span', { 'data-slot': 'member-list-who' }, [el('b', {}, [text('m.name'), when('m.you', el('small', {}, [' (you)']))]), el('small', {}, [text('m.email')])]),
         when('m.editable',
           el('button', { type: 'button', 'data-slot': 'member-list-role', ':data-role': 'm.role', ':aria-label': "'Role for ' + m.name + ': ' + m.roleLabel + '. Change'", '@click': 'controller.cycle(m.id)' }, [el('span', {}, [text('m.roleLabel')])]),

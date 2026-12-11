@@ -2,7 +2,7 @@
 // the latest episode leads, large.
 import { define } from '../define'
 
-export interface Episode { id: string; number: number; title: string; text: string; minutes: number; date: string; hue?: number }
+export interface Episode { id: string; number: number; title: string; text: string; minutes: number; date: string; hue?: number; /** Cover art. */ image?: string }
 type Options = { show: string; heading?: string; episodes: Episode[]; onPlay?: (e: { id: string; playing: boolean }) => void }
 const clock = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`
 

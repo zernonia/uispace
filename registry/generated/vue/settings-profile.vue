@@ -33,7 +33,10 @@ onBeforeUnmount(() => {
         <p>How others see you across the workspace.</p>
       </header>
       <div data-slot="settings-profile-avatar">
-        <span data-slot="settings-profile-face" aria-hidden="true" :style="{ '--hue': state.hue }">{{ state.initials }}</span>
+        <span data-slot="settings-profile-face" aria-hidden="true" :style="{ '--hue': state.hue }">
+          <img v-if="state.avatar" data-slot="settings-profile-image" alt="" draggable="false" decoding="async" :src="state.avatar" />
+          {{ state.initials }}
+        </span>
         <div>
           <b>{{ state.shown }}</b>
           <div data-slot="settings-profile-hues" role="radiogroup" aria-label="Avatar colour">

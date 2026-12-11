@@ -59,13 +59,23 @@
     <div data-slot="product-detail-stage" role="group" aria-roledescription="carousel" aria-label="Product photos">
       <div data-slot="product-detail-strip" style:--shift={view.shift}>
         {#each view.shots as s (s.id)}
-          <div data-slot="product-detail-shot" data-view={s.s} aria-hidden={s.on ? undefined : 'true'}><i aria-hidden="true"></i></div>
+          <div data-slot="product-detail-shot" data-view={s.s} aria-hidden={s.on ? undefined : 'true'}>
+            {#if s.image}
+              <img data-slot="product-detail-image" alt="" draggable="false" decoding="async" src={s.image} />
+            {/if}
+            <i aria-hidden="true"></i>
+          </div>
         {/each}
       </div>
     </div>
     <div data-slot="product-detail-thumbs">
       {#each view.shots as s (s.id)}
-        <button type="button" data-view={s.s} aria-current={s.on ? 'true' : undefined} aria-label={s.label} onclick={() => controller.shot(s.i)}><i aria-hidden="true"></i></button>
+        <button type="button" data-view={s.s} aria-current={s.on ? 'true' : undefined} aria-label={s.label} onclick={() => controller.shot(s.i)}>
+          {#if s.image}
+            <img data-slot="product-detail-image" alt="" draggable="false" decoding="async" src={s.image} />
+          {/if}
+          <i aria-hidden="true"></i>
+        </button>
       {/each}
     </div>
   </div>

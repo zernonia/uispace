@@ -36,7 +36,7 @@
     {#each view.cards as item (item.id)}
       <article data-slot="swipe-deck-card" data-card="" data-id={item.id} style:--swipe-deck-card-color={item.color}>
         {#if item.image}
-          <img data-slot="swipe-deck-card-image" alt="" draggable="false" loading="lazy" src={item.image} />
+          <img data-slot="swipe-deck-card-image" alt="" draggable="false" decoding="async" src={item.image} />
         {/if}
         {#if card}
           {@render card(item)}

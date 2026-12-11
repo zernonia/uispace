@@ -3,6 +3,8 @@
 import type { MegaMenu } from '@uiverse/core/blocks/navbar-mega'
 import type { EventItem } from '@uiverse/core/blocks/events-list'
 import type { Person } from '@uiverse/core/blocks/team-members'
+// Portraits are from Unsplash (images.unsplash.com); swap in your own.
+const face = (id: string) => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=320&h=320&q=75&crop=faces`
 
 export const menus: MegaMenu[] = [
   { id: 'programme', label: 'Programme', items: [
@@ -24,10 +26,10 @@ export const schedule: EventItem[] = [
 ]
 
 export const speakers: Person[] = [
-  { id: 'p1', name: 'Inigo Vale', role: 'Raymarching', bio: 'Builds whole worlds in a single fragment shader and explains them with a whiteboard.', location: 'Barcelona', hue: 300 },
-  { id: 'p2', name: 'Mei Lin', role: 'WebGPU', bio: 'Shipped compute shaders to a hundred million browsers. Will tell you what broke.', location: 'Shanghai', hue: 200 },
-  { id: 'p3', name: 'Oskar Berg', role: 'Generative art', bio: 'Plots shaders onto paper with a pen robot. Bring questions about ink.', location: 'Oslo', hue: 40 },
-  { id: 'p4', name: 'Amaka Eze', role: 'Real-time VFX', bio: 'Makes explosions for games, then makes them run on phones.', location: 'Lagos', hue: 160 },
+  { id: 'p1', name: 'Inigo Vale', role: 'Raymarching', bio: 'Builds whole worlds in a single fragment shader and explains them with a whiteboard.', location: 'Barcelona', hue: 300, avatar: face('1500648767791-00dcc994a43e') },
+  { id: 'p2', name: 'Mei Lin', role: 'WebGPU', bio: 'Shipped compute shaders to a hundred million browsers. Will tell you what broke.', location: 'Shanghai', hue: 200, avatar: face('1534528741775-53994a69daeb') },
+  { id: 'p3', name: 'Oskar Berg', role: 'Generative art', bio: 'Plots shaders onto paper with a pen robot. Bring questions about ink.', location: 'Oslo', hue: 40, avatar: face('1506794778202-cad84cf45f1d') },
+  { id: 'p4', name: 'Amaka Eze', role: 'Real-time VFX', bio: 'Makes explosions for games, then makes them run on phones.', location: 'Lagos', hue: 160, avatar: face('1632765854612-9b02b6ec2b15') },
 ]
 
 export const tickets = [

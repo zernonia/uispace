@@ -3,7 +3,7 @@
 import { define } from '../define'
 
 export type ActivityKind = 'signup' | 'purchase' | 'deploy' | 'comment' | 'alert'
-export interface Activity { id: string; who: string; action: string; target: string; time: string; kind: ActivityKind }
+export interface Activity { id: string; who: string; action: string; target: string; time: string; kind: ActivityKind; /** A photo of who did it. */ avatar?: string }
 type Options = { heading?: string; items: Activity[]; incoming?: Omit<Activity, 'id' | 'time'>[]; interval?: number }
 
 export function createDashboardActivity(options: Options) {

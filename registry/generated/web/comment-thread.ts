@@ -46,7 +46,7 @@ export class CommentThreadElement extends HTMLElement {
         n6.setAttribute('data-slot', "comment-thread-photo")
         n6.setAttribute('alt', "")
         n6.setAttribute('draggable', "false")
-        n6.setAttribute('loading', "lazy")
+        n6.setAttribute('decoding', "async")
         return { nodes: [n6], update: () => {
           attr(n6, 'src', c.avatar)
         } }
@@ -123,7 +123,7 @@ export class CommentThreadElement extends HTMLElement {
             n31.setAttribute('data-slot', "comment-thread-photo")
             n31.setAttribute('alt', "")
             n31.setAttribute('draggable', "false")
-            n31.setAttribute('loading', "lazy")
+            n31.setAttribute('decoding', "async")
             return { nodes: [n31], update: () => {
               attr(n31, 'src', r.avatar)
             } }

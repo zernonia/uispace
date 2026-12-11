@@ -2,13 +2,15 @@
 import type { FeaturedPost } from '@uiverse/core/blocks/blog-featured'
 import type { BentoTile } from '@uiverse/core/blocks/features-bento'
 import type { FooterColumn } from '@uiverse/core/blocks/footer-newsletter'
+// Photos are from Unsplash (images.unsplash.com); swap in your own.
+const photo = (id: string, w: number, h: number) => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}&h=${h}&q=75`
 
 export const nav = [{ id: 'issues', label: 'Issues' }, { id: 'stories', label: 'Stories' }, { id: 'subscribe', label: 'Subscribe' }]
 
 export const stories: FeaturedPost[] = [
-  { id: 's1', title: 'The night bakers of Naples', excerpt: 'Who makes the city’s bread between midnight and five, and why they would never do anything else.', category: 'Issue 24', date: 'Dec 1', minutes: 18, author: 'Giulia Russo', hue: 15 },
-  { id: 's2', title: 'Every bus stop in Lagos, drawn by hand', excerpt: 'An illustrator, a notebook and 1,400 stops.', category: 'Portfolio', date: 'Nov 20', minutes: 6, author: 'Tunde Ade', hue: 45 },
-  { id: 's3', title: 'The last lift operator in New York', excerpt: 'Forty-one years going up and down, and the stories he heard.', category: 'Issue 24', date: 'Nov 8', minutes: 12, author: 'Ruth Klein', hue: 220 },
+  { id: 's1', title: 'The night bakers of Naples', excerpt: 'Who makes the city’s bread between midnight and five, and why they would never do anything else.', category: 'Issue 24', date: 'Dec 1', minutes: 18, author: 'Giulia Russo', hue: 15, image: photo('1509440159596-0249088772ff', 900, 560) },
+  { id: 's2', title: 'Every bus stop in Lagos, drawn by hand', excerpt: 'An illustrator, a notebook and 1,400 stops.', category: 'Portfolio', date: 'Nov 20', minutes: 6, author: 'Tunde Ade', hue: 45, image: photo('1541702467897-41915a07d3a7', 900, 560) },
+  { id: 's3', title: 'The last lift operator in New York', excerpt: 'Forty-one years going up and down, and the stories he heard.', category: 'Issue 24', date: 'Nov 8', minutes: 12, author: 'Ruth Klein', hue: 220, image: photo('1535391879778-3bae11d29a24', 900, 560) },
 ]
 
 export const perks: BentoTile[] = [

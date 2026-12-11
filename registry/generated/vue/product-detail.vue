@@ -46,11 +46,17 @@ onBeforeUnmount(() => {
     <div data-slot="product-detail-gallery">
       <div data-slot="product-detail-stage" role="group" aria-roledescription="carousel" aria-label="Product photos">
         <div data-slot="product-detail-strip" :style="{ '--shift': state.shift }">
-          <div v-for="s in state.shots" :key="s.id" data-slot="product-detail-shot" :data-view="s.s" :aria-hidden="s.on ? undefined : 'true'"><i aria-hidden="true"></i></div>
+          <div v-for="s in state.shots" :key="s.id" data-slot="product-detail-shot" :data-view="s.s" :aria-hidden="s.on ? undefined : 'true'">
+            <img v-if="s.image" data-slot="product-detail-image" alt="" draggable="false" decoding="async" :src="s.image" />
+            <i aria-hidden="true"></i>
+          </div>
         </div>
       </div>
       <div data-slot="product-detail-thumbs">
-        <button v-for="s in state.shots" :key="s.id" type="button" :data-view="s.s" :aria-current="s.on ? 'true' : undefined" :aria-label="s.label" @click="controller.shot(s.i)"><i aria-hidden="true"></i></button>
+        <button v-for="s in state.shots" :key="s.id" type="button" :data-view="s.s" :aria-current="s.on ? 'true' : undefined" :aria-label="s.label" @click="controller.shot(s.i)">
+          <img v-if="s.image" data-slot="product-detail-image" alt="" draggable="false" decoding="async" :src="s.image" />
+          <i aria-hidden="true"></i>
+        </button>
       </div>
     </div>
     <div data-slot="product-detail-info">

@@ -2,6 +2,8 @@
 // Fractal School: online courses in creative coding. Replace the courses, the resources and the prices.
 import type { Resource } from '@uiverse/core/blocks/resource-library'
 import type { FooterColumn } from '@uiverse/core/blocks/footer-newsletter'
+// Photos are from Unsplash (images.unsplash.com); swap in your own.
+const photo = (id: string, w: number, h: number) => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}&h=${h}&q=75`
 
 export const nav = [{ id: 'courses', label: 'Courses' }, { id: 'library', label: 'Library' }, { id: 'gallery', label: 'Gallery' }]
 
@@ -14,12 +16,12 @@ export const courses = [
 ]
 
 export const library: Resource[] = [
-  { id: 'l1', title: 'Signed distance functions, drawn', text: 'Every shape you need, with a picture of each.', kind: 'Guide', minutes: 12 },
-  { id: 'l2', title: 'Noise, explained with sand', text: 'Perlin, simplex and value noise side by side.', kind: 'Video', minutes: 9 },
-  { id: 'l3', title: 'The smoothstep cheat sheet', text: 'One function, thirty uses.', kind: 'Template', minutes: 3 },
-  { id: 'l4', title: 'Colour palettes from a cosine', text: 'Inigo Quilez’s trick, with sliders.', kind: 'Guide', minutes: 7 },
-  { id: 'l5', title: 'Live: zooming a Julia set to 10⁻¹²', text: 'Two hours of floats running out.', kind: 'Video', minutes: 118 },
-  { id: 'l6', title: 'Starter repo for shader sketches', text: 'Vite, hot reload and a uniform panel.', kind: 'Template', minutes: 5 },
+  { id: 'l1', title: 'Signed distance functions, drawn', text: 'Every shape you need, with a picture of each.', kind: 'Guide', minutes: 12, image: photo('1786466698698-ea3279f1ae6b', 640, 400) },
+  { id: 'l2', title: 'Noise, explained with sand', text: 'Perlin, simplex and value noise side by side.', kind: 'Video', minutes: 9, image: photo('1620421680010-0766ff230392', 640, 400) },
+  { id: 'l3', title: 'The smoothstep cheat sheet', text: 'One function, thirty uses.', kind: 'Template', minutes: 3, image: photo('1620421681758-cd89f531661f', 640, 400) },
+  { id: 'l4', title: 'Colour palettes from a cosine', text: 'Inigo Quilez’s trick, with sliders.', kind: 'Guide', minutes: 7, image: photo('1605700311233-cbef0730016a', 640, 400) },
+  { id: 'l5', title: 'Live: zooming a Julia set to 10⁻¹²', text: 'Two hours of floats running out.', kind: 'Video', minutes: 118, image: photo('1725185358461-468a1d409063', 640, 400) },
+  { id: 'l6', title: 'Starter repo for shader sketches', text: 'Vite, hot reload and a uniform panel.', kind: 'Template', minutes: 5, image: photo('1487338875411-8880f74114a2', 640, 400) },
 ]
 
 export const voices = [
