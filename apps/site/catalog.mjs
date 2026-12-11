@@ -75,6 +75,9 @@ export async function buildCatalog() {
   list.sort((a, b) => (b.added || '').localeCompare(a.added || '') || RANK[a.kind] - RANK[b.kind] || a.slug.localeCompare(b.slug))
   const heights = existsSync(join(here, 'public/shots/heights.json')) ? JSON.parse(readFileSync(join(here, 'public/shots/heights.json'), 'utf8')) : {}
   for (const e of list) if (e.kind === 'block' && heights[e.slug]) e.h = heights[e.slug]
+  // Anatomy drawings (scripts/anatomy.mjs): each one's size, so the page can reserve it.
+  const drawings = existsSync(join(here, 'public/anatomy/index.json')) ? JSON.parse(readFileSync(join(here, 'public/anatomy/index.json'), 'utf8')) : {}
+  for (const e of list) if (drawings[e.slug]) e.anat = [drawings[e.slug].w, drawings[e.slug].h]
   // Without Pro on the site, every Pro entry (scenes and the templates on them) stays out of the
   // pages, search, registry, llms.txt and sitemap.
   return PRO ? list : list.filter((e) => !e.pro)

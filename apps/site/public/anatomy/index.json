@@ -1,0 +1,812 @@
+{
+ "accordion": {
+  "w": 798,
+  "h": 175,
+  "hash": "4ffbe7782065252c"
+ },
+ "agenda": {
+  "w": 540,
+  "h": 400,
+  "hash": "45b93006a4e57890"
+ },
+ "alert": {
+  "w": 813,
+  "h": 116,
+  "hash": "d6a53bf811e4a568"
+ },
+ "alert-dialog": {
+  "w": 564,
+  "h": 400,
+  "hash": "4ffbe7782065252c"
+ },
+ "angle-slider": {
+  "w": 768,
+  "h": 146,
+  "hash": "d51a2ea66ef3842c"
+ },
+ "animated-beam": {
+  "w": 783,
+  "h": 261,
+  "hash": "7024a2b15697effd"
+ },
+ "animated-tooltip": {
+  "w": 454,
+  "h": 240,
+  "hash": "5d47537e6a092c95"
+ },
+ "announcement": {
+  "w": 605,
+  "h": 133,
+  "hash": "974dd4e92ec3d3f4"
+ },
+ "api-key": {
+  "w": 790,
+  "h": 271,
+  "hash": "172746ec5e948026"
+ },
+ "area-chart": {
+  "w": 828,
+  "h": 358,
+  "hash": "32ca3502f5cb5729"
+ },
+ "audio-player": {
+  "w": 775,
+  "h": 194,
+  "hash": "526da2f8a1d08837"
+ },
+ "avatar": {
+  "w": 279,
+  "h": 131,
+  "hash": "4ffbe7782065252c"
+ },
+ "avatar-stack": {
+  "w": 508,
+  "h": 144,
+  "hash": "2558bbf492c8c23f"
+ },
+ "bar-chart": {
+  "w": 768,
+  "h": 315,
+  "hash": "e1d5da7b44761ced"
+ },
+ "bar-list": {
+  "w": 775,
+  "h": 343,
+  "hash": "803ab3d8833df859"
+ },
+ "breadcrumb": {
+  "w": 797,
+  "h": 176,
+  "hash": "1e698f6798dc05e1"
+ },
+ "browser-tabs": {
+  "w": 783,
+  "h": 301,
+  "hash": "685b4614028cedf7"
+ },
+ "calendar": {
+  "w": 813,
+  "h": 355,
+  "hash": "4ffbe7782065252c"
+ },
+ "card": {
+  "w": 835,
+  "h": 176,
+  "hash": "d590f5bc1b74adcf"
+ },
+ "carousel": {
+  "w": 679,
+  "h": 400,
+  "hash": "4ffbe7782065252c"
+ },
+ "chat": {
+  "w": 641,
+  "h": 400,
+  "hash": "e5432d4f4690a1a9"
+ },
+ "checkbox": {
+  "w": 828,
+  "h": 134,
+  "hash": "4ffbe7782065252c"
+ },
+ "clipboard": {
+  "w": 745,
+  "h": 147,
+  "hash": "132b0163a4a2df0f"
+ },
+ "code-block": {
+  "w": 850,
+  "h": 206,
+  "hash": "09c9d5c1f2a10846"
+ },
+ "collapsible": {
+  "w": 783,
+  "h": 116,
+  "hash": "4ffbe7782065252c"
+ },
+ "color-palette": {
+  "w": 805,
+  "h": 312,
+  "hash": "39c50e09ea2364c0"
+ },
+ "color-picker": {
+  "w": 606,
+  "h": 400,
+  "hash": "4ffbe7782065252c"
+ },
+ "column-chart": {
+  "w": 828,
+  "h": 358,
+  "hash": "d49a6b9309a5cb9d"
+ },
+ "combobox": {
+  "w": 790,
+  "h": 146,
+  "hash": "4ffbe7782065252c"
+ },
+ "command": {
+  "w": 688,
+  "h": 400,
+  "hash": "4ffbe7782065252c"
+ },
+ "comment-thread": {
+  "w": 805,
+  "h": 394,
+  "hash": "12785b07d87f143b"
+ },
+ "commit-list": {
+  "w": 656,
+  "h": 400,
+  "hash": "fdeec3fb86109436"
+ },
+ "compare-slider": {
+  "w": 783,
+  "h": 164,
+  "hash": "daf11a0e5180c176"
+ },
+ "confetti": {
+  "w": 385,
+  "h": 138,
+  "hash": "a657793bc928d7f8"
+ },
+ "context-menu": {
+  "w": 775,
+  "h": 134,
+  "hash": "0a87358cfd313976"
+ },
+ "coverflow": {
+  "w": 790,
+  "h": 172,
+  "hash": "56a5039e49eaaad3"
+ },
+ "credit-card": {
+  "w": 651,
+  "h": 400,
+  "hash": "b53de1e6c8478777"
+ },
+ "data-list": {
+  "w": 843,
+  "h": 332,
+  "hash": "cba9618b22e5bde6"
+ },
+ "data-table": {
+  "w": 805,
+  "h": 190,
+  "hash": "44eb2ce25280e1d8"
+ },
+ "date-input": {
+  "w": 858,
+  "h": 116,
+  "hash": "4ffbe7782065252c"
+ },
+ "date-picker": {
+  "w": 700,
+  "h": 400,
+  "hash": "4ffbe7782065252c"
+ },
+ "deploy-pipeline": {
+  "w": 783,
+  "h": 226,
+  "hash": "3a2b0add1a2d0c32"
+ },
+ "device-frame": {
+  "w": 397,
+  "h": 400,
+  "hash": "1e81f0d5d4c43840"
+ },
+ "dialog": {
+  "w": 551,
+  "h": 400,
+  "hash": "4ffbe7782065252c"
+ },
+ "diff-viewer": {
+  "w": 702,
+  "h": 400,
+  "hash": "5b9f84db82c33bbb"
+ },
+ "dock": {
+  "w": 726,
+  "h": 176,
+  "hash": "4cf0ea360a6c726a"
+ },
+ "donut-chart": {
+  "w": 798,
+  "h": 301,
+  "hash": "d15dc1a9b11936f2"
+ },
+ "drawer": {
+  "w": 477,
+  "h": 400,
+  "hash": "4ffbe7782065252c"
+ },
+ "editable": {
+  "w": 745,
+  "h": 138,
+  "hash": "c38c57500e89d806"
+ },
+ "empty": {
+  "w": 820,
+  "h": 180,
+  "hash": "19c6cfb4dc6d1f36"
+ },
+ "event-ticket": {
+  "w": 775,
+  "h": 176,
+  "hash": "13703c1612ac4835"
+ },
+ "expanding-search": {
+  "w": 299,
+  "h": 144,
+  "hash": "1a2b3c5e4b5a99e7"
+ },
+ "field": {
+  "w": 820,
+  "h": 116,
+  "hash": "4ffbe7782065252c"
+ },
+ "file-input": {
+  "w": 813,
+  "h": 165,
+  "hash": "4ffbe7782065252c"
+ },
+ "file-tree": {
+  "w": 655,
+  "h": 310,
+  "hash": "b11070e87c9569c9"
+ },
+ "file-upload": {
+  "w": 775,
+  "h": 303,
+  "hash": "ad3b99e811e5b523"
+ },
+ "flip-clock": {
+  "w": 719,
+  "h": 176,
+  "hash": "ae1e930928d5ffae"
+ },
+ "funnel-chart": {
+  "w": 790,
+  "h": 385,
+  "hash": "33cf8909a8a54f7c"
+ },
+ "gauge-chart": {
+  "w": 667,
+  "h": 400,
+  "hash": "8b1598be41b6efb8"
+ },
+ "heatmap-chart": {
+  "w": 790,
+  "h": 206,
+  "hash": "84de856186d28f01"
+ },
+ "hover-preview": {
+  "w": 703,
+  "h": 400,
+  "hash": "7ab2978fd28f7602"
+ },
+ "image-cropper": {
+  "w": 707,
+  "h": 400,
+  "hash": "4ffbe7782065252c"
+ },
+ "input": {
+  "w": 820,
+  "h": 176,
+  "hash": "4ffbe7782065252c"
+ },
+ "input-group": {
+  "w": 737,
+  "h": 131,
+  "hash": "c177290bb5c59c83"
+ },
+ "invite-form": {
+  "w": 783,
+  "h": 271,
+  "hash": "0560772d3493c9d4"
+ },
+ "item": {
+  "w": 835,
+  "h": 176,
+  "hash": "826c45a54d9447e8"
+ },
+ "json-viewer": {
+  "w": 578,
+  "h": 400,
+  "hash": "30479b12f3fe5b67"
+ },
+ "kanban": {
+  "w": 858,
+  "h": 206,
+  "hash": "3ec6d36338c43e7e"
+ },
+ "kbd": {
+  "w": 300,
+  "h": 116,
+  "hash": "a757ed37559e0e5e"
+ },
+ "label": {
+  "w": 576,
+  "h": 116,
+  "hash": "4ffbe7782065252c"
+ },
+ "lightbox": {
+  "w": 760,
+  "h": 146,
+  "hash": "957b239935092f2e"
+ },
+ "limelight-nav": {
+  "w": 618,
+  "h": 166,
+  "hash": "bb850d0459ce2c63"
+ },
+ "line-chart": {
+  "w": 783,
+  "h": 325,
+  "hash": "5f39e93d4d3a5fd9"
+ },
+ "listbox": {
+  "w": 667,
+  "h": 336,
+  "hash": "4ffbe7782065252c"
+ },
+ "live-cursors": {
+  "w": 760,
+  "h": 335,
+  "hash": "c115924de9728601"
+ },
+ "loader": {
+  "w": 527,
+  "h": 259,
+  "hash": "a3be57f7d6288e32"
+ },
+ "log-viewer": {
+  "w": 783,
+  "h": 328,
+  "hash": "2ba48c402cec6d16"
+ },
+ "magnetic": {
+  "w": 443,
+  "h": 138,
+  "hash": "e21782e6528a7c19"
+ },
+ "marquee": {
+  "w": 768,
+  "h": 116,
+  "hash": "444e246f51bf547e"
+ },
+ "member-list": {
+  "w": 765,
+  "h": 400,
+  "hash": "4ffd383a90c5a0e1"
+ },
+ "menu": {
+  "w": 521,
+  "h": 386,
+  "hash": "4ffbe7782065252c"
+ },
+ "menubar": {
+  "w": 598,
+  "h": 400,
+  "hash": "4ffbe7782065252c"
+ },
+ "meter": {
+  "w": 805,
+  "h": 146,
+  "hash": "4ffbe7782065252c"
+ },
+ "mini-calendar": {
+  "w": 790,
+  "h": 272,
+  "hash": "7a75291915fd1c24"
+ },
+ "native-select": {
+  "w": 637,
+  "h": 138,
+  "hash": "d94fcec09c28a40a"
+ },
+ "navigation-menu": {
+  "w": 813,
+  "h": 235,
+  "hash": "4ffbe7782065252c"
+ },
+ "notification-bell": {
+  "w": 783,
+  "h": 146,
+  "hash": "4bfe761db3f0bc1c"
+ },
+ "notification-list": {
+  "w": 570,
+  "h": 400,
+  "hash": "bcac620c80d0ccbf"
+ },
+ "number-input": {
+  "w": 865,
+  "h": 206,
+  "hash": "4ffbe7782065252c"
+ },
+ "number-ticker": {
+  "w": 555,
+  "h": 154,
+  "hash": "f3e242c63d39794f"
+ },
+ "onboarding-checklist": {
+  "w": 587,
+  "h": 400,
+  "hash": "b68391215ff765ed"
+ },
+ "order-summary": {
+  "w": 550,
+  "h": 400,
+  "hash": "587e2b32096977f4"
+ },
+ "otp-input": {
+  "w": 768,
+  "h": 105,
+  "hash": "4ffbe7782065252c"
+ },
+ "pagination": {
+  "w": 820,
+  "h": 176,
+  "hash": "4ffbe7782065252c"
+ },
+ "password-input": {
+  "w": 858,
+  "h": 153,
+  "hash": "4ffbe7782065252c"
+ },
+ "password-strength": {
+  "w": 640,
+  "h": 400,
+  "hash": "efedc605d13aa046"
+ },
+ "pie-chart": {
+  "w": 783,
+  "h": 350,
+  "hash": "d2d65f21e6cc8c90"
+ },
+ "pill-tabs": {
+  "w": 743,
+  "h": 148,
+  "hash": "5547ebe1c1b52698"
+ },
+ "pin-list": {
+  "w": 592,
+  "h": 400,
+  "hash": "863d6e8233cf6c96"
+ },
+ "popover": {
+  "w": 636,
+  "h": 400,
+  "hash": "4ffbe7782065252c"
+ },
+ "product-card": {
+  "w": 457,
+  "h": 400,
+  "hash": "5ac99cc31d15c753"
+ },
+ "progress": {
+  "w": 805,
+  "h": 146,
+  "hash": "4ffbe7782065252c"
+ },
+ "progress-ring": {
+  "w": 407,
+  "h": 259,
+  "hash": "76f024f1b60e55db"
+ },
+ "prompt-input": {
+  "w": 783,
+  "h": 208,
+  "hash": "0fcc541beb09412c"
+ },
+ "qr-code": {
+  "w": 465,
+  "h": 310,
+  "hash": "ce421ba5e3adf923"
+ },
+ "radar-chart": {
+  "w": 590,
+  "h": 400,
+  "hash": "7a16ec05df2d60ef"
+ },
+ "radial-bar-chart": {
+  "w": 790,
+  "h": 350,
+  "hash": "adc8735058d77cb8"
+ },
+ "radial-menu": {
+  "w": 326,
+  "h": 163,
+  "hash": "1a1e930a129a9ff7"
+ },
+ "radio": {
+  "w": 805,
+  "h": 195,
+  "hash": "4ffbe7782065252c"
+ },
+ "rating": {
+  "w": 393,
+  "h": 116,
+  "hash": "4ffbe7782065252c"
+ },
+ "rating-summary": {
+  "w": 775,
+  "h": 332,
+  "hash": "3effaf0fe7afec9b"
+ },
+ "reaction-bar": {
+  "w": 722,
+  "h": 128,
+  "hash": "885a530570094ee2"
+ },
+ "reasoning": {
+  "w": 805,
+  "h": 226,
+  "hash": "8ecc2b55cb79fdbf"
+ },
+ "resizable": {
+  "w": 768,
+  "h": 161,
+  "hash": "4ffbe7782065252c"
+ },
+ "ripple": {
+  "w": 430,
+  "h": 138,
+  "hash": "35233be6cfcf1bad"
+ },
+ "scatter-chart": {
+  "w": 835,
+  "h": 356,
+  "hash": "2d428319e2621ef9"
+ },
+ "scramble-text": {
+  "w": 760,
+  "h": 116,
+  "hash": "88e444995a9e8f47"
+ },
+ "scroll-area": {
+  "w": 790,
+  "h": 175,
+  "hash": "4ffbe7782065252c"
+ },
+ "segmented-control": {
+  "w": 895,
+  "h": 146,
+  "hash": "4ffbe7782065252c"
+ },
+ "select": {
+  "w": 858,
+  "h": 206,
+  "hash": "4ffbe7782065252c"
+ },
+ "settings-list": {
+  "w": 616,
+  "h": 400,
+  "hash": "3e90c69f05463394"
+ },
+ "shine-border": {
+  "w": 631,
+  "h": 218,
+  "hash": "0b6047f9772bf40c"
+ },
+ "shortcut-list": {
+  "w": 555,
+  "h": 400,
+  "hash": "b37b4f1a2732c082"
+ },
+ "sidebar": {
+  "w": 461,
+  "h": 400,
+  "hash": "d32e99b82758c7d6"
+ },
+ "signature-pad": {
+  "w": 780,
+  "h": 400,
+  "hash": "465b2c03846dc179"
+ },
+ "skeleton": {
+  "w": 843,
+  "h": 172,
+  "hash": "f789f377ce773301"
+ },
+ "slider": {
+  "w": 820,
+  "h": 206,
+  "hash": "4ffbe7782065252c"
+ },
+ "sortable-list": {
+  "w": 733,
+  "h": 400,
+  "hash": "d408e82e3b848b25"
+ },
+ "sources": {
+  "w": 790,
+  "h": 146,
+  "hash": "56f01fdd5a447f76"
+ },
+ "sparkline": {
+  "w": 425,
+  "h": 157,
+  "hash": "b8bc1f8656a5d372"
+ },
+ "spinner": {
+  "w": 258,
+  "h": 118,
+  "hash": "27c19e1516d8f65f"
+ },
+ "spotlight": {
+  "w": 768,
+  "h": 146,
+  "hash": "c937429469d44f72"
+ },
+ "stat-card": {
+  "w": 670,
+  "h": 369,
+  "hash": "7a5688f4ddd23e5e"
+ },
+ "status": {
+  "w": 398,
+  "h": 129,
+  "hash": "3eb639d3e23f22a0"
+ },
+ "steps": {
+  "w": 768,
+  "h": 170,
+  "hash": "2a9590f13d7d2c8b"
+ },
+ "swipe-deck": {
+  "w": 850,
+  "h": 269,
+  "hash": "d38930ee69a9e98a"
+ },
+ "switch": {
+  "w": 828,
+  "h": 146,
+  "hash": "4ffbe7782065252c"
+ },
+ "tabs": {
+  "w": 798,
+  "h": 146,
+  "hash": "4ffbe7782065252c"
+ },
+ "terminal": {
+  "w": 775,
+  "h": 176,
+  "hash": "a763f0ac3f524799"
+ },
+ "text-reveal": {
+  "w": 760,
+  "h": 184,
+  "hash": "caa9f552e73073f3"
+ },
+ "textarea": {
+  "w": 798,
+  "h": 125,
+  "hash": "4ffbe7782065252c"
+ },
+ "theme-toggle": {
+  "w": 290,
+  "h": 150,
+  "hash": "ca9440b561bf4a13"
+ },
+ "tilt-card": {
+  "w": 637,
+  "h": 336,
+  "hash": "71d87e17a956d23d"
+ },
+ "time-input": {
+  "w": 813,
+  "h": 116,
+  "hash": "4ffbe7782065252c"
+ },
+ "timeline": {
+  "w": 850,
+  "h": 212,
+  "hash": "4ffbe7782065252c"
+ },
+ "timer": {
+  "w": 798,
+  "h": 176,
+  "hash": "798700d44078982d"
+ },
+ "toast": {
+  "w": 828,
+  "h": 208,
+  "hash": "4ffbe7782065252c"
+ },
+ "toc": {
+  "w": 805,
+  "h": 181,
+  "hash": "b41f336ffc7505bb"
+ },
+ "todo-check": {
+  "w": 711,
+  "h": 381,
+  "hash": "e4abd60708d991a6"
+ },
+ "toggle": {
+  "w": 393,
+  "h": 147,
+  "hash": "4ffbe7782065252c"
+ },
+ "toggle-group": {
+  "w": 760,
+  "h": 141,
+  "hash": "c08963793412d727"
+ },
+ "token-input": {
+  "w": 755,
+  "h": 251,
+  "hash": "4ffbe7782065252c"
+ },
+ "toolbar": {
+  "w": 513,
+  "h": 147,
+  "hash": "4ffbe7782065252c"
+ },
+ "tour": {
+  "w": 775,
+  "h": 168,
+  "hash": "5eb546eb6ad361b9"
+ },
+ "tree": {
+  "w": 768,
+  "h": 184,
+  "hash": "4ffbe7782065252c"
+ },
+ "trigger-menu": {
+  "w": 820,
+  "h": 125,
+  "hash": "4ffbe7782065252c"
+ },
+ "typewriter": {
+  "w": 760,
+  "h": 127,
+  "hash": "944ff0566d56abc2"
+ },
+ "uptime-bars": {
+  "w": 715,
+  "h": 400,
+  "hash": "885e1cba68b2846c"
+ },
+ "usage-meter": {
+  "w": 587,
+  "h": 400,
+  "hash": "f08f9a216de59c96"
+ },
+ "video-player": {
+  "w": 820,
+  "h": 384,
+  "hash": "008ba9bf23fdb0a7"
+ },
+ "waterfall": {
+  "w": 873,
+  "h": 177,
+  "hash": "4ffbe7782065252c"
+ },
+ "weather-card": {
+  "w": 599,
+  "h": 400,
+  "hash": "fadfa57334be48e6"
+ }
+}

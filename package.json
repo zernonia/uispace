@@ -13,6 +13,7 @@
     "examples": "node scripts/extract-examples.mjs",
     "generate": "node scripts/generate.mjs && node scripts/generate-demos.mjs && node scripts/generate-templates.mjs && node scripts/check-generated.mjs",
     "build:site": "pnpm build && pnpm --filter site build",
+    "anatomy": "node scripts/anatomy.mjs",
     "shots": "node scripts/shots.mjs",
     "deploy:site": "pnpm --filter site exec wrangler deploy",
     "test:changed": "pnpm build && pnpm build:playground && vitest run --changed",

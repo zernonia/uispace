@@ -314,28 +314,14 @@ function installWays(slug: string, manual: string, cli: boolean) {
   </div>`
 }
 
-/** The parts to label on the anatomy map, top-level first (breadth-first), at most ten. */
-function anatomyParts(nodes: AnatomyNode[]): string[] {
-  const out: string[] = []
-  const queue = [...nodes]
-  while (queue.length && out.length < 10) {
-    const n = queue.shift()!
-    if (n.slot && !out.includes(n.slot)) out.push(n.slot)
-    queue.push(...n.children)
-  }
-  return out
-}
-
-/** Kinds whose page draws the anatomy map (blocks and templates are page-sized; scenes are a canvas). */
-const MAPPED = new Set<Kind>(['ui', 'animated', 'chart', 'primitive'])
-
-/** The anatomy map: the live component with a labelled line to each part (app.ts draws them). */
-const anatomyMap = (slug: string, parts: string[]) => `<div class="drafted anatomy-wrap"><figure class="anatomy-map" data-anatomy="${parts.join(' ')}" data-anatomy-root="${slug}">
-  <div class="anatomy-live" data-preview="${slug}" inert><span class="card-loading" aria-hidden="true"></span></div>
-  <svg class="anatomy-lines" aria-hidden="true"></svg>
-  <div class="anatomy-labels" aria-hidden="true"></div>
-  <figcaption class="visually-hidden">The ${slug.replace(/-/g, ' ')} with its parts labelled: ${parts.join(', ')}.</figcaption>
-</figure></div>`
+/** The anatomy drawing (scripts/anatomy.mjs draws it; anatomy.ts loads it): a wireframe of the
+ *  component with each part labelled beside it. Its shape is reserved from the start. */
+const anatomyMap = (slug: string, [w, h]: [number, number]) => `<div class="drafted anatomy-wrap">
+  <figure class="anatomy-map" data-anatomy-src="/anatomy/${slug}.svg">
+    <div class="anatomy-art" style="aspect-ratio: ${w} / ${h}; max-width: ${Math.round(w * 1.15)}px"></div>
+  </figure>
+  <ol class="anatomy-legend" aria-hidden="true"></ol>
+</div>`
 
 /** The anatomy as nested boxes: one box per part, lists and conditions marked. */
 function anatomyDiagram(nodes: AnatomyNode[]): string {
@@ -406,7 +392,7 @@ export function detail(catalog: Entry[], slug: string, d?: Doc) {
         ${e.kind === 'primitive' ? '<li><b>Import the parts</b> from UI SDK, as in Usage below; the theme styles them by their <code>data-slot</code>.</li>' : `<li><b>Copy the component</b> with <a href="#top" data-copy-source>Copy code</a> into <code data-fw-code-inline>${FWS.map((f) => `<span data-fw-code="${f}">${esc(fileOf(f))}</span>`).join('')}</code>.</li>`}
       </ol>`, !e.pro))
     section('anatomy', 'Anatomy', 'anatomy', `<p class="section-lede">Every part carries a <code>data-slot</code>, so you can style any of them with plain CSS.${d.anatomy.sdk ? ' The slot is the UI SDK part’s name in kebab case: the part you import in Usage below as <code>DialogContent</code> renders <code>data-slot="dialog-content"</code>.' : ''}</p>
-      ${MAPPED.has(e.kind) && anatomyParts(d.anatomy.tree).length > 1 ? anatomyMap(slug, anatomyParts(d.anatomy.tree)) : ''}
+      ${e.anat ? anatomyMap(slug, e.anat) : ''}
       <figure class="anatomy">${anatomyDiagram(d.anatomy.tree)}</figure>
       ${d.anatomy.code.html ? `<div class="snippet"><div class="snippet-head"><span>${icon('file')}Rendered parts</span></div><pre class="code"><code>${esc(d.anatomy.code.html)}</code></pre></div>` : ''}`)
     section('usage', 'Usage', 'code', fwCode(d.usage, (f) => `${FRAMEWORK_LABELS[f]} · ${f === 'vue' ? 'App.vue' : f === 'svelte' ? 'App.svelte' : f === 'angular' ? 'app.component.ts' : f === 'web' ? 'main.ts' : 'App.tsx'}`))

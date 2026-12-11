@@ -4366,10 +4366,11 @@ kbd {
   display: list-item;
 }
 
-/* ---------------------------------------------------------------- anatomy map
-   The live component with a label and leader line for each part (anatomy.ts draws them). The
-   stage is tinted with the accent; lines and labels draw in one after another, and hovering a
-   label lights its part. */
+
+/* ---------------------------------------------------------------- anatomy drawing
+   A wireframe of the component (scripts/anatomy.mjs) with each part labelled beside it, on the
+   plain stage. Shapes and text bars take the theme's ink; lines, dots and the outline take the
+   accent. Narrow figures swap the labels for numbered markers and list the names below. */
 .visually-hidden {
   position: absolute;
   width: 1px;
@@ -4379,120 +4380,143 @@ kbd {
   white-space: nowrap;
 }
 
-.anatomy-map {
-  --anat: var(--accent);
-  position: relative;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  place-items: center;
-  min-height: 340px;
-  margin: 0;
-  border: 1px solid var(--line-2);
-  border-radius: 14px;
-  background:
-    radial-gradient(circle at 1px 1px, color-mix(in oklab, var(--text) 10%, transparent) 1px, transparent 0) 0 0 / 18px 18px,
-    radial-gradient(120% 90% at 0% 0%, color-mix(in oklab, var(--accent) 22%, transparent), transparent 60%),
-    linear-gradient(135deg, color-mix(in oklab, var(--accent) 16%, var(--panel)), color-mix(in oklab, var(--accent) 6%, var(--panel)));
-  overflow: hidden;
-  isolation: isolate;
-}
+.anatomy-wrap {
+  container-type: inline-size;
+  margin: 0 0 18px;
 
-/* The component: centred, with room either side for the labels. */
-.anatomy-live {
-  display: grid;
-  place-items: center;
-  box-sizing: border-box;
-  width: 100%;
-  min-width: 0;
-  padding: 56px clamp(120px, 22%, 210px);
-  font: 14px/1.5 var(--sans);
-
-  & > .frame {
-    display: grid;
-    place-items: center;
-    max-width: 100%;
-  }
-
-  & [data-slot="controls"] {
+  &[hidden] {
     display: none;
   }
 }
 
-.anatomy-lines {
-  position: absolute;
-  inset: 0;
+.anatomy-map {
+  display: grid;
+  margin: 0;
+  padding: 28px 24px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--panel);
+}
+
+.anatomy-art {
   width: 100%;
-  height: 100%;
-  overflow: visible;
-  pointer-events: none;
-}
+  margin: auto;
 
-.anatomy-line {
-  fill: none;
-  stroke: var(--anat);
-  stroke-width: 1.25;
-  stroke-dasharray: 600;
-  stroke-dashoffset: 600;
-}
-
-.anatomy-dot {
-  fill: var(--anat);
-  opacity: 0;
-}
-
-.anatomy-root {
-  fill: none;
-  stroke: color-mix(in oklab, var(--anat) 75%, transparent);
-  stroke-width: 1.25;
-  stroke-dasharray: 5 5;
-  opacity: 0;
-}
-
-.anatomy-label {
-  position: absolute;
-  z-index: 2;
-  translate: 0 -50%;
-  padding: 2px 4px;
-  border-radius: 5px;
-  color: var(--text);
-  font: 500 12.5px/1.2 var(--mono);
-  white-space: nowrap;
-  cursor: default;
-  opacity: 0;
-  transition: background 160ms ease, color 160ms ease;
-
-  &.on {
-    background: var(--accent);
-    color: var(--accent-text, #fff);
+  & svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible;
   }
 }
 
-.anatomy-line.on {
-  stroke-width: 2;
-}
+.anatomy-svg {
+  --ink: var(--text);
 
-.anatomy-hit {
-  position: absolute;
-  z-index: 1;
-  border: 1.5px solid var(--accent);
-  border-radius: 6px;
-  background: color-mix(in oklab, var(--accent) 12%, transparent);
-  pointer-events: none;
-}
-
-/* Drawn: lines trace in, then their dot and label, one part after another. */
-.anatomy-map[data-drawn] {
-  & .anatomy-line {
-    animation: anatomy-draw 700ms calc(var(--i) * 70ms) cubic-bezier(0.3, 0.7, 0.2, 1) forwards;
+  & .a-outline {
+    fill: none;
+    stroke: color-mix(in oklab, var(--accent) 70%, transparent);
+    stroke-width: 1;
+    stroke-dasharray: 4 4;
   }
 
-  & .anatomy-dot,
-  & .anatomy-label {
-    animation: anatomy-in 300ms calc(var(--i) * 70ms + 350ms) ease forwards;
+  & .a-shape {
+    fill: color-mix(in oklab, var(--ink) 4%, transparent);
+    stroke: color-mix(in oklab, var(--ink) 24%, transparent);
+    stroke-width: 1;
+    vector-effect: non-scaling-stroke;
+    transition: fill 160ms ease, stroke 160ms ease;
   }
 
-  & .anatomy-root {
-    animation: anatomy-in 400ms ease forwards;
+  & .a-d1 { fill: color-mix(in oklab, var(--ink) 6%, transparent); }
+  & .a-d2 { fill: color-mix(in oklab, var(--ink) 8%, transparent); }
+  & .a-d3 { fill: color-mix(in oklab, var(--ink) 10%, transparent); }
+
+  & .a-media {
+    fill: color-mix(in oklab, var(--ink) 16%, transparent);
+  }
+
+  & .a-text {
+    fill: color-mix(in oklab, var(--ink) 30%, transparent);
+  }
+
+  & .a-line {
+    fill: none;
+    stroke: var(--accent);
+    stroke-width: 1.25;
+    vector-effect: non-scaling-stroke;
+  }
+
+  & .a-dot {
+    fill: var(--accent);
+  }
+
+  & .a-label {
+    fill: var(--text);
+    font: 500 12.5px var(--mono);
+    cursor: default;
+  }
+
+  & .a-markers {
+    display: none;
+  }
+
+  & .a-marker {
+    & circle {
+      fill: var(--accent);
+      stroke: var(--panel);
+      stroke-width: 2;
+    }
+
+    & text {
+      fill: var(--accent-text, #fff);
+      font: 700 11px var(--mono);
+    }
+  }
+
+  /* A part lit by its label. */
+  & .a-shape.on {
+    fill: color-mix(in oklab, var(--accent) 16%, transparent);
+    stroke: var(--accent);
+  }
+
+  & .a-label.on {
+    fill: var(--accent-ink, var(--accent));
+    font-weight: 700;
+  }
+
+  & .a-line.on {
+    stroke-width: 2.25;
+  }
+}
+
+/* Drawn in once: the wireframe fades up, then each line traces and its label follows. */
+.anatomy-map {
+  & .a-frame {
+    opacity: 0;
+  }
+
+  & :is(.a-line) {
+    stroke-dasharray: 800;
+    stroke-dashoffset: 800;
+  }
+
+  & :is(.a-dot, .a-label, .a-marker) {
+    opacity: 0;
+  }
+
+  &[data-drawn] {
+    & .a-frame {
+      animation: anatomy-in 400ms ease forwards;
+    }
+
+    & .a-line {
+      animation: anatomy-draw 700ms calc(var(--i) * 70ms + 200ms) cubic-bezier(0.3, 0.7, 0.2, 1) forwards;
+    }
+
+    & :is(.a-dot, .a-label, .a-marker) {
+      animation: anatomy-in 300ms calc(var(--i) * 70ms + 550ms) ease forwards;
+    }
   }
 }
 
@@ -4504,108 +4528,85 @@ kbd {
   to { opacity: 1; }
 }
 
-/* Redrawn (it moved or resized): no replay. */
-.anatomy-map[data-drawn][data-still] :is(.anatomy-line, .anatomy-dot, .anatomy-label, .anatomy-root) {
-  animation: none;
-  stroke-dashoffset: 0;
-  opacity: 1;
-}
-
 @media (prefers-reduced-motion: reduce) {
-  .anatomy-map[data-drawn] :is(.anatomy-line, .anatomy-dot, .anatomy-label, .anatomy-root) {
+  .anatomy-map[data-drawn] :is(.a-frame, .a-line, .a-dot, .a-label, .a-marker) {
     animation: none;
-    stroke-dashoffset: 0;
     opacity: 1;
+    stroke-dashoffset: 0;
   }
 }
 
-/* Narrow: labels need the room, so the component gets less side space and smaller labels. */
-@media (max-width: 720px) {
-  .anatomy-live {
-    padding: 48px 96px;
-  }
-
-  .anatomy-label {
-    font-size: 11px;
-  }
+/* The list of names: only on narrow figures. */
+.anatomy-legend {
+  display: none;
 }
 
-/* Legend mode (narrow figures): numbered markers on the parts, the names listed below. */
-.anatomy-map[data-mode="legend"] {
-  & .anatomy-live {
-    padding: 36px 18px 20px;
+@container (max-width: 560px) {
+  .anatomy-map {
+    padding: 20px 14px;
   }
 
-  & .anatomy-labels {
-    position: relative;
+  .anatomy-svg {
+    & .a-lines {
+      display: none;
+    }
+
+    & .a-markers {
+      display: inline;
+    }
+  }
+
+  .anatomy-legend {
     display: flex;
     flex-wrap: wrap;
-    gap: 6px 12px;
-    width: 100%;
-    box-sizing: border-box;
-    padding: 0 16px 16px;
-  }
+    gap: 8px 14px;
+    margin: 12px 4px 0;
+    padding: 0;
+    list-style: none;
 
-  & .anatomy-label {
-    position: static;
-    translate: none;
-    display: inline-flex;
-    gap: 6px;
-    align-items: center;
-    font-size: 11.5px;
+    & li {
+      display: inline-flex;
+      gap: 7px;
+      align-items: center;
+      color: var(--text);
+      font: 500 12.5px var(--mono);
+
+      &.on {
+        color: var(--accent-ink, var(--accent));
+      }
+    }
 
     & b {
       display: grid;
       place-items: center;
-      width: 16px;
-      height: 16px;
+      width: 18px;
+      height: 18px;
       border-radius: 50%;
-      background: var(--anat);
+      background: var(--accent);
       color: var(--accent-text, #fff);
-      font-size: 10px;
+      font-size: 10.5px;
     }
   }
 }
 
-.anatomy-marker {
-  opacity: 0;
-
-  & circle {
-    fill: var(--anat);
-    stroke: var(--panel);
-    stroke-width: 1.5;
+/* Vector drawings in the wireframe (a chart's lines, areas and bars). */
+.anatomy-svg .a-vecs {
+  & .a-vec {
+    fill: none;
+    stroke: none;
+    vector-effect: non-scaling-stroke;
   }
 
-  & text {
-    fill: var(--accent-text, #fff);
-    font: 700 9.5px var(--mono);
+  & .a-vec-line {
+    stroke: color-mix(in oklab, var(--ink) 45%, transparent);
+    stroke-width: 1.25;
   }
 
-  &.on circle {
-    r: 9px;
+  & .a-vec-fill {
+    fill: color-mix(in oklab, var(--ink) 14%, transparent);
   }
-}
 
-.anatomy-map[data-drawn] .anatomy-marker {
-  animation: anatomy-in 300ms calc(var(--i) * 60ms + 200ms) ease forwards;
-}
-
-.anatomy-map[data-drawn][data-still] .anatomy-marker {
-  animation: none;
-  opacity: 1;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .anatomy-map[data-drawn] .anatomy-marker {
-    animation: none;
-    opacity: 1;
-  }
-}
-
-.anatomy-wrap {
-  margin: 0 0 18px;
-
-  &[hidden] {
-    display: none;
+  & .a-vec-soft {
+    fill: color-mix(in oklab, var(--ink) 7%, transparent);
   }
 }

@@ -13,6 +13,8 @@ export interface Entry {
   blocks?: string[]
   /** Blocks only: height at 1280px (pnpm shots), so the stage is reserved before the block mounts. */
   h?: number
+  /** The anatomy drawing's size (public/anatomy/<slug>.svg), when it has one. */
+  anat?: [number, number]
   /** Scenes (open or Pro) a template's sections sit on. */
   scenes?: string[]
   pro: boolean
