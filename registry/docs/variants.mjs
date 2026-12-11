@@ -154,6 +154,15 @@ export default {
     v('maintenance', 'Maintenance', '`status="maintenance"`.', { state: { status: "'maintenance'" }, controls: [] }),
   ],
 
+  'ratio-slider': [
+    v('coffee', 'Espresso and milk', 'Own labels, a `step` of 5 and a soft tick on each step.', { props: { value: '30', leftLabel: "'Espresso'", rightLabel: "'Milk'", step: '5', sound: 'true' } }),
+    v('narrow', 'Lopsided', 'At 92%, the right label steps off the bar.', { props: { value: '92', leftLabel: "'Stocks'", rightLabel: "'Bonds'" } }),
+    v('disabled', 'Disabled', '`disabled` stops dragging and keys.', { props: { value: '45', disabled: 'true' } }),
+  ],
+  'blossom-picker': [
+    v('soft', 'A soft petal, shaded', 'An inner petal (`selected` 15) a little darker.', { props: { selected: '15', shade: '64' } }),
+    v('warm', 'Warm only', 'Your own `hues` and `pastels`.', { props: { hues: '[0, 12, 24, 36, 48, 60, 72, 84, 340, 320, 300, 350]', pastels: '[20, 50, 80, 10]' } }),
+  ],
   'emoji-picker': [
     v('recent', 'With recent picks', '`recent` puts emoji first; each pick joins them.', { props: { recent: "['🎉', '🚀', '👍', '❤️', '😂']" } }),
     v('wide', 'Ten per row', '`columns` of 10, with its own `placeholder`.', { props: { columns: '10', placeholder: "'Find a reaction…'" } }),

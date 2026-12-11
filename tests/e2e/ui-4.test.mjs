@@ -7,6 +7,8 @@ import { ctx, FRAMEWORKS } from './shared.mjs'
 // What these tests exercise, so `vitest run --changed` runs this file when one of them changes.
 import.meta.glob([
   '../../packages/core/src/components/agenda.ts',
+  '../../packages/core/src/components/ratio-slider.ts',
+  '../../packages/core/src/components/blossom-picker.ts',
   '../../packages/core/src/components/api-key.ts',
   '../../packages/core/src/components/browser-tabs.ts',
   '../../packages/core/src/components/color-palette.ts',
@@ -63,6 +65,8 @@ import.meta.glob([
   '../../registry/rating-summary/rating-summary.spec.mjs',
   '../../registry/reaction-bar/reaction-bar.spec.mjs',
   '../../registry/emoji-picker/emoji-picker.spec.mjs',
+  '../../registry/ratio-slider/ratio-slider.spec.mjs',
+  '../../registry/blossom-picker/blossom-picker.spec.mjs',
   '../../registry/settings-list/settings-list.spec.mjs',
   '../../registry/shortcut-list/shortcut-list.spec.mjs',
   '../../registry/stat-card/stat-card.spec.mjs',
@@ -228,7 +232,7 @@ for (const fw of FRAMEWORKS) {
   test(`${fw}: commerce, settings and team components`, async () => {
     b.errors.length = 0
     await b.page.setViewport({ width: 1200, height: 900 })
-    const { visit, tap, tapText, count, attr, textOf } = kit(fw)
+    const { p, visit, tap, tapText, count, attr, textOf } = kit(fw)
 
     await visit('order-summary')
     const total = await textOf('#order-summary [data-slot=order-summary-total] dd')
@@ -289,6 +293,64 @@ for (const fw of FRAMEWORKS) {
     await tap('#onboarding-checklist [data-slot=onboarding-checklist-detail] [data-slot=button]')
     await wait(400)
     assert.notEqual(await attr('#onboarding-checklist [data-slot=onboarding-checklist-ring]', 'style'), ring, 'finishing a task fills the ring')
+
+    await visit('ratio-slider')
+    const R = '#ratio-slider [data-slot=ratio-slider'
+    const bar = await p.$eval(`${R}-bar]`, (e) => { const r = e.getBoundingClientRect(); return { x: r.x, y: r.y, w: r.width, h: r.height } })
+    // Grab the divider and drag it to about a third of the way along.
+    const from = bar.x + bar.w * 0.6
+    await p.mouse.move(from, bar.y + bar.h / 2)
+    await p.mouse.down()
+    for (let i = 1; i <= 8; i++) { await p.mouse.move(from - (bar.w * 0.25 * i) / 8, bar.y + bar.h / 2); await wait(16) }
+    await p.mouse.up()
+    await wait(500)
+    assert.ok(Math.abs(Number(await attr(`${R}-handle]`, 'aria-valuenow')) - 35) <= 2, 'dragging moves the split')
+    // Narrow enough that the left label steps off the bar.
+    assert.equal(await attr('#ratio-slider [data-slot=ratio-slider]', 'data-compact-left'), null, 'a third still fits its label')
+    await p.mouse.click(bar.x + bar.w * 0.06, bar.y + bar.h / 2)
+    await wait(600)
+    assert.equal(await attr('#ratio-slider [data-slot=ratio-slider]', 'data-compact-left'), '', 'a narrow side moves its label off the bar')
+    // Keys step it.
+    const was = Number(await attr(`${R}-handle]`, 'aria-valuenow'))
+    assert.equal(await p.$eval(`${R}-handle]`, (e) => e === document.activeElement), true, 'pressing the bar focuses the divider')
+    await p.keyboard.press('ArrowRight')
+    await p.keyboard.press('ArrowRight')
+    assert.equal(Number(await attr(`${R}-handle]`, 'aria-valuenow')), was + 2, 'arrow keys step the ratio')
+
+    await visit('blossom-picker')
+    const B = '#blossom-picker [data-slot=blossom-picker'
+    await wait(600)
+    // A petal picks its colour; the centre takes it.
+    const hex = await textOf(`${B}-value] b`)
+    // Petals overlap, so click a point of petal 14 that is on top.
+    const spot = await p.$$eval(`${B}-petal]`, (l, i) => {
+      const e = l[i]
+      const r = e.getBoundingClientRect()
+      for (let dy = -r.height / 2.5; dy <= r.height / 2.5; dy += 4) {
+        for (let dx = -r.width / 2.5; dx <= r.width / 2.5; dx += 4) {
+          const x = r.x + r.width / 2 + dx, y = r.y + r.height / 2 + dy
+          if (document.elementFromPoint(x, y) === e) return [x, y]
+        }
+      }
+      return null
+    }, 14)
+    assert.ok(spot, 'petal 14 shows somewhere')
+    await p.mouse.click(...spot)
+    await wait(350)
+    assert.equal(await attr(`${B}-petal]`, 'aria-checked', 14), 'true', 'the tapped petal is picked')
+    assert.notEqual(await textOf(`${B}-value] b`), hex, 'the colour changes')
+    // Arrow keys move around the flower.
+    await p.keyboard.press('ArrowRight')
+    await wait(200)
+    assert.equal(await attr(`${B}-petal]`, 'aria-checked', 15), 'true', 'ArrowRight picks the next petal')
+    // Drag the arc's thumb up: lighter.
+    const t = await p.$eval(`${B}-thumb]`, (e) => { const r = e.getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2] })
+    await p.mouse.move(...t)
+    await p.mouse.down()
+    for (let i = 1; i <= 8; i++) { await p.mouse.move(t[0] - i * 4, t[1] - i * 12); await wait(16) }
+    await p.mouse.up()
+    await wait(300)
+    assert.ok(Number(await attr(`${B}-thumb]`, 'aria-valuenow')) < 35, 'dragging the arc up shades lighter')
 
     await visit('video-player')
     await tap('#video-player [data-slot=video-player-mute]')

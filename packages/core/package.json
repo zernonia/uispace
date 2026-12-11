@@ -858,6 +858,14 @@
     "./emoji-picker": {
       "types": "./dist/components/emoji-picker.d.ts",
       "import": "./dist/components/emoji-picker.js"
+    },
+    "./ratio-slider": {
+      "types": "./dist/components/ratio-slider.d.ts",
+      "import": "./dist/components/ratio-slider.js"
+    },
+    "./blossom-picker": {
+      "types": "./dist/components/blossom-picker.d.ts",
+      "import": "./dist/components/blossom-picker.js"
     }
   },
   "scripts": {

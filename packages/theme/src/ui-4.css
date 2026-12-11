@@ -3967,4 +3967,217 @@
   [data-slot="product-card-shot"]:has(> img) > i {
     display: none;
   }
+
+  /* Ratio slider: one bar split at --ratio; the divider sits in the gap between the two sides. */
+  [data-slot="ratio-slider"] {
+    --ratio: 60%;
+    --ratio-gap: 10px;
+    --ratio-left: var(--ui-foreground);
+    --ratio-right: color-mix(in oklab, var(--ui-foreground) 16%, var(--ui-background));
+    --ratio-left-ink: var(--ui-background);
+    --ratio-right-ink: var(--ui-foreground);
+    width: min(100%, 440px);
+    padding-bottom: 30px;
+    font-family: var(--ui-font-sans);
+    user-select: none;
+    -webkit-user-select: none;
+  }
+  [data-slot="ratio-slider-bar"] {
+    position: relative;
+    display: flex;
+    height: 56px;
+    gap: var(--ratio-gap);
+    cursor: ew-resize;
+    touch-action: none;
+  }
+  :is([data-slot="ratio-slider-left"], [data-slot="ratio-slider-right"]) {
+    position: relative;
+    display: flex;
+    align-items: center;
+    min-width: 0;
+    border-radius: calc(var(--ui-radius) * 1.6);
+    transition: border-radius 200ms ease, transform 200ms ease;
+  }
+  [data-slot="ratio-slider-left"] {
+    width: calc(var(--ratio) - var(--ratio-gap) / 2);
+    background: var(--ratio-left);
+    color: var(--ratio-left-ink);
+    padding-inline: 14px;
+  }
+  [data-slot="ratio-slider-right"] {
+    flex: 1;
+    justify-content: flex-end;
+    background: var(--ratio-right);
+    color: var(--ratio-right-ink);
+    padding-inline: 14px;
+  }
+  [data-slot="ratio-slider-label"] {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 6px;
+    white-space: nowrap;
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    transition: opacity 160ms ease, transform 260ms cubic-bezier(0.3, 1.4, 0.5, 1), color 160ms ease;
+
+    & b { font-weight: 650; }
+    & small { font-variant-numeric: tabular-nums; opacity: 0.7; font-size: 0.75rem; letter-spacing: 0.02em; }
+  }
+  /* Too narrow for its label: the label steps off the bar and sits under its side. */
+  :is([data-compact-left] [data-slot="ratio-slider-left"], [data-compact-right] [data-slot="ratio-slider-right"]) > [data-slot="ratio-slider-label"] {
+    position: absolute;
+    top: calc(100% + 8px);
+    color: var(--ui-muted-foreground);
+  }
+  [data-compact-left] [data-slot="ratio-slider-left"] > [data-slot="ratio-slider-label"] { left: 0; color: var(--ui-foreground); }
+  [data-compact-right] [data-slot="ratio-slider-right"] > [data-slot="ratio-slider-label"] { right: 0; }
+  [data-slot="ratio-slider-handle"] {
+    position: absolute;
+    top: 50%;
+    left: var(--ratio);
+    width: 4px;
+    height: 30px;
+    border-radius: 999px;
+    background: var(--ui-foreground);
+    opacity: 0.55;
+    translate: -50% -50%;
+    transition: height 180ms ease, opacity 180ms ease, width 180ms ease;
+    outline: none;
+  }
+  [data-slot="ratio-slider-bar"]:hover [data-slot="ratio-slider-handle"],
+  [data-slot="ratio-slider"][data-dragging] [data-slot="ratio-slider-handle"] { height: 44px; opacity: 1; }
+  [data-slot="ratio-slider-handle"]:focus-visible { opacity: 1; box-shadow: 0 0 0 3px var(--ui-ring); }
+  [data-slot="ratio-slider"][data-dragging] :is([data-slot="ratio-slider-left"], [data-slot="ratio-slider-right"]) { border-radius: calc(var(--ui-radius) * 2.2); }
+  [data-slot="ratio-slider"][data-dragging] [data-slot="ratio-slider-bar"] { cursor: grabbing; }
+  [data-slot="ratio-slider"][data-disabled] { opacity: 0.5; }
+  [data-slot="ratio-slider"][data-disabled] [data-slot="ratio-slider-bar"] { cursor: not-allowed; }
+  @media (prefers-reduced-motion: reduce) {
+    :is([data-slot="ratio-slider-label"], [data-slot="ratio-slider-handle"], [data-slot="ratio-slider-left"], [data-slot="ratio-slider-right"]) { transition: none; }
+  }
+
+  /* Blossom picker: petals on two rings inside a rim of the picked colour, and a shade arc to the
+     right. --size is the rim's outer width; the arc sits --arc-gap outside it. */
+  [data-slot="blossom-picker"] {
+    --size: 280px;
+    --arc-gap: 30px;
+    --arc-r: calc(var(--size) / 2 + var(--arc-gap));
+    --rim: calc(var(--size) * 0.045);
+    --petal-size: calc(var(--size) * 0.29);
+    position: relative;
+    width: calc(var(--size) / 2 + var(--arc-r) + 12px);
+    height: var(--size);
+    margin-bottom: 64px;
+    font-family: var(--ui-font-sans);
+    user-select: none;
+    -webkit-user-select: none;
+    touch-action: none;
+  }
+  [data-slot="blossom-picker-flower"] {
+    position: absolute;
+    inset: 0 auto auto 0;
+    width: var(--size);
+    height: var(--size);
+    border-radius: 50%;
+    border: var(--rim) solid var(--blossom);
+    background: color-mix(in oklab, var(--blossom-base) 10%, oklch(0.21 0.01 40));
+    transition: border-color 300ms ease;
+  }
+  [data-slot="blossom-picker-petal"] {
+    --r: calc(var(--size) * -0.262);
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: var(--petal-size);
+    height: var(--petal-size);
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: var(--petal);
+    cursor: pointer;
+    transform: translate(-50%, -50%) rotate(var(--angle)) translateY(calc(var(--r) * var(--bloom))) scale(calc(var(--bloom) * var(--lift)));
+    transition: --lift 260ms cubic-bezier(0.3, 1.6, 0.5, 1), box-shadow 200ms ease;
+    outline: none;
+  }
+  [data-slot="blossom-picker-petal"][data-ring="inner"] { --r: calc(var(--size) * -0.135); }
+  /* Petals keep their overlap order; hover and the pick only swell them and draw a ring. */
+  [data-slot="blossom-picker-petal"]:hover { --lift: 1.07; }
+  [data-slot="blossom-picker-petal"][aria-checked="true"] { --lift: 1.04; box-shadow: inset 0 0 0 3px oklch(0.21 0.01 40 / 0.85); }
+  [data-slot="blossom-picker-petal"]:focus-visible { box-shadow: inset 0 0 0 3px oklch(0.21 0.01 40 / 0.85), inset 0 0 0 6px var(--ui-ring); }
+  [data-slot="blossom-picker-center"] {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    z-index: 5;
+    width: calc(var(--size) * 0.3);
+    height: calc(var(--size) * 0.3);
+    margin: calc(var(--size) * -0.15) 0 0 calc(var(--size) * -0.15);
+    border-radius: 50%;
+    border: 3px solid oklch(0.26 0.01 40);
+    background: var(--blossom);
+    pointer-events: none;
+    transition: background-color 200ms ease;
+  }
+  /* The arc: a colour scale (light → the petal → dark) cut to a band, with round ends. */
+  [data-slot="blossom-picker-arc"] {
+    position: absolute;
+    top: calc(var(--size) / 2 - var(--arc-r));
+    left: calc(var(--size) / 2 - var(--arc-r));
+    width: calc(var(--arc-r) * 2);
+    height: calc(var(--arc-r) * 2);
+    pointer-events: none;
+  }
+  [data-slot="blossom-picker-arc"]::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    --end-x: calc(50% + (var(--arc-r) - 8px) * 0.5736);
+    --end-y: calc((var(--arc-r) - 8px) * 0.8192);
+    background:
+      radial-gradient(circle 7px at var(--end-x) calc(50% - var(--end-y)), var(--blossom-light) 98%, transparent),
+      radial-gradient(circle 7px at var(--end-x) calc(50% + var(--end-y)), var(--blossom-dark) 98%, transparent),
+      conic-gradient(from 35deg, var(--blossom-light), var(--blossom-base) 55deg, var(--blossom-dark) 110deg, transparent 0);
+    mask: radial-gradient(circle closest-side, transparent calc(100% - 15px), #000 calc(100% - 14px) calc(100% - 1px), transparent 100%);
+  }
+  [data-slot="blossom-picker-thumb"] {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 26px;
+    height: 26px;
+    margin: -13px;
+    border-radius: 50%;
+    background: var(--blossom);
+    border: 3px solid oklch(0.18 0.01 40);
+    box-shadow: 0 0 0 2px var(--blossom), 0 2px 8px rgb(0 0 0 / 0.35);
+    transform: rotate(var(--blossom-thumb)) translateX(calc(var(--arc-r) - 8px)) rotate(calc(-1 * var(--blossom-thumb)));
+    pointer-events: auto;
+    cursor: grab;
+    outline: none;
+    transition: width 160ms ease, height 160ms ease, margin 160ms ease;
+  }
+  [data-slot="blossom-picker"][data-shading] [data-slot="blossom-picker-thumb"] { width: 32px; height: 32px; margin: -16px; cursor: grabbing; }
+  [data-slot="blossom-picker-thumb"]:focus-visible { box-shadow: 0 0 0 2px var(--blossom), 0 0 0 5px var(--ui-ring); }
+  [data-slot="blossom-picker-value"] {
+    position: absolute;
+    top: calc(100% + 18px);
+    left: 0;
+    width: var(--size);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.8125rem;
+
+    & > span { width: 14px; height: 14px; border-radius: 50%; background: var(--blossom); box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.15); }
+    & b { font-family: ui-monospace, monospace; font-weight: 600; letter-spacing: 0.02em; text-transform: uppercase; }
+    & small { color: var(--ui-muted-foreground); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    :is([data-slot="blossom-picker-petal"], [data-slot="blossom-picker-flower"], [data-slot="blossom-picker-center"], [data-slot="blossom-picker-thumb"]) { transition: none; }
+  }
 }
+
+@property --bloom { syntax: "<number>"; inherits: false; initial-value: 1; }
+@property --lift { syntax: "<number>"; inherits: false; initial-value: 1; }

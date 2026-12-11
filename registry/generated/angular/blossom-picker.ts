@@ -1,0 +1,60 @@
+// Generated from registry/blossom-picker/blossom-picker.spec.mjs: edit the spec, then run `pnpm generate`.
+// A colour picker that opens like a flower: pick a petal, then shade it lighter or darker on the arc beside it.
+
+import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
+import { NgTemplateOutlet } from '@angular/common'
+import { createBlossomPicker } from '@uiverse/core/blossom-picker'
+
+@Component({
+  selector: 'uv-blossom-picker',
+  imports: [NgTemplateOutlet],
+  host: { style: 'display: contents' },
+  template: `
+    <div data-slot="blossom-picker" [style.--blossom]="state().color" [style.--blossom-base]="state().base" [style.--blossom-light]="state().light" [style.--blossom-dark]="state().dark" [style.--blossom-thumb]="state().thumb">
+      <div data-slot="blossom-picker-flower" role="radiogroup" aria-label="Colour">
+        @for (x of state().petals; track x.id) {
+          <button type="button" data-slot="blossom-picker-petal" role="radio" [attr.data-ring]="x.ring" [attr.aria-checked]="x.on ? 'true' : 'false'" [attr.aria-label]="x.label" [attr.title]="x.label" [attr.tabindex]="x.tab" (click)="controller.pick(x.i)" [style.--angle]="x.angle" [style.--petal]="x.color"></button>
+        }
+        <span data-slot="blossom-picker-center" aria-hidden="true"></span>
+      </div>
+      <div data-slot="blossom-picker-arc">
+        <span data-slot="blossom-picker-thumb" role="slider" tabindex="0" aria-label="Shade" aria-valuemin="0" aria-valuemax="100" aria-orientation="vertical" [attr.aria-valuenow]="state().shade" [attr.aria-valuetext]="state().shadeText"></span>
+      </div>
+      <output data-slot="blossom-picker-value" aria-live="polite">
+        <span aria-hidden="true"></span>
+        <b>{{ state().hex }}</b>
+        <small>{{ state().name }} · {{ state().shadeText }}</small>
+      </output>
+    </div>
+  `,
+})
+export class BlossomPicker {
+  readonly hues = input<number[]>()
+  readonly pastels = input<number[]>()
+  readonly selected = input<number>()
+  readonly shade = input<number>()
+  readonly change = output<{ color: string; hex: string; index: number; shade: number }>()
+
+  protected readonly controller = createBlossomPicker({
+    hues: undefined,
+    pastels: undefined,
+    selected: undefined,
+    shade: undefined,
+    onChange: (event) => this.change.emit(event),
+  })
+  protected readonly state = signal(this.controller.getState())
+
+  constructor() {
+    const unsubscribe = this.controller.subscribe(() => this.state.set(this.controller.getState()))
+    const host: HTMLElement = inject(ElementRef).nativeElement
+    effect(() => this.controller.setHues(this.hues()))
+    effect(() => this.controller.setPastels(this.pastels()))
+    effect(() => this.controller.setSelected(this.selected()))
+    effect(() => this.controller.setShade(this.shade()))
+    afterNextRender(() => this.controller.mount(host.querySelector<HTMLElement>('[data-slot="blossom-picker"]')!))
+    inject(DestroyRef).onDestroy(() => {
+      unsubscribe()
+      this.controller.destroy()
+    })
+  }
+}
