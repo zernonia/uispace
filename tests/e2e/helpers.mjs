@@ -18,10 +18,13 @@ export async function startBrowser() {
       const path = normalize(decodeURIComponent(new URL(req.url, 'http://x').pathname)).replace(/^(\.\.[/\\])+/, '')
       const file = join(ROOT, path.endsWith('/') ? `${path}index.html` : path)
       if (!file.startsWith(ROOT)) throw new Error('outside root')
+      // Read first, so a missing file is a 404 rather than a 200 that then fails.
+      const body = await readFile(file)
       res.writeHead(200, { 'content-type': TYPES[extname(file)] ?? 'application/octet-stream' })
-      res.end(await readFile(file))
+      res.end(body)
     } catch {
-      res.writeHead(404).end()
+      if (!res.headersSent) res.writeHead(404)
+      res.end()
     }
   })
   await new Promise((r) => server.listen(0, '127.0.0.1', r))

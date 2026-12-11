@@ -8,8 +8,8 @@ import { Avatar, AvatarFallback, AvatarImage } from "@ui-sdk/angular/avatar"
       <span uiAvatar>
         <img uiAvatarImage [src]="person.src" [alt]="person.name" />
         <span *uiAvatarFallback
-          ><span aria-hidden="true">CN</span
-          ><span data-slot="visually-hidden">shadcn</span></span
+          ><span aria-hidden="true">AL</span
+          ><span data-slot="visually-hidden">Ada Lovelace</span></span
         >
       </span>
     </div>
@@ -17,8 +17,8 @@ import { Avatar, AvatarFallback, AvatarImage } from "@ui-sdk/angular/avatar"
 })
 class Example {
   readonly person = {
-    name: "shadcn",
-    src: "https://github.com/shadcn.png",
+    name: "Ada Lovelace",
+    src: "/demo/avatar.svg",
   }
 }
 

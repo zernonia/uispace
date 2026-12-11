@@ -45,6 +45,8 @@ export function setupAnatomy(root: ParentNode) {
         svg.setAttribute('viewBox', box)
         art.style.aspectRatio = small ? `${w} / ${h}` : aspectRatio
         art.style.maxWidth = small ? '' : maxWidth
+        // Markers keep one size on screen, however much the drawing is scaled.
+        requestAnimationFrame(() => svg.style.setProperty('--ms', String(w / Math.max(1, svg.getBoundingClientRect().width))))
       }
       fit()
       new ResizeObserver(fit).observe(wrap)

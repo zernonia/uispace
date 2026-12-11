@@ -25,8 +25,8 @@ import {
     <div
       uiColorPicker
       aria-label="Accent"
-      space="oklch"
-      defaultValue="oklch(0.62 0.19 259)"
+      space="hsv" format="hex"
+      defaultValue="#3b82f6"
     >
       <div uiColorPickerArea>
         <canvas uiColorPickerAreaCanvas></canvas>
@@ -40,7 +40,7 @@ import {
       </div>
       <div data-slot="row">
         <div uiColorPickerSwatch></div>
-        <input uiColorPickerInput aria-label="OKLCH" />
+        <input uiColorPickerInput aria-label="Hex" />
       </div>
     </div>
   `,

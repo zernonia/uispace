@@ -500,4 +500,109 @@
   [data-slot="command"] :has(> svg):has([data-slot="command-input"]) {
     flex-wrap: nowrap;
   }
+
+  /* Combobox chips: the picked values as tags, and the field after them, all in one well. */
+  [data-slot="combobox-chips"] {
+    display: flex;
+    flex: 1 1 14rem;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px;
+    min-width: 14rem;
+    min-height: 2.25rem;
+    padding: 3px 4px;
+    border: 1px solid var(--ui-input);
+    border-radius: var(--ui-radius);
+    background: var(--ui-background);
+    box-shadow: var(--uv-well);
+    cursor: text;
+    transition: border-color 160ms ease, box-shadow 200ms ease;
+
+    & > :is(ui-combobox-input, ui-combobox-chip-remove) {
+      display: contents;
+    }
+
+    & [data-slot="combobox-input"],
+    & ui-combobox-input input {
+      flex: 1 1 6rem;
+      min-width: 6rem;
+      height: 1.75rem;
+      padding: 0 6px;
+      border: 0;
+      background: transparent;
+      box-shadow: none;
+      outline: none;
+    }
+  }
+
+  [data-slot="combobox-chip"] {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    height: 1.625rem;
+    padding: 0 2px 0 8px;
+    border-radius: calc(var(--ui-radius) - 3px);
+    background: var(--ui-muted);
+    color: var(--ui-foreground);
+    font-size: 0.8125rem;
+    line-height: 1;
+    white-space: nowrap;
+
+    & ui-combobox-chip-remove {
+      display: contents;
+    }
+
+    & :is(button[data-slot="combobox-chip-remove"], [data-slot="combobox-chip-remove"] > button) {
+      display: grid;
+      place-items: center;
+      width: 1.25rem;
+      height: 1.25rem;
+      min-height: 0;
+      padding: 0;
+      border: 0;
+      border-radius: 4px;
+      background: transparent;
+      box-shadow: none;
+      color: var(--ui-muted-foreground);
+      font-size: 0.875rem;
+      line-height: 1;
+      cursor: pointer;
+
+      &:hover {
+        background: color-mix(in oklab, var(--ui-foreground) 10%, transparent);
+        color: var(--ui-foreground);
+      }
+
+      & svg {
+        width: 12px;
+        height: 12px;
+      }
+    }
+
+    &[data-highlighted] {
+      background: color-mix(in oklab, var(--ui-primary) 22%, var(--ui-muted));
+    }
+  }
+
+  /* The row holding the chips keeps its trigger beside them. */
+  [data-slot="row"]:has(> [data-slot="combobox-chips"], > ui-combobox-chips) {
+    flex-wrap: nowrap;
+    align-items: flex-start;
+  }
+
+  /* Two icons for one state, the way the Web Components examples write them (React and the
+     others render only the one that applies): show the one that matches. */
+  [data-slot="password-input-toggle"]:not([data-visible]) svg:nth-of-type(2),
+  [data-slot="password-input-toggle"][data-visible] svg:nth-of-type(1),
+  li:not([data-met]):has(> svg + svg) > svg:nth-of-type(2),
+  li[data-met]:has(> svg + svg) > svg:nth-of-type(1) {
+    display: none;
+  }
+
+  /* A list used as a stack of rows (a password's requirements) loses the list's indent. */
+  ul[data-slot="stack"] {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
 }

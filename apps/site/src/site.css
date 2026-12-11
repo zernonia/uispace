@@ -1564,7 +1564,9 @@ h1.with-icon {
   }
 }
 
-[data-page="preview"] .preview-page[data-slug] .stage-preview:has([data-slot$="-canvas"]) {
+/* WebGL and Three.js scenes fill the screen (not a part that merely paints on a canvas, like the
+   colour picker's area). */
+[data-page="preview"] .preview-page[data-slug]:is([data-kind="webgl"], [data-kind="three"]) .stage-preview:has([data-slot$="-canvas"]) {
   padding: 0;
 
   & > .frame {
@@ -4463,21 +4465,37 @@ kbd {
 
   & .a-marker {
     & circle {
+      r: calc(9px * clamp(0.75, var(--ms, 1), 1.15));
       fill: var(--accent);
       stroke: var(--panel);
       stroke-width: 2;
+      vector-effect: non-scaling-stroke;
     }
 
     & text {
       fill: var(--accent-text, #fff);
-      font: 700 11px var(--mono);
+      font: 700 calc(10.5px * clamp(0.75, var(--ms, 1), 1.15)) var(--mono);
     }
   }
 
-  /* A part lit by its label. */
-  & .a-shape.on {
-    fill: color-mix(in oklab, var(--accent) 16%, transparent);
-    stroke: var(--accent);
+  /* A part lit by its label (or its number): its outline shows, the rest dims a little. */
+  & .a-hit {
+    fill: transparent;
+    stroke: transparent;
+    stroke-width: 1.5;
+    stroke-dasharray: 4 3;
+    vector-effect: non-scaling-stroke;
+    transition: fill 160ms ease, stroke 160ms ease;
+
+    &.on {
+      fill: color-mix(in oklab, var(--accent) 14%, transparent);
+      stroke: var(--accent);
+    }
+  }
+
+  &:has(.on) :is(.a-line, .a-dot, .a-label):not(.on) {
+    fill-opacity: 0.35;
+    stroke-opacity: 0.35;
   }
 
   & .a-label.on {

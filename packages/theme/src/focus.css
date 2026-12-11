@@ -49,7 +49,7 @@
   /* Fields: the border turns to the ring colour and a soft halo grows around it. */
   :where(
     :is(input:not([type="checkbox"], [type="radio"], [type="range"], [type="file"]), textarea)[data-slot],
-    [data-slot="select-trigger"], [data-slot="combobox-input"], [data-slot="autocomplete-input"], [data-slot="password-input"],
+    [data-slot="select-trigger"], [data-slot="combobox-input"]:not([data-slot="combobox-chips"] *), [data-slot="autocomplete-input"], [data-slot="password-input"],
     [data-slot="date-picker-input"], [data-slot="color-picker-input"], [data-slot="otp-input-slot"],
     [data-slot="contact-form-field"] :is(input, textarea), [data-slot="cta-email-input"],
     [data-slot="signup-steps-field"] input, [data-slot="not-found-search"] input
@@ -57,7 +57,7 @@
   :where(
     [data-slot="input-group"], [data-slot="number-input-group"], [data-slot="token-input-host"], [data-slot="date-input"],
     [data-slot="time-input"], [data-slot="prompt-input"], [data-slot="chat-form"], [data-slot="editable-input"],
-    [data-slot="faq-search-field"], [data-slot="integrations-grid-field"]
+    [data-slot="faq-search-field"], [data-slot="integrations-grid-field"], [data-slot="combobox-chips"]
   ):has(:focus-visible),
   :where([data-slot="editable-input"]):focus-visible {
     border-color: var(--uv-focus);

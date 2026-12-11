@@ -861,7 +861,8 @@
     position: relative;
     display: grid;
     gap: 2px;
-    width: min(100%, 22rem);
+    width: 22rem;
+    max-width: 100%;
     padding: 18px;
     overflow: hidden;
     background: linear-gradient(160deg, var(--sky-a), var(--sky-b));

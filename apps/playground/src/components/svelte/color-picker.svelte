@@ -13,8 +13,8 @@
 
 <ColorPicker
   aria-label="Accent"
-  space="oklch"
-  defaultValue="oklch(0.62 0.19 259)"
+  space="hsv" format="hex"
+  defaultValue="#3b82f6"
 >
   <ColorPickerArea>
     <ColorPickerAreaCanvas />
@@ -28,6 +28,6 @@
   </ColorPickerSlider>
   <div data-slot="row">
     <ColorPickerSwatch />
-    <ColorPickerInput aria-label="OKLCH" />
+    <ColorPickerInput aria-label="Hex" />
   </div>
 </ColorPicker>

@@ -49,6 +49,17 @@ const adapt = {
   },
 }
 
+// Small edits to an example, the same in every framework. The colour picker's OKLCH area is the
+// sRGB gamut, a sliver at most hues (the rest is a checkerboard); HSV fills its square.
+const REWRITE = {
+  // The avatar shows a picture of our own, not a stranger's profile photo off GitHub.
+  avatar: (code) => code.replaceAll('https://github.com/shadcn.png', '/demo/avatar.svg').replace(/name: "shadcn"/, 'name: "Ada Lovelace"').replace(/alt="shadcn"/g, 'alt="Ada Lovelace"').replace(/>CN</, '>AL<').replace(/>shadcn</, '>Ada Lovelace<'),
+  'color-picker': (code) => code
+    .replace(/space="oklch"/, 'space="hsv" format="hex"')
+    .replace(/(default-value|defaultValue)="oklch\(0\.62 0\.19 259\)"/, '$1="#3b82f6"')
+    .replace(/aria-label="OKLCH"/, 'aria-label="Hex"'),
+}
+
 const names = []
 for (const fw of Object.keys(ext)) {
   const docs = join(pg, `node_modules/@ui-sdk/${fw}/docs/components`)
@@ -57,7 +68,8 @@ for (const fw of Object.keys(ext)) {
   for (const f of readdirSync(dir).filter((f) => f !== 'log.ts')) rmSync(join(dir, f), { recursive: true })
   for (const file of readdirSync(docs).filter((f) => f.endsWith('.md')).sort()) {
     const name = file.replace(/\.md$/, '')
-    const code = firstExample(readFileSync(join(docs, file), 'utf8'), name)
+    const raw = firstExample(readFileSync(join(docs, file), 'utf8'), name)
+    const code = raw && (REWRITE[name]?.(raw) ?? raw)
     if (!code) { console.warn(`no example: ${fw}/${name}`); continue }
     writeFileSync(join(dir, `${name}.${ext[fw]}`), adapt[fw]?.(code) ?? code)
     if (fw === 'react') names.push(name)
