@@ -39,15 +39,17 @@
     <span data-slot="treemap-chart-total">{view.total}</span>
   </nav>
   <div data-slot="treemap-chart-plot" tabindex="0" role="img" aria-label={view.summary} data-depth={view.depth}>
-    {#each view.tiles as t (t.id)}
-      <button type="button" tabindex="-1" data-slot="treemap-chart-tile" aria-label={t.aria} data-size={t.size} data-open={t.open ? '' : undefined} data-active={t.active ? '' : undefined} data-dim={t.dim ? '' : undefined} onclick={() => controller.open(t.index)} style:--x={t.x} style:--y={t.y} style:--w={t.w} style:--h={t.h} style:--c={t.color} style:--i={t.index}>
-        <b>{t.label}</b>
-        <span data-slot="treemap-chart-value">{t.value}</span>
-        {#if t.count}
-          <span data-slot="treemap-chart-count">{t.count}</span>
-        {/if}
-      </button>
-    {/each}
+    <div data-slot="treemap-chart-tiles">
+      {#each view.tiles as t (t.id)}
+        <button type="button" tabindex="-1" data-slot="treemap-chart-tile" aria-label={t.aria} data-size={t.size} data-open={t.open ? '' : undefined} data-active={t.active ? '' : undefined} data-dim={t.dim ? '' : undefined} onclick={() => controller.open(t.index)} style:--x={t.x} style:--y={t.y} style:--w={t.w} style:--h={t.h} style:--c={t.color} style:--i={t.index}>
+          <b>{t.label}</b>
+          <span data-slot="treemap-chart-value">{t.value}</span>
+          {#if t.count}
+            <span data-slot="treemap-chart-count">{t.count}</span>
+          {/if}
+        </button>
+      {/each}
+    </div>
     {#if view.tip}
       <div data-slot="treemap-chart-tip" aria-hidden="true" style:--x={view.tip?.x ?? '0%'} style:--y={view.tip?.y ?? '0%'}>
         <small>{view.tip?.label ?? ''}</small>

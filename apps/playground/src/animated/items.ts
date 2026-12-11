@@ -1406,3 +1406,20 @@ export const sunspots = Array.from({ length: (2034 - 2008) * 12 }, (_, i) => {
 })
 export const sunspotRange: [number, number] = [12 * 12, sunspots.length - 1]
 export const wholeNumber: Intl.NumberFormatOptions = { maximumFractionDigits: 0 }
+// A small workflow for the flow canvas.
+export const flowNodes = [
+  { id: 'trigger', type: 'input' as const, position: { x: 0, y: 120 }, label: 'New signup', description: 'Webhook', icon: '⚡', sourcePosition: 'right' as const },
+  { id: 'enrich', position: { x: 260, y: 40 }, label: 'Enrich profile', description: 'Clearbit lookup', icon: '◎', sourcePosition: 'right' as const, targetPosition: 'left' as const },
+  { id: 'score', position: { x: 260, y: 200 }, label: 'Score lead', description: 'AI model', icon: '✦', color: 'var(--uv-chart-3)', sourcePosition: 'right' as const, targetPosition: 'left' as const },
+  { id: 'route', position: { x: 520, y: 120 }, label: 'Route', description: 'Score above 70?', icon: '⑂', color: 'var(--uv-chart-2)', sourcePosition: 'right' as const, targetPosition: 'left' as const },
+  { id: 'sales', type: 'output' as const, position: { x: 780, y: 40 }, label: 'Notify sales', description: 'Slack #leads', icon: '✉', color: 'var(--uv-chart-5)', targetPosition: 'left' as const },
+  { id: 'nurture', type: 'output' as const, position: { x: 780, y: 220 }, label: 'Nurture email', description: '5-day sequence', icon: '↻', color: 'var(--uv-chart-4)', targetPosition: 'left' as const },
+]
+export const flowEdges = [
+  { id: 'e1', source: 'trigger', target: 'enrich', animated: true },
+  { id: 'e2', source: 'trigger', target: 'score', animated: true },
+  { id: 'e3', source: 'enrich', target: 'route', type: 'smoothstep' as const },
+  { id: 'e4', source: 'score', target: 'route', type: 'smoothstep' as const },
+  { id: 'e5', source: 'route', target: 'sales', label: 'Hot', markerEnd: 'arrowclosed' as const, color: 'var(--uv-chart-5)' },
+  { id: 'e6', source: 'route', target: 'nurture', label: 'Warm', markerEnd: 'arrowclosed' as const },
+]

@@ -1142,6 +1142,10 @@
     "./brush-area-chart": {
       "types": "./dist/components/brush-area-chart.d.ts",
       "import": "./dist/components/brush-area-chart.js"
+    },
+    "./flow-canvas": {
+      "types": "./dist/components/flow-canvas.d.ts",
+      "import": "./dist/components/flow-canvas.js"
     }
   },
   "scripts": {

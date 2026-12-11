@@ -42,17 +42,19 @@ export function TreemapChart(props: TreemapChartProps) {
         <span data-slot="treemap-chart-total">{state().total}</span>
       </nav>
       <div data-slot="treemap-chart-plot" tabindex="0" role="img" aria-label={state().summary} data-depth={state().depth}>
-        <For each={state().tiles} keyed={(t: any) => t.id}>
-          {(t$: () => any) => (
-            <button type="button" tabindex="-1" data-slot="treemap-chart-tile" aria-label={t$().aria} data-size={t$().size} data-open={t$().open ? '' : undefined} data-active={t$().active ? '' : undefined} data-dim={t$().dim ? '' : undefined} onClick={() => controller.open(t$().index)} style={{ '--x': t$().x, '--y': t$().y, '--w': t$().w, '--h': t$().h, '--c': t$().color, '--i': t$().index }}>
-              <b>{t$().label}</b>
-              <span data-slot="treemap-chart-value">{t$().value}</span>
-              <Show when={t$().count}>
-                <span data-slot="treemap-chart-count">{t$().count}</span>
-              </Show>
-            </button>
-          )}
-        </For>
+        <div data-slot="treemap-chart-tiles">
+          <For each={state().tiles} keyed={(t: any) => t.id}>
+            {(t$: () => any) => (
+              <button type="button" tabindex="-1" data-slot="treemap-chart-tile" aria-label={t$().aria} data-size={t$().size} data-open={t$().open ? '' : undefined} data-active={t$().active ? '' : undefined} data-dim={t$().dim ? '' : undefined} onClick={() => controller.open(t$().index)} style={{ '--x': t$().x, '--y': t$().y, '--w': t$().w, '--h': t$().h, '--c': t$().color, '--i': t$().index }}>
+                <b>{t$().label}</b>
+                <span data-slot="treemap-chart-value">{t$().value}</span>
+                <Show when={t$().count}>
+                  <span data-slot="treemap-chart-count">{t$().count}</span>
+                </Show>
+              </button>
+            )}
+          </For>
+        </div>
         <Show when={state().tip}>
           <div data-slot="treemap-chart-tip" aria-hidden="true" style={{ '--x': state().tip?.x ?? '0%', '--y': state().tip?.y ?? '0%' }}>
             <small>{state().tip?.label ?? ''}</small>

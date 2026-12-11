@@ -32,15 +32,17 @@ export function TreemapChart(props: TreemapChartProps) {
         <span data-slot="treemap-chart-total">{state.total}</span>
       </nav>
       <div data-slot="treemap-chart-plot" tabIndex={0} role="img" aria-label={state.summary} data-depth={state.depth}>
-        {state.tiles.map((t) => (
-          <button key={t.id} type="button" tabIndex={-1} data-slot="treemap-chart-tile" aria-label={t.aria} data-size={t.size} data-open={t.open ? '' : undefined} data-active={t.active ? '' : undefined} data-dim={t.dim ? '' : undefined} onClick={() => controller.open(t.index)} style={{ '--x': t.x, '--y': t.y, '--w': t.w, '--h': t.h, '--c': t.color, '--i': t.index } as CSSProperties}>
-            <b>{t.label}</b>
-            <span data-slot="treemap-chart-value">{t.value}</span>
-            {t.count ? (
-              <span data-slot="treemap-chart-count">{t.count}</span>
-            ) : null}
-          </button>
-        ))}
+        <div data-slot="treemap-chart-tiles">
+          {state.tiles.map((t) => (
+            <button key={t.id} type="button" tabIndex={-1} data-slot="treemap-chart-tile" aria-label={t.aria} data-size={t.size} data-open={t.open ? '' : undefined} data-active={t.active ? '' : undefined} data-dim={t.dim ? '' : undefined} onClick={() => controller.open(t.index)} style={{ '--x': t.x, '--y': t.y, '--w': t.w, '--h': t.h, '--c': t.color, '--i': t.index } as CSSProperties}>
+              <b>{t.label}</b>
+              <span data-slot="treemap-chart-value">{t.value}</span>
+              {t.count ? (
+                <span data-slot="treemap-chart-count">{t.count}</span>
+              ) : null}
+            </button>
+          ))}
+        </div>
         {state.tip ? (
           <div data-slot="treemap-chart-tip" aria-hidden="true" style={{ '--x': state.tip?.x ?? '0%', '--y': state.tip?.y ?? '0%' } as CSSProperties}>
             <small>{state.tip?.label ?? ''}</small>

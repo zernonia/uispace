@@ -517,6 +517,7 @@ function enhanceDocs(root: HTMLElement, slug: string) {
     const id = demo.dataset.demo!
     const stage = $('[data-demo-stage]', demo)!
     stage.dataset.preview = id
+    if (demo.dataset.kind !== 'block' && demo.dataset.kind !== 'template') keepHeight(stage, id)
     const codeBox = $('.demo-code', demo)!
     const code = $('[data-demo-code]', demo)!
     onSeg(demo, 'demo-view', async (v) => {
@@ -532,6 +533,37 @@ function enhanceDocs(root: HTMLElement, slug: string) {
   }
   lazyPreviews(root)
   wireToc(root)
+}
+
+/** A demo grows to its content once it mounts, which moved the page below it (and a page
+ *  restored mid-scroll jumped). Its last height is remembered, so a revisit reserves it. */
+const HEIGHTS = 'uv-demo-heights'
+let heights: Record<string, number> | undefined
+function keepHeight(stage: HTMLElement, id: string) {
+  try {
+    heights ??= JSON.parse(localStorage.getItem(HEIGHTS) ?? '{}') as Record<string, number>
+  } catch {
+    heights = {}
+  }
+  const known = heights[id]
+  if (known) stage.style.minHeight = `${known}px`
+  let timer: ReturnType<typeof setTimeout> | undefined
+  const ro = new ResizeObserver(() => {
+    if (stage.hidden || stage.querySelector('.card-loading')) return
+    clearTimeout(timer)
+    // Wait for entrance motion to settle, then remember the height it came to.
+    timer = setTimeout(() => {
+      stage.style.minHeight = ''
+      const h = Math.round(stage.offsetHeight)
+      stage.style.minHeight = known && Math.abs(known - h) < 2 ? `${known}px` : ''
+      if (!h || heights![id] === h) return
+      heights![id] = h
+      try {
+        localStorage.setItem(HEIGHTS, JSON.stringify(heights))
+      } catch {}
+    }, 1200)
+  })
+  ro.observe(stage)
 }
 
 function wireToc(root: HTMLElement) {

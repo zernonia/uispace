@@ -102,6 +102,17 @@
 </div>
 
 <div class="log" id="log" role="status"></div>
+<script>
+  // Before first paint: give each demo the height it came to last time (app.ts remembers it),
+  // so a page reloaded mid-scroll doesn't move as the demos mount.
+  try {
+    const h = JSON.parse(localStorage.getItem('uv-demo-heights') || '{}')
+    for (const d of document.querySelectorAll('.demo[data-demo]')) {
+      const s = d.querySelector('[data-demo-stage]')
+      if (s && h[d.dataset.demo]) s.style.minHeight = h[d.dataset.demo] + 'px'
+    }
+  } catch {}
+</script>
 <script type="module" src="/src/app.ts"></script>
 </body>
 </html>

@@ -277,8 +277,14 @@
 
   [data-slot="treemap-chart-plot"] {
     aspect-ratio: 2.4;
-    border-radius: 10px;
+  }
+
+  /* The tiles are clipped to the rounded plot; the tooltip, outside them, is not. */
+  [data-slot="treemap-chart-tiles"] {
+    position: absolute;
+    inset: 0;
     overflow: hidden;
+    border-radius: 10px;
   }
 
   [data-slot="treemap-chart-tile"] {
@@ -377,8 +383,9 @@
   }
 
   [data-slot="treemap-chart-tip"] {
-    left: var(--x);
-    top: var(--y);
+    /* Kept inside the plot, however close to an edge its tile is. */
+    left: clamp(70px, var(--x), calc(100% - 70px));
+    top: clamp(36px, var(--y), calc(100% - 36px));
     translate: -50% -50%;
     min-width: 0;
     text-align: center;

@@ -1,0 +1,473 @@
+/* Flow canvas: a node editor in the spirit of React Flow. The pane, its background and the
+   viewport layer (moved by --vx, --vy and scaled by --vz from the controller), nodes and their
+   handles, edges and labels, the selection box, controls and minimap. */
+@layer uiverse {
+  [data-slot="flow-canvas"] {
+    --flow-edge: color-mix(in oklab, var(--ui-foreground) 34%, var(--uv-raised));
+    --flow-edge-selected: var(--ui-primary);
+    --flow-node: var(--uv-raised);
+    position: relative;
+    box-sizing: border-box;
+    width: 100%;
+    height: 30rem;
+    overflow: hidden;
+    border: 1px solid var(--ui-border);
+    border-radius: calc(var(--ui-radius) + 8px);
+    background: color-mix(in oklab, var(--ui-foreground) 2.5%, var(--ui-background));
+    color: var(--ui-foreground);
+    font-size: 0.8125rem;
+    outline: none;
+    cursor: grab;
+    user-select: none;
+    touch-action: none;
+    contain: strict;
+
+    & *,
+    & *::before,
+    & *::after {
+      box-sizing: border-box;
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--uv-focus, var(--ui-primary));
+      outline-offset: 2px;
+    }
+
+    &[data-dragging="pane"] {
+      cursor: grabbing;
+    }
+
+    &[data-connecting] {
+      cursor: crosshair;
+    }
+
+    &[data-locked] {
+      cursor: default;
+    }
+  }
+
+  /* ---------------------------------------------------------------- background */
+  [data-slot="flow-canvas-background"] {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-position: var(--bx) var(--by);
+    background-size: var(--gap) var(--gap);
+    --mark: color-mix(in oklab, var(--ui-foreground) 22%, transparent);
+
+    &[data-variant="dots"] {
+      background-image: radial-gradient(circle at calc(var(--gap) / 2) calc(var(--gap) / 2), var(--mark) var(--dot), transparent calc(var(--dot) + 0.5px));
+    }
+
+    &[data-variant="lines"] {
+      --mark: color-mix(in oklab, var(--ui-foreground) 8%, transparent);
+      background-image: linear-gradient(var(--mark) 1px, transparent 1px), linear-gradient(90deg, var(--mark) 1px, transparent 1px);
+    }
+  }
+
+  /* ---------------------------------------------------------------- viewport */
+  [data-slot="flow-canvas-viewport"] {
+    position: absolute;
+    inset: 0 auto auto 0;
+    width: 0;
+    height: 0;
+    transform: translate(var(--vx), var(--vy)) scale(var(--vz));
+    transform-origin: 0 0;
+  }
+
+  [data-slot="flow-canvas-edges"] {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 1px;
+    height: 1px;
+    overflow: visible;
+  }
+
+  [data-slot="flow-canvas-edge"] {
+    cursor: pointer;
+    --stroke: var(--c, var(--flow-edge));
+
+    &[data-selected] {
+      --stroke: var(--flow-edge-selected);
+    }
+  }
+
+  [data-slot="flow-canvas-edge-hit"] {
+    fill: none;
+    stroke: transparent;
+    stroke-width: 20;
+  }
+
+  [data-slot="flow-canvas-edge-path"] {
+    fill: none;
+    stroke: var(--stroke);
+    stroke-width: 1.75;
+    stroke-linecap: round;
+    marker-end: var(--marker);
+    transition: stroke 160ms ease, stroke-width 160ms ease;
+
+    [data-slot="flow-canvas-edge"]:hover > & {
+      stroke-width: 2.5;
+    }
+
+    [data-selected] > & {
+      stroke-width: 2.5;
+    }
+
+    [data-animated] > & {
+      stroke-dasharray: 6 5;
+      animation: uv-flow-dash 600ms linear infinite;
+    }
+
+    [data-fresh] > & {
+      stroke-dasharray: 2400;
+      animation: uv-flow-draw 650ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+  }
+
+  @keyframes uv-flow-dash {
+    to {
+      stroke-dashoffset: -11;
+    }
+  }
+
+  @keyframes uv-flow-draw {
+    from {
+      stroke-dashoffset: 2400;
+    }
+
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+
+  [data-slot="flow-canvas-marker"] polyline {
+    fill: none;
+    stroke: context-stroke;
+    stroke-width: 1.25;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+
+    &[data-closed] {
+      fill: context-stroke;
+    }
+  }
+
+  [data-slot="flow-canvas-connection"] {
+    fill: none;
+    stroke: color-mix(in oklab, var(--ui-primary) 70%, var(--ui-foreground));
+    stroke-width: 2;
+    stroke-dasharray: 5 5;
+    animation: uv-flow-dash 500ms linear infinite;
+
+    &[data-valid] {
+      stroke: var(--ui-primary);
+      stroke-dasharray: none;
+      animation: none;
+    }
+  }
+
+  [data-slot="flow-canvas-labels"] {
+    position: absolute;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+  }
+
+  [data-slot="flow-canvas-edge-label"] {
+    position: absolute;
+    left: var(--lx);
+    top: var(--ly);
+    translate: -50% -50%;
+    padding: 2px 8px;
+    border: 1px solid var(--ui-border);
+    border-radius: 999px;
+    background: var(--ui-background);
+    color: var(--ui-muted-foreground);
+    font-size: 0.6875rem;
+    font-weight: 500;
+    white-space: nowrap;
+    animation: uv-flow-pop 320ms var(--uv-spring-bouncy) both;
+
+    &[data-selected] {
+      border-color: var(--ui-primary);
+      color: var(--ui-foreground);
+    }
+  }
+
+  @keyframes uv-flow-pop {
+    from {
+      opacity: 0;
+      scale: 0.7;
+    }
+  }
+
+  /* ---------------------------------------------------------------- nodes */
+  [data-slot="flow-canvas-nodes"] {
+    position: absolute;
+    top: 0;
+    left: 0;
+  }
+
+  [data-slot="flow-canvas-node"] {
+    position: absolute;
+    top: 0;
+    left: 0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 150px;
+    width: var(--nw, auto);
+    padding: 10px 14px 10px 10px;
+    border: 1px solid var(--ui-border);
+    border-radius: 12px;
+    background: var(--flow-node);
+    box-shadow: var(--uv-inset), var(--uv-shadow-sm);
+    color: var(--ui-foreground);
+    white-space: nowrap;
+    translate: var(--nx) var(--ny);
+    cursor: grab;
+    outline: none;
+    transition: box-shadow 200ms ease, border-color 200ms ease, scale 260ms var(--uv-spring-bouncy);
+    animation: uv-flow-pop 420ms var(--uv-spring-bouncy) calc(var(--i, 0) * 40ms) both;
+
+    &:hover {
+      border-color: color-mix(in oklab, var(--ui-foreground) 25%, var(--ui-border));
+    }
+
+    &[data-selected] {
+      border-color: var(--ui-primary);
+      box-shadow: 0 0 0 3px color-mix(in oklab, var(--ui-primary) 22%, transparent), var(--uv-shadow-md);
+    }
+
+    &:focus-visible {
+      box-shadow: 0 0 0 2px var(--uv-focus, var(--ui-primary));
+    }
+
+    [data-dragging="node"] &[data-selected] {
+      scale: 1.03;
+      cursor: grabbing;
+      box-shadow: 0 0 0 3px color-mix(in oklab, var(--ui-primary) 22%, transparent), var(--uv-shadow-lg, var(--uv-shadow-md));
+    }
+
+    [data-locked] & {
+      cursor: default;
+    }
+
+    &[data-type="input"] {
+      border-radius: 12px 22px 22px 12px;
+    }
+
+    &[data-type="output"] {
+      border-radius: 22px 12px 12px 22px;
+    }
+  }
+
+  [data-slot="flow-canvas-node-icon"] {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 30px;
+    height: 30px;
+    border-radius: 9px;
+    background: color-mix(in oklab, var(--c, var(--ui-primary)) 16%, transparent);
+    color: color-mix(in oklab, var(--c, var(--ui-primary)) 80%, var(--ui-foreground));
+    font-size: 0.9375rem;
+    line-height: 1;
+  }
+
+  [data-slot="flow-canvas-node-body"] {
+    display: grid;
+    gap: 1px;
+
+    & b {
+      font-size: 0.8125rem;
+      font-weight: 600;
+    }
+
+    & small {
+      color: var(--ui-muted-foreground);
+      font-size: 0.6875rem;
+    }
+  }
+
+  [data-slot="flow-canvas-handle"] {
+    position: absolute;
+    z-index: 1;
+    width: 10px;
+    height: 10px;
+    border: 2px solid var(--flow-node);
+    border-radius: 50%;
+    background: color-mix(in oklab, var(--ui-foreground) 45%, var(--flow-node));
+    translate: -50% -50%;
+    cursor: crosshair;
+    transition: scale 200ms var(--uv-spring-bouncy), background 160ms ease;
+
+    /* A bigger, invisible hit area. */
+    &::after {
+      content: "";
+      position: absolute;
+      inset: -8px;
+      border-radius: 50%;
+    }
+
+    &[data-side="top"] { top: 0; left: 50%; }
+    &[data-side="bottom"] { top: 100%; left: 50%; }
+    &[data-side="left"] { top: 50%; left: 0; }
+    &[data-side="right"] { top: 50%; left: 100%; }
+
+    &:hover,
+    &[data-valid] {
+      scale: 1.35;
+      background: var(--ui-primary);
+    }
+
+    &[data-active] {
+      scale: 1.7;
+      background: var(--ui-primary);
+      box-shadow: 0 0 0 4px color-mix(in oklab, var(--ui-primary) 25%, transparent);
+    }
+
+    [data-locked] & {
+      display: none;
+    }
+  }
+
+  /* ---------------------------------------------------------------- selection box */
+  [data-slot="flow-canvas-selection"] {
+    position: absolute;
+    left: var(--sx);
+    top: var(--sy);
+    width: var(--sw);
+    height: var(--sh);
+    border: 1px solid color-mix(in oklab, var(--ui-primary) 70%, transparent);
+    border-radius: 4px;
+    background: color-mix(in oklab, var(--ui-primary) 10%, transparent);
+    pointer-events: none;
+  }
+
+  /* ---------------------------------------------------------------- controls */
+  [data-slot="flow-canvas-controls"] {
+    position: absolute;
+    left: 14px;
+    bottom: 14px;
+    z-index: 4;
+    display: grid;
+    padding: 3px;
+    border: 1px solid var(--ui-border);
+    border-radius: 12px;
+    background: var(--uv-raised);
+    box-shadow: var(--uv-inset), var(--uv-shadow-md);
+    cursor: default;
+  }
+
+  [data-slot="flow-canvas-control"] {
+    display: grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    border: 0;
+    border-radius: 8px;
+    background: none;
+    color: var(--ui-foreground);
+    cursor: pointer;
+    transition: background 140ms ease, scale 200ms var(--uv-spring-bouncy);
+
+    &:hover:not(:disabled) {
+      background: var(--ui-muted);
+    }
+
+    &:active:not(:disabled) {
+      scale: 0.9;
+    }
+
+    &:disabled {
+      opacity: 0.35;
+      cursor: default;
+    }
+
+    &[aria-pressed="true"] {
+      background: color-mix(in oklab, var(--ui-primary) 16%, transparent);
+      color: var(--ui-primary);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--uv-focus, var(--ui-primary));
+      outline-offset: -2px;
+    }
+
+    & svg {
+      width: 16px;
+      height: 16px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+  }
+
+  [data-slot="flow-canvas-shackle"] {
+    transition: translate 240ms var(--uv-spring-bouncy);
+
+    [aria-pressed="false"] > svg > & {
+      translate: 0 -2.5px;
+    }
+  }
+
+  [data-slot="flow-canvas-zoom"] {
+    padding: 3px 0 2px;
+    color: var(--ui-muted-foreground);
+    font-size: 0.625rem;
+    font-variant-numeric: tabular-nums;
+    text-align: center;
+  }
+
+  /* ---------------------------------------------------------------- minimap */
+  [data-slot="flow-canvas-minimap"] {
+    position: absolute;
+    right: 14px;
+    bottom: 14px;
+    z-index: 4;
+    width: 200px;
+    height: 150px;
+    overflow: hidden;
+    border: 1px solid var(--ui-border);
+    border-radius: 12px;
+    background: var(--uv-raised);
+    box-shadow: var(--uv-inset), var(--uv-shadow-md);
+    cursor: pointer;
+
+    & svg {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+  }
+
+  [data-slot="flow-canvas-minimap-node"] {
+    fill: color-mix(in oklab, var(--c, var(--ui-foreground)) 35%, var(--uv-raised));
+
+    &[data-selected] {
+      fill: var(--ui-primary);
+    }
+  }
+
+  [data-slot="flow-canvas-minimap-mask"] {
+    fill: color-mix(in oklab, var(--ui-foreground) 9%, transparent);
+    fill-rule: evenodd;
+  }
+
+  [data-slot="flow-canvas-minimap-view"] {
+    fill: none;
+    stroke: var(--ui-primary);
+    rx: 4;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :where([data-slot="flow-canvas-node"], [data-slot="flow-canvas-edge-label"], [data-slot="flow-canvas-edge-path"], [data-slot="flow-canvas-connection"]) {
+      animation: none !important;
+    }
+  }
+}

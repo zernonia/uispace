@@ -398,7 +398,12 @@ export function detail(catalog: Entry[], slug: string, d?: Doc) {
     section('usage', 'Usage', 'code', fwCode(d.usage, (f) => `${FRAMEWORK_LABELS[f]} · ${f === 'vue' ? 'App.vue' : f === 'svelte' ? 'App.svelte' : f === 'angular' ? 'app.component.ts' : f === 'web' ? 'main.ts' : 'App.tsx'}`))
     section('accessibility', 'Accessibility', 'a11y', `<ul class="notes">${d.a11y.map((a) => `<li>${inline(a, catalog)}</li>`).join('')}</ul>${d.keys.length ? `<h3>${icon('keyboard')}Keyboard</h3>${table(['Key', 'Action'], d.keys.map(([key, act]) => [key.split(' / ').map((alt) => alt.split(' + ').map((x) => `<kbd>${esc(x)}</kbd>`).join(' + ')).join(' <span class="muted">/</span> '), inline(act, catalog)]), 'keys')}` : ''}`)
     if (d.demos.length) section('demos', 'Demos', 'play', d.demos.map((v) => `<div class="demo-item" id="demo-${slugId(v.name)}"><h3>${esc(v.name)}</h3>${v.text ? `<p>${inline(v.text, catalog)}</p>` : ''}${demoBlock(v.id, e.kind, e.h)}</div>`).join(''), d.demos.map((v) => ({ id: `demo-${slugId(v.name)}`, label: v.name })))
-    if (d.faq.length) section('faq', 'FAQ', 'faq', `<ui-accordion class="faq" default-value="q0">${d.faq.map(([q, a], i) => `<ui-accordion-item value="q${i}"><ui-accordion-header><h3><ui-accordion-trigger><button type="button" aria-expanded="${i === 0}">${inline(q, catalog)}${icon('chevron', 'faq-chevron')}</button></ui-accordion-trigger></h3></ui-accordion-header><ui-accordion-panel${i === 0 ? '' : ' hidden'}>${a.split('\n\n').map((p) => `<p>${inline(p, catalog)}</p>`).join('')}</ui-accordion-panel></ui-accordion-item>`).join('')}</ui-accordion>`)
+    if (d.faq.length) section('faq', 'FAQ', 'faq', `<ui-accordion class="faq" data-slot="accordion" default-value="q0">${d.faq.map(([q, a], i) => {
+      // The parts' data-slot and state are written up front, so the theme styles them before
+      // UI SDK upgrades the elements and nothing moves when it does.
+      const st = i === 0 ? 'data-open=""' : 'data-closed=""'
+      return `<ui-accordion-item value="q${i}" data-slot="accordion-item" ${st}><ui-accordion-header><h3 data-slot="accordion-header" ${st}><ui-accordion-trigger><button type="button" data-slot="accordion-trigger" ${st} aria-expanded="${i === 0}">${inline(q, catalog)}${icon('chevron', 'faq-chevron')}</button></ui-accordion-trigger></h3></ui-accordion-header><ui-accordion-panel data-slot="accordion-panel"${i === 0 ? ' data-open=""' : ' hidden'}>${a.split('\n\n').map((p) => `<p>${inline(p, catalog)}</p>`).join('')}</ui-accordion-panel></ui-accordion-item>`
+    }).join('')}</ui-accordion>`)
     const api: string[] = []
     const apiKids: { id: string; label: string }[] = []
     const sub = (id: string, label: string, ic: IconName, body: string) => {

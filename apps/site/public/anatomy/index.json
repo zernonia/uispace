@@ -314,6 +314,11 @@
   "h": 179,
   "hash": "cdf5347feda997a7"
  },
+ "flow-canvas": {
+  "w": 639,
+  "h": 400,
+  "hash": "907a70c364709c4c"
+ },
  "funnel-chart": {
   "w": 651,
   "h": 400,
@@ -837,7 +842,7 @@
  "treemap-chart": {
   "w": 783,
   "h": 352,
-  "hash": "0cebd18e77c2e5d6"
+  "hash": "fc9f91a4a34cf4bc"
  },
  "trigger-menu": {
   "w": 820,
