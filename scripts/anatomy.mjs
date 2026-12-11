@@ -320,9 +320,11 @@ function draw(slug, m, labelSlots, rootSlot) {
     out.push(`<rect class="a-text" x="${n(t.x * k)}" y="${n(t.y * k + (t.h * k - h) / 2)}" width="${n(Math.max(3, t.w * k))}" height="${n(h)}" rx="${n(h / 2)}"/>`)
   }
   // Each part's outline, shown while its label is hovered.
-  for (const p of all) {
-    if (p === rootLabel) continue
-    out.push(`<rect class="a-hit" data-part="${esc(p.slot)}" x="${n(p.b.x - 2)}" y="${n(p.b.y - 2)}" width="${n(p.b.w + 4)}" height="${n(p.b.h + 4)}" rx="5"/>`)
+  // Bigger first, so hovering the drawing finds the smallest part under the pointer; the root's
+  // is the whole outline.
+  const hits = all.map((p) => (p === rootLabel ? { slot: p.slot, x: -6, y: -6, w: sw + 12, h: sh + 12, r: 9 } : { slot: p.slot, x: p.b.x - 2, y: p.b.y - 2, w: p.b.w + 4, h: p.b.h + 4, r: 5 }))
+  for (const h of hits.sort((a, b) => b.w * b.h - a.w * a.h)) {
+    out.push(`<rect class="a-hit" data-part="${esc(h.slot)}" x="${n(h.x)}" y="${n(h.y)}" width="${n(h.w)}" height="${n(h.h)}" rx="${h.r}"/>`)
   }
   out.push('</g>')
   // Leader lines and labels, in the gutters.
