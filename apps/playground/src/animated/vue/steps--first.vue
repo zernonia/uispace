@@ -1,0 +1,15 @@
+<script setup lang="ts">
+// Generated from the spec demo: edit registry spec, then run `pnpm generate`.
+import { ref } from 'vue'
+import Steps from '@registry/vue/steps.vue'
+import { stepsList } from '../items'
+
+const current = ref(0)
+</script>
+
+<template>
+  <div data-slot="stack">
+    <Steps :items="stepsList" :current="current" />
+    <div data-slot="controls"><button type="button" @click="current = Math.max(0, current - 1)">Back</button><button type="button" @click="current = Math.min(3, current + 1)">Next</button></div>
+  </div>
+</template>

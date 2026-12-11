@@ -90,9 +90,7 @@
 
   /* The CTA banner takes the brand's colour instead of the library's violet. */
   [data-template] [data-slot="cta-banner-panel"] {
-    background:
-      radial-gradient(500px circle at var(--mx) var(--my), oklch(1 0 0 / 0.16), transparent 60%),
-      linear-gradient(135deg, oklch(from var(--ui-primary) 0.44 c h), oklch(from var(--ui-primary) 0.36 c calc(h + 25)));
+    background: oklch(from var(--ui-primary) 0.44 c h);
 
     & [data-slot="cta-banner-primary"] {
       color: oklch(from var(--ui-primary) 0.32 c h);
@@ -187,9 +185,7 @@
       position: absolute;
       inset: 0;
       z-index: 0;
-      background:
-        linear-gradient(transparent 78%, var(--ui-background)),
-        radial-gradient(52% 46% at var(--backdrop-x, 50%) 50%, color-mix(in oklab, var(--ui-background) var(--backdrop-veil, 66%), transparent), transparent);
+      background: var(--ui-background);
       pointer-events: none;
     }
 

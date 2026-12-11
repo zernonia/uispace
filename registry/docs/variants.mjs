@@ -1,0 +1,203 @@
+// More demos for the UI, motion and chart components: each one the main demo with some props,
+// state, content or controls changed (see ui.mjs for the shape, scripts/generate-demos.mjs for
+// how they are generated). Data they need lives in apps/playground/src/animated/items.ts.
+// Expressions are code in every framework's template, so they stay simple: names, literals,
+// arrays and .slice() (no arrow functions, which Angular templates can't hold).
+const v = (id, name, text, rest = {}) => ({ id, name, text, ...rest })
+
+export default {
+  // ---------------------------------------------------------------- UI
+  loader: [v('large', 'Large', '`size="lg"` for a whole panel that is loading.', { props: { size: "'lg'" } })],
+  agenda: [
+    v('morning', 'A short window', '`from` and `to` crop the day to the hours you care about.', { props: { from: '8', to: '13', now: "'10:40'" } }),
+    v('other-day', 'Another day', 'Without `now`, no time line is drawn: for any day that isn’t today.', { imports: ['agendaFriday'], props: { events: 'agendaFriday', day: "'Friday, 13 March'", now: null } }),
+  ],
+  'api-key': [
+    v('test', 'Test key', 'A test-mode key with its own prefix, so it is easy to tell apart.', { props: { value: "'sk_test_4eC39HqLyjWDarjtT1zdp7dc'", name: "'Test key'", keyPrefix: "'sk_test_'", created: "'Created today · never used'" } }),
+  ],
+  'browser-tabs': [
+    v('many', 'Many tabs', 'Tabs shrink to share the strip as more open.', { imports: ['browserTabsMany'], props: { tabs: 'browserTabsMany' } }),
+    v('single', 'One tab', 'A single tab, as in a screenshot of one page.', { props: { tabs: 'browserTabs.slice(0, 1)' } }),
+  ],
+  'color-palette': [
+    v('sorbet', 'Pastels', 'Light swatches switch to dark text on their own.', { imports: ['paletteSorbet'], props: { colors: 'paletteSorbet', heading: "'Sorbet'" } }),
+    v('graphite', 'Greys', 'A neutral scale from ink to paper.', { imports: ['paletteGraphite'], props: { colors: 'paletteGraphite', heading: "'Graphite'" } }),
+  ],
+  'comment-thread': [v('solo', 'A single comment', 'One comment with no replies yet.', { imports: ['threadSolo'], props: { comments: 'threadSolo' } })],
+  'commit-list': [
+    v('branch', 'On a branch', '`branch` names where the commits are.', { props: { branch: "'feat/sheet-fling'" } }),
+    v('few', 'A short history', 'Two commits, one day.', { props: { commits: 'commits.slice(0, 2)' } }),
+  ],
+  'deploy-pipeline': [
+    v('green', 'Every stage passes', 'The same run with nothing failing.', { imports: ['stagesGreen'], props: { stages: 'stagesGreen' } }),
+    v('fast', 'Faster', '`speed` of 3 plays the run three times as fast.', { props: { speed: '3' } }),
+  ],
+  'diff-viewer': [
+    v('split', 'Side by side', '`mode="split"` puts the old file beside the new one.', { props: { mode: "'split'" } }),
+    v('context', 'Less context', '`context` of 1 keeps only one unchanged line around each change.', { props: { context: '1' } }),
+  ],
+  'event-ticket': [
+    v('concert', 'A concert', 'Another event, with `hue` setting the ticket’s colour.', { props: { event: "'Night Bloom · Live'", date: "'Fri 4 Dec · 21:00'", venue: "'Coliseu, Porto'", seat: "'Floor · GA'", holder: "'Kofi Mensah'", code: "'NB-GA-2231'", hue: '25' } }),
+    v('green', 'Green', 'A `hue` of 160.', { props: { hue: '160' } }),
+  ],
+  'file-upload': [v('images', 'Images only', '`accept` and `maxMb` limit what can be dropped; `hint` says so.', { props: { accept: "'image/*'", maxMb: '2', hint: "'PNG or JPG, up to 2 MB'" } })],
+  'invite-form': [
+    v('two-roles', 'Two roles', '`roles` lists the roles to choose from.', { props: { roles: "['member', 'viewer']" } }),
+    v('any-domain', 'Any address', 'Without `domain`, any email address is accepted.', { props: { domain: null } }),
+  ],
+  'json-viewer': [
+    v('collapsed', 'Collapsed', '`expand` of 0 opens with only the top level.', { props: { expand: '0' } }),
+    v('expanded', 'Fully open', 'A larger `expand` opens every level.', { props: { expand: '5' } }),
+  ],
+  'live-cursors': [v('crowd', 'More people', 'Five cursors, each in its own colour.', { imports: ['peersCrowd'], props: { peers: 'peersCrowd' } })],
+  'log-viewer': [v('short', 'A new log', 'Starting from two lines; stream more in.', { state: { lines: 'logLines.slice(0, 2)' }, props: { heading: "'deploy · api'" } })],
+  'member-list': [v('small', 'A small team', 'Two members.', { props: { members: 'members.slice(0, 2)' } })],
+  'notification-bell': [v('empty', 'Nothing new', 'Starts empty; add one and the badge appears.', { state: { items: '[]' } })],
+  'notification-list': [
+    v('read', 'All caught up', 'Every notice read: no dots, no count.', { imports: ['noticesRead'], props: { items: 'noticesRead' } }),
+    v('inbox', 'With a heading', '`heading` names the list.', { props: { items: 'notices.slice(0, 2)', heading: "'Inbox'" } }),
+  ],
+  'onboarding-checklist': [
+    v('fresh', 'Just started', 'Nothing done yet; the ring starts empty.', { imports: ['onboardingFresh'], props: { tasks: 'onboardingFresh', heading: "'Welcome aboard'" } }),
+    v('nearly', 'Nearly there', 'One task left.', { imports: ['onboardingNearly'], props: { tasks: 'onboardingNearly' } }),
+  ],
+  'order-summary': [
+    v('promo', 'With promo codes', '`codes` maps each code to its discount; try SPRING.', { props: { codes: '{ SPRING: 0.1 }' } }),
+    v('euro', 'In euros', '`currency` and a free-shipping threshold of 200.', { props: { currency: "'EUR'", freeOver: '200', shipping: '9' } }),
+  ],
+  'password-strength': [v('long', 'Longer minimum', '`minLength` of 12, with its own `label`.', { props: { minLength: '12', label: "'New password'" } })],
+  'product-card': [
+    v('sale', 'On sale', 'A `badge` and a `compareAt` price show the discount.', { props: { name: "'Field cap'", price: '24', compareAt: '32', badge: "'Sale'", sizes: null, rating: '4.4', reviews: '86' } }),
+    v('plain', 'Without extras', 'No badge, sizes or old price: just colours and the button.', { props: { badge: null, sizes: null, compareAt: null } }),
+  ],
+  'rating-summary': [
+    v('mixed', 'Mixed reviews', 'Opinions spread across every star.', { props: { counts: '[120, 140, 90, 60, 80]' } }),
+    v('new', 'A new product', 'Only a handful of reviews so far.', { props: { counts: '[3, 1, 0, 0, 1]', label: "'5 reviews'" } }),
+  ],
+  'reaction-bar': [
+    v('busy', 'A popular post', 'Many reactions, each with its count.', { imports: ['reactionsBusy'], props: { reactions: 'reactionsBusy' } }),
+    v('empty', 'No reactions yet', 'Just the button to add the first one.', { props: { reactions: '[]' } }),
+  ],
+  'settings-list': [v('one-group', 'One group', 'A single group of switches.', { props: { groups: 'settings.slice(0, 1)' } })],
+  'shortcut-list': [v('one-group', 'One group', 'A single group, with its own search `placeholder`.', { props: { groups: 'shortcuts.slice(1, 2)', placeholder: "'Find an editing shortcut…'" } })],
+  'stat-card': [
+    v('churn', 'Lower is better', '`better="down"`: churn falling reads as good news.', { props: { label: "'Churn'", value: '3.1', previous: '4.2', format: "'percent'", better: "'down'", points: '[4.8, 4.6, 4.5, 4.2, 4.3, 3.9, 3.7, 3.4, 3.3, 3.1]' } }),
+    v('users', 'A count that fell', 'Active users down on last week.', { props: { label: "'Active users'", value: '12840', previous: '13310', format: "'number'", period: "'vs last week'", points: '[13.4, 13.6, 13.3, 13.1, 13.2, 12.9, 12.8]' } }),
+  ],
+  'uptime-bars': [v('all-good', 'All operational', 'Forty-five days without an incident.', { imports: ['servicesGood'], props: { services: 'servicesGood' } })],
+  'usage-meter': [v('near-limit', 'Near the limit', 'Meters turn amber, then red, as they fill.', { imports: ['usageHigh'], props: { items: 'usageHigh', plan: "'Free plan'", resets: "'Resets in 2 days'" } })],
+  'video-player': [v('short', 'A short clip', '`duration` of 30 seconds.', { props: { caption: "'Dock magnify, 30 seconds'", duration: '30' } })],
+  'weather-card': [
+    v('sunny', 'Sunny and hot', 'Another city and sky.', { imports: ['forecastSun'], state: { sky: "'sun'" }, props: { city: "'Kuala Lumpur'", temp: '31', high: '33', low: '25', hours: 'forecastSun' } }),
+    v('snow', 'Snow, in °F', '`unit="f"` shows Fahrenheit; temperatures are given in Celsius.', { imports: ['forecastSnow'], state: { sky: "'snow'" }, props: { city: "'Reykjavík'", temp: '-2', high: '0', low: '-5', hours: 'forecastSnow', unit: "'f'" } }),
+  ],
+  'animated-beam': [
+    v('more', 'More sources', 'Four sources into one hub.', { imports: ['beamFromMore'], props: { from: 'beamFromMore' } }),
+    v('one', 'One to many', 'A single source fanning out.', { props: { from: 'beamFrom.slice(0, 1)', hub: "'core'" } }),
+  ],
+  'prompt-input': [
+    v('placeholder', 'Own placeholder', '`placeholder` and a different starting `model`.', { props: { placeholder: "'Describe the change you want…'", model: "'haiku'" } }),
+    v('streaming', 'Streaming', 'Starts with an answer coming in: the send button becomes stop.', { state: { loading: 'true' } }),
+  ],
+  reasoning: [v('short', 'A short thought', 'Short reasoning settles in one line.', { imports: ['shortThought'], props: { text: 'shortThought' } })],
+  sidebar: [v('settings', 'Another page open', '`value` picks the current item.', { props: { value: "'settings'" } })],
+  sources: [v('two', 'Two sources', 'Fewer sources, fewer stacked icons.', { props: { items: 'sourceLinks.slice(0, 2)' } })],
+  'angle-slider': [v('hue', 'A hue', 'Steps of 5°, starting at 200°.', { props: { value: '200', step: '5' } })],
+  'animated-tooltip': [v('pair', 'Two people', 'A pair of avatars.', { props: { items: 'tooltipPeople.slice(0, 2)' } })],
+  chat: [v('empty', 'A new conversation', 'No messages yet: send the first one.', { state: { messages: '[]', typing: 'false' } })],
+  'code-block': [v('css', 'CSS', 'Any language; highlighting is by line number only.', { imports: ['cssSample'], props: { code: 'cssSample', filename: "'theme.css'", highlight: "'6-8'" } })],
+  'credit-card': [
+    v('back', 'Showing the back', '`flipped` opens on the back, with the CVC.', { props: { flipped: 'true' } }),
+    v('mastercard', 'Mastercard', 'The brand comes from the number.', { props: { number: "'5555 5555 5555 4444'", name: "'Ada Lovelace'", expiry: "'03/28'" } }),
+  ],
+  'data-list': [v('short', 'Two entries', 'A short list.', { props: { items: 'dataEntries.slice(0, 2)' } })],
+  editable: [v('long', 'A long title', 'Long values wrap while you edit them.', { imports: ['editableLong'], props: { value: 'editableLong' } })],
+  'file-tree': [v('flat', 'Files only', 'A flat list, no folders.', { props: { items: 'fileNodes.slice(2)' } })],
+  'image-zoom': [v('gentle', 'Gentle zoom', 'A `zoom` of 1.5.', { props: { zoom: '1.5' } })],
+  kanban: [v('two', 'Two columns', 'Columns are whatever you pass.', { props: { columns: 'kanbanColumns.slice(0, 2)' } })],
+  'limelight-nav': [v('three', 'Three items', 'The light travels between three.', { props: { items: 'limelightItems.slice(0, 3)' } })],
+  'mini-calendar': [v('picked', 'A day picked', '`value` sets the chosen day.', { props: { value: "'2026-12-24'" } })],
+  'pin-list': [v('none', 'Nothing pinned', 'Pin one and it moves to the top.', { imports: ['pinItemsUnpinned'], props: { items: 'pinItemsUnpinned' } })],
+  terminal: [v('build', 'A failed build, then a fix', 'Commands, their output and a success line.', { imports: ['terminalError'], props: { lines: 'terminalError', heading: "'~/projects/app'" } })],
+  timer: [v('pomodoro', 'Twenty-five minutes', '`duration` in seconds: 1500.', { props: { duration: '1500' } })],
+  'toggle-group': [v('centered', 'Starting value', '`value` picks the pressed option.', { props: { value: "['center']" } })],
+  alert: [
+    v('warning', 'Warning', 'Something the reader should check.', { state: { variant: "'warning'" }, slots: { title: '<span>Card expires soon</span>' }, content: '<span>Update it before 1 January to keep Pro.</span>', controls: [] }),
+    v('info', 'Info', 'A neutral note.', { state: { variant: "'info'" }, slots: { title: '<span>Heads up</span>' }, content: '<span>Maintenance is planned for Sunday at 02:00 UTC.</span>', controls: [] }),
+  ],
+  'aspect-ratio': [v('portrait', 'Portrait', 'A `ratio` of 3 / 4.', { state: { ratio: '3 / 4' }, controls: [] })],
+  badge: [
+    v('success', 'Success', '`variant="success"`.', { state: { variant: "'success'" }, controls: [], content: '<span>Paid</span>' }),
+    v('warning', 'Warning', '`variant="warning"`.', { state: { variant: "'warning'" }, controls: [], content: '<span>Due soon</span>' }),
+    v('destructive', 'Destructive', '`variant="destructive"`.', { state: { variant: "'destructive'" }, controls: [], content: '<span>Overdue</span>' }),
+  ],
+  breadcrumb: [v('two', 'Two levels', 'Short trails need no collapsing.', { props: { items: 'crumbs.slice(3)' } })],
+  clipboard: [v('url', 'A link', 'Any text: here, a URL to share.', { props: { value: "'https://uiverse.zernonia.workers.dev'" } })],
+  'data-table': [
+    v('two-columns', 'Fewer columns', 'Columns are whatever you pass.', { props: { columns: 'tableColumns.slice(0, 2)' } }),
+    v('three-rows', 'Fewer rows', 'Three rows.', { props: { rows: 'tableRows.slice(0, 3)' } }),
+  ],
+  item: [v('muted', 'Muted', '`variant="muted"` sits on a soft fill.', { props: { variant: "'muted'" } })],
+  kbd: [
+    v('single', 'One key', 'A single key.', { props: { keys: "'esc'" } }),
+    v('three', 'Three keys', 'An array for longer chords.', { props: { keys: "['ctrl', 'alt', 'delete']" } }),
+  ],
+  'qr-code': [
+    v('labelled', 'With a label', '`label` names it for screen readers and shows beneath.', { props: { label: "'Scan to open the docs'" } }),
+    v('low', 'Low error correction', '`level="L"`: fewer modules, less tolerance for damage.', { props: { level: "'L'" } }),
+  ],
+  'relative-time': [v('japanese', 'In Japanese', '`locale="ja"`.', { props: { locale: "'ja'" } })],
+  skeleton: [v('lines', 'Text only', 'No avatar, five lines.', { props: { avatar: 'false', lines: '5' } })],
+  spinner: [v('small', 'Small', 'Inline, beside text.', { state: { size: "'sm'" }, controls: [] })],
+  status: [
+    v('offline', 'Offline', '`status="offline"`.', { state: { status: "'offline'" }, controls: [] }),
+    v('maintenance', 'Maintenance', '`status="maintenance"`.', { state: { status: "'maintenance'" }, controls: [] }),
+  ],
+
+  // ---------------------------------------------------------------- motion
+  'compare-slider': [v('end', 'Mostly before', 'A `position` of 80.', { props: { position: '80' } })],
+  'hover-preview': [v('two', 'Two items', 'A short list.', { props: { items: 'projects.slice(0, 2)' } })],
+  'progress-ring': [
+    v('done', 'Complete', 'At 100 the ring closes.', { state: { value: '100' }, controls: [] }),
+    v('out-of-ten', 'Out of ten', '`max` of 10.', { state: { value: '7' }, props: { max: '10' }, controls: [] }),
+  ],
+  'radial-menu': [v('more', 'Six actions', 'The items spread around a wider arc.', { imports: ['actionsMore'], props: { items: 'actionsMore' } })],
+  'sortable-list': [v('short', 'Three items', 'A shorter list.', { props: { items: 'tracksList.slice(0, 3)' } })],
+  steps: [
+    v('first', 'At the start', '`current` of 0.', { state: { current: '0' } }),
+    v('three', 'Three steps', 'Any number of steps.', { props: { items: 'stepsList.slice(0, 3)' }, controls: [{ label: 'Back', set: ['current', 'Math.max(0, current - 1)'] }, { label: 'Next', set: ['current', 'Math.min(2, current + 1)'] }] }),
+  ],
+  'todo-check': [v('done', 'All done', 'Every item checked off.', { imports: ['todosDone'], props: { items: 'todosDone' } })],
+  typewriter: [v('two', 'Two phrases', 'It loops through whatever `words` you give it.', { props: { words: "['Design it.', 'Ship it.']" } })],
+  coverflow: [v('few', 'Three covers', 'A small set.', { props: { items: 'covers.slice(0, 3)' } })],
+  magnetic: [v('gentle', 'Gentle pull', 'A `strength` of 0.15.', { props: { strength: '0.15' } })],
+  marquee: [
+    v('slow', 'Slower', '`speed` of 30.', { props: { speed: '30' } }),
+    v('tags', 'Tags', 'Any list of words.', { imports: ['tagsList'], props: { items: 'tagsList' } }),
+  ],
+  'pill-tabs': [v('two', 'Two tabs', 'The pill slides between two.', { props: { items: 'tabs.slice(0, 2)' } })],
+  spotlight: [v('two', 'Two cards', 'A smaller grid.', { props: { items: 'features.slice(0, 2)' } })],
+  'tilt-card': [v('subtle', 'Subtle', '`max` of 6°.', { props: { max: '6' } })],
+
+  // ---------------------------------------------------------------- charts
+  'area-chart': [
+    v('money', 'Currency', '`format` takes `Intl.NumberFormat` options for the axis and tooltip.', { imports: ['money'], props: { format: 'money' } }),
+    v('two-series', 'Two series', 'Series are whatever you pass.', { props: { series: 'trafficSeries.slice(0, 2)' } }),
+  ],
+  'bar-list': [
+    v('top-three', 'Top three', '`limit` of 3 shows the rest behind a button.', { props: { limit: '3' } }),
+    v('money', 'Revenue by plan', 'With `format` for currency and a `detail` per row.', { imports: ['plansRevenue', 'money'], props: { data: 'plansRevenue', format: 'money', valueLabel: "'revenue'" } }),
+  ],
+  'column-chart': [v('single', 'One series', 'A single series of columns.', { props: { series: 'revenueSeries.slice(0, 1)' } })],
+  'funnel-chart': [v('short', 'Three stages', 'Any number of stages.', { state: { data: 'signupFunnel.slice(0, 3)' } })],
+  'gauge-chart': [v('plain', 'Without zones', 'No `zones`: a single colour.', { props: { zones: null, label: "'CPU'" } })],
+  'heatmap-chart': [v('levels', 'Three levels', '`levels` of 3 for coarser shading.', { props: { levels: '3' } })],
+  'pie-chart': [v('devices', 'Three slices', 'Visits by device.', { imports: ['devices'], state: { data: 'devices' } })],
+  'radar-chart': [v('one', 'One series', 'A single shape, no comparison.', { props: { series: 'skillSeries.slice(0, 1)' } })],
+  'radial-bar-chart': [v('two', 'Two goals', 'Fewer rings.', { state: { data: 'goals.slice(0, 2)' } })],
+  'scatter-chart': [v('unlabelled', 'Without axis labels', 'Leave out `xLabel` and `yLabel`.', { props: { xLabel: null, yLabel: null } })],
+  sparkline: [v('flat', 'Neutral', '`tone="neutral"` for a trend that is neither good nor bad.', { props: { data: 'sparkSets[2]', label: "'Response time'", tone: "'neutral'" } })],
+  'bar-chart': [v('weekly', 'By day', 'Another dataset: a week of visitors.', { imports: ['visitors'], state: { data: 'visitors' } })],
+  'donut-chart': [v('browsers', 'Five slices', 'Visitors by browser.', { imports: ['browsers'], props: { data: 'browsers', label: "'Visitors'" } })],
+  'line-chart': [v('money', 'Currency', '`format` for the axis and tooltip.', { imports: ['money', 'monthly'], state: { data: 'monthly' }, props: { format: 'money' } })],
+}

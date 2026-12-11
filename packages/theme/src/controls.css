@@ -44,6 +44,9 @@
     [data-slot="drawer-trigger"],
     [data-slot="drawer-close"],
     [data-slot="combobox-trigger"],
+    [data-slot="combobox-clear"],
+    [data-slot="autocomplete-trigger"],
+    [data-slot="autocomplete-clear"],
     [data-slot="tooltip-trigger"],
     [data-slot="popover-trigger"],
     [data-slot="popover-close"],
@@ -63,7 +66,7 @@
     padding-inline: calc(var(--ui-spacing) * 3.5);
     border-color: var(--ui-border);
     border-radius: var(--ui-radius);
-    background: linear-gradient(to bottom, var(--uv-raised), var(--ui-background));
+    background: var(--uv-raised);
     box-shadow: var(--uv-inset), var(--uv-shadow-sm);
     transition:
       scale var(--uv-spring-snappy-duration) var(--uv-spring-snappy),
@@ -71,7 +74,7 @@
       background-color 160ms ease;
 
     &:hover:not([data-disabled]) {
-      background: linear-gradient(to bottom, var(--uv-raised), var(--ui-muted));
+      background: var(--uv-raised);
       box-shadow: var(--uv-inset), var(--uv-shadow-md);
     }
 
@@ -82,14 +85,14 @@
 
     &[data-variant="solid"] {
       border-color: color-mix(in oklab, var(--ui-primary) 80%, black);
-      background: linear-gradient(to bottom, color-mix(in oklab, var(--ui-primary) 86%, white), var(--ui-primary));
+      background: var(--ui-primary);
       box-shadow:
         inset 0 1px 0 oklch(1 0 0 / 0.28),
         0 1px 2px color-mix(in oklab, var(--ui-primary) 30%, transparent),
         0 4px 12px -4px color-mix(in oklab, var(--ui-primary) 55%, transparent);
 
       &:hover:not([data-disabled]) {
-        background: linear-gradient(to bottom, color-mix(in oklab, var(--ui-primary) 78%, white), color-mix(in oklab, var(--ui-primary) 94%, white));
+        background: color-mix(in oklab, var(--ui-primary) 78%, white);
       }
 
       &:active:not([data-disabled]) {
@@ -98,7 +101,7 @@
     }
 
     &[data-variant="destructive"] {
-      background: linear-gradient(to bottom, var(--uv-raised), color-mix(in oklab, var(--ui-destructive) 8%, var(--ui-background)));
+      background: var(--uv-raised);
     }
 
     &[data-variant="ghost"] {
@@ -147,7 +150,7 @@
   }
 
   [data-slot="select-trigger"] {
-    background: linear-gradient(to bottom, var(--uv-raised), var(--ui-background));
+    background: var(--uv-raised);
     box-shadow: var(--uv-inset), var(--uv-shadow-sm);
   }
 
@@ -161,7 +164,7 @@
     transition: background-color 200ms ease, border-color 200ms ease;
 
     &[data-checked] {
-      background: linear-gradient(to bottom, color-mix(in oklab, var(--ui-primary) 86%, white), var(--ui-primary));
+      background: var(--ui-primary);
     }
   }
 
@@ -198,7 +201,7 @@
   /* Checkbox and radio: raised when off, filled when on, the mark pops in. */
   :is([data-slot="checkbox"], [data-slot="radio"]) {
     border-color: var(--ui-input);
-    background: linear-gradient(to bottom, var(--uv-raised), var(--ui-background));
+    background: var(--uv-raised);
     box-shadow: var(--uv-inset), var(--uv-shadow-sm);
     transition: background-color 160ms ease, border-color 160ms ease, scale var(--uv-spring-snappy-duration) var(--uv-spring-snappy);
 
@@ -208,7 +211,7 @@
 
     &[data-checked] {
       border-color: color-mix(in oklab, var(--ui-primary) 80%, black);
-      background: linear-gradient(to bottom, color-mix(in oklab, var(--ui-primary) 86%, white), var(--ui-primary));
+      background: var(--ui-primary);
     }
   }
 
@@ -233,11 +236,16 @@
     border-radius: 999px;
     background: var(--uv-track);
     box-shadow: var(--uv-well);
+
+    &[data-orientation="vertical"] {
+      width: 0.375rem;
+      height: 100%;
+    }
   }
 
   [data-slot="slider-indicator"] {
     border-radius: 999px;
-    background: linear-gradient(to right, color-mix(in oklab, var(--ui-primary) 75%, white), var(--ui-primary));
+    background: var(--ui-primary);
   }
 
   [data-slot="slider-thumb"] {
@@ -264,7 +272,7 @@
 
   :is([data-slot="progress-indicator"], [data-slot="meter-indicator"]) {
     border-radius: 999px;
-    background: linear-gradient(to right, color-mix(in oklab, var(--ui-primary) 70%, white), var(--ui-primary));
+    background: var(--ui-primary);
     transition: inset-inline-end var(--uv-spring-gentle-duration) var(--uv-spring-gentle), width var(--uv-spring-gentle-duration) var(--uv-spring-gentle);
   }
 

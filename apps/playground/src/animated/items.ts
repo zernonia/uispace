@@ -257,7 +257,7 @@ export const dataEntries = [
   { id: 'd3', label: 'License key', value: 'UV-7Q2K-91XP', copyable: true },
   { id: 'd4', label: 'Frameworks', value: '6' },
 ]
-export const zoomImage = 'data:image/svg+xml,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 260"><defs><linearGradient id="a" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7c6cf2"/><stop offset=".55" stop-color="#e86bd2"/><stop offset="1" stop-color="#f6b45a"/></linearGradient><pattern id="g" width="10" height="10" patternUnits="userSpaceOnUse"><circle cx="5" cy="5" r="1.2" fill="rgba(255,255,255,.35)"/></pattern></defs><rect width="400" height="260" fill="url(#a)"/><rect width="400" height="260" fill="url(#g)"/><circle cx="300" cy="80" r="44" fill="rgba(255,255,255,.85)"/><path d="M0 210 Q100 150 200 200 T400 180 V260 H0Z" fill="rgba(20,15,40,.55)"/><text x="24" y="60" font-family="sans-serif" font-size="30" font-weight="700" fill="#fff">uiverse</text><text x="24" y="84" font-family="sans-serif" font-size="11" fill="rgba(255,255,255,.85)">hover to magnify the fine print</text></svg>`)
+export const zoomImage = 'data:image/svg+xml,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 260"><defs><pattern id="g" width="10" height="10" patternUnits="userSpaceOnUse"><circle cx="5" cy="5" r="1.2" fill="rgba(255,255,255,.35)"/></pattern></defs><rect width="400" height="260" fill="#6d5ce8"/><rect width="400" height="260" fill="url(#g)"/><circle cx="300" cy="80" r="44" fill="rgba(255,255,255,.85)"/><path d="M0 210 Q100 150 200 200 T400 180 V260 H0Z" fill="rgba(20,15,40,.55)"/><text x="24" y="60" font-family="sans-serif" font-size="30" font-weight="700" fill="#fff">uiverse</text><text x="24" y="84" font-family="sans-serif" font-size="11" fill="rgba(255,255,255,.85)">hover to magnify the fine print</text></svg>`)
 
 // ---------------------------------------------------------------- batch 3
 // A short, soft chord as a WAV made on the fly (no audio file to ship).
@@ -958,3 +958,74 @@ export const incidents: Incident[] = [
 import { LOADERS, type LoaderVariant } from '@uiverse/core/loader'
 
 export const LOADER_CYCLE = Object.keys(LOADERS) as LoaderVariant[]
+
+// ---------------------------------------------------------------- variants (registry/docs/variants.mjs)
+export const agendaFriday: AgendaEvent[] = [
+  { id: 'f1', title: 'Planning', start: '09:30', end: '10:30', where: 'Room 2', tone: 'blue' },
+  { id: 'f2', title: 'Focus time', start: '11:00', end: '13:00', tone: 'green' },
+  { id: 'f3', title: 'Customer call', start: '14:00', end: '14:45', where: 'Zoom', tone: 'violet' },
+]
+export const browserTabsMany: BrowserTab[] = [
+  ...browserTabs,
+  { id: 't4', title: 'anime.js documentation', url: 'animejs.com/documentation' },
+  { id: 't5', title: 'MDN: prefers-reduced-motion', url: 'developer.mozilla.org' },
+  { id: 't6', title: 'Inbox (4)', url: 'mail.tally.studio' },
+]
+export const paletteSorbet: Swatch[] = [{ name: 'Peach', value: '#ffb4a2' }, { name: 'Blush', value: '#e5989b' }, { name: 'Lilac', value: '#b5838d' }, { name: 'Mint', value: '#b8e0d2' }, { name: 'Butter', value: '#fbe7a1' }]
+export const paletteGraphite: Swatch[] = [{ name: 'Ink', value: '#111214' }, { name: 'Lead', value: '#3a3d42' }, { name: 'Ash', value: '#7a7f87' }, { name: 'Fog', value: '#c9cdd2' }, { name: 'Paper', value: '#f4f5f6' }]
+export const threadSolo: ThreadComment[] = [{ id: 's1', author: 'Kofi Mensah', text: 'Can we get the same fling on the swipe deck?', time: '35m', likes: 3 }]
+export const stagesGreen: Stage[] = [{ id: 'clone', name: 'Clone', seconds: 2 }, { id: 'install', name: 'Install', seconds: 5 }, { id: 'build', name: 'Build', seconds: 8 }, { id: 'test', name: 'Test', seconds: 6 }, { id: 'deploy', name: 'Deploy', seconds: 3 }]
+export const peersCrowd: Peer[] = [...peers, { id: 'p4', name: 'Jonas', hue: 220 }, { id: 'p5', name: 'Ines', hue: 100 }]
+export const noticesRead: Notice[] = notices.map((n) => ({ ...n, unread: false }))
+export const onboardingFresh: OnboardingTask[] = onboarding.map((t) => ({ ...t, done: false }))
+export const onboardingNearly: OnboardingTask[] = onboarding.map((t, i) => ({ ...t, done: i < 3 }))
+export const usageHigh: Usage[] = [
+  { id: 'req', label: 'API requests', used: 96400, limit: 100000 },
+  { id: 'seats', label: 'Seats', used: 3, limit: 3 },
+  { id: 'storage', label: 'Storage', used: 4.6, limit: 5, unit: 'GB' },
+]
+export const servicesGood: Service[] = [
+  { id: 'api', name: 'API', days: days(0) },
+  { id: 'dash', name: 'Dashboard', days: days(0) },
+  { id: 'cdn', name: 'CDN', days: days(0) },
+]
+export const reactionsBusy: Reaction[] = [
+  { emoji: '❤️', label: 'Love', count: 48, mine: true },
+  { emoji: '😂', label: 'Laugh', count: 21 },
+  { emoji: '🎉', label: 'Party', count: 12 },
+  { emoji: '🔥', label: 'Fire', count: 9 },
+  { emoji: '👏', label: 'Clap', count: 4 },
+]
+export const forecastSun: WeatherHour[] = [
+  { time: 'Now', temp: 31, sky: 'sun' }, { time: '2 PM', temp: 32, sky: 'sun' }, { time: '3 PM', temp: 33, sky: 'sun' },
+  { time: '4 PM', temp: 31, sky: 'cloud' }, { time: '5 PM', temp: 29, sky: 'storm' }, { time: '6 PM', temp: 27, sky: 'rain' },
+]
+export const forecastSnow: WeatherHour[] = [
+  { time: 'Now', temp: -2, sky: 'snow' }, { time: '2 PM', temp: -1, sky: 'snow' }, { time: '3 PM', temp: 0, sky: 'cloud' },
+  { time: '4 PM', temp: -1, sky: 'cloud' }, { time: '5 PM', temp: -3, sky: 'snow' }, { time: '6 PM', temp: -4, sky: 'snow' },
+]
+export const devices = [{ label: 'Mobile', value: 5820 }, { label: 'Desktop', value: 3940 }, { label: 'Tablet', value: 610 }]
+export const plansRevenue = [{ label: 'Team', value: 18400, detail: '212 seats' }, { label: 'Pro', value: 12960, detail: '648 seats' }, { label: 'Enterprise', value: 9800, detail: '2 contracts' }, { label: 'Starter', value: 2140 }]
+export const beamFromMore = [...beamFrom, { id: 'qwik', label: 'Qwik', icon: 'Q' }]
+export const shortThought = 'Two lines of reasoning: check the spec, then the adapters.'
+export const cssSample = `@layer uiverse {
+  [data-slot="button"] {
+    border-radius: var(--ui-radius);
+    transition: scale 200ms var(--uv-spring);
+  }
+  [data-slot="button"]:active {
+    scale: 0.96;
+  }
+}`
+export const terminalError = [
+  { id: 'e1', kind: 'command' as const, text: 'pnpm build' },
+  { id: 'e2', kind: 'output' as const, text: 'vite v8.0.1 building for production…' },
+  { id: 'e3', kind: 'output' as const, text: '✗ src/main.ts(12,3): Cannot find name "spring".' },
+  { id: 'e4', kind: 'command' as const, text: 'pnpm add animejs' },
+  { id: 'e5', kind: 'success' as const, text: '✓ Built in 2.4s' },
+]
+export const pinItemsUnpinned = pinItems.map((p) => ({ ...p, pinned: false }))
+export const todosDone = todos.map((t) => ({ ...t, done: true }))
+export const actionsMore = [...actions, { id: 'event', label: 'Event', icon: '◷' }, { id: 'task', label: 'Task', icon: '✓' }]
+export const tagsList = ['Springs', 'Gestures', 'Reduced motion', 'Six frameworks', 'One theme', 'Real-mouse tests', 'Open source']
+export const editableLong = 'Quarterly planning — motion, docs and the Angular adapter'

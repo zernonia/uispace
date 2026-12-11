@@ -149,6 +149,8 @@ async function mountInto(el: HTMLElement, slug: string, f: Framework, bucket: ((
   const frame = document.createElement('div')
   frame.className = 'frame'
   frame.dataset.uvPlain = ''
+  // UI SDK's examples bring bare buttons and fields of their own (demos.css styles them).
+  if (catalog.find((c) => c.slug === slug.split('--')[0])?.kind === 'primitive') frame.dataset.primitive = ''
   el.append(frame)
   if (!load) {
     frame.textContent = `No ${FRAMEWORK_LABELS[f]} example yet.`

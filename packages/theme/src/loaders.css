@@ -243,7 +243,7 @@
   [data-loader="app-icon-load"] { width: 12em; height: 12em; border-radius: 3em; background: var(--soft);
     & > i { width: 8em; height: 8em; background: conic-gradient(var(--ink) 0 var(--arc), color-mix(in oklab, var(--ink) 15%, transparent) 0); animation: l-fill calc(var(--s) * 2) infinite ease-in-out; } }
   @keyframes l-fill { from { --arc: 0%; } to { --arc: 100%; } }
-  [data-loader="gradient-arc"] > i { width: 10em; height: 10em; border-radius: 50%; --ring: 1.6em; background: linear-gradient(135deg, var(--accent), color-mix(in oklab, var(--accent) 40%, #4facfe)); mask: conic-gradient(#000 0 75%, transparent 0), radial-gradient(farthest-side, transparent calc(100% - var(--ring)), #000 calc(100% - var(--ring) + 0.5px) calc(100% - 0.5px), transparent); mask-composite: intersect; animation: l-spin calc(var(--s) * 1.2) infinite linear; }
+  [data-loader="gradient-arc"] > i { width: 10em; height: 10em; border-radius: 50%; --ring: 1.6em; background: var(--accent); mask: conic-gradient(#000 0 75%, transparent 0), radial-gradient(farthest-side, transparent calc(100% - var(--ring)), #000 calc(100% - var(--ring) + 0.5px) calc(100% - 0.5px), transparent); mask-composite: intersect; animation: l-spin calc(var(--s) * 1.2) infinite linear; }
   [data-loader="comet-spinner"] { width: 10em; height: 10em; border: 1px solid var(--soft); border-radius: 50%;
     & > i { --ring: 1em; width: 100%; height: 100%; background: conic-gradient(transparent 0%, color-mix(in oklab, var(--ink) 10%, transparent) 60%, var(--ink)); animation: l-spin var(--s) infinite linear; } }
 

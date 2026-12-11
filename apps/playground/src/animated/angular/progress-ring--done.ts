@@ -1,0 +1,14 @@
+// Generated from the spec demo: edit registry spec, then run `pnpm generate`.
+import { Component, signal } from '@angular/core'
+import { ProgressRing } from '@registry/angular/progress-ring'
+
+@Component({
+  selector: 'demo-progress-ring--done',
+  imports: [ProgressRing],
+  template: `
+    <uv-progress-ring [value]="value()"></uv-progress-ring>
+  `,
+})
+export class Example {
+  protected readonly value = signal(100)
+}

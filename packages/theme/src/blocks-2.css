@@ -92,7 +92,7 @@
     width: 40px;
     height: 40px;
     border-radius: 50%;
-    background: linear-gradient(135deg, color-mix(in oklab, var(--ui-primary) 80%, white), var(--ui-primary));
+    background: var(--ui-primary);
     color: var(--ui-primary-foreground);
     font-size: 0.8rem;
     font-weight: 600;
@@ -127,7 +127,7 @@
       top: -20%;
       width: 60%;
       height: 90%;
-      background: radial-gradient(closest-side, color-mix(in oklab, var(--ui-primary) 22%, transparent), transparent);
+      background: none;
       filter: blur(40px);
       pointer-events: none;
     }
@@ -380,7 +380,7 @@
 
   [data-slot="hero-rotating-word"] {
     grid-area: 1 / 1;
-    background-image: linear-gradient(100deg, var(--ui-primary), oklch(0.68 0.2 330));
+    background-image: var(--ui-primary);
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
@@ -509,7 +509,7 @@
     display: grid;
     min-height: 320px;
     border-radius: 20px;
-    background: linear-gradient(160deg, color-mix(in oklab, var(--ui-primary) 9%, var(--ui-muted)), var(--ui-muted));
+    background: color-mix(in oklab, var(--ui-primary) 9%, var(--ui-muted));
     box-shadow: var(--uv-inset);
   }
 
@@ -774,7 +774,7 @@
   [data-slot="features-alternating-art"] {
     padding: 24px;
     border-radius: 20px;
-    background: linear-gradient(150deg, color-mix(in oklab, var(--ui-primary) 10%, var(--ui-muted)), var(--ui-muted));
+    background: color-mix(in oklab, var(--ui-primary) 10%, var(--ui-muted));
     box-shadow: var(--uv-inset);
     opacity: 0;
     translate: 28px 0;
@@ -804,7 +804,7 @@
       flex: 1;
       height: var(--h);
       border-radius: 6px 6px 3px 3px;
-      background: linear-gradient(to top, var(--ui-primary), color-mix(in oklab, var(--ui-primary) 55%, white));
+      background: var(--ui-primary);
       transform-origin: bottom;
       scale: 1 0;
       transition: scale 700ms cubic-bezier(0.2, 0.9, 0.3, 1.15);
@@ -1438,9 +1438,7 @@
     margin: 0 auto;
     padding: clamp(40px, 8cqi, 80px) clamp(20px, 5cqi, 56px);
     border-radius: 28px;
-    background:
-      radial-gradient(500px circle at var(--mx) var(--my), oklch(1 0 0 / 0.18), transparent 60%),
-      linear-gradient(135deg, oklch(0.45 0.2 275), oklch(0.4 0.2 300) 55%, oklch(0.38 0.17 330));
+    background: oklch(0.45 0.2 275);
     color: white;
     text-align: center;
     opacity: 0;
@@ -1636,9 +1634,7 @@
     align-items: flex-end;
     aspect-ratio: 16 / 9;
     padding: 14px;
-    background:
-      radial-gradient(circle at 75% 25%, oklch(0.85 0.12 calc(var(--hue) + 40)), transparent 55%),
-      linear-gradient(135deg, oklch(0.6 0.18 var(--hue)), oklch(0.45 0.16 calc(var(--hue) + 30)));
+    background: oklch(0.6 0.18 var(--hue));
     transition: scale 600ms cubic-bezier(0.2, 0.9, 0.3, 1);
 
     [data-slot="blog-grid-card"]:hover & {
@@ -1723,7 +1719,7 @@
     }
 
     &::after {
-      background: linear-gradient(var(--ui-primary), color-mix(in oklab, var(--ui-primary) 50%, oklch(0.68 0.2 330)));
+      background: var(--ui-primary);
       transform-origin: top;
       scale: 1 var(--progress);
       transition: scale 150ms linear;
@@ -1900,7 +1896,7 @@
     width: 44px;
     height: 44px;
     border-radius: 12px;
-    background: linear-gradient(135deg, oklch(0.62 0.17 var(--hue)), oklch(0.48 0.17 calc(var(--hue) + 25)));
+    background: oklch(0.62 0.17 var(--hue));
     color: white;
     font-size: 1.15rem;
     font-weight: 700;
@@ -1999,7 +1995,7 @@
     padding: 10px 44px 10px 16px;
     position: relative;
     border-radius: 14px;
-    background: linear-gradient(90deg, oklch(from var(--ui-primary) 0.36 calc(c * 0.85) h), oklch(from var(--ui-primary) 0.33 c calc(h + 25)));
+    background: oklch(from var(--ui-primary) 0.36 calc(c * 0.85) h);
     color: white;
     font-size: 0.925rem;
     animation: uv-banner-in 600ms cubic-bezier(0.2, 0.9, 0.3, 1.1) both;
@@ -2139,7 +2135,7 @@
 
   [data-slot="not-found-digit"] {
     display: block;
-    background-image: linear-gradient(170deg, var(--ui-foreground), color-mix(in oklab, var(--ui-foreground) 20%, var(--ui-primary)));
+    background-image: var(--ui-foreground);
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;

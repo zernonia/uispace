@@ -276,9 +276,7 @@
   [data-slot="hero-product"] {
     overflow: hidden;
     padding-bottom: 0 !important;
-    background:
-      radial-gradient(60% 50% at 50% 0%, color-mix(in oklab, var(--ui-primary) 16%, transparent), transparent 70%),
-      var(--ui-background);
+    background: var(--ui-background);
     text-align: center;
   }
 
@@ -556,9 +554,7 @@
     display: grid;
     padding: clamp(12px, 2.4cqi, 28px);
     border-radius: 22px;
-    background:
-      radial-gradient(70% 60% at 80% 0%, color-mix(in oklab, var(--ui-primary) 22%, transparent), transparent 70%),
-      color-mix(in oklab, var(--ui-muted) 70%, transparent);
+    background: color-mix(in oklab, var(--ui-muted) 70%, transparent);
     box-shadow: var(--uv-well);
   }
 
@@ -636,9 +632,7 @@
     align-items: end;
     padding: 22px 22px 0;
     overflow: hidden;
-    background:
-      radial-gradient(80% 70% at 20% 0%, color-mix(in oklab, var(--ui-primary) 12%, transparent), transparent 70%),
-      linear-gradient(to bottom, color-mix(in oklab, var(--ui-muted) 70%, transparent), transparent);
+    background: color-mix(in oklab, var(--ui-muted) 70%, transparent);
     /* Fragments fade into the card, like a crop of the real screen. */
     mask: linear-gradient(to bottom, black 70%, transparent);
   }
@@ -676,7 +670,7 @@
       font-variant-numeric: tabular-nums;
       letter-spacing: -0.05em;
       line-height: 1;
-      background: linear-gradient(180deg, var(--ui-foreground), color-mix(in oklab, var(--ui-foreground) 55%, var(--ui-primary)));
+      background: var(--ui-foreground);
       background-clip: text;
       color: transparent;
     }
@@ -707,7 +701,7 @@
       flex: 1;
       height: var(--h);
       border-radius: 6px 6px 2px 2px;
-      background: linear-gradient(to top, color-mix(in oklab, var(--ui-primary) 25%, transparent), color-mix(in oklab, var(--ui-primary) 55%, transparent));
+      background: color-mix(in oklab, var(--ui-primary) 25%, transparent);
       transform-origin: bottom;
       scale: 1 0;
       transition: scale 900ms cubic-bezier(0.2, 0.9, 0.3, 1.05);

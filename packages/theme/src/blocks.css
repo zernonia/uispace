@@ -76,7 +76,7 @@
       width: 70%;
       height: 70%;
       translate: -50% 0;
-      background: radial-gradient(closest-side, color-mix(in oklab, var(--ui-primary) 28%, transparent), transparent);
+      background: none;
       filter: blur(30px);
       pointer-events: none;
     }
@@ -258,7 +258,7 @@
 
     &[data-layer="back"] {
       inset: 0 18% 22% 0;
-      background: linear-gradient(145deg, color-mix(in oklab, var(--ui-primary) 70%, white), var(--ui-primary));
+      background: var(--ui-primary);
       transform: translateZ(-40px);
       animation: uv-block-rise 800ms ease both;
     }
@@ -309,7 +309,7 @@
   [data-slot="hero-split-spark"] {
     height: 22px;
     margin-top: 4px;
-    background: linear-gradient(90deg, transparent, color-mix(in oklab, var(--ui-primary) 35%, transparent));
+    background: linear-gradient(color-mix(in oklab, var(--ui-primary) 40%, transparent), transparent);
     clip-path: polygon(0 80%, 15% 60%, 30% 70%, 45% 35%, 60% 50%, 78% 15%, 100% 0, 100% 100%, 0 100%);
   }
 
@@ -340,9 +340,7 @@
     gap: 8px;
     padding: 22px;
     border-radius: 16px;
-    background:
-      radial-gradient(240px circle at var(--mx) var(--my), color-mix(in oklab, var(--ui-primary) 9%, transparent), transparent 70%),
-      var(--uv-raised);
+    background: var(--uv-raised);
     box-shadow: var(--uv-inset), var(--uv-shadow-sm);
     opacity: 0;
     translate: 0 14px;
@@ -442,7 +440,7 @@
     }
 
     &:nth-child(1) {
-      background: linear-gradient(160deg, color-mix(in oklab, var(--ui-primary) 14%, var(--uv-raised)), var(--uv-raised) 60%);
+      background: color-mix(in oklab, var(--ui-primary) 14%, var(--uv-raised));
     }
 
     & h3 {
@@ -778,7 +776,7 @@
     width: 36px;
     height: 36px;
     border-radius: 50%;
-    background: linear-gradient(145deg, color-mix(in oklab, var(--ui-primary) 70%, white), var(--ui-primary));
+    background: var(--ui-primary);
     color: var(--ui-primary-foreground);
     font-size: 0.75rem;
     font-weight: 700;
@@ -795,9 +793,7 @@
     padding: clamp(36px, 7cqi, 64px) clamp(20px, 5cqi, 48px);
     overflow: hidden;
     border-radius: 28px;
-    background:
-      radial-gradient(60% 80% at 50% 0%, color-mix(in oklab, var(--ui-primary) 35%, transparent), transparent),
-      oklch(0.2 0.02 280);
+    background: oklch(0.2 0.02 280);
     color: white;
     text-align: center;
     box-shadow: var(--uv-shadow-lg);
@@ -1008,7 +1004,7 @@
       width: 24px;
       height: 24px;
       border-radius: 8px;
-      background: linear-gradient(145deg, color-mix(in oklab, var(--ui-primary) 75%, white), var(--ui-primary));
+      background: var(--ui-primary);
     }
   }
 
@@ -1180,7 +1176,7 @@
       width: 24px;
       height: 24px;
       border-radius: 8px;
-      background: linear-gradient(145deg, color-mix(in oklab, var(--ui-primary) 75%, white), var(--ui-primary));
+      background: var(--ui-primary);
     }
 
     & p {
@@ -1426,7 +1422,7 @@
 
   [data-slot="team-grid-back"] {
     rotate: y 180deg;
-    background: linear-gradient(160deg, color-mix(in oklab, var(--member-color) 22%, var(--uv-raised)), var(--uv-raised));
+    background: color-mix(in oklab, var(--member-color) 22%, var(--uv-raised));
 
     & p {
       font-size: 0.9rem;
@@ -1574,7 +1570,7 @@
     width: 44px;
     height: 44px;
     border-radius: 14px;
-    background: linear-gradient(145deg, color-mix(in oklab, var(--ui-primary) 75%, white), var(--ui-primary));
+    background: var(--ui-primary);
     box-shadow: 0 12px 24px -12px var(--ui-primary);
   }
 

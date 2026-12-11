@@ -13,6 +13,8 @@ const here = dirname(fileURLToPath(import.meta.url))
 const root = join(here, '../..')
 const FWS = ['react', 'vue', 'svelte', 'solid', 'angular', 'web']
 const EXT = { react: 'tsx', vue: 'vue', svelte: 'svelte', solid: 'tsx', angular: 'ts', web: 'ts' }
+// The primitives' other UI SDK examples, as demos (scripts/extract-examples.mjs).
+const sdkDemos = JSON.parse(readFileSync(new URL('../playground/src/components/demos.json', import.meta.url), 'utf8'))
 const read = (p) => (existsSync(p) ? readFileSync(p, 'utf8') : '')
 const kebab = (s) => s.replace(/([a-z0-9])([A-Z])/g, '$1-$2').toLowerCase()
 const cap = (s) => s[0].toUpperCase() + s.slice(1)
@@ -408,7 +410,7 @@ export async function buildDocs(catalog) {
       usage: usageCode,
       a11y: doc.a11y ?? autoA11y(e, spec),
       keys: doc.keys ?? [],
-      demos: (doc.demos ?? []).map((v) => ({ id: `${e.slug}--${v.id}`, name: v.name, text: v.text ?? '' })),
+      demos: [...(doc.demos ?? []), ...(e.kind === 'primitive' ? sdkDemos[e.slug] ?? [] : [])].map((v) => ({ id: `${e.slug}--${v.id}`, name: v.name, text: v.text ?? '' })),
       faq: autoFaq(e, spec, doc, reduced),
       props,
       events,

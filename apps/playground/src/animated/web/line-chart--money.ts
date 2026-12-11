@@ -1,0 +1,38 @@
+// Generated from the spec demo: edit registry spec, then run `pnpm generate`.
+import { defineLineChart, type LineChartElement } from '@registry/web/line-chart'
+import { visitors, shuffle, money, monthly } from '../items'
+
+export function mount(root: HTMLElement) {
+  defineLineChart()
+  let data = monthly
+  const el = document.createElement('uv-line-chart') as LineChartElement
+  const apply = () => {
+    el.data = data
+    el.format = money
+  }
+  apply()
+
+  const stack = document.createElement('div')
+  stack.dataset.slot = 'stack'
+  const row = document.createElement('div')
+  row.dataset.slot = 'controls'
+  const b0 = document.createElement('button')
+  b0.type = 'button'
+  b0.textContent = "New data"
+  b0.addEventListener('click', () => {
+    data = shuffle(data)
+    apply()
+  })
+  row.append(b0)
+  stack.append(el, row)
+  place(root, stack)
+}
+
+// The demo's scene: static markup around the component.
+function place(root: HTMLElement, node: HTMLElement) {
+  const scene = document.createElement('div')
+  scene.className = "demo-scene scene-chart"
+  scene.innerHTML = "<div class=\"scene-chart-head\"><span><small>Daily visitors</small><b>3,214</b></span><em class=\"scene-delta\">↑ 4.6%</em><span class=\"scene-range\">This week</span></div><i data-demo-here></i>"
+  scene.querySelector('[data-demo-here]')!.replaceWith(node)
+  root.append(scene)
+}

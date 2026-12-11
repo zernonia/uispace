@@ -68,7 +68,7 @@
   }
 
   [data-slot="starfield"] {
-    background: radial-gradient(120% 100% at 50% 50%, oklch(0.2 0.03 275), oklch(0.1 0.01 275));
+    background: oklch(0.15 0.02 275);
     cursor: crosshair;
     user-select: none;
   }

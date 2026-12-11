@@ -105,7 +105,7 @@
     padding-inline: calc(var(--ui-spacing) * 2.5);
     border: 1px solid var(--ui-border);
     border-radius: 999px;
-    background: linear-gradient(to bottom, var(--uv-raised), var(--ui-muted));
+    background: var(--uv-raised);
     box-shadow: var(--uv-inset);
     font-size: 0.75rem;
     font-weight: 500;
@@ -113,7 +113,7 @@
 
     &[data-variant="solid"] {
       border-color: transparent;
-      background: linear-gradient(to bottom, color-mix(in oklab, var(--ui-primary) 86%, white), var(--ui-primary));
+      background: var(--ui-primary);
       color: var(--ui-primary-foreground);
     }
 
@@ -251,7 +251,7 @@
     border: 1px solid var(--ui-border);
     border-bottom-width: 2px;
     border-radius: 6px;
-    background: linear-gradient(to bottom, var(--uv-raised), var(--ui-muted));
+    background: var(--uv-raised);
     color: var(--ui-muted-foreground);
     font-size: 0.75rem;
     font-weight: 500;
@@ -305,7 +305,7 @@
     width: 0.75rem;
     height: 0.75rem;
     border-radius: 50%;
-    background: linear-gradient(to bottom, color-mix(in oklab, var(--ui-primary) 80%, white), var(--ui-primary));
+    background: var(--ui-primary);
     box-shadow: 0 0 0 4px color-mix(in oklab, var(--ui-primary) 16%, transparent), var(--uv-shadow-sm);
     z-index: 1;
   }
@@ -316,7 +316,7 @@
     inset-inline-start: calc(0.625rem - 1px);
     width: 2px;
     border-radius: 1px;
-    background: linear-gradient(to bottom, color-mix(in oklab, var(--ui-primary) 35%, var(--ui-border)), var(--ui-border));
+    background: color-mix(in oklab, var(--ui-primary) 35%, var(--ui-border));
 
     [data-last] > &, :last-child > & {
       display: none;
@@ -463,7 +463,7 @@
       inset-inline-start: var(--waterfall-start);
       width: max(3px, var(--waterfall-size));
       border-radius: 4px;
-      background: linear-gradient(to bottom, color-mix(in oklab, var(--ui-primary) 70%, white), var(--ui-primary));
+      background: var(--ui-primary);
       box-shadow: inset 0 1px 0 oklch(1 0 0 / 0.3), 0 1px 3px color-mix(in oklab, var(--ui-primary) 35%, transparent);
       transform-origin: left;
       animation: uv-grow var(--uv-spring-gentle-duration) var(--uv-spring-gentle) both;
@@ -604,5 +604,25 @@
     margin: 0;
     padding: 0;
     list-style: none;
+  }
+
+  /* The clear and open buttons beside a field: square icon buttons, as tall as the field. */
+  :is([data-slot="autocomplete-clear"], [data-slot="autocomplete-trigger"], [data-slot="combobox-clear"]) {
+    display: inline-grid;
+    place-items: center;
+    width: calc(var(--ui-spacing) * 9);
+    padding: 0;
+    border: 1px solid var(--ui-border);
+    color: var(--ui-muted-foreground);
+    cursor: pointer;
+
+    & svg {
+      width: 16px;
+      height: 16px;
+    }
+  }
+
+  [data-slot="row"]:has(> [data-slot="autocomplete-input"]) {
+    flex-wrap: nowrap;
   }
 }

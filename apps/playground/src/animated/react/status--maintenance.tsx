@@ -1,0 +1,16 @@
+/** @jsxImportSource react */
+// Generated from the spec demo: edit registry spec, then run `pnpm generate`.
+import { useState } from 'react'
+import { Status } from '@registry/react/status'
+import { cycle, statuses } from '../items'
+
+export function Example() {
+  const [status, setStatus] = useState('maintenance')
+  return (
+    <div className="demo-scene scene-people">
+      <span className="scene-avatar">AL</span><span className="scene-who"><b>API gateway</b><small>eu-west · 99.98% this month</small></span>
+      <Status status={status} />
+      <span className="scene-avatar scene-avatar-2">KC</span><span className="scene-who"><b>Webhooks</b><small>us-east · 100% this month</small></span><span className="scene-pill">Online</span>
+    </div>
+  )
+}

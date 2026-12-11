@@ -941,7 +941,7 @@
     width: var(--w);
     height: 100%;
     border-radius: 7px;
-    background: linear-gradient(90deg, color-mix(in oklab, var(--ui-primary) 75%, var(--ui-background)), var(--ui-primary), color-mix(in oklab, var(--ui-primary) 75%, var(--ui-background)));
+    background: var(--ui-primary);
     transition: width 800ms var(--uv-spring-bouncy);
     transition-delay: calc(var(--i) * 110ms);
 
@@ -1189,7 +1189,7 @@
 
   [data-slot="bar-chart-bar"] {
     border-radius: 8px 8px 3px 3px;
-    background: linear-gradient(to top, var(--ui-primary), color-mix(in oklab, var(--ui-primary) 65%, white));
+    background: var(--ui-primary);
     box-shadow: inset 0 1px 0 color-mix(in oklab, white 35%, transparent), 0 6px 14px -6px color-mix(in oklab, var(--ui-primary) 60%, transparent);
   }
 
@@ -1234,7 +1234,7 @@
 
   /* Richer marks */
   [data-slot="column-chart-bar"] {
-    background: linear-gradient(to top, var(--c), color-mix(in oklab, var(--c) 72%, white));
+    background: var(--c);
     box-shadow: inset 0 1px 0 color-mix(in oklab, white 35%, transparent);
 
     [data-slot="column-chart-group"][data-active] & {
@@ -1279,11 +1279,11 @@
   }
 
   [data-slot="funnel-chart-bar"] {
-    background: linear-gradient(90deg, color-mix(in oklab, var(--ui-primary) 70%, white), var(--ui-primary) 50%, color-mix(in oklab, var(--ui-primary) 70%, white));
+    background: var(--ui-primary);
     box-shadow: inset 0 1px 0 color-mix(in oklab, white 30%, transparent), 0 4px 10px color-mix(in oklab, var(--ui-primary) 22%, transparent);
   }
 
   [data-slot="bar-list-bar"] {
-    background: linear-gradient(90deg, color-mix(in oklab, var(--ui-primary) 22%, transparent), color-mix(in oklab, var(--ui-primary) 12%, transparent));
+    background: color-mix(in oklab, var(--ui-primary) 22%, transparent);
   }
 }

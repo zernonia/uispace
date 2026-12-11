@@ -1,0 +1,1283 @@
+{
+ "accordion": [
+  {
+   "id": "multiple",
+   "text": "Add `multiple` to let several items stay open. Opening one then leaves the others as they are.",
+   "name": "Multiple"
+  },
+  {
+   "id": "disabled",
+   "text": "Set `disabled` on an item or on a single trigger to prevent changes, or on the accordion to disable every item. Disabled triggers stay in the tab order so people can still discover them.",
+   "name": "Disabled"
+  },
+  {
+   "id": "collapsible",
+   "text": "Set `collapsible={false}` when the open item should stay open until another item replaces it. Pair it with `defaultValue={[\"overview\"]}` so a panel starts open.",
+   "name": "Collapsible"
+  },
+  {
+   "id": "animation",
+   "text": "Each part has a `data-slot`, such as `accordion-panel`. The panel exposes its measured height as `--accordion-panel-height`.",
+   "name": "Animation"
+  },
+  {
+   "id": "nested",
+   "text": "Put another accordion inside a panel when a section has its own expandable sections. Each accordion tracks its own items.",
+   "name": "Nested"
+  },
+  {
+   "id": "search",
+   "text": "Combine a search field with a controlled accordion: filter the questions and set `value` to the matching items. The example also highlights matches and leaves the triggers usable while the search is active.",
+   "name": "FAQ search"
+  }
+ ],
+ "alert-dialog": [
+  {
+   "id": "shortcut",
+   "text": "Give the trigger a `shortcut` to open the dialog from the keyboard, and put `AlertDialogShortcut` inside it to show the keys. md#keyboard-shortcut) covers the shortcut syntax.",
+   "name": "Shortcut"
+  },
+  {
+   "id": "animation",
+   "text": "The content has `data-starting-style` while it opens and `data-ending-style` while it closes. Transition from those states, and the dialog stays mounted until the exit finishes.",
+   "name": "Animation"
+  },
+  {
+   "id": "nested",
+   "text": "An alert dialog opened inside another joins its stack, such as a second confirmation before something can't be undone. Escape closes the topmost one and returns focus to its trigger.",
+   "name": "Nested"
+  },
+  {
+   "id": "async-action",
+   "text": "An `action` on a Close part runs before it closes the dialog. Return a Promise to keep the dialog open until the work finishes.",
+   "name": "Async action"
+  },
+  {
+   "id": "confirm",
+   "text": "Use `createConfirm<Payload>()` to ask a question from an event handler and await the answer. Create it once, then pass its `controller` to your alert dialog.",
+   "name": "Confirm"
+  }
+ ],
+ "autocomplete": [
+  {
+   "id": "demo",
+   "text": "",
+   "name": "Basic"
+  },
+  {
+   "id": "disabled",
+   "text": "A disabled field cannot be focused or changed and submits nothing. A read-only field stays focusable and submits its value, but does not open or accept changes.",
+   "name": "Disabled"
+  },
+  {
+   "id": "clear",
+   "text": "`AutocompleteClear` empties the field and returns focus to it. `AutocompleteTrigger` lets someone open the suggestions without typing.",
+   "name": "Clear and trigger"
+  },
+  {
+   "id": "open-on-focus",
+   "text": "Add `openOnFocus` to offer suggestions as soon as the input receives focus. This works well when there are useful choices before someone types.",
+   "name": "Open on focus"
+  },
+  {
+   "id": "auto-highlight",
+   "text": "`autoHighlight` highlights the first match while typing, so Enter can choose it immediately. Set `loop` to `false` to stop arrow keys at either end of the list.",
+   "name": "Auto highlight"
+  },
+  {
+   "id": "highlight",
+   "text": "`AutocompleteItemText` marks the matching text, ignoring case and accents using the current locale. Its state exposes the matching segments when you want to render them yourself, as this example does in bold.",
+   "name": "Highlight matches"
+  },
+  {
+   "id": "filter",
+   "text": "The default filter matches text anywhere in a suggestion. Use `\"startsWith\"` or `\"fuzzy\"` for a different match, a function for your own filter, or `false` for results already filtered by a server.",
+   "name": "Filter and keywords"
+  },
+  {
+   "id": "groups",
+   "text": "Use `AutocompleteGroup` and `AutocompleteGroupLabel` to name related suggestions. Filtering hides empty groups and separators.",
+   "name": "Groups"
+  },
+  {
+   "id": "icons",
+   "text": "`AutocompleteItemIcon` keeps decorative icons out of accessible names, filtering, and the text put in the field. Add `mirror` for directional icons.",
+   "name": "Icons"
+  },
+  {
+   "id": "data",
+   "text": "Map an array into parts when you want to write the markup yourself. This example maps fruit groups and adds a separator between them.",
+   "name": "Items as data"
+  },
+  {
+   "id": "positioning",
+   "text": "Use `side`, `align`, offsets, or a custom `anchor` to position the suggestions. `container` chooses where they render, and `keepMounted` keeps closed content in the DOM.",
+   "name": "Positioning"
+  },
+  {
+   "id": "animation",
+   "text": "The content has `data-starting-style` while it opens and `data-ending-style` while it closes. Transition from those states, and the popup stays mounted until the exit finishes.",
+   "name": "Animation"
+  }
+ ],
+ "button": [
+  {
+   "id": "pending-content",
+   "text": "To change what the button shows while it waits, mark content with `data-show=\"idle\"` or `data-show=\"pending\"` and hide it in the other state with one CSS rule each, or use Tailwind's `in-data-pending` variant.",
+   "name": "Pending content"
+  },
+  {
+   "id": "disabled",
+   "text": "Set `disabled` to prevent presses and remove the button from the tab order. A disabled `<fieldset>` around the button disables it too.",
+   "name": "Disabled"
+  },
+  {
+   "id": "link",
+   "text": "Pass an `<a>` to `render` to make a link. It keeps its `href` and link semantics, including opening in a new tab.",
+   "name": "Links"
+  }
+ ],
+ "calendar": [
+  {
+   "id": "basic",
+   "text": "",
+   "name": "Basic"
+  },
+  {
+   "id": "multiple",
+   "text": "`mode=\"multiple\"` toggles each date independently. Its value is a sorted array, even when dates were chosen in another order.",
+   "name": "Multiple"
+  },
+  {
+   "id": "unavailable",
+   "text": "`unavailable` accepts a date, `{ from, to }`, `{ weekday: [0, 6] }` for weekends, `{ before }`, `{ after }`, a predicate, or an array of these matchers. Weekday zero is Sunday.",
+   "name": "Unavailable dates"
+  },
+  {
+   "id": "min-max",
+   "text": "`min` and `max` set the earliest and latest selectable dates. Dates outside those bounds cannot receive focus.",
+   "name": "Min and max"
+  },
+  {
+   "id": "disabled",
+   "text": "`disabled` prevents focus, selection, and month navigation. `readOnly` allows navigation so dates can be inspected, but keeps the selected value unchanged.",
+   "name": "Disabled"
+  },
+  {
+   "id": "read-only",
+   "text": "`disabled` prevents focus, selection, and month navigation. `readOnly` allows navigation so dates can be inspected, but keeps the selected value unchanged.",
+   "name": "Read only"
+  },
+  {
+   "id": "two-months",
+   "text": "Set `months` to `2` and render grids with offsets `0` and `1`. Arrow keys move between the grids without turning the page.",
+   "name": "Two months"
+  },
+  {
+   "id": "fixed-weeks",
+   "text": "`fixedWeeks` renders six week rows in every month. Set `showOutsideDays` to `false` to leave dates from neighboring months blank.",
+   "name": "Fixed weeks"
+  },
+  {
+   "id": "month-year-select",
+   "text": "`CalendarMonthSelect` and `CalendarYearSelect` are native selects for jumping directly to a date, such as a birthday. The year options run from `min` to `max`, or ten years either side of the current year shown when bounds are missing.",
+   "name": "Month and year selects"
+  },
+  {
+   "id": "custom-select",
+   "text": "The month and year selects are native `select` elements. md) component here.",
+   "name": "Custom month and year selects"
+  },
+  {
+   "id": "locale",
+   "text": "`locale` controls month names, weekday headers, and full date labels. If you omit it, Calendar reads the surrounding page’s `lang` after it mounts, with the browser’s language as a fallback.",
+   "name": "Language"
+  },
+  {
+   "id": "formats",
+   "text": "Set `weekdayFormat` for the weekday headers and `monthFormat` for the heading and the month select. Both take `\"narrow\"`, `\"short\"` or `\"long\"`, and follow the calendar's locale.",
+   "name": "Name formats"
+  },
+  {
+   "id": "range-limits",
+   "text": "`minDays` and `maxDays` count both ends. A three-day range includes its start, the day between, and its end.",
+   "name": "Range limits"
+  },
+  {
+   "id": "time-zone",
+   "text": "Today gets `aria-current=\"date\"` and `data-today`. When there is no selection or starting month, the calendar opens on today’s month.",
+   "name": "Today"
+  }
+ ],
+ "carousel": [
+  {
+   "id": "basic",
+   "text": "",
+   "name": "Basic"
+  },
+  {
+   "id": "vertical",
+   "text": "`orientation=\"vertical\"` scrolls up and down. Give the viewport a height.",
+   "name": "Vertical"
+  },
+  {
+   "id": "loop",
+   "text": "`loop` makes the slides go round. Next on the last page goes to the first, which comes in after the last, and a swipe, a drag or a wheel back from the first page reaches the last, with native scrolling all the way.",
+   "name": "Loop"
+  },
+  {
+   "id": "align",
+   "text": "`align` lines pages up at the viewport's `start` (the default), `center` or `end`. Centered slides narrower than the viewport let their neighbors peek in.",
+   "name": "Align"
+  },
+  {
+   "id": "default-page",
+   "text": "`defaultPage` is the page it starts on, when uncontrolled. It's 1 by default.",
+   "name": "Default page"
+  },
+  {
+   "id": "indicators",
+   "text": "Indicators are a tablist: one Tab stop on the current page, arrows to move between them and show their page, Home and End for the ends. Each controls the slides of its page.",
+   "name": "Indicators"
+  },
+  {
+   "id": "pages",
+   "text": "`slidesPerPage` is how many slides a page holds: Next moves that many, and each indicator stands for that many. `\"auto\"` fits as many as show.",
+   "name": "Pages"
+  }
+ ],
+ "checkbox": [
+  {
+   "id": "basic",
+   "text": "",
+   "name": "Basic"
+  },
+  {
+   "id": "description",
+   "text": "Use `FieldLabel` and `FieldDescription` when a choice needs more explanation. The field connects both to the checkbox.",
+   "name": "Description"
+  },
+  {
+   "id": "disabled",
+   "text": "`disabled` prevents focus and changes, and leaves the checkbox out of form submissions. A disabled `fieldset` does the same.",
+   "name": "Disabled"
+  },
+  {
+   "id": "read-only",
+   "text": "`readOnly` keeps the checkbox focusable and included in form submissions, while preventing the user from changing it.",
+   "name": "Read-only"
+  },
+  {
+   "id": "group",
+   "text": "`CheckboxGroup` keeps one list of checked values. Each checkbox supplies its `value`; the group returns selected values in the order the checkboxes appear.",
+   "name": "Group"
+  },
+  {
+   "id": "group-disabled",
+   "text": "Disable the group to lock every checkbox, or disable one child to keep just that value fixed. A parent changes only enabled children.",
+   "name": "Disabled group"
+  },
+  {
+   "id": "indicator",
+   "text": "The indicator has `data-starting-style` as it appears and `data-ending-style` while it leaves, and stays mounted until its exit finishes. Transition from those states.",
+   "name": "Animation"
+  }
+ ],
+ "color-picker": [
+  {
+   "id": "swatches",
+   "text": "Put `ColorPickerSwatchItem`s inside `ColorPickerSwatches` for preset colors. Each one is selected while the value is its color, however either is written, so `#0000ff` selects `rgb(0 0 255)`.",
+   "name": "Presets and channel inputs"
+  },
+  {
+   "id": "popover",
+   "text": "Put a `Popover` inside the picker to open it from a swatch. The parts inside the popup edit the same color, and the swatch in the trigger shows it.",
+   "name": "Popover"
+  },
+  {
+   "id": "disabled",
+   "text": "Set `disabled`. A disabled picker can't be focused or changed, and isn't submitted.",
+   "name": "Disabled"
+  }
+ ],
+ "combobox": [
+  {
+   "id": "demo",
+   "text": "",
+   "name": "Basic"
+  },
+  {
+   "id": "disabled",
+   "text": "A disabled combobox cannot be focused or changed and submits nothing. A read-only one remains focusable and submits its value, but does not open or accept changes.",
+   "name": "Disabled"
+  },
+  {
+   "id": "auto-highlight",
+   "text": "Add `autoHighlight` to highlight the first match while typing, so Enter can choose it immediately. With `autoHighlight=\"always\"`, opening the list also highlights the selected item, or the first, so the arrow keys move from there.",
+   "name": "Auto highlight"
+  },
+  {
+   "id": "highlight",
+   "text": "`ComboboxItemText` marks the matching text. Matching ignores case and accents using the current locale, while the label keeps its original spelling.",
+   "name": "Highlight matches"
+  },
+  {
+   "id": "filter",
+   "text": "`filter` accepts `\"contains\"` (the default), `\"startsWith\"`, a function of the item and query, or `false` for results already filtered by a server. A function can return a score instead of `true` or `false`, and items you pass as `items` then sort by it, best first.",
+   "name": "Filter and keywords"
+  },
+  {
+   "id": "groups",
+   "text": "Use `ComboboxGroup` and `ComboboxGroupLabel` to name groups. Filtering hides empty groups and separators as their items disappear.",
+   "name": "Groups"
+  },
+  {
+   "id": "icons",
+   "text": "`ComboboxItemIcon` keeps decorative icons out of accessible names, filtering, and match marks. `ComboboxValueIcon` projects the selected item’s icon next to the input; it takes no children and is only for a single selection.",
+   "name": "Icons"
+  },
+  {
+   "id": "custom-items",
+   "text": "Show useful context beside a label, such as a username or role. Set `label` explicitly so filtering and the input use the intended text, and put extra search terms in `keywords`.",
+   "name": "Custom items"
+  },
+  {
+   "id": "select-all",
+   "text": "`ComboboxSelectAll` toggles every matching, enabled option. Inside a group, it affects only that group.",
+   "name": "Select all"
+  },
+  {
+   "id": "chips-overflow",
+   "text": "Add `ComboboxChipsOverflow` to keep chips on one line. It measures which chips fit, hides the rest, and exposes their count and labels.",
+   "name": "Chips that collapse"
+  },
+  {
+   "id": "max-selected",
+   "text": "`maxSelected` limits a multiple selection. Once the limit is reached, other options become disabled; their `maxReached` state explains why.",
+   "name": "Max selected"
+  },
+  {
+   "id": "create",
+   "text": "`ComboboxCreate` offers the query when no label matches it exactly and it meets `minLength`. Use `onCreate` to save it; return a promise for asynchronous work.",
+   "name": "Create option"
+  },
+  {
+   "id": "popup",
+   "text": "The input can live inside the popup, opened by a button showing the current value. The button then stays in the tab order.",
+   "name": "Input in the popup"
+  },
+  {
+   "id": "positioning",
+   "text": "`side` and `align` place the popup around the input or chips. `anchor` can use a different element, and `ComboboxArrow` follows the side chosen after collision handling.",
+   "name": "Positioning"
+  }
+ ],
+ "command": [
+  {
+   "id": "highlight",
+   "text": "`CommandItemText` marks the matched text. The default fuzzy filter can match letters that are apart, so one command may have several marked segments.",
+   "name": "Highlight matches"
+  },
+  {
+   "id": "filter",
+   "text": "`\"fuzzy\"` is the default: `nf` matches New file. `\"contains\"` and `\"startsWith\"` match the text itself.",
+   "name": "Filter and keywords"
+  },
+  {
+   "id": "pages",
+   "text": "Set an item’s `page` to the value of a `CommandPage` to open it. An unnamed page holds the first set of commands.",
+   "name": "Pages"
+  }
+ ],
+ "date-input": [
+  {
+   "id": "basic",
+   "text": "",
+   "name": "Basic"
+  },
+  {
+   "id": "date-time",
+   "text": "Set `granularity` to `\"hour\"`, `\"minute\"` or `\"second\"` to add the time. The value becomes a local date and time like `\"2026-11-02T14:30\"`.",
+   "name": "Date and time"
+  },
+  {
+   "id": "min-max",
+   "text": "`min` and `max` take ISO dates. A date outside them is invalid: the input sets `data-invalid`, and its form won't submit.",
+   "name": "Min and max"
+  },
+  {
+   "id": "unavailable",
+   "text": "md#unavailable-dates): ISO dates, `{ from, to }` ranges, weekdays like `{ weekday: [0, 6] }`, or a function.",
+   "name": "Unavailable dates"
+  },
+  {
+   "id": "locale",
+   "text": "The input reads its order, separators and clock from `locale`, or from the page's language when you leave it out. The digits are always 0 to 9, and the calendar is always the Gregorian one, so the value means the same date everywhere.",
+   "name": "Locale"
+  },
+  {
+   "id": "disabled",
+   "text": "Set `disabled` on the input, or on its Field or fieldset, to keep it from focus and from its form.",
+   "name": "Disabled"
+  },
+  {
+   "id": "read-only",
+   "text": "Set `readOnly` for a date people can focus, read and submit as it is.",
+   "name": "Read-only"
+  },
+  {
+   "id": "segments",
+   "text": "Pass a function as `children` to render the segments yourself. It gets the input's state, whose `segments` list each segment in order, with the text between them.",
+   "name": "Custom rendering"
+  }
+ ],
+ "date-picker": [
+  {
+   "id": "range",
+   "text": "`mode=\"range\"` uses one input for the start and another with `end` for the end. The calendar stays open after the start is picked and closes once both dates are chosen.",
+   "name": "Range"
+  },
+  {
+   "id": "presets",
+   "text": "`DatePickerPreset` chooses its `value` and closes the popup. It exposes `aria-pressed` and `data-selected` when that value matches the selection.",
+   "name": "Presets"
+  },
+  {
+   "id": "min-max",
+   "text": "`min`, `max`, and `unavailable` apply to typing, calendar selection, presets, and the controller. A date outside those rules is invalid when typed, a preset that holds one is disabled, and the controller refuses it.",
+   "name": "Min, max and unavailable dates"
+  },
+  {
+   "id": "locale",
+   "text": "`locale` sets the input’s format, hint, month names, and date labels. If you omit it, Date Picker reads the surrounding page’s `lang` after it mounts, with the browser’s language as a fallback.",
+   "name": "Language"
+  },
+  {
+   "id": "clear",
+   "text": "`DatePickerClear` clears the value and focuses the input. It gets `data-empty` when there is nothing to clear.",
+   "name": "Clear"
+  },
+  {
+   "id": "dismissible",
+   "text": "Set `dismissible` to `false` while a choice is incomplete. Escape, an outside press, or the system back gesture then leave the popup open.",
+   "name": "Keep it open until both dates are picked"
+  }
+ ],
+ "dialog": [
+  {
+   "id": "scrollable",
+   "text": "Keep the header and actions outside the scrolling area. A viewport height limit, a shrinking middle grid row, and `overflow-y: auto` keep long content usable.",
+   "name": "Scrollable content"
+  },
+  {
+   "id": "shortcut",
+   "text": "A trigger’s `shortcut` opens it from the keyboard. `mod+j` means Command+J on Apple platforms and Control+J elsewhere.",
+   "name": "Keyboard shortcut"
+  },
+  {
+   "id": "modal",
+   "text": "`modal` controls how the dialog shares the page.",
+   "name": "Modal"
+  },
+  {
+   "id": "inline",
+   "text": "A dialog opens above the whole page. Set `inline` on the content to keep it and its backdrop where they are in the page, like inside an app preview.",
+   "name": "Inside a frame"
+  },
+  {
+   "id": "dirty-form",
+   "text": "Set `dismissible` to false while there are unsaved changes. Escape, an outside press, or a back gesture then keeps the dialog open and reports `onDismissAttempt`.",
+   "name": "Warn before closing a dirty form"
+  },
+  {
+   "id": "nested",
+   "text": "A dialog opened inside another joins its stack. Escape closes the topmost dialog and returns focus to its trigger.",
+   "name": "Nested dialogs"
+  },
+  {
+   "id": "from-menu",
+   "text": "Render the dialog outside the menu and open it with the dialog’s controller. When the item disappears, the menu’s trigger becomes the place to return focus.",
+   "name": "Opening from a menu item"
+  }
+ ],
+ "drawer": [
+  {
+   "id": "scrollable",
+   "text": "Put long content in an inner `min-h-0 flex-1 overflow-y-auto` area. A downward drag scrolls that area first; when it reaches the top, the same gesture can move the drawer.",
+   "name": "Scrollable content"
+  },
+  {
+   "id": "sides",
+   "text": "`side` chooses bottom, top, left, or right. Logical `start` and `end` follow text direction.",
+   "name": "Sides"
+  },
+  {
+   "id": "snap-points",
+   "text": "`snapPoints` are the places the drawer can rest. It opens at the first, or at `defaultSnapPoint`, and settles at another after a drag.",
+   "name": "Snap points"
+  },
+  {
+   "id": "non-modal",
+   "text": "Set `modalAbove` when the page should stay usable beside a small sheet. At or below that point there is no dim, inert page, scroll lock, or `aria-modal`.",
+   "name": "Modal"
+  },
+  {
+   "id": "nested",
+   "text": "A drawer opened inside another joins its stack. Escape and outside presses affect the topmost one; closing a parent closes its children.",
+   "name": "Nested drawers"
+  }
+ ],
+ "field": [
+  {
+   "id": "field-set",
+   "text": "A field set groups related fields under a legend, and disables them together.",
+   "name": "Field sets"
+  }
+ ],
+ "file-input": [
+  {
+   "id": "page",
+   "text": "Set `target=\"document\"` to take files dropped anywhere on the page. The zone shows `data-dragging` while a file is over the window, so it can be a full-page overlay.",
+   "name": "Page-wide drop"
+  }
+ ],
+ "hover-card": [
+  {
+   "id": "side",
+   "text": "`side` picks where the card opens, `bottom` by default, and `align` lines it up with the start, center or end of the link. The card flips to the other side when there isn't room and shifts along the link to stay on screen.",
+   "name": "Positioning"
+  }
+ ],
+ "image-cropper": [
+  {
+   "id": "avatar",
+   "text": "Set `mode=\"frame\"` for an avatar editor. The selection stays still and as large as it fits, and you pan the image under it with a drag, and zoom with the wheel, a pinch or the zoom input.",
+   "name": "Frame mode"
+  }
+ ],
+ "label": [
+  {
+   "id": "basic",
+   "text": "",
+   "name": "Basic"
+  },
+  {
+   "id": "slider",
+   "text": "A label for a slider names its thumb, so the thumb reads as **Volume**, and a press on the label focuses it.",
+   "name": "Slider"
+  },
+  {
+   "id": "wrap",
+   "text": "Put the control inside the label instead of pointing at it, and you need no `id`.",
+   "name": "Wrapping a control"
+  }
+ ],
+ "listbox": [
+  {
+   "id": "basic",
+   "text": "",
+   "name": "Basic"
+  },
+  {
+   "id": "groups",
+   "text": "Use `ListboxGroup` and `ListboxGroupLabel` to name a group. Arrow keys and ranges continue across groups.",
+   "name": "Groups"
+  },
+  {
+   "id": "horizontal",
+   "text": "Set `orientation=\"horizontal\"` to move with Left and Right Arrow. Arrow keys normally wrap; set `loop={false}` to stop at the ends, as this example does.",
+   "name": "Horizontal"
+  },
+  {
+   "id": "disabled",
+   "text": "A disabled option cannot be selected. Arrow keys, typeahead and ranges skip it.",
+   "name": "Disabled"
+  },
+  {
+   "id": "read-only",
+   "text": "Use `readOnly` when people should be able to browse the list without changing its value. The list remains focusable and its value still submits.",
+   "name": "Read-only"
+  }
+ ],
+ "menubar": [
+  {
+   "id": "submenu",
+   "text": "A submenu still uses Menu’s Sub, SubTrigger, and SubContent. The arrow toward it enters that level.",
+   "name": "Submenu"
+  },
+  {
+   "id": "vertical",
+   "text": "Set `orientation=\"vertical\"` to move between triggers with Up and Down. The arrow toward the popup opens it; the arrow back closes it and returns to the trigger.",
+   "name": "Vertical"
+  }
+ ],
+ "meter": [
+  {
+   "id": "basic",
+   "text": "",
+   "name": "Basic"
+  },
+  {
+   "id": "min-max",
+   "text": "`min` and `max` set the range. They default to 0 and 100.",
+   "name": "Bounds"
+  },
+  {
+   "id": "format",
+   "text": "NumberFormat` options to `format` for units, currency, or decimal places. A function can return custom text, such as the number of occupied seats.",
+   "name": "Format and locale"
+  }
+ ],
+ "navigation-menu": [
+  {
+   "id": "vertical",
+   "text": "`orientation=\"vertical\"` is for a sidebar: Up and Down move between the items, and panels open beside the menu, at the inline end, unless `side` says otherwise.",
+   "name": "Vertical"
+  },
+  {
+   "id": "click-only",
+   "text": "Resting the pointer on a trigger opens its panel. With `openOnHover` set to false, the menu opens on click only: pressing a trigger opens and closes its panel, and moving the pointer does nothing.",
+   "name": "Click only"
+  },
+  {
+   "id": "nested",
+   "text": "A navigation menu inside another menu's content is a submenu. It renders a plain element instead of a second `<nav>` landmark, gets `data-nested`, and closes with its parent when the parent moves on to another item.",
+   "name": "Nested"
+  }
+ ],
+ "number-input": [
+  {
+   "id": "field",
+   "text": "md) to give it a visible label and a description.",
+   "name": "Field"
+  },
+  {
+   "id": "min-max",
+   "text": "Use `min` and `max` to set bounds. A step button disables at its bound.",
+   "name": "Min and max"
+  },
+  {
+   "id": "step",
+   "text": "`step` sets the usual increment, and defaults to 1. Steps are measured from `min`, or from zero when no minimum is set.",
+   "name": "Step and large step"
+  },
+  {
+   "id": "format",
+   "text": "NumberFormat` options through `format`. The input displays and parses that format while keeping a numeric value.",
+   "name": "Format"
+  },
+  {
+   "id": "locale",
+   "text": "Set `locale` to choose separators, currency symbols, and grouping. Without it, the input follows the page's language or the browser's language after mounting.",
+   "name": "Locale"
+  },
+  {
+   "id": "wheel",
+   "text": "Set `wheel` to step with the mouse wheel while the input is focused. It is off by default.",
+   "name": "Mouse wheel"
+  }
+ ],
+ "otp-input": [
+  {
+   "id": "four-digits",
+   "text": "Set `maxLength` to the code's length and render that many slots. The default length is six.",
+   "name": "Four digits"
+  },
+  {
+   "id": "alphanumeric",
+   "text": "Set `pattern` to `digits`, `letters`, or `alphanumeric`. The default is `digits`.",
+   "name": "Alphanumeric"
+  },
+  {
+   "id": "pattern",
+   "text": "Pass a regular expression, such as `/[0-9A-F]/i` to accept hexadecimal characters. Use `inputMode` to choose the keyboard separately.",
+   "name": "Custom pattern"
+  },
+  {
+   "id": "invalid",
+   "text": "md), pass `invalid` when your code rejects the value, such as a code the server didn't accept. The field marks the input with `aria-invalid` and connects its `FieldError`.",
+   "name": "Validation"
+  }
+ ],
+ "password-input": [
+  {
+   "id": "basic",
+   "text": "",
+   "name": "Basic"
+  },
+  {
+   "id": "default-visible",
+   "text": "Set `defaultVisible` to start with the text visible, and `defaultValue` for its initial value. This can be useful for a Wi-Fi password someone needs to read or copy.",
+   "name": "Shown at first"
+  },
+  {
+   "id": "caps-lock",
+   "text": "Use `data-capslock` or the part's `capsLock` state for a warning. It updates from key events while the input is focused.",
+   "name": "Caps lock"
+  },
+  {
+   "id": "disabled",
+   "text": "Set `disabled` on the root, its Field, or an enclosing fieldset to disable both the input and the toggle. The value is omitted from form submission.",
+   "name": "Disabled"
+  },
+  {
+   "id": "read-only",
+   "text": "Set `readOnly` when the value can be read but not edited. The input stays focusable, the toggle still works, and the value still participates in form submission.",
+   "name": "Read-only"
+  }
+ ],
+ "popover": [
+  {
+   "id": "placement",
+   "text": "`side` chooses an edge of the trigger, `bottom` by default, and `align` lines the popover up with its start, center, or end. Start and end follow text direction.",
+   "name": "Placement"
+  },
+  {
+   "id": "offsets",
+   "text": "`sideOffset` is the gap to the trigger, 4 pixels by default. `alignOffset` shifts the popover along the trigger's edge, and `collisionPadding` is the space kept from the edges of the window.",
+   "name": "Offsets"
+  },
+  {
+   "id": "arrow",
+   "text": "`PopoverArrow` follows the side the popover actually uses, including after a flip, and gets the same `data-side`. `arrowPadding` keeps it away from the corners; `data-arrow-clamped` tells you when it can't point at the middle of the trigger.",
+   "name": "Arrow"
+  },
+  {
+   "id": "anchor",
+   "text": "Set `anchor` to position against something other than the trigger. It accepts an element, a selector, a point such as `{ x, y }`, or an object with `getBoundingClientRect()`, such as a text range.",
+   "name": "Anchor"
+  },
+  {
+   "id": "modal",
+   "text": "`modal` controls how the popover shares the page.",
+   "name": "Modal"
+  },
+  {
+   "id": "focus",
+   "text": "Use `initialFocus` to choose the first focused element, or `\"none\"` to leave focus where it is. `finalFocus` controls where focus returns.",
+   "name": "Focus"
+  },
+  {
+   "id": "shortcut",
+   "text": "Set a trigger's `shortcut` to toggle the popover from the keyboard. `mod+i` means Command+I on Apple platforms and Control+I elsewhere.",
+   "name": "Keyboard shortcut"
+  },
+  {
+   "id": "inline",
+   "text": "A popover opens above the page. Set `inline` on the content to render it where it is, inside its parent's layout and stacking, like a panel that opens out of a corner widget.",
+   "name": "In place"
+  }
+ ],
+ "progress": [
+  {
+   "id": "basic",
+   "text": "",
+   "name": "Basic"
+  },
+  {
+   "id": "indeterminate",
+   "text": "Leave out `value` when you do not know how much work is complete. Every part gets `data-indeterminate`, and the root has no `aria-valuenow`.",
+   "name": "Indeterminate"
+  },
+  {
+   "id": "min-max",
+   "text": "`min` and `max` default to 0 and 100. A value outside that range is clamped for the fill, the percentage and `aria-valuenow`, but the state's `value` and a format other than percent keep it as you passed it.",
+   "name": "Bounds"
+  },
+  {
+   "id": "format",
+   "text": "NumberFormat` options to `format` for units or decimal places. A function can return custom text, such as the time remaining.",
+   "name": "Format and locale"
+  }
+ ],
+ "radio": [
+  {
+   "id": "basic",
+   "text": "",
+   "name": "Basic"
+  },
+  {
+   "id": "description",
+   "text": "Put each radio in its own `Field` with a `FieldLabel` and `FieldDescription` when an option needs more explanation. That field connects both to its radio, while the outer field still names the group.",
+   "name": "Description"
+  },
+  {
+   "id": "legend",
+   "text": "Use `FieldSet` and `FieldLegend` to describe a set of choices together. The legend names the group, so it needs no label of its own.",
+   "name": "Fieldset and legend"
+  },
+  {
+   "id": "disabled",
+   "text": "Set `disabled` on the group or on one radio. Disabled radios can't be focused or checked, and arrow keys skip them.",
+   "name": "Disabled"
+  },
+  {
+   "id": "read-only",
+   "text": "Set `readOnly` on the group to keep its value while still letting people focus and read the options. Arrow keys move focus without checking anything, and the value still submits with a form.",
+   "name": "Read-only"
+  },
+  {
+   "id": "indicator",
+   "text": "The indicator has `data-starting-style` as it appears and `data-ending-style` while it leaves, and stays mounted until its exit finishes. Transition from those states.",
+   "name": "Animation"
+  }
+ ],
+ "rating": [
+  {
+   "id": "basic",
+   "text": "",
+   "name": "Basic"
+  },
+  {
+   "id": "deselectable",
+   "text": "Set `deselectable` to let people clear their score: a press on the checked star, or Space on it, sets the score back to `null`.",
+   "name": "Deselectable"
+  },
+  {
+   "id": "read-only",
+   "text": "Set `readOnly` to show a score that can't change, like an average. 2, which fills a fifth of the last star.",
+   "name": "Read-only"
+  },
+  {
+   "id": "disabled",
+   "text": "Set `disabled` to stop every star from being focused or changed. A disabled rating submits nothing.",
+   "name": "Disabled"
+  }
+ ],
+ "resizable": [
+  {
+   "id": "vertical",
+   "text": "Set `orientation=\"vertical\"` to stack the panels, and give the group a height. ArrowUp and ArrowDown move the handle.",
+   "name": "Vertical"
+  },
+  {
+   "id": "handle",
+   "text": "Put anything inside a handle, like a grip that shows it can be dragged. The handle can stay a thin line: its hit area is at least 10 pixels across, centered on it, and 24 for touch, without any styles.",
+   "name": "Handle"
+  },
+  {
+   "id": "collapsible",
+   "text": "`collapsible` lets a panel collapse below its `minSize` to `collapsedSize`, 0 by default: by dragging past the midpoint to its collapsed size, with Enter or a double-click on its handle, or through the controller. Dragging back past the same point opens it at its minimum, and Enter restores the size it had.",
+   "name": "Collapsible"
+  },
+  {
+   "id": "sizes",
+   "text": "Sizes are percentages as numbers, or strings with `%`, `px` or `rem`. Pixel and rem bounds hold as the group resizes, so a navigation with `minSize=\"160px\"` never gets narrower, and a change they cause reports the `resize` reason.",
+   "name": "Sizes in pixels"
+  },
+  {
+   "id": "default-layout",
+   "text": "`defaultLayout` sets every panel's size at once, in order. Otherwise panels without `defaultSize` share what's left evenly.",
+   "name": "Default layout"
+  },
+  {
+   "id": "keyboard",
+   "text": "`step` sets how far an arrow key moves a handle, 1% by default, and `largeStep` how far Shift with an arrow moves it, 10% by default.",
+   "name": "Step size"
+  },
+  {
+   "id": "disabled",
+   "text": "`disabled` on a handle fixes it in place. On the group it fixes every handle.",
+   "name": "Disabled"
+  }
+ ],
+ "scroll-area": [
+  {
+   "id": "basic",
+   "text": "",
+   "name": "Basic"
+  },
+  {
+   "id": "horizontal",
+   "text": "A horizontal scrollbar scrolls the inline axis. With one, the content grows as wide as it needs instead of wrapping.",
+   "name": "Horizontal"
+  },
+  {
+   "id": "both-axes",
+   "text": "With both scrollbars, each stops short of the corner where they meet, which `ScrollAreaCorner` fills.",
+   "name": "Both axes"
+  },
+  {
+   "id": "native-scrollbars",
+   "text": "Leave out the Scrollbar parts to keep the browser's own scrollbars, with everything else: data attributes, edge variables, sticking to the end and the controller.",
+   "name": "Native scrollbars"
+  },
+  {
+   "id": "type",
+   "text": "`type` decides when each scrollbar gets `data-visible`.",
+   "name": "When scrollbars show"
+  },
+  {
+   "id": "hide-delay",
+   "text": "With `\"scroll\"` and `\"hover\"`, `scrollHideDelay` keeps a scrollbar for a while after scrolling stops or the pointer leaves, in ms. It defaults to 600.",
+   "name": "Hide delay"
+  }
+ ],
+ "segmented-control": [
+  {
+   "id": "vertical",
+   "text": "Set `orientation=\"vertical\"` to stack the items. Arrow keys on both axes still move between them, as in any radio group, and `data-orientation` on every part lets one stylesheet lay out both directions.",
+   "name": "Vertical"
+  },
+  {
+   "id": "disabled",
+   "text": "Set `disabled` on the control or on one item. Disabled items can't be focused or checked, and arrow keys skip them.",
+   "name": "Disabled"
+  }
+ ],
+ "select": [
+  {
+   "id": "groups",
+   "text": "Put related items inside `SelectGroup` and name each group with `SelectGroupLabel`. `SelectSeparator` adds a visual break without becoming an option.",
+   "name": "Groups"
+  },
+  {
+   "id": "icons",
+   "text": "`SelectItemIcon` keeps an icon separate from the item's text, so it doesn't affect its accessible name, typeahead, or search. Add `SelectValueIcon` to the trigger to show the selected item's icon there too.",
+   "name": "Icons"
+  },
+  {
+   "id": "typeahead",
+   "text": "With the trigger focused and closed, typing selects the next matching option without opening the list. With the list open, typing moves the highlight; Enter chooses the highlighted item.",
+   "name": "Typeahead"
+  },
+  {
+   "id": "disabled",
+   "text": "A disabled select can't be focused or changed and doesn't submit a value. A read-only select stays focusable and submits its value, but can't change.",
+   "name": "Disabled"
+  },
+  {
+   "id": "select-all",
+   "text": "Add `SelectSelectAll` to select or clear every enabled item. It shows a mixed state when only some are selected.",
+   "name": "Select all"
+  },
+  {
+   "id": "search-groups",
+   "text": "Add `SelectInput` inside `SelectContent` to filter the options. Put the items in `SelectList`, so the search field stays outside the scrollable list.",
+   "name": "Search with groups"
+  },
+  {
+   "id": "align-item",
+   "text": "Set `alignItemWithTrigger` on `SelectContent` to place the selected item over the trigger. It falls back to normal popup placement when opened by touch or when there isn't enough room.",
+   "name": "Align item with trigger"
+  },
+  {
+   "id": "scrollable",
+   "text": "Limit the content's height and allow vertical scrolling. `--available-height` tells you how much room the popup has; the highlighted item scrolls into view as you move with the keyboard.",
+   "name": "Scrollable"
+  }
+ ],
+ "separator": [
+  {
+   "id": "basic",
+   "text": "",
+   "name": "Basic"
+  },
+  {
+   "id": "vertical",
+   "text": "Set `orientation=\"vertical\"` for a line between items in a row. It takes the row's height.",
+   "name": "Vertical"
+  },
+  {
+   "id": "list",
+   "text": "Put a separator between each pair of rows to divide a list of details.",
+   "name": "Rows"
+  },
+  {
+   "id": "decorative",
+   "text": "Set `decorative` when the line adds no information. Here, the word “or” already says the two ways to sign in are separate, so a screen reader skips the lines.",
+   "name": "Decorative"
+  }
+ ],
+ "slider": [
+  {
+   "id": "multiple",
+   "text": "Any number of thumbs works the same way. They never pass each other, and a press on the track moves the nearest one.",
+   "name": "Multiple thumbs"
+  },
+  {
+   "id": "vertical",
+   "text": "Set `orientation=\"vertical\"` and give the slider a height. The bottom is the minimum, ArrowUp increases the value, and every part gets `data-orientation`, so `[data-orientation=\"vertical\"]` styles the vertical axis.",
+   "name": "Vertical"
+  },
+  {
+   "id": "field",
+   "text": "Put the slider in a `Field`. The label names the thumb, the description describes it, and `SliderValue` shows the value beside the label.",
+   "name": "Field"
+  },
+  {
+   "id": "disabled",
+   "text": "Set `disabled`. A disabled slider can't be focused or moved, and isn't submitted.",
+   "name": "Disabled"
+  },
+  {
+   "id": "step",
+   "text": "`min` and `max` set the bounds, 0 and 100 by default, and `step` sets how far one step moves, counted from `min`. 3 cleanly.",
+   "name": "Step and bounds"
+  },
+  {
+   "id": "large-step",
+   "text": "Arrow keys move one step. Page Up, Page Down and Shift with an arrow key move by `largeStep`, which is ten steps unless you set it.",
+   "name": "Large step"
+  },
+  {
+   "id": "min-steps",
+   "text": "Set `minStepsBetweenThumbs` to keep neighbouring thumbs that many steps apart. A thumb stops at its neighbour, and Home and End move it only as far as its neighbour allows.",
+   "name": "Distance between thumbs"
+  },
+  {
+   "id": "format",
+   "text": "NumberFormat` options, like `{ style: \"currency\", currency: \"USD\" }` or `{ style: \"percent\" }`, or a function of the value. It sets what `SliderValue` shows and what screen readers announce for each thumb, while the value stays a plain number.",
+   "name": "Format and locale"
+  }
+ ],
+ "switch": [
+  {
+   "id": "basic",
+   "text": "",
+   "name": "Basic"
+  },
+  {
+   "id": "description",
+   "text": "Use `FieldLabel` and `FieldDescription` when a setting needs more explanation. The field connects both to the switch.",
+   "name": "Description"
+  },
+  {
+   "id": "disabled",
+   "text": "`disabled` prevents focus and changes, and leaves the switch out of form submissions. A disabled `fieldset` does the same.",
+   "name": "Disabled"
+  },
+  {
+   "id": "read-only",
+   "text": "`readOnly` keeps the switch focusable and included in form submissions, while preventing the user from changing it. Use it for a setting managed somewhere else.",
+   "name": "Read-only"
+  }
+ ],
+ "tabs": [
+  {
+   "id": "vertical",
+   "text": "Set `orientation=\"vertical\"` to use Up and Down Arrow instead. Style the list as a column beside the panels to match.",
+   "name": "Vertical"
+  },
+  {
+   "id": "disabled",
+   "text": "Add `disabled` to a tab to prevent selection. Arrow keys can still focus it so people can discover it.",
+   "name": "Disabled"
+  },
+  {
+   "id": "manual",
+   "text": "Set `activation=\"manual\"` when opening a panel takes time, such as a view that fetches data. Arrow keys move focus; Enter or Space selects the focused tab.",
+   "name": "Manual activation"
+  },
+  {
+   "id": "loop",
+   "text": "Arrow keys normally wrap around at either end. Set `loop={false}` to stop there instead.",
+   "name": "Loop"
+  },
+  {
+   "id": "indicator",
+   "text": "`TabsIndicator` measures the selected tab. Position it inside a relative tab list and use its [CSS variables](#styling-tabsindicator) to make a marker that follows the selection.",
+   "name": "Indicator"
+  },
+  {
+   "id": "animation",
+   "text": "Panels expose `data-starting-style` as they enter and `data-ending-style` as they leave. The previous panel stays mounted through its exit animation, then unmounts or hides if it is kept mounted.",
+   "name": "Animation"
+  },
+  {
+   "id": "links",
+   "text": "Render a tab as a link when selection should navigate. It keeps its tab role; arrow keys follow the link when they select it.",
+   "name": "Links"
+  }
+ ],
+ "textarea": [
+  {
+   "id": "field",
+   "text": "md) to give it a visible label and a description. The field also supplies its `name` when the textarea has none.",
+   "name": "Field"
+  },
+  {
+   "id": "auto-resize",
+   "text": "Set `autoResize` to grow and shrink the textarea with its text. CSS `min-height` and `max-height` set its limits; past the maximum, the text scrolls inside it.",
+   "name": "Auto resize"
+  },
+  {
+   "id": "disabled",
+   "text": "Set `disabled` on the textarea or its field to prevent editing and leave it out of the tab order and the submitted values.",
+   "name": "Disabled"
+  },
+  {
+   "id": "invalid",
+   "text": "Set `invalid` on the field for an error your app decides. The field shows its error, associates it with the textarea and sets `aria-invalid`.",
+   "name": "Invalid"
+  }
+ ],
+ "time-input": [
+  {
+   "id": "hour-cycle",
+   "text": "The input shows the locale's clock. Set `hourCycle` to `12` or `24` to choose one, and `granularity` to `\"second\"` to add seconds, or `\"hour\"` to show the hour alone.",
+   "name": "Clock and seconds"
+  }
+ ],
+ "timeline": [
+  {
+   "id": "horizontal",
+   "text": "Set `orientation=\"horizontal\"` for a row, like a roadmap. Left and Right move between events instead of Up and Down, and they swap in right-to-left text.",
+   "name": "Horizontal"
+  },
+  {
+   "id": "status",
+   "text": "Give each item a `status` of `\"complete\"`, `\"current\"` or `\"upcoming\"` for a process, like an order's progress. The current event gets `aria-current=\"step\"`, and Tab lands on it first.",
+   "name": "Status"
+  },
+  {
+   "id": "details",
+   "text": "md) inside an item for details that can open. Its trigger is a button inside the event, so Tab reaches it after the event, and arrow keys still move between events.",
+   "name": "Details"
+  }
+ ],
+ "toast": [
+  {
+   "id": "types",
+   "text": "loading` set the toast's type, which the toast exposes as `data-type` for an icon or a color. Errors are announced right away and other types wait for a pause; set `priority` to change that.",
+   "name": "Types"
+  },
+  {
+   "id": "position",
+   "text": "Set the region's `side` to `top` or `bottom`, and `align` to `start`, `center` or `end`. Start and end follow the writing direction.",
+   "name": "Position"
+  },
+  {
+   "id": "link",
+   "text": "Give an action an `href` to render it as a link. It keeps normal link behavior, including opening in a new tab.",
+   "name": "Link"
+  },
+  {
+   "id": "promise",
+   "text": "promise()` shows a loading toast, then updates the same toast when the promise resolves or rejects. Each message can be a string, options with a description or an action, or a function of the result.",
+   "name": "Promise"
+  },
+  {
+   "id": "stacking",
+   "text": "`maxVisible` limits how many toasts show at once, three by default; the rest wait in the queue, and their timers start when they show. The stack expands while the pointer or focus is in it.",
+   "name": "Stacking"
+  },
+  {
+   "id": "duration",
+   "text": "Set `duration` in milliseconds, on the toaster or on one toast, or `Infinity` for a toast that stays until it's dismissed. The default is five seconds.",
+   "name": "Duration"
+  }
+ ],
+ "toggle": [
+  {
+   "id": "basic",
+   "text": "",
+   "name": "Basic"
+  },
+  {
+   "id": "group-single",
+   "text": "Without `multiple`, pressing a toggle unpresses the others. Pressing the pressed toggle again clears the selection, unless you set `deselectable` to `false`, as this alignment group does.",
+   "name": "Single selection"
+  }
+ ],
+ "toolbar": [
+  {
+   "id": "input",
+   "text": "md) control. A field keeps Home, End and the arrow keys while they move its caret.",
+   "name": "Fields"
+  }
+ ],
+ "tooltip": [
+  {
+   "id": "side",
+   "text": "`side` picks where the tooltip opens: `top` by default. It flips to the other side when there isn't room, and shifts along the trigger to stay on screen.",
+   "name": "Side"
+  },
+  {
+   "id": "anchor",
+   "text": "Position the tooltip against something other than the trigger with `anchor`: an element, a CSS selector, a point like `{ x, y }`, or anything with `getBoundingClientRect()`. Here a small help button inside a field shows its tooltip along the whole field.",
+   "name": "Anchor"
+  },
+  {
+   "id": "toggleable",
+   "text": "Touch screens have no hover. A tap on a plain tooltip's trigger only presses it, and the tooltip stays closed, so don't hide anything important in a tooltip.",
+   "name": "Touch"
+  },
+  {
+   "id": "copy",
+   "text": "Pressing the trigger closes the tooltip, so it doesn't cover what the press changed, and it stays closed until the pointer leaves. `closeOnPress={false}` keeps it open, like for a copy button whose tooltip turns into \"Copied\".",
+   "name": "Keep open on press"
+  },
+  {
+   "id": "truncated",
+   "text": "To show a tooltip only when text is cut off, cancel the open in `onOpenChange` when the text fits. Compare `scrollWidth` with `clientWidth` in the callback.",
+   "name": "Truncated text"
+  },
+  {
+   "id": "shared",
+   "text": "A toolbar, a chart or a long list can share one tooltip instead of rendering one per item. Connect the triggers and the tooltip to one `createTooltipController<Payload>()`, and the triggers can sit anywhere on the page.",
+   "name": "Shared"
+  }
+ ],
+ "tree": [
+  {
+   "id": "links",
+   "text": "Set `mode=\"none\"` for a navigation tree, then render labels as links. `current` identifies the current page with `aria-current=\"page\"`, expands its ancestors, and gives it the initial Tab stop.",
+   "name": "Links"
+  },
+  {
+   "id": "disabled",
+   "text": "Disabled items can't be selected, checked, expanded, or run. They stay focusable so screen readers can find them.",
+   "name": "Disabled"
+  },
+  {
+   "id": "lazy",
+   "text": "Mark an item as a `branch` before its children exist. `loadChildren` runs the first time that branch expands while empty.",
+   "name": "Loading children"
+  }
+ ],
+ "trigger-menu": [
+  {
+   "id": "data",
+   "text": "Give each trigger a `char` and its `items`. Items can be strings, objects, groups or a loader, and they render themselves when you leave out `TriggerMenuContent`.",
+   "name": "Triggers as data"
+  },
+  {
+   "id": "icons",
+   "text": "Put an item's icon in a `TriggerMenuItemIcon`, before its text. Screen readers skip it, and filtering and the text a choice inserts ignore it, so an SVG's `<title>`, an icon font's glyph or an emoji never joins the item's name or the field.",
+   "name": "Icons"
+  },
+  {
+   "id": "async",
+   "text": "A trigger's `items` can be a loader, called with the query and an `AbortSignal` once typing pauses. A newer query aborts the older load, so only its results land, and the last results stay while the next ones load.",
+   "name": "Loading items"
+  },
+  {
+   "id": "custom-items",
+   "text": "Compose `TriggerMenuItem`s with any content, in groups. `label` is what's matched and inserted, `keywords` adds words to match, and `disabled` keeps an item in the list without letting it be chosen.",
+   "name": "Custom items"
+  },
+  {
+   "id": "input",
+   "text": "Render the input part as an `<input>` for a single line. It's a combobox with `aria-expanded`.",
+   "name": "Input"
+  },
+  {
+   "id": "positioning",
+   "text": "By default, the list opens below the trigger at the caret and flips to stay on screen. `side`, `align` and the offsets place it, and `anchor` positions it against another element.",
+   "name": "Positioning"
+  },
+  {
+   "id": "editor",
+   "text": "Pass `editor` to connect the menu to a field you render yourself, or to another editor. `textFieldAdapter()` makes one for a textarea or an input.",
+   "name": "Any editor"
+  }
+ ],
+ "waterfall": [
+  {
+   "id": "zoom",
+   "text": "`range` sets the stretch of time the axis shows, as `[start, end]`. Change it to zoom or pan: the bars and ticks follow, and a bar outside the range shrinks to its edge.",
+   "name": "Zoom"
+  }
+ ]
+}

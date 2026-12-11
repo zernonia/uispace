@@ -62,7 +62,7 @@
   [data-slot="tooltip-content"] {
     border: none;
     border-radius: calc(var(--ui-radius) - 2px);
-    background: linear-gradient(to bottom, color-mix(in oklab, var(--ui-foreground) 88%, var(--ui-background)), var(--ui-foreground));
+    background: var(--ui-foreground);
     color: var(--ui-background);
     box-shadow: var(--uv-shadow-md);
     transform-origin: var(--transform-origin, center bottom);
@@ -191,7 +191,7 @@
     }
 
     &[data-selected] {
-      background: linear-gradient(to bottom, color-mix(in oklab, var(--ui-primary) 86%, white), var(--ui-primary));
+      background: var(--ui-primary);
       box-shadow: 0 2px 6px -2px color-mix(in oklab, var(--ui-primary) 60%, transparent);
     }
   }
