@@ -3946,4 +3946,25 @@
       animation: none;
     }
   }
+
+  /* Photos in avatars and product shots: they cover their box, with its colour and initials
+     behind until the image loads. */
+  :is([data-slot="comment-thread-photo"], [data-slot="member-list-photo"], [data-slot="commit-list-photo"], [data-slot="product-card-image"]) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border-radius: inherit;
+    object-fit: cover;
+    pointer-events: none;
+  }
+
+  :is([data-slot="comment-thread-avatar"], [data-slot="member-list-avatar"], [data-slot="commit-list-avatar"]):has(> img) {
+    position: relative;
+    overflow: hidden;
+  }
+
+  [data-slot="product-card-shot"]:has(> img) > i {
+    display: none;
+  }
 }

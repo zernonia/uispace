@@ -15,7 +15,12 @@ import { createMemberList, type Member } from '@uiverse/core/member-list'
       <ul>
         @for (m of state().members; track m.id) {
           <li data-slot="member-list-member" [attr.data-removing]="m.removing ? '' : undefined" [style.--i]="m.i">
-            <span data-slot="member-list-avatar" aria-hidden="true" [style.--hue]="m.hue">{{ m.initials }}</span>
+            <span data-slot="member-list-avatar" aria-hidden="true" [style.--hue]="m.hue">
+              @if (m.avatar) {
+                <img data-slot="member-list-photo" alt draggable="false" loading="lazy" [attr.src]="m.avatar" />
+              }
+              {{ m.initials }}
+            </span>
             <span data-slot="member-list-who">
               <b>
                 {{ m.name }}

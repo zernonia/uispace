@@ -2,7 +2,7 @@
 // body that unfolds.
 import { define } from '../define'
 
-export interface Commit { id: string; sha: string; message: string; body?: string; author: string; time: string; day: string; checks?: 'pass' | 'fail' | 'running' }
+export interface Commit { id: string; sha: string; message: string; body?: string; author: string; time: string; day: string; checks?: 'pass' | 'fail' | 'running'; /** A photo of the author. */ avatar?: string }
 type Options = { commits: Commit[]; branch?: string; onCopy?: (e: { sha: string }) => void }
 
 export function createCommitList(options: Options) {

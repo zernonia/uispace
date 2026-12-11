@@ -31,7 +31,12 @@ export function MemberList(props: MemberListProps) {
       <ul>
         {state.members.map((m) => (
           <li key={m.id} data-slot="member-list-member" data-removing={m.removing ? '' : undefined} style={{ '--i': m.i } as CSSProperties}>
-            <span data-slot="member-list-avatar" aria-hidden="true" style={{ '--hue': m.hue } as CSSProperties}>{m.initials}</span>
+            <span data-slot="member-list-avatar" aria-hidden="true" style={{ '--hue': m.hue } as CSSProperties}>
+              {m.avatar ? (
+                <img data-slot="member-list-photo" alt="" draggable="false" loading="lazy" src={m.avatar} />
+              ) : null}
+              {m.initials}
+            </span>
             <span data-slot="member-list-who">
               <b>
                 {m.name}

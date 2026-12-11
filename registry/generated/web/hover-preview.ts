@@ -67,15 +67,31 @@ export class HoverPreviewElement extends HTMLElement {
     const n9 = document.createElement('div')
     n9.setAttribute('data-slot', "hover-preview-card")
     n9.setAttribute('aria-hidden', "true")
-    const n10 = document.createTextNode('')
+    const n10 = document.createComment('if')
+    const n10show = toggle(n10, () => {
+      const n11 = document.createElement('img')
+      n11.setAttribute('data-slot', "hover-preview-image")
+      n11.setAttribute('alt', "")
+      n11.setAttribute('draggable', "false")
+      n11.setAttribute('loading', "lazy")
+      return { nodes: [n11], update: () => {
+        attr(n11, 'src', state.current.image)
+      } }
+    }, undefined)
     n9.append(n10)
+    const n12 = document.createElement('span')
+    n12.setAttribute('data-slot', "hover-preview-label")
+    const n13 = document.createTextNode('')
+    n12.append(n13)
+    n9.append(n12)
     n0.append(n9)
     const update = () => {
       state = controller.getState()
       n2list(state.items)
       attr(n9, 'data-open', state.open ? '' : undefined)
       n9.style.setProperty('--preview-color', text(state.current.color))
-      n10.data = text(state.current.title)
+      n10show(Boolean(state.current.image))
+      n13.data = text(state.current.title)
     }
     update()
     this.replaceChildren(n0)

@@ -31,7 +31,12 @@
   {#each view.comments as c (c.id)}
     <li data-slot="comment-thread-item" style:--i={c.i}>
       <article data-slot="comment-thread-comment">
-        <span data-slot="comment-thread-avatar" aria-hidden="true" style:--hue={c.hue}>{c.initials}</span>
+        <span data-slot="comment-thread-avatar" aria-hidden="true" style:--hue={c.hue}>
+          {#if c.avatar}
+            <img data-slot="comment-thread-photo" alt="" draggable="false" loading="lazy" src={c.avatar} />
+          {/if}
+          {c.initials}
+        </span>
         <div data-slot="comment-thread-body">
           <p data-slot="comment-thread-meta"><b>{c.author}</b><time>{c.time}</time></p>
           <p data-slot="comment-thread-text">{c.text}</p>
@@ -48,7 +53,12 @@
           {#each c.replies as r (r.id)}
             <li data-slot="comment-thread-item" style:--i={r.i}>
               <article data-slot="comment-thread-comment">
-                <span data-slot="comment-thread-avatar" aria-hidden="true" style:--hue={r.hue}>{r.initials}</span>
+                <span data-slot="comment-thread-avatar" aria-hidden="true" style:--hue={r.hue}>
+                  {#if r.avatar}
+                    <img data-slot="comment-thread-photo" alt="" draggable="false" loading="lazy" src={r.avatar} />
+                  {/if}
+                  {r.initials}
+                </span>
                 <div data-slot="comment-thread-body">
                   <p data-slot="comment-thread-meta"><b>{r.author}</b><time>{r.time}</time></p>
                   <p data-slot="comment-thread-text">{r.text}</p>

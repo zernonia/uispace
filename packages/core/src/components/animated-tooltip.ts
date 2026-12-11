@@ -3,7 +3,7 @@
 import { store } from '../store'
 import { follow } from '../follow'
 
-export interface TooltipPerson { id: string; name: string; role: string; initials: string; color: string }
+export interface TooltipPerson { id: string; name: string; role: string; initials: string; color: string; image?: string }
 
 export function createAnimatedTooltip(options: { items: TooltipPerson[] }) {
   let root: HTMLElement | undefined

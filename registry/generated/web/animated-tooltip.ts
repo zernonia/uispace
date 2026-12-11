@@ -37,34 +37,47 @@ export class AnimatedTooltipElement extends HTMLElement {
       n2.setAttribute('data-slot', "animated-tooltip-item")
       n2.addEventListener('focus', () => controller.focusItem(person.id))
       n2.addEventListener('blur', () => controller.focusItem(null))
-      const n3 = document.createTextNode('')
-      n2.append(n3)
-      const n4 = document.createComment('if')
-      const n4show = toggle(n4, () => {
-        const n5 = document.createElement('span')
-        n5.setAttribute('data-slot', "animated-tooltip-card")
-        n5.setAttribute('role', "tooltip")
-        const n6 = document.createElement('b')
-        const n7 = document.createTextNode('')
-        n6.append(n7)
-        n5.append(n6)
-        const n8 = document.createElement('small')
-        const n9 = document.createTextNode('')
-        n8.append(n9)
-        n5.append(n8)
-        return { nodes: [n5], update: () => {
-          n7.data = text(person.name)
-          n9.data = text(person.role)
+      const n3 = document.createComment('if')
+      const n3show = toggle(n3, () => {
+        const n4 = document.createElement('img')
+        n4.setAttribute('data-slot', "animated-tooltip-image")
+        n4.setAttribute('alt', "")
+        n4.setAttribute('draggable', "false")
+        n4.setAttribute('loading', "lazy")
+        return { nodes: [n4], update: () => {
+          attr(n4, 'src', person.image)
         } }
       }, undefined)
-      n2.append(n4)
+      n2.append(n3)
+      const n5 = document.createTextNode('')
+      n2.append(n5)
+      const n6 = document.createComment('if')
+      const n6show = toggle(n6, () => {
+        const n7 = document.createElement('span')
+        n7.setAttribute('data-slot', "animated-tooltip-card")
+        n7.setAttribute('role', "tooltip")
+        const n8 = document.createElement('b')
+        const n9 = document.createTextNode('')
+        n8.append(n9)
+        n7.append(n8)
+        const n10 = document.createElement('small')
+        const n11 = document.createTextNode('')
+        n10.append(n11)
+        n7.append(n10)
+        return { nodes: [n7], update: () => {
+          n9.data = text(person.name)
+          n11.data = text(person.role)
+        } }
+      }, undefined)
+      n2.append(n6)
       const update = (next: any) => {
         person = next
         attr(n2, 'data-id', person.id)
         attr(n2, 'aria-label', person.name + ', ' + person.role)
         n2.style.setProperty('--person-color', text(person.color))
-        n3.data = text(person.initials)
-        n4show(Boolean(state.hovered === person.id))
+        n3show(Boolean(person.image))
+        n5.data = text(person.initials)
+        n6show(Boolean(state.hovered === person.id))
       }
       update(person)
       return { node: n2, update }

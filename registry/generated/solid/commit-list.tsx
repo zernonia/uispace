@@ -55,7 +55,12 @@ export function CommitList(props: CommitListProps) {
                         <pre data-slot="commit-list-body">{c$().body}</pre>
                       </Show>
                       <p data-slot="commit-list-meta">
-                        <span data-slot="commit-list-avatar" aria-hidden="true">{c$().initials}</span>
+                        <span data-slot="commit-list-avatar" aria-hidden="true">
+                          <Show when={c$().avatar}>
+                            <img data-slot="commit-list-photo" alt="" draggable="false" loading="lazy" src={c$().avatar} />
+                          </Show>
+                          {c$().initials}
+                        </span>
                         <b>{c$().author}</b>
                         {' committed '}
                         {c$().time}

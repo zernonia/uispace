@@ -40,33 +40,46 @@ export class CoverflowElement extends HTMLElement {
     const n2list = keyed(n2, (item: any) => item.id, (item: any) => {
       const n3 = document.createElement('div')
       n3.setAttribute('data-slot', "coverflow-item")
-      const n4 = document.createElement('span')
-      n4.setAttribute('data-slot', "coverflow-title")
-      const n5 = document.createTextNode('')
-      n4.append(n5)
+      const n4 = document.createComment('if')
+      const n4show = toggle(n4, () => {
+        const n5 = document.createElement('img')
+        n5.setAttribute('data-slot', "coverflow-image")
+        n5.setAttribute('alt', "")
+        n5.setAttribute('draggable', "false")
+        n5.setAttribute('loading', "lazy")
+        return { nodes: [n5], update: () => {
+          attr(n5, 'src', item.image)
+        } }
+      }, undefined)
       n3.append(n4)
+      const n6 = document.createElement('span')
+      n6.setAttribute('data-slot', "coverflow-title")
+      const n7 = document.createTextNode('')
+      n6.append(n7)
+      n3.append(n6)
       const update = (next: any) => {
         item = next
         attr(n3, 'data-id', item.id)
         attr(n3, 'aria-label', item.title)
         n3.style.setProperty('--coverflow-color', text(item.color))
-        n5.data = text(item.title)
+        n4show(Boolean(item.image))
+        n7.data = text(item.title)
       }
       update(item)
       return { node: n3, update }
     })
     n1.append(n2)
     n0.append(n1)
-    const n6 = document.createElement('p')
-    n6.setAttribute('data-slot', "coverflow-caption")
-    n6.setAttribute('aria-live', "polite")
-    const n7 = document.createTextNode('')
-    n6.append(n7)
-    n0.append(n6)
+    const n8 = document.createElement('p')
+    n8.setAttribute('data-slot', "coverflow-caption")
+    n8.setAttribute('aria-live', "polite")
+    const n9 = document.createTextNode('')
+    n8.append(n9)
+    n0.append(n8)
     const update = () => {
       state = controller.getState()
       n2list(state.items)
-      n7.data = text(state.current.title)
+      n9.data = text(state.current.title)
     }
     update()
     this.replaceChildren(n0)

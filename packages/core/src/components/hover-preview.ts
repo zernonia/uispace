@@ -3,7 +3,7 @@
 import { follow } from '../follow'
 import { store } from '../store'
 
-export interface PreviewItem { id: string; title: string; meta?: string; color?: string }
+export interface PreviewItem { id: string; title: string; meta?: string; color?: string; image?: string }
 export interface HoverPreviewState<T extends PreviewItem = PreviewItem> { items: T[]; active: T | null; open: boolean; current: T }
 
 export function createHoverPreview<T extends PreviewItem>(options: { items: T[] }) {

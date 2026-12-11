@@ -6,4 +6,4 @@
 
 </script>
 
-<ImageZoom src={zoomImage} alt={'A gradient poster with fine print'} zoom={4} />
+<ImageZoom src={zoomImage} alt={'Spices, baskets and dried flowers on a market stall'} zoom={4} />

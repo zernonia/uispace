@@ -57,7 +57,12 @@ export function ProductCard(props: ProductCardProps) {
         <div data-slot="product-card-strip" aria-hidden="true" style={{ '--shift': state().shift }}>
           <For each={state().colors} keyed={(c: any) => c.id}>
             {(c$: () => any) => (
-              <span data-slot="product-card-shot" style={{ '--hue': c$().hue }}><i></i></span>
+              <span data-slot="product-card-shot" style={{ '--hue': c$().hue }}>
+                <Show when={c$().image}>
+                  <img data-slot="product-card-image" alt="" draggable="false" loading="lazy" src={c$().image} />
+                </Show>
+                <i></i>
+              </span>
             )}
           </For>
         </div>

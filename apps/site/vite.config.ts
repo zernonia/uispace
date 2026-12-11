@@ -3,7 +3,7 @@
 // at build time, and every route is pre-rendered to its own HTML file for search engines.
 import { defineConfig, type Plugin } from 'vite'
 import { fileURLToPath } from 'node:url'
-import { readFileSync, writeFileSync, mkdirSync, readdirSync } from 'node:fs'
+import { readFileSync, writeFileSync, mkdirSync, readdirSync, existsSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import playground from '../playground/vite.config.ts'
 import { buildCatalog } from './catalog.mjs'
@@ -43,6 +43,8 @@ function site(): Plugin {
     },
     closeBundle() {
       const out = here('dist')
+      // Rollup calls this after a failed build too; leave the real error to be seen.
+      if (!existsSync(join(out, 'index.html'))) return
       const shell = readFileSync(join(out, 'index.html'), 'utf8')
       const variants = Object.values(docs).flatMap((d: any) => d.demos.map((v: any) => v.id))
       const routes = ['/', ...KINDS.map((k) => `/browse/${k.id}/`), ...catalog.map((c) => `/c/${c.slug}/`), ...[...catalog.map((c) => c.slug), ...variants].map((s) => `/preview/${s}/`), '/installation/', '/ai/', ...(PRO ? ['/pricing/'] : [])]

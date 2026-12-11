@@ -24,6 +24,7 @@ onBeforeUnmount(() => {
 <template>
   <div data-slot="animated-tooltip" ref="root">
     <button v-for="person in state.items" :key="person.id" type="button" data-slot="animated-tooltip-item" :data-id="person.id" :aria-label="person.name + ', ' + person.role" @focus="controller.focusItem(person.id)" @blur="controller.focusItem(null)" :style="{ '--person-color': person.color }">
+      <img v-if="person.image" data-slot="animated-tooltip-image" alt="" draggable="false" loading="lazy" :src="person.image" />
       {{ person.initials }}
       <span v-if="state.hovered === person.id" data-slot="animated-tooltip-card" role="tooltip"><b>{{ person.name }}</b><small>{{ person.role }}</small></span>
     </button>

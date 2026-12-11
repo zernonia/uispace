@@ -36,7 +36,12 @@ export function MemberList(props: MemberListProps) {
         <For each={state().members} keyed={(m: any) => m.id}>
           {(m$: () => any) => (
             <li data-slot="member-list-member" data-removing={m$().removing ? '' : undefined} style={{ '--i': m$().i }}>
-              <span data-slot="member-list-avatar" aria-hidden="true" style={{ '--hue': m$().hue }}>{m$().initials}</span>
+              <span data-slot="member-list-avatar" aria-hidden="true" style={{ '--hue': m$().hue }}>
+                <Show when={m$().avatar}>
+                  <img data-slot="member-list-photo" alt="" draggable="false" loading="lazy" src={m$().avatar} />
+                </Show>
+                {m$().initials}
+              </span>
               <span data-slot="member-list-who">
                 <b>
                   {m$().name}

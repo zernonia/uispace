@@ -39,90 +39,103 @@ export class SwipeDeckElement extends HTMLElement {
       const n3 = document.createElement('article')
       n3.setAttribute('data-slot', "swipe-deck-card")
       n3.setAttribute('data-card', "")
-      const n4 = document.createElement('span')
-      n4.style.display = 'contents'
-      const n4render = this.renderCard
-      const n4fallback = n4render ? undefined : (() => {
-        const n5 = document.createElement('h3')
-        n5.setAttribute('data-slot', "swipe-deck-card-title")
-        const n6 = document.createTextNode('')
-        n5.append(n6)
-        const n7 = document.createElement('p')
-        n7.setAttribute('data-slot', "swipe-deck-card-subtitle")
+      const n4 = document.createComment('if')
+      const n4show = toggle(n4, () => {
+        const n5 = document.createElement('img')
+        n5.setAttribute('data-slot', "swipe-deck-card-image")
+        n5.setAttribute('alt', "")
+        n5.setAttribute('draggable', "false")
+        n5.setAttribute('loading', "lazy")
+        return { nodes: [n5], update: () => {
+          attr(n5, 'src', item.image)
+        } }
+      }, undefined)
+      n3.append(n4)
+      const n6 = document.createElement('span')
+      n6.style.display = 'contents'
+      const n6render = this.renderCard
+      const n6fallback = n6render ? undefined : (() => {
+        const n7 = document.createElement('h3')
+        n7.setAttribute('data-slot', "swipe-deck-card-title")
         const n8 = document.createTextNode('')
         n7.append(n8)
-        n4.append(n5, n7)
+        const n9 = document.createElement('p')
+        n9.setAttribute('data-slot', "swipe-deck-card-subtitle")
+        const n10 = document.createTextNode('')
+        n9.append(n10)
+        n6.append(n7, n9)
         return () => {
-          n6.data = text(item.title)
-          n8.data = text(item.subtitle)
+          n8.data = text(item.title)
+          n10.data = text(item.subtitle)
         }
       })()
-      if (n4render) n4.append(...[n4render(item)].flat())
-      n3.append(n4)
+      if (n6render) n6.append(...[n6render(item)].flat())
+      n3.append(n6)
       const update = (next: any) => {
         item = next
         attr(n3, 'data-id', item.id)
         n3.style.setProperty('--swipe-deck-card-color', text(item.color))
-        n4fallback?.()
+        n4show(Boolean(item.image))
+        n6fallback?.()
       }
       update(item)
       return { node: n3, update }
     })
     n1.append(n2)
-    const n9 = document.createComment('if')
-    const n9show = toggle(n9, () => {
-      const n10 = document.createElement('p')
-      n10.setAttribute('data-slot', "swipe-deck-empty")
-      const n11 = document.createElement('span')
-      n11.style.display = 'contents'
-      const n11given = slotted(given, 'empty')
-      const n11render = n11given.length ? () => n11given : undefined
-      const n11fallback = n11render ? undefined : (() => {
-        const n12 = document.createTextNode("That’s every card.")
-        n11.append(n12)
+    const n11 = document.createComment('if')
+    const n11show = toggle(n11, () => {
+      const n12 = document.createElement('p')
+      n12.setAttribute('data-slot', "swipe-deck-empty")
+      const n13 = document.createElement('span')
+      n13.style.display = 'contents'
+      const n13given = slotted(given, 'empty')
+      const n13render = n13given.length ? () => n13given : undefined
+      const n13fallback = n13render ? undefined : (() => {
+        const n14 = document.createTextNode("That’s every card.")
+        n13.append(n14)
         return () => {
         }
       })()
-      if (n11render) n11.append(...[n11render()].flat())
-      n10.append(n11)
-      return { nodes: [n10], update: () => {
+      if (n13render) n13.append(...[n13render()].flat())
+      n12.append(n13)
+      return { nodes: [n12], update: () => {
       } }
     }, undefined)
-    n1.append(n9)
+    n1.append(n11)
     n0.append(n1)
-    const n13 = document.createElement('div')
-    n13.setAttribute('data-slot', "swipe-deck-actions")
-    const n14 = document.createElement('button')
-    n14.setAttribute('type', "button")
-    n14.setAttribute('data-slot', "button")
-    n14.addEventListener('click', () => controller.fling(-1))
-    const n15 = document.createTextNode("Nope")
-    n14.append(n15)
-    n13.append(n14)
+    const n15 = document.createElement('div')
+    n15.setAttribute('data-slot', "swipe-deck-actions")
     const n16 = document.createElement('button')
     n16.setAttribute('type', "button")
     n16.setAttribute('data-slot', "button")
-    n16.setAttribute('data-variant', "ghost")
-    n16.addEventListener('click', () => controller.undo())
-    const n17 = document.createTextNode("Undo")
+    n16.addEventListener('click', () => controller.fling(-1))
+    const n17 = document.createTextNode("Nope")
     n16.append(n17)
-    n13.append(n16)
+    n15.append(n16)
     const n18 = document.createElement('button')
     n18.setAttribute('type', "button")
     n18.setAttribute('data-slot', "button")
-    n18.setAttribute('data-variant', "solid")
-    n18.addEventListener('click', () => controller.fling(1))
-    const n19 = document.createTextNode("Like")
+    n18.setAttribute('data-variant', "ghost")
+    n18.addEventListener('click', () => controller.undo())
+    const n19 = document.createTextNode("Undo")
     n18.append(n19)
-    n13.append(n18)
-    n0.append(n13)
+    n15.append(n18)
+    const n20 = document.createElement('button')
+    n20.setAttribute('type', "button")
+    n20.setAttribute('data-slot', "button")
+    n20.setAttribute('data-variant', "solid")
+    n20.addEventListener('click', () => controller.fling(1))
+    const n21 = document.createTextNode("Like")
+    n20.append(n21)
+    n15.append(n20)
+    n0.append(n15)
     const update = () => {
       state = controller.getState()
       n2list(state.cards)
-      n9show(Boolean(state.cards.length === 0))
-      n14.toggleAttribute('disabled', Boolean(state.cards.length === 0))
-      n16.toggleAttribute('disabled', Boolean(!state.canUndo))
-      n18.toggleAttribute('disabled', Boolean(state.cards.length === 0))
+      n11show(Boolean(state.cards.length === 0))
+      n16.toggleAttribute('disabled', Boolean(state.cards.length === 0))
+      n18.toggleAttribute('disabled', Boolean(!state.canUndo))
+      n20.toggleAttribute('disabled', Boolean(state.cards.length === 0))
     }
     update()
     this.replaceChildren(n0)

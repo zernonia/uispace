@@ -1,7 +1,7 @@
 // A comment thread: likes that pop, and replies that unfold under their comment.
 import { define } from '../define'
 
-export interface ThreadComment { id: string; author: string; text: string; time: string; likes?: number; replies?: ThreadComment[] }
+export interface ThreadComment { id: string; author: string; text: string; time: string; likes?: number; replies?: ThreadComment[]; /** A photo of the author. */ avatar?: string }
 type Options = { comments: ThreadComment[]; onLike?: (e: { id: string; liked: boolean }) => void }
 
 const initials = (name: string) => name.split(/\s+/).map((w) => w[0]).join('').slice(0, 2).toUpperCase()
@@ -13,7 +13,7 @@ export function createCommentThread(options: Options) {
     view: (p, l) => {
       const one = (c: ThreadComment, i: number) => {
         const liked = l.liked.includes(c.id)
-        return { id: c.id, author: c.author, text: c.text, time: c.time, i, initials: initials(c.author), hue: `${(c.author.length * 47) % 360}`, liked, likes: (c.likes ?? 0) + (liked ? 1 : 0) }
+        return { id: c.id, author: c.author, avatar: c.avatar ?? '', text: c.text, time: c.time, i, initials: initials(c.author), hue: `${(c.author.length * 47) % 360}`, liked, likes: (c.likes ?? 0) + (liked ? 1 : 0) }
       }
       return {
         comments: (p.comments ?? []).map((c, i) => {

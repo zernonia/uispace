@@ -5,6 +5,6 @@ import { zoomImage } from '../items'
 
 export function Example() {
   return (
-    <ImageZoom src={zoomImage} alt={'A gradient poster with fine print'} />
+    <ImageZoom src={zoomImage} alt={'Spices, baskets and dried flowers on a market stall'} />
   )
 }

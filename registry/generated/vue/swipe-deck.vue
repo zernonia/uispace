@@ -29,6 +29,7 @@ onBeforeUnmount(() => {
   <div data-slot="swipe-deck">
     <div data-slot="swipe-deck-stack" ref="stack">
       <article v-for="item in state.cards" :key="item.id" data-slot="swipe-deck-card" data-card="" :data-id="item.id" :style="{ '--swipe-deck-card-color': item.color }">
+        <img v-if="item.image" data-slot="swipe-deck-card-image" alt="" draggable="false" loading="lazy" :src="item.image" />
         <slot name="card" :item="item">
           <h3 data-slot="swipe-deck-card-title">{{ item.title }}</h3>
           <p data-slot="swipe-deck-card-subtitle">{{ item.subtitle }}</p>

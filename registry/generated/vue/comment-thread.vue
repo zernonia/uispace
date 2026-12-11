@@ -27,7 +27,10 @@ onBeforeUnmount(() => {
   <ul data-slot="comment-thread" ref="root">
     <li v-for="c in state.comments" :key="c.id" data-slot="comment-thread-item" :style="{ '--i': c.i }">
       <article data-slot="comment-thread-comment">
-        <span data-slot="comment-thread-avatar" aria-hidden="true" :style="{ '--hue': c.hue }">{{ c.initials }}</span>
+        <span data-slot="comment-thread-avatar" aria-hidden="true" :style="{ '--hue': c.hue }">
+          <img v-if="c.avatar" data-slot="comment-thread-photo" alt="" draggable="false" loading="lazy" :src="c.avatar" />
+          {{ c.initials }}
+        </span>
         <div data-slot="comment-thread-body">
           <p data-slot="comment-thread-meta"><b>{{ c.author }}</b><time>{{ c.time }}</time></p>
           <p data-slot="comment-thread-text">{{ c.text }}</p>
@@ -40,7 +43,10 @@ onBeforeUnmount(() => {
       <ul v-if="c.open" data-slot="comment-thread-replies">
         <li v-for="r in c.replies" :key="r.id" data-slot="comment-thread-item" :style="{ '--i': r.i }">
           <article data-slot="comment-thread-comment">
-            <span data-slot="comment-thread-avatar" aria-hidden="true" :style="{ '--hue': r.hue }">{{ r.initials }}</span>
+            <span data-slot="comment-thread-avatar" aria-hidden="true" :style="{ '--hue': r.hue }">
+              <img v-if="r.avatar" data-slot="comment-thread-photo" alt="" draggable="false" loading="lazy" :src="r.avatar" />
+              {{ r.initials }}
+            </span>
             <div data-slot="comment-thread-body">
               <p data-slot="comment-thread-meta"><b>{{ r.author }}</b><time>{{ r.time }}</time></p>
               <p data-slot="comment-thread-text">{{ r.text }}</p>

@@ -37,6 +37,9 @@ export function SwipeDeck(props: SwipeDeckProps) {
         <For each={state().cards} keyed={(item: any) => item.id}>
           {(item$: () => any) => (
             <article data-slot="swipe-deck-card" data-card="" data-id={item$().id} style={{ '--swipe-deck-card-color': item$().color }}>
+              <Show when={item$().image}>
+                <img data-slot="swipe-deck-card-image" alt="" draggable="false" loading="lazy" src={item$().image} />
+              </Show>
               {props.renderCard ? props.renderCard(item$()) : (
                 <>
                   <h3 data-slot="swipe-deck-card-title">{item$().title}</h3>

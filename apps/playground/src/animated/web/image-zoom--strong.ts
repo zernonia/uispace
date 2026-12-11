@@ -8,7 +8,7 @@ export function mount(root: HTMLElement) {
   const el = document.createElement('uv-image-zoom') as ImageZoomElement
   const apply = () => {
     el.src = zoomImage
-    el.alt = 'A gradient poster with fine print'
+    el.alt = 'Spices, baskets and dried flowers on a market stall'
     el.zoom = 4
   }
   apply()

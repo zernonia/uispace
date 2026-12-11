@@ -84,7 +84,7 @@ export const knobs: Record<string, () => Record<string, unknown>> = {
   'hero-terminal': () => { return { "badge": 'v1.0 is out', "title": 'Motion-first components for every framework', "subtitle": 'One install, six frameworks. Springs, gestures and physics that feel the same everywhere.', "command": 'npx uiverse add pricing-toggle' } },
   'hero-waitlist': () => { return { "heading": 'Motion that ships to every framework', "subheading": 'uiverse adds new blocks and templates every month. Join the list for early access and launch pricing.', "badge": 'Templates are coming in January', "count": 2418, "avatars": ['MC', 'JW', 'PN', 'KM', 'AL'] } },
   'hover-preview': () => { return { "items": projects } },
-  'image-zoom': () => { return { "src": zoomImage, "alt": 'A gradient poster with fine print' } },
+  'image-zoom': () => { return { "src": zoomImage, "alt": 'Spices, baskets and dried flowers on a market stall' } },
   'inbox-split': () => { return { "mails": mails } },
   'integrations-grid': () => { return { "title": 'Works with your stack', "subtitle": 'Connect the tools your team already uses.', "items": integrations } },
   'invite-form': () => { return { "domain": 'tally.studio' } },

@@ -29,7 +29,12 @@ export function CommentThread(props: CommentThreadProps) {
       {state.comments.map((c) => (
         <li key={c.id} data-slot="comment-thread-item" style={{ '--i': c.i } as CSSProperties}>
           <article data-slot="comment-thread-comment">
-            <span data-slot="comment-thread-avatar" aria-hidden="true" style={{ '--hue': c.hue } as CSSProperties}>{c.initials}</span>
+            <span data-slot="comment-thread-avatar" aria-hidden="true" style={{ '--hue': c.hue } as CSSProperties}>
+              {c.avatar ? (
+                <img data-slot="comment-thread-photo" alt="" draggable="false" loading="lazy" src={c.avatar} />
+              ) : null}
+              {c.initials}
+            </span>
             <div data-slot="comment-thread-body">
               <p data-slot="comment-thread-meta"><b>{c.author}</b><time>{c.time}</time></p>
               <p data-slot="comment-thread-text">{c.text}</p>
@@ -46,7 +51,12 @@ export function CommentThread(props: CommentThreadProps) {
               {c.replies.map((r) => (
                 <li key={r.id} data-slot="comment-thread-item" style={{ '--i': r.i } as CSSProperties}>
                   <article data-slot="comment-thread-comment">
-                    <span data-slot="comment-thread-avatar" aria-hidden="true" style={{ '--hue': r.hue } as CSSProperties}>{r.initials}</span>
+                    <span data-slot="comment-thread-avatar" aria-hidden="true" style={{ '--hue': r.hue } as CSSProperties}>
+                      {r.avatar ? (
+                        <img data-slot="comment-thread-photo" alt="" draggable="false" loading="lazy" src={r.avatar} />
+                      ) : null}
+                      {r.initials}
+                    </span>
                     <div data-slot="comment-thread-body">
                       <p data-slot="comment-thread-meta"><b>{r.author}</b><time>{r.time}</time></p>
                       <p data-slot="comment-thread-text">{r.text}</p>

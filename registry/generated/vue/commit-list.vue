@@ -42,7 +42,10 @@ onBeforeUnmount(() => {
             </p>
             <pre v-if="c.open" data-slot="commit-list-body">{{ c.body }}</pre>
             <p data-slot="commit-list-meta">
-              <span data-slot="commit-list-avatar" aria-hidden="true">{{ c.initials }}</span>
+              <span data-slot="commit-list-avatar" aria-hidden="true">
+                <img v-if="c.avatar" data-slot="commit-list-photo" alt="" draggable="false" loading="lazy" :src="c.avatar" />
+                {{ c.initials }}
+              </span>
               <b>{{ c.author }}</b>
                committed 
               {{ c.time }}

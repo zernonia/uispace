@@ -20,5 +20,5 @@ export default defineComponent({
         el('span', { 'data-slot': 'image-zoom-level' }, [text('state.zoom'), '×']),
       ])),
   ]),
-  demo: { imports: ['zoomImage'], props: { src: 'zoomImage', alt: "'A gradient poster with fine print'" } },
+  demo: { imports: ['zoomImage'], props: { src: 'zoomImage', alt: "'Spices, baskets and dried flowers on a market stall'" } },
 })

@@ -52,7 +52,12 @@
                 <pre data-slot="commit-list-body">{c.body}</pre>
               {/if}
               <p data-slot="commit-list-meta">
-                <span data-slot="commit-list-avatar" aria-hidden="true">{c.initials}</span>
+                <span data-slot="commit-list-avatar" aria-hidden="true">
+                  {#if c.avatar}
+                    <img data-slot="commit-list-photo" alt="" draggable="false" loading="lazy" src={c.avatar} />
+                  {/if}
+                  {c.initials}
+                </span>
                 <b>{c.author}</b>
                  committed 
                 {c.time}

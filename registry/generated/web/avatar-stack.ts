@@ -43,34 +43,47 @@ export class AvatarStackElement extends HTMLElement {
       const n2 = document.createElement('span')
       n2.setAttribute('data-slot', "avatar-stack-item")
       n2.setAttribute('role', "img")
-      const n3 = document.createTextNode('')
+      const n3 = document.createComment('if')
+      const n3show = toggle(n3, () => {
+        const n4 = document.createElement('img')
+        n4.setAttribute('data-slot', "avatar-stack-image")
+        n4.setAttribute('alt', "")
+        n4.setAttribute('draggable', "false")
+        n4.setAttribute('loading', "lazy")
+        return { nodes: [n4], update: () => {
+          attr(n4, 'src', person.src)
+        } }
+      }, undefined)
       n2.append(n3)
+      const n5 = document.createTextNode('')
+      n2.append(n5)
       const update = (next: any) => {
         person = next
         attr(n2, 'title', person.name)
         attr(n2, 'aria-label', person.name)
         n2.style.setProperty('--avatar-color', text(person.color))
-        n3.data = text(person.initials)
+        n3show(Boolean(person.src))
+        n5.data = text(person.initials)
       }
       update(person)
       return { node: n2, update }
     })
     n0.append(n1)
-    const n4 = document.createComment('if')
-    const n4show = toggle(n4, () => {
-      const n5 = document.createElement('span')
-      n5.setAttribute('data-slot', "avatar-stack-more")
-      const n6 = document.createTextNode('')
-      n5.append(n6)
-      return { nodes: [n5], update: () => {
-        n6.data = text(state.moreLabel)
+    const n6 = document.createComment('if')
+    const n6show = toggle(n6, () => {
+      const n7 = document.createElement('span')
+      n7.setAttribute('data-slot', "avatar-stack-more")
+      const n8 = document.createTextNode('')
+      n7.append(n8)
+      return { nodes: [n7], update: () => {
+        n8.data = text(state.moreLabel)
       } }
     }, undefined)
-    n0.append(n4)
+    n0.append(n6)
     const update = () => {
       state = controller.getState()
       n1list(state.shown)
-      n4show(Boolean(state.more > 0))
+      n6show(Boolean(state.more > 0))
     }
     update()
     this.replaceChildren(n0)

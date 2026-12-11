@@ -2,7 +2,7 @@
 // when saved, and Add to cart turns into a tick.
 import { define } from '../define'
 
-export interface ProductColor { name: string; hue: number }
+export interface ProductColor { name: string; hue: number; /** A photo of the product in this colour. */ image?: string }
 type Options = { name: string; price: number; compareAt?: number; currency?: string; colors: ProductColor[]; sizes?: string[]; rating?: number; reviews?: number; badge?: string; onAdd?: (e: { color: string; size: string }) => void }
 
 export function createProductCard(options: Options) {

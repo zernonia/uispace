@@ -1,14 +1,15 @@
+import { P, photo, faceN } from './photos'
 import type { SwipeDeckItem } from '@uiverse/core/swipe-deck'
 import type { AppScreen } from '@uiverse/core/blocks/hero-product'
 import type { ShowcaseItem } from '@uiverse/core/blocks/features-showcase'
 import type { BentoCard } from '@uiverse/core/blocks/bento-product'
 
 export const trips: SwipeDeckItem[] = [
-  { id: 'kyoto', title: 'Kyoto', subtitle: 'Temples and tea houses', color: 'oklch(0.5 0.17 25)' },
-  { id: 'lisbon', title: 'Lisbon', subtitle: 'Tiles, trams, pastéis', color: 'oklch(0.6 0.14 230)' },
-  { id: 'marrakesh', title: 'Marrakesh', subtitle: 'Souks and riads', color: 'oklch(0.5 0.15 60)' },
-  { id: 'reykjavik', title: 'Reykjavík', subtitle: 'Hot springs, long light', color: 'oklch(0.58 0.12 190)' },
-  { id: 'oaxaca', title: 'Oaxaca', subtitle: 'Mole and mezcal', color: 'oklch(0.55 0.17 330)' },
+  { id: 'kyoto', title: 'Kyoto', subtitle: 'Temples and tea houses', color: 'oklch(0.5 0.17 25)', image: photo(P.kyoto, 640, 860) },
+  { id: 'lisbon', title: 'Lisbon', subtitle: 'Tiles, trams, pastéis', color: 'oklch(0.6 0.14 230)', image: photo(P.lisbon, 640, 860) },
+  { id: 'marrakesh', title: 'Marrakesh', subtitle: 'Souks and riads', color: 'oklch(0.5 0.15 60)', image: photo(P.marrakesh, 640, 860) },
+  { id: 'reykjavik', title: 'Reykjavík', subtitle: 'Hot springs, long light', color: 'oklch(0.58 0.12 190)', image: photo(P.vik, 640, 860) },
+  { id: 'oaxaca', title: 'Oaxaca', subtitle: 'Mole and mezcal', color: 'oklch(0.55 0.17 330)', image: photo(P.oaxaca, 640, 860) },
 ]
 
 export const describe = (e: { item: SwipeDeckItem; dir: 1 | -1 }) => `${e.dir > 0 ? 'Liked' : 'Passed on'} ${e.item.title}`
@@ -16,12 +17,12 @@ export const describe = (e: { item: SwipeDeckItem; dir: 1 | -1 }) => `${e.dir > 
 import type { LightboxItem } from '@uiverse/core/lightbox'
 
 export const photos: LightboxItem[] = [
-  { id: 'dunes', title: 'Dunes at dawn', color: 'oklch(0.72 0.13 65)' },
-  { id: 'fjord', title: 'Fjord', color: 'oklch(0.55 0.1 220)' },
-  { id: 'moss', title: 'Moss forest', color: 'oklch(0.58 0.12 145)' },
-  { id: 'lava', title: 'Lava field', color: 'oklch(0.5 0.17 30)' },
-  { id: 'glacier', title: 'Glacier', color: 'oklch(0.78 0.07 210)' },
-  { id: 'lavender', title: 'Lavender rows', color: 'oklch(0.6 0.13 300)' },
+  { id: 'dunes', title: 'Dunes at dawn', color: 'oklch(0.72 0.13 65)', src: photo(P.dunes, 1200, 900) },
+  { id: 'fjord', title: 'Fjord', color: 'oklch(0.55 0.1 220)', src: photo(P.fjord, 1200, 900) },
+  { id: 'moss', title: 'Moss forest', color: 'oklch(0.58 0.12 145)', src: photo(P.moss, 1200, 900) },
+  { id: 'lava', title: 'Lava field', color: 'oklch(0.5 0.17 30)', src: photo(P.lava, 1200, 900) },
+  { id: 'glacier', title: 'Glacier', color: 'oklch(0.78 0.07 210)', src: photo(P.glacier, 1200, 900) },
+  { id: 'lavender', title: 'Lavender rows', color: 'oklch(0.6 0.13 300)', src: photo(P.lavender, 1200, 900) },
 ]
 
 export const SNAPS = [0, 0.4, 0.92]
@@ -66,13 +67,13 @@ export const features = [
   { id: 'tests', title: 'Real-mouse tests', body: 'Every gesture, every framework.' },
 ]
 export const covers = [
-  { id: 'dawn', title: 'Dawn', color: 'oklch(0.72 0.14 60)' },
-  { id: 'tide', title: 'Tide', color: 'oklch(0.6 0.12 220)' },
-  { id: 'fern', title: 'Fern', color: 'oklch(0.5 0.13 150)' },
-  { id: 'ember', title: 'Ember', color: 'oklch(0.58 0.18 30)' },
-  { id: 'dusk', title: 'Dusk', color: 'oklch(0.5 0.15 300)' },
-  { id: 'frost', title: 'Frost', color: 'oklch(0.8 0.06 210)' },
-  { id: 'moss', title: 'Moss', color: 'oklch(0.5 0.09 130)' },
+  { id: 'dawn', title: 'Dawn', color: 'oklch(0.72 0.14 60)', image: photo(P.dawn, 480, 480) },
+  { id: 'tide', title: 'Tide', color: 'oklch(0.6 0.12 220)', image: photo(P.shore, 480, 480) },
+  { id: 'fern', title: 'Fern', color: 'oklch(0.5 0.13 150)', image: photo(P.fern, 480, 480) },
+  { id: 'ember', title: 'Ember', color: 'oklch(0.58 0.18 30)', image: photo(P.ember, 480, 480) },
+  { id: 'dusk', title: 'Dusk', color: 'oklch(0.5 0.15 300)', image: photo(P.dusk, 480, 480) },
+  { id: 'frost', title: 'Frost', color: 'oklch(0.8 0.06 210)', image: photo(P.frost, 480, 480) },
+  { id: 'moss', title: 'Moss', color: 'oklch(0.5 0.09 130)', image: photo(P.moss, 480, 480) },
 ]
 export const frameworks = ['React', 'Vue', 'Svelte', 'Solid', 'Angular', 'Web Components']
 export const lines = ['Motion that feels native, in every framework.', 'Write it once. Ship it six ways.']
@@ -80,13 +81,13 @@ export const nextLine = (l: string) => lines[(lines.indexOf(l) + 1) % lines.leng
 
 export const phrases = ['Build once.', 'Ship to React, Vue and Svelte.', 'Solid, Angular, Web Components too.']
 export const people = [
-  { id: 'ada', name: 'Ada Lovelace', color: 'oklch(0.5 0.16 25)' },
-  { id: 'alan', name: 'Alan Turing', color: 'oklch(0.6 0.13 220)' },
-  { id: 'grace', name: 'Grace Hopper', color: 'oklch(0.5 0.14 150)' },
-  { id: 'linus', name: 'Linus Torvalds', color: 'oklch(0.5 0.15 70)' },
-  { id: 'margaret', name: 'Margaret Hamilton', color: 'oklch(0.55 0.15 300)' },
-  { id: 'dennis', name: 'Dennis Ritchie', color: 'oklch(0.58 0.1 260)' },
-  { id: 'barbara', name: 'Barbara Liskov', color: 'oklch(0.6 0.12 340)' },
+  { id: 'ada', name: 'Ada Lovelace', color: 'oklch(0.5 0.16 25)', src: faceN(0) },
+  { id: 'alan', name: 'Alan Turing', color: 'oklch(0.6 0.13 220)', src: faceN(1) },
+  { id: 'grace', name: 'Grace Hopper', color: 'oklch(0.5 0.14 150)', src: faceN(2) },
+  { id: 'linus', name: 'Linus Torvalds', color: 'oklch(0.5 0.15 70)', src: faceN(3) },
+  { id: 'margaret', name: 'Margaret Hamilton', color: 'oklch(0.55 0.15 300)', src: faceN(4) },
+  { id: 'dennis', name: 'Dennis Ritchie', color: 'oklch(0.58 0.1 260)', src: faceN(5) },
+  { id: 'barbara', name: 'Barbara Liskov', color: 'oklch(0.6 0.12 340)', src: faceN(6) },
 ]
 export const stepsList = [
   { id: 'account', label: 'Account' },
@@ -108,10 +109,10 @@ export const tracksList = [
   { id: 'outro', label: 'Outro' },
 ]
 export const projects = [
-  { id: 'aurora', title: 'Aurora', meta: 'WebGL · 2026', color: 'oklch(0.6 0.16 280)' },
-  { id: 'deck', title: 'Swipe deck', meta: 'Gestures · 2026', color: 'oklch(0.5 0.16 25)' },
-  { id: 'globe', title: 'Globe', meta: 'WebGL · 2026', color: 'oklch(0.6 0.12 210)' },
-  { id: 'dock', title: 'Dock', meta: 'Motion · 2026', color: 'oklch(0.7 0.14 80)' },
+  { id: 'aurora', title: 'Aurora', meta: 'WebGL · 2026', color: 'oklch(0.6 0.16 280)', image: photo(P.aurora, 560, 380) },
+  { id: 'deck', title: 'Swipe deck', meta: 'Gestures · 2026', color: 'oklch(0.5 0.16 25)', image: photo(P.kyoto, 560, 380) },
+  { id: 'globe', title: 'Globe', meta: 'WebGL · 2026', color: 'oklch(0.6 0.12 210)', image: photo(P.earth, 560, 380) },
+  { id: 'dock', title: 'Dock', meta: 'Motion · 2026', color: 'oklch(0.7 0.14 80)', image: photo(P.fjord, 560, 380) },
 ]
 export const actions = [
   { id: 'note', label: 'New note', icon: '✎' },
@@ -240,10 +241,10 @@ export const limelightItems = [
   { id: 'profile', label: 'Profile', icon: '◯' },
 ]
 export const tooltipPeople = [
-  { id: 'p1', name: 'Zernonia', role: 'Creator', initials: 'ZN', color: 'oklch(0.5 0.17 290)' },
-  { id: 'p2', name: 'Ava Lim', role: 'Design', initials: 'AL', color: 'oklch(0.5 0.16 25)' },
-  { id: 'p3', name: 'Kai Chen', role: 'Engineering', initials: 'KC', color: 'oklch(0.5 0.13 200)' },
-  { id: 'p4', name: 'Mia Tan', role: 'Product', initials: 'MT', color: 'oklch(0.5 0.14 140)' },
+  { id: 'p1', name: 'Zernonia', role: 'Creator', initials: 'ZN', color: 'oklch(0.5 0.17 290)', image: faceN(7) },
+  { id: 'p2', name: 'Ava Lim', role: 'Design', initials: 'AL', color: 'oklch(0.5 0.16 25)', image: faceN(8) },
+  { id: 'p3', name: 'Kai Chen', role: 'Engineering', initials: 'KC', color: 'oklch(0.5 0.13 200)', image: faceN(9) },
+  { id: 'p4', name: 'Mia Tan', role: 'Product', initials: 'MT', color: 'oklch(0.5 0.14 140)', image: faceN(10) },
 ]
 export const pinItems = [
   { id: 'p-a', title: 'Launch checklist', meta: 'Edited 2h ago', pinned: true },
@@ -257,7 +258,7 @@ export const dataEntries = [
   { id: 'd3', label: 'License key', value: 'UV-7Q2K-91XP', copyable: true },
   { id: 'd4', label: 'Frameworks', value: '6' },
 ]
-export const zoomImage = 'data:image/svg+xml,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 260"><defs><pattern id="g" width="10" height="10" patternUnits="userSpaceOnUse"><circle cx="5" cy="5" r="1.2" fill="rgba(255,255,255,.35)"/></pattern></defs><rect width="400" height="260" fill="#6d5ce8"/><rect width="400" height="260" fill="url(#g)"/><circle cx="300" cy="80" r="44" fill="rgba(255,255,255,.85)"/><path d="M0 210 Q100 150 200 200 T400 180 V260 H0Z" fill="rgba(20,15,40,.55)"/><text x="24" y="60" font-family="sans-serif" font-size="30" font-weight="700" fill="#fff">uiverse</text><text x="24" y="84" font-family="sans-serif" font-size="11" fill="rgba(255,255,255,.85)">hover to magnify the fine print</text></svg>`)
+export const zoomImage = photo(P.souk, 1400, 900)
 
 // ---------------------------------------------------------------- batch 3
 // A short, soft chord as a WAV made on the fly (no audio file to ship).
@@ -597,11 +598,11 @@ export const notices: Notice[] = [
   { id: 'n4', kind: 'comment', title: 'Jonas replied in #motion', text: 'Springs feel right at 380ms now.', time: 'Yesterday' },
 ]
 export const thread: ThreadComment[] = [
-  { id: 'c1', author: 'Maya Chen', text: 'The sheet now carries the fling into the spring. Try flicking it closed from halfway.', time: '2h', likes: 12, replies: [
-    { id: 'c1a', author: 'Jonas Weber', text: 'Feels native on iOS. Rubber-banding past the top is lovely.', time: '1h', likes: 4 },
-    { id: 'c1b', author: 'Priya Nair', text: 'Checked with reduced motion: it snaps without the bounce. 👍', time: '48m', likes: 2 },
+  { id: 'c1', author: 'Maya Chen', avatar: faceN(2, 96), text: 'The sheet now carries the fling into the spring. Try flicking it closed from halfway.', time: '2h', likes: 12, replies: [
+    { id: 'c1a', author: 'Jonas Weber', avatar: faceN(3, 96), text: 'Feels native on iOS. Rubber-banding past the top is lovely.', time: '1h', likes: 4 },
+    { id: 'c1b', author: 'Priya Nair', avatar: faceN(4, 96), text: 'Checked with reduced motion: it snaps without the bounce. 👍', time: '48m', likes: 2 },
   ] },
-  { id: 'c2', author: 'Kofi Mensah', text: 'Can we get the same fling on the swipe deck?', time: '35m', likes: 3 },
+  { id: 'c2', author: 'Kofi Mensah', avatar: faceN(5, 96), text: 'Can we get the same fling on the swipe deck?', time: '35m', likes: 3 },
 ]
 export const shortcuts: ShortcutGroup[] = [
   { id: 'nav', label: 'Navigation', items: [{ keys: ['⌘', 'K'], label: 'Open the command menu' }, { keys: ['G', 'I'], label: 'Go to inbox' }, { keys: ['G', 'P'], label: 'Go to projects' }] },
@@ -673,10 +674,10 @@ export const onboarding: OnboardingTask[] = [
   { id: 'ship', title: 'Ship it', text: 'Deploy and check it on a phone with reduced motion on and off.', action: 'Shipped' },
 ]
 export const members: Member[] = [
-  { id: 'u1', name: 'Ada Lovelace', email: 'ada@tally.studio', role: 'owner', you: true },
-  { id: 'u2', name: 'Kofi Mensah', email: 'kofi@tally.studio', role: 'admin' },
-  { id: 'u3', name: 'Priya Nair', email: 'priya@tally.studio', role: 'member' },
-  { id: 'u4', name: 'Jonas Weber', email: 'jonas@tally.studio', role: 'viewer' },
+  { id: 'u1', name: 'Ada Lovelace', avatar: faceN(0, 96), email: 'ada@tally.studio', role: 'owner', you: true },
+  { id: 'u2', name: 'Kofi Mensah', avatar: faceN(5, 96), email: 'kofi@tally.studio', role: 'admin' },
+  { id: 'u3', name: 'Priya Nair', avatar: faceN(4, 96), email: 'priya@tally.studio', role: 'member' },
+  { id: 'u4', name: 'Jonas Weber', avatar: faceN(3, 96), email: 'jonas@tally.studio', role: 'viewer' },
 ]
 export const usage: Usage[] = [
   { id: 'req', label: 'API requests', used: 742000, limit: 1000000 },
@@ -699,7 +700,7 @@ export const cart: OrderLine[] = [
   { id: 'o2', name: 'Merino crew socks', variant: 'Pack of 3', price: 24, qty: 2, hue: 30 },
   { id: 'o3', name: 'Field cap', variant: 'Sand', price: 32, qty: 1, hue: 70 },
 ]
-export const shoeColors: ProductColor[] = [{ name: 'Moss', hue: 150 }, { name: 'Ember', hue: 30 }, { name: 'Tide', hue: 220 }, { name: 'Dusk', hue: 300 }]
+export const shoeColors: ProductColor[] = [{ name: 'Ember', hue: 25, image: photo(P.sneakerRed, 640, 480) }, { name: 'Cloud', hue: 220, image: photo(P.sneakerWhite, 640, 480) }, { name: 'Pastel', hue: 300, image: photo(P.sneakerPastel, 640, 480) }]
 let noticeN = 0
 const FRESH = [{ kind: 'comment', title: 'Kofi commented on Pricing page', time: 'now' }, { kind: 'deploy', title: 'Preview ready for #412', time: 'now' }, { kind: 'mention', title: 'Maya mentioned you in Launch', time: 'now' }] as const
 export const pushNotice = (items: Notice[]): Notice[] => [{ id: `fresh${noticeN}`, unread: true, ...FRESH[noticeN++ % FRESH.length] }, ...items]
@@ -721,10 +722,10 @@ export const services: Service[] = [
   { id: 'hooks', name: 'Webhooks', days: days(6, [40, 44]) },
 ]
 export const commits: Commit[] = [
-  { id: 'k1', sha: 'a91f3c2e7b4d', message: 'Sheet: carry release velocity into the spring', body: 'Flicks now settle with the speed of the hand.\nReduced motion snaps without the bounce.', author: 'Maya Chen', time: '2 hours ago', day: 'Dec 9, 2026', checks: 'pass' },
-  { id: 'k2', sha: '4c0d81f9ae22', message: 'Theme: -webkit-backface-visibility for flip cards', author: 'Jonas Weber', time: '5 hours ago', day: 'Dec 9, 2026', checks: 'running' },
-  { id: 'k3', sha: 'e7b2219d03c5', message: 'Angular: name controller types for declaration emit', body: 'TS2742 on every new component; export ./define from core.', author: 'Priya Nair', time: 'yesterday', day: 'Dec 8, 2026', checks: 'fail' },
-  { id: 'k4', sha: '0f5aa6b318de', message: 'Site: block and template cards are screenshots', author: 'Kofi Mensah', time: 'yesterday', day: 'Dec 8, 2026', checks: 'pass' },
+  { id: 'k1', sha: 'a91f3c2e7b4d', message: 'Sheet: carry release velocity into the spring', body: 'Flicks now settle with the speed of the hand.\nReduced motion snaps without the bounce.', author: 'Maya Chen', avatar: faceN(2, 64), time: '2 hours ago', day: 'Dec 9, 2026', checks: 'pass' },
+  { id: 'k2', sha: '4c0d81f9ae22', message: 'Theme: -webkit-backface-visibility for flip cards', author: 'Jonas Weber', avatar: faceN(3, 64), time: '5 hours ago', day: 'Dec 9, 2026', checks: 'running' },
+  { id: 'k3', sha: 'e7b2219d03c5', message: 'Angular: name controller types for declaration emit', body: 'TS2742 on every new component; export ./define from core.', author: 'Priya Nair', avatar: faceN(4, 64), time: 'yesterday', day: 'Dec 8, 2026', checks: 'fail' },
+  { id: 'k4', sha: '0f5aa6b318de', message: 'Site: block and template cards are screenshots', author: 'Kofi Mensah', avatar: faceN(5, 64), time: 'yesterday', day: 'Dec 8, 2026', checks: 'pass' },
 ]
 export const stages: Stage[] = [{ id: 'clone', name: 'Clone', seconds: 2 }, { id: 'install', name: 'Install', seconds: 6 }, { id: 'build', name: 'Build', seconds: 9 }, { id: 'test', name: 'Test', seconds: 7, fails: true }, { id: 'deploy', name: 'Deploy', seconds: 4 }]
 export const peers: Peer[] = [{ id: 'p1', name: 'Maya', hue: 300 }, { id: 'p2', name: 'Kofi', hue: 160 }, { id: 'p3', name: 'Priya', hue: 40 }]

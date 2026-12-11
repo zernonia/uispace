@@ -7,7 +7,7 @@ import { zoomImage } from '../items'
   selector: 'demo-image-zoom--strong',
   imports: [ImageZoom],
   template: `
-    <uv-image-zoom [src]="zoomImage" [alt]="'A gradient poster with fine print'" [zoom]="4"></uv-image-zoom>
+    <uv-image-zoom [src]="zoomImage" [alt]="'Spices, baskets and dried flowers on a market stall'" [zoom]="4"></uv-image-zoom>
   `,
 })
 export class Example {

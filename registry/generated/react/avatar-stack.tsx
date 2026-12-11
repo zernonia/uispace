@@ -24,7 +24,12 @@ export function AvatarStack(props: AvatarStackProps) {
   return (
     <div data-slot="avatar-stack" ref={root}>
       {state.shown.map((person) => (
-        <span key={person.id} data-slot="avatar-stack-item" role="img" title={person.name} aria-label={person.name} style={{ '--avatar-color': person.color } as CSSProperties}>{person.initials}</span>
+        <span key={person.id} data-slot="avatar-stack-item" role="img" title={person.name} aria-label={person.name} style={{ '--avatar-color': person.color } as CSSProperties}>
+          {person.src ? (
+            <img data-slot="avatar-stack-image" alt="" draggable="false" loading="lazy" src={person.src} />
+          ) : null}
+          {person.initials}
+        </span>
       ))}
       {state.more > 0 ? (
         <span data-slot="avatar-stack-more">{state.moreLabel}</span>

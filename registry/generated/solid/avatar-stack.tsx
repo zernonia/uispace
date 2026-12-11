@@ -32,7 +32,12 @@ export function AvatarStack(props: AvatarStackProps) {
     <div data-slot="avatar-stack" ref={root}>
       <For each={state().shown} keyed={(person: any) => person.id}>
         {(person$: () => any) => (
-          <span data-slot="avatar-stack-item" role="img" title={person$().name} aria-label={person$().name} style={{ '--avatar-color': person$().color }}>{person$().initials}</span>
+          <span data-slot="avatar-stack-item" role="img" title={person$().name} aria-label={person$().name} style={{ '--avatar-color': person$().color }}>
+            <Show when={person$().src}>
+              <img data-slot="avatar-stack-image" alt="" draggable="false" loading="lazy" src={person$().src} />
+            </Show>
+            {person$().initials}
+          </span>
         )}
       </For>
       <Show when={state().more > 0}>

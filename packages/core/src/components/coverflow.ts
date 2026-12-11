@@ -9,6 +9,8 @@ export interface CoverflowItem {
   id: string
   title: string
   color?: string
+  /** A cover image; the colour shows until it loads. */
+  image?: string
 }
 
 export interface CoverflowState<T extends CoverflowItem = CoverflowItem> {

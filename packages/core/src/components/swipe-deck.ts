@@ -11,6 +11,8 @@ export interface SwipeDeckItem {
   title?: string
   subtitle?: string
   color?: string
+  /** A photo filling the card; the title sits over it. */
+  image?: string
 }
 
 export interface SwipeDeckSwipe<T extends SwipeDeckItem = SwipeDeckItem> {

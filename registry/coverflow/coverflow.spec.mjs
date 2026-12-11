@@ -1,4 +1,4 @@
-import { defineComponent, el, text, each } from '../spec.mjs'
+import { defineComponent, el, text, each, when } from '../spec.mjs'
 
 export default defineComponent({
   name: 'Coverflow',
@@ -13,6 +13,7 @@ export default defineComponent({
     el('div', { 'data-slot': 'coverflow-stage' }, [
       each('item', 'state.items', 'item.id',
         el('div', { 'data-slot': 'coverflow-item', ':data-id': 'item.id', ':aria-label': 'item.title', '--coverflow-color': 'item.color' }, [
+          when('item.image', el('img', { 'data-slot': 'coverflow-image', ':src': 'item.image', alt: '', draggable: 'false', loading: 'lazy' })),
           el('span', { 'data-slot': 'coverflow-title' }, [text('item.title')]),
         ])),
     ]),

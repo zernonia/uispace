@@ -39,7 +39,12 @@ export function HoverPreview(props: HoverPreviewProps) {
           )}
         </For>
       </ul>
-      <div data-slot="hover-preview-card" aria-hidden="true" data-open={state().open ? '' : undefined} style={{ '--preview-color': state().current.color }}>{state().current.title}</div>
+      <div data-slot="hover-preview-card" aria-hidden="true" data-open={state().open ? '' : undefined} style={{ '--preview-color': state().current.color }}>
+        <Show when={state().current.image}>
+          <img data-slot="hover-preview-image" alt="" draggable="false" loading="lazy" src={state().current.image} />
+        </Show>
+        <span data-slot="hover-preview-label">{state().current.title}</span>
+      </div>
     </div>
   )
 }

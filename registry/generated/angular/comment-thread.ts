@@ -14,7 +14,12 @@ import { createCommentThread, type ThreadComment } from '@uiverse/core/comment-t
       @for (c of state().comments; track c.id) {
         <li data-slot="comment-thread-item" [style.--i]="c.i">
           <article data-slot="comment-thread-comment">
-            <span data-slot="comment-thread-avatar" aria-hidden="true" [style.--hue]="c.hue">{{ c.initials }}</span>
+            <span data-slot="comment-thread-avatar" aria-hidden="true" [style.--hue]="c.hue">
+              @if (c.avatar) {
+                <img data-slot="comment-thread-photo" alt draggable="false" loading="lazy" [attr.src]="c.avatar" />
+              }
+              {{ c.initials }}
+            </span>
             <div data-slot="comment-thread-body">
               <p data-slot="comment-thread-meta"><b>{{ c.author }}</b><time>{{ c.time }}</time></p>
               <p data-slot="comment-thread-text">{{ c.text }}</p>
@@ -31,7 +36,12 @@ import { createCommentThread, type ThreadComment } from '@uiverse/core/comment-t
               @for (r of c.replies; track r.id) {
                 <li data-slot="comment-thread-item" [style.--i]="r.i">
                   <article data-slot="comment-thread-comment">
-                    <span data-slot="comment-thread-avatar" aria-hidden="true" [style.--hue]="r.hue">{{ r.initials }}</span>
+                    <span data-slot="comment-thread-avatar" aria-hidden="true" [style.--hue]="r.hue">
+                      @if (r.avatar) {
+                        <img data-slot="comment-thread-photo" alt draggable="false" loading="lazy" [attr.src]="r.avatar" />
+                      }
+                      {{ r.initials }}
+                    </span>
                     <div data-slot="comment-thread-body">
                       <p data-slot="comment-thread-meta"><b>{{ r.author }}</b><time>{{ r.time }}</time></p>
                       <p data-slot="comment-thread-text">{{ r.text }}</p>

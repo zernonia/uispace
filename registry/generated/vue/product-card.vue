@@ -43,7 +43,10 @@ onBeforeUnmount(() => {
   <article data-slot="product-card" ref="root" :style="{ '--hue': state.hue }">
     <div data-slot="product-card-media">
       <div data-slot="product-card-strip" aria-hidden="true" :style="{ '--shift': state.shift }">
-        <span v-for="c in state.colors" :key="c.id" data-slot="product-card-shot" :style="{ '--hue': c.hue }"><i></i></span>
+        <span v-for="c in state.colors" :key="c.id" data-slot="product-card-shot" :style="{ '--hue': c.hue }">
+          <img v-if="c.image" data-slot="product-card-image" alt="" draggable="false" loading="lazy" :src="c.image" />
+          <i></i>
+        </span>
       </div>
       <span v-if="state.badge" data-slot="product-card-badge">{{ state.badge }}</span>
       <button type="button" data-slot="product-card-save" :aria-label="state.saveLabel" :aria-pressed="state.saved ? 'true' : 'false'" @click="controller.save()"></button>

@@ -1575,10 +1575,43 @@
     pointer-events: auto;
     transition-delay: calc(var(--i, 0) * 40ms);
   }
+
+  /* Photos: an optional image fills the card or avatar; its colour shows until it loads, and
+     text over a photo gets a soft shadow so it stays readable. */
+  :is([data-slot="swipe-deck-card-image"], [data-slot="coverflow-image"], [data-slot="hover-preview-image"], [data-slot="avatar-stack-image"], [data-slot="animated-tooltip-image"]) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border-radius: inherit;
+    object-fit: cover;
+    pointer-events: none;
+    user-select: none;
+  }
+
+  :is([data-slot="swipe-deck-card"], [data-slot="coverflow-item"], [data-slot="hover-preview-card"]):has(> img) {
+    overflow: hidden;
+
+    & > :not(img) {
+      position: relative;
+      text-shadow: 0 1px 2px rgb(0 0 0 / 0.45), 0 2px 16px rgb(0 0 0 / 0.4);
+    }
+  }
+
+  [data-slot="avatar-stack-item"]:has(> img) {
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* The tooltip sits outside its avatar, so the avatar can't clip; the photo stays under it. */
+  [data-slot="animated-tooltip-item"] > [data-slot="animated-tooltip-image"] {
+    z-index: 0;
+  }
 }
 
 @property --ring-angle {
   syntax: "<angle>";
   inherits: true;
   initial-value: 0deg;
+
 }

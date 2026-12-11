@@ -2,7 +2,7 @@
 // someone and undo it for a few seconds.
 import { define } from '../define'
 
-export interface Member { id: string; name: string; email: string; role: 'owner' | 'admin' | 'member' | 'viewer'; you?: boolean }
+export interface Member { id: string; name: string; email: string; role: 'owner' | 'admin' | 'member' | 'viewer'; you?: boolean; /** A photo of the member. */ avatar?: string }
 type Options = { members: Member[]; onRoleChange?: (e: { id: string; role: string }) => void; onRemove?: (e: { id: string }) => void }
 const initials = (name: string) => name.split(/\s+/).map((w) => w[0]).join('').slice(0, 2).toUpperCase()
 

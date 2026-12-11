@@ -45,7 +45,12 @@ export function ProductCard(props: ProductCardProps) {
       <div data-slot="product-card-media">
         <div data-slot="product-card-strip" aria-hidden="true" style={{ '--shift': state.shift } as CSSProperties}>
           {state.colors.map((c) => (
-            <span key={c.id} data-slot="product-card-shot" style={{ '--hue': c.hue } as CSSProperties}><i></i></span>
+            <span key={c.id} data-slot="product-card-shot" style={{ '--hue': c.hue } as CSSProperties}>
+              {c.image ? (
+                <img data-slot="product-card-image" alt="" draggable="false" loading="lazy" src={c.image} />
+              ) : null}
+              <i></i>
+            </span>
           ))}
         </div>
         {state.badge ? (

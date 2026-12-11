@@ -29,7 +29,10 @@ onBeforeUnmount(() => {
     <header data-slot="member-list-head"><h3>Members</h3><small>{{ state.count }}</small></header>
     <ul>
       <li v-for="m in state.members" :key="m.id" data-slot="member-list-member" :data-removing="m.removing ? '' : undefined" :style="{ '--i': m.i }">
-        <span data-slot="member-list-avatar" aria-hidden="true" :style="{ '--hue': m.hue }">{{ m.initials }}</span>
+        <span data-slot="member-list-avatar" aria-hidden="true" :style="{ '--hue': m.hue }">
+          <img v-if="m.avatar" data-slot="member-list-photo" alt="" draggable="false" loading="lazy" :src="m.avatar" />
+          {{ m.initials }}
+        </span>
         <span data-slot="member-list-who">
           <b>{{ m.name }}<small v-if="m.you"> (you)</small></b>
           <small>{{ m.email }}</small>

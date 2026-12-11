@@ -14,7 +14,12 @@ import { createProductCard, type ProductColor } from '@uiverse/core/product-card
       <div data-slot="product-card-media">
         <div data-slot="product-card-strip" aria-hidden="true" [style.--shift]="state().shift">
           @for (c of state().colors; track c.id) {
-            <span data-slot="product-card-shot" [style.--hue]="c.hue"><i></i></span>
+            <span data-slot="product-card-shot" [style.--hue]="c.hue">
+              @if (c.image) {
+                <img data-slot="product-card-image" alt draggable="false" loading="lazy" [attr.src]="c.image" />
+              }
+              <i></i>
+            </span>
           }
         </div>
         @if (state().badge) {
