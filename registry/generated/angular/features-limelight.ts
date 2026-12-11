@@ -1,0 +1,69 @@
+// Generated from registry/features-limelight/features-limelight.spec.mjs: edit the spec, then run `pnpm generate`.
+// Features under a limelight nav: pick one and its card swaps in, its line revealed word by word.
+
+import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
+import { NgTemplateOutlet } from '@angular/common'
+import { createFeaturesLimelight, type LimelightFeature } from '@uiverse/core/blocks/features-limelight'
+import { LimelightNav } from './limelight-nav'
+import { TextReveal } from './text-reveal'
+
+@Component({
+  selector: 'uv-features-limelight',
+  imports: [NgTemplateOutlet, LimelightNav, TextReveal],
+  host: { style: 'display: contents' },
+  template: `
+    <section data-slot="features-limelight" data-block [attr.data-visible]="state().visible ? '' : undefined">
+      @if (state().heading) {
+        <header data-slot="block-head">
+          <h2>{{ state().heading }}</h2>
+          <p>{{ state().subheading }}</p>
+        </header>
+      }
+      <uv-limelight-nav [items]="state().items" [value]="state().value" (valueChange)="controller.pick($event.value)"></uv-limelight-nav>
+      <article data-slot="features-limelight-card" aria-live="polite">
+        <div>
+          <h3>{{ state().title }}</h3>
+          <uv-text-reveal by="word" [text]="state().text"></uv-text-reveal>
+          <ul>
+            @for (x of state().points; track x.id) {
+              <li>{{ x.t }}</li>
+            }
+          </ul>
+        </div>
+        @if (state().image) {
+          <img alt decoding="async" [attr.src]="state().image" />
+        }
+      </article>
+    </section>
+  `,
+})
+export class FeaturesLimelight {
+  readonly heading = input<string>()
+  readonly subheading = input<string>()
+  readonly features = input.required<LimelightFeature[]>()
+  readonly value = input<string>()
+  readonly change = output<{ id: string }>()
+
+  protected readonly controller = createFeaturesLimelight({
+    heading: undefined,
+    subheading: undefined,
+    features: [] as LimelightFeature[],
+    value: undefined,
+    onChange: (event) => this.change.emit(event),
+  })
+  protected readonly state = signal(this.controller.getState())
+
+  constructor() {
+    const unsubscribe = this.controller.subscribe(() => this.state.set(this.controller.getState()))
+    const host: HTMLElement = inject(ElementRef).nativeElement
+    effect(() => this.controller.setHeading(this.heading()))
+    effect(() => this.controller.setSubheading(this.subheading()))
+    effect(() => this.controller.setFeatures(this.features()))
+    effect(() => this.controller.setValue(this.value()))
+    afterNextRender(() => this.controller.mount(host.querySelector<HTMLElement>('[data-slot="features-limelight"]')!))
+    inject(DestroyRef).onDestroy(() => {
+      unsubscribe()
+      this.controller.destroy()
+    })
+  }
+}

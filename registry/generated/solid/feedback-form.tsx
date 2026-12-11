@@ -1,0 +1,66 @@
+// Generated from registry/feedback-form/feedback-form.spec.mjs: edit the spec, then run `pnpm generate`.
+// A feedback form: five faces for how it felt, topics, a note and Send; it thanks you once sent.
+import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
+import type { JSX } from '@solidjs/web'
+import { createFeedbackForm, type ToggleOption } from '@uiverse/core/blocks/feedback-form'
+import { ToggleGroup } from './toggle-group'
+
+export interface FeedbackFormProps {
+  heading?: string
+  subheading?: string
+  topics: ToggleOption[]
+  onSend?: (event: { mood: number; topics: string[]; note: string }) => void
+}
+
+export function FeedbackForm(props: FeedbackFormProps) {
+  const controller = createFeedbackForm({
+    heading: props.heading,
+    subheading: props.subheading,
+    topics: props.topics,
+    onSend: (event) => props.onSend?.(event),
+  })
+  const [state, setState] = createSignal(controller.getState())
+  const unsubscribe = controller.subscribe(() => setState(controller.getState()))
+  let root!: HTMLElementTagNameMap['section']
+
+  createEffect(() => props.heading, (value) => controller.setHeading(value))
+  createEffect(() => props.subheading, (value) => controller.setSubheading(value))
+  createEffect(() => props.topics, (value) => controller.setTopics(value))
+  onSettled(() => {
+    controller.mount(root)
+    return () => {
+      unsubscribe()
+      controller.destroy()
+    }
+  })
+
+  return (
+    <section data-slot="feedback-form" data-block="" ref={root} data-visible={state().visible ? '' : undefined}>
+      <Show when={state().heading}>
+        <header data-slot="block-head"><h2>{state().heading}</h2><p>{state().subheading}</p></header>
+      </Show>
+      <div data-slot="feedback-form-card">
+        <Show when={state().sent} fallback={<form>
+          <p data-slot="feedback-form-label">{'How was it? '}<small>{state().moodText}</small></p>
+          <div data-slot="feedback-form-moods" role="radiogroup" aria-label="How was it?">
+            <For each={state().moods} keyed={(m: any) => m.id}>
+              {(m$: () => any) => (
+                <button type="button" role="radio" aria-checked={m$().on ? 'true' : 'false'} aria-label={m$().label} onClick={() => controller.mood(m$().i)}>{m$().e}</button>
+              )}
+            </For>
+          </div>
+          <p data-slot="feedback-form-label">What about?</p>
+          <ToggleGroup items={state().topics} value={state().picked} multiple={true} onValueChange={($event) => controller.topics($event.value)} />
+          <textarea data-slot="textarea" name="note" placeholder="Anything else? (optional)" aria-label="Note"></textarea>
+          <button type="submit" data-slot="button" disabled={!state().canSend}>Send feedback</button>
+        </form>}>
+          <div data-slot="feedback-form-thanks" role="status">
+            <b>Thank you!</b>
+            <p>We read every note.</p>
+            <button type="button" data-slot="button" data-variant="outline" onClick={() => controller.again()}>Send another</button>
+          </div>
+        </Show>
+      </div>
+    </section>
+  )
+}

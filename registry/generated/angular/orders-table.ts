@@ -1,0 +1,68 @@
+// Generated from registry/orders-table/orders-table.spec.mjs: edit the spec, then run `pnpm generate`.
+// Orders: a sortable table narrowed by a status filter and a search, with counts per status.
+
+import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
+import { NgTemplateOutlet } from '@angular/common'
+import { createOrdersTable, type OrderRow } from '@uiverse/core/blocks/orders-table'
+import { ExpandingSearch } from './expanding-search'
+import { NativeSelect } from './native-select'
+import { DataTable } from './data-table'
+
+@Component({
+  selector: 'uv-orders-table',
+  imports: [NgTemplateOutlet, ExpandingSearch, NativeSelect, DataTable],
+  host: { style: 'display: contents' },
+  template: `
+    <section data-slot="orders-table" data-block [attr.data-visible]="state().visible ? '' : undefined">
+      @if (state().heading) {
+        <header data-slot="block-head">
+          <h2>{{ state().heading }}</h2>
+          <p>{{ state().subheading }}</p>
+        </header>
+      }
+      <div data-slot="orders-table-bar">
+        <ul>
+          @for (c of state().counts; track c.id) {
+            <li>
+              <button type="button" [attr.aria-pressed]="c.on ? 'true' : 'false'" (click)="controller.status(c.id)">{{ c.label }}<b>{{ c.n }}</b></button>
+            </li>
+          }
+        </ul>
+        <div>
+          <uv-expanding-search (query)="controller.search($event.query)"></uv-expanding-search>
+          <uv-native-select [options]="state().options" [value]="state().status" (valueChange)="controller.status($event.value)"></uv-native-select>
+        </div>
+      </div>
+      <uv-data-table [columns]="state().columns" [rows]="state().rows"></uv-data-table>
+      <p data-slot="block-note" aria-live="polite">{{ state().shown }}</p>
+    </section>
+  `,
+})
+export class OrdersTable {
+  readonly heading = input<string>()
+  readonly subheading = input<string>()
+  readonly orders = input.required<OrderRow[]>()
+  readonly currency = input<string>()
+
+  protected readonly controller = createOrdersTable({
+    heading: undefined,
+    subheading: undefined,
+    orders: [] as OrderRow[],
+    currency: undefined,
+  })
+  protected readonly state = signal(this.controller.getState())
+
+  constructor() {
+    const unsubscribe = this.controller.subscribe(() => this.state.set(this.controller.getState()))
+    const host: HTMLElement = inject(ElementRef).nativeElement
+    effect(() => this.controller.setHeading(this.heading()))
+    effect(() => this.controller.setSubheading(this.subheading()))
+    effect(() => this.controller.setOrders(this.orders()))
+    effect(() => this.controller.setCurrency(this.currency()))
+    afterNextRender(() => this.controller.mount(host.querySelector<HTMLElement>('[data-slot="orders-table"]')!))
+    inject(DestroyRef).onDestroy(() => {
+      unsubscribe()
+      this.controller.destroy()
+    })
+  }
+}

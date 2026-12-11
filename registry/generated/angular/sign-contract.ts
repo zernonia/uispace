@@ -1,0 +1,77 @@
+// Generated from registry/sign-contract/sign-contract.spec.mjs: edit the spec, then run `pnpm generate`.
+// Sign a contract: read the terms, sign the pad (Sign waits for a signature) and it is marked signed.
+
+import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
+import { NgTemplateOutlet } from '@angular/common'
+import { createSignContract } from '@uiverse/core/blocks/sign-contract'
+import { Status } from './status'
+import { Steps } from './steps'
+import { SignaturePad } from './signature-pad'
+
+@Component({
+  selector: 'uv-sign-contract',
+  imports: [NgTemplateOutlet, Status, Steps, SignaturePad],
+  host: { style: 'display: contents' },
+  template: `
+    <section data-slot="sign-contract" data-block [attr.data-visible]="state().visible ? '' : undefined">
+      @if (state().heading) {
+        <header data-slot="block-head">
+          <h2>{{ state().heading }}</h2>
+          <p>{{ state().subheading }}</p>
+        </header>
+      }
+      <article data-slot="sign-contract-card">
+        <header>
+          <h3>{{ state().title }}</h3>
+          <uv-status [status]="state().status" [label]="state().statusLabel"></uv-status>
+        </header>
+        <uv-steps [items]="state().steps" [current]="state().current"></uv-steps>
+        <ol data-slot="sign-contract-terms">
+          @for (t of state().terms; track t.id) {
+            <li>{{ t.t }}</li>
+          }
+        </ol>
+        <div data-slot="sign-contract-pad" [attr.data-signed]="state().signed ? '' : undefined">
+          <uv-signature-pad (change)="controller.drawn($event.empty)"></uv-signature-pad>
+          <small>Sign as {{ state().signer }}</small>
+        </div>
+        <div data-slot="block-actions">
+          <button type="button" data-slot="button" [disabled]="!state().canSign" (click)="controller.sign()">{{ state().signed ? 'Signed' : 'Sign' }}</button>
+        </div>
+      </article>
+    </section>
+  `,
+})
+export class SignContract {
+  readonly heading = input<string>()
+  readonly subheading = input<string>()
+  readonly title = input.required<string>()
+  readonly terms = input<string[]>()
+  readonly signer = input<string>()
+  readonly sign = output<{ name: string }>()
+
+  protected readonly controller = createSignContract({
+    heading: undefined,
+    subheading: undefined,
+    title: undefined as unknown as string,
+    terms: undefined,
+    signer: undefined,
+    onSign: (event) => this.sign.emit(event),
+  })
+  protected readonly state = signal(this.controller.getState())
+
+  constructor() {
+    const unsubscribe = this.controller.subscribe(() => this.state.set(this.controller.getState()))
+    const host: HTMLElement = inject(ElementRef).nativeElement
+    effect(() => this.controller.setHeading(this.heading()))
+    effect(() => this.controller.setSubheading(this.subheading()))
+    effect(() => this.controller.setTitle(this.title()))
+    effect(() => this.controller.setTerms(this.terms()))
+    effect(() => this.controller.setSigner(this.signer()))
+    afterNextRender(() => this.controller.mount(host.querySelector<HTMLElement>('[data-slot="sign-contract"]')!))
+    inject(DestroyRef).onDestroy(() => {
+      unsubscribe()
+      this.controller.destroy()
+    })
+  }
+}

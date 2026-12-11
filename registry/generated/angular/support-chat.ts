@@ -1,0 +1,74 @@
+// Generated from registry/support-chat/support-chat.spec.mjs: edit the spec, then run `pnpm generate`.
+// Support chat: who is online, the conversation, and quick replies that send themselves.
+
+import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
+import { NgTemplateOutlet } from '@angular/common'
+import { createSupportChat, type ChatMessage, type Avatar } from '@uiverse/core/blocks/support-chat'
+import { AvatarStack } from './avatar-stack'
+import { Status } from './status'
+import { Chat } from './chat'
+
+@Component({
+  selector: 'uv-support-chat',
+  imports: [NgTemplateOutlet, AvatarStack, Status, Chat],
+  host: { style: 'display: contents' },
+  template: `
+    <section data-slot="support-chat" data-block [attr.data-visible]="state().visible ? '' : undefined">
+      @if (state().heading) {
+        <header data-slot="block-head">
+          <h2>{{ state().heading }}</h2>
+          <p>{{ state().subheading }}</p>
+        </header>
+      }
+      <div data-slot="support-chat-card">
+        <header>
+          <uv-avatar-stack [items]="state().agents" [max]="3"></uv-avatar-stack>
+          <div><b>Support</b><small>{{ state().reply }}</small></div>
+          <uv-status status="online" label="Online"></uv-status>
+        </header>
+        <uv-chat [messages]="state().messages" [typing]="state().typing" (send)="controller.send($event.text)"></uv-chat>
+        <div data-slot="support-chat-quick">
+          @for (x of state().quick; track x.id) {
+            <button type="button" (click)="controller.send(x.q)">{{ x.q }}</button>
+          }
+        </div>
+      </div>
+    </section>
+  `,
+})
+export class SupportChat {
+  readonly heading = input<string>()
+  readonly subheading = input<string>()
+  readonly messages = input.required<ChatMessage[]>()
+  readonly agents = input.required<Avatar[]>()
+  readonly quick = input<string[]>()
+  readonly answers = input<Record<string, string>>()
+  readonly send = output<{ text: string }>()
+
+  protected readonly controller = createSupportChat({
+    heading: undefined,
+    subheading: undefined,
+    messages: [] as ChatMessage[],
+    agents: [] as Avatar[],
+    quick: undefined,
+    answers: undefined,
+    onSend: (event) => this.send.emit(event),
+  })
+  protected readonly state = signal(this.controller.getState())
+
+  constructor() {
+    const unsubscribe = this.controller.subscribe(() => this.state.set(this.controller.getState()))
+    const host: HTMLElement = inject(ElementRef).nativeElement
+    effect(() => this.controller.setHeading(this.heading()))
+    effect(() => this.controller.setSubheading(this.subheading()))
+    effect(() => this.controller.setMessages(this.messages()))
+    effect(() => this.controller.setAgents(this.agents()))
+    effect(() => this.controller.setQuick(this.quick()))
+    effect(() => this.controller.setAnswers(this.answers()))
+    afterNextRender(() => this.controller.mount(host.querySelector<HTMLElement>('[data-slot="support-chat"]')!))
+    inject(DestroyRef).onDestroy(() => {
+      unsubscribe()
+      this.controller.destroy()
+    })
+  }
+}

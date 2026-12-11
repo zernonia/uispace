@@ -1,0 +1,71 @@
+// Generated from registry/roadmap-vote/roadmap-vote.spec.mjs: edit the spec, then run `pnpm generate`.
+// A roadmap you rank: drag features into your order, see where each stands, and save your vote.
+
+import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
+import { NgTemplateOutlet } from '@angular/common'
+import { createRoadmapVote, type SortableItem, type Step } from '@uiverse/core/blocks/roadmap-vote'
+import { SortableList } from './sortable-list'
+import { Steps } from './steps'
+
+@Component({
+  selector: 'uv-roadmap-vote',
+  imports: [NgTemplateOutlet, SortableList, Steps],
+  host: { style: 'display: contents' },
+  template: `
+    <section data-slot="roadmap-vote" data-block [attr.data-visible]="state().visible ? '' : undefined">
+      @if (state().heading) {
+        <header data-slot="block-head">
+          <h2>{{ state().heading }}</h2>
+          <p>{{ state().subheading }}</p>
+        </header>
+      }
+      <div data-slot="roadmap-vote-grid">
+        <article data-slot="block-panel" data-panel="rank">
+          <header data-slot="block-panel-head"><h3>Drag to rank</h3></header>
+          <uv-sortable-list [items]="state().items" (reorder)="controller.reorder($event.items)"></uv-sortable-list>
+          <div data-slot="block-actions">
+            <small aria-live="polite">{{ state().top }}</small>
+            <button type="button" data-slot="button" [disabled]="!state().changed || state().saved" (click)="controller.save()">{{ state().saveLabel }}</button>
+          </div>
+        </article>
+        <article data-slot="block-panel" data-panel="stage">
+          <header data-slot="block-panel-head"><h3>Where we are</h3></header>
+          <uv-steps [items]="state().stages" [current]="state().stage"></uv-steps>
+        </article>
+      </div>
+    </section>
+  `,
+})
+export class RoadmapVote {
+  readonly heading = input<string>()
+  readonly subheading = input<string>()
+  readonly items = input.required<SortableItem[]>()
+  readonly stages = input.required<Step[]>()
+  readonly stage = input<number>()
+  readonly reorder = output<{ ids: string[] }>()
+
+  protected readonly controller = createRoadmapVote({
+    heading: undefined,
+    subheading: undefined,
+    items: [] as SortableItem[],
+    stages: [] as Step[],
+    stage: undefined,
+    onReorder: (event) => this.reorder.emit(event),
+  })
+  protected readonly state = signal(this.controller.getState())
+
+  constructor() {
+    const unsubscribe = this.controller.subscribe(() => this.state.set(this.controller.getState()))
+    const host: HTMLElement = inject(ElementRef).nativeElement
+    effect(() => this.controller.setHeading(this.heading()))
+    effect(() => this.controller.setSubheading(this.subheading()))
+    effect(() => this.controller.setItems(this.items()))
+    effect(() => this.controller.setStages(this.stages()))
+    effect(() => this.controller.setStage(this.stage()))
+    afterNextRender(() => this.controller.mount(host.querySelector<HTMLElement>('[data-slot="roadmap-vote"]')!))
+    inject(DestroyRef).onDestroy(() => {
+      unsubscribe()
+      this.controller.destroy()
+    })
+  }
+}

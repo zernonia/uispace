@@ -1,0 +1,74 @@
+// Generated from registry/release-checklist/release-checklist.spec.mjs: edit the spec, then run `pnpm generate`.
+// A release checklist: tick the steps, and Release opens up once every one is done.
+
+import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
+import { NgTemplateOutlet } from '@angular/common'
+import { createReleaseChecklist, type Todo } from '@uiverse/core/blocks/release-checklist'
+import { ProgressRing } from './progress-ring'
+import { RelativeTime } from './relative-time'
+import { TodoCheck } from './todo-check'
+
+@Component({
+  selector: 'uv-release-checklist',
+  imports: [NgTemplateOutlet, ProgressRing, RelativeTime, TodoCheck],
+  host: { style: 'display: contents' },
+  template: `
+    <section data-slot="release-checklist" data-block [attr.data-visible]="state().visible ? '' : undefined">
+      @if (state().heading) {
+        <header data-slot="block-head">
+          <h2>{{ state().heading }}</h2>
+          <p>{{ state().subheading }}</p>
+        </header>
+      }
+      <div data-slot="release-checklist-card" [attr.data-released]="state().released ? '' : undefined">
+        <header>
+          <uv-progress-ring [value]="state().percent"></uv-progress-ring>
+          <div>
+            <b>{{ state().version }}</b>
+            <small>{{ state().doneText }}</small>
+          </div>
+          <small data-slot="release-checklist-last">
+            {{ state().lastLabel }}
+
+            <uv-relative-time [date]="state().last"></uv-relative-time>
+          </small>
+        </header>
+        <uv-todo-check [items]="state().items" (toggle)="controller.toggle($event.item.id, $event.done)"></uv-todo-check>
+        <button type="button" data-slot="button" [disabled]="!state().ready" (click)="controller.release()">{{ state().buttonLabel }}</button>
+      </div>
+    </section>
+  `,
+})
+export class ReleaseChecklist {
+  readonly heading = input<string>()
+  readonly subheading = input<string>()
+  readonly version = input.required<string>()
+  readonly items = input.required<Todo[]>()
+  readonly last = input<string>()
+  readonly release = output<{ version: string }>()
+
+  protected readonly controller = createReleaseChecklist({
+    heading: undefined,
+    subheading: undefined,
+    version: undefined as unknown as string,
+    items: [] as Todo[],
+    last: undefined,
+    onRelease: (event) => this.release.emit(event),
+  })
+  protected readonly state = signal(this.controller.getState())
+
+  constructor() {
+    const unsubscribe = this.controller.subscribe(() => this.state.set(this.controller.getState()))
+    const host: HTMLElement = inject(ElementRef).nativeElement
+    effect(() => this.controller.setHeading(this.heading()))
+    effect(() => this.controller.setSubheading(this.subheading()))
+    effect(() => this.controller.setVersion(this.version()))
+    effect(() => this.controller.setItems(this.items()))
+    effect(() => this.controller.setLast(this.last()))
+    afterNextRender(() => this.controller.mount(host.querySelector<HTMLElement>('[data-slot="release-checklist"]')!))
+    inject(DestroyRef).onDestroy(() => {
+      unsubscribe()
+      this.controller.destroy()
+    })
+  }
+}

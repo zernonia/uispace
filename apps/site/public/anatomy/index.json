@@ -79,6 +79,11 @@
   "h": 400,
   "hash": "2bc8d6e74fc1dc76"
  },
+ "box-plot-chart": {
+  "w": 767,
+  "h": 400,
+  "hash": "085320f3933c7e55"
+ },
  "breadcrumb": {
   "w": 808,
   "h": 176,
@@ -93,6 +98,11 @@
   "w": 602,
   "h": 400,
   "hash": "fcb6a13739ba7522"
+ },
+ "candlestick-chart": {
+  "w": 798,
+  "h": 391,
+  "hash": "5cf153210b0f0c5f"
  },
  "card": {
   "w": 835,
@@ -168,6 +178,11 @@
   "w": 762,
   "h": 400,
   "hash": "3e46af865aefdac8"
+ },
+ "composed-chart": {
+  "w": 740,
+  "h": 400,
+  "hash": "6e9a8c8b58964c07"
  },
  "confetti": {
   "w": 624,
@@ -534,6 +549,11 @@
   "h": 249,
   "hash": "18e3c3ac4b521d8e"
  },
+ "pyramid-chart": {
+  "w": 721,
+  "h": 400,
+  "hash": "8ba0411dbdd43c65"
+ },
  "qr-code": {
   "w": 523,
   "h": 368,
@@ -558,6 +578,11 @@
   "w": 805,
   "h": 385,
   "hash": "fcb6a13739ba7522"
+ },
+ "range-area-chart": {
+  "w": 705,
+  "h": 400,
+  "hash": "9f418ad4c14445b8"
  },
  "rating": {
   "w": 436,
@@ -699,6 +724,11 @@
   "h": 168,
   "hash": "299a26a128ec2b24"
  },
+ "sunburst-chart": {
+  "w": 798,
+  "h": 397,
+  "hash": "086ce21866ed3479"
+ },
  "swipe-deck": {
   "w": 527,
   "h": 400,
@@ -799,6 +829,11 @@
   "h": 344,
   "hash": "fcb6a13739ba7522"
  },
+ "treemap-chart": {
+  "w": 783,
+  "h": 352,
+  "hash": "f1ec227760f3c82a"
+ },
  "trigger-menu": {
   "w": 820,
   "h": 249,
@@ -828,6 +863,11 @@
   "w": 873,
   "h": 339,
   "hash": "fcb6a13739ba7522"
+ },
+ "waterfall-chart": {
+  "w": 680,
+  "h": 400,
+  "hash": "064755f5af5d46ab"
  },
  "weather-card": {
   "w": 637,

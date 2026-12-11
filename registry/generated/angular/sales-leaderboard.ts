@@ -1,0 +1,91 @@
+// Generated from registry/sales-leaderboard/sales-leaderboard.spec.mjs: edit the spec, then run `pnpm generate`.
+// A sales leaderboard: reps ranked, a bar chart and the total; switch the period to re-rank.
+
+import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
+import { NgTemplateOutlet } from '@angular/common'
+import { createSalesLeaderboard, type Rep } from '@uiverse/core/blocks/sales-leaderboard'
+import { NumberTicker } from './number-ticker'
+import { PillTabs } from './pill-tabs'
+import { BarChart } from './bar-chart'
+
+@Component({
+  selector: 'uv-sales-leaderboard',
+  imports: [NgTemplateOutlet, NumberTicker, PillTabs, BarChart],
+  host: { style: 'display: contents' },
+  template: `
+    <section data-slot="sales-leaderboard" data-block [attr.data-visible]="state().visible ? '' : undefined">
+      @if (state().heading) {
+        <header data-slot="block-head">
+          <h2>{{ state().heading }}</h2>
+          <p>{{ state().subheading }}</p>
+        </header>
+      }
+      <div data-slot="sales-leaderboard-bar">
+        <p>
+          <small>Closed this period</small>
+          <b>
+            <uv-number-ticker [value]="state().total" [format]="state().format"></uv-number-ticker>
+          </b>
+        </p>
+        <uv-pill-tabs [items]="state().tabs" [value]="state().periodId" (change)="controller.pick($event.item.id)"></uv-pill-tabs>
+      </div>
+      <div data-slot="sales-leaderboard-grid">
+        <ol data-slot="sales-leaderboard-list">
+          @for (r of state().board; track r.id) {
+            <li [attr.data-top]="r.top ? '' : undefined">
+              <span data-slot="sales-leaderboard-rank">{{ r.rank }}</span>
+              <span data-slot="social-post-avatar" aria-hidden="true">
+                @if (r.avatar) {
+                  <img alt decoding="async" [attr.src]="r.avatar" />
+                }
+                {{ r.initials }}
+              </span>
+              <b>{{ r.name }}</b>
+              <span>{{ r.amount }}</span>
+            </li>
+          }
+        </ol>
+        <article data-slot="block-panel" data-panel="bars">
+          <header data-slot="block-panel-head"><h3>By rep</h3></header>
+          <uv-bar-chart [data]="state().bars"></uv-bar-chart>
+        </article>
+      </div>
+    </section>
+  `,
+})
+export class SalesLeaderboard {
+  readonly heading = input<string>()
+  readonly subheading = input<string>()
+  readonly reps = input.required<Rep[]>()
+  readonly periods = input.required<{ id: string; label: string }[]>()
+  readonly period = input<string>()
+  readonly currency = input<string>()
+  readonly periodChange = output<{ id: string }>()
+
+  protected readonly controller = createSalesLeaderboard({
+    heading: undefined,
+    subheading: undefined,
+    reps: [] as Rep[],
+    periods: [] as { id: string; label: string }[],
+    period: undefined,
+    currency: undefined,
+    onPeriodChange: (event) => this.periodChange.emit(event),
+  })
+  protected readonly state = signal(this.controller.getState())
+
+  constructor() {
+    const unsubscribe = this.controller.subscribe(() => this.state.set(this.controller.getState()))
+    const host: HTMLElement = inject(ElementRef).nativeElement
+    effect(() => this.controller.setHeading(this.heading()))
+    effect(() => this.controller.setSubheading(this.subheading()))
+    effect(() => this.controller.setReps(this.reps()))
+    effect(() => this.controller.setPeriods(this.periods()))
+    effect(() => this.controller.setPeriod(this.period()))
+    effect(() => this.controller.setCurrency(this.currency()))
+    afterNextRender(() => this.controller.mount(host.querySelector<HTMLElement>('[data-slot="sales-leaderboard"]')!))
+    inject(DestroyRef).onDestroy(() => {
+      unsubscribe()
+      this.controller.destroy()
+    })
+  }
+}

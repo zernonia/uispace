@@ -1,0 +1,47 @@
+<script setup lang="ts">
+// Generated from registry/treemap-chart/treemap-chart.spec.mjs: edit the spec, then run `pnpm generate`.
+// Rectangles sized by value in a squarified layout: a tile with children opens into them as the tiles fly to their new places, a breadcrumb leads back up, and the tile under the pointer shows its share.
+import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
+import { createTreemapChart, type TreemapNode } from '@uiverse/core/treemap-chart'
+
+const props = defineProps<{ data: TreemapNode[]; label?: string; format?: Intl.NumberFormatOptions }>()
+
+const controller = createTreemapChart({
+  data: props.data,
+  label: props.label,
+  format: props.format,
+})
+const state = shallowRef(controller.getState())
+const unsubscribe = controller.subscribe(() => (state.value = controller.getState()))
+const root = useTemplateRef<HTMLElement>('root')
+
+watch(() => props.data, (value) => controller.setData(value))
+watch(() => props.label, (value) => controller.setLabel(value))
+watch(() => props.format, (value) => controller.setFormat(value))
+onMounted(() => controller.mount(root.value!))
+onBeforeUnmount(() => {
+  unsubscribe()
+  controller.destroy()
+})
+</script>
+
+<template>
+  <figure data-slot="treemap-chart" ref="root" :data-shown="state.shown ? '' : undefined">
+    <nav data-slot="treemap-chart-crumbs" aria-label="Level">
+      <button v-for="c in state.crumbs" :key="c.id" type="button" data-slot="treemap-chart-crumb" :aria-current="c.last ? 'true' : undefined" :disabled="c.last" @click="controller.up(c.depth)">{{ c.label }}</button>
+      <span data-slot="treemap-chart-total">{{ state.total }}</span>
+    </nav>
+    <div data-slot="treemap-chart-plot" tabindex="0" role="img" :aria-label="state.summary" :data-depth="state.depth">
+      <button v-for="t in state.tiles" :key="t.id" type="button" tabindex="-1" data-slot="treemap-chart-tile" :aria-label="t.aria" :data-size="t.size" :data-open="t.open ? '' : undefined" :data-active="t.active ? '' : undefined" :data-dim="t.dim ? '' : undefined" @click="controller.open(t.index)" :style="{ '--x': t.x, '--y': t.y, '--w': t.w, '--h': t.h, '--c': t.color, '--i': t.index }">
+        <b>{{ t.label }}</b>
+        <span>{{ t.value }}</span>
+        <small v-if="t.count">{{ t.count }}</small>
+      </button>
+      <div v-if="state.tip" data-slot="treemap-chart-tip" aria-hidden="true" :style="{ '--x': state.tip?.x ?? '0%', '--y': state.tip?.y ?? '0%' }">
+        <small>{{ state.tip?.label ?? '' }}</small>
+        <b>{{ state.tip?.value ?? '' }}</b>
+        <span>{{ (state.tip?.share ?? '') + ' of this level' }}</span>
+      </div>
+    </div>
+  </figure>
+</template>

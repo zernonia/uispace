@@ -1,0 +1,79 @@
+// Generated from registry/hero-typewriter/hero-typewriter.spec.mjs: edit the spec, then run `pnpm generate`.
+// A hero whose headline types its last word, with a scrambled badge and logos scrolling underneath.
+
+import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
+import { NgTemplateOutlet } from '@angular/common'
+import { createHeroTypewriter } from '@uiverse/core/blocks/hero-typewriter'
+import { ScrambleText } from './scramble-text'
+import { Typewriter } from './typewriter'
+import { Marquee } from './marquee'
+
+@Component({
+  selector: 'uv-hero-typewriter',
+  imports: [NgTemplateOutlet, ScrambleText, Typewriter, Marquee],
+  host: { style: 'display: contents' },
+  template: `
+    <section data-slot="hero-typewriter" data-block [attr.data-visible]="state().visible ? '' : undefined">
+      <p data-slot="hero-typewriter-badge">
+        <uv-scramble-text [text]="state().badge"></uv-scramble-text>
+      </p>
+      <h1>
+        {{ state().lead }}
+
+        <uv-typewriter [words]="state().words"></uv-typewriter>
+      </h1>
+      @if (state().subheading) {
+        <p data-slot="hero-typewriter-sub">{{ state().subheading }}</p>
+      }
+      <div data-slot="block-actions">
+        <button type="button" data-slot="button" (click)="controller.action('primary')">{{ state().primary }}</button>
+        <button type="button" data-slot="button" data-variant="outline" (click)="controller.action('secondary')">{{ state().secondary }}</button>
+      </div>
+      @if (state().logos.length) {
+        <uv-marquee [items]="state().logos"></uv-marquee>
+      }
+    </section>
+  `,
+})
+export class HeroTypewriter {
+  readonly heading = input<string>()
+  readonly subheading = input<string>()
+  readonly lead = input.required<string>()
+  readonly words = input.required<string[]>()
+  readonly badge = input<string>()
+  readonly logos = input<string[]>()
+  readonly primary = input<string>()
+  readonly secondary = input<string>()
+  readonly action = output<{ action: 'primary' | 'secondary' }>()
+
+  protected readonly controller = createHeroTypewriter({
+    heading: undefined,
+    subheading: undefined,
+    lead: undefined as unknown as string,
+    words: [] as string[],
+    badge: undefined,
+    logos: undefined,
+    primary: undefined,
+    secondary: undefined,
+    onAction: (event) => this.action.emit(event),
+  })
+  protected readonly state = signal(this.controller.getState())
+
+  constructor() {
+    const unsubscribe = this.controller.subscribe(() => this.state.set(this.controller.getState()))
+    const host: HTMLElement = inject(ElementRef).nativeElement
+    effect(() => this.controller.setHeading(this.heading()))
+    effect(() => this.controller.setSubheading(this.subheading()))
+    effect(() => this.controller.setLead(this.lead()))
+    effect(() => this.controller.setWords(this.words()))
+    effect(() => this.controller.setBadge(this.badge()))
+    effect(() => this.controller.setLogos(this.logos()))
+    effect(() => this.controller.setPrimary(this.primary()))
+    effect(() => this.controller.setSecondary(this.secondary()))
+    afterNextRender(() => this.controller.mount(host.querySelector<HTMLElement>('[data-slot="hero-typewriter"]')!))
+    inject(DestroyRef).onDestroy(() => {
+      unsubscribe()
+      this.controller.destroy()
+    })
+  }
+}

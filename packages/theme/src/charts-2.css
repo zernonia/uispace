@@ -1,0 +1,1305 @@
+/* Charts, set two: treemap, sunburst, composed, waterfall, candlestick, box plot, pyramid and
+   range area. Same surface, ticks and tooltip look as charts.css; series colours from
+   --uv-chart-1 … 6, rises in --uv-chart-5 and falls in --uv-chart-3. */
+@layer uiverse {
+  :where([data-slot="treemap-chart"], [data-slot="sunburst-chart"], [data-slot="composed-chart"], [data-slot="waterfall-chart"], [data-slot="candlestick-chart"], [data-slot="box-plot-chart"], [data-slot="pyramid-chart"], [data-slot="range-area-chart"]) {
+    --uv-chart-pad: 22px;
+    --uv-up: var(--uv-chart-5);
+    --uv-down: var(--uv-chart-3);
+    position: relative;
+    box-sizing: border-box;
+    width: 40rem;
+    max-width: 100%;
+    margin: 0;
+    padding: var(--uv-chart-pad);
+    border-radius: calc(var(--ui-radius) + 10px);
+    background: var(--uv-chart-surface, var(--uv-raised));
+    box-shadow: var(--uv-chart-shadow, var(--uv-inset), var(--uv-shadow-md));
+    color: var(--ui-foreground);
+    font-size: 0.875rem;
+
+    & *,
+    & *::before,
+    & *::after {
+      box-sizing: border-box;
+    }
+  }
+
+  /* The charts with a y axis leave room for its labels. */
+  :where([data-slot="composed-chart"], [data-slot="waterfall-chart"], [data-slot="box-plot-chart"], [data-slot="range-area-chart"]) {
+    padding: var(--uv-chart-pad) var(--uv-chart-pad) calc(var(--uv-chart-pad) - 6px) calc(48px + var(--uv-chart-pad));
+  }
+
+  [data-slot="candlestick-chart"] {
+    padding: var(--uv-chart-pad) calc(60px + var(--uv-chart-pad)) calc(var(--uv-chart-pad) - 6px) var(--uv-chart-pad);
+  }
+
+  :where([data-slot="treemap-chart-plot"], [data-slot="composed-chart-plot"], [data-slot="waterfall-chart-plot"], [data-slot="candlestick-chart-plot"], [data-slot="box-plot-chart-plot"], [data-slot="pyramid-chart-plot"], [data-slot="range-area-chart-plot"]) {
+    position: relative;
+    outline: none;
+
+    &:focus-visible {
+      border-radius: 8px;
+      outline: 2px solid var(--uv-focus, var(--ui-primary));
+      outline-offset: 4px;
+    }
+  }
+
+  :where([data-slot="composed-chart-plot"], [data-slot="waterfall-chart-plot"], [data-slot="candlestick-chart-plot"], [data-slot="box-plot-chart-plot"], [data-slot="range-area-chart-plot"]) {
+    height: 15rem;
+    margin-bottom: 26px;
+  }
+
+  [data-slot="range-area-chart-plot"] {
+    margin-bottom: 0;
+    cursor: crosshair;
+  }
+
+  /* Gridlines with their labels on the left (on the right for prices). */
+  :where([data-slot="composed-chart-tick"], [data-slot="waterfall-chart-tick"], [data-slot="box-plot-chart-tick"], [data-slot="range-area-chart-tick"], [data-slot="candlestick-chart-tick"]) {
+    position: absolute;
+    left: -48px;
+    right: 0;
+    top: var(--y);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    height: 0;
+    color: var(--ui-muted-foreground);
+    font-size: 0.6875rem;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    pointer-events: none;
+    transition: top 500ms var(--uv-spring-snappy);
+
+    &::after {
+      content: "";
+      flex: 1;
+      order: 1;
+      border-top: 1px dashed var(--uv-chart-grid);
+    }
+  }
+
+  [data-slot="candlestick-chart-tick"] {
+    left: 0;
+    right: -60px;
+    flex-direction: row-reverse;
+
+    &::after {
+      order: 0;
+    }
+  }
+
+  /* Tooltips: the dark card of the other charts. */
+  :where([data-slot="treemap-chart-tip"], [data-slot="composed-chart-tip"], [data-slot="waterfall-chart-tip"], [data-slot="candlestick-chart-tip"], [data-slot="box-plot-chart-tip"], [data-slot="pyramid-chart-tip"], [data-slot="range-area-chart-tip"]) {
+    position: absolute;
+    z-index: 3;
+    display: grid;
+    gap: 3px;
+    min-width: 120px;
+    padding: 8px 10px;
+    border-radius: 10px;
+    background: var(--ui-foreground);
+    color: var(--ui-background);
+    box-shadow: var(--uv-shadow-md);
+    font-size: 0.75rem;
+    white-space: nowrap;
+    pointer-events: none;
+    animation: uv-chart-tip-in 160ms ease-out;
+
+    & small {
+      opacity: 0.72;
+      font-size: 0.6875rem;
+    }
+
+    & b {
+      font-variant-numeric: tabular-nums;
+    }
+
+    & em {
+      font-style: normal;
+      opacity: 0.8;
+    }
+
+    & p {
+      display: flex;
+      justify-content: space-between;
+      gap: 14px;
+      margin: 0;
+    }
+  }
+
+  :where([data-slot="composed-chart-tip-row"], [data-slot="pyramid-chart-tip-row"]) {
+    display: grid !important;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: 8px;
+
+    & i {
+      width: 8px;
+      height: 8px;
+      border-radius: 2px;
+      background: var(--c);
+    }
+  }
+
+  /* Tooltips that follow a column across the plot. */
+  :where([data-slot="composed-chart-tip"], [data-slot="waterfall-chart-tip"], [data-slot="box-plot-chart-tip"]) {
+    top: 6px;
+    left: var(--x);
+    translate: 24px 0;
+    transition: left 220ms var(--uv-spring-snappy), translate 220ms var(--uv-spring-snappy);
+
+    &[data-side="left"] {
+      translate: calc(-100% - 24px) 0;
+    }
+  }
+
+  /* Category labels under a column. */
+  :where([data-slot="composed-chart-label"], [data-slot="waterfall-chart-label"], [data-slot="box-plot-chart-label"], [data-slot="candlestick-chart-label"]) {
+    position: absolute;
+    top: calc(100% + 7px);
+    left: 50%;
+    translate: -50% 0;
+    color: var(--ui-muted-foreground);
+    font-size: 0.6875rem;
+    white-space: nowrap;
+    pointer-events: none;
+  }
+
+  /* Legends of toggles. */
+  :where([data-slot="composed-chart-legend"]) {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin: 0 0 12px -48px;
+  }
+
+  :where([data-slot="composed-chart-legend-item"], [data-slot="pyramid-chart-side"]) {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    height: 28px;
+    padding: 0 10px;
+    border: 0;
+    border-radius: 999px;
+    background: transparent;
+    color: var(--ui-foreground);
+    font: inherit;
+    font-size: 0.8125rem;
+    cursor: pointer;
+    transition: background 200ms ease, color 200ms ease;
+
+    &:hover {
+      background: var(--ui-muted);
+    }
+
+    &[aria-pressed="false"] {
+      color: var(--ui-muted-foreground);
+      text-decoration: line-through;
+      text-decoration-color: color-mix(in oklab, currentColor 50%, transparent);
+    }
+  }
+
+  [data-slot="composed-chart-swatch"] {
+    width: 10px;
+    height: 10px;
+    border-radius: 3px;
+    background: var(--c);
+    transition: scale 300ms var(--uv-spring-bouncy), opacity 200ms ease;
+
+    [data-kind="line"] > & {
+      width: 14px;
+      height: 3px;
+      border-radius: 2px;
+    }
+
+    [data-kind="area"] > & {
+      background: color-mix(in oklab, var(--c) 35%, transparent);
+      box-shadow: inset 0 2px 0 var(--c);
+    }
+
+    [aria-pressed="false"] > & {
+      opacity: 0.35;
+      scale: 0.7;
+    }
+  }
+
+  /* ---------------------------------------------------------------- treemap */
+  [data-slot="treemap-chart-crumbs"] {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 2px;
+    min-height: 28px;
+    margin-bottom: 10px;
+  }
+
+  [data-slot="treemap-chart-crumb"] {
+    display: inline-flex;
+    align-items: center;
+    height: 28px;
+    padding: 0 9px;
+    border: 0;
+    border-radius: 8px;
+    background: none;
+    color: var(--ui-muted-foreground);
+    font: inherit;
+    font-size: 0.8125rem;
+    cursor: pointer;
+    transition: background 160ms ease, color 160ms ease;
+
+    &:hover:not(:disabled) {
+      background: var(--ui-muted);
+      color: var(--ui-foreground);
+    }
+
+    &:disabled {
+      color: var(--ui-foreground);
+      font-weight: 600;
+      cursor: default;
+    }
+
+    &:not(:last-child)::after {
+      content: "›";
+      margin-left: 11px;
+      color: var(--ui-muted-foreground);
+      font-weight: 400;
+    }
+  }
+
+  [data-slot="treemap-chart-total"] {
+    margin-left: auto;
+    color: var(--ui-muted-foreground);
+    font-size: 0.8125rem;
+    font-variant-numeric: tabular-nums;
+  }
+
+  [data-slot="treemap-chart-plot"] {
+    aspect-ratio: 2.4;
+    border-radius: 12px;
+    overflow: hidden;
+  }
+
+  [data-slot="treemap-chart-tile"] {
+    position: absolute;
+    left: var(--x);
+    top: var(--y);
+    width: var(--w);
+    height: var(--h);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+    gap: 1px;
+    padding: 9px 10px;
+    border: 0;
+    border: 2px solid var(--uv-chart-surface, var(--uv-raised));
+    border-radius: 10px;
+    background: var(--c);
+    color: light-dark(white, color-mix(in oklab, black 80%, var(--c)));
+    font: inherit;
+    text-align: left;
+    overflow: hidden;
+    cursor: default;
+    transition: left 650ms var(--uv-spring-snappy), top 650ms var(--uv-spring-snappy), width 650ms var(--uv-spring-snappy), height 650ms var(--uv-spring-snappy), filter 200ms ease, opacity 200ms ease, scale 500ms var(--uv-spring-bouncy);
+
+    [data-shown] & {
+      @starting-style {
+        scale: 0.6;
+        opacity: 0;
+      }
+    }
+
+    &[data-open] {
+      cursor: zoom-in;
+    }
+
+    &[data-active] {
+      filter: brightness(1.08) saturate(1.08);
+    }
+
+    &[data-dim] {
+      opacity: 0.72;
+    }
+
+    & b {
+      max-width: 100%;
+      overflow: hidden;
+      font-size: 0.8125rem;
+      font-weight: 600;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    & span,
+    & small {
+      opacity: 0.82;
+      font-size: 0.6875rem;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    & small {
+      margin-top: auto;
+      color: inherit;
+      opacity: 0.72;
+    }
+
+    &[data-size="lg"] b {
+      font-size: 0.9375rem;
+    }
+
+    &[data-size="xs"] > * {
+      display: none;
+    }
+
+    &[data-size="sm"] {
+      padding: 6px 7px;
+
+      & span,
+      & small {
+        display: none;
+      }
+
+      & b {
+        font-size: 0.6875rem;
+      }
+    }
+
+    /* Inner levels are tints of their parent: dark text reads better on the lighter ones. */
+    [data-depth]:not([data-depth="0"]) > & {
+      color: color-mix(in oklab, var(--ui-foreground) 92%, var(--c));
+    }
+  }
+
+  [data-slot="treemap-chart-tip"] {
+    left: var(--x);
+    top: var(--y);
+    translate: -50% -50%;
+    min-width: 0;
+    text-align: center;
+    transition: left 200ms var(--uv-spring-snappy), top 200ms var(--uv-spring-snappy);
+
+    & b {
+      font-size: 0.875rem;
+    }
+
+    & span {
+      opacity: 0.72;
+    }
+  }
+
+  /* ---------------------------------------------------------------- sunburst */
+  [data-slot="sunburst-chart"] {
+    display: grid;
+    grid-template-columns: minmax(0, 16rem) minmax(0, 1fr);
+    align-items: center;
+    gap: 26px;
+    width: 34rem;
+  }
+
+  [data-slot="sunburst-chart-plot"] {
+    position: relative;
+    aspect-ratio: 1;
+  }
+
+  [data-slot="sunburst-chart-svg"] {
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    filter: drop-shadow(0 6px 14px color-mix(in oklab, var(--ui-foreground) 10%, transparent));
+  }
+
+  [data-slot="sunburst-chart-segment"] {
+    fill: var(--c);
+    stroke: var(--uv-chart-surface, var(--uv-raised));
+    stroke-width: 1.2;
+    transform-origin: 100px 100px;
+    transition: opacity 220ms ease, scale 300ms var(--uv-spring-bouncy), filter 200ms ease;
+
+    &[data-open] {
+      cursor: zoom-in;
+    }
+
+    &[data-dim] {
+      opacity: 0.35;
+    }
+
+    &[data-lit] {
+      filter: brightness(1.06) saturate(1.1);
+    }
+  }
+
+  [data-slot="sunburst-chart-center"] {
+    position: absolute;
+    inset: 36%;
+    display: grid;
+    place-content: center;
+    gap: 1px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: none;
+    color: var(--ui-foreground);
+    font: inherit;
+    text-align: center;
+    transition: background 200ms ease;
+
+    &:not(:disabled) {
+      cursor: zoom-out;
+
+      &:hover {
+        background: var(--ui-muted);
+      }
+    }
+
+    & small {
+      max-width: 4.75rem;
+      overflow: hidden;
+      color: var(--ui-muted-foreground);
+      font-size: 0.625rem;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    & b {
+      font-size: 1.125rem;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.01em;
+    }
+
+    & span {
+      color: var(--ui-muted-foreground);
+      font-size: 0.6875rem;
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--uv-focus, var(--ui-primary));
+      outline-offset: 2px;
+    }
+  }
+
+  [data-slot="sunburst-chart-crumbs"] {
+    margin: 0 0 10px;
+    color: var(--ui-muted-foreground);
+    font-size: 0.75rem;
+  }
+
+  [data-slot="sunburst-chart-legend"] {
+    display: grid;
+    gap: 2px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  [data-slot="sunburst-chart-entry"] {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: 9px;
+    width: 100%;
+    padding: 7px 9px;
+    border: 0;
+    border-radius: 9px;
+    background: none;
+    color: var(--ui-foreground);
+    font: inherit;
+    font-size: 0.8125rem;
+    text-align: left;
+    cursor: pointer;
+    transition: background 160ms ease;
+
+    &[aria-disabled] {
+      cursor: default;
+    }
+
+    &:hover,
+    &[data-lit] {
+      background: var(--ui-muted);
+    }
+
+    & i {
+      width: 10px;
+      height: 10px;
+      border-radius: 3px;
+      background: var(--c);
+    }
+
+    & b {
+      color: var(--ui-muted-foreground);
+      font-weight: 500;
+      font-variant-numeric: tabular-nums;
+    }
+  }
+
+  @container (max-width: 30rem) {
+    [data-slot="sunburst-chart"] {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  /* ---------------------------------------------------------------- composed */
+  [data-slot="composed-chart-groups"] {
+    position: absolute;
+    inset: 0;
+    display: flex;
+  }
+
+  [data-slot="composed-chart-group"] {
+    position: relative;
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    border-radius: 8px;
+    transition: background 200ms ease;
+
+    &[data-active] {
+      background: color-mix(in oklab, var(--ui-primary) 7%, transparent);
+    }
+  }
+
+  [data-slot="composed-chart-bars"] {
+    position: relative;
+    display: flex;
+    gap: 3px;
+    width: clamp(10px, calc(18% * var(--bars, 1) + 8%), 62px);
+    height: 100%;
+  }
+
+  [data-slot="composed-chart-bar"] {
+    position: relative;
+    flex: 1 1 0;
+    min-width: 0;
+    transition: flex-grow 500ms var(--uv-spring-snappy), opacity 300ms ease;
+
+    &::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: var(--top);
+      height: var(--h);
+      border-radius: 5px 5px 2px 2px;
+      background: var(--c);
+      box-shadow: inset 0 1px 0 color-mix(in oklab, white 35%, transparent);
+    }
+
+    &[data-off] {
+      flex-grow: 0.0001;
+      opacity: 0;
+    }
+  }
+
+  [data-slot="composed-chart-svg"] {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    pointer-events: none;
+  }
+
+  [data-slot="composed-chart-series"] {
+    transition: opacity 300ms ease;
+
+    &[data-off] {
+      opacity: 0;
+    }
+  }
+
+  [data-slot="composed-chart-stop-top"] {
+    stop-color: var(--c);
+    stop-opacity: 0.34;
+  }
+
+  [data-slot="composed-chart-stop-bottom"] {
+    stop-color: var(--c);
+    stop-opacity: 0.02;
+  }
+
+  [data-slot="composed-chart-line"] {
+    fill: none;
+    stroke: var(--c);
+    stroke-width: 2.75;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    vector-effect: non-scaling-stroke;
+
+    [data-dashed] > & {
+      stroke-dasharray: 6 5;
+      stroke-width: 2;
+    }
+  }
+
+  [data-slot="composed-chart-dots"] {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+
+  [data-slot="composed-chart-dot-row"] {
+    transition: opacity 300ms ease;
+
+    &[data-off] {
+      opacity: 0;
+    }
+  }
+
+  [data-slot="composed-chart-dot"] {
+    position: absolute;
+    left: var(--x);
+    top: var(--y);
+    width: 8px;
+    height: 8px;
+    translate: -50% -50%;
+    border: 2px solid var(--uv-chart-surface, var(--uv-raised));
+    border-radius: 50%;
+    background: var(--c);
+    transition: scale 260ms var(--uv-spring-bouncy);
+
+    [data-dashed] & {
+      display: none;
+    }
+
+    &[data-active] {
+      scale: 1.6;
+      box-shadow: 0 0 0 4px color-mix(in oklab, var(--c) 24%, transparent);
+    }
+  }
+
+  [data-slot="composed-chart-label"][data-edge="start"] {
+    left: 0;
+    translate: 0 0;
+  }
+
+  [data-slot="composed-chart-label"][data-edge="end"] {
+    left: auto;
+    right: 0;
+    translate: 0 0;
+  }
+
+  /* ---------------------------------------------------------------- waterfall */
+  [data-slot="waterfall-chart-key"] {
+    display: flex;
+    gap: 16px;
+    margin: 0 0 14px -48px;
+    color: var(--ui-muted-foreground);
+    font-size: 0.75rem;
+
+    & span {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+
+      &::before {
+        content: "";
+        width: 10px;
+        height: 10px;
+        border-radius: 3px;
+        background: var(--k);
+      }
+    }
+  }
+
+  :where([data-slot="waterfall-chart-key"] > span, [data-slot="waterfall-chart-step"], [data-slot="waterfall-chart-tip"]) {
+    &[data-kind="up"] { --k: var(--uv-up); }
+    &[data-kind="down"] { --k: var(--uv-down); }
+    &[data-kind="total"] { --k: var(--ui-primary); }
+  }
+
+  [data-slot="waterfall-chart-steps"] {
+    position: absolute;
+    inset: 0;
+    display: flex;
+
+    &::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: var(--zero);
+      border-top: 1px solid color-mix(in oklab, var(--ui-foreground) 25%, transparent);
+    }
+  }
+
+  [data-slot="waterfall-chart-step"] {
+    position: relative;
+    flex: 1;
+    border-radius: 8px;
+    transition: background 200ms ease, opacity 200ms ease;
+
+    &[data-active] {
+      background: color-mix(in oklab, var(--k) 9%, transparent);
+    }
+
+    &[data-dim] {
+      opacity: 0.6;
+    }
+  }
+
+  [data-slot="waterfall-chart-bar"] {
+    position: absolute;
+    left: 18%;
+    right: 18%;
+    top: var(--top);
+    height: var(--h);
+    border-radius: 4px;
+    background: var(--k);
+    box-shadow: inset 0 1px 0 color-mix(in oklab, white 30%, transparent);
+    transition: top 700ms var(--uv-spring-bouncy), height 700ms var(--uv-spring-bouncy);
+    transition-delay: calc(var(--i) * 70ms);
+
+    [data-kind="total"] > & {
+      border-radius: 6px 6px 2px 2px;
+    }
+
+    & b {
+      position: absolute;
+      left: 50%;
+      bottom: calc(100% + 4px);
+      translate: -50% 0;
+      color: var(--ui-foreground);
+      font-size: 0.6875rem;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      opacity: 0;
+      transition: opacity 300ms ease calc(var(--i) * 70ms + 400ms);
+    }
+  }
+
+  [data-slot="waterfall-chart-plot"][data-shown] [data-slot="waterfall-chart-bar"] b {
+    opacity: 1;
+  }
+
+  [data-slot="waterfall-chart-link"] {
+    position: absolute;
+    left: 82%;
+    right: -18%;
+    top: var(--y);
+    border-top: 1px dashed color-mix(in oklab, var(--ui-foreground) 35%, transparent);
+    transition: top 700ms var(--uv-spring-bouncy);
+    transition-delay: calc(var(--i) * 70ms);
+  }
+
+  [data-slot="waterfall-chart-tip"] {
+    & b {
+      color: color-mix(in oklab, var(--k) 55%, var(--ui-background));
+      font-size: 0.875rem;
+    }
+  }
+
+  /* ---------------------------------------------------------------- candlestick */
+  [data-slot="candlestick-chart-candles"] {
+    position: absolute;
+    inset: 0;
+    display: flex;
+  }
+
+  [data-slot="candlestick-chart-candle"] {
+    --k: var(--uv-down);
+    position: relative;
+    flex: 1;
+    transition: opacity 200ms ease;
+
+    &[data-up] {
+      --k: var(--uv-up);
+    }
+
+    &[data-dim] {
+      opacity: 0.5;
+    }
+  }
+
+  [data-slot="candlestick-chart-volume"] {
+    position: absolute;
+    left: 16%;
+    right: 16%;
+    bottom: 0;
+    height: calc(var(--v) * 0.22);
+    border-radius: 2px 2px 0 0;
+    background: color-mix(in oklab, var(--k) 22%, transparent);
+    transition: height 700ms var(--uv-spring-snappy);
+    transition-delay: calc(var(--i) * 25ms);
+  }
+
+  [data-slot="candlestick-chart-wick"] {
+    position: absolute;
+    left: calc(50% - 0.75px);
+    width: 1.5px;
+    top: var(--top);
+    height: var(--h);
+    background: var(--k);
+    transition: top 700ms var(--uv-spring-snappy), height 700ms var(--uv-spring-snappy);
+    transition-delay: calc(var(--i) * 30ms);
+  }
+
+  [data-slot="candlestick-chart-body"] {
+    position: absolute;
+    left: 50%;
+    width: clamp(3px, 62%, 14px);
+    translate: -50% 0;
+    top: var(--top);
+    height: var(--h);
+    border-radius: 2px;
+    background: var(--k);
+    transition: top 700ms var(--uv-spring-bouncy), height 700ms var(--uv-spring-bouncy), scale 240ms var(--uv-spring-bouncy);
+    transition-delay: calc(var(--i) * 30ms);
+
+    [data-up] > & {
+      border: 1.5px solid var(--k);
+      background: color-mix(in oklab, var(--k) 18%, var(--uv-chart-surface, var(--uv-raised)));
+    }
+
+    [data-active] > & {
+      scale: 1.25 1;
+      transition-delay: 0ms;
+    }
+  }
+
+  [data-slot="candlestick-chart-label"][data-minor] {
+    visibility: hidden;
+  }
+
+  [data-slot="candlestick-chart-cross"] {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+
+    &::before,
+    &::after {
+      content: "";
+      position: absolute;
+      transition: left 180ms var(--uv-spring-snappy), top 180ms var(--uv-spring-snappy);
+    }
+
+    &::before {
+      top: 0;
+      bottom: 0;
+      left: var(--x);
+      border-left: 1px dashed color-mix(in oklab, var(--ui-foreground) 40%, transparent);
+    }
+
+    &::after {
+      left: 0;
+      right: 0;
+      top: var(--y);
+      border-top: 1px dashed color-mix(in oklab, var(--ui-foreground) 40%, transparent);
+    }
+  }
+
+  [data-slot="candlestick-chart-price"] {
+    position: absolute;
+    z-index: 2;
+    left: calc(100% + 6px);
+    top: var(--y);
+    translate: 0 -50%;
+    padding: 2px 6px;
+    border-radius: 5px;
+    background: var(--uv-down);
+    color: white;
+    font-size: 0.6875rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    transition: top 180ms var(--uv-spring-snappy);
+
+    [data-up] > & {
+      background: var(--uv-up);
+    }
+  }
+
+  [data-slot="candlestick-chart-tip"] {
+    top: 6px;
+    left: var(--x);
+    translate: 22px 0;
+    transition: left 180ms var(--uv-spring-snappy), translate 180ms var(--uv-spring-snappy);
+
+    [data-side="left"] > & {
+      translate: calc(-100% - 22px) 0;
+    }
+
+    & em {
+      margin-top: 2px;
+      color: color-mix(in oklab, var(--uv-down) 55%, var(--ui-background));
+      font-weight: 600;
+      opacity: 1;
+
+      [data-up] & {
+        color: color-mix(in oklab, var(--uv-up) 55%, var(--ui-background));
+      }
+    }
+  }
+
+  [data-slot="candlestick-chart-tip-volume"] {
+    opacity: 0.65;
+  }
+
+  /* ---------------------------------------------------------------- box plot */
+  [data-slot="box-plot-chart-groups"] {
+    position: absolute;
+    inset: 0;
+    display: flex;
+  }
+
+  [data-slot="box-plot-chart-group"] {
+    position: relative;
+    flex: 1;
+    border-radius: 8px;
+    transition: background 200ms ease, opacity 200ms ease;
+
+    &[data-active] {
+      background: color-mix(in oklab, var(--c) 8%, transparent);
+    }
+
+    &[data-dim] {
+      opacity: 0.55;
+    }
+
+    & > span {
+      transition: top 750ms var(--uv-spring-bouncy), height 750ms var(--uv-spring-bouncy), bottom 750ms var(--uv-spring-bouncy);
+      transition-delay: calc(var(--i) * 70ms);
+    }
+  }
+
+  [data-slot="box-plot-chart-whisker"] {
+    position: absolute;
+    left: 50%;
+    top: var(--max);
+    height: calc(var(--min) - var(--max));
+    translate: -50% 0;
+    width: clamp(14px, 30%, 34px);
+    border-top: 2px solid var(--c);
+    border-bottom: 2px solid var(--c);
+
+    &::before {
+      content: "";
+      position: absolute;
+      left: calc(50% - 1px);
+      top: 0;
+      bottom: 0;
+      border-left: 2px solid color-mix(in oklab, var(--c) 70%, transparent);
+    }
+  }
+
+  [data-slot="box-plot-chart-box"] {
+    position: absolute;
+    left: 50%;
+    top: var(--q3);
+    height: calc(var(--q1) - var(--q3));
+    translate: -50% 0;
+    width: clamp(22px, 50%, 58px);
+    border: 2px solid var(--c);
+    border-radius: 6px;
+    background: color-mix(in oklab, var(--c) 22%, var(--uv-chart-surface, var(--uv-raised)));
+  }
+
+  [data-slot="box-plot-chart-median"] {
+    position: absolute;
+    left: 50%;
+    top: var(--median);
+    translate: -50% -50%;
+    width: clamp(22px, 50%, 58px);
+    height: 3px;
+    border-radius: 2px;
+    background: var(--c);
+  }
+
+  [data-slot="box-plot-chart-outlier"] {
+    position: absolute;
+    left: 50%;
+    top: var(--y);
+    width: 7px;
+    height: 7px;
+    translate: -50% -50%;
+    border: 1.5px solid var(--c);
+    border-radius: 50%;
+    background: var(--uv-chart-surface, var(--uv-raised));
+  }
+
+  [data-slot="box-plot-chart-caption"] {
+    margin: 0 0 4px;
+    color: var(--ui-muted-foreground);
+    font-size: 0.75rem;
+  }
+
+  /* ---------------------------------------------------------------- pyramid */
+  [data-slot="pyramid-chart-sides"] {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 10px;
+  }
+
+  [data-slot="pyramid-chart-side"] {
+    & i {
+      width: 10px;
+      height: 10px;
+      border-radius: 3px;
+      background: var(--c);
+    }
+
+    & b {
+      color: var(--ui-muted-foreground);
+      font-weight: 500;
+      font-variant-numeric: tabular-nums;
+    }
+
+    &[data-side="right"] {
+      flex-direction: row-reverse;
+    }
+  }
+
+  [data-slot="pyramid-chart-plot"] {
+    display: grid;
+    gap: 3px;
+  }
+
+  [data-slot="pyramid-chart-row"] {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 4.5rem minmax(0, 1fr);
+    align-items: center;
+    height: 24px;
+    border-radius: 7px;
+    transition: background 200ms ease, opacity 200ms ease;
+
+    &[data-active] {
+      background: color-mix(in oklab, var(--ui-foreground) 6%, transparent);
+    }
+
+    &[data-dim] {
+      opacity: 0.6;
+    }
+  }
+
+  [data-slot="pyramid-chart-half"] {
+    display: flex;
+    height: 100%;
+    padding: 2px 0;
+
+    &[data-side="left"] {
+      --c: var(--uv-chart-1);
+      justify-content: flex-end;
+    }
+
+    &[data-side="right"] {
+      --c: var(--uv-chart-2);
+    }
+  }
+
+  [data-slot="pyramid-chart-bar"] {
+    position: relative;
+    width: var(--w);
+    height: 100%;
+    background: var(--c);
+    transition: width 750ms var(--uv-spring-bouncy);
+    transition-delay: calc(var(--i) * 35ms);
+
+    [data-side="left"] > & {
+      border-radius: 5px 2px 2px 5px;
+    }
+
+    [data-side="right"] > & {
+      border-radius: 2px 5px 5px 2px;
+    }
+
+    & b {
+      position: absolute;
+      top: 50%;
+      translate: 0 -50%;
+      color: var(--ui-muted-foreground);
+      font-size: 0.625rem;
+      font-weight: 500;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      opacity: 0;
+      transition: opacity 160ms ease;
+
+      [data-active] & {
+        opacity: 1;
+      }
+
+      [data-side="left"] > & {
+        right: calc(100% + 6px);
+      }
+
+      [data-side="right"] > & {
+        left: calc(100% + 6px);
+      }
+    }
+  }
+
+  [data-slot="pyramid-chart-label"] {
+    color: var(--ui-muted-foreground);
+    font-size: 0.75rem;
+    font-variant-numeric: tabular-nums;
+    text-align: center;
+    white-space: nowrap;
+  }
+
+  [data-slot="pyramid-chart-tip"] {
+    left: 50%;
+    top: var(--y);
+    translate: -50% calc(-100% - 16px);
+    transition: top 200ms var(--uv-spring-snappy);
+  }
+
+  [data-slot="pyramid-chart-axis"] {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 4.5rem minmax(0, 1fr);
+    height: 16px;
+    margin-top: 6px;
+    color: var(--ui-muted-foreground);
+    font-size: 0.625rem;
+    font-variant-numeric: tabular-nums;
+
+    & > div {
+      position: relative;
+    }
+
+    & > [data-side="right"] {
+      grid-column: 3;
+    }
+
+    & span {
+      position: absolute;
+      translate: -50% 0;
+      white-space: nowrap;
+    }
+
+    & [data-side="left"] span {
+      right: var(--at);
+      translate: 50% 0;
+    }
+
+    & [data-side="right"] span {
+      left: var(--at);
+    }
+  }
+
+  /* ---------------------------------------------------------------- range area */
+  [data-slot="range-area-chart-svg"] {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+
+  [data-slot="range-area-chart-band"] {
+    fill: color-mix(in oklab, var(--uv-chart-1) 20%, transparent);
+  }
+
+  [data-slot="range-area-chart-edge"] {
+    fill: none;
+    stroke: color-mix(in oklab, var(--uv-chart-1) 55%, transparent);
+    stroke-width: 1.25;
+    vector-effect: non-scaling-stroke;
+  }
+
+  [data-slot="range-area-chart-line"] {
+    fill: none;
+    stroke: var(--uv-chart-1);
+    stroke-width: 2.75;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    vector-effect: non-scaling-stroke;
+    filter: drop-shadow(0 4px 6px color-mix(in oklab, var(--uv-chart-1) 30%, transparent));
+  }
+
+  [data-slot="range-area-chart-cursor"] {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+
+    &::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: var(--x);
+      border-left: 1px solid color-mix(in oklab, var(--ui-foreground) 22%, transparent);
+      transition: left 220ms var(--uv-spring-snappy);
+    }
+  }
+
+  [data-slot="range-area-chart-span"] {
+    position: absolute;
+    left: var(--x);
+    top: var(--hi);
+    height: calc(var(--lo) - var(--hi));
+    width: 8px;
+    translate: -50% 0;
+    border: 2px solid var(--uv-chart-1);
+    border-radius: 6px;
+    background: color-mix(in oklab, var(--uv-chart-1) 30%, var(--uv-chart-surface, var(--uv-raised)));
+    transition: left 220ms var(--uv-spring-snappy), top 220ms var(--uv-spring-snappy), height 220ms var(--uv-spring-snappy);
+  }
+
+  [data-slot="range-area-chart-dot"] {
+    position: absolute;
+    left: var(--x);
+    top: var(--y);
+    width: 12px;
+    height: 12px;
+    translate: -50% -50%;
+    border: 2.5px solid var(--uv-chart-surface, var(--uv-raised));
+    border-radius: 50%;
+    background: var(--uv-chart-1);
+    box-shadow: 0 0 0 4px color-mix(in oklab, var(--uv-chart-1) 22%, transparent);
+    transition: left 220ms var(--uv-spring-snappy), top 220ms var(--uv-spring-snappy);
+  }
+
+  [data-slot="range-area-chart-tip"] {
+    top: 0;
+    left: var(--x);
+    translate: 18px 0;
+    transition: left 220ms var(--uv-spring-snappy), translate 220ms var(--uv-spring-snappy);
+
+    [data-side="left"] > & {
+      translate: calc(-100% - 18px) 0;
+    }
+
+    & b {
+      font-size: 0.875rem;
+    }
+
+    & span {
+      opacity: 0.75;
+    }
+  }
+
+  [data-slot="range-area-chart-labels"] {
+    position: relative;
+    height: 20px;
+    margin-top: 8px;
+  }
+
+  [data-slot="range-area-chart-label"] {
+    position: absolute;
+    left: var(--x);
+    translate: -50% 0;
+    color: var(--ui-muted-foreground);
+    font-size: 0.6875rem;
+    white-space: nowrap;
+
+    &[data-edge="start"] {
+      translate: 0 0;
+    }
+
+    &[data-edge="end"] {
+      translate: -100% 0;
+    }
+
+    &[data-minor] {
+      visibility: hidden;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :where([data-slot="treemap-chart-tile"], [data-slot="composed-chart-bar"], [data-slot="waterfall-chart-bar"], [data-slot="waterfall-chart-link"], [data-slot="candlestick-chart-body"], [data-slot="candlestick-chart-wick"], [data-slot="candlestick-chart-volume"], [data-slot="box-plot-chart-group"] > span, [data-slot="pyramid-chart-bar"]) {
+      transition-duration: 0ms !important;
+      transition-delay: 0ms !important;
+    }
+  }
+}

@@ -1143,3 +1143,233 @@ export const weatherCities: CityWeather[] = [
   { id: 'lisbon', city: 'Lisbon', temp: 16, sky: 'sun', high: 17, low: 10, hours: [{ time: 'Now', temp: 16, sky: 'sun' }, { time: '2 PM', temp: 17, sky: 'sun' }, { time: '3 PM', temp: 17, sky: 'sun' }, { time: '4 PM', temp: 16, sky: 'cloud' }, { time: '5 PM', temp: 14, sky: 'cloud' }, { time: '6 PM', temp: 12, sky: 'cloud' }], summary: 'Clear until the evening.' },
   { id: 'berlin', city: 'Berlin', temp: 2, sky: 'snow', high: 3, low: -2, hours: [{ time: 'Now', temp: 2, sky: 'snow' }, { time: '2 PM', temp: 3, sky: 'snow' }, { time: '3 PM', temp: 2, sky: 'cloud' }, { time: '4 PM', temp: 1, sky: 'cloud' }, { time: '5 PM', temp: 0, sky: 'snow' }, { time: '6 PM', temp: -1, sky: 'snow' }], summary: 'Light snow on and off.' },
 ]
+
+// ---------------------------------------------------------------- Composed blocks, set two
+import type { MixView } from '@uiverse/core/blocks/revenue-mix'
+import type { SkillPerson } from '@uiverse/core/blocks/team-skills'
+import type { Deal } from '@uiverse/core/blocks/deals-pipeline'
+import type { RingDay } from '@uiverse/core/blocks/activity-rings'
+import type { Rep } from '@uiverse/core/blocks/sales-leaderboard'
+import type { OrderRow } from '@uiverse/core/blocks/orders-table'
+import type { Habit } from '@uiverse/core/blocks/habit-tracker'
+import type { Endpoint } from '@uiverse/core/blocks/api-explorer'
+import type { PreviewPage } from '@uiverse/core/blocks/site-preview'
+import type { Integration } from '@uiverse/core/blocks/integration-hub'
+import type { Lesson } from '@uiverse/core/blocks/video-course'
+import type { DocPage } from '@uiverse/core/blocks/docs-navigator'
+import type { LimelightFeature } from '@uiverse/core/blocks/features-limelight'
+import type { InvoiceLine } from '@uiverse/core/blocks/invoice-card'
+import type { FeedItem } from '@uiverse/core/blocks/activity-feed'
+
+const MONTHS6 = ['Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
+export const mixViews: MixView[] = [
+  { id: 'product', label: 'By product', total: 1520000, slices: [{ label: 'Pro', value: 820 }, { label: 'Team', value: 460 }, { label: 'Templates', value: 160 }, { label: 'Support', value: 80 }],
+    series: [{ id: 'pro', label: 'Pro' }, { id: 'team', label: 'Team' }, { id: 'tpl', label: 'Templates' }],
+    rows: MONTHS6.map((label, i) => ({ label, values: { pro: 100 + i * 14, team: 52 + i * 11, tpl: 18 + (i % 3) * 6 } })) },
+  { id: 'region', label: 'By region', total: 1520000, slices: [{ label: 'Europe', value: 610 }, { label: 'Americas', value: 540 }, { label: 'Asia', value: 290 }, { label: 'Other', value: 80 }],
+    series: [{ id: 'eu', label: 'Europe' }, { id: 'am', label: 'Americas' }, { id: 'as', label: 'Asia' }],
+    rows: MONTHS6.map((label, i) => ({ label, values: { eu: 80 + i * 12, am: 70 + i * 10, as: 30 + i * 9 } })) },
+  { id: 'channel', label: 'By channel', total: 1520000, slices: [{ label: 'Self-serve', value: 940 }, { label: 'Sales', value: 430 }, { label: 'Partners', value: 150 }],
+    series: [{ id: 'self', label: 'Self-serve' }, { id: 'sales', label: 'Sales' }],
+    rows: MONTHS6.map((label, i) => ({ label, values: { self: 120 + i * 18, sales: 60 + i * 8 } })) },
+]
+export const skillNames = ['Speed', 'Quality', 'Design', 'Testing', 'Docs', 'Mentoring']
+export const skillPeople: SkillPerson[] = [
+  { id: 'maya', name: 'Maya Chen', role: 'Design engineer', avatar: who('Maya Chen', 96), skills: { Speed: 82, Quality: 88, Design: 96, Testing: 64, Docs: 70, Mentoring: 78 } },
+  { id: 'jonas', name: 'Jonas Weber', role: 'Engineering', avatar: who('Jonas Weber', 96), skills: { Speed: 90, Quality: 84, Design: 52, Testing: 92, Docs: 66, Mentoring: 60 } },
+  { id: 'priya', name: 'Priya Nair', role: 'Accessibility', avatar: who('Priya Nair', 96), skills: { Speed: 70, Quality: 94, Design: 74, Testing: 88, Docs: 92, Mentoring: 86 } },
+  { id: 'kofi', name: 'Kofi Mensah', role: 'Developer relations', avatar: who('Kofi Mensah', 96), skills: { Speed: 76, Quality: 72, Design: 68, Testing: 58, Docs: 96, Mentoring: 94 } },
+]
+const OWNERS = ['Maya Chen', 'Jonas Weber', 'Priya Nair', 'Kofi Mensah']
+const DEALNAMES = ['Northwind', 'Lumen', 'Kite', 'Orbit', 'Paperplane', 'Quanta', 'Hexa', 'Driftwood', 'Solace', 'Vela', 'Monarch', 'Arcadia', 'Fieldnote', 'Kettle', 'Tally', 'Beacon', 'Groove', 'Stride']
+export const deals: Deal[] = DEALNAMES.map((name, i) => ({ id: `d${i}`, name, owner: OWNERS[i % 4], value: 4000 + ((i * 7919) % 46) * 1000, days: 6 + ((i * 37) % 80), won: i % 3 === 0 }))
+export const ringDays: RingDay[] = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map((label, i) => ({ id: label.toLowerCase(), label, rings: [
+  { label: 'Move', value: [420, 510, 380, 600, 560, 710, 640][i], max: 600 },
+  { label: 'Exercise', value: [22, 35, 18, 41, 30, 52, 38][i], max: 30 },
+  { label: 'Stand', value: [9, 11, 8, 12, 12, 10, 11][i], max: 12 },
+] }))
+export const salesPeriods = [{ id: 'q3', label: 'Q3' }, { id: 'q4', label: 'Q4' }, { id: 'year', label: 'Year' }]
+export const salesReps: Rep[] = ['Maya Chen', 'Jonas Weber', 'Priya Nair', 'Kofi Mensah', 'Aisha Bello'].map((name, i) => ({ id: `rep${i}`, name, avatar: who(name, 96), sales: { q3: [84, 120, 96, 72, 64][i] * 1000, q4: [132, 98, 141, 88, 110][i] * 1000, year: [402, 388, 431, 296, 318][i] * 1000 } }))
+export const orderRows: OrderRow[] = ['Ada Lovelace', 'Alan Turing', 'Grace Hopper', 'Linus Torvalds', 'Margaret Hamilton', 'Dennis Ritchie', 'Barbara Liskov', 'Ken Thompson', 'Radia Perlman', 'Tim Berners-Lee'].map((customer, i) => ({ id: `#${1050 - i}`, customer, total: [128, 54, 312, 76, 199, 48, 230, 92, 165, 41][i], status: ['Paid', 'Shipped', 'Paid', 'Refunded', 'Shipped', 'Pending', 'Paid', 'Pending', 'Shipped', 'Paid'][i], date: `Dec ${11 - Math.floor(i / 2)}` }))
+export const habits: Habit[] = [
+  { id: 'read', label: 'Read 20 pages', icon: '📖', days: [true, true, false, true, true, false, false], history: [3, 4, 5, 4, 6, 5, 4] },
+  { id: 'run', label: 'Run', icon: '🏃', days: [true, false, true, false, true, false, false], history: [2, 3, 2, 3, 3, 4, 3] },
+  { id: 'water', label: '8 glasses of water', icon: '💧', days: [true, true, true, true, false, false, false], history: [5, 6, 6, 7, 6, 7, 6] },
+  { id: 'ship', label: 'Ship something', icon: '🚀', days: [true, true, true, true, true, false, false], history: [4, 4, 5, 5, 6, 6, 5] },
+]
+export const endpoints: Endpoint[] = [
+  { id: 'list', method: 'GET', path: '/components', label: 'List components', response: { data: [{ slug: 'swipe-deck', kind: 'motion', frameworks: 6 }, { slug: 'blossom-picker', kind: 'ui', frameworks: 6 }], next: '/components?page=2' } },
+  { id: 'get', method: 'GET', path: '/components/swipe-deck', label: 'One component', response: { slug: 'swipe-deck', props: ['items'], events: ['swipe', 'undo'], size: { kb: 4.2, gzip: 1.6 } } },
+  { id: 'stats', method: 'GET', path: '/stats', label: 'Usage stats', response: { installs: 182400, projects: 3120, topFramework: 'react', updated: '2026-12-11T09:00:00Z' } },
+]
+export const previewPages: PreviewPage[] = [
+  { id: 'home', title: 'Kettle — Home', url: 'kettle.app', hue: 30, image: photo(Q.studioDesk, 900, 420), text: 'Brew better coffee at home. Recipes, timers and a scale that talks to your phone.' },
+  { id: 'pricing', title: 'Pricing · Kettle', url: 'kettle.app/pricing', hue: 160, image: photo(Q.swatches, 900, 420), text: 'Free for one kettle. $4 a month for the whole kitchen.' },
+  { id: 'blog', title: 'Journal · Kettle', url: 'kettle.app/journal', hue: 260, image: photo(P.dawn, 900, 420), text: 'Notes on water temperature, grind size and patience.' },
+]
+export const hubIntegrations: Integration[] = [
+  { id: 'github', label: 'GitHub', icon: 'G', text: 'Deploy on every push', on: true },
+  { id: 'slack', label: 'Slack', icon: 'S', text: 'Alerts in your channel', on: true },
+  { id: 'linear', label: 'Linear', icon: 'L', text: 'Issues from errors' },
+  { id: 'stripe', label: 'Stripe', icon: '$', text: 'Revenue on the dashboard' },
+]
+export const roadmapItems = [{ id: 'svelte5', label: 'Svelte 5 runes everywhere' }, { id: 'themes', label: 'Theme builder' }, { id: 'figma', label: 'Figma kit' }, { id: 'rn', label: 'React Native' }, { id: 'charts', label: 'More charts' }]
+export const albums = [
+  { id: 'a1', title: 'Night Swimming', subtitle: 'Lo Tide · 2026', image: photo(P.night, 640, 860) },
+  { id: 'a2', title: 'Heatwave', subtitle: 'Sun Club · 2025', image: photo(P.dunes, 640, 860) },
+  { id: 'a3', title: 'Moss', subtitle: 'Fern & Field · 2026', image: photo(P.moss, 640, 860) },
+  { id: 'a4', title: 'Aurora', subtitle: 'Northbound · 2024', image: photo(P.aurora, 640, 860) },
+  { id: 'a5', title: 'Frost', subtitle: 'Glass Animals of Oslo · 2026', image: photo(P.frost, 640, 860) },
+]
+export const lessons: Lesson[] = [
+  { id: 'l1', title: 'Why springs', minutes: 6, done: true },
+  { id: 'l2', title: 'Carrying velocity', minutes: 9, done: true },
+  { id: 'l3', title: 'Gestures that feel native', minutes: 12 },
+  { id: 'l4', title: 'Layout animation', minutes: 11 },
+  { id: 'l5', title: 'Reduced motion', minutes: 7 },
+  { id: 'l6', title: 'Shipping it', minutes: 8 },
+]
+export const coursePoster = photo(P.waves, 1200, 675)
+export const contractTerms = [
+  'Scope: design and build of the Northwind dashboard, as in the attached brief.',
+  'Timeline: six weeks from the start date, with a review at the end of each sprint.',
+  'Payment: 40% up front, 60% on delivery, invoices due within 14 days.',
+  'Ownership: all code and designs pass to Northwind on final payment.',
+]
+export const feedbackTopics = [{ value: 'speed', label: 'Speed' }, { value: 'design', label: 'Design' }, { value: 'docs', label: 'Docs' }, { value: 'bugs', label: 'Bugs' }, { value: 'pricing', label: 'Pricing' }]
+export const docGroups = [
+  { id: 'start', label: 'Getting started', items: [{ id: 'intro', label: 'Introduction', icon: '◎' }, { id: 'install', label: 'Installation', icon: '⤓' }, { id: 'theming', label: 'Theming', icon: '◐' }] },
+  { id: 'guides', label: 'Guides', items: [{ id: 'motion', label: 'Motion', icon: '∿' }, { id: 'a11y', label: 'Accessibility', icon: '♿' }] },
+]
+export const docPages: DocPage[] = [
+  { id: 'intro', title: 'Introduction', section: 'Getting started', updated: new Date(Date.now() - 2 * 864e5).toISOString(), text: ['uiverse is a set of motion-first components for six frameworks, sharing one behaviour core.', 'Every component is accessible by default and respects reduced motion.'] },
+  { id: 'install', title: 'Installation', section: 'Getting started', updated: new Date(Date.now() - 5 * 36e5).toISOString(), text: ['Install the core and the theme, then the package for your framework.', 'Or copy any component with the CLI; it brings its own controller.'] },
+  { id: 'theming', title: 'Theming', section: 'Getting started', updated: new Date(Date.now() - 9 * 864e5).toISOString(), text: ['Twelve CSS variables decide colour, radius and type.', 'Every part has a data-slot, so you can restyle anything in your own CSS.'] },
+  { id: 'motion', title: 'Motion', section: 'Guides', updated: new Date(Date.now() - 864e5).toISOString(), text: ['Springs carry the velocity of your gesture.', 'Durations come from the spring, not the other way around.'] },
+  { id: 'a11y', title: 'Accessibility', section: 'Guides', updated: new Date(Date.now() - 20 * 864e5).toISOString(), text: ['Keyboard first: every gesture has a key.', 'Tested with a real mouse and real keys in six frameworks.'] },
+]
+export const limelightFeatures: LimelightFeature[] = [
+  { id: 'home', label: 'Home', icon: '⌂', title: 'A home that knows you', text: 'Your projects, your recent files and what changed since yesterday, in one calm screen.', image: photo(Q.deskPlants, 720, 480), points: ['Recent files', 'Activity since you left'] },
+  { id: 'search', label: 'Search', icon: '⌕', title: 'Find anything in a keystroke', text: 'Search across files, people and settings. Results arrive as you type, ranked by what you use most.', image: photo(Q.monitors, 720, 480), points: ['Fuzzy matching', 'Keyboard only'] },
+  { id: 'likes', label: 'Likes', icon: '♡', title: 'Keep what you love', text: 'Save components, colours and snippets to come back to, and share a collection with one link.', image: photo(Q.swatches, 720, 480), points: ['Collections', 'Share with a link'] },
+  { id: 'profile', label: 'Profile', icon: '◯', title: 'You, at a glance', text: 'Your contributions, streaks and the things you made, on a page you can share.', image: photo(Q.studioDesk, 720, 480), points: ['Public page', 'Streaks'] },
+]
+export const releaseItems = [
+  { id: 'tests', label: 'All tests green in six frameworks', done: true },
+  { id: 'changelog', label: 'Changelog written' },
+  { id: 'shots', label: 'Screenshots redrawn' },
+  { id: 'docs', label: 'Docs reviewed' },
+]
+export const invoiceLines: InvoiceLine[] = [
+  { id: 'i1', item: 'Design sprint', qty: 2, price: 3200 },
+  { id: 'i2', item: 'Component build', qty: 18, price: 140 },
+  { id: 'i3', item: 'Hosting (year)', qty: 1, price: 240 },
+]
+export const supportMessages = [{ id: 's1', from: 'them' as const, text: 'Hi! I’m Priya. How can we help today?', time: '10:02' }]
+export const supportQuick = ['How do I change my plan?', 'Can I get an invoice?', 'Is there a student discount?']
+export const supportAnswers: Record<string, string> = {
+  'How do I change my plan?': 'Settings → Billing → Switch plan. The change applies straight away and we prorate the difference.',
+  'Can I get an invoice?': 'Of course — every payment has one under Settings → Billing → Invoices.',
+  'Is there a student discount?': 'Yes, 50% off Pro with a student email. Reply with yours and I’ll set it up.',
+}
+const ago = (m: number) => new Date(Date.now() - m * 6e4).toISOString()
+export const feedItems: FeedItem[] = [
+  { id: 'f1', who: 'Maya Chen', avatar: who('Maya Chen', 96), action: 'shipped', target: 'Blossom picker', at: ago(4), reactions: [{ emoji: '🎉', label: 'Party', count: 8 }, { emoji: '🔥', label: 'Fire', count: 3 }] },
+  { id: 'f2', who: 'Jonas Weber', avatar: who('Jonas Weber', 96), action: 'merged', target: '#412 spring tuning', at: ago(32), reactions: [{ emoji: '👍', label: 'Thumbs up', count: 5 }] },
+  { id: 'f3', who: 'Priya Nair', avatar: who('Priya Nair', 96), action: 'commented on', target: 'Reduced motion audit', at: ago(70), reactions: [{ emoji: '👀', label: 'Eyes', count: 2 }] },
+  { id: 'f4', who: 'Kofi Mensah', avatar: who('Kofi Mensah', 96), action: 'published', target: 'Launch post draft', at: ago(180), reactions: [{ emoji: '❤️', label: 'Heart', count: 6 }] },
+  { id: 'f5', who: 'Ada Lovelace', avatar: who('Ada Lovelace', 96), action: 'invited', target: '3 people to Northwind', at: ago(600), reactions: [] },
+  { id: 'f6', who: 'Aisha Bello', avatar: who('Aisha Bello', 96), action: 'starred', target: 'uiverse', at: ago(1500), reactions: [{ emoji: '⭐', label: 'Star', count: 1 }] },
+]
+
+// ---------------------------------------------------------------- charts, set two
+export const bundleTree = [
+  { label: 'Components', children: [{ label: 'Charts', value: 182 }, { label: 'Overlays', value: 96 }, { label: 'Forms', value: 124 }, { label: 'Navigation', value: 71 }, { label: 'Data', value: 88 }] },
+  { label: 'Core', children: [{ label: 'Motion', value: 64 }, { label: 'Gestures', value: 48 }, { label: 'Store', value: 12 }, { label: 'Layout', value: 27 }] },
+  { label: 'Theme', children: [{ label: 'Tokens', value: 22 }, { label: 'Blocks', value: 118 }, { label: 'Charts', value: 41 }] },
+  { label: 'Vendor', children: [{ label: 'anime.js', value: 58 }, { label: 'UI SDK', value: 76 }] },
+  { label: 'Assets', value: 34 },
+]
+export const shuffleTree = <T extends { value?: number; children?: T[] }>(nodes: T[]): T[] => nodes.map((n) => (n.children ? { ...n, children: shuffleTree(n.children) } : { ...n, value: Math.max(4, Math.round((n.value ?? 0) * (0.5 + Math.random()))) }))
+export const spendTree = [
+  { label: 'Engineering', children: [{ label: 'Salaries', children: [{ label: 'Platform', value: 420 }, { label: 'Product', value: 380 }] }, { label: 'Cloud', children: [{ label: 'Compute', value: 140 }, { label: 'Storage', value: 60 }] }, { label: 'Tools', value: 48 }] },
+  { label: 'Marketing', children: [{ label: 'Ads', children: [{ label: 'Search', value: 120 }, { label: 'Social', value: 90 }] }, { label: 'Events', value: 70 }, { label: 'Content', value: 40 }] },
+  { label: 'Sales', children: [{ label: 'Team', value: 260 }, { label: 'Travel', value: 45 }] },
+  { label: 'Operations', children: [{ label: 'Office', value: 110 }, { label: 'Legal', value: 55 }, { label: 'Finance', value: 65 }] },
+]
+export const composedSeries = [{ id: 'revenue', label: 'Revenue', kind: 'bar' as const }, { id: 'costs', label: 'Costs', kind: 'bar' as const }, { id: 'margin', label: 'Profit', kind: 'line' as const }]
+export const composedRows = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug'].map((label, i) => {
+  const revenue = Math.round(48 + i * 5 + Math.sin(i * 1.1) * 7)
+  const costs = Math.round(30 + i * 2.2 + Math.cos(i * 0.8) * 5)
+  return { label, values: { revenue, costs, margin: revenue - costs } }
+})
+export const trendSeries = [{ id: 'signups', label: 'Sign-ups', kind: 'area' as const }, { id: 'target', label: 'Target', kind: 'line' as const, dashed: true }, { id: 'paid', label: 'Paid', kind: 'bar' as const }]
+export const trendRows = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map((label, i) => ({ label, values: { signups: Math.round(320 + Math.sin(i * 0.9) * 90 + i * 22), target: 360 + i * 15, paid: Math.round(60 + Math.cos(i) * 18 + i * 6) } }))
+export const profitBridge = [
+  { label: 'Revenue', value: 480, total: true }, { label: 'Refunds', value: -36 }, { label: 'Net sales', total: true },
+  { label: 'Cost of sales', value: -142 }, { label: 'Payroll', value: -168 }, { label: 'Marketing', value: -54 },
+  { label: 'Interest', value: 12 }, { label: 'Profit', total: true },
+]
+export const cashBridge = [{ label: 'Opening', value: 120, total: true }, { label: 'Sales', value: 86 }, { label: 'Wages', value: -64 }, { label: 'Rent', value: -18 }, { label: 'Refund', value: 9 }, { label: 'Closing', total: true }]
+export const shuffleSteps = <T extends { value?: number; total?: boolean }>(steps: T[]) => steps.map((s) => (s.total ? s : { ...s, value: Math.round((s.value ?? 0) * (0.5 + Math.random())) }))
+const candleStart = new Date(2026, 10, 2)
+export const makeCandles = (n = 24, start = 142, seed = 1) => {
+  let price = start
+  let r = seed
+  const rand = () => ((r = (r * 9301 + 49297) % 233280) / 233280)
+  return Array.from({ length: n }, (_, i) => {
+    const open = price
+    const close = Math.max(5, open + (rand() - 0.47) * 7)
+    const high = Math.max(open, close) + rand() * 3.2
+    const low = Math.min(open, close) - rand() * 3.2
+    price = close
+    const day = new Date(candleStart.getTime() + i * 864e5)
+    return { label: day.toLocaleDateString('en-US', { month: 'short', day: 'numeric' }), open: +open.toFixed(2), high: +high.toFixed(2), low: +low.toFixed(2), close: +close.toFixed(2), volume: Math.round(800000 + rand() * 2400000) }
+  })
+}
+export const candles = makeCandles()
+export const usd: Intl.NumberFormatOptions = { style: 'currency', currency: 'USD', maximumFractionDigits: 2 }
+const spread = (n: number, mid: number, width: number, seed: number, outliers: number[] = []) => {
+  let r = seed
+  const rand = () => ((r = (r * 9301 + 49297) % 233280) / 233280)
+  return [...Array.from({ length: n }, () => Math.round(mid + (rand() + rand() + rand() - 1.5) * width)), ...outliers]
+}
+export const responseTimes = [
+  { label: 'Auth', values: spread(40, 120, 60, 3, [320]) },
+  { label: 'Search', values: spread(40, 210, 110, 7, [520, 560]) },
+  { label: 'Checkout', values: spread(40, 340, 90, 11) },
+  { label: 'Upload', values: spread(40, 460, 180, 19, [40]) },
+  { label: 'Feed', values: spread(40, 160, 70, 23) },
+]
+export const scoreBoxes = [
+  { label: 'Design', min: 52, q1: 64, median: 72, q3: 81, max: 94 },
+  { label: 'Code', min: 40, q1: 58, median: 69, q3: 77, max: 90 },
+  { label: 'Writing', min: 35, q1: 49, median: 61, q3: 70, max: 88 },
+]
+export const shuffleGroups = <T extends { values?: number[] }>(groups: T[]) => groups.map((g) => ({ ...g, values: g.values?.map((v) => Math.round(v * (0.75 + Math.random() * 0.5))) }))
+export const populationRows = ['80+', '70–79', '60–69', '50–59', '40–49', '30–39', '20–29', '10–19', '0–9'].map((label, i) => ({ label, left: Math.round(180 + i * 95 + Math.sin(i) * 40 - (i > 6 ? (i - 6) * 70 : 0)), right: Math.round(260 + i * 88 + Math.cos(i) * 35 - (i > 6 ? (i - 6) * 60 : 0)) }))
+export const surveyRows = [
+  { label: 'Speed', left: 18, right: 64 }, { label: 'Design', left: 12, right: 71 }, { label: 'Docs', left: 26, right: 48 }, { label: 'Price', left: 34, right: 39 }, { label: 'Support', left: 21, right: 55 },
+]
+export const shufflePairs = <T extends { left: number; right: number }>(rows: T[]) => rows.map((r) => ({ ...r, left: Math.max(1, Math.round(r.left * (0.6 + Math.random() * 0.8))), right: Math.max(1, Math.round(r.right * (0.6 + Math.random() * 0.8))) }))
+export const temperatures = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'].map((label, i) => {
+  const mid = 12 - Math.cos((i / 12) * Math.PI * 2) * 10
+  return { label, low: Math.round(mid - 5 - Math.sin(i) * 1.5), high: Math.round(mid + 6 + Math.cos(i * 1.3) * 1.5), value: Math.round(mid) }
+})
+export const salesForecast = Array.from({ length: 10 }, (_, i) => {
+  const value = Math.round(1200 + i * 85 + Math.sin(i * 0.8) * 60)
+  const w = 40 + i * 28
+  return { label: `W${i + 1}`, low: value - w, high: value + w, value }
+})
+export const shuffleRanges = <T extends { low: number; high: number; value?: number }>(points: T[]) => points.map((p) => {
+  const d = Math.round((Math.random() - 0.5) * (p.high - p.low))
+  return { ...p, low: p.low + d, high: p.high + d + Math.round((Math.random() - 0.5) * 3), value: p.value != null ? p.value + d : undefined }
+})
+export const celsius: Intl.NumberFormatOptions = { style: 'unit', unit: 'celsius', maximumFractionDigits: 0 }
+export const shuffleCandles = () => makeCandles(24, 120 + Math.random() * 60, Math.round(Math.random() * 1000))
+export const kilobytes: Intl.NumberFormatOptions = { style: 'unit', unit: 'kilobyte', maximumFractionDigits: 0 }
+export const usdCompact: Intl.NumberFormatOptions = { style: 'currency', currency: 'USD', notation: 'compact', maximumFractionDigits: 1 }
+export const usdWhole: Intl.NumberFormatOptions = { style: 'currency', currency: 'USD', maximumFractionDigits: 0 }
+export const millis: Intl.NumberFormatOptions = { style: 'unit', unit: 'millisecond', unitDisplay: 'narrow', maximumFractionDigits: 0 }
+export const latencyZones = [{ to: 200, tone: 'good' as const }, { to: 300, tone: 'warn' as const }, { to: 400, tone: 'bad' as const }]
+export const bandOnly = temperatures.map(({ label, low, high }) => ({ label, low, high }))

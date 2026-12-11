@@ -1,0 +1,56 @@
+<script setup lang="ts">
+// Generated from registry/hero-typewriter/hero-typewriter.spec.mjs: edit the spec, then run `pnpm generate`.
+// A hero whose headline types its last word, with a scrambled badge and logos scrolling underneath.
+import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
+import { createHeroTypewriter } from '@uiverse/core/blocks/hero-typewriter'
+import ScrambleText from './scramble-text.vue'
+import Typewriter from './typewriter.vue'
+import Marquee from './marquee.vue'
+
+const props = defineProps<{ heading?: string; subheading?: string; lead: string; words: string[]; badge?: string; logos?: string[]; primary?: string; secondary?: string }>()
+const emit = defineEmits<{ action: [event: { action: 'primary' | 'secondary' }] }>()
+
+const controller = createHeroTypewriter({
+  heading: props.heading,
+  subheading: props.subheading,
+  lead: props.lead,
+  words: props.words,
+  badge: props.badge,
+  logos: props.logos,
+  primary: props.primary,
+  secondary: props.secondary,
+  onAction: (event) => emit('action', event),
+})
+const state = shallowRef(controller.getState())
+const unsubscribe = controller.subscribe(() => (state.value = controller.getState()))
+const root = useTemplateRef<HTMLElement>('root')
+
+watch(() => props.heading, (value) => controller.setHeading(value))
+watch(() => props.subheading, (value) => controller.setSubheading(value))
+watch(() => props.lead, (value) => controller.setLead(value))
+watch(() => props.words, (value) => controller.setWords(value))
+watch(() => props.badge, (value) => controller.setBadge(value))
+watch(() => props.logos, (value) => controller.setLogos(value))
+watch(() => props.primary, (value) => controller.setPrimary(value))
+watch(() => props.secondary, (value) => controller.setSecondary(value))
+onMounted(() => controller.mount(root.value!))
+onBeforeUnmount(() => {
+  unsubscribe()
+  controller.destroy()
+})
+</script>
+
+<template>
+  <section data-slot="hero-typewriter" data-block="" ref="root" :data-visible="state.visible ? '' : undefined">
+    <p data-slot="hero-typewriter-badge"><ScrambleText :text="state.badge" /></p>
+    <h1>{{ state.lead }} <Typewriter :words="state.words" /></h1>
+    <p v-if="state.subheading" data-slot="hero-typewriter-sub">{{ state.subheading }}</p>
+    <div data-slot="block-actions">
+      <button type="button" data-slot="button" @click="controller.action('primary')">{{ state.primary }}</button>
+      <button type="button" data-slot="button" data-variant="outline" @click="controller.action('secondary')">{{ state.secondary }}</button>
+    </div>
+    <template v-if="state.logos.length">
+      <Marquee :items="state.logos" />
+    </template>
+  </section>
+</template>

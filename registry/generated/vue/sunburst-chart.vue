@@ -1,0 +1,53 @@
+<script setup lang="ts">
+// Generated from registry/sunburst-chart/sunburst-chart.spec.mjs: edit the spec, then run `pnpm generate`.
+// A hierarchy as rings that sweep open: pointing at a segment lights its path to the centre and shows its share, and a segment with children opens to fill the circle while the rest morph away.
+import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
+import { createSunburstChart, type SunburstNode } from '@uiverse/core/sunburst-chart'
+
+const props = defineProps<{ data: SunburstNode[]; label?: string; format?: Intl.NumberFormatOptions }>()
+
+const controller = createSunburstChart({
+  data: props.data,
+  label: props.label,
+  format: props.format,
+})
+const state = shallowRef(controller.getState())
+const unsubscribe = controller.subscribe(() => (state.value = controller.getState()))
+const root = useTemplateRef<HTMLElement>('root')
+
+watch(() => props.data, (value) => controller.setData(value))
+watch(() => props.label, (value) => controller.setLabel(value))
+watch(() => props.format, (value) => controller.setFormat(value))
+onMounted(() => controller.mount(root.value!))
+onBeforeUnmount(() => {
+  unsubscribe()
+  controller.destroy()
+})
+</script>
+
+<template>
+  <figure data-slot="sunburst-chart" ref="root" :data-focused="state.focused ? '' : undefined">
+    <div data-slot="sunburst-chart-plot" role="group" :aria-label="state.summary">
+      <svg data-slot="sunburst-chart-svg" viewBox="0 0 200 200" aria-hidden="true" @pointerleave="controller.highlight('')">
+        <path v-for="g in state.segments" :key="g.id" data-slot="sunburst-chart-segment" :d="g.d" :data-depth="g.depth" :data-open="g.open ? '' : undefined" :data-lit="g.lit ? '' : undefined" :data-dim="g.dim ? '' : undefined" @pointerenter="controller.highlight(g.id)" @click="controller.open(g.id)" :style="{ '--c': g.color }"></path>
+      </svg>
+      <button type="button" data-slot="sunburst-chart-center" :disabled="!state.focused" :aria-label="state.focused ? 'Back out of ' + state.crumbs : state.center.label" @click="controller.back()">
+        <small>{{ state.center.label }}</small>
+        <b>{{ state.center.value }}</b>
+        <span v-if="state.center.share">{{ state.center.share }}</span>
+      </button>
+    </div>
+    <div data-slot="sunburst-chart-side">
+      <p data-slot="sunburst-chart-crumbs" aria-live="polite">{{ state.crumbs }}</p>
+      <ul data-slot="sunburst-chart-legend">
+        <li v-for="l in state.legend" :key="l.id">
+          <button type="button" data-slot="sunburst-chart-entry" :data-lit="l.lit ? '' : undefined" :aria-disabled="l.open ? undefined : 'true'" @pointerenter="controller.highlight(l.id)" @pointerleave="controller.highlight('')" @focus="controller.highlight(l.id)" @blur="controller.highlight('')" @click="controller.open(l.id)" :style="{ '--c': l.color }">
+            <i aria-hidden="true"></i>
+            <span>{{ l.label }}</span>
+            <b>{{ l.share }}</b>
+          </button>
+        </li>
+      </ul>
+    </div>
+  </figure>
+</template>

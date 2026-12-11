@@ -1,0 +1,17 @@
+// Generated from the spec demo: edit registry spec, then run `pnpm generate`.
+import { createSignal } from 'solid-js'
+import { TreemapChart } from '@registry/solid/treemap-chart'
+import { bundleTree, shuffleTree, kilobytes, browsers } from '../items'
+
+export function Example() {
+  const [data, setData] = createSignal(browsers)
+  return (
+    <div class="demo-scene scene-chart">
+      <div class="scene-chart-head"><span><small>Browsers</small><b>11,820</b></span><span class="scene-range">Sessions, May</span></div>
+      <div data-slot="stack">
+        <TreemapChart data={data()} label={'Browsers'} />
+        <div data-slot="controls"><button type="button" onClick={() => setData(shuffleTree(data()))}>New data</button></div>
+      </div>
+    </div>
+  )
+}

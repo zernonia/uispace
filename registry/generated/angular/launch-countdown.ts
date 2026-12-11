@@ -1,0 +1,79 @@
+// Generated from registry/launch-countdown/launch-countdown.spec.mjs: edit the spec, then run `pnpm generate`.
+// A launch countdown: a flip clock to the date, the people waiting, and an email form that adds you.
+
+import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
+import { NgTemplateOutlet } from '@angular/common'
+import { createLaunchCountdown, type Avatar } from '@uiverse/core/blocks/launch-countdown'
+import { FlipClock } from './flip-clock'
+import { AvatarStack } from './avatar-stack'
+
+@Component({
+  selector: 'uv-launch-countdown',
+  imports: [NgTemplateOutlet, FlipClock, AvatarStack],
+  host: { style: 'display: contents' },
+  template: `
+    <section data-slot="launch-countdown" data-block [attr.data-visible]="state().visible ? '' : undefined">
+      @if (state().heading) {
+        <header data-slot="block-head">
+          <h2>{{ state().heading }}</h2>
+          <p>{{ state().subheading }}</p>
+        </header>
+      }
+      <uv-flip-clock [to]="state().to"></uv-flip-clock>
+      @if (state().joined) {
+        <p data-slot="launch-countdown-thanks" role="status">{{ state().thanks }}</p>
+      } @else {
+        <form data-slot="launch-countdown-form" novalidate>
+          <input data-slot="input" type="email" name="email" placeholder="you@company.com" aria-label="Email" autocomplete="email" />
+          <button type="submit" data-slot="button">{{ state().button }}</button>
+        </form>
+      }
+      @if (state().error) {
+        <p data-slot="launch-countdown-error" role="alert">{{ state().error }}</p>
+      }
+      <div data-slot="launch-countdown-people">
+        <uv-avatar-stack [items]="state().people" [max]="5"></uv-avatar-stack>
+        <small>{{ state().countText }}</small>
+      </div>
+    </section>
+  `,
+})
+export class LaunchCountdown {
+  readonly heading = input<string>()
+  readonly subheading = input<string>()
+  readonly to = input<number>()
+  readonly days = input<number>()
+  readonly people = input<Avatar[]>()
+  readonly count = input<number>()
+  readonly button = input<string>()
+  readonly join = output<{ email: string }>()
+
+  protected readonly controller = createLaunchCountdown({
+    heading: undefined,
+    subheading: undefined,
+    to: undefined,
+    days: undefined,
+    people: undefined,
+    count: undefined,
+    button: undefined,
+    onJoin: (event) => this.join.emit(event),
+  })
+  protected readonly state = signal(this.controller.getState())
+
+  constructor() {
+    const unsubscribe = this.controller.subscribe(() => this.state.set(this.controller.getState()))
+    const host: HTMLElement = inject(ElementRef).nativeElement
+    effect(() => this.controller.setHeading(this.heading()))
+    effect(() => this.controller.setSubheading(this.subheading()))
+    effect(() => this.controller.setTo(this.to()))
+    effect(() => this.controller.setDays(this.days()))
+    effect(() => this.controller.setPeople(this.people()))
+    effect(() => this.controller.setCount(this.count()))
+    effect(() => this.controller.setButton(this.button()))
+    afterNextRender(() => this.controller.mount(host.querySelector<HTMLElement>('[data-slot="launch-countdown"]')!))
+    inject(DestroyRef).onDestroy(() => {
+      unsubscribe()
+      this.controller.destroy()
+    })
+  }
+}

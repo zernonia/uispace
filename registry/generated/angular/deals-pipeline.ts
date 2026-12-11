@@ -1,0 +1,73 @@
+// Generated from registry/deals-pipeline/deals-pipeline.spec.mjs: edit the spec, then run `pnpm generate`.
+// Deals by size and days open on a scatter, the biggest in a table, and an owner filter that narrows both.
+
+import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
+import { NgTemplateOutlet } from '@angular/common'
+import { createDealsPipeline, type Deal } from '@uiverse/core/blocks/deals-pipeline'
+import { NativeSelect } from './native-select'
+import { ScatterChart } from './scatter-chart'
+import { DataTable } from './data-table'
+
+@Component({
+  selector: 'uv-deals-pipeline',
+  imports: [NgTemplateOutlet, NativeSelect, ScatterChart, DataTable],
+  host: { style: 'display: contents' },
+  template: `
+    <section data-slot="deals-pipeline" data-block [attr.data-visible]="state().visible ? '' : undefined">
+      @if (state().heading) {
+        <header data-slot="block-head">
+          <h2>{{ state().heading }}</h2>
+          <p>{{ state().subheading }}</p>
+        </header>
+      }
+      <div data-slot="deals-pipeline-bar">
+        <dl data-slot="block-figures">
+          @for (f of state().figures; track f.id) {
+            <div><dt>{{ f.label }}</dt><dd>{{ f.value }}</dd></div>
+          }
+        </dl>
+        <uv-native-select [options]="state().options" [value]="state().owner" (valueChange)="controller.filter($event.value)"></uv-native-select>
+      </div>
+      <div data-slot="deals-pipeline-grid">
+        <article data-slot="block-panel" data-panel="scatter">
+          <header data-slot="block-panel-head"><h3>Value by days open</h3></header>
+          <uv-scatter-chart xLabel="Days open" yLabel="Value" [series]="state().series" [points]="state().points"></uv-scatter-chart>
+        </article>
+        <article data-slot="block-panel" data-panel="top">
+          <header data-slot="block-panel-head"><h3>Biggest deals</h3></header>
+          <uv-data-table [columns]="state().columns" [rows]="state().rows"></uv-data-table>
+        </article>
+      </div>
+    </section>
+  `,
+})
+export class DealsPipeline {
+  readonly heading = input<string>()
+  readonly subheading = input<string>()
+  readonly deals = input.required<Deal[]>()
+  readonly currency = input<string>()
+  readonly filter = output<{ owner: string }>()
+
+  protected readonly controller = createDealsPipeline({
+    heading: undefined,
+    subheading: undefined,
+    deals: [] as Deal[],
+    currency: undefined,
+    onFilter: (event) => this.filter.emit(event),
+  })
+  protected readonly state = signal(this.controller.getState())
+
+  constructor() {
+    const unsubscribe = this.controller.subscribe(() => this.state.set(this.controller.getState()))
+    const host: HTMLElement = inject(ElementRef).nativeElement
+    effect(() => this.controller.setHeading(this.heading()))
+    effect(() => this.controller.setSubheading(this.subheading()))
+    effect(() => this.controller.setDeals(this.deals()))
+    effect(() => this.controller.setCurrency(this.currency()))
+    afterNextRender(() => this.controller.mount(host.querySelector<HTMLElement>('[data-slot="deals-pipeline"]')!))
+    inject(DestroyRef).onDestroy(() => {
+      unsubscribe()
+      this.controller.destroy()
+    })
+  }
+}

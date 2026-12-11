@@ -1,0 +1,64 @@
+// Generated from registry/shortcuts-panel/shortcuts-panel.spec.mjs: edit the spec, then run `pnpm generate`.
+// Keyboard shortcuts, searchable, with a macOS / Windows switch that rewrites the keys.
+
+import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
+import { NgTemplateOutlet } from '@angular/common'
+import { createShortcutsPanel, type ShortcutGroup } from '@uiverse/core/blocks/shortcuts-panel'
+import { Kbd } from './kbd'
+import { ToggleGroup } from './toggle-group'
+import { ShortcutList } from './shortcut-list'
+
+@Component({
+  selector: 'uv-shortcuts-panel',
+  imports: [NgTemplateOutlet, Kbd, ToggleGroup, ShortcutList],
+  host: { style: 'display: contents' },
+  template: `
+    <section data-slot="shortcuts-panel" data-block [attr.data-visible]="state().visible ? '' : undefined">
+      @if (state().heading) {
+        <header data-slot="block-head">
+          <h2>{{ state().heading }}</h2>
+          <p>{{ state().subheading }}</p>
+        </header>
+      }
+      <div data-slot="shortcuts-panel-bar">
+        <p>
+          Open this anytime with 
+          <uv-kbd [keys]="state().hint"></uv-kbd>
+        </p>
+        <uv-toggle-group [items]="state().platforms" [value]="state().value" (valueChange)="controller.platform($event.value)"></uv-toggle-group>
+      </div>
+      <uv-shortcut-list placeholder="Search shortcuts" [groups]="state().groups"></uv-shortcut-list>
+      <p data-slot="block-note">{{ state().count }}</p>
+    </section>
+  `,
+})
+export class ShortcutsPanel {
+  readonly heading = input<string>()
+  readonly subheading = input<string>()
+  readonly groups = input.required<ShortcutGroup[]>()
+  readonly platform = input<'mac' | 'windows'>()
+  readonly platformChange = output<{ platform: string }>()
+
+  protected readonly controller = createShortcutsPanel({
+    heading: undefined,
+    subheading: undefined,
+    groups: [] as ShortcutGroup[],
+    platform: undefined,
+    onPlatformChange: (event) => this.platformChange.emit(event),
+  })
+  protected readonly state = signal(this.controller.getState())
+
+  constructor() {
+    const unsubscribe = this.controller.subscribe(() => this.state.set(this.controller.getState()))
+    const host: HTMLElement = inject(ElementRef).nativeElement
+    effect(() => this.controller.setHeading(this.heading()))
+    effect(() => this.controller.setSubheading(this.subheading()))
+    effect(() => this.controller.setGroups(this.groups()))
+    effect(() => this.controller.setPlatform(this.platform()))
+    afterNextRender(() => this.controller.mount(host.querySelector<HTMLElement>('[data-slot="shortcuts-panel"]')!))
+    inject(DestroyRef).onDestroy(() => {
+      unsubscribe()
+      this.controller.destroy()
+    })
+  }
+}

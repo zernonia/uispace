@@ -1,0 +1,66 @@
+// Generated from registry/treemap-chart/treemap-chart.spec.mjs: edit the spec, then run `pnpm generate`.
+// Rectangles sized by value in a squarified layout: a tile with children opens into them as the tiles fly to their new places, a breadcrumb leads back up, and the tile under the pointer shows its share.
+import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
+import type { JSX } from '@solidjs/web'
+import { createTreemapChart, type TreemapNode } from '@uiverse/core/treemap-chart'
+
+export interface TreemapChartProps {
+  data: TreemapNode[]
+  label?: string
+  format?: Intl.NumberFormatOptions
+}
+
+export function TreemapChart(props: TreemapChartProps) {
+  const controller = createTreemapChart({
+    data: props.data,
+    label: props.label,
+    format: props.format,
+  })
+  const [state, setState] = createSignal(controller.getState())
+  const unsubscribe = controller.subscribe(() => setState(controller.getState()))
+  let root!: HTMLElementTagNameMap['figure']
+
+  createEffect(() => props.data, (value) => controller.setData(value))
+  createEffect(() => props.label, (value) => controller.setLabel(value))
+  createEffect(() => props.format, (value) => controller.setFormat(value))
+  onSettled(() => {
+    controller.mount(root)
+    return () => {
+      unsubscribe()
+      controller.destroy()
+    }
+  })
+
+  return (
+    <figure data-slot="treemap-chart" ref={root} data-shown={state().shown ? '' : undefined}>
+      <nav data-slot="treemap-chart-crumbs" aria-label="Level">
+        <For each={state().crumbs} keyed={(c: any) => c.id}>
+          {(c$: () => any) => (
+            <button type="button" data-slot="treemap-chart-crumb" aria-current={c$().last ? 'true' : undefined} disabled={c$().last} onClick={() => controller.up(c$().depth)}>{c$().label}</button>
+          )}
+        </For>
+        <span data-slot="treemap-chart-total">{state().total}</span>
+      </nav>
+      <div data-slot="treemap-chart-plot" tabindex="0" role="img" aria-label={state().summary} data-depth={state().depth}>
+        <For each={state().tiles} keyed={(t: any) => t.id}>
+          {(t$: () => any) => (
+            <button type="button" tabindex="-1" data-slot="treemap-chart-tile" aria-label={t$().aria} data-size={t$().size} data-open={t$().open ? '' : undefined} data-active={t$().active ? '' : undefined} data-dim={t$().dim ? '' : undefined} onClick={() => controller.open(t$().index)} style={{ '--x': t$().x, '--y': t$().y, '--w': t$().w, '--h': t$().h, '--c': t$().color, '--i': t$().index }}>
+              <b>{t$().label}</b>
+              <span>{t$().value}</span>
+              <Show when={t$().count}>
+                <small>{t$().count}</small>
+              </Show>
+            </button>
+          )}
+        </For>
+        <Show when={state().tip}>
+          <div data-slot="treemap-chart-tip" aria-hidden="true" style={{ '--x': state().tip?.x ?? '0%', '--y': state().tip?.y ?? '0%' }}>
+            <small>{state().tip?.label ?? ''}</small>
+            <b>{state().tip?.value ?? ''}</b>
+            <span>{(state().tip?.share ?? '') + ' of this level'}</span>
+          </div>
+        </Show>
+      </div>
+    </figure>
+  )
+}

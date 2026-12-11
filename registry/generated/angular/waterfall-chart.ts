@@ -1,0 +1,66 @@
+// Generated from registry/waterfall-chart/waterfall-chart.spec.mjs: edit the spec, then run `pnpm generate`.
+// How a starting figure becomes the final one: each change floats from the running total, rising or falling in turn, connectors carry the level across, and totals stand on the baseline.
+
+import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
+import { NgTemplateOutlet } from '@angular/common'
+import { createWaterfallChart, type WaterfallStep } from '@uiverse/core/waterfall-chart'
+
+@Component({
+  selector: 'uv-waterfall-chart',
+  imports: [NgTemplateOutlet],
+  host: { style: 'display: contents' },
+  template: `
+    <figure data-slot="waterfall-chart">
+      <div data-slot="waterfall-chart-key" aria-hidden="true">
+        <span data-kind="up">{{ 'Increase' }}</span>
+        <span data-kind="down">{{ 'Decrease' }}</span>
+        <span data-kind="total">{{ 'Total' }}</span>
+      </div>
+      <div data-slot="waterfall-chart-plot" tabindex="0" role="img" [attr.aria-label]="state().summary" [attr.data-shown]="state().shown ? '' : undefined" [style.--zero]="state().zero">
+        @for (tick of state().ticks; track tick.id) {
+          <span data-slot="waterfall-chart-tick" aria-hidden="true" [style.--y]="tick.y + '%'">{{ tick.label }}</span>
+        }
+        <div data-slot="waterfall-chart-steps" aria-hidden="true">
+          @for (s of state().steps; track s.id) {
+            <div data-slot="waterfall-chart-step" [attr.data-kind]="s.kind" [attr.data-active]="s.active ? '' : undefined" [attr.data-dim]="s.dim ? '' : undefined" [style.--i]="s.index">
+              <span data-slot="waterfall-chart-bar" [style.--top]="s.top" [style.--h]="s.h"><b>{{ s.value }}</b></span>
+              @if (s.link) {
+                <i data-slot="waterfall-chart-link" [style.--y]="s.link"></i>
+              }
+              <span data-slot="waterfall-chart-label">{{ s.label }}</span>
+            </div>
+          }
+        </div>
+        @if (state().tip) {
+          <div data-slot="waterfall-chart-tip" aria-hidden="true" [attr.data-side]="state().tip?.side ?? 'right'" [attr.data-kind]="state().tip?.kind ?? ''" [style.--x]="(state().tip?.x ?? 0) + '%'">
+            <small>{{ state().tip?.label ?? '' }}</small>
+            <b>{{ state().tip?.change ?? '' }}</b>
+            <span>{{ 'Running total ' + (state().tip?.total ?? '') }}</span>
+          </div>
+        }
+      </div>
+    </figure>
+  `,
+})
+export class WaterfallChart {
+  readonly data = input.required<WaterfallStep[]>()
+  readonly format = input<Intl.NumberFormatOptions>()
+
+  protected readonly controller = createWaterfallChart({
+    data: [] as WaterfallStep[],
+    format: undefined,
+  })
+  protected readonly state = signal(this.controller.getState())
+
+  constructor() {
+    const unsubscribe = this.controller.subscribe(() => this.state.set(this.controller.getState()))
+    const host: HTMLElement = inject(ElementRef).nativeElement
+    effect(() => this.controller.setData(this.data()))
+    effect(() => this.controller.setFormat(this.format()))
+    afterNextRender(() => this.controller.mount(host.querySelector<HTMLElement>('[data-slot="waterfall-chart"]')!))
+    inject(DestroyRef).onDestroy(() => {
+      unsubscribe()
+      this.controller.destroy()
+    })
+  }
+}

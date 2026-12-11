@@ -4,6 +4,8 @@
 // Expressions are code in every framework's template, so they stay simple: names, literals,
 // arrays and .slice() (no arrow functions, which Angular templates can't hold).
 const v = (id, name, text, rest = {}) => ({ id, name, text, ...rest })
+// A chart card's heading, for variants whose data differs from the main demo's.
+const head = (small, big, range, cls = 'scene-chart') => ({ class: cls, before: `<div class="scene-chart-head"><span><small>${small}</small><b>${big}</b></span><span class="scene-range">${range}</span></div>` })
 
 export default {
   // ---------------------------------------------------------------- UI
@@ -196,6 +198,8 @@ export default {
 
   // ---------------------------------------------------------------- charts
   'area-chart': [
+    v('overlap', 'Overlapping', 'Series drawn over each other, not stacked, to compare them directly.', { props: { stacked: 'false' } }),
+    v('linear', 'Straight lines', '`curve="linear"` joins the points with straight segments.', { props: { curve: "'linear'" } }),
     v('money', 'Currency', '`format` takes `Intl.NumberFormat` options for the axis and tooltip.', { imports: ['money'], props: { format: 'money' } }),
     v('two-series', 'Two series', 'Series are whatever you pass.', { props: { series: 'trafficSeries.slice(0, 2)' } }),
   ],
@@ -203,15 +207,36 @@ export default {
     v('top-three', 'Top three', '`limit` of 3 shows the rest behind a button.', { props: { limit: '3' } }),
     v('money', 'Revenue by plan', 'With `format` for currency and a `detail` per row.', { imports: ['plansRevenue', 'money'], props: { data: 'plansRevenue', format: 'money', valueLabel: "'revenue'" } }),
   ],
-  'column-chart': [v('single', 'One series', 'A single series of columns.', { props: { series: 'revenueSeries.slice(0, 1)' } })],
+  'column-chart': [
+    v('single', 'One series', 'A single series of columns.', { props: { series: 'revenueSeries.slice(0, 1)' } }),
+    v('stacked', 'Stacked', 'One column per group, made of its parts.', { state: { stacked: 'true' } }),
+    v('monthly', 'Many groups', 'Twelve months of three channels.', { scene: head('Visitors by channel', '184,920', 'Jan – Dec'), imports: ['trafficSeries', 'trafficRows'], state: { data: 'trafficRows' }, props: { series: 'trafficSeries' } }),
+  ],
   'funnel-chart': [v('short', 'Three stages', 'Any number of stages.', { state: { data: 'signupFunnel.slice(0, 3)' } })],
-  'gauge-chart': [v('plain', 'Without zones', 'No `zones`: a single colour.', { props: { zones: null, label: "'CPU'" } })],
+  'gauge-chart': [v('latency', 'Low is good', 'Zones that run from good to bad as the value rises.', { scene: head('API gateway', 'Latency', 'Updated 1m ago', 'scene-chart scene-chart-gauge'), imports: ['latencyZones'], state: { value: '182' }, props: { zones: 'latencyZones', max: '400', label: "'Latency, ms'" } }), v('plain', 'Without zones', 'No `zones`: a single colour.', { props: { zones: null, label: "'CPU'" } })],
   'heatmap-chart': [v('levels', 'Three levels', '`levels` of 3 for coarser shading.', { props: { levels: '3' } })],
-  'pie-chart': [v('devices', 'Three slices', 'Visits by device.', { imports: ['devices'], state: { data: 'devices' } })],
-  'radar-chart': [v('one', 'One series', 'A single shape, no comparison.', { props: { series: 'skillSeries.slice(0, 1)' } })],
+  'pie-chart': [v('devices', 'Three slices', 'Visits by device.', { imports: ['devices'], state: { data: 'devices' } }), v('sources', 'Four slices', 'Traffic by source.', { imports: ['traffic'], state: { data: 'traffic' } })],
+  'radar-chart': [v('one', 'One series', 'A single shape, no comparison.', { props: { series: 'skillSeries.slice(0, 1)' } }), v('scaled', 'Fixed scale', '`max` of 100 keeps the outer ring at a fixed value.', { props: { max: '100' } })],
   'radial-bar-chart': [v('two', 'Two goals', 'Fewer rings.', { state: { data: 'goals.slice(0, 2)' } })],
-  'scatter-chart': [v('unlabelled', 'Without axis labels', 'Leave out `xLabel` and `yLabel`.', { props: { xLabel: null, yLabel: null } })],
+  'scatter-chart': [v('one-series', 'One series', 'A single series of points.', { props: { series: 'dealSeries.slice(0, 1)' } }), v('unlabelled', 'Without axis labels', 'Leave out `xLabel` and `yLabel`.', { props: { xLabel: null, yLabel: null } })],
   sparkline: [v('flat', 'Neutral', '`tone="neutral"` for a trend that is neither good nor bad.', { props: { data: 'sparkSets[2]', label: "'Response time'", tone: "'neutral'" } })],
+  'treemap-chart': [
+    v('spend', 'Three levels', 'Nodes nest to any depth; each open shows one level.', { scene: head('Spend by team', '$1.94M', 'Click a tile to open it'), imports: ['spendTree', 'usdCompact'], state: { data: 'spendTree' }, props: { label: "'Spend'", format: 'usdCompact' } }),
+    v('flat', 'One level', 'Leaves only: a plain treemap with nothing to open.', { scene: head('Browsers', '11,820', 'Sessions, May'), imports: ['browsers'], state: { data: 'browsers' }, props: { label: "'Browsers'", format: null } }),
+  ],
+  'sunburst-chart': [v('bundle', 'Two levels', 'A shallower tree; the outer ring shows each part.', { scene: head('Bundle size', '1.29 MB', 'Click a ring to open it'), imports: ['bundleTree', 'kilobytes'], state: { data: 'bundleTree' }, props: { label: "'Bundle'", format: 'kilobytes' } })],
+  'composed-chart': [
+    v('trend', 'Area, bars and a target', 'An area, columns and a dashed target line together.', { scene: head('Sign-ups against target', '2,846', 'This week'), imports: ['trendSeries', 'trendRows'], state: { data: 'trendRows' }, props: { series: 'trendSeries', format: null } }),
+    v('linear', 'Straight lines', '`curve="linear"` joins the points with straight segments.', { props: { curve: "'linear'" } }),
+  ],
+  'waterfall-chart': [v('cash', 'Cash flow', 'A total with a `value` starts from that level.', { scene: head('Cash flow', '$133k', 'March, in thousands'), imports: ['cashBridge'], state: { data: 'cashBridge' } })],
+  'candlestick-chart': [v('month', 'A short range', 'Ten sessions: the candles widen to fill the plot.', { scene: head('UVRS', '$140.37', 'First ten sessions'), state: { data: 'candles.slice(0, 10)' } })],
+  'box-plot-chart': [v('five', 'From five numbers', 'Give `min`, `q1`, `median`, `q3` and `max` when you have them already.', { scene: head('Review scores', 'Median 69', 'Spring cohort'), imports: ['scoreBoxes'], state: { data: 'scoreBoxes' }, props: { label: "'Review scores out of 100'", format: null } })],
+  'pyramid-chart': [v('survey', 'Survey answers', 'Any two sides: here, who disagreed and who agreed.', { scene: head('How do you rate us?', '277 agree', 'Survey, 388 answers'), imports: ['surveyRows'], state: { data: 'surveyRows' }, props: { left: "'Disagree'", right: "'Agree'" } })],
+  'range-area-chart': [
+    v('forecast', 'A forecast', 'The band widens as the forecast gets less sure.', { scene: head('Sales forecast', '$2.1k', 'Next ten weeks'), imports: ['salesForecast'], state: { data: 'salesForecast' }, props: { label: "'Forecast'", format: null } }),
+    v('band', 'Band only', 'Leave out `value` for a band with no line.', { scene: head('Lisbon, daily range', '8° – 28°', 'Lows and highs'), imports: ['bandOnly'], state: { data: 'bandOnly' } }),
+  ],
   'bar-chart': [v('weekly', 'By day', 'Another dataset: a week of visitors.', { imports: ['visitors'], state: { data: 'visitors' } })],
   'donut-chart': [v('browsers', 'Five slices', 'Visitors by browser.', { imports: ['browsers'], props: { data: 'browsers', label: "'Visitors'" } })],
   'line-chart': [v('money', 'Currency', '`format` for the axis and tooltip.', { imports: ['money', 'monthly'], state: { data: 'monthly' }, props: { format: 'money' } })],

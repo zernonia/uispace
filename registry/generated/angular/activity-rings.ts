@@ -1,0 +1,70 @@
+// Generated from registry/activity-rings/activity-rings.spec.mjs: edit the spec, then run `pnpm generate`.
+// Activity rings for move, exercise and stand, a sparkline of each over the week, and the day to look at.
+
+import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
+import { NgTemplateOutlet } from '@angular/common'
+import { createActivityRings, type RingDay } from '@uiverse/core/blocks/activity-rings'
+import { PillTabs } from './pill-tabs'
+import { RadialBarChart } from './radial-bar-chart'
+import { Sparkline } from './sparkline'
+
+@Component({
+  selector: 'uv-activity-rings',
+  imports: [NgTemplateOutlet, PillTabs, RadialBarChart, Sparkline],
+  host: { style: 'display: contents' },
+  template: `
+    <section data-slot="activity-rings" data-block [attr.data-visible]="state().visible ? '' : undefined">
+      @if (state().heading) {
+        <header data-slot="block-head">
+          <h2>{{ state().heading }}</h2>
+          <p>{{ state().subheading }}</p>
+        </header>
+      }
+      <uv-pill-tabs [items]="state().tabs" [value]="state().dayId" (change)="controller.pick($event.item.id)"></uv-pill-tabs>
+      <div data-slot="activity-rings-grid">
+        <article data-slot="block-panel" data-panel="rings">
+          <header data-slot="block-panel-head"><h3>Today</h3></header>
+          <uv-radial-bar-chart [data]="state().rings" [label]="state().closed"></uv-radial-bar-chart>
+        </article>
+        <ul data-slot="activity-rings-trends">
+          @for (t of state().trends; track t.id) {
+            <li>
+              <div><b>{{ t.label }}</b><small>{{ t.text }}</small></div>
+              <uv-sparkline [data]="t.data" [label]="t.label"></uv-sparkline>
+            </li>
+          }
+        </ul>
+      </div>
+    </section>
+  `,
+})
+export class ActivityRings {
+  readonly heading = input<string>()
+  readonly subheading = input<string>()
+  readonly days = input.required<RingDay[]>()
+  readonly day = input<string>()
+  readonly dayChange = output<{ id: string }>()
+
+  protected readonly controller = createActivityRings({
+    heading: undefined,
+    subheading: undefined,
+    days: [] as RingDay[],
+    day: undefined,
+    onDayChange: (event) => this.dayChange.emit(event),
+  })
+  protected readonly state = signal(this.controller.getState())
+
+  constructor() {
+    const unsubscribe = this.controller.subscribe(() => this.state.set(this.controller.getState()))
+    const host: HTMLElement = inject(ElementRef).nativeElement
+    effect(() => this.controller.setHeading(this.heading()))
+    effect(() => this.controller.setSubheading(this.subheading()))
+    effect(() => this.controller.setDays(this.days()))
+    effect(() => this.controller.setDay(this.day()))
+    afterNextRender(() => this.controller.mount(host.querySelector<HTMLElement>('[data-slot="activity-rings"]')!))
+    inject(DestroyRef).onDestroy(() => {
+      unsubscribe()
+      this.controller.destroy()
+    })
+  }
+}

@@ -1,0 +1,72 @@
+// Generated from registry/docs-navigator/docs-navigator.spec.mjs: edit the spec, then run `pnpm generate`.
+// Docs: the sidebar picks a page; the breadcrumb, title, text and last updated follow.
+
+import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
+import { NgTemplateOutlet } from '@angular/common'
+import { createDocsNavigator, type DocPage, type SidebarGroup } from '@uiverse/core/blocks/docs-navigator'
+import { Sidebar } from './sidebar'
+import { Breadcrumb } from './breadcrumb'
+import { RelativeTime } from './relative-time'
+
+@Component({
+  selector: 'uv-docs-navigator',
+  imports: [NgTemplateOutlet, Sidebar, Breadcrumb, RelativeTime],
+  host: { style: 'display: contents' },
+  template: `
+    <section data-slot="docs-navigator" data-block [attr.data-visible]="state().visible ? '' : undefined">
+      @if (state().heading) {
+        <header data-slot="block-head">
+          <h2>{{ state().heading }}</h2>
+          <p>{{ state().subheading }}</p>
+        </header>
+      }
+      <div data-slot="docs-navigator-grid">
+        <uv-sidebar [groups]="state().groups" [value]="state().value" (valueChange)="controller.go($event.value)"></uv-sidebar>
+        <article data-slot="docs-navigator-page" aria-live="polite">
+          <uv-breadcrumb [items]="state().crumbs"></uv-breadcrumb>
+          <h3>{{ state().title }}</h3>
+          @for (t of state().text; track t.id) {
+            <p>{{ t.t }}</p>
+          }
+          <small>
+            Updated 
+            <uv-relative-time [date]="state().updated"></uv-relative-time>
+          </small>
+        </article>
+      </div>
+    </section>
+  `,
+})
+export class DocsNavigator {
+  readonly heading = input<string>()
+  readonly subheading = input<string>()
+  readonly groups = input.required<SidebarGroup[]>()
+  readonly pages = input.required<DocPage[]>()
+  readonly page = input<string>()
+  readonly navigate = output<{ id: string }>()
+
+  protected readonly controller = createDocsNavigator({
+    heading: undefined,
+    subheading: undefined,
+    groups: [] as SidebarGroup[],
+    pages: [] as DocPage[],
+    page: undefined,
+    onNavigate: (event) => this.navigate.emit(event),
+  })
+  protected readonly state = signal(this.controller.getState())
+
+  constructor() {
+    const unsubscribe = this.controller.subscribe(() => this.state.set(this.controller.getState()))
+    const host: HTMLElement = inject(ElementRef).nativeElement
+    effect(() => this.controller.setHeading(this.heading()))
+    effect(() => this.controller.setSubheading(this.subheading()))
+    effect(() => this.controller.setGroups(this.groups()))
+    effect(() => this.controller.setPages(this.pages()))
+    effect(() => this.controller.setPage(this.page()))
+    afterNextRender(() => this.controller.mount(host.querySelector<HTMLElement>('[data-slot="docs-navigator"]')!))
+    inject(DestroyRef).onDestroy(() => {
+      unsubscribe()
+      this.controller.destroy()
+    })
+  }
+}

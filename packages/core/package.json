@@ -986,6 +986,158 @@
     "./blocks/file-manager": {
       "types": "./dist/blocks/file-manager.d.ts",
       "import": "./dist/blocks/file-manager.js"
+    },
+    "./blocks/revenue-mix": {
+      "types": "./dist/blocks/revenue-mix.d.ts",
+      "import": "./dist/blocks/revenue-mix.js"
+    },
+    "./blocks/team-skills": {
+      "types": "./dist/blocks/team-skills.d.ts",
+      "import": "./dist/blocks/team-skills.js"
+    },
+    "./blocks/deals-pipeline": {
+      "types": "./dist/blocks/deals-pipeline.d.ts",
+      "import": "./dist/blocks/deals-pipeline.js"
+    },
+    "./blocks/activity-rings": {
+      "types": "./dist/blocks/activity-rings.d.ts",
+      "import": "./dist/blocks/activity-rings.js"
+    },
+    "./blocks/sales-leaderboard": {
+      "types": "./dist/blocks/sales-leaderboard.d.ts",
+      "import": "./dist/blocks/sales-leaderboard.js"
+    },
+    "./blocks/orders-table": {
+      "types": "./dist/blocks/orders-table.d.ts",
+      "import": "./dist/blocks/orders-table.js"
+    },
+    "./blocks/budget-planner": {
+      "types": "./dist/blocks/budget-planner.d.ts",
+      "import": "./dist/blocks/budget-planner.js"
+    },
+    "./blocks/focus-session": {
+      "types": "./dist/blocks/focus-session.d.ts",
+      "import": "./dist/blocks/focus-session.js"
+    },
+    "./blocks/habit-tracker": {
+      "types": "./dist/blocks/habit-tracker.d.ts",
+      "import": "./dist/blocks/habit-tracker.js"
+    },
+    "./blocks/launch-countdown": {
+      "types": "./dist/blocks/launch-countdown.d.ts",
+      "import": "./dist/blocks/launch-countdown.js"
+    },
+    "./blocks/shortcuts-panel": {
+      "types": "./dist/blocks/shortcuts-panel.d.ts",
+      "import": "./dist/blocks/shortcuts-panel.js"
+    },
+    "./blocks/api-explorer": {
+      "types": "./dist/blocks/api-explorer.d.ts",
+      "import": "./dist/blocks/api-explorer.js"
+    },
+    "./blocks/site-preview": {
+      "types": "./dist/blocks/site-preview.d.ts",
+      "import": "./dist/blocks/site-preview.js"
+    },
+    "./blocks/integration-hub": {
+      "types": "./dist/blocks/integration-hub.d.ts",
+      "import": "./dist/blocks/integration-hub.js"
+    },
+    "./blocks/roadmap-vote": {
+      "types": "./dist/blocks/roadmap-vote.d.ts",
+      "import": "./dist/blocks/roadmap-vote.js"
+    },
+    "./blocks/music-discover": {
+      "types": "./dist/blocks/music-discover.d.ts",
+      "import": "./dist/blocks/music-discover.js"
+    },
+    "./blocks/video-course": {
+      "types": "./dist/blocks/video-course.d.ts",
+      "import": "./dist/blocks/video-course.js"
+    },
+    "./blocks/photo-grid": {
+      "types": "./dist/blocks/photo-grid.d.ts",
+      "import": "./dist/blocks/photo-grid.js"
+    },
+    "./blocks/sign-contract": {
+      "types": "./dist/blocks/sign-contract.d.ts",
+      "import": "./dist/blocks/sign-contract.js"
+    },
+    "./blocks/feedback-form": {
+      "types": "./dist/blocks/feedback-form.d.ts",
+      "import": "./dist/blocks/feedback-form.js"
+    },
+    "./blocks/app-launcher": {
+      "types": "./dist/blocks/app-launcher.d.ts",
+      "import": "./dist/blocks/app-launcher.js"
+    },
+    "./blocks/docs-navigator": {
+      "types": "./dist/blocks/docs-navigator.d.ts",
+      "import": "./dist/blocks/docs-navigator.js"
+    },
+    "./blocks/features-limelight": {
+      "types": "./dist/blocks/features-limelight.d.ts",
+      "import": "./dist/blocks/features-limelight.js"
+    },
+    "./blocks/hero-typewriter": {
+      "types": "./dist/blocks/hero-typewriter.d.ts",
+      "import": "./dist/blocks/hero-typewriter.js"
+    },
+    "./blocks/project-team": {
+      "types": "./dist/blocks/project-team.d.ts",
+      "import": "./dist/blocks/project-team.js"
+    },
+    "./blocks/pricing-dial": {
+      "types": "./dist/blocks/pricing-dial.d.ts",
+      "import": "./dist/blocks/pricing-dial.js"
+    },
+    "./blocks/release-checklist": {
+      "types": "./dist/blocks/release-checklist.d.ts",
+      "import": "./dist/blocks/release-checklist.js"
+    },
+    "./blocks/invoice-card": {
+      "types": "./dist/blocks/invoice-card.d.ts",
+      "import": "./dist/blocks/invoice-card.js"
+    },
+    "./blocks/support-chat": {
+      "types": "./dist/blocks/support-chat.d.ts",
+      "import": "./dist/blocks/support-chat.js"
+    },
+    "./blocks/activity-feed": {
+      "types": "./dist/blocks/activity-feed.d.ts",
+      "import": "./dist/blocks/activity-feed.js"
+    },
+    "./treemap-chart": {
+      "types": "./dist/components/treemap-chart.d.ts",
+      "import": "./dist/components/treemap-chart.js"
+    },
+    "./sunburst-chart": {
+      "types": "./dist/components/sunburst-chart.d.ts",
+      "import": "./dist/components/sunburst-chart.js"
+    },
+    "./composed-chart": {
+      "types": "./dist/components/composed-chart.d.ts",
+      "import": "./dist/components/composed-chart.js"
+    },
+    "./waterfall-chart": {
+      "types": "./dist/components/waterfall-chart.d.ts",
+      "import": "./dist/components/waterfall-chart.js"
+    },
+    "./candlestick-chart": {
+      "types": "./dist/components/candlestick-chart.d.ts",
+      "import": "./dist/components/candlestick-chart.js"
+    },
+    "./box-plot-chart": {
+      "types": "./dist/components/box-plot-chart.d.ts",
+      "import": "./dist/components/box-plot-chart.js"
+    },
+    "./pyramid-chart": {
+      "types": "./dist/components/pyramid-chart.d.ts",
+      "import": "./dist/components/pyramid-chart.js"
+    },
+    "./range-area-chart": {
+      "types": "./dist/components/range-area-chart.d.ts",
+      "import": "./dist/components/range-area-chart.js"
     }
   },
   "scripts": {

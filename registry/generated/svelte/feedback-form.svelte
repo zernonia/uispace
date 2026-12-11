@@ -1,0 +1,63 @@
+<script lang="ts">
+  // Generated from registry/feedback-form/feedback-form.spec.mjs: edit the spec, then run `pnpm generate`.
+  // A feedback form: five faces for how it felt, topics, a note and Send; it thanks you once sent.
+  import { onMount, untrack } from 'svelte'
+  import { createFeedbackForm, type ToggleOption } from '@uiverse/core/blocks/feedback-form'
+  import ToggleGroup from './toggle-group.svelte'
+
+  let { heading, subheading, topics, onsend }: {
+    heading?: string
+    subheading?: string
+    topics: ToggleOption[]
+    onsend?: (event: { mood: number; topics: string[]; note: string }) => void
+  } = $props()
+
+  const controller = createFeedbackForm({
+    heading: untrack(() => heading),
+    subheading: untrack(() => subheading),
+    topics: untrack(() => topics),
+    onSend: (event) => onsend?.(event),
+  })
+  let view = $state.raw(controller.getState())
+  const unsubscribe = controller.subscribe(() => (view = controller.getState()))
+  let root: HTMLElement
+
+  $effect(() => controller.setHeading(heading))
+  $effect(() => controller.setSubheading(subheading))
+  $effect(() => controller.setTopics(topics))
+  onMount(() => {
+    controller.mount(root)
+    return () => {
+      unsubscribe()
+      controller.destroy()
+    }
+  })
+</script>
+
+<section data-slot="feedback-form" data-block="" bind:this={root} data-visible={view.visible ? '' : undefined}>
+  {#if view.heading}
+    <header data-slot="block-head"><h2>{view.heading}</h2><p>{view.subheading}</p></header>
+  {/if}
+  <div data-slot="feedback-form-card">
+    {#if view.sent}
+      <div data-slot="feedback-form-thanks" role="status">
+        <b>Thank you!</b>
+        <p>We read every note.</p>
+        <button type="button" data-slot="button" data-variant="outline" onclick={() => controller.again()}>Send another</button>
+      </div>
+    {:else}
+      <form>
+        <p data-slot="feedback-form-label">How was it? <small>{view.moodText}</small></p>
+        <div data-slot="feedback-form-moods" role="radiogroup" aria-label="How was it?">
+          {#each view.moods as m (m.id)}
+            <button type="button" role="radio" aria-checked={m.on ? 'true' : 'false'} aria-label={m.label} onclick={() => controller.mood(m.i)}>{m.e}</button>
+          {/each}
+        </div>
+        <p data-slot="feedback-form-label">What about?</p>
+        <ToggleGroup items={view.topics} value={view.picked} multiple={true} onvaluechange={($event) => controller.topics($event.value)} />
+        <textarea data-slot="textarea" name="note" placeholder="Anything else? (optional)" aria-label="Note"></textarea>
+        <button type="submit" data-slot="button" disabled={!view.canSend}>Send feedback</button>
+      </form>
+    {/if}
+  </div>
+</section>

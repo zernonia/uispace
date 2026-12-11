@@ -1,0 +1,69 @@
+// Generated from registry/sunburst-chart/sunburst-chart.spec.mjs: edit the spec, then run `pnpm generate`.
+// A hierarchy as rings that sweep open: pointing at a segment lights its path to the centre and shows its share, and a segment with children opens to fill the circle while the rest morph away.
+
+import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
+import { NgTemplateOutlet } from '@angular/common'
+import { createSunburstChart, type SunburstNode } from '@uiverse/core/sunburst-chart'
+
+@Component({
+  selector: 'uv-sunburst-chart',
+  imports: [NgTemplateOutlet],
+  host: { style: 'display: contents' },
+  template: `
+    <figure data-slot="sunburst-chart" [attr.data-focused]="state().focused ? '' : undefined">
+      <div data-slot="sunburst-chart-plot" role="group" [attr.aria-label]="state().summary">
+        <svg data-slot="sunburst-chart-svg" viewBox="0 0 200 200" aria-hidden="true" (pointerleave)="controller.highlight('')">
+          @for (g of state().segments; track g.id) {
+            <path data-slot="sunburst-chart-segment" [attr.d]="g.d" [attr.data-depth]="g.depth" [attr.data-open]="g.open ? '' : undefined" [attr.data-lit]="g.lit ? '' : undefined" [attr.data-dim]="g.dim ? '' : undefined" (pointerenter)="controller.highlight(g.id)" (click)="controller.open(g.id)" [style.--c]="g.color"></path>
+          }
+        </svg>
+        <button type="button" data-slot="sunburst-chart-center" [disabled]="!state().focused" [attr.aria-label]="state().focused ? 'Back out of ' + state().crumbs : state().center.label" (click)="controller.back()">
+          <small>{{ state().center.label }}</small>
+          <b>{{ state().center.value }}</b>
+          @if (state().center.share) {
+            <span>{{ state().center.share }}</span>
+          }
+        </button>
+      </div>
+      <div data-slot="sunburst-chart-side">
+        <p data-slot="sunburst-chart-crumbs" aria-live="polite">{{ state().crumbs }}</p>
+        <ul data-slot="sunburst-chart-legend">
+          @for (l of state().legend; track l.id) {
+            <li>
+              <button type="button" data-slot="sunburst-chart-entry" [attr.data-lit]="l.lit ? '' : undefined" [attr.aria-disabled]="l.open ? undefined : 'true'" (pointerenter)="controller.highlight(l.id)" (pointerleave)="controller.highlight('')" (focus)="controller.highlight(l.id)" (blur)="controller.highlight('')" (click)="controller.open(l.id)" [style.--c]="l.color">
+                <i aria-hidden="true"></i>
+                <span>{{ l.label }}</span>
+                <b>{{ l.share }}</b>
+              </button>
+            </li>
+          }
+        </ul>
+      </div>
+    </figure>
+  `,
+})
+export class SunburstChart {
+  readonly data = input.required<SunburstNode[]>()
+  readonly label = input<string>()
+  readonly format = input<Intl.NumberFormatOptions>()
+
+  protected readonly controller = createSunburstChart({
+    data: [] as SunburstNode[],
+    label: undefined,
+    format: undefined,
+  })
+  protected readonly state = signal(this.controller.getState())
+
+  constructor() {
+    const unsubscribe = this.controller.subscribe(() => this.state.set(this.controller.getState()))
+    const host: HTMLElement = inject(ElementRef).nativeElement
+    effect(() => this.controller.setData(this.data()))
+    effect(() => this.controller.setLabel(this.label()))
+    effect(() => this.controller.setFormat(this.format()))
+    afterNextRender(() => this.controller.mount(host.querySelector<HTMLElement>('[data-slot="sunburst-chart"]')!))
+    inject(DestroyRef).onDestroy(() => {
+      unsubscribe()
+      this.controller.destroy()
+    })
+  }
+}
