@@ -94,6 +94,11 @@
   "h": 346,
   "hash": "327842fa02f66668"
  },
+ "brush-area-chart": {
+  "w": 850,
+  "h": 382,
+  "hash": "380bd148efe1136f"
+ },
  "calendar": {
   "w": 602,
   "h": 400,
@@ -727,7 +732,7 @@
  "sunburst-chart": {
   "w": 798,
   "h": 397,
-  "hash": "086ce21866ed3479"
+  "hash": "d4e8f54b0a1e2f9d"
  },
  "swipe-deck": {
   "w": 527,
@@ -832,7 +837,7 @@
  "treemap-chart": {
   "w": 783,
   "h": 352,
-  "hash": "f1ec227760f3c82a"
+  "hash": "0cebd18e77c2e5d6"
  },
  "trigger-menu": {
   "w": 820,

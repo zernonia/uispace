@@ -168,4 +168,13 @@ export default {
     pairs: ['card', 'stats-cards', 'segmented-control'],
     related: ['area-chart', 'line-chart', 'candlestick-chart', 'box-plot-chart'],
   },
+  'brush-area-chart': {
+    intro: ['An area chart for a long series, with a brush: a small overview of the whole series sits underneath, and the window on it chooses the range the main chart shows. Drag the window to pan, its edges to resize, or anywhere else in the overview to draw a new one; double-click to see everything again. A pinch, or ctrl and the wheel, zooms the main chart around the pointer.', 'The y axis rescales to what is in view. A series can carry `low` and `high` keys for a shaded band, such as a forecast’s bounds, and be `dashed`.'],
+    a11y: ['The window and both of its edges are sliders: the arrow keys move them, Page Up and Down move further, Home and End jump to either end, and Enter or Escape shows everything. Each reads the dates it covers.', 'The plot is a focusable `role="img"` labelled with the series and the range in view; the arrow keys move the crosshair.'],
+    keys: [['← / →', 'Move the focused window or edge'], ['Page Up / Down', 'Move five rows'], ['Home / End', 'Jump to the start or end'], ['Enter / Escape', 'Show everything']],
+    props: { series: ['', 'The series: `id`, `label`, `kind` (`area` or `line`), and optional `color`, `dashed`, and `low` and `high` keys for a band.'], data: ['', 'Rows in order: a `label` and `values`. Leave a value out where a series has none, e.g. a forecast before it starts.'], range: ['', 'The first and last row in view, as indexes. Everything when left out.'], format: FORMAT },
+    events: { rangeChange: 'After the range changes: the first and last row (`start`, `end`) and their labels (`from`, `to`).' },
+    pairs: ['card', 'segmented-control', 'stats-cards'],
+    related: ['area-chart', 'range-area-chart', 'line-chart', 'candlestick-chart'],
+  },
 }

@@ -697,7 +697,8 @@ function wireSidebar() {
     const q = search.value.trim().toLowerCase()
     for (const g of $$<HTMLElement & { open: boolean }>('.side-group', side)) {
       let any = false
-      for (const item of $$('.side-item', g)) {
+      for (const all of $$('.side-all', g)) all.hidden = !!q
+      for (const item of $$('.side-item:not(.side-all)', g)) {
         const hit = !q || item.dataset.search!.includes(q)
         item.hidden = !hit
         any ||= hit
@@ -708,7 +709,7 @@ function wireSidebar() {
   })
   search.addEventListener('keydown', (e) => {
     if (e.key === 'Enter') {
-      const first = $$<HTMLAnchorElement>('.side-item', side).find((i) => !i.hidden)
+      const first = $$<HTMLAnchorElement>('.side-item:not(.side-all)', side).find((i) => !i.hidden)
       if (first && search.value) navigate(first.href)
     } else if (e.key === 'Escape') {
       search.value = ''

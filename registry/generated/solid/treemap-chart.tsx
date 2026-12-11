@@ -46,9 +46,9 @@ export function TreemapChart(props: TreemapChartProps) {
           {(t$: () => any) => (
             <button type="button" tabindex="-1" data-slot="treemap-chart-tile" aria-label={t$().aria} data-size={t$().size} data-open={t$().open ? '' : undefined} data-active={t$().active ? '' : undefined} data-dim={t$().dim ? '' : undefined} onClick={() => controller.open(t$().index)} style={{ '--x': t$().x, '--y': t$().y, '--w': t$().w, '--h': t$().h, '--c': t$().color, '--i': t$().index }}>
               <b>{t$().label}</b>
-              <span>{t$().value}</span>
+              <span data-slot="treemap-chart-value">{t$().value}</span>
               <Show when={t$().count}>
-                <small>{t$().count}</small>
+                <span data-slot="treemap-chart-count">{t$().count}</span>
               </Show>
             </button>
           )}

@@ -1292,10 +1292,10 @@ export const bundleTree = [
 ]
 export const shuffleTree = <T extends { value?: number; children?: T[] }>(nodes: T[]): T[] => nodes.map((n) => (n.children ? { ...n, children: shuffleTree(n.children) } : { ...n, value: Math.max(4, Math.round((n.value ?? 0) * (0.5 + Math.random()))) }))
 export const spendTree = [
-  { label: 'Engineering', children: [{ label: 'Salaries', children: [{ label: 'Platform', value: 420 }, { label: 'Product', value: 380 }] }, { label: 'Cloud', children: [{ label: 'Compute', value: 140 }, { label: 'Storage', value: 60 }] }, { label: 'Tools', value: 48 }] },
-  { label: 'Marketing', children: [{ label: 'Ads', children: [{ label: 'Search', value: 120 }, { label: 'Social', value: 90 }] }, { label: 'Events', value: 70 }, { label: 'Content', value: 40 }] },
-  { label: 'Sales', children: [{ label: 'Team', value: 260 }, { label: 'Travel', value: 45 }] },
-  { label: 'Operations', children: [{ label: 'Office', value: 110 }, { label: 'Legal', value: 55 }, { label: 'Finance', value: 65 }] },
+  { label: 'Engineering', children: [{ label: 'Salaries', children: [{ label: 'Platform', value: 420000 }, { label: 'Product', value: 380000 }] }, { label: 'Cloud', children: [{ label: 'Compute', value: 140000 }, { label: 'Storage', value: 60000 }] }, { label: 'Tools', value: 48000 }] },
+  { label: 'Marketing', children: [{ label: 'Ads', children: [{ label: 'Search', value: 120000 }, { label: 'Social', value: 90000 }] }, { label: 'Events', value: 70000 }, { label: 'Content', value: 40000 }] },
+  { label: 'Sales', children: [{ label: 'Team', value: 260000 }, { label: 'Travel', value: 45000 }] },
+  { label: 'Operations', children: [{ label: 'Office', value: 110000 }, { label: 'Legal', value: 55000 }, { label: 'Finance', value: 65000 }] },
 ]
 export const composedSeries = [{ id: 'revenue', label: 'Revenue', kind: 'bar' as const }, { id: 'costs', label: 'Costs', kind: 'bar' as const }, { id: 'margin', label: 'Profit', kind: 'line' as const }]
 export const composedRows = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug'].map((label, i) => {
@@ -1373,3 +1373,36 @@ export const usdWhole: Intl.NumberFormatOptions = { style: 'currency', currency:
 export const millis: Intl.NumberFormatOptions = { style: 'unit', unit: 'millisecond', unitDisplay: 'narrow', maximumFractionDigits: 0 }
 export const latencyZones = [{ to: 200, tone: 'good' as const }, { to: 300, tone: 'warn' as const }, { to: 400, tone: 'bad' as const }]
 export const bandOnly = temperatures.map(({ label, low, high }) => ({ label, low, high }))
+// Monthly sunspot numbers, 2008–2034: observed up to late 2026, then a forecast with bounds.
+const SUN_MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
+const solarCycle = (t: number) => {
+  // Two solar cycles: minima near 2008.9 and 2019.9, peaks near 2014.3 and 2025.0.
+  const c = t < 2019.9 ? (t - 2008.9) / 11 : (t - 2019.9) / 11.2
+  const peak = t < 2019.9 ? 118 : 160
+  const p = Math.max(0, Math.min(1, c))
+  return peak * Math.pow(Math.sin(Math.PI * Math.pow(p, 0.8)), 2.2) + 2
+}
+export const sunspotSeries = [
+  { id: 'observed', label: 'Observed', kind: 'area' as const },
+  { id: 'smoothed', label: '13-month smoothed', kind: 'line' as const },
+  { id: 'predicted', label: 'Predicted', kind: 'line' as const, dashed: true, low: 'predictedLow', high: 'predictedHigh' },
+]
+export const sunspots = Array.from({ length: (2034 - 2008) * 12 }, (_, i) => {
+  const year = 2008 + Math.floor(i / 12)
+  const t = 2008 + i / 12
+  const base = solarCycle(t)
+  const values: Record<string, number> = {}
+  if (t <= 2026.8) {
+    values.observed = Math.max(0, Math.round(base * (0.72 + 0.5 * Math.abs(Math.sin(i * 1.7) * Math.cos(i * 0.43))) + Math.sin(i * 2.3) * 6))
+    values.smoothed = Math.round(base)
+  }
+  if (t >= 2026.7) {
+    const spread = 6 + (t - 2026.7) * 7
+    values.predicted = Math.round(base)
+    values.predictedLow = Math.max(0, Math.round(base - spread))
+    values.predictedHigh = Math.round(base + spread)
+  }
+  return { label: `${SUN_MONTHS[i % 12]} ${year}`, values }
+})
+export const sunspotRange: [number, number] = [12 * 12, sunspots.length - 1]
+export const wholeNumber: Intl.NumberFormatOptions = { maximumFractionDigits: 0 }

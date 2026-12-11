@@ -21,9 +21,9 @@ import { createTreemapChart, type TreemapNode } from '@uiverse/core/treemap-char
         @for (t of state().tiles; track t.id) {
           <button type="button" tabindex="-1" data-slot="treemap-chart-tile" [attr.aria-label]="t.aria" [attr.data-size]="t.size" [attr.data-open]="t.open ? '' : undefined" [attr.data-active]="t.active ? '' : undefined" [attr.data-dim]="t.dim ? '' : undefined" (click)="controller.open(t.index)" [style.--x]="t.x" [style.--y]="t.y" [style.--w]="t.w" [style.--h]="t.h" [style.--c]="t.color" [style.--i]="t.index">
             <b>{{ t.label }}</b>
-            <span>{{ t.value }}</span>
+            <span data-slot="treemap-chart-value">{{ t.value }}</span>
             @if (t.count) {
-              <small>{{ t.count }}</small>
+              <span data-slot="treemap-chart-count">{{ t.count }}</span>
             }
           </button>
         }

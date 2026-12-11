@@ -1138,6 +1138,10 @@
     "./range-area-chart": {
       "types": "./dist/components/range-area-chart.d.ts",
       "import": "./dist/components/range-area-chart.js"
+    },
+    "./brush-area-chart": {
+      "types": "./dist/components/brush-area-chart.d.ts",
+      "import": "./dist/components/brush-area-chart.js"
     }
   },
   "scripts": {

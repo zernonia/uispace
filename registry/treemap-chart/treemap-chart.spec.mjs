@@ -22,8 +22,8 @@ export default defineComponent({
     el('div', { 'data-slot': 'treemap-chart-plot', tabindex: '0', role: 'img', ':aria-label': 'state.summary', ':data-depth': 'state.depth' }, [
       each('t', 'state.tiles', 't.id', el('button', { type: 'button', tabindex: '-1', 'data-slot': 'treemap-chart-tile', ':aria-label': 't.aria', '--x': 't.x', '--y': 't.y', '--w': 't.w', '--h': 't.h', '--c': 't.color', '--i': 't.index', ':data-size': 't.size', ':data-open': "t.open ? '' : undefined", ':data-active': "t.active ? '' : undefined", ':data-dim': "t.dim ? '' : undefined", '@click': 'controller.open(t.index)' }, [
         el('b', {}, [text('t.label')]),
-        el('span', {}, [text('t.value')]),
-        when('t.count', el('small', {}, [text('t.count')])),
+        el('span', { 'data-slot': 'treemap-chart-value' }, [text('t.value')]),
+        when('t.count', el('span', { 'data-slot': 'treemap-chart-count' }, [text('t.count')])),
       ])),
       when('state.tip', el('div', { 'data-slot': 'treemap-chart-tip', '--x': "state.tip?.x ?? '0%'", '--y': "state.tip?.y ?? '0%'", 'aria-hidden': 'true' }, [
         el('small', {}, [text("state.tip?.label ?? ''")]),

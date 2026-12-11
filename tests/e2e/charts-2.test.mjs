@@ -23,12 +23,14 @@ import.meta.glob([
   '../../registry/pyramid-chart/pyramid-chart.spec.mjs',
   '../../packages/core/src/components/range-area-chart.ts',
   '../../registry/range-area-chart/range-area-chart.spec.mjs',
+  '../../packages/core/src/components/brush-area-chart.ts',
+  '../../registry/brush-area-chart/brush-area-chart.spec.mjs',
   '../../packages/core/src/components/chart-kit.ts',
   '../../packages/core/src/components/chart-scale.ts',
   '../../packages/theme/src/charts-2.css',
 ])
 
-const CHARTS = ['treemap-chart', 'sunburst-chart', 'composed-chart', 'waterfall-chart', 'candlestick-chart', 'box-plot-chart', 'pyramid-chart', 'range-area-chart']
+const CHARTS = ['treemap-chart', 'sunburst-chart', 'composed-chart', 'waterfall-chart', 'candlestick-chart', 'box-plot-chart', 'pyramid-chart', 'range-area-chart', 'brush-area-chart']
 
 let b
 beforeAll(async () => { b = ctx.b = await startBrowser() })
@@ -143,6 +145,44 @@ for (const fw of FRAMEWORKS) {
     await p.keyboard.press('Home')
     await wait(200)
     assert.match(await textOf('#range-area-chart [data-slot=range-area-chart-tip]'), /Jan.*–.*Average/)
+
+    // Brush: pan the window, resize it by an edge, draw a new one, then show everything.
+    await visit('brush-area-chart')
+    const range = () => textOf('#brush-area-chart [data-slot=brush-area-chart-range] span')
+    const box = (sel) => p.$eval(sel, (e) => { e.scrollIntoView({ block: 'center' }); const r = e.getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2, r.x, r.width] })
+    const dragBy = async (sel, dx) => {
+      const [x, y] = await box(sel)
+      await p.mouse.move(x, y)
+      await p.mouse.down()
+      await p.mouse.move(x + dx, y, { steps: 6 })
+      await wait(200)
+      await p.mouse.up()
+      await wait(300)
+    }
+    const start = await range()
+    await dragBy('#brush-area-chart [data-slot=brush-area-chart-window]', -120)
+    const panned = await range()
+    assert.notEqual(panned, start, 'the window pans')
+    await dragBy('#brush-area-chart [data-slot=brush-area-chart-handle][data-edge=end]', -80)
+    const resized = await range()
+    assert.equal(resized.split(' – ')[0], panned.split(' – ')[0], 'the start stays when the end moves')
+    assert.notEqual(resized, panned, 'the end moves')
+    await p.focus('#brush-area-chart [data-slot=brush-area-chart-window]')
+    await p.keyboard.press('End')
+    await wait(200)
+    assert.match(await range(), /Dec 2033$/, 'End moves the window to the end')
+    const [, ny, nx] = await box('#brush-area-chart [data-slot=brush-area-chart-navigator]')
+    await p.mouse.move(nx + 10, ny)
+    await p.mouse.down()
+    await p.mouse.move(nx + 90, ny, { steps: 6 })
+    await wait(200)
+    await p.mouse.up()
+    await wait(300)
+    const drawn = await range()
+    assert.match(drawn, /^\w+ 20(08|09|10)/, `a new window drawn at the start: ${drawn}`)
+    await tap('#brush-area-chart [data-slot=brush-area-chart-reset]')
+    await wait(900)
+    assert.equal(await range(), 'Jan 2008 – Dec 2033', 'everything again')
 
     assert.deepEqual(b.errors, [])
   })

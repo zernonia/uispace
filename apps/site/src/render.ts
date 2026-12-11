@@ -117,7 +117,7 @@ export function sidebar(catalog: Entry[], route: Route) {
     // uiverse's own collapsible (UI SDK's, animated by @uiverse/theme).
     return `<ui-collapsible class="side-group" data-kind="${k.id}"${open ? ' default-open data-open' : ''}>
       <ui-collapsible-trigger><button type="button" class="side-summary" aria-expanded="${open}">${kindIcon(k.id)}<span>${k.label}</span><small>${items.length}</small></button></ui-collapsible-trigger>
-      <ui-collapsible-panel${open ? '' : ' hidden'}><div class="side-items">${items
+      <ui-collapsible-panel${open ? '' : ' hidden'}><div class="side-items"><a class="side-item side-all" href="${href.browse(k.id)}"${route.page === 'browse' && route.kind === k.id ? ' aria-current="page"' : ''}>${icon('browse')}<span>All ${esc(k.label.toLowerCase())}</span><small>${items.length}</small></a>${items
         .map((i) => `<a class="side-item" href="${href.detail(i.slug)}" data-search="${esc(`${i.title} ${i.slug} ${k.label}`.toLowerCase())}"${i.slug === active ? ' aria-current="page"' : ''}><span>${esc(i.title)}</span>${i.pro ? '<i class="tag-pro">PRO</i>' : ''}</a>`)
         .join('')}</div></ui-collapsible-panel>
     </ui-collapsible>`

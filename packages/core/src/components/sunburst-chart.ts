@@ -71,7 +71,7 @@ export function createSunburstChart(options: Options) {
 
   let target = layout()
   let from = new Map<string, [number, number]>()
-  let progress = 0
+  let progress = 1 // the first layout is already in place; the sweep opens it
   let sweep = 0
 
   const build = () => {

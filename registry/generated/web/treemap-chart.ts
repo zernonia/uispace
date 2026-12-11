@@ -89,12 +89,14 @@ export class TreemapChartElement extends HTMLElement {
       n10.append(n11)
       n9.append(n10)
       const n12 = document.createElement('span')
+      n12.setAttribute('data-slot', "treemap-chart-value")
       const n13 = document.createTextNode('')
       n12.append(n13)
       n9.append(n12)
       const n14 = document.createComment('if')
       const n14show = toggle(n14, () => {
-        const n15 = document.createElement('small')
+        const n15 = document.createElement('span')
+        n15.setAttribute('data-slot', "treemap-chart-count")
         const n16 = document.createTextNode('')
         n15.append(n16)
         return { nodes: [n15], update: () => {

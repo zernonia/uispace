@@ -277,7 +277,7 @@
 
   [data-slot="treemap-chart-plot"] {
     aspect-ratio: 2.4;
-    border-radius: 12px;
+    border-radius: 10px;
     overflow: hidden;
   }
 
@@ -294,8 +294,8 @@
     gap: 1px;
     padding: 9px 10px;
     border: 0;
-    border: 2px solid var(--uv-chart-surface, var(--uv-raised));
-    border-radius: 10px;
+    border: 1px solid var(--uv-chart-surface, var(--uv-raised));
+    border-radius: 0;
     background: var(--c);
     color: light-dark(white, color-mix(in oklab, black 80%, var(--c)));
     font: inherit;
@@ -332,18 +332,21 @@
       white-space: nowrap;
     }
 
-    & span,
-    & small {
+    & [data-slot="treemap-chart-value"] {
       opacity: 0.82;
       font-size: 0.6875rem;
       font-variant-numeric: tabular-nums;
       white-space: nowrap;
     }
 
-    & small {
+    & [data-slot="treemap-chart-count"] {
       margin-top: auto;
-      color: inherit;
-      opacity: 0.72;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: color-mix(in oklab, currentColor 14%, transparent);
+      font-size: 0.6875rem;
+      font-weight: 500;
+      white-space: nowrap;
     }
 
     &[data-size="lg"] b {
@@ -357,8 +360,8 @@
     &[data-size="sm"] {
       padding: 6px 7px;
 
-      & span,
-      & small {
+      & [data-slot="treemap-chart-value"],
+      & [data-slot="treemap-chart-count"] {
         display: none;
       }
 
@@ -464,9 +467,10 @@
     }
 
     & b {
-      font-size: 1.125rem;
+      font-size: 1rem;
       font-variant-numeric: tabular-nums;
       letter-spacing: -0.01em;
+      white-space: nowrap;
     }
 
     & span {
@@ -1293,6 +1297,383 @@
 
     &[data-minor] {
       visibility: hidden;
+    }
+  }
+
+  /* ---------------------------------------------------------------- brush area */
+  [data-slot="brush-area-chart"] {
+    --uv-chart-pad: 22px;
+    position: relative;
+    box-sizing: border-box;
+    width: 52rem;
+    max-width: 100%;
+    margin: 0;
+    padding: var(--uv-chart-pad) var(--uv-chart-pad) var(--uv-chart-pad) calc(44px + var(--uv-chart-pad));
+    border-radius: calc(var(--ui-radius) + 10px);
+    background: var(--uv-chart-surface, var(--uv-raised));
+    box-shadow: var(--uv-chart-shadow, var(--uv-inset), var(--uv-shadow-md));
+    color: var(--ui-foreground);
+    font-size: 0.875rem;
+    user-select: none;
+
+    & *,
+    & *::before,
+    & *::after {
+      box-sizing: border-box;
+    }
+  }
+
+  [data-slot="brush-area-chart-legend"] {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin: 0 0 12px -44px;
+  }
+
+  [data-slot="brush-area-chart-legend-item"] {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    height: 28px;
+    padding: 0 10px;
+    border: 0;
+    border-radius: 999px;
+    background: transparent;
+    color: var(--ui-foreground);
+    font: inherit;
+    font-size: 0.8125rem;
+    cursor: pointer;
+    transition: background 200ms ease, color 200ms ease;
+
+    &:hover {
+      background: var(--ui-muted);
+    }
+
+    &[aria-pressed="false"] {
+      color: var(--ui-muted-foreground);
+      text-decoration: line-through;
+    }
+  }
+
+  [data-slot="brush-area-chart-swatch"] {
+    width: 10px;
+    height: 10px;
+    border-radius: 3px;
+    background: var(--c);
+
+    [aria-pressed="false"] > & {
+      opacity: 0.35;
+    }
+  }
+
+  [data-slot="brush-area-chart-plot"] {
+    position: relative;
+    height: 16rem;
+    outline: none;
+    cursor: crosshair;
+    touch-action: pan-y;
+
+    &:focus-visible {
+      border-radius: 8px;
+      outline: 2px solid var(--uv-focus, var(--ui-primary));
+      outline-offset: 4px;
+    }
+  }
+
+  [data-slot="brush-area-chart-tick"] {
+    position: absolute;
+    left: -44px;
+    right: 0;
+    top: var(--y);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    height: 0;
+    color: var(--ui-muted-foreground);
+    font-size: 0.6875rem;
+    font-variant-numeric: tabular-nums;
+    pointer-events: none;
+    transition: top 300ms var(--uv-spring-snappy);
+
+    &::after {
+      content: "";
+      flex: 1;
+      border-top: 1px dashed var(--uv-chart-grid);
+    }
+  }
+
+  :where([data-slot="brush-area-chart-svg"], [data-slot="brush-area-chart-mini"]) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  [data-slot="brush-area-chart-svg"] {
+    overflow: hidden;
+  }
+
+  [data-slot="brush-area-chart-series"] {
+    transition: opacity 300ms ease;
+
+    &[data-off] {
+      opacity: 0;
+    }
+  }
+
+  [data-slot="brush-area-chart-stop-top"] {
+    stop-color: var(--c);
+    stop-opacity: 0.36;
+  }
+
+  [data-slot="brush-area-chart-stop-bottom"] {
+    stop-color: var(--c);
+    stop-opacity: 0.02;
+  }
+
+  [data-slot="brush-area-chart-band"] {
+    fill: color-mix(in oklab, var(--c) 18%, transparent);
+    stroke: color-mix(in oklab, var(--c) 40%, transparent);
+    stroke-width: 1;
+    vector-effect: non-scaling-stroke;
+  }
+
+  :where([data-slot="brush-area-chart-line"], [data-slot="brush-area-chart-mini-line"]) {
+    fill: none;
+    stroke: var(--c);
+    stroke-width: 2;
+    stroke-linejoin: round;
+    stroke-linecap: round;
+    vector-effect: non-scaling-stroke;
+  }
+
+  [data-slot="brush-area-chart-line"] {
+    [data-dashed] > & {
+      stroke-dasharray: 6 5;
+      stroke-width: 2.25;
+    }
+
+    [data-slot="brush-area-chart-series"]:has([data-slot="brush-area-chart-area"]) > & {
+      stroke-width: 1.5;
+    }
+  }
+
+  [data-slot="brush-area-chart-cursor"] {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+
+    &::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: var(--x);
+      border-left: 1px solid color-mix(in oklab, var(--ui-foreground) 28%, transparent);
+    }
+  }
+
+  [data-slot="brush-area-chart-dot"] {
+    position: absolute;
+    left: var(--x);
+    top: var(--y);
+    width: 9px;
+    height: 9px;
+    translate: -50% -50%;
+    border: 2px solid var(--uv-chart-surface, var(--uv-raised));
+    border-radius: 50%;
+    background: var(--c);
+  }
+
+  [data-slot="brush-area-chart-tip"] {
+    position: absolute;
+    z-index: 3;
+    top: 0;
+    left: var(--x);
+    translate: 16px 0;
+    display: grid;
+    gap: 3px;
+    min-width: 150px;
+    padding: 8px 10px;
+    border-radius: 10px;
+    background: var(--ui-foreground);
+    color: var(--ui-background);
+    box-shadow: var(--uv-shadow-md);
+    font-size: 0.75rem;
+    white-space: nowrap;
+    pointer-events: none;
+
+    [data-side="left"] > & {
+      translate: calc(-100% - 16px) 0;
+    }
+
+    & small {
+      opacity: 0.72;
+      font-size: 0.6875rem;
+    }
+  }
+
+  [data-slot="brush-area-chart-tip-row"] {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    column-gap: 8px;
+    margin: 0;
+
+    & i {
+      width: 8px;
+      height: 8px;
+      border-radius: 2px;
+      background: var(--c);
+    }
+
+    & b {
+      font-variant-numeric: tabular-nums;
+    }
+
+    & em {
+      grid-column: 2 / -1;
+      font-style: normal;
+      font-size: 0.6875rem;
+      opacity: 0.65;
+    }
+  }
+
+  [data-slot="brush-area-chart-labels"] {
+    position: relative;
+    height: 18px;
+    margin-top: 6px;
+    overflow: hidden;
+  }
+
+  [data-slot="brush-area-chart-label"] {
+    position: absolute;
+    left: var(--x);
+    translate: -50% 0;
+    color: var(--ui-muted-foreground);
+    font-size: 0.6875rem;
+    white-space: nowrap;
+  }
+
+  /* The overview and its window. */
+  [data-slot="brush-area-chart-navigator"] {
+    position: relative;
+    height: 3.25rem;
+    margin-top: 10px;
+    border-radius: 8px;
+    background: color-mix(in oklab, var(--ui-foreground) 4%, transparent);
+    cursor: crosshair;
+    touch-action: none;
+  }
+
+  [data-slot="brush-area-chart-mini"] {
+    inset: 6px 0 4px;
+    height: calc(100% - 10px);
+  }
+
+  [data-slot="brush-area-chart-mini-line"] {
+    stroke-width: 1.25;
+    opacity: 0.8;
+
+    &[data-off] {
+      opacity: 0.15;
+    }
+  }
+
+  [data-slot="brush-area-chart-window"] {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: var(--left);
+    width: var(--width);
+    border: 1.5px solid var(--ui-primary);
+    border-radius: 8px;
+    background: color-mix(in oklab, var(--ui-primary) 12%, transparent);
+    box-shadow: 0 0 0 100vmax color-mix(in oklab, var(--uv-chart-surface, var(--uv-raised)) 45%, transparent);
+    clip-path: inset(-2px -100vmax);
+    cursor: grab;
+    outline: none;
+    transition: background 160ms ease;
+
+    [data-dragging="pan"] & {
+      cursor: grabbing;
+      background: color-mix(in oklab, var(--ui-primary) 18%, transparent);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--uv-focus, var(--ui-primary));
+      outline-offset: 2px;
+    }
+  }
+
+  [data-slot="brush-area-chart-navigator"] {
+    overflow: hidden;
+  }
+
+  [data-slot="brush-area-chart-handle"] {
+    position: absolute;
+    top: 50%;
+    width: 10px;
+    height: 26px;
+    translate: -50% -50%;
+    border-radius: 4px;
+    background: var(--ui-primary);
+    box-shadow: var(--uv-shadow-sm);
+    cursor: ew-resize;
+    outline: none;
+    transition: scale 200ms var(--uv-spring-bouncy);
+
+    &::after {
+      content: "";
+      position: absolute;
+      inset: 7px 3.5px;
+      border-inline: 1px solid color-mix(in oklab, white 70%, transparent);
+    }
+
+    &[data-edge="start"] {
+      left: 0;
+    }
+
+    &[data-edge="end"] {
+      left: 100%;
+    }
+
+    &:hover,
+    &:focus-visible {
+      scale: 1.15;
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--uv-focus, var(--ui-primary));
+      outline-offset: 2px;
+    }
+  }
+
+  [data-slot="brush-area-chart-range"] {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    min-height: 26px;
+    margin: 8px 0 0;
+    color: var(--ui-muted-foreground);
+    font-size: 0.75rem;
+    font-variant-numeric: tabular-nums;
+  }
+
+  [data-slot="brush-area-chart-reset"] {
+    height: 26px;
+    padding: 0 10px;
+    border: 0;
+    border-radius: 999px;
+    background: var(--ui-muted);
+    color: var(--ui-foreground);
+    font: inherit;
+    font-size: 0.75rem;
+    cursor: pointer;
+
+    &:hover {
+      background: color-mix(in oklab, var(--ui-foreground) 12%, transparent);
     }
   }
 
