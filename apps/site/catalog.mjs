@@ -13,8 +13,10 @@ const root = join(here, '../..')
 const UI = new Set(['alert', 'badge', 'breadcrumb', 'button-group', 'card', 'kbd', 'skeleton', 'spinner', 'loader', 'empty', 'item', 'aspect-ratio', 'native-select', 'relative-time', 'clipboard', 'status', 'announcement', 'data-table', 'qr-code', 'context-menu', 'prose', 'input-group', 'toggle-group', 'file-tree', 'kanban', 'tour', 'toc', 'timer', 'code-block', 'terminal', 'signature-pad', 'image-zoom', 'mini-calendar', 'credit-card', 'chat', 'limelight-nav', 'animated-tooltip', 'pin-list', 'editable', 'angle-slider', 'data-list', 'device-frame', 'audio-player', 'animated-beam', 'sidebar', 'prompt-input', 'reasoning', 'sources', 'notification-list', 'comment-thread', 'rating-summary', 'stat-card', 'file-upload', 'shortcut-list', 'agenda', 'weather-card', 'password-strength', 'reaction-bar', 'video-player', 'diff-viewer', 'json-viewer', 'log-viewer', 'api-key', 'color-palette', 'onboarding-checklist', 'invite-form', 'member-list', 'usage-meter', 'order-summary', 'product-card', 'notification-bell', 'settings-list', 'uptime-bars', 'commit-list', 'deploy-pipeline', 'event-ticket', 'live-cursors', 'browser-tabs', 'emoji-picker', 'ratio-slider', 'blossom-picker', 'flow-canvas', 'sketch-canvas', 'zoom-pan', 'photo-cropper', 'grid-layout', 'transform-box'])
 // Charts get their own shelf.
 const CHARTS = new Set(['bar-chart', 'line-chart', 'donut-chart', 'area-chart', 'column-chart', 'radar-chart', 'radial-bar-chart', 'gauge-chart', 'pie-chart', 'scatter-chart', 'heatmap-chart', 'funnel-chart', 'bar-list', 'sparkline', 'treemap-chart', 'sunburst-chart', 'composed-chart', 'waterfall-chart', 'candlestick-chart', 'box-plot-chart', 'pyramid-chart', 'range-area-chart', 'brush-area-chart'])
+// Maps get their own shelf.
+const MAPS = new Set(['choropleth-map', 'flow-map', 'globe-map', 'dot-map', 'tile-map', 'route-map', 'cluster-map'])
 // Newer kinds sort first when dates tie (e.g. a shallow clone).
-const RANK = { template: -1, block: 0, chart: 0.5, ui: 1, three: 2, webgl: 3, animated: 4, primitive: 5 }
+const RANK = { template: -1, block: 0, chart: 0.5, map: 0.6, ui: 1, three: 2, webgl: 3, animated: 4, primitive: 5 }
 
 const title = (slug) => slug.replace(/-/g, ' ').replace(/^./, (c) => c.toUpperCase()).replace(/\bqr\b/i, 'QR').replace(/\bdna\b/i, 'DNA').replace(/\bjulia\b/i, 'Julia').replace(/^Toc$/, 'Table of contents').replace(/^Cta\b/, 'CTA').replace(/^Faq\b/, 'FAQ')
 
@@ -44,7 +46,7 @@ async function specs(dir, pro) {
     // Scenes: Pro ones in packages/pro, open ones in packages/scenes. Three.js if built on threeEffect.
     const scene = pro || spec.controller?.from?.startsWith('@uiverse/scenes/')
     const src = join(root, pro ? 'packages/pro/src' : 'packages/scenes/src', `${slug}.ts`)
-    const kind = scene ? (existsSync(src) && /three\/effect'/.test(readFileSync(src, 'utf8')) ? 'three' : 'webgl') : spec.block ? 'block' : CHARTS.has(slug) ? 'chart' : UI.has(slug) ? 'ui' : 'animated'
+    const kind = scene ? (existsSync(src) && /three\/effect'/.test(readFileSync(src, 'utf8')) ? 'three' : 'webgl') : spec.block ? 'block' : CHARTS.has(slug) ? 'chart' : MAPS.has(slug) ? 'map' : UI.has(slug) ? 'ui' : 'animated'
     out.push({
       slug,
       name: spec.name,

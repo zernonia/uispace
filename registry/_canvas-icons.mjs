@@ -18,4 +18,9 @@ export const icons = {
   copy: () => svg('M8 8h12v12H8z', 'M16 8V4H4v12h4'),
   front: () => svg('M4 14h10v6H4z', 'M10 4h10v10H10z'),
   flip: () => svg('M12 3v18', 'M8 7 3 12l5 5Z', 'm16 7 5 5-5 5Z'),
+  compass: () => svg('M12 3 16 12H8Z', 'M8 12h8l-4 9Z'),
+  fit: () => svg('M3 8V3h5', 'M21 8V3h-5', 'M3 16v5h5', 'M21 16v5h-5'),
+  close: () => svg('M18 6 6 18', 'm6 6 12 12'),
+  play: () => svg('M7 4v16l13-8Z'),
+  pause: () => svg('M7 4h3v16H7Z', 'M14 4h3v16h-3Z'),
 }

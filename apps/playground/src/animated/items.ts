@@ -1457,3 +1457,4 @@ export const sketchDoodle = [
   { id: 'note', tool: 'highlighter' as const, color: 'var(--uv-chart-3)', size: 8, points: [[70, 92], [130, 90], [200, 93], [262, 91]] as [number, number][] },
   { id: 'text', tool: 'pen' as const, color: 'var(--ui-foreground)', size: 2, points: Array.from({ length: 40 }, (_, i) => [74 + i * 4.7, Math.round(92 + Math.sin(i * 1.3) * 9 - (i % 5 === 0 ? 6 : 0))] as [number, number]) },
 ]
+export * from './maps-data'

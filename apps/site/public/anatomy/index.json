@@ -908,5 +908,40 @@
   "w": 642,
   "h": 400,
   "hash": "4a65dbd598c40892"
+ },
+ "choropleth-map": {
+  "w": 775,
+  "h": 370,
+  "hash": "2846119be2b57ebb"
+ },
+ "cluster-map": {
+  "w": 630,
+  "h": 400,
+  "hash": "7158a13bf87f4739"
+ },
+ "dot-map": {
+  "w": 517,
+  "h": 400,
+  "hash": "3bcca5d7180f2523"
+ },
+ "flow-map": {
+  "w": 768,
+  "h": 317,
+  "hash": "f789eeb80bfd19c4"
+ },
+ "globe-map": {
+  "w": 429,
+  "h": 400,
+  "hash": "670888546de864b7"
+ },
+ "route-map": {
+  "w": 645,
+  "h": 400,
+  "hash": "ebe810f3e7cf3af0"
+ },
+ "tile-map": {
+  "w": 630,
+  "h": 400,
+  "hash": "cacf2283e711e9c7"
  }
 }

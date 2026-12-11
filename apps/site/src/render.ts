@@ -103,7 +103,7 @@ export const fwMarks = (cls = 'fw-row-marks') =>
     .map((id) => `<span class="fw-logo" style="--fw:${FW_COLORS[id]}">${fwMark(id)}</span>`)
     .join('')}</span>`
 
-const KIND_ICON: Record<Kind, IconName> = { chart: 'chart', template: 'template', block: 'block', ui: 'ui', three: 'three', webgl: 'webgl', animated: 'animated', primitive: 'primitive' }
+const KIND_ICON: Record<Kind, IconName> = { chart: 'chart', map: 'map', template: 'template', block: 'block', ui: 'ui', three: 'three', webgl: 'webgl', animated: 'animated', primitive: 'primitive' }
 export const kindIcon = (k: Kind) => icon(KIND_ICON[k])
 
 // ---------------------------------------------------------------- sidebar

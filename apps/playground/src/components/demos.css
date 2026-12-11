@@ -132,3 +132,8 @@
 .scene-flow [data-slot="flow-canvas"]{height:28rem}
 .scene-canvas{display:block;width:48rem;max-width:100%;padding:0;border:0;background:none;box-shadow:none}
 .scene-canvas [data-slot="zoom-pan"]{height:auto;aspect-ratio:3/2}
+.scene-map{gap:14px;width:46rem;max-width:100%;padding:20px 22px 18px;border-radius:20px}.scene-map-wide{width:56rem}
+.scene-map :is([data-slot="choropleth-map"],[data-slot="flow-map"],[data-slot="globe-map"],[data-slot="dot-map"]){--uv-map-pad:0px;--uv-map-surface:transparent;--uv-map-shadow:none;width:100%;border-radius:0}
+.scene-globe-map{width:42rem}
+.scene-tiles{display:block;width:56rem;max-width:100%;padding:0;border:0;background:none;box-shadow:none}
+.scene-tiles :is([data-slot="tile-map"],[data-slot="route-map"],[data-slot="cluster-map"]){width:100%}

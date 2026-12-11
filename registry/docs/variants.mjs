@@ -240,4 +240,18 @@ export default {
   'bar-chart': [v('weekly', 'By day', 'Another dataset: a week of visitors.', { imports: ['visitors'], state: { data: 'visitors' } })],
   'donut-chart': [v('browsers', 'Five slices', 'Visitors by browser.', { imports: ['browsers'], props: { data: 'browsers', label: "'Visitors'" } })],
   'line-chart': [v('money', 'Currency', '`format` for the axis and tooltip.', { imports: ['money', 'monthly'], state: { data: 'monthly' }, props: { format: 'money' } })],
+  // ---------------------------------------------------------------- Maps
+  'choropleth-map': [
+    v('natural', 'Natural Earth, three steps', '`projection` and `steps`: rounder edges and coarser bands.', { scene: head('Life expectancy at birth', '73.4 years', 'Three bands', 'scene-map'), props: { projection: "'natural-earth'", steps: '3' } }),
+    v('tint', 'Another colour', '`tint` takes any CSS colour; the shades are made from it.', { scene: head('Life expectancy at birth', '73.4 years', 'Tinted', 'scene-map'), props: { tint: "'var(--uv-chart-5)'" } }),
+  ],
+  'flow-map': [v('mercator', 'Mercator', 'The same flows on a Mercator projection.', { props: { projection: "'mercator'" } })],
+  'globe-map': [
+    v('still', 'Still', '`still` stops the slow turn: it moves only when dragged or asked to face a place.', { props: { still: 'true' } }),
+    v('bare', 'Places only', 'No arcs: just the places, breathing.', { props: { arcs: '[]' } }),
+  ],
+  'dot-map': [v('dense', 'Denser dots', '`spacing` sets the grid; `top` how many places the list shows.', { props: { spacing: '6', top: '3' } })],
+  'tile-map': [v('closed', 'Fitted, no card', 'With no `selected` or `center`, the map fits every marker.', { props: { selected: null, zoom: null } })],
+  'route-map': [v('quick', 'Faster playback', '`playback` sets how long the trip takes on screen.', { props: { playback: '5' } })],
+  'cluster-map': [v('tight', 'Smaller clusters', 'A smaller `radius` keeps more points apart.', { props: { radius: '30' } })],
 }

@@ -1,0 +1,80 @@
+'use client'
+// Generated from registry/cluster-map/cluster-map.spec.mjs: edit the spec, then run `pnpm generate`.
+// Thousands of points on a street map, gathered into counted bubbles that split apart as you zoom: click a bubble to zoom to where it splits, click a point for its card; points are coloured by value in three steps.
+import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties } from 'react'
+import { createClusterMap, type MapPoint, type LngLat } from '@uiverse/core/cluster-map'
+
+export interface ClusterMapProps {
+  points: MapPoint[]
+  center?: LngLat
+  zoom?: number
+  radius?: number
+  label?: string
+  format?: Intl.NumberFormatOptions
+  mapStyle?: string
+  onSelect?: (event: { id: string }) => void
+}
+
+export function ClusterMap(props: ClusterMapProps) {
+  const [controller] = useState(() => createClusterMap({ points: props.points, center: props.center, zoom: props.zoom, radius: props.radius, label: props.label, format: props.format, mapStyle: props.mapStyle }))
+  const state = useSyncExternalStore(controller.subscribe, controller.getState, controller.getState)
+  const root = useRef<HTMLElementTagNameMap['figure']>(null)
+
+  // Latest handlers on every render, so callers can pass inline functions.
+  useEffect(() => {
+    controller.setOptions({ onSelect: props.onSelect })
+  })
+  useEffect(() => controller.setPoints(props.points), [controller, props.points])
+  useEffect(() => controller.setCenter(props.center), [controller, props.center])
+  useEffect(() => controller.setZoom(props.zoom), [controller, props.zoom])
+  useEffect(() => controller.setRadius(props.radius), [controller, props.radius])
+  useEffect(() => controller.setLabel(props.label), [controller, props.label])
+  useEffect(() => controller.setFormat(props.format), [controller, props.format])
+  useEffect(() => controller.setMapStyle(props.mapStyle), [controller, props.mapStyle])
+  useEffect(() => {
+    controller.mount(root.current!)
+    return () => controller.destroy()
+  }, [controller])
+
+  return (
+    <figure data-slot="cluster-map" role="group" ref={root} aria-label={state.summary} data-ready={state.ready ? '' : undefined}>
+      <div data-slot="cluster-map-canvas"></div>
+      <figcaption data-slot="cluster-map-legend">
+        <p><b>{state.count}</b><small>{state.label}</small></p>
+        <ol>
+          {state.legend.map((l) => (
+            <li key={l.id} data-step={l.id}><i aria-hidden="true"></i><small>{l.label}</small></li>
+          ))}
+        </ol>
+      </figcaption>
+      <div data-slot="cluster-map-controls">
+        <button type="button" aria-label="Zoom in" onClick={() => controller.zoomIn()}>
+          <svg viewBox="0 0 24 24" aria-hidden="true" data-icon=""><path d="M12 5v14"></path><path d="M5 12h14"></path></svg>
+        </button>
+        <button type="button" aria-label="Zoom out" onClick={() => controller.zoomOut()}>
+          <svg viewBox="0 0 24 24" aria-hidden="true" data-icon=""><path d="M5 12h14"></path></svg>
+        </button>
+        <button type="button" aria-label="Show all" onClick={() => controller.fitAll()}>
+          <svg viewBox="0 0 24 24" aria-hidden="true" data-icon="">
+            <path d="M3 8V3h5"></path>
+            <path d="M21 8V3h-5"></path>
+            <path d="M3 16v5h5"></path>
+            <path d="M21 16v5h-5"></path>
+          </svg>
+        </button>
+      </div>
+      {state.card ? (
+        <div data-slot="cluster-map-card" role="group" aria-label={state.card?.label ?? ''} data-below={state.card?.below ? '' : undefined} style={{ '--x': state.card?.x ?? '0px', '--y': state.card?.y ?? '0px' } as CSSProperties}>
+          <b>{state.card?.label ?? ''}</b>
+          <small>{state.card?.where ?? ''}</small>
+          <button type="button" data-slot="cluster-map-close" aria-label="Close" onClick={() => controller.select('')}>
+            <svg viewBox="0 0 24 24" aria-hidden="true" data-icon=""><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg>
+          </button>
+        </div>
+      ) : null}
+      {state.attribution ? (
+        <small data-slot="cluster-map-attribution">{state.attribution}</small>
+      ) : null}
+    </figure>
+  )
+}

@@ -1166,6 +1166,42 @@
     "./transform-box": {
       "types": "./dist/components/transform-box.d.ts",
       "import": "./dist/components/transform-box.js"
+    },
+    "./map-kit": {
+      "types": "./dist/components/map-kit.d.ts",
+      "import": "./dist/components/map-kit.js"
+    },
+    "./tile-kit": {
+      "types": "./dist/components/tile-kit.d.ts",
+      "import": "./dist/components/tile-kit.js"
+    },
+    "./choropleth-map": {
+      "types": "./dist/components/choropleth-map.d.ts",
+      "import": "./dist/components/choropleth-map.js"
+    },
+    "./flow-map": {
+      "types": "./dist/components/flow-map.d.ts",
+      "import": "./dist/components/flow-map.js"
+    },
+    "./dot-map": {
+      "types": "./dist/components/dot-map.d.ts",
+      "import": "./dist/components/dot-map.js"
+    },
+    "./tile-map": {
+      "types": "./dist/components/tile-map.d.ts",
+      "import": "./dist/components/tile-map.js"
+    },
+    "./route-map": {
+      "types": "./dist/components/route-map.d.ts",
+      "import": "./dist/components/route-map.js"
+    },
+    "./cluster-map": {
+      "types": "./dist/components/cluster-map.d.ts",
+      "import": "./dist/components/cluster-map.js"
+    },
+    "./globe-map": {
+      "types": "./dist/components/globe-map.d.ts",
+      "import": "./dist/components/globe-map.js"
     }
   },
   "scripts": {
@@ -1174,16 +1210,28 @@
   },
   "peerDependencies": {
     "@ui-sdk/core": ">=0.1.0-beta.24",
-    "animejs": "^5.0.0"
+    "animejs": "^5.0.0",
+    "maplibre-gl": "^5.0.0"
   },
   "devDependencies": {
+    "@types/d3-geo": "^3.1.1",
+    "@types/geojson": "^7946.0.16",
+    "@types/topojson-client": "^3.1.5",
     "@ui-sdk/core": "0.1.0-beta.24",
-    "animejs": "^5.0.0"
+    "animejs": "^5.0.0",
+    "maplibre-gl": "^5.24.1"
   },
   "dependencies": {
-    "qrcode-generator": "^2.0.4"
+    "d3-geo": "^3.1.2",
+    "qrcode-generator": "^2.0.4",
+    "topojson-client": "^3.1.0"
   },
   "publishConfig": {
     "access": "public"
+  },
+  "peerDependenciesMeta": {
+    "maplibre-gl": {
+      "optional": true
+    }
   }
 }

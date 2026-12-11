@@ -276,10 +276,13 @@ function usage(spec, kind) {
   }
 }
 
-function install(kind, pro) {
+// The tile maps run on MapLibre, an optional peer of @uiverse/core.
+const TILE_MAPS = new Set(['tile-map', 'route-map', 'cluster-map'])
+
+function install(kind, pro, slug = '') {
   if (kind === 'primitive') return Object.fromEntries(FWS.map((f) => [f, [`@ui-sdk/${f}`, '@uiverse/theme']]))
   const scene = kind === 'three' || kind === 'webgl'
-  const base = ['@uiverse/core', '@uiverse/theme', 'animejs', ...(scene ? [pro ? '@uiverse/pro' : '@uiverse/scenes', 'three'] : [])]
+  const base = ['@uiverse/core', '@uiverse/theme', 'animejs', ...(scene ? [pro ? '@uiverse/pro' : '@uiverse/scenes', 'three'] : []), ...(TILE_MAPS.has(slug) ? ['maplibre-gl'] : [])]
   return Object.fromEntries(FWS.map((f) => [f, f === 'web' ? [...base, '@uiverse/web'] : base]))
 }
 
@@ -405,7 +408,7 @@ export async function buildDocs(catalog) {
       // The Customize panel can set props live on open components that take no content.
       live: !!spec && !e.pro && !(spec.slots ?? []).length && !spec.demo?.content && !spec.demo?.slots,
       intro: doc.intro ?? [e.description],
-      install: install(e.kind, e.pro),
+      install: install(e.kind, e.pro, e.slug),
       anatomy,
       usage: usageCode,
       a11y: doc.a11y ?? autoA11y(e, spec),

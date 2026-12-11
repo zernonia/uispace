@@ -1,0 +1,87 @@
+// Generated from registry/dot-map/dot-map.spec.mjs: edit the spec, then run `pnpm generate`.
+// The land as a grid of dots with places glowing on it, each sized by its value and breathing: pointing at one shows its value, the busiest are listed beside the map, and a place that grows flashes.
+
+import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
+import { NgTemplateOutlet } from '@angular/common'
+import { createDotMap, type MapPoint, type GeoInput, type MapProjection } from '@uiverse/core/dot-map'
+
+@Component({
+  selector: 'uv-dot-map',
+  imports: [NgTemplateOutlet],
+  host: { style: 'display: contents' },
+  template: `
+    <figure data-slot="dot-map" [attr.data-shown]="state().shown ? '' : undefined">
+      <div data-slot="dot-map-plot" tabindex="0" role="img" [attr.aria-label]="state().summary" [style.--ratio]="state().ratio">
+        <svg data-slot="dot-map-svg" aria-hidden="true" [attr.viewBox]="state().box">
+          <path data-slot="dot-map-dots" [attr.d]="state().dots"></path>
+          @for (p of state().places; track p.key) {
+            <g data-slot="dot-map-place" [attr.data-index]="p.index" [attr.data-active]="p.active ? '' : undefined" [attr.data-flash]="p.flash ? '' : undefined" [style.--delay]="p.delay">
+              <circle data-slot="dot-map-hit" r="12" [attr.cx]="p.x" [attr.cy]="p.y"></circle>
+              <circle data-slot="dot-map-ring" [attr.cx]="p.x" [attr.cy]="p.y" [attr.r]="p.r"></circle>
+              <circle data-slot="dot-map-dot" [attr.cx]="p.x" [attr.cy]="p.y" [attr.r]="p.r"></circle>
+            </g>
+          }
+        </svg>
+        @if (state().tip) {
+          <div data-slot="dot-map-tip" aria-hidden="true" [style.--x]="state().tip?.x ?? '0%'" [style.--y]="state().tip?.y ?? '0%'">
+            <small>{{ state().tip?.label ?? '' }}</small>
+            <b>{{ state().tip?.value ?? '' }}</b>
+          </div>
+        }
+      </div>
+      @if (state().ranked.length) {
+        <figcaption data-slot="dot-map-side">
+          <p>
+            <small>{{ state().label }}</small>
+            <b>{{ state().total }}</b>
+          </p>
+          <ol>
+            @for (r of state().ranked; track r.id) {
+              <li [attr.data-active]="r.active ? '' : undefined" [style.--share]="r.share"><span>{{ r.label }}</span><b>{{ r.value }}</b></li>
+            }
+          </ol>
+        </figcaption>
+      }
+    </figure>
+  `,
+})
+export class DotMap {
+  readonly geo = input.required<GeoInput>()
+  readonly points = input<MapPoint[]>()
+  readonly object = input<string>()
+  readonly projection = input<MapProjection>()
+  readonly spacing = input<number>()
+  readonly top = input<number>()
+  readonly label = input<string>()
+  readonly format = input<Intl.NumberFormatOptions>()
+
+  protected readonly controller = createDotMap({
+    geo: undefined as unknown as GeoInput,
+    points: undefined,
+    object: undefined,
+    projection: undefined,
+    spacing: undefined,
+    top: undefined,
+    label: undefined,
+    format: undefined,
+  })
+  protected readonly state = signal(this.controller.getState())
+
+  constructor() {
+    const unsubscribe = this.controller.subscribe(() => this.state.set(this.controller.getState()))
+    const host: HTMLElement = inject(ElementRef).nativeElement
+    effect(() => this.controller.setGeo(this.geo()))
+    effect(() => this.controller.setPoints(this.points()))
+    effect(() => this.controller.setObject(this.object()))
+    effect(() => this.controller.setProjection(this.projection()))
+    effect(() => this.controller.setSpacing(this.spacing()))
+    effect(() => this.controller.setTop(this.top()))
+    effect(() => this.controller.setLabel(this.label()))
+    effect(() => this.controller.setFormat(this.format()))
+    afterNextRender(() => this.controller.mount(host.querySelector<HTMLElement>('[data-slot="dot-map"]')!))
+    inject(DestroyRef).onDestroy(() => {
+      unsubscribe()
+      this.controller.destroy()
+    })
+  }
+}

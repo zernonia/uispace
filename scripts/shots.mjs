@@ -26,7 +26,7 @@ const MANIFEST = join(OUT, 'manifest.json')
 const HEIGHTS = join(OUT, 'heights.json')
 // Component pictures' sizes in CSS px (the files are twice that).
 const SIZES = join(OUT, 'sizes.json')
-const PICTURED = new Set(['ui', 'animated', 'chart', 'primitive'])
+const PICTURED = new Set(['ui', 'animated', 'chart', 'map', 'primitive'])
 // Components whose point is what opens: the picture shows them open. `alone` crops to what
 // opened (a dialog in the middle of the screen); otherwise the trigger is kept in the picture.
 const OPEN = {
@@ -133,6 +133,10 @@ async function picture(e, scheme) {
     for (const c of frame.querySelectorAll('[data-slot="controls"]')) c.style.display = 'none'
     await document.fonts.ready
     await new Promise((r) => setTimeout(r, 2000)) // entrance motion settles
+    // Tile maps: wait for their first tiles (data-ready), then for the camera to settle.
+    const tiles = frame.querySelector('.maplibregl-map')?.closest('[data-slot$="-map"]')
+    for (let t = 0; tiles && !tiles.hasAttribute('data-ready') && t < 100; t++) await new Promise((r) => setTimeout(r, 200))
+    if (tiles) await new Promise((r) => setTimeout(r, 1500))
   }, e.slug)
   // What opened: popups, menus and dialogs, wherever they were put in the page.
   const popups = () => page.evaluate(() => {

@@ -20,7 +20,7 @@ const ROOT = new URL('..', import.meta.url).pathname
 const DIST = join(ROOT, 'apps/site/dist')
 const OUT = join(ROOT, 'apps/site/public/anatomy')
 const INDEX = join(OUT, 'index.json')
-const KINDS = new Set(['ui', 'animated', 'chart', 'primitive'])
+const KINDS = new Set(['ui', 'animated', 'chart', 'map', 'primitive'])
 
 // The drawing's measures, in SVG units (the figure shows it at about this size on desktop).
 const MAX_W = 540 // the wireframe at most this wide…
