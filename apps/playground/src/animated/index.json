@@ -122,6 +122,7 @@
     "gallery-coverflow",
     "gauge-chart",
     "gradient-mesh",
+    "grid-layout",
     "habit-tracker",
     "halftone",
     "heatmap-chart",
@@ -179,6 +180,7 @@
     "order-summary",
     "orders-table",
     "password-strength",
+    "photo-cropper",
     "photo-grid",
     "pie-chart",
     "pill-tabs",
@@ -241,6 +243,7 @@
     "silk",
     "site-preview",
     "skeleton",
+    "sketch-canvas",
     "social-post",
     "sortable-list",
     "sources",
@@ -275,6 +278,7 @@
     "toggle-group",
     "topography",
     "tour",
+    "transform-box",
     "treemap-chart",
     "typewriter",
     "uptime-bars",
@@ -285,7 +289,8 @@
     "waterfall-chart",
     "wave-lines",
     "weather-board",
-    "weather-card"
+    "weather-card",
+    "zoom-pan"
   ],
   "pro": [
     "arcade-button",

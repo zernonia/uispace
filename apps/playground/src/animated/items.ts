@@ -1423,3 +1423,20 @@ export const flowEdges = [
   { id: 'e5', source: 'route', target: 'sales', label: 'Hot', markerEnd: 'arrowclosed' as const, color: 'var(--uv-chart-5)' },
   { id: 'e6', source: 'route', target: 'nurture', label: 'Warm', markerEnd: 'arrowclosed' as const },
 ]
+export const cropAspects = [{ label: '1:1', value: 1 }, { label: '4:3', value: 4 / 3 }, { label: '16:9', value: 16 / 9 }, { label: '3:4', value: 3 / 4 }]
+export const gridTiles = [
+  { id: 'revenue', x: 0, y: 0, w: 2, h: 2, title: 'Revenue', value: '$48.2k', description: '↑ 12% on last month', color: 'var(--uv-chart-1)' },
+  { id: 'users', x: 2, y: 0, w: 2, h: 2, title: 'Active users', value: '8,431', description: '312 online now', color: 'var(--uv-chart-2)' },
+  { id: 'churn', x: 4, y: 0, w: 2, h: 2, title: 'Churn', value: '2.1%', description: 'Down from 2.6%', color: 'var(--uv-chart-3)' },
+  { id: 'notes', x: 0, y: 2, w: 3, h: 2, title: 'Notes', description: 'Drag a tile by its header, resize it from the corner. The others make room.', color: 'var(--uv-chart-4)' },
+  { id: 'goals', x: 3, y: 2, w: 3, h: 1, title: 'Q4 goal', value: '72%', color: 'var(--uv-chart-5)' },
+  { id: 'nps', x: 3, y: 3, w: 1, h: 1, title: 'NPS', value: '64', color: 'var(--uv-chart-6)' },
+  { id: 'pinned', x: 4, y: 3, w: 2, h: 1, title: 'Pinned', description: 'Static: stays put', static: true },
+]
+export const boardItems = [
+  { id: 'photo', kind: 'image' as const, x: 40, y: 48, w: 220, h: 150, rotate: -4, src: 'https://images.unsplash.com/photo-1528164344705-47542687000d?auto=format&fit=crop&w=440&q=75' },
+  { id: 'title', kind: 'text' as const, x: 300, y: 60, w: 250, h: 56, label: 'Kyoto in spring' },
+  { id: 'tag', kind: 'rect' as const, x: 300, y: 132, w: 140, h: 44, label: 'Book now', color: 'var(--uv-chart-1)' },
+  { id: 'dot', kind: 'ellipse' as const, x: 470, y: 150, w: 90, h: 90, color: 'var(--uv-chart-3)', rotate: 0 },
+  { id: 'note', kind: 'rect' as const, x: 120, y: 240, w: 180, h: 70, label: '7 nights · from $1,240', color: 'var(--uv-chart-2)', rotate: 3 },
+]

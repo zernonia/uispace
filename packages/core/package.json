@@ -1146,6 +1146,26 @@
     "./flow-canvas": {
       "types": "./dist/components/flow-canvas.d.ts",
       "import": "./dist/components/flow-canvas.js"
+    },
+    "./sketch-canvas": {
+      "types": "./dist/components/sketch-canvas.d.ts",
+      "import": "./dist/components/sketch-canvas.js"
+    },
+    "./zoom-pan": {
+      "types": "./dist/components/zoom-pan.d.ts",
+      "import": "./dist/components/zoom-pan.js"
+    },
+    "./photo-cropper": {
+      "types": "./dist/components/photo-cropper.d.ts",
+      "import": "./dist/components/photo-cropper.js"
+    },
+    "./grid-layout": {
+      "types": "./dist/components/grid-layout.d.ts",
+      "import": "./dist/components/grid-layout.js"
+    },
+    "./transform-box": {
+      "types": "./dist/components/transform-box.d.ts",
+      "import": "./dist/components/transform-box.js"
     }
   },
   "scripts": {

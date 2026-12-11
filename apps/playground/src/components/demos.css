@@ -130,3 +130,4 @@
 .frame[data-primitive] :is(input:not([data-slot]), [contenteditable="true"]:not([data-slot])):focus-visible { border-color: var(--uv-focus); outline: 3px solid var(--uv-focus-soft) }
 .scene-flow{display:block;width:64rem;max-width:100%;padding:0;border:0;background:none;box-shadow:none}
 .scene-flow [data-slot="flow-canvas"]{height:28rem}
+.scene-canvas{display:block;width:48rem;max-width:100%;padding:0;border:0;background:none;box-shadow:none}

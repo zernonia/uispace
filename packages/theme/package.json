@@ -44,6 +44,7 @@
     "./charts.css": "./src/charts.css",
     "./charts-2.css": "./src/charts-2.css",
     "./flow.css": "./src/flow.css",
+    "./canvas.css": "./src/canvas.css",
     "./blocks.css": "./src/blocks.css",
     "./blocks-2.css": "./src/blocks-2.css",
     "./focus.css": "./src/focus.css",
