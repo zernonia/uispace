@@ -75,6 +75,9 @@ for (const fw of FRAMEWORKS) {
     // Sketch: draw two strokes, erase, undo and redo.
     await visit('sketch-canvas')
     const S = '#sketch-canvas'
+    // Start from a blank page (the demo comes with a doodle).
+    await tap(`${S} [data-slot=sketch-canvas-button]`, 5)
+    assert.equal(await count(`${S} [data-slot=sketch-canvas-stroke]`), 0, 'cleared')
     const sf = await box(`${S} [data-slot=sketch-canvas-surface]`)
     await drag([sf.x + 60, sf.y + 120], [sf.x + 260, sf.y + 200], 12)
     assert.equal(await count(`${S} [data-slot=sketch-canvas-stroke]`), 1, 'a stroke')

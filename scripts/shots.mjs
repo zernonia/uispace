@@ -1,5 +1,9 @@
 // Card images for blocks and templates: each one mounted at 1280px in the built site, in light
 // and dark, saved as apps/site/public/shots/<slug>-<scheme>.webp (1280x880).
+// Components (UI, motion, charts, primitives) get a picture too: the demo mounted at its own
+// size, cropped round what it draws, on a transparent background at 2x, so the card shows the
+// whole component at a size that reads instead of squeezing a live one into the card. Their
+// sizes go to sizes.json, so the card can reserve the picture.
 //
 //   pnpm shots            only what changed since the last run (sources hashed in manifest.json)
 //   pnpm shots --all      everything
@@ -20,6 +24,9 @@ const OUT = join(ROOT, 'apps/site/public/shots')
 const MANIFEST = join(OUT, 'manifest.json')
 // Each block's height at 1280px, so its page can reserve the stage before the live block mounts.
 const HEIGHTS = join(OUT, 'heights.json')
+// Component pictures' sizes in CSS px (the files are twice that).
+const SIZES = join(OUT, 'sizes.json')
+const PICTURED = new Set(['ui', 'animated', 'chart', 'primitive'])
 const W = 1280
 const H = 880 // the shape of the window on the card (see .card-shot)
 const SCHEMES = ['light', 'dark']
@@ -45,6 +52,10 @@ const hashOf = (slug) => {
     ...files(join(ROOT, 'registry', slug)).sort(),
     ...files(join(ROOT, 'registry/pro', slug)).sort(),
     join(ROOT, 'packages/core/src/blocks', `${slug}.ts`),
+    join(ROOT, 'packages/core/src/components', `${slug}.ts`),
+    join(ROOT, 'apps/playground/src/animated/react', `${slug}.tsx`),
+    join(ROOT, 'apps/playground/src/components/react', `${slug}.tsx`),
+    join(ROOT, 'apps/playground/src/components/demos.css'),
     join(ROOT, 'registry/template-content', `${slug}.ts`),
     join(ROOT, 'registry/templates.mjs'),
     ...themeFiles,
@@ -54,13 +65,14 @@ const hashOf = (slug) => {
 
 const catalog = await buildCatalog()
 const manifest = existsSync(MANIFEST) ? JSON.parse(readFileSync(MANIFEST, 'utf8')) : {}
-const entries = catalog.filter((e) => e.kind === 'block' || e.kind === 'template')
+const entries = catalog.filter((e) => e.kind === 'block' || e.kind === 'template' || PICTURED.has(e.kind))
+const sizes = existsSync(SIZES) ? JSON.parse(readFileSync(SIZES, 'utf8')) : {}
 const heights = existsSync(HEIGHTS) ? JSON.parse(readFileSync(HEIGHTS, 'utf8')) : {}
 const todo = entries.filter((e) => {
   if (heightsOnly) return e.kind === 'block'
   if (only.length) return only.includes(e.slug)
   if (all) return true
-  return manifest[e.slug] !== hashOf(e.slug) || SCHEMES.some((s) => !existsSync(join(OUT, `${e.slug}-${s}.webp`)))
+  return manifest[e.slug] !== hashOf(e.slug) || SCHEMES.some((s) => !existsSync(join(OUT, `${e.slug}-${s}.webp`))) || (PICTURED.has(e.kind) && !sizes[e.slug])
 })
 if (!todo.length) {
   console.log(`Card images up to date (${entries.length}).`)
@@ -86,11 +98,76 @@ const page = await browser.newPage()
 await page.setViewport({ width: W, height: H, deviceScaleFactor: 1 })
 await mkdir(OUT, { recursive: true })
 
+/** A component's picture: its demo at its own size, cropped round what it draws. */
+async function picture(e, scheme) {
+  await page.setViewport({ width: W, height: H, deviceScaleFactor: 2 })
+  await page.evaluate(async (slug) => {
+    const frame = await window.__uvShot(slug)
+    const shot = document.querySelector('#uv-shot')
+    // Transparent, so the card's own surface shows through in either theme.
+    document.documentElement.style.background = document.body.style.background = shot.style.background = 'transparent'
+    for (const c of document.body.children) if (c !== shot) c.style.visibility = 'hidden'
+    shot.style.minHeight = '0'
+    frame.style.cssText = 'width:1280px;scale:none;margin:0;padding:48px;display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;align-items:start;box-sizing:border-box'
+    for (const c of frame.querySelectorAll('[data-slot="controls"]')) c.style.display = 'none'
+    await document.fonts.ready
+    await new Promise((r) => setTimeout(r, 2000)) // entrance motion settles
+  }, e.slug)
+  const measure = () => page.evaluate(() => {
+    scrollTo(0, 0)
+    const frame = document.querySelector('#uv-shot .frame')
+    let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity
+    for (const el of frame.querySelectorAll('*')) {
+      const r = el.getBoundingClientRect()
+      const cs = getComputedStyle(el)
+      if (r.width < 1 || r.height < 1 || cs.visibility === 'hidden' || cs.position === 'fixed' || +cs.opacity === 0) continue
+      // Only what is drawn: each box cut to the overflow boxes around it.
+      let l = r.left, t = r.top, rr = r.right, b = r.bottom
+      for (let a = el.parentElement; a && a !== frame; a = a.parentElement) {
+        const acs = getComputedStyle(a)
+        if (!/(hidden|clip|auto|scroll)/.test(acs.overflowX + acs.overflowY)) continue
+        const ar = a.getBoundingClientRect()
+        l = Math.max(l, ar.left); t = Math.max(t, ar.top); rr = Math.min(rr, ar.right); b = Math.min(b, ar.bottom)
+      }
+      if (rr - l < 1 || b - t < 1) continue
+      x0 = Math.min(x0, l); y0 = Math.min(y0, t); x1 = Math.max(x1, rr); y1 = Math.max(y1, b)
+    }
+    return x0 === Infinity ? null : { x: x0, y: y0, w: x1 - x0, h: y1 - y0 }
+  })
+  let box = await measure()
+  // A wide or fluid component (a chart, an accordion, a table) is shown at 560px, the width it
+  // has on a docs page, so its text stays readable on a card.
+  if (box && box.w > 600) {
+    await page.evaluate(() => {
+      const frame = document.querySelector('#uv-shot .frame')
+      frame.style.width = '656px'
+    })
+    await new Promise((r) => setTimeout(r, 900))
+    box = await measure()
+  }
+  if (!box) {
+    console.warn(`\n${e.slug}: nothing drawn`)
+    return
+  }
+  // Room for shadows and focus rings.
+  const pad = 20
+  const clip = { x: Math.max(0, Math.floor(box.x - pad)), y: Math.max(0, Math.floor(box.y - pad)), width: Math.ceil(Math.min(W, box.w + pad * 2)), height: Math.ceil(box.h + pad * 2) }
+  await page.screenshot({ path: join(OUT, `${e.slug}-${scheme}.webp`), type: 'webp', quality: 86, clip, omitBackground: true, captureBeyondViewport: true })
+  sizes[e.slug] = [clip.width, clip.height]
+  await page.setViewport({ width: W, height: H, deviceScaleFactor: 1 })
+  process.stdout.write(`${e.slug}-${scheme} `)
+}
+
 for (const scheme of heightsOnly ? ['light'] : SCHEMES) {
   await page.evaluateOnNewDocument((s) => { document.cookie = `uv-theme=${s}; Path=/` }, scheme)
   await page.goto(`${base}installation/`, { waitUntil: 'networkidle0' })
   await page.evaluate((s) => { document.documentElement.dataset.theme = s }, scheme)
   for (const e of todo) {
+    if (PICTURED.has(e.kind)) {
+      if (heightsOnly) continue
+      await picture(e, scheme)
+      continue
+    }
     // The content's box: visible descendants a few levels down (a block's wrapper is often wider
     // than what it draws).
     await page.evaluate(async (slug) => {
@@ -191,6 +268,7 @@ for (const scheme of heightsOnly ? ['light'] : SCHEMES) {
   }
 }
 await writeFile(HEIGHTS, `${JSON.stringify(Object.fromEntries(Object.entries(heights).sort()), null, 2)}\n`)
+await writeFile(SIZES, `${JSON.stringify(Object.fromEntries(Object.entries(sizes).sort()))}\n`)
 if (!heightsOnly) for (const e of todo) manifest[e.slug] = hashOf(e.slug)
 await writeFile(`${MANIFEST}.tmp`, `${JSON.stringify(Object.fromEntries(Object.entries(manifest).sort()), null, 2)}\n`)
 await rename(`${MANIFEST}.tmp`, MANIFEST)

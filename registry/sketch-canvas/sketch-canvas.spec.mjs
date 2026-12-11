@@ -47,5 +47,5 @@ export default defineComponent({
       when('state.cursor', el('span', { 'data-slot': 'sketch-canvas-cursor', 'aria-hidden': 'true', '--x': "state.cursor?.x ?? '0px'", '--y': "state.cursor?.y ?? '0px'", '--size': "state.cursor?.size ?? '4px'", '--c': 'state.color' })),
     ]),
   ]),
-  demo: { scene: { class: 'scene-canvas' }, props: {} },
+  demo: { scene: { class: 'scene-canvas' }, imports: ['sketchDoodle'], props: { strokes: 'sketchDoodle' } },
 })

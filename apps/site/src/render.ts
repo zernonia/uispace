@@ -155,9 +155,14 @@ export function sidebar(catalog: Entry[], route: Route) {
 // made by `pnpm shots`) instead of mounting the page, so a grid of them stays light on a phone.
 const shot = (e: Entry) => `<div class="card-preview card-shot" inert>${(['light', 'dark'] as const).map((s) => `<img class="shot-${s}" src="/shots/${e.slug}-${s}.webp" alt="" loading="lazy" decoding="async" width="1280" height="880">`).join('')}</div>`
 
+// Components show a picture too (pnpm shots): the demo at its own size, cropped round what it
+// draws, on a transparent background, so it sits on the card in either theme without being
+// squeezed into the card's width.
+const pic = (e: Entry) => `<div class="card-preview card-pic" inert style="--pw:${e.pic![0]};--ar:${(e.pic![0] / e.pic![1]).toFixed(4)}">${(['light', 'dark'] as const).map((s) => `<img class="shot-${s}" srcset="/shots/${e.slug}-${s}.webp 2x" alt="" loading="lazy" decoding="async" width="${e.pic![0]}" height="${e.pic![1]}">`).join('')}</div>`
+
 export function card(e: Entry) {
   return `<a class="card" href="${href.detail(e.slug)}" data-slug="${e.slug}" data-kind="${e.kind}">
-    <div class="card-frame">${e.kind === 'block' || e.kind === 'template' ? shot(e) : `<div class="card-preview" data-preview="${e.slug}" inert><span class="card-loading" aria-hidden="true"></span></div>`}</div>
+    <div class="card-frame">${e.kind === 'block' || e.kind === 'template' ? shot(e) : e.pic ? pic(e) : `<div class="card-preview" data-preview="${e.slug}" inert><span class="card-loading" aria-hidden="true"></span></div>`}</div>
     <div class="card-meta">
       <span class="card-title">${esc(e.title)}</span>
       ${PRO ? `<i class="${e.pro ? 'tag-pro' : 'tag-free'}">${e.pro ? 'PRO' : 'FREE'}</i>` : ''}

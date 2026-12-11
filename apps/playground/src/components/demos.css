@@ -131,3 +131,4 @@
 .scene-flow{display:block;width:64rem;max-width:100%;padding:0;border:0;background:none;box-shadow:none}
 .scene-flow [data-slot="flow-canvas"]{height:28rem}
 .scene-canvas{display:block;width:48rem;max-width:100%;padding:0;border:0;background:none;box-shadow:none}
+.scene-canvas [data-slot="zoom-pan"]{height:auto;aspect-ratio:3/2}

@@ -1,12 +1,13 @@
 // Generated from the spec demo: edit registry spec, then run `pnpm generate`.
 import { defineSketchCanvas, type SketchCanvasElement } from '@registry/web/sketch-canvas'
+import { sketchDoodle } from '../items'
 
 export function mount(root: HTMLElement) {
   defineSketchCanvas()
 
   const el = document.createElement('uv-sketch-canvas') as SketchCanvasElement
   const apply = () => {
-    // no props
+    el.strokes = sketchDoodle
   }
   apply()
 

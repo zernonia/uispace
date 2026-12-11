@@ -1440,3 +1440,20 @@ export const boardItems = [
   { id: 'dot', kind: 'ellipse' as const, x: 470, y: 150, w: 90, h: 90, color: 'var(--uv-chart-3)', rotate: 0 },
   { id: 'note', kind: 'rect' as const, x: 120, y: 240, w: 180, h: 70, label: '7 nights · from $1,240', color: 'var(--uv-chart-2)', rotate: 3 },
 ]
+// A doodle for the sketch canvas: a sun, hills, a path and a highlighted note.
+const arcPts = (cx: number, cy: number, r: number, a0: number, a1: number, n = 28): [number, number][] => Array.from({ length: n + 1 }, (_, i) => {
+  const a = a0 + ((a1 - a0) * i) / n
+  return [Math.round(cx + Math.cos(a) * r), Math.round(cy + Math.sin(a) * r)]
+})
+export const sketchDoodle = [
+  { id: 'sun', tool: 'pen' as const, color: 'var(--uv-chart-2)', size: 4, points: arcPts(420, 130, 40, 0, Math.PI * 2, 36) },
+  ...Array.from({ length: 8 }, (_, i) => {
+    const a = (i / 8) * Math.PI * 2
+    return { id: `ray${i}`, tool: 'pen' as const, color: 'var(--uv-chart-2)', size: 4, points: [[Math.round(420 + Math.cos(a) * 54), Math.round(130 + Math.sin(a) * 54)], [Math.round(420 + Math.cos(a) * 72), Math.round(130 + Math.sin(a) * 72)]] as [number, number][] }
+  }),
+  { id: 'hill1', tool: 'pen' as const, color: 'var(--uv-chart-5)', size: 4, points: arcPts(200, 430, 170, Math.PI, Math.PI * 2, 30) },
+  { id: 'hill2', tool: 'pen' as const, color: 'var(--uv-chart-4)', size: 4, points: arcPts(400, 440, 140, Math.PI, Math.PI * 2, 30) },
+  { id: 'path', tool: 'pen' as const, color: 'var(--ui-foreground)', size: 2, points: Array.from({ length: 24 }, (_, i) => [Math.round(150 + i * 9 + Math.sin(i / 2.5) * 22), Math.round(400 - i * 7)] as [number, number]) },
+  { id: 'note', tool: 'highlighter' as const, color: 'var(--uv-chart-3)', size: 8, points: [[70, 92], [130, 90], [200, 93], [262, 91]] as [number, number][] },
+  { id: 'text', tool: 'pen' as const, color: 'var(--ui-foreground)', size: 2, points: Array.from({ length: 40 }, (_, i) => [74 + i * 4.7, Math.round(92 + Math.sin(i * 1.3) * 9 - (i % 5 === 0 ? 6 : 0))] as [number, number]) },
+]

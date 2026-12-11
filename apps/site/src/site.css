@@ -3634,6 +3634,34 @@ kbd {
   }
 }
 
+/* A component's picture: every one at the same zoom (as if the card were a 400px-wide screen),
+   so a button and a table keep their real proportions; anything too big for the card is scaled
+   down to fit. --pw is the picture's width in px and --ar its width over height. */
+.card-preview.card-pic {
+  /* cqw here is the card's inner width (inside its 6% padding); its inner height is 0.61 of it. */
+  --room-h: 60.9cqw;
+  container-type: inline-size;
+  display: grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  place-items: center;
+  padding: 6%;
+
+  & > img {
+    grid-area: 1 / 1;
+    width: min(calc(var(--pw) * 100cqw / 352), 100cqw, calc(var(--room-h) * var(--ar)));
+    height: auto;
+    transition: translate 200ms ease, scale 260ms var(--uv-spring-snappy, ease);
+  }
+}
+
+@media (hover: hover) {
+  .card:hover .card-pic > img {
+    scale: 1.03;
+  }
+}
+
+:root:not([data-theme="dark"]) .card-pic > .shot-dark,
+:root[data-theme="dark"] .card-pic > .shot-light,
 :root:not([data-theme="dark"]) .card-shot > .shot-dark,
 :root[data-theme="dark"] .card-shot > .shot-light {
   display: none;
@@ -3648,6 +3676,10 @@ kbd {
 /* Phones: one card per row, so live cards get a taller shape: most demos are as tall as they are
    wide, and a wide card would leave them in the middle of empty space. */
 @media (max-width: 700px) {
+  .card-preview.card-pic {
+    --room-h: 77.3cqw;
+  }
+
   .card-preview:not(.card-shot) {
     aspect-ratio: 5 / 4;
   }
