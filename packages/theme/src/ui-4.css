@@ -872,7 +872,7 @@
     &[data-sky="sun"] { --sky-a: oklch(0.8 0.12 75); --sky-b: oklch(0.65 0.16 45); }
     &[data-sky="cloud"] { --sky-a: oklch(0.72 0.03 245); --sky-b: oklch(0.52 0.04 255); }
     &[data-sky="rain"] { --sky-a: oklch(0.62 0.07 240); --sky-b: oklch(0.42 0.08 260); }
-    &[data-sky="snow"] { --sky-a: oklch(0.86 0.03 230); --sky-b: oklch(0.66 0.05 245); }
+    &[data-sky="snow"] { --sky-a: oklch(0.66 0.05 240); --sky-b: oklch(0.66 0.05 245); }
     &[data-sky="storm"] { --sky-a: oklch(0.45 0.06 280); --sky-b: oklch(0.28 0.06 285); }
 
     & > :not([data-slot="weather-card-sky"]) {
@@ -889,20 +889,19 @@
     pointer-events: none;
   }
 
+  /* The sky: flat icons drawn with masks, in the card's top right below the unit switch. */
   [data-slot="weather-card-sun"] {
     position: absolute;
-    top: 20px;
-    right: -20px;
-    width: 120px;
-    height: 120px;
-    border-radius: 50%;
-    background: radial-gradient(circle, oklch(0.95 0.1 90) 30%, oklch(0.9 0.14 85 / 0.5) 31%, transparent 32%),
-      repeating-conic-gradient(oklch(0.95 0.12 90 / 0.5) 0 6deg, transparent 6deg 30deg);
-    mask: radial-gradient(circle, #000 60%, transparent 70%);
+    top: 40px;
+    right: 22px;
+    width: 96px;
+    height: 96px;
+    background: oklch(0.95 0.12 92);
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='5.2' fill='black' stroke='none'/%3E%3Cpath d='M12 1.5v2.5M12 20v2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M1.5 12H4M20 12h2.5M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8' stroke-width='1.6'/%3E%3C/svg%3E") center / contain no-repeat;
     opacity: 0;
     scale: 0.6;
     transition: opacity 500ms ease, scale 700ms var(--uv-spring-bouncy);
-    animation: uv-turn 24s linear infinite;
+    animation: uv-turn 40s linear infinite;
 
     [data-sky="sun"] & {
       opacity: 1;
@@ -912,16 +911,15 @@
 
   [data-slot="weather-card-cloud"] {
     position: absolute;
-    top: 64px;
-    right: 34px;
-    width: 92px;
-    height: 34px;
-    border-radius: 999px;
-    background: oklch(1 0 0 / 0.85);
-    box-shadow: -22px -12px 0 -4px oklch(1 0 0 / 0.85), 18px -16px 0 2px oklch(1 0 0 / 0.85);
+    top: 34px;
+    right: 22px;
+    width: 112px;
+    height: 84px;
+    background: oklch(1 0 0 / 0.94);
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='black'%3E%3Cpath d='M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z'/%3E%3C/svg%3E") center / contain no-repeat;
     opacity: 0;
     translate: 24px 0;
-    transition: opacity 500ms ease, translate 700ms var(--uv-spring-gentle);
+    transition: opacity 500ms ease, translate 700ms var(--uv-spring-gentle), background-color 400ms ease;
     animation: uv-drift 6s ease-in-out infinite alternate;
 
     [data-sky="cloud"] &,
@@ -933,27 +931,46 @@
     }
 
     [data-sky="storm"] & {
-      background: oklch(0.62 0.02 280 / 0.95);
-      box-shadow: -22px -12px 0 -4px oklch(0.62 0.02 280 / 0.95), 18px -16px 0 2px oklch(0.62 0.02 280 / 0.95);
+      background: oklch(0.72 0.02 280);
     }
+  }
+
+  /* The storm's bolt, under the cloud. */
+  [data-sky="storm"] [data-slot="weather-card-sky"]::after {
+    opacity: 1;
+    scale: 1;
+  }
+
+  [data-slot="weather-card-sky"]::after {
+    content: "";
+    position: absolute;
+    top: 92px;
+    right: 60px;
+    width: 22px;
+    height: 30px;
+    background: oklch(0.9 0.15 92);
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='black'%3E%3Cpath d='M13 2 4 14h7l-1 8 9-12h-7z'/%3E%3C/svg%3E") center / contain no-repeat;
+    opacity: 0;
+    scale: 0.4;
+    transition: opacity 300ms ease, scale 500ms var(--uv-spring-bouncy);
   }
 
   [data-slot="weather-card-drop"] {
     position: absolute;
-    top: 100px;
-    right: calc(44px + var(--i) * 10px);
+    top: 98px;
+    right: calc(44px + var(--i) * 9px);
     width: 2px;
-    height: 10px;
+    height: 9px;
     border-radius: 2px;
-    background: oklch(0.92 0.04 230 / 0.85);
-    opacity: 0;
+    background: oklch(1 0 0 / 0.8);
+    visibility: hidden;
     animation: uv-fall 900ms linear infinite;
     animation-delay: calc(var(--i) * -130ms);
     animation-play-state: paused;
 
     [data-sky="rain"] &,
     [data-sky="storm"] & {
-      opacity: 1;
+      visibility: visible;
       animation-play-state: running;
     }
 
@@ -962,7 +979,7 @@
       height: 5px;
       border-radius: 50%;
       background: #fff;
-      opacity: 1;
+      visibility: visible;
       animation: uv-snow 2.6s linear infinite;
       animation-delay: calc(var(--i) * -330ms);
     }
@@ -1033,7 +1050,7 @@
     & li {
       display: grid;
       justify-items: center;
-      gap: 5px;
+      gap: 8px;
       animation: uv-rise 420ms var(--uv-spring-gentle) both;
       animation-delay: calc(var(--i) * 50ms);
     }
@@ -1048,36 +1065,21 @@
     }
   }
 
+  /* Each hour's sky as a line icon; the temperature bar is not shown (the numbers say it). */
   [data-slot="weather-card-glyph"] {
-    width: 18px;
-    height: 18px;
-    border-radius: 50%;
-    background: oklch(0.92 0.12 88);
-    box-shadow: 0 0 10px oklch(0.92 0.12 88 / 0.6);
+    width: 22px;
+    height: 22px;
+    background: #fff;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z'/%3E%3C/svg%3E") center / contain no-repeat;
 
-    [data-sky="cloud"] > &,
-    [data-sky="rain"] > &,
-    [data-sky="storm"] > & {
-      height: 10px;
-      margin-top: 4px;
-      border-radius: 999px;
-      background: oklch(1 0 0 / 0.9);
-      box-shadow: 0 6px 0 -3px oklch(0.85 0.05 230 / 0.9);
-    }
-
-    [data-sky="snow"] > & {
-      width: 10px;
-      height: 10px;
-      background: #fff;
-      box-shadow: 8px 4px 0 -2px #fff, -7px 5px 0 -3px #fff;
-    }
+    [data-sky="sun"] > & { background: oklch(0.93 0.13 92); mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='4'/%3E%3Cpath d='M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41'/%3E%3C/svg%3E"); }
+    [data-sky="rain"] > & { mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 14.9A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.24'/%3E%3Cpath d='M16 14v6M8 14v6M12 16v6'/%3E%3C/svg%3E"); }
+    [data-sky="snow"] > & { mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 14.9A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.24'/%3E%3Cpath d='M8 15h.01M8 19h.01M12 17h.01M12 21h.01M16 15h.01M16 19h.01'/%3E%3C/svg%3E"); }
+    [data-sky="storm"] > & { mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 16.33A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 .5 8.97'/%3E%3Cpath d='m13 12-3 5h4l-3 5'/%3E%3C/svg%3E"); }
   }
 
   [data-slot="weather-card-bar"] {
-    width: 4px;
-    height: 34px;
-    border-radius: 999px;
-    background: linear-gradient(to top, oklch(1 0 0 / 0.95) var(--warmth), oklch(1 0 0 / 0.18) var(--warmth));
+    display: none;
   }
 
   @keyframes uv-turn { to { rotate: 1turn; } }
@@ -1086,13 +1088,13 @@
   @keyframes uv-fall {
     from { transform: translate(0, 0); opacity: 0; }
     20% { opacity: 1; }
-    to { transform: translate(-10px, 70px); opacity: 0; }
+    to { transform: translate(-5px, 30px); opacity: 0; }
   }
 
   @keyframes uv-snow {
     from { transform: translate(0, 0); opacity: 0; }
     20% { opacity: 1; }
-    to { transform: translate(-14px, 90px); opacity: 0; }
+    to { transform: translate(-8px, 32px); opacity: 0; }
   }
 
   /* -------------------------------------------------------------- Password strength */
@@ -1355,25 +1357,21 @@
     object-fit: cover;
   }
 
+  /* Without a video: a flat poster of three shapes that drift while it plays. */
   [data-slot="video-player-stand-in"] {
     position: absolute;
     inset: 0;
     overflow: hidden;
-    background: oklch(0.32 0.09 275);
+    background: oklch(0.27 0.04 268);
 
     & i {
       position: absolute;
-      width: 55%;
-      aspect-ratio: 1;
-      border-radius: 50%;
-      filter: blur(40px);
-      opacity: 0.75;
       animation: uv-orbit 14s ease-in-out infinite alternate;
       animation-play-state: paused;
 
-      &:nth-child(1) { top: -10%; left: -5%; background: oklch(0.6 0.2 300); }
-      &:nth-child(2) { right: -10%; bottom: -20%; background: oklch(0.65 0.16 200); animation-delay: -4s; }
-      &:nth-child(3) { top: 30%; left: 35%; width: 35%; background: oklch(0.75 0.15 70); animation-delay: -8s; }
+      &:nth-child(1) { top: 24%; left: 8%; width: 26%; aspect-ratio: 1; border-radius: 50%; background: oklch(0.62 0.16 290); }
+      &:nth-child(2) { right: 0; bottom: 0; width: 42%; aspect-ratio: 1; border-radius: 100% 0 0 0; background: oklch(0.66 0.12 195); animation-delay: -5s; }
+      &:nth-child(3) { top: 22%; right: 26%; width: 13%; aspect-ratio: 1; border-radius: 6px; rotate: 14deg; background: oklch(0.82 0.14 80); animation-delay: -9s; }
     }
 
     [data-playing] & i {
@@ -1382,8 +1380,8 @@
   }
 
   @keyframes uv-orbit {
-    50% { translate: 18% 12%; }
-    to { translate: -8% 20%; scale: 1.2; }
+    50% { translate: 6% 4%; }
+    to { translate: -4% 8%; }
   }
 
   [data-slot="video-player-caption"] {
@@ -1446,8 +1444,9 @@
     display: flex;
     align-items: center;
     gap: 10px;
-    padding: 28px 12px 10px;
-    background: linear-gradient(transparent, rgb(0 0 0 / 0.7));
+    padding: 8px 12px;
+    background: rgb(0 0 0 / 0.45);
+    backdrop-filter: blur(12px);
     opacity: 0;
     translate: 0 6px;
     transition: opacity 250ms ease, translate 300ms var(--uv-spring-gentle);
