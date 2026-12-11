@@ -10,13 +10,13 @@ import { createBlossomPicker } from '@uiverse/core/blossom-picker'
   imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `
-    <div data-slot="blossom-picker" [style.--blossom]="state().color" [style.--blossom-base]="state().base" [style.--blossom-light]="state().light" [style.--blossom-dark]="state().dark" [style.--blossom-thumb]="state().thumb">
+    <div data-slot="blossom-picker" [attr.data-closed]="state().open ? undefined : ''" [style.--blossom]="state().color" [style.--blossom-base]="state().base" [style.--blossom-light]="state().light" [style.--blossom-dark]="state().dark" [style.--blossom-thumb]="state().thumb">
       <div data-slot="blossom-picker-flower" role="radiogroup" aria-label="Colour">
         @for (x of state().petals; track x.id) {
-          <button type="button" data-slot="blossom-picker-petal" role="radio" [attr.data-ring]="x.ring" [attr.aria-checked]="x.on ? 'true' : 'false'" [attr.aria-label]="x.label" [attr.title]="x.label" [attr.tabindex]="x.tab" (click)="controller.pick(x.i)" [style.--angle]="x.angle" [style.--petal]="x.color"></button>
+          <button type="button" data-slot="blossom-picker-petal" role="radio" [attr.aria-hidden]="state().open ? undefined : 'true'" [attr.data-ring]="x.ring" [attr.aria-checked]="x.on ? 'true' : 'false'" [attr.aria-label]="x.label" [attr.title]="x.label" [attr.tabindex]="x.tab" (click)="controller.pick(x.i)" [style.--angle]="x.angle" [style.--petal]="x.color" [style.--din]="x.din" [style.--dout]="x.dout"></button>
         }
-        <span data-slot="blossom-picker-center" aria-hidden="true"></span>
       </div>
+      <button type="button" data-slot="blossom-picker-center" [attr.aria-expanded]="state().open ? 'true' : 'false'" [attr.aria-label]="state().toggleLabel" (click)="controller.toggle()"></button>
       <div data-slot="blossom-picker-arc">
         <span data-slot="blossom-picker-thumb" role="slider" tabindex="0" aria-label="Shade" aria-valuemin="0" aria-valuemax="100" aria-orientation="vertical" [attr.aria-valuenow]="state().shade" [attr.aria-valuetext]="state().shadeText"></span>
       </div>
@@ -33,14 +33,18 @@ export class BlossomPicker {
   readonly pastels = input<number[]>()
   readonly selected = input<number>()
   readonly shade = input<number>()
+  readonly closed = input<boolean>()
   readonly change = output<{ color: string; hex: string; index: number; shade: number }>()
+  readonly openChange = output<{ open: boolean }>()
 
   protected readonly controller = createBlossomPicker({
     hues: undefined,
     pastels: undefined,
     selected: undefined,
     shade: undefined,
+    closed: undefined,
     onChange: (event) => this.change.emit(event),
+    onOpenChange: (event) => this.openChange.emit(event),
   })
   protected readonly state = signal(this.controller.getState())
 
@@ -51,6 +55,7 @@ export class BlossomPicker {
     effect(() => this.controller.setPastels(this.pastels()))
     effect(() => this.controller.setSelected(this.selected()))
     effect(() => this.controller.setShade(this.shade()))
+    effect(() => this.controller.setClosed(this.closed()))
     afterNextRender(() => this.controller.mount(host.querySelector<HTMLElement>('[data-slot="blossom-picker"]')!))
     inject(DestroyRef).onDestroy(() => {
       unsubscribe()

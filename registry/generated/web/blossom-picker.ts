@@ -1,6 +1,6 @@
 // Generated from registry/blossom-picker/blossom-picker.spec.mjs: edit the spec, then run `pnpm generate`.
 // A colour picker that opens like a flower: pick a petal, then shade it lighter or darker on the arc beside it.
-// <uv-blossom-picker>: set `hues`, `pastels`, `selected`, `shade` as properties, listen for "change" (the event's detail).
+// <uv-blossom-picker>: set `hues`, `pastels`, `selected`, `shade`, `closed` as properties, listen for "change", "openchange" (the event's detail).
 import { createBlossomPicker } from '@uiverse/core/blossom-picker'
 import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
 
@@ -12,7 +12,9 @@ export class BlossomPickerElement extends HTMLElement {
     pastels: undefined,
     selected: undefined,
     shade: undefined,
+    closed: undefined,
     onChange: (detail) => this.dispatchEvent(new CustomEvent('change', { detail })),
+    onOpenChange: (detail) => this.dispatchEvent(new CustomEvent('openchange', { detail })),
   })
   #unsubscribe?: () => void
 
@@ -44,6 +46,13 @@ export class BlossomPickerElement extends HTMLElement {
     this.#controller.setShade(value)
   }
 
+  #closed?: boolean
+  get closed(): boolean | undefined { return this.#closed }
+  set closed(value: boolean | undefined) {
+    this.#closed = value
+    this.#controller.setClosed(value)
+  }
+
   connectedCallback() {
     if (this.#unsubscribe) return
 
@@ -68,6 +77,7 @@ export class BlossomPickerElement extends HTMLElement {
       n3.addEventListener('click', () => controller.pick(x.i))
       const update = (next: any) => {
         x = next
+        attr(n3, 'aria-hidden', state.open ? undefined : 'true')
         attr(n3, 'data-ring', x.ring)
         attr(n3, 'aria-checked', x.on ? 'true' : 'false')
         attr(n3, 'aria-label', x.label)
@@ -75,16 +85,19 @@ export class BlossomPickerElement extends HTMLElement {
         attr(n3, 'tabindex', x.tab)
         n3.style.setProperty('--angle', text(x.angle))
         n3.style.setProperty('--petal', text(x.color))
+        n3.style.setProperty('--din', text(x.din))
+        n3.style.setProperty('--dout', text(x.dout))
       }
       update(x)
       return { node: n3, update }
     })
     n1.append(n2)
-    const n4 = document.createElement('span')
-    n4.setAttribute('data-slot', "blossom-picker-center")
-    n4.setAttribute('aria-hidden', "true")
-    n1.append(n4)
     n0.append(n1)
+    const n4 = document.createElement('button')
+    n4.setAttribute('type', "button")
+    n4.setAttribute('data-slot', "blossom-picker-center")
+    n4.addEventListener('click', () => controller.toggle())
+    n0.append(n4)
     const n5 = document.createElement('div')
     n5.setAttribute('data-slot', "blossom-picker-arc")
     const n6 = document.createElement('span')
@@ -118,12 +131,15 @@ export class BlossomPickerElement extends HTMLElement {
     n0.append(n7)
     const update = () => {
       state = controller.getState()
+      attr(n0, 'data-closed', state.open ? undefined : '')
       n0.style.setProperty('--blossom', text(state.color))
       n0.style.setProperty('--blossom-base', text(state.base))
       n0.style.setProperty('--blossom-light', text(state.light))
       n0.style.setProperty('--blossom-dark', text(state.dark))
       n0.style.setProperty('--blossom-thumb', text(state.thumb))
       n2list(state.petals)
+      attr(n4, 'aria-expanded', state.open ? 'true' : 'false')
+      attr(n4, 'aria-label', state.toggleLabel)
       attr(n6, 'aria-valuenow', state.shade)
       attr(n6, 'aria-valuetext', state.shadeText)
       n10.data = text(state.hex)

@@ -4096,8 +4096,14 @@
     background: var(--petal);
     cursor: pointer;
     transform: translate(-50%, -50%) rotate(var(--angle)) translateY(calc(var(--r) * var(--bloom))) scale(calc(var(--bloom) * var(--lift)));
-    transition: --lift 260ms cubic-bezier(0.3, 1.6, 0.5, 1), box-shadow 200ms ease;
+    --bloom: 1;
+    transition: --bloom 680ms cubic-bezier(0.34, 1.5, 0.64, 1) var(--din, 0ms), --lift 260ms cubic-bezier(0.3, 1.6, 0.5, 1), box-shadow 200ms ease;
     outline: none;
+    @starting-style { --bloom: 0; }
+  }
+  [data-slot="blossom-picker"][data-closed] [data-slot="blossom-picker-petal"] {
+    --bloom: 0;
+    transition: --bloom 360ms cubic-bezier(0.36, 0, 0.66, -0.5) var(--dout, 0ms), --lift 260ms ease, box-shadow 200ms ease;
   }
   [data-slot="blossom-picker-petal"][data-ring="inner"] { --r: calc(var(--size) * -0.135); }
   /* Petals keep their overlap order; hover and the pick only swell them and draw a ring. */
@@ -4106,18 +4112,23 @@
   [data-slot="blossom-picker-petal"]:focus-visible { box-shadow: inset 0 0 0 3px oklch(0.21 0.01 40 / 0.85), inset 0 0 0 6px var(--ui-ring); }
   [data-slot="blossom-picker-center"] {
     position: absolute;
-    top: 50%;
-    left: 50%;
+    top: calc(var(--size) / 2);
+    left: calc(var(--size) / 2);
     z-index: 5;
+    padding: 0;
+    cursor: pointer;
+    outline: none;
     width: calc(var(--size) * 0.3);
     height: calc(var(--size) * 0.3);
     margin: calc(var(--size) * -0.15) 0 0 calc(var(--size) * -0.15);
     border-radius: 50%;
     border: 3px solid oklch(0.26 0.01 40);
     background: var(--blossom);
-    pointer-events: none;
-    transition: background-color 200ms ease;
+    transition: background-color 200ms ease, box-shadow 200ms ease;
   }
+  [data-slot="blossom-picker-center"]:focus-visible { box-shadow: 0 0 0 3px var(--ui-ring); }
+  /* Closed: the petals have folded into the centre; nothing to press until it opens again. */
+  [data-slot="blossom-picker"][data-closed] [data-slot="blossom-picker-petal"] { pointer-events: none; }
   /* The arc: a colour scale (light → the petal → dark) cut to a band, with round ends. */
   [data-slot="blossom-picker-arc"] {
     position: absolute;
@@ -4179,5 +4190,5 @@
   }
 }
 
-@property --bloom { syntax: "<number>"; inherits: false; initial-value: 1; }
+@property --bloom { syntax: "<number>"; inherits: false; initial-value: 0; }
 @property --lift { syntax: "<number>"; inherits: false; initial-value: 1; }

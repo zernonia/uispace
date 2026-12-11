@@ -4,15 +4,17 @@
 import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
 import { createBlossomPicker } from '@uiverse/core/blossom-picker'
 
-const props = defineProps<{ hues?: number[]; pastels?: number[]; selected?: number; shade?: number }>()
-const emit = defineEmits<{ change: [event: { color: string; hex: string; index: number; shade: number }] }>()
+const props = defineProps<{ hues?: number[]; pastels?: number[]; selected?: number; shade?: number; closed?: boolean }>()
+const emit = defineEmits<{ change: [event: { color: string; hex: string; index: number; shade: number }]; openChange: [event: { open: boolean }] }>()
 
 const controller = createBlossomPicker({
   hues: props.hues,
   pastels: props.pastels,
   selected: props.selected,
   shade: props.shade,
+  closed: props.closed,
   onChange: (event) => emit('change', event),
+  onOpenChange: (event) => emit('openChange', event),
 })
 const state = shallowRef(controller.getState())
 const unsubscribe = controller.subscribe(() => (state.value = controller.getState()))
@@ -22,6 +24,7 @@ watch(() => props.hues, (value) => controller.setHues(value))
 watch(() => props.pastels, (value) => controller.setPastels(value))
 watch(() => props.selected, (value) => controller.setSelected(value))
 watch(() => props.shade, (value) => controller.setShade(value))
+watch(() => props.closed, (value) => controller.setClosed(value))
 onMounted(() => controller.mount(root.value!))
 onBeforeUnmount(() => {
   unsubscribe()
@@ -30,11 +33,11 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div data-slot="blossom-picker" ref="root" :style="{ '--blossom': state.color, '--blossom-base': state.base, '--blossom-light': state.light, '--blossom-dark': state.dark, '--blossom-thumb': state.thumb }">
+  <div data-slot="blossom-picker" ref="root" :data-closed="state.open ? undefined : ''" :style="{ '--blossom': state.color, '--blossom-base': state.base, '--blossom-light': state.light, '--blossom-dark': state.dark, '--blossom-thumb': state.thumb }">
     <div data-slot="blossom-picker-flower" role="radiogroup" aria-label="Colour">
-      <button v-for="x in state.petals" :key="x.id" type="button" data-slot="blossom-picker-petal" role="radio" :data-ring="x.ring" :aria-checked="x.on ? 'true' : 'false'" :aria-label="x.label" :title="x.label" :tabindex="x.tab" @click="controller.pick(x.i)" :style="{ '--angle': x.angle, '--petal': x.color }"></button>
-      <span data-slot="blossom-picker-center" aria-hidden="true"></span>
+      <button v-for="x in state.petals" :key="x.id" type="button" data-slot="blossom-picker-petal" role="radio" :aria-hidden="state.open ? undefined : 'true'" :data-ring="x.ring" :aria-checked="x.on ? 'true' : 'false'" :aria-label="x.label" :title="x.label" :tabindex="x.tab" @click="controller.pick(x.i)" :style="{ '--angle': x.angle, '--petal': x.color, '--din': x.din, '--dout': x.dout }"></button>
     </div>
+    <button type="button" data-slot="blossom-picker-center" :aria-expanded="state.open ? 'true' : 'false'" :aria-label="state.toggleLabel" @click="controller.toggle()"></button>
     <div data-slot="blossom-picker-arc">
       <span data-slot="blossom-picker-thumb" role="slider" tabindex="0" aria-label="Shade" aria-valuemin="0" aria-valuemax="100" aria-orientation="vertical" :aria-valuenow="state.shade" :aria-valuetext="state.shadeText"></span>
     </div>

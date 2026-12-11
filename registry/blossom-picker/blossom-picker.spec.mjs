@@ -10,15 +10,19 @@ export default defineComponent({
     { name: 'pastels', type: 'number[]', sync: 'setPastels', optional: true },
     { name: 'selected', type: 'number', sync: 'setSelected', optional: true },
     { name: 'shade', type: 'number', sync: 'setShade', optional: true },
+    { name: 'closed', type: 'boolean', sync: 'setClosed', optional: true },
   ],
-  events: [{ name: 'change', type: '{ color: string; hex: string; index: number; shade: number }', option: 'onChange' }],
+  events: [
+    { name: 'change', type: '{ color: string; hex: string; index: number; shade: number }', option: 'onChange' },
+    { name: 'openChange', type: '{ open: boolean }', option: 'onOpenChange' },
+  ],
   slots: [],
   mount: 'root',
-  template: el('div', { 'data-slot': 'blossom-picker', ref: 'root', '--blossom': 'state.color', '--blossom-base': 'state.base', '--blossom-light': 'state.light', '--blossom-dark': 'state.dark', '--blossom-thumb': 'state.thumb' }, [
+  template: el('div', { 'data-slot': 'blossom-picker', ref: 'root', '--blossom': 'state.color', '--blossom-base': 'state.base', '--blossom-light': 'state.light', '--blossom-dark': 'state.dark', '--blossom-thumb': 'state.thumb', ':data-closed': "state.open ? undefined : ''" }, [
     el('div', { 'data-slot': 'blossom-picker-flower', role: 'radiogroup', 'aria-label': 'Colour' }, [
-      each('x', 'state.petals', 'x.id', el('button', { type: 'button', 'data-slot': 'blossom-picker-petal', role: 'radio', ':data-ring': 'x.ring', '--angle': 'x.angle', '--petal': 'x.color', ':aria-checked': "x.on ? 'true' : 'false'", ':aria-label': 'x.label', ':title': 'x.label', ':tabindex': 'x.tab', '@click': 'controller.pick(x.i)' })),
-      el('span', { 'data-slot': 'blossom-picker-center', 'aria-hidden': 'true' }),
+      each('x', 'state.petals', 'x.id', el('button', { ':aria-hidden': "state.open ? undefined : 'true'", type: 'button', 'data-slot': 'blossom-picker-petal', role: 'radio', ':data-ring': 'x.ring', '--angle': 'x.angle', '--petal': 'x.color', '--din': 'x.din', '--dout': 'x.dout', ':aria-checked': "x.on ? 'true' : 'false'", ':aria-label': 'x.label', ':title': 'x.label', ':tabindex': 'x.tab', '@click': 'controller.pick(x.i)' })),
     ]),
+    el('button', { type: 'button', 'data-slot': 'blossom-picker-center', ':aria-expanded': "state.open ? 'true' : 'false'", ':aria-label': 'state.toggleLabel', '@click': 'controller.toggle()' }),
     el('div', { 'data-slot': 'blossom-picker-arc' }, [
       el('span', { 'data-slot': 'blossom-picker-thumb', role: 'slider', tabindex: '0', 'aria-label': 'Shade', 'aria-valuemin': '0', 'aria-valuemax': '100', ':aria-valuenow': 'state.shade', ':aria-valuetext': 'state.shadeText', 'aria-orientation': 'vertical' }),
     ]),

@@ -3,7 +3,7 @@
 // it from near white (top) to near black (bottom). Petals are a radio group (arrow keys move
 // around the flower); the arc is a slider.
 import { bindDrag } from '@ui-sdk/core'
-import { animate, stagger } from 'animejs'
+import { animate } from 'animejs'
 import { define } from '../define'
 
 type Options = {
@@ -15,6 +15,10 @@ type Options = {
   selected?: number
   /** 0 = lightest, 50 = the petal's own colour, 100 = darkest. */
   shade?: number
+  /** Start (or put) the petals folded into the centre. Pressing the centre toggles it. A
+   *  `closed` flag rather than `open`, because Vue turns a missing boolean prop into false. */
+  closed?: boolean
+  onOpenChange?: (e: { open: boolean }) => void
   onChange?: (e: { color: string; hex: string; index: number; shade: number }) => void
 }
 
@@ -49,7 +53,7 @@ const hueName = (h: number) => NAMES.find(([to]) => ((h % 360) + 360) % 360 < to
 
 export function createBlossomPicker(options: Options) {
   let root: HTMLElement | undefined
-  type Local = { selected: number | null; shade: number | null; focus: number }
+  type Local = { selected: number | null; shade: number | null; focus: number; open: boolean | null }
   const base = (p: Options) => {
     const hues = p.hues?.length ? p.hues : BLOSSOM_HUES
     const pastels = p.pastels ?? BLOSSOM_PASTELS
@@ -67,6 +71,15 @@ export function createBlossomPicker(options: Options) {
   }
   const css = (x: { l: number; c: number; h: number }) => `oklch(${x.l.toFixed(3)} ${x.c.toFixed(3)} ${x.h})`
 
+  // Opening: inner ring first, then the outer one, each going round. Closing: the reverse, quicker.
+  const delays = (ring: string, i: number, all: { ring: string }[]) => {
+    const outer = all.filter((x) => x.ring === 'outer').length
+    const inner = all.length - outer
+    const k = ring === 'outer' ? i : i - outer
+    return ring === 'outer'
+      ? { din: `${140 + k * 35}ms`, dout: `${(outer - 1 - k) * 18}ms` }
+      : { din: `${k * 40}ms`, dout: `${160 + (inner - 1 - k) * 22}ms` }
+  }
   const view = (p: Options, l: Local) => {
     const all = base(p)
     const selected = clamp(Math.round(l.selected ?? p.selected ?? 0), 0, all.length - 1)
@@ -74,9 +87,10 @@ export function createBlossomPicker(options: Options) {
     const pick = all[selected]
     const final = shaded(pick, shade)
     const focus = l.focus >= 0 ? l.focus : selected
+    const open = l.open ?? !p.closed
     const deg = (shade / 100) * SPAN - SPAN / 2 // 0 = 3 o'clock, negative = up
     return {
-      petals: all.map((x, i) => ({ id: `${x.ring}${i}`, i, ring: x.ring, angle: `${x.a}deg`, color: css(x), on: i === selected, tab: i === focus ? 0 : -1, label: x.name })),
+      petals: all.map((x, i) => ({ id: `${x.ring}${i}`, i, ring: x.ring, ...delays(x.ring, i, all), angle: `${x.a}deg`, color: css(x), on: i === selected, tab: open && i === focus ? 0 : -1, label: x.name })),
       color: css(final),
       hex: oklchToHex(final.l, final.c, final.h),
       base: css(pick),
@@ -84,6 +98,8 @@ export function createBlossomPicker(options: Options) {
       dark: css(shaded(pick, 100)),
       shade,
       selected,
+      open,
+      toggleLabel: open ? `Close the colours (${pick.name})` : `Open the colours (${pick.name})`,
       name: pick.name,
       thumb: `${deg}deg`,
       shadeText: shade === 50 ? 'Pure' : shade < 50 ? `${50 - shade} lighter` : `${shade - 50} darker`,
@@ -91,8 +107,8 @@ export function createBlossomPicker(options: Options) {
   }
 
   const api = define(options, {
-    props: ['hues', 'pastels', 'selected', 'shade'],
-    local: { selected: null, shade: null, focus: -1 } as Local,
+    props: ['hues', 'pastels', 'selected', 'shade', 'closed'],
+    local: { selected: null, shade: null, focus: -1, open: null } as Local,
     view,
     actions: (ctx) => {
       const emit = () => {
@@ -128,8 +144,16 @@ export function createBlossomPicker(options: Options) {
           emit()
           requestAnimationFrame(() => root?.querySelectorAll<HTMLElement>('[data-slot=blossom-picker-petal]')[next]?.focus())
         },
-        /** A new `selected` or `shade` from outside: show it without a change event. */
-        sync(next: Partial<Pick<Local, 'selected' | 'shade'>>) {
+        /** Fold the petals into the centre, or open them again. */
+        toggle(open?: boolean) {
+          const was = view(ctx.props(), ctx.local()).open
+          const next = open ?? !was
+          if (next === was) return
+          ctx.update({ open: next, focus: -1 })
+          ctx.emit('openChange', { open: next })
+        },
+        /** A new `selected`, `shade` or `open` from outside: show it without an event. */
+        sync(next: Partial<Pick<Local, 'selected' | 'shade' | 'open'>>) {
           ctx.update(next)
         },
       }
@@ -140,15 +164,10 @@ export function createBlossomPicker(options: Options) {
       const flower = el.querySelector<HTMLElement>('[data-slot=blossom-picker-flower]')!
       const arc = el.querySelector<HTMLElement>('[data-slot=blossom-picker-arc]')!
       const thumb = el.querySelector<HTMLElement>('[data-slot=blossom-picker-thumb]')!
-      // The flower opens: petals grow out from the centre, outer ring after inner.
-      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        const petals = [...el.querySelectorAll<HTMLElement>('[data-slot=blossom-picker-petal]')]
-        const inner = petals.filter((x) => x.dataset.ring === 'inner')
-        const outer = petals.filter((x) => x.dataset.ring === 'outer')
-        animate(inner, { '--bloom': [0, 1], duration: 620, delay: stagger(40), ease: 'outBack(1.6)' })
-        animate(outer, { '--bloom': [0, 1], duration: 720, delay: stagger(35, { start: 140 }), ease: 'outBack(1.4)' })
-        animate(arc, { opacity: [0, 1], duration: 400, delay: 450, ease: 'outQuad' })
-      }
+      // The petals' bloom and fold are CSS transitions (with @starting-style for the first
+      // bloom), staggered by the delays the view gives each petal; that way no framework's
+      // re-render can reset them mid-flight.
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) animate(arc, { opacity: [0, 1], duration: 400, delay: 450, ease: 'outQuad' })
       // The arc: the angle of the pointer around the flower's centre is the shade.
       const polar = (x: number, y: number) => {
         const r = flower.getBoundingClientRect()
@@ -197,11 +216,12 @@ export function createBlossomPicker(options: Options) {
     },
   })
   // Adapters may hand the same prop again on re-render; only a different one moves the pick.
-  const { setSelected, setShade } = api
-  let given = { selected: options.selected, shade: options.shade }
+  const { setSelected, setShade, setClosed } = api
+  let given = { selected: options.selected, shade: options.shade, closed: options.closed }
   return {
     ...api,
     setSelected(v: number | undefined) { if (v === given.selected) return; given = { ...given, selected: v }; setSelected(v); api.sync({ selected: v ?? null }) },
     setShade(v: number | undefined) { if (v === given.shade) return; given = { ...given, shade: v }; setShade(v); api.sync({ shade: v ?? null }) },
+    setClosed(v: boolean | undefined) { if (v === given.closed) return; given = { ...given, closed: v }; setClosed(v); api.sync({ open: v == null ? null : !v }) },
   }
 }

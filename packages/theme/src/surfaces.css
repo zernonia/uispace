@@ -166,8 +166,17 @@
     }
   }
 
+  /* Lines only between items: none above the first or under the last. */
+  [data-slot="accordion"] {
+    border-top: 0;
+  }
+
   [data-slot="accordion-item"] {
     border-color: var(--ui-border);
+
+    &:last-child {
+      border-bottom: 0;
+    }
   }
 
   [data-slot="tabs-panel"] {

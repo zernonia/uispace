@@ -161,6 +161,7 @@ export default {
   ],
   'blossom-picker': [
     v('soft', 'A soft petal, shaded', 'An inner petal (`selected` 15) a little darker.', { props: { selected: '15', shade: '64' } }),
+    v('closed', 'Starts folded', '`closed`: press the centre to bloom it.', { props: { closed: 'true' } }),
     v('warm', 'Warm only', 'Your own `hues` and `pastels`.', { props: { hues: '[0, 12, 24, 36, 48, 60, 72, 84, 340, 320, 300, 350]', pastels: '[20, 50, 80, 10]' } }),
   ],
   'emoji-picker': [

@@ -351,6 +351,15 @@ for (const fw of FRAMEWORKS) {
     await p.mouse.up()
     await wait(300)
     assert.ok(Number(await attr(`${B}-thumb]`, 'aria-valuenow')) < 35, 'dragging the arc up shades lighter')
+    // The centre folds the petals away and opens them again.
+    await tap(`${B}-center]`)
+    await wait(600)
+    assert.equal(await attr(`${B}-center]`, 'aria-expanded'), 'false', 'the centre closes the blossom')
+    assert.ok(await p.$eval(`${B}-petal]`, (e) => e.getBoundingClientRect().width) < 10, 'the petals fold into the centre')
+    await tap(`${B}-center]`)
+    await wait(1100)
+    assert.equal(await attr(`${B}-center]`, 'aria-expanded'), 'true', 'and opens it again')
+    assert.ok(await p.$eval(`${B}-petal]`, (e) => e.getBoundingClientRect().width) > 40, 'the petals bloom back out')
 
     await visit('video-player')
     await tap('#video-player [data-slot=video-player-mute]')
