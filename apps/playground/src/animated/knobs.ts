@@ -52,6 +52,7 @@ export const knobs: Record<string, () => Record<string, unknown>> = {
   'diff-viewer': () => { return { "original": diffBefore, "changed": diffAfter, "file": 'src/spring.ts' } },
   'donut-chart': () => { return { "data": traffic, "label": 'Visits' } },
   'editable': () => { return { "value": 'Untitled project' } },
+  'emoji-picker': () => { return {  } },
   'event-ticket': () => { return { "event": 'Motion Summit 2026', "date": 'Sat 14 Nov · 18:30', "venue": 'LX Factory, Lisbon', "seat": 'Row F · 12', "holder": 'Ada Lovelace', "code": 'MS26-F12-8841', "hue": 285 } },
   'events-list': () => { return { "heading": 'Meet the team', "subheading": 'Workshops, office hours and meetups, online and in a city near you.', "events": upcomingEvents } },
   'expanding-search': () => { return {  } },

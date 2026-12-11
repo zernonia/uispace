@@ -854,6 +854,10 @@
     "./blocks/status-page": {
       "types": "./dist/blocks/status-page.d.ts",
       "import": "./dist/blocks/status-page.js"
+    },
+    "./emoji-picker": {
+      "types": "./dist/components/emoji-picker.d.ts",
+      "import": "./dist/components/emoji-picker.js"
     }
   },
   "scripts": {

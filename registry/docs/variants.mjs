@@ -154,6 +154,11 @@ export default {
     v('maintenance', 'Maintenance', '`status="maintenance"`.', { state: { status: "'maintenance'" }, controls: [] }),
   ],
 
+  'emoji-picker': [
+    v('recent', 'With recent picks', '`recent` puts emoji first; each pick joins them.', { props: { recent: "['🎉', '🚀', '👍', '❤️', '😂']" } }),
+    v('wide', 'Ten per row', '`columns` of 10, with its own `placeholder`.', { props: { columns: '10', placeholder: "'Find a reaction…'" } }),
+  ],
+
   // ---------------------------------------------------------------- motion
   'compare-slider': [v('end', 'Mostly before', 'A `position` of 80.', { props: { position: '80' } })],
   'hover-preview': [v('two', 'Two items', 'A short list.', { props: { items: 'projects.slice(0, 2)' } })],

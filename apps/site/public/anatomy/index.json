@@ -244,6 +244,11 @@
   "h": 152,
   "hash": "247a623d7dc32c89"
  },
+ "emoji-picker": {
+  "w": 357,
+  "h": 400,
+  "hash": "7a3134cd2f6e0dc3"
+ },
  "empty": {
   "w": 820,
   "h": 348,
@@ -807,7 +812,7 @@
  "video-player": {
   "w": 820,
   "h": 384,
-  "hash": "b381df75101700b7"
+  "hash": "4c514a6f7fb691cc"
  },
  "waterfall": {
   "w": 873,
@@ -815,8 +820,8 @@
   "hash": "870101d025f72832"
  },
  "weather-card": {
-  "w": 599,
+  "w": 637,
   "h": 400,
-  "hash": "bdb1df9c16da98d7"
+  "hash": "d497f2015f913bd1"
  }
 }

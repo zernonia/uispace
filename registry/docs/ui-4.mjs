@@ -79,6 +79,15 @@ export default {
     pairs: ['comment-thread', 'chat'],
     related: ['comment-thread', 'confetti', 'toggle'],
   },
+  'emoji-picker': {
+    intro: ['A compact emoji picker: type to search by name, jump to a category from the tabs (the marker slides along as you scroll), move with the arrow keys and press Enter. The emoji under the pointer shows large with its name, and the ones you pick stay on top as Recent.', 'It ships with about 350 common emoji in eight categories, or give it your own `categories`.'],
+    a11y: ['Every emoji is a button labelled with its name; the grid keeps one tab stop and the arrow keys move between emoji.', 'From the search field, ArrowDown moves into the grid and Enter picks the first result.', 'The preview below the grid is a live region, so the highlighted emoji’s name is read out.'],
+    keys: [['Arrow keys', 'Move through the grid'], ['Home / End', 'First or last emoji'], ['Enter / Space', 'Pick the highlighted emoji'], ['ArrowDown (in search)', 'Move into the grid'], ['ArrowUp (top row)', 'Back to search']],
+    props: { categories: ['built-in set', 'Groups of `{ e, n }` (emoji and name) with an `icon` for the tab.'], recent: ['[]', 'Emoji to show first, as Recent; picks are added to it.'], columns: ['8', 'Emoji per row.'], placeholder: ["'Search emoji'", 'The search field’s placeholder and label.'] },
+    events: { pick: 'When an emoji is picked, with the emoji and its name. (Named `pick`, not `select`, so it never mixes with the search field’s native select event.)' },
+    pairs: ['reaction-bar', 'chat', 'prompt-input', 'popover'],
+    related: ['reaction-bar', 'command', 'color-palette'],
+  },
   'video-player': {
     intro: ['A video with controls that fade out while it plays and come back when the pointer moves. The scrubber shows what is buffered and grows under the pointer; volume and full screen sit at the end.', 'Without a `src` it plays a stand-in clock so the controls can be tried.'],
     a11y: ['Play and mute are toggle buttons; the scrubber and volume are sliders with spoken times.', 'Space plays and pauses, and the arrow keys seek by 5 seconds.', 'Under reduced motion the controls stay shown.'],

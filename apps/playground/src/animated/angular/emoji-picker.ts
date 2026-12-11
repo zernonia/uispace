@@ -1,0 +1,18 @@
+// Generated from the spec demo: edit registry spec, then run `pnpm generate`.
+import { Component } from '@angular/core'
+import { EmojiPicker } from '@registry/angular/emoji-picker'
+import { useLog } from '../../components/angular/log'
+
+@Component({
+  selector: 'demo-emoji-picker',
+  imports: [EmojiPicker],
+  template: `
+    <uv-emoji-picker (pick)="onPick($event)"></uv-emoji-picker>
+  `,
+})
+export class Example {
+  protected readonly log = useLog()
+  protected onPick(e: any) {
+    this.log(`Picked ${e.emoji} ${e.name}`)
+  }
+}

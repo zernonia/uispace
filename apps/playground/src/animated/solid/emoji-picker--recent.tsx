@@ -1,0 +1,10 @@
+// Generated from the spec demo: edit registry spec, then run `pnpm generate`.
+import { EmojiPicker } from '@registry/solid/emoji-picker'
+import { useLog } from '../../components/solid/log'
+
+export function Example() {
+  const log = useLog()
+  return (
+    <EmojiPicker recent={['🎉', '🚀', '👍', '❤️', '😂']} onPick={(e) => log(`Picked ${e.emoji} ${e.name}`)} />
+  )
+}

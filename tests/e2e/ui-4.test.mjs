@@ -29,6 +29,7 @@ import.meta.glob([
   '../../packages/core/src/components/product-card.ts',
   '../../packages/core/src/components/rating-summary.ts',
   '../../packages/core/src/components/reaction-bar.ts',
+  '../../packages/core/src/components/emoji-picker.ts',
   '../../packages/core/src/components/settings-list.ts',
   '../../packages/core/src/components/shortcut-list.ts',
   '../../packages/core/src/components/stat-card.ts',
@@ -61,6 +62,7 @@ import.meta.glob([
   '../../registry/product-card/product-card.spec.mjs',
   '../../registry/rating-summary/rating-summary.spec.mjs',
   '../../registry/reaction-bar/reaction-bar.spec.mjs',
+  '../../registry/emoji-picker/emoji-picker.spec.mjs',
   '../../registry/settings-list/settings-list.spec.mjs',
   '../../registry/shortcut-list/shortcut-list.spec.mjs',
   '../../registry/stat-card/stat-card.spec.mjs',
@@ -162,6 +164,33 @@ for (const fw of FRAMEWORKS) {
     const was = await attr('#reaction-bar [data-slot=reaction-bar-pill]', 'aria-pressed')
     await tap('#reaction-bar [data-slot=reaction-bar-pill]')
     assert.notEqual(await attr('#reaction-bar [data-slot=reaction-bar-pill]', 'aria-pressed'), was)
+
+    await visit('emoji-picker')
+    const E = '#emoji-picker [data-slot=emoji-picker'
+    // A tab jumps to its category and becomes the current one.
+    await tap(`${E}-tab]`, 3)
+    await wait(700)
+    assert.equal(await attr(`${E}-tab]`, 'aria-current', 3), 'true', 'the tapped tab is current')
+    // Search filters by name.
+    await tap(`${E}-search]`)
+    await p.keyboard.type('cat')
+    await wait(300)
+    const found = await p.$$eval(`${E}-emoji]`, (l) => l.map((e) => e.getAttribute('aria-label')))
+    assert.ok(found.length > 0 && found.every((n) => n.includes('cat')), `search shows only matches (${found.join(', ')})`)
+    // Arrow keys move the highlight; Enter picks.
+    await p.keyboard.press('ArrowDown')
+    await p.keyboard.press('ArrowRight')
+    await wait(150)
+    assert.equal(await p.$eval(`${E}-emoji][data-active]`, (e) => e === document.activeElement), true, 'focus follows the highlight')
+    // Hovering previews; picking puts it in Recent.
+    await tap(`${E}-search]`)
+    await p.keyboard.down('Control'); await p.keyboard.press('a'); await p.keyboard.up('Control')
+    await p.keyboard.press('Backspace')
+    await wait(300)
+    const pick = await attr(`${E}-emoji]`, 'aria-label', 5)
+    await tap(`${E}-emoji]`, 5)
+    assert.equal(await textOf(`${E}-preview-name]`), pick, 'the preview names the emoji under the pointer')
+    assert.equal(await count('#emoji-picker [data-section=recent]'), 1, 'a pick shows Recent')
 
     await visit('diff-viewer')
     await tapText('#diff-viewer', 'Split')
