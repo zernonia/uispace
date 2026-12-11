@@ -4128,7 +4128,20 @@
   }
   [data-slot="blossom-picker-center"]:focus-visible { box-shadow: 0 0 0 3px var(--ui-ring); }
   /* Closed: the petals have folded into the centre; nothing to press until it opens again. */
-  [data-slot="blossom-picker"][data-closed] [data-slot="blossom-picker-petal"] { pointer-events: none; }
+  [data-slot="blossom-picker"][data-closed] :is([data-slot="blossom-picker-petal"], [data-slot="blossom-picker-thumb"]) { pointer-events: none; }
+  /* Closed, only the centre is left: the rim shrinks into it, the arc and the value fade away
+     (after the petals have folded); opening brings them back first. */
+  :is([data-slot="blossom-picker-flower"], [data-slot="blossom-picker-arc"], [data-slot="blossom-picker-value"]) {
+    transition: border-color 300ms ease, scale 520ms cubic-bezier(0.34, 1.4, 0.64, 1), opacity 260ms ease;
+    @starting-style { opacity: 0; scale: 0.6; }
+  }
+  [data-slot="blossom-picker-arc"] { transition-delay: 0ms, 120ms, 120ms; }
+  [data-slot="blossom-picker"][data-closed] :is([data-slot="blossom-picker-flower"], [data-slot="blossom-picker-arc"], [data-slot="blossom-picker-value"]) {
+    opacity: 0;
+    scale: 0.3;
+    transition: border-color 300ms ease, scale 360ms cubic-bezier(0.36, 0, 0.66, -0.4) 220ms, opacity 200ms ease 320ms;
+  }
+  [data-slot="blossom-picker"][data-closed] [data-slot="blossom-picker-value"] { scale: 0.9; transition: opacity 160ms ease; }
   /* The arc: a colour scale (light → the petal → dark) cut to a band, with round ends. */
   [data-slot="blossom-picker-arc"] {
     position: absolute;

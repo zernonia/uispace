@@ -167,7 +167,6 @@ export function createBlossomPicker(options: Options) {
       // The petals' bloom and fold are CSS transitions (with @starting-style for the first
       // bloom), staggered by the delays the view gives each petal; that way no framework's
       // re-render can reset them mid-flight.
-      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) animate(arc, { opacity: [0, 1], duration: 400, delay: 450, ease: 'outQuad' })
       // The arc: the angle of the pointer around the flower's centre is the shade.
       const polar = (x: number, y: number) => {
         const r = flower.getBoundingClientRect()
@@ -178,7 +177,7 @@ export function createBlossomPicker(options: Options) {
       let stop: (() => void) | undefined
       // The arc's box covers the flower, so a press counts only on the arc's band.
       const onDown = (e: PointerEvent) => {
-        if (e.button !== 0) return
+        if (e.button !== 0 || !view(ctx.props(), ctx.local()).open) return
         const at = polar(e.clientX, e.clientY)
         if (e.target !== thumb && (Math.abs(at.dist - at.ring) > 18 || Math.abs(at.deg) > SPAN / 2 + 6)) return
         e.preventDefault()
@@ -192,6 +191,7 @@ export function createBlossomPicker(options: Options) {
         })
       }
       const onThumbKey = (e: KeyboardEvent) => {
+        if (!view(ctx.props(), ctx.local()).open) return
         const d: Record<string, number> = { ArrowUp: -2, ArrowLeft: -2, ArrowDown: 2, ArrowRight: 2, PageUp: -10, PageDown: 10, Home: -100, End: 100 }
         if (!(e.key in d)) return
         e.preventDefault()

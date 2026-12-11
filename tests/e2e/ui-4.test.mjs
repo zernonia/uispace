@@ -315,6 +315,7 @@ for (const fw of FRAMEWORKS) {
     assert.equal(await p.$eval(`${R}-handle]`, (e) => e === document.activeElement), true, 'pressing the bar focuses the divider')
     await p.keyboard.press('ArrowRight')
     await p.keyboard.press('ArrowRight')
+    await wait(200)
     assert.equal(Number(await attr(`${R}-handle]`, 'aria-valuenow')), was + 2, 'arrow keys step the ratio')
 
     await visit('blossom-picker')
@@ -356,6 +357,7 @@ for (const fw of FRAMEWORKS) {
     await wait(600)
     assert.equal(await attr(`${B}-center]`, 'aria-expanded'), 'false', 'the centre closes the blossom')
     assert.ok(await p.$eval(`${B}-petal]`, (e) => e.getBoundingClientRect().width) < 10, 'the petals fold into the centre')
+    assert.equal(await p.$eval(`${B}-arc]`, (e) => getComputedStyle(e).opacity), '0', 'the arc goes too: only the centre is left')
     await tap(`${B}-center]`)
     await wait(1100)
     assert.equal(await attr(`${B}-center]`, 'aria-expanded'), 'true', 'and opens it again')

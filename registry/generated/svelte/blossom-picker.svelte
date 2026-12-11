@@ -49,7 +49,7 @@
   </div>
   <button type="button" data-slot="blossom-picker-center" aria-expanded={view.open ? 'true' : 'false'} aria-label={view.toggleLabel} onclick={() => controller.toggle()}></button>
   <div data-slot="blossom-picker-arc">
-    <span data-slot="blossom-picker-thumb" role="slider" tabindex="0" aria-label="Shade" aria-valuemin="0" aria-valuemax="100" aria-orientation="vertical" aria-valuenow={view.shade} aria-valuetext={view.shadeText}></span>
+    <span data-slot="blossom-picker-thumb" role="slider" aria-label="Shade" aria-valuemin="0" aria-valuemax="100" aria-orientation="vertical" tabindex={view.open ? 0 : -1} aria-hidden={view.open ? undefined : 'true'} aria-valuenow={view.shade} aria-valuetext={view.shadeText}></span>
   </div>
   <output data-slot="blossom-picker-value" aria-live="polite">
     <span aria-hidden="true"></span>

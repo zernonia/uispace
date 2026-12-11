@@ -18,7 +18,7 @@ import { createBlossomPicker } from '@uiverse/core/blossom-picker'
       </div>
       <button type="button" data-slot="blossom-picker-center" [attr.aria-expanded]="state().open ? 'true' : 'false'" [attr.aria-label]="state().toggleLabel" (click)="controller.toggle()"></button>
       <div data-slot="blossom-picker-arc">
-        <span data-slot="blossom-picker-thumb" role="slider" tabindex="0" aria-label="Shade" aria-valuemin="0" aria-valuemax="100" aria-orientation="vertical" [attr.aria-valuenow]="state().shade" [attr.aria-valuetext]="state().shadeText"></span>
+        <span data-slot="blossom-picker-thumb" role="slider" aria-label="Shade" aria-valuemin="0" aria-valuemax="100" aria-orientation="vertical" [attr.tabindex]="state().open ? 0 : -1" [attr.aria-hidden]="state().open ? undefined : 'true'" [attr.aria-valuenow]="state().shade" [attr.aria-valuetext]="state().shadeText"></span>
       </div>
       <output data-slot="blossom-picker-value" aria-live="polite">
         <span aria-hidden="true"></span>

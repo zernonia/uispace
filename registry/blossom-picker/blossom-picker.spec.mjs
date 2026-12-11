@@ -24,7 +24,7 @@ export default defineComponent({
     ]),
     el('button', { type: 'button', 'data-slot': 'blossom-picker-center', ':aria-expanded': "state.open ? 'true' : 'false'", ':aria-label': 'state.toggleLabel', '@click': 'controller.toggle()' }),
     el('div', { 'data-slot': 'blossom-picker-arc' }, [
-      el('span', { 'data-slot': 'blossom-picker-thumb', role: 'slider', tabindex: '0', 'aria-label': 'Shade', 'aria-valuemin': '0', 'aria-valuemax': '100', ':aria-valuenow': 'state.shade', ':aria-valuetext': 'state.shadeText', 'aria-orientation': 'vertical' }),
+      el('span', { 'data-slot': 'blossom-picker-thumb', role: 'slider', ':tabindex': 'state.open ? 0 : -1', ':aria-hidden': "state.open ? undefined : 'true'", 'aria-label': 'Shade', 'aria-valuemin': '0', 'aria-valuemax': '100', ':aria-valuenow': 'state.shade', ':aria-valuetext': 'state.shadeText', 'aria-orientation': 'vertical' }),
     ]),
     el('output', { 'data-slot': 'blossom-picker-value', 'aria-live': 'polite' }, [
       el('span', { 'aria-hidden': 'true' }),
