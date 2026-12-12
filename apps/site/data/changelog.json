@@ -3,6 +3,18 @@
   "date": "2026-12-12",
   "notes": [
    {
+    "text": "Accessibility pass: axe-clean previews in light and dark, skip link, ink tokens",
+    "kind": "improved",
+    "pro": false,
+    "commit": "3f174a6"
+   },
+   {
+    "text": "Docs section: Introduction, Themes and modes, Agent skill (with a real SKILL.md), Accessibility and Changelog",
+    "kind": "improved",
+    "pro": false,
+    "commit": "6f31779"
+   },
+   {
     "text": "Selected states share one tinted fill (--uv-selected-bg) and drop their outlines",
     "kind": "improved",
     "pro": false,
