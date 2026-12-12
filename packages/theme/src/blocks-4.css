@@ -538,13 +538,14 @@
   [data-slot="features-scroll-step"] {
     display: grid;
     gap: 8px;
-    padding-left: 18px;
-    border-left: 2px solid var(--ui-border);
-    opacity: 0.4;
-    transition: opacity 400ms ease, border-color 400ms ease;
+    padding: 14px 16px;
+    border-radius: 14px;
+    opacity: 0.45;
+    transition: opacity 400ms ease, background 400ms ease, box-shadow 400ms ease;
 
     &[data-active] {
-      border-color: var(--ui-primary);
+      background: var(--uv-raised);
+      box-shadow: var(--uv-inset), var(--uv-shadow-md);
       opacity: 1;
     }
 

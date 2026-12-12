@@ -3,7 +3,7 @@ import { defineComponent, el, text, each, slot } from '../spec.mjs'
 export default defineComponent({
   name: 'Toc',
   slug: 'toc',
-  description: 'A table of contents that follows your scroll: the current section lights up and a marker slides to it.',
+  description: 'A table of contents that follows your scroll: the current section lights up and a pill slides behind it.',
   controller: { create: 'createToc', from: '@uiverse/core/toc', types: ['TocEntry'] },
   props: [{ name: 'items', type: 'TocEntry[]', sync: 'setItems' }],
   events: [{ name: 'navigate', type: '{ id: string }', option: 'onNavigate' }],

@@ -809,9 +809,9 @@
     padding: 4px 8px;
     overflow: hidden;
     border: 0;
-    border-left: 3px solid var(--c);
     border-radius: 6px;
-    background: color-mix(in oklab, var(--c) 14%, var(--uv-raised));
+    background: color-mix(in oklab, var(--c) 16%, var(--uv-raised));
+    box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--c) 28%, transparent);
     color: inherit;
     font: inherit;
     font-size: 0.75rem;
@@ -831,6 +831,18 @@
       font-weight: 600;
       text-overflow: ellipsis;
       white-space: nowrap;
+
+      /* The event's colour, as a dot before its title. */
+      &::before {
+        content: "";
+        display: inline-block;
+        width: 6px;
+        height: 6px;
+        margin-right: 6px;
+        border-radius: 50%;
+        background: var(--c);
+        vertical-align: 0.1em;
+      }
     }
 
     & small {

@@ -1214,21 +1214,23 @@
   [data-slot="toc-rail"] {
     position: relative;
     display: grid;
-    border-left: 1px solid var(--ui-border);
   }
 
+  /* A pill behind the current link that slides between links (its top and height come from
+     the controller). */
   [data-slot="toc-marker"] {
     position: absolute;
-    left: -1px;
+    left: 0;
+    right: 0;
     top: 0;
-    width: 2px;
     height: 0;
-    border-radius: 2px;
-    background: var(--ui-primary);
+    border-radius: 7px;
+    background: color-mix(in oklab, var(--ui-primary) 12%, transparent);
   }
 
   [data-slot="toc-link"] {
-    padding: 4px 0 4px calc(10px + var(--depth, 0) * 10px);
+    position: relative;
+    padding: 4px 8px 4px calc(10px + var(--depth, 0) * 10px);
     border: 0;
     background: none;
     color: var(--ui-muted-foreground);
@@ -1386,7 +1388,10 @@
 
     &[data-marked] {
       background: color-mix(in oklab, var(--ui-primary) 16%, transparent);
-      box-shadow: inset 2px 0 var(--ui-primary);
+
+      & [data-slot="code-block-number"] {
+        color: var(--ui-primary);
+      }
     }
   }
 

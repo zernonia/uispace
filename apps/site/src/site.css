@@ -363,17 +363,6 @@ h3 {
   padding-block: 4px;
   font-size: 12.5px;
 
-  /* The tree line lights up beside the current item. */
-  &[aria-current="page"]::before {
-    content: "";
-    position: absolute;
-    left: -9px;
-    top: 4px;
-    bottom: 4px;
-    width: 2px;
-    border-radius: 2px;
-    background: var(--accent);
-  }
 }
 
 .side-all {

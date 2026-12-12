@@ -929,7 +929,11 @@
 
     &[aria-pressed="true"] {
       background: color-mix(in oklab, var(--uv-map-tint) 14%, transparent);
-      box-shadow: inset 3px 0 0 var(--uv-map-tint);
+      box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--uv-map-tint) 45%, transparent);
+
+      & b {
+        color: var(--uv-map-tint);
+      }
     }
   }
 

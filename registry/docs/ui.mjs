@@ -348,7 +348,7 @@ export default {
     related: ['progress-ring', 'flip-clock', 'mini-calendar', 'number-ticker'],
   },
   toc: {
-    intro: ['A table of contents that follows the reader: the section on screen lights up and a marker slides along the rail to it. Clicking a link scrolls there smoothly.'],
+    intro: ['A table of contents that follows the reader: the section on screen lights up and a pill slides behind its link. Clicking a link scrolls there smoothly.'],
     a11y: ['A `<nav aria-label="On this page">` of buttons; the current one has `aria-current="location"`.'],
     props: { items: ['', 'Entries: `id` (of the heading), `label` and optional `depth`.'] },
     events: { navigate: 'When a link is clicked.' },

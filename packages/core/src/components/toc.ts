@@ -1,5 +1,5 @@
 // Table of contents: links to the headings of a page; as you scroll, the current section
-// lights up and a marker slides along the rail to it.
+// lights up and a pill (the marker) slides behind its link.
 import { animate } from 'animejs'
 import { store } from '../store'
 import { timing } from '../motion'
