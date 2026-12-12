@@ -3,6 +3,24 @@
   "date": "2026-12-12",
   "notes": [
    {
+    "text": "Map blocks: analytics map and card, uptime monitor, choropleth report, quake watch, delivery tracker, logistics network, community globe and store locator",
+    "kind": "new",
+    "pro": false,
+    "commit": "5bf267e"
+   },
+   {
+    "text": "Maps: GeoJSON and heatmap maps; viewportChange and mapLoad on every tile map",
+    "kind": "new",
+    "pro": false,
+    "commit": "f0c0990"
+   },
+   {
+    "text": "Refresh site data",
+    "kind": "improved",
+    "pro": false,
+    "commit": "565da41"
+   },
+   {
     "text": "Utilities (useMagicKeys, useSpring and 17 more) and six new docs pages",
     "kind": "new",
     "pro": false,
@@ -96,6 +114,50 @@
    },
    {
     "slug": "tile-map",
+    "pro": false
+   },
+   {
+    "slug": "geojson-map",
+    "pro": false
+   },
+   {
+    "slug": "heatmap-map",
+    "pro": false
+   },
+   {
+    "slug": "analytics-card",
+    "pro": false
+   },
+   {
+    "slug": "analytics-map",
+    "pro": false
+   },
+   {
+    "slug": "choropleth-report",
+    "pro": false
+   },
+   {
+    "slug": "community-globe",
+    "pro": false
+   },
+   {
+    "slug": "delivery-tracker",
+    "pro": false
+   },
+   {
+    "slug": "logistics-network",
+    "pro": false
+   },
+   {
+    "slug": "quake-watch",
+    "pro": false
+   },
+   {
+    "slug": "store-locator",
+    "pro": false
+   },
+   {
+    "slug": "uptime-monitor",
     "pro": false
    }
   ]
