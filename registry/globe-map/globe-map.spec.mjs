@@ -17,6 +17,10 @@ export default defineComponent({
     // Degrees a second (default 6).
     { name: 'speed', type: 'number', sync: 'setSpeed', optional: true },
     { name: 'format', type: 'Intl.NumberFormatOptions', sync: 'setFormat', optional: true },
+    // The place the globe faces, chosen from outside (no select event).
+    { name: 'selected', type: 'string', sync: 'setSelected', optional: true },
+    // Shows the list of places beside the globe (default true).
+    { name: 'list', type: 'boolean', sync: 'setList', optional: true },
   ],
   events: [{ name: 'select', type: '{ id: string }', option: 'onSelect' }],
   slots: [],
@@ -29,7 +33,7 @@ export default defineComponent({
         when('state.tip?.value', el('b', {}, [text("state.tip?.value ?? ''")])),
       ])),
     ]),
-    el('ul', { 'data-slot': 'globe-map-places', 'aria-label': 'Places' }, [
+    when('state.list', el('ul', { 'data-slot': 'globe-map-places', 'aria-label': 'Places' }, [
       each('m', 'state.markers', 'm.id', el('li', {}, [
         el('button', { type: 'button', 'data-slot': 'globe-map-place', ':aria-pressed': "m.selected ? 'true' : 'false'", ':data-active': "m.active ? '' : undefined", '@click': 'controller.focus(m.id)' }, [
           el('i', { 'aria-hidden': 'true' }),
@@ -37,7 +41,7 @@ export default defineComponent({
           when('m.value', el('b', {}, [text('m.value')])),
         ]),
       ])),
-    ]),
+    ])),
   ]),
   demo: { scene: { class: 'scene-map scene-globe-map' }, imports: ['worldAtlas', 'offices', 'officeLinks', 'wholeNumber'], props: { geo: 'worldAtlas', markers: 'offices', arcs: 'officeLinks', format: 'wholeNumber' }, events: { select: '`Facing ${e.id}`' } },
 })

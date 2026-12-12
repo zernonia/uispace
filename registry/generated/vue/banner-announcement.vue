@@ -4,7 +4,8 @@
 import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
 import { createBannerAnnouncement } from '@uiverse/core/blocks/banner-announcement'
 
-const props = defineProps<{ tag?: string; text: string; link?: string; persistent?: boolean }>()
+// Vue turns a missing boolean into false; undefined keeps the controller's default.
+const props = withDefaults(defineProps<{ tag?: string; text: string; link?: string; persistent?: boolean }>(), { persistent: undefined })
 const emit = defineEmits<{ action: [event: { link: string }]; dismiss: [event: { text: string }] }>()
 
 const controller = createBannerAnnouncement({

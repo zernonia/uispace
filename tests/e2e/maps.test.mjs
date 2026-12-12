@@ -1,4 +1,4 @@
-// The maps (choropleth, flow, globe, dot, tile, route and cluster), driven with a real mouse and
+// The maps (choropleth, flow, globe, dot, tile, route, cluster, GeoJSON and heatmap), driven with a real mouse and
 // keyboard in all six frameworks. The tile maps load CARTO's basemap over the network.
 import { test, beforeAll, afterAll } from 'vitest'
 import assert from 'node:assert/strict'

@@ -25,6 +25,10 @@ type Options = {
   /** Degrees a second. Default 6. */
   speed?: number
   format?: Intl.NumberFormatOptions
+  /** The place the globe faces, chosen from outside (no select event). */
+  selected?: string
+  /** Shows the list of places beside the globe. Default true. */
+  list?: boolean
   onSelect?: (e: { id: string }) => void
 }
 
@@ -46,6 +50,7 @@ export function createGlobeMap(options: Options) {
     return {
       markers: markers.map((m, i) => ({ id: m.id, index: i, label: m.label, value: m.value === undefined ? '' : fmt(m.value), active: i === active, selected: m.id === selected })),
       dragging,
+      list: opts.list !== false,
       tip: p && tipAt ? { label: p.label, value: p.value === undefined ? '' : fmt(p.value), x: tipAt.x, y: tipAt.y, below: parseFloat(tipAt.y) < 30 } : null,
       summary: `A globe with ${markers.length} places: ${markers.map((m) => m.label).join(', ')}`,
     }
@@ -321,14 +326,15 @@ export function createGlobeMap(options: Options) {
         refresh()
       }
       t0 = performance.now()
+      if (opts.selected) api.focus(opts.selected, true)
     },
     /** Turns the globe to face the place with this id, and selects it. */
-    focus(id: string) {
+    focus(id: string, quiet = false) {
       const m = markers.find((x) => x.id === id)
       if (!m) return
       selected = id
       refresh()
-      opts.onSelect?.({ id })
+      if (!quiet) opts.onSelect?.({ id })
       // The short way round.
       let lng = -m.lng
       while (lng - rotate[0] > 180) lng -= 360
@@ -370,6 +376,16 @@ export function createGlobeMap(options: Options) {
       object = v
       land = features(geo, object)
       draw()
+    },
+    setSelected(v: string | undefined) {
+      if (!v) {
+        selected = ''
+        refresh()
+      } else if (v !== selected) api.focus(v, true)
+    },
+    setList(v: boolean | undefined) {
+      opts = { ...opts, list: v }
+      refresh()
     },
     setStill(v: boolean | undefined) {
       opts = { ...opts, still: v }

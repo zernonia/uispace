@@ -4,7 +4,8 @@
 import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
 import { createGlobeMap, type MapPoint, type GlobeArc, type GeoInput } from '@uiverse/core/globe-map'
 
-const props = defineProps<{ geo: GeoInput; markers?: MapPoint[]; arcs?: GlobeArc[]; object?: string; still?: boolean; speed?: number; format?: Intl.NumberFormatOptions }>()
+// Vue turns a missing boolean into false; undefined keeps the controller's default.
+const props = withDefaults(defineProps<{ geo: GeoInput; markers?: MapPoint[]; arcs?: GlobeArc[]; object?: string; still?: boolean; speed?: number; format?: Intl.NumberFormatOptions; selected?: string; list?: boolean }>(), { still: undefined, list: undefined })
 const emit = defineEmits<{ select: [event: { id: string }] }>()
 
 const controller = createGlobeMap({
@@ -15,6 +16,8 @@ const controller = createGlobeMap({
   still: props.still,
   speed: props.speed,
   format: props.format,
+  selected: props.selected,
+  list: props.list,
   onSelect: (event) => emit('select', event),
 })
 const state = shallowRef(controller.getState())
@@ -28,6 +31,8 @@ watch(() => props.object, (value) => controller.setObject(value))
 watch(() => props.still, (value) => controller.setStill(value))
 watch(() => props.speed, (value) => controller.setSpeed(value))
 watch(() => props.format, (value) => controller.setFormat(value))
+watch(() => props.selected, (value) => controller.setSelected(value))
+watch(() => props.list, (value) => controller.setList(value))
 onMounted(() => controller.mount(root.value!))
 onBeforeUnmount(() => {
   unsubscribe()
@@ -44,7 +49,7 @@ onBeforeUnmount(() => {
         <b v-if="state.tip?.value">{{ state.tip?.value ?? '' }}</b>
       </div>
     </div>
-    <ul data-slot="globe-map-places" aria-label="Places">
+    <ul v-if="state.list" data-slot="globe-map-places" aria-label="Places">
       <li v-for="m in state.markers" :key="m.id">
         <button type="button" data-slot="globe-map-place" :aria-pressed="m.selected ? 'true' : 'false'" :data-active="m.active ? '' : undefined" @click="controller.focus(m.id)">
           <i aria-hidden="true"></i>

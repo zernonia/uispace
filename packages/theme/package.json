@@ -53,6 +53,7 @@
     "./ui-4.css": "./src/ui-4.css",
     "./blocks-4.css": "./src/blocks-4.css",
     "./blocks-5.css": "./src/blocks-5.css",
+    "./blocks-maps.css": "./src/blocks-maps.css",
     "./loaders.css": "./src/loaders.css"
   },
   "scripts": {

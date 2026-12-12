@@ -22,19 +22,21 @@ import { createGlobeMap, type MapPoint, type GlobeArc, type GeoInput } from '@ui
           </div>
         }
       </div>
-      <ul data-slot="globe-map-places" aria-label="Places">
-        @for (m of state().markers; track m.id) {
-          <li>
-            <button type="button" data-slot="globe-map-place" [attr.aria-pressed]="m.selected ? 'true' : 'false'" [attr.data-active]="m.active ? '' : undefined" (click)="controller.focus(m.id)">
-              <i aria-hidden="true"></i>
-              <span>{{ m.label }}</span>
-              @if (m.value) {
-                <b>{{ m.value }}</b>
-              }
-            </button>
-          </li>
-        }
-      </ul>
+      @if (state().list) {
+        <ul data-slot="globe-map-places" aria-label="Places">
+          @for (m of state().markers; track m.id) {
+            <li>
+              <button type="button" data-slot="globe-map-place" [attr.aria-pressed]="m.selected ? 'true' : 'false'" [attr.data-active]="m.active ? '' : undefined" (click)="controller.focus(m.id)">
+                <i aria-hidden="true"></i>
+                <span>{{ m.label }}</span>
+                @if (m.value) {
+                  <b>{{ m.value }}</b>
+                }
+              </button>
+            </li>
+          }
+        </ul>
+      }
     </figure>
   `,
 })
@@ -46,6 +48,8 @@ export class GlobeMap {
   readonly still = input<boolean>()
   readonly speed = input<number>()
   readonly format = input<Intl.NumberFormatOptions>()
+  readonly selected = input<string>()
+  readonly list = input<boolean>()
   readonly select = output<{ id: string }>()
 
   protected readonly controller = createGlobeMap({
@@ -56,6 +60,8 @@ export class GlobeMap {
     still: undefined,
     speed: undefined,
     format: undefined,
+    selected: undefined,
+    list: undefined,
     onSelect: (event) => this.select.emit(event),
   })
   protected readonly state = signal(this.controller.getState())
@@ -70,6 +76,8 @@ export class GlobeMap {
     effect(() => this.controller.setStill(this.still()))
     effect(() => this.controller.setSpeed(this.speed()))
     effect(() => this.controller.setFormat(this.format()))
+    effect(() => this.controller.setSelected(this.selected()))
+    effect(() => this.controller.setList(this.list()))
     afterNextRender(() => this.controller.mount(host.querySelector<HTMLElement>('[data-slot="globe-map"]')!))
     inject(DestroyRef).onDestroy(() => {
       unsubscribe()

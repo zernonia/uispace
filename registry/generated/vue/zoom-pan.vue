@@ -4,7 +4,8 @@
 import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
 import { createZoomPan } from '@uiverse/core/zoom-pan'
 
-const props = defineProps<{ minScale?: number; maxScale?: number; initialScale?: number; step?: number; controls?: boolean; free?: boolean }>()
+// Vue turns a missing boolean into false; undefined keeps the controller's default.
+const props = withDefaults(defineProps<{ minScale?: number; maxScale?: number; initialScale?: number; step?: number; controls?: boolean; free?: boolean }>(), { controls: undefined, free: undefined })
 const emit = defineEmits<{ transform: [event: { x: number; y: number; scale: number }] }>()
 defineSlots<{ default?(props: {  }): unknown }>()
 

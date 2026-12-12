@@ -4,7 +4,8 @@
 import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
 import { createTransformBox, type BoardItem } from '@uiverse/core/transform-box'
 
-const props = defineProps<{ items: BoardItem[]; disableSnap?: boolean }>()
+// Vue turns a missing boolean into false; undefined keeps the controller's default.
+const props = withDefaults(defineProps<{ items: BoardItem[]; disableSnap?: boolean }>(), { disableSnap: undefined })
 const emit = defineEmits<{ change: [event: { items: BoardItem[] }]; select: [event: { id: string | null }] }>()
 
 const controller = createTransformBox({

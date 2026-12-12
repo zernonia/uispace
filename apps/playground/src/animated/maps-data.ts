@@ -9,6 +9,17 @@ import type { GlobeArc } from '@uiverse/core/globe-map'
 import type { MapMarker } from '@uiverse/core/tile-map'
 import type { MapRoute } from '@uiverse/core/route-map'
 import type { MapFeatureCollection, MapKind } from '@uiverse/core/geojson-map'
+import { features } from '@uiverse/core/map-kit'
+import type { BarListItem } from '@uiverse/core/bar-list'
+import type { DonutDatum } from '@uiverse/core/donut-chart'
+import type { VisitorFigure } from '@uiverse/core/blocks/analytics-map'
+import type { EdgeRegion } from '@uiverse/core/blocks/uptime-monitor'
+import type { MapMetric } from '@uiverse/core/blocks/choropleth-report'
+import type { DeliveryOrder } from '@uiverse/core/blocks/delivery-tracker'
+import type { NetworkFigure } from '@uiverse/core/blocks/logistics-network'
+import type { CommunityMember } from '@uiverse/core/blocks/community-globe'
+import type { StoreLocation } from '@uiverse/core/blocks/store-locator'
+import { who } from './photos'
 
 export const worldAtlas = countries as unknown as GeoInput
 export const worldLand = land as unknown as GeoInput
@@ -155,3 +166,102 @@ export const deliveryZones: MapFeatureCollection = {
     { type: 'Feature', properties: { id: 'hub-fillmore', name: 'Fillmore hub', kind: 'hub', detail: '11 couriers on shift' }, geometry: { type: 'Point', coordinates: [-122.4337, 37.7929] } },
   ],
 }
+
+// ---------------------------------------------------------------- Map blocks
+
+// Analytics map: where today's visitors come from, and on what.
+export const visitorCountries: BarListItem[] = [
+  { label: 'United States', value: 4120 }, { label: 'United Kingdom', value: 1630 }, { label: 'Germany', value: 1210 },
+  { label: 'India', value: 1180 }, { label: 'Japan', value: 940 }, { label: 'Brazil', value: 610 },
+]
+export const visitorDevices: DonutDatum[] = [{ label: 'Desktop', value: 58 }, { label: 'Mobile', value: 36 }, { label: 'Tablet', value: 6 }]
+export const visitorFigures: VisitorFigure[] = [
+  { id: 'now', label: 'Online now', value: 1142, previous: 1018, points: [820, 860, 910, 880, 960, 1010, 1080, 1142] },
+  { id: 'views', label: 'Page views today', value: 48210, previous: 45120, points: [31, 33, 36, 35, 40, 42, 45, 48] },
+  { id: 'session', label: 'Avg. session (s)', value: 184, previous: 191, points: [196, 194, 190, 192, 188, 186, 185, 184] },
+]
+
+// Uptime monitor: edge locations and the last 90 days of each.
+const history = (seed: number, bad: number[] = []): ('up' | 'degraded' | 'down')[] =>
+  Array.from({ length: 90 }, (_, i) => (bad.includes(i) ? (i % 2 ? 'down' : 'degraded') : (i * 7 + seed) % 41 === 0 ? 'degraded' : 'up'))
+export const edgeRegions: EdgeRegion[] = [
+  { id: 'sfo', label: 'San Francisco', lng: -122.42, lat: 37.77, health: 'up', latency: 18, uptime: 99.99, days: history(1) },
+  { id: 'iad', label: 'Washington', lng: -77.04, lat: 38.9, health: 'up', latency: 22, uptime: 99.98, days: history(5) },
+  { id: 'gru', label: 'São Paulo', lng: -46.63, lat: -23.55, health: 'degraded', latency: 148, uptime: 99.62, days: history(3, [84, 86, 87, 89]) },
+  { id: 'lhr', label: 'London', lng: -0.13, lat: 51.51, health: 'up', latency: 24, uptime: 99.99, days: history(9) },
+  { id: 'fra', label: 'Frankfurt', lng: 8.68, lat: 50.11, health: 'up', latency: 27, uptime: 99.97, days: history(2) },
+  { id: 'jnb', label: 'Johannesburg', lng: 28.05, lat: -26.2, health: 'down', latency: 0, uptime: 98.71, days: history(4, [60, 61, 88, 89]) },
+  { id: 'bom', label: 'Mumbai', lng: 72.88, lat: 19.08, health: 'up', latency: 41, uptime: 99.95, days: history(6) },
+  { id: 'sin', label: 'Singapore', lng: 103.82, lat: 1.35, health: 'up', latency: 33, uptime: 99.98, days: history(8) },
+  { id: 'nrt', label: 'Tokyo', lng: 139.69, lat: 35.69, health: 'degraded', latency: 96, uptime: 99.81, days: history(7, [89]) },
+  { id: 'syd', label: 'Sydney', lng: 151.21, lat: -33.87, health: 'up', latency: 38, uptime: 99.96, days: history(10) },
+]
+
+// Choropleth report: three metrics by country (world-atlas names).
+const SALES: Record<string, [number, number, number]> = {
+  'United States of America': [4820, 31200, 12], Canada: [610, 4100, 9], Mexico: [290, 2300, 21], Brazil: [540, 4700, 26], Argentina: [180, 1500, 14],
+  'United Kingdom': [1320, 9100, 7], France: [880, 6400, 6], Germany: [1260, 8700, 8], Spain: [470, 3600, 11], Italy: [520, 3900, 5], Netherlands: [410, 2800, 10],
+  Sweden: [260, 1700, 4], Poland: [230, 2100, 18], Turkey: [190, 1900, 23], Russia: [150, 1600, -6], 'South Africa': [140, 1100, 15], Nigeria: [90, 1200, 34],
+  Egypt: [80, 900, 19], India: [780, 9800, 31], China: [960, 8800, 3], Japan: [1050, 6900, 2], 'South Korea': [470, 3300, 9], Indonesia: [260, 3100, 28],
+  Australia: [690, 4200, 6], 'Saudi Arabia': [220, 1300, 17], Vietnam: [120, 1600, 36], Philippines: [110, 1500, 24], Colombia: [130, 1200, 20],
+}
+const metric = (i: number) => Object.entries(SALES).map(([id, v]) => ({ id, value: v[i] }))
+export const countryMetrics: MapMetric[] = [
+  { id: 'revenue', label: 'Revenue', data: metric(0), format: { style: 'currency', currency: 'USD', notation: 'compact', maximumFractionDigits: 1 }, tint: 'var(--uv-chart-1)' },
+  { id: 'orders', label: 'Orders', data: metric(1), format: { notation: 'compact', maximumFractionDigits: 1 }, tint: 'var(--uv-chart-5)' },
+  { id: 'growth', label: 'Growth', data: metric(2), format: { style: 'percent', maximumFractionDigits: 0 }, tint: 'var(--uv-chart-2)' },
+].map((m) => (m.id === 'growth' ? { ...m, data: m.data.map((d) => ({ ...d, value: d.value / 100 })) } : m))
+
+// Delivery tracker: one courier's route and the order in the bag.
+export const courierRoute: MapRoute = deliveryRoutes[0]
+export const deliveryOrder: DeliveryOrder = {
+  id: '4821', place: 'Mission Kitchen', address: '2400 Pacific Ave, Apt 3', courier: 'Sam Ortiz', vehicle: 'E-bike · 4.9 rating', photo: who('Sam Ortiz', 96),
+  items: [{ id: 'bowl', label: 'Green curry bowl', value: '× 2' }, { id: 'rolls', label: 'Summer rolls', value: '× 1' }, { id: 'tea', label: 'Iced lemongrass tea', value: '× 2' }],
+  total: '$42.60',
+}
+
+// Logistics network: the lower 48 states, freight hubs and the lanes between them.
+const usa = features(worldAtlas).find((f) => f.properties?.name === 'United States of America')
+const lower48 = usa && usa.geometry.type === 'MultiPolygon'
+  ? usa.geometry.coordinates.filter((poly) => poly[0].every(([x, y]) => x > -128 && y < 50))
+  : []
+export const usLand: GeoInput = { type: 'FeatureCollection', features: [{ type: 'Feature', id: 'usa', properties: { name: 'United States' }, geometry: { type: 'MultiPolygon', coordinates: lower48 } }] } as unknown as GeoInput
+export const usHubs: MapPoint[] = [
+  { id: 'lax', label: 'Los Angeles', lng: -118.24, lat: 34.05 }, { id: 'sea', label: 'Seattle', lng: -122.33, lat: 47.61 },
+  { id: 'den', label: 'Denver', lng: -104.99, lat: 39.74 }, { id: 'dfw', label: 'Dallas', lng: -96.8, lat: 32.78 },
+  { id: 'chi', label: 'Chicago', lng: -87.63, lat: 41.88 }, { id: 'atl', label: 'Atlanta', lng: -84.39, lat: 33.75 },
+  { id: 'mem', label: 'Memphis', lng: -90.05, lat: 35.15 }, { id: 'nyc', label: 'New York', lng: -74.0, lat: 40.71 },
+]
+export const usLanes: MapFlow[] = [
+  { from: 'lax', to: 'dfw', value: 1840 }, { from: 'lax', to: 'chi', value: 1310 }, { from: 'sea', to: 'chi', value: 620 }, { from: 'sea', to: 'lax', value: 540 },
+  { from: 'den', to: 'chi', value: 480 }, { from: 'dfw', to: 'atl', value: 1120 }, { from: 'mem', to: 'nyc', value: 1560 }, { from: 'mem', to: 'chi', value: 990 },
+  { from: 'chi', to: 'nyc', value: 1720 }, { from: 'atl', to: 'nyc', value: 1380 }, { from: 'dfw', to: 'mem', value: 860 },
+]
+export const networkFigures: NetworkFigure[] = [
+  { id: 'shipments', label: 'Shipments', value: '12,420', note: '+6.2% on last week' },
+  { id: 'ontime', label: 'On time', value: '96.4%', note: 'Target 95%' },
+  { id: 'trucks', label: 'Trucks on the road', value: '318' },
+]
+
+// Community globe: members, their cities and their offsets from UTC.
+export const communityMembers: CommunityMember[] = [
+  { id: 'ada', name: 'Ada Lovelace', city: 'London', lng: -0.13, lat: 51.51, utcOffset: 0, role: 'Maintainer', photo: who('Ada Lovelace', 96) },
+  { id: 'maya', name: 'Maya Chen', city: 'San Francisco', lng: -122.42, lat: 37.77, utcOffset: -8, role: 'Design', photo: who('Maya Chen', 96) },
+  { id: 'jonas', name: 'Jonas Weber', city: 'Berlin', lng: 13.4, lat: 52.52, utcOffset: 1, role: 'Core', photo: who('Jonas Weber', 96) },
+  { id: 'priya', name: 'Priya Nair', city: 'Bengaluru', lng: 77.59, lat: 12.97, utcOffset: 5.5, role: 'Docs', photo: who('Priya Nair', 96) },
+  { id: 'kofi', name: 'Kofi Mensah', city: 'Accra', lng: -0.19, lat: 5.6, utcOffset: 0, role: 'Community', photo: who('Kofi Mensah', 96) },
+  { id: 'aiko', name: 'Aiko Tanaka', city: 'Tokyo', lng: 139.69, lat: 35.69, utcOffset: 9, role: 'Core', photo: who('Aiko Tanaka', 96) },
+  { id: 'tomas', name: 'Tomás Rivera', city: 'Mexico City', lng: -99.13, lat: 19.43, utcOffset: -6, role: 'Examples', photo: who('Tomás Rivera', 96) },
+  { id: 'elena', name: 'Elena Rossi', city: 'Milan', lng: 9.19, lat: 45.46, utcOffset: 1, role: 'Design', photo: who('Elena Rossi', 96) },
+  { id: 'ava', name: 'Ava Lim', city: 'Singapore', lng: 103.82, lat: 1.35, utcOffset: 8, role: 'Testing', photo: who('Ava Lim', 96) },
+  { id: 'aisha', name: 'Aisha Bello', city: 'Lagos', lng: 3.38, lat: 6.52, utcOffset: 1, role: 'Community', photo: who('Aisha Bello', 96) },
+  { id: 'leo', name: 'Leo Martin', city: 'Sydney', lng: 151.21, lat: -33.87, utcOffset: 11, role: 'Core', photo: who('Leo Martin', 96) },
+  { id: 'hana', name: 'Hana Sato', city: 'São Paulo', lng: -46.63, lat: -23.55, utcOffset: -3, role: 'Docs', photo: who('Hana Sato', 96) },
+]
+
+// Store locator: the cafés, with opening hours.
+const HOURS: Record<string, [number, number, string[]]> = {
+  ritual: [7, 19, ['Espresso', 'Seating']], sightglass: [7.5, 18, ['Roastery', 'Pastries']], 'saint-frank': [7, 17, ['Pour-over']],
+  andytown: [6.5, 16, ['Beach walk', 'Pastries']], 'four-barrel': [7, 20, ['Espresso', 'Seating']], 'wrecking-ball': [7, 15, ['Espresso']], flywheel: [7, 18, ['Roastery', 'Seating']],
+}
+export const coffeeStores: StoreLocation[] = cafes.map((c) => ({ id: c.id, name: c.label, address: c.detail?.split(' · ')[0] ?? '', lng: c.lng, lat: c.lat, opens: HOURS[c.id][0], closes: HOURS[c.id][1], tags: HOURS[c.id][2] }))

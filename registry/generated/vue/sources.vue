@@ -4,7 +4,8 @@
 import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
 import { createSources, type Source } from '@uiverse/core/sources'
 
-const props = defineProps<{ items: Source[]; open?: boolean }>()
+// Vue turns a missing boolean into false; undefined keeps the controller's default.
+const props = withDefaults(defineProps<{ items: Source[]; open?: boolean }>(), { open: undefined })
 
 const controller = createSources({
   items: props.items,

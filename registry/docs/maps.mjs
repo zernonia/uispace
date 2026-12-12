@@ -36,7 +36,7 @@ export default {
     intro: ['A globe for a world that should feel round: offices, data centres, a network. It turns slowly by itself; drag to spin it and fling to let it coast. Places breathe on its face and hide round the back, and arcs follow great circles with a light running along each.', 'Choosing a place, on the globe or in the list beside it, turns the globe the short way round to face it.'],
     a11y: ['The globe is a focusable `role="img"` labelled with its places; the arrow keys turn it (Shift for bigger steps).', 'The list of places is a column of buttons with `aria-pressed`, so every place can be reached without the globe. The slow turn stops for reduced motion.'],
     keys: [['← → ↑ ↓', 'Turn the globe'], ['Shift + arrows', 'Turn it further'], ['Tab', 'Move through the places']],
-    props: { geo: GEO, markers: POINTS, arcs: ['', 'Arcs: `from` and `to`, by marker id.'], object: OBJECT, still: ['false', 'Stops the slow turn.'], speed: ['6', 'Degrees a second for the slow turn.'], format: FORMAT },
+    props: { geo: GEO, markers: POINTS, arcs: ['', 'Arcs: `from` and `to`, by marker id.'], object: OBJECT, still: ['false', 'Stops the slow turn.'], speed: ['6', 'Degrees a second for the slow turn.'], format: FORMAT, selected: ['', 'The id of the place to face, chosen from outside: the globe turns to it without a select event.'], list: ['true', 'Shows the list of places beside the globe; turn it off when your own list sits beside it.'] },
     faq: [['Canvas or SVG?', 'Canvas: the globe redraws every frame as it turns, and a canvas does that cheaply. Colours come from the theme and follow light and dark.']],
     pairs: ['card', 'stats-cards', 'flow-map'],
     related: ['flow-map', 'dot-map', 'tile-map', 'choropleth-map'],

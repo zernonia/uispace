@@ -4,7 +4,8 @@
 import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
 import { createBlossomPicker } from '@uiverse/core/blossom-picker'
 
-const props = defineProps<{ hues?: number[]; pastels?: number[]; selected?: number; shade?: number; closed?: boolean }>()
+// Vue turns a missing boolean into false; undefined keeps the controller's default.
+const props = withDefaults(defineProps<{ hues?: number[]; pastels?: number[]; selected?: number; shade?: number; closed?: boolean }>(), { closed: undefined })
 const emit = defineEmits<{ change: [event: { color: string; hex: string; index: number; shade: number }]; openChange: [event: { open: boolean }] }>()
 
 const controller = createBlossomPicker({

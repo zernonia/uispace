@@ -4,7 +4,8 @@
 import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
 import { createPricingToggle, type Plan } from '@uiverse/core/blocks/pricing-toggle'
 
-const props = defineProps<{ title: string; subtitle?: string; plans: Plan[]; yearly?: boolean; currency?: string }>()
+// Vue turns a missing boolean into false; undefined keeps the controller's default.
+const props = withDefaults(defineProps<{ title: string; subtitle?: string; plans: Plan[]; yearly?: boolean; currency?: string }>(), { yearly: undefined })
 const emit = defineEmits<{ select: [event: { plan: string; yearly: boolean }] }>()
 
 const controller = createPricingToggle({

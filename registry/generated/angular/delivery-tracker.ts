@@ -1,0 +1,86 @@
+// Generated from registry/delivery-tracker/delivery-tracker.spec.mjs: edit the spec, then run `pnpm generate`.
+// An order on its way: play the courier’s trip on the route map while the panel shows the order’s steps, the courier and what is in the bag, and marks it delivered when they arrive.
+
+import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
+import { NgTemplateOutlet } from '@angular/common'
+import { createDeliveryTracker, type MapRoute, type MapMarker, type DeliveryOrder } from '@uiverse/core/blocks/delivery-tracker'
+import { RouteMap } from './route-map'
+import { Steps } from './steps'
+import { DataList } from './data-list'
+
+@Component({
+  selector: 'uv-delivery-tracker',
+  imports: [NgTemplateOutlet, RouteMap, Steps, DataList],
+  host: { style: 'display: contents' },
+  template: `
+    <section data-slot="delivery-tracker" data-block [attr.data-visible]="state().visible ? '' : undefined">
+      @if (state().heading) {
+        <header data-slot="block-head">
+          <h2>{{ state().heading }}</h2>
+          <p>{{ state().subheading }}</p>
+        </header>
+      }
+      <div data-slot="delivery-tracker-grid">
+        <div data-slot="delivery-tracker-map">
+          <uv-route-map [routes]="state().routes" [stops]="state().stops" (arrive)="controller.arrive()"></uv-route-map>
+        </div>
+        <article data-slot="block-panel" data-panel="order">
+          <header data-slot="block-panel-head"><h3>{{ state().orderId }}</h3></header>
+          <div data-slot="delivery-tracker-status" role="status" [attr.data-done]="state().delivered ? '' : undefined"><b>{{ state().status }}</b><small>{{ state().eta }}</small></div>
+          <uv-steps [items]="state().steps" [current]="state().current"></uv-steps>
+          <div data-slot="delivery-tracker-courier">
+            <span data-slot="delivery-tracker-avatar" aria-hidden="true">
+              @if (state().photo) {
+                <img alt decoding="async" [attr.src]="state().photo" />
+              }
+              {{ state().initials }}
+            </span>
+            <span>
+              <b>{{ state().courier }}</b>
+              <small>{{ state().vehicle }}</small>
+            </span>
+          </div>
+          <div data-slot="delivery-tracker-where">
+            <small>From {{ state().place }}</small>
+            <b>{{ state().address }}</b>
+          </div>
+          <uv-data-list [items]="state().items"></uv-data-list>
+          <p data-slot="delivery-tracker-total"><span>Total</span><b>{{ state().total }}</b></p>
+        </article>
+      </div>
+    </section>
+  `,
+})
+export class DeliveryTracker {
+  readonly heading = input<string>()
+  readonly subheading = input<string>()
+  readonly route = input.required<MapRoute>()
+  readonly stops = input<MapMarker[]>()
+  readonly order = input.required<DeliveryOrder>()
+  readonly delivered = output<{ id: string }>()
+
+  protected readonly controller = createDeliveryTracker({
+    heading: undefined,
+    subheading: undefined,
+    route: undefined as unknown as MapRoute,
+    stops: undefined,
+    order: undefined as unknown as DeliveryOrder,
+    onDelivered: (event) => this.delivered.emit(event),
+  })
+  protected readonly state = signal(this.controller.getState())
+
+  constructor() {
+    const unsubscribe = this.controller.subscribe(() => this.state.set(this.controller.getState()))
+    const host: HTMLElement = inject(ElementRef).nativeElement
+    effect(() => this.controller.setHeading(this.heading()))
+    effect(() => this.controller.setSubheading(this.subheading()))
+    effect(() => this.controller.setRoute(this.route()))
+    effect(() => this.controller.setStops(this.stops()))
+    effect(() => this.controller.setOrder(this.order()))
+    afterNextRender(() => this.controller.mount(host.querySelector<HTMLElement>('[data-slot="delivery-tracker"]')!))
+    inject(DestroyRef).onDestroy(() => {
+      unsubscribe()
+      this.controller.destroy()
+    })
+  }
+}

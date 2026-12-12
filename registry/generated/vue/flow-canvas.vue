@@ -4,7 +4,8 @@
 import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
 import { createFlowCanvas, type FlowNode, type FlowEdge } from '@uiverse/core/flow-canvas'
 
-const props = defineProps<{ nodes: FlowNode[]; edges: FlowEdge[]; fitView?: boolean; background?: 'dots' | 'lines' | 'none'; gap?: number; snapToGrid?: boolean; minimap?: boolean; controls?: boolean; connectionType?: 'bezier' | 'smoothstep' | 'step' | 'straight'; panOnScroll?: boolean; minZoom?: number; maxZoom?: number }>()
+// Vue turns a missing boolean into false; undefined keeps the controller's default.
+const props = withDefaults(defineProps<{ nodes: FlowNode[]; edges: FlowEdge[]; fitView?: boolean; background?: 'dots' | 'lines' | 'none'; gap?: number; snapToGrid?: boolean; minimap?: boolean; controls?: boolean; connectionType?: 'bezier' | 'smoothstep' | 'step' | 'straight'; panOnScroll?: boolean; minZoom?: number; maxZoom?: number }>(), { fitView: undefined, snapToGrid: undefined, minimap: undefined, controls: undefined, panOnScroll: undefined })
 const emit = defineEmits<{ nodesChange: [event: { nodes: FlowNode[] }]; edgesChange: [event: { edges: FlowEdge[] }]; connect: [event: { source: string; target: string; edge: FlowEdge }]; selectionChange: [event: { nodes: string[]; edges: string[] }] }>()
 
 const controller = createFlowCanvas({

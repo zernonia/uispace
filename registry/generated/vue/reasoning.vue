@@ -4,7 +4,8 @@
 import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
 import { createReasoning } from '@uiverse/core/reasoning'
 
-const props = defineProps<{ text: string; streaming?: boolean; duration?: number }>()
+// Vue turns a missing boolean into false; undefined keeps the controller's default.
+const props = withDefaults(defineProps<{ text: string; streaming?: boolean; duration?: number }>(), { streaming: undefined })
 
 const controller = createReasoning({
   text: props.text,

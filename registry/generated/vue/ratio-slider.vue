@@ -4,7 +4,8 @@
 import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
 import { createRatioSlider } from '@uiverse/core/ratio-slider'
 
-const props = defineProps<{ value?: number; leftLabel?: string; rightLabel?: string; step?: number; disabled?: boolean; sound?: boolean }>()
+// Vue turns a missing boolean into false; undefined keeps the controller's default.
+const props = withDefaults(defineProps<{ value?: number; leftLabel?: string; rightLabel?: string; step?: number; disabled?: boolean; sound?: boolean }>(), { disabled: undefined, sound: undefined })
 const emit = defineEmits<{ change: [event: { value: number; left: number; right: number }] }>()
 
 const controller = createRatioSlider({

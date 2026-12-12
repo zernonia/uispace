@@ -1,0 +1,421 @@
+/* Map blocks: analytics map and card, uptime monitor, choropleth report, quake watch, delivery
+   tracker, logistics network, community globe and store locator. Shared parts (section, head,
+   panel, notes, figures) come from blocks-5.css. */
+@layer uiverse {
+  :is([data-slot="analytics-map-grid"], [data-slot="uptime-monitor-grid"], [data-slot="choropleth-report-grid"], [data-slot="quake-watch-grid"], [data-slot="delivery-tracker-grid"], [data-slot="logistics-network-grid"], [data-slot="community-globe-grid"], [data-slot="store-locator-grid"]) {
+    display: grid;
+    gap: 16px;
+    max-width: 72rem;
+    margin: 0 auto;
+    align-items: start;
+  }
+
+  @container (width >= 820px) {
+    [data-slot="analytics-map-grid"] { grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr); }
+    [data-slot="uptime-monitor-grid"] { grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); align-items: stretch; }
+    [data-slot="choropleth-report-grid"] { grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr); }
+    [data-slot="quake-watch-grid"] { grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); }
+    [data-slot="delivery-tracker-grid"] { grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); }
+    [data-slot="logistics-network-grid"] { grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); }
+    [data-slot="community-globe-grid"] { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); align-items: center; }
+    [data-slot="store-locator-grid"] { grid-template-columns: minmax(0, 340px) minmax(0, 1fr); align-items: stretch; }
+  }
+
+  /* A bar above the grid: a control on one side, a note on the other. */
+  :is([data-slot="uptime-monitor-bar"], [data-slot="choropleth-report-bar"], [data-slot="quake-watch-bar"]) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px 16px;
+    max-width: 72rem;
+    margin: 0 auto 16px;
+
+    & > small {
+      color: var(--ui-muted-foreground);
+      font-size: 0.8125rem;
+    }
+  }
+
+  /* Side columns of panels. */
+  :is([data-slot="analytics-map-side"], [data-slot="logistics-network-side"]) {
+    display: grid;
+    gap: 16px;
+    min-width: 0;
+  }
+
+  /* ---------------------------------------------------------------- Analytics map */
+  [data-slot="analytics-map-figures"] {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 16px;
+    max-width: 72rem;
+    margin: 0 auto 16px;
+    padding: 0;
+    list-style: none;
+
+    & [data-slot="stat-card"] { width: 100%; max-width: none; }
+  }
+
+  [data-slot="analytics-map-live"] {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 2px 10px;
+    border-radius: 999px;
+    background: var(--ui-muted);
+    color: var(--ui-muted-foreground);
+    font-size: 0.75rem;
+    font-weight: 600;
+
+    & i {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: currentColor;
+    }
+
+    &[data-on] {
+      background: color-mix(in oklab, var(--uv-ink-ok) 14%, transparent);
+      color: var(--uv-ink-ok);
+
+      & i { animation: uv-live-pulse 1.6s ease-in-out infinite; }
+    }
+  }
+
+  @keyframes uv-live-pulse {
+    50% { scale: 0.6; }
+  }
+
+  [data-slot="analytics-map"] [data-slot="dot-map"] {
+    width: 100%;
+    max-width: none;
+  }
+
+  /* ---------------------------------------------------------------- Analytics card */
+  [data-slot="analytics-card"] {
+    display: grid;
+    gap: 8px;
+    width: 22rem;
+    max-width: 100%;
+    padding: 18px 18px 10px;
+    overflow: hidden;
+    border: 1px solid var(--ui-border);
+    border-radius: calc(var(--ui-radius) * 2.2);
+    background: var(--uv-raised);
+    color: var(--ui-foreground);
+    box-shadow: var(--uv-inset), var(--uv-shadow-sm);
+  }
+
+  [data-slot="analytics-card-head"] {
+    display: grid;
+    gap: 2px;
+
+    & > small { color: var(--ui-muted-foreground); font-size: 0.8125rem; }
+
+    & p {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      margin: 0;
+    }
+
+    & b {
+      font-size: 2rem;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      font-variant-numeric: tabular-nums;
+    }
+  }
+
+  [data-slot="analytics-card-delta"] {
+    padding: 1px 8px;
+    border-radius: 999px;
+    background: color-mix(in oklab, var(--uv-ink-ok) 14%, transparent);
+    color: var(--uv-ink-ok);
+    font-size: 0.75rem;
+    font-weight: 600;
+
+    &[data-dir="down"] {
+      background: color-mix(in oklab, var(--uv-ink-danger) 14%, transparent);
+      color: var(--uv-ink-danger);
+    }
+  }
+
+  [data-slot="analytics-card-period"] {
+    color: var(--ui-muted-foreground);
+    font-size: 0.75rem;
+  }
+
+  [data-slot="analytics-card-map"] {
+    margin: 0 -8px;
+
+    & [data-slot="dot-map"] {
+      width: 100%;
+      max-width: none;
+      padding: 0;
+      border: 0;
+      background: none;
+      box-shadow: none;
+    }
+  }
+
+  /* ---------------------------------------------------------------- Uptime monitor */
+  [data-slot="uptime-monitor"] {
+    & [data-panel="map"] [data-slot="tile-map"] { height: 26rem; }
+    & [data-panel="history"] { max-width: 72rem; margin: 16px auto 0; }
+  }
+
+  :is([data-slot="uptime-monitor-list"], [data-slot="community-globe-list"], [data-slot="store-locator-list"]) {
+    display: grid;
+    gap: 2px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    & button {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+      padding: 8px 10px;
+      border: 0;
+      border-radius: 10px;
+      background: transparent;
+      color: inherit;
+      font: inherit;
+      text-align: start;
+      cursor: pointer;
+      transition: background 150ms ease;
+
+      &:hover { background: color-mix(in oklab, var(--ui-foreground) 5%, transparent); }
+      &[aria-pressed="true"] { background: var(--uv-selected-bg); }
+      &:focus-visible { outline: 2px solid var(--ui-ring); outline-offset: 1px; }
+    }
+
+    & button > span {
+      display: grid;
+      min-width: 0;
+
+      & b { overflow: hidden; font-size: 0.875rem; font-weight: 600; text-overflow: ellipsis; white-space: nowrap; }
+      & small { color: var(--ui-muted-foreground); font-size: 0.75rem; }
+    }
+  }
+
+  [data-slot="uptime-monitor-list"] {
+    max-height: 26rem;
+    overflow-y: auto;
+
+    & button > i {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--uv-ink-ok);
+    }
+
+    & [data-status="degraded"] > i { background: var(--uv-ink-warn); }
+    & [data-status="offline"] > i { background: var(--uv-ink-danger); }
+  }
+
+  [data-slot="uptime-monitor-nums"] {
+    justify-items: end;
+
+    & b { font-variant-numeric: tabular-nums; }
+  }
+
+  /* ---------------------------------------------------------------- Choropleth report, quake watch */
+  :is([data-slot="choropleth-report"], [data-slot="logistics-network"]) :is([data-slot="choropleth-map"], [data-slot="flow-map"]) {
+    width: 100%;
+    max-width: none;
+  }
+
+  [data-slot="quake-watch"] [data-panel="map"] [data-slot="heatmap-map"] { height: 28rem; }
+
+  /* ---------------------------------------------------------------- Delivery tracker */
+  [data-slot="delivery-tracker-map"] {
+    min-width: 0;
+
+    & [data-slot="route-map"] {
+      width: 100%;
+      max-width: none;
+      height: 34rem;
+    }
+  }
+
+  [data-slot="delivery-tracker-status"] {
+    display: grid;
+    gap: 2px;
+    padding: 12px 14px;
+    border-radius: 12px;
+    background: var(--uv-selected-bg);
+
+    & b { font-size: 1.125rem; }
+    & small { color: var(--ui-muted-foreground); font-size: 0.8125rem; }
+
+    &[data-done] {
+      background: color-mix(in oklab, var(--uv-ink-ok) 14%, transparent);
+
+      & b { color: var(--uv-ink-ok); }
+    }
+  }
+
+  :is([data-slot="delivery-tracker-courier"], [data-slot="delivery-tracker-where"]) {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    & > span:last-child { display: grid; }
+    & small { color: var(--ui-muted-foreground); font-size: 0.75rem; }
+  }
+
+  [data-slot="delivery-tracker-where"] {
+    display: grid;
+    gap: 0;
+  }
+
+  :is([data-slot="delivery-tracker-avatar"], [data-slot="community-globe-avatar"]) {
+    position: relative;
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    overflow: hidden;
+    border-radius: 50%;
+    background: var(--ui-muted);
+    color: var(--ui-muted-foreground);
+    font-size: 0.8125rem;
+    font-weight: 600;
+
+    & img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+  }
+
+  [data-slot="community-globe-avatar"] {
+    width: 34px;
+    height: 34px;
+  }
+
+  [data-slot="delivery-tracker-total"] {
+    display: flex;
+    justify-content: space-between;
+    margin: 0;
+    padding-top: 10px;
+    border-top: 1px solid var(--ui-border);
+
+    & span { color: var(--ui-muted-foreground); }
+  }
+
+  /* ---------------------------------------------------------------- Community globe */
+  [data-slot="community-globe-stage"] {
+    display: grid;
+    justify-items: center;
+    min-width: 0;
+
+    & [data-slot="globe-map"] {
+      width: 100%;
+      max-width: 34rem;
+    }
+  }
+
+  [data-slot="community-globe-list"] {
+    max-height: 30rem;
+    overflow-y: auto;
+  }
+
+  [data-slot="community-globe-time"] {
+    justify-items: end;
+
+    & b { font-variant-numeric: tabular-nums; }
+
+    &[data-awake] small { color: var(--uv-ink-ok); }
+  }
+
+  [data-slot="community-globe-awake"] {
+    padding: 4px 12px;
+    border: 1px solid var(--ui-border);
+    border-radius: 999px;
+    background: transparent;
+    color: var(--ui-muted-foreground);
+    font: inherit;
+    font-size: 0.8125rem;
+    cursor: pointer;
+    transition: background 150ms ease, color 150ms ease;
+
+    &[aria-pressed="true"] {
+      border-color: transparent;
+      background: var(--uv-selected-bg);
+      color: var(--uv-primary-ink);
+    }
+  }
+
+  /* ---------------------------------------------------------------- Store locator */
+  [data-slot="store-locator-side"] {
+    display: grid;
+    align-content: start;
+    gap: 10px;
+    min-width: 0;
+    padding: 14px;
+    border: 1px solid var(--ui-border);
+    border-radius: calc(var(--ui-radius) * 2.2);
+    background: var(--uv-raised);
+    box-shadow: var(--uv-inset), var(--uv-shadow-sm);
+
+    & [data-slot="input-group"] { width: 100%; max-width: none; }
+  }
+
+  [data-slot="store-locator-list"] {
+    max-height: 26rem;
+    overflow-y: auto;
+
+    & button { grid-template-columns: minmax(0, 1fr) auto; }
+  }
+
+  [data-slot="store-locator-hours"] {
+    justify-items: end;
+
+    & b { color: var(--ui-muted-foreground); font-size: 0.75rem; }
+
+    &[data-open] b { color: var(--uv-ink-ok); }
+  }
+
+  [data-slot="store-locator-empty"] {
+    margin: 0;
+    padding: 12px;
+    color: var(--ui-muted-foreground);
+    font-size: 0.875rem;
+  }
+
+  [data-slot="store-locator-grid"] > [data-slot="tile-map"] {
+    width: 100%;
+    max-width: none;
+    height: auto;
+    min-height: 30rem;
+  }
+
+  /* Inside a panel, a map or chart that is a card on its own sheds its card; tile maps fill it. */
+  :is([data-slot="analytics-map"], [data-slot="choropleth-report"], [data-slot="logistics-network"], [data-slot="uptime-monitor"]) [data-slot="block-panel"] > :is([data-slot="dot-map"], [data-slot="choropleth-map"], [data-slot="flow-map"], [data-slot="uptime-bars"]) {
+    width: 100%;
+    max-width: none;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+  }
+
+  :is([data-slot="uptime-monitor"], [data-slot="quake-watch"]) [data-slot="block-panel"] > :is([data-slot="tile-map"], [data-slot="heatmap-map"]) {
+    width: 100%;
+    max-width: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    [data-slot="analytics-map-live"][data-on] i { animation: none; }
+  }
+}

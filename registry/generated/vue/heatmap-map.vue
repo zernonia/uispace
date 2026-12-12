@@ -4,7 +4,8 @@
 import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
 import { createHeatmapMap, type MapPoint, type LngLat, type MapInstance } from '@uiverse/core/heatmap-map'
 
-const props = defineProps<{ points: MapPoint[]; center?: LngLat; zoom?: number; globe?: boolean; radius?: number; label?: string; format?: Intl.NumberFormatOptions; mapStyle?: string }>()
+// Vue turns a missing boolean into false; undefined keeps the controller's default.
+const props = withDefaults(defineProps<{ points: MapPoint[]; center?: LngLat; zoom?: number; globe?: boolean; radius?: number; label?: string; format?: Intl.NumberFormatOptions; mapStyle?: string }>(), { globe: undefined })
 const emit = defineEmits<{ select: [event: { id: string }]; viewportChange: [event: { center: LngLat; zoom: number; bearing: number }]; mapLoad: [event: { map: MapInstance }] }>()
 
 const controller = createHeatmapMap({

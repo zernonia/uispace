@@ -242,7 +242,7 @@ export function browse(catalog: Entry[], route: Extract<Route, { page: 'browse' 
     ? `<h1 class="with-icon"><span class="h-icon">${kindIcon(route.kind)}</span>${kindOf(route.kind).label}</h1><p class="lede">${kindOf(route.kind).blurb} ${catalog.filter((c) => c.kind === route.kind).length} ${route.kind === 'block' ? 'blocks' : route.kind === 'template' ? 'pages' : 'components'}, each in React, Vue, Svelte, Solid, Angular and Web Components.</p>`
     : hero(catalog.length)
   // Blocks: one wide grid in the order a page reads, with a filter per category.
-  const READS = ['Banner', 'Navbar', 'Hero', 'Logos', 'Features', 'Stats', 'Testimonials', 'Pricing', 'Commerce', 'FAQ', 'Team', 'Careers', 'Blog', 'Resources', 'Media', 'Events', 'Changelog', 'Integrations', 'Onboarding', 'Dashboard', 'Application', 'Settings', 'Status', 'Contact', 'CTA', 'Login', 'Error', 'Footer']
+  const READS = ['Banner', 'Navbar', 'Hero', 'Logos', 'Features', 'Stats', 'Testimonials', 'Pricing', 'Commerce', 'FAQ', 'Team', 'Careers', 'Blog', 'Resources', 'Media', 'Events', 'Changelog', 'Integrations', 'Onboarding', 'Dashboard', 'Maps', 'Application', 'Settings', 'Status', 'Contact', 'CTA', 'Login', 'Error', 'Footer']
   const byCategory = (list: Entry[]) => {
     // A category not placed above still shows, after the rest.
     const ORDER = [...READS, ...new Set(list.map((e) => e.category ?? '').filter((c) => c && !READS.includes(c)))]

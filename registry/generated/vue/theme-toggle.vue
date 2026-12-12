@@ -4,7 +4,8 @@
 import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
 import { createThemeToggle } from '@uiverse/core/theme-toggle'
 
-const props = defineProps<{ dark?: boolean }>()
+// Vue turns a missing boolean into false; undefined keeps the controller's default.
+const props = withDefaults(defineProps<{ dark?: boolean }>(), { dark: undefined })
 const emit = defineEmits<{ change: [event: { dark: boolean }] }>()
 
 const controller = createThemeToggle({

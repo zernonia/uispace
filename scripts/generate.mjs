@@ -189,7 +189,7 @@ import { ${spec.controller.flush ? 'nextTick, ' : ''}onBeforeUnmount, onMounted,
 import { ${[spec.controller.create, ...types.map((t) => `type ${t}`)].join(', ')} } from '${spec.controller.from}'
 ${usesOf(spec.template).map((c) => `import ${c.name} from './${c.slug}.vue'`).join('\n')}
 
-const props = defineProps<{ ${spec.props.map((p) => `${p.name}${opt(p)}: ${p.type}`).join('; ')} }>()
+${(() => { const flags = spec.props.filter((p) => p.optional && p.type === 'boolean'); const list = `defineProps<{ ${spec.props.map((p) => `${p.name}${opt(p)}: ${p.type}`).join('; ')} }>()`; return flags.length ? `// Vue turns a missing boolean into false; undefined keeps the controller's default.\nconst props = withDefaults(${list}, { ${flags.map((p) => `${p.name}: undefined`).join(', ')} })` : `const props = ${list}` })()}
 ${spec.events.length ? `const emit = defineEmits<{ ${spec.events.map((e) => `${e.name}: [event: ${e.type}]`).join('; ')} }>()\n` : ''}${spec.slots.length ? `defineSlots<{ ${spec.slots.map((s) => `${s.name}?(props: { ${s.arg ? `${s.arg.name}: ${s.arg.type}` : ''} }): unknown`).join('; ')} }>()` : ''}
 
 const controller = ${spec.controller.create}({

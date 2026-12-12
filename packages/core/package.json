@@ -1111,6 +1111,42 @@
       "types": "./dist/blocks/activity-feed.d.ts",
       "import": "./dist/blocks/activity-feed.js"
     },
+    "./blocks/analytics-map": {
+      "types": "./dist/blocks/analytics-map.d.ts",
+      "import": "./dist/blocks/analytics-map.js"
+    },
+    "./blocks/analytics-card": {
+      "types": "./dist/blocks/analytics-card.d.ts",
+      "import": "./dist/blocks/analytics-card.js"
+    },
+    "./blocks/uptime-monitor": {
+      "types": "./dist/blocks/uptime-monitor.d.ts",
+      "import": "./dist/blocks/uptime-monitor.js"
+    },
+    "./blocks/choropleth-report": {
+      "types": "./dist/blocks/choropleth-report.d.ts",
+      "import": "./dist/blocks/choropleth-report.js"
+    },
+    "./blocks/quake-watch": {
+      "types": "./dist/blocks/quake-watch.d.ts",
+      "import": "./dist/blocks/quake-watch.js"
+    },
+    "./blocks/delivery-tracker": {
+      "types": "./dist/blocks/delivery-tracker.d.ts",
+      "import": "./dist/blocks/delivery-tracker.js"
+    },
+    "./blocks/logistics-network": {
+      "types": "./dist/blocks/logistics-network.d.ts",
+      "import": "./dist/blocks/logistics-network.js"
+    },
+    "./blocks/community-globe": {
+      "types": "./dist/blocks/community-globe.d.ts",
+      "import": "./dist/blocks/community-globe.js"
+    },
+    "./blocks/store-locator": {
+      "types": "./dist/blocks/store-locator.d.ts",
+      "import": "./dist/blocks/store-locator.js"
+    },
     "./treemap-chart": {
       "types": "./dist/components/treemap-chart.d.ts",
       "import": "./dist/components/treemap-chart.js"

@@ -12,11 +12,13 @@ export interface GlobeMapProps {
   still?: boolean
   speed?: number
   format?: Intl.NumberFormatOptions
+  selected?: string
+  list?: boolean
   onSelect?: (event: { id: string }) => void
 }
 
 export function GlobeMap(props: GlobeMapProps) {
-  const [controller] = useState(() => createGlobeMap({ geo: props.geo, markers: props.markers, arcs: props.arcs, object: props.object, still: props.still, speed: props.speed, format: props.format }))
+  const [controller] = useState(() => createGlobeMap({ geo: props.geo, markers: props.markers, arcs: props.arcs, object: props.object, still: props.still, speed: props.speed, format: props.format, selected: props.selected, list: props.list }))
   const state = useSyncExternalStore(controller.subscribe, controller.getState, controller.getState)
   const root = useRef<HTMLElementTagNameMap['figure']>(null)
 
@@ -31,6 +33,8 @@ export function GlobeMap(props: GlobeMapProps) {
   useEffect(() => controller.setStill(props.still), [controller, props.still])
   useEffect(() => controller.setSpeed(props.speed), [controller, props.speed])
   useEffect(() => controller.setFormat(props.format), [controller, props.format])
+  useEffect(() => controller.setSelected(props.selected), [controller, props.selected])
+  useEffect(() => controller.setList(props.list), [controller, props.list])
   useEffect(() => {
     controller.mount(root.current!)
     return () => controller.destroy()
@@ -49,19 +53,21 @@ export function GlobeMap(props: GlobeMapProps) {
           </div>
         ) : null}
       </div>
-      <ul data-slot="globe-map-places" aria-label="Places">
-        {state.markers.map((m) => (
-          <li key={m.id}>
-            <button type="button" data-slot="globe-map-place" aria-pressed={m.selected ? 'true' : 'false'} data-active={m.active ? '' : undefined} onClick={() => controller.focus(m.id)}>
-              <i aria-hidden="true"></i>
-              <span>{m.label}</span>
-              {m.value ? (
-                <b>{m.value}</b>
-              ) : null}
-            </button>
-          </li>
-        ))}
-      </ul>
+      {state.list ? (
+        <ul data-slot="globe-map-places" aria-label="Places">
+          {state.markers.map((m) => (
+            <li key={m.id}>
+              <button type="button" data-slot="globe-map-place" aria-pressed={m.selected ? 'true' : 'false'} data-active={m.active ? '' : undefined} onClick={() => controller.focus(m.id)}>
+                <i aria-hidden="true"></i>
+                <span>{m.label}</span>
+                {m.value ? (
+                  <b>{m.value}</b>
+                ) : null}
+              </button>
+            </li>
+          ))}
+        </ul>
+      ) : null}
     </figure>
   )
 }

@@ -4,7 +4,8 @@
 import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
 import { createChat, type ChatMessage } from '@uiverse/core/chat'
 
-const props = defineProps<{ messages: ChatMessage[]; typing?: boolean }>()
+// Vue turns a missing boolean into false; undefined keeps the controller's default.
+const props = withDefaults(defineProps<{ messages: ChatMessage[]; typing?: boolean }>(), { typing: undefined })
 const emit = defineEmits<{ send: [event: { text: string }] }>()
 
 const controller = createChat({

@@ -2,7 +2,7 @@
 // Starting props for the docs' Customize panel.
 /* eslint-disable */
 // @ts-nocheck
-import { LOADER_CYCLE, actions, activity, activityFeed, addReply, agendaEvents, airports, albums, alignOptions, apps, assistantReplies, beamFrom, beamTo, bentoTiles, billingPlans, boardItems, boardPeople, browserTabs, browsers, bundleTree, cafes, candles, cart, caseMetrics, celsius, chatMessages, checkoutLines, codeSample, commits, compareFeatures, comparePlans, compareRows, composedRows, composedSeries, contactDetails, contactWays, contractTerms, cookieKinds, coursePoster, covers, cropAspects, crumbs, cycle, dataEntries, dealPoints, dealSeries, deals, deliveries, deliveryRoutes, deliveryStops, deliveryZones, demoTone, deviceSeries, diffAfter, diffBefore, docBody, docGroups, docPages, endpoints, episodes, faqs, featureList, featureRows, featureTabs, featuredPosts, features, feedItems, feedbackTopics, fileContents, fileNodes, flights, flightsLater, flowEdges, flowNodes, footerColumns, forecast, frameworks, galleryItems, gaugeZones, goals, gridTiles, habits, heroPoints, heroWords, hoursAgo, howSteps, hubIntegrations, incidentLines, incidentResponders, incidentSteps, incidentUpdates, incidents, incomingActivity, integrations, invoiceLines, invoices, jiggle, jobs, jsonSample, kanbanColumns, kilobytes, kpis, languages, latency, ledgerApp, ledgerBento, ledgerShowcase, lessons, lifeExpectancy, lifeExpectancyLater, limelightFeatures, limelightItems, lines, listFeatures, liveVisitors, logLines, loginProviders, logoNames, lostLinks, magnitude, mails, megaMenus, members, millis, mixViews, monthly, moreLog, navLinks, newsletterColumns, nextLine, nextScore, notices, notifyEvents, notifyValue, officeLinks, offices, onboardInterests, onboardRoles, onboarding, orderRows, orders, overviewRanges, palette, people, phoneScreens, photos, phrases, pinItems, plannerDays, plans, platforms, playerEpisodes, populationRows, postAvatar, postImage, posts, previewPages, priceStops, productInfo, productReviews, productShades, profile, profitBridge, projects, promptModels, pushNotice, quakes, quarterGoals, reactions, releaseItems, releases, researchAnswer, resources, responseTimes, revenueRanges, revenueRows, revenueSeries, revenueStreams, reviewItems, reviews, ringDays, roadmapItems, salesPeriods, salesReps, scrollFeatures, securityGroups, selectOptions, services, settings, shoeColors, shopItems, shortcuts, shuffle, shuffleCandles, shuffleFunnel, shuffleGoals, shuffleGroups, shufflePairs, shuffleRanges, shuffleRows, shuffleSteps, shuffleTree, sidebarGroups, signupFunnel, signupPlans, signupRoles, signupSources, sketchDoodle, skillNames, skillPeople, skillRows, skillSeries, sliderFeatures, sourceLinks, sparkSets, spendTree, stages, statCards, statList, statusComponents, statuses, stepsList, studioColors, sunspotRange, sunspotSeries, sunspots, supportAnswers, supportMessages, supportQuick, tableColumns, tableRows, tabs, teamMembers, teamPeople, temperatures, terminalLines, testimonials, thought, thread, todos, tooltipPeople, topPages, tracksList, traffic, trafficLists, trafficRows, trafficSeries, upcomingEvents, usage, usd, usdCompact, usdWhole, visit, visitors, waitlistFaces, weatherCities, weekDays, wholeNumber, worldAtlas, worldLand, zoneKinds, zoomImage } from './items'
+import { LOADER_CYCLE, actions, activity, activityFeed, addReply, agendaEvents, airports, albums, alignOptions, apps, assistantReplies, beamFrom, beamTo, bentoTiles, billingPlans, boardItems, boardPeople, browserTabs, browsers, bundleTree, cafes, candles, cart, caseMetrics, celsius, chatMessages, checkoutLines, codeSample, coffeeStores, commits, communityMembers, compareFeatures, comparePlans, compareRows, composedRows, composedSeries, contactDetails, contactWays, contractTerms, cookieKinds, countryMetrics, courierRoute, coursePoster, covers, cropAspects, crumbs, cycle, dataEntries, dealPoints, dealSeries, deals, deliveries, deliveryOrder, deliveryRoutes, deliveryStops, deliveryZones, demoTone, deviceSeries, diffAfter, diffBefore, docBody, docGroups, docPages, edgeRegions, endpoints, episodes, faqs, featureList, featureRows, featureTabs, featuredPosts, features, feedItems, feedbackTopics, fileContents, fileNodes, flights, flightsLater, flowEdges, flowNodes, footerColumns, forecast, frameworks, galleryItems, gaugeZones, goals, gridTiles, habits, heroPoints, heroWords, hoursAgo, howSteps, hubIntegrations, incidentLines, incidentResponders, incidentSteps, incidentUpdates, incidents, incomingActivity, integrations, invoiceLines, invoices, jiggle, jobs, jsonSample, kanbanColumns, kilobytes, kpis, languages, latency, ledgerApp, ledgerBento, ledgerShowcase, lessons, lifeExpectancy, lifeExpectancyLater, limelightFeatures, limelightItems, lines, listFeatures, liveVisitors, logLines, loginProviders, logoNames, lostLinks, magnitude, mails, megaMenus, members, millis, mixViews, monthly, moreLog, navLinks, networkFigures, newsletterColumns, nextLine, nextScore, notices, notifyEvents, notifyValue, officeLinks, offices, onboardInterests, onboardRoles, onboarding, orderRows, orders, overviewRanges, palette, people, phoneScreens, photos, phrases, pinItems, plannerDays, plans, platforms, playerEpisodes, populationRows, postAvatar, postImage, posts, previewPages, priceStops, productInfo, productReviews, productShades, profile, profitBridge, projects, promptModels, pushNotice, quakes, quarterGoals, reactions, releaseItems, releases, researchAnswer, resources, responseTimes, revenueRanges, revenueRows, revenueSeries, revenueStreams, reviewItems, reviews, ringDays, roadmapItems, salesPeriods, salesReps, scrollFeatures, securityGroups, selectOptions, services, settings, shoeColors, shopItems, shortcuts, shuffle, shuffleCandles, shuffleFunnel, shuffleGoals, shuffleGroups, shufflePairs, shuffleRanges, shuffleRows, shuffleSteps, shuffleTree, sidebarGroups, signupFunnel, signupPlans, signupRoles, signupSources, sketchDoodle, skillNames, skillPeople, skillRows, skillSeries, sliderFeatures, sourceLinks, sparkSets, spendTree, stages, statCards, statList, statusComponents, statuses, stepsList, studioColors, sunspotRange, sunspotSeries, sunspots, supportAnswers, supportMessages, supportQuick, tableColumns, tableRows, tabs, teamMembers, teamPeople, temperatures, terminalLines, testimonials, thought, thread, todos, tooltipPeople, topPages, tracksList, traffic, trafficLists, trafficRows, trafficSeries, upcomingEvents, usHubs, usLand, usLanes, usage, usd, usdCompact, usdWhole, visit, visitorCountries, visitorDevices, visitorFigures, visitors, waitlistFaces, weatherCities, weekDays, wholeNumber, worldAtlas, worldLand, zoneKinds, zoomImage } from './items'
 
 export const knobs: Record<string, () => Record<string, unknown>> = {
   'activity-feed': () => { return { "heading": 'What’s happening', "subheading": 'Across your workspace.', "items": feedItems } },
@@ -10,6 +10,8 @@ export const knobs: Record<string, () => Record<string, unknown>> = {
   'agenda': () => { return { "events": agendaEvents, "day": 'Thursday, 12 March', "from": 8, "to": 17, "now": '11:20' } },
   'ai-chat': () => { return { "heading": 'Ask the assistant', "subheading": 'It answers from your docs and cites them.', "messages": chatMessages, "replies": assistantReplies, "sources": sourceLinks } },
   'ai-research': () => { return { "heading": 'Research', "subheading": 'Ask anything about building components.', "thought": thought, "answer": researchAnswer, "sources": sourceLinks, "models": promptModels } },
+  'analytics-card': () => { return { "label": 'Active users', "value": 12480, "previous": 11206, "period": 'last week', "geo": worldLand, "points": liveVisitors } },
+  'analytics-map': () => { return { "heading": 'Who’s on the site', "subheading": 'Live visitors, where they are and what they use.', "geo": worldLand, "visitors": liveVisitors, "countries": visitorCountries, "devices": visitorDevices, "figures": visitorFigures } },
   'angle-slider': () => { return { "value": 45, "step": 1 } },
   'animated-beam': () => { return { "from": beamFrom, "to": beamTo, "hub": 'uiverse' } },
   'animated-tooltip': () => { return { "items": tooltipPeople } },
@@ -39,6 +41,7 @@ export const knobs: Record<string, () => Record<string, unknown>> = {
   'chat': () => { const messages = chatMessages; const typing = true; return { "messages": messages, "typing": typing } },
   'checkout-summary': () => { return { "lines": checkoutLines, "deliveries": deliveries } },
   'choropleth-map': () => { const data = lifeExpectancy; return { "geo": worldAtlas, "data": data, "label": 'Years', "format": wholeNumber } },
+  'choropleth-report': () => { return { "heading": 'Where the sales come from', "subheading": 'Switch the metric: the map and the ranking follow.', "geo": worldAtlas, "metrics": countryMetrics } },
   'clipboard': () => { return { "value": 'pnpm add @uiverse/react' } },
   'cluster-map': () => { return { "points": quakes, "label": 'Earthquakes', "format": magnitude } },
   'code-block': () => { return { "code": codeSample, "filename": 'Trips.tsx', "highlight": '6-9' } },
@@ -48,6 +51,7 @@ export const knobs: Record<string, () => Record<string, unknown>> = {
   'column-chart': () => { const data = revenueRows; const stacked = false; return { "series": revenueSeries, "data": data, "stacked": stacked } },
   'comment-thread': () => { return { "comments": thread } },
   'commit-list': () => { return { "commits": commits } },
+  'community-globe': () => { return { "heading": 'Our community', "subheading": 'Members everywhere, and who is up right now.', "geo": worldAtlas, "members": communityMembers } },
   'composed-chart': () => { const data = composedRows; return { "series": composedSeries, "data": data, "format": usdWhole } },
   'contact-form': () => { return { "title": 'Talk to us', "subtitle": 'Questions about Pro, licences or a custom component? We’re happy to help.', "details": contactDetails } },
   'contact-split': () => { return { "heading": 'Talk to a human', "subheading": 'Questions about licences, a bug in a block, or a talk invitation: we read everything.', "ways": contactWays, "city": 'Kuala Lumpur' } },
@@ -72,6 +76,7 @@ export const knobs: Record<string, () => Record<string, unknown>> = {
   'data-list': () => { return { "items": dataEntries } },
   'data-table': () => { return { "columns": tableColumns, "rows": tableRows } },
   'deals-pipeline': () => { return { "heading": 'Pipeline', "subheading": 'Every open and won deal this quarter.', "deals": deals } },
+  'delivery-tracker': () => { return { "heading": 'Your order is on its way', "subheading": 'Press play to follow the courier.', "route": courierRoute, "stops": deliveryStops, "order": deliveryOrder } },
   'deploy-pipeline': () => { return { "stages": stages } },
   'dev-explorer': () => { return { "heading": 'Browse the source', "subheading": 'Pick a file to read it.', "files": fileNodes, "contents": fileContents } },
   'dev-incident': () => { return { "heading": 'Incident', "subheading": 'Investigating since 09:12.', "title": 'Elevated API errors in eu-west', "steps": incidentSteps, "current": 1, "lines": incidentLines, "responders": incidentResponders, "updates": incidentUpdates } },
@@ -143,6 +148,7 @@ export const knobs: Record<string, () => Record<string, unknown>> = {
   'loader': () => { const variant = 'bounce-dots'; return { "variant": variant } },
   'log-viewer': () => { const lines = logLines; return { "lines": lines, "heading": 'build · uiverse-site' } },
   'login-card': () => { return { "providers": loginProviders } },
+  'logistics-network': () => { return { "heading": 'Freight network', "subheading": 'Shipments between our hubs this week.', "geo": usLand, "hubs": usHubs, "lanes": usLanes, "figures": networkFigures } },
   'logos-cycle': () => { return { "heading": 'Trusted by teams at', "logos": logoNames } },
   'logos-marquee': () => { return { "heading": 'Trusted by teams shipping every day', "logos": logoNames } },
   'marquee': () => { return { "items": frameworks } },
@@ -183,6 +189,7 @@ export const knobs: Record<string, () => Record<string, unknown>> = {
   'prompt-input': () => { const loading = false; return { "models": promptModels, "loading": loading } },
   'pyramid-chart': () => { const data = populationRows; return { "data": data, "left": 'Men', "right": 'Women' } },
   'qr-code': () => { const value = 'https://uiverse.zernonia.workers.dev'; return { "value": value } },
+  'quake-watch': () => { return { "heading": 'Earthquakes this month', "subheading": 'Magnitude 4.5 and up, along the plate edges.', "points": quakes } },
   'radar-chart': () => { const data = skillRows; return { "series": skillSeries, "data": data, "max": 100 } },
   'radial-bar-chart': () => { const data = goals; return { "data": data, "label": 'On track' } },
   'radial-menu': () => { return { "items": actions } },
@@ -230,6 +237,7 @@ export const knobs: Record<string, () => Record<string, unknown>> = {
   'status': () => { const status = 'online'; return { "status": status } },
   'status-page': () => { return { "brand": 'uiverse', "components": statusComponents, "incidents": incidents } },
   'steps': () => { const current = 1; return { "items": stepsList, "current": current } },
+  'store-locator': () => { return { "heading": 'Find a café', "subheading": 'Seven roasters across the city: search, or pick one on the map.', "stores": coffeeStores } },
   'sunburst-chart': () => { const data = spendTree; return { "data": data, "label": 'All spend', "format": usdCompact } },
   'support-chat': () => { return { "heading": 'We’re here to help', "subheading": 'Ask anything.', "messages": supportMessages, "agents": incidentResponders, "quick": supportQuick, "answers": supportAnswers } },
   'team-grid': () => { return { "title": 'Meet the team', "subtitle": 'A small team that sweats the details.', "members": teamMembers } },
@@ -250,6 +258,7 @@ export const knobs: Record<string, () => Record<string, unknown>> = {
   'treemap-chart': () => { const data = bundleTree; return { "data": data, "label": 'Bundle', "format": kilobytes } },
   'typewriter': () => { return { "words": phrases } },
   'uptime-bars': () => { return { "services": services } },
+  'uptime-monitor': () => { return { "heading": 'Edge network status', "subheading": 'Every location, its health and how fast it answers.', "regions": edgeRegions } },
   'usage-meter': () => { return { "items": usage, "plan": 'Pro plan', "resets": 'Resets in 9 days' } },
   'video-course': () => { return { "heading": 'Learn motion', "subheading": 'Six short lessons.', "course": 'Motion for the web', "lessons": lessons, "poster": coursePoster } },
   'video-player': () => { return { "caption": 'Springs, explained in 90 seconds' } },

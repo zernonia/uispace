@@ -4,7 +4,8 @@
 import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
 import { createColumnChart, type ChartSeries, type ChartRow } from '@uiverse/core/column-chart'
 
-const props = defineProps<{ series: ChartSeries[]; data: ChartRow[]; stacked?: boolean; format?: Intl.NumberFormatOptions }>()
+// Vue turns a missing boolean into false; undefined keeps the controller's default.
+const props = withDefaults(defineProps<{ series: ChartSeries[]; data: ChartRow[]; stacked?: boolean; format?: Intl.NumberFormatOptions }>(), { stacked: undefined })
 
 const controller = createColumnChart({
   series: props.series,

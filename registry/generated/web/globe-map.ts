@@ -1,6 +1,6 @@
 // Generated from registry/globe-map/globe-map.spec.mjs: edit the spec, then run `pnpm generate`.
 // An orthographic Earth that turns slowly by itself: drag to spin it and fling to let it coast, places breathe on its face, arcs follow great circles with a light running along them, and choosing a place turns the globe to face it.
-// <uv-globe-map>: set `geo`, `markers`, `arcs`, `object`, `still`, `speed`, `format` as properties, listen for "select" (the event's detail).
+// <uv-globe-map>: set `geo`, `markers`, `arcs`, `object`, `still`, `speed`, `format`, `selected`, `list` as properties, listen for "select" (the event's detail).
 import { createGlobeMap, type MapPoint, type GlobeArc, type GeoInput } from '@uiverse/core/globe-map'
 import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
 
@@ -15,6 +15,8 @@ export class GlobeMapElement extends HTMLElement {
     still: undefined,
     speed: undefined,
     format: undefined,
+    selected: undefined,
+    list: undefined,
     onSelect: (detail) => this.dispatchEvent(new CustomEvent('select', { detail })),
   })
   #unsubscribe?: () => void
@@ -68,6 +70,20 @@ export class GlobeMapElement extends HTMLElement {
     this.#controller.setFormat(value)
   }
 
+  #selected?: string
+  get selected(): string | undefined { return this.#selected }
+  set selected(value: string | undefined) {
+    this.#selected = value
+    this.#controller.setSelected(value)
+  }
+
+  #list?: boolean
+  get list(): boolean | undefined { return this.#list }
+  set list(value: boolean | undefined) {
+    this.#list = value
+    this.#controller.setList(value)
+  }
+
   connectedCallback() {
     if (this.#unsubscribe) return
 
@@ -116,52 +132,58 @@ export class GlobeMapElement extends HTMLElement {
     }, undefined)
     n1.append(n3)
     n0.append(n1)
-    const n10 = document.createElement('ul')
-    n10.setAttribute('data-slot', "globe-map-places")
-    n10.setAttribute('aria-label', "Places")
-    const n11 = document.createComment('each')
-    const n11list = keyed(n11, (m: any) => m.id, (m: any) => {
-      const n12 = document.createElement('li')
-      const n13 = document.createElement('button')
-      n13.setAttribute('type', "button")
-      n13.setAttribute('data-slot', "globe-map-place")
-      n13.addEventListener('click', () => controller.focus(m.id))
-      const n14 = document.createElement('i')
-      n14.setAttribute('aria-hidden', "true")
-      n13.append(n14)
-      const n15 = document.createElement('span')
-      const n16 = document.createTextNode('')
-      n15.append(n16)
-      n13.append(n15)
-      const n17 = document.createComment('if')
-      const n17show = toggle(n17, () => {
-        const n18 = document.createElement('b')
-        const n19 = document.createTextNode('')
-        n18.append(n19)
-        return { nodes: [n18], update: () => {
-          n19.data = text(m.value)
-        } }
-      }, undefined)
-      n13.append(n17)
-      n12.append(n13)
-      const update = (next: any) => {
-        m = next
-        attr(n13, 'aria-pressed', m.selected ? 'true' : 'false')
-        attr(n13, 'data-active', m.active ? '' : undefined)
-        n16.data = text(m.label)
-        n17show(Boolean(m.value))
-      }
-      update(m)
-      return { node: n12, update }
-    })
-    n10.append(n11)
+    const n10 = document.createComment('if')
+    const n10show = toggle(n10, () => {
+      const n11 = document.createElement('ul')
+      n11.setAttribute('data-slot', "globe-map-places")
+      n11.setAttribute('aria-label', "Places")
+      const n12 = document.createComment('each')
+      const n12list = keyed(n12, (m: any) => m.id, (m: any) => {
+        const n13 = document.createElement('li')
+        const n14 = document.createElement('button')
+        n14.setAttribute('type', "button")
+        n14.setAttribute('data-slot', "globe-map-place")
+        n14.addEventListener('click', () => controller.focus(m.id))
+        const n15 = document.createElement('i')
+        n15.setAttribute('aria-hidden', "true")
+        n14.append(n15)
+        const n16 = document.createElement('span')
+        const n17 = document.createTextNode('')
+        n16.append(n17)
+        n14.append(n16)
+        const n18 = document.createComment('if')
+        const n18show = toggle(n18, () => {
+          const n19 = document.createElement('b')
+          const n20 = document.createTextNode('')
+          n19.append(n20)
+          return { nodes: [n19], update: () => {
+            n20.data = text(m.value)
+          } }
+        }, undefined)
+        n14.append(n18)
+        n13.append(n14)
+        const update = (next: any) => {
+          m = next
+          attr(n14, 'aria-pressed', m.selected ? 'true' : 'false')
+          attr(n14, 'data-active', m.active ? '' : undefined)
+          n17.data = text(m.label)
+          n18show(Boolean(m.value))
+        }
+        update(m)
+        return { node: n13, update }
+      })
+      n11.append(n12)
+      return { nodes: [n11], update: () => {
+        n12list(state.markers)
+      } }
+    }, undefined)
     n0.append(n10)
     const update = () => {
       state = controller.getState()
       attr(n0, 'data-dragging', state.dragging ? '' : undefined)
       attr(n1, 'aria-label', state.summary)
       n3show(Boolean(state.tip))
-      n11list(state.markers)
+      n10show(Boolean(state.list))
     }
     update()
     this.replaceChildren(n0)

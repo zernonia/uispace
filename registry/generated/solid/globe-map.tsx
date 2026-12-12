@@ -12,6 +12,8 @@ export interface GlobeMapProps {
   still?: boolean
   speed?: number
   format?: Intl.NumberFormatOptions
+  selected?: string
+  list?: boolean
   onSelect?: (event: { id: string }) => void
 }
 
@@ -24,6 +26,8 @@ export function GlobeMap(props: GlobeMapProps) {
     still: props.still,
     speed: props.speed,
     format: props.format,
+    selected: props.selected,
+    list: props.list,
     onSelect: (event) => props.onSelect?.(event),
   })
   const [state, setState] = createSignal(controller.getState())
@@ -37,6 +41,8 @@ export function GlobeMap(props: GlobeMapProps) {
   createEffect(() => props.still, (value) => controller.setStill(value))
   createEffect(() => props.speed, (value) => controller.setSpeed(value))
   createEffect(() => props.format, (value) => controller.setFormat(value))
+  createEffect(() => props.selected, (value) => controller.setSelected(value))
+  createEffect(() => props.list, (value) => controller.setList(value))
   onSettled(() => {
     controller.mount(root)
     return () => {
@@ -58,21 +64,23 @@ export function GlobeMap(props: GlobeMapProps) {
           </div>
         </Show>
       </div>
-      <ul data-slot="globe-map-places" aria-label="Places">
-        <For each={state().markers} keyed={(m: any) => m.id}>
-          {(m$: () => any) => (
-            <li>
-              <button type="button" data-slot="globe-map-place" aria-pressed={m$().selected ? 'true' : 'false'} data-active={m$().active ? '' : undefined} onClick={() => controller.focus(m$().id)}>
-                <i aria-hidden="true"></i>
-                <span>{m$().label}</span>
-                <Show when={m$().value}>
-                  <b>{m$().value}</b>
-                </Show>
-              </button>
-            </li>
-          )}
-        </For>
-      </ul>
+      <Show when={state().list}>
+        <ul data-slot="globe-map-places" aria-label="Places">
+          <For each={state().markers} keyed={(m: any) => m.id}>
+            {(m$: () => any) => (
+              <li>
+                <button type="button" data-slot="globe-map-place" aria-pressed={m$().selected ? 'true' : 'false'} data-active={m$().active ? '' : undefined} onClick={() => controller.focus(m$().id)}>
+                  <i aria-hidden="true"></i>
+                  <span>{m$().label}</span>
+                  <Show when={m$().value}>
+                    <b>{m$().value}</b>
+                  </Show>
+                </button>
+              </li>
+            )}
+          </For>
+        </ul>
+      </Show>
     </figure>
   )
 }

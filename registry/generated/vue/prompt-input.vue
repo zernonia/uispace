@@ -4,7 +4,8 @@
 import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
 import { createPromptInput, type PromptModel } from '@uiverse/core/prompt-input'
 
-const props = defineProps<{ value?: string; placeholder?: string; loading?: boolean; models?: PromptModel[]; model?: string }>()
+// Vue turns a missing boolean into false; undefined keeps the controller's default.
+const props = withDefaults(defineProps<{ value?: string; placeholder?: string; loading?: boolean; models?: PromptModel[]; model?: string }>(), { loading: undefined })
 const emit = defineEmits<{ send: [event: { text: string; model: string; files: string[] }]; stop: [event: { value: string }]; valueChange: [event: { value: string }]; modelChange: [event: { model: string }] }>()
 
 const controller = createPromptInput({

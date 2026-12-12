@@ -1,0 +1,83 @@
+// Generated from registry/store-locator/store-locator.spec.mjs: edit the spec, then run `pnpm generate`.
+// Find a store: search the list, pick one in the list or on the map and both follow, and see which are open now.
+
+import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
+import { NgTemplateOutlet } from '@angular/common'
+import { createStoreLocator, type StoreLocation } from '@uiverse/core/blocks/store-locator'
+import { InputGroup } from './input-group'
+import { TileMap } from './tile-map'
+
+@Component({
+  selector: 'uv-store-locator',
+  imports: [NgTemplateOutlet, InputGroup, TileMap],
+  host: { style: 'display: contents' },
+  template: `
+    <section data-slot="store-locator" data-block [attr.data-visible]="state().visible ? '' : undefined">
+      @if (state().heading) {
+        <header data-slot="block-head">
+          <h2>{{ state().heading }}</h2>
+          <p>{{ state().subheading }}</p>
+        </header>
+      }
+      <div data-slot="store-locator-grid">
+        <div data-slot="store-locator-side">
+          <uv-input-group placeholder="Search by name or street" type="search" [value]="state().query" (valueChange)="controller.search($event.value)"></uv-input-group>
+          <p data-slot="block-note" role="status">{{ state().count }}</p>
+          <ul data-slot="store-locator-list">
+            @for (s of state().rows; track s.id) {
+              <li>
+                <button type="button" [attr.aria-pressed]="s.on ? 'true' : 'false'" (click)="controller.select(s.id)">
+                  <span>
+                    <b>{{ s.name }}</b>
+                    <small>{{ s.address }}</small>
+                    @if (s.tags) {
+                      <small>{{ s.tags }}</small>
+                    }
+                  </span>
+                  <span data-slot="store-locator-hours" [attr.data-open]="s.open ? '' : undefined"><b>{{ s.openText }}</b><small>{{ s.hours }}</small></span>
+                </button>
+              </li>
+            }
+          </ul>
+          @if (state().empty) {
+            <p data-slot="store-locator-empty">No store matches. Try a street or a neighbourhood.</p>
+          }
+        </div>
+        <uv-tile-map [markers]="state().markers" [selected]="state().selected" (select)="controller.select($event.id)"></uv-tile-map>
+      </div>
+    </section>
+  `,
+})
+export class StoreLocator {
+  readonly heading = input<string>()
+  readonly subheading = input<string>()
+  readonly stores = input.required<StoreLocation[]>()
+  readonly query = input<string>()
+  readonly selected = input<string>()
+  readonly select = output<{ id: string }>()
+
+  protected readonly controller = createStoreLocator({
+    heading: undefined,
+    subheading: undefined,
+    stores: [] as StoreLocation[],
+    query: undefined,
+    selected: undefined,
+    onSelect: (event) => this.select.emit(event),
+  })
+  protected readonly state = signal(this.controller.getState())
+
+  constructor() {
+    const unsubscribe = this.controller.subscribe(() => this.state.set(this.controller.getState()))
+    const host: HTMLElement = inject(ElementRef).nativeElement
+    effect(() => this.controller.setHeading(this.heading()))
+    effect(() => this.controller.setSubheading(this.subheading()))
+    effect(() => this.controller.setStores(this.stores()))
+    effect(() => this.controller.setQuery(this.query()))
+    effect(() => this.controller.setSelected(this.selected()))
+    afterNextRender(() => this.controller.mount(host.querySelector<HTMLElement>('[data-slot="store-locator"]')!))
+    inject(DestroyRef).onDestroy(() => {
+      unsubscribe()
+      this.controller.destroy()
+    })
+  }
+}

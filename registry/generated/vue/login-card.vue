@@ -4,7 +4,8 @@
 import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
 import { createLoginCard } from '@uiverse/core/blocks/login-card'
 
-const props = defineProps<{ heading?: string; subtitle?: string; providers?: string[]; error?: string; loading?: boolean }>()
+// Vue turns a missing boolean into false; undefined keeps the controller's default.
+const props = withDefaults(defineProps<{ heading?: string; subtitle?: string; providers?: string[]; error?: string; loading?: boolean }>(), { loading: undefined })
 const emit = defineEmits<{ login: [event: { email: string; password: string }]; provider: [event: { provider: string }]; link: [event: { link: 'forgot' | 'signup' }] }>()
 
 const controller = createLoginCard({

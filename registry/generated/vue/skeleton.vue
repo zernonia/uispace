@@ -4,7 +4,8 @@
 import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
 import { createSkeleton } from '@uiverse/core/skeleton'
 
-const props = defineProps<{ loading?: boolean; lines?: number; avatar?: boolean }>()
+// Vue turns a missing boolean into false; undefined keeps the controller's default.
+const props = withDefaults(defineProps<{ loading?: boolean; lines?: number; avatar?: boolean }>(), { loading: undefined, avatar: undefined })
 defineSlots<{ default?(props: {  }): unknown }>()
 
 const controller = createSkeleton({

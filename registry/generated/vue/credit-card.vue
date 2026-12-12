@@ -4,7 +4,8 @@
 import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
 import { createCreditCard } from '@uiverse/core/credit-card'
 
-const props = defineProps<{ number?: string; name?: string; expiry?: string; cvc?: string; flipped?: boolean }>()
+// Vue turns a missing boolean into false; undefined keeps the controller's default.
+const props = withDefaults(defineProps<{ number?: string; name?: string; expiry?: string; cvc?: string; flipped?: boolean }>(), { flipped: undefined })
 
 const controller = createCreditCard({
   number: props.number,

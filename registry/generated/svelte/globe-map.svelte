@@ -4,7 +4,7 @@
   import { onMount, untrack } from 'svelte'
   import { createGlobeMap, type MapPoint, type GlobeArc, type GeoInput } from '@uiverse/core/globe-map'
 
-  let { geo, markers, arcs, object, still, speed, format, onselect }: {
+  let { geo, markers, arcs, object, still, speed, format, selected, list, onselect }: {
     geo: GeoInput
     markers?: MapPoint[]
     arcs?: GlobeArc[]
@@ -12,6 +12,8 @@
     still?: boolean
     speed?: number
     format?: Intl.NumberFormatOptions
+    selected?: string
+    list?: boolean
     onselect?: (event: { id: string }) => void
   } = $props()
 
@@ -23,6 +25,8 @@
     still: untrack(() => still),
     speed: untrack(() => speed),
     format: untrack(() => format),
+    selected: untrack(() => selected),
+    list: untrack(() => list),
     onSelect: (event) => onselect?.(event),
   })
   let view = $state.raw(controller.getState())
@@ -36,6 +40,8 @@
   $effect(() => controller.setStill(still))
   $effect(() => controller.setSpeed(speed))
   $effect(() => controller.setFormat(format))
+  $effect(() => controller.setSelected(selected))
+  $effect(() => controller.setList(list))
   onMount(() => {
     controller.mount(root)
     return () => {
@@ -57,17 +63,19 @@
       </div>
     {/if}
   </div>
-  <ul data-slot="globe-map-places" aria-label="Places">
-    {#each view.markers as m (m.id)}
-      <li>
-        <button type="button" data-slot="globe-map-place" aria-pressed={m.selected ? 'true' : 'false'} data-active={m.active ? '' : undefined} onclick={() => controller.focus(m.id)}>
-          <i aria-hidden="true"></i>
-          <span>{m.label}</span>
-          {#if m.value}
-            <b>{m.value}</b>
-          {/if}
-        </button>
-      </li>
-    {/each}
-  </ul>
+  {#if view.list}
+    <ul data-slot="globe-map-places" aria-label="Places">
+      {#each view.markers as m (m.id)}
+        <li>
+          <button type="button" data-slot="globe-map-place" aria-pressed={m.selected ? 'true' : 'false'} data-active={m.active ? '' : undefined} onclick={() => controller.focus(m.id)}>
+            <i aria-hidden="true"></i>
+            <span>{m.label}</span>
+            {#if m.value}
+              <b>{m.value}</b>
+            {/if}
+          </button>
+        </li>
+      {/each}
+    </ul>
+  {/if}
 </figure>

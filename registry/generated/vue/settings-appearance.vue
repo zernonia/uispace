@@ -6,7 +6,8 @@ import { createSettingsAppearance } from '@uiverse/core/blocks/settings-appearan
 import ThemeToggle from './theme-toggle.vue'
 import BlossomPicker from './blossom-picker.vue'
 
-const props = defineProps<{ heading?: string; subheading?: string; dark?: boolean; selected?: number }>()
+// Vue turns a missing boolean into false; undefined keeps the controller's default.
+const props = withDefaults(defineProps<{ heading?: string; subheading?: string; dark?: boolean; selected?: number }>(), { dark: undefined })
 const emit = defineEmits<{ change: [event: { dark: boolean; accent: string }] }>()
 
 const controller = createSettingsAppearance({
