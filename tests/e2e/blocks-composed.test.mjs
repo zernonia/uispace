@@ -134,6 +134,8 @@ for (const fw of FRAMEWORKS) {
     const members = await count('#settings-team [data-slot=member-list-member]')
     await tap('#settings-team [data-slot=invite-form-input]')
     await p.keyboard.type('lena@tally.studio,')
+    // The comma turns the address into a chip, which moves the Send button: let it land first.
+    await wait(300)
     await tapText('#settings-team [data-slot=invite-form]', 'Send')
     await wait(500)
     assert.equal(await count('#settings-team [data-slot=member-list-member]'), members + 1, 'the invited person joins the list')
