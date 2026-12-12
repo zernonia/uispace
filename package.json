@@ -19,7 +19,8 @@
     "test:changed": "pnpm build && pnpm build:playground && vitest run --changed",
     "test:since": "pnpm build && pnpm build:playground && vitest run --since-last-run",
     "release:check": "pnpm build && pnpm -r --filter \"./packages/{core,theme,scenes,web}\" exec pnpm pack --pack-destination ../../.release",
-    "release": "pnpm build && pnpm -r --filter \"./packages/{core,theme,scenes,web}\" publish --access public"
+    "release": "pnpm build && pnpm -r --filter \"./packages/{core,theme,scenes,web}\" publish --access public",
+    "site-data": "node scripts/site-data.mjs"
   },
   "devDependencies": {
     "axe-core": "^4.14.1",

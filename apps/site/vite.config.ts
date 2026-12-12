@@ -5,16 +5,44 @@ import { defineConfig, type Plugin } from 'vite'
 import { fileURLToPath } from 'node:url'
 import { readFileSync, writeFileSync, mkdirSync, readdirSync, existsSync } from 'node:fs'
 import { dirname, join } from 'node:path'
+import { crc32 } from 'node:zlib'
 import playground from '../playground/vite.config.ts'
 import { buildCatalog } from './catalog.mjs'
 import { buildDocs } from './docs.mjs'
 import { buildRegistry } from './registry.mjs'
-import { page, sidebar, meta, parse, SITE } from './src/render.ts'
+import { page, sidebar, meta, parse, SITE, DOC_PAGES } from './src/render.ts'
 import { KINDS } from './src/catalog.ts'
 import { PRO } from './flags.mjs'
 
 const here = (path: string) => fileURLToPath(new URL(path, import.meta.url))
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;')
+
+/** A zip with its files stored as they are (no compression): enough for a one-file skill. */
+function zip(files: [string, Buffer][]) {
+  const local: Buffer[] = []
+  const central: Buffer[] = []
+  let offset = 0
+  for (const [name, data] of files) {
+    const n = Buffer.from(name)
+    const crc = crc32(data)
+    const head = Buffer.alloc(30)
+    head.writeUInt32LE(0x04034b50, 0); head.writeUInt16LE(20, 4); head.writeUInt16LE(0x0800, 6); head.writeUInt16LE(0, 8)
+    head.writeUInt32LE(0, 10); head.writeUInt32LE(crc, 14); head.writeUInt32LE(data.length, 18); head.writeUInt32LE(data.length, 22)
+    head.writeUInt16LE(n.length, 26); head.writeUInt16LE(0, 28)
+    const dir = Buffer.alloc(46)
+    dir.writeUInt32LE(0x02014b50, 0); dir.writeUInt16LE(20, 4); dir.writeUInt16LE(20, 6); dir.writeUInt16LE(0x0800, 8); dir.writeUInt16LE(0, 10)
+    dir.writeUInt32LE(0, 12); dir.writeUInt32LE(crc, 16); dir.writeUInt32LE(data.length, 20); dir.writeUInt32LE(data.length, 24)
+    dir.writeUInt16LE(n.length, 28); dir.writeUInt32LE(0, 30); dir.writeUInt32LE(0, 34); dir.writeUInt32LE(0, 38); dir.writeUInt32LE(offset, 42)
+    local.push(head, n, data)
+    central.push(dir, n)
+    offset += 30 + n.length + data.length
+  }
+  const size = central.reduce((t, b) => t + b.length, 0)
+  const end = Buffer.alloc(22)
+  end.writeUInt32LE(0x06054b50, 0); end.writeUInt16LE(files.length, 8); end.writeUInt16LE(files.length, 10)
+  end.writeUInt32LE(size, 12); end.writeUInt32LE(offset, 16)
+  return Buffer.concat([...local, ...central, end])
+}
 
 function site(): Plugin {
   let catalog: Awaited<ReturnType<typeof buildCatalog>> = []
@@ -47,7 +75,7 @@ function site(): Plugin {
       if (!existsSync(join(out, 'index.html'))) return
       const shell = readFileSync(join(out, 'index.html'), 'utf8')
       const variants = Object.values(docs).flatMap((d: any) => d.demos.map((v: any) => v.id))
-      const routes = ['/', ...KINDS.map((k) => `/browse/${k.id}/`), ...catalog.map((c) => `/c/${c.slug}/`), ...[...catalog.map((c) => c.slug), ...variants].map((s) => `/preview/${s}/`), '/installation/', '/ai/', ...(PRO ? ['/pricing/'] : [])]
+      const routes = ['/', ...KINDS.map((k) => `/browse/${k.id}/`), ...catalog.map((c) => `/c/${c.slug}/`), ...[...catalog.map((c) => c.slug), ...variants].map((s) => `/preview/${s}/`), '/installation/', '/ai/', ...DOC_PAGES.map((p) => `/${p}/`), ...(PRO ? ['/pricing/'] : [])]
       const write = (path: string, file: string) => {
         const route = parse(path)
         const m = meta(catalog as never, route)
@@ -68,10 +96,15 @@ function site(): Plugin {
       write('/404/', '404.html')
       // Markdown for every component (Copy Markdown, and for AI tools), plus an llms.txt index.
       for (const c of catalog) if (docs[c.slug]) writeFileSync(join(out, 'c', c.slug, 'index.md'), docs[c.slug].markdown)
-      writeFileSync(join(out, 'llms.txt'), `# uiverse\n\n> Every component, every framework: ${PRO ? 'primitives, UI components, blocks, charts, page templates, Three.js shaders and WebGL' : 'primitives, UI components, blocks, charts and page templates'} for React, Vue, Svelte, Solid, Angular and Web Components.\n\n## Install\n\nuiverse is a shadcn registry. React: add \`"registries": { "@uiverse": "${SITE}/r/{name}.json" }\` to components.json, then \`npx shadcn@latest add @uiverse/<slug>\`. Vue: the same with \`${SITE}/r/shadcn-vue/{name}.json\` and \`npx shadcn-vue@latest add @uiverse/<slug>\`. Svelte: \`npx shadcn-svelte@latest add ${SITE}/r/shadcn-svelte/<slug>.json\`. Each item installs its packages and the theme (\`@import "@uiverse/theme"\`).\n\n## Components\n\n${catalog.map((c) => `- [${c.title}](${SITE}/c/${c.slug}/index.md): ${c.description}`).join('\n')}\n`)
+      writeFileSync(join(out, 'llms.txt'), `# uiverse\n\n> Every component, every framework: ${PRO ? 'primitives, UI components, blocks, charts, page templates, Three.js shaders and WebGL' : 'primitives, UI components, blocks, charts and page templates'} for React, Vue, Svelte, Solid, Angular and Web Components.\n\n## Install\n\nuiverse is a shadcn registry. React: add \`"registries": { "@uiverse": "${SITE}/r/{name}.json" }\` to components.json, then \`npx shadcn@latest add @uiverse/<slug>\`. Vue: the same with \`${SITE}/r/shadcn-vue/{name}.json\` and \`npx shadcn-vue@latest add @uiverse/<slug>\`. Svelte: \`npx shadcn-svelte@latest add ${SITE}/r/shadcn-svelte/<slug>.json\`. Each item installs its packages and the theme (\`@import "@uiverse/theme"\`).\n\n## Agent skill\n\nA skill that teaches coding agents to find, add and restyle uiverse components: ${SITE}/skill/SKILL.md\n\n## Components\n\n${catalog.map((c) => `- [${c.title}](${SITE}/c/${c.slug}/index.md): ${c.description}`).join('\n')}\n`)
       buildRegistry(catalog, docs, out, SITE)
       const urls = routes.filter((r) => !r.startsWith('/preview/'))
       writeFileSync(join(out, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `  <url><loc>${SITE}${u}</loc></url>`).join('\n')}\n</urlset>\n`)
+      // The agent skill: its SKILL.md, and the same file zipped as uiverse.skill for the Claude apps.
+      const skillMd = readFileSync(here('../../skills/uiverse/SKILL.md'))
+      mkdirSync(join(out, 'skill'), { recursive: true })
+      writeFileSync(join(out, 'skill', 'SKILL.md'), skillMd)
+      writeFileSync(join(out, 'skill', 'uiverse.skill'), zip([['uiverse/SKILL.md', skillMd]]))
       writeFileSync(join(out, 'robots.txt'), `User-agent: *\nAllow: /\nDisallow: /preview/\nSitemap: ${SITE}/sitemap.xml\n`)
     },
   }

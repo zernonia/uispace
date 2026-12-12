@@ -4,7 +4,7 @@ import {
   LayoutGrid, Download, Tag, PanelsTopLeft, Box, Sparkles, Wind, Shapes, Sun, Moon, Monitor, Eye, Code, Clock, ArrowDownAZ, FileCode, Braces, Copy, Check,
   Maximize2, ArrowUpRight, SlidersHorizontal, Zap, Layers, Info, Search, Menu, Lock, SquareTerminal, Palette, Blocks, Workflow, Command, Gem, BookOpen,
   ListTree, Accessibility, CircleHelp, Play, Puzzle, ChevronLeft, ChevronRight, FileText, Keyboard, Package, Database, Variable, ListOrdered, ChevronDown, LayoutTemplate, Tablet, Smartphone,
-  RotateCcw, Bot, ChartColumn, LayoutDashboard, Plug, X, Plus, Map as MapIcon,
+  RotateCcw, Bot, ChartColumn, LayoutDashboard, Plug, X, Plus, Map as MapIcon, History,
 } from 'lucide'
 
 type IconNode = [string, Record<string, string | number>][]
@@ -16,7 +16,7 @@ const LUCIDE = {
   palette: Palette, blocks: Blocks, flow: Workflow, command: Command, gem: Gem, docs: BookOpen, sparkles: Sparkles,
   anatomy: ListTree, a11y: Accessibility, faq: CircleHelp, play: Play, puzzle: Puzzle, prev: ChevronLeft, next: ChevronRight, markdown: FileText,
   keyboard: Keyboard, package: Package, attrs: Database, vars: Variable, steps: ListOrdered, chevron: ChevronDown, block: LayoutTemplate, tablet: Tablet, phone: Smartphone,
-  reset: RotateCcw, bot: Bot, chart: ChartColumn, template: LayoutDashboard, plug: Plug, close: X, plus: Plus, map: MapIcon,
+  reset: RotateCcw, bot: Bot, chart: ChartColumn, template: LayoutDashboard, plug: Plug, close: X, plus: Plus, map: MapIcon, history: History,
 } satisfies Record<string, IconNode>
 
 export type IconName = keyof typeof LUCIDE

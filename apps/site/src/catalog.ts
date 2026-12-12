@@ -15,6 +15,8 @@ export interface Entry {
   h?: number
   /** Components: the card picture's size in CSS px (public/shots/<slug>-<scheme>.webp at 2x). */
   pic?: [number, number]
+  /** How many keyboard bindings its docs list. */
+  keys?: number
   /** The anatomy drawing's size (public/anatomy/<slug>.svg), when it has one. */
   anat?: [number, number]
   /** Scenes (open or Pro) a template's sections sit on. */

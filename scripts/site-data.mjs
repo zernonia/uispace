@@ -1,0 +1,65 @@
+// Data for the docs pages, written to apps/site/data and committed (the site's build has no Git):
+// - changelog.json, from Git: one entry per day, with that day's commits as notes (sorted into
+//   New, Improved and Fixed) and the components whose specs first appeared that day;
+// - springs.json, the theme's spring curves and durations, for the Themes page;
+// - skill.json, the agent skill's text (skills/uiverse/SKILL.md), for the Agent skill page.
+// Run `pnpm site-data` after committing.
+import { execFileSync } from 'node:child_process'
+import { writeFileSync, existsSync, readFileSync } from 'node:fs'
+import { join, dirname } from 'node:path'
+import { fileURLToPath } from 'node:url'
+
+const root = join(dirname(fileURLToPath(import.meta.url)), '..')
+const git = (...args) => execFileSync('git', args, { cwd: root, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 })
+
+// Commits that say nothing to someone using uiverse.
+const SKIP = [/^test:/i, /^remove scratch/i, /github actions|\bCI\b/i, /^wip\b/i, /^merge /i, /^chore/i]
+// Commits only about the site's own plumbing or Pro stay, marked, so the page can leave Pro out.
+const kindOf = (s) => (/^(fix|fixes)\b|\bfix(es|ed)?\b/i.test(s) && !/^add\b/i.test(s) ? 'fixed' : /^(add|open|launch|new)\b|\b\d+ (new|more)\b/i.test(s) ? 'new' : 'improved')
+
+const SEP = '\u001f'
+const log = git('log', '--reverse', `--format=%H${SEP}%ad${SEP}%s`, '--date=short', '--name-status', '--diff-filter=AMDR')
+const days = new Map()
+let cur = null
+for (const line of log.split('\n')) {
+  if (line.includes(SEP)) {
+    const [hash, date, subject] = line.split(SEP)
+    cur = { hash, date, subject, added: [] }
+    if (SKIP.some((r) => r.test(subject))) cur.skip = true
+    if (!days.has(date)) days.set(date, [])
+    days.get(date).push(cur)
+  } else if (cur && /^A\tregistry\/(pro\/)?([a-z0-9-]+)\/\2\.spec\.mjs$/.test(line)) {
+    const [, pro, slug] = line.match(/^A\tregistry\/(pro\/)?([a-z0-9-]+)\/\2\.spec\.mjs$/)
+    // Only components that still exist under that name.
+    if (existsSync(join(root, 'registry', pro ? 'pro' : '', slug, `${slug}.spec.mjs`))) cur.added.push({ slug, pro: !!pro })
+  }
+}
+
+const out = [...days.entries()]
+  .sort(([a], [b]) => (a < b ? 1 : -1))
+  .map(([date, commits]) => ({
+    date,
+    notes: commits
+      .filter((c) => !c.skip)
+      .reverse()
+      .map((c) => ({ text: c.subject.replace(/\.$/, ''), kind: c.added.length ? 'new' : kindOf(c.subject), pro: /\bpro\b/i.test(c.subject) && !/\bproduct|prompt|progress/i.test(c.subject), commit: c.hash.slice(0, 7) })),
+    added: commits.flatMap((c) => c.added),
+  }))
+  .filter((d) => d.notes.length || d.added.length)
+
+const file = join(root, 'apps/site/data/changelog.json')
+writeFileSync(file, JSON.stringify(out, null, 1) + '\n')
+console.log(`changelog: ${out.length} days, ${out.reduce((n, d) => n + d.notes.length, 0)} notes, ${out.reduce((n, d) => n + d.added.length, 0)} new components → ${file.replace(root + '/', '')}`)
+
+// The springs, read from the theme's tokens: each one's linear() stops and its duration.
+const tokens = readFileSync(join(root, 'packages/theme/src/tokens.css'), 'utf8')
+const springs = ['snappy', 'bouncy', 'gentle'].map((name) => ({
+  name,
+  stops: tokens.match(new RegExp(`--uv-spring-${name}: linear\\(([^)]*)\\)`))[1].split(',').map(Number),
+  ms: Number(tokens.match(new RegExp(`--uv-spring-${name}-duration: (\\d+)ms`))[1]),
+}))
+writeFileSync(join(root, 'apps/site/data/springs.json'), JSON.stringify(springs) + '\n')
+console.log(`springs: ${springs.map((s) => `${s.name} ${s.ms}ms`).join(', ')}`)
+
+writeFileSync(join(root, 'apps/site/data/skill.json'), JSON.stringify({ text: readFileSync(join(root, 'skills/uiverse/SKILL.md'), 'utf8') }) + '\n')
+console.log('skill: skills/uiverse/SKILL.md')

@@ -677,7 +677,7 @@ function enhance(route: Route) {
   lazyPreviews(view)
   if (route.page === 'detail') enhanceDetail($('.detail', view)!)
   if (route.page === 'browse') enhanceBrowse($('.browse', view)!)
-  if (route.page === 'installation' || route.page === 'ai') enhanceSnippets(view)
+  if (['installation', 'ai', 'introduction', 'themes', 'skill', 'accessibility', 'changelog'].includes(route.page)) enhanceSnippets(view)
   if (route.page === 'preview') {
     const root = $('.preview-page', view)!
     void mountInto($('[data-stage]', root)!, root.dataset.slug!, fw, stageMounts)

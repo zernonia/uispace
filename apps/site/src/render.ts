@@ -3,6 +3,8 @@
 import { KINDS, FRAMEWORK_LABELS, kindOf, type Entry, type Kind, type Doc, type AnatomyNode } from './catalog'
 import { icon, fwMark, FW_DEFS, type IconName } from './icons'
 import { PRO } from '../flags.mjs'
+import { introduction, themes, skill, accessibility, changelog } from './docs-pages'
+import skillData from '../data/skill.json'
 
 export const REPO = 'https://github.com/zernonia/uiverse'
 export const SITE = 'https://uiverse.zernonia.workers.dev'
@@ -15,6 +17,11 @@ export type Route =
   | { page: 'installation' }
   | { page: 'pricing' }
   | { page: 'ai' }
+  | { page: 'introduction' }
+  | { page: 'themes' }
+  | { page: 'skill' }
+  | { page: 'accessibility' }
+  | { page: 'changelog' }
   | { page: 'preview'; slug: string }
   | { page: 'missing' }
 
@@ -39,8 +46,12 @@ export function parse(path: string, search = ''): Route {
   if (parts[0] === 'installation') return { page: 'installation' }
   if (parts[0] === 'pricing' && PRO) return { page: 'pricing' }
   if (parts[0] === 'ai') return { page: 'ai' }
+  if (DOC_PAGES.includes(parts[0] as never)) return { page: parts[0] as (typeof DOC_PAGES)[number] }
   return { page: 'missing' }
 }
+
+/** The Docs pages with no data of their own in the route, by their path segment. */
+export const DOC_PAGES = ['introduction', 'themes', 'skill', 'accessibility', 'changelog'] as const
 
 export const href = {
   browse: (kind?: Kind) => (kind ? `/browse/${kind}/` : '/'),
@@ -62,8 +73,18 @@ export function meta(catalog: Entry[], route: Route) {
       break
     case 'installation':
       return { title: 'Installation | uiverse', description: 'Add uiverse components to a React, Vue, Svelte, Solid, Angular or Web Components project.' }
+    case 'introduction':
+      return { title: 'Introduction | uiverse', description: `What uiverse is: ${count} components, blocks and page templates written once and generated for React, Vue, Svelte, Solid, Angular and Web Components.` }
+    case 'themes':
+      return { title: 'Themes and modes | uiverse', description: 'Light and dark with no script, colour and radius tokens, spring motion tokens, and restyling any part with data-slot and cascade layers.' }
+    case 'skill':
+      return { title: 'Agent skill | uiverse', description: 'A SKILL.md that teaches Claude Code and other agents to find, add and restyle uiverse components in your framework.' }
+    case 'accessibility':
+      return { title: 'Accessibility | uiverse', description: 'Keyboard maps, visible focus, ARIA roles, reduced motion and contrast in both schemes, for every uiverse component.' }
+    case 'changelog':
+      return { title: 'Changelog | uiverse', description: 'What changed in uiverse, day by day, with every new component shown the day it arrived.' }
     case 'ai':
-      return { title: 'AI and MCP | uiverse', description: 'Add uiverse components with your AI coding agent: a remote MCP server, Copy for AI on every page, a shadcn-compatible registry and llms.txt.' }
+      return { title: 'Using with AI | uiverse', description: 'Add uiverse components with your AI coding agent: a remote MCP server, Copy for AI on every page, a shadcn-compatible registry and llms.txt.' }
     case 'pricing':
       return { title: 'Pricing | uiverse', description: 'Free MIT core; Pro adds 90 WebGL and Three.js scenes and 40 page templates built on them, for $99 once.' }
     case 'missing':
@@ -133,12 +154,20 @@ export function sidebar(catalog: Entry[], route: Route) {
   </label>
   <div class="side-fw"><span>Framework</span>${fwSwitch()}</div>
   <nav class="side-nav" aria-label="Site">
-    <p class="side-heading">Documentation</p>
-    ${doc('Browse', '/', route.page === 'browse' && !route.kind && !route.q, 'browse')}
-    ${doc('Installation', '/installation/', route.page === 'installation', 'terminal')}
-    ${doc('AI and MCP', '/ai/', route.page === 'ai', 'bot')}
-    ${PRO ? doc('Pricing', '/pricing/', route.page === 'pricing', 'pricing') : ''}
-    <p class="side-heading">uiverse</p>
+    <ui-collapsible class="side-docs" default-open data-open>
+      <ui-collapsible-trigger><button type="button" class="side-docs-head" aria-expanded="true"><span>Docs</span>${icon('chevron')}</button></ui-collapsible-trigger>
+      <ui-collapsible-panel><div class="side-docs-items">
+        ${doc('Introduction', '/introduction/', route.page === 'introduction', 'info')}
+        ${doc('Installation', '/installation/', route.page === 'installation', 'install')}
+        ${doc('Themes and modes', '/themes/', route.page === 'themes', 'palette')}
+        ${doc('Using with AI', '/ai/', route.page === 'ai', 'sparkles')}
+        ${doc('Agent skill', '/skill/', route.page === 'skill', 'browse')}
+        ${doc('Accessibility', '/accessibility/', route.page === 'accessibility', 'a11y')}
+        ${doc('Changelog', '/changelog/', route.page === 'changelog', 'history')}
+        ${PRO ? doc('Pricing', '/pricing/', route.page === 'pricing', 'pricing') : ''}
+      </div></ui-collapsible-panel>
+    </ui-collapsible>
+    <p class="side-heading">Components</p>
     ${groups}
   </nav>
   <div class="side-bottom">
@@ -545,7 +574,7 @@ export function ai() {
     <div class="ai-msg agent"><b>Agent</b><p>Added <code>components/uiverse/pricing-slider.vue</code>, installed <code>@uiverse/core</code>, <code>@uiverse/theme</code> and <code>animejs</code>, and placed it under the features section with your three tiers.</p></div>
   </div>`
   return `<div class="page doc ai-page">
-    <header class="page-head"><h1>AI and MCP</h1><p class="lede">Your coding agent can find any uiverse component, block or template and add it to your project in the right framework, without you copying a thing.</p></header>
+    <header class="page-head"><h1>Using with AI</h1><p class="lede">Your coding agent can find any uiverse component, block or template and add it to your project in the right framework, without you copying a thing.</p></header>
     <figure class="doc-figure">${flow}</figure>
     <ol class="steps">
       <li><span class="step-n">1</span><div><h2>${icon('plug')}Connect the MCP server</h2><p>It is remote: nothing to install. Add it to your agent once.</p>
@@ -553,6 +582,7 @@ export function ai() {
       <li><span class="step-n">2</span><div><h2>${icon('bot')}Ask for what you want</h2><p>The server gives the agent three tools: <code>search_components</code>, <code>get_component</code> (files, packages, usage, props and events for your framework) and <code>get_setup</code>.</p>${chat}</div></li>
       <li><span class="step-n">3</span><div><h2>${icon('copy')}Or copy a prompt</h2><p>Every page has a <b>Copy for AI</b> button. It copies a prompt with the component’s file, install command and usage in the framework you picked, ready to paste into any chat. If you changed props in Customize, the usage matches.</p></div></li>
     </ol>
+    <a class="dp-banner" href="/skill/">${icon('sparkles')}<span><b>Teach your agent uiverse</b><small>Add the uiverse skill so Claude Code and other agents reach for these components on their own.</small></span>${icon('arrow')}</a>
     <h2 class="doc-h2">${icon('package')}Registry and docs for tools</h2>
     <div class="ai-cards">
       <div class="ai-card"><b>shadcn CLI</b><p>React components and blocks are also shadcn registry items.</p>${codeBlock(`npx shadcn@latest add ${SITE}/r/pricing-slider.json`, 'terminal')}</div>
@@ -605,6 +635,11 @@ export function page(catalog: Entry[], route: Route, doc?: Doc) {
     case 'installation': return installation()
     case 'pricing': return pricing(catalog)
     case 'ai': return ai()
+    case 'introduction': return introduction(catalog)
+    case 'themes': return themes()
+    case 'skill': return skill(skillData.text)
+    case 'accessibility': return accessibility(catalog)
+    case 'changelog': return changelog(catalog)
     case 'preview': return preview(catalog, route.slug)
     default: return missing()
   }

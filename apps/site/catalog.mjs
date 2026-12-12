@@ -83,6 +83,10 @@ export async function buildCatalog() {
   // Anatomy drawings (scripts/anatomy.mjs): each one's size, so the page can reserve it.
   const drawings = existsSync(join(here, 'public/anatomy/index.json')) ? JSON.parse(readFileSync(join(here, 'public/anatomy/index.json'), 'utf8')) : {}
   for (const e of list) if (drawings[e.slug]) e.anat = [drawings[e.slug].w, drawings[e.slug].h]
+  // Keyboard maps (registry/docs): how many bindings each component documents, for the
+  // Accessibility page.
+  const written = (await import(pathToFileURL(join(root, 'registry/docs/index.mjs')).href + `?t=${Date.now()}`)).default
+  for (const e of list) if (written[e.slug]?.keys?.length) e.keys = written[e.slug].keys.length
   // Without Pro on the site, every Pro entry (scenes and the templates on them) stays out of the
   // pages, search, registry, llms.txt and sitemap.
   return PRO ? list : list.filter((e) => !e.pro)

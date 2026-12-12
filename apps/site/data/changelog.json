@@ -1,0 +1,2102 @@
+[
+ {
+  "date": "2026-12-12",
+  "notes": [
+   {
+    "text": "Selected states share one tinted fill (--uv-selected-bg) and drop their outlines",
+    "kind": "improved",
+    "pro": false,
+    "commit": "3b3a4ad"
+   },
+   {
+    "text": "Active states: tinted fill only, no ring",
+    "kind": "improved",
+    "pro": false,
+    "commit": "010942d"
+   },
+   {
+    "text": "Active states without left bars: filled pills and rings for routes, sidebar and TOC, a dot for agenda events, a raised card for scroll steps",
+    "kind": "improved",
+    "pro": false,
+    "commit": "ca07126"
+   },
+   {
+    "text": "Maps and canvas demos fill the stage edge to edge; map tooltips flip below near the top instead of clipping",
+    "kind": "improved",
+    "pro": false,
+    "commit": "537fb3c"
+   },
+   {
+    "text": "Maps: choropleth, flow, globe and dot maps (d3-geo) and tile, route and cluster maps (MapLibre)",
+    "kind": "new",
+    "pro": false,
+    "commit": "b206bae"
+   },
+   {
+    "text": "Card pictures show overlays open: dialogs, menus, popovers, tooltip, sheet",
+    "kind": "improved",
+    "pro": false,
+    "commit": "eedb9f4"
+   },
+   {
+    "text": "Cards show a picture of each component instead of squeezing a live one",
+    "kind": "improved",
+    "pro": false,
+    "commit": "3e3ea31"
+   }
+  ],
+  "added": [
+   {
+    "slug": "choropleth-map",
+    "pro": false
+   },
+   {
+    "slug": "cluster-map",
+    "pro": false
+   },
+   {
+    "slug": "dot-map",
+    "pro": false
+   },
+   {
+    "slug": "flow-map",
+    "pro": false
+   },
+   {
+    "slug": "globe-map",
+    "pro": false
+   },
+   {
+    "slug": "route-map",
+    "pro": false
+   },
+   {
+    "slug": "tile-map",
+    "pro": false
+   }
+  ]
+ },
+ {
+  "date": "2026-12-11",
+  "notes": [
+   {
+    "text": "Add canvas components after popular React libraries",
+    "kind": "new",
+    "pro": false,
+    "commit": "2f93fd5"
+   },
+   {
+    "text": "Flow canvas demo fills the stage and refits when the canvas is resized",
+    "kind": "improved",
+    "pro": false,
+    "commit": "3eb7460"
+   },
+   {
+    "text": "Add the flow canvas, a React Flow-like node editor; fix treemap tooltip and page shifts",
+    "kind": "new",
+    "pro": false,
+    "commit": "2477e8d"
+   },
+   {
+    "text": "Keep the sidebar between pages instead of re-rendering it",
+    "kind": "improved",
+    "pro": false,
+    "commit": "af75cf5"
+   },
+   {
+    "text": "Fix treemap and sunburst, add brush area chart and category pages in the sidebar",
+    "kind": "new",
+    "pro": false,
+    "commit": "b723574"
+   },
+   {
+    "text": "Add 30 more composed blocks and 8 new charts",
+    "kind": "new",
+    "pro": false,
+    "commit": "9769e87"
+   },
+   {
+    "text": "30 composed blocks built from uiverse components",
+    "kind": "new",
+    "pro": false,
+    "commit": "c010d8a"
+   },
+   {
+    "text": "Site: code keywords and tags take the framework's colour",
+    "kind": "improved",
+    "pro": false,
+    "commit": "5ba8498"
+   },
+   {
+    "text": "Blossom picker: closing leaves only the centre",
+    "kind": "improved",
+    "pro": false,
+    "commit": "80a76b2"
+   },
+   {
+    "text": "Blossom picker: transparent inside the rim",
+    "kind": "improved",
+    "pro": false,
+    "commit": "a8b81ba"
+   },
+   {
+    "text": "Blossom picker folds from its centre; accordion lines only between items",
+    "kind": "improved",
+    "pro": false,
+    "commit": "bda27fc"
+   },
+   {
+    "text": "Blossom picker and ratio slider",
+    "kind": "new",
+    "pro": false,
+    "commit": "c3c8af1"
+   },
+   {
+    "text": "Unsplash photos in blocks and templates",
+    "kind": "improved",
+    "pro": false,
+    "commit": "29ddc5e"
+   },
+   {
+    "text": "Photos from Unsplash in the motion and UI demos",
+    "kind": "improved",
+    "pro": false,
+    "commit": "9a28697"
+   },
+   {
+    "text": "Emoji picker: search, sliding category tabs, arrow keys, preview and recent picks",
+    "kind": "new",
+    "pro": false,
+    "commit": "0d4c458"
+   },
+   {
+    "text": "Weather card: flat icons for the sky and each hour; video player: a flat poster and a solid control bar",
+    "kind": "improved",
+    "pro": false,
+    "commit": "3a61c22"
+   },
+   {
+    "text": "Bar and column chart bars keep their gradient",
+    "kind": "improved",
+    "pro": false,
+    "commit": "d17b589"
+   },
+   {
+    "text": "More demos for every component, and no more gradients",
+    "kind": "improved",
+    "pro": false,
+    "commit": "8de974f"
+   },
+   {
+    "text": "Anatomy: the root highlights too; hovering the drawing lights the smallest part under the pointer",
+    "kind": "improved",
+    "pro": false,
+    "commit": "760112e"
+   },
+   {
+    "text": "Fix demos (colour picker, combobox chips, avatar, weather card, password checklist) and clearer anatomy drawings",
+    "kind": "fixed",
+    "pro": false,
+    "commit": "8a1978f"
+   },
+   {
+    "text": "Anatomy: pre-drawn SVG wireframes with clear labels, no live mount",
+    "kind": "improved",
+    "pro": false,
+    "commit": "00d0749"
+   },
+   {
+    "text": "Site: anatomy map, the live component with its parts labelled",
+    "kind": "improved",
+    "pro": false,
+    "commit": "c756f32"
+   },
+   {
+    "text": "shadcn: install uiverse with the shadcn, shadcn-vue and shadcn-svelte CLIs",
+    "kind": "improved",
+    "pro": false,
+    "commit": "91f0c50"
+   },
+   {
+    "text": "Site: the framework is picked in the sidebar only",
+    "kind": "improved",
+    "pro": false,
+    "commit": "bbb808a"
+   },
+   {
+    "text": "Site: crosshair corner marks, as on the hero tiles",
+    "kind": "improved",
+    "pro": false,
+    "commit": "569bece"
+   },
+   {
+    "text": "Site: corner brackets that follow the radius instead of square marks",
+    "kind": "improved",
+    "pro": false,
+    "commit": "efe6e5a"
+   },
+   {
+    "text": "Site: crop marks on all four corners of cards, the stage and demos",
+    "kind": "improved",
+    "pro": false,
+    "commit": "a457235"
+   }
+  ],
+  "added": [
+   {
+    "slug": "emoji-picker",
+    "pro": false
+   },
+   {
+    "slug": "blossom-picker",
+    "pro": false
+   },
+   {
+    "slug": "ratio-slider",
+    "pro": false
+   },
+   {
+    "slug": "ai-chat",
+    "pro": false
+   },
+   {
+    "slug": "ai-research",
+    "pro": false
+   },
+   {
+    "slug": "calendar-planner",
+    "pro": false
+   },
+   {
+    "slug": "collab-doc",
+    "pro": false
+   },
+   {
+    "slug": "color-studio",
+    "pro": false
+   },
+   {
+    "slug": "dashboard-contributions",
+    "pro": false
+   },
+   {
+    "slug": "dashboard-deploys",
+    "pro": false
+   },
+   {
+    "slug": "dashboard-funnel",
+    "pro": false
+   },
+   {
+    "slug": "dashboard-goals",
+    "pro": false
+   },
+   {
+    "slug": "dashboard-overview",
+    "pro": false
+   },
+   {
+    "slug": "dashboard-uptime",
+    "pro": false
+   },
+   {
+    "slug": "dev-explorer",
+    "pro": false
+   },
+   {
+    "slug": "dev-incident",
+    "pro": false
+   },
+   {
+    "slug": "dev-playground",
+    "pro": false
+   },
+   {
+    "slug": "dev-review",
+    "pro": false
+   },
+   {
+    "slug": "file-manager",
+    "pro": false
+   },
+   {
+    "slug": "gallery-coverflow",
+    "pro": false
+   },
+   {
+    "slug": "kanban-board",
+    "pro": false
+   },
+   {
+    "slug": "notification-center",
+    "pro": false
+   },
+   {
+    "slug": "onboarding-setup",
+    "pro": false
+   },
+   {
+    "slug": "podcast-player",
+    "pro": false
+   },
+   {
+    "slug": "product-reviews",
+    "pro": false
+   },
+   {
+    "slug": "settings-appearance",
+    "pro": false
+   },
+   {
+    "slug": "settings-developer",
+    "pro": false
+   },
+   {
+    "slug": "settings-security",
+    "pro": false
+   },
+   {
+    "slug": "settings-team",
+    "pro": false
+   },
+   {
+    "slug": "shop-cart",
+    "pro": false
+   },
+   {
+    "slug": "social-post",
+    "pro": false
+   },
+   {
+    "slug": "ticket-checkout",
+    "pro": false
+   },
+   {
+    "slug": "weather-board",
+    "pro": false
+   },
+   {
+    "slug": "activity-feed",
+    "pro": false
+   },
+   {
+    "slug": "activity-rings",
+    "pro": false
+   },
+   {
+    "slug": "api-explorer",
+    "pro": false
+   },
+   {
+    "slug": "app-launcher",
+    "pro": false
+   },
+   {
+    "slug": "box-plot-chart",
+    "pro": false
+   },
+   {
+    "slug": "budget-planner",
+    "pro": false
+   },
+   {
+    "slug": "candlestick-chart",
+    "pro": false
+   },
+   {
+    "slug": "composed-chart",
+    "pro": false
+   },
+   {
+    "slug": "deals-pipeline",
+    "pro": false
+   },
+   {
+    "slug": "docs-navigator",
+    "pro": false
+   },
+   {
+    "slug": "features-limelight",
+    "pro": false
+   },
+   {
+    "slug": "feedback-form",
+    "pro": false
+   },
+   {
+    "slug": "focus-session",
+    "pro": false
+   },
+   {
+    "slug": "habit-tracker",
+    "pro": false
+   },
+   {
+    "slug": "hero-typewriter",
+    "pro": false
+   },
+   {
+    "slug": "integration-hub",
+    "pro": false
+   },
+   {
+    "slug": "invoice-card",
+    "pro": false
+   },
+   {
+    "slug": "launch-countdown",
+    "pro": false
+   },
+   {
+    "slug": "music-discover",
+    "pro": false
+   },
+   {
+    "slug": "orders-table",
+    "pro": false
+   },
+   {
+    "slug": "photo-grid",
+    "pro": false
+   },
+   {
+    "slug": "pricing-dial",
+    "pro": false
+   },
+   {
+    "slug": "project-team",
+    "pro": false
+   },
+   {
+    "slug": "pyramid-chart",
+    "pro": false
+   },
+   {
+    "slug": "range-area-chart",
+    "pro": false
+   },
+   {
+    "slug": "release-checklist",
+    "pro": false
+   },
+   {
+    "slug": "revenue-mix",
+    "pro": false
+   },
+   {
+    "slug": "roadmap-vote",
+    "pro": false
+   },
+   {
+    "slug": "sales-leaderboard",
+    "pro": false
+   },
+   {
+    "slug": "shortcuts-panel",
+    "pro": false
+   },
+   {
+    "slug": "sign-contract",
+    "pro": false
+   },
+   {
+    "slug": "site-preview",
+    "pro": false
+   },
+   {
+    "slug": "sunburst-chart",
+    "pro": false
+   },
+   {
+    "slug": "support-chat",
+    "pro": false
+   },
+   {
+    "slug": "team-skills",
+    "pro": false
+   },
+   {
+    "slug": "treemap-chart",
+    "pro": false
+   },
+   {
+    "slug": "video-course",
+    "pro": false
+   },
+   {
+    "slug": "waterfall-chart",
+    "pro": false
+   },
+   {
+    "slug": "brush-area-chart",
+    "pro": false
+   },
+   {
+    "slug": "flow-canvas",
+    "pro": false
+   },
+   {
+    "slug": "grid-layout",
+    "pro": false
+   },
+   {
+    "slug": "photo-cropper",
+    "pro": false
+   },
+   {
+    "slug": "sketch-canvas",
+    "pro": false
+   },
+   {
+    "slug": "transform-box",
+    "pro": false
+   },
+   {
+    "slug": "zoom-pan",
+    "pro": false
+   }
+  ]
+ },
+ {
+  "date": "2026-12-10",
+  "notes": [
+   {
+    "text": "Site: remembered choices in cookies, applied before first paint",
+    "kind": "improved",
+    "pro": false,
+    "commit": "4f5f16a"
+   },
+   {
+    "text": "Site: drafting marks from the hero across the site",
+    "kind": "improved",
+    "pro": false,
+    "commit": "44738e3"
+   },
+   {
+    "text": "Home hero: the framework tiles pick the framework",
+    "kind": "improved",
+    "pro": false,
+    "commit": "38c2c06"
+   },
+   {
+    "text": "Home: animated hero, six framework tiles that build in around the headline",
+    "kind": "improved",
+    "pro": false,
+    "commit": "c3284f9"
+   },
+   {
+    "text": "Demos: relative time buttons get their own row; room above tool rows",
+    "kind": "improved",
+    "pro": false,
+    "commit": "2418fa0"
+   },
+   {
+    "text": "Demos: more space between a component and the buttons that drive it",
+    "kind": "improved",
+    "pro": false,
+    "commit": "7f105b8"
+   },
+   {
+    "text": "Demos: give cycling Amicro demos clear space above their button",
+    "kind": "improved",
+    "pro": false,
+    "commit": "562e804"
+   },
+   {
+    "text": "Site: drop the duplicate framework selector; fix card previews on scene pages",
+    "kind": "fixed",
+    "pro": false,
+    "commit": "205424c"
+   },
+   {
+    "text": "Site: headline \"Every component, every framework\"",
+    "kind": "improved",
+    "pro": false,
+    "commit": "3512dbf"
+   },
+   {
+    "text": "Add Loader: 134 loading styles ported from Amicro",
+    "kind": "new",
+    "pro": false,
+    "commit": "a7afe28"
+   },
+   {
+    "text": "Site: fix the desktop preview overflowing its column; new headline",
+    "kind": "fixed",
+    "pro": false,
+    "commit": "59a7ec9"
+   },
+   {
+    "text": "Site: keep the chosen framework in a cookie",
+    "kind": "improved",
+    "pro": false,
+    "commit": "4e3797f"
+   },
+   {
+    "text": "Fix inverted icons, framework select width, layout shift; grayscale cards",
+    "kind": "fixed",
+    "pro": false,
+    "commit": "47db246"
+   },
+   {
+    "text": "Open 20 scenes as @uiverse/scenes (MIT); free 8 shader templates",
+    "kind": "new",
+    "pro": false,
+    "commit": "610b883"
+   },
+   {
+    "text": "Launch the site without Pro, behind one switch",
+    "kind": "new",
+    "pro": true,
+    "commit": "4708400"
+   },
+   {
+    "text": "Site review fixes: layout, scrolling, contrast and copy",
+    "kind": "fixed",
+    "pro": false,
+    "commit": "04b1ae8"
+   },
+   {
+    "text": "Add 20 more Pro templates on shader scenes",
+    "kind": "new",
+    "pro": true,
+    "commit": "c12b168"
+   }
+  ],
+  "added": [
+   {
+    "slug": "loader",
+    "pro": false
+   }
+  ]
+ },
+ {
+  "date": "2026-12-09",
+  "notes": [
+   {
+    "text": "Add 20 Pro templates on live shader backdrops",
+    "kind": "new",
+    "pro": true,
+    "commit": "0988a82"
+   },
+   {
+    "text": "Pro: 20 composed Three.js scenes",
+    "kind": "new",
+    "pro": true,
+    "commit": "4b9167e"
+   },
+   {
+    "text": "Pro: 20 new Three.js scenes",
+    "kind": "new",
+    "pro": true,
+    "commit": "5e554a7"
+   },
+   {
+    "text": "Blocks: 30 new page sections; UI: CSS, docs and tests for the fourth set",
+    "kind": "new",
+    "pro": false,
+    "commit": "78d10f3"
+   },
+   {
+    "text": "UI: 30 new components (notifications, commits, deploys, commerce, dev tools)",
+    "kind": "new",
+    "pro": false,
+    "commit": "d55d8f0"
+   },
+   {
+    "text": "Site: framework select shows every logo in its own colours",
+    "kind": "improved",
+    "pro": false,
+    "commit": "95f6cbd"
+   },
+   {
+    "text": "Site: built from uiverse's own primitives; real-size demos on phones",
+    "kind": "improved",
+    "pro": false,
+    "commit": "8ef3728"
+   },
+   {
+    "text": "Site: full-width sheet, toaster and lightbox previews; animated sidebar groups",
+    "kind": "improved",
+    "pro": false,
+    "commit": "4b45af0"
+   },
+   {
+    "text": "Site: block and template cards framed like a window, thin blocks in a mock page",
+    "kind": "improved",
+    "pro": false,
+    "commit": "ec24be7"
+   },
+   {
+    "text": "Site: live cards fill the card on phones",
+    "kind": "improved",
+    "pro": false,
+    "commit": "9edcc00"
+   },
+   {
+    "text": "Site: block and template cards are screenshots",
+    "kind": "improved",
+    "pro": false,
+    "commit": "b0b3e4d"
+   },
+   {
+    "text": "Site: a $' in page content no longer breaks the prerendered page",
+    "kind": "improved",
+    "pro": false,
+    "commit": "1d89522"
+   },
+   {
+    "text": "Site: scale block and template previews with transforms, not zoom",
+    "kind": "improved",
+    "pro": false,
+    "commit": "6e2d79d"
+   },
+   {
+    "text": "Tests: gesture and motion timings run first, one file at a time; the rest in parallel",
+    "kind": "improved",
+    "pro": false,
+    "commit": "a199627"
+   },
+   {
+    "text": "Mobile: a top bar with search and menu, a real drawer, no sideways scroll, blocks at phone width",
+    "kind": "improved",
+    "pro": false,
+    "commit": "6640035"
+   },
+   {
+    "text": "Tests on Vitest 5.1: run only what a change affects (--changed, --since-last-run)",
+    "kind": "improved",
+    "pro": false,
+    "commit": "2e97378"
+   },
+   {
+    "text": "Demo copy: a real-sounding brand instead of Acme",
+    "kind": "improved",
+    "pro": false,
+    "commit": "e32c875"
+   },
+   {
+    "text": "Tests follow the richer tabs example; README on demo scenes and fitted cards",
+    "kind": "improved",
+    "pro": false,
+    "commit": "d01f037"
+   },
+   {
+    "text": "Block cards fit what they draw: short blocks fill the card, tall ones show their top",
+    "kind": "improved",
+    "pro": false,
+    "commit": "6722826"
+   },
+   {
+    "text": "Richer previews: primitives pick UI SDK's fuller examples, components and charts shown in context",
+    "kind": "improved",
+    "pro": false,
+    "commit": "c07cf82"
+   },
+   {
+    "text": "Fix the site build: escape backticks in the template intro",
+    "kind": "fixed",
+    "pro": false,
+    "commit": "c4a2e82"
+   },
+   {
+    "text": "README: product blocks, dashboard blocks, art-directed templates, Edit props and the site-wide theme",
+    "kind": "improved",
+    "pro": false,
+    "commit": "3a790ba"
+   },
+   {
+    "text": "Templates redesigned as art-directed products, plus an analytics dashboard template",
+    "kind": "improved",
+    "pro": false,
+    "commit": "b9b3bdb"
+   },
+   {
+    "text": "Product blocks: a hero with the real app in it, a feature showcase with sliding screens, a bento of live interface fragments",
+    "kind": "new",
+    "pro": false,
+    "commit": "57fea2f"
+   },
+   {
+    "text": "Card previews fit their example; fix hidden date and token inputs, squeezed steps",
+    "kind": "fixed",
+    "pro": false,
+    "commit": "2a29fb9"
+   },
+   {
+    "text": "Fix the KPI docs string",
+    "kind": "fixed",
+    "pro": false,
+    "commit": "313930d"
+   },
+   {
+    "text": "Dashboard blocks (KPIs, revenue, traffic), global theme customizer, props panel with list editors, kebab-case anatomy everywhere",
+    "kind": "new",
+    "pro": false,
+    "commit": "b7165f5"
+   },
+   {
+    "text": "Add 11 charts, a Charts section, and finish Customize, templates and AI docs",
+    "kind": "new",
+    "pro": false,
+    "commit": "9f01ce6"
+   }
+  ],
+  "added": [
+   {
+    "slug": "area-chart",
+    "pro": false
+   },
+   {
+    "slug": "bar-list",
+    "pro": false
+   },
+   {
+    "slug": "column-chart",
+    "pro": false
+   },
+   {
+    "slug": "funnel-chart",
+    "pro": false
+   },
+   {
+    "slug": "gauge-chart",
+    "pro": false
+   },
+   {
+    "slug": "heatmap-chart",
+    "pro": false
+   },
+   {
+    "slug": "pie-chart",
+    "pro": false
+   },
+   {
+    "slug": "radar-chart",
+    "pro": false
+   },
+   {
+    "slug": "radial-bar-chart",
+    "pro": false
+   },
+   {
+    "slug": "scatter-chart",
+    "pro": false
+   },
+   {
+    "slug": "sparkline",
+    "pro": false
+   },
+   {
+    "slug": "dashboard-kpis",
+    "pro": false
+   },
+   {
+    "slug": "dashboard-revenue",
+    "pro": false
+   },
+   {
+    "slug": "dashboard-traffic",
+    "pro": false
+   },
+   {
+    "slug": "bento-product",
+    "pro": false
+   },
+   {
+    "slug": "features-showcase",
+    "pro": false
+   },
+   {
+    "slug": "hero-product",
+    "pro": false
+   },
+   {
+    "slug": "agenda",
+    "pro": false
+   },
+   {
+    "slug": "api-key",
+    "pro": false
+   },
+   {
+    "slug": "browser-tabs",
+    "pro": false
+   },
+   {
+    "slug": "color-palette",
+    "pro": false
+   },
+   {
+    "slug": "comment-thread",
+    "pro": false
+   },
+   {
+    "slug": "commit-list",
+    "pro": false
+   },
+   {
+    "slug": "deploy-pipeline",
+    "pro": false
+   },
+   {
+    "slug": "diff-viewer",
+    "pro": false
+   },
+   {
+    "slug": "event-ticket",
+    "pro": false
+   },
+   {
+    "slug": "file-upload",
+    "pro": false
+   },
+   {
+    "slug": "invite-form",
+    "pro": false
+   },
+   {
+    "slug": "json-viewer",
+    "pro": false
+   },
+   {
+    "slug": "live-cursors",
+    "pro": false
+   },
+   {
+    "slug": "log-viewer",
+    "pro": false
+   },
+   {
+    "slug": "member-list",
+    "pro": false
+   },
+   {
+    "slug": "notification-bell",
+    "pro": false
+   },
+   {
+    "slug": "notification-list",
+    "pro": false
+   },
+   {
+    "slug": "onboarding-checklist",
+    "pro": false
+   },
+   {
+    "slug": "order-summary",
+    "pro": false
+   },
+   {
+    "slug": "password-strength",
+    "pro": false
+   },
+   {
+    "slug": "product-card",
+    "pro": false
+   },
+   {
+    "slug": "rating-summary",
+    "pro": false
+   },
+   {
+    "slug": "reaction-bar",
+    "pro": false
+   },
+   {
+    "slug": "settings-list",
+    "pro": false
+   },
+   {
+    "slug": "shortcut-list",
+    "pro": false
+   },
+   {
+    "slug": "stat-card",
+    "pro": false
+   },
+   {
+    "slug": "uptime-bars",
+    "pro": false
+   },
+   {
+    "slug": "usage-meter",
+    "pro": false
+   },
+   {
+    "slug": "video-player",
+    "pro": false
+   },
+   {
+    "slug": "weather-card",
+    "pro": false
+   },
+   {
+    "slug": "blog-featured",
+    "pro": false
+   },
+   {
+    "slug": "careers-list",
+    "pro": false
+   },
+   {
+    "slug": "case-study",
+    "pro": false
+   },
+   {
+    "slug": "checkout-summary",
+    "pro": false
+   },
+   {
+    "slug": "contact-split",
+    "pro": false
+   },
+   {
+    "slug": "cta-download",
+    "pro": false
+   },
+   {
+    "slug": "dashboard-activity",
+    "pro": false
+   },
+   {
+    "slug": "dashboard-orders",
+    "pro": false
+   },
+   {
+    "slug": "events-list",
+    "pro": false
+   },
+   {
+    "slug": "features-compare",
+    "pro": false
+   },
+   {
+    "slug": "features-list",
+    "pro": false
+   },
+   {
+    "slug": "features-scroll",
+    "pro": false
+   },
+   {
+    "slug": "footer-newsletter",
+    "pro": false
+   },
+   {
+    "slug": "hero-app",
+    "pro": false
+   },
+   {
+    "slug": "hero-search",
+    "pro": false
+   },
+   {
+    "slug": "hero-waitlist",
+    "pro": false
+   },
+   {
+    "slug": "inbox-split",
+    "pro": false
+   },
+   {
+    "slug": "navbar-mega",
+    "pro": false
+   },
+   {
+    "slug": "onboarding-welcome",
+    "pro": false
+   },
+   {
+    "slug": "podcast-episodes",
+    "pro": false
+   },
+   {
+    "slug": "pricing-single",
+    "pro": false
+   },
+   {
+    "slug": "product-detail",
+    "pro": false
+   },
+   {
+    "slug": "product-grid",
+    "pro": false
+   },
+   {
+    "slug": "resource-library",
+    "pro": false
+   },
+   {
+    "slug": "reviews-summary",
+    "pro": false
+   },
+   {
+    "slug": "settings-billing",
+    "pro": false
+   },
+   {
+    "slug": "settings-notifications",
+    "pro": false
+   },
+   {
+    "slug": "settings-profile",
+    "pro": false
+   },
+   {
+    "slug": "status-page",
+    "pro": false
+   },
+   {
+    "slug": "team-members",
+    "pro": false
+   },
+   {
+    "slug": "bird-flock",
+    "pro": true
+   },
+   {
+    "slug": "cloth-flag",
+    "pro": true
+   },
+   {
+    "slug": "gel-button",
+    "pro": true
+   },
+   {
+    "slug": "glass-cubes",
+    "pro": true
+   },
+   {
+    "slug": "horizon-sun",
+    "pro": true
+   },
+   {
+    "slug": "isometric-city",
+    "pro": true
+   },
+   {
+    "slug": "jelly-cube",
+    "pro": true
+   },
+   {
+    "slug": "jellyfish",
+    "pro": true
+   },
+   {
+    "slug": "neon-rings",
+    "pro": true
+   },
+   {
+    "slug": "point-wave",
+    "pro": true
+   },
+   {
+    "slug": "ringed-planet",
+    "pro": true
+   },
+   {
+    "slug": "shatter-sphere",
+    "pro": true
+   },
+   {
+    "slug": "snow-globe",
+    "pro": true
+   },
+   {
+    "slug": "sound-sphere",
+    "pro": true
+   },
+   {
+    "slug": "tornado",
+    "pro": true
+   },
+   {
+    "slug": "arcade-button",
+    "pro": true
+   },
+   {
+    "slug": "card-fan",
+    "pro": true
+   },
+   {
+    "slug": "coin-flip",
+    "pro": true
+   },
+   {
+    "slug": "desk-lamp",
+    "pro": true
+   },
+   {
+    "slug": "dice-roll",
+    "pro": true
+   },
+   {
+    "slug": "gear-train",
+    "pro": true
+   },
+   {
+    "slug": "hourglass",
+    "pro": true
+   },
+   {
+    "slug": "keycaps",
+    "pro": true
+   },
+   {
+    "slug": "lava-lamp",
+    "pro": true
+   },
+   {
+    "slug": "lighthouse",
+    "pro": true
+   },
+   {
+    "slug": "neon-sign",
+    "pro": true
+   },
+   {
+    "slug": "origami-crane",
+    "pro": true
+   },
+   {
+    "slug": "orrery",
+    "pro": true
+   },
+   {
+    "slug": "paper-boat",
+    "pro": true
+   },
+   {
+    "slug": "pendulum-wave",
+    "pro": true
+   },
+   {
+    "slug": "puzzle-cube",
+    "pro": true
+   },
+   {
+    "slug": "retro-tv",
+    "pro": true
+   },
+   {
+    "slug": "torii-dusk",
+    "pro": true
+   },
+   {
+    "slug": "vinyl-player",
+    "pro": true
+   },
+   {
+    "slug": "voxel-text",
+    "pro": true
+   }
+  ]
+ },
+ {
+  "date": "2026-12-08",
+  "notes": [
+   {
+    "text": "Customize panel, page templates, Copy for AI, MCP server and registry (checkpoint)",
+    "kind": "improved",
+    "pro": false,
+    "commit": "074c7dc"
+   },
+   {
+    "text": "Add 20 blocks: heroes, features, stats, testimonials, pricing, FAQ, CTA, blog, changelog, integrations, banners, 404, sign-up",
+    "kind": "new",
+    "pro": false,
+    "commit": "59417e9"
+   },
+   {
+    "text": "Batch 3 components, blocks, motion and focus system, accessibility pass",
+    "kind": "new",
+    "pro": false,
+    "commit": "519c231"
+   },
+   {
+    "text": "Full docs on every component page",
+    "kind": "improved",
+    "pro": false,
+    "commit": "dacdeda"
+   },
+   {
+    "text": "Use official brand marks (Simple Icons, CC0) for the six frameworks",
+    "kind": "improved",
+    "pro": false,
+    "commit": "4522a15"
+   },
+   {
+    "text": "Add 20 more UI components; matching framework icons; ray-traced black hole",
+    "kind": "new",
+    "pro": false,
+    "commit": "e9d026d"
+   },
+   {
+    "text": "Site: framework colour drives the demos and the logo; grey framework marks",
+    "kind": "improved",
+    "pro": false,
+    "commit": "ecf3dcb"
+   },
+   {
+    "text": "Site: icons throughout",
+    "kind": "improved",
+    "pro": false,
+    "commit": "cf9577c"
+   },
+   {
+    "text": "Site: accent colour follows the chosen framework",
+    "kind": "improved",
+    "pro": false,
+    "commit": "cfff0ac"
+   },
+   {
+    "text": "Site: framework dropdown, accent colour for tree, selection and buttons",
+    "kind": "improved",
+    "pro": false,
+    "commit": "813c1e7"
+   },
+   {
+    "text": "Site: Geist type, stone dark theme, site-wide framework switch",
+    "kind": "improved",
+    "pro": false,
+    "commit": "d8a0faf"
+   },
+   {
+    "text": "Site: rebuild as a docs-style component library (ThreeUI-like layout)",
+    "kind": "improved",
+    "pro": false,
+    "commit": "4d233fd"
+   },
+   {
+    "text": "UI components, batch 1: 20 shadcn-style components in six frameworks",
+    "kind": "new",
+    "pro": false,
+    "commit": "9ce40b5"
+   },
+   {
+    "text": "Pro: 20 more Three.js shader components (50 Pro in total)",
+    "kind": "new",
+    "pro": true,
+    "commit": "d50a262"
+   },
+   {
+    "text": "Site: wrangler deploy builds the site first",
+    "kind": "improved",
+    "pro": false,
+    "commit": "c5c8917"
+   },
+   {
+    "text": "Site: landing page + gallery, deployable to Cloudflare",
+    "kind": "improved",
+    "pro": false,
+    "commit": "6d8f079"
+   },
+   {
+    "text": "Pro: rework silk, crystal and liquid chrome",
+    "kind": "improved",
+    "pro": true,
+    "commit": "7947ed1"
+   },
+   {
+    "text": "Pro: 20 Three.js shader components, one shared WebGL context",
+    "kind": "new",
+    "pro": true,
+    "commit": "138258b"
+   },
+   {
+    "text": "Add twenty components: progress ring, typewriter, scramble text, ripple, theme toggle, avatar stack, shine border, steps, todo check, compare slider, expanding search, sortable list, hover preview, flip clock, radial menu, and Pro wave lines, orb, halftone, cursor trail, starfield",
+    "kind": "new",
+    "pro": false,
+    "commit": "bbc633d"
+   },
+   {
+    "text": "Add ten components: magnetic, tilt card, text reveal, marquee, pill tabs, spotlight, coverflow, confetti, and Pro metaballs and dot field",
+    "kind": "new",
+    "pro": true,
+    "commit": "92b964b"
+   },
+   {
+    "text": "Add Pro WebGL components: aurora, particle text, globe",
+    "kind": "new",
+    "pro": true,
+    "commit": "d90f6a6"
+   },
+   {
+    "text": "Swipe deck: cards stay centred under rapid undo and throws",
+    "kind": "improved",
+    "pro": false,
+    "commit": "f186920"
+   }
+  ],
+  "added": [
+   {
+    "slug": "globe",
+    "pro": true
+   },
+   {
+    "slug": "particle-text",
+    "pro": true
+   },
+   {
+    "slug": "confetti",
+    "pro": false
+   },
+   {
+    "slug": "coverflow",
+    "pro": false
+   },
+   {
+    "slug": "magnetic",
+    "pro": false
+   },
+   {
+    "slug": "marquee",
+    "pro": false
+   },
+   {
+    "slug": "pill-tabs",
+    "pro": false
+   },
+   {
+    "slug": "metaballs",
+    "pro": true
+   },
+   {
+    "slug": "spotlight",
+    "pro": false
+   },
+   {
+    "slug": "text-reveal",
+    "pro": false
+   },
+   {
+    "slug": "tilt-card",
+    "pro": false
+   },
+   {
+    "slug": "avatar-stack",
+    "pro": false
+   },
+   {
+    "slug": "compare-slider",
+    "pro": false
+   },
+   {
+    "slug": "expanding-search",
+    "pro": false
+   },
+   {
+    "slug": "flip-clock",
+    "pro": false
+   },
+   {
+    "slug": "hover-preview",
+    "pro": false
+   },
+   {
+    "slug": "cursor-trail",
+    "pro": true
+   },
+   {
+    "slug": "orb",
+    "pro": true
+   },
+   {
+    "slug": "progress-ring",
+    "pro": false
+   },
+   {
+    "slug": "radial-menu",
+    "pro": false
+   },
+   {
+    "slug": "ripple",
+    "pro": false
+   },
+   {
+    "slug": "scramble-text",
+    "pro": false
+   },
+   {
+    "slug": "shine-border",
+    "pro": false
+   },
+   {
+    "slug": "sortable-list",
+    "pro": false
+   },
+   {
+    "slug": "steps",
+    "pro": false
+   },
+   {
+    "slug": "theme-toggle",
+    "pro": false
+   },
+   {
+    "slug": "todo-check",
+    "pro": false
+   },
+   {
+    "slug": "typewriter",
+    "pro": false
+   },
+   {
+    "slug": "breathing-sphere",
+    "pro": true
+   },
+   {
+    "slug": "caustics",
+    "pro": true
+   },
+   {
+    "slug": "crystal",
+    "pro": true
+   },
+   {
+    "slug": "dna-helix",
+    "pro": true
+   },
+   {
+    "slug": "glass-blob",
+    "pro": true
+   },
+   {
+    "slug": "hologram-card",
+    "pro": true
+   },
+   {
+    "slug": "ink-smoke",
+    "pro": true
+   },
+   {
+    "slug": "iridescent-knot",
+    "pro": true
+   },
+   {
+    "slug": "kaleidoscope",
+    "pro": true
+   },
+   {
+    "slug": "liquid-chrome",
+    "pro": true
+   },
+   {
+    "slug": "particle-morph",
+    "pro": true
+   },
+   {
+    "slug": "plasma",
+    "pro": true
+   },
+   {
+    "slug": "synth-terrain",
+    "pro": true
+   },
+   {
+    "slug": "voronoi",
+    "pro": true
+   },
+   {
+    "slug": "warp-tunnel",
+    "pro": true
+   },
+   {
+    "slug": "bar-field",
+    "pro": true
+   },
+   {
+    "slug": "black-hole",
+    "pro": true
+   },
+   {
+    "slug": "code-rain",
+    "pro": true
+   },
+   {
+    "slug": "dither-gradient",
+    "pro": true
+   },
+   {
+    "slug": "ferrofluid",
+    "pro": true
+   },
+   {
+    "slug": "flames",
+    "pro": true
+   },
+   {
+    "slug": "god-rays",
+    "pro": true
+   },
+   {
+    "slug": "hex-grid",
+    "pro": true
+   },
+   {
+    "slug": "julia-fractal",
+    "pro": true
+   },
+   {
+    "slug": "light-ribbons",
+    "pro": true
+   },
+   {
+    "slug": "low-poly-planet",
+    "pro": true
+   },
+   {
+    "slug": "ocean",
+    "pro": true
+   },
+   {
+    "slug": "plasma-ball",
+    "pro": true
+   },
+   {
+    "slug": "rain-glass",
+    "pro": true
+   },
+   {
+    "slug": "truchet",
+    "pro": true
+   },
+   {
+    "slug": "alert",
+    "pro": false
+   },
+   {
+    "slug": "announcement",
+    "pro": false
+   },
+   {
+    "slug": "aspect-ratio",
+    "pro": false
+   },
+   {
+    "slug": "badge",
+    "pro": false
+   },
+   {
+    "slug": "breadcrumb",
+    "pro": false
+   },
+   {
+    "slug": "button-group",
+    "pro": false
+   },
+   {
+    "slug": "card",
+    "pro": false
+   },
+   {
+    "slug": "clipboard",
+    "pro": false
+   },
+   {
+    "slug": "context-menu",
+    "pro": false
+   },
+   {
+    "slug": "data-table",
+    "pro": false
+   },
+   {
+    "slug": "empty",
+    "pro": false
+   },
+   {
+    "slug": "item",
+    "pro": false
+   },
+   {
+    "slug": "kbd",
+    "pro": false
+   },
+   {
+    "slug": "native-select",
+    "pro": false
+   },
+   {
+    "slug": "prose",
+    "pro": false
+   },
+   {
+    "slug": "qr-code",
+    "pro": false
+   },
+   {
+    "slug": "relative-time",
+    "pro": false
+   },
+   {
+    "slug": "skeleton",
+    "pro": false
+   },
+   {
+    "slug": "spinner",
+    "pro": false
+   },
+   {
+    "slug": "status",
+    "pro": false
+   },
+   {
+    "slug": "angle-slider",
+    "pro": false
+   },
+   {
+    "slug": "animated-tooltip",
+    "pro": false
+   },
+   {
+    "slug": "chat",
+    "pro": false
+   },
+   {
+    "slug": "code-block",
+    "pro": false
+   },
+   {
+    "slug": "credit-card",
+    "pro": false
+   },
+   {
+    "slug": "data-list",
+    "pro": false
+   },
+   {
+    "slug": "editable",
+    "pro": false
+   },
+   {
+    "slug": "file-tree",
+    "pro": false
+   },
+   {
+    "slug": "image-zoom",
+    "pro": false
+   },
+   {
+    "slug": "input-group",
+    "pro": false
+   },
+   {
+    "slug": "kanban",
+    "pro": false
+   },
+   {
+    "slug": "limelight-nav",
+    "pro": false
+   },
+   {
+    "slug": "mini-calendar",
+    "pro": false
+   },
+   {
+    "slug": "pin-list",
+    "pro": false
+   },
+   {
+    "slug": "signature-pad",
+    "pro": false
+   },
+   {
+    "slug": "terminal",
+    "pro": false
+   },
+   {
+    "slug": "timer",
+    "pro": false
+   },
+   {
+    "slug": "toc",
+    "pro": false
+   },
+   {
+    "slug": "toggle-group",
+    "pro": false
+   },
+   {
+    "slug": "tour",
+    "pro": false
+   },
+   {
+    "slug": "animated-beam",
+    "pro": false
+   },
+   {
+    "slug": "audio-player",
+    "pro": false
+   },
+   {
+    "slug": "bar-chart",
+    "pro": false
+   },
+   {
+    "slug": "contact-form",
+    "pro": false
+   },
+   {
+    "slug": "cta-email",
+    "pro": false
+   },
+   {
+    "slug": "device-frame",
+    "pro": false
+   },
+   {
+    "slug": "donut-chart",
+    "pro": false
+   },
+   {
+    "slug": "faq-split",
+    "pro": false
+   },
+   {
+    "slug": "features-bento",
+    "pro": false
+   },
+   {
+    "slug": "features-grid",
+    "pro": false
+   },
+   {
+    "slug": "footer-columns",
+    "pro": false
+   },
+   {
+    "slug": "hero-centered",
+    "pro": false
+   },
+   {
+    "slug": "hero-split",
+    "pro": false
+   },
+   {
+    "slug": "line-chart",
+    "pro": false
+   },
+   {
+    "slug": "login-card",
+    "pro": false
+   },
+   {
+    "slug": "logos-cycle",
+    "pro": false
+   },
+   {
+    "slug": "navbar",
+    "pro": false
+   },
+   {
+    "slug": "pricing-compare",
+    "pro": false
+   },
+   {
+    "slug": "pricing-toggle",
+    "pro": false
+   },
+   {
+    "slug": "prompt-input",
+    "pro": false
+   },
+   {
+    "slug": "reasoning",
+    "pro": false
+   },
+   {
+    "slug": "sidebar",
+    "pro": false
+   },
+   {
+    "slug": "sources",
+    "pro": false
+   },
+   {
+    "slug": "stats-counters",
+    "pro": false
+   },
+   {
+    "slug": "team-grid",
+    "pro": false
+   },
+   {
+    "slug": "testimonials-marquee",
+    "pro": false
+   },
+   {
+    "slug": "banner-announcement",
+    "pro": false
+   },
+   {
+    "slug": "blog-grid",
+    "pro": false
+   },
+   {
+    "slug": "changelog-timeline",
+    "pro": false
+   },
+   {
+    "slug": "cookie-consent",
+    "pro": false
+   },
+   {
+    "slug": "cta-banner",
+    "pro": false
+   },
+   {
+    "slug": "cta-countdown",
+    "pro": false
+   },
+   {
+    "slug": "faq-search",
+    "pro": false
+   },
+   {
+    "slug": "features-alternating",
+    "pro": false
+   },
+   {
+    "slug": "features-steps",
+    "pro": false
+   },
+   {
+    "slug": "features-tabs",
+    "pro": false
+   },
+   {
+    "slug": "hero-rotating",
+    "pro": false
+   },
+   {
+    "slug": "hero-terminal",
+    "pro": false
+   },
+   {
+    "slug": "integrations-grid",
+    "pro": false
+   },
+   {
+    "slug": "logos-marquee",
+    "pro": false
+   },
+   {
+    "slug": "not-found",
+    "pro": false
+   },
+   {
+    "slug": "pricing-slider",
+    "pro": false
+   },
+   {
+    "slug": "signup-steps",
+    "pro": false
+   },
+   {
+    "slug": "stats-cards",
+    "pro": false
+   },
+   {
+    "slug": "testimonials-carousel",
+    "pro": false
+   },
+   {
+    "slug": "testimonials-grid",
+    "pro": false
+   }
+  ]
+ },
+ {
+  "date": "2026-12-07",
+  "notes": [
+   {
+    "text": "Lightbox: no pop when closing",
+    "kind": "improved",
+    "pro": false,
+    "commit": "63db997"
+   },
+   {
+    "text": "Lightbox closes without a pause and keeps its corners; dock follows the pointer smoothly",
+    "kind": "improved",
+    "pro": false,
+    "commit": "003e9f2"
+   },
+   {
+    "text": "Add number ticker, dock and toaster, generated for all six frameworks",
+    "kind": "new",
+    "pro": false,
+    "commit": "f03a045"
+   },
+   {
+    "text": "Add sheet and lightbox, generated for all six frameworks",
+    "kind": "new",
+    "pro": false,
+    "commit": "eae00e8"
+   },
+   {
+    "text": "Theme: fix command search row, calendar header, vertical tabs, dark switch thumb, colour area corners",
+    "kind": "fixed",
+    "pro": false,
+    "commit": "6e87731"
+   },
+   {
+    "text": "Theme: smooth accordion open/close; keep thrown swipe deck cards from overflowing",
+    "kind": "improved",
+    "pro": false,
+    "commit": "07daa08"
+   },
+   {
+    "text": "Generate components from one spec into six frameworks; start with the swipe deck",
+    "kind": "new",
+    "pro": false,
+    "commit": "05eb287"
+   },
+   {
+    "text": "Gallery: switch frameworks with #fw= as well as ?fw=",
+    "kind": "improved",
+    "pro": false,
+    "commit": "c36e043"
+   },
+   {
+    "text": "Add @uiverse/theme and a 55-component gallery in all six frameworks",
+    "kind": "new",
+    "pro": false,
+    "commit": "6599ec1"
+   },
+   {
+    "text": "Foundations: core, six framework adapters, playground and browser tests",
+    "kind": "improved",
+    "pro": false,
+    "commit": "494ce27"
+   }
+  ],
+  "added": [
+   {
+    "slug": "swipe-deck",
+    "pro": false
+   },
+   {
+    "slug": "lightbox",
+    "pro": false
+   },
+   {
+    "slug": "sheet",
+    "pro": false
+   },
+   {
+    "slug": "dock",
+    "pro": false
+   },
+   {
+    "slug": "number-ticker",
+    "pro": false
+   },
+   {
+    "slug": "toaster",
+    "pro": false
+   }
+  ]
+ }
+]
