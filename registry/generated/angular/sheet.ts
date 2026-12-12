@@ -12,7 +12,7 @@ import { createSheet } from '@uiverse/core/sheet'
   template: `
     <div data-slot="sheet" [attr.data-snap]="state().snap">
       <div data-slot="sheet-backdrop"></div>
-      <div data-slot="sheet-panel" role="dialog" aria-modal="false">
+      <div data-slot="sheet-panel" role="dialog" aria-modal="false" aria-label="Sheet">
         <div data-slot="sheet-handle" aria-hidden="true"></div>
         <div data-slot="sheet-content" data-sheet-scroll>
           <ng-content>

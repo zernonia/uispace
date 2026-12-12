@@ -39,7 +39,7 @@ onBeforeUnmount(() => {
         <button type="button" :aria-pressed="state.split ? 'true' : 'false'" @click="controller.setModeTo('split')">Split</button>
       </div>
     </header>
-    <div data-slot="diff-viewer-body">
+    <div data-slot="diff-viewer-body" role="region" aria-label="Changes" tabindex="0">
       <div v-for="r in state.rows" :key="r.id" data-slot="diff-viewer-line">
         <template v-if="r.fold">
           <button type="button" data-slot="diff-viewer-fold" @click="controller.unfold(r.at)">{{ r.text }}</button>

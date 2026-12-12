@@ -46,7 +46,7 @@ export class ShortcutListElement extends HTMLElement {
     const n2list = keyed(n2, (g: any) => g.id, (g: any) => {
       const n3 = document.createElement('section')
       n3.setAttribute('data-slot', "shortcut-list-group")
-      const n4 = document.createElement('h4')
+      const n4 = document.createElement('h3')
       const n5 = document.createTextNode('')
       n4.append(n5)
       n3.append(n4)

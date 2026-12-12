@@ -46,7 +46,7 @@
       <button type="button" aria-pressed={view.split ? 'true' : 'false'} onclick={() => controller.setModeTo('split')}>Split</button>
     </div>
   </header>
-  <div data-slot="diff-viewer-body">
+  <div data-slot="diff-viewer-body" role="region" aria-label="Changes" tabindex="0">
     {#each view.rows as r (r.id)}
       <div data-slot="diff-viewer-line">
         {#if r.fold}

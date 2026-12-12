@@ -45,7 +45,7 @@
   })
 </script>
 
-<figure data-slot="cluster-map" role="group" bind:this={root} aria-label={view.summary} data-ready={view.ready ? '' : undefined}>
+<div data-slot="cluster-map" role="group" bind:this={root} aria-label={view.summary} data-ready={view.ready ? '' : undefined}>
   <div data-slot="cluster-map-canvas"></div>
   <figcaption data-slot="cluster-map-legend">
     <p><b>{view.count}</b><small>{view.label}</small></p>
@@ -83,4 +83,4 @@
   {#if view.attribution}
     <small data-slot="cluster-map-attribution">{view.attribution}</small>
   {/if}
-</figure>
+</div>

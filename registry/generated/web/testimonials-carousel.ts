@@ -66,7 +66,7 @@ export class TestimonialsCarouselElement extends HTMLElement {
     n5.setAttribute('data-slot', "testimonials-carousel-stage")
     const n6 = document.createComment('each')
     const n6list = keyed(n6, (q: any) => q.id, (q: any) => {
-      const n7 = document.createElement('figure')
+      const n7 = document.createElement('div')
       n7.setAttribute('data-slot', "testimonials-carousel-slide")
       n7.setAttribute('role', "group")
       n7.setAttribute('aria-roledescription', "slide")

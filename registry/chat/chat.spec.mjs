@@ -13,7 +13,7 @@ export default defineComponent({
   slots: [],
   mount: 'root',
   template: el('div', { 'data-slot': 'chat', ref: 'root' }, [
-    el('div', { 'data-slot': 'chat-list', role: 'log', 'aria-live': 'polite' }, [
+    el('div', { 'data-slot': 'chat-list', role: 'log', 'aria-live': 'polite', 'aria-label': 'Messages', tabindex: '0' }, [
       each('row', 'state.rows', 'row.id',
         el('div', { 'data-slot': 'chat-message', ':data-from': 'row.from', ':data-first': "row.first ? '' : undefined", ':data-last': "row.last ? '' : undefined" }, [
           el('span', { 'data-slot': 'chat-bubble' }, [text('row.text')]),

@@ -38,9 +38,10 @@ export function MiniCalendar(props: MiniCalendarProps) {
       </div>
       <div data-slot="mini-calendar-days">
         {state.days.map((day) => (
-          <button key={day.iso} type="button" data-slot="mini-calendar-day" data-iso={day.iso} aria-label={day.label} aria-pressed={day.selected ? 'true' : 'false'} data-today={day.today ? '' : undefined} onClick={() => controller.select(day.iso)}>
-            <span data-slot="mini-calendar-weekday">{day.weekday}</span>
-            <span data-slot="mini-calendar-date">{day.day}</span>
+          <button key={day.iso} type="button" data-slot="mini-calendar-day" data-iso={day.iso} aria-pressed={day.selected ? 'true' : 'false'} data-today={day.today ? '' : undefined} onClick={() => controller.select(day.iso)}>
+            <span data-slot="mini-calendar-weekday" aria-hidden="true">{day.weekday}</span>
+            <span data-slot="mini-calendar-date" aria-hidden="true">{day.day}</span>
+            <span data-slot="sr-only">{day.label}</span>
           </button>
         ))}
       </div>

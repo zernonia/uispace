@@ -302,7 +302,8 @@
     border: 0;
     border: 1px solid var(--uv-chart-surface, var(--uv-raised));
     border-radius: 0;
-    background: var(--c);
+    /* A shade deeper in light mode so white labels keep 4.5:1 on the lighter palette tints. */
+    background: light-dark(color-mix(in oklab, var(--c) 80%, black), var(--c));
     color: light-dark(white, color-mix(in oklab, black 80%, var(--c)));
     font: inherit;
     text-align: left;
@@ -339,7 +340,6 @@
     }
 
     & [data-slot="treemap-chart-value"] {
-      opacity: 0.82;
       font-size: 0.6875rem;
       font-variant-numeric: tabular-nums;
       white-space: nowrap;
@@ -349,7 +349,7 @@
       margin-top: auto;
       padding: 2px 7px;
       border-radius: 999px;
-      background: color-mix(in oklab, currentColor 14%, transparent);
+      background: color-mix(in oklab, black 14%, transparent);
       font-size: 0.6875rem;
       font-weight: 500;
       white-space: nowrap;
@@ -1637,12 +1637,13 @@
       border-inline: 1px solid color-mix(in oklab, white 70%, transparent);
     }
 
+    /* Beside the window, not inside it (a slider can't hold other sliders): placed by its edges. */
     &[data-edge="start"] {
-      left: 0;
+      left: var(--left);
     }
 
     &[data-edge="end"] {
-      left: 100%;
+      left: calc(var(--left) + var(--width));
     }
 
     &:hover,

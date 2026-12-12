@@ -39,7 +39,7 @@ export function Kanban(props: KanbanProps) {
             <div data-slot="kanban-cards">
               <For each={column$().cards} keyed={(card: any) => card.id}>
                 {(card$: () => any) => (
-                  <div data-slot="kanban-card" tabindex="0" role="button" data-id={card$().id} aria-label={card$().title} data-dragging={state().dragging === card$().id ? '' : undefined} data-lifted={state().lifted === card$().id ? '' : undefined} aria-pressed={state().lifted === card$().id ? 'true' : 'false'}>
+                  <div data-slot="kanban-card" tabindex="0" role="button" data-id={card$().id} data-dragging={state().dragging === card$().id ? '' : undefined} data-lifted={state().lifted === card$().id ? '' : undefined} aria-pressed={state().lifted === card$().id ? 'true' : 'false'}>
                     <span data-slot="kanban-card-title">{card$().title}</span>
                     <Show when={card$().tag}>
                       <span data-slot="kanban-card-tag">{card$().tag ?? ''}</span>

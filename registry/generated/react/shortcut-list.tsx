@@ -26,7 +26,7 @@ export function ShortcutList(props: ShortcutListProps) {
       <input type="search" data-slot="shortcut-list-search" placeholder={state.placeholder} aria-label={state.placeholder} />
       {state.groups.map((g) => (
         <section key={g.id} data-slot="shortcut-list-group">
-          <h4>{g.label}</h4>
+          <h3>{g.label}</h3>
           <ul>
             {g.items.map((it) => (
               <li key={it.id} data-slot="shortcut-list-item" style={{ '--i': it.i } as CSSProperties}>

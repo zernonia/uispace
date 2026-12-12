@@ -21,7 +21,7 @@ export default defineComponent({
     ]),
     el('ul', { 'data-slot': 'team-grid-list' }, [
       each('m', 'state.members', 'm.id', el('li', { 'data-slot': 'team-grid-card', '--member-color': 'm.color' }, [
-        el('button', { type: 'button', 'data-slot': 'team-grid-inner', ':aria-label': "m.name + ', ' + m.role + '. ' + m.bio" }, [
+        el('button', { type: 'button', 'data-slot': 'team-grid-inner' }, [
           el('div', { 'data-slot': 'team-grid-front' }, [
             el('span', { 'data-slot': 'team-grid-avatar', 'aria-hidden': 'true' }, [when('m.avatar', el('img', { 'data-slot': 'team-grid-image', ':src': 'm.avatar', alt: '', draggable: 'false', decoding: 'async' })), text('m.initials')]),
             el('b', {}, [text('m.name')]),

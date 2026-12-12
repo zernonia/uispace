@@ -148,15 +148,20 @@ export class CaseStudyElement extends HTMLElement {
       const n30 = document.createTextNode('')
       n27.append(n30)
       n26.append(n27)
+      const n31 = document.createElement('span')
+      n31.setAttribute('data-slot', "sr-only")
+      const n32 = document.createTextNode('')
+      n31.append(n32)
+      n26.append(n31)
       n23.append(n26)
       const update = (next: any) => {
         m = next
         n23.style.setProperty('--i', text(m.i))
         n23.style.setProperty('--n', text(m.n))
         n25.data = text(m.label)
-        attr(n26, 'aria-label', m.spoken)
         n28.data = text(m.prefix)
         n30.data = text(m.suffix)
+        n32.data = text(m.spoken)
       }
       update(m)
       return { node: n23, update }

@@ -22,7 +22,7 @@ export default defineComponent({
   template: el('article', { 'data-slot': 'stat-card', ref: 'root', ':data-visible': "state.visible ? '' : undefined", ':data-tone': 'state.tone' }, [
     el('p', { 'data-slot': 'stat-card-label' }, [text('state.label')]),
     el('p', { 'data-slot': 'stat-card-value' }, [text('state.display')]),
-    el('p', { 'data-slot': 'stat-card-delta', ':data-dir': 'state.dir', ':aria-label': 'state.deltaText' }, [el('b', { 'aria-hidden': 'true' }, [text('state.delta')]), el('span', { 'aria-hidden': 'true' }, [text('state.period')])]),
+    el('p', { 'data-slot': 'stat-card-delta', ':data-dir': 'state.dir' }, [el('b', { 'aria-hidden': 'true' }, [text('state.delta')]), el('span', { 'aria-hidden': 'true' }, [text('state.period')]), el('span', { 'data-slot': 'sr-only' }, [text('state.deltaText')])]),
     el('svg', { 'data-slot': 'stat-card-spark', viewBox: '0 0 100 40', preserveAspectRatio: 'none', 'aria-hidden': 'true' }, [
       el('path', { 'data-slot': 'stat-card-area', ':d': 'state.area' }),
       el('path', { 'data-slot': 'stat-card-line', ':d': 'state.line', pathLength: '1' }),

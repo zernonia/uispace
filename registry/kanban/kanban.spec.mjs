@@ -18,7 +18,7 @@ export default defineComponent({
         ]),
         el('div', { 'data-slot': 'kanban-cards' }, [
           each('card', 'column.cards', 'card.id',
-            el('div', { 'data-slot': 'kanban-card', tabindex: '0', role: 'button', ':data-id': 'card.id', ':aria-label': 'card.title', ':data-dragging': "state.dragging === card.id ? '' : undefined", ':data-lifted': "state.lifted === card.id ? '' : undefined", ':aria-pressed': "state.lifted === card.id ? 'true' : 'false'" }, [
+            el('div', { 'data-slot': 'kanban-card', tabindex: '0', role: 'button', ':data-id': 'card.id', ':data-dragging': "state.dragging === card.id ? '' : undefined", ':data-lifted': "state.lifted === card.id ? '' : undefined", ':aria-pressed': "state.lifted === card.id ? 'true' : 'false'" }, [
               el('span', { 'data-slot': 'kanban-card-title' }, [text('card.title')]),
               when('card.tag', el('span', { 'data-slot': 'kanban-card-tag' }, [text("card.tag ?? ''")])),
             ])),

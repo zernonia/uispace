@@ -97,11 +97,11 @@ export class DashboardFunnelElement extends HTMLElement {
       const n12 = document.createElement('dd')
       const n13 = document.createTextNode('')
       n12.append(n13)
-      n9.append(n12)
       const n14 = document.createElement('small')
       const n15 = document.createTextNode('')
       n14.append(n15)
-      n9.append(n14)
+      n12.append(n14)
+      n9.append(n12)
       const update = (next: any) => {
         f = next
         n11.data = text(f.label)

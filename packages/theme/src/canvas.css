@@ -58,7 +58,7 @@
 
     &[aria-pressed="true"] {
       background: var(--uv-selected-bg);
-      color: var(--ui-primary);
+      color: var(--uv-primary-ink);
     }
 
     &:focus-visible {
@@ -412,7 +412,7 @@
 
     &[aria-checked="true"] {
       background: var(--uv-selected-bg);
-      color: var(--ui-primary);
+      color: var(--uv-primary-ink);
       font-weight: 600;
     }
   }
@@ -646,7 +646,7 @@
     cursor: move;
 
     &[data-kind="rect"] {
-      background: var(--c, var(--ui-muted));
+      background: light-dark(color-mix(in oklab, var(--c, var(--ui-muted)) 84%, black), color-mix(in oklab, var(--c, var(--ui-muted)) 60%, black));
       color: white;
     }
 

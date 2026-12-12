@@ -20,14 +20,14 @@ export default defineComponent({
       each('t', 'state.tabs', 't.id', el('button', { type: 'button', role: 'tab', ':aria-selected': "t.on ? 'true' : 'false'", '@click': 'controller.tab(t.id)' }, [text('t.label')])),
       el('span', { 'data-slot': 'resource-library-pill', 'aria-hidden': 'true' }),
     ]),
-    el('ul', { 'data-slot': 'resource-library-grid', role: 'tabpanel' }, [
+    el('div', { 'data-slot': 'resource-library-panel', role: 'tabpanel' }, [el('ul', { 'data-slot': 'resource-library-grid' }, [
       each('r', 'state.cards', 'r.key', el('li', { 'data-slot': 'resource-library-card', '--hue': 'r.hue', '--i': 'r.i', ':data-kind': 'r.kindId' }, [
         el('div', { 'data-slot': 'resource-library-art', 'aria-hidden': 'true' }, [when('r.image', el('img', { 'data-slot': 'resource-library-image', ':src': 'r.image', alt: '', draggable: 'false', decoding: 'async' })), el('i')]),
         el('small', {}, [text('r.kind'), ' · ', text('r.meta')]),
         el('h3', {}, [el('button', { type: 'button', '@click': 'controller.open(r.id)' }, [text('r.title')])]),
         el('p', {}, [text('r.text')]),
       ])),
-    ]),
+    ])]),
   ]),
   demo: { imports: ['resources'], props: { heading: "'Learn motion, one piece at a time'", subheading: "'Guides, recorded workshops and starter templates from the team.'", resources: 'resources' }, events: { open: '`Opened ${e.id}`' } },
 })

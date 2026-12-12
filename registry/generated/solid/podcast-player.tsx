@@ -68,9 +68,10 @@ export function PodcastPlayer(props: PodcastPlayerProps) {
           <For each={state().list} keyed={(e: any) => e.id}>
             {(e$: () => any) => (
               <li>
-                <button type="button" aria-current={e$().on ? 'true' : undefined} aria-label={e$().label} onClick={() => controller.pick(e$().id)}>
+                <button type="button" aria-current={e$().on ? 'true' : undefined} onClick={() => controller.pick(e$().id)}>
                   <span aria-hidden="true">{e$().number}</span>
-                  <span><b>{e$().title}</b><small>{e$().meta}</small></span>
+                  <span data-slot="sr-only">{e$().label}</span>
+                  <span aria-hidden="true"><b>{e$().title}</b><small>{e$().meta}</small></span>
                 </button>
               </li>
             )}

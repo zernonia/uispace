@@ -37,7 +37,7 @@
   </header>
   {#each view.days as d (d.id)}
     <div data-slot="commit-list-day">
-      <h4>Commits on {d.label}</h4>
+      <h3>Commits on {d.label}</h3>
       <ol>
         {#each d.commits as c (c.id)}
           <li data-slot="commit-list-commit" data-checks={c.checks} style:--i={c.i}>
@@ -64,7 +64,7 @@
               </p>
             </div>
             <span data-slot="commit-list-checks" role="img" aria-label={c.checksText}></span>
-            <button type="button" data-slot="commit-list-sha" data-copied={c.copied ? '' : undefined} aria-label={'Copy ' + c.sha} onclick={() => controller.copy(c.sha)}>{c.copyLabel}</button>
+            <button type="button" data-slot="commit-list-sha" data-copied={c.copied ? '' : undefined} aria-label={c.copyLabel + ', copy SHA ' + c.sha} onclick={() => controller.copy(c.sha)}>{c.copyLabel}</button>
           </li>
         {/each}
       </ol>

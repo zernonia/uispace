@@ -21,10 +21,11 @@ import { createReviewsSummary, type Review } from '@uiverse/core/blocks/reviews-
         <ul data-slot="reviews-summary-bars">
           @for (b of state().bars; track b.id) {
             <li>
-              <button type="button" [attr.aria-pressed]="b.on ? 'true' : 'false'" [attr.aria-label]="b.label" (click)="controller.filter(b.s)" [style.--pct]="b.pct" [style.--i]="b.i">
-                <span>{{ b.s }} ★</span>
+              <button type="button" [attr.aria-pressed]="b.on ? 'true' : 'false'" (click)="controller.filter(b.s)" [style.--pct]="b.pct" [style.--i]="b.i">
+                <span aria-hidden="true">{{ b.s }} ★</span>
                 <i aria-hidden="true"></i>
-                <small>{{ b.n }}</small>
+                <small aria-hidden="true">{{ b.n }}</small>
+                <span data-slot="sr-only">{{ b.label }}</span>
               </button>
             </li>
           }

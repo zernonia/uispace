@@ -28,17 +28,19 @@
 </script>
 
 <div data-slot="browser-tabs" bind:this={root}>
-  <div data-slot="browser-tabs-strip" role="tablist" aria-label="Tabs">
+  <div data-slot="browser-tabs-strip">
     <span data-slot="browser-tabs-lights" aria-hidden="true"><i></i><i></i><i></i></span>
-    {#each view.tabs as t (t.id)}
-      <div data-slot="browser-tabs-tab" data-active={t.on ? '' : undefined} style:--hue={t.hue} style:--i={t.i}>
-        <button type="button" role="tab" aria-selected={t.on ? 'true' : 'false'} onclick={() => controller.select(t.id)}>
-          <span data-slot="browser-tabs-icon" aria-hidden="true">{t.initial}</span>
-          <span data-slot="browser-tabs-title">{t.title}</span>
-        </button>
-        <button type="button" data-slot="browser-tabs-close" aria-label={t.closeLabel} onclick={() => controller.close(t.id)}>×</button>
-      </div>
-    {/each}
+    <div data-slot="browser-tabs-list" role="tablist" aria-label="Tabs">
+      {#each view.tabs as t (t.id)}
+        <div data-slot="browser-tabs-tab" role="presentation" data-id={t.id} data-active={t.on ? '' : undefined} style:--hue={t.hue} style:--i={t.i}>
+          <button type="button" role="tab" aria-keyshortcuts="Delete" aria-selected={t.on ? 'true' : 'false'} tabindex={t.on ? 0 : -1} onclick={() => controller.select(t.id)}>
+            <span data-slot="browser-tabs-icon" aria-hidden="true">{t.initial}</span>
+            <span data-slot="browser-tabs-title">{t.title}</span>
+          </button>
+          <button type="button" data-slot="browser-tabs-close" tabindex="-1" aria-hidden="true" onclick={() => controller.close(t.id)}>×</button>
+        </div>
+      {/each}
+    </div>
     <button type="button" data-slot="browser-tabs-new" aria-label="New tab" onclick={() => controller.open()}>+</button>
   </div>
   <div data-slot="browser-tabs-bar"><span data-slot="browser-tabs-url">{view.url}</span></div>

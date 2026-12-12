@@ -14,7 +14,7 @@ import { createShortcutList, type ShortcutGroup } from '@uiverse/core/shortcut-l
       <input type="search" data-slot="shortcut-list-search" [attr.placeholder]="state().placeholder" [attr.aria-label]="state().placeholder" />
       @for (g of state().groups; track g.id) {
         <section data-slot="shortcut-list-group">
-          <h4>{{ g.label }}</h4>
+          <h3>{{ g.label }}</h3>
           <ul>
             @for (it of g.items; track it.id) {
               <li data-slot="shortcut-list-item" [style.--i]="it.i">

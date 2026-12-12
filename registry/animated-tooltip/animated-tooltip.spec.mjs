@@ -11,9 +11,10 @@ export default defineComponent({
   mount: 'root',
   template: el('div', { 'data-slot': 'animated-tooltip', ref: 'root' }, [
     each('person', 'state.items', 'person.id',
-      el('button', { type: 'button', 'data-slot': 'animated-tooltip-item', ':data-id': 'person.id', ':aria-label': "person.name + ', ' + person.role", '--person-color': 'person.color', '@focus': 'controller.focusItem(person.id)', '@blur': 'controller.focusItem(null)' }, [
+      el('button', { type: 'button', 'data-slot': 'animated-tooltip-item', ':data-id': 'person.id', '--person-color': 'person.color', '@focus': 'controller.focusItem(person.id)', '@blur': 'controller.focusItem(null)' }, [
         when('person.image', el('img', { 'data-slot': 'animated-tooltip-image', ':src': 'person.image', alt: '', draggable: 'false', decoding: 'async' })),
-        text('person.initials'),
+        el('span', { 'aria-hidden': 'true' }, [text('person.initials')]),
+        el('span', { 'data-slot': 'sr-only' }, [text("person.name + ', ' + person.role")]),
         when('state.hovered === person.id',
           el('span', { 'data-slot': 'animated-tooltip-card', role: 'tooltip' }, [
             el('b', {}, [text('person.name')]),

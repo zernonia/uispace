@@ -39,7 +39,7 @@ export function TestimonialsCarousel(props: TestimonialsCarouselProps) {
       <div data-slot="testimonials-carousel-stage" aria-live={state().live}>
         <For each={state().items} keyed={(q: any) => q.id}>
           {(q$: () => any) => (
-            <figure data-slot="testimonials-carousel-slide" role="group" aria-roledescription="slide" aria-label={q$().label} data-active={q$().active ? '' : undefined}>
+            <div data-slot="testimonials-carousel-slide" role="group" aria-roledescription="slide" aria-label={q$().label} data-active={q$().active ? '' : undefined}>
               <blockquote><p>{q$().quote}</p></blockquote>
               <figcaption>
                 <span data-slot="testimonials-carousel-avatar" aria-hidden="true">
@@ -50,7 +50,7 @@ export function TestimonialsCarousel(props: TestimonialsCarouselProps) {
                 </span>
                 <span><strong>{q$().name}</strong><span>{q$().role}</span></span>
               </figcaption>
-            </figure>
+            </div>
           )}
         </For>
       </div>

@@ -706,7 +706,14 @@ async function render(route: Route, scroll = true) {
   enhance(route)
   if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView()
   closeMenu()
+  // After moving to another page, focus starts at its content (as a fresh page load would put
+  // a screen reader at the top), not on the link that was pressed.
+  if (scroll) view.focus({ preventScroll: true })
 }
+
+// The main column takes focus for Skip to content and after navigating, without joining the
+// Tab order.
+view.tabIndex = -1
 
 function navigate(url: string, push = true) {
   const u = new URL(url, location.href)

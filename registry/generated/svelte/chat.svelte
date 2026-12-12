@@ -31,7 +31,7 @@
 </script>
 
 <div data-slot="chat" bind:this={root}>
-  <div data-slot="chat-list" role="log" aria-live="polite">
+  <div data-slot="chat-list" role="log" aria-live="polite" aria-label="Messages" tabindex="0">
     {#each view.rows as row (row.id)}
       <div data-slot="chat-message" data-from={row.from} data-first={row.first ? '' : undefined} data-last={row.last ? '' : undefined}>
         <span data-slot="chat-bubble">{row.text}</span>

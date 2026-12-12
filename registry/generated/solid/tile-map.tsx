@@ -24,7 +24,7 @@ export function TileMap(props: TileMapProps) {
   })
   const [state, setState] = createSignal(controller.getState())
   const unsubscribe = controller.subscribe(() => setState(controller.getState()))
-  let root!: HTMLElementTagNameMap['figure']
+  let root!: HTMLElementTagNameMap['div']
 
   createEffect(() => props.markers, (value) => controller.setMarkers(value))
   createEffect(() => props.center, (value) => controller.setCenter(value))
@@ -40,7 +40,7 @@ export function TileMap(props: TileMapProps) {
   })
 
   return (
-    <figure data-slot="tile-map" role="group" ref={root} aria-label={state().summary} data-ready={state().ready ? '' : undefined}>
+    <div data-slot="tile-map" role="group" ref={root} aria-label={state().summary} data-ready={state().ready ? '' : undefined}>
       <div data-slot="tile-map-canvas"></div>
       <div data-slot="tile-map-controls">
         <button type="button" aria-label="Zoom in" disabled={state().zoomedIn} onClick={() => controller.zoomIn()}>
@@ -78,6 +78,6 @@ export function TileMap(props: TileMapProps) {
       <Show when={state().attribution}>
         <small data-slot="tile-map-attribution">{state().attribution}</small>
       </Show>
-    </figure>
+    </div>
   )
 }

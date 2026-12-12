@@ -32,7 +32,7 @@ onBeforeUnmount(() => {
       <small>{{ state.count }}</small>
     </header>
     <div v-for="d in state.days" :key="d.id" data-slot="commit-list-day">
-      <h4>Commits on {{ d.label }}</h4>
+      <h3>Commits on {{ d.label }}</h3>
       <ol>
         <li v-for="c in d.commits" :key="c.id" data-slot="commit-list-commit" :data-checks="c.checks" :style="{ '--i': c.i }">
           <div data-slot="commit-list-main">
@@ -52,7 +52,7 @@ onBeforeUnmount(() => {
             </p>
           </div>
           <span data-slot="commit-list-checks" role="img" :aria-label="c.checksText"></span>
-          <button type="button" data-slot="commit-list-sha" :data-copied="c.copied ? '' : undefined" :aria-label="'Copy ' + c.sha" @click="controller.copy(c.sha)">{{ c.copyLabel }}</button>
+          <button type="button" data-slot="commit-list-sha" :data-copied="c.copied ? '' : undefined" :aria-label="c.copyLabel + ', copy SHA ' + c.sha" @click="controller.copy(c.sha)">{{ c.copyLabel }}</button>
         </li>
       </ol>
     </div>

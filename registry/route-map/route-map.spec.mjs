@@ -22,7 +22,7 @@ export default defineComponent({
   ],
   slots: [],
   mount: 'root',
-  template: el('figure', { 'data-slot': 'route-map', ref: 'root', role: 'group', ':aria-label': 'state.summary', ':data-ready': "state.ready ? '' : undefined", ':data-playing': "state.playing ? '' : undefined" }, [
+  template: el('div', { 'data-slot': 'route-map', ref: 'root', role: 'group', ':aria-label': 'state.summary', ':data-ready': "state.ready ? '' : undefined", ':data-playing': "state.playing ? '' : undefined" }, [
     el('div', { 'data-slot': 'route-map-canvas' }),
     el('div', { 'data-slot': 'route-map-panel' }, [
       el('div', { 'data-slot': 'route-map-trip' }, [

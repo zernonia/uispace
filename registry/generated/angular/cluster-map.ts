@@ -10,7 +10,7 @@ import { createClusterMap, type MapPoint, type LngLat } from '@uiverse/core/clus
   imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `
-    <figure data-slot="cluster-map" role="group" [attr.aria-label]="state().summary" [attr.data-ready]="state().ready ? '' : undefined">
+    <div data-slot="cluster-map" role="group" [attr.aria-label]="state().summary" [attr.data-ready]="state().ready ? '' : undefined">
       <div data-slot="cluster-map-canvas"></div>
       <figcaption data-slot="cluster-map-legend">
         <p>
@@ -51,7 +51,7 @@ import { createClusterMap, type MapPoint, type LngLat } from '@uiverse/core/clus
       @if (state().attribution) {
         <small data-slot="cluster-map-attribution">{{ state().attribution }}</small>
       }
-    </figure>
+    </div>
   `,
 })
 export class ClusterMap {

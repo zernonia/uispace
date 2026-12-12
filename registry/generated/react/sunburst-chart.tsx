@@ -31,7 +31,10 @@ export function SunburstChart(props: SunburstChartProps) {
             <path key={g.id} data-slot="sunburst-chart-segment" d={g.d} data-depth={g.depth} data-open={g.open ? '' : undefined} data-lit={g.lit ? '' : undefined} data-dim={g.dim ? '' : undefined} onPointerEnter={() => controller.highlight(g.id)} onClick={() => controller.open(g.id)} style={{ '--c': g.color } as CSSProperties}></path>
           ))}
         </svg>
-        <button type="button" data-slot="sunburst-chart-center" disabled={!state.focused} aria-label={state.focused ? 'Back out of ' + state.crumbs : state.center.label} onClick={() => controller.back()}>
+        <button type="button" data-slot="sunburst-chart-center" disabled={!state.focused} onClick={() => controller.back()}>
+          {state.focused ? (
+            <span data-slot="sr-only">{'Back out of '}{state.crumbs}{': '}</span>
+          ) : null}
           <small>{state.center.label}</small>
           <b>{state.center.value}</b>
           {state.center.share ? (

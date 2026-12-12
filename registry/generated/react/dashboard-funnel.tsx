@@ -36,7 +36,7 @@ export function DashboardFunnel(props: DashboardFunnelProps) {
       ) : null}
       <dl data-slot="block-figures" data-cards="">
         {state.figures.map((f) => (
-          <div key={f.id}><dt>{f.label}</dt><dd>{f.value}</dd><small>{f.note}</small></div>
+          <div key={f.id}><dt>{f.label}</dt><dd>{f.value}<small>{f.note}</small></dd></div>
         ))}
       </dl>
       <div data-slot="dashboard-funnel-grid">

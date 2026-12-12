@@ -29,7 +29,7 @@ onBeforeUnmount(() => {
   <section data-slot="testimonials-carousel" data-block="" aria-roledescription="carousel" aria-label="Testimonials" ref="root" :data-direction="state.direction">
     <header v-if="state.heading" data-slot="block-head"><h2>{{ state.heading }}</h2></header>
     <div data-slot="testimonials-carousel-stage" :aria-live="state.live">
-      <figure v-for="q in state.items" :key="q.id" data-slot="testimonials-carousel-slide" role="group" aria-roledescription="slide" :aria-label="q.label" :data-active="q.active ? '' : undefined">
+      <div v-for="q in state.items" :key="q.id" data-slot="testimonials-carousel-slide" role="group" aria-roledescription="slide" :aria-label="q.label" :data-active="q.active ? '' : undefined">
         <blockquote><p>{{ q.quote }}</p></blockquote>
         <figcaption>
           <span data-slot="testimonials-carousel-avatar" aria-hidden="true">
@@ -38,7 +38,7 @@ onBeforeUnmount(() => {
           </span>
           <span><strong>{{ q.name }}</strong><span>{{ q.role }}</span></span>
         </figcaption>
-      </figure>
+      </div>
     </div>
     <div data-slot="testimonials-carousel-controls">
       <button type="button" data-slot="testimonials-carousel-arrow" aria-label="Previous quote" @click="controller.prev()">

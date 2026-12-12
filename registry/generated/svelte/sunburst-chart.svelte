@@ -38,7 +38,10 @@
         <path data-slot="sunburst-chart-segment" d={g.d} data-depth={g.depth} data-open={g.open ? '' : undefined} data-lit={g.lit ? '' : undefined} data-dim={g.dim ? '' : undefined} onpointerenter={() => controller.highlight(g.id)} onclick={() => controller.open(g.id)} style:--c={g.color}></path>
       {/each}
     </svg>
-    <button type="button" data-slot="sunburst-chart-center" disabled={!view.focused} aria-label={view.focused ? 'Back out of ' + view.crumbs : view.center.label} onclick={() => controller.back()}>
+    <button type="button" data-slot="sunburst-chart-center" disabled={!view.focused} onclick={() => controller.back()}>
+      {#if view.focused}
+        <span data-slot="sr-only">Back out of {view.crumbs}: </span>
+      {/if}
       <small>{view.center.label}</small>
       <b>{view.center.value}</b>
       {#if view.center.share}

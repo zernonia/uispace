@@ -31,7 +31,7 @@ onBeforeUnmount(() => {
         <span data-slot="kanban-count">{{ column.cards.length }}</span>
       </header>
       <div data-slot="kanban-cards">
-        <div v-for="card in column.cards" :key="card.id" data-slot="kanban-card" tabindex="0" role="button" :data-id="card.id" :aria-label="card.title" :data-dragging="state.dragging === card.id ? '' : undefined" :data-lifted="state.lifted === card.id ? '' : undefined" :aria-pressed="state.lifted === card.id ? 'true' : 'false'">
+        <div v-for="card in column.cards" :key="card.id" data-slot="kanban-card" tabindex="0" role="button" :data-id="card.id" :data-dragging="state.dragging === card.id ? '' : undefined" :data-lifted="state.lifted === card.id ? '' : undefined" :aria-pressed="state.lifted === card.id ? 'true' : 'false'">
           <span data-slot="kanban-card-title">{{ card.title }}</span>
           <span v-if="card.tag" data-slot="kanban-card-tag">{{ card.tag ?? '' }}</span>
         </div>

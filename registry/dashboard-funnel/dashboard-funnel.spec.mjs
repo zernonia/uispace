@@ -22,7 +22,7 @@ export default defineComponent({
   template: section('dashboard-funnel', [
     head(),
     el('dl', { 'data-slot': 'block-figures', 'data-cards': '' }, [
-      each('f', 'state.figures', 'f.id', el('div', {}, [el('dt', {}, [text('f.label')]), el('dd', {}, [text('f.value')]), el('small', {}, [text('f.note')])])),
+      each('f', 'state.figures', 'f.id', el('div', {}, [el('dt', {}, [text('f.label')]), el('dd', {}, [text('f.value'), el('small', {}, [text('f.note')])])])),
     ]),
     el('div', { 'data-slot': 'dashboard-funnel-grid' }, [
       panel('funnel', 'Funnel', [use(FunnelChart, { ':data': 'state.steps' })]),

@@ -26,17 +26,19 @@ export function BrowserTabs(props: BrowserTabsProps) {
 
   return (
     <div data-slot="browser-tabs" ref={root}>
-      <div data-slot="browser-tabs-strip" role="tablist" aria-label="Tabs">
+      <div data-slot="browser-tabs-strip">
         <span data-slot="browser-tabs-lights" aria-hidden="true"><i></i><i></i><i></i></span>
-        {state.tabs.map((t) => (
-          <div key={t.id} data-slot="browser-tabs-tab" data-active={t.on ? '' : undefined} style={{ '--hue': t.hue, '--i': t.i } as CSSProperties}>
-            <button type="button" role="tab" aria-selected={t.on ? 'true' : 'false'} onClick={() => controller.select(t.id)}>
-              <span data-slot="browser-tabs-icon" aria-hidden="true">{t.initial}</span>
-              <span data-slot="browser-tabs-title">{t.title}</span>
-            </button>
-            <button type="button" data-slot="browser-tabs-close" aria-label={t.closeLabel} onClick={() => controller.close(t.id)}>×</button>
-          </div>
-        ))}
+        <div data-slot="browser-tabs-list" role="tablist" aria-label="Tabs">
+          {state.tabs.map((t) => (
+            <div key={t.id} data-slot="browser-tabs-tab" role="presentation" data-id={t.id} data-active={t.on ? '' : undefined} style={{ '--hue': t.hue, '--i': t.i } as CSSProperties}>
+              <button type="button" role="tab" aria-keyshortcuts="Delete" aria-selected={t.on ? 'true' : 'false'} tabIndex={t.on ? 0 : -1} onClick={() => controller.select(t.id)}>
+                <span data-slot="browser-tabs-icon" aria-hidden="true">{t.initial}</span>
+                <span data-slot="browser-tabs-title">{t.title}</span>
+              </button>
+              <button type="button" data-slot="browser-tabs-close" tabIndex={-1} aria-hidden="true" onClick={() => controller.close(t.id)}>×</button>
+            </div>
+          ))}
+        </div>
         <button type="button" data-slot="browser-tabs-new" aria-label="New tab" onClick={() => controller.open()}>+</button>
       </div>
       <div data-slot="browser-tabs-bar"><span data-slot="browser-tabs-url">{state.url}</span></div>

@@ -19,7 +19,7 @@ export default defineComponent({
   events: [{ name: 'select', type: '{ id: string }', option: 'onSelect' }],
   slots: [],
   mount: 'root',
-  template: el('figure', { 'data-slot': 'tile-map', ref: 'root', role: 'group', ':aria-label': 'state.summary', ':data-ready': "state.ready ? '' : undefined" }, [
+  template: el('div', { 'data-slot': 'tile-map', ref: 'root', role: 'group', ':aria-label': 'state.summary', ':data-ready': "state.ready ? '' : undefined" }, [
     el('div', { 'data-slot': 'tile-map-canvas' }),
     el('div', { 'data-slot': 'tile-map-controls' }, [
       el('button', { type: 'button', 'aria-label': 'Zoom in', ':disabled': 'state.zoomedIn', '@click': 'controller.zoomIn()' }, [icons.plus()]),

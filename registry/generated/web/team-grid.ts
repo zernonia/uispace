@@ -107,7 +107,6 @@ export class TeamGridElement extends HTMLElement {
       const update = (next: any) => {
         m = next
         n8.style.setProperty('--member-color', text(m.color))
-        attr(n9, 'aria-label', m.name + ', ' + m.role + '. ' + m.bio)
         n12show(Boolean(m.avatar))
         n14.data = text(m.initials)
         n16.data = text(m.name)

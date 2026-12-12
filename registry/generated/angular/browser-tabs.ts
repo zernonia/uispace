@@ -11,17 +11,19 @@ import { createBrowserTabs, type BrowserTab } from '@uiverse/core/browser-tabs'
   host: { style: 'display: contents' },
   template: `
     <div data-slot="browser-tabs">
-      <div data-slot="browser-tabs-strip" role="tablist" aria-label="Tabs">
+      <div data-slot="browser-tabs-strip">
         <span data-slot="browser-tabs-lights" aria-hidden="true"><i></i><i></i><i></i></span>
-        @for (t of state().tabs; track t.id) {
-          <div data-slot="browser-tabs-tab" [attr.data-active]="t.on ? '' : undefined" [style.--hue]="t.hue" [style.--i]="t.i">
-            <button type="button" role="tab" [attr.aria-selected]="t.on ? 'true' : 'false'" (click)="controller.select(t.id)">
-              <span data-slot="browser-tabs-icon" aria-hidden="true">{{ t.initial }}</span>
-              <span data-slot="browser-tabs-title">{{ t.title }}</span>
-            </button>
-            <button type="button" data-slot="browser-tabs-close" [attr.aria-label]="t.closeLabel" (click)="controller.close(t.id)">×</button>
-          </div>
-        }
+        <div data-slot="browser-tabs-list" role="tablist" aria-label="Tabs">
+          @for (t of state().tabs; track t.id) {
+            <div data-slot="browser-tabs-tab" role="presentation" [attr.data-id]="t.id" [attr.data-active]="t.on ? '' : undefined" [style.--hue]="t.hue" [style.--i]="t.i">
+              <button type="button" role="tab" aria-keyshortcuts="Delete" [attr.aria-selected]="t.on ? 'true' : 'false'" [attr.tabindex]="t.on ? 0 : -1" (click)="controller.select(t.id)">
+                <span data-slot="browser-tabs-icon" aria-hidden="true">{{ t.initial }}</span>
+                <span data-slot="browser-tabs-title">{{ t.title }}</span>
+              </button>
+              <button type="button" data-slot="browser-tabs-close" tabindex="-1" aria-hidden="true" (click)="controller.close(t.id)">×</button>
+            </div>
+          }
+        </div>
         <button type="button" data-slot="browser-tabs-new" aria-label="New tab" (click)="controller.open()">+</button>
       </div>
       <div data-slot="browser-tabs-bar"><span data-slot="browser-tabs-url">{{ state().url }}</span></div>

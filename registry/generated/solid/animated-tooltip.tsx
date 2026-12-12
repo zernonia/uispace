@@ -29,11 +29,12 @@ export function AnimatedTooltip(props: AnimatedTooltipProps) {
     <div data-slot="animated-tooltip" ref={root}>
       <For each={state().items} keyed={(person: any) => person.id}>
         {(person$: () => any) => (
-          <button type="button" data-slot="animated-tooltip-item" data-id={person$().id} aria-label={person$().name + ', ' + person$().role} onFocus={() => controller.focusItem(person$().id)} onBlur={() => controller.focusItem(null)} style={{ '--person-color': person$().color }}>
+          <button type="button" data-slot="animated-tooltip-item" data-id={person$().id} onFocus={() => controller.focusItem(person$().id)} onBlur={() => controller.focusItem(null)} style={{ '--person-color': person$().color }}>
             <Show when={person$().image}>
               <img data-slot="animated-tooltip-image" alt="" draggable="false" decoding="async" src={person$().image} />
             </Show>
-            {person$().initials}
+            <span aria-hidden="true">{person$().initials}</span>
+            <span data-slot="sr-only">{person$().name + ', ' + person$().role}</span>
             <Show when={state().hovered === person$().id}>
               <span data-slot="animated-tooltip-card" role="tooltip"><b>{person$().name}</b><small>{person$().role}</small></span>
             </Show>

@@ -21,9 +21,10 @@ import { createMiniCalendar } from '@uiverse/core/mini-calendar'
       </div>
       <div data-slot="mini-calendar-days">
         @for (day of state().days; track day.iso) {
-          <button type="button" data-slot="mini-calendar-day" [attr.data-iso]="day.iso" [attr.aria-label]="day.label" [attr.aria-pressed]="day.selected ? 'true' : 'false'" [attr.data-today]="day.today ? '' : undefined" (click)="controller.select(day.iso)">
-            <span data-slot="mini-calendar-weekday">{{ day.weekday }}</span>
-            <span data-slot="mini-calendar-date">{{ day.day }}</span>
+          <button type="button" data-slot="mini-calendar-day" [attr.data-iso]="day.iso" [attr.aria-pressed]="day.selected ? 'true' : 'false'" [attr.data-today]="day.today ? '' : undefined" (click)="controller.select(day.iso)">
+            <span data-slot="mini-calendar-weekday" aria-hidden="true">{{ day.weekday }}</span>
+            <span data-slot="mini-calendar-date" aria-hidden="true">{{ day.day }}</span>
+            <span data-slot="sr-only">{{ day.label }}</span>
           </button>
         }
       </div>

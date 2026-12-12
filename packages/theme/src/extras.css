@@ -152,7 +152,7 @@
       width: 1rem;
       height: 1rem;
       margin-top: 2px;
-      color: var(--ui-primary);
+      color: var(--uv-primary-ink);
     }
 
     &[data-variant="destructive"] {

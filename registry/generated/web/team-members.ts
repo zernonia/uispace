@@ -130,7 +130,6 @@ export class TeamMembersElement extends HTMLElement {
         n8.style.setProperty('--i', text(x.i))
         n8.style.setProperty('--hue', text(x.hue))
         attr(n9, 'aria-pressed', x.flipped ? 'true' : 'false')
-        attr(n9, 'aria-label', x.label)
         n14.data = text(x.initials)
         n15show(Boolean(x.avatar))
         n18.data = text(x.name)

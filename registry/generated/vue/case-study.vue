@@ -54,8 +54,9 @@ onBeforeUnmount(() => {
       <dl data-slot="case-study-metrics">
         <div v-for="m in state.metrics" :key="m.id" data-slot="case-study-metric" :style="{ '--i': m.i, '--n': m.n }">
           <dt>{{ m.label }}</dt>
-          <dd :aria-label="m.spoken">
+          <dd>
             <span aria-hidden="true">{{ m.prefix }}<b></b>{{ m.suffix }}</span>
+            <span data-slot="sr-only">{{ m.spoken }}</span>
           </dd>
         </div>
       </dl>

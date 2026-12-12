@@ -36,7 +36,7 @@
   <ul data-slot="team-members-grid">
     {#each view.people as x (x.id)}
       <li data-slot="team-members-card" data-flipped={x.flipped ? '' : undefined} style:--i={x.i} style:--hue={x.hue}>
-        <button type="button" aria-pressed={x.flipped ? 'true' : 'false'} aria-label={x.label} onclick={() => controller.flip(x.id)}>
+        <button type="button" aria-pressed={x.flipped ? 'true' : 'false'} onclick={() => controller.flip(x.id)}>
           <span data-slot="team-members-front">
             <span data-slot="team-members-photo" aria-hidden="true">
               <i></i>

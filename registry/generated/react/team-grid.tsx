@@ -29,7 +29,7 @@ export function TeamGrid(props: TeamGridProps) {
       <ul data-slot="team-grid-list">
         {state.members.map((m) => (
           <li key={m.id} data-slot="team-grid-card" style={{ '--member-color': m.color } as CSSProperties}>
-            <button type="button" data-slot="team-grid-inner" aria-label={m.name + ', ' + m.role + '. ' + m.bio}>
+            <button type="button" data-slot="team-grid-inner">
               <div data-slot="team-grid-front">
                 <span data-slot="team-grid-avatar" aria-hidden="true">
                   {m.avatar ? (

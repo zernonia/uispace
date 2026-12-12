@@ -30,7 +30,7 @@ onBeforeUnmount(() => {
     <header data-slot="block-head"><h2>{{ state.title }}</h2><p>{{ state.subtitle }}</p></header>
     <ul data-slot="team-grid-list">
       <li v-for="m in state.members" :key="m.id" data-slot="team-grid-card" :style="{ '--member-color': m.color }">
-        <button type="button" data-slot="team-grid-inner" :aria-label="m.name + ', ' + m.role + '. ' + m.bio">
+        <button type="button" data-slot="team-grid-inner">
           <div data-slot="team-grid-front">
             <span data-slot="team-grid-avatar" aria-hidden="true">
               <img v-if="m.avatar" data-slot="team-grid-image" alt="" draggable="false" decoding="async" :src="m.avatar" />

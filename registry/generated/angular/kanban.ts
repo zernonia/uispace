@@ -19,7 +19,7 @@ import { createKanban, type KanbanColumn, type KanbanCard } from '@uiverse/core/
           </header>
           <div data-slot="kanban-cards">
             @for (card of column.cards; track card.id) {
-              <div data-slot="kanban-card" tabindex="0" role="button" [attr.data-id]="card.id" [attr.aria-label]="card.title" [attr.data-dragging]="state().dragging === card.id ? '' : undefined" [attr.data-lifted]="state().lifted === card.id ? '' : undefined" [attr.aria-pressed]="state().lifted === card.id ? 'true' : 'false'">
+              <div data-slot="kanban-card" tabindex="0" role="button" [attr.data-id]="card.id" [attr.data-dragging]="state().dragging === card.id ? '' : undefined" [attr.data-lifted]="state().lifted === card.id ? '' : undefined" [attr.aria-pressed]="state().lifted === card.id ? 'true' : 'false'">
                 <span data-slot="kanban-card-title">{{ card.title }}</span>
                 @if (card.tag) {
                   <span data-slot="kanban-card-tag">{{ card.tag ?? '' }}</span>

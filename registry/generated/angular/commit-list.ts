@@ -17,7 +17,7 @@ import { createCommitList, type Commit } from '@uiverse/core/commit-list'
       </header>
       @for (d of state().days; track d.id) {
         <div data-slot="commit-list-day">
-          <h4>Commits on {{ d.label }}</h4>
+          <h3>Commits on {{ d.label }}</h3>
           <ol>
             @for (c of d.commits; track c.id) {
               <li data-slot="commit-list-commit" [attr.data-checks]="c.checks" [style.--i]="c.i">
@@ -44,7 +44,7 @@ import { createCommitList, type Commit } from '@uiverse/core/commit-list'
                   </p>
                 </div>
                 <span data-slot="commit-list-checks" role="img" [attr.aria-label]="c.checksText"></span>
-                <button type="button" data-slot="commit-list-sha" [attr.data-copied]="c.copied ? '' : undefined" [attr.aria-label]="'Copy ' + c.sha" (click)="controller.copy(c.sha)">{{ c.copyLabel }}</button>
+                <button type="button" data-slot="commit-list-sha" [attr.data-copied]="c.copied ? '' : undefined" [attr.aria-label]="c.copyLabel + ', copy SHA ' + c.sha" (click)="controller.copy(c.sha)">{{ c.copyLabel }}</button>
               </li>
             }
           </ol>

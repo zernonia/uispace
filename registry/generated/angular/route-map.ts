@@ -10,7 +10,7 @@ import { createRouteMap, type MapRoute, type MapMarker } from '@uiverse/core/rou
   imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `
-    <figure data-slot="route-map" role="group" [attr.aria-label]="state().summary" [attr.data-ready]="state().ready ? '' : undefined" [attr.data-playing]="state().playing ? '' : undefined">
+    <div data-slot="route-map" role="group" [attr.aria-label]="state().summary" [attr.data-ready]="state().ready ? '' : undefined" [attr.data-playing]="state().playing ? '' : undefined">
       <div data-slot="route-map-canvas"></div>
       <div data-slot="route-map-panel">
         <div data-slot="route-map-trip">
@@ -46,7 +46,7 @@ import { createRouteMap, type MapRoute, type MapMarker } from '@uiverse/core/rou
       @if (state().attribution) {
         <small data-slot="route-map-attribution">{{ state().attribution }}</small>
       }
-    </figure>
+    </div>
   `,
 })
 export class RouteMap {

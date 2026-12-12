@@ -36,7 +36,7 @@
       </header>
       <div data-slot="kanban-cards">
         {#each column.cards as card (card.id)}
-          <div data-slot="kanban-card" tabindex="0" role="button" data-id={card.id} aria-label={card.title} data-dragging={view.dragging === card.id ? '' : undefined} data-lifted={view.lifted === card.id ? '' : undefined} aria-pressed={view.lifted === card.id ? 'true' : 'false'}>
+          <div data-slot="kanban-card" tabindex="0" role="button" data-id={card.id} data-dragging={view.dragging === card.id ? '' : undefined} data-lifted={view.lifted === card.id ? '' : undefined} aria-pressed={view.lifted === card.id ? 'true' : 'false'}>
             <span data-slot="kanban-card-title">{card.title}</span>
             {#if card.tag}
               <span data-slot="kanban-card-tag">{card.tag ?? ''}</span>

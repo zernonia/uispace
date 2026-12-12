@@ -16,7 +16,7 @@ export default defineComponent({
   mount: 'root',
   template: el('div', { 'data-slot': 'sheet', ref: 'root', ':data-snap': 'state.snap' }, [
     el('div', { 'data-slot': 'sheet-backdrop' }),
-    el('div', { 'data-slot': 'sheet-panel', role: 'dialog', 'aria-modal': 'false' }, [
+    el('div', { 'data-slot': 'sheet-panel', role: 'dialog', 'aria-modal': 'false', 'aria-label': 'Sheet' }, [
       el('div', { 'data-slot': 'sheet-handle', 'aria-hidden': 'true' }),
       el('div', { 'data-slot': 'sheet-content', 'data-sheet-scroll': '' }, [slot('default', null)]),
     ]),

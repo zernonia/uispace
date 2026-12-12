@@ -29,7 +29,7 @@ onBeforeUnmount(() => {
 <template>
   <div data-slot="sheet" ref="root" :data-snap="state.snap">
     <div data-slot="sheet-backdrop"></div>
-    <div data-slot="sheet-panel" role="dialog" aria-modal="false">
+    <div data-slot="sheet-panel" role="dialog" aria-modal="false" aria-label="Sheet">
       <div data-slot="sheet-handle" aria-hidden="true"></div>
       <div data-slot="sheet-content" data-sheet-scroll="">
         <slot>

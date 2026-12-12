@@ -91,16 +91,15 @@ export function BrushAreaChart(props: BrushAreaChartProps) {
           <span key={l.id} data-slot="brush-area-chart-label" style={{ '--x': l.x + '%' } as CSSProperties}>{l.label}</span>
         ))}
       </div>
-      <div data-slot="brush-area-chart-navigator" role="group" aria-label="Range in view">
+      <div data-slot="brush-area-chart-navigator" role="group" aria-label="Range in view" style={{ '--left': state.window.left, '--width': state.window.width } as CSSProperties}>
         <svg data-slot="brush-area-chart-mini" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
           {state.mini.map((m) => (
             <path key={m.id} data-slot="brush-area-chart-mini-line" d={m.line} data-off={m.on ? undefined : ''} style={{ '--c': m.color } as CSSProperties}></path>
           ))}
         </svg>
-        <div data-slot="brush-area-chart-window" tabIndex={0} role="slider" aria-label="Pan the range" aria-valuetext={state.window.from + ' to ' + state.window.to} data-full={state.window.full ? '' : undefined} style={{ '--left': state.window.left, '--width': state.window.width } as CSSProperties}>
-          <span data-slot="brush-area-chart-handle" data-edge="start" tabIndex={0} role="slider" aria-label="Start of the range" aria-valuetext={state.window.from}></span>
-          <span data-slot="brush-area-chart-handle" data-edge="end" tabIndex={0} role="slider" aria-label="End of the range" aria-valuetext={state.window.to}></span>
-        </div>
+        <div data-slot="brush-area-chart-window" tabIndex={0} role="slider" aria-label="Pan the range" aria-valuetext={state.window.from + ' to ' + state.window.to} data-full={state.window.full ? '' : undefined}></div>
+        <span data-slot="brush-area-chart-handle" data-edge="start" tabIndex={0} role="slider" aria-label="Start of the range" aria-valuetext={state.window.from}></span>
+        <span data-slot="brush-area-chart-handle" data-edge="end" tabIndex={0} role="slider" aria-label="End of the range" aria-valuetext={state.window.to}></span>
       </div>
       <p data-slot="brush-area-chart-range" aria-live="polite">
         <span>{state.window.from + ' – ' + state.window.to}</span>

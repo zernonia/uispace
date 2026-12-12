@@ -49,8 +49,7 @@ export function DashboardFunnel(props: DashboardFunnelProps) {
           {(f$: () => any) => (
             <div>
               <dt>{f$().label}</dt>
-              <dd>{f$().value}</dd>
-              <small>{f$().note}</small>
+              <dd>{f$().value}<small>{f$().note}</small></dd>
             </div>
           )}
         </For>

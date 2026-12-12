@@ -49,14 +49,13 @@ export default defineComponent({
     el('div', { 'data-slot': 'brush-area-chart-labels', 'aria-hidden': 'true' }, [
       each('l', 'state.labels', 'l.id', el('span', { 'data-slot': 'brush-area-chart-label', '--x': "l.x + '%'" }, [text('l.label')])),
     ]),
-    el('div', { 'data-slot': 'brush-area-chart-navigator', role: 'group', 'aria-label': 'Range in view' }, [
+    el('div', { 'data-slot': 'brush-area-chart-navigator', role: 'group', 'aria-label': 'Range in view', '--left': 'state.window.left', '--width': 'state.window.width' }, [
       el('svg', { 'data-slot': 'brush-area-chart-mini', viewBox: '0 0 100 100', preserveAspectRatio: 'none', 'aria-hidden': 'true' }, [
         each('m', 'state.mini', 'm.id', el('path', { 'data-slot': 'brush-area-chart-mini-line', ':d': 'm.line', '--c': 'm.color', ':data-off': "m.on ? undefined : ''" })),
       ]),
-      el('div', { 'data-slot': 'brush-area-chart-window', tabindex: '0', role: 'slider', 'aria-label': 'Pan the range', ':aria-valuetext': "state.window.from + ' to ' + state.window.to", '--left': 'state.window.left', '--width': 'state.window.width', ':data-full': "state.window.full ? '' : undefined" }, [
-        el('span', { 'data-slot': 'brush-area-chart-handle', 'data-edge': 'start', tabindex: '0', role: 'slider', 'aria-label': 'Start of the range', ':aria-valuetext': 'state.window.from' }),
-        el('span', { 'data-slot': 'brush-area-chart-handle', 'data-edge': 'end', tabindex: '0', role: 'slider', 'aria-label': 'End of the range', ':aria-valuetext': 'state.window.to' }),
-      ]),
+      el('div', { 'data-slot': 'brush-area-chart-window', tabindex: '0', role: 'slider', 'aria-label': 'Pan the range', ':aria-valuetext': "state.window.from + ' to ' + state.window.to", ':data-full': "state.window.full ? '' : undefined" }),
+      el('span', { 'data-slot': 'brush-area-chart-handle', 'data-edge': 'start', tabindex: '0', role: 'slider', 'aria-label': 'Start of the range', ':aria-valuetext': 'state.window.from' }),
+      el('span', { 'data-slot': 'brush-area-chart-handle', 'data-edge': 'end', tabindex: '0', role: 'slider', 'aria-label': 'End of the range', ':aria-valuetext': 'state.window.to' }),
     ]),
     el('p', { 'data-slot': 'brush-area-chart-range', 'aria-live': 'polite' }, [
       el('span', {}, [text("state.window.from + ' – ' + state.window.to")]),

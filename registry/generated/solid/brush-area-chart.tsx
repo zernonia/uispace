@@ -111,7 +111,7 @@ export function BrushAreaChart(props: BrushAreaChartProps) {
           )}
         </For>
       </div>
-      <div data-slot="brush-area-chart-navigator" role="group" aria-label="Range in view">
+      <div data-slot="brush-area-chart-navigator" role="group" aria-label="Range in view" style={{ '--left': state().window.left, '--width': state().window.width }}>
         <svg data-slot="brush-area-chart-mini" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
           <For each={state().mini} keyed={(m: any) => m.id}>
             {(m$: () => any) => (
@@ -119,10 +119,9 @@ export function BrushAreaChart(props: BrushAreaChartProps) {
             )}
           </For>
         </svg>
-        <div data-slot="brush-area-chart-window" tabindex="0" role="slider" aria-label="Pan the range" aria-valuetext={state().window.from + ' to ' + state().window.to} data-full={state().window.full ? '' : undefined} style={{ '--left': state().window.left, '--width': state().window.width }}>
-          <span data-slot="brush-area-chart-handle" data-edge="start" tabindex="0" role="slider" aria-label="Start of the range" aria-valuetext={state().window.from}></span>
-          <span data-slot="brush-area-chart-handle" data-edge="end" tabindex="0" role="slider" aria-label="End of the range" aria-valuetext={state().window.to}></span>
-        </div>
+        <div data-slot="brush-area-chart-window" tabindex="0" role="slider" aria-label="Pan the range" aria-valuetext={state().window.from + ' to ' + state().window.to} data-full={state().window.full ? '' : undefined}></div>
+        <span data-slot="brush-area-chart-handle" data-edge="start" tabindex="0" role="slider" aria-label="Start of the range" aria-valuetext={state().window.from}></span>
+        <span data-slot="brush-area-chart-handle" data-edge="end" tabindex="0" role="slider" aria-label="End of the range" aria-valuetext={state().window.to}></span>
       </div>
       <p data-slot="brush-area-chart-range" aria-live="polite">
         <span>{state().window.from + ' – ' + state().window.to}</span>

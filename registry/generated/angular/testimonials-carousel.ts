@@ -16,7 +16,7 @@ import { createTestimonialsCarousel, type Quote } from '@uiverse/core/blocks/tes
       }
       <div data-slot="testimonials-carousel-stage" [attr.aria-live]="state().live">
         @for (q of state().items; track q.id) {
-          <figure data-slot="testimonials-carousel-slide" role="group" aria-roledescription="slide" [attr.aria-label]="q.label" [attr.data-active]="q.active ? '' : undefined">
+          <div data-slot="testimonials-carousel-slide" role="group" aria-roledescription="slide" [attr.aria-label]="q.label" [attr.data-active]="q.active ? '' : undefined">
             <blockquote><p>{{ q.quote }}</p></blockquote>
             <figcaption>
               <span data-slot="testimonials-carousel-avatar" aria-hidden="true">
@@ -27,7 +27,7 @@ import { createTestimonialsCarousel, type Quote } from '@uiverse/core/blocks/tes
               </span>
               <span><strong>{{ q.name }}</strong><span>{{ q.role }}</span></span>
             </figcaption>
-          </figure>
+          </div>
         }
       </div>
       <div data-slot="testimonials-carousel-controls">

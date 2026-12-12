@@ -15,7 +15,7 @@ export default defineComponent({
   template: el('section', { 'data-slot': 'commit-list', ref: 'root' }, [
     el('header', { 'data-slot': 'commit-list-head' }, [el('span', { 'data-slot': 'commit-list-branch' }, [text('state.branch')]), el('small', {}, [text('state.count')])]),
     each('d', 'state.days', 'd.id', el('div', { 'data-slot': 'commit-list-day' }, [
-      el('h4', {}, ['Commits on ', text('d.label')]),
+      el('h3', {}, ['Commits on ', text('d.label')]),
       el('ol', {}, [
         each('c', 'd.commits', 'c.id', el('li', { 'data-slot': 'commit-list-commit', ':data-checks': 'c.checks', '--i': 'c.i' }, [
           el('div', { 'data-slot': 'commit-list-main' }, [
@@ -27,7 +27,7 @@ export default defineComponent({
             el('p', { 'data-slot': 'commit-list-meta' }, [el('span', { 'data-slot': 'commit-list-avatar', 'aria-hidden': 'true' }, [when('c.avatar', el('img', { 'data-slot': 'commit-list-photo', ':src': 'c.avatar', alt: '', draggable: 'false', decoding: 'async' })), text('c.initials')]), el('b', {}, [text('c.author')]), ' committed ', text('c.time')]),
           ]),
           el('span', { 'data-slot': 'commit-list-checks', ':aria-label': 'c.checksText', role: 'img' }),
-          el('button', { type: 'button', 'data-slot': 'commit-list-sha', ':data-copied': "c.copied ? '' : undefined", ':aria-label': "'Copy ' + c.sha", '@click': 'controller.copy(c.sha)' }, [text('c.copyLabel')]),
+          el('button', { type: 'button', 'data-slot': 'commit-list-sha', ':data-copied': "c.copied ? '' : undefined", ':aria-label': "c.copyLabel + ', copy SHA ' + c.sha", '@click': 'controller.copy(c.sha)' }, [text('c.copyLabel')]),
         ])),
       ]),
     ])),

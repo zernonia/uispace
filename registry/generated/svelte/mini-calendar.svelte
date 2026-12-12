@@ -41,9 +41,10 @@
   </div>
   <div data-slot="mini-calendar-days">
     {#each view.days as day (day.iso)}
-      <button type="button" data-slot="mini-calendar-day" data-iso={day.iso} aria-label={day.label} aria-pressed={day.selected ? 'true' : 'false'} data-today={day.today ? '' : undefined} onclick={() => controller.select(day.iso)}>
-        <span data-slot="mini-calendar-weekday">{day.weekday}</span>
-        <span data-slot="mini-calendar-date">{day.day}</span>
+      <button type="button" data-slot="mini-calendar-day" data-iso={day.iso} aria-pressed={day.selected ? 'true' : 'false'} data-today={day.today ? '' : undefined} onclick={() => controller.select(day.iso)}>
+        <span data-slot="mini-calendar-weekday" aria-hidden="true">{day.weekday}</span>
+        <span data-slot="mini-calendar-date" aria-hidden="true">{day.day}</span>
+        <span data-slot="sr-only">{day.label}</span>
       </button>
     {/each}
   </div>

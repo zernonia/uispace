@@ -43,6 +43,8 @@ export class ChatElement extends HTMLElement {
     n1.setAttribute('data-slot', "chat-list")
     n1.setAttribute('role', "log")
     n1.setAttribute('aria-live', "polite")
+    n1.setAttribute('aria-label', "Messages")
+    n1.setAttribute('tabindex', "0")
     const n2 = document.createComment('each')
     const n2list = keyed(n2, (row: any) => row.id, (row: any) => {
       const n3 = document.createElement('div')

@@ -18,7 +18,7 @@ export default defineComponent({
     el('header', { 'data-slot': 'block-head' }, [el('h2', {}, [text('state.heading')]), el('p', {}, [text('state.subheading')])]),
     el('ul', { 'data-slot': 'team-members-grid' }, [
       each('x', 'state.people', 'x.id', el('li', { 'data-slot': 'team-members-card', '--i': 'x.i', '--hue': 'x.hue', ':data-flipped': "x.flipped ? '' : undefined" }, [
-        el('button', { type: 'button', ':aria-pressed': "x.flipped ? 'true' : 'false'", ':aria-label': 'x.label', '@click': 'controller.flip(x.id)' }, [
+        el('button', { type: 'button', ':aria-pressed': "x.flipped ? 'true' : 'false'", '@click': 'controller.flip(x.id)' }, [
           el('span', { 'data-slot': 'team-members-front' }, [
             el('span', { 'data-slot': 'team-members-photo', 'aria-hidden': 'true' }, [el('i'), el('b', {}, [text('x.initials')]), when('x.avatar', el('img', { 'data-slot': 'team-members-image', ':src': 'x.avatar', alt: '', draggable: 'false', decoding: 'async' }))]),
             el('b', {}, [text('x.name')]),

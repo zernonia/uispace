@@ -20,7 +20,7 @@ export default defineComponent({
   template: el('section', { 'data-slot': 'testimonials-carousel', 'data-block': '', ref: 'root', 'aria-roledescription': 'carousel', 'aria-label': 'Testimonials', ':data-direction': 'state.direction' }, [
     when('state.heading', el('header', { 'data-slot': 'block-head' }, [el('h2', {}, [text('state.heading')])])),
     el('div', { 'data-slot': 'testimonials-carousel-stage', ':aria-live': 'state.live' }, [
-      each('q', 'state.items', 'q.id', el('figure', { 'data-slot': 'testimonials-carousel-slide', role: 'group', 'aria-roledescription': 'slide', ':aria-label': 'q.label', ':data-active': "q.active ? '' : undefined" }, [
+      each('q', 'state.items', 'q.id', el('div', { 'data-slot': 'testimonials-carousel-slide', role: 'group', 'aria-roledescription': 'slide', ':aria-label': 'q.label', ':data-active': "q.active ? '' : undefined" }, [
         el('blockquote', {}, [el('p', {}, [text('q.quote')])]),
         el('figcaption', {}, [
           el('span', { 'data-slot': 'testimonials-carousel-avatar', 'aria-hidden': 'true' }, [when('q.avatar', el('img', { 'data-slot': 'testimonials-carousel-image', ':src': 'q.avatar', alt: '', draggable: 'false', decoding: 'async' })), text('q.initials')]),

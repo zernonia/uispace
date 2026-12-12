@@ -17,7 +17,7 @@ export interface RouteMapProps {
 export function RouteMap(props: RouteMapProps) {
   const [controller] = useState(() => createRouteMap({ routes: props.routes, stops: props.stops, selected: props.selected, mapStyle: props.mapStyle, playback: props.playback }))
   const state = useSyncExternalStore(controller.subscribe, controller.getState, controller.getState)
-  const root = useRef<HTMLElementTagNameMap['figure']>(null)
+  const root = useRef<HTMLElementTagNameMap['div']>(null)
 
   // Latest handlers on every render, so callers can pass inline functions.
   useEffect(() => {
@@ -34,7 +34,7 @@ export function RouteMap(props: RouteMapProps) {
   }, [controller])
 
   return (
-    <figure data-slot="route-map" role="group" ref={root} aria-label={state.summary} data-ready={state.ready ? '' : undefined} data-playing={state.playing ? '' : undefined}>
+    <div data-slot="route-map" role="group" ref={root} aria-label={state.summary} data-ready={state.ready ? '' : undefined} data-playing={state.playing ? '' : undefined}>
       <div data-slot="route-map-canvas"></div>
       <div data-slot="route-map-panel">
         <div data-slot="route-map-trip">
@@ -70,6 +70,6 @@ export function RouteMap(props: RouteMapProps) {
       {state.attribution ? (
         <small data-slot="route-map-attribution">{state.attribution}</small>
       ) : null}
-    </figure>
+    </div>
   )
 }

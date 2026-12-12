@@ -11,7 +11,7 @@ import { createChat, type ChatMessage } from '@uiverse/core/chat'
   host: { style: 'display: contents' },
   template: `
     <div data-slot="chat">
-      <div data-slot="chat-list" role="log" aria-live="polite">
+      <div data-slot="chat-list" role="log" aria-live="polite" aria-label="Messages" tabindex="0">
         @for (row of state().rows; track row.id) {
           <div data-slot="chat-message" [attr.data-from]="row.from" [attr.data-first]="row.first ? '' : undefined" [attr.data-last]="row.last ? '' : undefined">
             <span data-slot="chat-bubble">{{ row.text }}</span>

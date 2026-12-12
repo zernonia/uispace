@@ -23,8 +23,7 @@ import { DonutChart } from './donut-chart'
         @for (f of state().figures; track f.id) {
           <div>
             <dt>{{ f.label }}</dt>
-            <dd>{{ f.value }}</dd>
-            <small>{{ f.note }}</small>
+            <dd>{{ f.value }}<small>{{ f.note }}</small></dd>
           </div>
         }
       </dl>

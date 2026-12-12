@@ -32,7 +32,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <figure data-slot="tile-map" role="group" ref="root" :aria-label="state.summary" :data-ready="state.ready ? '' : undefined">
+  <div data-slot="tile-map" role="group" ref="root" :aria-label="state.summary" :data-ready="state.ready ? '' : undefined">
     <div data-slot="tile-map-canvas"></div>
     <div data-slot="tile-map-controls">
       <button type="button" aria-label="Zoom in" :disabled="state.zoomedIn" @click="controller.zoomIn()">
@@ -64,5 +64,5 @@ onBeforeUnmount(() => {
       </button>
     </div>
     <small v-if="state.attribution" data-slot="tile-map-attribution">{{ state.attribution }}</small>
-  </figure>
+  </div>
 </template>

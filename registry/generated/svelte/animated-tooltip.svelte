@@ -27,11 +27,12 @@
 
 <div data-slot="animated-tooltip" bind:this={root}>
   {#each view.items as person (person.id)}
-    <button type="button" data-slot="animated-tooltip-item" data-id={person.id} aria-label={person.name + ', ' + person.role} onfocus={() => controller.focusItem(person.id)} onblur={() => controller.focusItem(null)} style:--person-color={person.color}>
+    <button type="button" data-slot="animated-tooltip-item" data-id={person.id} onfocus={() => controller.focusItem(person.id)} onblur={() => controller.focusItem(null)} style:--person-color={person.color}>
       {#if person.image}
         <img data-slot="animated-tooltip-image" alt="" draggable="false" decoding="async" src={person.image} />
       {/if}
-      {person.initials}
+      <span aria-hidden="true">{person.initials}</span>
+      <span data-slot="sr-only">{person.name + ', ' + person.role}</span>
       {#if view.hovered === person.id}
         <span data-slot="animated-tooltip-card" role="tooltip"><b>{person.name}</b><small>{person.role}</small></span>
       {/if}

@@ -31,8 +31,8 @@ import { createFeaturesCompare, type CompareRow } from '@uiverse/core/blocks/fea
           @for (r of state().rows; track r.id) {
             <li data-slot="features-compare-row" [style.--i]="r.i">
               <span>{{ r.label }}</span>
-              <span data-slot="features-compare-mark" [attr.data-yes]="r.us.yes ? '' : undefined" [attr.data-no]="r.us.no ? '' : undefined" [attr.aria-label]="r.us.label">{{ r.us.text }}</span>
-              <span data-slot="features-compare-mark" [attr.data-yes]="r.them.yes ? '' : undefined" [attr.data-no]="r.them.no ? '' : undefined" [attr.aria-label]="r.them.label">{{ r.them.text }}</span>
+              <span data-slot="features-compare-mark" role="img" [attr.data-yes]="r.us.yes ? '' : undefined" [attr.data-no]="r.us.no ? '' : undefined" [attr.aria-label]="r.us.label">{{ r.us.text }}</span>
+              <span data-slot="features-compare-mark" role="img" [attr.data-yes]="r.them.yes ? '' : undefined" [attr.data-no]="r.them.no ? '' : undefined" [attr.aria-label]="r.them.label">{{ r.them.text }}</span>
             </li>
           }
         </ul>

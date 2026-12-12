@@ -47,8 +47,8 @@ onBeforeUnmount(() => {
       <ul>
         <li v-for="r in state.rows" :key="r.id" data-slot="features-compare-row" :style="{ '--i': r.i }">
           <span>{{ r.label }}</span>
-          <span data-slot="features-compare-mark" :data-yes="r.us.yes ? '' : undefined" :data-no="r.us.no ? '' : undefined" :aria-label="r.us.label">{{ r.us.text }}</span>
-          <span data-slot="features-compare-mark" :data-yes="r.them.yes ? '' : undefined" :data-no="r.them.no ? '' : undefined" :aria-label="r.them.label">{{ r.them.text }}</span>
+          <span data-slot="features-compare-mark" role="img" :data-yes="r.us.yes ? '' : undefined" :data-no="r.us.no ? '' : undefined" :aria-label="r.us.label">{{ r.us.text }}</span>
+          <span data-slot="features-compare-mark" role="img" :data-yes="r.them.yes ? '' : undefined" :data-no="r.them.no ? '' : undefined" :aria-label="r.them.label">{{ r.them.text }}</span>
         </li>
       </ul>
       <p v-if="state.hidden" data-slot="features-compare-note">{{ state.hidden }} rows are the same for both.</p>

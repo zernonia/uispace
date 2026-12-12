@@ -45,7 +45,7 @@
   {/if}
   <dl data-slot="block-figures" data-cards="">
     {#each view.figures as f (f.id)}
-      <div><dt>{f.label}</dt><dd>{f.value}</dd><small>{f.note}</small></div>
+      <div><dt>{f.label}</dt><dd>{f.value}<small>{f.note}</small></dd></div>
     {/each}
   </dl>
   <div data-slot="dashboard-funnel-grid">

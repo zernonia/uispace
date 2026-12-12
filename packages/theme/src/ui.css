@@ -235,7 +235,7 @@
     --spinner-size: 1.5rem;
     display: inline-grid;
     place-items: center;
-    color: var(--ui-primary);
+    color: var(--uv-primary-ink);
 
     &[data-size="sm"] { --spinner-size: 1rem; }
     &[data-size="lg"] { --spinner-size: 2.5rem; }
@@ -497,7 +497,7 @@
 
     [data-copied] & {
       --clipboard-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E");
-      color: oklch(0.62 0.15 155);
+      color: var(--uv-ink-ok);
       animation: uv-pop var(--uv-spring-bouncy-duration) var(--uv-spring-bouncy);
     }
   }
@@ -808,7 +808,7 @@
     & li::marker { color: var(--ui-muted-foreground); }
 
     & a {
-      color: var(--ui-primary);
+      color: var(--uv-primary-ink);
       text-decoration: underline;
       text-decoration-color: color-mix(in oklab, var(--ui-primary) 35%, transparent);
       text-underline-offset: 3px;
@@ -924,7 +924,7 @@
     [data-multiple] &[aria-pressed="true"] {
       background: var(--uv-raised);
       box-shadow: var(--uv-inset), var(--uv-shadow-sm);
-      color: var(--ui-primary);
+      color: var(--uv-primary-ink);
     }
   }
 
@@ -959,7 +959,7 @@
 
     &[aria-selected="true"] {
       background: var(--uv-selected-bg);
-      color: var(--ui-primary);
+      color: var(--uv-primary-ink);
       font-weight: 500;
     }
   }
@@ -1078,7 +1078,7 @@
     padding: 1px 7px;
     border-radius: 999px;
     background: color-mix(in oklab, var(--ui-primary) 12%, transparent);
-    color: var(--ui-primary);
+    color: var(--uv-primary-ink);
     font-size: 0.6875rem;
   }
 
@@ -1128,7 +1128,7 @@
   }
 
   [data-slot="tour-count"] {
-    color: var(--ui-primary);
+    color: var(--uv-primary-ink);
     font-size: 0.75rem;
     font-weight: 600;
   }
@@ -1245,7 +1245,7 @@
     }
 
     &[aria-current] {
-      color: var(--ui-primary);
+      color: var(--uv-primary-ink);
       font-weight: 500;
     }
   }
@@ -1390,7 +1390,7 @@
       background: color-mix(in oklab, var(--ui-primary) 16%, transparent);
 
       & [data-slot="code-block-number"] {
-        color: var(--ui-primary);
+        color: var(--uv-primary-ink);
       }
     }
   }
@@ -1474,7 +1474,7 @@
 
     &[data-kind="command"]::before {
       content: "$ ";
-      color: var(--ui-primary);
+      color: var(--uv-primary-ink);
     }
 
     &[data-kind="output"] {
@@ -2207,7 +2207,7 @@
     }
 
     &[aria-pressed="true"] {
-      color: var(--ui-primary);
+      color: var(--uv-primary-ink);
       rotate: -30deg;
     }
   }
@@ -2398,7 +2398,7 @@
 
     &[data-copied] [data-slot="clipboard-icon"] {
       --clipboard-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E");
-      color: oklch(0.62 0.15 155);
+      color: var(--uv-ink-ok);
       animation: uv-pop var(--uv-spring-bouncy-duration) var(--uv-spring-bouncy);
     }
   }

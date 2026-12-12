@@ -9,7 +9,7 @@
     --ui-background: light-dark(oklch(0.992 0.003 85), oklch(0.185 0.008 275));
     --ui-foreground: light-dark(oklch(0.235 0.012 60), oklch(0.965 0.004 85));
     --ui-muted: light-dark(oklch(0.962 0.006 85), oklch(0.245 0.01 275));
-    --ui-muted-foreground: light-dark(oklch(0.52 0.012 60), oklch(0.72 0.01 275));
+    --ui-muted-foreground: light-dark(oklch(0.48 0.012 60), oklch(0.74 0.01 275));
     --ui-border: light-dark(oklch(0.915 0.008 80), oklch(0.3 0.012 275));
     --ui-input: light-dark(oklch(0.66 0.012 70), oklch(0.56 0.014 275));
     --uv-track: light-dark(oklch(0.86 0.008 80), oklch(0.36 0.012 275));
@@ -44,6 +44,12 @@
     --uv-shadow-md: 0 1px 2px var(--uv-shade), 0 4px 10px -2px var(--uv-shade), 0 10px 24px -10px var(--uv-shade);
     --uv-shadow-lg: 0 1px 2px var(--uv-shade), 0 8px 20px -6px var(--uv-shade), 0 24px 56px -16px light-dark(oklch(0.3 0.03 60 / 0.18), oklch(0 0 0 / 0.55));
     --uv-inset: inset 0 1px 0 var(--uv-highlight);
+    /* Text in a colour, dark enough (light) or light enough (dark) to read at 4.5:1 on the page
+       and on the tinted fills below: the accent, and the status greens, ambers and reds. */
+    --uv-primary-ink: light-dark(color-mix(in oklab, var(--ui-primary) 74%, black), color-mix(in oklab, var(--ui-primary) 72%, white));
+    --uv-ink-ok: light-dark(oklch(0.47 0.13 155), oklch(0.8 0.15 155));
+    --uv-ink-warn: light-dark(oklch(0.5 0.12 65), oklch(0.83 0.14 75));
+    --uv-ink-danger: light-dark(oklch(0.5 0.19 25), oklch(0.76 0.16 23));
     /* Every selected, pressed or current item: a tinted fill, no outline or bar. */
     --uv-selected-bg: color-mix(in oklab, var(--ui-primary) 12%, transparent);
     --uv-well: inset 0 1px 2px light-dark(oklch(0.3 0.03 60 / 0.06), oklch(0 0 0 / 0.3));

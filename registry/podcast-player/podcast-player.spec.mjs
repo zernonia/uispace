@@ -30,9 +30,10 @@ export default defineComponent({
         use(AudioPlayer, { ':src': 'state.src', ':track': 'state.track', '@playChange': 'controller.playing($event.playing)' }),
       ]),
       el('ol', { 'data-slot': 'podcast-player-list' }, [
-        each('e', 'state.list', 'e.id', el('li', {}, [el('button', { type: 'button', ':aria-current': "e.on ? 'true' : undefined", ':aria-label': 'e.label', '@click': 'controller.pick(e.id)' }, [
+        each('e', 'state.list', 'e.id', el('li', {}, [el('button', { type: 'button', ':aria-current': "e.on ? 'true' : undefined", '@click': 'controller.pick(e.id)' }, [
           el('span', { 'aria-hidden': 'true' }, [text('e.number')]),
-          el('span', {}, [el('b', {}, [text('e.title')]), el('small', {}, [text('e.meta')])]),
+          el('span', { 'data-slot': 'sr-only' }, [text('e.label')]),
+          el('span', { 'aria-hidden': 'true' }, [el('b', {}, [text('e.title')]), el('small', {}, [text('e.meta')])]),
         ])])),
       ]),
     ]),

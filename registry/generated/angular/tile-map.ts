@@ -10,7 +10,7 @@ import { createTileMap, type MapMarker, type LngLat } from '@uiverse/core/tile-m
   imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `
-    <figure data-slot="tile-map" role="group" [attr.aria-label]="state().summary" [attr.data-ready]="state().ready ? '' : undefined">
+    <div data-slot="tile-map" role="group" [attr.aria-label]="state().summary" [attr.data-ready]="state().ready ? '' : undefined">
       <div data-slot="tile-map-canvas"></div>
       <div data-slot="tile-map-controls">
         <button type="button" aria-label="Zoom in" [disabled]="state().zoomedIn" (click)="controller.zoomIn()">
@@ -48,7 +48,7 @@ import { createTileMap, type MapMarker, type LngLat } from '@uiverse/core/tile-m
       @if (state().attribution) {
         <small data-slot="tile-map-attribution">{{ state().attribution }}</small>
       }
-    </figure>
+    </div>
   `,
 })
 export class TileMap {

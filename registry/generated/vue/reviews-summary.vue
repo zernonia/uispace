@@ -36,10 +36,11 @@ onBeforeUnmount(() => {
       </p>
       <ul data-slot="reviews-summary-bars">
         <li v-for="b in state.bars" :key="b.id">
-          <button type="button" :aria-pressed="b.on ? 'true' : 'false'" :aria-label="b.label" @click="controller.filter(b.s)" :style="{ '--pct': b.pct, '--i': b.i }">
-            <span>{{ b.s }} ★</span>
+          <button type="button" :aria-pressed="b.on ? 'true' : 'false'" @click="controller.filter(b.s)" :style="{ '--pct': b.pct, '--i': b.i }">
+            <span aria-hidden="true">{{ b.s }} ★</span>
             <i aria-hidden="true"></i>
-            <small>{{ b.n }}</small>
+            <small aria-hidden="true">{{ b.n }}</small>
+            <span data-slot="sr-only">{{ b.label }}</span>
           </button>
         </li>
       </ul>

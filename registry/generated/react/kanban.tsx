@@ -34,7 +34,7 @@ export function Kanban(props: KanbanProps) {
           </header>
           <div data-slot="kanban-cards">
             {column.cards.map((card) => (
-              <div key={card.id} data-slot="kanban-card" tabIndex={0} role="button" data-id={card.id} aria-label={card.title} data-dragging={state.dragging === card.id ? '' : undefined} data-lifted={state.lifted === card.id ? '' : undefined} aria-pressed={state.lifted === card.id ? 'true' : 'false'}>
+              <div key={card.id} data-slot="kanban-card" tabIndex={0} role="button" data-id={card.id} data-dragging={state.dragging === card.id ? '' : undefined} data-lifted={state.lifted === card.id ? '' : undefined} aria-pressed={state.lifted === card.id ? 'true' : 'false'}>
                 <span data-slot="kanban-card-title">{card.title}</span>
                 {card.tag ? (
                   <span data-slot="kanban-card-tag">{card.tag ?? ''}</span>

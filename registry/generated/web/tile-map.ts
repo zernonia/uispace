@@ -60,7 +60,7 @@ export class TileMapElement extends HTMLElement {
     const given = (this.#given ??= [...this.childNodes])
     let state = controller.getState()
     let root!: HTMLElement
-    const n0 = document.createElement('figure')
+    const n0 = document.createElement('div')
     n0.setAttribute('data-slot', "tile-map")
     n0.setAttribute('role', "group")
     root = n0

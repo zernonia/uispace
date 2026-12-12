@@ -834,7 +834,7 @@
   }
 
   [data-slot="scramble-text-char"]:not([data-settled]) {
-    color: var(--ui-primary);
+    color: var(--uv-primary-ink);
     opacity: 0.75;
   }
 
@@ -1061,7 +1061,7 @@
 
     [data-status="current"] > & {
       border-color: var(--ui-primary);
-      color: var(--ui-primary);
+      color: var(--uv-primary-ink);
       scale: 1.1;
     }
 

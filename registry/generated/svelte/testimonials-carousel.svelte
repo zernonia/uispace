@@ -37,7 +37,7 @@
   {/if}
   <div data-slot="testimonials-carousel-stage" aria-live={view.live}>
     {#each view.items as q (q.id)}
-      <figure data-slot="testimonials-carousel-slide" role="group" aria-roledescription="slide" aria-label={q.label} data-active={q.active ? '' : undefined}>
+      <div data-slot="testimonials-carousel-slide" role="group" aria-roledescription="slide" aria-label={q.label} data-active={q.active ? '' : undefined}>
         <blockquote><p>{q.quote}</p></blockquote>
         <figcaption>
           <span data-slot="testimonials-carousel-avatar" aria-hidden="true">
@@ -48,7 +48,7 @@
           </span>
           <span><strong>{q.name}</strong><span>{q.role}</span></span>
         </figcaption>
-      </figure>
+      </div>
     {/each}
   </div>
   <div data-slot="testimonials-carousel-controls">

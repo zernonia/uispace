@@ -34,18 +34,20 @@ onBeforeUnmount(() => {
       <button v-for="t in state.tabs" :key="t.id" type="button" role="tab" :aria-selected="t.on ? 'true' : 'false'" @click="controller.tab(t.id)">{{ t.label }}</button>
       <span data-slot="resource-library-pill" aria-hidden="true"></span>
     </div>
-    <ul data-slot="resource-library-grid" role="tabpanel">
-      <li v-for="r in state.cards" :key="r.key" data-slot="resource-library-card" :data-kind="r.kindId" :style="{ '--hue': r.hue, '--i': r.i }">
-        <div data-slot="resource-library-art" aria-hidden="true">
-          <img v-if="r.image" data-slot="resource-library-image" alt="" draggable="false" decoding="async" :src="r.image" />
-          <i></i>
-        </div>
-        <small>{{ r.kind }} · {{ r.meta }}</small>
-        <h3>
-          <button type="button" @click="controller.open(r.id)">{{ r.title }}</button>
-        </h3>
-        <p>{{ r.text }}</p>
-      </li>
-    </ul>
+    <div data-slot="resource-library-panel" role="tabpanel">
+      <ul data-slot="resource-library-grid">
+        <li v-for="r in state.cards" :key="r.key" data-slot="resource-library-card" :data-kind="r.kindId" :style="{ '--hue': r.hue, '--i': r.i }">
+          <div data-slot="resource-library-art" aria-hidden="true">
+            <img v-if="r.image" data-slot="resource-library-image" alt="" draggable="false" decoding="async" :src="r.image" />
+            <i></i>
+          </div>
+          <small>{{ r.kind }} · {{ r.meta }}</small>
+          <h3>
+            <button type="button" @click="controller.open(r.id)">{{ r.title }}</button>
+          </h3>
+          <p>{{ r.text }}</p>
+        </li>
+      </ul>
+    </div>
   </section>
 </template>

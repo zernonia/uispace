@@ -18,7 +18,7 @@ export default defineComponent({
       el('h2', {}, [text('state.heading')]),
       el('p', { 'data-slot': 'reviews-summary-avg' }, [el('b', {}, [text('state.avg')]), el('span', { 'data-slot': 'reviews-summary-stars', role: 'img', ':aria-label': 'state.starsLabel', '--fill': 'state.fill' }), el('small', {}, [text('state.total')])]),
       el('ul', { 'data-slot': 'reviews-summary-bars' }, [
-        each('b', 'state.bars', 'b.id', el('li', {}, [el('button', { type: 'button', ':aria-pressed': "b.on ? 'true' : 'false'", ':aria-label': 'b.label', '--pct': 'b.pct', '--i': 'b.i', '@click': 'controller.filter(b.s)' }, [el('span', {}, [text('b.s'), ' ★']), el('i', { 'aria-hidden': 'true' }), el('small', {}, [text('b.n')])])])),
+        each('b', 'state.bars', 'b.id', el('li', {}, [el('button', { type: 'button', ':aria-pressed': "b.on ? 'true' : 'false'", '--pct': 'b.pct', '--i': 'b.i', '@click': 'controller.filter(b.s)' }, [el('span', { 'aria-hidden': 'true' }, [text('b.s'), ' ★']), el('i', { 'aria-hidden': 'true' }), el('small', { 'aria-hidden': 'true' }, [text('b.n')]), el('span', { 'data-slot': 'sr-only' }, [text('b.label')])])])),
       ]),
     ]),
     el('ul', { 'data-slot': 'reviews-summary-list', 'aria-live': 'polite' }, [

@@ -383,7 +383,7 @@
     margin-bottom: 6px;
     border-radius: 11px;
     background: color-mix(in oklab, var(--ui-primary) 12%, transparent);
-    color: var(--ui-primary);
+    color: var(--uv-primary-ink);
     font-size: 1.1rem;
   }
 
@@ -456,7 +456,7 @@
   [data-slot="features-bento-stat"] {
     align-self: start;
     margin-bottom: auto;
-    color: var(--ui-primary);
+    color: var(--uv-primary-ink);
     font-size: clamp(2.4rem, 7cqi, 3.6rem);
     line-height: 1;
     letter-spacing: -0.04em;
@@ -668,7 +668,7 @@
     }
 
     & thead [data-featured] {
-      color: var(--ui-primary);
+      color: var(--uv-primary-ink);
     }
 
     & [data-hot] {
@@ -1612,7 +1612,7 @@
     padding: 0;
     border: 0;
     background: none;
-    color: var(--ui-primary);
+    color: var(--uv-primary-ink);
     font: inherit;
     font-weight: 400;
     cursor: pointer;

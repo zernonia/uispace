@@ -37,9 +37,10 @@ export function StatCard(props: StatCardProps) {
     <article data-slot="stat-card" ref={root} data-visible={state.visible ? '' : undefined} data-tone={state.tone}>
       <p data-slot="stat-card-label">{state.label}</p>
       <p data-slot="stat-card-value">{state.display}</p>
-      <p data-slot="stat-card-delta" data-dir={state.dir} aria-label={state.deltaText}>
+      <p data-slot="stat-card-delta" data-dir={state.dir}>
         <b aria-hidden="true">{state.delta}</b>
         <span aria-hidden="true">{state.period}</span>
+        <span data-slot="sr-only">{state.deltaText}</span>
       </p>
       <svg data-slot="stat-card-spark" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true">
         <path data-slot="stat-card-area" d={state.area}></path>

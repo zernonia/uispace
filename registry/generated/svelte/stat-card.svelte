@@ -49,9 +49,10 @@
 <article data-slot="stat-card" bind:this={root} data-visible={view.visible ? '' : undefined} data-tone={view.tone}>
   <p data-slot="stat-card-label">{view.label}</p>
   <p data-slot="stat-card-value">{view.display}</p>
-  <p data-slot="stat-card-delta" data-dir={view.dir} aria-label={view.deltaText}>
+  <p data-slot="stat-card-delta" data-dir={view.dir}>
     <b aria-hidden="true">{view.delta}</b>
     <span aria-hidden="true">{view.period}</span>
+    <span data-slot="sr-only">{view.deltaText}</span>
   </p>
   <svg data-slot="stat-card-spark" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true">
     <path data-slot="stat-card-area" d={view.area}></path>

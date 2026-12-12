@@ -30,7 +30,7 @@ onBeforeUnmount(() => {
     <header data-slot="block-head"><h2>{{ state.heading }}</h2><p>{{ state.subheading }}</p></header>
     <ul data-slot="team-members-grid">
       <li v-for="x in state.people" :key="x.id" data-slot="team-members-card" :data-flipped="x.flipped ? '' : undefined" :style="{ '--i': x.i, '--hue': x.hue }">
-        <button type="button" :aria-pressed="x.flipped ? 'true' : 'false'" :aria-label="x.label" @click="controller.flip(x.id)">
+        <button type="button" :aria-pressed="x.flipped ? 'true' : 'false'" @click="controller.flip(x.id)">
           <span data-slot="team-members-front">
             <span data-slot="team-members-photo" aria-hidden="true">
               <i></i>

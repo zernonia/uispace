@@ -13,9 +13,10 @@ import { createStatCard } from '@uiverse/core/stat-card'
     <article data-slot="stat-card" [attr.data-visible]="state().visible ? '' : undefined" [attr.data-tone]="state().tone">
       <p data-slot="stat-card-label">{{ state().label }}</p>
       <p data-slot="stat-card-value">{{ state().display }}</p>
-      <p data-slot="stat-card-delta" [attr.data-dir]="state().dir" [attr.aria-label]="state().deltaText">
+      <p data-slot="stat-card-delta" [attr.data-dir]="state().dir">
         <b aria-hidden="true">{{ state().delta }}</b>
         <span aria-hidden="true">{{ state().period }}</span>
+        <span data-slot="sr-only">{{ state().deltaText }}</span>
       </p>
       <svg data-slot="stat-card-spark" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true">
         <path data-slot="stat-card-area" [attr.d]="state().area"></path>

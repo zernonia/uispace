@@ -5836,3 +5836,30 @@ kbd {
 .dp-ideas:has(> :nth-child(5)) {
   grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
 }
+
+/* Skip to content: the first thing Tab reaches, shown only when focused. */
+.skip-link {
+  position: fixed;
+  top: 10px;
+  left: 10px;
+  z-index: 1000;
+  padding: 10px 16px;
+  border-radius: 10px;
+  background: var(--accent);
+  color: var(--accent-text);
+  font-weight: 600;
+  text-decoration: none;
+  box-shadow: 0 6px 20px -6px rgb(0 0 0 / 0.4);
+  translate: 0 calc(-100% - 20px);
+  transition: translate 160ms ease;
+
+  &:focus-visible {
+    translate: 0 0;
+    outline: 2px solid var(--accent-text);
+    outline-offset: -4px;
+  }
+}
+
+#view:focus {
+  outline: none;
+}

@@ -389,7 +389,7 @@
 
     &[aria-pressed="true"] {
       background: var(--uv-selected-bg);
-      color: var(--ui-primary);
+      color: var(--uv-primary-ink);
     }
 
     &:focus-visible {

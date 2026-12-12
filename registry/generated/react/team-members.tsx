@@ -29,7 +29,7 @@ export function TeamMembers(props: TeamMembersProps) {
       <ul data-slot="team-members-grid">
         {state.people.map((x) => (
           <li key={x.id} data-slot="team-members-card" data-flipped={x.flipped ? '' : undefined} style={{ '--i': x.i, '--hue': x.hue } as CSSProperties}>
-            <button type="button" aria-pressed={x.flipped ? 'true' : 'false'} aria-label={x.label} onClick={() => controller.flip(x.id)}>
+            <button type="button" aria-pressed={x.flipped ? 'true' : 'false'} onClick={() => controller.flip(x.id)}>
               <span data-slot="team-members-front">
                 <span data-slot="team-members-photo" aria-hidden="true">
                   <i></i>

@@ -36,7 +36,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <figure data-slot="cluster-map" role="group" ref="root" :aria-label="state.summary" :data-ready="state.ready ? '' : undefined">
+  <div data-slot="cluster-map" role="group" ref="root" :aria-label="state.summary" :data-ready="state.ready ? '' : undefined">
     <div data-slot="cluster-map-canvas"></div>
     <figcaption data-slot="cluster-map-legend">
       <p><b>{{ state.count }}</b><small>{{ state.label }}</small></p>
@@ -68,5 +68,5 @@ onBeforeUnmount(() => {
       </button>
     </div>
     <small v-if="state.attribution" data-slot="cluster-map-attribution">{{ state.attribution }}</small>
-  </figure>
+  </div>
 </template>

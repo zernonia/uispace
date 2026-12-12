@@ -21,7 +21,7 @@ export default defineComponent({
   events: [{ name: 'select', type: '{ id: string }', option: 'onSelect' }],
   slots: [],
   mount: 'root',
-  template: el('figure', { 'data-slot': 'cluster-map', ref: 'root', role: 'group', ':aria-label': 'state.summary', ':data-ready': "state.ready ? '' : undefined" }, [
+  template: el('div', { 'data-slot': 'cluster-map', ref: 'root', role: 'group', ':aria-label': 'state.summary', ':data-ready': "state.ready ? '' : undefined" }, [
     el('div', { 'data-slot': 'cluster-map-canvas' }),
     el('figcaption', { 'data-slot': 'cluster-map-legend' }, [
       el('p', {}, [el('b', {}, [text('state.count')]), el('small', {}, [text('state.label')])]),

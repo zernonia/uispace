@@ -38,7 +38,7 @@ export function TeamGrid(props: TeamGridProps) {
         <For each={state().members} keyed={(m: any) => m.id}>
           {(m$: () => any) => (
             <li data-slot="team-grid-card" style={{ '--member-color': m$().color }}>
-              <button type="button" data-slot="team-grid-inner" aria-label={m$().name + ', ' + m$().role + '. ' + m$().bio}>
+              <button type="button" data-slot="team-grid-inner">
                 <div data-slot="team-grid-front">
                   <span data-slot="team-grid-avatar" aria-hidden="true">
                     <Show when={m$().avatar}>

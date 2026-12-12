@@ -16,7 +16,7 @@ export interface TileMapProps {
 export function TileMap(props: TileMapProps) {
   const [controller] = useState(() => createTileMap({ markers: props.markers, center: props.center, zoom: props.zoom, selected: props.selected, mapStyle: props.mapStyle }))
   const state = useSyncExternalStore(controller.subscribe, controller.getState, controller.getState)
-  const root = useRef<HTMLElementTagNameMap['figure']>(null)
+  const root = useRef<HTMLElementTagNameMap['div']>(null)
 
   // Latest handlers on every render, so callers can pass inline functions.
   useEffect(() => {
@@ -33,7 +33,7 @@ export function TileMap(props: TileMapProps) {
   }, [controller])
 
   return (
-    <figure data-slot="tile-map" role="group" ref={root} aria-label={state.summary} data-ready={state.ready ? '' : undefined}>
+    <div data-slot="tile-map" role="group" ref={root} aria-label={state.summary} data-ready={state.ready ? '' : undefined}>
       <div data-slot="tile-map-canvas"></div>
       <div data-slot="tile-map-controls">
         <button type="button" aria-label="Zoom in" disabled={state.zoomedIn} onClick={() => controller.zoomIn()}>
@@ -71,6 +71,6 @@ export function TileMap(props: TileMapProps) {
       {state.attribution ? (
         <small data-slot="tile-map-attribution">{state.attribution}</small>
       ) : null}
-    </figure>
+    </div>
   )
 }

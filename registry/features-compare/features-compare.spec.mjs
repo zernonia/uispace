@@ -1,6 +1,6 @@
 import { defineComponent, el, text, each, when } from '../spec.mjs'
 
-const mark = (v) => el('span', { 'data-slot': 'features-compare-mark', ':data-yes': `${v}.yes ? '' : undefined`, ':data-no': `${v}.no ? '' : undefined`, ':aria-label': `${v}.label` }, [text(`${v}.text`)])
+const mark = (v) => el('span', { 'data-slot': 'features-compare-mark', ':data-yes': `${v}.yes ? '' : undefined`, ':data-no': `${v}.no ? '' : undefined`, role: 'img', ':aria-label': `${v}.label` }, [text(`${v}.text`)])
 
 export default defineComponent({
   name: 'FeaturesCompare',

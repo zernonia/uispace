@@ -41,16 +41,17 @@ export function TreemapChart(props: TreemapChartProps) {
         </For>
         <span data-slot="treemap-chart-total">{state().total}</span>
       </nav>
-      <div data-slot="treemap-chart-plot" tabindex="0" role="img" aria-label={state().summary} data-depth={state().depth}>
+      <div data-slot="treemap-chart-plot" tabindex="0" role="group" aria-label={state().summary} data-depth={state().depth}>
         <div data-slot="treemap-chart-tiles">
           <For each={state().tiles} keyed={(t: any) => t.id}>
             {(t$: () => any) => (
-              <button type="button" tabindex="-1" data-slot="treemap-chart-tile" aria-label={t$().aria} data-size={t$().size} data-open={t$().open ? '' : undefined} data-active={t$().active ? '' : undefined} data-dim={t$().dim ? '' : undefined} onClick={() => controller.open(t$().index)} style={{ '--x': t$().x, '--y': t$().y, '--w': t$().w, '--h': t$().h, '--c': t$().color, '--i': t$().index }}>
-                <b>{t$().label}</b>
-                <span data-slot="treemap-chart-value">{t$().value}</span>
+              <button type="button" tabindex="-1" data-slot="treemap-chart-tile" data-size={t$().size} data-open={t$().open ? '' : undefined} data-active={t$().active ? '' : undefined} data-dim={t$().dim ? '' : undefined} onClick={() => controller.open(t$().index)} style={{ '--x': t$().x, '--y': t$().y, '--w': t$().w, '--h': t$().h, '--c': t$().color, '--i': t$().index }}>
+                <b aria-hidden="true">{t$().label}</b>
+                <span data-slot="treemap-chart-value" aria-hidden="true">{t$().value}</span>
                 <Show when={t$().count}>
-                  <span data-slot="treemap-chart-count">{t$().count}</span>
+                  <span data-slot="treemap-chart-count" aria-hidden="true">{t$().count}</span>
                 </Show>
+                <span data-slot="sr-only">{t$().aria}</span>
               </button>
             )}
           </For>

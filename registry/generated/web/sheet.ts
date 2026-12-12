@@ -46,6 +46,7 @@ export class SheetElement extends HTMLElement {
     n2.setAttribute('data-slot', "sheet-panel")
     n2.setAttribute('role', "dialog")
     n2.setAttribute('aria-modal', "false")
+    n2.setAttribute('aria-label', "Sheet")
     const n3 = document.createElement('div')
     n3.setAttribute('data-slot', "sheet-handle")
     n3.setAttribute('aria-hidden', "true")

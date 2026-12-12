@@ -19,12 +19,13 @@ export default defineComponent({
       each('c', 'state.crumbs', 'c.id', el('button', { type: 'button', 'data-slot': 'treemap-chart-crumb', ':aria-current': "c.last ? 'true' : undefined", ':disabled': 'c.last', '@click': 'controller.up(c.depth)' }, [text('c.label')])),
       el('span', { 'data-slot': 'treemap-chart-total' }, [text('state.total')]),
     ]),
-    el('div', { 'data-slot': 'treemap-chart-plot', tabindex: '0', role: 'img', ':aria-label': 'state.summary', ':data-depth': 'state.depth' }, [
+    el('div', { 'data-slot': 'treemap-chart-plot', tabindex: '0', role: 'group', ':aria-label': 'state.summary', ':data-depth': 'state.depth' }, [
       el('div', { 'data-slot': 'treemap-chart-tiles' }, [
-        each('t', 'state.tiles', 't.id', el('button', { type: 'button', tabindex: '-1', 'data-slot': 'treemap-chart-tile', ':aria-label': 't.aria', '--x': 't.x', '--y': 't.y', '--w': 't.w', '--h': 't.h', '--c': 't.color', '--i': 't.index', ':data-size': 't.size', ':data-open': "t.open ? '' : undefined", ':data-active': "t.active ? '' : undefined", ':data-dim': "t.dim ? '' : undefined", '@click': 'controller.open(t.index)' }, [
-          el('b', {}, [text('t.label')]),
-          el('span', { 'data-slot': 'treemap-chart-value' }, [text('t.value')]),
-          when('t.count', el('span', { 'data-slot': 'treemap-chart-count' }, [text('t.count')])),
+        each('t', 'state.tiles', 't.id', el('button', { type: 'button', tabindex: '-1', 'data-slot': 'treemap-chart-tile', '--x': 't.x', '--y': 't.y', '--w': 't.w', '--h': 't.h', '--c': 't.color', '--i': 't.index', ':data-size': 't.size', ':data-open': "t.open ? '' : undefined", ':data-active': "t.active ? '' : undefined", ':data-dim': "t.dim ? '' : undefined", '@click': 'controller.open(t.index)' }, [
+          el('b', { 'aria-hidden': 'true' }, [text('t.label')]),
+          el('span', { 'data-slot': 'treemap-chart-value', 'aria-hidden': 'true' }, [text('t.value')]),
+          when('t.count', el('span', { 'data-slot': 'treemap-chart-count', 'aria-hidden': 'true' }, [text('t.count')])),
+          el('span', { 'data-slot': 'sr-only' }, [text('t.aria')]),
         ])),
       ]),
       when('state.tip', el('div', { 'data-slot': 'treemap-chart-tip', '--x': "state.tip?.x ?? '0%'", '--y': "state.tip?.y ?? '0%'", 'aria-hidden': 'true' }, [

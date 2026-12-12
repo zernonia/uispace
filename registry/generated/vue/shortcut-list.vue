@@ -27,7 +27,7 @@ onBeforeUnmount(() => {
   <div data-slot="shortcut-list" ref="root">
     <input type="search" data-slot="shortcut-list-search" :placeholder="state.placeholder" :aria-label="state.placeholder" />
     <section v-for="g in state.groups" :key="g.id" data-slot="shortcut-list-group">
-      <h4>{{ g.label }}</h4>
+      <h3>{{ g.label }}</h3>
       <ul>
         <li v-for="it in g.items" :key="it.id" data-slot="shortcut-list-item" :style="{ '--i': it.i }">
           <span>{{ it.before }}<mark>{{ it.hit }}</mark>{{ it.after }}</span>

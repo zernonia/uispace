@@ -32,7 +32,7 @@ export function Chat(props: ChatProps) {
 
   return (
     <div data-slot="chat" ref={root}>
-      <div data-slot="chat-list" role="log" aria-live="polite">
+      <div data-slot="chat-list" role="log" aria-live="polite" aria-label="Messages" tabindex="0">
         <For each={state().rows} keyed={(row: any) => row.id}>
           {(row$: () => any) => (
             <div data-slot="chat-message" data-from={row$().from} data-first={row$().first ? '' : undefined} data-last={row$().last ? '' : undefined}>

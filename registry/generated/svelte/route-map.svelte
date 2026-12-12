@@ -41,7 +41,7 @@
   })
 </script>
 
-<figure data-slot="route-map" role="group" bind:this={root} aria-label={view.summary} data-ready={view.ready ? '' : undefined} data-playing={view.playing ? '' : undefined}>
+<div data-slot="route-map" role="group" bind:this={root} aria-label={view.summary} data-ready={view.ready ? '' : undefined} data-playing={view.playing ? '' : undefined}>
   <div data-slot="route-map-canvas"></div>
   <div data-slot="route-map-panel">
     <div data-slot="route-map-trip">
@@ -77,4 +77,4 @@
   {#if view.attribution}
     <small data-slot="route-map-attribution">{view.attribution}</small>
   {/if}
-</figure>
+</div>

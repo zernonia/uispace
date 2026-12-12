@@ -12,11 +12,12 @@ import { createAnimatedTooltip, type TooltipPerson } from '@uiverse/core/animate
   template: `
     <div data-slot="animated-tooltip">
       @for (person of state().items; track person.id) {
-        <button type="button" data-slot="animated-tooltip-item" [attr.data-id]="person.id" [attr.aria-label]="person.name + ', ' + person.role" (focus)="controller.focusItem(person.id)" (blur)="controller.focusItem(null)" [style.--person-color]="person.color">
+        <button type="button" data-slot="animated-tooltip-item" [attr.data-id]="person.id" (focus)="controller.focusItem(person.id)" (blur)="controller.focusItem(null)" [style.--person-color]="person.color">
           @if (person.image) {
             <img data-slot="animated-tooltip-image" alt draggable="false" decoding="async" [attr.src]="person.image" />
           }
-          {{ person.initials }}
+          <span aria-hidden="true">{{ person.initials }}</span>
+          <span data-slot="sr-only">{{ person.name + ', ' + person.role }}</span>
           @if (state().hovered === person.id) {
             <span data-slot="animated-tooltip-card" role="tooltip"><b>{{ person.name }}</b><small>{{ person.role }}</small></span>
           }

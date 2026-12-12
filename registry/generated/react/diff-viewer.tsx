@@ -37,7 +37,7 @@ export function DiffViewer(props: DiffViewerProps) {
           <button type="button" aria-pressed={state.split ? 'true' : 'false'} onClick={() => controller.setModeTo('split')}>Split</button>
         </div>
       </header>
-      <div data-slot="diff-viewer-body">
+      <div data-slot="diff-viewer-body" role="region" aria-label="Changes" tabIndex={0}>
         {state.rows.map((r) => (
           <div key={r.id} data-slot="diff-viewer-line">
             {r.fold ? (

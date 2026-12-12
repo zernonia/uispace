@@ -29,8 +29,9 @@ import { createCaseStudy, type CaseMetric } from '@uiverse/core/blocks/case-stud
           @for (m of state().metrics; track m.id) {
             <div data-slot="case-study-metric" [style.--i]="m.i" [style.--n]="m.n">
               <dt>{{ m.label }}</dt>
-              <dd [attr.aria-label]="m.spoken">
+              <dd>
                 <span aria-hidden="true">{{ m.prefix }}<b></b>{{ m.suffix }}</span>
+                <span data-slot="sr-only">{{ m.spoken }}</span>
               </dd>
             </div>
           }

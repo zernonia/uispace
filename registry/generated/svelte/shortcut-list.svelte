@@ -32,7 +32,7 @@
   <input type="search" data-slot="shortcut-list-search" placeholder={view.placeholder} aria-label={view.placeholder} />
   {#each view.groups as g (g.id)}
     <section data-slot="shortcut-list-group">
-      <h4>{g.label}</h4>
+      <h3>{g.label}</h3>
       <ul>
         {#each g.items as it (it.id)}
           <li data-slot="shortcut-list-item" style:--i={it.i}>

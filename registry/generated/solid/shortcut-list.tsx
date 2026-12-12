@@ -34,7 +34,7 @@ export function ShortcutList(props: ShortcutListProps) {
       <For each={state().groups} keyed={(g: any) => g.id}>
         {(g$: () => any) => (
           <section data-slot="shortcut-list-group">
-            <h4>{g$().label}</h4>
+            <h3>{g$().label}</h3>
             <ul>
               <For each={g$().items} keyed={(it: any) => it.id}>
                 {(it$: () => any) => (

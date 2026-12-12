@@ -15,7 +15,7 @@ export default defineComponent({
   template: el('div', { 'data-slot': 'shortcut-list', ref: 'root' }, [
     el('input', { type: 'search', 'data-slot': 'shortcut-list-search', ':placeholder': 'state.placeholder', ':aria-label': 'state.placeholder' }),
     each('g', 'state.groups', 'g.id', el('section', { 'data-slot': 'shortcut-list-group' }, [
-      el('h4', {}, [text('g.label')]),
+      el('h3', {}, [text('g.label')]),
       el('ul', {}, [
         each('it', 'g.items', 'it.id', el('li', { 'data-slot': 'shortcut-list-item', '--i': 'it.i' }, [
           el('span', {}, [text('it.before'), el('mark', {}, [text('it.hit')]), text('it.after')]),

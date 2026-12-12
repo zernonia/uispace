@@ -22,7 +22,7 @@ import { createDiffViewer } from '@uiverse/core/diff-viewer'
           <button type="button" [attr.aria-pressed]="state().split ? 'true' : 'false'" (click)="controller.setModeTo('split')">Split</button>
         </div>
       </header>
-      <div data-slot="diff-viewer-body">
+      <div data-slot="diff-viewer-body" role="region" aria-label="Changes" tabindex="0">
         @for (r of state().rows; track r.id) {
           <div data-slot="diff-viewer-line">
             @if (r.fold) {

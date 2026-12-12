@@ -58,7 +58,7 @@
   [data-slot="notification-list-read-all"] {
     border: 0;
     background: none;
-    color: var(--ui-primary);
+    color: var(--uv-primary-ink);
     font: inherit;
     font-size: 0.8125rem;
     cursor: pointer;
@@ -107,8 +107,8 @@
     font-weight: 700;
 
     [data-kind="mention"] > & { background: color-mix(in oklab, oklch(0.62 0.18 290) 16%, transparent); color: oklch(0.6 0.2 290); }
-    [data-kind="deploy"] > & { background: color-mix(in oklab, oklch(0.65 0.15 155) 16%, transparent); color: oklch(0.58 0.15 155); }
-    [data-kind="billing"] > & { background: color-mix(in oklab, oklch(0.75 0.14 80) 18%, transparent); color: oklch(0.6 0.14 70); }
+    [data-kind="deploy"] > & { background: color-mix(in oklab, oklch(0.65 0.15 155) 16%, transparent); color: var(--uv-ink-ok); }
+    [data-kind="billing"] > & { background: color-mix(in oklab, oklch(0.75 0.14 80) 18%, transparent); color: var(--uv-ink-warn); }
     [data-kind="alert"] > & { background: color-mix(in oklab, var(--ui-destructive) 14%, transparent); color: var(--ui-destructive); }
   }
 
@@ -279,7 +279,7 @@
     &[aria-pressed="true"] {
       border-color: transparent;
       background: color-mix(in oklab, oklch(0.63 0.22 15) 14%, transparent);
-      color: oklch(0.6 0.22 15);
+      color: var(--uv-ink-danger);
 
       & span {
         animation: uv-pop 420ms var(--uv-spring-bouncy);
@@ -453,7 +453,7 @@
       padding: 1px 7px;
       border-radius: 999px;
       background: color-mix(in oklab, var(--tone) 14%, transparent);
-      color: var(--tone);
+      color: color-mix(in oklab, var(--tone) 60%, var(--ui-foreground));
       font-weight: 600;
     }
   }
@@ -547,7 +547,7 @@
     padding: 0;
     border: 0;
     background: none;
-    color: var(--ui-primary);
+    color: var(--uv-primary-ink);
     font: inherit;
     font-weight: 600;
     text-decoration: underline;
@@ -674,7 +674,7 @@
     display: grid;
     gap: 4px;
 
-    & h4 {
+    & :is(h3, h4) {
       color: var(--ui-muted-foreground);
       font-size: 0.6875rem;
       font-weight: 600;
@@ -867,8 +867,8 @@
 
   /* -------------------------------------------------------------- Weather card */
   [data-slot="weather-card"] {
-    --sky-a: oklch(0.72 0.12 235);
-    --sky-b: oklch(0.55 0.14 255);
+    --sky-a: oklch(0.52 0.12 240);
+    --sky-b: oklch(0.42 0.13 255);
     position: relative;
     display: grid;
     gap: 2px;
@@ -880,10 +880,10 @@
     color: #fff;
     transition: --sky-a 600ms ease, --sky-b 600ms ease;
 
-    &[data-sky="sun"] { --sky-a: oklch(0.8 0.12 75); --sky-b: oklch(0.65 0.16 45); }
-    &[data-sky="cloud"] { --sky-a: oklch(0.72 0.03 245); --sky-b: oklch(0.52 0.04 255); }
-    &[data-sky="rain"] { --sky-a: oklch(0.62 0.07 240); --sky-b: oklch(0.42 0.08 260); }
-    &[data-sky="snow"] { --sky-a: oklch(0.66 0.05 240); --sky-b: oklch(0.66 0.05 245); }
+    &[data-sky="sun"] { --sky-a: oklch(0.54 0.14 50); --sky-b: oklch(0.46 0.15 40); }
+    &[data-sky="cloud"] { --sky-a: oklch(0.5 0.03 245); --sky-b: oklch(0.52 0.04 255); }
+    &[data-sky="rain"] { --sky-a: oklch(0.48 0.07 240); --sky-b: oklch(0.42 0.08 260); }
+    &[data-sky="snow"] { --sky-a: oklch(0.52 0.05 240); --sky-b: oklch(0.46 0.05 245); }
     &[data-sky="storm"] { --sky-a: oklch(0.45 0.06 280); --sky-b: oklch(0.28 0.06 285); }
 
     & > :not([data-slot="weather-card-sky"]) {
@@ -1006,7 +1006,7 @@
     }
 
     & p {
-      color: oklch(1 0 0 / 0.8);
+      color: oklch(1 0 0 / 0.9);
       font-size: 0.8125rem;
     }
   }
@@ -1022,7 +1022,7 @@
       border: 0;
       border-radius: 999px;
       background: none;
-      color: oklch(1 0 0 / 0.75);
+      color: oklch(1 0 0 / 0.9);
       font: inherit;
       font-size: 0.75rem;
       cursor: pointer;
@@ -1045,7 +1045,7 @@
   }
 
   [data-slot="weather-card-range"] {
-    color: oklch(1 0 0 / 0.8);
+    color: oklch(1 0 0 / 0.9);
     font-size: 0.8125rem;
     white-space: pre;
   }
@@ -1067,7 +1067,7 @@
     }
 
     & small {
-      color: oklch(1 0 0 / 0.75);
+      color: oklch(1 0 0 / 0.9);
       font-size: 0.6875rem;
     }
 
@@ -1595,8 +1595,8 @@
     font-family: ui-monospace, monospace;
     font-size: 0.75rem;
 
-    & ins { color: oklch(0.6 0.15 150); text-decoration: none; }
-    & del { color: oklch(0.6 0.2 25); text-decoration: none; }
+    & ins { color: var(--uv-ink-ok); text-decoration: none; }
+    & del { color: var(--uv-ink-danger); text-decoration: none; }
   }
 
   :is([data-slot="diff-viewer-modes"], [data-slot="log-viewer-levels"], [data-slot="invite-form-roles"]) {
@@ -1664,15 +1664,14 @@
     color: var(--ui-muted-foreground);
     text-align: end;
     user-select: none;
-    opacity: 0.7;
   }
 
   [data-slot="diff-viewer-sign"] {
     color: var(--ui-muted-foreground);
     user-select: none;
 
-    [data-kind="add"] > & { color: oklch(0.6 0.15 150); }
-    [data-kind="del"] > & { color: oklch(0.6 0.2 25); }
+    [data-kind="add"] > & { color: var(--uv-ink-ok); }
+    [data-kind="del"] > & { color: var(--uv-ink-danger); }
   }
 
   [data-slot="diff-viewer-fold"] {
@@ -1740,13 +1739,13 @@
 
   [data-slot="json-viewer-key"] {
     margin-right: 0.5em;
-    color: oklch(0.6 0.16 300);
+    color: light-dark(oklch(0.5 0.17 300), oklch(0.76 0.13 300));
   }
 
   [data-slot="json-viewer-value"] {
-    &[data-type="string"] { color: oklch(0.6 0.14 150); }
+    &[data-type="string"] { color: var(--uv-ink-ok); }
     &[data-type="number"] { color: oklch(0.62 0.15 240); }
-    &[data-type="boolean"] { color: oklch(0.65 0.16 50); }
+    &[data-type="boolean"] { color: var(--uv-ink-warn); }
     &[data-type="null"] { color: var(--ui-muted-foreground); font-style: italic; }
 
     &:is([data-type="object"], [data-type="array"]) {
@@ -1787,6 +1786,8 @@
     border-color: oklch(1 0 0 / 0.1);
     background: oklch(1 0 0 / 0.04);
 
+    & button { color: oklch(1 0 0 / 0.66); }
+
     & button[aria-pressed="true"] {
       background: oklch(1 0 0 / 0.12);
       color: #fff;
@@ -1825,7 +1826,7 @@
     animation: uv-log-in 400ms ease both;
 
     & time {
-      color: oklch(1 0 0 / 0.4);
+      color: oklch(1 0 0 / 0.62);
     }
 
     & mark {
@@ -1844,8 +1845,8 @@
     text-transform: uppercase;
 
     [data-level="warn"] > & { color: oklch(0.8 0.15 80); }
-    [data-level="error"] > & { color: oklch(0.7 0.2 25); }
-    [data-level="debug"] > & { color: oklch(1 0 0 / 0.4); }
+    [data-level="error"] > & { color: oklch(0.76 0.16 23); }
+    [data-level="debug"] > & { color: oklch(1 0 0 / 0.62); }
   }
 
   [data-slot="log-viewer-line"][data-level="error"] {
@@ -1921,7 +1922,7 @@
     white-space: nowrap;
 
     [data-rolling] & {
-      color: var(--ui-primary);
+      color: var(--uv-primary-ink);
     }
   }
 
@@ -2388,7 +2389,7 @@
   [data-slot="member-list-badge"][data-role="owner"] {
     background: color-mix(in oklab, oklch(0.75 0.15 75) 18%, transparent);
     border-color: transparent;
-    color: oklch(0.6 0.14 70);
+    color: var(--uv-ink-warn);
   }
 
   [data-slot="member-list-remove"] {
@@ -2684,7 +2685,7 @@
   [data-slot="order-summary-discount"] {
     animation: uv-rise 360ms var(--uv-spring-bouncy);
 
-    & dd { color: oklch(0.6 0.15 150); }
+    & dd { color: var(--uv-ink-ok); }
   }
 
   [data-slot="order-summary-total"] {
@@ -2810,7 +2811,7 @@
 
     & b { font-size: 1.1rem; }
     & s { color: var(--ui-muted-foreground); font-size: 0.8125rem; }
-    & em { color: oklch(0.6 0.2 25); font-size: 0.75rem; font-style: normal; font-weight: 600; }
+    & em { color: var(--uv-ink-danger); font-size: 0.75rem; font-style: normal; font-weight: 600; }
   }
 
   [data-slot="product-card-colors"] {
@@ -3055,7 +3056,7 @@
     padding: 0 7px;
     border-radius: 999px;
     background: color-mix(in oklab, oklch(0.63 0.15 155) 15%, transparent);
-    color: oklch(0.55 0.15 155);
+    color: var(--uv-ink-ok);
     font-size: 0.6875rem;
     font-style: normal;
     font-weight: 600;
@@ -3163,8 +3164,8 @@
     justify-content: space-between;
     font-size: 0.8125rem;
 
-    & span { color: oklch(0.6 0.15 155); }
-    & span[data-state="degraded"] { color: oklch(0.65 0.15 70); }
+    & span { color: var(--uv-ink-ok); }
+    & span[data-state="degraded"] { color: var(--uv-ink-warn); }
     & span[data-state="down"] { color: var(--ui-destructive); }
   }
 
@@ -3261,7 +3262,7 @@
       background: var(--ui-border);
     }
 
-    & h4 {
+    & :is(h3, h4) {
       position: relative;
       margin: 8px 0 6px;
       color: var(--ui-muted-foreground);
@@ -3387,7 +3388,7 @@
 
     &[data-copied] {
       border-color: oklch(0.63 0.15 155);
-      color: oklch(0.55 0.15 155);
+      color: var(--uv-ink-ok);
     }
   }
 
@@ -3408,7 +3409,7 @@
     & p { font-weight: 600; }
 
     [data-failed] > & p { color: var(--ui-destructive); }
-    [data-done] > & p { color: oklch(0.58 0.15 155); }
+    [data-done] > & p { color: var(--uv-ink-ok); }
   }
 
   [data-slot="deploy-pipeline-stages"] {
@@ -3518,12 +3519,12 @@
       margin: 0;
     }
 
-    & dt { color: oklch(1 0 0 / 0.65); font-size: 0.625rem; letter-spacing: 0.08em; text-transform: uppercase; }
+    & dt { color: oklch(1 0 0 / 0.9); font-size: 0.625rem; letter-spacing: 0.08em; text-transform: uppercase; }
     & dd { margin: 0; font-size: 0.8125rem; font-weight: 600; }
   }
 
   [data-slot="event-ticket-kicker"] {
-    color: oklch(1 0 0 / 0.7);
+    color: oklch(1 0 0 / 0.9);
     font-size: 0.625rem;
     font-weight: 700;
     letter-spacing: 0.16em;
@@ -3600,7 +3601,7 @@
       left: 12px;
       padding: 2px 8px;
       border-radius: 999px 999px 999px 4px;
-      background: oklch(0.6 0.2 var(--hue));
+      background: oklch(0.5 0.2 var(--hue));
       color: #fff;
       font-size: 0.6875rem;
       font-weight: 600;
@@ -3630,6 +3631,11 @@
     gap: 2px;
     padding: 8px 8px 0;
     background: var(--ui-muted);
+  }
+
+  /* The tablist wraps only the tabs; it lays out as part of the strip. */
+  [data-slot="browser-tabs-list"] {
+    display: contents;
   }
 
   [data-slot="browser-tabs-lights"] {

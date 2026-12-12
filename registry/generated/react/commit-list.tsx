@@ -34,7 +34,7 @@ export function CommitList(props: CommitListProps) {
       </header>
       {state.days.map((d) => (
         <div key={d.id} data-slot="commit-list-day">
-          <h4>{'Commits on '}{d.label}</h4>
+          <h3>{'Commits on '}{d.label}</h3>
           <ol>
             {d.commits.map((c) => (
               <li key={c.id} data-slot="commit-list-commit" data-checks={c.checks} style={{ '--i': c.i } as CSSProperties}>
@@ -61,7 +61,7 @@ export function CommitList(props: CommitListProps) {
                   </p>
                 </div>
                 <span data-slot="commit-list-checks" role="img" aria-label={c.checksText}></span>
-                <button type="button" data-slot="commit-list-sha" data-copied={c.copied ? '' : undefined} aria-label={'Copy ' + c.sha} onClick={() => controller.copy(c.sha)}>{c.copyLabel}</button>
+                <button type="button" data-slot="commit-list-sha" data-copied={c.copied ? '' : undefined} aria-label={c.copyLabel + ', copy SHA ' + c.sha} onClick={() => controller.copy(c.sha)}>{c.copyLabel}</button>
               </li>
             ))}
           </ol>

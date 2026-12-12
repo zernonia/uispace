@@ -28,7 +28,7 @@ export function ClusterMap(props: ClusterMapProps) {
   })
   const [state, setState] = createSignal(controller.getState())
   const unsubscribe = controller.subscribe(() => setState(controller.getState()))
-  let root!: HTMLElementTagNameMap['figure']
+  let root!: HTMLElementTagNameMap['div']
 
   createEffect(() => props.points, (value) => controller.setPoints(value))
   createEffect(() => props.center, (value) => controller.setCenter(value))
@@ -46,7 +46,7 @@ export function ClusterMap(props: ClusterMapProps) {
   })
 
   return (
-    <figure data-slot="cluster-map" role="group" ref={root} aria-label={state().summary} data-ready={state().ready ? '' : undefined}>
+    <div data-slot="cluster-map" role="group" ref={root} aria-label={state().summary} data-ready={state().ready ? '' : undefined}>
       <div data-slot="cluster-map-canvas"></div>
       <figcaption data-slot="cluster-map-legend">
         <p><b>{state().count}</b><small>{state().label}</small></p>
@@ -86,6 +86,6 @@ export function ClusterMap(props: ClusterMapProps) {
       <Show when={state().attribution}>
         <small data-slot="cluster-map-attribution">{state().attribution}</small>
       </Show>
-    </figure>
+    </div>
   )
 }

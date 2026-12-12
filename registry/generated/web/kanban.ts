@@ -74,7 +74,6 @@ export class KanbanElement extends HTMLElement {
         const update = (next: any) => {
           card = next
           attr(n10, 'data-id', card.id)
-          attr(n10, 'aria-label', card.title)
           attr(n10, 'data-dragging', state.dragging === card.id ? '' : undefined)
           attr(n10, 'data-lifted', state.lifted === card.id ? '' : undefined)
           attr(n10, 'aria-pressed', state.lifted === card.id ? 'true' : 'false')

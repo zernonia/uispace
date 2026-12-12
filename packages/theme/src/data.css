@@ -825,7 +825,7 @@
     line-height: 1;
 
     [data-active] > & {
-      color: var(--ui-primary);
+      color: var(--uv-primary-ink);
     }
   }
 

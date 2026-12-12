@@ -18,7 +18,7 @@ export interface ClusterMapProps {
 export function ClusterMap(props: ClusterMapProps) {
   const [controller] = useState(() => createClusterMap({ points: props.points, center: props.center, zoom: props.zoom, radius: props.radius, label: props.label, format: props.format, mapStyle: props.mapStyle }))
   const state = useSyncExternalStore(controller.subscribe, controller.getState, controller.getState)
-  const root = useRef<HTMLElementTagNameMap['figure']>(null)
+  const root = useRef<HTMLElementTagNameMap['div']>(null)
 
   // Latest handlers on every render, so callers can pass inline functions.
   useEffect(() => {
@@ -37,7 +37,7 @@ export function ClusterMap(props: ClusterMapProps) {
   }, [controller])
 
   return (
-    <figure data-slot="cluster-map" role="group" ref={root} aria-label={state.summary} data-ready={state.ready ? '' : undefined}>
+    <div data-slot="cluster-map" role="group" ref={root} aria-label={state.summary} data-ready={state.ready ? '' : undefined}>
       <div data-slot="cluster-map-canvas"></div>
       <figcaption data-slot="cluster-map-legend">
         <p><b>{state.count}</b><small>{state.label}</small></p>
@@ -75,6 +75,6 @@ export function ClusterMap(props: ClusterMapProps) {
       {state.attribution ? (
         <small data-slot="cluster-map-attribution">{state.attribution}</small>
       ) : null}
-    </figure>
+    </div>
   )
 }

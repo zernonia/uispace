@@ -27,7 +27,7 @@ onBeforeUnmount(() => {
 
 <template>
   <div data-slot="chat" ref="root">
-    <div data-slot="chat-list" role="log" aria-live="polite">
+    <div data-slot="chat-list" role="log" aria-live="polite" aria-label="Messages" tabindex="0">
       <div v-for="row in state.rows" :key="row.id" data-slot="chat-message" :data-from="row.from" :data-first="row.first ? '' : undefined" :data-last="row.last ? '' : undefined">
         <span data-slot="chat-bubble">{{ row.text }}</span>
         <span v-if="row.last && row.time" data-slot="chat-time">{{ row.time ?? '' }}</span>

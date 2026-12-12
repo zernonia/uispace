@@ -23,9 +23,10 @@ export default defineComponent({
     ]),
     el('div', { 'data-slot': 'mini-calendar-days' }, [
       each('day', 'state.days', 'day.iso',
-        el('button', { type: 'button', 'data-slot': 'mini-calendar-day', ':data-iso': 'day.iso', ':aria-label': 'day.label', ':aria-pressed': "day.selected ? 'true' : 'false'", ':data-today': "day.today ? '' : undefined", '@click': 'controller.select(day.iso)' }, [
-          el('span', { 'data-slot': 'mini-calendar-weekday' }, [text('day.weekday')]),
-          el('span', { 'data-slot': 'mini-calendar-date' }, [text('day.day')]),
+        el('button', { type: 'button', 'data-slot': 'mini-calendar-day', ':data-iso': 'day.iso', ':aria-pressed': "day.selected ? 'true' : 'false'", ':data-today': "day.today ? '' : undefined", '@click': 'controller.select(day.iso)' }, [
+          el('span', { 'data-slot': 'mini-calendar-weekday', 'aria-hidden': 'true' }, [text('day.weekday')]),
+          el('span', { 'data-slot': 'mini-calendar-date', 'aria-hidden': 'true' }, [text('day.day')]),
+          el('span', { 'data-slot': 'sr-only' }, [text('day.label')]),
         ])),
     ]),
   ]),

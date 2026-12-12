@@ -33,7 +33,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <figure data-slot="route-map" role="group" ref="root" :aria-label="state.summary" :data-ready="state.ready ? '' : undefined" :data-playing="state.playing ? '' : undefined">
+  <div data-slot="route-map" role="group" ref="root" :aria-label="state.summary" :data-ready="state.ready ? '' : undefined" :data-playing="state.playing ? '' : undefined">
     <div data-slot="route-map-canvas"></div>
     <div data-slot="route-map-panel">
       <div data-slot="route-map-trip">
@@ -61,5 +61,5 @@ onBeforeUnmount(() => {
       </ul>
     </div>
     <small v-if="state.attribution" data-slot="route-map-attribution">{{ state.attribution }}</small>
-  </figure>
+  </div>
 </template>

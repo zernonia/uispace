@@ -18,7 +18,7 @@ import { createTeamMembers, type Person } from '@uiverse/core/blocks/team-member
       <ul data-slot="team-members-grid">
         @for (x of state().people; track x.id) {
           <li data-slot="team-members-card" [attr.data-flipped]="x.flipped ? '' : undefined" [style.--i]="x.i" [style.--hue]="x.hue">
-            <button type="button" [attr.aria-pressed]="x.flipped ? 'true' : 'false'" [attr.aria-label]="x.label" (click)="controller.flip(x.id)">
+            <button type="button" [attr.aria-pressed]="x.flipped ? 'true' : 'false'" (click)="controller.flip(x.id)">
               <span data-slot="team-members-front">
                 <span data-slot="team-members-photo" aria-hidden="true">
                   <i></i>

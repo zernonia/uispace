@@ -41,21 +41,23 @@
     {/each}
     <span data-slot="resource-library-pill" aria-hidden="true"></span>
   </div>
-  <ul data-slot="resource-library-grid" role="tabpanel">
-    {#each view.cards as r (r.key)}
-      <li data-slot="resource-library-card" data-kind={r.kindId} style:--hue={r.hue} style:--i={r.i}>
-        <div data-slot="resource-library-art" aria-hidden="true">
-          {#if r.image}
-            <img data-slot="resource-library-image" alt="" draggable="false" decoding="async" src={r.image} />
-          {/if}
-          <i></i>
-        </div>
-        <small>{r.kind} · {r.meta}</small>
-        <h3>
-          <button type="button" onclick={() => controller.open(r.id)}>{r.title}</button>
-        </h3>
-        <p>{r.text}</p>
-      </li>
-    {/each}
-  </ul>
+  <div data-slot="resource-library-panel" role="tabpanel">
+    <ul data-slot="resource-library-grid">
+      {#each view.cards as r (r.key)}
+        <li data-slot="resource-library-card" data-kind={r.kindId} style:--hue={r.hue} style:--i={r.i}>
+          <div data-slot="resource-library-art" aria-hidden="true">
+            {#if r.image}
+              <img data-slot="resource-library-image" alt="" draggable="false" decoding="async" src={r.image} />
+            {/if}
+            <i></i>
+          </div>
+          <small>{r.kind} · {r.meta}</small>
+          <h3>
+            <button type="button" onclick={() => controller.open(r.id)}>{r.title}</button>
+          </h3>
+          <p>{r.text}</p>
+        </li>
+      {/each}
+    </ul>
+  </div>
 </section>

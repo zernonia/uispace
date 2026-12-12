@@ -36,7 +36,7 @@
   <ul data-slot="team-grid-list">
     {#each view.members as m (m.id)}
       <li data-slot="team-grid-card" style:--member-color={m.color}>
-        <button type="button" data-slot="team-grid-inner" aria-label={m.name + ', ' + m.role + '. ' + m.bio}>
+        <button type="button" data-slot="team-grid-inner">
           <div data-slot="team-grid-front">
             <span data-slot="team-grid-avatar" aria-hidden="true">
               {#if m.avatar}

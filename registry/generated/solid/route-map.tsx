@@ -26,7 +26,7 @@ export function RouteMap(props: RouteMapProps) {
   })
   const [state, setState] = createSignal(controller.getState())
   const unsubscribe = controller.subscribe(() => setState(controller.getState()))
-  let root!: HTMLElementTagNameMap['figure']
+  let root!: HTMLElementTagNameMap['div']
 
   createEffect(() => props.routes, (value) => controller.setRoutes(value))
   createEffect(() => props.stops, (value) => controller.setStops(value))
@@ -42,7 +42,7 @@ export function RouteMap(props: RouteMapProps) {
   })
 
   return (
-    <figure data-slot="route-map" role="group" ref={root} aria-label={state().summary} data-ready={state().ready ? '' : undefined} data-playing={state().playing ? '' : undefined}>
+    <div data-slot="route-map" role="group" ref={root} aria-label={state().summary} data-ready={state().ready ? '' : undefined} data-playing={state().playing ? '' : undefined}>
       <div data-slot="route-map-canvas"></div>
       <div data-slot="route-map-panel">
         <div data-slot="route-map-trip">
@@ -80,6 +80,6 @@ export function RouteMap(props: RouteMapProps) {
       <Show when={state().attribution}>
         <small data-slot="route-map-attribution">{state().attribution}</small>
       </Show>
-    </figure>
+    </div>
   )
 }

@@ -29,7 +29,7 @@ export default defineComponent({
       el('dl', { 'data-slot': 'case-study-metrics' }, [
         each('m', 'state.metrics', 'm.id', el('div', { 'data-slot': 'case-study-metric', '--i': 'm.i', '--n': 'm.n' }, [
           el('dt', {}, [text('m.label')]),
-          el('dd', { ':aria-label': 'm.spoken' }, [el('span', { 'aria-hidden': 'true' }, [text('m.prefix'), el('b'), text('m.suffix')])]),
+          el('dd', {}, [el('span', { 'aria-hidden': 'true' }, [text('m.prefix'), el('b'), text('m.suffix')]), el('span', { 'data-slot': 'sr-only' }, [text('m.spoken')])]),
         ])),
       ]),
     ]),

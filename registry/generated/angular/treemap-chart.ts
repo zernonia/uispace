@@ -17,15 +17,16 @@ import { createTreemapChart, type TreemapNode } from '@uiverse/core/treemap-char
         }
         <span data-slot="treemap-chart-total">{{ state().total }}</span>
       </nav>
-      <div data-slot="treemap-chart-plot" tabindex="0" role="img" [attr.aria-label]="state().summary" [attr.data-depth]="state().depth">
+      <div data-slot="treemap-chart-plot" tabindex="0" role="group" [attr.aria-label]="state().summary" [attr.data-depth]="state().depth">
         <div data-slot="treemap-chart-tiles">
           @for (t of state().tiles; track t.id) {
-            <button type="button" tabindex="-1" data-slot="treemap-chart-tile" [attr.aria-label]="t.aria" [attr.data-size]="t.size" [attr.data-open]="t.open ? '' : undefined" [attr.data-active]="t.active ? '' : undefined" [attr.data-dim]="t.dim ? '' : undefined" (click)="controller.open(t.index)" [style.--x]="t.x" [style.--y]="t.y" [style.--w]="t.w" [style.--h]="t.h" [style.--c]="t.color" [style.--i]="t.index">
-              <b>{{ t.label }}</b>
-              <span data-slot="treemap-chart-value">{{ t.value }}</span>
+            <button type="button" tabindex="-1" data-slot="treemap-chart-tile" [attr.data-size]="t.size" [attr.data-open]="t.open ? '' : undefined" [attr.data-active]="t.active ? '' : undefined" [attr.data-dim]="t.dim ? '' : undefined" (click)="controller.open(t.index)" [style.--x]="t.x" [style.--y]="t.y" [style.--w]="t.w" [style.--h]="t.h" [style.--c]="t.color" [style.--i]="t.index">
+              <b aria-hidden="true">{{ t.label }}</b>
+              <span data-slot="treemap-chart-value" aria-hidden="true">{{ t.value }}</span>
               @if (t.count) {
-                <span data-slot="treemap-chart-count">{{ t.count }}</span>
+                <span data-slot="treemap-chart-count" aria-hidden="true">{{ t.count }}</span>
               }
+              <span data-slot="sr-only">{{ t.aria }}</span>
             </button>
           }
         </div>

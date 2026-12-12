@@ -38,10 +38,11 @@ export function ReviewsSummary(props: ReviewsSummaryProps) {
         <ul data-slot="reviews-summary-bars">
           {state.bars.map((b) => (
             <li key={b.id}>
-              <button type="button" aria-pressed={b.on ? 'true' : 'false'} aria-label={b.label} onClick={() => controller.filter(b.s)} style={{ '--pct': b.pct, '--i': b.i } as CSSProperties}>
-                <span>{b.s}{' ★'}</span>
+              <button type="button" aria-pressed={b.on ? 'true' : 'false'} onClick={() => controller.filter(b.s)} style={{ '--pct': b.pct, '--i': b.i } as CSSProperties}>
+                <span aria-hidden="true">{b.s}{' ★'}</span>
                 <i aria-hidden="true"></i>
-                <small>{b.n}</small>
+                <small aria-hidden="true">{b.n}</small>
+                <span data-slot="sr-only">{b.label}</span>
               </button>
             </li>
           ))}

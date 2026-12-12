@@ -97,7 +97,7 @@
  "brush-area-chart": {
   "w": 850,
   "h": 382,
-  "hash": "380bd148efe1136f"
+  "hash": "df5ba9958a97bc44"
  },
  "calendar": {
   "w": 602,
@@ -122,7 +122,7 @@
  "chat": {
   "w": 649,
   "h": 400,
-  "hash": "233cefc56f4da7c5"
+  "hash": "68cd9202ef6fee77"
  },
  "checkbox": {
   "w": 497,
@@ -175,9 +175,9 @@
   "hash": "a83001db99029f41"
  },
  "commit-list": {
-  "w": 562,
+  "w": 580,
   "h": 400,
-  "hash": "dce1532537877ccd"
+  "hash": "e219519dc1e87d78"
  },
  "compare-slider": {
   "w": 762,
@@ -462,7 +462,7 @@
  "mini-calendar": {
   "w": 790,
   "h": 272,
-  "hash": "7ea6dcc7b53b37f1"
+  "hash": "e8c15541e83372e9"
  },
  "native-select": {
   "w": 740,
@@ -670,9 +670,9 @@
   "hash": "f24d7d68aa794378"
  },
  "sheet": {
-  "w": 482,
+  "w": 433,
   "h": 400,
-  "hash": "9fd30dc4a4431ef9"
+  "hash": "bbffa13d06aa8a28"
  },
  "shine-border": {
   "w": 729,
@@ -682,7 +682,7 @@
  "shortcut-list": {
   "w": 563,
   "h": 400,
-  "hash": "52184af1f06eba64"
+  "hash": "7aea50c1690378c0"
  },
  "sidebar": {
   "w": 468,
@@ -752,7 +752,7 @@
  "sunburst-chart": {
   "w": 798,
   "h": 397,
-  "hash": "d4e8f54b0a1e2f9d"
+  "hash": "4e7a9dcdd957296a"
  },
  "swipe-deck": {
   "w": 527,
@@ -917,7 +917,7 @@
  "cluster-map": {
   "w": 630,
   "h": 400,
-  "hash": "7158a13bf87f4739"
+  "hash": "727474d1120944dd"
  },
  "dot-map": {
   "w": 517,
@@ -937,11 +937,11 @@
  "route-map": {
   "w": 645,
   "h": 400,
-  "hash": "ebe810f3e7cf3af0"
+  "hash": "c3e04ad76d0b8707"
  },
  "tile-map": {
   "w": 630,
   "h": 400,
-  "hash": "cacf2283e711e9c7"
+  "hash": "2c535db812e55c86"
  }
 }

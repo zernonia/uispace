@@ -181,7 +181,8 @@ export function accessibility(catalog: Entry[]) {
     ['eye', 'Visible focus', 'Keyboard focus shows as a ring in the theme’s --ui-ring colour; it is never hidden.'],
     ['docs', 'Names and roles', 'Native elements first, then ARIA roles, labels and live regions where a native element can’t say what something is or that it changed.'],
     ['animated', 'Reduced motion', 'Under prefers-reduced-motion the springs finish at once, loops stop, and canvases draw one still frame.'],
-    ['palette', 'Contrast in both schemes', 'Colours are picked for both light and dark, and chart series keep at least 3:1 against the page in each.'],
+    ['palette', 'Contrast in both schemes', 'Text keeps 4.5:1 in light and dark: coloured text uses the ink tokens (--uv-primary-ink, --uv-ink-ok, --uv-ink-warn, --uv-ink-danger), and chart series keep at least 3:1 against the page.'],
+    ['check', 'Audited with axe', 'Every component and block preview is checked with axe-core in both schemes; names match the visible text, and scroll areas can be reached from the keyboard.'],
     ['play', 'Tested with real input', 'Components are driven with a real mouse and keyboard in all six frameworks before they ship, and a console warning fails the run.'],
   ]
   return `<div class="page doc dp">

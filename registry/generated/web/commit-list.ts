@@ -55,7 +55,7 @@ export class CommitListElement extends HTMLElement {
     const n6list = keyed(n6, (d: any) => d.id, (d: any) => {
       const n7 = document.createElement('div')
       n7.setAttribute('data-slot', "commit-list-day")
-      const n8 = document.createElement('h4')
+      const n8 = document.createElement('h3')
       const n9 = document.createTextNode("Commits on ")
       n8.append(n9)
       const n10 = document.createTextNode('')
@@ -152,7 +152,7 @@ export class CommitListElement extends HTMLElement {
           n31.data = text(c.time)
           attr(n32, 'aria-label', c.checksText)
           attr(n33, 'data-copied', c.copied ? '' : undefined)
-          attr(n33, 'aria-label', 'Copy ' + c.sha)
+          attr(n33, 'aria-label', c.copyLabel + ', copy SHA ' + c.sha)
           n34.data = text(c.copyLabel)
         }
         update(c)

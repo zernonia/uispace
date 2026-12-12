@@ -17,7 +17,10 @@ import { createSunburstChart, type SunburstNode } from '@uiverse/core/sunburst-c
             <path data-slot="sunburst-chart-segment" [attr.d]="g.d" [attr.data-depth]="g.depth" [attr.data-open]="g.open ? '' : undefined" [attr.data-lit]="g.lit ? '' : undefined" [attr.data-dim]="g.dim ? '' : undefined" (pointerenter)="controller.highlight(g.id)" (click)="controller.open(g.id)" [style.--c]="g.color"></path>
           }
         </svg>
-        <button type="button" data-slot="sunburst-chart-center" [disabled]="!state().focused" [attr.aria-label]="state().focused ? 'Back out of ' + state().crumbs : state().center.label" (click)="controller.back()">
+        <button type="button" data-slot="sunburst-chart-center" [disabled]="!state().focused" (click)="controller.back()">
+          @if (state().focused) {
+            <span data-slot="sr-only">Back out of {{ state().crumbs }}: </span>
+          }
           <small>{{ state().center.label }}</small>
           <b>{{ state().center.value }}</b>
           @if (state().center.share) {

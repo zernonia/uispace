@@ -25,7 +25,7 @@ export default defineComponent({
         el('button', { type: 'button', ':aria-pressed': "state.split ? 'true' : 'false'", '@click': "controller.setModeTo('split')" }, ['Split']),
       ]),
     ]),
-    el('div', { 'data-slot': 'diff-viewer-body' }, [
+    el('div', { 'data-slot': 'diff-viewer-body', role: 'region', 'aria-label': 'Changes', tabindex: '0' }, [
       each('r', 'state.rows', 'r.id', el('div', { 'data-slot': 'diff-viewer-line' }, [when('r.fold',
         el('button', { type: 'button', 'data-slot': 'diff-viewer-fold', '@click': 'controller.unfold(r.at)' }, [text('r.text')]),
         when('state.split',

@@ -39,7 +39,7 @@
   })
 </script>
 
-<figure data-slot="tile-map" role="group" bind:this={root} aria-label={view.summary} data-ready={view.ready ? '' : undefined}>
+<div data-slot="tile-map" role="group" bind:this={root} aria-label={view.summary} data-ready={view.ready ? '' : undefined}>
   <div data-slot="tile-map-canvas"></div>
   <div data-slot="tile-map-controls">
     <button type="button" aria-label="Zoom in" disabled={view.zoomedIn} onclick={() => controller.zoomIn()}>
@@ -77,4 +77,4 @@
   {#if view.attribution}
     <small data-slot="tile-map-attribution">{view.attribution}</small>
   {/if}
-</figure>
+</div>

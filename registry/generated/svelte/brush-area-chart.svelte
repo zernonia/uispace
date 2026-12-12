@@ -96,16 +96,15 @@
       <span data-slot="brush-area-chart-label" style:--x={l.x + '%'}>{l.label}</span>
     {/each}
   </div>
-  <div data-slot="brush-area-chart-navigator" role="group" aria-label="Range in view">
+  <div data-slot="brush-area-chart-navigator" role="group" aria-label="Range in view" style:--left={view.window.left} style:--width={view.window.width}>
     <svg data-slot="brush-area-chart-mini" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
       {#each view.mini as m (m.id)}
         <path data-slot="brush-area-chart-mini-line" d={m.line} data-off={m.on ? undefined : ''} style:--c={m.color}></path>
       {/each}
     </svg>
-    <div data-slot="brush-area-chart-window" tabindex="0" role="slider" aria-label="Pan the range" aria-valuetext={view.window.from + ' to ' + view.window.to} data-full={view.window.full ? '' : undefined} style:--left={view.window.left} style:--width={view.window.width}>
-      <span data-slot="brush-area-chart-handle" data-edge="start" tabindex="0" role="slider" aria-label="Start of the range" aria-valuetext={view.window.from}></span>
-      <span data-slot="brush-area-chart-handle" data-edge="end" tabindex="0" role="slider" aria-label="End of the range" aria-valuetext={view.window.to}></span>
-    </div>
+    <div data-slot="brush-area-chart-window" tabindex="0" role="slider" aria-label="Pan the range" aria-valuetext={view.window.from + ' to ' + view.window.to} data-full={view.window.full ? '' : undefined}></div>
+    <span data-slot="brush-area-chart-handle" data-edge="start" tabindex="0" role="slider" aria-label="Start of the range" aria-valuetext={view.window.from}></span>
+    <span data-slot="brush-area-chart-handle" data-edge="end" tabindex="0" role="slider" aria-label="End of the range" aria-valuetext={view.window.to}></span>
   </div>
   <p data-slot="brush-area-chart-range" aria-live="polite">
     <span>{view.window.from + ' – ' + view.window.to}</span>

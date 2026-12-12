@@ -44,25 +44,27 @@ export function ResourceLibrary(props: ResourceLibraryProps) {
         </For>
         <span data-slot="resource-library-pill" aria-hidden="true"></span>
       </div>
-      <ul data-slot="resource-library-grid" role="tabpanel">
-        <For each={state().cards} keyed={(r: any) => r.key}>
-          {(r$: () => any) => (
-            <li data-slot="resource-library-card" data-kind={r$().kindId} style={{ '--hue': r$().hue, '--i': r$().i }}>
-              <div data-slot="resource-library-art" aria-hidden="true">
-                <Show when={r$().image}>
-                  <img data-slot="resource-library-image" alt="" draggable="false" decoding="async" src={r$().image} />
-                </Show>
-                <i></i>
-              </div>
-              <small>{r$().kind}{' · '}{r$().meta}</small>
-              <h3>
-                <button type="button" onClick={() => controller.open(r$().id)}>{r$().title}</button>
-              </h3>
-              <p>{r$().text}</p>
-            </li>
-          )}
-        </For>
-      </ul>
+      <div data-slot="resource-library-panel" role="tabpanel">
+        <ul data-slot="resource-library-grid">
+          <For each={state().cards} keyed={(r: any) => r.key}>
+            {(r$: () => any) => (
+              <li data-slot="resource-library-card" data-kind={r$().kindId} style={{ '--hue': r$().hue, '--i': r$().i }}>
+                <div data-slot="resource-library-art" aria-hidden="true">
+                  <Show when={r$().image}>
+                    <img data-slot="resource-library-image" alt="" draggable="false" decoding="async" src={r$().image} />
+                  </Show>
+                  <i></i>
+                </div>
+                <small>{r$().kind}{' · '}{r$().meta}</small>
+                <h3>
+                  <button type="button" onClick={() => controller.open(r$().id)}>{r$().title}</button>
+                </h3>
+                <p>{r$().text}</p>
+              </li>
+            )}
+          </For>
+        </ul>
+      </div>
     </section>
   )
 }

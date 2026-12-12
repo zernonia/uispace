@@ -41,7 +41,10 @@ export function SunburstChart(props: SunburstChartProps) {
             )}
           </For>
         </svg>
-        <button type="button" data-slot="sunburst-chart-center" disabled={!state().focused} aria-label={state().focused ? 'Back out of ' + state().crumbs : state().center.label} onClick={() => controller.back()}>
+        <button type="button" data-slot="sunburst-chart-center" disabled={!state().focused} onClick={() => controller.back()}>
+          <Show when={state().focused}>
+            <span data-slot="sr-only">{'Back out of '}{state().crumbs}{': '}</span>
+          </Show>
           <small>{state().center.label}</small>
           <b>{state().center.value}</b>
           <Show when={state().center.share}>

@@ -53,7 +53,10 @@ export function CaseStudy(props: CaseStudyProps) {
           {state.metrics.map((m) => (
             <div key={m.id} data-slot="case-study-metric" style={{ '--i': m.i, '--n': m.n } as CSSProperties}>
               <dt>{m.label}</dt>
-              <dd aria-label={m.spoken}><span aria-hidden="true">{m.prefix}<b></b>{m.suffix}</span></dd>
+              <dd>
+                <span aria-hidden="true">{m.prefix}<b></b>{m.suffix}</span>
+                <span data-slot="sr-only">{m.spoken}</span>
+              </dd>
             </div>
           ))}
         </dl>

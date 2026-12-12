@@ -931,8 +931,10 @@
       background: color-mix(in oklab, var(--uv-map-tint) 16%, transparent);
 
       & b {
-        color: var(--uv-map-tint);
+        color: color-mix(in oklab, var(--uv-map-tint) 70%, var(--ui-foreground));
       }
+
+      & small { color: color-mix(in oklab, var(--ui-muted-foreground) 70%, var(--ui-foreground)); }
     }
   }
 
@@ -966,6 +968,7 @@
     border-radius: 999px;
     background: var(--uv-raised);
     box-shadow: var(--uv-inset), var(--uv-shadow-md);
+    color: var(--ui-foreground);
     font-size: 0.6875rem;
     font-weight: 600;
     pointer-events: none;

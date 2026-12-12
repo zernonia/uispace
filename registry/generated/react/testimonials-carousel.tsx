@@ -30,7 +30,7 @@ export function TestimonialsCarousel(props: TestimonialsCarouselProps) {
       ) : null}
       <div data-slot="testimonials-carousel-stage" aria-live={state.live}>
         {state.items.map((q) => (
-          <figure key={q.id} data-slot="testimonials-carousel-slide" role="group" aria-roledescription="slide" aria-label={q.label} data-active={q.active ? '' : undefined}>
+          <div key={q.id} data-slot="testimonials-carousel-slide" role="group" aria-roledescription="slide" aria-label={q.label} data-active={q.active ? '' : undefined}>
             <blockquote><p>{q.quote}</p></blockquote>
             <figcaption>
               <span data-slot="testimonials-carousel-avatar" aria-hidden="true">
@@ -41,7 +41,7 @@ export function TestimonialsCarousel(props: TestimonialsCarouselProps) {
               </span>
               <span><strong>{q.name}</strong><span>{q.role}</span></span>
             </figcaption>
-          </figure>
+          </div>
         ))}
       </div>
       <div data-slot="testimonials-carousel-controls">

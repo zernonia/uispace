@@ -99,6 +99,9 @@ export class DiffViewerElement extends HTMLElement {
     n0.append(n1)
     const n14 = document.createElement('div')
     n14.setAttribute('data-slot', "diff-viewer-body")
+    n14.setAttribute('role', "region")
+    n14.setAttribute('aria-label', "Changes")
+    n14.setAttribute('tabindex', "0")
     const n15 = document.createComment('each')
     const n15list = keyed(n15, (r: any) => r.id, (r: any) => {
       const n16 = document.createElement('div')

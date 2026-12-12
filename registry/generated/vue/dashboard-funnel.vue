@@ -37,8 +37,7 @@ onBeforeUnmount(() => {
     <dl data-slot="block-figures" data-cards="">
       <div v-for="f in state.figures" :key="f.id">
         <dt>{{ f.label }}</dt>
-        <dd>{{ f.value }}</dd>
-        <small>{{ f.note }}</small>
+        <dd>{{ f.value }}<small>{{ f.note }}</small></dd>
       </div>
     </dl>
     <div data-slot="dashboard-funnel-grid">

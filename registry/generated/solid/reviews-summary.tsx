@@ -43,10 +43,11 @@ export function ReviewsSummary(props: ReviewsSummaryProps) {
           <For each={state().bars} keyed={(b: any) => b.id}>
             {(b$: () => any) => (
               <li>
-                <button type="button" aria-pressed={b$().on ? 'true' : 'false'} aria-label={b$().label} onClick={() => controller.filter(b$().s)} style={{ '--pct': b$().pct, '--i': b$().i }}>
-                  <span>{b$().s}{' ★'}</span>
+                <button type="button" aria-pressed={b$().on ? 'true' : 'false'} onClick={() => controller.filter(b$().s)} style={{ '--pct': b$().pct, '--i': b$().i }}>
+                  <span aria-hidden="true">{b$().s}{' ★'}</span>
                   <i aria-hidden="true"></i>
-                  <small>{b$().n}</small>
+                  <small aria-hidden="true">{b$().n}</small>
+                  <span data-slot="sr-only">{b$().label}</span>
                 </button>
               </li>
             )}
