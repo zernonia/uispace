@@ -47,6 +47,10 @@
       "types": "./dist/physics.d.ts",
       "import": "./dist/physics.js"
     },
+    "./utils": {
+      "types": "./dist/utils/index.d.ts",
+      "import": "./dist/utils/index.js"
+    },
     "./gestures": {
       "types": "./dist/gestures/index.d.ts",
       "import": "./dist/gestures/index.js"

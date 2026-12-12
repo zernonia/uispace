@@ -4,6 +4,7 @@ import { KINDS, FRAMEWORK_LABELS, kindOf, type Entry, type Kind, type Doc, type 
 import { icon, fwMark, FW_DEFS, type IconName } from './icons'
 import { PRO } from '../flags.mjs'
 import { introduction, themes, skill, accessibility, changelog } from './docs-pages'
+import { cli, darkMode, utilities, forms, registry, llmsTxt } from './docs-guides'
 import skillData from '../data/skill.json'
 
 export const REPO = 'https://github.com/zernonia/uiverse'
@@ -22,6 +23,12 @@ export type Route =
   | { page: 'skill' }
   | { page: 'accessibility' }
   | { page: 'changelog' }
+  | { page: 'cli' }
+  | { page: 'dark-mode' }
+  | { page: 'utilities' }
+  | { page: 'forms' }
+  | { page: 'registry' }
+  | { page: 'llms-txt' }
   | { page: 'preview'; slug: string }
   | { page: 'missing' }
 
@@ -51,7 +58,7 @@ export function parse(path: string, search = ''): Route {
 }
 
 /** The Docs pages with no data of their own in the route, by their path segment. */
-export const DOC_PAGES = ['introduction', 'themes', 'skill', 'accessibility', 'changelog'] as const
+export const DOC_PAGES = ['introduction', 'themes', 'skill', 'accessibility', 'changelog', 'cli', 'dark-mode', 'utilities', 'forms', 'registry', 'llms-txt'] as const
 
 export const href = {
   browse: (kind?: Kind) => (kind ? `/browse/${kind}/` : '/'),
@@ -81,6 +88,18 @@ export function meta(catalog: Entry[], route: Route) {
       return { title: 'Agent skill | uiverse', description: 'A SKILL.md that teaches Claude Code and other agents to find, add and restyle uiverse components in your framework.' }
     case 'accessibility':
       return { title: 'Accessibility | uiverse', description: 'Keyboard maps, visible focus, ARIA roles, reduced motion and contrast in both schemes, for every uiverse component.' }
+    case 'cli':
+      return { title: 'CLI | uiverse', description: 'Add uiverse components, blocks and templates with the shadcn CLI: components.json, add, flags, what gets installed and monorepos.' }
+    case 'dark-mode':
+      return { title: 'Dark mode | uiverse', description: 'Follow the system, let people choose with useDark and data-uv-scheme, and avoid a flash of the wrong colours on load.' }
+    case 'utilities':
+      return { title: 'Utilities | uiverse', description: 'useMagicKeys, useHotkey, useElementSize, useScroll, useSpring, useInertia, useLocalStorage, useDark and more, the same in React, Vue, Svelte, Solid, Angular and Web Components.' }
+    case 'forms':
+      return { title: 'Forms | uiverse', description: 'Use uiverse with native forms, React Hook Form, VeeValidate, Angular reactive forms and more: primitives submit by name, components are controlled.' }
+    case 'registry':
+      return { title: 'Registry | uiverse', description: 'uiverse as data: shadcn registry items, per-framework JSON and an MCP server, generated from the same specs.' }
+    case 'llms-txt':
+      return { title: 'llms.txt | uiverse', description: 'A plain-text index of every uiverse item for language models, with each page as Markdown.' }
     case 'changelog':
       return { title: 'Changelog | uiverse', description: 'What changed in uiverse, day by day, with every new component shown the day it arrived.' }
     case 'ai':
@@ -159,8 +178,14 @@ export function sidebar(catalog: Entry[], route: Route) {
       <ui-collapsible-panel><div class="side-docs-items">
         ${doc('Introduction', '/introduction/', route.page === 'introduction', 'info')}
         ${doc('Installation', '/installation/', route.page === 'installation', 'install')}
+        ${doc('CLI', '/cli/', route.page === 'cli', 'terminal')}
         ${doc('Themes and modes', '/themes/', route.page === 'themes', 'palette')}
+        ${doc('Dark mode', '/dark-mode/', route.page === 'dark-mode', 'scheme')}
+        ${doc('Utilities', '/utilities/', route.page === 'utilities', 'utils')}
+        ${doc('Forms', '/forms/', route.page === 'forms', 'form')}
         ${doc('Using with AI', '/ai/', route.page === 'ai', 'sparkles')}
+        ${doc('Registry', '/registry/', route.page === 'registry', 'registry')}
+        ${doc('llms.txt', '/llms-txt/', route.page === 'llms-txt', 'markdown')}
         ${doc('Agent skill', '/skill/', route.page === 'skill', 'browse')}
         ${doc('Accessibility', '/accessibility/', route.page === 'accessibility', 'a11y')}
         ${doc('Changelog', '/changelog/', route.page === 'changelog', 'history')}
@@ -298,7 +323,7 @@ const LANG: Record<string, string> = { react: 'tsx', vue: 'vue', svelte: 'svelte
 /** One code block per framework; CSS shows the chosen one (no script needed). */
 const fwCode = (code: Record<string, string>, label: (f: string) => string) =>
   FWS.filter((f) => code[f])
-    .map((f) => `<div class="snippet" data-fw-code="${f}"><div class="snippet-head"><span>${icon('file')}${esc(label(f))}</span><button type="button" class="snippet-copy" data-copy-text="${esc(code[f])}">${icon('copy')}<span>Copy</span></button></div><pre class="code"><code>${esc(code[f])}</code></pre></div>`)
+    .map((f) => `<div class="snippet" data-fw-code="${f}"><div class="snippet-head"><span>${icon('file')}${esc(label(f))}</span><button type="button" class="snippet-copy" data-copy-text="${esc(code[f])}">${icon('copy')}<span>Copy</span></button></div><pre class="code" tabindex="0"><code>${esc(code[f])}</code></pre></div>`)
     .join('')
 
 const PMS: [string, string][] = [['pnpm', 'pnpm add'], ['npm', 'npm install'], ['yarn', 'yarn add'], ['bun', 'bun add']]
@@ -428,7 +453,7 @@ export function detail(catalog: Entry[], slug: string, d?: Doc) {
     section('anatomy', 'Anatomy', 'anatomy', `<p class="section-lede">Every part carries a <code>data-slot</code>, so you can style any of them with plain CSS.${d.anatomy.sdk ? ' The slot is the UI SDK part’s name in kebab case: the part you import in Usage below as <code>DialogContent</code> renders <code>data-slot="dialog-content"</code>.' : ''}</p>
       ${e.anat ? anatomyMap(slug, e.anat) : ''}
       <figure class="anatomy">${anatomyDiagram(d.anatomy.tree)}</figure>
-      ${d.anatomy.code.html ? `<div class="snippet"><div class="snippet-head"><span>${icon('file')}Rendered parts</span></div><pre class="code"><code>${esc(d.anatomy.code.html)}</code></pre></div>` : ''}`)
+      ${d.anatomy.code.html ? `<div class="snippet"><div class="snippet-head"><span>${icon('file')}Rendered parts</span></div><pre class="code" tabindex="0"><code>${esc(d.anatomy.code.html)}</code></pre></div>` : ''}`)
     section('usage', 'Usage', 'code', fwCode(d.usage, (f) => `${FRAMEWORK_LABELS[f]} · ${f === 'vue' ? 'App.vue' : f === 'svelte' ? 'App.svelte' : f === 'angular' ? 'app.component.ts' : f === 'web' ? 'main.ts' : 'App.tsx'}`))
     section('accessibility', 'Accessibility', 'a11y', `<ul class="notes">${d.a11y.map((a) => `<li>${inline(a, catalog)}</li>`).join('')}</ul>${d.keys.length ? `<h3>${icon('keyboard')}Keyboard</h3>${table(['Key', 'Action'], d.keys.map(([key, act]) => [key.split(' / ').map((alt) => alt.split(' + ').map((x) => `<kbd>${esc(x)}</kbd>`).join(' + ')).join(' <span class="muted">/</span> '), inline(act, catalog)]), 'keys')}` : ''}`)
     if (d.demos.length) section('demos', 'Demos', 'play', d.demos.map((v) => `<div class="demo-item" id="demo-${slugId(v.name)}"><h3>${esc(v.name)}</h3>${v.text ? `<p>${inline(v.text, catalog)}</p>` : ''}${demoBlock(v.id, e.kind, e.h)}</div>`).join(''), d.demos.map((v) => ({ id: `demo-${slugId(v.name)}`, label: v.name })))
@@ -506,7 +531,7 @@ export function detail(catalog: Entry[], slug: string, d?: Doc) {
 
 // ---------------------------------------------------------------- docs pages
 
-const codeBlock = (code: string, label = '') => `<div class="snippet"${label === 'terminal' ? ' data-plain' : ''}>${label ? `<div class="snippet-head"><span>${icon(label === 'terminal' ? 'terminal' : 'file')}${label}</span><button type="button" class="snippet-copy" data-copy-text="${esc(code)}">${icon('copy')}<span>Copy</span></button></div>` : ''}<pre class="code"><code>${esc(code)}</code></pre></div>`
+const codeBlock = (code: string, label = '') => `<div class="snippet"${label === 'terminal' ? ' data-plain' : ''}>${label ? `<div class="snippet-head"><span>${icon(label === 'terminal' ? 'terminal' : 'file')}${label}</span><button type="button" class="snippet-copy" data-copy-text="${esc(code)}">${icon('copy')}<span>Copy</span></button></div>` : ''}<pre class="code" tabindex="0"><code>${esc(code)}</code></pre></div>`
 
 export function installation() {
   const steps = [
@@ -640,6 +665,12 @@ export function page(catalog: Entry[], route: Route, doc?: Doc) {
     case 'skill': return skill(skillData.text)
     case 'accessibility': return accessibility(catalog)
     case 'changelog': return changelog(catalog)
+    case 'cli': return cli()
+    case 'dark-mode': return darkMode()
+    case 'utilities': return utilities()
+    case 'forms': return forms()
+    case 'registry': return registry()
+    case 'llms-txt': return llmsTxt(catalog.length)
     case 'preview': return preview(catalog, route.slug)
     default: return missing()
   }

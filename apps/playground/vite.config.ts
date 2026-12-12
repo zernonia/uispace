@@ -19,15 +19,15 @@ export default defineConfig({
   plugins: [
     angularJitSignals(/registry\/(pro\/)?generated\/angular\/.*\.ts$/),
     vue(),
-    react({ include: [/src\/(motion|gestures|components|animated)\/react\/.*\.tsx$/, /registry\/(pro\/)?generated\/react\/.*\.tsx$/] }),
+    react({ include: [/src\/(motion|gestures|components|animated|utils)\/react\/.*\.tsx$/, /registry\/(pro\/)?generated\/react\/.*\.tsx$/] }),
     svelte(),
     // @ui-sdk/solid ships JSX (.jsx in dist), so Solid's compiler must see it too.
-    solid({ include: [/apps\/playground\/src\/(motion|gestures|components|animated)\/solid\//, /registry\/(pro\/)?generated\/solid\/.*\.tsx$/, /@ui-sdk\/solid\/dist\/.*\.jsx$/], exclude: [] }),
+    solid({ include: [/apps\/playground\/src\/(motion|gestures|components|animated|utils)\/solid\//, /registry\/(pro\/)?generated\/solid\/.*\.tsx$/, /@ui-sdk\/solid\/dist\/.*\.jsx$/], exclude: [] }),
   ],
   build: {
     target: 'es2022',
     assetsInlineLimit: 0,
     chunkSizeWarningLimit: 4000,
-    rollupOptions: { input: { index: 'index.html', gestures: 'gestures.html', components: 'components.html' } },
+    rollupOptions: { input: { index: 'index.html', gestures: 'gestures.html', components: 'components.html', utils: 'utils.html' } },
   },
 })

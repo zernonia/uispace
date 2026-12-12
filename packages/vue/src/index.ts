@@ -43,3 +43,4 @@ export const Presence = defineComponent({
     return () => h(TransitionGroup, { tag: props.tag, css: false, onLeave }, slots.default)
   },
 })
+export * from './utils'

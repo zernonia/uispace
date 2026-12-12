@@ -11,16 +11,16 @@ import springs from '../data/springs.json'
 const SITE = 'https://uiverse.zernonia.workers.dev'
 const REPO = 'https://github.com/zernonia/uiverse'
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
-const FW: [string, string, string][] = [
+export const FW: [string, string, string][] = [
   ['react', 'React', '#58c4dc'], ['vue', 'Vue', '#42b883'], ['svelte', 'Svelte', '#ff3e00'],
   ['solid', 'Solid', '#4f88c6'], ['angular', 'Angular', '#e23237'], ['web', 'Web Components', '#e0b63e'],
 ]
 
-const snippet = (code: string, label: string, plain = false, raw = false) =>
-  `<div class="snippet"${plain || raw ? ' data-plain' : ''}><div class="snippet-head"><span>${icon(plain ? 'terminal' : 'file')}${esc(label)}</span><button type="button" class="snippet-copy" data-copy-text="${esc(code)}">${icon('copy')}<span>Copy</span></button></div><pre class="code"><code>${esc(code)}</code></pre></div>`
+export const snippet = (code: string, label: string, plain = false, raw = false) =>
+  `<div class="snippet"${plain || raw ? ' data-plain' : ''}><div class="snippet-head"><span>${icon(plain ? 'terminal' : 'file')}${esc(label)}</span><button type="button" class="snippet-copy" data-copy-text="${esc(code)}">${icon('copy')}<span>Copy</span></button></div><pre class="code" tabindex="0"><code>${esc(code)}</code></pre></div>`
 
-const head = (title: string, lede: string) => `<header class="page-head"><h1>${title}</h1><p class="lede">${lede}</p></header>`
-const next = (links: [string, string, IconName, string][]) =>
+export const head = (title: string, lede: string) => `<header class="page-head"><h1>${title}</h1><p class="lede">${lede}</p></header>`
+export const next = (links: [string, string, IconName, string][]) =>
   `<nav class="dp-next" aria-label="Read next">${links.map(([label, to, i, note]) => `<a href="${to}">${icon(i)}<span><b>${label}</b><small>${note}</small></span>${icon('arrow', 'dp-next-arrow')}</a>`).join('')}</nav>`
 
 /** A component's card picture (pnpm shots), light and dark, for the pages that show components. */
@@ -57,23 +57,26 @@ export function introduction(catalog: Entry[]) {
     <figcaption>Each component is written once, as a spec and a controller in <code>@uiverse/core</code>. The framework files are generated from the spec and only mount it, so a fix or a new prop lands in all six at once.</figcaption>
   </figure>`
   const ideas: [IconName, string, string][] = [
-    ['command', 'Behaviour in one place', 'Drag physics, keyboard handling, timers and state live in a framework-free controller. Your framework renders; the controller behaves.'],
-    ['animated', 'Motion first, never in the way', 'Every animation runs on springs tuned once in the theme. Under reduced motion they finish instantly and nothing loops.'],
-    ['a11y', 'Accessible by default', 'Roles, labels and keyboard maps come with each component, and every one is tested with a real mouse and keyboard in all six frameworks.'],
-    ['palette', 'Yours to restyle', 'Colours, radius and motion are CSS variables, every part has a data-slot, and the theme sits in a cascade layer so your CSS wins.'],
+    ['file', 'Open code', 'A component is a file in your project, not a black box in node_modules. Change its markup, its parts, its props: it is yours. Only the behaviour comes from a package, so fixes still reach you.'],
+    ['command', 'One behaviour, six frameworks', 'Drag physics, keyboard maps, timers and state live in a framework-free controller in @uiverse/core. React, Vue, Svelte, Solid, Angular and Web Components only render it, so all six act alike.'],
+    ['animated', 'Motion first, never in the way', 'Every animation runs on three springs tuned once in the theme. Under reduced motion they finish at once and nothing loops.'],
+    ['palette', 'Good defaults, easy to change', 'Components look right alone and together. Colours, radius and motion are CSS variables, every part has a data-slot, and the theme sits in a cascade layer so your CSS wins.'],
+    ['registry', 'Easy to get', 'A shadcn registry, plain JSON for every framework, and an MCP server: install from the CLI, from your agent or by hand.'],
+    ['a11y', 'Accessible, and checked', 'Roles, labels and keyboard maps come with each component; every one is tested with a real mouse and keyboard in all six frameworks and audited with axe in light and dark.'],
   ]
   return `<div class="page doc dp">
     ${head('Introduction', `uiverse is a library of ${catalog.length} components, blocks and page templates that look and move the same in React, Vue, Svelte, Solid, Angular and Web Components. Copy one into your project and it is yours.`)}
     ${diagram}
     <h2 class="doc-h2">${icon('browse')}What's inside</h2>
     <div class="dp-kinds">${kinds}</div>
-    <h2 class="doc-h2">${icon('sparkles')}How it's built</h2>
+    <h2 class="doc-h2">${icon('sparkles')}Principles</h2>
     <div class="dp-ideas">${ideas.map(([i, t, d]) => `<div class="dp-idea"><span class="dp-idea-icon">${icon(i)}</span><b>${t}</b><p>${d}</p></div>`).join('')}</div>
     <h2 class="doc-h2">${icon('docs')}Start here</h2>
     ${next([
       ['Installation', '/installation/', 'install', 'Add uiverse with the shadcn CLI or by hand'],
       ['Themes and modes', '/themes/', 'palette', 'Light, dark and your own colours and motion'],
       ['Using with AI', '/ai/', 'sparkles', 'Let your agent find and add components'],
+      ['Utilities', '/utilities/', 'utils', 'useMagicKeys, useSpring and 17 more'],
     ])}
   </div>`
 }

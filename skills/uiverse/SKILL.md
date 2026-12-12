@@ -86,6 +86,8 @@ House style, when you extend or build around uiverse:
 - Flat colours, no gradients.
 - Motion through the spring tokens, which drop to zero under `prefers-reduced-motion`.
 
+Need keys, sizes, scroll, a spring, storage or dark mode around a component? Use uiverse's utilities instead of writing listeners: `useMagicKeys`, `useHotkey`, `useElementSize`, `useScroll`, `useSpring`, `useLocalStorage`, `useDark` and more from `@uiverse/react` / `vue` / `svelte` / `solid` (`injectX` from `@uiverse/angular`, `createX` from `@uiverse/core/utils`). List: https://uiverse.zernonia.workers.dev/utilities/
+
 ## 5. Check it
 
 - It renders in both light and dark.

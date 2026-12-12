@@ -19,3 +19,6 @@ export class UiMotion extends HTMLElement {
 export function defineUiMotion() {
   if (!customElements.get('ui-motion')) customElements.define('ui-motion', UiMotion)
 }
+
+// Utilities: the framework-free sources, used as they are (createX → get / subscribe).
+export * from '@uiverse/core/utils'

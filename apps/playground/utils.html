@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>uiverse utilities</title>
+<style>
+  body { margin: 0; font: 15px/1.5 system-ui, sans-serif; color-scheme: light dark }
+  nav { display: flex; gap: 6px; padding: 12px }
+  nav button[aria-selected="true"] { font-weight: 700 }
+  .ud { display: grid; gap: 8px; padding: 16px; justify-items: start }
+  .ud p { margin: 0; min-height: 1.5em }
+  .ud-box { width: 240px; padding: 12px; border: 1px solid #8884; box-sizing: border-box }
+</style>
+</head>
+<body>
+<nav role="tablist" aria-label="Framework">
+  <button role="tab" data-fw="react">React</button>
+  <button role="tab" data-fw="vue">Vue</button>
+  <button role="tab" data-fw="svelte">Svelte</button>
+  <button role="tab" data-fw="solid">Solid</button>
+  <button role="tab" data-fw="angular">Angular</button>
+  <button role="tab" data-fw="wc">Plain DOM</button>
+</nav>
+<main id="stage"></main>
+<script type="module" src="/src/utils/main.ts"></script>
+</body>
+</html>

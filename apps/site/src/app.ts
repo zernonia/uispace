@@ -275,7 +275,10 @@ function fitCard(el: HTMLElement, frame: HTMLElement, canvas = CANVAS, narrow = 
 
 const stopAll = (list: (() => void)[]) => { for (const stop of list.splice(0)) stop() }
 
+let stopUtilities: (() => void) | undefined
 function teardown() {
+  stopUtilities?.()
+  stopUtilities = undefined
   observer?.disconnect()
   observer = undefined
   onStageFw = undefined
@@ -677,7 +680,8 @@ function enhance(route: Route) {
   lazyPreviews(view)
   if (route.page === 'detail') enhanceDetail($('.detail', view)!)
   if (route.page === 'browse') enhanceBrowse($('.browse', view)!)
-  if (['installation', 'ai', 'introduction', 'themes', 'skill', 'accessibility', 'changelog'].includes(route.page)) enhanceSnippets(view)
+  if (['installation', 'ai', 'introduction', 'themes', 'skill', 'accessibility', 'changelog', 'cli', 'dark-mode', 'utilities', 'forms', 'registry', 'llms-txt'].includes(route.page)) enhanceSnippets(view)
+  if (route.page === 'utilities') void import('./utilities').then((m) => (stopUtilities = m.mountUtilities(view)))
   if (route.page === 'preview') {
     const root = $('.preview-page', view)!
     void mountInto($('[data-stage]', root)!, root.dataset.slug!, fw, stageMounts)
