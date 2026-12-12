@@ -3,6 +3,18 @@
   "date": "2026-12-12",
   "notes": [
    {
+    "text": "Utilities (useMagicKeys, useSpring and 17 more) and six new docs pages",
+    "kind": "new",
+    "pro": false,
+    "commit": "36d71d3"
+   },
+   {
+    "text": "Refresh changelog data",
+    "kind": "improved",
+    "pro": false,
+    "commit": "4e34085"
+   },
+   {
     "text": "Accessibility pass: axe-clean previews in light and dark, skip link, ink tokens",
     "kind": "improved",
     "pro": false,
