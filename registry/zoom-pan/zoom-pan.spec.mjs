@@ -28,5 +28,5 @@ export default defineComponent({
       btn('Reset', icons.reset(), 'controller.reset()', { ':disabled': '!state.zoomed' }),
     ])),
   ]),
-  demo: { scene: { class: 'scene-canvas' }, props: { controls: 'true', maxScale: '6' }, content: '<img class="zoom-pan-demo" src="https://images.unsplash.com/photo-1545569341-9eb8b30979d9?auto=format&fit=crop&w=2000&q=75" alt="Yasaka pagoda above the rooftops of Kyoto" width="2000" height="1333" decoding="async" draggable="false" />' },
+  demo: { scene: { class: 'scene-board' }, props: { controls: 'true', maxScale: '6' }, content: '<img class="zoom-pan-demo" src="https://images.unsplash.com/photo-1545569341-9eb8b30979d9?auto=format&fit=crop&w=2000&q=75" alt="Yasaka pagoda above the rooftops of Kyoto" width="2000" height="1333" decoding="async" draggable="false" />' },
 })

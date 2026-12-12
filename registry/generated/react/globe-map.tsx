@@ -41,7 +41,7 @@ export function GlobeMap(props: GlobeMapProps) {
       <div data-slot="globe-map-plot" tabIndex={0} role="img" aria-label={state.summary}>
         <canvas data-slot="globe-map-canvas" aria-hidden="true"></canvas>
         {state.tip ? (
-          <div data-slot="globe-map-tip" aria-hidden="true" style={{ '--x': state.tip?.x ?? '0%', '--y': state.tip?.y ?? '0%' } as CSSProperties}>
+          <div data-slot="globe-map-tip" aria-hidden="true" data-below={state.tip?.below ? '' : undefined} style={{ '--x': state.tip?.x ?? '0%', '--y': state.tip?.y ?? '0%' } as CSSProperties}>
             <small>{state.tip?.label ?? ''}</small>
             {state.tip?.value ? (
               <b>{state.tip?.value ?? ''}</b>

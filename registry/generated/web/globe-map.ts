@@ -107,6 +107,7 @@ export class GlobeMapElement extends HTMLElement {
       }, undefined)
       n4.append(n7)
       return { nodes: [n4], update: () => {
+        attr(n4, 'data-below', state.tip?.below ? '' : undefined)
         n4.style.setProperty('--x', text(state.tip?.x ?? '0%'))
         n4.style.setProperty('--y', text(state.tip?.y ?? '0%'))
         n6.data = text(state.tip?.label ?? '')

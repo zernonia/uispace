@@ -23,7 +23,7 @@ import { createChoroplethMap, type MapValue, type GeoInput, type MapProjection }
           <button type="button" data-slot="choropleth-map-reset" (click)="controller.reset()">{{ 'Zoom out' }}</button>
         }
         @if (state().tip) {
-          <div data-slot="choropleth-map-tip" aria-hidden="true" [style.--x]="state().tip?.x ?? '0%'" [style.--y]="state().tip?.y ?? '0%'">
+          <div data-slot="choropleth-map-tip" aria-hidden="true" [attr.data-below]="state().tip?.below ? '' : undefined" [style.--x]="state().tip?.x ?? '0%'" [style.--y]="state().tip?.y ?? '0%'">
             <small>{{ state().tip?.label ?? '' }}</small>
             <b>{{ state().tip?.value ?? '' }}</b>
           </div>

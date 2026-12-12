@@ -62,7 +62,7 @@ export function ChoroplethMap(props: ChoroplethMapProps) {
           <button type="button" data-slot="choropleth-map-reset" onClick={() => controller.reset()}>{'Zoom out'}</button>
         </Show>
         <Show when={state().tip}>
-          <div data-slot="choropleth-map-tip" aria-hidden="true" style={{ '--x': state().tip?.x ?? '0%', '--y': state().tip?.y ?? '0%' }}>
+          <div data-slot="choropleth-map-tip" aria-hidden="true" data-below={state().tip?.below ? '' : undefined} style={{ '--x': state().tip?.x ?? '0%', '--y': state().tip?.y ?? '0%' }}>
             <small>{state().tip?.label ?? ''}</small>
             <b>{state().tip?.value ?? ''}</b>
           </div>

@@ -59,7 +59,7 @@
       <button type="button" data-slot="choropleth-map-reset" onclick={() => controller.reset()}>{'Zoom out'}</button>
     {/if}
     {#if view.tip}
-      <div data-slot="choropleth-map-tip" aria-hidden="true" style:--x={view.tip?.x ?? '0%'} style:--y={view.tip?.y ?? '0%'}>
+      <div data-slot="choropleth-map-tip" aria-hidden="true" data-below={view.tip?.below ? '' : undefined} style:--x={view.tip?.x ?? '0%'} style:--y={view.tip?.y ?? '0%'}>
         <small>{view.tip?.label ?? ''}</small>
         <b>{view.tip?.value ?? ''}</b>
       </div>

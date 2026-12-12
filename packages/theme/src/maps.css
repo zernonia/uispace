@@ -82,6 +82,11 @@
     pointer-events: none;
     animation: uv-map-tip-in 160ms ease-out;
 
+    /* Near the top edge it sits under the point instead, so it never leaves the map. */
+    &[data-below] {
+      translate: -50% 14px;
+    }
+
     & small {
       opacity: 0.72;
       font-size: 0.6875rem;
@@ -101,14 +106,17 @@
   @keyframes uv-map-tip-in {
     from {
       opacity: 0;
-      translate: -50% calc(-100% - 6px);
     }
   }
 
   /* Choropleth */
+  /* The zoom is clipped by the map itself, so the tooltip can still overhang it. */
   [data-slot="choropleth-map-plot"] {
-    overflow: hidden;
     cursor: pointer;
+
+    & > svg {
+      overflow: hidden;
+    }
   }
 
   [data-slot="choropleth-map-view"] {

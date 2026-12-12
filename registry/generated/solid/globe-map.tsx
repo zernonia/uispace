@@ -50,7 +50,7 @@ export function GlobeMap(props: GlobeMapProps) {
       <div data-slot="globe-map-plot" tabindex="0" role="img" aria-label={state().summary}>
         <canvas data-slot="globe-map-canvas" aria-hidden="true"></canvas>
         <Show when={state().tip}>
-          <div data-slot="globe-map-tip" aria-hidden="true" style={{ '--x': state().tip?.x ?? '0%', '--y': state().tip?.y ?? '0%' }}>
+          <div data-slot="globe-map-tip" aria-hidden="true" data-below={state().tip?.below ? '' : undefined} style={{ '--x': state().tip?.x ?? '0%', '--y': state().tip?.y ?? '0%' }}>
             <small>{state().tip?.label ?? ''}</small>
             <Show when={state().tip?.value}>
               <b>{state().tip?.value ?? ''}</b>

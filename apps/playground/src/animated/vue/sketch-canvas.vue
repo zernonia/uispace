@@ -7,7 +7,7 @@ import { sketchDoodle } from '../items'
 </script>
 
 <template>
-  <div class="demo-scene scene-canvas">
+  <div class="demo-scene scene-board">
     <SketchCanvas :strokes="sketchDoodle" />
   </div>
 </template>

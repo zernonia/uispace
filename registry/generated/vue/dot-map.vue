@@ -46,7 +46,7 @@ onBeforeUnmount(() => {
           <circle data-slot="dot-map-dot" :cx="p.x" :cy="p.y" :r="p.r"></circle>
         </g>
       </svg>
-      <div v-if="state.tip" data-slot="dot-map-tip" aria-hidden="true" :style="{ '--x': state.tip?.x ?? '0%', '--y': state.tip?.y ?? '0%' }">
+      <div v-if="state.tip" data-slot="dot-map-tip" aria-hidden="true" :data-below="state.tip?.below ? '' : undefined" :style="{ '--x': state.tip?.x ?? '0%', '--y': state.tip?.y ?? '0%' }">
         <small>{{ state.tip?.label ?? '' }}</small>
         <b>{{ state.tip?.value ?? '' }}</b>
       </div>

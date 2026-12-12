@@ -29,5 +29,5 @@ export default defineComponent({
       ])),
     ]),
   ]),
-  demo: { scene: { class: 'scene-canvas' }, imports: ['gridTiles'], props: { items: 'gridTiles', cols: '6', rowHeight: '76' } },
+  demo: { scene: { class: 'scene-board' }, imports: ['gridTiles'], props: { items: 'gridTiles', cols: '6', rowHeight: '76' } },
 })

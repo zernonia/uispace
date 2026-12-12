@@ -141,6 +141,7 @@ export class ChoroplethMapElement extends HTMLElement {
       n13.append(n14)
       n10.append(n13)
       return { nodes: [n10], update: () => {
+        attr(n10, 'data-below', state.tip?.below ? '' : undefined)
         n10.style.setProperty('--x', text(state.tip?.x ?? '0%'))
         n10.style.setProperty('--y', text(state.tip?.y ?? '0%'))
         n12.data = text(state.tip?.label ?? '')

@@ -4,7 +4,7 @@ import { boardItems } from '../items'
 
 export function Example() {
   return (
-    <div class="demo-scene scene-canvas">
+    <div class="demo-scene scene-board">
       <TransformBox items={boardItems} />
     </div>
   )

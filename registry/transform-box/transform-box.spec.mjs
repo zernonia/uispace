@@ -38,5 +38,5 @@ export default defineComponent({
       btn('Delete', icons.trash(), 'controller.remove()'),
     ])),
   ]),
-  demo: { scene: { class: 'scene-canvas' }, imports: ['boardItems'], props: { items: 'boardItems' } },
+  demo: { scene: { class: 'scene-board' }, imports: ['boardItems'], props: { items: 'boardItems' } },
 })

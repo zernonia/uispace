@@ -23,7 +23,7 @@ import { createDotMap, type MapPoint, type GeoInput, type MapProjection } from '
           }
         </svg>
         @if (state().tip) {
-          <div data-slot="dot-map-tip" aria-hidden="true" [style.--x]="state().tip?.x ?? '0%'" [style.--y]="state().tip?.y ?? '0%'">
+          <div data-slot="dot-map-tip" aria-hidden="true" [attr.data-below]="state().tip?.below ? '' : undefined" [style.--x]="state().tip?.x ?? '0%'" [style.--y]="state().tip?.y ?? '0%'">
             <small>{{ state().tip?.label ?? '' }}</small>
             <b>{{ state().tip?.value ?? '' }}</b>
           </div>

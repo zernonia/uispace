@@ -1203,8 +1203,10 @@ h1.with-icon {
   }
 }
 
-/* The flow canvas is a whole workspace: it fills the stage, edge to edge. */
-.stage-preview:has(> .frame > .scene-flow) {
+/* Workspaces and maps fill the stage, edge to edge, without a card round them: the flow canvas,
+   the canvas components (scene-board), the drawn maps (scene-map) and the tile maps (scene-tiles). */
+.stage-preview:has(> .frame > :is(.scene-flow, .scene-board, .scene-map, .scene-tiles)) {
+  --stage-fill: min(68vh, 560px);
   padding: 0;
 
   & > .frame {
@@ -1212,9 +1214,66 @@ h1.with-icon {
     align-self: stretch;
   }
 
-  & .scene-flow {
+  & :is(.scene-flow, .scene-board, .scene-map, .scene-tiles) {
     width: 100%;
     max-width: none;
+    min-height: var(--stage-fill);
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+  }
+
+  /* The canvas components lose their own card and take the whole stage. */
+  & .scene-board > :is([data-slot="sketch-canvas"], [data-slot="zoom-pan"], [data-slot="grid-layout"], [data-slot="photo-cropper"], [data-slot="transform-box"]) {
+    width: 100%;
+    max-width: none;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  & :is([data-slot="sketch-canvas"], [data-slot="zoom-pan"]) {
+    height: var(--stage-fill);
+    aspect-ratio: auto;
+  }
+
+  & [data-slot="grid-layout"] {
+    min-height: var(--stage-fill);
+    padding: 20px;
+  }
+
+  & [data-slot="photo-cropper"] {
+    padding-bottom: 16px;
+  }
+
+  & :is([data-slot="photo-cropper-stage"], [data-slot="transform-box-board"]) {
+    height: calc(var(--stage-fill) - 72px);
+    border: 0;
+    border-radius: 0;
+  }
+
+  /* The drawn maps sit on the stage itself, with room round them for the tooltips. */
+  & .scene-map:not(.scene-tiles) {
+    display: grid;
+    align-content: center;
+    justify-items: stretch;
+    padding: 28px 32px;
+  }
+
+  & .scene-map > :is([data-slot="choropleth-map"], [data-slot="flow-map"], [data-slot="globe-map"], [data-slot="dot-map"]) {
+    max-width: 1100px;
+    margin-inline: auto;
+  }
+
+  & .scene-tiles > :is([data-slot="tile-map"], [data-slot="route-map"], [data-slot="cluster-map"]) {
+    width: 100%;
+    max-width: none;
+    height: var(--stage-fill);
+    border-radius: 0;
+    box-shadow: none;
   }
 
   & [data-slot="flow-canvas"] {

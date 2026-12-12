@@ -62,7 +62,7 @@ export function DotMap(props: DotMapProps) {
           </For>
         </svg>
         <Show when={state().tip}>
-          <div data-slot="dot-map-tip" aria-hidden="true" style={{ '--x': state().tip?.x ?? '0%', '--y': state().tip?.y ?? '0%' }}>
+          <div data-slot="dot-map-tip" aria-hidden="true" data-below={state().tip?.below ? '' : undefined} style={{ '--x': state().tip?.x ?? '0%', '--y': state().tip?.y ?? '0%' }}>
             <small>{state().tip?.label ?? ''}</small>
             <b>{state().tip?.value ?? ''}</b>
           </div>

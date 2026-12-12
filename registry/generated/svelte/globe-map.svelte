@@ -49,7 +49,7 @@
   <div data-slot="globe-map-plot" tabindex="0" role="img" aria-label={view.summary}>
     <canvas data-slot="globe-map-canvas" aria-hidden="true"></canvas>
     {#if view.tip}
-      <div data-slot="globe-map-tip" aria-hidden="true" style:--x={view.tip?.x ?? '0%'} style:--y={view.tip?.y ?? '0%'}>
+      <div data-slot="globe-map-tip" aria-hidden="true" data-below={view.tip?.below ? '' : undefined} style:--x={view.tip?.x ?? '0%'} style:--y={view.tip?.y ?? '0%'}>
         <small>{view.tip?.label ?? ''}</small>
         {#if view.tip?.value}
           <b>{view.tip?.value ?? ''}</b>

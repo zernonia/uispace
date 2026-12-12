@@ -44,7 +44,7 @@ onBeforeUnmount(() => {
         </g>
       </svg>
       <button v-if="state.zoomed" type="button" data-slot="choropleth-map-reset" @click="controller.reset()">{{ 'Zoom out' }}</button>
-      <div v-if="state.tip" data-slot="choropleth-map-tip" aria-hidden="true" :style="{ '--x': state.tip?.x ?? '0%', '--y': state.tip?.y ?? '0%' }">
+      <div v-if="state.tip" data-slot="choropleth-map-tip" aria-hidden="true" :data-below="state.tip?.below ? '' : undefined" :style="{ '--x': state.tip?.x ?? '0%', '--y': state.tip?.y ?? '0%' }">
         <small>{{ state.tip?.label ?? '' }}</small>
         <b>{{ state.tip?.value ?? '' }}</b>
       </div>

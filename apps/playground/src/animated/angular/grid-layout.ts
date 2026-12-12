@@ -7,7 +7,7 @@ import { gridTiles } from '../items'
   selector: 'demo-grid-layout',
   imports: [GridLayout],
   template: `
-    <div class="demo-scene scene-canvas">
+    <div class="demo-scene scene-board">
       <uv-grid-layout [items]="gridTiles" [cols]="6" [rowHeight]="76"></uv-grid-layout>
     </div>
   `,

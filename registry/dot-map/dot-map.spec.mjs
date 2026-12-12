@@ -31,7 +31,7 @@ export default defineComponent({
           el('circle', { 'data-slot': 'dot-map-dot', ':cx': 'p.x', ':cy': 'p.y', ':r': 'p.r' }),
         ])),
       ]),
-      when('state.tip', el('div', { 'data-slot': 'dot-map-tip', '--x': "state.tip?.x ?? '0%'", '--y': "state.tip?.y ?? '0%'", 'aria-hidden': 'true' }, [
+      when('state.tip', el('div', { 'data-slot': 'dot-map-tip', ':data-below': "state.tip?.below ? '' : undefined", '--x': "state.tip?.x ?? '0%'", '--y': "state.tip?.y ?? '0%'", 'aria-hidden': 'true' }, [
         el('small', {}, [text("state.tip?.label ?? ''")]),
         el('b', {}, [text("state.tip?.value ?? ''")]),
       ])),

@@ -6,6 +6,6 @@
 
 </script>
 
-<div class="demo-scene scene-canvas">
+<div class="demo-scene scene-board">
   <GridLayout items={gridTiles} cols={6} rowHeight={76} />
 </div>

@@ -30,7 +30,7 @@ export default defineComponent({
         ]),
       ]),
       when('state.zoomed', el('button', { type: 'button', 'data-slot': 'choropleth-map-reset', '@click': 'controller.reset()' }, [text("'Zoom out'")])),
-      when('state.tip', el('div', { 'data-slot': 'choropleth-map-tip', '--x': "state.tip?.x ?? '0%'", '--y': "state.tip?.y ?? '0%'", 'aria-hidden': 'true' }, [
+      when('state.tip', el('div', { 'data-slot': 'choropleth-map-tip', ':data-below': "state.tip?.below ? '' : undefined", '--x': "state.tip?.x ?? '0%'", '--y': "state.tip?.y ?? '0%'", 'aria-hidden': 'true' }, [
         el('small', {}, [text("state.tip?.label ?? ''")]),
         el('b', {}, [text("state.tip?.value ?? ''")]),
       ])),

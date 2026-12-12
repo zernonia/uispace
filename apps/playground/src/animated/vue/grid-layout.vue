@@ -7,7 +7,7 @@ import { gridTiles } from '../items'
 </script>
 
 <template>
-  <div class="demo-scene scene-canvas">
+  <div class="demo-scene scene-board">
     <GridLayout :items="gridTiles" :cols="6" :row-height="76" />
   </div>
 </template>

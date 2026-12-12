@@ -184,6 +184,7 @@ export class FlowMapElement extends HTMLElement {
       n23.append(n24)
       n18.append(n23)
       return { nodes: [n18], update: () => {
+        attr(n18, 'data-below', state.tip?.below ? '' : undefined)
         n18.style.setProperty('--x', text(state.tip?.x ?? '0%'))
         n18.style.setProperty('--y', text(state.tip?.y ?? '0%'))
         n20.data = text(state.tip?.label ?? '')

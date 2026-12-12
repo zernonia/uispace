@@ -46,7 +46,7 @@ export function createGlobeMap(options: Options) {
     return {
       markers: markers.map((m, i) => ({ id: m.id, index: i, label: m.label, value: m.value === undefined ? '' : fmt(m.value), active: i === active, selected: m.id === selected })),
       dragging,
-      tip: p && tipAt ? { label: p.label, value: p.value === undefined ? '' : fmt(p.value), x: tipAt.x, y: tipAt.y } : null,
+      tip: p && tipAt ? { label: p.label, value: p.value === undefined ? '' : fmt(p.value), x: tipAt.x, y: tipAt.y, below: parseFloat(tipAt.y) < 30 } : null,
       summary: `A globe with ${markers.length} places: ${markers.map((m) => m.label).join(', ')}`,
     }
   }

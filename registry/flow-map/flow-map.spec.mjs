@@ -34,7 +34,7 @@ export default defineComponent({
           el('text', { 'data-slot': 'flow-map-label', ':x': 'p.lx', ':y': 'p.y', ':text-anchor': 'p.anchor' }, [text('p.label')]),
         ])),
       ]),
-      when('state.tip', el('div', { 'data-slot': 'flow-map-tip', '--x': "state.tip?.x ?? '0%'", '--y': "state.tip?.y ?? '0%'", 'aria-hidden': 'true' }, [
+      when('state.tip', el('div', { 'data-slot': 'flow-map-tip', ':data-below': "state.tip?.below ? '' : undefined", '--x': "state.tip?.x ?? '0%'", '--y': "state.tip?.y ?? '0%'", 'aria-hidden': 'true' }, [
         el('small', {}, [text("state.tip?.label ?? ''")]),
         el('b', {}, [text("state.tip?.value ?? ''")]),
         el('span', {}, [text("state.tip?.note ?? ''")]),

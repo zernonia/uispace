@@ -76,7 +76,7 @@ export function createDotMap(options: Options) {
       label,
       total: fmt(sum),
       ranked: ranked.map(({ p, i }) => ({ id: p.id, index: i, label: p.label, value: fmt(p.value ?? 0), share: `${Math.round(((p.value ?? 0) / max) * 100)}%`, active: i === active })),
-      tip: hit && at ? { label: hit.label, value: fmt(hit.value ?? 0), x: `${(at[0] / W) * 100}%`, y: `${(at[1] / H) * 100}%` } : null,
+      tip: hit && at ? { label: hit.label, value: fmt(hit.value ?? 0), x: `${(at[0] / W) * 100}%`, y: `${(at[1] / H) * 100}%`, below: at[1] / H < 0.3 } : null,
       box: `0 0 ${W} ${H}`,
       ratio: `${W} / ${H}`,
       summary: `${label}: ${fmt(sum)} across ${points.length} places`,

@@ -79,7 +79,7 @@ export function createChoroplethMap(options: Options) {
       ratio: `${W} / ${H}`,
       low: fmt(lo),
       high: fmt(hi),
-      tip: hit ? { label: featureName(hit.f), value: Number.isFinite(hv) ? fmt(hv as number) : 'No data', x: tip?.x ?? `${(hit.c[0] / W) * 100}%`, y: tip?.y ?? `${(hit.c[1] / H) * 100}%` } : null,
+      tip: hit ? { label: featureName(hit.f), value: Number.isFinite(hv) ? fmt(hv as number) : 'No data', x: tip?.x ?? `${(hit.c[0] / W) * 100}%`, y: tip?.y ?? `${(hit.c[1] / H) * 100}%`, below: parseFloat(tip?.y ?? `${(hit.c[1] / H) * 100}`) < 30 } : null,
       summary: `${label} by region, from ${fmt(lo)} to ${fmt(hi)}`,
     }
   }

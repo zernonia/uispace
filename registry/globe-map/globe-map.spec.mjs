@@ -24,7 +24,7 @@ export default defineComponent({
   template: el('figure', { 'data-slot': 'globe-map', ref: 'root', ':data-dragging': "state.dragging ? '' : undefined" }, [
     el('div', { 'data-slot': 'globe-map-plot', tabindex: '0', role: 'img', ':aria-label': 'state.summary' }, [
       el('canvas', { 'data-slot': 'globe-map-canvas', 'aria-hidden': 'true' }),
-      when('state.tip', el('div', { 'data-slot': 'globe-map-tip', '--x': "state.tip?.x ?? '0%'", '--y': "state.tip?.y ?? '0%'", 'aria-hidden': 'true' }, [
+      when('state.tip', el('div', { 'data-slot': 'globe-map-tip', ':data-below': "state.tip?.below ? '' : undefined", '--x': "state.tip?.x ?? '0%'", '--y': "state.tip?.y ?? '0%'", 'aria-hidden': 'true' }, [
         el('small', {}, [text("state.tip?.label ?? ''")]),
         when('state.tip?.value', el('b', {}, [text("state.tip?.value ?? ''")])),
       ])),

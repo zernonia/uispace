@@ -39,7 +39,7 @@ onBeforeUnmount(() => {
   <figure data-slot="globe-map" ref="root" :data-dragging="state.dragging ? '' : undefined">
     <div data-slot="globe-map-plot" tabindex="0" role="img" :aria-label="state.summary">
       <canvas data-slot="globe-map-canvas" aria-hidden="true"></canvas>
-      <div v-if="state.tip" data-slot="globe-map-tip" aria-hidden="true" :style="{ '--x': state.tip?.x ?? '0%', '--y': state.tip?.y ?? '0%' }">
+      <div v-if="state.tip" data-slot="globe-map-tip" aria-hidden="true" :data-below="state.tip?.below ? '' : undefined" :style="{ '--x': state.tip?.x ?? '0%', '--y': state.tip?.y ?? '0%' }">
         <small>{{ state.tip?.label ?? '' }}</small>
         <b v-if="state.tip?.value">{{ state.tip?.value ?? '' }}</b>
       </div>

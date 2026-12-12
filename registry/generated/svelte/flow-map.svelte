@@ -67,7 +67,7 @@
       {/each}
     </svg>
     {#if view.tip}
-      <div data-slot="flow-map-tip" aria-hidden="true" style:--x={view.tip?.x ?? '0%'} style:--y={view.tip?.y ?? '0%'}>
+      <div data-slot="flow-map-tip" aria-hidden="true" data-below={view.tip?.below ? '' : undefined} style:--x={view.tip?.x ?? '0%'} style:--y={view.tip?.y ?? '0%'}>
         <small>{view.tip?.label ?? ''}</small>
         <b>{view.tip?.value ?? ''}</b>
         <span>{view.tip?.note ?? ''}</span>

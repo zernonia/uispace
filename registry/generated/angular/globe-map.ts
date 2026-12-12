@@ -14,7 +14,7 @@ import { createGlobeMap, type MapPoint, type GlobeArc, type GeoInput } from '@ui
       <div data-slot="globe-map-plot" tabindex="0" role="img" [attr.aria-label]="state().summary">
         <canvas data-slot="globe-map-canvas" aria-hidden="true"></canvas>
         @if (state().tip) {
-          <div data-slot="globe-map-tip" aria-hidden="true" [style.--x]="state().tip?.x ?? '0%'" [style.--y]="state().tip?.y ?? '0%'">
+          <div data-slot="globe-map-tip" aria-hidden="true" [attr.data-below]="state().tip?.below ? '' : undefined" [style.--x]="state().tip?.x ?? '0%'" [style.--y]="state().tip?.y ?? '0%'">
             <small>{{ state().tip?.label ?? '' }}</small>
             @if (state().tip?.value) {
               <b>{{ state().tip?.value ?? '' }}</b>

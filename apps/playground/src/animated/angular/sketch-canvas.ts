@@ -7,7 +7,7 @@ import { sketchDoodle } from '../items'
   selector: 'demo-sketch-canvas',
   imports: [SketchCanvas],
   template: `
-    <div class="demo-scene scene-canvas">
+    <div class="demo-scene scene-board">
       <uv-sketch-canvas [strokes]="sketchDoodle"></uv-sketch-canvas>
     </div>
   `,

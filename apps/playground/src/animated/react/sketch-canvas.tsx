@@ -5,7 +5,7 @@ import { sketchDoodle } from '../items'
 
 export function Example() {
   return (
-    <div className="demo-scene scene-canvas">
+    <div className="demo-scene scene-board">
       <SketchCanvas strokes={sketchDoodle} />
     </div>
   )

@@ -5,7 +5,7 @@ import { gridTiles } from '../items'
 
 export function Example() {
   return (
-    <div className="demo-scene scene-canvas">
+    <div className="demo-scene scene-board">
       <GridLayout items={gridTiles} cols={6} rowHeight={76} />
     </div>
   )

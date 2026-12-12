@@ -56,7 +56,7 @@ export function FlowMap(props: FlowMapProps) {
           ))}
         </svg>
         {state.tip ? (
-          <div data-slot="flow-map-tip" aria-hidden="true" style={{ '--x': state.tip?.x ?? '0%', '--y': state.tip?.y ?? '0%' } as CSSProperties}>
+          <div data-slot="flow-map-tip" aria-hidden="true" data-below={state.tip?.below ? '' : undefined} style={{ '--x': state.tip?.x ?? '0%', '--y': state.tip?.y ?? '0%' } as CSSProperties}>
             <small>{state.tip?.label ?? ''}</small>
             <b>{state.tip?.value ?? ''}</b>
             <span>{state.tip?.note ?? ''}</span>

@@ -86,12 +86,12 @@ export function createFlowMap(options: Options) {
     if (active >= 0 && points[active]) {
       const [x, y] = at(points[active])
       const n = flows.filter((f) => f.from === lit || f.to === lit).length
-      tip = { label: points[active].label, value: fmt(totals[active]), note: `${n} route${n === 1 ? '' : 's'}`, x: `${(x / W) * 100}%`, y: `${(y / H) * 100}%` }
+      tip = { label: points[active].label, value: fmt(totals[active]), note: `${n} route${n === 1 ? '' : 's'}`, x: `${(x / W) * 100}%`, y: `${(y / H) * 100}%`, below: y / H < 0.3 }
     } else if (arc >= 0 && flows[arc]) {
       const f = flows[arc]
       const a = arcs.find((x) => x.index === arc)
       const name = (id: string) => points[byId.get(id) ?? -1]?.label ?? id
-      if (a) tip = { label: `${name(f.from)} → ${name(f.to)}`, value: fmt(f.value), note: label, x: `${(a.mid.x / W) * 100}%`, y: `${(a.mid.y / H) * 100}%` }
+      if (a) tip = { label: `${name(f.from)} → ${name(f.to)}`, value: fmt(f.value), note: label, x: `${(a.mid.x / W) * 100}%`, y: `${(a.mid.y / H) * 100}%`, below: a.mid.y / H < 0.3 }
     }
     return {
       land,
