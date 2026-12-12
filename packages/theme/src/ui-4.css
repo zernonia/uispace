@@ -810,8 +810,7 @@
     overflow: hidden;
     border: 0;
     border-radius: 6px;
-    background: color-mix(in oklab, var(--c) 16%, var(--uv-raised));
-    box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--c) 28%, transparent);
+    background: color-mix(in oklab, var(--c) 18%, var(--uv-raised));
     color: inherit;
     font: inherit;
     font-size: 0.75rem;
