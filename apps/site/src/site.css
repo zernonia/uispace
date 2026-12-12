@@ -1253,7 +1253,7 @@ h1.with-icon {
     margin-inline: auto;
   }
 
-  & .scene-tiles > :is([data-slot="tile-map"], [data-slot="route-map"], [data-slot="cluster-map"]) {
+  & .scene-tiles > :is([data-slot="tile-map"], [data-slot="route-map"], [data-slot="cluster-map"], [data-slot="geojson-map"], [data-slot="heatmap-map"]) {
     width: 100%;
     max-width: none;
     height: var(--stage-fill);

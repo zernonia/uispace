@@ -2,7 +2,7 @@
 // Generated from registry/tile-map/tile-map.spec.mjs: edit the spec, then run `pnpm generate`.
 // A real street map you can drag, pinch and turn (MapLibre on CARTO basemaps, light or dark with the page) with markers on it: choosing one flies to it and opens its card, and the buttons zoom, point north again and fit every marker in view.
 import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties } from 'react'
-import { createTileMap, type MapMarker, type LngLat } from '@uiverse/core/tile-map'
+import { createTileMap, type MapMarker, type LngLat, type MapInstance } from '@uiverse/core/tile-map'
 
 export interface TileMapProps {
   markers?: MapMarker[]
@@ -11,6 +11,8 @@ export interface TileMapProps {
   selected?: string
   mapStyle?: string
   onSelect?: (event: { id: string }) => void
+  onViewportChange?: (event: { center: LngLat; zoom: number; bearing: number }) => void
+  onMapLoad?: (event: { map: MapInstance }) => void
 }
 
 export function TileMap(props: TileMapProps) {
@@ -20,7 +22,7 @@ export function TileMap(props: TileMapProps) {
 
   // Latest handlers on every render, so callers can pass inline functions.
   useEffect(() => {
-    controller.setOptions({ onSelect: props.onSelect })
+    controller.setOptions({ onSelect: props.onSelect, onViewportChange: props.onViewportChange, onMapLoad: props.onMapLoad })
   })
   useEffect(() => controller.setMarkers(props.markers), [controller, props.markers])
   useEffect(() => controller.setCenter(props.center), [controller, props.center])

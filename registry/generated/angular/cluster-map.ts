@@ -3,7 +3,7 @@
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { createClusterMap, type MapPoint, type LngLat } from '@uiverse/core/cluster-map'
+import { createClusterMap, type MapPoint, type LngLat, type MapInstance } from '@uiverse/core/cluster-map'
 
 @Component({
   selector: 'uv-cluster-map',
@@ -12,7 +12,7 @@ import { createClusterMap, type MapPoint, type LngLat } from '@uiverse/core/clus
   template: `
     <div data-slot="cluster-map" role="group" [attr.aria-label]="state().summary" [attr.data-ready]="state().ready ? '' : undefined">
       <div data-slot="cluster-map-canvas"></div>
-      <figcaption data-slot="cluster-map-legend">
+      <div data-slot="cluster-map-legend">
         <p>
           <b>{{ state().count }}</b>
           <small>{{ state().label }}</small>
@@ -22,7 +22,7 @@ import { createClusterMap, type MapPoint, type LngLat } from '@uiverse/core/clus
             <li [attr.data-step]="l.id"><i aria-hidden="true"></i><small>{{ l.label }}</small></li>
           }
         </ol>
-      </figcaption>
+      </div>
       <div data-slot="cluster-map-controls">
         <button type="button" aria-label="Zoom in" (click)="controller.zoomIn()">
           <svg viewBox="0 0 24 24" aria-hidden="true" data-icon><path d="M12 5v14"></path><path d="M5 12h14"></path></svg>
@@ -63,6 +63,8 @@ export class ClusterMap {
   readonly format = input<Intl.NumberFormatOptions>()
   readonly mapStyle = input<string>()
   readonly select = output<{ id: string }>()
+  readonly viewportChange = output<{ center: LngLat; zoom: number; bearing: number }>()
+  readonly mapLoad = output<{ map: MapInstance }>()
 
   protected readonly controller = createClusterMap({
     points: [] as MapPoint[],
@@ -73,6 +75,8 @@ export class ClusterMap {
     format: undefined,
     mapStyle: undefined,
     onSelect: (event) => this.select.emit(event),
+    onViewportChange: (event) => this.viewportChange.emit(event),
+    onMapLoad: (event) => this.mapLoad.emit(event),
   })
   protected readonly state = signal(this.controller.getState())
 

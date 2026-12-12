@@ -2,9 +2,9 @@
   // Generated from registry/route-map/route-map.spec.mjs: edit the spec, then run `pnpm generate`.
   // A trip on a street map with its alternatives: choose a route on the map or in the list, then play to send a vehicle along it while the part behind it fades and the time and distance left count down.
   import { onMount, untrack } from 'svelte'
-  import { createRouteMap, type MapRoute, type MapMarker } from '@uiverse/core/route-map'
+  import { createRouteMap, type MapRoute, type MapMarker, type LngLat, type MapInstance } from '@uiverse/core/route-map'
 
-  let { routes, stops, selected, mapStyle, playback, onselect, onarrive }: {
+  let { routes, stops, selected, mapStyle, playback, onselect, onarrive, onviewportchange, onmapload }: {
     routes: MapRoute[]
     stops?: MapMarker[]
     selected?: string
@@ -12,6 +12,8 @@
     playback?: number
     onselect?: (event: { id: string }) => void
     onarrive?: (event: { id: string }) => void
+    onviewportchange?: (event: { center: LngLat; zoom: number; bearing: number }) => void
+    onmapload?: (event: { map: MapInstance }) => void
   } = $props()
 
   const controller = createRouteMap({
@@ -22,6 +24,8 @@
     playback: untrack(() => playback),
     onSelect: (event) => onselect?.(event),
     onArrive: (event) => onarrive?.(event),
+    onViewportChange: (event) => onviewportchange?.(event),
+    onMapLoad: (event) => onmapload?.(event),
   })
   let view = $state.raw(controller.getState())
   const unsubscribe = controller.subscribe(() => (view = controller.getState()))

@@ -14,7 +14,7 @@ const UI = new Set(['alert', 'badge', 'breadcrumb', 'button-group', 'card', 'kbd
 // Charts get their own shelf.
 const CHARTS = new Set(['bar-chart', 'line-chart', 'donut-chart', 'area-chart', 'column-chart', 'radar-chart', 'radial-bar-chart', 'gauge-chart', 'pie-chart', 'scatter-chart', 'heatmap-chart', 'funnel-chart', 'bar-list', 'sparkline', 'treemap-chart', 'sunburst-chart', 'composed-chart', 'waterfall-chart', 'candlestick-chart', 'box-plot-chart', 'pyramid-chart', 'range-area-chart', 'brush-area-chart'])
 // Maps get their own shelf.
-const MAPS = new Set(['choropleth-map', 'flow-map', 'globe-map', 'dot-map', 'tile-map', 'route-map', 'cluster-map'])
+const MAPS = new Set(['choropleth-map', 'flow-map', 'globe-map', 'dot-map', 'tile-map', 'route-map', 'cluster-map', 'geojson-map', 'heatmap-map'])
 // Newer kinds sort first when dates tie (e.g. a shallow clone).
 const RANK = { template: -1, block: 0, chart: 0.5, map: 0.6, ui: 1, three: 2, webgl: 3, animated: 4, primitive: 5 }
 

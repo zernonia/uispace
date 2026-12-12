@@ -2,10 +2,10 @@
 // Generated from registry/tile-map/tile-map.spec.mjs: edit the spec, then run `pnpm generate`.
 // A real street map you can drag, pinch and turn (MapLibre on CARTO basemaps, light or dark with the page) with markers on it: choosing one flies to it and opens its card, and the buttons zoom, point north again and fit every marker in view.
 import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
-import { createTileMap, type MapMarker, type LngLat } from '@uiverse/core/tile-map'
+import { createTileMap, type MapMarker, type LngLat, type MapInstance } from '@uiverse/core/tile-map'
 
 const props = defineProps<{ markers?: MapMarker[]; center?: LngLat; zoom?: number; selected?: string; mapStyle?: string }>()
-const emit = defineEmits<{ select: [event: { id: string }] }>()
+const emit = defineEmits<{ select: [event: { id: string }]; viewportChange: [event: { center: LngLat; zoom: number; bearing: number }]; mapLoad: [event: { map: MapInstance }] }>()
 
 const controller = createTileMap({
   markers: props.markers,
@@ -14,6 +14,8 @@ const controller = createTileMap({
   selected: props.selected,
   mapStyle: props.mapStyle,
   onSelect: (event) => emit('select', event),
+  onViewportChange: (event) => emit('viewportChange', event),
+  onMapLoad: (event) => emit('mapLoad', event),
 })
 const state = shallowRef(controller.getState())
 const unsubscribe = controller.subscribe(() => (state.value = controller.getState()))

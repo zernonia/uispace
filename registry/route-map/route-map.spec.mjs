@@ -5,7 +5,7 @@ export default defineComponent({
   name: 'RouteMap',
   slug: 'route-map',
   description: 'A trip on a street map with its alternatives: choose a route on the map or in the list, then play to send a vehicle along it while the part behind it fades and the time and distance left count down.',
-  controller: { create: 'createRouteMap', from: '@uiverse/core/route-map', types: ['MapRoute', 'MapMarker', 'LngLat'] },
+  controller: { create: 'createRouteMap', from: '@uiverse/core/route-map', types: ['MapRoute', 'MapMarker', 'LngLat', 'MapInstance'] },
   props: [
     // Each route's [longitude, latitude] points; distance in metres and duration in seconds if known.
     { name: 'routes', type: 'MapRoute[]', sync: 'setRoutes' },
@@ -19,6 +19,10 @@ export default defineComponent({
   events: [
     { name: 'select', type: '{ id: string }', option: 'onSelect' },
     { name: 'arrive', type: '{ id: string }', option: 'onArrive' },
+    // After every camera move settles: where it looks now.
+    { name: 'viewportChange', type: '{ center: LngLat; zoom: number; bearing: number }', option: 'onViewportChange' },
+    // Once, with the MapLibre map: add your own sources and layers.
+    { name: 'mapLoad', type: '{ map: MapInstance }', option: 'onMapLoad' },
   ],
   slots: [],
   mount: 'root',

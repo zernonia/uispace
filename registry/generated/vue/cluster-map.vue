@@ -2,10 +2,10 @@
 // Generated from registry/cluster-map/cluster-map.spec.mjs: edit the spec, then run `pnpm generate`.
 // Thousands of points on a street map, gathered into counted bubbles that split apart as you zoom: click a bubble to zoom to where it splits, click a point for its card; points are coloured by value in three steps.
 import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
-import { createClusterMap, type MapPoint, type LngLat } from '@uiverse/core/cluster-map'
+import { createClusterMap, type MapPoint, type LngLat, type MapInstance } from '@uiverse/core/cluster-map'
 
 const props = defineProps<{ points: MapPoint[]; center?: LngLat; zoom?: number; radius?: number; label?: string; format?: Intl.NumberFormatOptions; mapStyle?: string }>()
-const emit = defineEmits<{ select: [event: { id: string }] }>()
+const emit = defineEmits<{ select: [event: { id: string }]; viewportChange: [event: { center: LngLat; zoom: number; bearing: number }]; mapLoad: [event: { map: MapInstance }] }>()
 
 const controller = createClusterMap({
   points: props.points,
@@ -16,6 +16,8 @@ const controller = createClusterMap({
   format: props.format,
   mapStyle: props.mapStyle,
   onSelect: (event) => emit('select', event),
+  onViewportChange: (event) => emit('viewportChange', event),
+  onMapLoad: (event) => emit('mapLoad', event),
 })
 const state = shallowRef(controller.getState())
 const unsubscribe = controller.subscribe(() => (state.value = controller.getState()))
@@ -38,12 +40,12 @@ onBeforeUnmount(() => {
 <template>
   <div data-slot="cluster-map" role="group" ref="root" :aria-label="state.summary" :data-ready="state.ready ? '' : undefined">
     <div data-slot="cluster-map-canvas"></div>
-    <figcaption data-slot="cluster-map-legend">
+    <div data-slot="cluster-map-legend">
       <p><b>{{ state.count }}</b><small>{{ state.label }}</small></p>
       <ol>
         <li v-for="l in state.legend" :key="l.id" :data-step="l.id"><i aria-hidden="true"></i><small>{{ l.label }}</small></li>
       </ol>
-    </figcaption>
+    </div>
     <div data-slot="cluster-map-controls">
       <button type="button" aria-label="Zoom in" @click="controller.zoomIn()">
         <svg viewBox="0 0 24 24" aria-hidden="true" data-icon=""><path d="M12 5v14"></path><path d="M5 12h14"></path></svg>

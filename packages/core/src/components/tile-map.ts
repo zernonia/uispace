@@ -6,8 +6,9 @@ import type { Map as MapLibre } from 'maplibre-gl'
 import { store } from '../store'
 import { reducedMotion } from './chart-kit'
 import { openMap, ATTRIBUTION, type LngLat } from './tile-kit'
+import { reportMap, atCenter, atZoom, type Viewport, type MapInstance } from './tile-kit'
 
-export type { LngLat } from './tile-kit'
+export type { LngLat, Viewport, MapInstance } from './tile-kit'
 export interface MapMarker { id: string; label: string; lng: number; lat: number; detail?: string; color?: string }
 type Options = {
   markers?: MapMarker[]
@@ -16,6 +17,8 @@ type Options = {
   selected?: string
   mapStyle?: string
   onSelect?: (e: { id: string }) => void
+  onViewportChange?: (e: Viewport) => void
+  onMapLoad?: (e: { map: MapInstance }) => void
 }
 
 export function createTileMap(options: Options) {
@@ -107,6 +110,7 @@ export function createTileMap(options: Options) {
         onMove: place,
       })
       const map = view.map
+      reportMap(map, () => opts)
       // Shown once the first tiles are in (the canvas fades in then).
       map.once('idle', () => {
         ready = true
@@ -162,11 +166,11 @@ export function createTileMap(options: Options) {
     },
     setCenter(v: LngLat | undefined) {
       opts = { ...opts, center: v }
-      if (v) view?.map.easeTo({ center: v, duration: reducedMotion() ? 0 : 600 })
+      if (v && view && !atCenter(view.map, v)) view.map.easeTo({ center: v, duration: reducedMotion() ? 0 : 600 })
     },
     setZoom(v: number | undefined) {
       opts = { ...opts, zoom: v }
-      if (v !== undefined) view?.map.easeTo({ zoom: v, duration: reducedMotion() ? 0 : 400 })
+      if (v !== undefined && view && !atZoom(view.map, v)) view.map.easeTo({ zoom: v, duration: reducedMotion() ? 0 : 400 })
     },
     setSelected(v: string | undefined) {
       if ((v ?? '') !== selected) api.select(v ?? '')

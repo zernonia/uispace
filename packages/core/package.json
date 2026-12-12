@@ -1203,6 +1203,14 @@
       "types": "./dist/components/cluster-map.d.ts",
       "import": "./dist/components/cluster-map.js"
     },
+    "./geojson-map": {
+      "types": "./dist/components/geojson-map.d.ts",
+      "import": "./dist/components/geojson-map.js"
+    },
+    "./heatmap-map": {
+      "types": "./dist/components/heatmap-map.d.ts",
+      "import": "./dist/components/heatmap-map.js"
+    },
     "./globe-map": {
       "types": "./dist/components/globe-map.d.ts",
       "import": "./dist/components/globe-map.js"

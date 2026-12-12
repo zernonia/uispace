@@ -5,7 +5,7 @@ export default defineComponent({
   name: 'ClusterMap',
   slug: 'cluster-map',
   description: 'Thousands of points on a street map, gathered into counted bubbles that split apart as you zoom: click a bubble to zoom to where it splits, click a point for its card; points are coloured by value in three steps.',
-  controller: { create: 'createClusterMap', from: '@uiverse/core/cluster-map', types: ['MapPoint', 'LngLat'] },
+  controller: { create: 'createClusterMap', from: '@uiverse/core/cluster-map', types: ['MapPoint', 'LngLat', 'MapInstance'] },
   props: [
     { name: 'points', type: 'MapPoint[]', sync: 'setPoints' },
     // [longitude, latitude]; leave it out to fit the points.
@@ -18,12 +18,18 @@ export default defineComponent({
     { name: 'format', type: 'Intl.NumberFormatOptions', sync: 'setFormat', optional: true },
     { name: 'mapStyle', type: 'string', sync: 'setMapStyle', optional: true },
   ],
-  events: [{ name: 'select', type: '{ id: string }', option: 'onSelect' }],
+  events: [
+    { name: 'select', type: '{ id: string }', option: 'onSelect' },
+    // After every camera move settles: where it looks now.
+    { name: 'viewportChange', type: '{ center: LngLat; zoom: number; bearing: number }', option: 'onViewportChange' },
+    // Once, with the MapLibre map: add your own sources and layers.
+    { name: 'mapLoad', type: '{ map: MapInstance }', option: 'onMapLoad' },
+  ],
   slots: [],
   mount: 'root',
   template: el('div', { 'data-slot': 'cluster-map', ref: 'root', role: 'group', ':aria-label': 'state.summary', ':data-ready': "state.ready ? '' : undefined" }, [
     el('div', { 'data-slot': 'cluster-map-canvas' }),
-    el('figcaption', { 'data-slot': 'cluster-map-legend' }, [
+    el('div', { 'data-slot': 'cluster-map-legend' }, [
       el('p', {}, [el('b', {}, [text('state.count')]), el('small', {}, [text('state.label')])]),
       el('ol', {}, [each('l', 'state.legend', 'l.id', el('li', { ':data-step': 'l.id' }, [el('i', { 'aria-hidden': 'true' }), el('small', {}, [text('l.label')])]))]),
     ]),

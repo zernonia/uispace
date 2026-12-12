@@ -8,9 +8,10 @@ import { animate } from 'animejs'
 import { store } from '../store'
 import { reducedMotion } from './chart-kit'
 import { openMap, setSource, setLayer, themeColor, ATTRIBUTION, type LngLat } from './tile-kit'
+import { reportMap, type Viewport, type MapInstance } from './tile-kit'
 import type { MapMarker } from './tile-map'
 
-export type { LngLat } from './tile-kit'
+export type { LngLat, Viewport, MapInstance } from './tile-kit'
 export type { MapMarker } from './tile-map'
 export interface MapRoute { id: string; label: string; coords: LngLat[]; distance?: number; duration?: number }
 type Options = {
@@ -22,6 +23,8 @@ type Options = {
   playback?: number
   onSelect?: (e: { id: string }) => void
   onArrive?: (e: { id: string }) => void
+  onViewportChange?: (e: Viewport) => void
+  onMapLoad?: (e: { map: MapInstance }) => void
 }
 
 const R = 6371000
@@ -161,6 +164,7 @@ export function createRouteMap(options: Options) {
         onMove: () => move(),
       })
       const map = view.map
+      reportMap(map, () => opts)
       const v = document.createElement('div')
       v.setAttribute('data-slot', 'route-map-vehicle')
       v.setAttribute('aria-hidden', 'true')

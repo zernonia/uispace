@@ -277,7 +277,7 @@ function usage(spec, kind) {
 }
 
 // The tile maps run on MapLibre, an optional peer of @uiverse/core.
-const TILE_MAPS = new Set(['tile-map', 'route-map', 'cluster-map'])
+const TILE_MAPS = new Set(['tile-map', 'route-map', 'cluster-map', 'geojson-map', 'heatmap-map'])
 
 function install(kind, pro, slug = '') {
   if (kind === 'primitive') return Object.fromEntries(FWS.map((f) => [f, [`@ui-sdk/${f}`, '@uiverse/theme']]))

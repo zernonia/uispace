@@ -1,6 +1,6 @@
 // Generated from registry/cluster-map/cluster-map.spec.mjs: edit the spec, then run `pnpm generate`.
 // Thousands of points on a street map, gathered into counted bubbles that split apart as you zoom: click a bubble to zoom to where it splits, click a point for its card; points are coloured by value in three steps.
-// <uv-cluster-map>: set `points`, `center`, `zoom`, `radius`, `label`, `format`, `mapStyle` as properties, listen for "select" (the event's detail).
+// <uv-cluster-map>: set `points`, `center`, `zoom`, `radius`, `label`, `format`, `mapStyle` as properties, listen for "select", "viewportchange", "mapload" (the event's detail).
 import { createClusterMap, type MapPoint, type LngLat } from '@uiverse/core/cluster-map'
 import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
 
@@ -16,6 +16,8 @@ export class ClusterMapElement extends HTMLElement {
     format: undefined,
     mapStyle: undefined,
     onSelect: (detail) => this.dispatchEvent(new CustomEvent('select', { detail })),
+    onViewportChange: (detail) => this.dispatchEvent(new CustomEvent('viewportchange', { detail })),
+    onMapLoad: (detail) => this.dispatchEvent(new CustomEvent('mapload', { detail })),
   })
   #unsubscribe?: () => void
 
@@ -83,7 +85,7 @@ export class ClusterMapElement extends HTMLElement {
     const n1 = document.createElement('div')
     n1.setAttribute('data-slot', "cluster-map-canvas")
     n0.append(n1)
-    const n2 = document.createElement('figcaption')
+    const n2 = document.createElement('div')
     n2.setAttribute('data-slot', "cluster-map-legend")
     const n3 = document.createElement('p')
     const n4 = document.createElement('b')

@@ -136,5 +136,5 @@
 .scene-map :is([data-slot="choropleth-map"],[data-slot="flow-map"],[data-slot="globe-map"],[data-slot="dot-map"]){--uv-map-pad:0px;--uv-map-surface:transparent;--uv-map-shadow:none;width:100%;border-radius:0}
 .scene-globe-map{width:42rem}
 .scene-tiles{display:block;width:56rem;max-width:100%;padding:0;border:0;background:none;box-shadow:none}
-.scene-tiles :is([data-slot="tile-map"],[data-slot="route-map"],[data-slot="cluster-map"]){width:100%}
+.scene-tiles :is([data-slot="tile-map"],[data-slot="route-map"],[data-slot="cluster-map"],[data-slot="geojson-map"],[data-slot="heatmap-map"]){width:100%}
 .scene-keys .scene-label{color:var(--ui-foreground);text-shadow:none;font-size:inherit}

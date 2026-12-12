@@ -8,6 +8,7 @@ import type { MapPoint, MapFlow } from '@uiverse/core/flow-map'
 import type { GlobeArc } from '@uiverse/core/globe-map'
 import type { MapMarker } from '@uiverse/core/tile-map'
 import type { MapRoute } from '@uiverse/core/route-map'
+import type { MapFeatureCollection, MapKind } from '@uiverse/core/geojson-map'
 
 export const worldAtlas = countries as unknown as GeoInput
 export const worldLand = land as unknown as GeoInput
@@ -131,3 +132,26 @@ export const quakes: MapPoint[] = FAULTS.flatMap(([lng, lat, w], f) => Array.fro
   return { id: `q${f}-${i}`, label: `M ${(4.5 + g * g * 2.8).toFixed(1)}`, lng: lng + (rand() - 0.5) * 9, lat: lat + (rand() - 0.5) * 7, value: Math.round((4.5 + g * g * 2.8) * 10) / 10 }
 }))
 export const magnitude: Intl.NumberFormatOptions = { minimumFractionDigits: 1, maximumFractionDigits: 1 }
+
+// Delivery coverage in San Francisco, as GeoJSON: zones, a planned zone, courier routes and hubs.
+const box = (w: number, s: number, e: number, n: number, bend = 0): [number, number][][] => [[[w, s], [(w + e) / 2, s - bend], [e, s], [e, n], [(w + e) / 2, n + bend], [w, n], [w, s]]]
+export const zoneKinds: MapKind[] = [
+  { id: 'zone', label: 'Delivery zones' },
+  { id: 'planned', label: 'Planned', color: 'var(--uv-map-route-alt)' },
+  { id: 'route', label: 'Courier routes', color: 'var(--uv-chart-3)' },
+  { id: 'hub', label: 'Hubs', color: 'var(--uv-chart-2)' },
+]
+export const deliveryZones: MapFeatureCollection = {
+  type: 'FeatureCollection',
+  features: [
+    { type: 'Feature', properties: { id: 'mission', name: 'Mission', kind: 'zone', detail: '25 min average · 412 orders today' }, geometry: { type: 'Polygon', coordinates: box(-122.4285, 37.7485, -122.4055, 37.7695, 0.002) } },
+    { type: 'Feature', properties: { id: 'soma', name: 'SoMa', kind: 'zone', detail: '19 min average · 538 orders today' }, geometry: { type: 'Polygon', coordinates: [[[-122.4155, 37.7705], [-122.3905, 37.7745], [-122.3935, 37.7895], [-122.4135, 37.7845], [-122.4155, 37.7705]]] } },
+    { type: 'Feature', properties: { id: 'pac-heights', name: 'Pacific Heights', kind: 'zone', detail: '28 min average · 236 orders today' }, geometry: { type: 'Polygon', coordinates: box(-122.4485, 37.7855, -122.4215, 37.8025, 0.0015) } },
+    { type: 'Feature', properties: { id: 'sunset', name: 'Outer Sunset', kind: 'planned', detail: 'Opens in March' }, geometry: { type: 'Polygon', coordinates: box(-122.5085, 37.7455, -122.4735, 37.7645, 0.002) } },
+    { type: 'Feature', properties: { id: 'corridor', name: 'Mission → Pacific Heights', kind: 'route', detail: `${(R.fastest.distance / 1000).toFixed(1)} km · ${Math.round(R.fastest.duration / 60)} min` }, geometry: { type: 'LineString', coordinates: R.fastest.coords } },
+    { type: 'Feature', properties: { id: 'alt', name: 'Divisadero run', kind: 'route', detail: `${(R.alt2.distance / 1000).toFixed(1)} km · ${Math.round(R.alt2.duration / 60)} min` }, geometry: { type: 'LineString', coordinates: R.alt2.coords } },
+    { type: 'Feature', properties: { id: 'hub-mission', name: 'Mission hub', kind: 'hub', detail: '18 couriers on shift' }, geometry: { type: 'Point', coordinates: [-122.4183, 37.7599] } },
+    { type: 'Feature', properties: { id: 'hub-soma', name: 'SoMa hub', kind: 'hub', detail: '24 couriers on shift' }, geometry: { type: 'Point', coordinates: [-122.4021, 37.7786] } },
+    { type: 'Feature', properties: { id: 'hub-fillmore', name: 'Fillmore hub', kind: 'hub', detail: '11 couriers on shift' }, geometry: { type: 'Point', coordinates: [-122.4337, 37.7929] } },
+  ],
+}

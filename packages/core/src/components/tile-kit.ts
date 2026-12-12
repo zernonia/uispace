@@ -109,3 +109,32 @@ export function setLayer(map: MapLibre, layer: { id: string; paint?: Record<stri
     for (const [k, v] of Object.entries(layer.layout ?? {})) map.setLayoutProperty(layer.id, k, v)
   } else map.addLayer(layer as never, before && map.getLayer(before) ? before : undefined)
 }
+
+/** The MapLibre map behind a tile map, for your own sources, layers and camera moves. */
+export type MapInstance = MapLibre
+
+/** Where the camera is: what `viewportChange` reports. */
+export interface Viewport { center: LngLat; zoom: number; bearing: number }
+
+const round = (v: number, d: number) => Math.round(v * 10 ** d) / 10 ** d
+export const viewportOf = (map: MapLibre): Viewport => {
+  const c = map.getCenter()
+  return { center: [round(c.lng, 5), round(c.lat, 5)], zoom: round(map.getZoom(), 2), bearing: round(map.getBearing(), 1) }
+}
+
+/**
+ * The events every tile map reports: `mapLoad` once with the MapLibre map (add your own layers
+ * there, in `onStyle`-safe code), and `viewportChange` after every camera move settles.
+ */
+export function reportMap(map: MapLibre, events: () => { onViewportChange?: (v: Viewport) => void; onMapLoad?: (e: { map: MapInstance }) => void }) {
+  map.once('load', () => events().onMapLoad?.({ map }))
+  map.on('moveend', () => events().onViewportChange?.(viewportOf(map)))
+}
+
+/** Whether the camera is already there, so a controlled center or zoom fed back from
+ *  `viewportChange` doesn't start another move. */
+export const atCenter = (map: MapLibre, c: LngLat) => {
+  const now = map.getCenter()
+  return Math.abs(now.lng - c[0]) < 1e-4 && Math.abs(now.lat - c[1]) < 1e-4
+}
+export const atZoom = (map: MapLibre, z: number) => Math.abs(map.getZoom() - z) < 0.01

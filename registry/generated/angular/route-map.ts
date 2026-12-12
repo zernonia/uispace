@@ -3,7 +3,7 @@
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { createRouteMap, type MapRoute, type MapMarker } from '@uiverse/core/route-map'
+import { createRouteMap, type MapRoute, type MapMarker, type LngLat, type MapInstance } from '@uiverse/core/route-map'
 
 @Component({
   selector: 'uv-route-map',
@@ -57,6 +57,8 @@ export class RouteMap {
   readonly playback = input<number>()
   readonly select = output<{ id: string }>()
   readonly arrive = output<{ id: string }>()
+  readonly viewportChange = output<{ center: LngLat; zoom: number; bearing: number }>()
+  readonly mapLoad = output<{ map: MapInstance }>()
 
   protected readonly controller = createRouteMap({
     routes: [] as MapRoute[],
@@ -66,6 +68,8 @@ export class RouteMap {
     playback: undefined,
     onSelect: (event) => this.select.emit(event),
     onArrive: (event) => this.arrive.emit(event),
+    onViewportChange: (event) => this.viewportChange.emit(event),
+    onMapLoad: (event) => this.mapLoad.emit(event),
   })
   protected readonly state = signal(this.controller.getState())
 

@@ -2,7 +2,7 @@
    maps (MapLibre on CARTO basemaps): tile map, route map and cluster map. Colours from the
    --uv-map-* properties below; the accent is --uv-chart-1. */
 @layer uiverse {
-  :where([data-slot="choropleth-map"], [data-slot="flow-map"], [data-slot="globe-map"], [data-slot="dot-map"], [data-slot="tile-map"], [data-slot="route-map"], [data-slot="cluster-map"]) {
+  :where([data-slot="choropleth-map"], [data-slot="flow-map"], [data-slot="globe-map"], [data-slot="dot-map"], [data-slot="tile-map"], [data-slot="route-map"], [data-slot="cluster-map"], [data-slot="geojson-map"], [data-slot="heatmap-map"]) {
     --uv-map-tint: var(--uv-chart-1);
     --uv-map-land: light-dark(color-mix(in oklab, var(--ui-foreground) 11%, var(--uv-raised)), color-mix(in oklab, var(--ui-foreground) 16%, var(--uv-raised)));
     --uv-map-water: light-dark(color-mix(in oklab, var(--uv-chart-1) 7%, var(--uv-raised)), color-mix(in oklab, var(--uv-chart-1) 9%, var(--uv-raised)));
@@ -17,6 +17,11 @@
     --uv-map-low: var(--uv-chart-4);
     --uv-map-mid: var(--uv-chart-2);
     --uv-map-high: var(--uv-chart-3);
+    --uv-map-heat-1: light-dark(oklch(0.86 0.09 95), oklch(0.55 0.11 95));
+    --uv-map-heat-2: oklch(0.8 0.15 75);
+    --uv-map-heat-3: oklch(0.7 0.18 50);
+    --uv-map-heat-4: oklch(0.6 0.21 30);
+    --uv-map-heat-5: oklch(0.5 0.2 15);
     position: relative;
     box-sizing: border-box;
     margin: 0;
@@ -550,7 +555,7 @@
   }
 
   /* Tile maps: a MapLibre canvas filling the card, with our controls over it. */
-  :where([data-slot="tile-map"], [data-slot="route-map"], [data-slot="cluster-map"]) {
+  :where([data-slot="tile-map"], [data-slot="route-map"], [data-slot="cluster-map"], [data-slot="geojson-map"], [data-slot="heatmap-map"]) {
     --uv-map-pad: 12px;
     overflow: hidden;
     width: 48rem;
@@ -562,7 +567,7 @@
     isolation: isolate;
   }
 
-  :where([data-slot="tile-map-canvas"], [data-slot="route-map-canvas"], [data-slot="cluster-map-canvas"]) {
+  :where([data-slot="tile-map-canvas"], [data-slot="route-map-canvas"], [data-slot="cluster-map-canvas"], [data-slot="geojson-map-canvas"], [data-slot="heatmap-map-canvas"]) {
     position: absolute;
     inset: 0;
     /* Its own layer under the controls and cards (MapLibre's canvas and markers stay inside). */
@@ -608,7 +613,7 @@
     will-change: transform;
   }
 
-  :where([data-slot="tile-map-controls"], [data-slot="cluster-map-controls"]) {
+  :where([data-slot="tile-map-controls"], [data-slot="cluster-map-controls"], [data-slot="geojson-map-controls"], [data-slot="heatmap-map-controls"]) {
     position: absolute;
     top: var(--uv-map-pad);
     right: var(--uv-map-pad);
@@ -729,7 +734,7 @@
   }
 
   /* The card over a marker or point. */
-  :where([data-slot="tile-map-card"], [data-slot="cluster-map-card"]) {
+  :where([data-slot="tile-map-card"], [data-slot="cluster-map-card"], [data-slot="geojson-map-card"], [data-slot="heatmap-map-card"]) {
     position: absolute;
     z-index: 3;
     left: var(--x);
@@ -755,7 +760,7 @@
     }
   }
 
-  [data-slot="cluster-map-card"] {
+  :where([data-slot="cluster-map-card"], [data-slot="geojson-map-card"], [data-slot="heatmap-map-card"]) {
     translate: -50% calc(-100% - 16px);
   }
 
@@ -766,7 +771,7 @@
     }
   }
 
-  :where([data-slot="tile-map-close"], [data-slot="cluster-map-close"]) {
+  :where([data-slot="tile-map-close"], [data-slot="cluster-map-close"], [data-slot="geojson-map-close"], [data-slot="heatmap-map-close"]) {
     position: absolute;
     top: 6px;
     right: 6px;
@@ -796,7 +801,7 @@
     }
   }
 
-  :where([data-slot="tile-map-attribution"], [data-slot="route-map-attribution"], [data-slot="cluster-map-attribution"]) {
+  :where([data-slot="tile-map-attribution"], [data-slot="route-map-attribution"], [data-slot="cluster-map-attribution"], [data-slot="geojson-map-attribution"], [data-slot="heatmap-map-attribution"]) {
     position: absolute;
     right: 0;
     bottom: 0;
@@ -1101,6 +1106,151 @@
     & [data-step="high"] i {
       background: var(--uv-map-high);
     }
+  }
+
+  /* GeoJSON map: a legend of kinds that show or hide, and a name tag that follows the pointer. */
+  [data-slot="geojson-map-legend"] {
+    position: absolute;
+    top: var(--uv-map-pad);
+    left: var(--uv-map-pad);
+    z-index: 2;
+    display: grid;
+    gap: 2px;
+    padding: 6px;
+    border-radius: 12px;
+    background: var(--uv-raised);
+    box-shadow: var(--uv-inset), var(--uv-shadow-md);
+
+    & button {
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      align-items: center;
+      gap: 8px;
+      min-width: 11rem;
+      padding: 5px 8px;
+      border: 0;
+      border-radius: 8px;
+      background: transparent;
+      color: var(--ui-muted-foreground);
+      font: inherit;
+      font-size: 0.8125rem;
+      text-align: start;
+      cursor: pointer;
+      transition: background 150ms ease, color 150ms ease;
+
+      &:hover {
+        background: color-mix(in oklab, var(--ui-foreground) 6%, transparent);
+      }
+
+      &[aria-pressed="true"] {
+        color: var(--ui-foreground);
+      }
+    }
+
+    & i {
+      width: 12px;
+      height: 12px;
+      border: 2px solid var(--c);
+      border-radius: 4px;
+      background: transparent;
+      transition: background 150ms ease;
+    }
+
+    & [aria-pressed="true"] i {
+      background: var(--c);
+    }
+
+    & small {
+      color: var(--ui-muted-foreground);
+      font-variant-numeric: tabular-nums;
+    }
+  }
+
+  [data-slot="geojson-map-tip"] {
+    position: absolute;
+    z-index: 2;
+    left: var(--x);
+    top: var(--y);
+    translate: 14px -50%;
+    display: grid;
+    padding: 6px 10px;
+    border-radius: 10px;
+    background: var(--uv-raised);
+    box-shadow: var(--uv-inset), var(--uv-shadow-md);
+    font-size: 0.8125rem;
+    pointer-events: none;
+    white-space: nowrap;
+
+    & small {
+      color: var(--ui-muted-foreground);
+      font-size: 0.6875rem;
+    }
+  }
+
+  [data-slot="geojson-map-card"] {
+    & p {
+      margin: 2px 0 0;
+      font-size: 0.8125rem;
+    }
+  }
+
+  /* Heatmap map: the count, five heat steps and what they mean at this zoom. */
+  [data-slot="heatmap-map-legend"] {
+    position: absolute;
+    top: var(--uv-map-pad);
+    left: var(--uv-map-pad);
+    z-index: 2;
+    display: grid;
+    gap: 6px;
+    width: 11rem;
+    padding: 10px 12px;
+    border-radius: 12px;
+    background: var(--uv-raised);
+    box-shadow: var(--uv-inset), var(--uv-shadow-md);
+
+    & p {
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+      margin: 0;
+    }
+
+    & b {
+      font-size: 1.125rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+
+    & small {
+      color: var(--ui-muted-foreground);
+      font-size: 0.75rem;
+    }
+  }
+
+  [data-slot="heatmap-map-scale"] {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 2px;
+
+    & i {
+      height: 8px;
+      background: var(--uv-map-heat-1);
+
+      &:first-child { border-radius: 4px 0 0 4px; }
+      &:last-child { border-radius: 0 4px 4px 0; }
+      &[data-step="s2"] { background: var(--uv-map-heat-2); }
+      &[data-step="s3"] { background: var(--uv-map-heat-3); }
+      &[data-step="s4"] { background: var(--uv-map-heat-4); }
+      &[data-step="s5"] { background: var(--uv-map-heat-5); }
+    }
+  }
+
+  [data-slot="heatmap-map-ends"] {
+    justify-content: space-between;
+  }
+
+  [data-slot="heatmap-map"][data-globe] {
+    background: light-dark(color-mix(in oklab, var(--ui-foreground) 4%, var(--uv-raised)), oklch(0.16 0.01 275));
   }
 
   @media (prefers-reduced-motion: reduce) {

@@ -2,7 +2,7 @@
 // Generated from registry/cluster-map/cluster-map.spec.mjs: edit the spec, then run `pnpm generate`.
 // Thousands of points on a street map, gathered into counted bubbles that split apart as you zoom: click a bubble to zoom to where it splits, click a point for its card; points are coloured by value in three steps.
 import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties } from 'react'
-import { createClusterMap, type MapPoint, type LngLat } from '@uiverse/core/cluster-map'
+import { createClusterMap, type MapPoint, type LngLat, type MapInstance } from '@uiverse/core/cluster-map'
 
 export interface ClusterMapProps {
   points: MapPoint[]
@@ -13,6 +13,8 @@ export interface ClusterMapProps {
   format?: Intl.NumberFormatOptions
   mapStyle?: string
   onSelect?: (event: { id: string }) => void
+  onViewportChange?: (event: { center: LngLat; zoom: number; bearing: number }) => void
+  onMapLoad?: (event: { map: MapInstance }) => void
 }
 
 export function ClusterMap(props: ClusterMapProps) {
@@ -22,7 +24,7 @@ export function ClusterMap(props: ClusterMapProps) {
 
   // Latest handlers on every render, so callers can pass inline functions.
   useEffect(() => {
-    controller.setOptions({ onSelect: props.onSelect })
+    controller.setOptions({ onSelect: props.onSelect, onViewportChange: props.onViewportChange, onMapLoad: props.onMapLoad })
   })
   useEffect(() => controller.setPoints(props.points), [controller, props.points])
   useEffect(() => controller.setCenter(props.center), [controller, props.center])
@@ -39,14 +41,14 @@ export function ClusterMap(props: ClusterMapProps) {
   return (
     <div data-slot="cluster-map" role="group" ref={root} aria-label={state.summary} data-ready={state.ready ? '' : undefined}>
       <div data-slot="cluster-map-canvas"></div>
-      <figcaption data-slot="cluster-map-legend">
+      <div data-slot="cluster-map-legend">
         <p><b>{state.count}</b><small>{state.label}</small></p>
         <ol>
           {state.legend.map((l) => (
             <li key={l.id} data-step={l.id}><i aria-hidden="true"></i><small>{l.label}</small></li>
           ))}
         </ol>
-      </figcaption>
+      </div>
       <div data-slot="cluster-map-controls">
         <button type="button" aria-label="Zoom in" onClick={() => controller.zoomIn()}>
           <svg viewBox="0 0 24 24" aria-hidden="true" data-icon=""><path d="M12 5v14"></path><path d="M5 12h14"></path></svg>

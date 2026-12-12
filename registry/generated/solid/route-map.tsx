@@ -2,7 +2,7 @@
 // A trip on a street map with its alternatives: choose a route on the map or in the list, then play to send a vehicle along it while the part behind it fades and the time and distance left count down.
 import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
 import type { JSX } from '@solidjs/web'
-import { createRouteMap, type MapRoute, type MapMarker } from '@uiverse/core/route-map'
+import { createRouteMap, type MapRoute, type MapMarker, type LngLat, type MapInstance } from '@uiverse/core/route-map'
 
 export interface RouteMapProps {
   routes: MapRoute[]
@@ -12,6 +12,8 @@ export interface RouteMapProps {
   playback?: number
   onSelect?: (event: { id: string }) => void
   onArrive?: (event: { id: string }) => void
+  onViewportChange?: (event: { center: LngLat; zoom: number; bearing: number }) => void
+  onMapLoad?: (event: { map: MapInstance }) => void
 }
 
 export function RouteMap(props: RouteMapProps) {
@@ -23,6 +25,8 @@ export function RouteMap(props: RouteMapProps) {
     playback: props.playback,
     onSelect: (event) => props.onSelect?.(event),
     onArrive: (event) => props.onArrive?.(event),
+    onViewportChange: (event) => props.onViewportChange?.(event),
+    onMapLoad: (event) => props.onMapLoad?.(event),
   })
   const [state, setState] = createSignal(controller.getState())
   const unsubscribe = controller.subscribe(() => setState(controller.getState()))

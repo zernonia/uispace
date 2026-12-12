@@ -5,7 +5,7 @@ export default defineComponent({
   name: 'TileMap',
   slug: 'tile-map',
   description: 'A real street map you can drag, pinch and turn (MapLibre on CARTO basemaps, light or dark with the page) with markers on it: choosing one flies to it and opens its card, and the buttons zoom, point north again and fit every marker in view.',
-  controller: { create: 'createTileMap', from: '@uiverse/core/tile-map', types: ['MapMarker', 'LngLat'] },
+  controller: { create: 'createTileMap', from: '@uiverse/core/tile-map', types: ['MapMarker', 'LngLat', 'MapInstance'] },
   props: [
     { name: 'markers', type: 'MapMarker[]', sync: 'setMarkers', optional: true },
     // [longitude, latitude]; leave it out to fit the markers.
@@ -16,7 +16,13 @@ export default defineComponent({
     // A MapLibre style URL; leave it out for CARTO's Positron or Dark Matter, following the page.
     { name: 'mapStyle', type: 'string', sync: 'setMapStyle', optional: true },
   ],
-  events: [{ name: 'select', type: '{ id: string }', option: 'onSelect' }],
+  events: [
+    { name: 'select', type: '{ id: string }', option: 'onSelect' },
+    // After every camera move settles: where it looks now.
+    { name: 'viewportChange', type: '{ center: LngLat; zoom: number; bearing: number }', option: 'onViewportChange' },
+    // Once, with the MapLibre map: add your own sources and layers.
+    { name: 'mapLoad', type: '{ map: MapInstance }', option: 'onMapLoad' },
+  ],
   slots: [],
   mount: 'root',
   template: el('div', { 'data-slot': 'tile-map', ref: 'root', role: 'group', ':aria-label': 'state.summary', ':data-ready': "state.ready ? '' : undefined" }, [

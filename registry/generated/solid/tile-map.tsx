@@ -2,7 +2,7 @@
 // A real street map you can drag, pinch and turn (MapLibre on CARTO basemaps, light or dark with the page) with markers on it: choosing one flies to it and opens its card, and the buttons zoom, point north again and fit every marker in view.
 import { createEffect, createSignal, onSettled, Show } from 'solid-js'
 import type { JSX } from '@solidjs/web'
-import { createTileMap, type MapMarker, type LngLat } from '@uiverse/core/tile-map'
+import { createTileMap, type MapMarker, type LngLat, type MapInstance } from '@uiverse/core/tile-map'
 
 export interface TileMapProps {
   markers?: MapMarker[]
@@ -11,6 +11,8 @@ export interface TileMapProps {
   selected?: string
   mapStyle?: string
   onSelect?: (event: { id: string }) => void
+  onViewportChange?: (event: { center: LngLat; zoom: number; bearing: number }) => void
+  onMapLoad?: (event: { map: MapInstance }) => void
 }
 
 export function TileMap(props: TileMapProps) {
@@ -21,6 +23,8 @@ export function TileMap(props: TileMapProps) {
     selected: props.selected,
     mapStyle: props.mapStyle,
     onSelect: (event) => props.onSelect?.(event),
+    onViewportChange: (event) => props.onViewportChange?.(event),
+    onMapLoad: (event) => props.onMapLoad?.(event),
   })
   const [state, setState] = createSignal(controller.getState())
   const unsubscribe = controller.subscribe(() => setState(controller.getState()))

@@ -2,7 +2,7 @@
 // Generated from registry/route-map/route-map.spec.mjs: edit the spec, then run `pnpm generate`.
 // A trip on a street map with its alternatives: choose a route on the map or in the list, then play to send a vehicle along it while the part behind it fades and the time and distance left count down.
 import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties } from 'react'
-import { createRouteMap, type MapRoute, type MapMarker } from '@uiverse/core/route-map'
+import { createRouteMap, type MapRoute, type MapMarker, type LngLat, type MapInstance } from '@uiverse/core/route-map'
 
 export interface RouteMapProps {
   routes: MapRoute[]
@@ -12,6 +12,8 @@ export interface RouteMapProps {
   playback?: number
   onSelect?: (event: { id: string }) => void
   onArrive?: (event: { id: string }) => void
+  onViewportChange?: (event: { center: LngLat; zoom: number; bearing: number }) => void
+  onMapLoad?: (event: { map: MapInstance }) => void
 }
 
 export function RouteMap(props: RouteMapProps) {
@@ -21,7 +23,7 @@ export function RouteMap(props: RouteMapProps) {
 
   // Latest handlers on every render, so callers can pass inline functions.
   useEffect(() => {
-    controller.setOptions({ onSelect: props.onSelect, onArrive: props.onArrive })
+    controller.setOptions({ onSelect: props.onSelect, onArrive: props.onArrive, onViewportChange: props.onViewportChange, onMapLoad: props.onMapLoad })
   })
   useEffect(() => controller.setRoutes(props.routes), [controller, props.routes])
   useEffect(() => controller.setStops(props.stops), [controller, props.stops])

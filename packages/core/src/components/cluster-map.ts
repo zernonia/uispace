@@ -7,9 +7,10 @@ import { store } from '../store'
 import { formatter } from './chart-scale'
 import { reducedMotion } from './chart-kit'
 import { openMap, setSource, setLayer, themeColor, ATTRIBUTION, type LngLat } from './tile-kit'
+import { reportMap, atCenter, atZoom, type Viewport, type MapInstance } from './tile-kit'
 import type { MapPoint } from './flow-map'
 
-export type { LngLat } from './tile-kit'
+export type { LngLat, Viewport, MapInstance } from './tile-kit'
 export type { MapPoint } from './flow-map'
 type Options = {
   points: MapPoint[]
@@ -21,6 +22,8 @@ type Options = {
   format?: Intl.NumberFormatOptions
   mapStyle?: string
   onSelect?: (e: { id: string }) => void
+  onViewportChange?: (e: Viewport) => void
+  onMapLoad?: (e: { map: MapInstance }) => void
 }
 
 export function createClusterMap(options: Options) {
@@ -124,6 +127,7 @@ export function createClusterMap(options: Options) {
       if (!box) return
       view = openMap(box, { center: opts.center ?? [150, 10], zoom: opts.zoom ?? 1.4, mapStyle: opts.mapStyle, onStyle: paint, onMove: place })
       const map = view.map
+      reportMap(map, () => opts)
       map.on('render', sync)
       // Shown once the first tiles are in (the canvas fades in then).
       map.once('idle', () => {
@@ -178,11 +182,11 @@ export function createClusterMap(options: Options) {
     },
     setCenter(v: LngLat | undefined) {
       opts = { ...opts, center: v }
-      if (v) view?.map.easeTo({ center: v, duration: reducedMotion() ? 0 : 600 })
+      if (v && view && !atCenter(view.map, v)) view.map.easeTo({ center: v, duration: reducedMotion() ? 0 : 600 })
     },
     setZoom(v: number | undefined) {
       opts = { ...opts, zoom: v }
-      if (v !== undefined) view?.map.easeTo({ zoom: v, duration: reducedMotion() ? 0 : 400 })
+      if (v !== undefined && view && !atZoom(view.map, v)) view.map.easeTo({ zoom: v, duration: reducedMotion() ? 0 : 400 })
     },
     setRadius(v: number | undefined) {
       opts = { ...opts, radius: v }

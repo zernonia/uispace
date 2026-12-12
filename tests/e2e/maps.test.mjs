@@ -23,6 +23,10 @@ import.meta.glob([
   '../../registry/route-map/route-map.spec.mjs',
   '../../packages/core/src/components/cluster-map.ts',
   '../../registry/cluster-map/cluster-map.spec.mjs',
+  '../../packages/core/src/components/geojson-map.ts',
+  '../../registry/geojson-map/geojson-map.spec.mjs',
+  '../../packages/core/src/components/heatmap-map.ts',
+  '../../registry/heatmap-map/heatmap-map.spec.mjs',
   '../../packages/theme/src/maps.css',
   '../../apps/playground/src/animated/maps-data.ts',
 ])
@@ -190,6 +194,24 @@ for (const fw of FRAMEWORKS) {
     await tap('#cluster-map [data-slot=cluster-map-bubble]', Math.max(0, big))
     await wait(1600)
     assert.ok(!(await p.$$eval('#cluster-map [data-slot=cluster-map-bubble]', (l, a) => l.some((e) => e.getAttribute('aria-label') === a), label)), 'the bubble split')
+
+    // GeoJSON map: shapes by kind; the legend hides and shows a kind.
+    await visit('geojson-map')
+    await ready('geojson-map')
+    assert.match(await textOf('#geojson-map [data-slot=geojson-map-legend]'), /Delivery zones\s*3.*Hubs\s*3/)
+    assert.match(await attr('#geojson-map [data-slot=geojson-map]', 'aria-label'), /9 shapes/)
+    await tapText('#geojson-map [data-slot=geojson-map-legend]', 'Hubs')
+    assert.equal(await attr('#geojson-map [data-slot=geojson-map-legend] button', 'aria-pressed', 3), 'false', 'hubs hidden')
+    await tapText('#geojson-map [data-slot=geojson-map-legend]', 'Hubs')
+    assert.equal(await attr('#geojson-map [data-slot=geojson-map-legend] button', 'aria-pressed', 3), 'true', 'hubs shown again')
+
+    // Heatmap map: density far out; zoomed in, the legend speaks of points.
+    await visit('heatmap-map')
+    await ready('heatmap-map')
+    assert.match(await textOf('#heatmap-map [data-slot=heatmap-map-legend]'), /644\s*Earthquakes.*Density/)
+    for (let i = 0; i < 6; i++) { await tap('#heatmap-map [aria-label="Zoom in"]'); await wait(150) }
+    await wait(800)
+    assert.match(await textOf('#heatmap-map [data-slot=heatmap-map-legend]'), /Points/, 'points close in')
 
     assert.deepEqual(b.errors, [])
   })

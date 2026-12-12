@@ -3,7 +3,7 @@
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { createTileMap, type MapMarker, type LngLat } from '@uiverse/core/tile-map'
+import { createTileMap, type MapMarker, type LngLat, type MapInstance } from '@uiverse/core/tile-map'
 
 @Component({
   selector: 'uv-tile-map',
@@ -58,6 +58,8 @@ export class TileMap {
   readonly selected = input<string>()
   readonly mapStyle = input<string>()
   readonly select = output<{ id: string }>()
+  readonly viewportChange = output<{ center: LngLat; zoom: number; bearing: number }>()
+  readonly mapLoad = output<{ map: MapInstance }>()
 
   protected readonly controller = createTileMap({
     markers: undefined,
@@ -66,6 +68,8 @@ export class TileMap {
     selected: undefined,
     mapStyle: undefined,
     onSelect: (event) => this.select.emit(event),
+    onViewportChange: (event) => this.viewportChange.emit(event),
+    onMapLoad: (event) => this.mapLoad.emit(event),
   })
   protected readonly state = signal(this.controller.getState())
 

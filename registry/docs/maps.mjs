@@ -11,6 +11,7 @@ const TILES_FAQ = [
   ['Do the tile maps need an API key?', 'No. They use CARTO’s free basemaps with OpenStreetMap data, credited in the corner. For heavy production traffic, use your own style URL (MapTiler, Stadia, Protomaps…) through `mapStyle`.'],
   ['What do I install?', '`maplibre-gl` (version 5), an optional peer dependency of `@uiverse/core`: the drawn maps don’t need it. The theme already carries the few MapLibre styles the map needs.'],
   ['Why doesn’t the wheel zoom the map?', 'So the page can scroll past it. The wheel zooms once the map has been clicked or focused, and the buttons and pinch always do.'],
+  ['Can I control the camera or add my own layers?', 'Yes. `viewportChange` reports `{ center, zoom, bearing }` after every move; feed `center` and `zoom` back in to control the camera (a value it is already at starts no move, so there is no loop). `mapLoad` hands you the MapLibre map once, for your own sources, layers and `easeTo` calls.'],
 ]
 
 export default {
@@ -74,5 +75,23 @@ export default {
     faq: TILES_FAQ,
     pairs: ['card', 'stats-cards', 'data-table'],
     related: ['dot-map', 'tile-map', 'choropleth-map', 'route-map'],
+  },
+  'geojson-map': {
+    intro: ['A GeoJSON map for shapes of your own on a real street map: delivery zones, service areas, routes, sites. Areas, lines and points are drawn in a colour per kind, and the legend shows or hides each kind.', 'Pointing at a shape names it beside the pointer; a click fits the map to the shape and opens its card with its detail.'],
+    a11y: ['The legend entries are toggle buttons with `aria-pressed`, named with their kind and how many shapes it has.', 'The card is labelled with its shape and closes with its button or Escape; the zoom and fit buttons are labelled. The shapes themselves are pointer targets, so put anything people must reach in the card text or a list beside the map.'],
+    keys: [['Tab', 'Move through the legend and buttons'], ['Enter / Space', 'Show or hide a kind'], ['Escape', 'Close the card']],
+    props: { data: ['', 'A GeoJSON `FeatureCollection`. Each feature’s `properties` may carry `id`, `name`, `kind` (its colour and legend entry) and `detail` (the card’s text).'], kinds: ['', 'Labels and colours for the kinds: `{ id, label, color? }`. Without them, each kind gets the next chart colour.'], center: ['', '`[longitude, latitude]`. Leave it out to fit the shapes.'], zoom: ['11', 'The zoom level to start at.'], selected: ['', 'The id of the shape whose card is open.'], mapStyle: STYLE },
+    faq: [['Which geometry does it draw?', 'Polygons and multipolygons as filled areas with an outline, line strings as lines, points as dots. Any GeoJSON works: from geojson.io, a PostGIS query or an export from QGIS.'], ...TILES_FAQ],
+    pairs: ['card', 'bar-list', 'data-list'],
+    related: ['tile-map', 'choropleth-map', 'route-map', 'cluster-map'],
+  },
+  'heatmap-map': {
+    intro: ['A heatmap for where things cluster: earthquakes, rides, sign-ups. Far out, the points melt into heat weighted by their value, on a flat map or a globe; zoom in and the heat fades while the points themselves appear, sized and coloured by value.', 'The legend shows the five heat steps and says what they mean at the current zoom: density far out, values close in. A click on a point opens its card.'],
+    a11y: ['The map is a labelled group with the count of points; the legend repeats the count and what the colours mean as text.', 'Points open a labelled card that closes with Escape; the zoom and fit buttons are labelled.'],
+    keys: [['Tab', 'Move through the buttons'], ['+ / −', 'Zoom (MapLibre’s own keys, once the map is focused)'], ['Escape', 'Close the card']],
+    props: { points: ['', 'Places: `id`, `label`, `lng`, `lat` and a `value` that weights their heat.'], center: ['', '`[longitude, latitude]` to start at.'], zoom: ['1.2', 'The zoom level to start at.'], globe: ['false', 'Draws the map as a globe instead of flat.'], radius: ['18', 'Pixels each point spreads its heat over; it grows as you zoom in.'], label: ["'Points'", 'What the points are, for the count and labels.'], format: FORMAT, mapStyle: STYLE },
+    faq: [['Isn’t the heat a gradient?', 'Yes, on purpose: density is continuous, so the heat blends five theme colours (`--uv-map-heat-1` to `-5`). The legend shows them as steps.'], ...TILES_FAQ],
+    pairs: ['card', 'stats-cards', 'bar-list'],
+    related: ['cluster-map', 'dot-map', 'globe-map', 'choropleth-map'],
   },
 }

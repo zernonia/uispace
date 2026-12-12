@@ -2,10 +2,10 @@
 // Generated from registry/route-map/route-map.spec.mjs: edit the spec, then run `pnpm generate`.
 // A trip on a street map with its alternatives: choose a route on the map or in the list, then play to send a vehicle along it while the part behind it fades and the time and distance left count down.
 import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
-import { createRouteMap, type MapRoute, type MapMarker } from '@uiverse/core/route-map'
+import { createRouteMap, type MapRoute, type MapMarker, type LngLat, type MapInstance } from '@uiverse/core/route-map'
 
 const props = defineProps<{ routes: MapRoute[]; stops?: MapMarker[]; selected?: string; mapStyle?: string; playback?: number }>()
-const emit = defineEmits<{ select: [event: { id: string }]; arrive: [event: { id: string }] }>()
+const emit = defineEmits<{ select: [event: { id: string }]; arrive: [event: { id: string }]; viewportChange: [event: { center: LngLat; zoom: number; bearing: number }]; mapLoad: [event: { map: MapInstance }] }>()
 
 const controller = createRouteMap({
   routes: props.routes,
@@ -15,6 +15,8 @@ const controller = createRouteMap({
   playback: props.playback,
   onSelect: (event) => emit('select', event),
   onArrive: (event) => emit('arrive', event),
+  onViewportChange: (event) => emit('viewportChange', event),
+  onMapLoad: (event) => emit('mapLoad', event),
 })
 const state = shallowRef(controller.getState())
 const unsubscribe = controller.subscribe(() => (state.value = controller.getState()))
