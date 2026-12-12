@@ -1066,7 +1066,7 @@
       cursor: pointer;
 
       &:hover { background: var(--ui-muted); }
-      &[aria-pressed="true"] { background: color-mix(in oklab, var(--ui-primary) 12%, transparent); }
+      &[aria-pressed="true"] { background: var(--uv-selected-bg); }
 
       & small { color: var(--ui-muted-foreground); text-align: end; }
 
@@ -2342,7 +2342,8 @@
 
     &[aria-pressed="true"] {
       color: oklch(0.55 0.15 155);
-      border-color: color-mix(in oklab, oklch(0.63 0.15 155) 40%, var(--ui-border));
+      border-color: transparent;
+      background: color-mix(in oklab, oklch(0.63 0.15 155) 14%, transparent);
 
       & i { background: oklch(0.63 0.15 155); animation: uv-b4-pulse-green 1.6s ease-out infinite; }
     }
@@ -3250,9 +3251,8 @@
       &:active { scale: 0.95; }
 
       &[aria-checked="true"] {
-        border-color: var(--ui-primary);
-        background: color-mix(in oklab, var(--ui-primary) 12%, var(--ui-background));
-        box-shadow: 0 0 0 1px var(--ui-primary);
+        border-color: transparent;
+        background: var(--uv-selected-bg);
       }
 
       &[role="checkbox"][aria-checked="true"]::after { content: "✓"; color: var(--ui-primary); font-weight: 700; }
@@ -3859,8 +3859,8 @@
       }
 
       &[aria-checked="true"] {
-        border-color: var(--ui-primary);
-        background: color-mix(in oklab, var(--ui-primary) 7%, transparent);
+        border-color: transparent;
+        background: var(--uv-selected-bg);
 
         & i { border: 5px solid var(--ui-primary); }
       }

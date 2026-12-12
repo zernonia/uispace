@@ -44,6 +44,8 @@
     --uv-shadow-md: 0 1px 2px var(--uv-shade), 0 4px 10px -2px var(--uv-shade), 0 10px 24px -10px var(--uv-shade);
     --uv-shadow-lg: 0 1px 2px var(--uv-shade), 0 8px 20px -6px var(--uv-shade), 0 24px 56px -16px light-dark(oklch(0.3 0.03 60 / 0.18), oklch(0 0 0 / 0.55));
     --uv-inset: inset 0 1px 0 var(--uv-highlight);
+    /* Every selected, pressed or current item: a tinted fill, no outline or bar. */
+    --uv-selected-bg: color-mix(in oklab, var(--ui-primary) 12%, transparent);
     --uv-well: inset 0 1px 2px light-dark(oklch(0.3 0.03 60 / 0.06), oklch(0 0 0 / 0.3));
     --ui-shadow: var(--uv-shadow-lg);
 

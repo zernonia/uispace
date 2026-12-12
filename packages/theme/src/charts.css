@@ -1243,7 +1243,7 @@
   }
 
   [data-slot="column-chart-group"][data-active] {
-    background: color-mix(in oklab, var(--ui-primary) 7%, transparent);
+    background: var(--uv-selected-bg);
   }
 
   [data-slot="area-chart-dot"],

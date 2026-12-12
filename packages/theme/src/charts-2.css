@@ -567,7 +567,7 @@
     transition: background 200ms ease;
 
     &[data-active] {
-      background: color-mix(in oklab, var(--ui-primary) 7%, transparent);
+      background: var(--uv-selected-bg);
     }
   }
 

@@ -57,7 +57,7 @@
     }
 
     &[aria-pressed="true"] {
-      background: color-mix(in oklab, var(--ui-primary) 16%, transparent);
+      background: var(--uv-selected-bg);
       color: var(--ui-primary);
     }
 
@@ -411,7 +411,7 @@
     }
 
     &[aria-checked="true"] {
-      background: color-mix(in oklab, var(--ui-primary) 16%, transparent);
+      background: var(--uv-selected-bg);
       color: var(--ui-primary);
       font-weight: 600;
     }
