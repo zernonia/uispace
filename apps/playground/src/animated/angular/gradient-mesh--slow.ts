@@ -6,7 +6,7 @@ import { GradientMesh } from '@registry/angular/gradient-mesh'
   selector: 'demo-gradient-mesh--slow',
   imports: [GradientMesh],
   template: `
-    <uv-gradient-mesh [speed]="0.3"><strong class="scene-label">Move around</strong></uv-gradient-mesh>
+    <us-gradient-mesh [speed]="0.3"><strong class="scene-label">Move around</strong></us-gradient-mesh>
   `,
 })
 export class Example {

@@ -2,7 +2,7 @@
 // A ribbed tunnel of light rushing toward the viewer; the pointer bends it, holding goes to warp.
 import { createEffect, createSignal, onSettled } from 'solid-js'
 import type { JSX } from '@solidjs/web'
-import { createWarpTunnel } from '@uiverse/pro/warp-tunnel'
+import { createWarpTunnel } from '@uispace/pro/warp-tunnel'
 
 export interface WarpTunnelProps {
   colors?: string[]

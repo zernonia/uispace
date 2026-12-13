@@ -7,7 +7,7 @@ import { niceMax } from './chart-scale'
 export interface ChartSeries { id: string; label: string; color?: string }
 export interface ChartRow { label: string; values: Record<string, number> }
 
-export const seriesColor = (i: number, color?: string) => color ?? `var(--uv-chart-${(i % 6) + 1})`
+export const seriesColor = (i: number, color?: string) => color ?? `var(--us-chart-${(i % 6) + 1})`
 export const reducedMotion = () => typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches
 
 /** A "nice" scale from 0 (or a negative minimum) to a rounded maximum, with evenly spaced ticks. */
@@ -134,4 +134,4 @@ export function smoothPath(pts: { x: number; y: number }[], smooth = true) {
 
 let ids = 0
 /** A page-unique id, for SVG gradients that each chart instance defines for itself. */
-export const chartId = (prefix = 'uv-chart') => `${prefix}-${(++ids).toString(36)}`
+export const chartId = (prefix = 'us-chart') => `${prefix}-${(++ids).toString(36)}`

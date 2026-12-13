@@ -8,7 +8,7 @@ export default defineComponent({
   slug: 'features-limelight',
   block: 'Features',
   description: 'Features under a limelight nav: pick one and its card swaps in, its line revealed word by word.',
-  controller: { create: 'createFeaturesLimelight', from: '@uiverse/core/blocks/features-limelight', types: ['LimelightFeature'] },
+  controller: { create: 'createFeaturesLimelight', from: '@uispace/core/blocks/features-limelight', types: ['LimelightFeature'] },
   props: [
     { name: 'heading', type: 'string', sync: 'setHeading', optional: true },
     { name: 'subheading', type: 'string', sync: 'setSubheading', optional: true },

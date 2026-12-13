@@ -2,7 +2,7 @@
 // Generated from registry/geojson-map/geojson-map.spec.mjs: edit the spec, then run `pnpm generate`.
 // Your own shapes on a street map: areas, lines and points from GeoJSON, coloured by kind, with a legend that shows or hides each kind. Pointing at a shape names it; clicking one fits the map to it and opens its card.
 import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
-import { createGeojsonMap, type MapFeatureCollection, type MapKind, type LngLat, type MapInstance } from '@uiverse/core/geojson-map'
+import { createGeojsonMap, type MapFeatureCollection, type MapKind, type LngLat, type MapInstance } from '@uispace/core/geojson-map'
 
 const props = defineProps<{ data: MapFeatureCollection; kinds?: MapKind[]; center?: LngLat; zoom?: number; selected?: string; mapStyle?: string }>()
 const emit = defineEmits<{ select: [event: { id: string }]; viewportChange: [event: { center: LngLat; zoom: number; bearing: number }]; mapLoad: [event: { map: MapInstance }] }>()

@@ -2,7 +2,7 @@
 // A log viewer that follows new lines as they stream in until you scroll up, filtered by level and search with the matches marked.
 import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
 import type { JSX } from '@solidjs/web'
-import { createLogViewer, type LogLine } from '@uiverse/core/log-viewer'
+import { createLogViewer, type LogLine } from '@uispace/core/log-viewer'
 
 export interface LogViewerProps {
   lines: LogLine[]

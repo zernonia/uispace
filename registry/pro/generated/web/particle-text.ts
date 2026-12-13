@@ -1,8 +1,8 @@
 // Generated from registry/pro/particle-text/particle-text.spec.mjs: edit the spec, then run `pnpm generate`.
 // A word drawn in WebGL particles that spring into place, scatter from the pointer, and fly into the next word when the text changes.
-// <uv-particle-text>: set `text`, `color` as properties, listen for  (the event's detail).
-import { createParticleText } from '@uiverse/pro/particle-text'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-particle-text>: set `text`, `color` as properties, listen for  (the event's detail).
+import { createParticleText } from '@uispace/pro/particle-text'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 
 export class ParticleTextElement extends HTMLElement {
 
@@ -60,6 +60,6 @@ export class ParticleTextElement extends HTMLElement {
   }
 }
 
-export function defineParticleText(tag = 'uv-particle-text') {
+export function defineParticleText(tag = 'us-particle-text') {
   if (!customElements.get(tag)) customElements.define(tag, ParticleTextElement)
 }

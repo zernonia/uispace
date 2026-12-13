@@ -2,7 +2,7 @@
 // The links an AI answer drew on, folded into “Used 4 sources” with a stack of site badges; they slide in when opened.
 import { createEffect, createSignal, For, onSettled } from 'solid-js'
 import type { JSX } from '@solidjs/web'
-import { createSources, type Source } from '@uiverse/core/sources'
+import { createSources, type Source } from '@uispace/core/sources'
 
 export interface SourcesProps {
   items: Source[]

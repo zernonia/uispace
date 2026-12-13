@@ -1,8 +1,8 @@
 // Generated from registry/pro/orrery/orrery.spec.mjs: edit the spec, then run `pnpm generate`.
 // A brass clockwork solar system with planets on arms turning around a glowing sun; the pointer tilts it and a click winds it up.
-// <uv-orrery>: set `colors`, `speed` as properties, listen for  (the event's detail); children fill the content.
-import { createOrrery } from '@uiverse/pro/orrery'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-orrery>: set `colors`, `speed` as properties, listen for  (the event's detail); children fill the content.
+import { createOrrery } from '@uispace/pro/orrery'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 
 export class OrreryElement extends HTMLElement {
 
@@ -73,6 +73,6 @@ export class OrreryElement extends HTMLElement {
   }
 }
 
-export function defineOrrery(tag = 'uv-orrery') {
+export function defineOrrery(tag = 'us-orrery') {
   if (!customElements.get(tag)) customElements.define(tag, OrreryElement)
 }

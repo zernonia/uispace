@@ -2,7 +2,7 @@
 // Wrap a button: each press sends a ripple out from the point you pressed.
 import { createSignal, onSettled } from 'solid-js'
 import type { JSX } from '@solidjs/web'
-import { createRipple } from '@uiverse/core/ripple'
+import { createRipple } from '@uispace/core/ripple'
 
 export interface RippleProps {
 

@@ -3,13 +3,13 @@
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { createSalesLeaderboard, type Rep } from '@uiverse/core/blocks/sales-leaderboard'
+import { createSalesLeaderboard, type Rep } from '@uispace/core/blocks/sales-leaderboard'
 import { NumberTicker } from './number-ticker'
 import { PillTabs } from './pill-tabs'
 import { BarChart } from './bar-chart'
 
 @Component({
-  selector: 'uv-sales-leaderboard',
+  selector: 'us-sales-leaderboard',
   imports: [NgTemplateOutlet, NumberTicker, PillTabs, BarChart],
   host: { style: 'display: contents' },
   template: `
@@ -24,10 +24,10 @@ import { BarChart } from './bar-chart'
         <p>
           <small>Closed this period</small>
           <b>
-            <uv-number-ticker [value]="state().total" [format]="state().format"></uv-number-ticker>
+            <us-number-ticker [value]="state().total" [format]="state().format"></us-number-ticker>
           </b>
         </p>
-        <uv-pill-tabs [items]="state().tabs" [value]="state().periodId" (change)="controller.pick($event.item.id)"></uv-pill-tabs>
+        <us-pill-tabs [items]="state().tabs" [value]="state().periodId" (change)="controller.pick($event.item.id)"></us-pill-tabs>
       </div>
       <div data-slot="sales-leaderboard-grid">
         <ol data-slot="sales-leaderboard-list">
@@ -47,7 +47,7 @@ import { BarChart } from './bar-chart'
         </ol>
         <article data-slot="block-panel" data-panel="bars">
           <header data-slot="block-panel-head"><h3>By rep</h3></header>
-          <uv-bar-chart [data]="state().bars"></uv-bar-chart>
+          <us-bar-chart [data]="state().bars"></us-bar-chart>
         </article>
       </div>
     </section>

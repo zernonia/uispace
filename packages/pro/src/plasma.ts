@@ -1,6 +1,6 @@
 // Plasma: the demoscene classic, interfering sine fields run through the theme colours.
 // The pointer adds its own wave source; holding down turns up the energy.
-import { threeEffect, fullscreenShader, type ThreeEffectOptions } from '@uiverse/scenes/three/effect'
+import { threeEffect, fullscreenShader, type ThreeEffectOptions } from '@uispace/scenes/three/effect'
 
 const FRAGMENT = /* glsl */ `
 varying vec2 vUv;

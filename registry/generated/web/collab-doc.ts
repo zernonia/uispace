@@ -1,8 +1,8 @@
 // Generated from registry/collab-doc/collab-doc.spec.mjs: edit the spec, then run `pnpm generate`.
 // A shared document: rename it in place (it saves), see who is editing, react, and read the comments beside it.
-// <uv-collab-doc>: set `heading`, `subheading`, `title`, `editors`, `reactions`, `comments`, `body` as properties, listen for "rename" (the event's detail).
-import { createCollabDoc, type Avatar, type Reaction, type ThreadComment } from '@uiverse/core/blocks/collab-doc'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-collab-doc>: set `heading`, `subheading`, `title`, `editors`, `reactions`, `comments`, `body` as properties, listen for "rename" (the event's detail).
+import { createCollabDoc, type Avatar, type Reaction, type ThreadComment } from '@uispace/core/blocks/collab-doc'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 import { defineEditable } from './editable'
 import { defineStatus } from './status'
 import { defineAvatarStack } from './avatar-stack'
@@ -112,13 +112,13 @@ export class CollabDocElement extends HTMLElement {
     const n8 = document.createElement('article')
     n8.setAttribute('data-slot', "collab-doc-page")
     const n9 = document.createElement('header')
-    const n10 = document.createElement('uv-editable') as any
+    const n10 = document.createElement('us-editable') as any
     n10.addEventListener('valuechange', (ev: Event) => { const $event = (ev as CustomEvent).detail; controller.rename($event.value) })
     n9.append(n10)
     const n11 = document.createElement('div')
-    const n12 = document.createElement('uv-status') as any
+    const n12 = document.createElement('us-status') as any
     n11.append(n12)
-    const n13 = document.createElement('uv-avatar-stack') as any
+    const n13 = document.createElement('us-avatar-stack') as any
     n11.append(n13)
     n9.append(n11)
     n8.append(n9)
@@ -136,11 +136,11 @@ export class CollabDocElement extends HTMLElement {
     })
     n8.append(n14)
     const n17 = document.createElement('footer')
-    const n18 = document.createElement('uv-reaction-bar') as any
+    const n18 = document.createElement('us-reaction-bar') as any
     n17.append(n18)
     n8.append(n17)
     n7.append(n8)
-    const n19 = document.createElement('uv-comment-thread') as any
+    const n19 = document.createElement('us-comment-thread') as any
     n7.append(n19)
     n0.append(n7)
     const update = () => {
@@ -169,6 +169,6 @@ export class CollabDocElement extends HTMLElement {
   }
 }
 
-export function defineCollabDoc(tag = 'uv-collab-doc') {
+export function defineCollabDoc(tag = 'us-collab-doc') {
   if (!customElements.get(tag)) customElements.define(tag, CollabDocElement)
 }

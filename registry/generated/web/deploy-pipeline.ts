@@ -1,8 +1,8 @@
 // Generated from registry/deploy-pipeline/deploy-pipeline.spec.mjs: edit the spec, then run `pnpm generate`.
 // A deploy pipeline whose stages run one after another, each with a spinner and a clock and the connector filling as it finishes; a failed stage can be retried.
-// <uv-deploy-pipeline>: set `stages`, `speed` as properties, listen for "finish" (the event's detail).
-import { createDeployPipeline, type Stage } from '@uiverse/core/deploy-pipeline'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-deploy-pipeline>: set `stages`, `speed` as properties, listen for "finish" (the event's detail).
+import { createDeployPipeline, type Stage } from '@uispace/core/deploy-pipeline'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 
 export class DeployPipelineElement extends HTMLElement {
 
@@ -110,6 +110,6 @@ export class DeployPipelineElement extends HTMLElement {
   }
 }
 
-export function defineDeployPipeline(tag = 'uv-deploy-pipeline') {
+export function defineDeployPipeline(tag = 'us-deploy-pipeline') {
   if (!customElements.get(tag)) customElements.define(tag, DeployPipelineElement)
 }

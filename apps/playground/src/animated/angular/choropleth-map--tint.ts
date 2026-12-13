@@ -10,7 +10,7 @@ import { worldAtlas, lifeExpectancy, lifeExpectancyLater, wholeNumber } from '..
     <div class="demo-scene scene-map">
       <div class="scene-chart-head"><span><small>Life expectancy at birth</small><b>73.4 years</b></span><span class="scene-range">Tinted</span></div>
       <div data-slot="stack">
-        <uv-choropleth-map [geo]="worldAtlas" [data]="data()" [label]="'Years'" [format]="wholeNumber" [tint]="'var(--uv-chart-5)'"></uv-choropleth-map>
+        <us-choropleth-map [geo]="worldAtlas" [data]="data()" [label]="'Years'" [format]="wholeNumber" [tint]="'var(--us-chart-5)'"></us-choropleth-map>
         <div data-slot="controls"><button type="button" (click)="data.set(data()[0].value === lifeExpectancy[0].value ? lifeExpectancyLater : lifeExpectancy)">New data</button></div>
       </div>
     </div>

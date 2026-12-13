@@ -7,9 +7,9 @@ export function mount(root: HTMLElement) {
   root.innerHTML = `
     <div class="sheet-demo">
       <div data-slot="controls"><button type="button" data-snap="1">Open</button><button type="button" data-snap="2">Full</button></div>
-      <uv-sheet><h3>Up next</h3><ul class="sheet-rows">${tracks.map((t) => `<li>${t}</li>`).join('')}</ul></uv-sheet>
+      <us-sheet><h3>Up next</h3><ul class="sheet-rows">${tracks.map((t) => `<li>${t}</li>`).join('')}</ul></us-sheet>
     </div>`
-  const sheet = root.querySelector('uv-sheet') as SheetElement
+  const sheet = root.querySelector('us-sheet') as SheetElement
   sheet.snaps = SNAPS
   sheet.addEventListener('snapchange', (e) => log(root, snapName((e as CustomEvent<{ snap: number }>).detail.snap)))
   root.querySelectorAll<HTMLButtonElement>('[data-snap]').forEach((b) => b.addEventListener('click', () => (sheet.snap = Number(b.dataset.snap))))

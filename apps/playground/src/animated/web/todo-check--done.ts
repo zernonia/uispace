@@ -6,7 +6,7 @@ import { todos, todosDone } from '../items'
 export function mount(root: HTMLElement) {
   defineTodoCheck()
 
-  const el = document.createElement('uv-todo-check') as TodoCheckElement
+  const el = document.createElement('us-todo-check') as TodoCheckElement
   const apply = () => {
     el.items = todosDone
   }

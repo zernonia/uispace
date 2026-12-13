@@ -6,7 +6,7 @@ import { browserTabs } from '../items'
 export function mount(root: HTMLElement) {
   defineBrowserTabs()
 
-  const el = document.createElement('uv-browser-tabs') as BrowserTabsElement
+  const el = document.createElement('us-browser-tabs') as BrowserTabsElement
   const apply = () => {
     el.tabs = browserTabs
   }

@@ -2,7 +2,7 @@
   // Generated from registry/revenue-mix/revenue-mix.spec.mjs: edit the spec, then run `pnpm generate`.
   // Revenue mix: switch the view and the pie, the monthly columns and the total all redraw.
   import { onMount, untrack } from 'svelte'
-  import { createRevenueMix, type MixView } from '@uiverse/core/blocks/revenue-mix'
+  import { createRevenueMix, type MixView } from '@uispace/core/blocks/revenue-mix'
   import NumberTicker from './number-ticker.svelte'
   import PillTabs from './pill-tabs.svelte'
   import PieChart from './pie-chart.svelte'

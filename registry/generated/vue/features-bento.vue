@@ -2,7 +2,7 @@
 // Generated from registry/features-bento/features-bento.spec.mjs: edit the spec, then run `pnpm generate`.
 // A bento grid of feature tiles in different sizes that rise in one after another as the section comes into view.
 import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
-import { createFeaturesBento, type BentoTile } from '@uiverse/core/blocks/features-bento'
+import { createFeaturesBento, type BentoTile } from '@uispace/core/blocks/features-bento'
 
 const props = defineProps<{ title: string; subtitle?: string; items: BentoTile[] }>()
 

@@ -3,10 +3,10 @@
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { createAnimatedTooltip, type TooltipPerson } from '@uiverse/core/animated-tooltip'
+import { createAnimatedTooltip, type TooltipPerson } from '@uispace/core/animated-tooltip'
 
 @Component({
-  selector: 'uv-animated-tooltip',
+  selector: 'us-animated-tooltip',
   imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `

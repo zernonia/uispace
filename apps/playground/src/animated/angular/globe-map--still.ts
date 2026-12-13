@@ -9,7 +9,7 @@ import { worldAtlas, offices, officeLinks, wholeNumber } from '../items'
   imports: [GlobeMap],
   template: `
     <div class="demo-scene scene-map scene-globe-map">
-      <uv-globe-map [geo]="worldAtlas" [markers]="offices" [arcs]="officeLinks" [format]="wholeNumber" [still]="true" (select)="onSelect($event)"></uv-globe-map>
+      <us-globe-map [geo]="worldAtlas" [markers]="offices" [arcs]="officeLinks" [format]="wholeNumber" [still]="true" (select)="onSelect($event)"></us-globe-map>
     </div>
   `,
 })

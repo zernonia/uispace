@@ -2,7 +2,7 @@
 // Generated from registry/case-study/case-study.spec.mjs: edit the spec, then run `pnpm generate`.
 // A customer story: the quote and who said it beside the results, as figures that count up when the section scrolls in.
 import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
-import { createCaseStudy, type CaseMetric } from '@uiverse/core/blocks/case-study'
+import { createCaseStudy, type CaseMetric } from '@uispace/core/blocks/case-study'
 
 const props = defineProps<{ company: string; quote: string; author: string; byline?: string; metrics: CaseMetric[]; hue?: number; link?: string }>()
 const emit = defineEmits<{ read: [event: Record<string, never>] }>()

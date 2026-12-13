@@ -2,7 +2,7 @@
   // Generated from registry/pro/crystal/crystal.spec.mjs: edit the spec, then run `pnpm generate`.
   // A faceted gem splitting light into the theme colours inside a cage of glowing edges.
   import { onMount, untrack, type Snippet } from 'svelte'
-  import { createCrystal } from '@uiverse/pro/crystal'
+  import { createCrystal } from '@uispace/pro/crystal'
 
   let { colors, speed, children }: {
     colors?: string[]

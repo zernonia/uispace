@@ -6,7 +6,7 @@ import { deliveryZones, zoneKinds } from '../items'
 export function mount(root: HTMLElement) {
   defineGeojsonMap()
 
-  const el = document.createElement('uv-geojson-map') as GeojsonMapElement
+  const el = document.createElement('us-geojson-map') as GeojsonMapElement
   const apply = () => {
     el.data = deliveryZones
     el.kinds = zoneKinds

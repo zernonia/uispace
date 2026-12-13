@@ -7,7 +7,7 @@ import { terminalLines } from '../items'
   selector: 'demo-terminal--titled',
   imports: [Terminal],
   template: `
-    <uv-terminal [lines]="terminalLines" [heading]="'~/projects/app'"></uv-terminal>
+    <us-terminal [lines]="terminalLines" [heading]="'~/projects/app'"></us-terminal>
   `,
 })
 export class Example {

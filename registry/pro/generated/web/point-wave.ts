@@ -1,8 +1,8 @@
 // Generated from registry/pro/point-wave/point-wave.spec.mjs: edit the spec, then run `pnpm generate`.
 // A sea of glowing points rolling in waves; a swell rises under the pointer and each click drops a spreading ring.
-// <uv-point-wave>: set `colors`, `speed` as properties, listen for  (the event's detail); children fill the content.
-import { createPointWave } from '@uiverse/pro/point-wave'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-point-wave>: set `colors`, `speed` as properties, listen for  (the event's detail); children fill the content.
+import { createPointWave } from '@uispace/pro/point-wave'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 
 export class PointWaveElement extends HTMLElement {
 
@@ -73,6 +73,6 @@ export class PointWaveElement extends HTMLElement {
   }
 }
 
-export function definePointWave(tag = 'uv-point-wave') {
+export function definePointWave(tag = 'us-point-wave') {
   if (!customElements.get(tag)) customElements.define(tag, PointWaveElement)
 }

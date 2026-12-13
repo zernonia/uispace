@@ -1,8 +1,8 @@
 // Generated from registry/progress-ring/progress-ring.spec.mjs: edit the spec, then run `pnpm generate`.
 // A circular meter whose arc springs to the value while the number counts along.
-// <uv-progress-ring>: set `value`, `max` as properties, listen for  (the event's detail).
-import { createProgressRing } from '@uiverse/core/progress-ring'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-progress-ring>: set `value`, `max` as properties, listen for  (the event's detail).
+import { createProgressRing } from '@uispace/core/progress-ring'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 
 export class ProgressRingElement extends HTMLElement {
 
@@ -65,6 +65,6 @@ export class ProgressRingElement extends HTMLElement {
   }
 }
 
-export function defineProgressRing(tag = 'uv-progress-ring') {
+export function defineProgressRing(tag = 'us-progress-ring') {
   if (!customElements.get(tag)) customElements.define(tag, ProgressRingElement)
 }

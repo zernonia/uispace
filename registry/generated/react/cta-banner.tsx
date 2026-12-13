@@ -2,7 +2,7 @@
 // Generated from registry/cta-banner/cta-banner.spec.mjs: edit the spec, then run `pnpm generate`.
 // A bold call-to-action panel with a glow that follows the pointer, a line of copy and two buttons.
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
-import { createCtaBanner } from '@uiverse/core/blocks/cta-banner'
+import { createCtaBanner } from '@uispace/core/blocks/cta-banner'
 
 export interface CtaBannerProps {
   title: string

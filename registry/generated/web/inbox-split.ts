@@ -1,8 +1,8 @@
 // Generated from registry/inbox-split/inbox-split.spec.mjs: edit the spec, then run `pnpm generate`.
 // A mail client in two panes: stars pop, archiving folds a message away, and on a narrow screen the message slides over the list.
-// <uv-inbox-split>: set `mails` as properties, listen for "archive", "reply" (the event's detail).
-import { createInboxSplit, type Mail } from '@uiverse/core/blocks/inbox-split'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-inbox-split>: set `mails` as properties, listen for "archive", "reply" (the event's detail).
+import { createInboxSplit, type Mail } from '@uispace/core/blocks/inbox-split'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 
 export class InboxSplitElement extends HTMLElement {
 
@@ -276,6 +276,6 @@ export class InboxSplitElement extends HTMLElement {
   }
 }
 
-export function defineInboxSplit(tag = 'uv-inbox-split') {
+export function defineInboxSplit(tag = 'us-inbox-split') {
   if (!customElements.get(tag)) customElements.define(tag, InboxSplitElement)
 }

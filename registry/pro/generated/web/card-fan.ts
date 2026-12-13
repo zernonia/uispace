@@ -1,8 +1,8 @@
 // Generated from registry/pro/card-fan/card-fan.spec.mjs: edit the spec, then run `pnpm generate`.
 // A hand of glossy cards fanned out in 3D; the card under the pointer rises toward you and a click riffles them into a new order.
-// <uv-card-fan>: set `colors`, `speed` as properties, listen for  (the event's detail); children fill the content.
-import { createCardFan } from '@uiverse/pro/card-fan'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-card-fan>: set `colors`, `speed` as properties, listen for  (the event's detail); children fill the content.
+import { createCardFan } from '@uispace/pro/card-fan'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 
 export class CardFanElement extends HTMLElement {
 
@@ -73,6 +73,6 @@ export class CardFanElement extends HTMLElement {
   }
 }
 
-export function defineCardFan(tag = 'uv-card-fan') {
+export function defineCardFan(tag = 'us-card-fan') {
   if (!customElements.get(tag)) customElements.define(tag, CardFanElement)
 }

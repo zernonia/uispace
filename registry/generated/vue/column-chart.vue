@@ -2,7 +2,7 @@
 // Generated from registry/column-chart/column-chart.spec.mjs: edit the spec, then run `pnpm generate`.
 // Columns for several series, grouped or stacked: they grow in turn, spring to new values, re-flow when a series is hidden, and show every value for the group under the pointer.
 import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
-import { createColumnChart, type ChartSeries, type ChartRow } from '@uiverse/core/column-chart'
+import { createColumnChart, type ChartSeries, type ChartRow } from '@uispace/core/column-chart'
 
 // Vue turns a missing boolean into false; undefined keeps the controller's default.
 const props = withDefaults(defineProps<{ series: ChartSeries[]; data: ChartRow[]; stacked?: boolean; format?: Intl.NumberFormatOptions }>(), { stacked: undefined })

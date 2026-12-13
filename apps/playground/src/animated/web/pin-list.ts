@@ -6,7 +6,7 @@ import { pinItems } from '../items'
 export function mount(root: HTMLElement) {
   definePinList()
 
-  const el = document.createElement('uv-pin-list') as PinListElement
+  const el = document.createElement('us-pin-list') as PinListElement
   const apply = () => {
     el.items = pinItems
   }

@@ -5,7 +5,7 @@ import { worldLand, liveVisitors } from '../items'
 export function mount(root: HTMLElement) {
   defineAnalyticsCard()
 
-  const el = document.createElement('uv-analytics-card') as AnalyticsCardElement
+  const el = document.createElement('us-analytics-card') as AnalyticsCardElement
   const apply = () => {
     el.label = 'Active users'
     el.value = 12480

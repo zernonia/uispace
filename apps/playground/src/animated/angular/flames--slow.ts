@@ -6,7 +6,7 @@ import { Flames } from '@registry-pro/angular/flames'
   selector: 'demo-flames--slow',
   imports: [Flames],
   template: `
-    <uv-flames [speed]="0.3"><strong class="pro-label">Hold to stoke</strong></uv-flames>
+    <us-flames [speed]="0.3"><strong class="pro-label">Hold to stoke</strong></us-flames>
   `,
 })
 export class Example {

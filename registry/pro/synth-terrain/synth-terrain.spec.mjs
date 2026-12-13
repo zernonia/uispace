@@ -4,7 +4,7 @@ export default defineComponent({
   name: 'SynthTerrain',
   slug: 'synth-terrain',
   description: 'An endless wireframe landscape rolling toward a striped sun; the pointer steers, holding speeds up.',
-  controller: { create: 'createSynthTerrain', from: '@uiverse/pro/synth-terrain', types: [] },
+  controller: { create: 'createSynthTerrain', from: '@uispace/pro/synth-terrain', types: [] },
   props: [
     // Up to three CSS colours; default the theme's primary and two partners.
     { name: 'colors', type: 'string[]', sync: 'setColors', optional: true },

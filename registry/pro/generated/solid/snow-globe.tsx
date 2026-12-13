@@ -2,7 +2,7 @@
 // A glass globe around a tiny winter forest with snow drifting down; click to shake it and watch the snow settle.
 import { createEffect, createSignal, onSettled } from 'solid-js'
 import type { JSX } from '@solidjs/web'
-import { createSnowGlobe } from '@uiverse/pro/snow-globe'
+import { createSnowGlobe } from '@uispace/pro/snow-globe'
 
 export interface SnowGlobeProps {
   colors?: string[]

@@ -6,7 +6,7 @@ import { CoinFlip } from '@registry-pro/angular/coin-flip'
   selector: 'demo-coin-flip--colors',
   imports: [CoinFlip],
   template: `
-    <uv-coin-flip [colors]="['#22d3ee', '#a78bfa', '#f472b6']"><strong class="pro-label">Heads or tails</strong></uv-coin-flip>
+    <us-coin-flip [colors]="['#22d3ee', '#a78bfa', '#f472b6']"><strong class="pro-label">Heads or tails</strong></us-coin-flip>
   `,
 })
 export class Example {

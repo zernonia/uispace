@@ -2,7 +2,7 @@
 // A round button that fans its actions out in an arc, one after another.
 import { createEffect, createSignal, For, onSettled } from 'solid-js'
 import type { JSX } from '@solidjs/web'
-import { createRadialMenu, type RadialItem } from '@uiverse/core/radial-menu'
+import { createRadialMenu, type RadialItem } from '@uispace/core/radial-menu'
 
 export interface RadialMenuProps {
   items: RadialItem[]

@@ -1,8 +1,8 @@
 // Generated from registry/angle-slider/angle-slider.spec.mjs: edit the spec, then run `pnpm generate`.
 // A dial you turn by dragging around it (or with the arrow keys) to pick an angle; the arc fills as it turns.
-// <uv-angle-slider>: set `value`, `step` as properties, listen for "valuechange" (the event's detail).
-import { createAngleSlider } from '@uiverse/core/angle-slider'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-angle-slider>: set `value`, `step` as properties, listen for "valuechange" (the event's detail).
+import { createAngleSlider } from '@uispace/core/angle-slider'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 
 export class AngleSliderElement extends HTMLElement {
 
@@ -85,6 +85,6 @@ export class AngleSliderElement extends HTMLElement {
   }
 }
 
-export function defineAngleSlider(tag = 'uv-angle-slider') {
+export function defineAngleSlider(tag = 'us-angle-slider') {
   if (!customElements.get(tag)) customElements.define(tag, AngleSliderElement)
 }

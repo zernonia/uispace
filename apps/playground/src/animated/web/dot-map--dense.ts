@@ -5,7 +5,7 @@ import { worldLand, liveVisitors, visit, wholeNumber } from '../items'
 export function mount(root: HTMLElement) {
   defineDotMap()
   let points = liveVisitors
-  const el = document.createElement('uv-dot-map') as DotMapElement
+  const el = document.createElement('us-dot-map') as DotMapElement
   const apply = () => {
     el.geo = worldLand
     el.points = points

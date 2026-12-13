@@ -4,7 +4,7 @@ import { icon } from './icons'
 import { remembered, setCookie } from './cookies'
 
 export interface UserTheme { hue: number | null; chroma: number; radius: number | null; font: string | null }
-const KEY = 'uv-user-theme'
+const KEY = 'us-user-theme'
 const DEFAULT: UserTheme = { hue: null, chroma: 1, radius: null, font: null }
 
 export const SWATCHES: [string, number | null][] = [['Indigo (default)', null], ['Blue', 250], ['Sky', 225], ['Teal', 190], ['Green', 150], ['Lime', 125], ['Amber', 70], ['Orange', 45], ['Rose', 15], ['Pink', 350], ['Violet', 305], ['Neutral', -1]]
@@ -29,36 +29,36 @@ export function themeVars(t: UserTheme = theme): [string, string][] {
     out.push(['--ui-primary-foreground', t.hue < 0 ? 'light-dark(oklch(0.99 0 0), oklch(0.2 0.01 275))' : `light-dark(oklch(0.99 0.004 ${h}), oklch(0.2 0.04 ${h}))`])
     out.push(['--ui-ring', `light-dark(oklch(${l1} ${c1.toFixed(3)} ${h} / 0.22), oklch(${l2} ${c2.toFixed(3)} ${h} / 0.32))`])
     out.push(['--ui-ring-border', `light-dark(oklch(${l1} ${c1.toFixed(3)} ${h} / 0.7), oklch(${l2} ${c2.toFixed(3)} ${h} / 0.8))`])
-    out.push(['--uv-chart-1', 'var(--ui-primary)'])
+    out.push(['--us-chart-1', 'var(--ui-primary)'])
   }
   if (t.radius !== null) out.push(['--ui-radius', `${t.radius}px`])
   if (t.font) out.push(['--ui-font-sans', t.font])
   return out
 }
 
-/** CSS to paste after `@uiverse/theme`. */
+/** CSS to paste after `@uispace/theme`. */
 export function themeCss(t: UserTheme = theme) {
   const vars = themeVars(t)
-  return vars.length ? `/* After import '@uiverse/theme' */\n:root,\n[data-uv-scheme] {\n${vars.map(([k, v]) => `  ${k}: ${v};`).join('\n')}\n}\n` : ''
+  return vars.length ? `/* After import '@uispace/theme' */\n:root,\n[data-us-scheme] {\n${vars.map(([k, v]) => `  ${k}: ${v};`).join('\n')}\n}\n` : ''
 }
 
 /** Apply the saved theme to the page; call once at start-up. */
 export function applyUserTheme(t: UserTheme = theme) {
-  let style = document.getElementById('uv-user-theme') as HTMLStyleElement | null
+  let style = document.getElementById('us-user-theme') as HTMLStyleElement | null
   if (!style) {
     style = document.createElement('style')
-    style.id = 'uv-user-theme'
+    style.id = 'us-user-theme'
     document.head.append(style)
   }
   const vars = themeVars(t)
   document.documentElement.toggleAttribute('data-user-theme', vars.length > 0)
-  // [data-uv-scheme] redeclares the tokens, so it needs them too; a template's own brand
+  // [data-us-scheme] redeclares the tokens, so it needs them too; a template's own brand
   // (set inline on its page) still wins.
   // html:root[data-user-theme] outranks the site's own "accent follows the framework" rule.
   const decl = vars.map(([k, v]) => `  ${k}: ${v};`).join('\n')
-  const focus = t.hue !== null ? '\n  --uv-focus: var(--ui-primary);' : ''
+  const focus = t.hue !== null ? '\n  --us-focus: var(--ui-primary);' : ''
   const font = t.font ? `\n[data-stage], [data-preview], [data-demo-stage], .preview-page { font-family: var(--ui-font-sans); }` : ''
-  style.textContent = vars.length ? `html:root[data-user-theme], html:root[data-user-theme] [data-uv-scheme] {\n${decl}${focus}\n}${font}` : ''
+  style.textContent = vars.length ? `html:root[data-user-theme], html:root[data-user-theme] [data-us-scheme] {\n${decl}${focus}\n}${font}` : ''
   // The stylesheet itself goes in a cookie too, for the inline script in index.html to apply
   // before first paint.
   setCookie(`${KEY}-css`, style.textContent || null)

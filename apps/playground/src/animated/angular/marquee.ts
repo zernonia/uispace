@@ -7,7 +7,7 @@ import { frameworks } from '../items'
   selector: 'demo-marquee',
   imports: [Marquee],
   template: `
-    <uv-marquee [items]="frameworks"></uv-marquee>
+    <us-marquee [items]="frameworks"></us-marquee>
   `,
 })
 export class Example {

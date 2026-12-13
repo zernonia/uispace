@@ -3,10 +3,10 @@
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { createSettingsList, type SettingsGroup } from '@uiverse/core/settings-list'
+import { createSettingsList, type SettingsGroup } from '@uispace/core/settings-list'
 
 @Component({
-  selector: 'uv-settings-list',
+  selector: 'us-settings-list',
   imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `

@@ -2,7 +2,7 @@
 // Generated from registry/dashboard-overview/dashboard-overview.spec.mjs: edit the spec, then run `pnpm generate`.
 // A dashboard overview: switch the range and the stat cards, the traffic chart and the top pages all redraw.
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
-import { createDashboardOverview, type OverviewRange } from '@uiverse/core/blocks/dashboard-overview'
+import { createDashboardOverview, type OverviewRange } from '@uispace/core/blocks/dashboard-overview'
 import { PillTabs } from './pill-tabs'
 import { StatCard } from './stat-card'
 import { AreaChart } from './area-chart'

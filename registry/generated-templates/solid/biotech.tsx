@@ -1,19 +1,19 @@
-import { Navbar } from './components/uiverse/navbar'
-import { HeroCentered } from './components/uiverse/hero-centered'
-import { StatsCounters } from './components/uiverse/stats-counters'
-import { FeaturesList } from './components/uiverse/features-list'
-import { TeamMembers } from './components/uiverse/team-members'
-import { CareersList } from './components/uiverse/careers-list'
-import { BlogFeatured } from './components/uiverse/blog-featured'
-import { FooterColumns } from './components/uiverse/footer-columns'
-import { DnaHelix } from './components/uiverse-pro/dna-helix'
-import { Voronoi } from './components/uiverse-pro/voronoi'
+import { Navbar } from './components/uispace/navbar'
+import { HeroCentered } from './components/uispace/hero-centered'
+import { StatsCounters } from './components/uispace/stats-counters'
+import { FeaturesList } from './components/uispace/features-list'
+import { TeamMembers } from './components/uispace/team-members'
+import { CareersList } from './components/uispace/careers-list'
+import { BlogFeatured } from './components/uispace/blog-featured'
+import { FooterColumns } from './components/uispace/footer-columns'
+import { DnaHelix } from './components/uispace-pro/dna-helix'
+import { Voronoi } from './components/uispace-pro/voronoi'
 import { footer, nav, news, numbers, people, programmes, roles, theme } from './content'
 
 // Biotech company: Helixa, one-time gene therapies: a clean light page with a turning double helix behind the hero, numbers, the pipeline, the people, open roles and news, over a cell pattern at the foot.
 export function BiotechPage() {
   return (
-    <main data-template="biotech" data-uv-scheme="light" style={theme}>
+    <main data-template="biotech" data-us-scheme="light" style={theme}>
       <div data-slot="template-section"><Navbar brand={'Helixa'} links={nav} value={'science'} cta={'For patients'} /></div>
       <div data-slot="template-section" data-backdrop="dna-helix">
         <DnaHelix speed={0.5} />

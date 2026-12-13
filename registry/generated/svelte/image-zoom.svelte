@@ -2,7 +2,7 @@
   // Generated from registry/image-zoom/image-zoom.spec.mjs: edit the spec, then run `pnpm generate`.
   // Hover an image and a lens magnifies what is under the pointer; scroll to change the zoom. Hold on touch.
   import { onMount, untrack } from 'svelte'
-  import { createImageZoom } from '@uiverse/core/image-zoom'
+  import { createImageZoom } from '@uispace/core/image-zoom'
 
   let { src, alt, zoom }: {
     src: string

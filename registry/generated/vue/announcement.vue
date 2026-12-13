@@ -2,7 +2,7 @@
 // Generated from registry/announcement/announcement.spec.mjs: edit the spec, then run `pnpm generate`.
 // A pill that links to news ("New · Page templates are here →"), with a light running across it.
 import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
-import { createAnnouncement } from '@uiverse/core/announcement'
+import { createAnnouncement } from '@uispace/core/announcement'
 
 const props = defineProps<{ href?: string }>()
 defineSlots<{ tag?(props: {  }): unknown; default?(props: {  }): unknown }>()

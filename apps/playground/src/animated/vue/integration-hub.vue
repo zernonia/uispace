@@ -9,5 +9,5 @@ const log = useLog()
 </script>
 
 <template>
-  <IntegrationHub :heading="'Connect your stack'" :subheading="'Switch one on to see it flow.'" :integrations="hubIntegrations" :hub="'uiverse'" :outputs="beamTo" @toggle="(e) => log(`${e.id}: ${e.on}`)" />
+  <IntegrationHub :heading="'Connect your stack'" :subheading="'Switch one on to see it flow.'" :integrations="hubIntegrations" :hub="'uispace'" :outputs="beamTo" @toggle="(e) => log(`${e.id}: ${e.on}`)" />
 </template>

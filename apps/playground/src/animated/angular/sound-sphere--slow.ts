@@ -6,7 +6,7 @@ import { SoundSphere } from '@registry-pro/angular/sound-sphere'
   selector: 'demo-sound-sphere--slow',
   imports: [SoundSphere],
   template: `
-    <uv-sound-sphere [speed]="0.3"><strong class="pro-label">Feel the beat</strong></uv-sound-sphere>
+    <us-sound-sphere [speed]="0.3"><strong class="pro-label">Feel the beat</strong></us-sound-sphere>
   `,
 })
 export class Example {

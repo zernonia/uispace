@@ -1,19 +1,19 @@
 <script lang="ts">
   // VPN: Warpline, a fast private VPN: a warp tunnel behind the hero, a comparison, live numbers, plans, answers and a download over a neon grid.
-  import NavbarMega from './components/uiverse/navbar-mega.svelte'
-  import HeroCentered from './components/uiverse/hero-centered.svelte'
-  import FeaturesCompare from './components/uiverse/features-compare.svelte'
-  import StatsCards from './components/uiverse/stats-cards.svelte'
-  import PricingToggle from './components/uiverse/pricing-toggle.svelte'
-  import FaqSplit from './components/uiverse/faq-split.svelte'
-  import CtaDownload from './components/uiverse/cta-download.svelte'
-  import FooterColumns from './components/uiverse/footer-columns.svelte'
-  import WarpTunnel from './components/uiverse-pro/warp-tunnel.svelte'
-  import NeonGrid from './components/uiverse/neon-grid.svelte'
+  import NavbarMega from './components/uispace/navbar-mega.svelte'
+  import HeroCentered from './components/uispace/hero-centered.svelte'
+  import FeaturesCompare from './components/uispace/features-compare.svelte'
+  import StatsCards from './components/uispace/stats-cards.svelte'
+  import PricingToggle from './components/uispace/pricing-toggle.svelte'
+  import FaqSplit from './components/uispace/faq-split.svelte'
+  import CtaDownload from './components/uispace/cta-download.svelte'
+  import FooterColumns from './components/uispace/footer-columns.svelte'
+  import WarpTunnel from './components/uispace-pro/warp-tunnel.svelte'
+  import NeonGrid from './components/uispace/neon-grid.svelte'
   import { cards, faqs, footer, menus, plans, platforms, versus, themeStyle } from './content'
 </script>
 
-<main data-template="vpn" data-uv-scheme="dark" data-template-look="guides" style={themeStyle}>
+<main data-template="vpn" data-us-scheme="dark" data-template-look="guides" style={themeStyle}>
   <div data-slot="template-section"><NavbarMega brand={'Warpline'} menus={menus} links={['Pricing', 'Servers']} cta={'Get Warpline'} /></div>
   <div data-slot="template-section" data-backdrop="warp-tunnel">
     <WarpTunnel speed={0.6} />

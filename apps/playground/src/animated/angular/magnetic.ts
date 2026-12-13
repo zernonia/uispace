@@ -8,7 +8,7 @@ import { Magnetic } from '@registry/angular/magnetic'
   template: `
     <div class="demo-scene scene-canvas">
       <p class="scene-hint">Move the pointer close: the button leans toward it</p>
-      <uv-magnetic><button type="button" data-slot="button" data-variant="solid">Hover near me</button></uv-magnetic>
+      <us-magnetic><button type="button" data-slot="button" data-variant="solid">Hover near me</button></us-magnetic>
     </div>
   `,
 })

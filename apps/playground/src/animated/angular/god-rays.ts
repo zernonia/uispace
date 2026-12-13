@@ -6,7 +6,7 @@ import { GodRays } from '@registry-pro/angular/god-rays'
   selector: 'demo-god-rays',
   imports: [GodRays],
   template: `
-    <uv-god-rays><strong class="pro-label">Move the light</strong></uv-god-rays>
+    <us-god-rays><strong class="pro-label">Move the light</strong></us-god-rays>
   `,
 })
 export class Example {

@@ -1,6 +1,6 @@
 /** @jsxImportSource react */
 import { useRef, useState } from 'react'
-import { useMagicKeys, useHotkey, useElementSize, useLocalStorage, useSpring, useMediaQuery, useDark } from '@uiverse/react'
+import { useMagicKeys, useHotkey, useElementSize, useLocalStorage, useSpring, useMediaQuery, useDark } from '@uispace/react'
 
 export default function Demo() {
   const keys = useMagicKeys()

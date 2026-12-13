@@ -3,10 +3,10 @@
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { createLimelightNav, type LimelightItem } from '@uiverse/core/limelight-nav'
+import { createLimelightNav, type LimelightItem } from '@uispace/core/limelight-nav'
 
 @Component({
-  selector: 'uv-limelight-nav',
+  selector: 'us-limelight-nav',
   imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `

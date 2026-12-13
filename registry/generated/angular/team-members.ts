@@ -3,10 +3,10 @@
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { createTeamMembers, type Person } from '@uiverse/core/blocks/team-members'
+import { createTeamMembers, type Person } from '@uispace/core/blocks/team-members'
 
 @Component({
-  selector: 'uv-team-members',
+  selector: 'us-team-members',
   imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `

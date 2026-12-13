@@ -2,7 +2,7 @@
 // Ranked rows (pages, sources, countries) with a bar behind each label: bars grow in one after another and ease to new widths, with a button for the rest.
 import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
 import type { JSX } from '@solidjs/web'
-import { createBarList, type BarListItem } from '@uiverse/core/bar-list'
+import { createBarList, type BarListItem } from '@uispace/core/bar-list'
 
 export interface BarListProps {
   data: BarListItem[]

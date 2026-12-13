@@ -2,7 +2,7 @@
 // Generated from registry/heatmap-chart/heatmap-chart.spec.mjs: edit the spec, then run `pnpm generate`.
 // Days as a grid of weeks shaded by value, like a contribution graph: columns ripple in, and the day under the pointer or the arrow keys shows its date and value.
 import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
-import { createHeatmapChart, type HeatDatum } from '@uiverse/core/heatmap-chart'
+import { createHeatmapChart, type HeatDatum } from '@uispace/core/heatmap-chart'
 
 const props = defineProps<{ data: HeatDatum[]; unit?: string; levels?: number; format?: Intl.NumberFormatOptions }>()
 

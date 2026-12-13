@@ -1,12 +1,12 @@
 // Generated from registry/pro/plasma/plasma.spec.mjs: edit the spec, then run `pnpm generate`.
 // Interfering sine fields in the theme colours; the pointer adds its own wave source.
-// Content: children of <uv-plasma>
+// Content: children of <us-plasma>
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { createPlasma } from '@uiverse/pro/plasma'
+import { createPlasma } from '@uispace/pro/plasma'
 
 @Component({
-  selector: 'uv-plasma',
+  selector: 'us-plasma',
   imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `

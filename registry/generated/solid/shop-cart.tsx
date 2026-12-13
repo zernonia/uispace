@@ -2,7 +2,7 @@
 // A product card beside the cart: Add to cart puts the chosen colour and size in the order summary.
 import { createEffect, createSignal, onSettled, Show } from 'solid-js'
 import type { JSX } from '@solidjs/web'
-import { createShopCart, type ProductColor, type OrderLine } from '@uiverse/core/blocks/shop-cart'
+import { createShopCart, type ProductColor, type OrderLine } from '@uispace/core/blocks/shop-cart'
 import { ProductCard } from './product-card'
 import { OrderSummary } from './order-summary'
 

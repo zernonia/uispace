@@ -5,7 +5,7 @@ import { dealSeries, dealPoints, jiggle } from '../items'
 export function mount(root: HTMLElement) {
   defineScatterChart()
   let points = dealPoints
-  const el = document.createElement('uv-scatter-chart') as ScatterChartElement
+  const el = document.createElement('us-scatter-chart') as ScatterChartElement
   const apply = () => {
     el.series = dealSeries.slice(0, 1)
     el.points = points

@@ -2,7 +2,7 @@
   // Generated from registry/sakura/sakura.spec.mjs: edit the spec, then run `pnpm generate`.
   // Cherry blossom petals tumbling down through soft light; the pointer’s breeze blows them aside and a click sends a gust.
   import { onMount, untrack, type Snippet } from 'svelte'
-  import { createSakura } from '@uiverse/scenes/sakura'
+  import { createSakura } from '@uispace/scenes/sakura'
 
   let { colors, speed, children }: {
     colors?: string[]

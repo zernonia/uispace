@@ -1,7 +1,7 @@
 // React adapter: create in a layout effect, update every render, destroy on unmount.
 // Presence keeps removed children rendered until their exit animation resolves.
 import { createElement, createContext, useContext, useEffect, useLayoutEffect, useReducer, useRef, Children, isValidElement, type ReactElement, type ReactNode, type Key } from 'react'
-import { createMotion, type MotionController, type MotionProps } from '@uiverse/core/motion'
+import { createMotion, type MotionController, type MotionProps } from '@uispace/core/motion'
 
 type Ctx = { present: boolean; done: () => void } | null
 const PresenceCtx = createContext<Ctx>(null)

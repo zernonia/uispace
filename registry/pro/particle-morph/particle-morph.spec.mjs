@@ -4,7 +4,7 @@ export default defineComponent({
   name: 'ParticleMorph',
   slug: 'particle-morph',
   description: 'Thousands of particles flowing between a sphere, torus, helix and cube; click for the next shape.',
-  controller: { create: 'createParticleMorph', from: '@uiverse/pro/particle-morph', types: [] },
+  controller: { create: 'createParticleMorph', from: '@uispace/pro/particle-morph', types: [] },
   props: [
     // Up to three CSS colours; default the theme's primary and two partners.
     { name: 'colors', type: 'string[]', sync: 'setColors', optional: true },

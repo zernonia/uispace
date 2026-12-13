@@ -4,7 +4,7 @@ import { defineTopography, type TopographyElement } from '@registry/web/topograp
 export function mount(root: HTMLElement) {
   defineTopography()
 
-  const el = document.createElement('uv-topography') as TopographyElement
+  const el = document.createElement('us-topography') as TopographyElement
   el.innerHTML = "<strong class=\"scene-label\">Raise a hill</strong>"
   const apply = () => {
     // no props

@@ -2,7 +2,7 @@
 // Generated from registry/gallery-coverflow/gallery-coverflow.spec.mjs: edit the spec, then run `pnpm generate`.
 // A gallery: covers to flick through, with the one in front described below.
 import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
-import { createGalleryCoverflow, type GalleryItem } from '@uiverse/core/blocks/gallery-coverflow'
+import { createGalleryCoverflow, type GalleryItem } from '@uispace/core/blocks/gallery-coverflow'
 import Coverflow from './coverflow.vue'
 
 const props = defineProps<{ heading?: string; subheading?: string; items: GalleryItem[] }>()

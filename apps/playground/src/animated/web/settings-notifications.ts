@@ -6,7 +6,7 @@ import { notifyEvents, notifyValue } from '../items'
 export function mount(root: HTMLElement) {
   defineSettingsNotifications()
 
-  const el = document.createElement('uv-settings-notifications') as SettingsNotificationsElement
+  const el = document.createElement('us-settings-notifications') as SettingsNotificationsElement
   const apply = () => {
     el.events = notifyEvents
     el.value = notifyValue

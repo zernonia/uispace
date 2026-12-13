@@ -3,10 +3,10 @@
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { createColorPalette, type Swatch } from '@uiverse/core/color-palette'
+import { createColorPalette, type Swatch } from '@uispace/core/color-palette'
 
 @Component({
-  selector: 'uv-color-palette',
+  selector: 'us-color-palette',
   imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `

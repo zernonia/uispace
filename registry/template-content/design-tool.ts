@@ -1,9 +1,9 @@
 // Prismatic: a design tool for motion and 3D. Replace the features, the people and the prices.
-import type { MegaMenu } from '@uiverse/core/blocks/navbar-mega'
-import type { BentoTile } from '@uiverse/core/blocks/features-bento'
-import type { ScrollFeature } from '@uiverse/core/blocks/features-scroll'
-import type { Platform } from '@uiverse/core/blocks/cta-download'
-import type { FooterColumn } from '@uiverse/core/blocks/footer-newsletter'
+import type { MegaMenu } from '@uispace/core/blocks/navbar-mega'
+import type { BentoTile } from '@uispace/core/blocks/features-bento'
+import type { ScrollFeature } from '@uispace/core/blocks/features-scroll'
+import type { Platform } from '@uispace/core/blocks/cta-download'
+import type { FooterColumn } from '@uispace/core/blocks/footer-newsletter'
 
 export const menus: MegaMenu[] = [
   { id: 'product', label: 'Product', items: [

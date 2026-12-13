@@ -3,10 +3,10 @@
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { createFaqSearch, type FaqEntry } from '@uiverse/core/blocks/faq-search'
+import { createFaqSearch, type FaqEntry } from '@uispace/core/blocks/faq-search'
 
 @Component({
-  selector: 'uv-faq-search',
+  selector: 'us-faq-search',
   imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `

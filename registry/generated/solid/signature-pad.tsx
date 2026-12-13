@@ -2,7 +2,7 @@
 // Sign with a mouse, pen or finger: smoothed strokes that thin with speed and follow pen pressure; undo and clear.
 import { createSignal, onSettled, Show } from 'solid-js'
 import type { JSX } from '@solidjs/web'
-import { createSignaturePad } from '@uiverse/core/signature-pad'
+import { createSignaturePad } from '@uispace/core/signature-pad'
 
 export interface SignaturePadProps {
 

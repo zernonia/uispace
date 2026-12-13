@@ -2,7 +2,7 @@
 // Each value an arc on its own ring: the arcs sweep round as the chart appears and ease to new values; pointing at an entry lifts its ring and shows it in the middle.
 import { createEffect, createSignal, For, onSettled } from 'solid-js'
 import type { JSX } from '@solidjs/web'
-import { createRadialBarChart, type RadialDatum } from '@uiverse/core/radial-bar-chart'
+import { createRadialBarChart, type RadialDatum } from '@uispace/core/radial-bar-chart'
 
 export interface RadialBarChartProps {
   data: RadialDatum[]

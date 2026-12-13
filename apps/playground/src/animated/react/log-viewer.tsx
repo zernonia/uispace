@@ -8,7 +8,7 @@ export function Example() {
   const [lines, setLines] = useState(logLines)
   return (
     <div data-slot="stack">
-      <LogViewer lines={lines} heading={'build · uiverse-site'} />
+      <LogViewer lines={lines} heading={'build · uispace-site'} />
       <div data-slot="controls"><button type="button" onClick={() => setLines(moreLog(lines))}>Stream a line</button></div>
     </div>
   )

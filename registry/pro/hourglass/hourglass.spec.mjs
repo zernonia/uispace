@@ -4,7 +4,7 @@ export default defineComponent({
   name: 'Hourglass',
   slug: 'hourglass',
   description: 'Sand pouring in a thin stream from one bulb to the other as a pile grows below; a click flips the glass with a spin.',
-  controller: { create: 'createHourglass', from: '@uiverse/pro/hourglass', types: [] },
+  controller: { create: 'createHourglass', from: '@uispace/pro/hourglass', types: [] },
   props: [
     // Up to three CSS colours; default the theme's primary and two partners.
     { name: 'colors', type: 'string[]', sync: 'setColors', optional: true },

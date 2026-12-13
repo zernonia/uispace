@@ -1,8 +1,8 @@
 // Generated from registry/careers-list/careers-list.spec.mjs: edit the spec, then run `pnpm generate`.
 // Open roles with team chips and a search that filter as you type, a count that follows, and rows whose arrow slides on hover.
-// <uv-careers-list>: set `heading`, `subheading`, `jobs` as properties, listen for "apply" (the event's detail).
-import { createCareersList, type Job } from '@uiverse/core/blocks/careers-list'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-careers-list>: set `heading`, `subheading`, `jobs` as properties, listen for "apply" (the event's detail).
+import { createCareersList, type Job } from '@uispace/core/blocks/careers-list'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 
 export class CareersListElement extends HTMLElement {
 
@@ -196,6 +196,6 @@ export class CareersListElement extends HTMLElement {
   }
 }
 
-export function defineCareersList(tag = 'uv-careers-list') {
+export function defineCareersList(tag = 'us-careers-list') {
   if (!customElements.get(tag)) customElements.define(tag, CareersListElement)
 }

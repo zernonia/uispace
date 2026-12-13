@@ -2,7 +2,7 @@
 // A faceted sphere that cracks into turning shards on a click and pulls itself back together; shards lift toward the pointer.
 import { createEffect, createSignal, onSettled } from 'solid-js'
 import type { JSX } from '@solidjs/web'
-import { createShatterSphere } from '@uiverse/pro/shatter-sphere'
+import { createShatterSphere } from '@uispace/pro/shatter-sphere'
 
 export interface ShatterSphereProps {
   colors?: string[]

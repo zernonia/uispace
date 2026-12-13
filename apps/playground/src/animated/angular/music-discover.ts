@@ -8,7 +8,7 @@ import { albums } from '../items'
   selector: 'demo-music-discover',
   imports: [MusicDiscover],
   template: `
-    <uv-music-discover [heading]="'Find your next album'" [subheading]="'Right to keep, left to skip.'" [albums]="albums" (keep)="onKeep($event)"></uv-music-discover>
+    <us-music-discover [heading]="'Find your next album'" [subheading]="'Right to keep, left to skip.'" [albums]="albums" (keep)="onKeep($event)"></us-music-discover>
   `,
 })
 export class Example {

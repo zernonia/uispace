@@ -1,20 +1,20 @@
 import type { CSSProperties } from 'react'
-import { Navbar } from './components/uiverse/navbar'
-import { HeroCentered } from './components/uiverse/hero-centered'
-import { CtaCountdown } from './components/uiverse/cta-countdown'
-import { EventsList } from './components/uiverse/events-list'
-import { FeaturesGrid } from './components/uiverse/features-grid'
-import { TeamMembers } from './components/uiverse/team-members'
-import { FaqSplit } from './components/uiverse/faq-split'
-import { FooterNewsletter } from './components/uiverse/footer-newsletter'
-import { Lanterns } from './components/uiverse/lanterns'
-import { Fireflies } from './components/uiverse/fireflies'
+import { Navbar } from './components/uispace/navbar'
+import { HeroCentered } from './components/uispace/hero-centered'
+import { CtaCountdown } from './components/uispace/cta-countdown'
+import { EventsList } from './components/uispace/events-list'
+import { FeaturesGrid } from './components/uispace/features-grid'
+import { TeamMembers } from './components/uispace/team-members'
+import { FaqSplit } from './components/uispace/faq-split'
+import { FooterNewsletter } from './components/uispace/footer-newsletter'
+import { Lanterns } from './components/uispace/lanterns'
+import { Fireflies } from './components/uispace/fireflies'
 import { faqs, footer, nav, nights, stalls, traders, theme } from './content'
 
 // Night market: Lantern Row, a monthly night market by the canal: lanterns rising behind the hero, a countdown to the next night, dates, what is on, the traders and fireflies over the footer.
 export function NightMarketPage() {
   return (
-    <main data-template="night-market" data-uv-scheme="dark" style={theme as CSSProperties}>
+    <main data-template="night-market" data-us-scheme="dark" style={theme as CSSProperties}>
       <div data-slot="template-section"><Navbar brand={'Lantern Row'} links={nav} value={'nights'} cta={'Next night'} /></div>
       <div data-slot="template-section" data-backdrop="lanterns">
         <Lanterns speed={0.6} />

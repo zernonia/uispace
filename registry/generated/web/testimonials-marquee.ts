@@ -1,8 +1,8 @@
 // Generated from registry/testimonials-marquee/testimonials-marquee.spec.mjs: edit the spec, then run `pnpm generate`.
 // Testimonials in two rows drifting in opposite directions; hovering a row eases it to a stop so a quote can be read.
-// <uv-testimonials-marquee>: set `title`, `items` as properties, listen for  (the event's detail).
-import { createTestimonialsMarquee, type Testimonial } from '@uiverse/core/blocks/testimonials-marquee'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-testimonials-marquee>: set `title`, `items` as properties, listen for  (the event's detail).
+import { createTestimonialsMarquee, type Testimonial } from '@uispace/core/blocks/testimonials-marquee'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 
 export class TestimonialsMarqueeElement extends HTMLElement {
 
@@ -131,6 +131,6 @@ export class TestimonialsMarqueeElement extends HTMLElement {
   }
 }
 
-export function defineTestimonialsMarquee(tag = 'uv-testimonials-marquee') {
+export function defineTestimonialsMarquee(tag = 'us-testimonials-marquee') {
   if (!customElements.get(tag)) customElements.define(tag, TestimonialsMarqueeElement)
 }

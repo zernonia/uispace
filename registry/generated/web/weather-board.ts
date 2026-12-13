@@ -1,8 +1,8 @@
 // Generated from registry/weather-board/weather-board.spec.mjs: edit the spec, then run `pnpm generate`.
 // Weather for a few cities: pick one for its weather card and a chart of the hours ahead.
-// <uv-weather-board>: set `heading`, `subheading`, `cities`, `unit`, `city` as properties, listen for "citychange" (the event's detail).
-import { createWeatherBoard, type CityWeather } from '@uiverse/core/blocks/weather-board'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-weather-board>: set `heading`, `subheading`, `cities`, `unit`, `city` as properties, listen for "citychange" (the event's detail).
+import { createWeatherBoard, type CityWeather } from '@uispace/core/blocks/weather-board'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 import { definePillTabs } from './pill-tabs'
 import { defineWeatherCard } from './weather-card'
 import { defineLineChart } from './line-chart'
@@ -87,12 +87,12 @@ export class WeatherBoardElement extends HTMLElement {
       } }
     }, undefined)
     n0.append(n1)
-    const n7 = document.createElement('uv-pill-tabs') as any
+    const n7 = document.createElement('us-pill-tabs') as any
     n7.addEventListener('change', (ev: Event) => { const $event = (ev as CustomEvent).detail; controller.city($event.item.id) })
     n0.append(n7)
     const n8 = document.createElement('div')
     n8.setAttribute('data-slot', "weather-board-grid")
-    const n9 = document.createElement('uv-weather-card') as any
+    const n9 = document.createElement('us-weather-card') as any
     n8.append(n9)
     const n10 = document.createElement('article')
     n10.setAttribute('data-slot', "block-panel")
@@ -104,7 +104,7 @@ export class WeatherBoardElement extends HTMLElement {
     n12.append(n13)
     n11.append(n12)
     n10.append(n11)
-    const n14 = document.createElement('uv-line-chart') as any
+    const n14 = document.createElement('us-line-chart') as any
     n10.append(n14)
     const n15 = document.createElement('p')
     n15.setAttribute('data-slot', "block-note")
@@ -142,6 +142,6 @@ export class WeatherBoardElement extends HTMLElement {
   }
 }
 
-export function defineWeatherBoard(tag = 'uv-weather-board') {
+export function defineWeatherBoard(tag = 'us-weather-board') {
   if (!customElements.get(tag)) customElements.define(tag, WeatherBoardElement)
 }

@@ -6,7 +6,7 @@ import { Flames } from '@registry-pro/angular/flames'
   selector: 'demo-flames',
   imports: [Flames],
   template: `
-    <uv-flames><strong class="pro-label">Hold to stoke</strong></uv-flames>
+    <us-flames><strong class="pro-label">Hold to stoke</strong></us-flames>
   `,
 })
 export class Example {

@@ -2,7 +2,7 @@
 // Generated from registry/pro/light-ribbons/light-ribbons.spec.mjs: edit the spec, then run `pnpm generate`.
 // Silky ribbons of light weaving and twisting; they bend toward the pointer and dance while held.
 import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
-import { createLightRibbons } from '@uiverse/pro/light-ribbons'
+import { createLightRibbons } from '@uispace/pro/light-ribbons'
 
 const props = defineProps<{ colors?: string[]; speed?: number }>()
 defineSlots<{ default?(props: {  }): unknown }>()

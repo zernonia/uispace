@@ -9,7 +9,7 @@ export default defineComponent({
   slug: 'pricing-dial',
   block: 'Pricing',
   description: 'Pricing on a dial: turn it to set the seats, flip monthly or yearly, and the price counts to the total.',
-  controller: { create: 'createPricingDial', from: '@uiverse/core/blocks/pricing-dial', types: [] },
+  controller: { create: 'createPricingDial', from: '@uispace/core/blocks/pricing-dial', types: [] },
   props: [
     { name: 'heading', type: 'string', sync: 'setHeading', optional: true },
     { name: 'subheading', type: 'string', sync: 'setSubheading', optional: true },

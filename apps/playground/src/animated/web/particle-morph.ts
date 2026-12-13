@@ -4,7 +4,7 @@ import { defineParticleMorph, type ParticleMorphElement } from '@registry-pro/we
 export function mount(root: HTMLElement) {
   defineParticleMorph()
 
-  const el = document.createElement('uv-particle-morph') as ParticleMorphElement
+  const el = document.createElement('us-particle-morph') as ParticleMorphElement
   el.innerHTML = "<strong class=\"pro-label\">Click to morph</strong>"
   const apply = () => {
     // no props

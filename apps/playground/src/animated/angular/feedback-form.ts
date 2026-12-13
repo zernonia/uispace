@@ -8,7 +8,7 @@ import { feedbackTopics } from '../items'
   selector: 'demo-feedback-form',
   imports: [FeedbackForm],
   template: `
-    <uv-feedback-form [heading]="'How are we doing?'" [subheading]="'Thirty seconds, tops.'" [topics]="feedbackTopics" (send)="onSend($event)"></uv-feedback-form>
+    <us-feedback-form [heading]="'How are we doing?'" [subheading]="'Thirty seconds, tops.'" [topics]="feedbackTopics" (send)="onSend($event)"></us-feedback-form>
   `,
 })
 export class Example {

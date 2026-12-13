@@ -5,7 +5,7 @@ import { footerColumns } from '../items'
 export function mount(root: HTMLElement) {
   defineFooterColumns()
 
-  const el = document.createElement('uv-footer-columns') as FooterColumnsElement
+  const el = document.createElement('us-footer-columns') as FooterColumnsElement
   const apply = () => {
     el.brand = 'Northwind'
     el.tagline = 'Interfaces that move the way people expect.'

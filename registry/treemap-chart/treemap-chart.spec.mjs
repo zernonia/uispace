@@ -4,7 +4,7 @@ export default defineComponent({
   name: 'TreemapChart',
   slug: 'treemap-chart',
   description: 'Rectangles sized by value in a squarified layout: a tile with children opens into them as the tiles fly to their new places, a breadcrumb leads back up, and the tile under the pointer shows its share.',
-  controller: { create: 'createTreemapChart', from: '@uiverse/core/treemap-chart', types: ['TreemapNode'] },
+  controller: { create: 'createTreemapChart', from: '@uispace/core/treemap-chart', types: ['TreemapNode'] },
   props: [
     // Nodes: label and value, or label and children (nested to any depth); optional color.
     { name: 'data', type: 'TreemapNode[]', sync: 'setData' },

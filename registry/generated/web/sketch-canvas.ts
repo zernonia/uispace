@@ -1,8 +1,8 @@
 // Generated from registry/sketch-canvas/sketch-canvas.spec.mjs: edit the spec, then run `pnpm generate`.
 // Freehand drawing after react-sketch-canvas: pen, highlighter and eraser, colours and sizes, smoothed strokes that follow pen pressure, undo and redo, clear, and download as PNG.
-// <uv-sketch-canvas>: set `strokes`, `colors`, `sizes`, `background` as properties, listen for "change" (the event's detail).
-import { createSketchCanvas, type SketchStroke } from '@uiverse/core/sketch-canvas'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-sketch-canvas>: set `strokes`, `colors`, `sizes`, `background` as properties, listen for "change" (the event's detail).
+import { createSketchCanvas, type SketchStroke } from '@uispace/core/sketch-canvas'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 
 export class SketchCanvasElement extends HTMLElement {
 
@@ -342,6 +342,6 @@ export class SketchCanvasElement extends HTMLElement {
   }
 }
 
-export function defineSketchCanvas(tag = 'uv-sketch-canvas') {
+export function defineSketchCanvas(tag = 'us-sketch-canvas') {
   if (!customElements.get(tag)) customElements.define(tag, SketchCanvasElement)
 }

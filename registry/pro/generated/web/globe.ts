@@ -1,8 +1,8 @@
 // Generated from registry/pro/globe/globe.spec.mjs: edit the spec, then run `pnpm generate`.
 // A WebGL globe of dots that turns on its own; drag to spin it and it keeps your spin before easing back.
-// <uv-globe>: set `color`, `speed` as properties, listen for  (the event's detail).
-import { createGlobe } from '@uiverse/pro/globe'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-globe>: set `color`, `speed` as properties, listen for  (the event's detail).
+import { createGlobe } from '@uispace/pro/globe'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 
 export class GlobeElement extends HTMLElement {
 
@@ -60,6 +60,6 @@ export class GlobeElement extends HTMLElement {
   }
 }
 
-export function defineGlobe(tag = 'uv-globe') {
+export function defineGlobe(tag = 'us-globe') {
   if (!customElements.get(tag)) customElements.define(tag, GlobeElement)
 }

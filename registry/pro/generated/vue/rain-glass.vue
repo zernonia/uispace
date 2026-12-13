@@ -2,7 +2,7 @@
 // Generated from registry/pro/rain-glass/rain-glass.spec.mjs: edit the spec, then run `pnpm generate`.
 // Raindrops sliding down a misted window over blurred city lights; the pointer wipes the mist away.
 import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
-import { createRainGlass } from '@uiverse/pro/rain-glass'
+import { createRainGlass } from '@uispace/pro/rain-glass'
 
 const props = defineProps<{ colors?: string[]; speed?: number }>()
 defineSlots<{ default?(props: {  }): unknown }>()

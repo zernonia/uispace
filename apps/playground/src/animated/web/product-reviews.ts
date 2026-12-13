@@ -6,7 +6,7 @@ import { reviewItems } from '../items'
 export function mount(root: HTMLElement) {
   defineProductReviews()
 
-  const el = document.createElement('uv-product-reviews') as ProductReviewsElement
+  const el = document.createElement('us-product-reviews') as ProductReviewsElement
   const apply = () => {
     el.heading = 'What people say'
     el.subheading = 'Tap a row of stars to read just those.'

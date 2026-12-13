@@ -7,7 +7,7 @@ export default defineComponent({
   slug: 'bento-product',
   block: 'Features',
   description: 'A bento of product moments: each card carries a fragment of real interface — a number counting up, bars growing, a command palette typing, a list and a feed filling in — as the grid scrolls into view.',
-  controller: { create: 'createBentoProduct', from: '@uiverse/core/blocks/bento-product', types: ['BentoCard'] },
+  controller: { create: 'createBentoProduct', from: '@uispace/core/blocks/bento-product', types: ['BentoCard'] },
   props: [
     { name: 'eyebrow', type: 'string', sync: 'setEyebrow', optional: true },
     { name: 'title', type: 'string', sync: 'setTitle' },

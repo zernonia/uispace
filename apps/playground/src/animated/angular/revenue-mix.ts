@@ -8,7 +8,7 @@ import { mixViews } from '../items'
   selector: 'demo-revenue-mix',
   imports: [RevenueMix],
   template: `
-    <uv-revenue-mix [heading]="'Where the money comes from'" [subheading]="'Switch between products and regions.'" [views]="mixViews" (viewChange)="onViewChange($event)"></uv-revenue-mix>
+    <us-revenue-mix [heading]="'Where the money comes from'" [subheading]="'Switch between products and regions.'" [views]="mixViews" (viewChange)="onViewChange($event)"></us-revenue-mix>
   `,
 })
 export class Example {

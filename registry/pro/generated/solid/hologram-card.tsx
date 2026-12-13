@@ -2,7 +2,7 @@
 // A floating holographic card with foil, scanlines and glitches; it tilts toward the pointer.
 import { createEffect, createSignal, onSettled } from 'solid-js'
 import type { JSX } from '@solidjs/web'
-import { createHologramCard } from '@uiverse/pro/hologram-card'
+import { createHologramCard } from '@uispace/pro/hologram-card'
 
 export interface HologramCardProps {
   colors?: string[]

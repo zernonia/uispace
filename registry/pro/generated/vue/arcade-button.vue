@@ -2,7 +2,7 @@
 // Generated from registry/pro/arcade-button/arcade-button.spec.mjs: edit the spec, then run `pnpm generate`.
 // A big glossy arcade button in a metal bezel that lifts toward the pointer, sinks on a click and sends a ring of light across the floor.
 import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
-import { createArcadeButton } from '@uiverse/pro/arcade-button'
+import { createArcadeButton } from '@uispace/pro/arcade-button'
 
 const props = defineProps<{ colors?: string[]; speed?: number }>()
 defineSlots<{ default?(props: {  }): unknown }>()

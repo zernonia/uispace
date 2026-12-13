@@ -1,5 +1,5 @@
-/* uiverse scenes: the shapes of the open WebGL and Three.js components. Layered with the theme (@layer uiverse). */
-@layer uiverse {
+/* uispace scenes: the shapes of the open WebGL and Three.js components. Layered with the theme (@layer uispace). */
+@layer uispace {
   [data-slot="aurora"] {
     position: relative;
     isolation: isolate;

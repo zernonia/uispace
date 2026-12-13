@@ -5,7 +5,7 @@ export default defineComponent({
   slug: 'pricing-slider',
   block: 'Pricing',
   description: 'Usage-based pricing: drag the slider to your volume and the price counts to match.',
-  controller: { create: 'createPricingSlider', from: '@uiverse/core/blocks/pricing-slider', types: ['PriceStop'] },
+  controller: { create: 'createPricingSlider', from: '@uispace/core/blocks/pricing-slider', types: ['PriceStop'] },
   props: [
     { name: 'title', type: 'string', sync: 'setTitle' },
     { name: 'subtitle', type: 'string', sync: 'setSubtitle', optional: true },

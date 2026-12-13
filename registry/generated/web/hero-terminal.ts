@@ -1,8 +1,8 @@
 // Generated from registry/hero-terminal/hero-terminal.spec.mjs: edit the spec, then run `pnpm generate`.
 // A hero with a terminal: the install command types itself out as the section comes into view, and a button copies it.
-// <uv-hero-terminal>: set `badge`, `title`, `subtitle`, `command`, `primary` as properties, listen for "copy", "start" (the event's detail).
-import { createHeroTerminal } from '@uiverse/core/blocks/hero-terminal'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-hero-terminal>: set `badge`, `title`, `subtitle`, `command`, `primary` as properties, listen for "copy", "start" (the event's detail).
+import { createHeroTerminal } from '@uispace/core/blocks/hero-terminal'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 
 export class HeroTerminalElement extends HTMLElement {
 
@@ -218,6 +218,6 @@ export class HeroTerminalElement extends HTMLElement {
   }
 }
 
-export function defineHeroTerminal(tag = 'uv-hero-terminal') {
+export function defineHeroTerminal(tag = 'us-hero-terminal') {
   if (!customElements.get(tag)) customElements.define(tag, HeroTerminalElement)
 }

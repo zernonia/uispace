@@ -2,7 +2,7 @@
   // Generated from registry/pricing-single/pricing-single.spec.mjs: edit the spec, then run `pnpm generate`.
   // One plan priced per seat: a monthly or yearly switch, a seat stepper and a total that follows, with what is included ticking in.
   import { onMount, untrack } from 'svelte'
-  import { createPricingSingle } from '@uiverse/core/blocks/pricing-single'
+  import { createPricingSingle } from '@uispace/core/blocks/pricing-single'
 
   let { plan, text, monthly, yearly, currency, features, minSeats, onchoose }: {
     plan: string

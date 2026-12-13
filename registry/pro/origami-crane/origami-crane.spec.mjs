@@ -4,7 +4,7 @@ export default defineComponent({
   name: 'OrigamiCrane',
   slug: 'origami-crane',
   description: 'A folded paper crane gliding in slow circles against a paper sky; the pointer tilts its flight and holding makes it climb.',
-  controller: { create: 'createOrigamiCrane', from: '@uiverse/pro/origami-crane', types: [] },
+  controller: { create: 'createOrigamiCrane', from: '@uispace/pro/origami-crane', types: [] },
   props: [
     // Up to three CSS colours; default the theme's primary and two partners.
     { name: 'colors', type: 'string[]', sync: 'setColors', optional: true },

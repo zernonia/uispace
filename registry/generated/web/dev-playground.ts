@@ -1,8 +1,8 @@
 // Generated from registry/dev-playground/dev-playground.spec.mjs: edit the spec, then run `pnpm generate`.
 // A code playground: the file beside a terminal; Run plays the output into the terminal.
-// <uv-dev-playground>: set `heading`, `subheading`, `code`, `filename`, `output` as properties, listen for "run" (the event's detail).
-import { createDevPlayground, type TerminalLine } from '@uiverse/core/blocks/dev-playground'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-dev-playground>: set `heading`, `subheading`, `code`, `filename`, `output` as properties, listen for "run" (the event's detail).
+import { createDevPlayground, type TerminalLine } from '@uispace/core/blocks/dev-playground'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 import { defineCodeBlock } from './code-block'
 import { defineTerminal } from './terminal'
 
@@ -104,7 +104,7 @@ export class DevPlaygroundElement extends HTMLElement {
     n12.append(n13)
     n9.append(n12)
     n8.append(n9)
-    const n14 = document.createElement('uv-code-block') as any
+    const n14 = document.createElement('us-code-block') as any
     n8.append(n14)
     n7.append(n8)
     const n15 = document.createElement('article')
@@ -117,7 +117,7 @@ export class DevPlaygroundElement extends HTMLElement {
     n17.append(n18)
     n16.append(n17)
     n15.append(n16)
-    const n19 = document.createElement('uv-terminal') as any
+    const n19 = document.createElement('us-terminal') as any
     n19.heading = "zsh — playground"
     n15.append(n19)
     const n20 = document.createComment('if')
@@ -156,6 +156,6 @@ export class DevPlaygroundElement extends HTMLElement {
   }
 }
 
-export function defineDevPlayground(tag = 'uv-dev-playground') {
+export function defineDevPlayground(tag = 'us-dev-playground') {
   if (!customElements.get(tag)) customElements.define(tag, DevPlaygroundElement)
 }

@@ -2,7 +2,7 @@
 // Generated from registry/data-table/data-table.spec.mjs: edit the spec, then run `pnpm generate`.
 // A table sortable by any column (again to reverse, again to clear); rows glide to their new places.
 import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
-import { createDataTable, type TableColumn, type TableRow } from '@uiverse/core/data-table'
+import { createDataTable, type TableColumn, type TableRow } from '@uispace/core/data-table'
 
 const props = defineProps<{ columns: TableColumn[]; rows: TableRow[] }>()
 const emit = defineEmits<{ sort: [event: { key: string | null; direction: 'ascending' | 'descending' | null }] }>()

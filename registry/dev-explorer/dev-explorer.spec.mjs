@@ -9,7 +9,7 @@ export default defineComponent({
   slug: 'dev-explorer',
   block: 'Developer',
   description: 'A code explorer: a file tree beside the open file, with its path as a breadcrumb.',
-  controller: { create: 'createDevExplorer', from: '@uiverse/core/blocks/dev-explorer', types: ['FileNode'] },
+  controller: { create: 'createDevExplorer', from: '@uispace/core/blocks/dev-explorer', types: ['FileNode'] },
   props: [
     { name: 'heading', type: 'string', sync: 'setHeading', optional: true },
     { name: 'subheading', type: 'string', sync: 'setSubheading', optional: true },

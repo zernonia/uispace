@@ -1,11 +1,11 @@
 import { Component } from '@angular/core'
-import { Navbar } from './components/uiverse/navbar'
-import { HeroCentered } from './components/uiverse/hero-centered'
-import { StatsCounters } from './components/uiverse/stats-counters'
-import { TeamGrid } from './components/uiverse/team-grid'
-import { LogosCycle } from './components/uiverse/logos-cycle'
-import { ContactForm } from './components/uiverse/contact-form'
-import { FooterColumns } from './components/uiverse/footer-columns'
+import { Navbar } from './components/uispace/navbar'
+import { HeroCentered } from './components/uispace/hero-centered'
+import { StatsCounters } from './components/uispace/stats-counters'
+import { TeamGrid } from './components/uispace/team-grid'
+import { LogosCycle } from './components/uispace/logos-cycle'
+import { ContactForm } from './components/uispace/contact-form'
+import { FooterColumns } from './components/uispace/footer-columns'
 import { clients, contact, footer, nav, numbers, team, themeStyle } from './content'
 
 // Company and team: Fieldnote, a small research studio: an editorial about page in serif type and forest green, with the numbers that count up, the four people, the clients and a way to write to them.
@@ -13,14 +13,14 @@ import { clients, contact, footer, nav, numbers, team, themeStyle } from './cont
   selector: 'app-company',
   imports: [Navbar, HeroCentered, StatsCounters, TeamGrid, LogosCycle, ContactForm, FooterColumns],
   template: `
-    <main data-template="company" data-uv-scheme="light" [attr.style]="themeStyle">
-      <div data-slot="template-section"><uv-navbar [brand]="'Fieldnote'" [links]="nav" [value]="'about'" [cta]="'Start a project'"></uv-navbar></div>
-      <div data-slot="template-section"><uv-hero-centered [badge]="'Taking two projects for spring'" [title]="'We go and ask the people you are building for'" [subtitle]="'Fieldnote is a four-person research studio. We sit with your users, in their kitchens and clinics and depots, and come back with what to build next.'" [primary]="'Start a project'" [secondary]="'Read our method'"></uv-hero-centered></div>
-      <div data-slot="template-section"><uv-stats-counters [heading]="'Twelve years of fieldwork'" [subtitle]="'Small numbers on purpose: we take six projects a year.'" [items]="numbers"></uv-stats-counters></div>
-      <div data-slot="template-section"><uv-team-grid [title]="'The whole studio'" [subtitle]="'No juniors on your project and nobody you won’t meet.'" [members]="team"></uv-team-grid></div>
-      <div data-slot="template-section"><uv-logos-cycle [heading]="'Recent fieldwork for'" [logos]="clients"></uv-logos-cycle></div>
-      <div data-slot="template-section"><uv-contact-form [title]="'Tell us what you’re trying to learn'" [subtitle]="'A paragraph is plenty. Imogen reads every message herself.'" [details]="contact"></uv-contact-form></div>
-      <div data-slot="template-section"><uv-footer-columns [brand]="'Fieldnote'" [tagline]="'Research studio, London and anywhere with a train station.'" [columns]="footer" [legal]="'© 2026 Fieldnote Research Ltd.'"></uv-footer-columns></div>
+    <main data-template="company" data-us-scheme="light" [attr.style]="themeStyle">
+      <div data-slot="template-section"><us-navbar [brand]="'Fieldnote'" [links]="nav" [value]="'about'" [cta]="'Start a project'"></us-navbar></div>
+      <div data-slot="template-section"><us-hero-centered [badge]="'Taking two projects for spring'" [title]="'We go and ask the people you are building for'" [subtitle]="'Fieldnote is a four-person research studio. We sit with your users, in their kitchens and clinics and depots, and come back with what to build next.'" [primary]="'Start a project'" [secondary]="'Read our method'"></us-hero-centered></div>
+      <div data-slot="template-section"><us-stats-counters [heading]="'Twelve years of fieldwork'" [subtitle]="'Small numbers on purpose: we take six projects a year.'" [items]="numbers"></us-stats-counters></div>
+      <div data-slot="template-section"><us-team-grid [title]="'The whole studio'" [subtitle]="'No juniors on your project and nobody you won’t meet.'" [members]="team"></us-team-grid></div>
+      <div data-slot="template-section"><us-logos-cycle [heading]="'Recent fieldwork for'" [logos]="clients"></us-logos-cycle></div>
+      <div data-slot="template-section"><us-contact-form [title]="'Tell us what you’re trying to learn'" [subtitle]="'A paragraph is plenty. Imogen reads every message herself.'" [details]="contact"></us-contact-form></div>
+      <div data-slot="template-section"><us-footer-columns [brand]="'Fieldnote'" [tagline]="'Research studio, London and anywhere with a train station.'" [columns]="footer" [legal]="'© 2026 Fieldnote Research Ltd.'"></us-footer-columns></div>
     </main>
   `,
 })

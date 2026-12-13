@@ -2,7 +2,7 @@
 // Generated from registry/file-upload/file-upload.spec.mjs: edit the spec, then run `pnpm generate`.
 // A drop zone that lifts and glows as files are dragged over it; each dropped or chosen file uploads with its own progress bar and ends in a tick.
 import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
-import { createFileUpload } from '@uiverse/core/file-upload'
+import { createFileUpload } from '@uispace/core/file-upload'
 
 const props = defineProps<{ accept?: string; maxMb?: number; hint?: string }>()
 const emit = defineEmits<{ upload: [event: { name: string }] }>()

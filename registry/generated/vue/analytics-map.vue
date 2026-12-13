@@ -2,7 +2,7 @@
 // Generated from registry/analytics-map/analytics-map.spec.mjs: edit the spec, then run `pnpm generate`.
 // Live visitors on a dot map of the world, with headline figures, the top countries and the split by device; while live, a visitor arrives every few seconds and lights up where they are.
 import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
-import { createAnalyticsMap, type MapPoint, type GeoInput, type BarListItem, type DonutDatum, type VisitorFigure } from '@uiverse/core/blocks/analytics-map'
+import { createAnalyticsMap, type MapPoint, type GeoInput, type BarListItem, type DonutDatum, type VisitorFigure } from '@uispace/core/blocks/analytics-map'
 import StatCard from './stat-card.vue'
 import DotMap from './dot-map.vue'
 import BarList from './bar-list.vue'

@@ -2,7 +2,7 @@
   // Generated from registry/ai-research/ai-research.spec.mjs: edit the spec, then run `pnpm generate`.
   // Research with an assistant: ask, watch the reasoning stream, then read the answer and its sources.
   import { onMount, untrack } from 'svelte'
-  import { createAiResearch, type Source, type PromptModel } from '@uiverse/core/blocks/ai-research'
+  import { createAiResearch, type Source, type PromptModel } from '@uispace/core/blocks/ai-research'
   import PromptInput from './prompt-input.svelte'
   import Reasoning from './reasoning.svelte'
   import Sources from './sources.svelte'

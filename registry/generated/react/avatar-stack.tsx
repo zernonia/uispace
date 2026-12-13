@@ -2,7 +2,7 @@
 // Generated from registry/avatar-stack/avatar-stack.spec.mjs: edit the spec, then run `pnpm generate`.
 // Overlapping avatars that fan out on hover, with a count for the rest.
 import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties } from 'react'
-import { createAvatarStack, type Avatar } from '@uiverse/core/avatar-stack'
+import { createAvatarStack, type Avatar } from '@uispace/core/avatar-stack'
 
 export interface AvatarStackProps {
   items: Avatar[]

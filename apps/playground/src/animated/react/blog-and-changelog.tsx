@@ -12,7 +12,7 @@ import { footer, nav, posts, releases, theme } from '../template-content/blog-an
 export function Example() {
   return (
     <div data-slot="template-page">
-      <main data-template="blog-and-changelog" data-uv-scheme="dark" data-template-look="guides" style={theme as CSSProperties}>
+      <main data-template="blog-and-changelog" data-us-scheme="dark" data-template-look="guides" style={theme as CSSProperties}>
         <div data-slot="template-section"><Navbar brand={'Sidequest'} links={nav} value={'blog'} cta={'Open the editor'} /></div>
         <div data-slot="template-section"><BlogGrid title={'Notes from the editor'} subtitle={'How we build Sidequest, and what our community builds with it.'} posts={posts} /></div>
         <div data-slot="template-section"><ChangelogTimeline title={'Changelog'} subtitle={'Every release since the rewrite. Subscribe below to get them by email.'} items={releases} /></div>

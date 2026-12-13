@@ -6,5 +6,5 @@ import VoxelText from '@registry-pro/vue/voxel-text.vue'
 </script>
 
 <template>
-  <VoxelText :text="'uiverse'" :colors="['#22d3ee', '#a78bfa', '#f472b6']" />
+  <VoxelText :text="'uispace'" :colors="['#22d3ee', '#a78bfa', '#f472b6']" />
 </template>

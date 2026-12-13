@@ -1,8 +1,8 @@
 // Generated from registry/spotlight/spotlight.spec.mjs: edit the spec, then run `pnpm generate`.
 // A grid of cards a soft light follows across, lighting borders and surfaces as it passes.
-// <uv-spotlight>: set `items` as properties, listen for  (the event's detail).
-import { createSpotlight, type SpotlightItem } from '@uiverse/core/spotlight'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-spotlight>: set `items` as properties, listen for  (the event's detail).
+import { createSpotlight, type SpotlightItem } from '@uispace/core/spotlight'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 
 export class SpotlightElement extends HTMLElement {
 
@@ -76,6 +76,6 @@ export class SpotlightElement extends HTMLElement {
   }
 }
 
-export function defineSpotlight(tag = 'uv-spotlight') {
+export function defineSpotlight(tag = 'us-spotlight') {
   if (!customElements.get(tag)) customElements.define(tag, SpotlightElement)
 }

@@ -5,7 +5,7 @@ import { visitors, shuffle } from '../items'
 export function mount(root: HTMLElement) {
   defineLineChart()
   let data = visitors
-  const el = document.createElement('uv-line-chart') as LineChartElement
+  const el = document.createElement('us-line-chart') as LineChartElement
   const apply = () => {
     el.data = data
     el.format = { notation: 'compact' }

@@ -3,14 +3,14 @@
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { createApiExplorer, type Endpoint } from '@uiverse/core/blocks/api-explorer'
+import { createApiExplorer, type Endpoint } from '@uispace/core/blocks/api-explorer'
 import { NativeSelect } from './native-select'
 import { Spinner } from './spinner'
 import { CodeBlock } from './code-block'
 import { JsonViewer } from './json-viewer'
 
 @Component({
-  selector: 'uv-api-explorer',
+  selector: 'us-api-explorer',
   imports: [NgTemplateOutlet, NativeSelect, Spinner, CodeBlock, JsonViewer],
   host: { style: 'display: contents' },
   template: `
@@ -22,19 +22,19 @@ import { JsonViewer } from './json-viewer'
         </header>
       }
       <div data-slot="api-explorer-bar">
-        <uv-native-select [options]="state().options" [value]="state().id" (valueChange)="controller.pick($event.value)"></uv-native-select>
+        <us-native-select [options]="state().options" [value]="state().id" (valueChange)="controller.pick($event.value)"></us-native-select>
         <button type="button" data-slot="button" [disabled]="state().loading" (click)="controller.send()">
           @if (state().loading) {
-            <uv-spinner size="sm" label="Sending"></uv-spinner>
+            <us-spinner size="sm" label="Sending"></us-spinner>
           }
           Send
         </button>
         <span data-slot="block-note" aria-live="polite">{{ state().status }}</span>
       </div>
       <div data-slot="api-explorer-grid">
-        <uv-code-block filename="request.sh" [code]="state().code"></uv-code-block>
+        <us-code-block filename="request.sh" [code]="state().code"></us-code-block>
         @if (state().sent) {
-          <uv-json-viewer label="response" [data]="state().response" [expand]="2"></uv-json-viewer>
+          <us-json-viewer label="response" [data]="state().response" [expand]="2"></us-json-viewer>
         } @else {
           <p data-slot="api-explorer-empty">{{ state().label }} — press Send to see the response.</p>
         }

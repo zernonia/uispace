@@ -6,7 +6,7 @@ import { shoeColors, cart } from '../items'
 export function mount(root: HTMLElement) {
   defineShopCart()
 
-  const el = document.createElement('uv-shop-cart') as ShopCartElement
+  const el = document.createElement('us-shop-cart') as ShopCartElement
   const apply = () => {
     el.heading = 'Shop'
     el.subheading = 'Pick a colour and size, add it, check out.'

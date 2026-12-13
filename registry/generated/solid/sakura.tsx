@@ -2,7 +2,7 @@
 // Cherry blossom petals tumbling down through soft light; the pointer’s breeze blows them aside and a click sends a gust.
 import { createEffect, createSignal, onSettled } from 'solid-js'
 import type { JSX } from '@solidjs/web'
-import { createSakura } from '@uiverse/scenes/sakura'
+import { createSakura } from '@uispace/scenes/sakura'
 
 export interface SakuraProps {
   colors?: string[]

@@ -2,7 +2,7 @@
 // A honeycomb lighting up in slow waves; cells glow near the pointer and a click sends a shockwave.
 import { createEffect, createSignal, onSettled } from 'solid-js'
 import type { JSX } from '@solidjs/web'
-import { createHexGrid } from '@uiverse/pro/hex-grid'
+import { createHexGrid } from '@uispace/pro/hex-grid'
 
 export interface HexGridProps {
   colors?: string[]

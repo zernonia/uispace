@@ -7,7 +7,7 @@ import { services } from '../items'
   selector: 'demo-uptime-bars',
   imports: [UptimeBars],
   template: `
-    <uv-uptime-bars [services]="services"></uv-uptime-bars>
+    <us-uptime-bars [services]="services"></us-uptime-bars>
   `,
 })
 export class Example {

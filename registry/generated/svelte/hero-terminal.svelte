@@ -2,7 +2,7 @@
   // Generated from registry/hero-terminal/hero-terminal.spec.mjs: edit the spec, then run `pnpm generate`.
   // A hero with a terminal: the install command types itself out as the section comes into view, and a button copies it.
   import { onMount, untrack } from 'svelte'
-  import { createHeroTerminal } from '@uiverse/core/blocks/hero-terminal'
+  import { createHeroTerminal } from '@uispace/core/blocks/hero-terminal'
 
   let { badge, title, subtitle, command, primary, oncopy, onstart }: {
     badge?: string

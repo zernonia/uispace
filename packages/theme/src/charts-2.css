@@ -1,20 +1,20 @@
 /* Charts, set two: treemap, sunburst, composed, waterfall, candlestick, box plot, pyramid and
    range area. Same surface, ticks and tooltip look as charts.css; series colours from
-   --uv-chart-1 … 6, rises in --uv-chart-5 and falls in --uv-chart-3. */
-@layer uiverse {
+   --us-chart-1 … 6, rises in --us-chart-5 and falls in --us-chart-3. */
+@layer uispace {
   :where([data-slot="treemap-chart"], [data-slot="sunburst-chart"], [data-slot="composed-chart"], [data-slot="waterfall-chart"], [data-slot="candlestick-chart"], [data-slot="box-plot-chart"], [data-slot="pyramid-chart"], [data-slot="range-area-chart"]) {
-    --uv-chart-pad: 22px;
-    --uv-up: var(--uv-chart-5);
-    --uv-down: var(--uv-chart-3);
+    --us-chart-pad: 22px;
+    --us-up: var(--us-chart-5);
+    --us-down: var(--us-chart-3);
     position: relative;
     box-sizing: border-box;
     width: 40rem;
     max-width: 100%;
     margin: 0;
-    padding: var(--uv-chart-pad);
+    padding: var(--us-chart-pad);
     border-radius: calc(var(--ui-radius) + 10px);
-    background: var(--uv-chart-surface, var(--uv-raised));
-    box-shadow: var(--uv-chart-shadow, var(--uv-inset), var(--uv-shadow-md));
+    background: var(--us-chart-surface, var(--us-raised));
+    box-shadow: var(--us-chart-shadow, var(--us-inset), var(--us-shadow-md));
     color: var(--ui-foreground);
     font-size: 0.875rem;
 
@@ -27,11 +27,11 @@
 
   /* The charts with a y axis leave room for its labels. */
   :where([data-slot="composed-chart"], [data-slot="waterfall-chart"], [data-slot="box-plot-chart"], [data-slot="range-area-chart"]) {
-    padding: var(--uv-chart-pad) var(--uv-chart-pad) calc(var(--uv-chart-pad) - 6px) calc(48px + var(--uv-chart-pad));
+    padding: var(--us-chart-pad) var(--us-chart-pad) calc(var(--us-chart-pad) - 6px) calc(48px + var(--us-chart-pad));
   }
 
   [data-slot="candlestick-chart"] {
-    padding: var(--uv-chart-pad) calc(60px + var(--uv-chart-pad)) calc(var(--uv-chart-pad) - 6px) var(--uv-chart-pad);
+    padding: var(--us-chart-pad) calc(60px + var(--us-chart-pad)) calc(var(--us-chart-pad) - 6px) var(--us-chart-pad);
   }
 
   :where([data-slot="treemap-chart-plot"], [data-slot="composed-chart-plot"], [data-slot="waterfall-chart-plot"], [data-slot="candlestick-chart-plot"], [data-slot="box-plot-chart-plot"], [data-slot="pyramid-chart-plot"], [data-slot="range-area-chart-plot"]) {
@@ -40,7 +40,7 @@
 
     &:focus-visible {
       border-radius: 8px;
-      outline: 2px solid var(--uv-focus, var(--ui-primary));
+      outline: 2px solid var(--us-focus, var(--ui-primary));
       outline-offset: 4px;
     }
   }
@@ -70,13 +70,13 @@
     font-variant-numeric: tabular-nums;
     white-space: nowrap;
     pointer-events: none;
-    transition: top 500ms var(--uv-spring-snappy);
+    transition: top 500ms var(--us-spring-snappy);
 
     &::after {
       content: "";
       flex: 1;
       order: 1;
-      border-top: 1px dashed var(--uv-chart-grid);
+      border-top: 1px dashed var(--us-chart-grid);
     }
   }
 
@@ -101,11 +101,11 @@
     border-radius: 10px;
     background: var(--ui-foreground);
     color: var(--ui-background);
-    box-shadow: var(--uv-shadow-md);
+    box-shadow: var(--us-shadow-md);
     font-size: 0.75rem;
     white-space: nowrap;
     pointer-events: none;
-    animation: uv-chart-tip-in 160ms ease-out;
+    animation: us-chart-tip-in 160ms ease-out;
 
     & small {
       opacity: 0.72;
@@ -148,7 +148,7 @@
     top: 6px;
     left: var(--x);
     translate: 24px 0;
-    transition: left 220ms var(--uv-spring-snappy), translate 220ms var(--uv-spring-snappy);
+    transition: left 220ms var(--us-spring-snappy), translate 220ms var(--us-spring-snappy);
 
     &[data-side="left"] {
       translate: calc(-100% - 24px) 0;
@@ -206,7 +206,7 @@
     height: 10px;
     border-radius: 3px;
     background: var(--c);
-    transition: scale 300ms var(--uv-spring-bouncy), opacity 200ms ease;
+    transition: scale 300ms var(--us-spring-bouncy), opacity 200ms ease;
 
     [data-kind="line"] > & {
       width: 14px;
@@ -300,7 +300,7 @@
     gap: 1px;
     padding: 9px 10px;
     border: 0;
-    border: 1px solid var(--uv-chart-surface, var(--uv-raised));
+    border: 1px solid var(--us-chart-surface, var(--us-raised));
     border-radius: 0;
     /* A shade deeper in light mode so white labels keep 4.5:1 on the lighter palette tints. */
     background: light-dark(color-mix(in oklab, var(--c) 80%, black), var(--c));
@@ -309,7 +309,7 @@
     text-align: left;
     overflow: hidden;
     cursor: default;
-    transition: left 650ms var(--uv-spring-snappy), top 650ms var(--uv-spring-snappy), width 650ms var(--uv-spring-snappy), height 650ms var(--uv-spring-snappy), filter 200ms ease, opacity 200ms ease, scale 500ms var(--uv-spring-bouncy);
+    transition: left 650ms var(--us-spring-snappy), top 650ms var(--us-spring-snappy), width 650ms var(--us-spring-snappy), height 650ms var(--us-spring-snappy), filter 200ms ease, opacity 200ms ease, scale 500ms var(--us-spring-bouncy);
 
     [data-shown] & {
       @starting-style {
@@ -389,7 +389,7 @@
     translate: -50% -50%;
     min-width: 0;
     text-align: center;
-    transition: left 200ms var(--uv-spring-snappy), top 200ms var(--uv-spring-snappy);
+    transition: left 200ms var(--us-spring-snappy), top 200ms var(--us-spring-snappy);
 
     & b {
       font-size: 0.875rem;
@@ -423,10 +423,10 @@
 
   [data-slot="sunburst-chart-segment"] {
     fill: var(--c);
-    stroke: var(--uv-chart-surface, var(--uv-raised));
+    stroke: var(--us-chart-surface, var(--us-raised));
     stroke-width: 1.2;
     transform-origin: 100px 100px;
-    transition: opacity 220ms ease, scale 300ms var(--uv-spring-bouncy), filter 200ms ease;
+    transition: opacity 220ms ease, scale 300ms var(--us-spring-bouncy), filter 200ms ease;
 
     &[data-open] {
       cursor: zoom-in;
@@ -486,7 +486,7 @@
     }
 
     &:focus-visible {
-      outline: 2px solid var(--uv-focus, var(--ui-primary));
+      outline: 2px solid var(--us-focus, var(--ui-primary));
       outline-offset: 2px;
     }
   }
@@ -567,7 +567,7 @@
     transition: background 200ms ease;
 
     &[data-active] {
-      background: var(--uv-selected-bg);
+      background: var(--us-selected-bg);
     }
   }
 
@@ -583,7 +583,7 @@
     position: relative;
     flex: 1 1 0;
     min-width: 0;
-    transition: flex-grow 500ms var(--uv-spring-snappy), opacity 300ms ease;
+    transition: flex-grow 500ms var(--us-spring-snappy), opacity 300ms ease;
 
     &::before {
       content: "";
@@ -665,10 +665,10 @@
     width: 8px;
     height: 8px;
     translate: -50% -50%;
-    border: 2px solid var(--uv-chart-surface, var(--uv-raised));
+    border: 2px solid var(--us-chart-surface, var(--us-raised));
     border-radius: 50%;
     background: var(--c);
-    transition: scale 260ms var(--uv-spring-bouncy);
+    transition: scale 260ms var(--us-spring-bouncy);
 
     [data-dashed] & {
       display: none;
@@ -715,8 +715,8 @@
   }
 
   :where([data-slot="waterfall-chart-key"] > span, [data-slot="waterfall-chart-step"], [data-slot="waterfall-chart-tip"]) {
-    &[data-kind="up"] { --k: var(--uv-up); }
-    &[data-kind="down"] { --k: var(--uv-down); }
+    &[data-kind="up"] { --k: var(--us-up); }
+    &[data-kind="down"] { --k: var(--us-down); }
     &[data-kind="total"] { --k: var(--ui-primary); }
   }
 
@@ -759,7 +759,7 @@
     border-radius: 4px;
     background: var(--k);
     box-shadow: inset 0 1px 0 color-mix(in oklab, white 30%, transparent);
-    transition: top 700ms var(--uv-spring-bouncy), height 700ms var(--uv-spring-bouncy);
+    transition: top 700ms var(--us-spring-bouncy), height 700ms var(--us-spring-bouncy);
     transition-delay: calc(var(--i) * 70ms);
 
     [data-kind="total"] > & {
@@ -791,7 +791,7 @@
     right: -18%;
     top: var(--y);
     border-top: 1px dashed color-mix(in oklab, var(--ui-foreground) 35%, transparent);
-    transition: top 700ms var(--uv-spring-bouncy);
+    transition: top 700ms var(--us-spring-bouncy);
     transition-delay: calc(var(--i) * 70ms);
   }
 
@@ -810,13 +810,13 @@
   }
 
   [data-slot="candlestick-chart-candle"] {
-    --k: var(--uv-down);
+    --k: var(--us-down);
     position: relative;
     flex: 1;
     transition: opacity 200ms ease;
 
     &[data-up] {
-      --k: var(--uv-up);
+      --k: var(--us-up);
     }
 
     &[data-dim] {
@@ -832,7 +832,7 @@
     height: calc(var(--v) * 0.22);
     border-radius: 2px 2px 0 0;
     background: color-mix(in oklab, var(--k) 22%, transparent);
-    transition: height 700ms var(--uv-spring-snappy);
+    transition: height 700ms var(--us-spring-snappy);
     transition-delay: calc(var(--i) * 25ms);
   }
 
@@ -843,7 +843,7 @@
     top: var(--top);
     height: var(--h);
     background: var(--k);
-    transition: top 700ms var(--uv-spring-snappy), height 700ms var(--uv-spring-snappy);
+    transition: top 700ms var(--us-spring-snappy), height 700ms var(--us-spring-snappy);
     transition-delay: calc(var(--i) * 30ms);
   }
 
@@ -856,12 +856,12 @@
     height: var(--h);
     border-radius: 2px;
     background: var(--k);
-    transition: top 700ms var(--uv-spring-bouncy), height 700ms var(--uv-spring-bouncy), scale 240ms var(--uv-spring-bouncy);
+    transition: top 700ms var(--us-spring-bouncy), height 700ms var(--us-spring-bouncy), scale 240ms var(--us-spring-bouncy);
     transition-delay: calc(var(--i) * 30ms);
 
     [data-up] > & {
       border: 1.5px solid var(--k);
-      background: color-mix(in oklab, var(--k) 18%, var(--uv-chart-surface, var(--uv-raised)));
+      background: color-mix(in oklab, var(--k) 18%, var(--us-chart-surface, var(--us-raised)));
     }
 
     [data-active] > & {
@@ -883,7 +883,7 @@
     &::after {
       content: "";
       position: absolute;
-      transition: left 180ms var(--uv-spring-snappy), top 180ms var(--uv-spring-snappy);
+      transition: left 180ms var(--us-spring-snappy), top 180ms var(--us-spring-snappy);
     }
 
     &::before {
@@ -909,15 +909,15 @@
     translate: 0 -50%;
     padding: 2px 6px;
     border-radius: 5px;
-    background: var(--uv-down);
+    background: var(--us-down);
     color: white;
     font-size: 0.6875rem;
     font-weight: 600;
     font-variant-numeric: tabular-nums;
-    transition: top 180ms var(--uv-spring-snappy);
+    transition: top 180ms var(--us-spring-snappy);
 
     [data-up] > & {
-      background: var(--uv-up);
+      background: var(--us-up);
     }
   }
 
@@ -925,7 +925,7 @@
     top: 6px;
     left: var(--x);
     translate: 22px 0;
-    transition: left 180ms var(--uv-spring-snappy), translate 180ms var(--uv-spring-snappy);
+    transition: left 180ms var(--us-spring-snappy), translate 180ms var(--us-spring-snappy);
 
     [data-side="left"] > & {
       translate: calc(-100% - 22px) 0;
@@ -933,12 +933,12 @@
 
     & em {
       margin-top: 2px;
-      color: color-mix(in oklab, var(--uv-down) 55%, var(--ui-background));
+      color: color-mix(in oklab, var(--us-down) 55%, var(--ui-background));
       font-weight: 600;
       opacity: 1;
 
       [data-up] & {
-        color: color-mix(in oklab, var(--uv-up) 55%, var(--ui-background));
+        color: color-mix(in oklab, var(--us-up) 55%, var(--ui-background));
       }
     }
   }
@@ -969,7 +969,7 @@
     }
 
     & > span {
-      transition: top 750ms var(--uv-spring-bouncy), height 750ms var(--uv-spring-bouncy), bottom 750ms var(--uv-spring-bouncy);
+      transition: top 750ms var(--us-spring-bouncy), height 750ms var(--us-spring-bouncy), bottom 750ms var(--us-spring-bouncy);
       transition-delay: calc(var(--i) * 70ms);
     }
   }
@@ -1003,7 +1003,7 @@
     width: clamp(22px, 50%, 58px);
     border: 2px solid var(--c);
     border-radius: 6px;
-    background: color-mix(in oklab, var(--c) 22%, var(--uv-chart-surface, var(--uv-raised)));
+    background: color-mix(in oklab, var(--c) 22%, var(--us-chart-surface, var(--us-raised)));
   }
 
   [data-slot="box-plot-chart-median"] {
@@ -1026,7 +1026,7 @@
     translate: -50% -50%;
     border: 1.5px solid var(--c);
     border-radius: 50%;
-    background: var(--uv-chart-surface, var(--uv-raised));
+    background: var(--us-chart-surface, var(--us-raised));
   }
 
   [data-slot="box-plot-chart-caption"] {
@@ -1089,12 +1089,12 @@
     padding: 2px 0;
 
     &[data-side="left"] {
-      --c: var(--uv-chart-1);
+      --c: var(--us-chart-1);
       justify-content: flex-end;
     }
 
     &[data-side="right"] {
-      --c: var(--uv-chart-2);
+      --c: var(--us-chart-2);
     }
   }
 
@@ -1103,7 +1103,7 @@
     width: var(--w);
     height: 100%;
     background: var(--c);
-    transition: width 750ms var(--uv-spring-bouncy);
+    transition: width 750ms var(--us-spring-bouncy);
     transition-delay: calc(var(--i) * 35ms);
 
     [data-side="left"] > & {
@@ -1152,7 +1152,7 @@
     left: 50%;
     top: var(--y);
     translate: -50% calc(-100% - 16px);
-    transition: top 200ms var(--uv-spring-snappy);
+    transition: top 200ms var(--us-spring-snappy);
   }
 
   [data-slot="pyramid-chart-axis"] {
@@ -1198,24 +1198,24 @@
   }
 
   [data-slot="range-area-chart-band"] {
-    fill: color-mix(in oklab, var(--uv-chart-1) 20%, transparent);
+    fill: color-mix(in oklab, var(--us-chart-1) 20%, transparent);
   }
 
   [data-slot="range-area-chart-edge"] {
     fill: none;
-    stroke: color-mix(in oklab, var(--uv-chart-1) 55%, transparent);
+    stroke: color-mix(in oklab, var(--us-chart-1) 55%, transparent);
     stroke-width: 1.25;
     vector-effect: non-scaling-stroke;
   }
 
   [data-slot="range-area-chart-line"] {
     fill: none;
-    stroke: var(--uv-chart-1);
+    stroke: var(--us-chart-1);
     stroke-width: 2.75;
     stroke-linecap: round;
     stroke-linejoin: round;
     vector-effect: non-scaling-stroke;
-    filter: drop-shadow(0 4px 6px color-mix(in oklab, var(--uv-chart-1) 30%, transparent));
+    filter: drop-shadow(0 4px 6px color-mix(in oklab, var(--us-chart-1) 30%, transparent));
   }
 
   [data-slot="range-area-chart-cursor"] {
@@ -1230,7 +1230,7 @@
       bottom: 0;
       left: var(--x);
       border-left: 1px solid color-mix(in oklab, var(--ui-foreground) 22%, transparent);
-      transition: left 220ms var(--uv-spring-snappy);
+      transition: left 220ms var(--us-spring-snappy);
     }
   }
 
@@ -1241,10 +1241,10 @@
     height: calc(var(--lo) - var(--hi));
     width: 8px;
     translate: -50% 0;
-    border: 2px solid var(--uv-chart-1);
+    border: 2px solid var(--us-chart-1);
     border-radius: 6px;
-    background: color-mix(in oklab, var(--uv-chart-1) 30%, var(--uv-chart-surface, var(--uv-raised)));
-    transition: left 220ms var(--uv-spring-snappy), top 220ms var(--uv-spring-snappy), height 220ms var(--uv-spring-snappy);
+    background: color-mix(in oklab, var(--us-chart-1) 30%, var(--us-chart-surface, var(--us-raised)));
+    transition: left 220ms var(--us-spring-snappy), top 220ms var(--us-spring-snappy), height 220ms var(--us-spring-snappy);
   }
 
   [data-slot="range-area-chart-dot"] {
@@ -1254,18 +1254,18 @@
     width: 12px;
     height: 12px;
     translate: -50% -50%;
-    border: 2.5px solid var(--uv-chart-surface, var(--uv-raised));
+    border: 2.5px solid var(--us-chart-surface, var(--us-raised));
     border-radius: 50%;
-    background: var(--uv-chart-1);
-    box-shadow: 0 0 0 4px color-mix(in oklab, var(--uv-chart-1) 22%, transparent);
-    transition: left 220ms var(--uv-spring-snappy), top 220ms var(--uv-spring-snappy);
+    background: var(--us-chart-1);
+    box-shadow: 0 0 0 4px color-mix(in oklab, var(--us-chart-1) 22%, transparent);
+    transition: left 220ms var(--us-spring-snappy), top 220ms var(--us-spring-snappy);
   }
 
   [data-slot="range-area-chart-tip"] {
     top: 0;
     left: var(--x);
     translate: 18px 0;
-    transition: left 220ms var(--uv-spring-snappy), translate 220ms var(--uv-spring-snappy);
+    transition: left 220ms var(--us-spring-snappy), translate 220ms var(--us-spring-snappy);
 
     [data-side="left"] > & {
       translate: calc(-100% - 18px) 0;
@@ -1309,16 +1309,16 @@
 
   /* ---------------------------------------------------------------- brush area */
   [data-slot="brush-area-chart"] {
-    --uv-chart-pad: 22px;
+    --us-chart-pad: 22px;
     position: relative;
     box-sizing: border-box;
     width: 52rem;
     max-width: 100%;
     margin: 0;
-    padding: var(--uv-chart-pad) var(--uv-chart-pad) var(--uv-chart-pad) calc(44px + var(--uv-chart-pad));
+    padding: var(--us-chart-pad) var(--us-chart-pad) var(--us-chart-pad) calc(44px + var(--us-chart-pad));
     border-radius: calc(var(--ui-radius) + 10px);
-    background: var(--uv-chart-surface, var(--uv-raised));
-    box-shadow: var(--uv-chart-shadow, var(--uv-inset), var(--uv-shadow-md));
+    background: var(--us-chart-surface, var(--us-raised));
+    box-shadow: var(--us-chart-shadow, var(--us-inset), var(--us-shadow-md));
     color: var(--ui-foreground);
     font-size: 0.875rem;
     user-select: none;
@@ -1382,7 +1382,7 @@
 
     &:focus-visible {
       border-radius: 8px;
-      outline: 2px solid var(--uv-focus, var(--ui-primary));
+      outline: 2px solid var(--us-focus, var(--ui-primary));
       outline-offset: 4px;
     }
   }
@@ -1400,12 +1400,12 @@
     font-size: 0.6875rem;
     font-variant-numeric: tabular-nums;
     pointer-events: none;
-    transition: top 300ms var(--uv-spring-snappy);
+    transition: top 300ms var(--us-spring-snappy);
 
     &::after {
       content: "";
       flex: 1;
-      border-top: 1px dashed var(--uv-chart-grid);
+      border-top: 1px dashed var(--us-chart-grid);
     }
   }
 
@@ -1487,7 +1487,7 @@
     width: 9px;
     height: 9px;
     translate: -50% -50%;
-    border: 2px solid var(--uv-chart-surface, var(--uv-raised));
+    border: 2px solid var(--us-chart-surface, var(--us-raised));
     border-radius: 50%;
     background: var(--c);
   }
@@ -1505,7 +1505,7 @@
     border-radius: 10px;
     background: var(--ui-foreground);
     color: var(--ui-background);
-    box-shadow: var(--uv-shadow-md);
+    box-shadow: var(--us-shadow-md);
     font-size: 0.75rem;
     white-space: nowrap;
     pointer-events: none;
@@ -1596,7 +1596,7 @@
     border: 1.5px solid var(--ui-primary);
     border-radius: 8px;
     background: color-mix(in oklab, var(--ui-primary) 12%, transparent);
-    box-shadow: 0 0 0 100vmax color-mix(in oklab, var(--uv-chart-surface, var(--uv-raised)) 45%, transparent);
+    box-shadow: 0 0 0 100vmax color-mix(in oklab, var(--us-chart-surface, var(--us-raised)) 45%, transparent);
     clip-path: inset(-2px -100vmax);
     cursor: grab;
     outline: none;
@@ -1608,7 +1608,7 @@
     }
 
     &:focus-visible {
-      outline: 2px solid var(--uv-focus, var(--ui-primary));
+      outline: 2px solid var(--us-focus, var(--ui-primary));
       outline-offset: 2px;
     }
   }
@@ -1625,10 +1625,10 @@
     translate: -50% -50%;
     border-radius: 4px;
     background: var(--ui-primary);
-    box-shadow: var(--uv-shadow-sm);
+    box-shadow: var(--us-shadow-sm);
     cursor: ew-resize;
     outline: none;
-    transition: scale 200ms var(--uv-spring-bouncy);
+    transition: scale 200ms var(--us-spring-bouncy);
 
     &::after {
       content: "";
@@ -1652,7 +1652,7 @@
     }
 
     &:focus-visible {
-      outline: 2px solid var(--uv-focus, var(--ui-primary));
+      outline: 2px solid var(--us-focus, var(--ui-primary));
       outline-offset: 2px;
     }
   }

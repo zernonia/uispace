@@ -6,7 +6,7 @@ import { Plasma } from '@registry-pro/angular/plasma'
   selector: 'demo-plasma--colors',
   imports: [Plasma],
   template: `
-    <uv-plasma [colors]="['#22d3ee', '#a78bfa', '#f472b6']"><strong class="pro-label">Stir the plasma</strong></uv-plasma>
+    <us-plasma [colors]="['#22d3ee', '#a78bfa', '#f472b6']"><strong class="pro-label">Stir the plasma</strong></us-plasma>
   `,
 })
 export class Example {

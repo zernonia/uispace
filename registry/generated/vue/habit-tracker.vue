@@ -2,7 +2,7 @@
 // Generated from registry/habit-tracker/habit-tracker.spec.mjs: edit the spec, then run `pnpm generate`.
 // Habits for the week: tick each day, see streaks, the week’s ring and a trend per habit.
 import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
-import { createHabitTracker, type Habit } from '@uiverse/core/blocks/habit-tracker'
+import { createHabitTracker, type Habit } from '@uispace/core/blocks/habit-tracker'
 import ProgressRing from './progress-ring.vue'
 import Sparkline from './sparkline.vue'
 

@@ -8,7 +8,7 @@ import { notices } from '../items'
   selector: 'demo-notification-list',
   imports: [NotificationList],
   template: `
-    <uv-notification-list [items]="notices" (open)="onOpen($event)" (dismiss)="onDismiss($event)"></uv-notification-list>
+    <us-notification-list [items]="notices" (open)="onOpen($event)" (dismiss)="onDismiss($event)"></us-notification-list>
   `,
 })
 export class Example {

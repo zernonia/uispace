@@ -4,7 +4,7 @@ export default defineComponent({
   name: 'StatCard',
   slug: 'stat-card',
   description: 'A stat card: a figure, its change against the last period coloured by whether up is good, and a sparkline that draws itself in.',
-  controller: { create: 'createStatCard', from: '@uiverse/core/stat-card', types: [] },
+  controller: { create: 'createStatCard', from: '@uispace/core/stat-card', types: [] },
   props: [
     { name: 'label', type: 'string', sync: 'setLabel' },
     { name: 'value', type: 'number', sync: 'setValue' },

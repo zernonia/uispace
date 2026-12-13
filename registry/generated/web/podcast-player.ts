@@ -1,8 +1,8 @@
 // Generated from registry/podcast-player/podcast-player.spec.mjs: edit the spec, then run `pnpm generate`.
 // A podcast player: the episode playing with its art and player, and the episodes to pick from.
-// <uv-podcast-player>: set `heading`, `subheading`, `show`, `src`, `episodes`, `current` as properties, listen for "pick" (the event's detail).
-import { createPodcastPlayer, type PlayerEpisode } from '@uiverse/core/blocks/podcast-player'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-podcast-player>: set `heading`, `subheading`, `show`, `src`, `episodes`, `current` as properties, listen for "pick" (the event's detail).
+import { createPodcastPlayer, type PlayerEpisode } from '@uispace/core/blocks/podcast-player'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 import { defineAudioPlayer } from './audio-player'
 
 export class PodcastPlayerElement extends HTMLElement {
@@ -129,7 +129,7 @@ export class PodcastPlayerElement extends HTMLElement {
     n20.append(n21)
     n15.append(n20)
     n8.append(n15)
-    const n22 = document.createElement('uv-audio-player') as any
+    const n22 = document.createElement('us-audio-player') as any
     n22.addEventListener('playchange', (ev: Event) => { const $event = (ev as CustomEvent).detail; controller.playing($event.playing) })
     n8.append(n22)
     n7.append(n8)
@@ -203,6 +203,6 @@ export class PodcastPlayerElement extends HTMLElement {
   }
 }
 
-export function definePodcastPlayer(tag = 'uv-podcast-player') {
+export function definePodcastPlayer(tag = 'us-podcast-player') {
   if (!customElements.get(tag)) customElements.define(tag, PodcastPlayerElement)
 }

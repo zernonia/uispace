@@ -9,5 +9,5 @@ const log = useLog()
 </script>
 
 <template>
-  <BlogFeatured :heading="'The uiverse journal'" :subheading="'Field notes on motion design, physics and shipping one library to six frameworks.'" :posts="featuredPosts" @open="(e) => log(`Opened ${e.id}`)" />
+  <BlogFeatured :heading="'The uispace journal'" :subheading="'Field notes on motion design, physics and shipping one library to six frameworks.'" :posts="featuredPosts" @open="(e) => log(`Opened ${e.id}`)" />
 </template>

@@ -14,7 +14,7 @@
 </script>
 
 <div data-slot="template-page">
-  <main data-template="photography" data-uv-scheme="dark" style={themeStyle}>
+  <main data-template="photography" data-us-scheme="dark" style={themeStyle}>
     <div data-slot="template-section"><Navbar brand={'Afterlight'} links={nav} value={'stories'} cta={'Shop prints'} /></div>
     <div data-slot="template-section" data-backdrop="horizon-sun">
       <HorizonSun speed={0.5} />

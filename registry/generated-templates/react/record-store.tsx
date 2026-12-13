@@ -1,20 +1,20 @@
 import type { CSSProperties } from 'react'
-import { Navbar } from './components/uiverse/navbar'
-import { HeroRotating } from './components/uiverse/hero-rotating'
-import { ProductGrid } from './components/uiverse/product-grid'
-import { PodcastEpisodes } from './components/uiverse/podcast-episodes'
-import { EventsList } from './components/uiverse/events-list'
-import { CtaBanner } from './components/uiverse/cta-banner'
-import { TestimonialsMarquee } from './components/uiverse/testimonials-marquee'
-import { FooterNewsletter } from './components/uiverse/footer-newsletter'
-import { DitherGradient } from './components/uiverse-pro/dither-gradient'
-import { VinylPlayer } from './components/uiverse-pro/vinyl-player'
+import { Navbar } from './components/uispace/navbar'
+import { HeroRotating } from './components/uispace/hero-rotating'
+import { ProductGrid } from './components/uispace/product-grid'
+import { PodcastEpisodes } from './components/uispace/podcast-episodes'
+import { EventsList } from './components/uispace/events-list'
+import { CtaBanner } from './components/uispace/cta-banner'
+import { TestimonialsMarquee } from './components/uispace/testimonials-marquee'
+import { FooterNewsletter } from './components/uispace/footer-newsletter'
+import { DitherGradient } from './components/uispace-pro/dither-gradient'
+import { VinylPlayer } from './components/uispace-pro/vinyl-player'
 import { footer, gigs, nav, records, sessions, voices, words, theme } from './content'
 
 // Record store: Groove, an independent record shop: a dithered gradient behind a rotating genre, the new arrivals, Sunday listening sessions, in-store gigs, a banner with a record spinning behind it and the regulars.
 export function RecordStorePage() {
   return (
-    <main data-template="record-store" data-uv-scheme="dark" style={theme as CSSProperties}>
+    <main data-template="record-store" data-us-scheme="dark" style={theme as CSSProperties}>
       <div data-slot="template-section"><Navbar brand={'Groove'} links={nav} value={'records'} cta={'Sell us records'} /></div>
       <div data-slot="template-section" data-backdrop="dither-gradient">
         <DitherGradient speed={0.5} />

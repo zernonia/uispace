@@ -4,7 +4,7 @@ export default defineComponent({
   name: 'ProductCard',
   slug: 'product-card',
   description: 'A product card: choosing a colour slides the picture to it, sizes are chips, the heart pops when saved, and Add to cart turns into a tick.',
-  controller: { create: 'createProductCard', from: '@uiverse/core/product-card', types: ['ProductColor'] },
+  controller: { create: 'createProductCard', from: '@uispace/core/product-card', types: ['ProductColor'] },
   props: [
     { name: 'name', type: 'string', sync: 'setName' },
     { name: 'price', type: 'number', sync: 'setPrice' },

@@ -2,7 +2,7 @@
   // Generated from registry/tour/tour.spec.mjs: edit the spec, then run `pnpm generate`.
   // A guided walk through an interface: a spotlight glides from target to target with a card explaining each.
   import { onMount, untrack, type Snippet } from 'svelte'
-  import { createTour, type TourStep } from '@uiverse/core/tour'
+  import { createTour, type TourStep } from '@uispace/core/tour'
 
   let { steps, onfinish, children }: {
     steps: TourStep[]

@@ -4,7 +4,7 @@ export default defineComponent({
   name: 'IsometricCity',
   slug: 'isometric-city',
   description: 'A block of towers whose windows light up at dusk, turning slowly; the pointer turns it and a click sends a wave of lights.',
-  controller: { create: 'createIsometricCity', from: '@uiverse/pro/isometric-city', types: [] },
+  controller: { create: 'createIsometricCity', from: '@uispace/pro/isometric-city', types: [] },
   props: [
     // Up to three CSS colours; default the theme's primary and two partners.
     { name: 'colors', type: 'string[]', sync: 'setColors', optional: true },

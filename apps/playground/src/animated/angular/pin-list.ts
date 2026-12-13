@@ -8,7 +8,7 @@ import { pinItems } from '../items'
   selector: 'demo-pin-list',
   imports: [PinList],
   template: `
-    <uv-pin-list [items]="pinItems" (pinChange)="onPinChange($event)"></uv-pin-list>
+    <us-pin-list [items]="pinItems" (pinChange)="onPinChange($event)"></us-pin-list>
   `,
 })
 export class Example {

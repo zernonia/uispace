@@ -1,8 +1,8 @@
 // Generated from registry/animated-tooltip/animated-tooltip.spec.mjs: edit the spec, then run `pnpm generate`.
 // A row of avatars; hovering one springs up a name card that swings with the pointer like it hangs from a thread.
-// <uv-animated-tooltip>: set `items` as properties, listen for  (the event's detail).
-import { createAnimatedTooltip, type TooltipPerson } from '@uiverse/core/animated-tooltip'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-animated-tooltip>: set `items` as properties, listen for  (the event's detail).
+import { createAnimatedTooltip, type TooltipPerson } from '@uispace/core/animated-tooltip'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 
 export class AnimatedTooltipElement extends HTMLElement {
 
@@ -108,6 +108,6 @@ export class AnimatedTooltipElement extends HTMLElement {
   }
 }
 
-export function defineAnimatedTooltip(tag = 'uv-animated-tooltip') {
+export function defineAnimatedTooltip(tag = 'us-animated-tooltip') {
   if (!customElements.get(tag)) customElements.define(tag, AnimatedTooltipElement)
 }

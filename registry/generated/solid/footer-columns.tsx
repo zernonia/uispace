@@ -2,7 +2,7 @@
 // A footer with the brand and a line about it, columns of links, and a bottom row with the legal line and social links.
 import { createEffect, createSignal, For, onSettled } from 'solid-js'
 import type { JSX } from '@solidjs/web'
-import { createFooterColumns, type FooterColumn } from '@uiverse/core/blocks/footer-columns'
+import { createFooterColumns, type FooterColumn } from '@uispace/core/blocks/footer-columns'
 
 export interface FooterColumnsProps {
   brand: string

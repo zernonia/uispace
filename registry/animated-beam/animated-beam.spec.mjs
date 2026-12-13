@@ -4,7 +4,7 @@ export default defineComponent({
   name: 'AnimatedBeam',
   slug: 'animated-beam',
   description: 'Sources, a hub and targets joined by curved paths that pulses of light run along, for “how it connects” diagrams.',
-  controller: { create: 'createAnimatedBeam', from: '@uiverse/core/animated-beam', types: ['BeamNode'] },
+  controller: { create: 'createAnimatedBeam', from: '@uispace/core/animated-beam', types: ['BeamNode'] },
   props: [
     { name: 'from', type: 'BeamNode[]', sync: 'setFrom' },
     { name: 'to', type: 'BeamNode[]', sync: 'setTo' },
@@ -35,5 +35,5 @@ export default defineComponent({
       ])),
     ]),
   ]),
-  demo: { imports: ['beamFrom', 'beamTo'], props: { from: 'beamFrom', to: 'beamTo', hub: "'uiverse'" } },
+  demo: { imports: ['beamFrom', 'beamTo'], props: { from: 'beamFrom', to: 'beamTo', hub: "'uispace'" } },
 })

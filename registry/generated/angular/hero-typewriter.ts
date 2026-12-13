@@ -3,24 +3,24 @@
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { createHeroTypewriter } from '@uiverse/core/blocks/hero-typewriter'
+import { createHeroTypewriter } from '@uispace/core/blocks/hero-typewriter'
 import { ScrambleText } from './scramble-text'
 import { Typewriter } from './typewriter'
 import { Marquee } from './marquee'
 
 @Component({
-  selector: 'uv-hero-typewriter',
+  selector: 'us-hero-typewriter',
   imports: [NgTemplateOutlet, ScrambleText, Typewriter, Marquee],
   host: { style: 'display: contents' },
   template: `
     <section data-slot="hero-typewriter" data-block [attr.data-visible]="state().visible ? '' : undefined">
       <p data-slot="hero-typewriter-badge">
-        <uv-scramble-text [text]="state().badge"></uv-scramble-text>
+        <us-scramble-text [text]="state().badge"></us-scramble-text>
       </p>
       <h1>
         {{ state().lead }}
 
-        <uv-typewriter [words]="state().words"></uv-typewriter>
+        <us-typewriter [words]="state().words"></us-typewriter>
       </h1>
       @if (state().subheading) {
         <p data-slot="hero-typewriter-sub">{{ state().subheading }}</p>
@@ -30,7 +30,7 @@ import { Marquee } from './marquee'
         <button type="button" data-slot="button" data-variant="outline" (click)="controller.action('secondary')">{{ state().secondary }}</button>
       </div>
       @if (state().logos.length) {
-        <uv-marquee [items]="state().logos"></uv-marquee>
+        <us-marquee [items]="state().logos"></us-marquee>
       }
     </section>
   `,

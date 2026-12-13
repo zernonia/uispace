@@ -6,7 +6,7 @@ import { worldLand, liveVisitors, visitorCountries, visitorDevices, visitorFigur
 export function mount(root: HTMLElement) {
   defineAnalyticsMap()
 
-  const el = document.createElement('uv-analytics-map') as AnalyticsMapElement
+  const el = document.createElement('us-analytics-map') as AnalyticsMapElement
   const apply = () => {
     el.heading = 'Who’s on the site'
     el.subheading = 'Live visitors, where they are and what they use.'

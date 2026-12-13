@@ -2,7 +2,7 @@
 // A week strip: step a week at a time with the days sliding across, pick a day; today is marked.
 import { createEffect, createSignal, For, onSettled } from 'solid-js'
 import type { JSX } from '@solidjs/web'
-import { createMiniCalendar } from '@uiverse/core/mini-calendar'
+import { createMiniCalendar } from '@uispace/core/mini-calendar'
 
 export interface MiniCalendarProps {
   value?: string

@@ -1,8 +1,8 @@
 // Generated from registry/cta-countdown/cta-countdown.spec.mjs: edit the spec, then run `pnpm generate`.
 // A launch countdown whose digits roll as they change, with a button; when the time comes it turns into a "we’re live" line.
-// <uv-cta-countdown>: set `title`, `subtitle`, `until`, `button`, `live` as properties, listen for "action" (the event's detail).
-import { createCtaCountdown } from '@uiverse/core/blocks/cta-countdown'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-cta-countdown>: set `title`, `subtitle`, `until`, `button`, `live` as properties, listen for "action" (the event's detail).
+import { createCtaCountdown } from '@uispace/core/blocks/cta-countdown'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 
 export class CtaCountdownElement extends HTMLElement {
 
@@ -164,6 +164,6 @@ export class CtaCountdownElement extends HTMLElement {
   }
 }
 
-export function defineCtaCountdown(tag = 'uv-cta-countdown') {
+export function defineCtaCountdown(tag = 'us-cta-countdown') {
   if (!customElements.get(tag)) customElements.define(tag, CtaCountdownElement)
 }

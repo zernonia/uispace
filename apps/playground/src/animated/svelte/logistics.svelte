@@ -16,7 +16,7 @@
 </script>
 
 <div data-slot="template-page">
-  <main data-template="logistics" data-uv-scheme="dark" data-template-look="guides" style={themeStyle}>
+  <main data-template="logistics" data-us-scheme="dark" data-template-look="guides" style={themeStyle}>
     <div data-slot="template-section"><NavbarMega brand={'Meridian'} menus={menus} links={['Pricing', 'Track']} cta={'Get a quote'} /></div>
     <div data-slot="template-section" data-backdrop="globe">
       <Globe speed={0.5} />

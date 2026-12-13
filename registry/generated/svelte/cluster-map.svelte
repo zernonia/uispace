@@ -2,7 +2,7 @@
   // Generated from registry/cluster-map/cluster-map.spec.mjs: edit the spec, then run `pnpm generate`.
   // Thousands of points on a street map, gathered into counted bubbles that split apart as you zoom: click a bubble to zoom to where it splits, click a point for its card; points are coloured by value in three steps.
   import { onMount, untrack } from 'svelte'
-  import { createClusterMap, type MapPoint, type LngLat, type MapInstance } from '@uiverse/core/cluster-map'
+  import { createClusterMap, type MapPoint, type LngLat, type MapInstance } from '@uispace/core/cluster-map'
 
   let { points, center, zoom, radius, label, format, mapStyle, onselect, onviewportchange, onmapload }: {
     points: MapPoint[]

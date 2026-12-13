@@ -6,7 +6,7 @@ import { Ferrofluid } from '@registry-pro/angular/ferrofluid'
   selector: 'demo-ferrofluid',
   imports: [Ferrofluid],
   template: `
-    <uv-ferrofluid><strong class="pro-label">Bring the magnet</strong></uv-ferrofluid>
+    <us-ferrofluid><strong class="pro-label">Bring the magnet</strong></us-ferrofluid>
   `,
 })
 export class Example {

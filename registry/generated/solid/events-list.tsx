@@ -2,7 +2,7 @@
 // Upcoming events by month with date tiles; chips filter online from in person, and RSVP turns to Going while the seats left count down.
 import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
 import type { JSX } from '@solidjs/web'
-import { createEventsList, type EventItem } from '@uiverse/core/blocks/events-list'
+import { createEventsList, type EventItem } from '@uispace/core/blocks/events-list'
 
 export interface EventsListProps {
   heading: string

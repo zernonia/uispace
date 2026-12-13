@@ -2,7 +2,7 @@
 // Generated from registry/pyramid-chart/pyramid-chart.spec.mjs: edit the spec, then run `pnpm generate`.
 // Two sides compared row by row on one scale, like a population pyramid: bars grow out from a centre column of labels, the row under the pointer lights with both values and the gap, and a side heading toggles it.
 import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
-import { createPyramidChart, type PyramidRow } from '@uiverse/core/pyramid-chart'
+import { createPyramidChart, type PyramidRow } from '@uispace/core/pyramid-chart'
 
 const props = defineProps<{ data: PyramidRow[]; left?: string; right?: string; format?: Intl.NumberFormatOptions }>()
 

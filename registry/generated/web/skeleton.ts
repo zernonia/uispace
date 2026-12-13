@@ -1,8 +1,8 @@
 // Generated from registry/skeleton/skeleton.spec.mjs: edit the spec, then run `pnpm generate`.
 // A shimmering placeholder shaped like what is loading; the real content fades in when it arrives.
-// <uv-skeleton>: set `loading`, `lines`, `avatar` as properties, listen for  (the event's detail); children fill the content.
-import { createSkeleton } from '@uiverse/core/skeleton'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-skeleton>: set `loading`, `lines`, `avatar` as properties, listen for  (the event's detail); children fill the content.
+import { createSkeleton } from '@uispace/core/skeleton'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 
 export class SkeletonElement extends HTMLElement {
 
@@ -116,6 +116,6 @@ export class SkeletonElement extends HTMLElement {
   }
 }
 
-export function defineSkeleton(tag = 'uv-skeleton') {
+export function defineSkeleton(tag = 'us-skeleton') {
   if (!customElements.get(tag)) customElements.define(tag, SkeletonElement)
 }

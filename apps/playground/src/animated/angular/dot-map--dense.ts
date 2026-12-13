@@ -9,7 +9,7 @@ import { worldLand, liveVisitors, visit, wholeNumber } from '../items'
   template: `
     <div class="demo-scene scene-map scene-map-wide">
       <div data-slot="stack">
-        <uv-dot-map [geo]="worldLand" [points]="points()" [label]="'Visitors right now'" [format]="wholeNumber" [spacing]="6" [top]="3"></uv-dot-map>
+        <us-dot-map [geo]="worldLand" [points]="points()" [label]="'Visitors right now'" [format]="wholeNumber" [spacing]="6" [top]="3"></us-dot-map>
         <div data-slot="controls"><button type="button" (click)="points.set(visit(points()))">New visitor</button></div>
       </div>
     </div>

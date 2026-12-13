@@ -2,7 +2,7 @@
   // Generated from registry/pro/voronoi/voronoi.spec.mjs: edit the spec, then run `pnpm generate`.
   // Living cells with glowing seams; the cell under the pointer lights up, holding makes them shiver.
   import { onMount, untrack, type Snippet } from 'svelte'
-  import { createVoronoi } from '@uiverse/pro/voronoi'
+  import { createVoronoi } from '@uispace/pro/voronoi'
 
   let { colors, speed, children }: {
     colors?: string[]

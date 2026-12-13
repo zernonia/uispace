@@ -1,5 +1,5 @@
-/* uiverse theme: UI SDK's structural stylesheet underneath, the uiverse look on top. */
-@layer uiverse-helpers, ui-sdk, uiverse;
+/* uispace theme: UI SDK's structural stylesheet underneath, the uispace look on top. */
+@layer uispace-helpers, ui-sdk, uispace;
 @import "@ui-sdk/core/web.css";
 @import "./tokens.css";
 @import "./controls.css";

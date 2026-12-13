@@ -10,7 +10,7 @@ export type EdgeHealth = 'up' | 'degraded' | 'down'
 export interface EdgeRegion { id: string; label: string; lng: number; lat: number; health: EdgeHealth; latency: number; uptime: number; days?: Day[] }
 type Options = { heading?: string; subheading?: string; regions: EdgeRegion[]; selected?: string; onSelect?: (e: { id: string }) => void }
 
-const TONE: Record<EdgeHealth, string> = { up: 'var(--uv-ink-ok)', degraded: 'var(--uv-ink-warn)', down: 'var(--uv-ink-danger)' }
+const TONE: Record<EdgeHealth, string> = { up: 'var(--us-ink-ok)', degraded: 'var(--us-ink-warn)', down: 'var(--us-ink-danger)' }
 const WORD: Record<EdgeHealth, string> = { up: 'Operational', degraded: 'Degraded', down: 'Down' }
 const STATUS: Record<EdgeHealth, 'online' | 'degraded' | 'offline'> = { up: 'online', degraded: 'degraded', down: 'offline' }
 

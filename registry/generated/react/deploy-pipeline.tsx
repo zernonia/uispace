@@ -2,7 +2,7 @@
 // Generated from registry/deploy-pipeline/deploy-pipeline.spec.mjs: edit the spec, then run `pnpm generate`.
 // A deploy pipeline whose stages run one after another, each with a spinner and a clock and the connector filling as it finishes; a failed stage can be retried.
 import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties } from 'react'
-import { createDeployPipeline, type Stage } from '@uiverse/core/deploy-pipeline'
+import { createDeployPipeline, type Stage } from '@uispace/core/deploy-pipeline'
 
 export interface DeployPipelineProps {
   stages: Stage[]

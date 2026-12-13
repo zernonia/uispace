@@ -8,7 +8,7 @@ import { plans } from '../items'
   selector: 'demo-pricing-toggle',
   imports: [PricingToggle],
   template: `
-    <uv-pricing-toggle [title]="'Simple pricing'" [subtitle]="'Start free. Upgrade when your team grows.'" [plans]="plans" (select)="onSelect($event)"></uv-pricing-toggle>
+    <us-pricing-toggle [title]="'Simple pricing'" [subtitle]="'Start free. Upgrade when your team grows.'" [plans]="plans" (select)="onSelect($event)"></us-pricing-toggle>
   `,
 })
 export class Example {

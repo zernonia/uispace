@@ -3,10 +3,10 @@
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { createEmojiPicker, type EmojiCategory } from '@uiverse/core/emoji-picker'
+import { createEmojiPicker, type EmojiCategory } from '@uispace/core/emoji-picker'
 
 @Component({
-  selector: 'uv-emoji-picker',
+  selector: 'us-emoji-picker',
   imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `

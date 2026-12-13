@@ -6,9 +6,9 @@ import { boardPeople } from '../items'
 export function mount(root: HTMLElement) {
   defineLaunchCountdown()
 
-  const el = document.createElement('uv-launch-countdown') as LaunchCountdownElement
+  const el = document.createElement('us-launch-countdown') as LaunchCountdownElement
   const apply = () => {
-    el.heading = 'uiverse 1.0 lands soon'
+    el.heading = 'uispace 1.0 lands soon'
     el.subheading = 'Be first to know.'
     el.days = 3
     el.people = boardPeople

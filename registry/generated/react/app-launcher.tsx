@@ -2,7 +2,7 @@
 // Generated from registry/app-launcher/app-launcher.spec.mjs: edit the spec, then run `pnpm generate`.
 // A desktop: apps in a dock open their window, and a radial menu holds quick actions.
 import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties } from 'react'
-import { createAppLauncher, type DockItem, type RadialItem } from '@uiverse/core/blocks/app-launcher'
+import { createAppLauncher, type DockItem, type RadialItem } from '@uispace/core/blocks/app-launcher'
 import { RadialMenu } from './radial-menu'
 import { Dock } from './dock'
 

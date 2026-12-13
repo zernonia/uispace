@@ -14,7 +14,7 @@ import { examples, footer, nav, perks, popular, reviews, versus, ways, theme } f
 
 <template>
   <div data-slot="template-page">
-    <main data-template="city-rentals" data-uv-scheme="dark" :style="theme">
+    <main data-template="city-rentals" data-us-scheme="dark" :style="theme">
       <div data-slot="template-section"><Navbar :brand="'Skyline'" :links="nav" :value="'rent'" :cta="'List a home'" /></div>
       <div data-slot="template-section" data-backdrop="isometric-city">
         <IsometricCity :speed="0.6" />

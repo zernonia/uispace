@@ -1,7 +1,7 @@
 // Afterlight: a landscape photographer's portfolio. Replace the stories and the prints.
-import type { FeaturedPost } from '@uiverse/core/blocks/blog-featured'
-import type { BentoTile } from '@uiverse/core/blocks/features-bento'
-import type { ContactWay } from '@uiverse/core/blocks/contact-split'
+import type { FeaturedPost } from '@uispace/core/blocks/blog-featured'
+import type { BentoTile } from '@uispace/core/blocks/features-bento'
+import type { ContactWay } from '@uispace/core/blocks/contact-split'
 // Photos are from Unsplash (images.unsplash.com); swap in your own.
 const photo = (id: string, w: number, h: number) => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}&h=${h}&q=75`
 

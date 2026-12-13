@@ -1,8 +1,8 @@
 // Generated from registry/halftone/halftone.spec.mjs: edit the spec, then run `pnpm generate`.
 // Print-style dots whose size follows a slow gradient and swells into a lens around the pointer.
-// <uv-halftone>: set `color` as properties, listen for  (the event's detail); children fill the content.
-import { createHalftone } from '@uiverse/scenes/halftone'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-halftone>: set `color` as properties, listen for  (the event's detail); children fill the content.
+import { createHalftone } from '@uispace/scenes/halftone'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 
 export class HalftoneElement extends HTMLElement {
 
@@ -65,6 +65,6 @@ export class HalftoneElement extends HTMLElement {
   }
 }
 
-export function defineHalftone(tag = 'uv-halftone') {
+export function defineHalftone(tag = 'us-halftone') {
   if (!customElements.get(tag)) customElements.define(tag, HalftoneElement)
 }

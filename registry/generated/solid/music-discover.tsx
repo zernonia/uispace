@@ -2,7 +2,7 @@
 // Discover music: swipe albums right to keep them, left to skip; kept ones pile up in a list you can pin.
 import { createEffect, createSignal, onSettled, Show } from 'solid-js'
 import type { JSX } from '@solidjs/web'
-import { createMusicDiscover, type SwipeDeckItem } from '@uiverse/core/blocks/music-discover'
+import { createMusicDiscover, type SwipeDeckItem } from '@uispace/core/blocks/music-discover'
 import { SwipeDeck } from './swipe-deck'
 import { PinList } from './pin-list'
 

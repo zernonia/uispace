@@ -4,7 +4,7 @@ export default defineComponent({
   name: 'BlackHole',
   slug: 'black-hole',
   description: 'A black hole whose accretion disk bends over and under its shadow; the pointer tilts the view, holding feeds it.',
-  controller: { create: 'createBlackHole', from: '@uiverse/pro/black-hole', types: [] },
+  controller: { create: 'createBlackHole', from: '@uispace/pro/black-hole', types: [] },
   props: [
     // Up to three CSS colours; default the theme's primary and two partners.
     { name: 'colors', type: 'string[]', sync: 'setColors', optional: true },

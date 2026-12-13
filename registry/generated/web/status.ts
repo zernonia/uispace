@@ -1,8 +1,8 @@
 // Generated from registry/status/status.spec.mjs: edit the spec, then run `pnpm generate`.
 // A live dot and label for operational, degraded, down and maintenance states.
-// <uv-status>: set `status`, `label` as properties, listen for  (the event's detail).
-import { createStatus, type StatusKind } from '@uiverse/core/status'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-status>: set `status`, `label` as properties, listen for  (the event's detail).
+import { createStatus, type StatusKind } from '@uispace/core/status'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 
 export class StatusElement extends HTMLElement {
 
@@ -65,6 +65,6 @@ export class StatusElement extends HTMLElement {
   }
 }
 
-export function defineStatus(tag = 'uv-status') {
+export function defineStatus(tag = 'us-status') {
   if (!customElements.get(tag)) customElements.define(tag, StatusElement)
 }

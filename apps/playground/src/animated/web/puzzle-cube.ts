@@ -4,7 +4,7 @@ import { definePuzzleCube, type PuzzleCubeElement } from '@registry-pro/web/puzz
 export function mount(root: HTMLElement) {
   definePuzzleCube()
 
-  const el = document.createElement('uv-puzzle-cube') as PuzzleCubeElement
+  const el = document.createElement('us-puzzle-cube') as PuzzleCubeElement
   el.innerHTML = "<strong class=\"pro-label\">Twist it</strong>"
   const apply = () => {
     // no props

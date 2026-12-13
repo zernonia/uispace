@@ -1,8 +1,8 @@
 // Generated from registry/sources/sources.spec.mjs: edit the spec, then run `pnpm generate`.
 // The links an AI answer drew on, folded into “Used 4 sources” with a stack of site badges; they slide in when opened.
-// <uv-sources>: set `items`, `open` as properties, listen for  (the event's detail).
-import { createSources, type Source } from '@uiverse/core/sources'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-sources>: set `items`, `open` as properties, listen for  (the event's detail).
+import { createSources, type Source } from '@uispace/core/sources'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 
 export class SourcesElement extends HTMLElement {
 
@@ -132,6 +132,6 @@ export class SourcesElement extends HTMLElement {
   }
 }
 
-export function defineSources(tag = 'uv-sources') {
+export function defineSources(tag = 'us-sources') {
   if (!customElements.get(tag)) customElements.define(tag, SourcesElement)
 }

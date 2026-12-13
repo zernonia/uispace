@@ -2,7 +2,7 @@
 // Generated from registry/kanban/kanban.spec.mjs: edit the spec, then run `pnpm generate`.
 // Columns of cards you drag within and between columns; the others make room with a spring. Space and arrows work too.
 import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
-import { createKanban, type KanbanColumn, type KanbanCard } from '@uiverse/core/kanban'
+import { createKanban, type KanbanColumn, type KanbanCard } from '@uispace/core/kanban'
 
 const props = defineProps<{ columns: KanbanColumn[] }>()
 const emit = defineEmits<{ move: [event: { card: KanbanCard; from: string; to: string; index: number }] }>()

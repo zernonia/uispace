@@ -1,8 +1,8 @@
 // Generated from registry/magnetic/magnetic.spec.mjs: edit the spec, then run `pnpm generate`.
 // Whatever you put inside leans toward a nearby pointer and springs back when it leaves.
-// <uv-magnetic>: set `strength` as properties, listen for  (the event's detail); children fill the content.
-import { createMagnetic } from '@uiverse/core/magnetic'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-magnetic>: set `strength` as properties, listen for  (the event's detail); children fill the content.
+import { createMagnetic } from '@uispace/core/magnetic'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 
 export class MagneticElement extends HTMLElement {
 
@@ -61,6 +61,6 @@ export class MagneticElement extends HTMLElement {
   }
 }
 
-export function defineMagnetic(tag = 'uv-magnetic') {
+export function defineMagnetic(tag = 'us-magnetic') {
   if (!customElements.get(tag)) customElements.define(tag, MagneticElement)
 }

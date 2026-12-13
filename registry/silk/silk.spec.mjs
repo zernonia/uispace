@@ -4,7 +4,7 @@ export default defineComponent({
   name: 'Silk',
   slug: 'silk',
   description: 'A sheet of silk rippling in slow folds with a sliding sheen; the pointer dents it, holding sends a wave.',
-  controller: { create: 'createSilk', from: '@uiverse/scenes/silk', types: [] },
+  controller: { create: 'createSilk', from: '@uispace/scenes/silk', types: [] },
   props: [
     // Up to three CSS colours; default the theme's primary and two partners.
     { name: 'colors', type: 'string[]', sync: 'setColors', optional: true },

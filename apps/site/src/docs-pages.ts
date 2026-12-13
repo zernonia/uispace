@@ -8,8 +8,8 @@ import { PRO } from '../flags.mjs'
 import changelogData from '../data/changelog.json'
 import springs from '../data/springs.json'
 
-const SITE = 'https://uiverse.zernonia.workers.dev'
-const REPO = 'https://github.com/zernonia/uiverse'
+const SITE = 'https://uispace.dev'
+const REPO = 'https://github.com/zernonia/uispace'
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
 export const FW: [string, string, string][] = [
   ['react', 'React', '#58c4dc'], ['vue', 'Vue', '#42b883'], ['svelte', 'Svelte', '#ff3e00'],
@@ -45,27 +45,27 @@ export function introduction(catalog: Entry[]) {
   const diagram = `<figure class="doc-figure dp-arch" aria-label="One spec becomes a component in six frameworks">
     <div class="dp-arch-col">
       <div class="dp-box">${icon('braces')}<b>One spec</b><small>template, props, events, slots</small></div>
-      <div class="dp-box accent">${icon('command')}<b>@uiverse/core</b><small>behaviour, springs, gestures, keyboard</small></div>
+      <div class="dp-box accent">${icon('command')}<b>@uispace/core</b><small>behaviour, springs, gestures, keyboard</small></div>
     </div>
     <div class="dp-arch-fan" aria-hidden="true">${FW.map(() => '<i></i>').join('')}</div>
     <ul class="dp-arch-fws">${FW.map(([id, name, c]) => `<li style="--fw:${c}"><span class="fw-logo" style="--fw:${c}">${fwMark(id)}</span>${name}</li>`).join('')}</ul>
     <div class="dp-arch-fan out" aria-hidden="true">${FW.map(() => '<i></i>').join('')}</div>
     <div class="dp-arch-col">
-      <div class="dp-box">${icon('palette')}<b>@uiverse/theme</b><small>one stylesheet for all six</small></div>
+      <div class="dp-box">${icon('palette')}<b>@uispace/theme</b><small>one stylesheet for all six</small></div>
       <div class="dp-box">${icon('browse')}<b>Your app</b><small>the same component, the same motion</small></div>
     </div>
-    <figcaption>Each component is written once, as a spec and a controller in <code>@uiverse/core</code>. The framework files are generated from the spec and only mount it, so a fix or a new prop lands in all six at once.</figcaption>
+    <figcaption>Each component is written once, as a spec and a controller in <code>@uispace/core</code>. The framework files are generated from the spec and only mount it, so a fix or a new prop lands in all six at once.</figcaption>
   </figure>`
   const ideas: [IconName, string, string][] = [
     ['file', 'Open code', 'A component is a file in your project, not a black box in node_modules. Change its markup, its parts, its props: it is yours. Only the behaviour comes from a package, so fixes still reach you.'],
-    ['command', 'One behaviour, six frameworks', 'Drag physics, keyboard maps, timers and state live in a framework-free controller in @uiverse/core. React, Vue, Svelte, Solid, Angular and Web Components only render it, so all six act alike.'],
+    ['command', 'One behaviour, six frameworks', 'Drag physics, keyboard maps, timers and state live in a framework-free controller in @uispace/core. React, Vue, Svelte, Solid, Angular and Web Components only render it, so all six act alike.'],
     ['animated', 'Motion first, never in the way', 'Every animation runs on three springs tuned once in the theme. Under reduced motion they finish at once and nothing loops.'],
     ['palette', 'Good defaults, easy to change', 'Components look right alone and together. Colours, radius and motion are CSS variables, every part has a data-slot, and the theme sits in a cascade layer so your CSS wins.'],
     ['registry', 'Easy to get', 'A shadcn registry, plain JSON for every framework, and an MCP server: install from the CLI, from your agent or by hand.'],
     ['a11y', 'Accessible, and checked', 'Roles, labels and keyboard maps come with each component; every one is tested with a real mouse and keyboard in all six frameworks and audited with axe in light and dark.'],
   ]
   return `<div class="page doc dp">
-    ${head('Introduction', `uiverse is a library of ${catalog.length} components, blocks and page templates that look and move the same in React, Vue, Svelte, Solid, Angular and Web Components. Copy one into your project and it is yours.`)}
+    ${head('Introduction', `uispace is a library of ${catalog.length} components, blocks and page templates that look and move the same in React, Vue, Svelte, Solid, Angular and Web Components. Copy one into your project and it is yours.`)}
     ${diagram}
     <h2 class="doc-h2">${icon('browse')}What's inside</h2>
     <div class="dp-kinds">${kinds}</div>
@@ -73,7 +73,7 @@ export function introduction(catalog: Entry[]) {
     <div class="dp-ideas">${ideas.map(([i, t, d]) => `<div class="dp-idea"><span class="dp-idea-icon">${icon(i)}</span><b>${t}</b><p>${d}</p></div>`).join('')}</div>
     <h2 class="doc-h2">${icon('docs')}Start here</h2>
     ${next([
-      ['Installation', '/installation/', 'install', 'Add uiverse with the shadcn CLI or by hand'],
+      ['Installation', '/installation/', 'install', 'Add uispace with the shadcn CLI or by hand'],
       ['Themes and modes', '/themes/', 'palette', 'Light, dark and your own colours and motion'],
       ['Using with AI', '/ai/', 'sparkles', 'Let your agent find and add components'],
       ['Utilities', '/utilities/', 'utils', 'useMagicKeys, useSpring and 17 more'],
@@ -91,9 +91,9 @@ function springPath(stops: number[], w = 220, h = 90) {
 }
 
 export function themes() {
-  // The same small card, once in each scheme: data-uv-scheme pins the tokens to one scheme.
-  const sample = (scheme: 'light' | 'dark') => `<div class="dp-sample" data-uv-scheme="${scheme}">
-    <div class="dp-sample-head"><span class="dp-sample-dot"></span><b>${scheme === 'light' ? 'Light' : 'Dark'}</b><code>data-uv-scheme="${scheme}"</code></div>
+  // The same small card, once in each scheme: data-us-scheme pins the tokens to one scheme.
+  const sample = (scheme: 'light' | 'dark') => `<div class="dp-sample" data-us-scheme="${scheme}">
+    <div class="dp-sample-head"><span class="dp-sample-dot"></span><b>${scheme === 'light' ? 'Light' : 'Dark'}</b><code>data-us-scheme="${scheme}"</code></div>
     <div class="dp-sample-card">
       <div class="dp-sample-row"><b>Pro plan</b><span class="dp-sample-chip">Popular</span></div>
       <p>Every block and template, in all six frameworks.</p>
@@ -102,33 +102,33 @@ export function themes() {
     </div>
   </div>`
   const swatches: [string, string][] = [
-    ['--ui-background', 'Page'], ['--uv-raised', 'Cards'], ['--ui-foreground', 'Text'], ['--ui-muted-foreground', 'Quiet text'],
-    ['--ui-border', 'Borders'], ['--ui-primary', 'Accent'], ['--uv-selected-bg', 'Selected'], ['--ui-destructive', 'Danger'],
+    ['--ui-background', 'Page'], ['--us-raised', 'Cards'], ['--ui-foreground', 'Text'], ['--ui-muted-foreground', 'Quiet text'],
+    ['--ui-border', 'Borders'], ['--ui-primary', 'Accent'], ['--us-selected-bg', 'Selected'], ['--ui-destructive', 'Danger'],
   ]
-  const charts = [1, 2, 3, 4, 5, 6].map((n) => `<i style="background:var(--uv-chart-${n})" title="--uv-chart-${n}"></i>`).join('')
-  const curves = (springs as { name: string; stops: number[]; ms: number }[]).map((s) => `<div class="dp-spring" style="--ease:var(--uv-spring-${s.name});--dur:var(--uv-spring-${s.name}-duration)">
+  const charts = [1, 2, 3, 4, 5, 6].map((n) => `<i style="background:var(--us-chart-${n})" title="--us-chart-${n}"></i>`).join('')
+  const curves = (springs as { name: string; stops: number[]; ms: number }[]).map((s) => `<div class="dp-spring" style="--ease:var(--us-spring-${s.name});--dur:var(--us-spring-${s.name}-duration)">
       <svg viewBox="0 0 220 90" aria-hidden="true"><line x1="0" x2="220" y1="14" y2="14" class="dp-spring-target"/><path d="${springPath(s.stops)}"/></svg>
       <div class="dp-spring-track" aria-hidden="true"><i></i></div>
-      <b>${s.name[0].toUpperCase() + s.name.slice(1)}</b><small><code>--uv-spring-${s.name}</code> · ${s.ms}ms</small>
+      <b>${s.name[0].toUpperCase() + s.name.slice(1)}</b><small><code>--us-spring-${s.name}</code> · ${s.ms}ms</small>
     </div>`).join('')
   return `<div class="page doc dp">
     ${head('Themes and modes', 'One stylesheet styles every component in every framework. It follows light and dark on its own, and its colours, corners and motion are CSS variables you can change anywhere.')}
     <figure class="doc-figure dp-schemes" aria-label="The same card in the light and the dark scheme">${sample('light')}${sample('dark')}</figure>
     <h2 class="doc-h2">${icon('sun')}Light and dark</h2>
-    <p class="dp-p">The theme declares every colour with <code>light-dark()</code> and sets <code>color-scheme: light dark</code>, so it follows the visitor's system setting with no script. To choose for them, set <code>color-scheme</code> on the page; to pin one part of a page, use <code>data-uv-scheme</code>.</p>
-    <div class="dp-2">${snippet(':root { color-scheme: dark; }       /* always dark */\n.light { color-scheme: light; }     /* or by class */', 'styles.css')}${snippet('<aside data-uv-scheme="dark">\n  <!-- this part stays dark in a light page -->\n</aside>', 'index.html')}</div>
+    <p class="dp-p">The theme declares every colour with <code>light-dark()</code> and sets <code>color-scheme: light dark</code>, so it follows the visitor's system setting with no script. To choose for them, set <code>color-scheme</code> on the page; to pin one part of a page, use <code>data-us-scheme</code>.</p>
+    <div class="dp-2">${snippet(':root { color-scheme: dark; }       /* always dark */\n.light { color-scheme: light; }     /* or by class */', 'styles.css')}${snippet('<aside data-us-scheme="dark">\n  <!-- this part stays dark in a light page -->\n</aside>', 'index.html')}</div>
     <h2 class="doc-h2">${icon('palette')}Colours</h2>
     <p class="dp-p">These are the theme's own tokens, live: change them in <b>Customize theme</b> at the bottom of the sidebar and they change here too.</p>
     <div class="dp-swatches">${swatches.map(([v, l]) => `<div class="dp-swatch"><i style="background:var(${v})"></i><b>${l}</b><code>${v}</code></div>`).join('')}</div>
-    <div class="dp-charts"><span>${charts}</span><small><code>--uv-chart-1</code> to <code>--uv-chart-6</code>: chart series, each at least 3:1 against the page in both schemes</small></div>
+    <div class="dp-charts"><span>${charts}</span><small><code>--us-chart-1</code> to <code>--us-chart-6</code>: chart series, each at least 3:1 against the page in both schemes</small></div>
     ${snippet(':root {\n  --ui-primary: oklch(0.62 0.19 150);   /* a green accent */\n  --ui-radius: 14px;                     /* rounder corners */\n}', 'styles.css')}
     <h2 class="doc-h2">${icon('animated')}Motion</h2>
     <p class="dp-p">Three springs carry every animation. Each is a CSS <code>linear()</code> easing with its own duration, solved from real spring physics, so a CSS transition and an anime.js tween move alike. Point at a curve to play it.</p>
     <div class="dp-springs">${curves}</div>
     <p class="dp-p">Under <code>prefers-reduced-motion</code> the three durations drop to <code>0ms</code>: everything still reaches its end state, at once.</p>
     <h2 class="doc-h2">${icon('slots')}One part at a time</h2>
-    <p class="dp-p">Every part of every component has a <code>data-slot</code>, listed on its page under Anatomy. The theme lives in the <code>uiverse</code> cascade layer, so a plain selector of yours wins without <code>!important</code>.</p>
-    ${snippet('[data-slot="pricing-slider-thumb"] {\n  border-radius: 6px;\n}\n.checkout {\n  --uv-spring-bouncy-duration: 900ms; /* slower here only */\n}', 'styles.css')}
+    <p class="dp-p">Every part of every component has a <code>data-slot</code>, listed on its page under Anatomy. The theme lives in the <code>uispace</code> cascade layer, so a plain selector of yours wins without <code>!important</code>.</p>
+    ${snippet('[data-slot="pricing-slider-thumb"] {\n  border-radius: 6px;\n}\n.checkout {\n  --us-spring-bouncy-duration: 900ms; /* slower here only */\n}', 'styles.css')}
     ${next([
       ['Accessibility', '/accessibility/', 'a11y', 'Keyboard, screen readers and reduced motion'],
       ['Installation', '/installation/', 'install', 'Load the theme once at your entry point'],
@@ -146,14 +146,14 @@ export function skill(text: string) {
     ['palette', 'Make it fit', 'Restyles with tokens and data-slots, never by rewriting behaviour.'],
     ['check', 'Check it', 'Light and dark, the keyboard map, a quiet console.'],
   ]
-  const claudeCode = `mkdir -p ~/.claude/skills/uiverse\ncurl -o ~/.claude/skills/uiverse/SKILL.md ${SITE}/skill/SKILL.md`
-  const project = `mkdir -p .claude/skills/uiverse\ncurl -o .claude/skills/uiverse/SKILL.md ${SITE}/skill/SKILL.md`
-  const agents = `# AGENTS.md\nWhen adding UI, follow the uiverse skill: ${SITE}/skill/SKILL.md`
+  const claudeCode = `mkdir -p ~/.claude/skills/uispace\ncurl -o ~/.claude/skills/uispace/SKILL.md ${SITE}/skill/SKILL.md`
+  const project = `mkdir -p .claude/skills/uispace\ncurl -o .claude/skills/uispace/SKILL.md ${SITE}/skill/SKILL.md`
+  const agents = `# AGENTS.md\nWhen adding UI, follow the uispace skill: ${SITE}/skill/SKILL.md`
   return `<div class="page doc dp">
-    ${head('Agent skill', 'A skill teaches your coding agent how uiverse works: where to look a component up, how to add it in your framework and how to make it fit, so it reaches for uiverse instead of writing a carousel from scratch.')}
+    ${head('Agent skill', 'A skill teaches your coding agent how uispace works: where to look a component up, how to add it in your framework and how to make it fit, so it reaches for uispace instead of writing a carousel from scratch.')}
     <figure class="doc-figure dp-skill" aria-label="What the agent does with the skill">
       <div class="dp-skill-file">
-        <div class="dp-skill-tree in2">${icon('markdown')}<span>skills/uiverse/</span><b>SKILL.md</b></div>
+        <div class="dp-skill-tree in2">${icon('markdown')}<span>skills/uispace/</span><b>SKILL.md</b></div>
         <p>Read by Claude Code, the Claude apps and any agent that loads skills, when a task calls for UI.</p>
       </div>
       <ol class="dp-pipe">${steps.map(([i, t, d], n) => `<li><span class="dp-pipe-n">${n + 1}</span><span class="dp-pipe-icon">${icon(i)}</span><b>${t}</b><small>${d}</small></li>`).join('')}</ol>
@@ -162,10 +162,10 @@ export function skill(text: string) {
     <div class="dp-install">
       <div class="ai-card"><b>${icon('terminal')}Claude Code, for every project</b>${snippet(claudeCode, 'terminal', true)}</div>
       <div class="ai-card"><b>${icon('terminal')}Claude Code, this project only</b>${snippet(project, 'terminal', true)}</div>
-      <div class="ai-card"><b>${icon('bot')}Claude apps</b><p>Download the skill and upload it as a skill in Claude's settings.</p><a class="btn" href="/skill/uiverse.skill" download>${icon('install')}Download uiverse.skill</a></div>
+      <div class="ai-card"><b>${icon('bot')}Claude apps</b><p>Download the skill and upload it as a skill in Claude's settings.</p><a class="btn" href="/skill/uispace.skill" download>${icon('install')}Download uispace.skill</a></div>
       <div class="ai-card"><b>${icon('sparkles')}Cursor, Codex and others</b><p>Point the agent at it from your instructions file.</p>${snippet(agents, 'AGENTS.md')}</div>
     </div>
-    <p class="dp-p">The skill works on its own, and works best with the <a href="/ai/">uiverse MCP server</a> connected: then the agent gets each component's files, packages and usage straight from the registry.</p>
+    <p class="dp-p">The skill works on its own, and works best with the <a href="/ai/">uispace MCP server</a> connected: then the agent gets each component's files, packages and usage straight from the registry.</p>
     <h2 class="doc-h2">${icon('markdown')}What it says</h2>
     <div class="dp-skill-text">${snippet(text, 'SKILL.md', false, true)}<a class="btn" href="/skill/SKILL.md">${icon('arrow')}Open SKILL.md</a></div>
     ${next([['Using with AI', '/ai/', 'sparkles', 'The MCP server, Copy for AI and llms.txt']])}
@@ -184,12 +184,12 @@ export function accessibility(catalog: Entry[]) {
     ['eye', 'Visible focus', 'Keyboard focus shows as a ring in the theme’s --ui-ring colour; it is never hidden.'],
     ['docs', 'Names and roles', 'Native elements first, then ARIA roles, labels and live regions where a native element can’t say what something is or that it changed.'],
     ['animated', 'Reduced motion', 'Under prefers-reduced-motion the springs finish at once, loops stop, and canvases draw one still frame.'],
-    ['palette', 'Contrast in both schemes', 'Text keeps 4.5:1 in light and dark: coloured text uses the ink tokens (--uv-primary-ink, --uv-ink-ok, --uv-ink-warn, --uv-ink-danger), and chart series keep at least 3:1 against the page.'],
+    ['palette', 'Contrast in both schemes', 'Text keeps 4.5:1 in light and dark: coloured text uses the ink tokens (--us-primary-ink, --us-ink-ok, --us-ink-warn, --us-ink-danger), and chart series keep at least 3:1 against the page.'],
     ['check', 'Audited with axe', 'Every component and block preview is checked with axe-core in both schemes; names match the visible text, and scroll areas can be reached from the keyboard.'],
     ['play', 'Tested with real input', 'Components are driven with a real mouse and keyboard in all six frameworks before they ship, and a console warning fails the run.'],
   ]
   return `<div class="page doc dp">
-    ${head('Accessibility', 'Motion should never cost anyone the page. Every uiverse component can be used with a keyboard, read by a screen reader and calmed by reduced motion, in all six frameworks.')}
+    ${head('Accessibility', 'Motion should never cost anyone the page. Every uispace component can be used with a keyboard, read by a screen reader and calmed by reduced motion, in all six frameworks.')}
     <figure class="doc-figure dp-keys" aria-label="The keys every component answers to">
       <div class="dp-keycaps">${keys.map(([k, a]) => `<div class="dp-key"><span>${k.split(' ').map((x) => `<kbd>${x}</kbd>`).join('')}</span><small>${a}</small></div>`).join('')}</div>
       <div class="dp-stats"><div><b>${withKeys.length}</b><small>components with a keyboard map</small></div><div><b>${bindings}</b><small>documented key bindings</small></div><div><b>6</b><small>frameworks, tested with real input</small></div></div>

@@ -3,11 +3,11 @@
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { createIntegrationHub, type Integration, type BeamNode } from '@uiverse/core/blocks/integration-hub'
+import { createIntegrationHub, type Integration, type BeamNode } from '@uispace/core/blocks/integration-hub'
 import { AnimatedBeam } from './animated-beam'
 
 @Component({
-  selector: 'uv-integration-hub',
+  selector: 'us-integration-hub',
   imports: [NgTemplateOutlet, AnimatedBeam],
   host: { style: 'display: contents' },
   template: `
@@ -33,7 +33,7 @@ import { AnimatedBeam } from './animated-beam'
             <h3>Data flow</h3>
             <span data-slot="block-note" aria-live="polite">{{ state().count }}</span>
           </header>
-          <uv-animated-beam [from]="state().from" [to]="state().to" [hub]="state().hub"></uv-animated-beam>
+          <us-animated-beam [from]="state().from" [to]="state().to" [hub]="state().hub"></us-animated-beam>
         </article>
       </div>
     </section>

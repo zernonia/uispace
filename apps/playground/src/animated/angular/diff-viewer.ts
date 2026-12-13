@@ -7,7 +7,7 @@ import { diffBefore, diffAfter } from '../items'
   selector: 'demo-diff-viewer',
   imports: [DiffViewer],
   template: `
-    <uv-diff-viewer [original]="diffBefore" [changed]="diffAfter" [file]="'src/spring.ts'"></uv-diff-viewer>
+    <us-diff-viewer [original]="diffBefore" [changed]="diffAfter" [file]="'src/spring.ts'"></us-diff-viewer>
   `,
 })
 export class Example {

@@ -6,7 +6,7 @@ import { SoundSphere } from '@registry-pro/angular/sound-sphere'
   selector: 'demo-sound-sphere--colors',
   imports: [SoundSphere],
   template: `
-    <uv-sound-sphere [colors]="['#22d3ee', '#a78bfa', '#f472b6']"><strong class="pro-label">Feel the beat</strong></uv-sound-sphere>
+    <us-sound-sphere [colors]="['#22d3ee', '#a78bfa', '#f472b6']"><strong class="pro-label">Feel the beat</strong></us-sound-sphere>
   `,
 })
 export class Example {

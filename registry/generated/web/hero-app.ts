@@ -1,8 +1,8 @@
 // Generated from registry/hero-app/hero-app.spec.mjs: edit the spec, then run `pnpm generate`.
 // A hero for a phone app: store buttons beside a phone whose screens slide by on their own, pausing under the pointer, with dots to choose one.
-// <uv-hero-app>: set `heading`, `subheading`, `screens`, `rating`, `interval` as properties, listen for "store" (the event's detail).
-import { createHeroApp, type PhoneScreen } from '@uiverse/core/blocks/hero-app'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-hero-app>: set `heading`, `subheading`, `screens`, `rating`, `interval` as properties, listen for "store" (the event's detail).
+import { createHeroApp, type PhoneScreen } from '@uispace/core/blocks/hero-app'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 
 export class HeroAppElement extends HTMLElement {
 
@@ -229,6 +229,6 @@ export class HeroAppElement extends HTMLElement {
   }
 }
 
-export function defineHeroApp(tag = 'uv-hero-app') {
+export function defineHeroApp(tag = 'us-hero-app') {
   if (!customElements.get(tag)) customElements.define(tag, HeroAppElement)
 }

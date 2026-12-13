@@ -3,10 +3,10 @@
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { createNotificationList, type Notice } from '@uiverse/core/notification-list'
+import { createNotificationList, type Notice } from '@uispace/core/notification-list'
 
 @Component({
-  selector: 'uv-notification-list',
+  selector: 'us-notification-list',
   imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `

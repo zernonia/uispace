@@ -4,7 +4,7 @@ import { defineVoronoi, type VoronoiElement } from '@registry-pro/web/voronoi'
 export function mount(root: HTMLElement) {
   defineVoronoi()
 
-  const el = document.createElement('uv-voronoi') as VoronoiElement
+  const el = document.createElement('us-voronoi') as VoronoiElement
   el.innerHTML = "<strong class=\"pro-label\">Find a cell</strong>"
   const apply = () => {
     el.speed = 0.3

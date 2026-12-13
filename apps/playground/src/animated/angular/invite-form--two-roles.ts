@@ -7,7 +7,7 @@ import { useLog } from '../../components/angular/log'
   selector: 'demo-invite-form--two-roles',
   imports: [InviteForm],
   template: `
-    <uv-invite-form [domain]="'tally.studio'" [roles]="['member', 'viewer']" (invite)="onInvite($event)"></uv-invite-form>
+    <us-invite-form [domain]="'tally.studio'" [roles]="['member', 'viewer']" (invite)="onInvite($event)"></us-invite-form>
   `,
 })
 export class Example {

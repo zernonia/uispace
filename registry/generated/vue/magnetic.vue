@@ -2,7 +2,7 @@
 // Generated from registry/magnetic/magnetic.spec.mjs: edit the spec, then run `pnpm generate`.
 // Whatever you put inside leans toward a nearby pointer and springs back when it leaves.
 import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
-import { createMagnetic } from '@uiverse/core/magnetic'
+import { createMagnetic } from '@uispace/core/magnetic'
 
 const props = defineProps<{ strength?: number }>()
 defineSlots<{ default?(props: {  }): unknown }>()

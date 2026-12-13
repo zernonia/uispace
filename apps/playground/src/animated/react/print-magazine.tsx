@@ -15,7 +15,7 @@ import { footer, nav, perks, stories, words, theme } from '../template-content/p
 export function Example() {
   return (
     <div data-slot="template-page">
-      <main data-template="print-magazine" data-uv-scheme="light" data-template-look="guides" style={theme as CSSProperties}>
+      <main data-template="print-magazine" data-us-scheme="light" data-template-look="guides" style={theme as CSSProperties}>
         <div data-slot="template-section"><Navbar brand={'Inkwell'} links={nav} value={'issues'} cta={'Subscribe'} /></div>
         <div data-slot="template-section" data-backdrop="halftone">
           <Halftone color={'oklch(0.86 0.05 15)'} />

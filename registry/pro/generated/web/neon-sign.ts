@@ -1,8 +1,8 @@
 // Generated from registry/pro/neon-sign/neon-sign.spec.mjs: edit the spec, then run `pnpm generate`.
 // Your words in glowing glass tubes on a brick wall, humming and flickering with light washing the bricks; a click switches it off and it stutters back on.
-// <uv-neon-sign>: set `colors`, `speed`, `text` as properties, listen for  (the event's detail); children fill the content.
-import { createNeonSign } from '@uiverse/pro/neon-sign'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-neon-sign>: set `colors`, `speed`, `text` as properties, listen for  (the event's detail); children fill the content.
+import { createNeonSign } from '@uispace/pro/neon-sign'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 
 export class NeonSignElement extends HTMLElement {
 
@@ -81,6 +81,6 @@ export class NeonSignElement extends HTMLElement {
   }
 }
 
-export function defineNeonSign(tag = 'uv-neon-sign') {
+export function defineNeonSign(tag = 'us-neon-sign') {
   if (!customElements.get(tag)) customElements.define(tag, NeonSignElement)
 }

@@ -6,7 +6,7 @@ import { CardFan } from '@registry-pro/angular/card-fan'
   selector: 'demo-card-fan--colors',
   imports: [CardFan],
   template: `
-    <uv-card-fan [colors]="['#22d3ee', '#a78bfa', '#f472b6']"><strong class="pro-label">Pick a card</strong></uv-card-fan>
+    <us-card-fan [colors]="['#22d3ee', '#a78bfa', '#f472b6']"><strong class="pro-label">Pick a card</strong></us-card-fan>
   `,
 })
 export class Example {

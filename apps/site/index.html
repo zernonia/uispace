@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>uiverse</title>
+<title>uispace</title>
 <meta name="description" content="">
 <link rel="canonical" href="">
 <meta property="og:title" content="">
@@ -23,20 +23,20 @@
     }
     const pick = (v, list, fallback) => (list.includes(v) ? v : fallback)
     const dark = matchMedia('(prefers-color-scheme: dark)').matches
-    const theme = pick(read('uv-theme'), ['light', 'dark', 'system'], 'system')
+    const theme = pick(read('us-theme'), ['light', 'dark', 'system'], 'system')
     html.dataset.themeChoice = theme
     html.dataset.theme = theme === 'system' ? (dark ? 'dark' : 'light') : theme
     // The framework (the accent follows it) and the package manager.
     const fws = ['react', 'vue', 'svelte', 'solid', 'angular', 'web']
-    const fw = pick(new URLSearchParams(location.search).get('fw') || read('uv-fw'), fws, 'react')
+    const fw = pick(new URLSearchParams(location.search).get('fw') || read('us-fw'), fws, 'react')
     html.dataset.fw = fw
-    const pm = pick(read('uv-pm'), ['pnpm', 'npm', 'yarn', 'bun'], 'pnpm')
+    const pm = pick(read('us-pm'), ['pnpm', 'npm', 'yarn', 'bun'], 'pnpm')
     html.dataset.pm = pm
     // A customized theme: the stylesheet the theme panel made.
-    const css = read('uv-user-theme-css')
+    const css = read('us-user-theme-css')
     if (css) {
       const style = document.createElement('style')
-      style.id = 'uv-user-theme'
+      style.id = 'us-user-theme'
       style.textContent = css
       document.head.append(style)
       html.setAttribute('data-user-theme', '')
@@ -92,7 +92,7 @@
 <body>
 <a class="skip-link" href="#view">Skip to content</a>
 <header class="mobile-bar">
-  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true"></span>uiverse</a>
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true"></span>uispace</a>
   <button type="button" class="mobile-search" id="mobile-search" aria-label="Search components"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
   <button type="button" class="menu-toggle" id="menu-toggle" aria-label="Open navigation" aria-controls="side" aria-expanded="false"></button>
 </header>
@@ -107,7 +107,7 @@
   // Before first paint: give each demo the height it came to last time (app.ts remembers it),
   // so a page reloaded mid-scroll doesn't move as the demos mount.
   try {
-    const h = JSON.parse(localStorage.getItem('uv-demo-heights') || '{}')
+    const h = JSON.parse(localStorage.getItem('us-demo-heights') || '{}')
     for (const d of document.querySelectorAll('.demo[data-demo]')) {
       const s = d.querySelector('[data-demo-stage]')
       if (s && h[d.dataset.demo]) s.style.minHeight = h[d.dataset.demo] + 'px'

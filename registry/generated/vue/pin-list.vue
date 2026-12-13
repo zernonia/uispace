@@ -2,7 +2,7 @@
 // Generated from registry/pin-list/pin-list.spec.mjs: edit the spec, then run `pnpm generate`.
 // Pin an item and it flies up into the pinned group (unpin sends it back), with the rest making room.
 import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
-import { createPinList, type PinItem } from '@uiverse/core/pin-list'
+import { createPinList, type PinItem } from '@uispace/core/pin-list'
 
 const props = defineProps<{ items: PinItem[] }>()
 const emit = defineEmits<{ pinChange: [event: { item: PinItem; pinned: boolean }] }>()

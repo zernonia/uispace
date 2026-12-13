@@ -1,8 +1,8 @@
 {
-  "name": "@uiverse/pro",
+  "name": "@uispace/pro",
   "version": "0.0.0",
   "private": true,
-  "description": "uiverse Pro: WebGL and Three.js components built on @uiverse/scenes. Not open source; moves to the private Pro repo before uiverse goes public.",
+  "description": "uispace Pro: WebGL and Three.js components built on @uispace/scenes. Not open source; moves to the private Pro repo before uispace goes public.",
   "license": "UNLICENSED",
   "type": "module",
   "sideEffects": false,
@@ -302,9 +302,9 @@
     "typecheck": "tsc -p tsconfig.json"
   },
   "dependencies": {
-    "@uiverse/core": "workspace:*",
+    "@uispace/core": "workspace:*",
     "three": "^0.187.0",
-    "@uiverse/scenes": "workspace:*"
+    "@uispace/scenes": "workspace:*"
   },
   "peerDependencies": {
     "@ui-sdk/core": "0.1.0-beta.24"

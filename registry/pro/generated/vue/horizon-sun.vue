@@ -2,7 +2,7 @@
 // Generated from registry/pro/horizon-sun/horizon-sun.spec.mjs: edit the spec, then run `pnpm generate`.
 // A low sun over still water at dusk, its reflection broken into ripples; the sun follows the pointer along the horizon and flares when held.
 import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
-import { createHorizonSun } from '@uiverse/pro/horizon-sun'
+import { createHorizonSun } from '@uispace/pro/horizon-sun'
 
 const props = defineProps<{ colors?: string[]; speed?: number }>()
 defineSlots<{ default?(props: {  }): unknown }>()

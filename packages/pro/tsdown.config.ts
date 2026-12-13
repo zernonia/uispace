@@ -5,5 +5,5 @@ export default defineConfig({
   format: 'esm',
   dts: true,
   unbundle: true,
-  external: [/^animejs/, /^@ui-sdk\//, /^@uiverse\//, /^three/],
+  external: [/^animejs/, /^@ui-sdk\//, /^@uispace\//, /^three/],
 })

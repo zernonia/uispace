@@ -3,10 +3,10 @@
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { createComposedChart, type ComposedSeries, type ChartRow } from '@uiverse/core/composed-chart'
+import { createComposedChart, type ComposedSeries, type ChartRow } from '@uispace/core/composed-chart'
 
 @Component({
-  selector: 'uv-composed-chart',
+  selector: 'us-composed-chart',
   imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `

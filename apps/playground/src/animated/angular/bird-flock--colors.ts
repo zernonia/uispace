@@ -6,7 +6,7 @@ import { BirdFlock } from '@registry-pro/angular/bird-flock'
   selector: 'demo-bird-flock--colors',
   imports: [BirdFlock],
   template: `
-    <uv-bird-flock [colors]="['#22d3ee', '#a78bfa', '#f472b6']"><strong class="pro-label">Lead the flock</strong></uv-bird-flock>
+    <us-bird-flock [colors]="['#22d3ee', '#a78bfa', '#f472b6']"><strong class="pro-label">Lead the flock</strong></us-bird-flock>
   `,
 })
 export class Example {

@@ -3,12 +3,12 @@
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { createFeaturesLimelight, type LimelightFeature } from '@uiverse/core/blocks/features-limelight'
+import { createFeaturesLimelight, type LimelightFeature } from '@uispace/core/blocks/features-limelight'
 import { LimelightNav } from './limelight-nav'
 import { TextReveal } from './text-reveal'
 
 @Component({
-  selector: 'uv-features-limelight',
+  selector: 'us-features-limelight',
   imports: [NgTemplateOutlet, LimelightNav, TextReveal],
   host: { style: 'display: contents' },
   template: `
@@ -19,11 +19,11 @@ import { TextReveal } from './text-reveal'
           <p>{{ state().subheading }}</p>
         </header>
       }
-      <uv-limelight-nav [items]="state().items" [value]="state().value" (valueChange)="controller.pick($event.value)"></uv-limelight-nav>
+      <us-limelight-nav [items]="state().items" [value]="state().value" (valueChange)="controller.pick($event.value)"></us-limelight-nav>
       <article data-slot="features-limelight-card" aria-live="polite">
         <div>
           <h3>{{ state().title }}</h3>
-          <uv-text-reveal by="word" [text]="state().text"></uv-text-reveal>
+          <us-text-reveal by="word" [text]="state().text"></us-text-reveal>
           <ul>
             @for (x of state().points; track x.id) {
               <li>{{ x.t }}</li>

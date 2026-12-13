@@ -2,7 +2,7 @@
 // Generated from registry/sparkline/sparkline.spec.mjs: edit the spec, then run `pnpm generate`.
 // A word-sized trend line for tables and stat cards: it draws itself in, ends on a dot that breathes, and colours itself by direction.
 import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
-import { createSparkline } from '@uiverse/core/sparkline'
+import { createSparkline } from '@uispace/core/sparkline'
 
 const props = defineProps<{ data: number[]; label?: string; tone?: 'auto' | 'neutral' | 'up' | 'down'; format?: Intl.NumberFormatOptions }>()
 

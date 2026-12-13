@@ -1,19 +1,19 @@
 import type { CSSProperties } from 'react'
-import { NavbarMega } from './components/uiverse/navbar-mega'
-import { HeroSearch } from './components/uiverse/hero-search'
-import { FeaturesList } from './components/uiverse/features-list'
-import { IntegrationsGrid } from './components/uiverse/integrations-grid'
-import { StatusPage } from './components/uiverse/status-page'
-import { PricingSlider } from './components/uiverse/pricing-slider'
-import { FooterColumns } from './components/uiverse/footer-columns'
-import { FlowLines } from './components/uiverse/flow-lines'
-import { Constellation } from './components/uiverse/constellation'
+import { NavbarMega } from './components/uispace/navbar-mega'
+import { HeroSearch } from './components/uispace/hero-search'
+import { FeaturesList } from './components/uispace/features-list'
+import { IntegrationsGrid } from './components/uispace/integrations-grid'
+import { StatusPage } from './components/uispace/status-page'
+import { PricingSlider } from './components/uispace/pricing-slider'
+import { FooterColumns } from './components/uispace/footer-columns'
+import { FlowLines } from './components/uispace/flow-lines'
+import { Constellation } from './components/uispace/constellation'
 import { examples, footer, incidents, included, integrations, menus, popular, reasons, services, volume, theme } from './content'
 
 // API platform: Relay, one API for SMS, WhatsApp, email and push: a search-first developer hero over flowing lines, a mega menu, reasons that open on hover, integrations, the live status page and volume pricing over a constellation.
 export function ApiPlatformPage() {
   return (
-    <main data-template="api-platform" data-uv-scheme="dark" data-template-look="guides" style={theme as CSSProperties}>
+    <main data-template="api-platform" data-us-scheme="dark" data-template-look="guides" style={theme as CSSProperties}>
       <div data-slot="template-section"><NavbarMega brand={'relay'} menus={menus} links={['Pricing', 'Status']} cta={'Get API keys'} /></div>
       <div data-slot="template-section" data-backdrop="flow-lines">
         <FlowLines />

@@ -164,7 +164,7 @@ export function createFlowCanvas(options: Options) {
   let opts: Options = { background: 'dots', gap: 20, minZoom: 0.25, maxZoom: 2, connectionType: 'bezier', ...options }
   let nodes: FlowNode[] = (options.nodes ?? []).map((n) => ({ ...n }))
   let edges: FlowEdge[] = (options.edges ?? []).map((e) => ({ ...e }))
-  const uid = chartId('uv-flow')
+  const uid = chartId('us-flow')
   const sizes = new Map<string, { w: number; h: number }>()
   let vp: FlowViewport = { x: 0, y: 0, zoom: 1 }
   let pane = { w: 800, h: 500 }

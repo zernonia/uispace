@@ -5,7 +5,7 @@ export default defineComponent({
   slug: 'not-found',
   block: 'Error',
   description: 'A 404 page with big digits that lean toward the pointer, a search field and a few places to go instead.',
-  controller: { create: 'createNotFound', from: '@uiverse/core/blocks/not-found', types: ['PageLink'] },
+  controller: { create: 'createNotFound', from: '@uispace/core/blocks/not-found', types: ['PageLink'] },
   props: [
     { name: 'code', type: 'string', sync: 'setCode', optional: true },
     { name: 'title', type: 'string', sync: 'setTitle' },

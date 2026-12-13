@@ -1,8 +1,8 @@
 // Generated from registry/usage-meter/usage-meter.spec.mjs: edit the spec, then run `pnpm generate`.
 // Plan usage: a meter per limit that fills as it scrolls in, turning amber near the limit and red past it, with what is left and when it resets.
-// <uv-usage-meter>: set `items`, `plan`, `resets` as properties, listen for "upgrade" (the event's detail).
-import { createUsageMeter, type Usage } from '@uiverse/core/usage-meter'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-usage-meter>: set `items`, `plan`, `resets` as properties, listen for "upgrade" (the event's detail).
+import { createUsageMeter, type Usage } from '@uispace/core/usage-meter'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 
 export class UsageMeterElement extends HTMLElement {
 
@@ -146,6 +146,6 @@ export class UsageMeterElement extends HTMLElement {
   }
 }
 
-export function defineUsageMeter(tag = 'uv-usage-meter') {
+export function defineUsageMeter(tag = 'us-usage-meter') {
   if (!customElements.get(tag)) customElements.define(tag, UsageMeterElement)
 }

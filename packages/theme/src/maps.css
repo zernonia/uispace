@@ -1,27 +1,27 @@
 /* Maps: choropleth, flow map, globe and dot map (SVG and canvas, from TopoJSON), and the tile
    maps (MapLibre on CARTO basemaps): tile map, route map and cluster map. Colours from the
-   --uv-map-* properties below; the accent is --uv-chart-1. */
-@layer uiverse {
+   --us-map-* properties below; the accent is --us-chart-1. */
+@layer uispace {
   :where([data-slot="choropleth-map"], [data-slot="flow-map"], [data-slot="globe-map"], [data-slot="dot-map"], [data-slot="tile-map"], [data-slot="route-map"], [data-slot="cluster-map"], [data-slot="geojson-map"], [data-slot="heatmap-map"]) {
-    --uv-map-tint: var(--uv-chart-1);
-    --uv-map-land: light-dark(color-mix(in oklab, var(--ui-foreground) 11%, var(--uv-raised)), color-mix(in oklab, var(--ui-foreground) 16%, var(--uv-raised)));
-    --uv-map-water: light-dark(color-mix(in oklab, var(--uv-chart-1) 7%, var(--uv-raised)), color-mix(in oklab, var(--uv-chart-1) 9%, var(--uv-raised)));
-    --uv-map-border: var(--uv-raised);
-    --uv-map-dot: light-dark(color-mix(in oklab, var(--ui-foreground) 24%, var(--uv-raised)), color-mix(in oklab, var(--ui-foreground) 34%, var(--uv-raised)));
-    --uv-map-grid: color-mix(in oklab, var(--ui-foreground) 8%, transparent);
-    --uv-map-rim: color-mix(in oklab, var(--ui-foreground) 14%, transparent);
-    --uv-map-light: light-dark(oklch(1 0 0), oklch(0.97 0.01 250));
-    --uv-map-casing: light-dark(oklch(1 0 0), oklch(0.2 0.01 275));
-    --uv-map-route-alt: light-dark(oklch(0.72 0.03 260), oklch(0.6 0.04 260));
-    --uv-map-route-done: color-mix(in oklab, var(--uv-map-tint) 35%, var(--uv-map-route-alt));
-    --uv-map-low: var(--uv-chart-4);
-    --uv-map-mid: var(--uv-chart-2);
-    --uv-map-high: var(--uv-chart-3);
-    --uv-map-heat-1: light-dark(oklch(0.86 0.09 95), oklch(0.55 0.11 95));
-    --uv-map-heat-2: oklch(0.8 0.15 75);
-    --uv-map-heat-3: oklch(0.7 0.18 50);
-    --uv-map-heat-4: oklch(0.6 0.21 30);
-    --uv-map-heat-5: oklch(0.5 0.2 15);
+    --us-map-tint: var(--us-chart-1);
+    --us-map-land: light-dark(color-mix(in oklab, var(--ui-foreground) 11%, var(--us-raised)), color-mix(in oklab, var(--ui-foreground) 16%, var(--us-raised)));
+    --us-map-water: light-dark(color-mix(in oklab, var(--us-chart-1) 7%, var(--us-raised)), color-mix(in oklab, var(--us-chart-1) 9%, var(--us-raised)));
+    --us-map-border: var(--us-raised);
+    --us-map-dot: light-dark(color-mix(in oklab, var(--ui-foreground) 24%, var(--us-raised)), color-mix(in oklab, var(--ui-foreground) 34%, var(--us-raised)));
+    --us-map-grid: color-mix(in oklab, var(--ui-foreground) 8%, transparent);
+    --us-map-rim: color-mix(in oklab, var(--ui-foreground) 14%, transparent);
+    --us-map-light: light-dark(oklch(1 0 0), oklch(0.97 0.01 250));
+    --us-map-casing: light-dark(oklch(1 0 0), oklch(0.2 0.01 275));
+    --us-map-route-alt: light-dark(oklch(0.72 0.03 260), oklch(0.6 0.04 260));
+    --us-map-route-done: color-mix(in oklab, var(--us-map-tint) 35%, var(--us-map-route-alt));
+    --us-map-low: var(--us-chart-4);
+    --us-map-mid: var(--us-chart-2);
+    --us-map-high: var(--us-chart-3);
+    --us-map-heat-1: light-dark(oklch(0.86 0.09 95), oklch(0.55 0.11 95));
+    --us-map-heat-2: oklch(0.8 0.15 75);
+    --us-map-heat-3: oklch(0.7 0.18 50);
+    --us-map-heat-4: oklch(0.6 0.21 30);
+    --us-map-heat-5: oklch(0.5 0.2 15);
     position: relative;
     box-sizing: border-box;
     margin: 0;
@@ -37,15 +37,15 @@
 
   /* The drawn maps sit on the chart card. */
   :where([data-slot="choropleth-map"], [data-slot="flow-map"], [data-slot="globe-map"], [data-slot="dot-map"]) {
-    --uv-map-pad: 22px;
+    --us-map-pad: 22px;
     display: grid;
     gap: 14px;
     width: 44rem;
     max-width: 100%;
-    padding: var(--uv-map-pad);
+    padding: var(--us-map-pad);
     border-radius: calc(var(--ui-radius) + 10px);
-    background: var(--uv-map-surface, var(--uv-raised));
-    box-shadow: var(--uv-map-shadow, var(--uv-inset), var(--uv-shadow-md));
+    background: var(--us-map-surface, var(--us-raised));
+    box-shadow: var(--us-map-shadow, var(--us-inset), var(--us-shadow-md));
   }
 
   :where([data-slot="choropleth-map-plot"], [data-slot="flow-map-plot"], [data-slot="dot-map-plot"], [data-slot="globe-map-plot"]) {
@@ -54,7 +54,7 @@
     border-radius: calc(var(--ui-radius) + 2px);
 
     &:focus-visible {
-      box-shadow: 0 0 0 2px var(--uv-raised), 0 0 0 4px var(--ui-ring);
+      box-shadow: 0 0 0 2px var(--us-raised), 0 0 0 4px var(--ui-ring);
     }
 
     & > svg {
@@ -79,13 +79,13 @@
     border-radius: 10px;
     background: var(--ui-foreground);
     color: var(--ui-background);
-    box-shadow: var(--uv-shadow-md);
+    box-shadow: var(--us-shadow-md);
     font-size: 0.75rem;
     line-height: 1.3;
     text-align: center;
     white-space: nowrap;
     pointer-events: none;
-    animation: uv-map-tip-in 160ms ease-out;
+    animation: us-map-tip-in 160ms ease-out;
 
     /* Near the top edge it sits under the point instead, so it never leaves the map. */
     &[data-below] {
@@ -108,7 +108,7 @@
     }
   }
 
-  @keyframes uv-map-tip-in {
+  @keyframes us-map-tip-in {
     from {
       opacity: 0;
     }
@@ -132,8 +132,8 @@
   }
 
   [data-slot="choropleth-map-area"] {
-    fill: var(--uv-map-land);
-    stroke: var(--uv-map-border);
+    fill: var(--us-map-land);
+    stroke: var(--us-map-border);
     stroke-width: 0.6;
     stroke-linejoin: round;
     vector-effect: non-scaling-stroke;
@@ -165,14 +165,14 @@
     padding: 5px 10px;
     border: 0;
     border-radius: 999px;
-    background: var(--uv-raised);
-    box-shadow: var(--uv-inset), var(--uv-shadow-sm);
+    background: var(--us-raised);
+    box-shadow: var(--us-inset), var(--us-shadow-sm);
     color: inherit;
     font: inherit;
     font-size: 0.75rem;
     font-weight: 600;
     cursor: pointer;
-    animation: uv-map-tip-in 200ms ease-out;
+    animation: us-map-tip-in 200ms ease-out;
   }
 
   :where([data-slot="choropleth-map-legend"]) {
@@ -222,8 +222,8 @@
 
   /* Flow map */
   [data-slot="flow-map-land"] path {
-    fill: var(--uv-map-land);
-    stroke: var(--uv-map-border);
+    fill: var(--us-map-land);
+    stroke: var(--us-map-border);
     stroke-width: 0.6;
   }
 
@@ -247,7 +247,7 @@
   }
 
   [data-slot="flow-map-line"] {
-    stroke: var(--uv-map-tint);
+    stroke: var(--us-map-tint);
     stroke-width: var(--w);
     stroke-opacity: 0.55;
     stroke-dasharray: 100;
@@ -266,7 +266,7 @@
 
   /* The light running along each arc. */
   [data-slot="flow-map-light"] {
-    stroke: var(--uv-map-light);
+    stroke: var(--us-map-light);
     stroke-width: calc(var(--w) * 1px + 0.6px);
     stroke-dasharray: 5 95;
     stroke-dashoffset: 100;
@@ -275,11 +275,11 @@
 
     [data-shown] & {
       opacity: 0.9;
-      animation: uv-map-run var(--speed) linear var(--delay) infinite;
+      animation: us-map-run var(--speed) linear var(--delay) infinite;
     }
   }
 
-  @keyframes uv-map-run {
+  @keyframes us-map-run {
     to {
       stroke-dashoffset: 0;
     }
@@ -295,21 +295,21 @@
   }
 
   [data-slot="flow-map-dot"] {
-    fill: var(--uv-map-tint);
-    stroke: var(--uv-raised);
+    fill: var(--us-map-tint);
+    stroke: var(--us-raised);
     stroke-width: 2;
   }
 
   :where([data-slot="flow-map-ring"], [data-slot="dot-map-ring"]) {
-    fill: var(--uv-map-tint);
+    fill: var(--us-map-tint);
     opacity: 0;
     transform-box: fill-box;
     transform-origin: center;
     pointer-events: none;
-    animation: uv-map-breathe 2.4s ease-out var(--delay, 0s) infinite;
+    animation: us-map-breathe 2.4s ease-out var(--delay, 0s) infinite;
   }
 
-  @keyframes uv-map-breathe {
+  @keyframes us-map-breathe {
     0% {
       opacity: 0.45;
       transform: scale(1);
@@ -327,7 +327,7 @@
     font-weight: 600;
     dominant-baseline: middle;
     paint-order: stroke;
-    stroke: var(--uv-raised);
+    stroke: var(--us-raised);
     stroke-width: 3px;
     stroke-linejoin: round;
     pointer-events: none;
@@ -408,8 +408,8 @@
       width: 7px;
       height: 7px;
       border-radius: 50%;
-      background: var(--uv-map-tint);
-      box-shadow: 0 0 0 3px color-mix(in oklab, var(--uv-map-tint) 22%, transparent);
+      background: var(--us-map-tint);
+      box-shadow: 0 0 0 3px color-mix(in oklab, var(--us-map-tint) 22%, transparent);
     }
 
     & b {
@@ -425,7 +425,7 @@
     }
 
     &[aria-pressed="true"] {
-      background: color-mix(in oklab, var(--uv-map-tint) 14%, transparent);
+      background: color-mix(in oklab, var(--us-map-tint) 14%, transparent);
       font-weight: 600;
     }
   }
@@ -445,7 +445,7 @@
 
   [data-slot="dot-map-dots"] {
     fill: none;
-    stroke: var(--uv-map-dot);
+    stroke: var(--us-map-dot);
     stroke-width: 3.6;
     stroke-linecap: round;
     opacity: 0;
@@ -465,30 +465,30 @@
   }
 
   [data-slot="dot-map-dot"] {
-    fill: var(--uv-map-tint);
-    stroke: var(--uv-raised);
+    fill: var(--us-map-tint);
+    stroke: var(--us-raised);
     stroke-width: 1.5;
     transform-box: fill-box;
     transform-origin: center;
-    transition: transform 200ms var(--uv-spring-snappy);
+    transition: transform 200ms var(--us-spring-snappy);
 
     [data-active] > & {
       transform: scale(1.35);
     }
 
     [data-flash] > & {
-      animation: uv-map-pop 600ms var(--uv-spring-bouncy);
+      animation: us-map-pop 600ms var(--us-spring-bouncy);
     }
   }
 
-  @keyframes uv-map-pop {
+  @keyframes us-map-pop {
     0% {
       transform: scale(0.2);
     }
   }
 
   [data-flash] > [data-slot="dot-map-ring"] {
-    animation: uv-map-breathe 2.4s ease-out 0s infinite;
+    animation: us-map-breathe 2.4s ease-out 0s infinite;
   }
 
   :where([data-slot="dot-map-side"]) {
@@ -540,12 +540,12 @@
         z-index: -1;
         width: var(--share);
         border-radius: inherit;
-        background: color-mix(in oklab, var(--uv-map-tint) 16%, transparent);
-        transition: width 500ms var(--uv-spring-snappy);
+        background: color-mix(in oklab, var(--us-map-tint) 16%, transparent);
+        transition: width 500ms var(--us-spring-snappy);
       }
 
       &[data-active]::before {
-        background: color-mix(in oklab, var(--uv-map-tint) 30%, transparent);
+        background: color-mix(in oklab, var(--us-map-tint) 30%, transparent);
       }
     }
 
@@ -556,14 +556,14 @@
 
   /* Tile maps: a MapLibre canvas filling the card, with our controls over it. */
   :where([data-slot="tile-map"], [data-slot="route-map"], [data-slot="cluster-map"], [data-slot="geojson-map"], [data-slot="heatmap-map"]) {
-    --uv-map-pad: 12px;
+    --us-map-pad: 12px;
     overflow: hidden;
     width: 48rem;
     max-width: 100%;
     height: 28rem;
     border-radius: calc(var(--ui-radius) + 10px);
-    background: var(--uv-map-water);
-    box-shadow: var(--uv-map-shadow, var(--uv-inset), var(--uv-shadow-md));
+    background: var(--us-map-water);
+    box-shadow: var(--us-map-shadow, var(--us-inset), var(--us-shadow-md));
     isolation: isolate;
   }
 
@@ -615,14 +615,14 @@
 
   :where([data-slot="tile-map-controls"], [data-slot="cluster-map-controls"], [data-slot="geojson-map-controls"], [data-slot="heatmap-map-controls"]) {
     position: absolute;
-    top: var(--uv-map-pad);
-    right: var(--uv-map-pad);
+    top: var(--us-map-pad);
+    right: var(--us-map-pad);
     z-index: 2;
     display: grid;
     overflow: hidden;
     border-radius: 12px;
-    background: var(--uv-raised);
-    box-shadow: var(--uv-inset), var(--uv-shadow-md);
+    background: var(--us-raised);
+    box-shadow: var(--us-inset), var(--us-shadow-md);
 
     & button {
       display: grid;
@@ -666,15 +666,15 @@
     transition: rotate 120ms linear;
 
     & path:first-child {
-      fill: var(--uv-chart-3);
-      stroke: var(--uv-chart-3);
+      fill: var(--us-chart-3);
+      stroke: var(--us-chart-3);
     }
   }
 
   /* Markers: a round pin with a point, lifting when chosen. MapLibre moves the button with its
      transform, so the pin (and any scale or turn) lives on the span inside. */
   [data-slot="tile-map-marker"] {
-    --c: var(--uv-map-tint);
+    --c: var(--us-map-tint);
     display: block;
     padding: 0 0 8px;
     border: 0;
@@ -686,21 +686,21 @@
       place-items: center;
       width: 30px;
       height: 30px;
-      border: 3px solid var(--uv-map-casing);
+      border: 3px solid var(--us-map-casing);
       border-radius: 50% 50% 50% 4px;
       rotate: -45deg;
       background: var(--c);
       box-shadow: 0 4px 10px -2px oklch(0 0 0 / 0.35);
       transform-origin: 50% 100%;
-      animation: uv-map-drop 500ms var(--uv-spring-bouncy) calc(var(--i, 0) * 60ms) backwards;
-      transition: scale 250ms var(--uv-spring-bouncy), background 200ms ease;
+      animation: us-map-drop 500ms var(--us-spring-bouncy) calc(var(--i, 0) * 60ms) backwards;
+      transition: scale 250ms var(--us-spring-bouncy), background 200ms ease;
     }
 
     & i {
       width: 8px;
       height: 8px;
       border-radius: 50%;
-      background: var(--uv-map-casing);
+      background: var(--us-map-casing);
     }
 
     &:hover > span {
@@ -708,7 +708,7 @@
     }
 
     &[data-selected] {
-      --c: var(--uv-chart-3);
+      --c: var(--us-chart-3);
       z-index: 2;
     }
 
@@ -726,7 +726,7 @@
     }
   }
 
-  @keyframes uv-map-drop {
+  @keyframes us-map-drop {
     from {
       opacity: 0;
       translate: 0 -14px;
@@ -746,9 +746,9 @@
     max-width: 240px;
     padding: 10px 34px 10px 12px;
     border-radius: 12px;
-    background: var(--uv-raised);
-    box-shadow: var(--uv-inset), var(--uv-shadow-md);
-    animation: uv-map-card-in 220ms var(--uv-spring-snappy);
+    background: var(--us-raised);
+    box-shadow: var(--us-inset), var(--us-shadow-md);
+    animation: us-map-card-in 220ms var(--us-spring-snappy);
 
     &[data-below] {
       translate: -50% 14px;
@@ -765,7 +765,7 @@
   }
 
   /* Scale only: fading the card in over the map's WebGL canvas can leave it see-through. */
-  @keyframes uv-map-card-in {
+  @keyframes us-map-card-in {
     from {
       scale: 0.9;
     }
@@ -808,7 +808,7 @@
     z-index: 2;
     padding: 2px 8px;
     border-top-left-radius: 8px;
-    background: color-mix(in oklab, var(--uv-raised) 80%, transparent);
+    background: color-mix(in oklab, var(--us-raised) 80%, transparent);
     color: var(--ui-muted-foreground);
     font-size: 0.625rem;
     pointer-events: none;
@@ -817,16 +817,16 @@
   /* Route map */
   [data-slot="route-map-panel"] {
     position: absolute;
-    left: var(--uv-map-pad);
-    bottom: var(--uv-map-pad);
+    left: var(--us-map-pad);
+    bottom: var(--us-map-pad);
     z-index: 2;
     display: grid;
     gap: 10px;
-    width: min(16rem, calc(100% - 2 * var(--uv-map-pad)));
+    width: min(16rem, calc(100% - 2 * var(--us-map-pad)));
     padding: 12px;
     border-radius: 14px;
-    background: var(--uv-raised);
-    box-shadow: var(--uv-inset), var(--uv-shadow-md);
+    background: var(--us-raised);
+    box-shadow: var(--us-inset), var(--us-shadow-md);
   }
 
   [data-slot="route-map-trip"] {
@@ -862,11 +862,11 @@
     padding: 0;
     border: 0;
     border-radius: 50%;
-    background: var(--uv-map-tint);
+    background: var(--us-map-tint);
     color: var(--ui-primary-foreground, white);
-    box-shadow: var(--uv-inset), var(--uv-shadow-sm);
+    box-shadow: var(--us-inset), var(--us-shadow-sm);
     cursor: pointer;
-    transition: scale 200ms var(--uv-spring-bouncy);
+    transition: scale 200ms var(--us-spring-bouncy);
 
     &:active {
       scale: 0.92;
@@ -890,7 +890,7 @@
       display: block;
       width: var(--p);
       height: 100%;
-      background: var(--uv-map-tint);
+      background: var(--us-map-tint);
     }
   }
 
@@ -933,10 +933,10 @@
     }
 
     &[aria-pressed="true"] {
-      background: color-mix(in oklab, var(--uv-map-tint) 16%, transparent);
+      background: color-mix(in oklab, var(--us-map-tint) 16%, transparent);
 
       & b {
-        color: color-mix(in oklab, var(--uv-map-tint) 70%, var(--ui-foreground));
+        color: color-mix(in oklab, var(--us-map-tint) 70%, var(--ui-foreground));
       }
 
       & small { color: color-mix(in oklab, var(--ui-muted-foreground) 70%, var(--ui-foreground)); }
@@ -948,17 +948,17 @@
     place-items: center;
     width: 26px;
     height: 26px;
-    border: 3px solid var(--uv-map-casing);
+    border: 3px solid var(--us-map-casing);
     border-radius: 50%;
-    background: var(--uv-map-tint);
-    box-shadow: 0 0 0 6px color-mix(in oklab, var(--uv-map-tint) 25%, transparent), 0 3px 8px oklch(0 0 0 / 0.3);
+    background: var(--us-map-tint);
+    box-shadow: 0 0 0 6px color-mix(in oklab, var(--us-map-tint) 25%, transparent), 0 3px 8px oklch(0 0 0 / 0.3);
     pointer-events: none;
 
     & i {
       width: 0;
       height: 0;
       border-inline: 4px solid transparent;
-      border-bottom: 7px solid var(--uv-map-casing);
+      border-bottom: 7px solid var(--us-map-casing);
       rotate: var(--heading, 0deg);
       translate: 0 -1px;
     }
@@ -971,8 +971,8 @@
     margin-bottom: 4px;
     padding: 3px 9px 3px 4px;
     border-radius: 999px;
-    background: var(--uv-raised);
-    box-shadow: var(--uv-inset), var(--uv-shadow-md);
+    background: var(--us-raised);
+    box-shadow: var(--us-inset), var(--us-shadow-md);
     color: var(--ui-foreground);
     font-size: 0.6875rem;
     font-weight: 600;
@@ -981,15 +981,15 @@
     & i {
       width: 14px;
       height: 14px;
-      border: 3px solid var(--uv-map-tint);
+      border: 3px solid var(--us-map-tint);
       border-radius: 50%;
-      background: var(--uv-raised);
+      background: var(--us-raised);
     }
 
     &[data-end="true"] i {
-      border-color: var(--uv-chart-3);
-      background: var(--uv-chart-3);
-      box-shadow: inset 0 0 0 2px var(--uv-raised);
+      border-color: var(--us-chart-3);
+      background: var(--us-chart-3);
+      box-shadow: inset 0 0 0 2px var(--us-raised);
     }
   }
 
@@ -1016,16 +1016,16 @@
       place-items: center;
       width: var(--s);
       height: var(--s);
-      border: 2px solid var(--uv-map-casing);
+      border: 2px solid var(--us-map-casing);
       border-radius: 50%;
-      background: var(--uv-map-tint);
-      box-shadow: 0 0 0 5px color-mix(in oklab, var(--uv-map-tint) 28%, transparent), 0 3px 8px oklch(0 0 0 / 0.25);
+      background: var(--us-map-tint);
+      box-shadow: 0 0 0 5px color-mix(in oklab, var(--us-map-tint) 28%, transparent), 0 3px 8px oklch(0 0 0 / 0.25);
       color: var(--ui-primary-foreground, white);
       font-size: 0.75rem;
       font-weight: 700;
       font-variant-numeric: tabular-nums;
-      animation: uv-map-pop 450ms var(--uv-spring-bouncy);
-      transition: scale 200ms var(--uv-spring-bouncy), box-shadow 200ms ease;
+      animation: us-map-pop 450ms var(--us-spring-bouncy);
+      transition: scale 200ms var(--us-spring-bouncy), box-shadow 200ms ease;
     }
 
     &[data-size="lg"] > span {
@@ -1034,7 +1034,7 @@
 
     &:hover > span {
       scale: 1.08;
-      box-shadow: 0 0 0 8px color-mix(in oklab, var(--uv-map-tint) 32%, transparent), 0 3px 8px oklch(0 0 0 / 0.25);
+      box-shadow: 0 0 0 8px color-mix(in oklab, var(--us-map-tint) 32%, transparent), 0 3px 8px oklch(0 0 0 / 0.25);
     }
 
     &:focus-visible {
@@ -1049,15 +1049,15 @@
 
   [data-slot="cluster-map-legend"] {
     position: absolute;
-    top: var(--uv-map-pad);
-    left: var(--uv-map-pad);
+    top: var(--us-map-pad);
+    left: var(--us-map-pad);
     z-index: 2;
     display: grid;
     gap: 8px;
     padding: 10px 12px;
     border-radius: 12px;
-    background: var(--uv-raised);
-    box-shadow: var(--uv-inset), var(--uv-shadow-md);
+    background: var(--us-raised);
+    box-shadow: var(--us-inset), var(--us-shadow-md);
 
     & p {
       display: flex;
@@ -1096,30 +1096,30 @@
       width: 9px;
       height: 9px;
       border-radius: 50%;
-      background: var(--uv-map-low);
+      background: var(--us-map-low);
     }
 
     & [data-step="mid"] i {
-      background: var(--uv-map-mid);
+      background: var(--us-map-mid);
     }
 
     & [data-step="high"] i {
-      background: var(--uv-map-high);
+      background: var(--us-map-high);
     }
   }
 
   /* GeoJSON map: a legend of kinds that show or hide, and a name tag that follows the pointer. */
   [data-slot="geojson-map-legend"] {
     position: absolute;
-    top: var(--uv-map-pad);
-    left: var(--uv-map-pad);
+    top: var(--us-map-pad);
+    left: var(--us-map-pad);
     z-index: 2;
     display: grid;
     gap: 2px;
     padding: 6px;
     border-radius: 12px;
-    background: var(--uv-raised);
-    box-shadow: var(--uv-inset), var(--uv-shadow-md);
+    background: var(--us-raised);
+    box-shadow: var(--us-inset), var(--us-shadow-md);
 
     & button {
       display: grid;
@@ -1175,8 +1175,8 @@
     display: grid;
     padding: 6px 10px;
     border-radius: 10px;
-    background: var(--uv-raised);
-    box-shadow: var(--uv-inset), var(--uv-shadow-md);
+    background: var(--us-raised);
+    box-shadow: var(--us-inset), var(--us-shadow-md);
     font-size: 0.8125rem;
     pointer-events: none;
     white-space: nowrap;
@@ -1197,16 +1197,16 @@
   /* Heatmap map: the count, five heat steps and what they mean at this zoom. */
   [data-slot="heatmap-map-legend"] {
     position: absolute;
-    top: var(--uv-map-pad);
-    left: var(--uv-map-pad);
+    top: var(--us-map-pad);
+    left: var(--us-map-pad);
     z-index: 2;
     display: grid;
     gap: 6px;
     width: 11rem;
     padding: 10px 12px;
     border-radius: 12px;
-    background: var(--uv-raised);
-    box-shadow: var(--uv-inset), var(--uv-shadow-md);
+    background: var(--us-raised);
+    box-shadow: var(--us-inset), var(--us-shadow-md);
 
     & p {
       display: flex;
@@ -1234,14 +1234,14 @@
 
     & i {
       height: 8px;
-      background: var(--uv-map-heat-1);
+      background: var(--us-map-heat-1);
 
       &:first-child { border-radius: 4px 0 0 4px; }
       &:last-child { border-radius: 0 4px 4px 0; }
-      &[data-step="s2"] { background: var(--uv-map-heat-2); }
-      &[data-step="s3"] { background: var(--uv-map-heat-3); }
-      &[data-step="s4"] { background: var(--uv-map-heat-4); }
-      &[data-step="s5"] { background: var(--uv-map-heat-5); }
+      &[data-step="s2"] { background: var(--us-map-heat-2); }
+      &[data-step="s3"] { background: var(--us-map-heat-3); }
+      &[data-step="s4"] { background: var(--us-map-heat-4); }
+      &[data-step="s5"] { background: var(--us-map-heat-5); }
     }
   }
 
@@ -1250,7 +1250,7 @@
   }
 
   [data-slot="heatmap-map"][data-globe] {
-    background: light-dark(color-mix(in oklab, var(--ui-foreground) 4%, var(--uv-raised)), oklch(0.16 0.01 275));
+    background: light-dark(color-mix(in oklab, var(--ui-foreground) 4%, var(--us-raised)), oklch(0.16 0.01 275));
   }
 
   @media (prefers-reduced-motion: reduce) {

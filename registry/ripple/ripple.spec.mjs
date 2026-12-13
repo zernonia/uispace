@@ -4,7 +4,7 @@ export default defineComponent({
   name: 'Ripple',
   slug: 'ripple',
   description: 'Wrap a button: each press sends a ripple out from the point you pressed.',
-  controller: { create: 'createRipple', from: '@uiverse/core/ripple', types: [] },
+  controller: { create: 'createRipple', from: '@uispace/core/ripple', types: [] },
   props: [],
   events: [],
   slots: [{ name: 'default' }],

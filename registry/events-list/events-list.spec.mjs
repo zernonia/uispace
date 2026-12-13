@@ -5,7 +5,7 @@ export default defineComponent({
   slug: 'events-list',
   block: 'Events',
   description: 'Upcoming events by month with date tiles; chips filter online from in person, and RSVP turns to Going while the seats left count down.',
-  controller: { create: 'createEventsList', from: '@uiverse/core/blocks/events-list', types: ['EventItem'] },
+  controller: { create: 'createEventsList', from: '@uispace/core/blocks/events-list', types: ['EventItem'] },
   props: [
     { name: 'heading', type: 'string', sync: 'setHeading' },
     { name: 'subheading', type: 'string', sync: 'setSubheading', optional: true },

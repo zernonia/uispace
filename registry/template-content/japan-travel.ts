@@ -1,8 +1,8 @@
 // Kumo: small-group journeys through Japan. Replace the brand, the copy and the dates.
-import type { EventItem } from '@uiverse/core/blocks/events-list'
-import type { Review } from '@uiverse/core/blocks/reviews-summary'
-import type { ContactWay } from '@uiverse/core/blocks/contact-split'
-import type { FooterColumn } from '@uiverse/core/blocks/footer-newsletter'
+import type { EventItem } from '@uispace/core/blocks/events-list'
+import type { Review } from '@uispace/core/blocks/reviews-summary'
+import type { ContactWay } from '@uispace/core/blocks/contact-split'
+import type { FooterColumn } from '@uispace/core/blocks/footer-newsletter'
 
 export const nav = [{ id: 'journeys', label: 'Journeys' }, { id: 'stays', label: 'Where we stay' }, { id: 'journal', label: 'Journal' }]
 

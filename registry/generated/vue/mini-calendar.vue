@@ -2,7 +2,7 @@
 // Generated from registry/mini-calendar/mini-calendar.spec.mjs: edit the spec, then run `pnpm generate`.
 // A week strip: step a week at a time with the days sliding across, pick a day; today is marked.
 import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
-import { createMiniCalendar } from '@uiverse/core/mini-calendar'
+import { createMiniCalendar } from '@uispace/core/mini-calendar'
 
 const props = defineProps<{ value?: string; locale?: string }>()
 const emit = defineEmits<{ valueChange: [event: { value: string }] }>()

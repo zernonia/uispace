@@ -4,7 +4,7 @@ export default defineComponent({
   name: 'LimelightNav',
   slug: 'limelight-nav',
   description: 'A bar of icon tabs with a lamp over the active one; the lamp and its cone of light glide to whichever you pick.',
-  controller: { create: 'createLimelightNav', from: '@uiverse/core/limelight-nav', types: ['LimelightItem'] },
+  controller: { create: 'createLimelightNav', from: '@uispace/core/limelight-nav', types: ['LimelightItem'] },
   props: [
     { name: 'items', type: 'LimelightItem[]', sync: 'setItems' },
     { name: 'value', type: 'string', sync: 'setValue', optional: true },

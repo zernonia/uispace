@@ -3,10 +3,10 @@
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { createUsageMeter, type Usage } from '@uiverse/core/usage-meter'
+import { createUsageMeter, type Usage } from '@uispace/core/usage-meter'
 
 @Component({
-  selector: 'uv-usage-meter',
+  selector: 'us-usage-meter',
   imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `

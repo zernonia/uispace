@@ -4,7 +4,7 @@ export default defineComponent({
   name: 'ShortcutList',
   slug: 'shortcut-list',
   description: 'A keyboard shortcut sheet in groups, filtered as you type with the matching words marked.',
-  controller: { create: 'createShortcutList', from: '@uiverse/core/shortcut-list', types: ['ShortcutGroup'] },
+  controller: { create: 'createShortcutList', from: '@uispace/core/shortcut-list', types: ['ShortcutGroup'] },
   props: [
     { name: 'groups', type: 'ShortcutGroup[]', sync: 'setGroups' },
     { name: 'placeholder', type: 'string', sync: 'setPlaceholder', optional: true },

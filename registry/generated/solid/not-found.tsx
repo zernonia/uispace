@@ -2,7 +2,7 @@
 // A 404 page with big digits that lean toward the pointer, a search field and a few places to go instead.
 import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
 import type { JSX } from '@solidjs/web'
-import { createNotFound, type PageLink } from '@uiverse/core/blocks/not-found'
+import { createNotFound, type PageLink } from '@uispace/core/blocks/not-found'
 
 export interface NotFoundProps {
   code?: string

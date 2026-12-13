@@ -1,8 +1,8 @@
 // Generated from registry/habit-tracker/habit-tracker.spec.mjs: edit the spec, then run `pnpm generate`.
 // Habits for the week: tick each day, see streaks, the week’s ring and a trend per habit.
-// <uv-habit-tracker>: set `heading`, `subheading`, `habits`, `days` as properties, listen for "toggle" (the event's detail).
-import { createHabitTracker, type Habit } from '@uiverse/core/blocks/habit-tracker'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-habit-tracker>: set `heading`, `subheading`, `habits`, `days` as properties, listen for "toggle" (the event's detail).
+import { createHabitTracker, type Habit } from '@uispace/core/blocks/habit-tracker'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 import { defineProgressRing } from './progress-ring'
 import { defineSparkline } from './sparkline'
 
@@ -81,7 +81,7 @@ export class HabitTrackerElement extends HTMLElement {
     n7.setAttribute('data-slot', "habit-tracker-grid")
     const n8 = document.createElement('div')
     n8.setAttribute('data-slot', "habit-tracker-ring")
-    const n9 = document.createElement('uv-progress-ring') as any
+    const n9 = document.createElement('us-progress-ring') as any
     n8.append(n9)
     const n10 = document.createElement('b')
     n10.setAttribute('aria-live', "polite")
@@ -132,7 +132,7 @@ export class HabitTrackerElement extends HTMLElement {
       })
       n22.append(n23)
       n14.append(n22)
-      const n26 = document.createElement('uv-sparkline') as any
+      const n26 = document.createElement('us-sparkline') as any
       n14.append(n26)
       const update = (next: any) => {
         h = next
@@ -171,6 +171,6 @@ export class HabitTrackerElement extends HTMLElement {
   }
 }
 
-export function defineHabitTracker(tag = 'uv-habit-tracker') {
+export function defineHabitTracker(tag = 'us-habit-tracker') {
   if (!customElements.get(tag)) customElements.define(tag, HabitTrackerElement)
 }

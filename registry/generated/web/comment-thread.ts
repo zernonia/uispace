@@ -1,8 +1,8 @@
 // Generated from registry/comment-thread/comment-thread.spec.mjs: edit the spec, then run `pnpm generate`.
 // A comment thread with avatars, likes that pop and count up, and replies that unfold under their comment.
-// <uv-comment-thread>: set `comments` as properties, listen for "like" (the event's detail).
-import { createCommentThread, type ThreadComment } from '@uiverse/core/comment-thread'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-comment-thread>: set `comments` as properties, listen for "like" (the event's detail).
+import { createCommentThread, type ThreadComment } from '@uispace/core/comment-thread'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 
 export class CommentThreadElement extends HTMLElement {
 
@@ -223,6 +223,6 @@ export class CommentThreadElement extends HTMLElement {
   }
 }
 
-export function defineCommentThread(tag = 'uv-comment-thread') {
+export function defineCommentThread(tag = 'us-comment-thread') {
   if (!customElements.get(tag)) customElements.define(tag, CommentThreadElement)
 }

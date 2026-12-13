@@ -2,7 +2,7 @@
 // Generated from registry/pro/keycaps/keycaps.spec.mjs: edit the spec, then run `pnpm generate`.
 // A slice of a mechanical keyboard whose keys sink under the pointer and spring back with glowing legends; a click ripples keypresses across it.
 import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
-import { createKeycaps } from '@uiverse/pro/keycaps'
+import { createKeycaps } from '@uispace/pro/keycaps'
 
 const props = defineProps<{ colors?: string[]; speed?: number }>()
 defineSlots<{ default?(props: {  }): unknown }>()

@@ -5,7 +5,7 @@ import { boardItems } from '../items'
 export function mount(root: HTMLElement) {
   defineTransformBox()
 
-  const el = document.createElement('uv-transform-box') as TransformBoxElement
+  const el = document.createElement('us-transform-box') as TransformBoxElement
   const apply = () => {
     el.items = boardItems
   }

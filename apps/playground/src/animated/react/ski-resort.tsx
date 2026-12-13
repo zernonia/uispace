@@ -16,7 +16,7 @@ import { compare, footer, lessons, menus, reviews, slopes, tiers, ways, theme } 
 export function Example() {
   return (
     <div data-slot="template-page">
-      <main data-template="ski-resort" data-uv-scheme="light" style={theme as CSSProperties}>
+      <main data-template="ski-resort" data-us-scheme="light" style={theme as CSSProperties}>
         <div data-slot="template-section"><NavbarMega brand={'Whitepeak'} menus={menus} links={['Snow report', 'Passes']} cta={'Book your week'} /></div>
         <div data-slot="template-section" data-backdrop="snow-globe">
           <SnowGlobe speed={0.5} />

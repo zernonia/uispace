@@ -4,7 +4,7 @@ export default defineComponent({
   name: 'Timer',
   slug: 'timer',
   description: 'A countdown with a draining ring, start, pause and reset, and a pulse when time is up.',
-  controller: { create: 'createTimer', from: '@uiverse/core/timer', types: [] },
+  controller: { create: 'createTimer', from: '@uispace/core/timer', types: [] },
   props: [{ name: 'duration', type: 'number', sync: 'setDuration' }],
   events: [{ name: 'complete', type: '{ duration: number }', option: 'onComplete' }],
   slots: [],

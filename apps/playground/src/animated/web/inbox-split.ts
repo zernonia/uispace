@@ -6,7 +6,7 @@ import { mails } from '../items'
 export function mount(root: HTMLElement) {
   defineInboxSplit()
 
-  const el = document.createElement('uv-inbox-split') as InboxSplitElement
+  const el = document.createElement('us-inbox-split') as InboxSplitElement
   const apply = () => {
     el.mails = mails
   }

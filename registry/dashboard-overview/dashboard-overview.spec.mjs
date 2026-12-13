@@ -10,7 +10,7 @@ export default defineComponent({
   slug: 'dashboard-overview',
   block: 'Dashboard',
   description: 'A dashboard overview: switch the range and the stat cards, the traffic chart and the top pages all redraw.',
-  controller: { create: 'createDashboardOverview', from: '@uiverse/core/blocks/dashboard-overview', types: ['OverviewRange', 'OverviewStat'] },
+  controller: { create: 'createDashboardOverview', from: '@uispace/core/blocks/dashboard-overview', types: ['OverviewRange', 'OverviewStat'] },
   props: [
     { name: 'heading', type: 'string', sync: 'setHeading', optional: true },
     { name: 'subheading', type: 'string', sync: 'setSubheading', optional: true },

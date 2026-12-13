@@ -1,8 +1,8 @@
 // Generated from registry/radar-chart/radar-chart.spec.mjs: edit the spec, then run `pnpm generate`.
 // Series as shapes over shared axes: they grow out from the centre, morph to new data, hide from the legend, and the axis under the pointer shows each value.
-// <uv-radar-chart>: set `series`, `data`, `max`, `format` as properties, listen for  (the event's detail).
-import { createRadarChart, type ChartSeries, type ChartRow } from '@uiverse/core/radar-chart'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-radar-chart>: set `series`, `data`, `max`, `format` as properties, listen for  (the event's detail).
+import { createRadarChart, type ChartSeries, type ChartRow } from '@uispace/core/radar-chart'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 
 export class RadarChartElement extends HTMLElement {
 
@@ -232,6 +232,6 @@ export class RadarChartElement extends HTMLElement {
   }
 }
 
-export function defineRadarChart(tag = 'uv-radar-chart') {
+export function defineRadarChart(tag = 'us-radar-chart') {
   if (!customElements.get(tag)) customElements.define(tag, RadarChartElement)
 }

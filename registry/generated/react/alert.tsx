@@ -2,7 +2,7 @@
 // Generated from registry/alert/alert.spec.mjs: edit the spec, then run `pnpm generate`.
 // A callout with an optional icon, a title and a description, in five tones.
 import { useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from 'react'
-import { createAlert, type AlertVariant } from '@uiverse/core/alert'
+import { createAlert, type AlertVariant } from '@uispace/core/alert'
 
 export interface AlertProps {
   variant?: AlertVariant

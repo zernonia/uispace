@@ -3,10 +3,10 @@
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { createDeployPipeline, type Stage } from '@uiverse/core/deploy-pipeline'
+import { createDeployPipeline, type Stage } from '@uispace/core/deploy-pipeline'
 
 @Component({
-  selector: 'uv-deploy-pipeline',
+  selector: 'us-deploy-pipeline',
   imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `

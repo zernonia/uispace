@@ -2,7 +2,7 @@
 // Generated from registry/zoom-pan/zoom-pan.spec.mjs: edit the spec, then run `pnpm generate`.
 // Pan and zoom anything, after react-zoom-pan-pinch: wheel, pinch and double-click to zoom, drag and fling to pan with a rubber-band edge, and a small zoom bar.
 import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
-import { createZoomPan } from '@uiverse/core/zoom-pan'
+import { createZoomPan } from '@uispace/core/zoom-pan'
 
 // Vue turns a missing boolean into false; undefined keeps the controller's default.
 const props = withDefaults(defineProps<{ minScale?: number; maxScale?: number; initialScale?: number; step?: number; controls?: boolean; free?: boolean }>(), { controls: undefined, free: undefined })

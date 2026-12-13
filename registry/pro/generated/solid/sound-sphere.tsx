@@ -2,7 +2,7 @@
 // A sphere pulsing to an unheard beat, its surface rippling in rings; it leans toward the pointer and kicks on a click.
 import { createEffect, createSignal, onSettled } from 'solid-js'
 import type { JSX } from '@solidjs/web'
-import { createSoundSphere } from '@uiverse/pro/sound-sphere'
+import { createSoundSphere } from '@uispace/pro/sound-sphere'
 
 export interface SoundSphereProps {
   colors?: string[]

@@ -8,7 +8,7 @@ import { roadmapItems, stepsList } from '../items'
   selector: 'demo-roadmap-vote',
   imports: [RoadmapVote],
   template: `
-    <uv-roadmap-vote [heading]="'What should we build next?'" [subheading]="'Put it in your order.'" [items]="roadmapItems" [stages]="stepsList" [stage]="1" (reorder)="onReorder($event)"></uv-roadmap-vote>
+    <us-roadmap-vote [heading]="'What should we build next?'" [subheading]="'Put it in your order.'" [items]="roadmapItems" [stages]="stepsList" [stage]="1" (reorder)="onReorder($event)"></us-roadmap-vote>
   `,
 })
 export class Example {

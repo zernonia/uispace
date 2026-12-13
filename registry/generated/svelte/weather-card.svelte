@@ -2,7 +2,7 @@
   // Generated from registry/weather-card/weather-card.spec.mjs: edit the spec, then run `pnpm generate`.
   // A weather card with an animated sky (turning sun, falling rain, drifting snow), the temperature in °C or °F, and the next hours with a bar for how warm each is.
   import { onMount, untrack } from 'svelte'
-  import { createWeatherCard, type Sky, type WeatherHour } from '@uiverse/core/weather-card'
+  import { createWeatherCard, type Sky, type WeatherHour } from '@uispace/core/weather-card'
 
   let { city, temp, sky, high, low, hours, unit }: {
     city: string

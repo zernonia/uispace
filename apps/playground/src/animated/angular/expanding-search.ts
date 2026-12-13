@@ -9,7 +9,7 @@ import { useLog } from '../../components/angular/log'
   template: `
     <div class="demo-scene scene-bar">
       <b class="scene-brand"><i></i>Northwind</b><nav class="scene-nav"><span>Docs</span><span>Blog</span><span>Pricing</span></nav>
-      <uv-expanding-search (query)="onQuery($event)"></uv-expanding-search>
+      <us-expanding-search (query)="onQuery($event)"></us-expanding-search>
     </div>
   `,
 })

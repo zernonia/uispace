@@ -1,8 +1,8 @@
 // Generated from registry/contact-split/contact-split.spec.mjs: edit the spec, then run `pnpm generate`.
 // Contact in two halves: ways to reach the team over a map with a bouncing pin, and a form with topic chips that turns into a thank-you once sent.
-// <uv-contact-split>: set `heading`, `subheading`, `ways`, `topics`, `city` as properties, listen for "send" (the event's detail).
-import { createContactSplit, type ContactWay } from '@uiverse/core/blocks/contact-split'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-contact-split>: set `heading`, `subheading`, `ways`, `topics`, `city` as properties, listen for "send" (the event's detail).
+import { createContactSplit, type ContactWay } from '@uispace/core/blocks/contact-split'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 
 export class ContactSplitElement extends HTMLElement {
 
@@ -266,6 +266,6 @@ export class ContactSplitElement extends HTMLElement {
   }
 }
 
-export function defineContactSplit(tag = 'uv-contact-split') {
+export function defineContactSplit(tag = 'us-contact-split') {
   if (!customElements.get(tag)) customElements.define(tag, ContactSplitElement)
 }

@@ -2,7 +2,7 @@
   // Generated from registry/pro/retro-tv/retro-tv.spec.mjs: edit the spec, then run `pnpm generate`.
   // A chunky old television on a side table, its curved screen flickering with colour bars and scanlines; a click changes the channel through static.
   import { onMount, untrack, type Snippet } from 'svelte'
-  import { createRetroTv } from '@uiverse/pro/retro-tv'
+  import { createRetroTv } from '@uispace/pro/retro-tv'
 
   let { colors, speed, children }: {
     colors?: string[]

@@ -3,13 +3,13 @@
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { createDashboardContributions, type HeatDatum, type BarListItem } from '@uiverse/core/blocks/dashboard-contributions'
+import { createDashboardContributions, type HeatDatum, type BarListItem } from '@uispace/core/blocks/dashboard-contributions'
 import { NumberTicker } from './number-ticker'
 import { HeatmapChart } from './heatmap-chart'
 import { BarList } from './bar-list'
 
 @Component({
-  selector: 'uv-dashboard-contributions',
+  selector: 'us-dashboard-contributions',
   imports: [NgTemplateOutlet, NumberTicker, HeatmapChart, BarList],
   host: { style: 'display: contents' },
   template: `
@@ -22,7 +22,7 @@ import { BarList } from './bar-list'
       }
       <div data-slot="dashboard-contributions-top">
         <p data-slot="dashboard-contributions-total">
-          <uv-number-ticker [value]="state().total"></uv-number-ticker>
+          <us-number-ticker [value]="state().total"></us-number-ticker>
           <span>{{ state().unit }} this half-year</span>
         </p>
         <dl data-slot="block-figures">
@@ -34,11 +34,11 @@ import { BarList } from './bar-list'
       <div data-slot="dashboard-contributions-grid">
         <article data-slot="block-panel" data-panel="heatmap">
           <header data-slot="block-panel-head"><h3>Activity</h3></header>
-          <uv-heatmap-chart [data]="state().days" [unit]="state().unit"></uv-heatmap-chart>
+          <us-heatmap-chart [data]="state().days" [unit]="state().unit"></us-heatmap-chart>
         </article>
         <article data-slot="block-panel" data-panel="languages">
           <header data-slot="block-panel-head"><h3>Languages</h3></header>
-          <uv-bar-list valueLabel="Commits" [data]="state().languages"></uv-bar-list>
+          <us-bar-list valueLabel="Commits" [data]="state().languages"></us-bar-list>
         </article>
       </div>
     </section>

@@ -2,7 +2,7 @@
   // Generated from registry/pro/glass-cubes/glass-cubes.spec.mjs: edit the spec, then run `pnpm generate`.
   // Rounded glass cubes tumbling in studio light; they drift away from the pointer and scatter on a click.
   import { onMount, untrack, type Snippet } from 'svelte'
-  import { createGlassCubes } from '@uiverse/pro/glass-cubes'
+  import { createGlassCubes } from '@uispace/pro/glass-cubes'
 
   let { colors, speed, children }: {
     colors?: string[]

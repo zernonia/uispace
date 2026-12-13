@@ -7,7 +7,7 @@ import { featureList } from '../items'
   selector: 'demo-features-grid',
   imports: [FeaturesGrid],
   template: `
-    <uv-features-grid [title]="'Everything moves the way it should'" [subtitle]="'Springs, gestures and physics, shared across every framework.'" [items]="featureList"></uv-features-grid>
+    <us-features-grid [title]="'Everything moves the way it should'" [subtitle]="'Springs, gestures and physics, shared across every framework.'" [items]="featureList"></us-features-grid>
   `,
 })
 export class Example {

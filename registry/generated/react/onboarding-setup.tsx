@@ -2,7 +2,7 @@
 // Generated from registry/onboarding-setup/onboarding-setup.spec.mjs: edit the spec, then run `pnpm generate`.
 // Onboarding: a ring of how far setup has got and what comes next, beside the checklist.
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
-import { createOnboardingSetup, type OnboardingTask } from '@uiverse/core/blocks/onboarding-setup'
+import { createOnboardingSetup, type OnboardingTask } from '@uispace/core/blocks/onboarding-setup'
 import { ProgressRing } from './progress-ring'
 import { OnboardingChecklist } from './onboarding-checklist'
 

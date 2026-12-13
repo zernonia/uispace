@@ -2,7 +2,7 @@
 // A project board: the people on it, a count per column and how much is done, and the kanban itself.
 import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
 import type { JSX } from '@solidjs/web'
-import { createKanbanBoard, type KanbanColumn, type Avatar } from '@uiverse/core/blocks/kanban-board'
+import { createKanbanBoard, type KanbanColumn, type Avatar } from '@uispace/core/blocks/kanban-board'
 import { AvatarStack } from './avatar-stack'
 import { Kanban } from './kanban'
 

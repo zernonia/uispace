@@ -1,8 +1,8 @@
 // Generated from registry/project-team/project-team.spec.mjs: edit the spec, then run `pnpm generate`.
 // A project and its people: hover the work for a preview and the faces for who they are.
-// <uv-project-team>: set `heading`, `subheading`, `projects`, `people`, `note` as properties, listen for  (the event's detail).
-import { createProjectTeam, type PreviewItem, type TooltipPerson } from '@uiverse/core/blocks/project-team'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-project-team>: set `heading`, `subheading`, `projects`, `people`, `note` as properties, listen for  (the event's detail).
+import { createProjectTeam, type PreviewItem, type TooltipPerson } from '@uispace/core/blocks/project-team'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 import { defineHoverPreview } from './hover-preview'
 import { defineAnimatedTooltip } from './animated-tooltip'
 
@@ -96,7 +96,7 @@ export class ProjectTeamElement extends HTMLElement {
     n10.append(n11)
     n9.append(n10)
     n8.append(n9)
-    const n12 = document.createElement('uv-hover-preview') as any
+    const n12 = document.createElement('us-hover-preview') as any
     n8.append(n12)
     n7.append(n8)
     const n13 = document.createElement('div')
@@ -105,7 +105,7 @@ export class ProjectTeamElement extends HTMLElement {
     const n15 = document.createTextNode('')
     n14.append(n15)
     n13.append(n14)
-    const n16 = document.createElement('uv-animated-tooltip') as any
+    const n16 = document.createElement('us-animated-tooltip') as any
     n13.append(n16)
     const n17 = document.createElement('p')
     const n18 = document.createTextNode('')
@@ -135,6 +135,6 @@ export class ProjectTeamElement extends HTMLElement {
   }
 }
 
-export function defineProjectTeam(tag = 'uv-project-team') {
+export function defineProjectTeam(tag = 'us-project-team') {
   if (!customElements.get(tag)) customElements.define(tag, ProjectTeamElement)
 }

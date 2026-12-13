@@ -5,7 +5,7 @@ export default defineComponent({
   slug: 'changelog-timeline',
   block: 'Changelog',
   description: 'Releases on a timeline whose line fills as you scroll down it, lighting each release as it passes; older ones load in below.',
-  controller: { create: 'createChangelogTimeline', from: '@uiverse/core/blocks/changelog-timeline', types: ['Release'] },
+  controller: { create: 'createChangelogTimeline', from: '@uispace/core/blocks/changelog-timeline', types: ['Release'] },
   props: [
     { name: 'title', type: 'string', sync: 'setTitle' },
     { name: 'subtitle', type: 'string', sync: 'setSubtitle', optional: true },

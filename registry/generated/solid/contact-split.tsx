@@ -2,7 +2,7 @@
 // Contact in two halves: ways to reach the team over a map with a bouncing pin, and a form with topic chips that turns into a thank-you once sent.
 import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
 import type { JSX } from '@solidjs/web'
-import { createContactSplit, type ContactWay } from '@uiverse/core/blocks/contact-split'
+import { createContactSplit, type ContactWay } from '@uispace/core/blocks/contact-split'
 
 export interface ContactSplitProps {
   heading: string

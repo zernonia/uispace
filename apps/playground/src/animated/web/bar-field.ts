@@ -4,7 +4,7 @@ import { defineBarField, type BarFieldElement } from '@registry-pro/web/bar-fiel
 export function mount(root: HTMLElement) {
   defineBarField()
 
-  const el = document.createElement('uv-bar-field') as BarFieldElement
+  const el = document.createElement('us-bar-field') as BarFieldElement
   el.innerHTML = "<strong class=\"pro-label\">Hold to jump</strong>"
   const apply = () => {
     // no props

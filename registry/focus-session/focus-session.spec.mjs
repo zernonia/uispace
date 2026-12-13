@@ -9,7 +9,7 @@ export default defineComponent({
   slug: 'focus-session',
   block: 'Productivity',
   description: 'A focus session: a timer beside today’s tasks; finished sessions are counted and ticked tasks fill the ring.',
-  controller: { create: 'createFocusSession', from: '@uiverse/core/blocks/focus-session', types: ['Todo'] },
+  controller: { create: 'createFocusSession', from: '@uispace/core/blocks/focus-session', types: ['Todo'] },
   props: [
     { name: 'heading', type: 'string', sync: 'setHeading', optional: true },
     { name: 'subheading', type: 'string', sync: 'setSubheading', optional: true },

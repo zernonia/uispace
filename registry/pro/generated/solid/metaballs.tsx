@@ -2,7 +2,7 @@
 // A WebGL background of liquid blobs that drift and merge; one follows the pointer and pulls the rest in.
 import { createEffect, createSignal, onSettled } from 'solid-js'
 import type { JSX } from '@solidjs/web'
-import { createMetaballs } from '@uiverse/pro/metaballs'
+import { createMetaballs } from '@uispace/pro/metaballs'
 
 export interface MetaballsProps {
   colors?: string[]

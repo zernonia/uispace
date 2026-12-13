@@ -1,15 +1,15 @@
 import type { CSSProperties } from 'react'
-import { Navbar } from './components/uiverse/navbar'
-import { BlogGrid } from './components/uiverse/blog-grid'
-import { ChangelogTimeline } from './components/uiverse/changelog-timeline'
-import { CtaEmail } from './components/uiverse/cta-email'
-import { FooterColumns } from './components/uiverse/footer-columns'
+import { Navbar } from './components/uispace/navbar'
+import { BlogGrid } from './components/uispace/blog-grid'
+import { ChangelogTimeline } from './components/uispace/changelog-timeline'
+import { CtaEmail } from './components/uispace/cta-email'
+import { FooterColumns } from './components/uispace/footer-columns'
 import { footer, nav, posts, releases, theme } from './content'
 
 // Blog and changelog: Sidequest, a level editor for indie games: a dark violet content hub with the blog and its category filters, a changelog that fills as you scroll and a newsletter sign-up.
 export function BlogAndChangelogPage() {
   return (
-    <main data-template="blog-and-changelog" data-uv-scheme="dark" data-template-look="guides" style={theme as CSSProperties}>
+    <main data-template="blog-and-changelog" data-us-scheme="dark" data-template-look="guides" style={theme as CSSProperties}>
       <div data-slot="template-section"><Navbar brand={'Sidequest'} links={nav} value={'blog'} cta={'Open the editor'} /></div>
       <div data-slot="template-section"><BlogGrid title={'Notes from the editor'} subtitle={'How we build Sidequest, and what our community builds with it.'} posts={posts} /></div>
       <div data-slot="template-section"><ChangelogTimeline title={'Changelog'} subtitle={'Every release since the rewrite. Subscribe below to get them by email.'} items={releases} /></div>

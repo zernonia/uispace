@@ -17,7 +17,7 @@ export function createRangeAreaChart(options: Options) {
   let active = -1
   let open = 0
   let stops: (() => void)[] = []
-  const uid = chartId('uv-range')
+  const uid = chartId('us-range')
   const flat = () => data.flatMap((d) => [d.low, d.high, d.value ?? (d.low + d.high) / 2])
   const build = (vals: number[]) => {
     const all = data.flatMap((d) => [d.low, d.high])

@@ -7,7 +7,7 @@ import { compareFeatures } from '../items'
   selector: 'demo-features-compare',
   imports: [FeaturesCompare],
   template: `
-    <uv-features-compare [heading]="'Why teams switch'" [subheading]="'The same components, minus the glue code.'" [us]="'uiverse'" [them]="'A typical kit'" [rows]="compareFeatures"></uv-features-compare>
+    <us-features-compare [heading]="'Why teams switch'" [subheading]="'The same components, minus the glue code.'" [us]="'uispace'" [them]="'A typical kit'" [rows]="compareFeatures"></us-features-compare>
   `,
 })
 export class Example {

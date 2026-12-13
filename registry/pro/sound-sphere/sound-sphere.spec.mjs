@@ -4,7 +4,7 @@ export default defineComponent({
   name: 'SoundSphere',
   slug: 'sound-sphere',
   description: 'A sphere pulsing to an unheard beat, its surface rippling in rings; it leans toward the pointer and kicks on a click.',
-  controller: { create: 'createSoundSphere', from: '@uiverse/pro/sound-sphere', types: [] },
+  controller: { create: 'createSoundSphere', from: '@uispace/pro/sound-sphere', types: [] },
   props: [
     // Up to three CSS colours; default the theme's primary and two partners.
     { name: 'colors', type: 'string[]', sync: 'setColors', optional: true },

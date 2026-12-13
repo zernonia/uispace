@@ -2,7 +2,7 @@
 // Generated from registry/pro/iridescent-knot/iridescent-knot.spec.mjs: edit the spec, then run `pnpm generate`.
 // A torus knot in thin-film colours, like oil on chrome; the pointer tilts it and holding winds it up.
 import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
-import { createIridescentKnot } from '@uiverse/pro/iridescent-knot'
+import { createIridescentKnot } from '@uispace/pro/iridescent-knot'
 
 const props = defineProps<{ colors?: string[]; speed?: number }>()
 defineSlots<{ default?(props: {  }): unknown }>()

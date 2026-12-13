@@ -3,10 +3,10 @@
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { createClipboard } from '@uiverse/core/clipboard'
+import { createClipboard } from '@uispace/core/clipboard'
 
 @Component({
-  selector: 'uv-clipboard',
+  selector: 'us-clipboard',
   imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `

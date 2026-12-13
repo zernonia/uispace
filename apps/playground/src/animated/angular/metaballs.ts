@@ -6,7 +6,7 @@ import { Metaballs } from '@registry-pro/angular/metaballs'
   selector: 'demo-metaballs',
   imports: [Metaballs],
   template: `
-    <uv-metaballs><strong class="pro-label">Move through me</strong></uv-metaballs>
+    <us-metaballs><strong class="pro-label">Move through me</strong></us-metaballs>
   `,
 })
 export class Example {

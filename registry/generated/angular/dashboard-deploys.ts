@@ -3,13 +3,13 @@
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { createDashboardDeploys, type Stage, type Commit, type LogLine } from '@uiverse/core/blocks/dashboard-deploys'
+import { createDashboardDeploys, type Stage, type Commit, type LogLine } from '@uispace/core/blocks/dashboard-deploys'
 import { DeployPipeline } from './deploy-pipeline'
 import { CommitList } from './commit-list'
 import { LogViewer } from './log-viewer'
 
 @Component({
-  selector: 'uv-dashboard-deploys',
+  selector: 'us-dashboard-deploys',
   imports: [NgTemplateOutlet, DeployPipeline, CommitList, LogViewer],
   host: { style: 'display: contents' },
   template: `
@@ -22,9 +22,9 @@ import { LogViewer } from './log-viewer'
       }
       <p data-slot="block-note" data-bar aria-live="polite" [attr.data-tone]="state().result">{{ state().resultText }}</p>
       <div data-slot="dashboard-deploys-grid">
-        <uv-deploy-pipeline [stages]="state().stages" (finish)="controller.finish($event.ok, $event.stage)"></uv-deploy-pipeline>
-        <uv-commit-list [commits]="state().commits" [branch]="state().branch"></uv-commit-list>
-        <uv-log-viewer heading="production" [lines]="state().lines"></uv-log-viewer>
+        <us-deploy-pipeline [stages]="state().stages" (finish)="controller.finish($event.ok, $event.stage)"></us-deploy-pipeline>
+        <us-commit-list [commits]="state().commits" [branch]="state().branch"></us-commit-list>
+        <us-log-viewer heading="production" [lines]="state().lines"></us-log-viewer>
       </div>
     </section>
   `,

@@ -9,7 +9,7 @@ export default defineComponent({
   slug: 'activity-feed',
   block: 'Social',
   description: 'An activity feed: it loads, then shows who did what with reactions; Load more fetches the next page.',
-  controller: { create: 'createActivityFeed', from: '@uiverse/core/blocks/activity-feed', types: ['FeedItem'] },
+  controller: { create: 'createActivityFeed', from: '@uispace/core/blocks/activity-feed', types: ['FeedItem'] },
   props: [
     { name: 'heading', type: 'string', sync: 'setHeading', optional: true },
     { name: 'subheading', type: 'string', sync: 'setSubheading', optional: true },

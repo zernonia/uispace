@@ -8,7 +8,7 @@ import { coffeeStores } from '../items'
   selector: 'demo-store-locator',
   imports: [StoreLocator],
   template: `
-    <uv-store-locator [heading]="'Find a café'" [subheading]="'Seven roasters across the city: search, or pick one on the map.'" [stores]="coffeeStores" (select)="onSelect($event)"></uv-store-locator>
+    <us-store-locator [heading]="'Find a café'" [subheading]="'Seven roasters across the city: search, or pick one on the map.'" [stores]="coffeeStores" (select)="onSelect($event)"></us-store-locator>
   `,
 })
 export class Example {

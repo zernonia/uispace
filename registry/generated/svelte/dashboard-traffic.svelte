@@ -2,7 +2,7 @@
   // Generated from registry/dashboard-traffic/dashboard-traffic.spec.mjs: edit the spec, then run `pnpm generate`.
   // A traffic panel: visitors by day as stacked columns, beside a ranked list with tabs for pages, sources and countries whose bars ease to each list.
   import { onMount, untrack } from 'svelte'
-  import { createDashboardTraffic, type TrafficList, type ChartSeries, type ChartRow } from '@uiverse/core/blocks/dashboard-traffic'
+  import { createDashboardTraffic, type TrafficList, type ChartSeries, type ChartRow } from '@uispace/core/blocks/dashboard-traffic'
   import ColumnChart from './column-chart.svelte'
   import BarList from './bar-list.svelte'
 

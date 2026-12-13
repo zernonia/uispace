@@ -4,7 +4,7 @@ import { defineFireflies, type FirefliesElement } from '@registry/web/fireflies'
 export function mount(root: HTMLElement) {
   defineFireflies()
 
-  const el = document.createElement('uv-fireflies') as FirefliesElement
+  const el = document.createElement('us-fireflies') as FirefliesElement
   el.innerHTML = "<strong class=\"scene-label\">Gather them</strong>"
   const apply = () => {
     el.colors = ['#22d3ee', '#a78bfa', '#f472b6']

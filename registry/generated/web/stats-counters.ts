@@ -1,8 +1,8 @@
 // Generated from registry/stats-counters/stats-counters.spec.mjs: edit the spec, then run `pnpm generate`.
 // Big numbers that count up from zero when the section scrolls into view, each with a label.
-// <uv-stats-counters>: set `heading`, `subtitle`, `items` as properties, listen for  (the event's detail).
-import { createStatsCounters, type Stat } from '@uiverse/core/blocks/stats-counters'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-stats-counters>: set `heading`, `subtitle`, `items` as properties, listen for  (the event's detail).
+import { createStatsCounters, type Stat } from '@uispace/core/blocks/stats-counters'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 
 export class StatsCountersElement extends HTMLElement {
 
@@ -110,6 +110,6 @@ export class StatsCountersElement extends HTMLElement {
   }
 }
 
-export function defineStatsCounters(tag = 'uv-stats-counters') {
+export function defineStatsCounters(tag = 'us-stats-counters') {
   if (!customElements.get(tag)) customElements.define(tag, StatsCountersElement)
 }

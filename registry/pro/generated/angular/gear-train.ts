@@ -1,12 +1,12 @@
 // Generated from registry/pro/gear-train/gear-train.spec.mjs: edit the spec, then run `pnpm generate`.
 // Brass and steel gears meshing on a dark plate, each turning at the speed its teeth demand; the pointer drives them and a click reverses the train.
-// Content: children of <uv-gear-train>
+// Content: children of <us-gear-train>
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { createGearTrain } from '@uiverse/pro/gear-train'
+import { createGearTrain } from '@uispace/pro/gear-train'
 
 @Component({
-  selector: 'uv-gear-train',
+  selector: 'us-gear-train',
   imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `

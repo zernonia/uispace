@@ -7,7 +7,7 @@ import { ButtonGroup } from '@registry/angular/button-group'
   imports: [ButtonGroup],
   template: `
     <div data-slot="stack">
-      <uv-button-group [orientation]="orientation()"><div class="group-demo"><button data-slot="button" data-variant="outline" type="button">Archive</button><button data-slot="button" data-variant="outline" type="button">Report</button><button data-slot="button" data-variant="outline" type="button">Snooze</button></div></uv-button-group>
+      <us-button-group [orientation]="orientation()"><div class="group-demo"><button data-slot="button" data-variant="outline" type="button">Archive</button><button data-slot="button" data-variant="outline" type="button">Report</button><button data-slot="button" data-variant="outline" type="button">Snooze</button></div></us-button-group>
       <div data-slot="controls"><button type="button" (click)="orientation.set(orientation() === 'horizontal' ? 'vertical' : 'horizontal')">Flip</button></div>
     </div>
   `,

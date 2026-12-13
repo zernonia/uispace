@@ -6,7 +6,7 @@ import { GlassBlob } from '@registry-pro/angular/glass-blob'
   selector: 'demo-glass-blob',
   imports: [GlassBlob],
   template: `
-    <uv-glass-blob><strong class="pro-label">Hover, then hold</strong></uv-glass-blob>
+    <us-glass-blob><strong class="pro-label">Hover, then hold</strong></us-glass-blob>
   `,
 })
 export class Example {

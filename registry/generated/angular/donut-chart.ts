@@ -3,10 +3,10 @@
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { createDonutChart, type DonutDatum } from '@uiverse/core/donut-chart'
+import { createDonutChart, type DonutDatum } from '@uispace/core/donut-chart'
 
 @Component({
-  selector: 'uv-donut-chart',
+  selector: 'us-donut-chart',
   imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `

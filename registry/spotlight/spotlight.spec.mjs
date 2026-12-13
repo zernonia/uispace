@@ -4,7 +4,7 @@ export default defineComponent({
   name: 'Spotlight',
   slug: 'spotlight',
   description: 'A grid of cards a soft light follows across, lighting borders and surfaces as it passes.',
-  controller: { create: 'createSpotlight', from: '@uiverse/core/spotlight', types: ['SpotlightItem'] },
+  controller: { create: 'createSpotlight', from: '@uispace/core/spotlight', types: ['SpotlightItem'] },
   props: [{ name: 'items', type: 'SpotlightItem[]', sync: 'setItems' }],
   events: [],
   slots: [],

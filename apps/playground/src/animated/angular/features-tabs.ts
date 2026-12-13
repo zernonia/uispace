@@ -7,7 +7,7 @@ import { featureTabs } from '../items'
   selector: 'demo-features-tabs',
   imports: [FeaturesTabs],
   template: `
-    <uv-features-tabs [title]="'One library, every surface'" [subtitle]="'Pick a tab or let it play.'" [items]="featureTabs"></uv-features-tabs>
+    <us-features-tabs [title]="'One library, every surface'" [subtitle]="'Pick a tab or let it play.'" [items]="featureTabs"></us-features-tabs>
   `,
 })
 export class Example {

@@ -6,5 +6,5 @@ import VoxelText from '@registry-pro/vue/voxel-text.vue'
 </script>
 
 <template>
-  <VoxelText :text="'uiverse'" :speed="0.3" />
+  <VoxelText :text="'uispace'" :speed="0.3" />
 </template>

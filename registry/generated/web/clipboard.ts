@@ -1,8 +1,8 @@
 // Generated from registry/clipboard/clipboard.spec.mjs: edit the spec, then run `pnpm generate`.
 // A value (a command, a key, a link) with a copy button whose icon morphs into a check.
-// <uv-clipboard>: set `value` as properties, listen for "copied" (the event's detail).
-import { createClipboard } from '@uiverse/core/clipboard'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-clipboard>: set `value` as properties, listen for "copied" (the event's detail).
+import { createClipboard } from '@uispace/core/clipboard'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 
 export class ClipboardElement extends HTMLElement {
 
@@ -71,6 +71,6 @@ export class ClipboardElement extends HTMLElement {
   }
 }
 
-export function defineClipboard(tag = 'uv-clipboard') {
+export function defineClipboard(tag = 'us-clipboard') {
   if (!customElements.get(tag)) customElements.define(tag, ClipboardElement)
 }

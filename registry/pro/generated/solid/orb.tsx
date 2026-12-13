@@ -2,7 +2,7 @@
 // A glossy, slowly churning sphere that turns to face the pointer.
 import { createEffect, createSignal, onSettled } from 'solid-js'
 import type { JSX } from '@solidjs/web'
-import { createOrb } from '@uiverse/pro/orb'
+import { createOrb } from '@uispace/pro/orb'
 
 export interface OrbProps {
   color?: string

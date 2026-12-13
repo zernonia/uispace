@@ -1,8 +1,8 @@
 // Generated from registry/zoom-pan/zoom-pan.spec.mjs: edit the spec, then run `pnpm generate`.
 // Pan and zoom anything, after react-zoom-pan-pinch: wheel, pinch and double-click to zoom, drag and fling to pan with a rubber-band edge, and a small zoom bar.
-// <uv-zoom-pan>: set `minScale`, `maxScale`, `initialScale`, `step`, `controls`, `free` as properties, listen for "transform" (the event's detail); children fill the content.
-import { createZoomPan } from '@uiverse/core/zoom-pan'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-zoom-pan>: set `minScale`, `maxScale`, `initialScale`, `step`, `controls`, `free` as properties, listen for "transform" (the event's detail); children fill the content.
+import { createZoomPan } from '@uispace/core/zoom-pan'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 
 export class ZoomPanElement extends HTMLElement {
 
@@ -188,6 +188,6 @@ export class ZoomPanElement extends HTMLElement {
   }
 }
 
-export function defineZoomPan(tag = 'uv-zoom-pan') {
+export function defineZoomPan(tag = 'us-zoom-pan') {
   if (!customElements.get(tag)) customElements.define(tag, ZoomPanElement)
 }

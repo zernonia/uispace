@@ -1,8 +1,8 @@
 // Generated from registry/bar-list/bar-list.spec.mjs: edit the spec, then run `pnpm generate`.
 // Ranked rows (pages, sources, countries) with a bar behind each label: bars grow in one after another and ease to new widths, with a button for the rest.
-// <uv-bar-list>: set `data`, `limit`, `valueLabel`, `format` as properties, listen for  (the event's detail).
-import { createBarList, type BarListItem } from '@uiverse/core/bar-list'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-bar-list>: set `data`, `limit`, `valueLabel`, `format` as properties, listen for  (the event's detail).
+import { createBarList, type BarListItem } from '@uispace/core/bar-list'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 
 export class BarListElement extends HTMLElement {
 
@@ -134,6 +134,6 @@ export class BarListElement extends HTMLElement {
   }
 }
 
-export function defineBarList(tag = 'uv-bar-list') {
+export function defineBarList(tag = 'us-bar-list') {
   if (!customElements.get(tag)) customElements.define(tag, BarListElement)
 }

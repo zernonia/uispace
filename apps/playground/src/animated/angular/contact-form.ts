@@ -8,7 +8,7 @@ import { contactDetails } from '../items'
   selector: 'demo-contact-form',
   imports: [ContactForm],
   template: `
-    <uv-contact-form [title]="'Talk to us'" [subtitle]="'Questions about Pro, licences or a custom component? We’re happy to help.'" [details]="contactDetails" (send)="onSend($event)"></uv-contact-form>
+    <us-contact-form [title]="'Talk to us'" [subtitle]="'Questions about Pro, licences or a custom component? We’re happy to help.'" [details]="contactDetails" (send)="onSend($event)"></us-contact-form>
   `,
 })
 export class Example {

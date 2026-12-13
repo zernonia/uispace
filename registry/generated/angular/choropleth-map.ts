@@ -3,10 +3,10 @@
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { createChoroplethMap, type MapValue, type GeoInput, type MapProjection } from '@uiverse/core/choropleth-map'
+import { createChoroplethMap, type MapValue, type GeoInput, type MapProjection } from '@uispace/core/choropleth-map'
 
 @Component({
-  selector: 'uv-choropleth-map',
+  selector: 'us-choropleth-map',
   imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `

@@ -2,7 +2,7 @@
 // A feedback form: five faces for how it felt, topics, a note and Send; it thanks you once sent.
 import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
 import type { JSX } from '@solidjs/web'
-import { createFeedbackForm, type ToggleOption } from '@uiverse/core/blocks/feedback-form'
+import { createFeedbackForm, type ToggleOption } from '@uispace/core/blocks/feedback-form'
 import { ToggleGroup } from './toggle-group'
 
 export interface FeedbackFormProps {

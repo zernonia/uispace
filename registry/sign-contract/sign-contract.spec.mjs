@@ -9,7 +9,7 @@ export default defineComponent({
   slug: 'sign-contract',
   block: 'Forms',
   description: 'Sign a contract: read the terms, sign the pad (Sign waits for a signature) and it is marked signed.',
-  controller: { create: 'createSignContract', from: '@uiverse/core/blocks/sign-contract', types: [] },
+  controller: { create: 'createSignContract', from: '@uispace/core/blocks/sign-contract', types: [] },
   props: [
     { name: 'heading', type: 'string', sync: 'setHeading', optional: true },
     { name: 'subheading', type: 'string', sync: 'setSubheading', optional: true },

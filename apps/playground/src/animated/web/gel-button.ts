@@ -4,7 +4,7 @@ import { defineGelButton, type GelButtonElement } from '@registry-pro/web/gel-bu
 export function mount(root: HTMLElement) {
   defineGelButton()
 
-  const el = document.createElement('uv-gel-button') as GelButtonElement
+  const el = document.createElement('us-gel-button') as GelButtonElement
   el.innerHTML = "<strong class=\"pro-label\">Press me</strong>"
   const apply = () => {
     // no props

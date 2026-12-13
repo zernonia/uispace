@@ -1,8 +1,8 @@
 // Generated from registry/number-ticker/number-ticker.spec.mjs: edit the spec, then run `pnpm generate`.
 // A number whose digits roll to their new value on a spring, place by place.
-// <uv-number-ticker>: set `value`, `format` as properties, listen for  (the event's detail).
-import { createNumberTicker } from '@uiverse/core/number-ticker'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-number-ticker>: set `value`, `format` as properties, listen for  (the event's detail).
+import { createNumberTicker } from '@uispace/core/number-ticker'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 
 export class NumberTickerElement extends HTMLElement {
 
@@ -99,6 +99,6 @@ export class NumberTickerElement extends HTMLElement {
   }
 }
 
-export function defineNumberTicker(tag = 'uv-number-ticker') {
+export function defineNumberTicker(tag = 'us-number-ticker') {
   if (!customElements.get(tag)) customElements.define(tag, NumberTickerElement)
 }

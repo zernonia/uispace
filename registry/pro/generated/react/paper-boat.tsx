@@ -2,7 +2,7 @@
 // Generated from registry/pro/paper-boat/paper-boat.spec.mjs: edit the spec, then run `pnpm generate`.
 // A folded paper boat bobbing on a rainy puddle with rings spreading where drops land; rain falls under the pointer and a click rocks the boat.
 import { useEffect, useRef, useState, type ReactNode } from 'react'
-import { createPaperBoat } from '@uiverse/pro/paper-boat'
+import { createPaperBoat } from '@uispace/pro/paper-boat'
 
 export interface PaperBoatProps {
   colors?: string[]

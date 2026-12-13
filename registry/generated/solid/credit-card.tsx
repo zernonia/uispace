@@ -2,7 +2,7 @@
 // A card preview that tilts toward the pointer with a sheen, shows the brand, and flips to show the security code.
 import { createEffect, createSignal, onSettled, Show } from 'solid-js'
 import type { JSX } from '@solidjs/web'
-import { createCreditCard } from '@uiverse/core/credit-card'
+import { createCreditCard } from '@uispace/core/credit-card'
 
 export interface CreditCardProps {
   number?: string

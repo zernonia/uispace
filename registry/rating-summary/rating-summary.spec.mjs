@@ -4,7 +4,7 @@ export default defineComponent({
   name: 'RatingSummary',
   slug: 'rating-summary',
   description: 'A ratings summary: the average with partly filled stars and a bar per star that grows in; choosing a bar filters the reviews by it.',
-  controller: { create: 'createRatingSummary', from: '@uiverse/core/rating-summary', types: [] },
+  controller: { create: 'createRatingSummary', from: '@uispace/core/rating-summary', types: [] },
   props: [
     // How many reviews gave 5, 4, 3, 2 and 1 stars, in that order.
     { name: 'counts', type: 'number[]', sync: 'setCounts' },

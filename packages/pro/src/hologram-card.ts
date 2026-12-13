@@ -1,7 +1,7 @@
 // Hologram card: a floating card with holographic foil, scanlines and the odd glitch. It
 // tilts toward the pointer and the foil's colours slide with the angle; a press flashes it.
 import { PlaneGeometry, Mesh } from 'three'
-import { threeEffect, material, type ThreeEffectOptions } from '@uiverse/scenes/three/effect'
+import { threeEffect, material, type ThreeEffectOptions } from '@uispace/scenes/three/effect'
 
 const FRAGMENT = /* glsl */ `
 uniform vec2 uTilt;

@@ -6,7 +6,7 @@ import { ledgerApp } from '../items'
 export function mount(root: HTMLElement) {
   defineHeroProduct()
 
-  const el = document.createElement('uv-hero-product') as HeroProductElement
+  const el = document.createElement('us-hero-product') as HeroProductElement
   const apply = () => {
     el.badge = 'Invoices now chase themselves'
     el.title = 'Get paid before the coffee gets cold'

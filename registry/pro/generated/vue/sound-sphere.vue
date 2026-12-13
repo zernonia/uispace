@@ -2,7 +2,7 @@
 // Generated from registry/pro/sound-sphere/sound-sphere.spec.mjs: edit the spec, then run `pnpm generate`.
 // A sphere pulsing to an unheard beat, its surface rippling in rings; it leans toward the pointer and kicks on a click.
 import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
-import { createSoundSphere } from '@uiverse/pro/sound-sphere'
+import { createSoundSphere } from '@uispace/pro/sound-sphere'
 
 const props = defineProps<{ colors?: string[]; speed?: number }>()
 defineSlots<{ default?(props: {  }): unknown }>()

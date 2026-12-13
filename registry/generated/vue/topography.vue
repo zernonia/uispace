@@ -2,7 +2,7 @@
 // Generated from registry/topography/topography.spec.mjs: edit the spec, then run `pnpm generate`.
 // An animated contour map with heavier index lines; the pointer raises a hill, holding raises it higher.
 import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
-import { createTopography } from '@uiverse/scenes/topography'
+import { createTopography } from '@uispace/scenes/topography'
 
 const props = defineProps<{ colors?: string[]; speed?: number }>()
 defineSlots<{ default?(props: {  }): unknown }>()

@@ -3,12 +3,12 @@
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { createLaunchCountdown, type Avatar } from '@uiverse/core/blocks/launch-countdown'
+import { createLaunchCountdown, type Avatar } from '@uispace/core/blocks/launch-countdown'
 import { FlipClock } from './flip-clock'
 import { AvatarStack } from './avatar-stack'
 
 @Component({
-  selector: 'uv-launch-countdown',
+  selector: 'us-launch-countdown',
   imports: [NgTemplateOutlet, FlipClock, AvatarStack],
   host: { style: 'display: contents' },
   template: `
@@ -19,7 +19,7 @@ import { AvatarStack } from './avatar-stack'
           <p>{{ state().subheading }}</p>
         </header>
       }
-      <uv-flip-clock [to]="state().to"></uv-flip-clock>
+      <us-flip-clock [to]="state().to"></us-flip-clock>
       @if (state().joined) {
         <p data-slot="launch-countdown-thanks" role="status">{{ state().thanks }}</p>
       } @else {
@@ -32,7 +32,7 @@ import { AvatarStack } from './avatar-stack'
         <p data-slot="launch-countdown-error" role="alert">{{ state().error }}</p>
       }
       <div data-slot="launch-countdown-people">
-        <uv-avatar-stack [items]="state().people" [max]="5"></uv-avatar-stack>
+        <us-avatar-stack [items]="state().people" [max]="5"></us-avatar-stack>
         <small>{{ state().countText }}</small>
       </div>
     </section>

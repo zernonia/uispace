@@ -6,7 +6,7 @@ import { quakes, magnitude } from '../items'
 export function mount(root: HTMLElement) {
   defineClusterMap()
 
-  const el = document.createElement('uv-cluster-map') as ClusterMapElement
+  const el = document.createElement('us-cluster-map') as ClusterMapElement
   const apply = () => {
     el.points = quakes
     el.label = 'Earthquakes'

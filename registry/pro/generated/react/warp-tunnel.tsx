@@ -2,7 +2,7 @@
 // Generated from registry/pro/warp-tunnel/warp-tunnel.spec.mjs: edit the spec, then run `pnpm generate`.
 // A ribbed tunnel of light rushing toward the viewer; the pointer bends it, holding goes to warp.
 import { useEffect, useRef, useState, type ReactNode } from 'react'
-import { createWarpTunnel } from '@uiverse/pro/warp-tunnel'
+import { createWarpTunnel } from '@uispace/pro/warp-tunnel'
 
 export interface WarpTunnelProps {
   colors?: string[]

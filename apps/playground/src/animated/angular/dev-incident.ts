@@ -8,7 +8,7 @@ import { incidentSteps, incidentLines, incidentResponders, incidentUpdates } fro
   selector: 'demo-dev-incident',
   imports: [DevIncident],
   template: `
-    <uv-dev-incident [heading]="'Incident'" [subheading]="'Investigating since 09:12.'" [title]="'Elevated API errors in eu-west'" [steps]="incidentSteps" [current]="1" [lines]="incidentLines" [responders]="incidentResponders" [updates]="incidentUpdates" (resolve)="onResolve($event)"></uv-dev-incident>
+    <us-dev-incident [heading]="'Incident'" [subheading]="'Investigating since 09:12.'" [title]="'Elevated API errors in eu-west'" [steps]="incidentSteps" [current]="1" [lines]="incidentLines" [responders]="incidentResponders" [updates]="incidentUpdates" (resolve)="onResolve($event)"></us-dev-incident>
   `,
 })
 export class Example {

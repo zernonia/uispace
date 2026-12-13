@@ -7,7 +7,7 @@ import { jsonSample } from '../items'
   selector: 'demo-json-viewer',
   imports: [JsonViewer],
   template: `
-    <uv-json-viewer [data]="jsonSample" [expand]="2" [label]="'response'"></uv-json-viewer>
+    <us-json-viewer [data]="jsonSample" [expand]="2" [label]="'response'"></us-json-viewer>
   `,
 })
 export class Example {

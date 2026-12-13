@@ -5,7 +5,7 @@ export default defineComponent({
   name: 'RadarChart',
   slug: 'radar-chart',
   description: 'Series as shapes over shared axes: they grow out from the centre, morph to new data, hide from the legend, and the axis under the pointer shows each value.',
-  controller: { create: 'createRadarChart', from: '@uiverse/core/radar-chart', types: ['ChartSeries', 'ChartRow'] },
+  controller: { create: 'createRadarChart', from: '@uispace/core/radar-chart', types: ['ChartSeries', 'ChartRow'] },
   props: [
     { name: 'series', type: 'ChartSeries[]', sync: 'setSeries' },
     // One row per axis, with a value for each series id.

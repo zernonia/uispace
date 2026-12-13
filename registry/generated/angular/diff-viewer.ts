@@ -3,10 +3,10 @@
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { createDiffViewer } from '@uiverse/core/diff-viewer'
+import { createDiffViewer } from '@uispace/core/diff-viewer'
 
 @Component({
-  selector: 'uv-diff-viewer',
+  selector: 'us-diff-viewer',
   imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `

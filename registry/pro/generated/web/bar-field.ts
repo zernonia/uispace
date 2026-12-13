@@ -1,8 +1,8 @@
 // Generated from registry/pro/bar-field/bar-field.spec.mjs: edit the spec, then run `pnpm generate`.
 // A city of glowing bars rising and falling in waves; bars swell under the pointer, holding makes them jump.
-// <uv-bar-field>: set `colors`, `speed` as properties, listen for  (the event's detail); children fill the content.
-import { createBarField } from '@uiverse/pro/bar-field'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-bar-field>: set `colors`, `speed` as properties, listen for  (the event's detail); children fill the content.
+import { createBarField } from '@uispace/pro/bar-field'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 
 export class BarFieldElement extends HTMLElement {
 
@@ -73,6 +73,6 @@ export class BarFieldElement extends HTMLElement {
   }
 }
 
-export function defineBarField(tag = 'uv-bar-field') {
+export function defineBarField(tag = 'us-bar-field') {
   if (!customElements.get(tag)) customElements.define(tag, BarFieldElement)
 }

@@ -7,7 +7,7 @@ import { ProgressRing } from '@registry/angular/progress-ring'
   imports: [ProgressRing],
   template: `
     <div data-slot="stack">
-      <uv-progress-ring [value]="value()"></uv-progress-ring>
+      <us-progress-ring [value]="value()"></us-progress-ring>
       <div data-slot="controls"><button type="button" (click)="value.set(Math.round(Math.random() * 100))">Shuffle</button></div>
     </div>
   `,

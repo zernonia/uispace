@@ -10,7 +10,7 @@ import { goals, shuffleGoals } from '../items'
     <div class="demo-scene scene-chart scene-chart-narrow">
       <div class="scene-chart-head"><span><small>Quarterly goals</small><b>3 of 4</b></span><span class="scene-range">On track</span></div>
       <div data-slot="stack">
-        <uv-radial-bar-chart [data]="data()" [label]="'On track'"></uv-radial-bar-chart>
+        <us-radial-bar-chart [data]="data()" [label]="'On track'"></us-radial-bar-chart>
         <div data-slot="controls"><button type="button" (click)="data.set(shuffleGoals(data()))">New data</button></div>
       </div>
     </div>

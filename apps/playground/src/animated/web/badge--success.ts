@@ -5,7 +5,7 @@ import { cycle, badgeVariants } from '../items'
 export function mount(root: HTMLElement) {
   defineBadge()
   let variant = 'success'
-  const el = document.createElement('uv-badge') as BadgeElement
+  const el = document.createElement('us-badge') as BadgeElement
   el.innerHTML = "<span>Paid</span>"
   const apply = () => {
     el.variant = variant

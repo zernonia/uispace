@@ -2,7 +2,7 @@
   // Generated from registry/pro/dna-helix/dna-helix.spec.mjs: edit the spec, then run `pnpm generate`.
   // A double helix of glossy beads and rungs; the pointer tilts it and holding unwinds it.
   import { onMount, untrack, type Snippet } from 'svelte'
-  import { createDnaHelix } from '@uiverse/pro/dna-helix'
+  import { createDnaHelix } from '@uispace/pro/dna-helix'
 
   let { colors, speed, children }: {
     colors?: string[]

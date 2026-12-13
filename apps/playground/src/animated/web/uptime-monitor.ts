@@ -6,7 +6,7 @@ import { edgeRegions } from '../items'
 export function mount(root: HTMLElement) {
   defineUptimeMonitor()
 
-  const el = document.createElement('uv-uptime-monitor') as UptimeMonitorElement
+  const el = document.createElement('us-uptime-monitor') as UptimeMonitorElement
   const apply = () => {
     el.heading = 'Edge network status'
     el.subheading = 'Every location, its health and how fast it answers.'

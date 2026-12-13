@@ -8,7 +8,7 @@ export default defineComponent({
   slug: 'podcast-episodes',
   block: 'Media',
   description: 'A podcast’s episodes: the latest leads large, and playing one lights an equaliser on its cover while its progress bar runs.',
-  controller: { create: 'createPodcastEpisodes', from: '@uiverse/core/blocks/podcast-episodes', types: ['Episode'] },
+  controller: { create: 'createPodcastEpisodes', from: '@uispace/core/blocks/podcast-episodes', types: ['Episode'] },
   props: [
     { name: 'show', type: 'string', sync: 'setShow' },
     { name: 'heading', type: 'string', sync: 'setHeading', optional: true },

@@ -1,8 +1,8 @@
 // Generated from registry/commit-list/commit-list.spec.mjs: edit the spec, then run `pnpm generate`.
 // Commits grouped by day on a branch line, each with its check status, a copyable short hash and a body that unfolds.
-// <uv-commit-list>: set `commits`, `branch` as properties, listen for "copy" (the event's detail).
-import { createCommitList, type Commit } from '@uiverse/core/commit-list'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-commit-list>: set `commits`, `branch` as properties, listen for "copy" (the event's detail).
+import { createCommitList, type Commit } from '@uispace/core/commit-list'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 
 export class CommitListElement extends HTMLElement {
 
@@ -188,6 +188,6 @@ export class CommitListElement extends HTMLElement {
   }
 }
 
-export function defineCommitList(tag = 'uv-commit-list') {
+export function defineCommitList(tag = 'us-commit-list') {
   if (!customElements.get(tag)) customElements.define(tag, CommitListElement)
 }

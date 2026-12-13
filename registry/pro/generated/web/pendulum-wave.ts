@@ -1,8 +1,8 @@
 // Generated from registry/pro/pendulum-wave/pendulum-wave.spec.mjs: edit the spec, then run `pnpm generate`.
 // A row of pendulums of slightly different lengths drifting in and out of step into snakes, waves and chaos; a click lets them all go again.
-// <uv-pendulum-wave>: set `colors`, `speed` as properties, listen for  (the event's detail); children fill the content.
-import { createPendulumWave } from '@uiverse/pro/pendulum-wave'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-pendulum-wave>: set `colors`, `speed` as properties, listen for  (the event's detail); children fill the content.
+import { createPendulumWave } from '@uispace/pro/pendulum-wave'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 
 export class PendulumWaveElement extends HTMLElement {
 
@@ -73,6 +73,6 @@ export class PendulumWaveElement extends HTMLElement {
   }
 }
 
-export function definePendulumWave(tag = 'uv-pendulum-wave') {
+export function definePendulumWave(tag = 'us-pendulum-wave') {
   if (!customElements.get(tag)) customElements.define(tag, PendulumWaveElement)
 }

@@ -3,10 +3,10 @@
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { createCaseStudy, type CaseMetric } from '@uiverse/core/blocks/case-study'
+import { createCaseStudy, type CaseMetric } from '@uispace/core/blocks/case-study'
 
 @Component({
-  selector: 'uv-case-study',
+  selector: 'us-case-study',
   imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `

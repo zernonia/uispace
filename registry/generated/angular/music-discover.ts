@@ -3,12 +3,12 @@
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { createMusicDiscover, type SwipeDeckItem } from '@uiverse/core/blocks/music-discover'
+import { createMusicDiscover, type SwipeDeckItem } from '@uispace/core/blocks/music-discover'
 import { SwipeDeck } from './swipe-deck'
 import { PinList } from './pin-list'
 
 @Component({
-  selector: 'uv-music-discover',
+  selector: 'us-music-discover',
   imports: [NgTemplateOutlet, SwipeDeck, PinList],
   host: { style: 'display: contents' },
   template: `
@@ -21,7 +21,7 @@ import { PinList } from './pin-list'
       }
       <div data-slot="music-discover-grid">
         <div data-slot="music-discover-deck">
-          <uv-swipe-deck [items]="state().albums" (swipe)="controller.swipe($event.item, $event.dir)"></uv-swipe-deck>
+          <us-swipe-deck [items]="state().albums" (swipe)="controller.swipe($event.item, $event.dir)"></us-swipe-deck>
           <p data-slot="block-note" aria-live="polite">{{ state().tally }}</p>
         </div>
         <article data-slot="block-panel" data-panel="kept">
@@ -29,7 +29,7 @@ import { PinList } from './pin-list'
           @if (state().empty) {
             <p data-slot="block-note">Swipe right on something you like.</p>
           } @else {
-            <uv-pin-list [items]="state().kept"></uv-pin-list>
+            <us-pin-list [items]="state().kept"></us-pin-list>
           }
         </article>
       </div>

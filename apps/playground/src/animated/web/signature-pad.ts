@@ -5,7 +5,7 @@ import { log } from '../../components/web/log'
 export function mount(root: HTMLElement) {
   defineSignaturePad()
 
-  const el = document.createElement('uv-signature-pad') as SignaturePadElement
+  const el = document.createElement('us-signature-pad') as SignaturePadElement
   const apply = () => {
     // no props
   }

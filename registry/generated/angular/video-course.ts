@@ -3,12 +3,12 @@
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { createVideoCourse, type Lesson } from '@uiverse/core/blocks/video-course'
+import { createVideoCourse, type Lesson } from '@uispace/core/blocks/video-course'
 import { VideoPlayer } from './video-player'
 import { ProgressRing } from './progress-ring'
 
 @Component({
-  selector: 'uv-video-course',
+  selector: 'us-video-course',
   imports: [NgTemplateOutlet, VideoPlayer, ProgressRing],
   host: { style: 'display: contents' },
   template: `
@@ -21,7 +21,7 @@ import { ProgressRing } from './progress-ring'
       }
       <div data-slot="video-course-grid">
         <div data-slot="video-course-main">
-          <uv-video-player [src]="state().src" [poster]="state().poster" [caption]="state().caption" [duration]="state().duration"></uv-video-player>
+          <us-video-player [src]="state().src" [poster]="state().poster" [caption]="state().caption" [duration]="state().duration"></us-video-player>
           <div data-slot="block-actions">
             <small>{{ state().caption }}</small>
             <button type="button" data-slot="button" [disabled]="state().curDone" (click)="controller.complete()">{{ state().markLabel }}</button>
@@ -30,7 +30,7 @@ import { ProgressRing } from './progress-ring'
         <article data-slot="block-panel" data-panel="lessons">
           <header data-slot="block-panel-head"><h3>{{ state().course }}</h3></header>
           <div data-slot="video-course-progress">
-            <uv-progress-ring [value]="state().percent"></uv-progress-ring>
+            <us-progress-ring [value]="state().percent"></us-progress-ring>
             <b aria-live="polite">{{ state().doneText }}</b>
           </div>
           <ol data-slot="video-course-list">

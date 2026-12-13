@@ -7,7 +7,7 @@ export default defineComponent({
   name: 'SketchCanvas',
   slug: 'sketch-canvas',
   description: 'Freehand drawing after react-sketch-canvas: pen, highlighter and eraser, colours and sizes, smoothed strokes that follow pen pressure, undo and redo, clear, and download as PNG.',
-  controller: { create: 'createSketchCanvas', from: '@uiverse/core/sketch-canvas', types: ['SketchStroke'] },
+  controller: { create: 'createSketchCanvas', from: '@uispace/core/sketch-canvas', types: ['SketchStroke'] },
   props: [
     // Strokes: id, tool ('pen' or 'highlighter'), color, size and points [x, y][] in px.
     { name: 'strokes', type: 'SketchStroke[]', sync: 'setStrokes', optional: true },

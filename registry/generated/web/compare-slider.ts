@@ -1,8 +1,8 @@
 // Generated from registry/compare-slider/compare-slider.spec.mjs: edit the spec, then run `pnpm generate`.
 // Two layers, before and after: drag anywhere (or use the arrow keys) to wipe between them.
-// <uv-compare-slider>: set `position` as properties, listen for "change" (the event's detail); children fill slot="before", slot="after".
-import { createCompareSlider } from '@uiverse/core/compare-slider'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-compare-slider>: set `position` as properties, listen for "change" (the event's detail); children fill slot="before", slot="after".
+import { createCompareSlider } from '@uispace/core/compare-slider'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 
 export class CompareSliderElement extends HTMLElement {
 
@@ -88,6 +88,6 @@ export class CompareSliderElement extends HTMLElement {
   }
 }
 
-export function defineCompareSlider(tag = 'uv-compare-slider') {
+export function defineCompareSlider(tag = 'us-compare-slider') {
   if (!customElements.get(tag)) customElements.define(tag, CompareSliderElement)
 }

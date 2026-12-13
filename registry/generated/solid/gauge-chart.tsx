@@ -2,7 +2,7 @@
 // A half dial with coloured zones: the needle springs to the value, overshooting a touch like a real one, and the number counts to match.
 import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
 import type { JSX } from '@solidjs/web'
-import { createGaugeChart, type GaugeZone } from '@uiverse/core/gauge-chart'
+import { createGaugeChart, type GaugeZone } from '@uispace/core/gauge-chart'
 
 export interface GaugeChartProps {
   value: number

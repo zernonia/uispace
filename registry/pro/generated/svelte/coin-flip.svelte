@@ -2,7 +2,7 @@
   // Generated from registry/pro/coin-flip/coin-flip.spec.mjs: edit the spec, then run `pnpm generate`.
   // A heavy gold coin spinning on its edge on a dark table; a click tosses it high and it tumbles, lands and settles.
   import { onMount, untrack, type Snippet } from 'svelte'
-  import { createCoinFlip } from '@uiverse/pro/coin-flip'
+  import { createCoinFlip } from '@uispace/pro/coin-flip'
 
   let { colors, speed, children }: {
     colors?: string[]

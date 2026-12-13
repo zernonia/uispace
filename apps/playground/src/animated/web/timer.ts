@@ -5,7 +5,7 @@ import { log } from '../../components/web/log'
 export function mount(root: HTMLElement) {
   defineTimer()
 
-  const el = document.createElement('uv-timer') as TimerElement
+  const el = document.createElement('us-timer') as TimerElement
   const apply = () => {
     el.duration = 10
   }

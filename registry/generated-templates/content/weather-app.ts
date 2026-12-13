@@ -1,9 +1,9 @@
 // Nimbus: a weather app that tells you what to wear. Replace the copy and the screens.
-import type { PhoneScreen } from '@uiverse/core/blocks/hero-app'
-import type { ScrollFeature } from '@uiverse/core/blocks/features-scroll'
-import type { Review } from '@uiverse/core/blocks/reviews-summary'
-import type { Platform } from '@uiverse/core/blocks/cta-download'
-import type { FooterColumn } from '@uiverse/core/blocks/footer-newsletter'
+import type { PhoneScreen } from '@uispace/core/blocks/hero-app'
+import type { ScrollFeature } from '@uispace/core/blocks/features-scroll'
+import type { Review } from '@uispace/core/blocks/reviews-summary'
+import type { Platform } from '@uispace/core/blocks/cta-download'
+import type { FooterColumn } from '@uispace/core/blocks/footer-newsletter'
 
 export const screens: PhoneScreen[] = [
   { id: 'now', title: 'Edinburgh · now', stat: '7°', label: 'Rain at 15:40 — take the umbrella', hue: 220, bars: [20, 35, 80, 95, 70, 40, 25] },
@@ -41,9 +41,9 @@ export const theme: Record<string, string> = {
   "--ui-primary-foreground": "light-dark(oklch(0.99 0.01 225), oklch(0.2 0.05 225))",
   "--ui-ring": "light-dark(oklch(0.52 0.153 225 / 0.24), oklch(0.8 0.153 225 / 0.3))",
   "--ui-ring-border": "light-dark(oklch(0.52 0.153 225 / 0.7), oklch(0.8 0.153 225 / 0.8))",
-  "--uv-chart-1": "var(--ui-primary)",
-  "--uv-focus": "var(--ui-primary)",
+  "--us-chart-1": "var(--ui-primary)",
+  "--us-focus": "var(--ui-primary)",
   "--ui-radius": "20px",
   "--ui-font-sans": "ui-rounded, \"SF Pro Rounded\", \"Nunito\", ui-sans-serif, system-ui, sans-serif"
 }
-export const themeStyle = "--ui-primary: light-dark(oklch(0.52 0.153 225), oklch(0.8 0.153 225)); --ui-primary-foreground: light-dark(oklch(0.99 0.01 225), oklch(0.2 0.05 225)); --ui-ring: light-dark(oklch(0.52 0.153 225 / 0.24), oklch(0.8 0.153 225 / 0.3)); --ui-ring-border: light-dark(oklch(0.52 0.153 225 / 0.7), oklch(0.8 0.153 225 / 0.8)); --uv-chart-1: var(--ui-primary); --uv-focus: var(--ui-primary); --ui-radius: 20px; --ui-font-sans: ui-rounded, \"SF Pro Rounded\", \"Nunito\", ui-sans-serif, system-ui, sans-serif"
+export const themeStyle = "--ui-primary: light-dark(oklch(0.52 0.153 225), oklch(0.8 0.153 225)); --ui-primary-foreground: light-dark(oklch(0.99 0.01 225), oklch(0.2 0.05 225)); --ui-ring: light-dark(oklch(0.52 0.153 225 / 0.24), oklch(0.8 0.153 225 / 0.3)); --ui-ring-border: light-dark(oklch(0.52 0.153 225 / 0.7), oklch(0.8 0.153 225 / 0.8)); --us-chart-1: var(--ui-primary); --us-focus: var(--ui-primary); --ui-radius: 20px; --ui-font-sans: ui-rounded, \"SF Pro Rounded\", \"Nunito\", ui-sans-serif, system-ui, sans-serif"

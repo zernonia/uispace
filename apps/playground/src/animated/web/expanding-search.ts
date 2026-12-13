@@ -5,7 +5,7 @@ import { log } from '../../components/web/log'
 export function mount(root: HTMLElement) {
   defineExpandingSearch()
 
-  const el = document.createElement('uv-expanding-search') as ExpandingSearchElement
+  const el = document.createElement('us-expanding-search') as ExpandingSearchElement
   const apply = () => {
     // no props
   }

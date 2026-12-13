@@ -2,7 +2,7 @@
 // Readable typography for rich text you don't control: headings, lists, quotes, code and tables.
 import { createSignal, onSettled } from 'solid-js'
 import type { JSX } from '@solidjs/web'
-import { createProse } from '@uiverse/core/prose'
+import { createProse } from '@uispace/core/prose'
 
 export interface ProseProps {
 

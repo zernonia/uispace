@@ -10,7 +10,7 @@ import { LOADER_CYCLE } from '../items'
     <div class="demo-scene scene-loaders scene-cycle">
       <span class="scene-who"><b>Generating your report</b><small>Usually under a minute</small></span>
       <div data-slot="stack">
-        <uv-loader [variant]="variant()" [size]="'lg'"></uv-loader>
+        <us-loader [variant]="variant()" [size]="'lg'"></us-loader>
         <div data-slot="controls"><button type="button" (click)="variant.set(LOADER_CYCLE[(LOADER_CYCLE.indexOf(variant()) + 1) % LOADER_CYCLE.length])">Next style</button></div>
       </div>
     </div>

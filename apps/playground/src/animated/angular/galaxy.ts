@@ -6,7 +6,7 @@ import { Galaxy } from '@registry/angular/galaxy'
   selector: 'demo-galaxy',
   imports: [Galaxy],
   template: `
-    <uv-galaxy><strong class="scene-label">Tilt the disc</strong></uv-galaxy>
+    <us-galaxy><strong class="scene-label">Tilt the disc</strong></us-galaxy>
   `,
 })
 export class Example {

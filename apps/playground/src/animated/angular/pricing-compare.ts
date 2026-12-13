@@ -7,7 +7,7 @@ import { comparePlans, compareRows } from '../items'
   selector: 'demo-pricing-compare',
   imports: [PricingCompare],
   template: `
-    <uv-pricing-compare [title]="'Compare plans'" [plans]="comparePlans" [rows]="compareRows"></uv-pricing-compare>
+    <us-pricing-compare [title]="'Compare plans'" [plans]="comparePlans" [rows]="compareRows"></us-pricing-compare>
   `,
 })
 export class Example {

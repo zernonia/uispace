@@ -8,8 +8,8 @@ import { useLog } from '../../components/angular/log'
   imports: [Clipboard],
   template: `
     <div class="demo-scene scene-field">
-      <small class="scene-eyebrow">Install</small><b>Add uiverse to a React app</b>
-      <uv-clipboard [value]="'https://uiverse.zernonia.workers.dev'" (copied)="onCopied($event)"></uv-clipboard>
+      <small class="scene-eyebrow">Install</small><b>Add uispace to a React app</b>
+      <us-clipboard [value]="'https://uispace.dev'" (copied)="onCopied($event)"></us-clipboard>
       <p class="scene-hint">Then import the theme once in your entry file.</p>
     </div>
   `,

@@ -2,7 +2,7 @@
   // Generated from registry/usage-meter/usage-meter.spec.mjs: edit the spec, then run `pnpm generate`.
   // Plan usage: a meter per limit that fills as it scrolls in, turning amber near the limit and red past it, with what is left and when it resets.
   import { onMount, untrack } from 'svelte'
-  import { createUsageMeter, type Usage } from '@uiverse/core/usage-meter'
+  import { createUsageMeter, type Usage } from '@uispace/core/usage-meter'
 
   let { items, plan, resets, onupgrade }: {
     items: Usage[]

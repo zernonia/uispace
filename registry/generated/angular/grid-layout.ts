@@ -3,10 +3,10 @@
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { createGridLayout, type GridItem } from '@uiverse/core/grid-layout'
+import { createGridLayout, type GridItem } from '@uispace/core/grid-layout'
 
 @Component({
-  selector: 'uv-grid-layout',
+  selector: 'us-grid-layout',
   imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `

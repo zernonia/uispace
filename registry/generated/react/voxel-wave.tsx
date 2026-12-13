@@ -2,7 +2,7 @@
 // Generated from registry/voxel-wave/voxel-wave.spec.mjs: edit the spec, then run `pnpm generate`.
 // A field of little cubes rising and falling in a wave; cubes jump under the pointer and a click rolls a ripple outward.
 import { useEffect, useRef, useState, type ReactNode } from 'react'
-import { createVoxelWave } from '@uiverse/scenes/voxel-wave'
+import { createVoxelWave } from '@uispace/scenes/voxel-wave'
 
 export interface VoxelWaveProps {
   colors?: string[]

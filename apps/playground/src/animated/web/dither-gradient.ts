@@ -4,7 +4,7 @@ import { defineDitherGradient, type DitherGradientElement } from '@registry-pro/
 export function mount(root: HTMLElement) {
   defineDitherGradient()
 
-  const el = document.createElement('uv-dither-gradient') as DitherGradientElement
+  const el = document.createElement('us-dither-gradient') as DitherGradientElement
   el.innerHTML = "<strong class=\"pro-label\">Shine a light</strong>"
   const apply = () => {
     // no props

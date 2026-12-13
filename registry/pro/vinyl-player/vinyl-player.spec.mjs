@@ -4,7 +4,7 @@ export default defineComponent({
   name: 'VinylPlayer',
   slug: 'vinyl-player',
   description: 'A turntable with grooves catching a moving sheen as the record spins; a click lifts or drops the tonearm and the platter spins up or winds down.',
-  controller: { create: 'createVinylPlayer', from: '@uiverse/pro/vinyl-player', types: [] },
+  controller: { create: 'createVinylPlayer', from: '@uispace/pro/vinyl-player', types: [] },
   props: [
     // Up to three CSS colours; default the theme's primary and two partners.
     { name: 'colors', type: 'string[]', sync: 'setColors', optional: true },

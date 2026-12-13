@@ -4,7 +4,7 @@ import { defineTornado, type TornadoElement } from '@registry-pro/web/tornado'
 export function mount(root: HTMLElement) {
   defineTornado()
 
-  const el = document.createElement('uv-tornado') as TornadoElement
+  const el = document.createElement('us-tornado') as TornadoElement
   el.innerHTML = "<strong class=\"pro-label\">Steer the storm</strong>"
   const apply = () => {
     // no props

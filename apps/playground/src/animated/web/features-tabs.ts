@@ -5,7 +5,7 @@ import { featureTabs } from '../items'
 export function mount(root: HTMLElement) {
   defineFeaturesTabs()
 
-  const el = document.createElement('uv-features-tabs') as FeaturesTabsElement
+  const el = document.createElement('us-features-tabs') as FeaturesTabsElement
   const apply = () => {
     el.title = 'One library, every surface'
     el.subtitle = 'Pick a tab or let it play.'

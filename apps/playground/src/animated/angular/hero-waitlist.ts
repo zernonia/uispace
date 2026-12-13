@@ -8,7 +8,7 @@ import { waitlistFaces } from '../items'
   selector: 'demo-hero-waitlist',
   imports: [HeroWaitlist],
   template: `
-    <uv-hero-waitlist [heading]="'Motion that ships to every framework'" [subheading]="'uiverse adds new blocks and templates every month. Join the list for early access and launch pricing.'" [badge]="'Templates are coming in January'" [count]="2418" [avatars]="waitlistFaces" (join)="onJoin($event)"></uv-hero-waitlist>
+    <us-hero-waitlist [heading]="'Motion that ships to every framework'" [subheading]="'uispace adds new blocks and templates every month. Join the list for early access and launch pricing.'" [badge]="'Templates are coming in January'" [count]="2418" [avatars]="waitlistFaces" (join)="onJoin($event)"></us-hero-waitlist>
   `,
 })
 export class Example {

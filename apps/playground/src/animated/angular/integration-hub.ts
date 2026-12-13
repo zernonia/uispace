@@ -8,7 +8,7 @@ import { hubIntegrations, beamTo } from '../items'
   selector: 'demo-integration-hub',
   imports: [IntegrationHub],
   template: `
-    <uv-integration-hub [heading]="'Connect your stack'" [subheading]="'Switch one on to see it flow.'" [integrations]="hubIntegrations" [hub]="'uiverse'" [outputs]="beamTo" (toggle)="onToggle($event)"></uv-integration-hub>
+    <us-integration-hub [heading]="'Connect your stack'" [subheading]="'Switch one on to see it flow.'" [integrations]="hubIntegrations" [hub]="'uispace'" [outputs]="beamTo" (toggle)="onToggle($event)"></us-integration-hub>
   `,
 })
 export class Example {

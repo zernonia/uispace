@@ -2,7 +2,7 @@
   // Generated from registry/line-chart/line-chart.spec.mjs: edit the spec, then run `pnpm generate`.
   // A line that draws itself in over a soft area, with a crosshair and value that follow the pointer or the arrow keys.
   import { onMount, untrack } from 'svelte'
-  import { createLineChart, type ChartDatum } from '@uiverse/core/line-chart'
+  import { createLineChart, type ChartDatum } from '@uispace/core/line-chart'
 
   let { data, format }: {
     data: ChartDatum[]

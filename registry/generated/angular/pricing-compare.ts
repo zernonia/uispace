@@ -3,10 +3,10 @@
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { createPricingCompare, type CompareRow } from '@uiverse/core/blocks/pricing-compare'
+import { createPricingCompare, type CompareRow } from '@uispace/core/blocks/pricing-compare'
 
 @Component({
-  selector: 'uv-pricing-compare',
+  selector: 'us-pricing-compare',
   imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `

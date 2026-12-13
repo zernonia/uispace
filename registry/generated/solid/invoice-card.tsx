@@ -2,7 +2,7 @@
 // An invoice: the lines and totals, a link and QR code to pay, and Mark paid.
 import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
 import type { JSX } from '@solidjs/web'
-import { createInvoiceCard, type InvoiceLine } from '@uiverse/core/blocks/invoice-card'
+import { createInvoiceCard, type InvoiceLine } from '@uispace/core/blocks/invoice-card'
 import { Status } from './status'
 import { DataTable } from './data-table'
 import { QrCode } from './qr-code'

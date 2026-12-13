@@ -2,7 +2,7 @@
 // A hero whose headline types its last word, with a scrambled badge and logos scrolling underneath.
 import { createEffect, createSignal, onSettled, Show } from 'solid-js'
 import type { JSX } from '@solidjs/web'
-import { createHeroTypewriter } from '@uiverse/core/blocks/hero-typewriter'
+import { createHeroTypewriter } from '@uispace/core/blocks/hero-typewriter'
 import { ScrambleText } from './scramble-text'
 import { Typewriter } from './typewriter'
 import { Marquee } from './marquee'

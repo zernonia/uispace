@@ -6,4 +6,4 @@
 
 </script>
 
-<Terminal lines={terminalLines} heading={'zsh — uiverse'} />
+<Terminal lines={terminalLines} heading={'zsh — uispace'} />

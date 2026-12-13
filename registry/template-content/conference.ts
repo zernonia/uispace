@@ -1,7 +1,7 @@
 // ShaderConf: a two-day conference about graphics on the web. Replace the dates and the speakers.
-import type { MegaMenu } from '@uiverse/core/blocks/navbar-mega'
-import type { EventItem } from '@uiverse/core/blocks/events-list'
-import type { Person } from '@uiverse/core/blocks/team-members'
+import type { MegaMenu } from '@uispace/core/blocks/navbar-mega'
+import type { EventItem } from '@uispace/core/blocks/events-list'
+import type { Person } from '@uispace/core/blocks/team-members'
 // Portraits are from Unsplash (images.unsplash.com); swap in your own.
 const face = (id: string) => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=320&h=320&q=75&crop=faces`
 

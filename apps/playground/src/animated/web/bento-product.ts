@@ -5,7 +5,7 @@ import { ledgerBento } from '../items'
 export function mount(root: HTMLElement) {
   defineBentoProduct()
 
-  const el = document.createElement('uv-bento-product') as BentoProductElement
+  const el = document.createElement('us-bento-product') as BentoProductElement
   const apply = () => {
     el.eyebrow = 'Why studios switch'
     el.title = 'Less admin. Same invoices, fewer emails.'

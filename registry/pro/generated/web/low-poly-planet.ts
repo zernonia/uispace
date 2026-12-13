@@ -1,8 +1,8 @@
 // Generated from registry/pro/low-poly-planet/low-poly-planet.spec.mjs: edit the spec, then run `pnpm generate`.
 // A faceted little world with seas, peaks, clouds and an atmosphere; the pointer turns it, holding spins it.
-// <uv-low-poly-planet>: set `colors`, `speed` as properties, listen for  (the event's detail); children fill the content.
-import { createLowPolyPlanet } from '@uiverse/pro/low-poly-planet'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-low-poly-planet>: set `colors`, `speed` as properties, listen for  (the event's detail); children fill the content.
+import { createLowPolyPlanet } from '@uispace/pro/low-poly-planet'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 
 export class LowPolyPlanetElement extends HTMLElement {
 
@@ -73,6 +73,6 @@ export class LowPolyPlanetElement extends HTMLElement {
   }
 }
 
-export function defineLowPolyPlanet(tag = 'uv-low-poly-planet') {
+export function defineLowPolyPlanet(tag = 'us-low-poly-planet') {
   if (!customElements.get(tag)) customElements.define(tag, LowPolyPlanetElement)
 }

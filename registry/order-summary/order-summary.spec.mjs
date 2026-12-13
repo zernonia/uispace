@@ -4,7 +4,7 @@ export default defineComponent({
   name: 'OrderSummary',
   slug: 'order-summary',
   description: 'An order summary whose totals follow the quantities as they step up and down; lines can be removed, a promo code takes its discount off, and shipping turns free past a threshold.',
-  controller: { create: 'createOrderSummary', from: '@uiverse/core/order-summary', types: ['OrderLine'] },
+  controller: { create: 'createOrderSummary', from: '@uispace/core/order-summary', types: ['OrderLine'] },
   props: [
     { name: 'lines', type: 'OrderLine[]', sync: 'setLines' },
     { name: 'currency', type: 'string', sync: 'setCurrency', optional: true },

@@ -3,10 +3,10 @@
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { createBlogGrid, type Post } from '@uiverse/core/blocks/blog-grid'
+import { createBlogGrid, type Post } from '@uispace/core/blocks/blog-grid'
 
 @Component({
-  selector: 'uv-blog-grid',
+  selector: 'us-blog-grid',
   imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `

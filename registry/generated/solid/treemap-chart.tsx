@@ -2,7 +2,7 @@
 // Rectangles sized by value in a squarified layout: a tile with children opens into them as the tiles fly to their new places, a breadcrumb leads back up, and the tile under the pointer shows its share.
 import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
 import type { JSX } from '@solidjs/web'
-import { createTreemapChart, type TreemapNode } from '@uiverse/core/treemap-chart'
+import { createTreemapChart, type TreemapNode } from '@uispace/core/treemap-chart'
 
 export interface TreemapChartProps {
   data: TreemapNode[]

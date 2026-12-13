@@ -1,8 +1,8 @@
 // Generated from registry/product-detail/product-detail.spec.mjs: edit the spec, then run `pnpm generate`.
 // A product page: thumbnails slide the gallery, colours retint it, sizes are required, and Add to bag sends a dot flying to the bag count.
-// <uv-product-detail>: set `name`, `price`, `compareAt`, `currency`, `description`, `colors`, `sizes`, `details`, `rating`, `reviews` as properties, listen for "add" (the event's detail).
-import { createProductDetail, type ProductInfo, type ProductShade } from '@uiverse/core/blocks/product-detail'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-product-detail>: set `name`, `price`, `compareAt`, `currency`, `description`, `colors`, `sizes`, `details`, `rating`, `reviews` as properties, listen for "add" (the event's detail).
+import { createProductDetail, type ProductInfo, type ProductShade } from '@uispace/core/blocks/product-detail'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 
 export class ProductDetailElement extends HTMLElement {
 
@@ -414,6 +414,6 @@ export class ProductDetailElement extends HTMLElement {
   }
 }
 
-export function defineProductDetail(tag = 'uv-product-detail') {
+export function defineProductDetail(tag = 'us-product-detail') {
   if (!customElements.get(tag)) customElements.define(tag, ProductDetailElement)
 }

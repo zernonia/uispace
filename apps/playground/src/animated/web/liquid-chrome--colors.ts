@@ -4,7 +4,7 @@ import { defineLiquidChrome, type LiquidChromeElement } from '@registry-pro/web/
 export function mount(root: HTMLElement) {
   defineLiquidChrome()
 
-  const el = document.createElement('uv-liquid-chrome') as LiquidChromeElement
+  const el = document.createElement('us-liquid-chrome') as LiquidChromeElement
   el.innerHTML = "<strong class=\"pro-label\">Press the metal</strong>"
   const apply = () => {
     el.colors = ['#22d3ee', '#a78bfa', '#f472b6']

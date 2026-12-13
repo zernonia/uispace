@@ -2,7 +2,7 @@
 // A pattern folded into mirrored wedges, always turning; the pointer zooms and turns, holding adds wedges.
 import { createEffect, createSignal, onSettled } from 'solid-js'
 import type { JSX } from '@solidjs/web'
-import { createKaleidoscope } from '@uiverse/pro/kaleidoscope'
+import { createKaleidoscope } from '@uispace/pro/kaleidoscope'
 
 export interface KaleidoscopeProps {
   colors?: string[]

@@ -1,8 +1,8 @@
 // Generated from registry/announcement/announcement.spec.mjs: edit the spec, then run `pnpm generate`.
 // A pill that links to news ("New · Page templates are here →"), with a light running across it.
-// <uv-announcement>: set `href` as properties, listen for  (the event's detail); children fill slot="tag", the content.
-import { createAnnouncement } from '@uiverse/core/announcement'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-announcement>: set `href` as properties, listen for  (the event's detail); children fill slot="tag", the content.
+import { createAnnouncement } from '@uispace/core/announcement'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 
 export class AnnouncementElement extends HTMLElement {
 
@@ -83,6 +83,6 @@ export class AnnouncementElement extends HTMLElement {
   }
 }
 
-export function defineAnnouncement(tag = 'uv-announcement') {
+export function defineAnnouncement(tag = 'us-announcement') {
   if (!customElements.get(tag)) customElements.define(tag, AnnouncementElement)
 }

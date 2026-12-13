@@ -2,7 +2,7 @@
   // Generated from registry/pro/truchet/truchet.spec.mjs: edit the spec, then run `pnpm generate`.
   // A woven maze of arcs whose tiles keep turning to rewire the paths; tiles turn as the pointer passes.
   import { onMount, untrack, type Snippet } from 'svelte'
-  import { createTruchet } from '@uiverse/pro/truchet'
+  import { createTruchet } from '@uispace/pro/truchet'
 
   let { colors, speed, children }: {
     colors?: string[]

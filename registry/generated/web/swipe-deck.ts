@@ -1,8 +1,8 @@
 // Generated from registry/swipe-deck/swipe-deck.spec.mjs: edit the spec, then run `pnpm generate`.
 // A stack of cards you throw left or right; the stack behind follows your drag and undo flies a card back in.
-// <uv-swipe-deck>: set `items` as properties, listen for "swipe", "undo" (the event's detail); children fill slot="empty".
-import { createSwipeDeck, type SwipeDeckItem } from '@uiverse/core/swipe-deck'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-swipe-deck>: set `items` as properties, listen for "swipe", "undo" (the event's detail); children fill slot="empty".
+import { createSwipeDeck, type SwipeDeckItem } from '@uispace/core/swipe-deck'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 
 export class SwipeDeckElement extends HTMLElement {
   renderCard?: (item: SwipeDeckItem) => Node | string
@@ -150,6 +150,6 @@ export class SwipeDeckElement extends HTMLElement {
   }
 }
 
-export function defineSwipeDeck(tag = 'uv-swipe-deck') {
+export function defineSwipeDeck(tag = 'us-swipe-deck') {
   if (!customElements.get(tag)) customElements.define(tag, SwipeDeckElement)
 }

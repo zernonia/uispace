@@ -1,8 +1,8 @@
 // Generated from registry/focus-session/focus-session.spec.mjs: edit the spec, then run `pnpm generate`.
 // A focus session: a timer beside today’s tasks; finished sessions are counted and ticked tasks fill the ring.
-// <uv-focus-session>: set `heading`, `subheading`, `tasks`, `minutes` as properties, listen for "session" (the event's detail).
-import { createFocusSession, type Todo } from '@uiverse/core/blocks/focus-session'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-focus-session>: set `heading`, `subheading`, `tasks`, `minutes` as properties, listen for "session" (the event's detail).
+import { createFocusSession, type Todo } from '@uispace/core/blocks/focus-session'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 import { defineTimer } from './timer'
 import { defineProgressRing } from './progress-ring'
 import { defineTodoCheck } from './todo-check'
@@ -91,7 +91,7 @@ export class FocusSessionElement extends HTMLElement {
     n10.append(n11)
     n9.append(n10)
     n8.append(n9)
-    const n12 = document.createElement('uv-timer') as any
+    const n12 = document.createElement('us-timer') as any
     n12.addEventListener('complete', (ev: Event) => { const $event = (ev as CustomEvent).detail; controller.complete() })
     n8.append(n12)
     const n13 = document.createElement('div')
@@ -128,14 +128,14 @@ export class FocusSessionElement extends HTMLElement {
     n18.append(n19)
     const n22 = document.createElement('div')
     n22.setAttribute('data-slot', "focus-session-progress")
-    const n23 = document.createElement('uv-progress-ring') as any
+    const n23 = document.createElement('us-progress-ring') as any
     n22.append(n23)
     const n24 = document.createElement('b')
     const n25 = document.createTextNode('')
     n24.append(n25)
     n22.append(n24)
     n18.append(n22)
-    const n26 = document.createElement('uv-todo-check') as any
+    const n26 = document.createElement('us-todo-check') as any
     n26.addEventListener('toggle', (ev: Event) => { const $event = (ev as CustomEvent).detail; controller.toggle($event.item.id, $event.done) })
     n18.append(n26)
     n7.append(n18)
@@ -164,6 +164,6 @@ export class FocusSessionElement extends HTMLElement {
   }
 }
 
-export function defineFocusSession(tag = 'uv-focus-session') {
+export function defineFocusSession(tag = 'us-focus-session') {
   if (!customElements.get(tag)) customElements.define(tag, FocusSessionElement)
 }

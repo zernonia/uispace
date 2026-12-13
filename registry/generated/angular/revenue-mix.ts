@@ -3,14 +3,14 @@
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { createRevenueMix, type MixView } from '@uiverse/core/blocks/revenue-mix'
+import { createRevenueMix, type MixView } from '@uispace/core/blocks/revenue-mix'
 import { NumberTicker } from './number-ticker'
 import { PillTabs } from './pill-tabs'
 import { PieChart } from './pie-chart'
 import { ColumnChart } from './column-chart'
 
 @Component({
-  selector: 'uv-revenue-mix',
+  selector: 'us-revenue-mix',
   imports: [NgTemplateOutlet, NumberTicker, PillTabs, PieChart, ColumnChart],
   host: { style: 'display: contents' },
   template: `
@@ -25,20 +25,20 @@ import { ColumnChart } from './column-chart'
         <p>
           <small>Revenue this year</small>
           <b>
-            <uv-number-ticker [value]="state().total" [format]="state().format"></uv-number-ticker>
+            <us-number-ticker [value]="state().total" [format]="state().format"></us-number-ticker>
           </b>
           <span data-slot="block-note">{{ state().lead }}</span>
         </p>
-        <uv-pill-tabs [items]="state().tabs" [value]="state().viewId" (change)="controller.pick($event.item.id)"></uv-pill-tabs>
+        <us-pill-tabs [items]="state().tabs" [value]="state().viewId" (change)="controller.pick($event.item.id)"></us-pill-tabs>
       </div>
       <div data-slot="revenue-mix-grid">
         <article data-slot="block-panel" data-panel="share">
           <header data-slot="block-panel-head"><h3>Share</h3></header>
-          <uv-pie-chart [data]="state().slices"></uv-pie-chart>
+          <us-pie-chart [data]="state().slices"></us-pie-chart>
         </article>
         <article data-slot="block-panel" data-panel="monthly">
           <header data-slot="block-panel-head"><h3>By month</h3></header>
-          <uv-column-chart [series]="state().series" [data]="state().rows" [stacked]="true"></uv-column-chart>
+          <us-column-chart [series]="state().series" [data]="state().rows" [stacked]="true"></us-column-chart>
         </article>
       </div>
     </section>

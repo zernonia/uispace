@@ -1,6 +1,6 @@
 // God rays: shafts of light breaking through a drifting canopy, with dust turning in the
 // beams. The pointer moves the light; holding down makes it blaze.
-import { threeEffect, fullscreenShader, type ThreeEffectOptions } from '@uiverse/scenes/three/effect'
+import { threeEffect, fullscreenShader, type ThreeEffectOptions } from '@uispace/scenes/three/effect'
 
 const FRAGMENT = /* glsl */ `
 varying vec2 vUv;

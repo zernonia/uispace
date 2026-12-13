@@ -2,7 +2,7 @@
   // Generated from registry/wave-lines/wave-lines.spec.mjs: edit the spec, then run `pnpm generate`.
   // Rows of fine lines that undulate and bunch up around the pointer.
   import { onMount, untrack, type Snippet } from 'svelte'
-  import { createWaveLines } from '@uiverse/scenes/wave-lines'
+  import { createWaveLines } from '@uispace/scenes/wave-lines'
 
   let { color, children }: {
     color?: string

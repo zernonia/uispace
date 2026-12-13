@@ -6,7 +6,7 @@ import { Voronoi } from '@registry-pro/angular/voronoi'
   selector: 'demo-voronoi--colors',
   imports: [Voronoi],
   template: `
-    <uv-voronoi [colors]="['#22d3ee', '#a78bfa', '#f472b6']"><strong class="pro-label">Find a cell</strong></uv-voronoi>
+    <us-voronoi [colors]="['#22d3ee', '#a78bfa', '#f472b6']"><strong class="pro-label">Find a cell</strong></us-voronoi>
   `,
 })
 export class Example {

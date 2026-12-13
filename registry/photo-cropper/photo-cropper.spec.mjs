@@ -7,7 +7,7 @@ export default defineComponent({
   name: 'PhotoCropper',
   slug: 'photo-cropper',
   description: 'Crop an image after react-easy-crop: drag the image under a fixed frame, zoom with the wheel, a pinch or the slider, turn it in quarter turns, pick an aspect, and get the crop in pixels.',
-  controller: { create: 'createPhotoCropper', from: '@uiverse/core/photo-cropper', types: ['CropArea', 'CropAspect'] },
+  controller: { create: 'createPhotoCropper', from: '@uispace/core/photo-cropper', types: ['CropArea', 'CropAspect'] },
   props: [
     { name: 'image', type: 'string', sync: 'setImage' },
     { name: 'alt', type: 'string', sync: 'setAlt', optional: true },

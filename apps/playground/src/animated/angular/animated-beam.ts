@@ -7,7 +7,7 @@ import { beamFrom, beamTo } from '../items'
   selector: 'demo-animated-beam',
   imports: [AnimatedBeam],
   template: `
-    <uv-animated-beam [from]="beamFrom" [to]="beamTo" [hub]="'uiverse'"></uv-animated-beam>
+    <us-animated-beam [from]="beamFrom" [to]="beamTo" [hub]="'uispace'"></us-animated-beam>
   `,
 })
 export class Example {

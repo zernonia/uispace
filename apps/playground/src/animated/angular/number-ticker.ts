@@ -6,7 +6,7 @@ import { money, nextValue } from '../items'
   imports: [NumberTicker],
   template: `
     <div data-slot="stack" class="ticker-demo">
-      <uv-number-ticker [value]="value()" [format]="money" />
+      <us-number-ticker [value]="value()" [format]="money" />
       <div data-slot="controls"><button type="button" (click)="value.set(nextValue(value()))">Shuffle</button></div>
     </div>
   `,

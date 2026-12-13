@@ -3,12 +3,12 @@
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { createLogisticsNetwork, type MapPoint, type MapFlow, type GeoInput, type NetworkFigure } from '@uiverse/core/blocks/logistics-network'
+import { createLogisticsNetwork, type MapPoint, type MapFlow, type GeoInput, type NetworkFigure } from '@uispace/core/blocks/logistics-network'
 import { FlowMap } from './flow-map'
 import { BarList } from './bar-list'
 
 @Component({
-  selector: 'uv-logistics-network',
+  selector: 'us-logistics-network',
   imports: [NgTemplateOutlet, FlowMap, BarList],
   host: { style: 'display: contents' },
   template: `
@@ -22,7 +22,7 @@ import { BarList } from './bar-list'
       <div data-slot="logistics-network-grid">
         <article data-slot="block-panel" data-panel="map">
           <header data-slot="block-panel-head"><h3>Lanes this week</h3></header>
-          <uv-flow-map projection="mercator" [geo]="state().geo" [points]="state().hubs" [flows]="state().lanes" [label]="state().unit"></uv-flow-map>
+          <us-flow-map projection="mercator" [geo]="state().geo" [points]="state().hubs" [flows]="state().lanes" [label]="state().unit"></us-flow-map>
         </article>
         <aside data-slot="logistics-network-side" aria-label="Network figures">
           <dl data-slot="block-figures" data-cards>
@@ -40,7 +40,7 @@ import { BarList } from './bar-list'
           </dl>
           <article data-slot="block-panel" data-panel="lanes">
             <header data-slot="block-panel-head"><h3>Busiest lanes</h3></header>
-            <uv-bar-list [data]="state().busiest" [valueLabel]="state().unit" [limit]="6"></uv-bar-list>
+            <us-bar-list [data]="state().busiest" [valueLabel]="state().unit" [limit]="6"></us-bar-list>
           </article>
         </aside>
       </div>

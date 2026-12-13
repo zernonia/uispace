@@ -1,19 +1,19 @@
-import { Navbar } from './components/uiverse/navbar'
-import { HeroCentered } from './components/uiverse/hero-centered'
-import { StatsCounters } from './components/uiverse/stats-counters'
-import { FeaturesSteps } from './components/uiverse/features-steps'
-import { EventsList } from './components/uiverse/events-list'
-import { TeamGrid } from './components/uiverse/team-grid'
-import { CtaBanner } from './components/uiverse/cta-banner'
-import { FooterNewsletter } from './components/uiverse/footer-newsletter'
-import { Ocean } from './components/uiverse-pro/ocean'
-import { Jellyfish } from './components/uiverse-pro/jellyfish'
+import { Navbar } from './components/uispace/navbar'
+import { HeroCentered } from './components/uispace/hero-centered'
+import { StatsCounters } from './components/uispace/stats-counters'
+import { FeaturesSteps } from './components/uispace/features-steps'
+import { EventsList } from './components/uispace/events-list'
+import { TeamGrid } from './components/uispace/team-grid'
+import { CtaBanner } from './components/uispace/cta-banner'
+import { FooterNewsletter } from './components/uispace/footer-newsletter'
+import { Ocean } from './components/uispace-pro/ocean'
+import { Jellyfish } from './components/uispace-pro/jellyfish'
 import { cleanups, crew, footer, how, impact, nav, theme } from './content'
 
 // Ocean charity: Tidewater, saving reefs and beaches: a sea-blue page that opens on rolling ocean, impact numbers counting up, three steps, clean-ups to join, the team and a call to give over drifting jellyfish.
 export function OceanCharityPage() {
   return (
-    <main data-template="ocean-charity" data-uv-scheme="light" style={theme}>
+    <main data-template="ocean-charity" data-us-scheme="light" style={theme}>
       <div data-slot="template-section"><Navbar brand={'Tidewater'} links={nav} value={'work'} cta={'Donate'} /></div>
       <div data-slot="template-section" data-backdrop="ocean">
         <Ocean speed={0.6} />

@@ -7,6 +7,6 @@
 </script>
 
 <div data-slot="stack">
-  <LogViewer lines={lines} heading={'build · uiverse-site'} />
+  <LogViewer lines={lines} heading={'build · uispace-site'} />
   <div data-slot="controls"><button type="button" onclick={() => (lines = moreLog(lines))}>Stream a line</button></div>
 </div>

@@ -1,12 +1,12 @@
 // Generated from registry/galaxy/galaxy.spec.mjs: edit the spec, then run `pnpm generate`.
 // A spiral galaxy of glowing stars, inner ones orbiting faster; the pointer tilts the disc.
-// Content: children of <uv-galaxy>
+// Content: children of <us-galaxy>
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { createGalaxy } from '@uiverse/scenes/galaxy'
+import { createGalaxy } from '@uispace/scenes/galaxy'
 
 @Component({
-  selector: 'uv-galaxy',
+  selector: 'us-galaxy',
   imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `

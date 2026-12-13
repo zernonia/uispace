@@ -1,7 +1,7 @@
 // Generated from registry/templates.mjs and registry/template-content: edit those, then run `pnpm generate`.
 // Ledgerline: money infrastructure for marketplaces. Replace the brand, the copy and the numbers.
-import type { BentoTile } from '@uiverse/core/blocks/features-bento'
-import type { CaseMetric } from '@uiverse/core/blocks/case-study'
+import type { BentoTile } from '@uispace/core/blocks/features-bento'
+import type { CaseMetric } from '@uispace/core/blocks/case-study'
 
 export const nav = [{ id: 'product', label: 'Product' }, { id: 'developers', label: 'Developers' }, { id: 'pricing', label: 'Pricing' }, { id: 'customers', label: 'Customers' }]
 
@@ -54,8 +54,8 @@ export const theme: Record<string, string> = {
   "--ui-primary-foreground": "light-dark(oklch(0.99 0.01 175), oklch(0.2 0.05 175))",
   "--ui-ring": "light-dark(oklch(0.52 0.153 175 / 0.24), oklch(0.8 0.153 175 / 0.3))",
   "--ui-ring-border": "light-dark(oklch(0.52 0.153 175 / 0.7), oklch(0.8 0.153 175 / 0.8))",
-  "--uv-chart-1": "var(--ui-primary)",
-  "--uv-focus": "var(--ui-primary)",
+  "--us-chart-1": "var(--ui-primary)",
+  "--us-focus": "var(--ui-primary)",
   "--ui-radius": "10px"
 }
-export const themeStyle = "--ui-primary: light-dark(oklch(0.52 0.153 175), oklch(0.8 0.153 175)); --ui-primary-foreground: light-dark(oklch(0.99 0.01 175), oklch(0.2 0.05 175)); --ui-ring: light-dark(oklch(0.52 0.153 175 / 0.24), oklch(0.8 0.153 175 / 0.3)); --ui-ring-border: light-dark(oklch(0.52 0.153 175 / 0.7), oklch(0.8 0.153 175 / 0.8)); --uv-chart-1: var(--ui-primary); --uv-focus: var(--ui-primary); --ui-radius: 10px"
+export const themeStyle = "--ui-primary: light-dark(oklch(0.52 0.153 175), oklch(0.8 0.153 175)); --ui-primary-foreground: light-dark(oklch(0.99 0.01 175), oklch(0.2 0.05 175)); --ui-ring: light-dark(oklch(0.52 0.153 175 / 0.24), oklch(0.8 0.153 175 / 0.3)); --ui-ring-border: light-dark(oklch(0.52 0.153 175 / 0.7), oklch(0.8 0.153 175 / 0.8)); --us-chart-1: var(--ui-primary); --us-focus: var(--ui-primary); --ui-radius: 10px"

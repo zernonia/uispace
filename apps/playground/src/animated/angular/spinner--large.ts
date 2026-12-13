@@ -8,7 +8,7 @@ import { Spinner } from '@registry/angular/spinner'
   template: `
     <div class="demo-scene scene-deploy">
       <span class="scene-who"><b>Deploying to production</b><small>Step 3 of 5 · building assets</small></span>
-      <uv-spinner [size]="size()"></uv-spinner>
+      <us-spinner [size]="size()"></us-spinner>
     </div>
   `,
 })

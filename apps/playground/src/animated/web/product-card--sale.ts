@@ -6,7 +6,7 @@ import { shoeColors } from '../items'
 export function mount(root: HTMLElement) {
   defineProductCard()
 
-  const el = document.createElement('uv-product-card') as ProductCardElement
+  const el = document.createElement('us-product-card') as ProductCardElement
   const apply = () => {
     el.name = 'Field cap'
     el.price = 24

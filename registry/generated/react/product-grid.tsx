@@ -2,7 +2,7 @@
 // Generated from registry/product-grid/product-grid.spec.mjs: edit the spec, then run `pnpm generate`.
 // A shop grid with category chips and a sort; cards lift with a quick-add sliding up and a heart to save, and settle into place when sorted.
 import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties } from 'react'
-import { createProductGrid, type ShopItem } from '@uiverse/core/blocks/product-grid'
+import { createProductGrid, type ShopItem } from '@uispace/core/blocks/product-grid'
 
 export interface ProductGridProps {
   heading: string

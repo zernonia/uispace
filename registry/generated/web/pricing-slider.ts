@@ -1,8 +1,8 @@
 // Generated from registry/pricing-slider/pricing-slider.spec.mjs: edit the spec, then run `pnpm generate`.
 // Usage-based pricing: drag the slider to your volume and the price counts to match.
-// <uv-pricing-slider>: set `title`, `subtitle`, `unit`, `stops`, `index`, `currency`, `cta`, `features` as properties, listen for "select" (the event's detail).
-import { createPricingSlider, type PriceStop } from '@uiverse/core/blocks/pricing-slider'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-pricing-slider>: set `title`, `subtitle`, `unit`, `stops`, `index`, `currency`, `cta`, `features` as properties, listen for "select" (the event's detail).
+import { createPricingSlider, type PriceStop } from '@uispace/core/blocks/pricing-slider'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 
 export class PricingSliderElement extends HTMLElement {
 
@@ -204,6 +204,6 @@ export class PricingSliderElement extends HTMLElement {
   }
 }
 
-export function definePricingSlider(tag = 'uv-pricing-slider') {
+export function definePricingSlider(tag = 'us-pricing-slider') {
   if (!customElements.get(tag)) customElements.define(tag, PricingSliderElement)
 }

@@ -2,7 +2,7 @@
 // Generated from registry/skeleton/skeleton.spec.mjs: edit the spec, then run `pnpm generate`.
 // A shimmering placeholder shaped like what is loading; the real content fades in when it arrives.
 import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from 'react'
-import { createSkeleton } from '@uiverse/core/skeleton'
+import { createSkeleton } from '@uispace/core/skeleton'
 
 export interface SkeletonProps {
   loading?: boolean

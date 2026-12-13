@@ -1,8 +1,8 @@
 // Generated from registry/item/item.spec.mjs: edit the spec, then run `pnpm generate`.
 // A row with media, a title and description, and actions, for lists, settings and results.
-// <uv-item>: set `variant` as properties, listen for  (the event's detail); children fill slot="media", slot="title", the content, slot="actions".
-import { createItem } from '@uiverse/core/item'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-item>: set `variant` as properties, listen for  (the event's detail); children fill slot="media", slot="title", the content, slot="actions".
+import { createItem } from '@uispace/core/item'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 
 export class ItemElement extends HTMLElement {
 
@@ -110,6 +110,6 @@ export class ItemElement extends HTMLElement {
   }
 }
 
-export function defineItem(tag = 'uv-item') {
+export function defineItem(tag = 'us-item') {
   if (!customElements.get(tag)) customElements.define(tag, ItemElement)
 }

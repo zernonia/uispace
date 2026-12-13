@@ -5,7 +5,7 @@ import { log } from '../../components/web/log'
 export function mount(root: HTMLElement) {
   defineInviteForm()
 
-  const el = document.createElement('uv-invite-form') as InviteFormElement
+  const el = document.createElement('us-invite-form') as InviteFormElement
   const apply = () => {
     el.domain = 'tally.studio'
   }

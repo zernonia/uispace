@@ -1,8 +1,8 @@
 // Generated from registry/pro/torii-dusk/torii-dusk.spec.mjs: edit the spec, then run `pnpm generate`.
 // A vermilion shrine gate standing in still water at dusk, mist on the surface and lanterns drifting past; the pointer swings the view and a click brightens the lanterns.
-// <uv-torii-dusk>: set `colors`, `speed` as properties, listen for  (the event's detail); children fill the content.
-import { createToriiDusk } from '@uiverse/pro/torii-dusk'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-torii-dusk>: set `colors`, `speed` as properties, listen for  (the event's detail); children fill the content.
+import { createToriiDusk } from '@uispace/pro/torii-dusk'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 
 export class ToriiDuskElement extends HTMLElement {
 
@@ -73,6 +73,6 @@ export class ToriiDuskElement extends HTMLElement {
   }
 }
 
-export function defineToriiDusk(tag = 'uv-torii-dusk') {
+export function defineToriiDusk(tag = 'us-torii-dusk') {
   if (!customElements.get(tag)) customElements.define(tag, ToriiDuskElement)
 }

@@ -1,8 +1,8 @@
 // Generated from registry/hero-centered/hero-centered.spec.mjs: edit the spec, then run `pnpm generate`.
 // A centred hero: an announcement pill, a headline whose words rise in one after another, a line of copy and two buttons over a soft grid.
-// <uv-hero-centered>: set `badge`, `title`, `subtitle`, `primary`, `secondary` as properties, listen for "action" (the event's detail).
-import { createHeroCentered } from '@uiverse/core/blocks/hero-centered'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-hero-centered>: set `badge`, `title`, `subtitle`, `primary`, `secondary` as properties, listen for "action" (the event's detail).
+import { createHeroCentered } from '@uispace/core/blocks/hero-centered'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 
 export class HeroCenteredElement extends HTMLElement {
 
@@ -161,6 +161,6 @@ export class HeroCenteredElement extends HTMLElement {
   }
 }
 
-export function defineHeroCentered(tag = 'uv-hero-centered') {
+export function defineHeroCentered(tag = 'us-hero-centered') {
   if (!customElements.get(tag)) customElements.define(tag, HeroCenteredElement)
 }

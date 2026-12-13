@@ -8,7 +8,7 @@ import { cart } from '../items'
   selector: 'demo-order-summary--euro',
   imports: [OrderSummary],
   template: `
-    <uv-order-summary [lines]="cart" [currency]="'EUR'" [freeOver]="200" [shipping]="9" (checkout)="onCheckout($event)"></uv-order-summary>
+    <us-order-summary [lines]="cart" [currency]="'EUR'" [freeOver]="200" [shipping]="9" (checkout)="onCheckout($event)"></us-order-summary>
   `,
 })
 export class Example {

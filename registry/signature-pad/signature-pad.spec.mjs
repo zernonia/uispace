@@ -4,7 +4,7 @@ export default defineComponent({
   name: 'SignaturePad',
   slug: 'signature-pad',
   description: 'Sign with a mouse, pen or finger: smoothed strokes that thin with speed and follow pen pressure; undo and clear.',
-  controller: { create: 'createSignaturePad', from: '@uiverse/core/signature-pad', types: [] },
+  controller: { create: 'createSignaturePad', from: '@uispace/core/signature-pad', types: [] },
   props: [],
   events: [{ name: 'change', type: '{ empty: boolean; dataUrl: string }', option: 'onChange' }],
   slots: [],

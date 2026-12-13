@@ -3,10 +3,10 @@
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { createFlowMap, type MapPoint, type MapFlow, type GeoInput, type MapProjection } from '@uiverse/core/flow-map'
+import { createFlowMap, type MapPoint, type MapFlow, type GeoInput, type MapProjection } from '@uispace/core/flow-map'
 
 @Component({
-  selector: 'uv-flow-map',
+  selector: 'us-flow-map',
   imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `

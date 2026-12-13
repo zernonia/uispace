@@ -1,8 +1,8 @@
 // Generated from registry/dev-review/dev-review.spec.mjs: edit the spec, then run `pnpm generate`.
 // A code review: the diff, the commits in the change, and Approve or Request changes.
-// <uv-dev-review>: set `heading`, `subheading`, `original`, `changed`, `file`, `commits` as properties, listen for "review" (the event's detail).
-import { createDevReview, type Commit } from '@uiverse/core/blocks/dev-review'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-dev-review>: set `heading`, `subheading`, `original`, `changed`, `file`, `commits` as properties, listen for "review" (the event's detail).
+import { createDevReview, type Commit } from '@uispace/core/blocks/dev-review'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 import { defineDiffViewer } from './diff-viewer'
 import { defineCommitList } from './commit-list'
 
@@ -121,9 +121,9 @@ export class DevReviewElement extends HTMLElement {
     n0.append(n7)
     const n15 = document.createElement('div')
     n15.setAttribute('data-slot', "dev-review-grid")
-    const n16 = document.createElement('uv-diff-viewer') as any
+    const n16 = document.createElement('us-diff-viewer') as any
     n15.append(n16)
-    const n17 = document.createElement('uv-commit-list') as any
+    const n17 = document.createElement('us-commit-list') as any
     n15.append(n17)
     n0.append(n15)
     const update = () => {
@@ -152,6 +152,6 @@ export class DevReviewElement extends HTMLElement {
   }
 }
 
-export function defineDevReview(tag = 'uv-dev-review') {
+export function defineDevReview(tag = 'us-dev-review') {
   if (!customElements.get(tag)) customElements.define(tag, DevReviewElement)
 }

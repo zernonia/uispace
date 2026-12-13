@@ -1,13 +1,13 @@
-import { defineNavbar } from './components/uiverse/navbar'
-import { defineHeroCentered } from './components/uiverse/hero-centered'
-import { defineEventsList } from './components/uiverse/events-list'
-import { defineFeaturesAlternating } from './components/uiverse/features-alternating'
-import { defineTeamGrid } from './components/uiverse/team-grid'
-import { definePricingCompare } from './components/uiverse/pricing-compare'
-import { defineCtaCountdown } from './components/uiverse/cta-countdown'
-import { defineFooterColumns } from './components/uiverse/footer-columns'
-import { defineOrrery } from './components/uiverse-pro/orrery'
-import { defineRingedPlanet } from './components/uiverse-pro/ringed-planet'
+import { defineNavbar } from './components/uispace/navbar'
+import { defineHeroCentered } from './components/uispace/hero-centered'
+import { defineEventsList } from './components/uispace/events-list'
+import { defineFeaturesAlternating } from './components/uispace/features-alternating'
+import { defineTeamGrid } from './components/uispace/team-grid'
+import { definePricingCompare } from './components/uispace/pricing-compare'
+import { defineCtaCountdown } from './components/uispace/cta-countdown'
+import { defineFooterColumns } from './components/uispace/footer-columns'
+import { defineOrrery } from './components/uispace-pro/orrery'
+import { defineRingedPlanet } from './components/uispace-pro/ringed-planet'
 import { compare, exhibits, footer, nav, shows, team, tiers, themeStyle } from './content'
 
 // Planetarium: Orrery, a city planetarium: a brass orrery turning behind the hero, tonight’s shows, the exhibits, the people under the dome, memberships compared and a countdown beside a ringed planet.
@@ -25,7 +25,7 @@ const section = (el: HTMLElement, scene?: HTMLElement, name?: string) => {
 export function mountPlanetariumPage(root: HTMLElement) {
   const main = document.createElement('main')
   main.dataset.template = 'planetarium'
-  main.dataset.uvScheme = 'dark'
+  main.dataset.usScheme = 'dark'
   main.setAttribute('style', themeStyle)
   defineNavbar()
   defineHeroCentered()
@@ -37,42 +37,42 @@ export function mountPlanetariumPage(root: HTMLElement) {
   defineFooterColumns()
   defineOrrery()
   defineRingedPlanet()
-  const b0 = document.createElement('uv-navbar')
+  const b0 = document.createElement('us-navbar')
   Object.assign(b0, { brand: 'Orrery' })
   Object.assign(b0, { links: nav })
   Object.assign(b0, { value: 'shows' })
   Object.assign(b0, { cta: 'Book tickets' })
-  const b1 = document.createElement('uv-hero-centered')
+  const b1 = document.createElement('us-hero-centered')
   Object.assign(b1, { badge: 'Open late every Friday' })
   Object.assign(b1, { title: 'The whole sky, under one roof' })
   Object.assign(b1, { subtitle: 'Live shows in a twenty-one-metre dome, a brass solar system three storeys tall and telescopes on the roof.' })
   Object.assign(b1, { primary: 'See tonight’s shows' })
   Object.assign(b1, { secondary: 'Plan a visit' })
-  const s1 = document.createElement('uv-orrery')
+  const s1 = document.createElement('us-orrery')
   Object.assign(s1, { speed: 0.5 })
-  const b2 = document.createElement('uv-events-list')
+  const b2 = document.createElement('us-events-list')
   Object.assign(b2, { heading: 'Shows this week' })
   Object.assign(b2, { subheading: 'Relaxed sessions every Sunday morning.' })
   Object.assign(b2, { events: shows })
-  const b3 = document.createElement('uv-features-alternating')
+  const b3 = document.createElement('us-features-alternating')
   Object.assign(b3, { heading: 'Inside the building' })
   Object.assign(b3, { items: exhibits })
-  const b4 = document.createElement('uv-team-grid')
+  const b4 = document.createElement('us-team-grid')
   Object.assign(b4, { title: 'Under the dome' })
   Object.assign(b4, { subtitle: 'The people who run the sky.' })
   Object.assign(b4, { members: team })
-  const b5 = document.createElement('uv-pricing-compare')
+  const b5 = document.createElement('us-pricing-compare')
   Object.assign(b5, { title: 'Become a member' })
   Object.assign(b5, { plans: tiers })
   Object.assign(b5, { rows: compare })
-  const b6 = document.createElement('uv-cta-countdown')
+  const b6 = document.createElement('us-cta-countdown')
   Object.assign(b6, { title: 'Saturn is at its best in' })
   Object.assign(b6, { subtitle: 'Roof telescopes open for members first.' })
   Object.assign(b6, { until: Date.now() + 3 * 864e5 + 5 * 36e5 + 17 * 6e4 })
   Object.assign(b6, { button: 'Get a reminder' })
-  const s6 = document.createElement('uv-ringed-planet')
+  const s6 = document.createElement('us-ringed-planet')
   Object.assign(s6, { speed: 0.5 })
-  const b7 = document.createElement('uv-footer-columns')
+  const b7 = document.createElement('us-footer-columns')
   Object.assign(b7, { brand: 'Orrery' })
   Object.assign(b7, { tagline: 'The city’s planetarium since 1891.' })
   Object.assign(b7, { columns: footer })

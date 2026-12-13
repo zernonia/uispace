@@ -2,7 +2,7 @@
 // Stars drifting in depth, linked by faint lines when close; stars near the pointer light up and a click sends a pulse.
 import { createEffect, createSignal, onSettled } from 'solid-js'
 import type { JSX } from '@solidjs/web'
-import { createConstellation } from '@uiverse/scenes/constellation'
+import { createConstellation } from '@uispace/scenes/constellation'
 
 export interface ConstellationProps {
   colors?: string[]

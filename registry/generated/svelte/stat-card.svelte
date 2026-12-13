@@ -2,7 +2,7 @@
   // Generated from registry/stat-card/stat-card.spec.mjs: edit the spec, then run `pnpm generate`.
   // A stat card: a figure, its change against the last period coloured by whether up is good, and a sparkline that draws itself in.
   import { onMount, untrack } from 'svelte'
-  import { createStatCard } from '@uiverse/core/stat-card'
+  import { createStatCard } from '@uispace/core/stat-card'
 
   let { label, value, previous, format, currency, points, better, period }: {
     label: string

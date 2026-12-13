@@ -3,12 +3,12 @@
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { createDevReview, type Commit } from '@uiverse/core/blocks/dev-review'
+import { createDevReview, type Commit } from '@uispace/core/blocks/dev-review'
 import { DiffViewer } from './diff-viewer'
 import { CommitList } from './commit-list'
 
 @Component({
-  selector: 'uv-dev-review',
+  selector: 'us-dev-review',
   imports: [NgTemplateOutlet, DiffViewer, CommitList],
   host: { style: 'display: contents' },
   template: `
@@ -27,8 +27,8 @@ import { CommitList } from './commit-list'
         </div>
       </div>
       <div data-slot="dev-review-grid">
-        <uv-diff-viewer [original]="state().original" [changed]="state().changed" [file]="state().file"></uv-diff-viewer>
-        <uv-commit-list [commits]="state().commits"></uv-commit-list>
+        <us-diff-viewer [original]="state().original" [changed]="state().changed" [file]="state().file"></us-diff-viewer>
+        <us-commit-list [commits]="state().commits"></us-commit-list>
       </div>
     </section>
   `,

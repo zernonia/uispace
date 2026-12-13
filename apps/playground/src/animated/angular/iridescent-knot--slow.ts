@@ -6,7 +6,7 @@ import { IridescentKnot } from '@registry-pro/angular/iridescent-knot'
   selector: 'demo-iridescent-knot--slow',
   imports: [IridescentKnot],
   template: `
-    <uv-iridescent-knot [speed]="0.3"><strong class="pro-label">Hold to spin</strong></uv-iridescent-knot>
+    <us-iridescent-knot [speed]="0.3"><strong class="pro-label">Hold to spin</strong></us-iridescent-knot>
   `,
 })
 export class Example {

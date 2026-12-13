@@ -16,7 +16,7 @@ import { footer, nav, news, numbers, people, programmes, roles, theme } from '..
 
 <template>
   <div data-slot="template-page">
-    <main data-template="biotech" data-uv-scheme="light" :style="theme">
+    <main data-template="biotech" data-us-scheme="light" :style="theme">
       <div data-slot="template-section"><Navbar :brand="'Helixa'" :links="nav" :value="'science'" :cta="'For patients'" /></div>
       <div data-slot="template-section" data-backdrop="dna-helix">
         <DnaHelix :speed="0.5" />

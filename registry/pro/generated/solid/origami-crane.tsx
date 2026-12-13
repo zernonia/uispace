@@ -2,7 +2,7 @@
 // A folded paper crane gliding in slow circles against a paper sky; the pointer tilts its flight and holding makes it climb.
 import { createEffect, createSignal, onSettled } from 'solid-js'
 import type { JSX } from '@solidjs/web'
-import { createOrigamiCrane } from '@uiverse/pro/origami-crane'
+import { createOrigamiCrane } from '@uispace/pro/origami-crane'
 
 export interface OrigamiCraneProps {
   colors?: string[]

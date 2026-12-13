@@ -8,7 +8,7 @@ import { usage, usageHigh } from '../items'
   selector: 'demo-usage-meter--near-limit',
   imports: [UsageMeter],
   template: `
-    <uv-usage-meter [items]="usageHigh" [plan]="'Free plan'" [resets]="'Resets in 2 days'" (upgrade)="onUpgrade($event)"></uv-usage-meter>
+    <us-usage-meter [items]="usageHigh" [plan]="'Free plan'" [resets]="'Resets in 2 days'" (upgrade)="onUpgrade($event)"></us-usage-meter>
   `,
 })
 export class Example {

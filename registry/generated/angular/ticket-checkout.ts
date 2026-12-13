@@ -3,12 +3,12 @@
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { createTicketCheckout } from '@uiverse/core/blocks/ticket-checkout'
+import { createTicketCheckout } from '@uispace/core/blocks/ticket-checkout'
 import { EventTicket } from './event-ticket'
 import { CreditCard } from './credit-card'
 
 @Component({
-  selector: 'uv-ticket-checkout',
+  selector: 'us-ticket-checkout',
   imports: [NgTemplateOutlet, EventTicket, CreditCard],
   host: { style: 'display: contents' },
   template: `
@@ -54,9 +54,9 @@ import { CreditCard } from './credit-card'
         </article>
         <div data-slot="ticket-checkout-stage" aria-live="polite">
           @if (state().paid) {
-            <uv-event-ticket [event]="state().event" [date]="state().date" [venue]="state().venue" [seat]="state().seat" [holder]="state().holder" [code]="state().code"></uv-event-ticket>
+            <us-event-ticket [event]="state().event" [date]="state().date" [venue]="state().venue" [seat]="state().seat" [holder]="state().holder" [code]="state().code"></us-event-ticket>
           } @else {
-            <uv-credit-card [number]="state().number" [name]="state().name" [expiry]="state().expiry" [cvc]="state().cvc" [flipped]="state().flipped"></uv-credit-card>
+            <us-credit-card [number]="state().number" [name]="state().name" [expiry]="state().expiry" [cvc]="state().cvc" [flipped]="state().flipped"></us-credit-card>
           }
         </div>
       </div>

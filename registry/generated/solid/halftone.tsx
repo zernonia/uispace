@@ -2,7 +2,7 @@
 // Print-style dots whose size follows a slow gradient and swells into a lens around the pointer.
 import { createEffect, createSignal, onSettled } from 'solid-js'
 import type { JSX } from '@solidjs/web'
-import { createHalftone } from '@uiverse/scenes/halftone'
+import { createHalftone } from '@uispace/scenes/halftone'
 
 export interface HalftoneProps {
   color?: string

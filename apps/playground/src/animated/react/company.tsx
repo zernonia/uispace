@@ -14,7 +14,7 @@ import { clients, contact, footer, nav, numbers, team, theme } from '../template
 export function Example() {
   return (
     <div data-slot="template-page">
-      <main data-template="company" data-uv-scheme="light" style={theme as CSSProperties}>
+      <main data-template="company" data-us-scheme="light" style={theme as CSSProperties}>
         <div data-slot="template-section"><Navbar brand={'Fieldnote'} links={nav} value={'about'} cta={'Start a project'} /></div>
         <div data-slot="template-section"><HeroCentered badge={'Taking two projects for spring'} title={'We go and ask the people you are building for'} subtitle={'Fieldnote is a four-person research studio. We sit with your users, in their kitchens and clinics and depots, and come back with what to build next.'} primary={'Start a project'} secondary={'Read our method'} /></div>
         <div data-slot="template-section"><StatsCounters heading={'Twelve years of fieldwork'} subtitle={'Small numbers on purpose: we take six projects a year.'} items={numbers} /></div>

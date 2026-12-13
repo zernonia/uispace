@@ -1,12 +1,12 @@
 // Generated from registry/pro/bird-flock/bird-flock.spec.mjs: edit the spec, then run `pnpm generate`.
 // A murmuration of paper birds wheeling across a dusk sky; the flock chases the pointer and startles on a click.
-// Content: children of <uv-bird-flock>
+// Content: children of <us-bird-flock>
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { createBirdFlock } from '@uiverse/pro/bird-flock'
+import { createBirdFlock } from '@uispace/pro/bird-flock'
 
 @Component({
-  selector: 'uv-bird-flock',
+  selector: 'us-bird-flock',
   imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `

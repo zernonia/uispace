@@ -2,7 +2,7 @@
 // A low sun over still water at dusk, its reflection broken into ripples; the sun follows the pointer along the horizon and flares when held.
 import { createEffect, createSignal, onSettled } from 'solid-js'
 import type { JSX } from '@solidjs/web'
-import { createHorizonSun } from '@uiverse/pro/horizon-sun'
+import { createHorizonSun } from '@uispace/pro/horizon-sun'
 
 export interface HorizonSunProps {
   colors?: string[]

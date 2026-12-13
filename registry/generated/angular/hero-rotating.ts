@@ -3,10 +3,10 @@
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { createHeroRotating } from '@uiverse/core/blocks/hero-rotating'
+import { createHeroRotating } from '@uispace/core/blocks/hero-rotating'
 
 @Component({
-  selector: 'uv-hero-rotating',
+  selector: 'us-hero-rotating',
   imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `

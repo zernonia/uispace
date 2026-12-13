@@ -3,10 +3,10 @@
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { createLogViewer, type LogLine } from '@uiverse/core/log-viewer'
+import { createLogViewer, type LogLine } from '@uispace/core/log-viewer'
 
 @Component({
-  selector: 'uv-log-viewer',
+  selector: 'us-log-viewer',
   imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `

@@ -3,12 +3,12 @@
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { createHabitTracker, type Habit } from '@uiverse/core/blocks/habit-tracker'
+import { createHabitTracker, type Habit } from '@uispace/core/blocks/habit-tracker'
 import { ProgressRing } from './progress-ring'
 import { Sparkline } from './sparkline'
 
 @Component({
-  selector: 'uv-habit-tracker',
+  selector: 'us-habit-tracker',
   imports: [NgTemplateOutlet, ProgressRing, Sparkline],
   host: { style: 'display: contents' },
   template: `
@@ -21,7 +21,7 @@ import { Sparkline } from './sparkline'
       }
       <div data-slot="habit-tracker-grid">
         <div data-slot="habit-tracker-ring">
-          <uv-progress-ring [value]="state().percent"></uv-progress-ring>
+          <us-progress-ring [value]="state().percent"></us-progress-ring>
           <b aria-live="polite">{{ state().summary }}</b>
         </div>
         <ul data-slot="habit-tracker-list">
@@ -37,7 +37,7 @@ import { Sparkline } from './sparkline'
                   <button type="button" role="checkbox" [attr.aria-checked]="c.on ? 'true' : 'false'" [attr.aria-label]="c.label" (click)="controller.toggle(c.id)">{{ c.d }}</button>
                 }
               </div>
-              <uv-sparkline [data]="h.history" [label]="h.label"></uv-sparkline>
+              <us-sparkline [data]="h.history" [label]="h.label"></us-sparkline>
             </li>
           }
         </ul>

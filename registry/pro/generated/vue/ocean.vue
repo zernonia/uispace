@@ -2,7 +2,7 @@
 // Generated from registry/pro/ocean/ocean.spec.mjs: edit the spec, then run `pnpm generate`.
 // Open water at dusk with long swells and foam under a low sun; the pointer moves the sun, holding whips up the sea.
 import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
-import { createOcean } from '@uiverse/pro/ocean'
+import { createOcean } from '@uispace/pro/ocean'
 
 const props = defineProps<{ colors?: string[]; speed?: number }>()
 defineSlots<{ default?(props: {  }): unknown }>()

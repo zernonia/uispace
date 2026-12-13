@@ -2,7 +2,7 @@
 // Generated from registry/pro/bird-flock/bird-flock.spec.mjs: edit the spec, then run `pnpm generate`.
 // A murmuration of paper birds wheeling across a dusk sky; the flock chases the pointer and startles on a click.
 import { useEffect, useRef, useState, type ReactNode } from 'react'
-import { createBirdFlock } from '@uiverse/pro/bird-flock'
+import { createBirdFlock } from '@uispace/pro/bird-flock'
 
 export interface BirdFlockProps {
   colors?: string[]

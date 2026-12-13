@@ -8,7 +8,7 @@ import { settings } from '../items'
   selector: 'demo-settings-list',
   imports: [SettingsList],
   template: `
-    <uv-settings-list [groups]="settings" (change)="onChange($event)"></uv-settings-list>
+    <us-settings-list [groups]="settings" (change)="onChange($event)"></us-settings-list>
   `,
 })
 export class Example {

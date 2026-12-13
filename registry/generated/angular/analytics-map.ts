@@ -3,14 +3,14 @@
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { createAnalyticsMap, type MapPoint, type GeoInput, type BarListItem, type DonutDatum, type VisitorFigure } from '@uiverse/core/blocks/analytics-map'
+import { createAnalyticsMap, type MapPoint, type GeoInput, type BarListItem, type DonutDatum, type VisitorFigure } from '@uispace/core/blocks/analytics-map'
 import { StatCard } from './stat-card'
 import { DotMap } from './dot-map'
 import { BarList } from './bar-list'
 import { DonutChart } from './donut-chart'
 
 @Component({
-  selector: 'uv-analytics-map',
+  selector: 'us-analytics-map',
   imports: [NgTemplateOutlet, StatCard, DotMap, BarList, DonutChart],
   host: { style: 'display: contents' },
   template: `
@@ -24,7 +24,7 @@ import { DonutChart } from './donut-chart'
       <ul data-slot="analytics-map-figures">
         @for (f of state().figures; track f.id) {
           <li>
-            <uv-stat-card period="yesterday" [label]="f.label" [value]="f.value" [previous]="f.previous" [points]="f.points"></uv-stat-card>
+            <us-stat-card period="yesterday" [label]="f.label" [value]="f.value" [previous]="f.previous" [points]="f.points"></us-stat-card>
           </li>
         }
       </ul>
@@ -34,16 +34,16 @@ import { DonutChart } from './donut-chart'
             <h3>Visitors right now</h3>
             <span data-slot="analytics-map-live" [attr.data-on]="state().live ? '' : undefined"><i aria-hidden="true"></i>{{ state().liveLabel }}</span>
           </header>
-          <uv-dot-map label="Online" [geo]="state().geo" [points]="state().points"></uv-dot-map>
+          <us-dot-map label="Online" [geo]="state().geo" [points]="state().points"></us-dot-map>
         </article>
         <div data-slot="analytics-map-side">
           <article data-slot="block-panel" data-panel="countries">
             <header data-slot="block-panel-head"><h3>Top countries</h3></header>
-            <uv-bar-list valueLabel="Visitors" [data]="state().countries" [limit]="6"></uv-bar-list>
+            <us-bar-list valueLabel="Visitors" [data]="state().countries" [limit]="6"></us-bar-list>
           </article>
           <article data-slot="block-panel" data-panel="devices">
             <header data-slot="block-panel-head"><h3>Devices</h3></header>
-            <uv-donut-chart label="Sessions" [data]="state().devices"></uv-donut-chart>
+            <us-donut-chart label="Sessions" [data]="state().devices"></us-donut-chart>
           </article>
         </div>
       </div>

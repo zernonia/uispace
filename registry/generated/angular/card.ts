@@ -3,14 +3,14 @@
 // Slot "title": an element with slot="title"
 // Slot "description": an element with slot="description"
 // Slot "action": an element with slot="action"
-// Content: children of <uv-card>
+// Content: children of <us-card>
 // Slot "footer": an element with slot="footer"
 import { afterNextRender, Component, DestroyRef, ElementRef, inject, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { createCard } from '@uiverse/core/card'
+import { createCard } from '@uispace/core/card'
 
 @Component({
-  selector: 'uv-card',
+  selector: 'us-card',
   imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `

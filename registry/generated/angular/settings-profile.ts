@@ -3,10 +3,10 @@
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { createSettingsProfile, type Profile } from '@uiverse/core/blocks/settings-profile'
+import { createSettingsProfile, type Profile } from '@uispace/core/blocks/settings-profile'
 
 @Component({
-  selector: 'uv-settings-profile',
+  selector: 'us-settings-profile',
   imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `

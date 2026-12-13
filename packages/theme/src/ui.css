@@ -1,8 +1,8 @@
 /* The everyday UI components (alert, badge, card, data table…). Behaviour comes from
-   @uiverse/core controllers; this file gives their parts shape and motion. */
-@layer uiverse {
+   @uispace/core controllers; this file gives their parts shape and motion. */
+@layer uispace {
   /* Parts left empty collapse (marked by the controller). */
-  [data-slot][data-uv-empty] {
+  [data-slot][data-us-empty] {
     display: none !important;
   }
 
@@ -10,9 +10,9 @@
   [data-slot="alert"] {
     --alert-tone: var(--ui-primary);
     grid-template-columns: 1fr;
-    animation: uv-rise var(--uv-spring-gentle-duration) var(--uv-spring-gentle) both;
+    animation: us-rise var(--us-spring-gentle-duration) var(--us-spring-gentle) both;
 
-    &:has(> [data-slot="alert-icon"]:not([data-uv-empty])) {
+    &:has(> [data-slot="alert-icon"]:not([data-us-empty])) {
       grid-template-columns: auto 1fr;
     }
 
@@ -28,7 +28,7 @@
 
     &:not([data-variant="default"]) {
       border-color: color-mix(in oklab, var(--alert-tone) 32%, var(--ui-border));
-      background: color-mix(in oklab, var(--alert-tone) 7%, var(--uv-raised));
+      background: color-mix(in oklab, var(--alert-tone) 7%, var(--us-raised));
       transition: background-color 240ms ease, border-color 240ms ease;
     }
 
@@ -52,7 +52,7 @@
     }
   }
 
-  @keyframes uv-rise {
+  @keyframes us-rise {
     from {
       opacity: 0;
       translate: 0 6px;
@@ -61,7 +61,7 @@
 
   /* Badge (base look lives in extras.css) */
   [data-slot="badge"] {
-    transition: background 200ms ease, color 200ms ease, border-color 200ms ease, scale var(--uv-spring-bouncy-duration) var(--uv-spring-bouncy);
+    transition: background 200ms ease, color 200ms ease, border-color 200ms ease, scale var(--us-spring-bouncy-duration) var(--us-spring-bouncy);
 
     &[data-variant="outline"] {
       background: transparent;
@@ -104,7 +104,7 @@
   }
 
   [data-slot="breadcrumb-item"] {
-    animation: uv-rise var(--uv-spring-snappy-duration) var(--uv-spring-snappy) both;
+    animation: us-rise var(--us-spring-snappy-duration) var(--us-spring-snappy) both;
   }
 
   /* Button group: joined buttons share borders and round only the outer corners. */
@@ -220,10 +220,10 @@
   }
 
   [data-slot="skeleton-content"] {
-    animation: uv-reveal 420ms ease both;
+    animation: us-reveal 420ms ease both;
   }
 
-  @keyframes uv-reveal {
+  @keyframes us-reveal {
     from {
       opacity: 0;
       filter: blur(4px);
@@ -235,7 +235,7 @@
     --spinner-size: 1.5rem;
     display: inline-grid;
     place-items: center;
-    color: var(--uv-primary-ink);
+    color: var(--us-primary-ink);
 
     &[data-size="sm"] { --spinner-size: 1rem; }
     &[data-size="lg"] { --spinner-size: 2.5rem; }
@@ -247,8 +247,8 @@
     border-radius: 50%;
     background: conic-gradient(from 0deg, transparent 10%, currentColor);
     mask: radial-gradient(farthest-side, transparent calc(100% - max(2px, var(--spinner-size) / 9)), #000 calc(100% - max(2px, var(--spinner-size) / 9) + 1px));
-    animation: uv-spin 0.8s linear infinite;
-    transition: width var(--uv-spring-bouncy-duration) var(--uv-spring-bouncy), height var(--uv-spring-bouncy-duration) var(--uv-spring-bouncy);
+    animation: us-spin 0.8s linear infinite;
+    transition: width var(--us-spring-bouncy-duration) var(--us-spring-bouncy), height var(--us-spring-bouncy-duration) var(--us-spring-bouncy);
   }
 
   [data-slot="spinner-label"] {
@@ -260,7 +260,7 @@
     white-space: nowrap;
   }
 
-  @keyframes uv-spin {
+  @keyframes us-spin {
     to {
       rotate: 1turn;
     }
@@ -291,10 +291,10 @@
     height: 3rem;
     margin-bottom: calc(var(--ui-spacing) * 2);
     border-radius: 14px;
-    background: var(--uv-raised);
-    box-shadow: var(--uv-inset), var(--uv-shadow-md);
+    background: var(--us-raised);
+    box-shadow: var(--us-inset), var(--us-shadow-md);
     color: var(--ui-muted-foreground);
-    animation: uv-float 4s ease-in-out infinite;
+    animation: us-float 4s ease-in-out infinite;
 
     & svg {
       width: 1.4rem;
@@ -305,7 +305,7 @@
     }
   }
 
-  @keyframes uv-float {
+  @keyframes us-float {
     50% {
       translate: 0 -4px;
     }
@@ -340,8 +340,8 @@
 
     &[data-variant="outline"] {
       border-color: var(--ui-border);
-      background: var(--uv-raised);
-      box-shadow: var(--uv-inset), var(--uv-shadow-sm);
+      background: var(--us-raised);
+      box-shadow: var(--us-inset), var(--us-shadow-sm);
     }
 
     &[data-variant="muted"] {
@@ -349,7 +349,7 @@
     }
 
     &:hover {
-      box-shadow: var(--uv-inset), var(--uv-shadow-md);
+      box-shadow: var(--us-inset), var(--us-shadow-md);
     }
   }
 
@@ -388,7 +388,7 @@
     aspect-ratio: var(--aspect-ratio, 16 / 9);
     overflow: hidden;
     border-radius: calc(var(--ui-radius) + 4px);
-    transition: aspect-ratio var(--uv-spring-gentle-duration) var(--uv-spring-gentle);
+    transition: aspect-ratio var(--us-spring-gentle-duration) var(--us-spring-gentle);
 
     & > * {
       width: 100%;
@@ -429,7 +429,7 @@
     border: 1px solid var(--ui-input);
     border-radius: var(--ui-radius);
     background: var(--ui-background);
-    box-shadow: var(--uv-well);
+    box-shadow: var(--us-well);
     color: var(--ui-foreground);
     font: inherit;
     cursor: pointer;
@@ -459,7 +459,7 @@
     border: 1px solid var(--ui-border);
     border-radius: calc(var(--ui-radius) + 2px);
     background: var(--ui-muted);
-    box-shadow: var(--uv-well);
+    box-shadow: var(--us-well);
   }
 
   [data-slot="clipboard-value"] {
@@ -477,8 +477,8 @@
     flex: none;
     border: 1px solid var(--ui-border);
     border-radius: var(--ui-radius);
-    background: var(--uv-raised);
-    box-shadow: var(--uv-inset), var(--uv-shadow-sm);
+    background: var(--us-raised);
+    box-shadow: var(--us-inset), var(--us-shadow-sm);
     color: var(--ui-muted-foreground);
     cursor: pointer;
     transition: color 150ms ease, scale 150ms ease;
@@ -493,16 +493,16 @@
     background: currentColor;
     mask: var(--clipboard-icon) center / contain no-repeat;
     --clipboard-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='9' y='9' width='12' height='12' rx='2.5'/%3E%3Cpath d='M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1'/%3E%3C/svg%3E");
-    transition: scale var(--uv-spring-bouncy-duration) var(--uv-spring-bouncy);
+    transition: scale var(--us-spring-bouncy-duration) var(--us-spring-bouncy);
 
     [data-copied] & {
       --clipboard-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E");
-      color: var(--uv-ink-ok);
-      animation: uv-pop var(--uv-spring-bouncy-duration) var(--uv-spring-bouncy);
+      color: var(--us-ink-ok);
+      animation: us-pop var(--us-spring-bouncy-duration) var(--us-spring-bouncy);
     }
   }
 
-  @keyframes uv-pop {
+  @keyframes us-pop {
     from {
       scale: 0.4;
     }
@@ -525,7 +525,7 @@
     padding: 4px 10px 4px 8px;
     border: 1px solid color-mix(in oklab, var(--status-tone) 30%, var(--ui-border));
     border-radius: 999px;
-    background: color-mix(in oklab, var(--status-tone) 8%, var(--uv-raised));
+    background: color-mix(in oklab, var(--status-tone) 8%, var(--us-raised));
     font-size: 0.8125rem;
     font-weight: 500;
     transition: background-color 300ms ease, border-color 300ms ease;
@@ -549,7 +549,7 @@
       inset: 0;
       border-radius: inherit;
       background: inherit;
-      animation: uv-ping 1.6s cubic-bezier(0, 0, 0.2, 1) infinite;
+      animation: us-ping 1.6s cubic-bezier(0, 0, 0.2, 1) infinite;
     }
 
     [data-status="offline"] &::after,
@@ -558,7 +558,7 @@
     }
   }
 
-  @keyframes uv-ping {
+  @keyframes us-ping {
     75%,
     100% {
       scale: 2.6;
@@ -576,8 +576,8 @@
     overflow: hidden;
     border: 1px solid var(--ui-border);
     border-radius: 999px;
-    background: var(--uv-raised);
-    box-shadow: var(--uv-inset), var(--uv-shadow-sm);
+    background: var(--us-raised);
+    box-shadow: var(--us-inset), var(--us-shadow-sm);
     color: var(--ui-foreground);
     font-size: 0.8125rem;
     font-weight: 500;
@@ -589,7 +589,7 @@
       position: absolute;
       inset: 0;
       background: linear-gradient(100deg, transparent 30%, color-mix(in oklab, var(--ui-primary) 18%, transparent) 50%, transparent 70%) -100% 0 / 200% 100% no-repeat;
-      animation: uv-sweep 3.2s ease-in-out infinite;
+      animation: us-sweep 3.2s ease-in-out infinite;
 
       @media (prefers-reduced-motion: reduce) {
         animation: none;
@@ -599,7 +599,7 @@
     }
 
     &:hover {
-      box-shadow: var(--uv-inset), var(--uv-shadow-md);
+      box-shadow: var(--us-inset), var(--us-shadow-md);
       translate: 0 -1px;
     }
 
@@ -607,12 +607,12 @@
       translate: 3px 0;
     }
 
-    &:has([data-slot="announcement-tag"][data-uv-empty]) {
+    &:has([data-slot="announcement-tag"][data-us-empty]) {
       padding-inline-start: 12px;
     }
   }
 
-  @keyframes uv-sweep {
+  @keyframes us-sweep {
     60%,
     100% {
       background-position: 200% 0;
@@ -629,7 +629,7 @@
 
   [data-slot="announcement-arrow"] {
     color: var(--ui-muted-foreground);
-    transition: translate var(--uv-spring-bouncy-duration) var(--uv-spring-bouncy);
+    transition: translate var(--us-spring-bouncy-duration) var(--us-spring-bouncy);
   }
 
   /* Data table (table look lives in extras.css) */
@@ -644,7 +644,7 @@
 
     & tbody tr {
       position: relative;
-      background: var(--uv-raised);
+      background: var(--us-raised);
     }
   }
 
@@ -679,7 +679,7 @@
     opacity: 0.35;
     rotate: 45deg;
     translate: 0 -2px;
-    transition: rotate var(--uv-spring-bouncy-duration) var(--uv-spring-bouncy), opacity 150ms ease, translate 150ms ease;
+    transition: rotate var(--us-spring-bouncy-duration) var(--us-spring-bouncy), opacity 150ms ease, translate 150ms ease;
 
     [data-sort="ascending"] & {
       opacity: 1;
@@ -700,7 +700,7 @@
     border: 1px solid var(--ui-border);
     border-radius: calc(var(--ui-radius) + 6px);
     background: white;
-    box-shadow: var(--uv-inset), var(--uv-shadow-md);
+    box-shadow: var(--us-inset), var(--us-shadow-md);
     color: oklch(0.22 0.03 275);
   }
 
@@ -725,14 +725,14 @@
     padding: 5px;
     border: 1px solid var(--ui-border);
     border-radius: calc(var(--ui-radius) + 4px);
-    background: var(--uv-raised);
-    box-shadow: var(--uv-inset), var(--uv-shadow-lg);
+    background: var(--us-raised);
+    box-shadow: var(--us-inset), var(--us-shadow-lg);
     outline: none;
     transform-origin: top left;
-    animation: uv-menu var(--uv-spring-snappy-duration) var(--uv-spring-snappy) both;
+    animation: us-menu var(--us-spring-snappy-duration) var(--us-spring-snappy) both;
   }
 
-  @keyframes uv-menu {
+  @keyframes us-menu {
     from {
       opacity: 0;
       scale: 0.94;
@@ -808,7 +808,7 @@
     & li::marker { color: var(--ui-muted-foreground); }
 
     & a {
-      color: var(--uv-primary-ink);
+      color: var(--us-primary-ink);
       text-decoration: underline;
       text-decoration-color: color-mix(in oklab, var(--ui-primary) 35%, transparent);
       text-underline-offset: 3px;
@@ -859,7 +859,7 @@
   [data-slot="input-group"] {
     width: min(100%, 22rem);
     border-radius: var(--ui-radius);
-    box-shadow: var(--uv-well);
+    box-shadow: var(--us-well);
     cursor: text;
     transition: border-color 160ms ease, box-shadow 160ms ease;
 
@@ -897,8 +897,8 @@
     z-index: -1;
     width: 0;
     border-radius: var(--ui-radius);
-    background: var(--uv-raised);
-    box-shadow: var(--uv-inset), var(--uv-shadow-sm);
+    background: var(--us-raised);
+    box-shadow: var(--us-inset), var(--us-shadow-sm);
     opacity: 0;
   }
 
@@ -922,9 +922,9 @@
     }
 
     [data-multiple] &[aria-pressed="true"] {
-      background: var(--uv-raised);
-      box-shadow: var(--uv-inset), var(--uv-shadow-sm);
-      color: var(--uv-primary-ink);
+      background: var(--us-raised);
+      box-shadow: var(--us-inset), var(--us-shadow-sm);
+      color: var(--us-primary-ink);
     }
   }
 
@@ -935,8 +935,8 @@
     padding: 6px;
     border: 1px solid var(--ui-border);
     border-radius: calc(var(--ui-radius) + 4px);
-    background: var(--uv-raised);
-    box-shadow: var(--uv-inset), var(--uv-shadow-sm);
+    background: var(--us-raised);
+    box-shadow: var(--us-inset), var(--us-shadow-sm);
   }
 
   [data-slot="file-tree-row"] {
@@ -951,20 +951,20 @@
     font: inherit;
     text-align: start;
     cursor: pointer;
-    animation: uv-tree-in 220ms ease both;
+    animation: us-tree-in 220ms ease both;
 
     &:hover {
       background: var(--ui-muted);
     }
 
     &[aria-selected="true"] {
-      background: var(--uv-selected-bg);
-      color: var(--uv-primary-ink);
+      background: var(--us-selected-bg);
+      color: var(--us-primary-ink);
       font-weight: 500;
     }
   }
 
-  @keyframes uv-tree-in {
+  @keyframes us-tree-in {
     from {
       opacity: 0;
       translate: -4px 0;
@@ -1013,7 +1013,7 @@
     padding: 8px;
     border-radius: calc(var(--ui-radius) + 4px);
     background: var(--ui-muted);
-    box-shadow: var(--uv-well);
+    box-shadow: var(--us-well);
   }
 
   [data-slot="kanban-column-head"] {
@@ -1029,7 +1029,7 @@
   [data-slot="kanban-count"] {
     padding: 0 6px;
     border-radius: 999px;
-    background: var(--uv-raised);
+    background: var(--us-raised);
   }
 
   [data-slot="kanban-cards"] {
@@ -1044,8 +1044,8 @@
     padding: 10px;
     border: 1px solid var(--ui-border);
     border-radius: var(--ui-radius);
-    background: var(--uv-raised);
-    box-shadow: var(--uv-inset), var(--uv-shadow-sm);
+    background: var(--us-raised);
+    box-shadow: var(--us-inset), var(--us-shadow-sm);
     color: var(--ui-foreground);
     font: 500 0.8125rem/1.35 var(--ui-font-sans);
     cursor: grab;
@@ -1063,14 +1063,14 @@
 
     &[data-lifted] {
       outline: 2px solid var(--ui-ring-border);
-      box-shadow: var(--uv-shadow-lg);
+      box-shadow: var(--us-shadow-lg);
       scale: 1.03;
     }
   }
 
   [data-slot="kanban-ghost"] {
     cursor: grabbing;
-    box-shadow: var(--uv-shadow-lg);
+    box-shadow: var(--us-shadow-lg);
   }
 
   [data-slot="kanban-card-tag"] {
@@ -1078,7 +1078,7 @@
     padding: 1px 7px;
     border-radius: 999px;
     background: color-mix(in oklab, var(--ui-primary) 12%, transparent);
-    color: var(--uv-primary-ink);
+    color: var(--us-primary-ink);
     font-size: 0.6875rem;
   }
 
@@ -1103,7 +1103,7 @@
     position: absolute;
     border-radius: 10px;
     box-shadow: 0 0 0 2px var(--ui-primary), 0 0 0 9999px oklch(0.15 0.01 60 / 0.45);
-    animation: uv-fade 240ms ease both;
+    animation: us-fade 240ms ease both;
   }
 
   [data-slot="tour-card"] {
@@ -1114,21 +1114,21 @@
     padding: 14px;
     border: 1px solid var(--ui-border);
     border-radius: calc(var(--ui-radius) + 4px);
-    background: var(--uv-raised);
-    box-shadow: var(--uv-shadow-lg);
+    background: var(--us-raised);
+    box-shadow: var(--us-shadow-lg);
     pointer-events: auto;
     outline: none;
-    animation: uv-fade 240ms ease both;
+    animation: us-fade 240ms ease both;
   }
 
-  @keyframes uv-fade {
+  @keyframes us-fade {
     from {
       opacity: 0;
     }
   }
 
   [data-slot="tour-count"] {
-    color: var(--uv-primary-ink);
+    color: var(--us-primary-ink);
     font-size: 0.75rem;
     font-weight: 600;
   }
@@ -1153,7 +1153,7 @@
       padding: 5px 10px;
       border: 1px solid var(--ui-border);
       border-radius: var(--ui-radius);
-      background: var(--uv-raised);
+      background: var(--us-raised);
       color: var(--ui-foreground);
       font: inherit;
       font-size: 0.8125rem;
@@ -1186,7 +1186,7 @@
     color: var(--ui-primary-foreground);
     font: inherit;
     font-weight: 500;
-    box-shadow: var(--uv-shadow-md);
+    box-shadow: var(--us-shadow-md);
     cursor: pointer;
   }
 
@@ -1225,7 +1225,7 @@
     top: 0;
     height: 0;
     border-radius: 7px;
-    background: var(--uv-selected-bg);
+    background: var(--us-selected-bg);
   }
 
   [data-slot="toc-link"] {
@@ -1245,7 +1245,7 @@
     }
 
     &[aria-current] {
-      color: var(--uv-primary-ink);
+      color: var(--us-primary-ink);
       font-weight: 500;
     }
   }
@@ -1270,16 +1270,16 @@
     position: absolute;
     inset: 0;
     border-radius: 50%;
-    background: conic-gradient(var(--ui-primary) calc((1 - var(--timer-progress, 0)) * 360deg), var(--uv-track) 0);
+    background: conic-gradient(var(--ui-primary) calc((1 - var(--timer-progress, 0)) * 360deg), var(--us-track) 0);
     mask: radial-gradient(farthest-side, transparent calc(100% - 9px), #000 calc(100% - 8px));
-    box-shadow: var(--uv-well);
+    box-shadow: var(--us-well);
 
     [data-done] & {
-      animation: uv-timer-done 900ms ease-out 2;
+      animation: us-timer-done 900ms ease-out 2;
     }
   }
 
-  @keyframes uv-timer-done {
+  @keyframes us-timer-done {
     50% {
       scale: 1.06;
       filter: brightness(1.3);
@@ -1302,8 +1302,8 @@
       padding: 7px 14px;
       border: 1px solid var(--ui-border);
       border-radius: var(--ui-radius);
-      background: var(--uv-raised);
-      box-shadow: var(--uv-inset), var(--uv-shadow-sm);
+      background: var(--us-raised);
+      box-shadow: var(--us-inset), var(--us-shadow-sm);
       color: var(--ui-foreground);
       font: inherit;
       font-weight: 500;
@@ -1327,7 +1327,7 @@
     border-radius: calc(var(--ui-radius) + 4px);
     background: oklch(0.2 0.008 60);
     color: oklch(0.92 0.005 60);
-    box-shadow: var(--uv-shadow-md);
+    box-shadow: var(--us-shadow-md);
   }
 
   [data-slot="code-block-head"] {
@@ -1359,7 +1359,7 @@
     &[data-copied] [data-slot="clipboard-icon"] {
       --clipboard-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E");
       color: oklch(0.75 0.15 155);
-      animation: uv-pop var(--uv-spring-bouncy-duration) var(--uv-spring-bouncy);
+      animation: us-pop var(--us-spring-bouncy-duration) var(--us-spring-bouncy);
     }
   }
 
@@ -1390,7 +1390,7 @@
       background: color-mix(in oklab, var(--ui-primary) 16%, transparent);
 
       & [data-slot="code-block-number"] {
-        color: var(--uv-primary-ink);
+        color: var(--us-primary-ink);
       }
     }
   }
@@ -1427,7 +1427,7 @@
     border-radius: calc(var(--ui-radius) + 4px);
     background: oklch(0.18 0.008 60);
     color: oklch(0.92 0.005 60);
-    box-shadow: var(--uv-shadow-lg);
+    box-shadow: var(--us-shadow-lg);
     font: 0.8125rem/1.6 var(--ui-font-mono, ui-monospace, SFMono-Regular, Menlo, monospace);
   }
 
@@ -1474,7 +1474,7 @@
 
     &[data-kind="command"]::before {
       content: "$ ";
-      color: var(--uv-primary-ink);
+      color: var(--us-primary-ink);
     }
 
     &[data-kind="output"] {
@@ -1493,11 +1493,11 @@
       margin-left: 2px;
       vertical-align: -0.2em;
       background: currentColor;
-      animation: uv-blink 1s steps(1) infinite;
+      animation: us-blink 1s steps(1) infinite;
     }
   }
 
-  @keyframes uv-blink {
+  @keyframes us-blink {
     50% {
       opacity: 0;
     }
@@ -1512,8 +1512,8 @@
     overflow: hidden;
     border: 1px solid var(--ui-border);
     border-radius: calc(var(--ui-radius) + 4px);
-    background: var(--uv-raised);
-    box-shadow: var(--uv-inset), var(--uv-shadow-sm);
+    background: var(--us-raised);
+    box-shadow: var(--us-inset), var(--us-shadow-sm);
     color: var(--ui-foreground);
   }
 
@@ -1561,7 +1561,7 @@
       padding: 5px 10px;
       border: 1px solid var(--ui-border);
       border-radius: var(--ui-radius);
-      background: var(--uv-raised);
+      background: var(--us-raised);
       color: var(--ui-foreground);
       font: inherit;
       font-size: 0.8125rem;
@@ -1581,7 +1581,7 @@
     max-width: 26rem;
     overflow: hidden;
     border-radius: calc(var(--ui-radius) + 4px);
-    box-shadow: var(--uv-shadow-md);
+    box-shadow: var(--us-shadow-md);
     cursor: zoom-in;
     touch-action: pan-y;
 
@@ -1606,12 +1606,12 @@
     border: 3px solid white;
     border-radius: 50%;
     background-repeat: no-repeat;
-    box-shadow: var(--uv-shadow-lg), inset 0 0 0 1px rgb(0 0 0 / 0.08);
+    box-shadow: var(--us-shadow-lg), inset 0 0 0 1px rgb(0 0 0 / 0.08);
     pointer-events: none;
-    animation: uv-lens 260ms var(--uv-spring-bouncy) both;
+    animation: us-lens 260ms var(--us-spring-bouncy) both;
   }
 
-  @keyframes uv-lens {
+  @keyframes us-lens {
     from {
       opacity: 0;
       scale: 0.4;
@@ -1639,8 +1639,8 @@
     overflow: hidden;
     border: 1px solid var(--ui-border);
     border-radius: calc(var(--ui-radius) + 6px);
-    background: var(--uv-raised);
-    box-shadow: var(--uv-inset), var(--uv-shadow-md);
+    background: var(--us-raised);
+    box-shadow: var(--us-inset), var(--us-shadow-md);
   }
 
   [data-slot="mini-calendar-head"] {
@@ -1663,7 +1663,7 @@
       padding: 0 8px;
       border: 1px solid var(--ui-border);
       border-radius: var(--ui-radius);
-      background: var(--uv-raised);
+      background: var(--us-raised);
       color: var(--ui-foreground);
       font: inherit;
       font-size: 0.8125rem;
@@ -1689,7 +1689,7 @@
     color: var(--ui-foreground);
     font: inherit;
     cursor: pointer;
-    transition: background-color 150ms ease, color 150ms ease, scale var(--uv-spring-bouncy-duration) var(--uv-spring-bouncy);
+    transition: background-color 150ms ease, color 150ms ease, scale var(--us-spring-bouncy-duration) var(--us-spring-bouncy);
 
     &:hover {
       background: var(--ui-muted);
@@ -1746,7 +1746,7 @@
     aspect-ratio: 1.586;
     transform: rotateX(var(--card-rx, 0deg)) rotateY(calc(var(--card-ry, 0deg) + var(--card-flip, 0deg)));
     transform-style: preserve-3d;
-    transition: --card-flip var(--uv-spring-gentle-duration) var(--uv-spring-gentle);
+    transition: --card-flip var(--us-spring-gentle-duration) var(--us-spring-gentle);
 
     [data-flipped] & {
       --card-flip: 180deg;
@@ -1845,7 +1845,7 @@
     padding: 6px 12px;
     border: 1px solid var(--ui-border);
     border-radius: var(--ui-radius);
-    background: var(--uv-raised);
+    background: var(--us-raised);
     color: var(--ui-foreground);
     font: inherit;
     font-size: 0.8125rem;
@@ -1861,8 +1861,8 @@
     overflow: hidden;
     border: 1px solid var(--ui-border);
     border-radius: calc(var(--ui-radius) + 6px);
-    background: var(--uv-raised);
-    box-shadow: var(--uv-inset), var(--uv-shadow-md);
+    background: var(--us-raised);
+    box-shadow: var(--us-inset), var(--us-shadow-md);
   }
 
   [data-slot="chat-list"] {
@@ -1878,7 +1878,7 @@
     display: grid;
     justify-items: start;
     max-width: 80%;
-    animation: uv-chat-in var(--uv-spring-bouncy-duration) var(--uv-spring-bouncy) both;
+    animation: us-chat-in var(--us-spring-bouncy-duration) var(--us-spring-bouncy) both;
     transform-origin: bottom left;
 
     &[data-first] {
@@ -1892,7 +1892,7 @@
     }
   }
 
-  @keyframes uv-chat-in {
+  @keyframes us-chat-in {
     from {
       opacity: 0;
       scale: 0.7;
@@ -1941,14 +1941,14 @@
       height: 6px;
       border-radius: 50%;
       background: var(--ui-muted-foreground);
-      animation: uv-typing 1.2s ease-in-out infinite;
+      animation: us-typing 1.2s ease-in-out infinite;
 
       &:nth-child(2) { animation-delay: 0.15s; }
       &:nth-child(3) { animation-delay: 0.3s; }
     }
   }
 
-  @keyframes uv-typing {
+  @keyframes us-typing {
     0%, 60%, 100% { translate: 0 0; opacity: 0.5; }
     30% { translate: 0 -4px; opacity: 1; }
   }
@@ -1992,8 +1992,8 @@
     overflow: hidden;
     border: 1px solid var(--ui-border);
     border-radius: calc(var(--ui-radius) + 6px);
-    background: var(--uv-raised);
-    box-shadow: var(--uv-inset), var(--uv-shadow-md);
+    background: var(--us-raised);
+    box-shadow: var(--us-inset), var(--us-shadow-md);
   }
 
   [data-slot="limelight-nav-light"] {
@@ -2037,7 +2037,7 @@
     color: var(--ui-muted-foreground);
     font-size: 1.3rem;
     cursor: pointer;
-    transition: color 200ms ease, scale var(--uv-spring-bouncy-duration) var(--uv-spring-bouncy);
+    transition: color 200ms ease, scale var(--us-spring-bouncy-duration) var(--us-spring-bouncy);
 
     &:hover {
       color: var(--ui-foreground);
@@ -2070,7 +2070,7 @@
     font-size: 0.75rem;
     font-weight: 700;
     cursor: default;
-    transition: translate var(--uv-spring-bouncy-duration) var(--uv-spring-bouncy), z-index 0s;
+    transition: translate var(--us-spring-bouncy-duration) var(--us-spring-bouncy), z-index 0s;
 
     &:first-child {
       margin-left: 0;
@@ -2094,11 +2094,11 @@
     background: var(--ui-foreground);
     color: var(--ui-background);
     white-space: nowrap;
-    box-shadow: var(--uv-shadow-lg);
+    box-shadow: var(--us-shadow-lg);
     transform-origin: bottom center;
     translate: calc(-50% + var(--tip-x, 0px)) 0;
     rotate: var(--tip-rotate, 0deg);
-    animation: uv-tip-in var(--uv-spring-bouncy-duration) var(--uv-spring-bouncy) both;
+    animation: us-tip-in var(--us-spring-bouncy-duration) var(--us-spring-bouncy) both;
     pointer-events: none;
 
     & b {
@@ -2121,7 +2121,7 @@
     }
   }
 
-  @keyframes uv-tip-in {
+  @keyframes us-tip-in {
     from {
       opacity: 0;
       scale: 0.6;
@@ -2160,12 +2160,12 @@
     padding: 10px 10px 10px 14px;
     border: 1px solid var(--ui-border);
     border-radius: var(--ui-radius);
-    background: var(--uv-raised);
-    box-shadow: var(--uv-inset), var(--uv-shadow-sm);
+    background: var(--us-raised);
+    box-shadow: var(--us-inset), var(--us-shadow-sm);
 
     &[data-pinned] {
       border-color: color-mix(in oklab, var(--ui-primary) 35%, var(--ui-border));
-      background: color-mix(in oklab, var(--ui-primary) 5%, var(--uv-raised));
+      background: color-mix(in oklab, var(--ui-primary) 5%, var(--us-raised));
     }
   }
 
@@ -2193,7 +2193,7 @@
     background: none;
     color: var(--ui-muted-foreground);
     cursor: pointer;
-    transition: color 150ms ease, rotate var(--uv-spring-bouncy-duration) var(--uv-spring-bouncy);
+    transition: color 150ms ease, rotate var(--us-spring-bouncy-duration) var(--us-spring-bouncy);
 
     &::before {
       content: "";
@@ -2211,7 +2211,7 @@
     }
 
     &[aria-pressed="true"] {
-      color: var(--uv-primary-ink);
+      color: var(--us-primary-ink);
       rotate: -30deg;
     }
   }
@@ -2274,7 +2274,7 @@
     color: var(--ui-foreground);
     box-shadow: 0 0 0 3px var(--ui-ring);
     outline: none;
-    animation: uv-fade 150ms ease both;
+    animation: us-fade 150ms ease both;
   }
 
   /* Angle slider */
@@ -2293,7 +2293,7 @@
     height: var(--dial);
     border-radius: 50%;
     background: var(--ui-muted);
-    box-shadow: var(--uv-well);
+    box-shadow: var(--us-well);
     touch-action: none;
     cursor: grab;
 
@@ -2306,7 +2306,7 @@
     position: absolute;
     inset: 0;
     border-radius: 50%;
-    background: conic-gradient(var(--ui-primary) var(--angle), var(--uv-track) 0);
+    background: conic-gradient(var(--ui-primary) var(--angle), var(--us-track) 0);
     mask: radial-gradient(farthest-side, transparent calc(100% - 8px), #000 calc(100% - 7px));
   }
 
@@ -2326,10 +2326,10 @@
     margin-left: -9px;
     border: 3px solid var(--ui-primary);
     border-radius: 50%;
-    background: var(--uv-raised);
-    box-shadow: var(--uv-shadow-md);
+    background: var(--us-raised);
+    box-shadow: var(--us-shadow-md);
     pointer-events: auto;
-    transition: scale var(--uv-spring-bouncy-duration) var(--uv-spring-bouncy);
+    transition: scale var(--us-spring-bouncy-duration) var(--us-spring-bouncy);
 
     [data-dragging] & {
       scale: 1.25;
@@ -2402,8 +2402,8 @@
 
     &[data-copied] [data-slot="clipboard-icon"] {
       --clipboard-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E");
-      color: var(--uv-ink-ok);
-      animation: uv-pop var(--uv-spring-bouncy-duration) var(--uv-spring-bouncy);
+      color: var(--us-ink-ok);
+      animation: us-pop var(--us-spring-bouncy-duration) var(--us-spring-bouncy);
     }
   }
 }

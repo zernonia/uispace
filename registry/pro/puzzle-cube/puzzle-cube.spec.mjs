@@ -4,7 +4,7 @@ export default defineComponent({
   name: 'PuzzleCube',
   slug: 'puzzle-cube',
   description: 'A 3×3 twisty cube turning one layer at a time on its own; the pointer turns the cube and a click twists faster.',
-  controller: { create: 'createPuzzleCube', from: '@uiverse/pro/puzzle-cube', types: [] },
+  controller: { create: 'createPuzzleCube', from: '@uispace/pro/puzzle-cube', types: [] },
   props: [
     // Up to three CSS colours; default the theme's primary and two partners.
     { name: 'colors', type: 'string[]', sync: 'setColors', optional: true },

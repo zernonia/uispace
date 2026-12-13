@@ -5,7 +5,7 @@ import { stepsList } from '../items'
 export function mount(root: HTMLElement) {
   defineSteps()
   let current = 1
-  const el = document.createElement('uv-steps') as StepsElement
+  const el = document.createElement('us-steps') as StepsElement
   const apply = () => {
     el.items = stepsList
     el.current = current

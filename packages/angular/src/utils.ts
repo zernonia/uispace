@@ -1,8 +1,8 @@
-// Angular wrappers for @uiverse/core/utils: `injectX()` in an injection context returns a
+// Angular wrappers for @uispace/core/utils: `injectX()` in an injection context returns a
 // signal that starts at the source's `initialState` and follows it after the first render
 // (never on the server); DestroyRef lets go. No behaviour here.
 import { DestroyRef, ElementRef, afterNextRender, effect, inject, signal, type Signal } from '@angular/core'
-import * as u from '@uiverse/core/utils'
+import * as u from '@uispace/core/utils'
 
 /** An element, an ElementRef, or a function returning either (a `viewChild` signal works). */
 export type ElementTarget<E extends Element = Element> = E | ElementRef<E> | null | undefined | (() => E | ElementRef<E> | null | undefined)
@@ -101,4 +101,4 @@ export function injectFocusTrap(target?: ElementTarget<HTMLElement>, options: Om
   return { state: injectSource(src), activate: src.activate, deactivate: src.deactivate }
 }
 
-export { formatCombo, formatTimeAgo, BREAKPOINTS } from '@uiverse/core/utils'
+export { formatCombo, formatTimeAgo, BREAKPOINTS } from '@uispace/core/utils'

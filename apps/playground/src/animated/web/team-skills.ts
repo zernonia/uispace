@@ -6,7 +6,7 @@ import { skillPeople, skillNames } from '../items'
 export function mount(root: HTMLElement) {
   defineTeamSkills()
 
-  const el = document.createElement('uv-team-skills') as TeamSkillsElement
+  const el = document.createElement('us-team-skills') as TeamSkillsElement
   const apply = () => {
     el.heading = 'What the team is good at'
     el.subheading = 'Pick someone to compare them with the average.'

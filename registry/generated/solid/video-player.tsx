@@ -2,7 +2,7 @@
 // A video player with its own controls: a big play button that shrinks away, a scrubber to click or drag, time, mute and full screen.
 import { createEffect, createSignal, onSettled, Show } from 'solid-js'
 import type { JSX } from '@solidjs/web'
-import { createVideoPlayer } from '@uiverse/core/video-player'
+import { createVideoPlayer } from '@uispace/core/video-player'
 
 export interface VideoPlayerProps {
   src?: string

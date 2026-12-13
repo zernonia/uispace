@@ -1,12 +1,12 @@
-import { defineNavbar } from './components/uiverse/navbar'
-import { defineHeroCentered } from './components/uiverse/hero-centered'
-import { defineFeaturesAlternating } from './components/uiverse/features-alternating'
-import { defineProductGrid } from './components/uiverse/product-grid'
-import { defineReviewsSummary } from './components/uiverse/reviews-summary'
-import { defineEventsList } from './components/uiverse/events-list'
-import { defineFooterNewsletter } from './components/uiverse/footer-newsletter'
-import { defineGodRays } from './components/uiverse-pro/god-rays'
-import { defineCaustics } from './components/uiverse-pro/caustics'
+import { defineNavbar } from './components/uispace/navbar'
+import { defineHeroCentered } from './components/uispace/hero-centered'
+import { defineFeaturesAlternating } from './components/uispace/features-alternating'
+import { defineProductGrid } from './components/uispace/product-grid'
+import { defineReviewsSummary } from './components/uispace/reviews-summary'
+import { defineEventsList } from './components/uispace/events-list'
+import { defineFooterNewsletter } from './components/uispace/footer-newsletter'
+import { defineGodRays } from './components/uispace-pro/god-rays'
+import { defineCaustics } from './components/uispace-pro/caustics'
 import { coffees, cuppings, footer, nav, reviews, story, themeStyle } from './content'
 
 // Coffee roaster: Ember & Bean, a small roaster: warm cream and espresso brown, light pouring through the hero, the story in two rows, a coffee shop grid, reviews, cuppings to book and a footer with caustics like light through a glass.
@@ -24,7 +24,7 @@ const section = (el: HTMLElement, scene?: HTMLElement, name?: string) => {
 export function mountCoffeeRoasterPage(root: HTMLElement) {
   const main = document.createElement('main')
   main.dataset.template = 'coffee-roaster'
-  main.dataset.uvScheme = 'light'
+  main.dataset.usScheme = 'light'
   main.setAttribute('style', themeStyle)
   defineNavbar()
   defineHeroCentered()
@@ -35,40 +35,40 @@ export function mountCoffeeRoasterPage(root: HTMLElement) {
   defineFooterNewsletter()
   defineGodRays()
   defineCaustics()
-  const b0 = document.createElement('uv-navbar')
+  const b0 = document.createElement('us-navbar')
   Object.assign(b0, { brand: 'Ember & Bean' })
   Object.assign(b0, { links: nav })
   Object.assign(b0, { value: 'shop' })
   Object.assign(b0, { cta: 'Subscribe' })
-  const b1 = document.createElement('uv-hero-centered')
+  const b1 = document.createElement('us-hero-centered')
   Object.assign(b1, { badge: 'New crop: Huila, Colombia' })
   Object.assign(b1, { title: 'Roasted on Tuesday, in your cup by Thursday' })
   Object.assign(b1, { subtitle: 'Seven farms we visit every harvest, roasted in small batches on a 1962 Probat in Bristol.' })
   Object.assign(b1, { primary: 'Shop coffee' })
   Object.assign(b1, { secondary: 'Start a subscription' })
-  const s1 = document.createElement('uv-god-rays')
+  const s1 = document.createElement('us-god-rays')
   Object.assign(s1, { speed: 0.6 })
-  const b2 = document.createElement('uv-features-alternating')
+  const b2 = document.createElement('us-features-alternating')
   Object.assign(b2, { heading: 'From farm to Thursday' })
   Object.assign(b2, { items: story })
-  const b3 = document.createElement('uv-product-grid')
+  const b3 = document.createElement('us-product-grid')
   Object.assign(b3, { heading: 'The shop' })
   Object.assign(b3, { subheading: 'Whole bean or ground for your brewer.' })
   Object.assign(b3, { items: coffees })
   Object.assign(b3, { currency: 'GBP' })
-  const b4 = document.createElement('uv-reviews-summary')
+  const b4 = document.createElement('us-reviews-summary')
   Object.assign(b4, { reviews: reviews })
   Object.assign(b4, { heading: 'From our cups to yours' })
-  const b5 = document.createElement('uv-events-list')
+  const b5 = document.createElement('us-events-list')
   Object.assign(b5, { heading: 'Come and taste' })
   Object.assign(b5, { subheading: 'Cuppings and classes at the roastery.' })
   Object.assign(b5, { events: cuppings })
-  const b6 = document.createElement('uv-footer-newsletter')
+  const b6 = document.createElement('us-footer-newsletter')
   Object.assign(b6, { brand: 'Ember & Bean' })
   Object.assign(b6, { tagline: 'Small-batch coffee from Bristol.' })
   Object.assign(b6, { columns: footer })
   Object.assign(b6, { note: 'Roasting since 2014' })
-  const s6 = document.createElement('uv-caustics')
+  const s6 = document.createElement('us-caustics')
   Object.assign(s6, { speed: 0.5 })
   main.append(section(b0), section(b1, s1, 'god-rays'), section(b2), section(b3), section(b4), section(b5), section(b6, s6, 'caustics'))
   root.append(main)

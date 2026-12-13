@@ -2,7 +2,7 @@
 // Right-click, long-press or Shift+F10 on an area for a menu at the pointer; arrows, Enter and Escape work.
 import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
 import type { JSX } from '@solidjs/web'
-import { createContextMenu, type MenuEntry } from '@uiverse/core/context-menu'
+import { createContextMenu, type MenuEntry } from '@uispace/core/context-menu'
 
 export interface ContextMenuProps {
   items: MenuEntry[]

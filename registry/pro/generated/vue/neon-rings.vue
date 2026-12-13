@@ -2,7 +2,7 @@
 // Generated from registry/pro/neon-rings/neon-rings.spec.mjs: edit the spec, then run `pnpm generate`.
 // Glowing rings receding like a tunnel of light; the tunnel bends toward the pointer and a click sends a pulse down it.
 import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
-import { createNeonRings } from '@uiverse/pro/neon-rings'
+import { createNeonRings } from '@uispace/pro/neon-rings'
 
 const props = defineProps<{ colors?: string[]; speed?: number }>()
 defineSlots<{ default?(props: {  }): unknown }>()

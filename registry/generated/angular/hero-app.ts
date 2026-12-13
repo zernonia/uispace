@@ -3,10 +3,10 @@
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { createHeroApp, type PhoneScreen } from '@uiverse/core/blocks/hero-app'
+import { createHeroApp, type PhoneScreen } from '@uispace/core/blocks/hero-app'
 
 @Component({
-  selector: 'uv-hero-app',
+  selector: 'us-hero-app',
   imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `

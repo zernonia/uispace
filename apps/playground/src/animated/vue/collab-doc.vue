@@ -9,5 +9,5 @@ const log = useLog()
 </script>
 
 <template>
-  <CollabDoc :heading="'Write together'" :subheading="'Click the title to rename it.'" :title="'Launch plan: uiverse 1.0'" :editors="boardPeople" :reactions="reactions" :comments="thread" :body="docBody" @rename="(e) => log(`Renamed to ${e.title}`)" />
+  <CollabDoc :heading="'Write together'" :subheading="'Click the title to rename it.'" :title="'Launch plan: uispace 1.0'" :editors="boardPeople" :reactions="reactions" :comments="thread" :body="docBody" @rename="(e) => log(`Renamed to ${e.title}`)" />
 </template>

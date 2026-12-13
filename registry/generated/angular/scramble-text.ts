@@ -3,10 +3,10 @@
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { createScrambleText } from '@uiverse/core/scramble-text'
+import { createScrambleText } from '@uispace/core/scramble-text'
 
 @Component({
-  selector: 'uv-scramble-text',
+  selector: 'us-scramble-text',
   imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `

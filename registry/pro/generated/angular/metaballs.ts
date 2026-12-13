@@ -1,12 +1,12 @@
 // Generated from registry/pro/metaballs/metaballs.spec.mjs: edit the spec, then run `pnpm generate`.
 // A WebGL background of liquid blobs that drift and merge; one follows the pointer and pulls the rest in.
-// Content: children of <uv-metaballs>
+// Content: children of <us-metaballs>
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { createMetaballs } from '@uiverse/pro/metaballs'
+import { createMetaballs } from '@uispace/pro/metaballs'
 
 @Component({
-  selector: 'uv-metaballs',
+  selector: 'us-metaballs',
   imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `

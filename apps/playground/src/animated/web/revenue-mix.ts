@@ -6,7 +6,7 @@ import { mixViews } from '../items'
 export function mount(root: HTMLElement) {
   defineRevenueMix()
 
-  const el = document.createElement('uv-revenue-mix') as RevenueMixElement
+  const el = document.createElement('us-revenue-mix') as RevenueMixElement
   const apply = () => {
     el.heading = 'Where the money comes from'
     el.subheading = 'Switch between products and regions.'

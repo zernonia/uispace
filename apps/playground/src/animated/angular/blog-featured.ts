@@ -8,7 +8,7 @@ import { featuredPosts } from '../items'
   selector: 'demo-blog-featured',
   imports: [BlogFeatured],
   template: `
-    <uv-blog-featured [heading]="'The uiverse journal'" [subheading]="'Field notes on motion design, physics and shipping one library to six frameworks.'" [posts]="featuredPosts" (open)="onOpen($event)"></uv-blog-featured>
+    <us-blog-featured [heading]="'The uispace journal'" [subheading]="'Field notes on motion design, physics and shipping one library to six frameworks.'" [posts]="featuredPosts" (open)="onOpen($event)"></us-blog-featured>
   `,
 })
 export class Example {

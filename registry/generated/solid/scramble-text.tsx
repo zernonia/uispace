@@ -2,7 +2,7 @@
 // Letters churn through random glyphs and settle into the text, on show, on change and on hover.
 import { createEffect, createSignal, For, onSettled } from 'solid-js'
 import type { JSX } from '@solidjs/web'
-import { createScrambleText } from '@uiverse/core/scramble-text'
+import { createScrambleText } from '@uispace/core/scramble-text'
 
 export interface ScrambleTextProps {
   text: string

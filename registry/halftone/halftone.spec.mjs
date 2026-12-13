@@ -4,7 +4,7 @@ export default defineComponent({
   name: 'Halftone',
   slug: 'halftone',
   description: 'Print-style dots whose size follows a slow gradient and swells into a lens around the pointer.',
-  controller: { create: 'createHalftone', from: '@uiverse/scenes/halftone', types: [] },
+  controller: { create: 'createHalftone', from: '@uispace/scenes/halftone', types: [] },
   // CSS colour; default the theme's primary.
   props: [{ name: 'color', type: 'string', sync: 'setColor', optional: true }],
   events: [],

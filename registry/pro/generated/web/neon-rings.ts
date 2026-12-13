@@ -1,8 +1,8 @@
 // Generated from registry/pro/neon-rings/neon-rings.spec.mjs: edit the spec, then run `pnpm generate`.
 // Glowing rings receding like a tunnel of light; the tunnel bends toward the pointer and a click sends a pulse down it.
-// <uv-neon-rings>: set `colors`, `speed` as properties, listen for  (the event's detail); children fill the content.
-import { createNeonRings } from '@uiverse/pro/neon-rings'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-neon-rings>: set `colors`, `speed` as properties, listen for  (the event's detail); children fill the content.
+import { createNeonRings } from '@uispace/pro/neon-rings'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 
 export class NeonRingsElement extends HTMLElement {
 
@@ -73,6 +73,6 @@ export class NeonRingsElement extends HTMLElement {
   }
 }
 
-export function defineNeonRings(tag = 'uv-neon-rings') {
+export function defineNeonRings(tag = 'us-neon-rings') {
   if (!customElements.get(tag)) customElements.define(tag, NeonRingsElement)
 }

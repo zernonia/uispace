@@ -2,7 +2,7 @@
   // Generated from registry/budget-planner/budget-planner.spec.mjs: edit the spec, then run `pnpm generate`.
   // A budget planner: two ratio sliders split income into spending and saving, and spending into needs and wants; the donut follows.
   import { onMount, untrack } from 'svelte'
-  import { createBudgetPlanner } from '@uiverse/core/blocks/budget-planner'
+  import { createBudgetPlanner } from '@uispace/core/blocks/budget-planner'
   import RatioSlider from './ratio-slider.svelte'
   import DonutChart from './donut-chart.svelte'
 

@@ -3,10 +3,10 @@
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { createLogosCycle } from '@uiverse/core/blocks/logos-cycle'
+import { createLogosCycle } from '@uispace/core/blocks/logos-cycle'
 
 @Component({
-  selector: 'uv-logos-cycle',
+  selector: 'us-logos-cycle',
   imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `

@@ -6,7 +6,7 @@ import { Crystal } from '@registry-pro/angular/crystal'
   selector: 'demo-crystal--colors',
   imports: [Crystal],
   template: `
-    <uv-crystal [colors]="['#22d3ee', '#a78bfa', '#f472b6']"><strong class="pro-label">Hold to spin</strong></uv-crystal>
+    <us-crystal [colors]="['#22d3ee', '#a78bfa', '#f472b6']"><strong class="pro-label">Hold to spin</strong></us-crystal>
   `,
 })
 export class Example {

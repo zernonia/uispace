@@ -1,7 +1,7 @@
 // Generated from registry/templates.mjs and registry/template-content: edit those, then run `pnpm generate`.
 // Skyline: homes to rent in cities that move fast. Replace the cities and the copy.
-import type { CompareRow } from '@uiverse/core/blocks/features-compare'
-import type { ContactWay } from '@uiverse/core/blocks/contact-split'
+import type { CompareRow } from '@uispace/core/blocks/features-compare'
+import type { ContactWay } from '@uispace/core/blocks/contact-split'
 
 export const nav = [{ id: 'rent', label: 'Rent' }, { id: 'landlords', label: 'Landlords' }, { id: 'cities', label: 'Cities' }]
 export const examples = ['two-bed near a park in Lisbon', 'studio with a balcony, Berlin', 'pet-friendly loft in Kuala Lumpur', 'flat share under €900']
@@ -49,8 +49,8 @@ export const theme: Record<string, string> = {
   "--ui-primary-foreground": "light-dark(oklch(0.99 0.01 70), oklch(0.2 0.05 70))",
   "--ui-ring": "light-dark(oklch(0.52 0.162 70 / 0.24), oklch(0.8 0.162 70 / 0.3))",
   "--ui-ring-border": "light-dark(oklch(0.52 0.162 70 / 0.7), oklch(0.8 0.162 70 / 0.8))",
-  "--uv-chart-1": "var(--ui-primary)",
-  "--uv-focus": "var(--ui-primary)",
+  "--us-chart-1": "var(--ui-primary)",
+  "--us-focus": "var(--ui-primary)",
   "--ui-radius": "12px"
 }
-export const themeStyle = "--ui-primary: light-dark(oklch(0.52 0.162 70), oklch(0.8 0.162 70)); --ui-primary-foreground: light-dark(oklch(0.99 0.01 70), oklch(0.2 0.05 70)); --ui-ring: light-dark(oklch(0.52 0.162 70 / 0.24), oklch(0.8 0.162 70 / 0.3)); --ui-ring-border: light-dark(oklch(0.52 0.162 70 / 0.7), oklch(0.8 0.162 70 / 0.8)); --uv-chart-1: var(--ui-primary); --uv-focus: var(--ui-primary); --ui-radius: 12px"
+export const themeStyle = "--ui-primary: light-dark(oklch(0.52 0.162 70), oklch(0.8 0.162 70)); --ui-primary-foreground: light-dark(oklch(0.99 0.01 70), oklch(0.2 0.05 70)); --ui-ring: light-dark(oklch(0.52 0.162 70 / 0.24), oklch(0.8 0.162 70 / 0.3)); --ui-ring-border: light-dark(oklch(0.52 0.162 70 / 0.7), oklch(0.8 0.162 70 / 0.8)); --us-chart-1: var(--ui-primary); --us-focus: var(--ui-primary); --ui-radius: 12px"

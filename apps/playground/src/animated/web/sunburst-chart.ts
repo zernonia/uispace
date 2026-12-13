@@ -5,7 +5,7 @@ import { spendTree, shuffleTree, usdCompact } from '../items'
 export function mount(root: HTMLElement) {
   defineSunburstChart()
   let data = spendTree
-  const el = document.createElement('uv-sunburst-chart') as SunburstChartElement
+  const el = document.createElement('us-sunburst-chart') as SunburstChartElement
   const apply = () => {
     el.data = data
     el.label = 'All spend'

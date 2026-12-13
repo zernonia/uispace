@@ -3,10 +3,10 @@
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { createNumberTicker } from '@uiverse/core/number-ticker'
+import { createNumberTicker } from '@uispace/core/number-ticker'
 
 @Component({
-  selector: 'uv-number-ticker',
+  selector: 'us-number-ticker',
   imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `

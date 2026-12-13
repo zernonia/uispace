@@ -6,7 +6,7 @@ import { Topography } from '@registry/angular/topography'
   selector: 'demo-topography',
   imports: [Topography],
   template: `
-    <uv-topography><strong class="scene-label">Raise a hill</strong></uv-topography>
+    <us-topography><strong class="scene-label">Raise a hill</strong></us-topography>
   `,
 })
 export class Example {

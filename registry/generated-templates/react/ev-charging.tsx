@@ -1,20 +1,20 @@
 import type { CSSProperties } from 'react'
-import { Navbar } from './components/uiverse/navbar'
-import { HeroApp } from './components/uiverse/hero-app'
-import { StatsCounters } from './components/uiverse/stats-counters'
-import { FeaturesScroll } from './components/uiverse/features-scroll'
-import { FeaturesCompare } from './components/uiverse/features-compare'
-import { PricingToggle } from './components/uiverse/pricing-toggle'
-import { CtaDownload } from './components/uiverse/cta-download'
-import { FooterNewsletter } from './components/uiverse/footer-newsletter'
-import { PlasmaBall } from './components/uiverse-pro/plasma-ball'
-import { LiquidChrome } from './components/uiverse-pro/liquid-chrome'
+import { Navbar } from './components/uispace/navbar'
+import { HeroApp } from './components/uispace/hero-app'
+import { StatsCounters } from './components/uispace/stats-counters'
+import { FeaturesScroll } from './components/uispace/features-scroll'
+import { FeaturesCompare } from './components/uispace/features-compare'
+import { PricingToggle } from './components/uispace/pricing-toggle'
+import { CtaDownload } from './components/uispace/cta-download'
+import { FooterNewsletter } from './components/uispace/footer-newsletter'
+import { PlasmaBall } from './components/uispace-pro/plasma-ball'
+import { LiquidChrome } from './components/uispace-pro/liquid-chrome'
 import { footer, numbers, plans, platforms, screens, story, versus, theme } from './content'
 
 // EV charging: Volta, fast charging along the motorways: an app hero on a crackling plasma ball, numbers, the trip told as you scroll, a comparison, plans and a download over liquid chrome.
 export function EvChargingPage() {
   return (
-    <main data-template="ev-charging" data-uv-scheme="dark" style={theme as CSSProperties}>
+    <main data-template="ev-charging" data-us-scheme="dark" style={theme as CSSProperties}>
       <div data-slot="template-section"><Navbar brand={'Volta'} links={[{ id: 'charge', label: 'Charge' }, { id: 'hubs', label: 'Hubs' }, { id: 'fleet', label: 'Fleet' }]} value={'charge'} cta={'Get the app'} /></div>
       <div data-slot="template-section" data-backdrop="plasma-ball">
         <PlasmaBall speed={0.6} />

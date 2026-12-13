@@ -1,8 +1,8 @@
 // Generated from registry/pyramid-chart/pyramid-chart.spec.mjs: edit the spec, then run `pnpm generate`.
 // Two sides compared row by row on one scale, like a population pyramid: bars grow out from a centre column of labels, the row under the pointer lights with both values and the gap, and a side heading toggles it.
-// <uv-pyramid-chart>: set `data`, `left`, `right`, `format` as properties, listen for  (the event's detail).
-import { createPyramidChart, type PyramidRow } from '@uiverse/core/pyramid-chart'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-pyramid-chart>: set `data`, `left`, `right`, `format` as properties, listen for  (the event's detail).
+import { createPyramidChart, type PyramidRow } from '@uispace/core/pyramid-chart'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 
 export class PyramidChartElement extends HTMLElement {
 
@@ -244,6 +244,6 @@ export class PyramidChartElement extends HTMLElement {
   }
 }
 
-export function definePyramidChart(tag = 'uv-pyramid-chart') {
+export function definePyramidChart(tag = 'us-pyramid-chart') {
   if (!customElements.get(tag)) customElements.define(tag, PyramidChartElement)
 }

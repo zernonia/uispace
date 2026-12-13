@@ -3,10 +3,10 @@
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { createReasoning } from '@uiverse/core/reasoning'
+import { createReasoning } from '@uispace/core/reasoning'
 
 @Component({
-  selector: 'uv-reasoning',
+  selector: 'us-reasoning',
   imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `

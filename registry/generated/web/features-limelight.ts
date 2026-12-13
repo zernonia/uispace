@@ -1,8 +1,8 @@
 // Generated from registry/features-limelight/features-limelight.spec.mjs: edit the spec, then run `pnpm generate`.
 // Features under a limelight nav: pick one and its card swaps in, its line revealed word by word.
-// <uv-features-limelight>: set `heading`, `subheading`, `features`, `value` as properties, listen for "change" (the event's detail).
-import { createFeaturesLimelight, type LimelightFeature } from '@uiverse/core/blocks/features-limelight'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-features-limelight>: set `heading`, `subheading`, `features`, `value` as properties, listen for "change" (the event's detail).
+import { createFeaturesLimelight, type LimelightFeature } from '@uispace/core/blocks/features-limelight'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 import { defineLimelightNav } from './limelight-nav'
 import { defineTextReveal } from './text-reveal'
 
@@ -77,7 +77,7 @@ export class FeaturesLimelightElement extends HTMLElement {
       } }
     }, undefined)
     n0.append(n1)
-    const n7 = document.createElement('uv-limelight-nav') as any
+    const n7 = document.createElement('us-limelight-nav') as any
     n7.addEventListener('valuechange', (ev: Event) => { const $event = (ev as CustomEvent).detail; controller.pick($event.value) })
     n0.append(n7)
     const n8 = document.createElement('article')
@@ -88,7 +88,7 @@ export class FeaturesLimelightElement extends HTMLElement {
     const n11 = document.createTextNode('')
     n10.append(n11)
     n9.append(n10)
-    const n12 = document.createElement('uv-text-reveal') as any
+    const n12 = document.createElement('us-text-reveal') as any
     n12.by = "word"
     n9.append(n12)
     const n13 = document.createElement('ul')
@@ -142,6 +142,6 @@ export class FeaturesLimelightElement extends HTMLElement {
   }
 }
 
-export function defineFeaturesLimelight(tag = 'uv-features-limelight') {
+export function defineFeaturesLimelight(tag = 'us-features-limelight') {
   if (!customElements.get(tag)) customElements.define(tag, FeaturesLimelightElement)
 }

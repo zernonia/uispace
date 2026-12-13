@@ -2,7 +2,7 @@
 // Generated from registry/empty/empty.spec.mjs: edit the spec, then run `pnpm generate`.
 // The state shown when there is nothing yet: an icon, a title, a line and actions.
 import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef } from 'vue'
-import { createEmpty } from '@uiverse/core/empty'
+import { createEmpty } from '@uispace/core/empty'
 
 const props = defineProps<{  }>()
 defineSlots<{ icon?(props: {  }): unknown; title?(props: {  }): unknown; default?(props: {  }): unknown; actions?(props: {  }): unknown }>()

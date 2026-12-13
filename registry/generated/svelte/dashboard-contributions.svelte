@@ -2,7 +2,7 @@
   // Generated from registry/dashboard-contributions/dashboard-contributions.spec.mjs: edit the spec, then run `pnpm generate`.
   // A year of activity: a heatmap, the total counting up, streaks, the best day and a breakdown by language.
   import { onMount, untrack } from 'svelte'
-  import { createDashboardContributions, type HeatDatum, type BarListItem } from '@uiverse/core/blocks/dashboard-contributions'
+  import { createDashboardContributions, type HeatDatum, type BarListItem } from '@uispace/core/blocks/dashboard-contributions'
   import NumberTicker from './number-ticker.svelte'
   import HeatmapChart from './heatmap-chart.svelte'
   import BarList from './bar-list.svelte'

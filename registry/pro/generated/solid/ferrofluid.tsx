@@ -2,7 +2,7 @@
 // A glossy drop of magnetic fluid growing spikes toward the pointer; holding pulls harder.
 import { createEffect, createSignal, onSettled } from 'solid-js'
 import type { JSX } from '@solidjs/web'
-import { createFerrofluid } from '@uiverse/pro/ferrofluid'
+import { createFerrofluid } from '@uispace/pro/ferrofluid'
 
 export interface FerrofluidProps {
   colors?: string[]

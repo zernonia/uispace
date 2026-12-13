@@ -1,9 +1,9 @@
 // Generated from registry/templates.mjs and registry/template-content: edit those, then run `pnpm generate`.
 // Groove: an independent record shop. Replace the records, the sessions and the gigs.
-import type { ShopItem } from '@uiverse/core/blocks/product-grid'
-import type { Episode } from '@uiverse/core/blocks/podcast-episodes'
-import type { EventItem } from '@uiverse/core/blocks/events-list'
-import type { FooterColumn } from '@uiverse/core/blocks/footer-newsletter'
+import type { ShopItem } from '@uispace/core/blocks/product-grid'
+import type { Episode } from '@uispace/core/blocks/podcast-episodes'
+import type { EventItem } from '@uispace/core/blocks/events-list'
+import type { FooterColumn } from '@uispace/core/blocks/footer-newsletter'
 // Photos are from Unsplash (images.unsplash.com); swap in your own.
 const photo = (id: string, w: number, h: number) => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}&h=${h}&q=75`
 
@@ -52,9 +52,9 @@ export const theme: Record<string, string> = {
   "--ui-primary-foreground": "light-dark(oklch(0.99 0.01 30), oklch(0.2 0.05 30))",
   "--ui-ring": "light-dark(oklch(0.52 0.153 30 / 0.24), oklch(0.8 0.153 30 / 0.3))",
   "--ui-ring-border": "light-dark(oklch(0.52 0.153 30 / 0.7), oklch(0.8 0.153 30 / 0.8))",
-  "--uv-chart-1": "var(--ui-primary)",
-  "--uv-focus": "var(--ui-primary)",
+  "--us-chart-1": "var(--ui-primary)",
+  "--us-focus": "var(--ui-primary)",
   "--ui-radius": "6px",
   "--ui-font-sans": "\"Newsreader\", \"Iowan Old Style\", \"Palatino Linotype\", Charter, Georgia, serif"
 }
-export const themeStyle = "--ui-primary: light-dark(oklch(0.52 0.153 30), oklch(0.8 0.153 30)); --ui-primary-foreground: light-dark(oklch(0.99 0.01 30), oklch(0.2 0.05 30)); --ui-ring: light-dark(oklch(0.52 0.153 30 / 0.24), oklch(0.8 0.153 30 / 0.3)); --ui-ring-border: light-dark(oklch(0.52 0.153 30 / 0.7), oklch(0.8 0.153 30 / 0.8)); --uv-chart-1: var(--ui-primary); --uv-focus: var(--ui-primary); --ui-radius: 6px; --ui-font-sans: \"Newsreader\", \"Iowan Old Style\", \"Palatino Linotype\", Charter, Georgia, serif"
+export const themeStyle = "--ui-primary: light-dark(oklch(0.52 0.153 30), oklch(0.8 0.153 30)); --ui-primary-foreground: light-dark(oklch(0.99 0.01 30), oklch(0.2 0.05 30)); --ui-ring: light-dark(oklch(0.52 0.153 30 / 0.24), oklch(0.8 0.153 30 / 0.3)); --ui-ring-border: light-dark(oklch(0.52 0.153 30 / 0.7), oklch(0.8 0.153 30 / 0.8)); --us-chart-1: var(--ui-primary); --us-focus: var(--ui-primary); --ui-radius: 6px; --ui-font-sans: \"Newsreader\", \"Iowan Old Style\", \"Palatino Linotype\", Charter, Georgia, serif"

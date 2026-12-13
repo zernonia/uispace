@@ -6,7 +6,7 @@ import { weatherCities } from '../items'
 export function mount(root: HTMLElement) {
   defineWeatherBoard()
 
-  const el = document.createElement('uv-weather-board') as WeatherBoardElement
+  const el = document.createElement('us-weather-board') as WeatherBoardElement
   const apply = () => {
     el.heading = 'Weather'
     el.subheading = 'Where the team is today.'

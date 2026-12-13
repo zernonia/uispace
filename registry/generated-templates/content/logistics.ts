@@ -1,7 +1,7 @@
 // Meridian Freight: freight forwarding with live tracking. Replace the numbers, the story and the prices.
-import type { MegaMenu } from '@uiverse/core/blocks/navbar-mega'
-import type { ScrollFeature } from '@uiverse/core/blocks/features-scroll'
-import type { CaseMetric } from '@uiverse/core/blocks/case-study'
+import type { MegaMenu } from '@uispace/core/blocks/navbar-mega'
+import type { ScrollFeature } from '@uispace/core/blocks/features-scroll'
+import type { CaseMetric } from '@uispace/core/blocks/case-study'
 
 export const menus: MegaMenu[] = [
   { id: 'ship', label: 'Shipping', items: [
@@ -55,8 +55,8 @@ export const theme: Record<string, string> = {
   "--ui-primary-foreground": "light-dark(oklch(0.99 0.01 220), oklch(0.2 0.05 220))",
   "--ui-ring": "light-dark(oklch(0.52 0.145 220 / 0.24), oklch(0.8 0.145 220 / 0.3))",
   "--ui-ring-border": "light-dark(oklch(0.52 0.145 220 / 0.7), oklch(0.8 0.145 220 / 0.8))",
-  "--uv-chart-1": "var(--ui-primary)",
-  "--uv-focus": "var(--ui-primary)",
+  "--us-chart-1": "var(--ui-primary)",
+  "--us-focus": "var(--ui-primary)",
   "--ui-radius": "8px"
 }
-export const themeStyle = "--ui-primary: light-dark(oklch(0.52 0.145 220), oklch(0.8 0.145 220)); --ui-primary-foreground: light-dark(oklch(0.99 0.01 220), oklch(0.2 0.05 220)); --ui-ring: light-dark(oklch(0.52 0.145 220 / 0.24), oklch(0.8 0.145 220 / 0.3)); --ui-ring-border: light-dark(oklch(0.52 0.145 220 / 0.7), oklch(0.8 0.145 220 / 0.8)); --uv-chart-1: var(--ui-primary); --uv-focus: var(--ui-primary); --ui-radius: 8px"
+export const themeStyle = "--ui-primary: light-dark(oklch(0.52 0.145 220), oklch(0.8 0.145 220)); --ui-primary-foreground: light-dark(oklch(0.99 0.01 220), oklch(0.2 0.05 220)); --ui-ring: light-dark(oklch(0.52 0.145 220 / 0.24), oklch(0.8 0.145 220 / 0.3)); --ui-ring-border: light-dark(oklch(0.52 0.145 220 / 0.7), oklch(0.8 0.145 220 / 0.8)); --us-chart-1: var(--ui-primary); --us-focus: var(--ui-primary); --ui-radius: 8px"

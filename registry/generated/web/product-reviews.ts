@@ -1,8 +1,8 @@
 // Generated from registry/product-reviews/product-reviews.spec.mjs: edit the spec, then run `pnpm generate`.
 // Product reviews: the rating summary (pick a row of stars to filter) beside the reviews.
-// <uv-product-reviews>: set `heading`, `subheading`, `reviews` as properties, listen for "filter" (the event's detail).
-import { createProductReviews, type ReviewItem } from '@uiverse/core/blocks/product-reviews'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-product-reviews>: set `heading`, `subheading`, `reviews` as properties, listen for "filter" (the event's detail).
+import { createProductReviews, type ReviewItem } from '@uispace/core/blocks/product-reviews'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 import { defineRatingSummary } from './rating-summary'
 
 export class ProductReviewsElement extends HTMLElement {
@@ -69,7 +69,7 @@ export class ProductReviewsElement extends HTMLElement {
     n0.append(n1)
     const n7 = document.createElement('div')
     n7.setAttribute('data-slot', "product-reviews-grid")
-    const n8 = document.createElement('uv-rating-summary') as any
+    const n8 = document.createElement('us-rating-summary') as any
     n8.addEventListener('filter', (ev: Event) => { const $event = (ev as CustomEvent).detail; controller.filter($event.stars) })
     n7.append(n8)
     const n9 = document.createElement('div')
@@ -176,6 +176,6 @@ export class ProductReviewsElement extends HTMLElement {
   }
 }
 
-export function defineProductReviews(tag = 'uv-product-reviews') {
+export function defineProductReviews(tag = 'us-product-reviews') {
   if (!customElements.get(tag)) customElements.define(tag, ProductReviewsElement)
 }

@@ -1,18 +1,18 @@
 {
-  "name": "@uiverse/core",
+  "name": "@uispace/core",
   "version": "0.1.0",
-  "description": "Framework-free motion and gesture core for uiverse.",
+  "description": "Framework-free motion and gesture core for uispace.",
   "license": "MIT",
   "author": "zernonia",
-  "homepage": "https://uiverse.zernonia.workers.dev",
+  "homepage": "https://uispace.dev",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/zernonia/uiverse.git",
+    "url": "git+https://github.com/zernonia/uispace.git",
     "directory": "packages/core"
   },
-  "bugs": "https://github.com/zernonia/uiverse/issues",
+  "bugs": "https://github.com/zernonia/uispace/issues",
   "keywords": [
-    "uiverse",
+    "uispace",
     "ui-sdk",
     "components",
     "motion",

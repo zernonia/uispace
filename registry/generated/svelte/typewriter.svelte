@@ -2,7 +2,7 @@
   // Generated from registry/typewriter/typewriter.spec.mjs: edit the spec, then run `pnpm generate`.
   // Types a phrase, pauses, deletes it and types the next, with a blinking caret.
   import { onMount, untrack } from 'svelte'
-  import { createTypewriter } from '@uiverse/core/typewriter'
+  import { createTypewriter } from '@uispace/core/typewriter'
 
   let { words }: {
     words: string[]

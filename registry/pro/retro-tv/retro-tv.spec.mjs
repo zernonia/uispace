@@ -4,7 +4,7 @@ export default defineComponent({
   name: 'RetroTv',
   slug: 'retro-tv',
   description: 'A chunky old television on a side table, its curved screen flickering with colour bars and scanlines; a click changes the channel through static.',
-  controller: { create: 'createRetroTv', from: '@uiverse/pro/retro-tv', types: [] },
+  controller: { create: 'createRetroTv', from: '@uispace/pro/retro-tv', types: [] },
   props: [
     // Up to three CSS colours; default the theme's primary and two partners.
     { name: 'colors', type: 'string[]', sync: 'setColors', optional: true },

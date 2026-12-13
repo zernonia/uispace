@@ -2,7 +2,7 @@
 // A planner: a week calendar beside the day’s agenda; picking a day shows its events.
 import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
 import type { JSX } from '@solidjs/web'
-import { createCalendarPlanner, type AgendaEvent } from '@uiverse/core/blocks/calendar-planner'
+import { createCalendarPlanner, type AgendaEvent } from '@uispace/core/blocks/calendar-planner'
 import { MiniCalendar } from './mini-calendar'
 import { Agenda } from './agenda'
 

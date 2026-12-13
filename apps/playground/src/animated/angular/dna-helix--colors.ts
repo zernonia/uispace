@@ -6,7 +6,7 @@ import { DnaHelix } from '@registry-pro/angular/dna-helix'
   selector: 'demo-dna-helix--colors',
   imports: [DnaHelix],
   template: `
-    <uv-dna-helix [colors]="['#22d3ee', '#a78bfa', '#f472b6']"><strong class="pro-label">Hold to unwind</strong></uv-dna-helix>
+    <us-dna-helix [colors]="['#22d3ee', '#a78bfa', '#f472b6']"><strong class="pro-label">Hold to unwind</strong></us-dna-helix>
   `,
 })
 export class Example {

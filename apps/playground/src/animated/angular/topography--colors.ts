@@ -6,7 +6,7 @@ import { Topography } from '@registry/angular/topography'
   selector: 'demo-topography--colors',
   imports: [Topography],
   template: `
-    <uv-topography [colors]="['#22d3ee', '#a78bfa', '#f472b6']"><strong class="scene-label">Raise a hill</strong></uv-topography>
+    <us-topography [colors]="['#22d3ee', '#a78bfa', '#f472b6']"><strong class="scene-label">Raise a hill</strong></us-topography>
   `,
 })
 export class Example {

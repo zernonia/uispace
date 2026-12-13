@@ -8,7 +8,7 @@ import { quakes } from '../items'
   selector: 'demo-quake-watch',
   imports: [QuakeWatch],
   template: `
-    <uv-quake-watch [heading]="'Earthquakes this month'" [subheading]="'Magnitude 4.5 and up, along the plate edges.'" [points]="quakes" (filter)="onFilter($event)"></uv-quake-watch>
+    <us-quake-watch [heading]="'Earthquakes this month'" [subheading]="'Magnitude 4.5 and up, along the plate edges.'" [points]="quakes" (filter)="onFilter($event)"></us-quake-watch>
   `,
 })
 export class Example {

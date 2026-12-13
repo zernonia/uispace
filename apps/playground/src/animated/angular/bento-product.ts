@@ -7,7 +7,7 @@ import { ledgerBento } from '../items'
   selector: 'demo-bento-product',
   imports: [BentoProduct],
   template: `
-    <uv-bento-product [eyebrow]="'Why studios switch'" [title]="'Less admin. Same invoices, fewer emails.'" [cards]="ledgerBento"></uv-bento-product>
+    <us-bento-product [eyebrow]="'Why studios switch'" [title]="'Less admin. Same invoices, fewer emails.'" [cards]="ledgerBento"></us-bento-product>
   `,
 })
 export class Example {

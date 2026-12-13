@@ -3,10 +3,10 @@
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { createColumnChart, type ChartSeries, type ChartRow } from '@uiverse/core/column-chart'
+import { createColumnChart, type ChartSeries, type ChartRow } from '@uispace/core/column-chart'
 
 @Component({
-  selector: 'uv-column-chart',
+  selector: 'us-column-chart',
   imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `

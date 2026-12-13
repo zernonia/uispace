@@ -6,7 +6,7 @@ import { billingPlans, invoices } from '../items'
 export function mount(root: HTMLElement) {
   defineSettingsBilling()
 
-  const el = document.createElement('uv-settings-billing') as SettingsBillingElement
+  const el = document.createElement('us-settings-billing') as SettingsBillingElement
   const apply = () => {
     el.plans = billingPlans
     el.plan = 'pro'

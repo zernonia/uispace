@@ -1,8 +1,8 @@
 // Generated from registry/templates.mjs and registry/template-content: edit those, then run `pnpm generate`.
 // Lantern Row: a monthly night market. Replace the dates, the stalls and the traders.
-import type { EventItem } from '@uiverse/core/blocks/events-list'
-import type { Person } from '@uiverse/core/blocks/team-members'
-import type { FooterColumn } from '@uiverse/core/blocks/footer-newsletter'
+import type { EventItem } from '@uispace/core/blocks/events-list'
+import type { Person } from '@uispace/core/blocks/team-members'
+import type { FooterColumn } from '@uispace/core/blocks/footer-newsletter'
 // Portraits are from Unsplash (images.unsplash.com); swap in your own.
 const face = (id: string) => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=320&h=320&q=75&crop=faces`
 
@@ -50,9 +50,9 @@ export const theme: Record<string, string> = {
   "--ui-primary-foreground": "light-dark(oklch(0.99 0.01 20), oklch(0.2 0.05 20))",
   "--ui-ring": "light-dark(oklch(0.52 0.179 20 / 0.24), oklch(0.8 0.179 20 / 0.3))",
   "--ui-ring-border": "light-dark(oklch(0.52 0.179 20 / 0.7), oklch(0.8 0.179 20 / 0.8))",
-  "--uv-chart-1": "var(--ui-primary)",
-  "--uv-focus": "var(--ui-primary)",
+  "--us-chart-1": "var(--ui-primary)",
+  "--us-focus": "var(--ui-primary)",
   "--ui-radius": "16px",
   "--ui-font-sans": "ui-rounded, \"SF Pro Rounded\", \"Nunito\", ui-sans-serif, system-ui, sans-serif"
 }
-export const themeStyle = "--ui-primary: light-dark(oklch(0.52 0.179 20), oklch(0.8 0.179 20)); --ui-primary-foreground: light-dark(oklch(0.99 0.01 20), oklch(0.2 0.05 20)); --ui-ring: light-dark(oklch(0.52 0.179 20 / 0.24), oklch(0.8 0.179 20 / 0.3)); --ui-ring-border: light-dark(oklch(0.52 0.179 20 / 0.7), oklch(0.8 0.179 20 / 0.8)); --uv-chart-1: var(--ui-primary); --uv-focus: var(--ui-primary); --ui-radius: 16px; --ui-font-sans: ui-rounded, \"SF Pro Rounded\", \"Nunito\", ui-sans-serif, system-ui, sans-serif"
+export const themeStyle = "--ui-primary: light-dark(oklch(0.52 0.179 20), oklch(0.8 0.179 20)); --ui-primary-foreground: light-dark(oklch(0.99 0.01 20), oklch(0.2 0.05 20)); --ui-ring: light-dark(oklch(0.52 0.179 20 / 0.24), oklch(0.8 0.179 20 / 0.3)); --ui-ring-border: light-dark(oklch(0.52 0.179 20 / 0.7), oklch(0.8 0.179 20 / 0.8)); --us-chart-1: var(--ui-primary); --us-focus: var(--ui-primary); --ui-radius: 16px; --ui-font-sans: ui-rounded, \"SF Pro Rounded\", \"Nunito\", ui-sans-serif, system-ui, sans-serif"

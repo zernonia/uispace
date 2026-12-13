@@ -1,12 +1,12 @@
 // Generated from registry/pro/orb/orb.spec.mjs: edit the spec, then run `pnpm generate`.
 // A glossy, slowly churning sphere that turns to face the pointer.
-// Content: children of <uv-orb>
+// Content: children of <us-orb>
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { createOrb } from '@uiverse/pro/orb'
+import { createOrb } from '@uispace/pro/orb'
 
 @Component({
-  selector: 'uv-orb',
+  selector: 'us-orb',
   imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `

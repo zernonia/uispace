@@ -2,7 +2,7 @@
 // Generated from registry/integration-hub/integration-hub.spec.mjs: edit the spec, then run `pnpm generate`.
 // An integration hub: switch integrations on and beams draw from them into your app.
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
-import { createIntegrationHub, type Integration, type BeamNode } from '@uiverse/core/blocks/integration-hub'
+import { createIntegrationHub, type Integration, type BeamNode } from '@uispace/core/blocks/integration-hub'
 import { AnimatedBeam } from './animated-beam'
 
 export interface IntegrationHubProps {

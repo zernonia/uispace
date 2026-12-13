@@ -2,7 +2,7 @@
 // Generated from registry/silk/silk.spec.mjs: edit the spec, then run `pnpm generate`.
 // A sheet of silk rippling in slow folds with a sliding sheen; the pointer dents it, holding sends a wave.
 import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
-import { createSilk } from '@uiverse/scenes/silk'
+import { createSilk } from '@uispace/scenes/silk'
 
 const props = defineProps<{ colors?: string[]; speed?: number }>()
 defineSlots<{ default?(props: {  }): unknown }>()

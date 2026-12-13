@@ -1,7 +1,7 @@
 /* Map blocks: analytics map and card, uptime monitor, choropleth report, quake watch, delivery
    tracker, logistics network, community globe and store locator. Shared parts (section, head,
    panel, notes, figures) come from blocks-5.css. */
-@layer uiverse {
+@layer uispace {
   :is([data-slot="analytics-map-grid"], [data-slot="uptime-monitor-grid"], [data-slot="choropleth-report-grid"], [data-slot="quake-watch-grid"], [data-slot="delivery-tracker-grid"], [data-slot="logistics-network-grid"], [data-slot="community-globe-grid"], [data-slot="store-locator-grid"]) {
     display: grid;
     gap: 16px;
@@ -76,14 +76,14 @@
     }
 
     &[data-on] {
-      background: color-mix(in oklab, var(--uv-ink-ok) 14%, transparent);
-      color: var(--uv-ink-ok);
+      background: color-mix(in oklab, var(--us-ink-ok) 14%, transparent);
+      color: var(--us-ink-ok);
 
-      & i { animation: uv-live-pulse 1.6s ease-in-out infinite; }
+      & i { animation: us-live-pulse 1.6s ease-in-out infinite; }
     }
   }
 
-  @keyframes uv-live-pulse {
+  @keyframes us-live-pulse {
     50% { scale: 0.6; }
   }
 
@@ -102,9 +102,9 @@
     overflow: hidden;
     border: 1px solid var(--ui-border);
     border-radius: calc(var(--ui-radius) * 2.2);
-    background: var(--uv-raised);
+    background: var(--us-raised);
     color: var(--ui-foreground);
-    box-shadow: var(--uv-inset), var(--uv-shadow-sm);
+    box-shadow: var(--us-inset), var(--us-shadow-sm);
   }
 
   [data-slot="analytics-card-head"] {
@@ -131,14 +131,14 @@
   [data-slot="analytics-card-delta"] {
     padding: 1px 8px;
     border-radius: 999px;
-    background: color-mix(in oklab, var(--uv-ink-ok) 14%, transparent);
-    color: var(--uv-ink-ok);
+    background: color-mix(in oklab, var(--us-ink-ok) 14%, transparent);
+    color: var(--us-ink-ok);
     font-size: 0.75rem;
     font-weight: 600;
 
     &[data-dir="down"] {
-      background: color-mix(in oklab, var(--uv-ink-danger) 14%, transparent);
-      color: var(--uv-ink-danger);
+      background: color-mix(in oklab, var(--us-ink-danger) 14%, transparent);
+      color: var(--us-ink-danger);
     }
   }
 
@@ -190,7 +190,7 @@
       transition: background 150ms ease;
 
       &:hover { background: color-mix(in oklab, var(--ui-foreground) 5%, transparent); }
-      &[aria-pressed="true"] { background: var(--uv-selected-bg); }
+      &[aria-pressed="true"] { background: var(--us-selected-bg); }
       &:focus-visible { outline: 2px solid var(--ui-ring); outline-offset: 1px; }
     }
 
@@ -211,11 +211,11 @@
       width: 10px;
       height: 10px;
       border-radius: 50%;
-      background: var(--uv-ink-ok);
+      background: var(--us-ink-ok);
     }
 
-    & [data-status="degraded"] > i { background: var(--uv-ink-warn); }
-    & [data-status="offline"] > i { background: var(--uv-ink-danger); }
+    & [data-status="degraded"] > i { background: var(--us-ink-warn); }
+    & [data-status="offline"] > i { background: var(--us-ink-danger); }
   }
 
   [data-slot="uptime-monitor-nums"] {
@@ -248,15 +248,15 @@
     gap: 2px;
     padding: 12px 14px;
     border-radius: 12px;
-    background: var(--uv-selected-bg);
+    background: var(--us-selected-bg);
 
     & b { font-size: 1.125rem; }
     & small { color: var(--ui-muted-foreground); font-size: 0.8125rem; }
 
     &[data-done] {
-      background: color-mix(in oklab, var(--uv-ink-ok) 14%, transparent);
+      background: color-mix(in oklab, var(--us-ink-ok) 14%, transparent);
 
-      & b { color: var(--uv-ink-ok); }
+      & b { color: var(--us-ink-ok); }
     }
   }
 
@@ -334,7 +334,7 @@
 
     & b { font-variant-numeric: tabular-nums; }
 
-    &[data-awake] small { color: var(--uv-ink-ok); }
+    &[data-awake] small { color: var(--us-ink-ok); }
   }
 
   [data-slot="community-globe-awake"] {
@@ -350,8 +350,8 @@
 
     &[aria-pressed="true"] {
       border-color: transparent;
-      background: var(--uv-selected-bg);
-      color: var(--uv-primary-ink);
+      background: var(--us-selected-bg);
+      color: var(--us-primary-ink);
     }
   }
 
@@ -364,8 +364,8 @@
     padding: 14px;
     border: 1px solid var(--ui-border);
     border-radius: calc(var(--ui-radius) * 2.2);
-    background: var(--uv-raised);
-    box-shadow: var(--uv-inset), var(--uv-shadow-sm);
+    background: var(--us-raised);
+    box-shadow: var(--us-inset), var(--us-shadow-sm);
 
     & [data-slot="input-group"] { width: 100%; max-width: none; }
   }
@@ -382,7 +382,7 @@
 
     & b { color: var(--ui-muted-foreground); font-size: 0.75rem; }
 
-    &[data-open] b { color: var(--uv-ink-ok); }
+    &[data-open] b { color: var(--us-ink-ok); }
   }
 
   [data-slot="store-locator-empty"] {

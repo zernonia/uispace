@@ -6,7 +6,7 @@ import { Kaleidoscope } from '@registry-pro/angular/kaleidoscope'
   selector: 'demo-kaleidoscope',
   imports: [Kaleidoscope],
   template: `
-    <uv-kaleidoscope><strong class="pro-label">Hold for more</strong></uv-kaleidoscope>
+    <us-kaleidoscope><strong class="pro-label">Hold for more</strong></us-kaleidoscope>
   `,
 })
 export class Example {

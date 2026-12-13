@@ -4,7 +4,7 @@ export default defineComponent({
   name: 'Empty',
   slug: 'empty',
   description: 'The state shown when there is nothing yet: an icon, a title, a line and actions.',
-  controller: { create: 'createEmpty', from: '@uiverse/core/empty', types: [] },
+  controller: { create: 'createEmpty', from: '@uispace/core/empty', types: [] },
   props: [],
   events: [],
   slots: [{ name: 'icon' }, { name: 'title' }, { name: 'default' }, { name: 'actions' }],

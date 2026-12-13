@@ -2,7 +2,7 @@
 // A dark pool where every click drops a stone; rings spread, cross and catch the light.
 import { createEffect, createSignal, onSettled } from 'solid-js'
 import type { JSX } from '@solidjs/web'
-import { createRippleRings } from '@uiverse/scenes/ripple-rings'
+import { createRippleRings } from '@uispace/scenes/ripple-rings'
 
 export interface RippleRingsProps {
   colors?: string[]

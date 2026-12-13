@@ -1,8 +1,8 @@
 // Generated from registry/pro/particle-morph/particle-morph.spec.mjs: edit the spec, then run `pnpm generate`.
 // Thousands of particles flowing between a sphere, torus, helix and cube; click for the next shape.
-// <uv-particle-morph>: set `colors`, `speed` as properties, listen for  (the event's detail); children fill the content.
-import { createParticleMorph } from '@uiverse/pro/particle-morph'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-particle-morph>: set `colors`, `speed` as properties, listen for  (the event's detail); children fill the content.
+import { createParticleMorph } from '@uispace/pro/particle-morph'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 
 export class ParticleMorphElement extends HTMLElement {
 
@@ -73,6 +73,6 @@ export class ParticleMorphElement extends HTMLElement {
   }
 }
 
-export function defineParticleMorph(tag = 'uv-particle-morph') {
+export function defineParticleMorph(tag = 'us-particle-morph') {
   if (!customElements.get(tag)) customElements.define(tag, ParticleMorphElement)
 }

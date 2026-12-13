@@ -1,19 +1,19 @@
 <script setup lang="ts">
 // Product launch: Halo 2.0, a calendar app’s launch: warm and rounded, with a countdown, screens of the new app sliding in, the details in alternating rows, voices from the beta and searchable FAQs.
-import BannerAnnouncement from './components/uiverse/banner-announcement.vue'
-import Navbar from './components/uiverse/navbar.vue'
-import HeroCentered from './components/uiverse/hero-centered.vue'
-import CtaCountdown from './components/uiverse/cta-countdown.vue'
-import FeaturesShowcase from './components/uiverse/features-showcase.vue'
-import FeaturesAlternating from './components/uiverse/features-alternating.vue'
-import TestimonialsMarquee from './components/uiverse/testimonials-marquee.vue'
-import FaqSearch from './components/uiverse/faq-search.vue'
-import FooterColumns from './components/uiverse/footer-columns.vue'
+import BannerAnnouncement from './components/uispace/banner-announcement.vue'
+import Navbar from './components/uispace/navbar.vue'
+import HeroCentered from './components/uispace/hero-centered.vue'
+import CtaCountdown from './components/uispace/cta-countdown.vue'
+import FeaturesShowcase from './components/uispace/features-showcase.vue'
+import FeaturesAlternating from './components/uispace/features-alternating.vue'
+import TestimonialsMarquee from './components/uispace/testimonials-marquee.vue'
+import FaqSearch from './components/uispace/faq-search.vue'
+import FooterColumns from './components/uispace/footer-columns.vue'
 import { details, faqs, footer, nav, screens, testimonials, theme } from './content'
 </script>
 
 <template>
-  <main data-template="product-launch" data-uv-scheme="light" :style="theme">
+  <main data-template="product-launch" data-us-scheme="light" :style="theme">
     <div data-slot="template-section"><BannerAnnouncement :tag="'Beta'" :text="'12,000 people have tried Halo 2.0 early. Join the last beta cohort this week.'" :link="'Join the beta'" /></div>
     <div data-slot="template-section"><Navbar :brand="'Halo'" :links="nav" :value="'whats-new'" :cta="'Get notified'" /></div>
     <div data-slot="template-section"><HeroCentered :badge="'Halo 2.0 · rebuilt from scratch'" :title="'A calendar that protects your time'" :subtitle="'Halo 2.0 moves meetings around your focus, finds times across time zones and hands you a three-line brief every morning.'" :primary="'Get notified at launch'" :secondary="'Watch the film'" /></div>

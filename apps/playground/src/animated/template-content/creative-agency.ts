@@ -1,9 +1,9 @@
 // Generated from registry/templates.mjs and registry/template-content: edit those, then run `pnpm generate`.
 // Monograph: a small creative agency. Replace the brand, the work and the people.
-import type { CaseMetric } from '@uiverse/core/blocks/case-study'
-import type { BentoTile } from '@uiverse/core/blocks/features-bento'
-import type { Person } from '@uiverse/core/blocks/team-members'
-import type { ContactWay } from '@uiverse/core/blocks/contact-split'
+import type { CaseMetric } from '@uispace/core/blocks/case-study'
+import type { BentoTile } from '@uispace/core/blocks/features-bento'
+import type { Person } from '@uispace/core/blocks/team-members'
+import type { ContactWay } from '@uispace/core/blocks/contact-split'
 // Portraits are from Unsplash (images.unsplash.com); swap in your own.
 const face = (id: string) => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=320&h=320&q=75&crop=faces`
 
@@ -55,9 +55,9 @@ export const theme: Record<string, string> = {
   "--ui-primary-foreground": "light-dark(oklch(0.99 0.01 25), oklch(0.2 0.05 25))",
   "--ui-ring": "light-dark(oklch(0.52 0.187 25 / 0.24), oklch(0.8 0.187 25 / 0.3))",
   "--ui-ring-border": "light-dark(oklch(0.52 0.187 25 / 0.7), oklch(0.8 0.187 25 / 0.8))",
-  "--uv-chart-1": "var(--ui-primary)",
-  "--uv-focus": "var(--ui-primary)",
+  "--us-chart-1": "var(--ui-primary)",
+  "--us-focus": "var(--ui-primary)",
   "--ui-radius": "2px",
   "--ui-font-sans": "\"Newsreader\", \"Iowan Old Style\", \"Palatino Linotype\", Charter, Georgia, serif"
 }
-export const themeStyle = "--ui-primary: light-dark(oklch(0.52 0.187 25), oklch(0.8 0.187 25)); --ui-primary-foreground: light-dark(oklch(0.99 0.01 25), oklch(0.2 0.05 25)); --ui-ring: light-dark(oklch(0.52 0.187 25 / 0.24), oklch(0.8 0.187 25 / 0.3)); --ui-ring-border: light-dark(oklch(0.52 0.187 25 / 0.7), oklch(0.8 0.187 25 / 0.8)); --uv-chart-1: var(--ui-primary); --uv-focus: var(--ui-primary); --ui-radius: 2px; --ui-font-sans: \"Newsreader\", \"Iowan Old Style\", \"Palatino Linotype\", Charter, Georgia, serif"
+export const themeStyle = "--ui-primary: light-dark(oklch(0.52 0.187 25), oklch(0.8 0.187 25)); --ui-primary-foreground: light-dark(oklch(0.99 0.01 25), oklch(0.2 0.05 25)); --ui-ring: light-dark(oklch(0.52 0.187 25 / 0.24), oklch(0.8 0.187 25 / 0.3)); --ui-ring-border: light-dark(oklch(0.52 0.187 25 / 0.7), oklch(0.8 0.187 25 / 0.8)); --us-chart-1: var(--ui-primary); --us-focus: var(--ui-primary); --ui-radius: 2px; --ui-font-sans: \"Newsreader\", \"Iowan Old Style\", \"Palatino Linotype\", Charter, Georgia, serif"

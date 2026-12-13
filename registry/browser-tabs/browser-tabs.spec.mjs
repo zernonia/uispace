@@ -4,7 +4,7 @@ export default defineComponent({
   name: 'BrowserTabs',
   slug: 'browser-tabs',
   description: 'A browser’s tab strip: tabs squeeze in and out as they open and close, the active one joins the toolbar below, and the address follows it.',
-  controller: { create: 'createBrowserTabs', from: '@uiverse/core/browser-tabs', types: ['BrowserTab'] },
+  controller: { create: 'createBrowserTabs', from: '@uispace/core/browser-tabs', types: ['BrowserTab'] },
   props: [{ name: 'tabs', type: 'BrowserTab[]', sync: 'setTabs' }],
   events: [{ name: 'select', type: '{ id: string }', option: 'onSelect' }],
   slots: [],

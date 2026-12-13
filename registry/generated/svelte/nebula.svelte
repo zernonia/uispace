@@ -2,7 +2,7 @@
   // Generated from registry/nebula/nebula.spec.mjs: edit the spec, then run `pnpm generate`.
   // Layered clouds of glowing gas over a star field with pointer parallax; holding lights a new star.
   import { onMount, untrack, type Snippet } from 'svelte'
-  import { createNebula } from '@uiverse/scenes/nebula'
+  import { createNebula } from '@uispace/scenes/nebula'
 
   let { colors, speed, children }: {
     colors?: string[]

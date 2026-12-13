@@ -2,7 +2,7 @@
 // Generated from registry/pro/ocean/ocean.spec.mjs: edit the spec, then run `pnpm generate`.
 // Open water at dusk with long swells and foam under a low sun; the pointer moves the sun, holding whips up the sea.
 import { useEffect, useRef, useState, type ReactNode } from 'react'
-import { createOcean } from '@uiverse/pro/ocean'
+import { createOcean } from '@uispace/pro/ocean'
 
 export interface OceanProps {
   colors?: string[]

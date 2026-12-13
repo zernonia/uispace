@@ -6,7 +6,7 @@ import { members } from '../items'
 export function mount(root: HTMLElement) {
   defineSettingsTeam()
 
-  const el = document.createElement('uv-settings-team') as SettingsTeamElement
+  const el = document.createElement('us-settings-team') as SettingsTeamElement
   const apply = () => {
     el.heading = 'Team'
     el.subheading = 'Invite people and choose what they can do.'

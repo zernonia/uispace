@@ -1,8 +1,8 @@
 // Generated from registry/orders-table/orders-table.spec.mjs: edit the spec, then run `pnpm generate`.
 // Orders: a sortable table narrowed by a status filter and a search, with counts per status.
-// <uv-orders-table>: set `heading`, `subheading`, `orders`, `currency` as properties, listen for  (the event's detail).
-import { createOrdersTable, type OrderRow } from '@uiverse/core/blocks/orders-table'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-orders-table>: set `heading`, `subheading`, `orders`, `currency` as properties, listen for  (the event's detail).
+import { createOrdersTable, type OrderRow } from '@uispace/core/blocks/orders-table'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 import { defineExpandingSearch } from './expanding-search'
 import { defineNativeSelect } from './native-select'
 import { defineDataTable } from './data-table'
@@ -106,15 +106,15 @@ export class OrdersTableElement extends HTMLElement {
     n8.append(n9)
     n7.append(n8)
     const n15 = document.createElement('div')
-    const n16 = document.createElement('uv-expanding-search') as any
+    const n16 = document.createElement('us-expanding-search') as any
     n16.addEventListener('query', (ev: Event) => { const $event = (ev as CustomEvent).detail; controller.search($event.query) })
     n15.append(n16)
-    const n17 = document.createElement('uv-native-select') as any
+    const n17 = document.createElement('us-native-select') as any
     n17.addEventListener('valuechange', (ev: Event) => { const $event = (ev as CustomEvent).detail; controller.status($event.value) })
     n15.append(n17)
     n7.append(n15)
     n0.append(n7)
-    const n18 = document.createElement('uv-data-table') as any
+    const n18 = document.createElement('us-data-table') as any
     n0.append(n18)
     const n19 = document.createElement('p')
     n19.setAttribute('data-slot', "block-note")
@@ -146,6 +146,6 @@ export class OrdersTableElement extends HTMLElement {
   }
 }
 
-export function defineOrdersTable(tag = 'uv-orders-table') {
+export function defineOrdersTable(tag = 'us-orders-table') {
   if (!customElements.get(tag)) customElements.define(tag, OrdersTableElement)
 }

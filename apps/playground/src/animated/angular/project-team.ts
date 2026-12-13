@@ -7,7 +7,7 @@ import { projects, tooltipPeople } from '../items'
   selector: 'demo-project-team',
   imports: [ProjectTeam],
   template: `
-    <uv-project-team [heading]="'Made by people'" [subheading]="'Hover the work, hover the faces.'" [projects]="projects" [people]="tooltipPeople" [note]="'A small studio. We design, build and ship the motion ourselves.'"></uv-project-team>
+    <us-project-team [heading]="'Made by people'" [subheading]="'Hover the work, hover the faces.'" [projects]="projects" [people]="tooltipPeople" [note]="'A small studio. We design, build and ship the motion ourselves.'"></us-project-team>
   `,
 })
 export class Example {

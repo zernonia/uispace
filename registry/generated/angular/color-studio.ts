@@ -3,12 +3,12 @@
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { createColorStudio, type Swatch } from '@uiverse/core/blocks/color-studio'
+import { createColorStudio, type Swatch } from '@uispace/core/blocks/color-studio'
 import { BlossomPicker } from './blossom-picker'
 import { ColorPalette } from './color-palette'
 
 @Component({
-  selector: 'uv-color-studio',
+  selector: 'us-color-studio',
   imports: [NgTemplateOutlet, BlossomPicker, ColorPalette],
   host: { style: 'display: contents' },
   template: `
@@ -22,10 +22,10 @@ import { ColorPalette } from './color-palette'
       <div data-slot="color-studio-grid">
         <article data-slot="block-panel" data-panel="pick">
           <header data-slot="block-panel-head"><h3>Pick a colour</h3></header>
-          <uv-blossom-picker (change)="controller.pick($event.hex)"></uv-blossom-picker>
+          <us-blossom-picker (change)="controller.pick($event.hex)"></us-blossom-picker>
           <button type="button" data-slot="button" [disabled]="!state().canAdd" (click)="controller.add()" [style.--swatch]="state().hex"><i aria-hidden="true"></i>{{ state().addLabel }}</button>
         </article>
-        <uv-color-palette [colors]="state().swatches" [heading]="state().paletteHeading"></uv-color-palette>
+        <us-color-palette [colors]="state().swatches" [heading]="state().paletteHeading"></us-color-palette>
       </div>
     </section>
   `,

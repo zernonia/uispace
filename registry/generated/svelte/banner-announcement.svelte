@@ -2,7 +2,7 @@
   // Generated from registry/banner-announcement/banner-announcement.spec.mjs: edit the spec, then run `pnpm generate`.
   // An announcement bar for the top of a page: a tag with a sheen, a line and a link; closing it folds the bar away.
   import { onMount, untrack } from 'svelte'
-  import { createBannerAnnouncement } from '@uiverse/core/blocks/banner-announcement'
+  import { createBannerAnnouncement } from '@uispace/core/blocks/banner-announcement'
 
   let { tag, text, link, persistent, onaction, ondismiss }: {
     tag?: string

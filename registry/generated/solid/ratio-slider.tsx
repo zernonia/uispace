@@ -2,7 +2,7 @@
 // One bar split in two: drag the divider, press the bar or use the arrow keys to set the ratio; labels step off the bar when their side gets narrow.
 import { createEffect, createSignal, onSettled } from 'solid-js'
 import type { JSX } from '@solidjs/web'
-import { createRatioSlider } from '@uiverse/core/ratio-slider'
+import { createRatioSlider } from '@uispace/core/ratio-slider'
 
 export interface RatioSliderProps {
   value?: number

@@ -2,7 +2,7 @@
   // Generated from registry/animated-beam/animated-beam.spec.mjs: edit the spec, then run `pnpm generate`.
   // Sources, a hub and targets joined by curved paths that pulses of light run along, for “how it connects” diagrams.
   import { onMount, untrack } from 'svelte'
-  import { createAnimatedBeam, type BeamNode } from '@uiverse/core/animated-beam'
+  import { createAnimatedBeam, type BeamNode } from '@uispace/core/animated-beam'
 
   let { from, to, hub }: {
     from: BeamNode[]

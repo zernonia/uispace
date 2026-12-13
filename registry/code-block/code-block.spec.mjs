@@ -4,7 +4,7 @@ export default defineComponent({
   name: 'CodeBlock',
   slug: 'code-block',
   description: 'Code with a file name, line numbers, highlighted lines and a copy button; long blocks fold with Show more.',
-  controller: { create: 'createCodeBlock', from: '@uiverse/core/code-block', types: [] },
+  controller: { create: 'createCodeBlock', from: '@uispace/core/code-block', types: [] },
   props: [
     { name: 'code', type: 'string', sync: 'setCode' },
     { name: 'filename', type: 'string', sync: 'setFilename', optional: true },

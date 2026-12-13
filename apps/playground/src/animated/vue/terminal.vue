@@ -7,5 +7,5 @@ import { terminalLines } from '../items'
 </script>
 
 <template>
-  <Terminal :lines="terminalLines" :heading="'zsh — uiverse'" />
+  <Terminal :lines="terminalLines" :heading="'zsh — uispace'" />
 </template>

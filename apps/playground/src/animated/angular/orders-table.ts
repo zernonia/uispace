@@ -7,7 +7,7 @@ import { orderRows } from '../items'
   selector: 'demo-orders-table',
   imports: [OrdersTable],
   template: `
-    <uv-orders-table [heading]="'Orders'" [subheading]="'Search, filter, sort.'" [orders]="orderRows"></uv-orders-table>
+    <us-orders-table [heading]="'Orders'" [subheading]="'Search, filter, sort.'" [orders]="orderRows"></us-orders-table>
   `,
 })
 export class Example {

@@ -1,6 +1,6 @@
 // Hex grid: a honeycomb of cells that light up in slow waves. Cells around the pointer rise
 // into a glow; a press sends a shockwave rippling out through the grid.
-import { threeEffect, fullscreenShader, type ThreeEffectOptions } from '@uiverse/scenes/three/effect'
+import { threeEffect, fullscreenShader, type ThreeEffectOptions } from '@uispace/scenes/three/effect'
 
 const FRAGMENT = /* glsl */ `
 uniform vec3 uPulse;   // x, y (centred units), seconds since the press

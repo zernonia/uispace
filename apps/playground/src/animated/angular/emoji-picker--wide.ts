@@ -7,7 +7,7 @@ import { useLog } from '../../components/angular/log'
   selector: 'demo-emoji-picker--wide',
   imports: [EmojiPicker],
   template: `
-    <uv-emoji-picker [columns]="10" [placeholder]="'Find a reaction…'" (pick)="onPick($event)"></uv-emoji-picker>
+    <us-emoji-picker [columns]="10" [placeholder]="'Find a reaction…'" (pick)="onPick($event)"></us-emoji-picker>
   `,
 })
 export class Example {

@@ -3,10 +3,10 @@
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { createSparkline } from '@uiverse/core/sparkline'
+import { createSparkline } from '@uispace/core/sparkline'
 
 @Component({
-  selector: 'uv-sparkline',
+  selector: 'us-sparkline',
   imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `

@@ -2,7 +2,7 @@
 // Generated from registry/onboarding-checklist/onboarding-checklist.spec.mjs: edit the spec, then run `pnpm generate`.
 // An onboarding checklist: a ring fills as steps are done, the open step shows its detail and action, and finishing everything swaps in a well-done note.
 import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties } from 'react'
-import { createOnboardingChecklist, type OnboardingTask } from '@uiverse/core/onboarding-checklist'
+import { createOnboardingChecklist, type OnboardingTask } from '@uispace/core/onboarding-checklist'
 
 export interface OnboardingChecklistProps {
   tasks: OnboardingTask[]

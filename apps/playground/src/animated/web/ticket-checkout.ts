@@ -5,7 +5,7 @@ import { log } from '../../components/web/log'
 export function mount(root: HTMLElement) {
   defineTicketCheckout()
 
-  const el = document.createElement('uv-ticket-checkout') as TicketCheckoutElement
+  const el = document.createElement('us-ticket-checkout') as TicketCheckoutElement
   const apply = () => {
     el.heading = 'Get your ticket'
     el.subheading = 'Your card fills in as you type.'

@@ -6,7 +6,7 @@ import { WarpTunnel } from '@registry-pro/angular/warp-tunnel'
   selector: 'demo-warp-tunnel--slow',
   imports: [WarpTunnel],
   template: `
-    <uv-warp-tunnel [speed]="0.3"><strong class="pro-label">Hold for warp</strong></uv-warp-tunnel>
+    <us-warp-tunnel [speed]="0.3"><strong class="pro-label">Hold for warp</strong></us-warp-tunnel>
   `,
 })
 export class Example {

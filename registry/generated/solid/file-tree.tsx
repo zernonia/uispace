@@ -2,7 +2,7 @@
 // Folders and files; folders open with a smooth reveal, arrow keys move and open, Enter picks a file.
 import { createEffect, createSignal, For, onSettled } from 'solid-js'
 import type { JSX } from '@solidjs/web'
-import { createFileTree, type FileNode } from '@uiverse/core/file-tree'
+import { createFileTree, type FileNode } from '@uispace/core/file-tree'
 
 export interface FileTreeProps {
   items: FileNode[]

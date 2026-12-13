@@ -4,7 +4,7 @@ import { defineSkeleton, type SkeletonElement } from '@registry/web/skeleton'
 export function mount(root: HTMLElement) {
   defineSkeleton()
   let loading = true
-  const el = document.createElement('uv-skeleton') as SkeletonElement
+  const el = document.createElement('us-skeleton') as SkeletonElement
   el.innerHTML = "<div class=\"skeleton-demo\"><span class=\"skeleton-demo-avatar\">Z</span><div><b>zernonia</b><p>Shipped 20 more Pro scenes today.</p></div></div>"
   const apply = () => {
     el.loading = loading

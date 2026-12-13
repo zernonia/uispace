@@ -1,8 +1,8 @@
 // Generated from registry/signature-pad/signature-pad.spec.mjs: edit the spec, then run `pnpm generate`.
 // Sign with a mouse, pen or finger: smoothed strokes that thin with speed and follow pen pressure; undo and clear.
-// <uv-signature-pad>: set  as properties, listen for "change" (the event's detail).
-import { createSignaturePad } from '@uiverse/core/signature-pad'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-signature-pad>: set  as properties, listen for "change" (the event's detail).
+import { createSignaturePad } from '@uispace/core/signature-pad'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 
 export class SignaturePadElement extends HTMLElement {
 
@@ -85,6 +85,6 @@ export class SignaturePadElement extends HTMLElement {
   }
 }
 
-export function defineSignaturePad(tag = 'uv-signature-pad') {
+export function defineSignaturePad(tag = 'us-signature-pad') {
   if (!customElements.get(tag)) customElements.define(tag, SignaturePadElement)
 }

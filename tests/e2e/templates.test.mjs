@@ -80,7 +80,7 @@ for (const fw of FRAMEWORKS) {
       await p.waitForSelector(`#${slug} main[data-template="${slug}"]`)
       await wait(400)
       const r = await p.$eval(`#${slug} main[data-template]`, (m) => ({
-        scheme: m.dataset.uvScheme,
+        scheme: m.dataset.usScheme,
         sections: m.querySelectorAll('[data-slot="template-section"]').length,
         aside: !!m.querySelector('[data-slot="template-aside"]'),
         primary: getComputedStyle(m).getPropertyValue('--ui-primary'),

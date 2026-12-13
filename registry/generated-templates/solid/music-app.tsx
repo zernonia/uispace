@@ -1,19 +1,19 @@
-import { Navbar } from './components/uiverse/navbar'
-import { HeroApp } from './components/uiverse/hero-app'
-import { FeaturesList } from './components/uiverse/features-list'
-import { PodcastEpisodes } from './components/uiverse/podcast-episodes'
-import { ReviewsSummary } from './components/uiverse/reviews-summary'
-import { PricingSingle } from './components/uiverse/pricing-single'
-import { CtaDownload } from './components/uiverse/cta-download'
-import { FooterNewsletter } from './components/uiverse/footer-newsletter'
-import { SoundSphere } from './components/uiverse-pro/sound-sphere'
-import { PointWave } from './components/uiverse-pro/point-wave'
+import { Navbar } from './components/uispace/navbar'
+import { HeroApp } from './components/uispace/hero-app'
+import { FeaturesList } from './components/uispace/features-list'
+import { PodcastEpisodes } from './components/uispace/podcast-episodes'
+import { ReviewsSummary } from './components/uispace/reviews-summary'
+import { PricingSingle } from './components/uispace/pricing-single'
+import { CtaDownload } from './components/uispace/cta-download'
+import { FooterNewsletter } from './components/uispace/footer-newsletter'
+import { SoundSphere } from './components/uispace-pro/sound-sphere'
+import { PointWave } from './components/uispace-pro/point-wave'
 import { features, footer, platforms, reviews, screens, sessions, theme } from './content'
 
 // Music app: Wavelength, music that adapts to what you are doing: a hot-pink night page whose app hero sits on a pulsing sound sphere, with live sessions, reviews, one plan and a download over a rolling sea of points.
 export function MusicAppPage() {
   return (
-    <main data-template="music-app" data-uv-scheme="dark" style={theme}>
+    <main data-template="music-app" data-us-scheme="dark" style={theme}>
       <div data-slot="template-section"><Navbar brand={'Wavelength'} links={[{ id: 'listen', label: 'Listen' }, { id: 'sessions', label: 'Sessions' }, { id: 'pricing', label: 'Pricing' }]} value={'listen'} cta={'Get the app'} /></div>
       <div data-slot="template-section" data-backdrop="sound-sphere">
         <SoundSphere speed={0.8} />

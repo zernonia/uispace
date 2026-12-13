@@ -3,10 +3,10 @@
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { createFeaturesBento, type BentoTile } from '@uiverse/core/blocks/features-bento'
+import { createFeaturesBento, type BentoTile } from '@uispace/core/blocks/features-bento'
 
 @Component({
-  selector: 'uv-features-bento',
+  selector: 'us-features-bento',
   imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `

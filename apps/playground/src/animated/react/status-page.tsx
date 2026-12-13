@@ -7,6 +7,6 @@ import { statusComponents, incidents } from '../items'
 export function Example() {
   const log = useLog()
   return (
-    <StatusPage brand={'uiverse'} components={statusComponents} incidents={incidents} onSubscribe={(e) => log('Subscribed')} />
+    <StatusPage brand={'uispace'} components={statusComponents} incidents={incidents} onSubscribe={(e) => log('Subscribed')} />
   )
 }

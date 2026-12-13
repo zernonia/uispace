@@ -1,8 +1,8 @@
 // Generated from registry/aspect-ratio/aspect-ratio.spec.mjs: edit the spec, then run `pnpm generate`.
 // Keeps its content at a ratio (16 / 9 by default) at any width.
-// <uv-aspect-ratio>: set `ratio` as properties, listen for  (the event's detail); children fill the content.
-import { createAspectRatio } from '@uiverse/core/aspect-ratio'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-aspect-ratio>: set `ratio` as properties, listen for  (the event's detail); children fill the content.
+import { createAspectRatio } from '@uispace/core/aspect-ratio'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 
 export class AspectRatioElement extends HTMLElement {
 
@@ -59,6 +59,6 @@ export class AspectRatioElement extends HTMLElement {
   }
 }
 
-export function defineAspectRatio(tag = 'uv-aspect-ratio') {
+export function defineAspectRatio(tag = 'us-aspect-ratio') {
   if (!customElements.get(tag)) customElements.define(tag, AspectRatioElement)
 }

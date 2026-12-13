@@ -2,7 +2,7 @@
   // Generated from registry/pro/globe/globe.spec.mjs: edit the spec, then run `pnpm generate`.
   // A WebGL globe of dots that turns on its own; drag to spin it and it keeps your spin before easing back.
   import { onMount, untrack } from 'svelte'
-  import { createGlobe } from '@uiverse/pro/globe'
+  import { createGlobe } from '@uispace/pro/globe'
 
   let { color, speed }: {
     color?: string

@@ -5,7 +5,7 @@ import { signupFunnel, shuffleFunnel } from '../items'
 export function mount(root: HTMLElement) {
   defineFunnelChart()
   let data = signupFunnel.slice(0, 3)
-  const el = document.createElement('uv-funnel-chart') as FunnelChartElement
+  const el = document.createElement('us-funnel-chart') as FunnelChartElement
   const apply = () => {
     el.data = data
   }

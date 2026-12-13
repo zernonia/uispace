@@ -2,7 +2,7 @@
 // Generated from registry/features-scroll/features-scroll.spec.mjs: edit the spec, then run `pnpm generate`.
 // Features told as you scroll: steps pass on one side while a sticky panel on the other cross-fades to the one in the middle of the screen.
 import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
-import { createFeaturesScroll, type ScrollFeature } from '@uiverse/core/blocks/features-scroll'
+import { createFeaturesScroll, type ScrollFeature } from '@uispace/core/blocks/features-scroll'
 
 const props = defineProps<{ heading: string; subheading?: string; items: ScrollFeature[] }>()
 

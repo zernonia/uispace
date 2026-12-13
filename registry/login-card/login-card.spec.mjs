@@ -5,7 +5,7 @@ export default defineComponent({
   slug: 'login-card',
   block: 'Login',
   description: 'Sign in with email and password (with a show / hide toggle) or another provider; it shakes when the details are wrong.',
-  controller: { create: 'createLoginCard', from: '@uiverse/core/blocks/login-card', types: [] },
+  controller: { create: 'createLoginCard', from: '@uispace/core/blocks/login-card', types: [] },
   props: [
     { name: 'heading', type: 'string', sync: 'setHeading', optional: true },
     { name: 'subtitle', type: 'string', sync: 'setSubtitle', optional: true },

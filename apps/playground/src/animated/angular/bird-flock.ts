@@ -6,7 +6,7 @@ import { BirdFlock } from '@registry-pro/angular/bird-flock'
   selector: 'demo-bird-flock',
   imports: [BirdFlock],
   template: `
-    <uv-bird-flock><strong class="pro-label">Lead the flock</strong></uv-bird-flock>
+    <us-bird-flock><strong class="pro-label">Lead the flock</strong></us-bird-flock>
   `,
 })
 export class Example {

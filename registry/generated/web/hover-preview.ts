@@ -1,8 +1,8 @@
 // Generated from registry/hover-preview/hover-preview.spec.mjs: edit the spec, then run `pnpm generate`.
 // A list whose rows show a preview card that trails the pointer and leans with its speed.
-// <uv-hover-preview>: set `items` as properties, listen for  (the event's detail).
-import { createHoverPreview, type PreviewItem } from '@uiverse/core/hover-preview'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-hover-preview>: set `items` as properties, listen for  (the event's detail).
+import { createHoverPreview, type PreviewItem } from '@uispace/core/hover-preview'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 
 export class HoverPreviewElement extends HTMLElement {
 
@@ -106,6 +106,6 @@ export class HoverPreviewElement extends HTMLElement {
   }
 }
 
-export function defineHoverPreview(tag = 'uv-hover-preview') {
+export function defineHoverPreview(tag = 'us-hover-preview') {
   if (!customElements.get(tag)) customElements.define(tag, HoverPreviewElement)
 }

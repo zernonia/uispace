@@ -4,7 +4,7 @@ export default defineComponent({
   name: 'Constellation',
   slug: 'constellation',
   description: 'Stars drifting in depth, linked by faint lines when close; stars near the pointer light up and a click sends a pulse.',
-  controller: { create: 'createConstellation', from: '@uiverse/scenes/constellation', types: [] },
+  controller: { create: 'createConstellation', from: '@uispace/scenes/constellation', types: [] },
   props: [
     // Up to three CSS colours; default the theme's primary and two partners.
     { name: 'colors', type: 'string[]', sync: 'setColors', optional: true },

@@ -1,12 +1,12 @@
 // Generated from registry/ripple/ripple.spec.mjs: edit the spec, then run `pnpm generate`.
 // Wrap a button: each press sends a ripple out from the point you pressed.
-// Content: children of <uv-ripple>
+// Content: children of <us-ripple>
 import { afterNextRender, Component, DestroyRef, ElementRef, inject, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { createRipple } from '@uiverse/core/ripple'
+import { createRipple } from '@uispace/core/ripple'
 
 @Component({
-  selector: 'uv-ripple',
+  selector: 'us-ripple',
   imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `

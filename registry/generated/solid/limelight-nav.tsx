@@ -2,7 +2,7 @@
 // A bar of icon tabs with a lamp over the active one; the lamp and its cone of light glide to whichever you pick.
 import { createEffect, createSignal, For, onSettled } from 'solid-js'
 import type { JSX } from '@solidjs/web'
-import { createLimelightNav, type LimelightItem } from '@uiverse/core/limelight-nav'
+import { createLimelightNav, type LimelightItem } from '@uispace/core/limelight-nav'
 
 export interface LimelightNavProps {
   items: LimelightItem[]

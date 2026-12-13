@@ -8,7 +8,7 @@ import { mails } from '../items'
   selector: 'demo-inbox-split',
   imports: [InboxSplit],
   template: `
-    <uv-inbox-split [mails]="mails" (archive)="onArchive($event)" (reply)="onReply($event)"></uv-inbox-split>
+    <us-inbox-split [mails]="mails" (archive)="onArchive($event)" (reply)="onReply($event)"></us-inbox-split>
   `,
 })
 export class Example {

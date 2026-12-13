@@ -8,7 +8,7 @@ export default defineComponent({
   slug: 'kanban-board',
   block: 'Productivity',
   description: 'A project board: the people on it, a count per column and how much is done, and the kanban itself.',
-  controller: { create: 'createKanbanBoard', from: '@uiverse/core/blocks/kanban-board', types: ['KanbanColumn', 'Avatar'] },
+  controller: { create: 'createKanbanBoard', from: '@uispace/core/blocks/kanban-board', types: ['KanbanColumn', 'Avatar'] },
   props: [
     { name: 'heading', type: 'string', sync: 'setHeading', optional: true },
     { name: 'subheading', type: 'string', sync: 'setSubheading', optional: true },

@@ -7,7 +7,7 @@ import { useLog } from '../../components/angular/log'
   selector: 'demo-event-ticket',
   imports: [EventTicket],
   template: `
-    <uv-event-ticket [event]="'Motion Summit 2026'" [date]="'Sat 14 Nov · 18:30'" [venue]="'LX Factory, Lisbon'" [seat]="'Row F · 12'" [holder]="'Ada Lovelace'" [code]="'MS26-F12-8841'" [hue]="285" (tear)="onTear($event)"></uv-event-ticket>
+    <us-event-ticket [event]="'Motion Summit 2026'" [date]="'Sat 14 Nov · 18:30'" [venue]="'LX Factory, Lisbon'" [seat]="'Row F · 12'" [holder]="'Ada Lovelace'" [code]="'MS26-F12-8841'" [hue]="285" (tear)="onTear($event)"></us-event-ticket>
   `,
 })
 export class Example {

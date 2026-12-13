@@ -103,7 +103,7 @@ export async function mountLive(fw: Framework, el: HTMLElement, slug: string, na
     }
     case 'web': {
       mod[`define${name}`]()
-      const node = document.createElement(`uv-${slug}`) as HTMLElement & Record<string, unknown>
+      const node = document.createElement(`us-${slug}`) as HTMLElement & Record<string, unknown>
       for (const e of events) node.addEventListener(e.toLowerCase(), (ev) => on(e, (ev as CustomEvent).detail))
       const apply = (p: Record<string, unknown>) => {
         for (const [k, v] of Object.entries(p)) node[k] = v

@@ -1,19 +1,19 @@
 import type { CSSProperties } from 'react'
-import { NavbarMega } from './components/uiverse/navbar-mega'
-import { HeroSplit } from './components/uiverse/hero-split'
-import { ProductGrid } from './components/uiverse/product-grid'
-import { FeaturesCompare } from './components/uiverse/features-compare'
-import { ReviewsSummary } from './components/uiverse/reviews-summary'
-import { CheckoutSummary } from './components/uiverse/checkout-summary'
-import { FooterNewsletter } from './components/uiverse/footer-newsletter'
-import { Keycaps } from './components/uiverse-pro/keycaps'
-import { NeonGrid } from './components/uiverse/neon-grid'
+import { NavbarMega } from './components/uispace/navbar-mega'
+import { HeroSplit } from './components/uispace/hero-split'
+import { ProductGrid } from './components/uispace/product-grid'
+import { FeaturesCompare } from './components/uispace/features-compare'
+import { ReviewsSummary } from './components/uispace/reviews-summary'
+import { CheckoutSummary } from './components/uispace/checkout-summary'
+import { FooterNewsletter } from './components/uispace/footer-newsletter'
+import { Keycaps } from './components/uispace-pro/keycaps'
+import { NeonGrid } from './components/uispace/neon-grid'
 import { boards, cart, footer, menus, points, reviews, shipping, versus, theme } from './content'
 
 // Keyboard shop: Keystroke, mechanical keyboards: keycaps tumbling behind a split hero, a mega menu, the shop grid, a comparison, reviews and a one-screen checkout, on a neon grid at the end.
 export function KeyboardShopPage() {
   return (
-    <main data-template="keyboard-shop" data-uv-scheme="dark" style={theme as CSSProperties}>
+    <main data-template="keyboard-shop" data-us-scheme="dark" style={theme as CSSProperties}>
       <div data-slot="template-section"><NavbarMega brand={'keystroke'} menus={menus} links={['Sound tests', 'Build guide']} cta={'Shop boards'} /></div>
       <div data-slot="template-section" data-backdrop="keycaps">
         <Keycaps speed={0.6} />

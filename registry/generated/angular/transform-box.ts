@@ -3,10 +3,10 @@
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { createTransformBox, type BoardItem } from '@uiverse/core/transform-box'
+import { createTransformBox, type BoardItem } from '@uispace/core/transform-box'
 
 @Component({
-  selector: 'uv-transform-box',
+  selector: 'us-transform-box',
   imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `

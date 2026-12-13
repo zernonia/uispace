@@ -1,6 +1,6 @@
-/* Animated components. Motion comes from @uiverse/core controllers; this file only
+/* Animated components. Motion comes from @uispace/core controllers; this file only
    gives the parts their shape, so every framework's generated component looks the same. */
-@layer uiverse {
+@layer uispace {
   /* Swipe deck */
   [data-slot="swipe-deck"] {
     display: grid;
@@ -71,7 +71,7 @@
     border-radius: 1.125rem;
     color: var(--ui-muted-foreground);
     text-align: center;
-    animation: uv-rise var(--uv-spring-gentle-duration) var(--uv-spring-gentle) both;
+    animation: us-rise var(--us-spring-gentle-duration) var(--us-spring-gentle) both;
   }
 
   [data-slot="swipe-deck-actions"] {
@@ -109,8 +109,8 @@
     border: 1px solid var(--ui-border);
     border-bottom: 0;
     border-radius: 1.25rem 1.25rem 0 0;
-    background: var(--uv-raised);
-    box-shadow: var(--uv-inset), 0 -12px 40px -16px oklch(0 0 0 / 0.45);
+    background: var(--us-raised);
+    box-shadow: var(--us-inset), 0 -12px 40px -16px oklch(0 0 0 / 0.45);
     touch-action: none;
     user-select: none;
     pointer-events: auto;
@@ -170,9 +170,9 @@
     padding: 0;
     border: 0;
     border-radius: calc(var(--ui-radius) + 2px);
-    box-shadow: var(--uv-inset), var(--uv-shadow-sm);
+    box-shadow: var(--us-inset), var(--us-shadow-sm);
     cursor: zoom-in;
-    transition: scale var(--uv-spring-snappy-duration) var(--uv-spring-snappy);
+    transition: scale var(--us-spring-snappy-duration) var(--us-spring-snappy);
 
     &:hover {
       filter: brightness(1.06);
@@ -198,7 +198,7 @@
     inset: 0;
     background: oklch(0.12 0.01 275 / 0.82);
     backdrop-filter: blur(6px);
-    animation: uv-fade 220ms ease both;
+    animation: us-fade 220ms ease both;
   }
 
   [data-slot="lightbox-photo"] {
@@ -241,14 +241,14 @@
     font-size: 1.25rem;
     line-height: 1;
     cursor: pointer;
-    animation: uv-fade 220ms ease both;
+    animation: us-fade 220ms ease both;
 
     &:hover {
       background: oklch(1 0 0 / 0.2);
     }
   }
 
-  @keyframes uv-fade {
+  @keyframes us-fade {
     from { opacity: 0; }
   }
 
@@ -266,7 +266,7 @@
     height: 1.15em;
     overflow: clip;
     transition:
-      width var(--uv-spring-snappy-duration) var(--uv-spring-snappy),
+      width var(--us-spring-snappy-duration) var(--us-spring-snappy),
       opacity 200ms ease;
 
     @starting-style {
@@ -283,7 +283,7 @@
     display: flex;
     flex-direction: column;
     translate: 0 calc(var(--digit, 0) * -1.15em);
-    transition: translate var(--uv-spring-bouncy-duration) var(--uv-spring-bouncy);
+    transition: translate var(--us-spring-bouncy-duration) var(--us-spring-bouncy);
 
     & > span {
       height: 1.15em;
@@ -305,9 +305,9 @@
     padding: 0.5rem 0.625rem;
     border: 1px solid var(--ui-border);
     border-radius: 1.125rem;
-    background: color-mix(in oklab, var(--uv-raised) 80%, transparent);
+    background: color-mix(in oklab, var(--us-raised) 80%, transparent);
     backdrop-filter: blur(16px) saturate(1.4);
-    box-shadow: var(--uv-inset), var(--uv-shadow-lg);
+    box-shadow: var(--us-inset), var(--us-shadow-lg);
   }
 
   [data-slot="dock-item"] {
@@ -364,7 +364,7 @@
     opacity: 0;
     translate: -50% 4px;
     pointer-events: none;
-    transition: opacity 150ms ease, translate var(--uv-spring-snappy-duration) var(--uv-spring-snappy);
+    transition: opacity 150ms ease, translate var(--us-spring-snappy-duration) var(--us-spring-snappy);
   }
 
   /* Toaster: fixed to the bottom right by default; --toaster-position: absolute keeps it
@@ -376,7 +376,7 @@
     z-index: 900;
     width: min(22rem, calc(100% - 2rem));
     height: var(--toaster-height, 0);
-    transition: height var(--uv-spring-snappy-duration) var(--uv-spring-snappy);
+    transition: height var(--us-spring-snappy-duration) var(--us-spring-snappy);
   }
 
   [data-slot="toaster-toast"] {
@@ -391,8 +391,8 @@
     padding: calc(var(--ui-spacing) * 3) calc(var(--ui-spacing) * 4);
     border: 1px solid var(--ui-border);
     border-radius: calc(var(--ui-radius) + 4px);
-    background: var(--uv-raised);
-    box-shadow: var(--uv-inset), var(--uv-shadow-md);
+    background: var(--us-raised);
+    box-shadow: var(--us-inset), var(--us-shadow-md);
     overflow: hidden;
     touch-action: pan-y;
     user-select: none;
@@ -404,9 +404,9 @@
     scale: calc(1 - var(--toast-index, 0) * 0.05);
     transform-origin: 50% 0;
     transition:
-      translate var(--uv-spring-snappy-duration) var(--uv-spring-snappy),
-      scale var(--uv-spring-snappy-duration) var(--uv-spring-snappy),
-      height var(--uv-spring-snappy-duration) var(--uv-spring-snappy),
+      translate var(--us-spring-snappy-duration) var(--us-spring-snappy),
+      scale var(--us-spring-snappy-duration) var(--us-spring-snappy),
+      height var(--us-spring-snappy-duration) var(--us-spring-snappy),
       opacity 220ms ease;
 
     &:not(:first-child) {
@@ -560,7 +560,7 @@
     filter: blur(0);
     transition:
       opacity 420ms ease,
-      translate var(--uv-spring-gentle-duration) var(--uv-spring-gentle),
+      translate var(--us-spring-gentle-duration) var(--us-spring-gentle),
       filter 420ms ease;
     transition-delay: calc(var(--i, 0) * 45ms);
 
@@ -589,8 +589,8 @@
     padding: calc(var(--ui-spacing) * 2) calc(var(--ui-spacing) * 4);
     border: 1px solid var(--ui-border);
     border-radius: 999px;
-    background: var(--uv-raised);
-    box-shadow: var(--uv-inset), var(--uv-shadow-sm);
+    background: var(--us-raised);
+    box-shadow: var(--us-inset), var(--us-shadow-sm);
     font-weight: 500;
     white-space: nowrap;
   }
@@ -602,7 +602,7 @@
     padding: 4px;
     border-radius: calc(var(--ui-radius) + 4px);
     background: var(--ui-muted);
-    box-shadow: var(--uv-well);
+    box-shadow: var(--us-well);
   }
 
   :is([data-slot="pill-tabs-pill"], [data-slot="pill-tabs-hover"]) {
@@ -616,9 +616,9 @@
   [data-slot="pill-tabs-pill"] {
     translate: var(--pill-x, 0) 0;
     width: var(--pill-w, 0);
-    background: var(--uv-raised);
-    box-shadow: var(--uv-inset), var(--uv-shadow-sm);
-    transition: var(--pill-transition, translate var(--uv-spring-bouncy-duration) var(--uv-spring-bouncy), width var(--uv-spring-bouncy-duration) var(--uv-spring-bouncy));
+    background: var(--us-raised);
+    box-shadow: var(--us-inset), var(--us-shadow-sm);
+    transition: var(--pill-transition, translate var(--us-spring-bouncy-duration) var(--us-spring-bouncy), width var(--us-spring-bouncy-duration) var(--us-spring-bouncy));
   }
 
   [data-slot="pill-tabs-hover"] {
@@ -626,7 +626,7 @@
     width: var(--hover-w, 0);
     background: color-mix(in oklab, var(--ui-foreground) 6%, transparent);
     opacity: 0;
-    transition: var(--hover-transition, translate var(--uv-spring-snappy-duration) var(--uv-spring-snappy), width var(--uv-spring-snappy-duration) var(--uv-spring-snappy), opacity 150ms ease);
+    transition: var(--hover-transition, translate var(--us-spring-snappy-duration) var(--us-spring-snappy), width var(--us-spring-snappy-duration) var(--us-spring-snappy), opacity 150ms ease);
   }
 
   [data-slot="pill-tabs"][data-hovering] [data-slot="pill-tabs-hover"] {
@@ -664,8 +664,8 @@
     border-radius: calc(var(--ui-radius) + 4px);
     background:
       radial-gradient(260px circle at var(--spot-x, -100px) var(--spot-y, -100px), color-mix(in oklab, var(--ui-primary) calc(var(--spot) * 12%), transparent), transparent 70%),
-      var(--uv-raised);
-    box-shadow: var(--uv-inset), var(--uv-shadow-sm);
+      var(--us-raised);
+    box-shadow: var(--us-inset), var(--us-shadow-sm);
     transition: --spot 300ms ease;
 
     /* The border: a lit ring drawn under a mask, brightest nearest the pointer. */
@@ -781,14 +781,14 @@
     place-items: center;
     width: 7rem;
     aspect-ratio: 1;
-    transition: --ring-angle var(--uv-spring-bouncy-duration) var(--uv-spring-bouncy);
+    transition: --ring-angle var(--us-spring-bouncy-duration) var(--us-spring-bouncy);
 
     &::before {
       content: "";
       position: absolute;
       inset: 0;
       border-radius: 50%;
-      background: conic-gradient(var(--ui-primary) var(--ring-angle), var(--uv-track) 0);
+      background: conic-gradient(var(--ui-primary) var(--ring-angle), var(--us-track) 0);
       mask: radial-gradient(farthest-side, transparent calc(100% - 0.6rem), #000 calc(100% - 0.6rem + 1px));
     }
   }
@@ -814,14 +814,14 @@
     margin-inline-start: 2px;
     vertical-align: -0.15em;
     background: var(--ui-primary);
-    animation: uv-caret 1s steps(1) infinite;
+    animation: us-caret 1s steps(1) infinite;
   }
 
   [data-slot="typewriter"][data-typing] [data-slot="typewriter-caret"] {
     animation: none;
   }
 
-  @keyframes uv-caret {
+  @keyframes us-caret {
     50% { opacity: 0; }
   }
 
@@ -834,7 +834,7 @@
   }
 
   [data-slot="scramble-text-char"]:not([data-settled]) {
-    color: var(--uv-primary-ink);
+    color: var(--us-primary-ink);
     opacity: 0.75;
   }
 
@@ -862,7 +862,7 @@
     background: oklch(1 0 0 / 0.35);
     translate: -50% -50%;
     scale: 0;
-    animation: uv-ripple 500ms cubic-bezier(0.2, 0.7, 0.3, 1) forwards;
+    animation: us-ripple 500ms cubic-bezier(0.2, 0.7, 0.3, 1) forwards;
     transition: opacity 450ms ease;
 
     &[data-leaving] {
@@ -870,7 +870,7 @@
     }
   }
 
-  @keyframes uv-ripple {
+  @keyframes us-ripple {
     to { scale: 1; }
   }
 
@@ -883,11 +883,11 @@
     padding: 0;
     border: 1px solid var(--ui-border);
     border-radius: 50%;
-    background: var(--uv-raised);
-    box-shadow: var(--uv-inset), var(--uv-shadow-sm);
+    background: var(--us-raised);
+    box-shadow: var(--us-inset), var(--us-shadow-sm);
     color: var(--ui-foreground);
     cursor: pointer;
-    transition: scale var(--uv-spring-snappy-duration) var(--uv-spring-snappy);
+    transition: scale var(--us-spring-snappy-duration) var(--us-spring-snappy);
 
     &:active {
       scale: 0.92;
@@ -905,9 +905,9 @@
       0 -0.7rem 0 -0.34rem currentColor, 0 0.7rem 0 -0.34rem currentColor, 0.7rem 0 0 -0.34rem currentColor, -0.7rem 0 0 -0.34rem currentColor,
       0.5rem 0.5rem 0 -0.34rem currentColor, -0.5rem 0.5rem 0 -0.34rem currentColor, 0.5rem -0.5rem 0 -0.34rem currentColor, -0.5rem -0.5rem 0 -0.34rem currentColor;
     transition:
-      box-shadow var(--uv-spring-bouncy-duration) var(--uv-spring-bouncy),
-      scale var(--uv-spring-bouncy-duration) var(--uv-spring-bouncy),
-      rotate var(--uv-spring-bouncy-duration) var(--uv-spring-bouncy);
+      box-shadow var(--us-spring-bouncy-duration) var(--us-spring-bouncy),
+      scale var(--us-spring-bouncy-duration) var(--us-spring-bouncy),
+      rotate var(--us-spring-bouncy-duration) var(--us-spring-bouncy);
 
     /* The bite that turns the disc into a crescent. */
     &::after {
@@ -915,10 +915,10 @@
       position: absolute;
       inset: -1px;
       border-radius: 50%;
-      background: var(--uv-raised);
+      background: var(--us-raised);
       translate: 120% -120%;
       scale: 0.6;
-      transition: translate var(--uv-spring-bouncy-duration) var(--uv-spring-bouncy), scale var(--uv-spring-bouncy-duration) var(--uv-spring-bouncy);
+      transition: translate var(--us-spring-bouncy-duration) var(--us-spring-bouncy), scale var(--us-spring-bouncy-duration) var(--us-spring-bouncy);
     }
   }
 
@@ -951,7 +951,7 @@
     border-radius: 50%;
     font-size: 0.8125rem;
     font-weight: 600;
-    transition: margin var(--uv-spring-bouncy-duration) var(--uv-spring-bouncy), translate var(--uv-spring-snappy-duration) var(--uv-spring-snappy);
+    transition: margin var(--us-spring-bouncy-duration) var(--us-spring-bouncy), translate var(--us-spring-snappy-duration) var(--us-spring-snappy);
 
     &:first-child {
       margin-inline-start: 0;
@@ -989,7 +989,7 @@
     padding: 1.5px;
     border-radius: calc(var(--ui-radius) + 6px);
     background: conic-gradient(from var(--shine-angle), transparent 0 70%, var(--ui-primary) 82%, color-mix(in oklab, var(--ui-primary) 30%, white) 88%, transparent 96%), var(--ui-border);
-    animation: uv-shine 3.2s linear infinite;
+    animation: us-shine 3.2s linear infinite;
 
     @media (prefers-reduced-motion: reduce) {
       animation: none;
@@ -1002,7 +1002,7 @@
     background: var(--ui-background);
   }
 
-  @keyframes uv-shine {
+  @keyframes us-shine {
     to { --shine-angle: 360deg; }
   }
 
@@ -1035,7 +1035,7 @@
       background: var(--ui-primary);
       transform-origin: left;
       scale: var(--steps-progress, 0) 1;
-      transition: scale var(--uv-spring-gentle-duration) var(--uv-spring-gentle);
+      transition: scale var(--us-spring-gentle-duration) var(--us-spring-gentle);
     }
   }
 
@@ -1057,11 +1057,11 @@
     border-radius: 50%;
     background: var(--ui-background);
     font-weight: 600;
-    transition: border-color 200ms ease, background-color 200ms ease, color 200ms ease, scale var(--uv-spring-bouncy-duration) var(--uv-spring-bouncy);
+    transition: border-color 200ms ease, background-color 200ms ease, color 200ms ease, scale var(--us-spring-bouncy-duration) var(--us-spring-bouncy);
 
     [data-status="current"] > & {
       border-color: var(--ui-primary);
-      color: var(--uv-primary-ink);
+      color: var(--us-primary-ink);
       scale: 1.1;
     }
 
@@ -1069,7 +1069,7 @@
       border-color: var(--ui-primary);
       background: var(--ui-primary);
       color: transparent;
-      animation: uv-pop var(--uv-spring-bouncy-duration) var(--uv-spring-bouncy);
+      animation: us-pop var(--us-spring-bouncy-duration) var(--us-spring-bouncy);
     }
 
     /* The check replaces the number once done. */
@@ -1121,7 +1121,7 @@
     border-radius: 0.375rem;
     background: var(--ui-background);
     cursor: pointer;
-    transition: background-color 180ms ease, border-color 180ms ease, scale var(--uv-spring-bouncy-duration) var(--uv-spring-bouncy);
+    transition: background-color 180ms ease, border-color 180ms ease, scale var(--us-spring-bouncy-duration) var(--us-spring-bouncy);
 
     &:active {
       scale: 0.88;
@@ -1167,7 +1167,7 @@
       background: currentColor;
       transform-origin: left;
       scale: 0 1;
-      transition: scale var(--uv-spring-gentle-duration) var(--uv-spring-gentle);
+      transition: scale var(--us-spring-gentle-duration) var(--us-spring-gentle);
     }
   }
 
@@ -1226,7 +1226,7 @@
       font-size: 0.875rem;
       translate: calc(-50% + 1px) -50%;
       box-shadow: 0 2px 10px oklch(0 0 0 / 0.35);
-      transition: scale var(--uv-spring-snappy-duration) var(--uv-spring-snappy);
+      transition: scale var(--us-spring-snappy-duration) var(--us-spring-snappy);
     }
   }
 
@@ -1243,9 +1243,9 @@
     height: 2.5rem;
     border: 1px solid var(--ui-border);
     border-radius: 999px;
-    background: var(--uv-raised);
-    box-shadow: var(--uv-inset), var(--uv-shadow-sm);
-    transition: width var(--uv-spring-bouncy-duration) var(--uv-spring-bouncy);
+    background: var(--us-raised);
+    box-shadow: var(--us-inset), var(--us-shadow-sm);
+    transition: width var(--us-spring-bouncy-duration) var(--us-spring-bouncy);
 
     &[data-open] {
       width: 15rem;
@@ -1332,14 +1332,14 @@
     padding: calc(var(--ui-spacing) * 2.5) calc(var(--ui-spacing) * 3);
     border: 1px solid var(--ui-border);
     border-radius: calc(var(--ui-radius) + 2px);
-    background: var(--uv-raised);
-    box-shadow: var(--uv-inset), var(--uv-shadow-sm);
-    transition: translate var(--uv-spring-snappy-duration) var(--uv-spring-snappy), box-shadow 200ms ease, scale 200ms ease;
+    background: var(--us-raised);
+    box-shadow: var(--us-inset), var(--us-shadow-sm);
+    transition: translate var(--us-spring-snappy-duration) var(--us-spring-snappy), box-shadow 200ms ease, scale 200ms ease;
 
     &[data-dragging] {
       z-index: 2;
       transition: box-shadow 200ms ease, scale 200ms ease;
-      box-shadow: var(--uv-inset), var(--uv-shadow-lg);
+      box-shadow: var(--us-inset), var(--us-shadow-lg);
       scale: 1.03;
     }
   }
@@ -1383,7 +1383,7 @@
     padding: calc(var(--ui-spacing) * 3) 0;
     border-bottom: 1px solid var(--ui-border);
     cursor: default;
-    transition: color 160ms ease, padding 240ms var(--uv-spring-snappy);
+    transition: color 160ms ease, padding 240ms var(--us-spring-snappy);
 
     &[data-active] {
       padding-inline-start: 0.5rem;
@@ -1424,7 +1424,7 @@
     rotate: var(--preview-tilt, 0deg);
     opacity: 0;
     scale: 0.6;
-    transition: opacity 160ms ease, scale var(--uv-spring-bouncy-duration) var(--uv-spring-bouncy), background 200ms ease;
+    transition: opacity 160ms ease, scale var(--us-spring-bouncy-duration) var(--us-spring-bouncy), background 200ms ease;
 
     &[data-open] {
       opacity: 1;
@@ -1467,8 +1467,8 @@
     grid-area: 1 / 1;
     overflow: hidden;
     border-radius: 0.375rem;
-    background: var(--uv-raised);
-    box-shadow: var(--uv-inset), var(--uv-shadow-sm);
+    background: var(--us-raised);
+    box-shadow: var(--us-inset), var(--us-shadow-sm);
     -webkit-backface-visibility: hidden;
     backface-visibility: hidden;
   }
@@ -1484,20 +1484,20 @@
 
   [data-slot="flip-clock-flap-top"] {
     transform-origin: 50% 50%;
-    animation: uv-flip-top 300ms ease-in forwards;
+    animation: us-flip-top 300ms ease-in forwards;
   }
 
   [data-slot="flip-clock-flap-bottom"] {
     transform-origin: 50% 50%;
     rotate: x 90deg;
-    animation: uv-flip-bottom 300ms 300ms ease-out forwards;
+    animation: us-flip-bottom 300ms 300ms ease-out forwards;
   }
 
-  @keyframes uv-flip-top {
+  @keyframes us-flip-top {
     to { rotate: x -90deg; }
   }
 
-  @keyframes uv-flip-bottom {
+  @keyframes us-flip-bottom {
     to { rotate: x 0deg; }
   }
 
@@ -1520,9 +1520,9 @@
     border: 0;
     border-radius: 50%;
     background: var(--ui-primary);
-    box-shadow: inset 0 1px 0 oklch(1 0 0 / 0.3), var(--uv-shadow-md);
+    box-shadow: inset 0 1px 0 oklch(1 0 0 / 0.3), var(--us-shadow-md);
     cursor: pointer;
-    transition: rotate var(--uv-spring-bouncy-duration) var(--uv-spring-bouncy);
+    transition: rotate var(--us-spring-bouncy-duration) var(--us-spring-bouncy);
 
     &::before, &::after {
       content: "";
@@ -1552,8 +1552,8 @@
     padding: 0;
     border: 1px solid var(--ui-border);
     border-radius: 50%;
-    background: var(--uv-raised);
-    box-shadow: var(--uv-inset), var(--uv-shadow-sm);
+    background: var(--us-raised);
+    box-shadow: var(--us-inset), var(--us-shadow-sm);
     color: var(--ui-foreground);
     font-size: 1rem;
     cursor: pointer;
@@ -1561,7 +1561,7 @@
     transform: rotate(var(--angle)) translateX(0) rotate(calc(var(--angle) * -1)) scale(0.4);
     opacity: 0;
     pointer-events: none;
-    transition: transform var(--uv-spring-bouncy-duration) var(--uv-spring-bouncy), opacity 150ms ease;
+    transition: transform var(--us-spring-bouncy-duration) var(--us-spring-bouncy), opacity 150ms ease;
     transition-delay: calc((3 - var(--i, 0)) * 25ms);
 
     &:hover {

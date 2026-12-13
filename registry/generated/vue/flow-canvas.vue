@@ -2,7 +2,7 @@
 // Generated from registry/flow-canvas/flow-canvas.spec.mjs: edit the spec, then run `pnpm generate`.
 // A node editor like React Flow: pan and zoom an infinite canvas, drag and box-select nodes, drag from a handle to connect them, with bezier, step and straight edges, a minimap and controls.
 import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
-import { createFlowCanvas, type FlowNode, type FlowEdge } from '@uiverse/core/flow-canvas'
+import { createFlowCanvas, type FlowNode, type FlowEdge } from '@uispace/core/flow-canvas'
 
 // Vue turns a missing boolean into false; undefined keeps the controller's default.
 const props = withDefaults(defineProps<{ nodes: FlowNode[]; edges: FlowEdge[]; fitView?: boolean; background?: 'dots' | 'lines' | 'none'; gap?: number; snapToGrid?: boolean; minimap?: boolean; controls?: boolean; connectionType?: 'bezier' | 'smoothstep' | 'step' | 'straight'; panOnScroll?: boolean; minZoom?: number; maxZoom?: number }>(), { fitView: undefined, snapToGrid: undefined, minimap: undefined, controls: undefined, panOnScroll: undefined })

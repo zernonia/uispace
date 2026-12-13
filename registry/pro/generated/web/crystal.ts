@@ -1,8 +1,8 @@
 // Generated from registry/pro/crystal/crystal.spec.mjs: edit the spec, then run `pnpm generate`.
 // A faceted gem splitting light into the theme colours inside a cage of glowing edges.
-// <uv-crystal>: set `colors`, `speed` as properties, listen for  (the event's detail); children fill the content.
-import { createCrystal } from '@uiverse/pro/crystal'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-crystal>: set `colors`, `speed` as properties, listen for  (the event's detail); children fill the content.
+import { createCrystal } from '@uispace/pro/crystal'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 
 export class CrystalElement extends HTMLElement {
 
@@ -73,6 +73,6 @@ export class CrystalElement extends HTMLElement {
   }
 }
 
-export function defineCrystal(tag = 'uv-crystal') {
+export function defineCrystal(tag = 'us-crystal') {
   if (!customElements.get(tag)) customElements.define(tag, CrystalElement)
 }

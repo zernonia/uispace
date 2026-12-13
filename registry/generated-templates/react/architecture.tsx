@@ -1,19 +1,19 @@
 import type { CSSProperties } from 'react'
-import { Navbar } from './components/uiverse/navbar'
-import { HeroCentered } from './components/uiverse/hero-centered'
-import { CaseStudy } from './components/uiverse/case-study'
-import { FeaturesList } from './components/uiverse/features-list'
-import { TeamMembers } from './components/uiverse/team-members'
-import { CareersList } from './components/uiverse/careers-list'
-import { ContactSplit } from './components/uiverse/contact-split'
-import { FooterColumns } from './components/uiverse/footer-columns'
-import { Topography } from './components/uiverse/topography'
+import { Navbar } from './components/uispace/navbar'
+import { HeroCentered } from './components/uispace/hero-centered'
+import { CaseStudy } from './components/uispace/case-study'
+import { FeaturesList } from './components/uispace/features-list'
+import { TeamMembers } from './components/uispace/team-members'
+import { CareersList } from './components/uispace/careers-list'
+import { ContactSplit } from './components/uispace/contact-split'
+import { FooterColumns } from './components/uispace/footer-columns'
+import { Topography } from './components/uispace/topography'
 import { footer, nav, people, principles, results, roles, ways, theme } from './content'
 
 // Architecture practice: Form & Field, architects in timber: a quiet grey serif page over moving contour lines, a project whose numbers count up, principles that open on hover, the people, open roles and a contact half.
 export function ArchitecturePage() {
   return (
-    <main data-template="architecture" data-uv-scheme="light" data-template-look="guides" style={theme as CSSProperties}>
+    <main data-template="architecture" data-us-scheme="light" data-template-look="guides" style={theme as CSSProperties}>
       <div data-slot="template-section"><Navbar brand={'Form & Field'} links={nav} value={'projects'} cta={'Start a project'} /></div>
       <div data-slot="template-section" data-backdrop="topography">
         <Topography speed={0.4} />

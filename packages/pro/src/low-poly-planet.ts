@@ -1,7 +1,7 @@
 // Low-poly planet: a faceted little world with seas, land and snowy peaks, a drifting cloud
 // layer and a glowing atmosphere. The pointer turns it; holding down spins it faster.
 import { IcosahedronGeometry, Mesh, Group, BackSide, AdditiveBlending } from 'three'
-import { threeEffect, material, type ThreeEffectOptions } from '@uiverse/scenes/three/effect'
+import { threeEffect, material, type ThreeEffectOptions } from '@uispace/scenes/three/effect'
 
 const SURFACE_VERTEX = /* glsl */ `
 flat varying float vHeight;

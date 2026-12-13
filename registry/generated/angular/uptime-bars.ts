@@ -3,10 +3,10 @@
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { createUptimeBars, type Service } from '@uiverse/core/uptime-bars'
+import { createUptimeBars, type Service } from '@uispace/core/uptime-bars'
 
 @Component({
-  selector: 'uv-uptime-bars',
+  selector: 'us-uptime-bars',
   imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `

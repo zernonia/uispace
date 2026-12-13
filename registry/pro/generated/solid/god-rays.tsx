@@ -2,7 +2,7 @@
 // Shafts of light breaking through a drifting canopy with dust in the beams; the pointer moves the light.
 import { createEffect, createSignal, onSettled } from 'solid-js'
 import type { JSX } from '@solidjs/web'
-import { createGodRays } from '@uiverse/pro/god-rays'
+import { createGodRays } from '@uispace/pro/god-rays'
 
 export interface GodRaysProps {
   colors?: string[]

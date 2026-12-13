@@ -1,7 +1,7 @@
 // The component spec format: one framework-neutral description per component,
 // turned into React, Vue, Svelte, Solid, Angular and Web Components files by scripts/generate.mjs.
 //
-// A spec names its core controller (all behaviour lives in @uiverse/core), its props and
+// A spec names its core controller (all behaviour lives in @uispace/core), its props and
 // events, and a template built from the helpers below. Template expressions are plain
 // JavaScript that may read `state` (the controller's current snapshot), call `controller`
 // methods, and use loop variables.
@@ -19,7 +19,7 @@ export const text = (expr) => ({ t: 'text', expr })
 export const each = (item, list, key, body) => ({ t: 'each', item, list, key, body })
 export const when = (cond, then, otherwise = []) => ({ t: 'if', cond, then: [].concat(then), else: [].concat(otherwise) })
 export const slot = (name, arg, fallback = []) => ({ t: 'slot', name, arg, fallback: [].concat(fallback) })
-/** Another uiverse component inside this one: `use(AreaChartSpec, { ':data': 'state.rows' })`. */
+/** Another uispace component inside this one: `use(AreaChartSpec, { ':data': 'state.rows' })`. */
 export const use = (component, props = {}) => ({ t: 'use', component, props })
 
 /**

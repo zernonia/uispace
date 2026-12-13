@@ -1,11 +1,11 @@
 /* Flow canvas: a node editor in the spirit of React Flow. The pane, its background and the
    viewport layer (moved by --vx, --vy and scaled by --vz from the controller), nodes and their
    handles, edges and labels, the selection box, controls and minimap. */
-@layer uiverse {
+@layer uispace {
   [data-slot="flow-canvas"] {
-    --flow-edge: color-mix(in oklab, var(--ui-foreground) 34%, var(--uv-raised));
+    --flow-edge: color-mix(in oklab, var(--ui-foreground) 34%, var(--us-raised));
     --flow-edge-selected: var(--ui-primary);
-    --flow-node: var(--uv-raised);
+    --flow-node: var(--us-raised);
     position: relative;
     box-sizing: border-box;
     width: 100%;
@@ -29,7 +29,7 @@
     }
 
     &:focus-visible {
-      outline: 2px solid var(--uv-focus, var(--ui-primary));
+      outline: 2px solid var(--us-focus, var(--ui-primary));
       outline-offset: 2px;
     }
 
@@ -117,22 +117,22 @@
 
     [data-animated] > & {
       stroke-dasharray: 6 5;
-      animation: uv-flow-dash 600ms linear infinite;
+      animation: us-flow-dash 600ms linear infinite;
     }
 
     [data-fresh] > & {
       stroke-dasharray: 2400;
-      animation: uv-flow-draw 650ms cubic-bezier(0.22, 1, 0.36, 1) both;
+      animation: us-flow-draw 650ms cubic-bezier(0.22, 1, 0.36, 1) both;
     }
   }
 
-  @keyframes uv-flow-dash {
+  @keyframes us-flow-dash {
     to {
       stroke-dashoffset: -11;
     }
   }
 
-  @keyframes uv-flow-draw {
+  @keyframes us-flow-draw {
     from {
       stroke-dashoffset: 2400;
     }
@@ -159,7 +159,7 @@
     stroke: color-mix(in oklab, var(--ui-primary) 70%, var(--ui-foreground));
     stroke-width: 2;
     stroke-dasharray: 5 5;
-    animation: uv-flow-dash 500ms linear infinite;
+    animation: us-flow-dash 500ms linear infinite;
 
     &[data-valid] {
       stroke: var(--ui-primary);
@@ -188,7 +188,7 @@
     font-size: 0.6875rem;
     font-weight: 500;
     white-space: nowrap;
-    animation: uv-flow-pop 320ms var(--uv-spring-bouncy) both;
+    animation: us-flow-pop 320ms var(--us-spring-bouncy) both;
 
     &[data-selected] {
       border-color: var(--ui-primary);
@@ -196,7 +196,7 @@
     }
   }
 
-  @keyframes uv-flow-pop {
+  @keyframes us-flow-pop {
     from {
       opacity: 0;
       scale: 0.7;
@@ -223,14 +223,14 @@
     border: 1px solid var(--ui-border);
     border-radius: 12px;
     background: var(--flow-node);
-    box-shadow: var(--uv-inset), var(--uv-shadow-sm);
+    box-shadow: var(--us-inset), var(--us-shadow-sm);
     color: var(--ui-foreground);
     white-space: nowrap;
     translate: var(--nx) var(--ny);
     cursor: grab;
     outline: none;
-    transition: box-shadow 200ms ease, border-color 200ms ease, scale 260ms var(--uv-spring-bouncy);
-    animation: uv-flow-pop 420ms var(--uv-spring-bouncy) calc(var(--i, 0) * 40ms) both;
+    transition: box-shadow 200ms ease, border-color 200ms ease, scale 260ms var(--us-spring-bouncy);
+    animation: us-flow-pop 420ms var(--us-spring-bouncy) calc(var(--i, 0) * 40ms) both;
 
     &:hover {
       border-color: color-mix(in oklab, var(--ui-foreground) 25%, var(--ui-border));
@@ -238,17 +238,17 @@
 
     &[data-selected] {
       border-color: var(--ui-primary);
-      box-shadow: 0 0 0 3px color-mix(in oklab, var(--ui-primary) 22%, transparent), var(--uv-shadow-md);
+      box-shadow: 0 0 0 3px color-mix(in oklab, var(--ui-primary) 22%, transparent), var(--us-shadow-md);
     }
 
     &:focus-visible {
-      box-shadow: 0 0 0 2px var(--uv-focus, var(--ui-primary));
+      box-shadow: 0 0 0 2px var(--us-focus, var(--ui-primary));
     }
 
     [data-dragging="node"] &[data-selected] {
       scale: 1.03;
       cursor: grabbing;
-      box-shadow: 0 0 0 3px color-mix(in oklab, var(--ui-primary) 22%, transparent), var(--uv-shadow-lg, var(--uv-shadow-md));
+      box-shadow: 0 0 0 3px color-mix(in oklab, var(--ui-primary) 22%, transparent), var(--us-shadow-lg, var(--us-shadow-md));
     }
 
     [data-locked] & {
@@ -302,7 +302,7 @@
     background: color-mix(in oklab, var(--ui-foreground) 45%, var(--flow-node));
     translate: -50% -50%;
     cursor: crosshair;
-    transition: scale 200ms var(--uv-spring-bouncy), background 160ms ease;
+    transition: scale 200ms var(--us-spring-bouncy), background 160ms ease;
 
     /* A bigger, invisible hit area. */
     &::after {
@@ -357,8 +357,8 @@
     padding: 3px;
     border: 1px solid var(--ui-border);
     border-radius: 12px;
-    background: var(--uv-raised);
-    box-shadow: var(--uv-inset), var(--uv-shadow-md);
+    background: var(--us-raised);
+    box-shadow: var(--us-inset), var(--us-shadow-md);
     cursor: default;
   }
 
@@ -372,7 +372,7 @@
     background: none;
     color: var(--ui-foreground);
     cursor: pointer;
-    transition: background 140ms ease, scale 200ms var(--uv-spring-bouncy);
+    transition: background 140ms ease, scale 200ms var(--us-spring-bouncy);
 
     &:hover:not(:disabled) {
       background: var(--ui-muted);
@@ -388,12 +388,12 @@
     }
 
     &[aria-pressed="true"] {
-      background: var(--uv-selected-bg);
-      color: var(--uv-primary-ink);
+      background: var(--us-selected-bg);
+      color: var(--us-primary-ink);
     }
 
     &:focus-visible {
-      outline: 2px solid var(--uv-focus, var(--ui-primary));
+      outline: 2px solid var(--us-focus, var(--ui-primary));
       outline-offset: -2px;
     }
 
@@ -409,7 +409,7 @@
   }
 
   [data-slot="flow-canvas-shackle"] {
-    transition: translate 240ms var(--uv-spring-bouncy);
+    transition: translate 240ms var(--us-spring-bouncy);
 
     [aria-pressed="false"] > svg > & {
       translate: 0 -2.5px;
@@ -435,8 +435,8 @@
     overflow: hidden;
     border: 1px solid var(--ui-border);
     border-radius: 12px;
-    background: var(--uv-raised);
-    box-shadow: var(--uv-inset), var(--uv-shadow-md);
+    background: var(--us-raised);
+    box-shadow: var(--us-inset), var(--us-shadow-md);
     cursor: pointer;
 
     & svg {
@@ -447,7 +447,7 @@
   }
 
   [data-slot="flow-canvas-minimap-node"] {
-    fill: color-mix(in oklab, var(--c, var(--ui-foreground)) 35%, var(--uv-raised));
+    fill: color-mix(in oklab, var(--c, var(--ui-foreground)) 35%, var(--us-raised));
 
     &[data-selected] {
       fill: var(--ui-primary);

@@ -5,7 +5,7 @@ import { log } from '../../components/web/log'
 export function mount(root: HTMLElement) {
   defineEditable()
 
-  const el = document.createElement('uv-editable') as EditableElement
+  const el = document.createElement('us-editable') as EditableElement
   const apply = () => {
     el.value = 'Untitled project'
   }

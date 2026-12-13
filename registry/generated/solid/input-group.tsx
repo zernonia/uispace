@@ -2,7 +2,7 @@
 // A text field with addons inside its border: an icon, a prefix like https://, a unit or a button.
 import { createEffect, createSignal, onSettled } from 'solid-js'
 import type { JSX } from '@solidjs/web'
-import { createInputGroup } from '@uiverse/core/input-group'
+import { createInputGroup } from '@uispace/core/input-group'
 
 export interface InputGroupProps {
   value?: string

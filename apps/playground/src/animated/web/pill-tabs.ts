@@ -6,7 +6,7 @@ import { tabs } from '../items'
 export function mount(root: HTMLElement) {
   definePillTabs()
 
-  const el = document.createElement('uv-pill-tabs') as PillTabsElement
+  const el = document.createElement('us-pill-tabs') as PillTabsElement
   const apply = () => {
     el.items = tabs
   }

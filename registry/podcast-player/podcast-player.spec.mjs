@@ -7,7 +7,7 @@ export default defineComponent({
   slug: 'podcast-player',
   block: 'Media',
   description: 'A podcast player: the episode playing with its art and player, and the episodes to pick from.',
-  controller: { create: 'createPodcastPlayer', from: '@uiverse/core/blocks/podcast-player', types: ['PlayerEpisode'] },
+  controller: { create: 'createPodcastPlayer', from: '@uispace/core/blocks/podcast-player', types: ['PlayerEpisode'] },
   props: [
     { name: 'heading', type: 'string', sync: 'setHeading', optional: true },
     { name: 'subheading', type: 'string', sync: 'setSubheading', optional: true },

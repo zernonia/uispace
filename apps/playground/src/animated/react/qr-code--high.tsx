@@ -4,11 +4,11 @@ import { useState } from 'react'
 import { QrCode } from '@registry/react/qr-code'
 
 export function Example() {
-  const [value, setValue] = useState('https://uiverse.zernonia.workers.dev')
+  const [value, setValue] = useState('https://uispace.dev')
   return (
     <div data-slot="stack">
       <QrCode value={value} level={'H'} />
-      <div data-slot="controls"><button type="button" onClick={() => setValue(value.endsWith('/components/') ? 'https://uiverse.zernonia.workers.dev' : 'https://uiverse.zernonia.workers.dev/components/')}>Change link</button></div>
+      <div data-slot="controls"><button type="button" onClick={() => setValue(value.endsWith('/components/') ? 'https://uispace.dev' : 'https://uispace.dev/components/')}>Change link</button></div>
     </div>
   )
 }

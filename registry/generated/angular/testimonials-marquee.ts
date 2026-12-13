@@ -3,10 +3,10 @@
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { createTestimonialsMarquee, type Testimonial } from '@uiverse/core/blocks/testimonials-marquee'
+import { createTestimonialsMarquee, type Testimonial } from '@uispace/core/blocks/testimonials-marquee'
 
 @Component({
-  selector: 'uv-testimonials-marquee',
+  selector: 'us-testimonials-marquee',
   imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `

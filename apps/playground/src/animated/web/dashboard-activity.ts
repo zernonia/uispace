@@ -5,7 +5,7 @@ import { activityFeed, incomingActivity } from '../items'
 export function mount(root: HTMLElement) {
   defineDashboardActivity()
 
-  const el = document.createElement('uv-dashboard-activity') as DashboardActivityElement
+  const el = document.createElement('us-dashboard-activity') as DashboardActivityElement
   const apply = () => {
     el.items = activityFeed
     el.incoming = incomingActivity

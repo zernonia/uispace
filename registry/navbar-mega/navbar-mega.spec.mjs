@@ -5,7 +5,7 @@ export default defineComponent({
   slug: 'navbar-mega',
   block: 'Navbar',
   description: 'A navigation bar whose menus share one panel: moving between them slides the content and resizes the panel; on narrow screens it folds into a menu button.',
-  controller: { create: 'createNavbarMega', from: '@uiverse/core/blocks/navbar-mega', types: ['MegaMenu'] },
+  controller: { create: 'createNavbarMega', from: '@uispace/core/blocks/navbar-mega', types: ['MegaMenu'] },
   props: [
     { name: 'brand', type: 'string', sync: 'setBrand' },
     { name: 'menus', type: 'MegaMenu[]', sync: 'setMenus' },
@@ -46,5 +46,5 @@ export default defineComponent({
     ])),
     el('div', { 'data-slot': 'navbar-mega-page', 'aria-hidden': 'true' }, [el('i'), el('i'), el('i')]),
   ]),
-  demo: { imports: ['megaMenus'], props: { brand: "'uiverse'", menus: 'megaMenus', links: "['Pricing', 'Blog']", cta: "'Get started'" }, events: { navigate: '`Go to ${e.id}`' } },
+  demo: { imports: ['megaMenus'], props: { brand: "'uispace'", menus: 'megaMenus', links: "['Pricing', 'Blog']", cta: "'Get started'" }, events: { navigate: '`Go to ${e.id}`' } },
 })

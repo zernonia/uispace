@@ -4,7 +4,7 @@ import { defineToriiDusk, type ToriiDuskElement } from '@registry-pro/web/torii-
 export function mount(root: HTMLElement) {
   defineToriiDusk()
 
-  const el = document.createElement('uv-torii-dusk') as ToriiDuskElement
+  const el = document.createElement('us-torii-dusk') as ToriiDuskElement
   el.innerHTML = "<strong class=\"pro-label\">Walk around the gate</strong>"
   const apply = () => {
     // no props

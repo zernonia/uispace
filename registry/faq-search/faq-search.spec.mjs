@@ -5,7 +5,7 @@ export default defineComponent({
   slug: 'faq-search',
   block: 'FAQ',
   description: 'Questions with a search field: typing filters them and marks the words that matched; answers ease open and shut.',
-  controller: { create: 'createFaqSearch', from: '@uiverse/core/blocks/faq-search', types: ['FaqEntry'] },
+  controller: { create: 'createFaqSearch', from: '@uispace/core/blocks/faq-search', types: ['FaqEntry'] },
   props: [
     { name: 'title', type: 'string', sync: 'setTitle' },
     { name: 'subtitle', type: 'string', sync: 'setSubtitle', optional: true },

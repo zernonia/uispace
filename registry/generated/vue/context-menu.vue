@@ -2,7 +2,7 @@
 // Generated from registry/context-menu/context-menu.spec.mjs: edit the spec, then run `pnpm generate`.
 // Right-click, long-press or Shift+F10 on an area for a menu at the pointer; arrows, Enter and Escape work.
 import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
-import { createContextMenu, type MenuEntry } from '@uiverse/core/context-menu'
+import { createContextMenu, type MenuEntry } from '@uispace/core/context-menu'
 
 const props = defineProps<{ items: MenuEntry[] }>()
 const emit = defineEmits<{ select: [event: { item: MenuEntry }] }>()

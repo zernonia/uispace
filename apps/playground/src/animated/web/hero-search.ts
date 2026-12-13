@@ -5,7 +5,7 @@ import { log } from '../../components/web/log'
 export function mount(root: HTMLElement) {
   defineHeroSearch()
 
-  const el = document.createElement('uv-hero-search') as HeroSearchElement
+  const el = document.createElement('us-hero-search') as HeroSearchElement
   const apply = () => {
     el.heading = 'Find the component you’re picturing'
     el.subheading = 'Search 240 motion-first components, blocks and templates by what they do, not what they’re called.'

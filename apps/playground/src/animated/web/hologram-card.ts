@@ -4,7 +4,7 @@ import { defineHologramCard, type HologramCardElement } from '@registry-pro/web/
 export function mount(root: HTMLElement) {
   defineHologramCard()
 
-  const el = document.createElement('uv-hologram-card') as HologramCardElement
+  const el = document.createElement('us-hologram-card') as HologramCardElement
   el.innerHTML = "<strong class=\"pro-label\">Tilt the card</strong>"
   const apply = () => {
     // no props

@@ -5,7 +5,7 @@ export default defineComponent({
   slug: 'sortable-list',
   description: 'Drag a row by its handle; the others slide aside, and everything springs into its new place. Alt+Arrow moves a row too.',
   // flush: after reordering, the rows are measured in their new places.
-  controller: { create: 'createSortableList', from: '@uiverse/core/sortable-list', types: ['SortableItem'], flush: true },
+  controller: { create: 'createSortableList', from: '@uispace/core/sortable-list', types: ['SortableItem'], flush: true },
   props: [{ name: 'items', type: 'SortableItem[]', sync: 'setItems' }],
   events: [{ name: 'reorder', type: '{ items: SortableItem[]; item: SortableItem; from: number; to: number }', option: 'onReorder' }],
   slots: [],

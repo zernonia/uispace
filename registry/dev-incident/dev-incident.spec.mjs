@@ -10,7 +10,7 @@ export default defineComponent({
   slug: 'dev-incident',
   block: 'Developer',
   description: 'An incident in progress: status and stage, responders, and a timeline; Post update moves it on until it is resolved.',
-  controller: { create: 'createDevIncident', from: '@uiverse/core/blocks/dev-incident', types: ['Step', 'LogLine', 'Avatar'] },
+  controller: { create: 'createDevIncident', from: '@uispace/core/blocks/dev-incident', types: ['Step', 'LogLine', 'Avatar'] },
   props: [
     { name: 'heading', type: 'string', sync: 'setHeading', optional: true },
     { name: 'subheading', type: 'string', sync: 'setSubheading', optional: true },

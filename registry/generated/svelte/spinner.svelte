@@ -2,7 +2,7 @@
   // Generated from registry/spinner/spinner.spec.mjs: edit the spec, then run `pnpm generate`.
   // A loading indicator, announced to screen readers by its label.
   import { onMount, untrack } from 'svelte'
-  import { createSpinner } from '@uiverse/core/spinner'
+  import { createSpinner } from '@uispace/core/spinner'
 
   let { size, label }: {
     size?: 'sm' | 'md' | 'lg'

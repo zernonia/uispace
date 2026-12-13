@@ -16,7 +16,7 @@ import { footer, platforms, reviews, screens, story, theme } from '../template-c
 export function Example() {
   return (
     <div data-slot="template-page">
-      <main data-template="weather-app" data-uv-scheme="dark" style={theme as CSSProperties}>
+      <main data-template="weather-app" data-us-scheme="dark" style={theme as CSSProperties}>
         <div data-slot="template-section"><Navbar brand={'Nimbus'} links={[{ id: 'app', label: 'App' }, { id: 'plus', label: 'Nimbus+' }, { id: 'data', label: 'Our data' }]} value={'app'} cta={'Get Nimbus'} /></div>
         <div data-slot="template-section" data-backdrop="rain-glass">
           <RainGlass />

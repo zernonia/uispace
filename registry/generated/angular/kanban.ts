@@ -3,10 +3,10 @@
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { createKanban, type KanbanColumn, type KanbanCard } from '@uiverse/core/kanban'
+import { createKanban, type KanbanColumn, type KanbanCard } from '@uispace/core/kanban'
 
 @Component({
-  selector: 'uv-kanban',
+  selector: 'us-kanban',
   imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `

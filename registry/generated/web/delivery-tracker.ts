@@ -1,8 +1,8 @@
 // Generated from registry/delivery-tracker/delivery-tracker.spec.mjs: edit the spec, then run `pnpm generate`.
 // An order on its way: play the courier’s trip on the route map while the panel shows the order’s steps, the courier and what is in the bag, and marks it delivered when they arrive.
-// <uv-delivery-tracker>: set `heading`, `subheading`, `route`, `stops`, `order` as properties, listen for "delivered" (the event's detail).
-import { createDeliveryTracker, type MapRoute, type MapMarker, type DeliveryOrder } from '@uiverse/core/blocks/delivery-tracker'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-delivery-tracker>: set `heading`, `subheading`, `route`, `stops`, `order` as properties, listen for "delivered" (the event's detail).
+import { createDeliveryTracker, type MapRoute, type MapMarker, type DeliveryOrder } from '@uispace/core/blocks/delivery-tracker'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 import { defineRouteMap } from './route-map'
 import { defineSteps } from './steps'
 import { defineDataList } from './data-list'
@@ -91,7 +91,7 @@ export class DeliveryTrackerElement extends HTMLElement {
     n7.setAttribute('data-slot', "delivery-tracker-grid")
     const n8 = document.createElement('div')
     n8.setAttribute('data-slot', "delivery-tracker-map")
-    const n9 = document.createElement('uv-route-map') as any
+    const n9 = document.createElement('us-route-map') as any
     n9.addEventListener('arrive', (ev: Event) => { const $event = (ev as CustomEvent).detail; controller.arrive() })
     n8.append(n9)
     n7.append(n8)
@@ -117,7 +117,7 @@ export class DeliveryTrackerElement extends HTMLElement {
     n17.append(n18)
     n14.append(n17)
     n10.append(n14)
-    const n19 = document.createElement('uv-steps') as any
+    const n19 = document.createElement('us-steps') as any
     n10.append(n19)
     const n20 = document.createElement('div')
     n20.setAttribute('data-slot', "delivery-tracker-courier")
@@ -161,7 +161,7 @@ export class DeliveryTrackerElement extends HTMLElement {
     n34.append(n35)
     n30.append(n34)
     n10.append(n30)
-    const n36 = document.createElement('uv-data-list') as any
+    const n36 = document.createElement('us-data-list') as any
     n10.append(n36)
     const n37 = document.createElement('p')
     n37.setAttribute('data-slot', "delivery-tracker-total")
@@ -210,6 +210,6 @@ export class DeliveryTrackerElement extends HTMLElement {
   }
 }
 
-export function defineDeliveryTracker(tag = 'uv-delivery-tracker') {
+export function defineDeliveryTracker(tag = 'us-delivery-tracker') {
   if (!customElements.get(tag)) customElements.define(tag, DeliveryTrackerElement)
 }

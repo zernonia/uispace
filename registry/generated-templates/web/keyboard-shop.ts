@@ -1,12 +1,12 @@
-import { defineNavbarMega } from './components/uiverse/navbar-mega'
-import { defineHeroSplit } from './components/uiverse/hero-split'
-import { defineProductGrid } from './components/uiverse/product-grid'
-import { defineFeaturesCompare } from './components/uiverse/features-compare'
-import { defineReviewsSummary } from './components/uiverse/reviews-summary'
-import { defineCheckoutSummary } from './components/uiverse/checkout-summary'
-import { defineFooterNewsletter } from './components/uiverse/footer-newsletter'
-import { defineKeycaps } from './components/uiverse-pro/keycaps'
-import { defineNeonGrid } from './components/uiverse/neon-grid'
+import { defineNavbarMega } from './components/uispace/navbar-mega'
+import { defineHeroSplit } from './components/uispace/hero-split'
+import { defineProductGrid } from './components/uispace/product-grid'
+import { defineFeaturesCompare } from './components/uispace/features-compare'
+import { defineReviewsSummary } from './components/uispace/reviews-summary'
+import { defineCheckoutSummary } from './components/uispace/checkout-summary'
+import { defineFooterNewsletter } from './components/uispace/footer-newsletter'
+import { defineKeycaps } from './components/uispace-pro/keycaps'
+import { defineNeonGrid } from './components/uispace/neon-grid'
 import { boards, cart, footer, menus, points, reviews, shipping, versus, themeStyle } from './content'
 
 // Keyboard shop: Keystroke, mechanical keyboards: keycaps tumbling behind a split hero, a mega menu, the shop grid, a comparison, reviews and a one-screen checkout, on a neon grid at the end.
@@ -24,7 +24,7 @@ const section = (el: HTMLElement, scene?: HTMLElement, name?: string) => {
 export function mountKeyboardShopPage(root: HTMLElement) {
   const main = document.createElement('main')
   main.dataset.template = 'keyboard-shop'
-  main.dataset.uvScheme = 'dark'
+  main.dataset.usScheme = 'dark'
   main.setAttribute('style', themeStyle)
   defineNavbarMega()
   defineHeroSplit()
@@ -35,42 +35,42 @@ export function mountKeyboardShopPage(root: HTMLElement) {
   defineFooterNewsletter()
   defineKeycaps()
   defineNeonGrid()
-  const b0 = document.createElement('uv-navbar-mega')
+  const b0 = document.createElement('us-navbar-mega')
   Object.assign(b0, { brand: 'keystroke' })
   Object.assign(b0, { menus: menus })
   Object.assign(b0, { links: ['Sound tests', 'Build guide'] })
   Object.assign(b0, { cta: 'Shop boards' })
-  const b1 = document.createElement('uv-hero-split')
+  const b1 = document.createElement('us-hero-split')
   Object.assign(b1, { title: 'Type on something you love' })
   Object.assign(b1, { subtitle: 'Gasket-mounted aluminium boards with hot-swap sockets, thick PBT caps and a sound you will want to record.' })
   Object.assign(b1, { points: points })
   Object.assign(b1, { cta: 'Shop the K65' })
-  const s1 = document.createElement('uv-keycaps')
+  const s1 = document.createElement('us-keycaps')
   Object.assign(s1, { speed: 0.6 })
-  const b2 = document.createElement('uv-product-grid')
+  const b2 = document.createElement('us-product-grid')
   Object.assign(b2, { heading: 'Boards and parts' })
   Object.assign(b2, { subheading: 'Build it, swap it, make it yours.' })
   Object.assign(b2, { items: boards })
-  const b3 = document.createElement('uv-features-compare')
+  const b3 = document.createElement('us-features-compare')
   Object.assign(b3, { heading: 'Not your office keyboard' })
   Object.assign(b3, { subheading: 'What changes when it is made to last.' })
   Object.assign(b3, { us: 'Keystroke' })
   Object.assign(b3, { them: 'Typical boards' })
   Object.assign(b3, { rows: versus })
-  const b4 = document.createElement('uv-reviews-summary')
+  const b4 = document.createElement('us-reviews-summary')
   Object.assign(b4, { reviews: reviews })
   Object.assign(b4, { heading: 'Typists say' })
-  const b5 = document.createElement('uv-checkout-summary')
+  const b5 = document.createElement('us-checkout-summary')
   Object.assign(b5, { lines: cart })
   Object.assign(b5, { deliveries: shipping })
   Object.assign(b5, { currency: 'USD' })
   Object.assign(b5, { tax: 0 })
-  const b6 = document.createElement('uv-footer-newsletter')
+  const b6 = document.createElement('us-footer-newsletter')
   Object.assign(b6, { brand: 'keystroke' })
   Object.assign(b6, { tagline: 'Keyboards worth the noise.' })
   Object.assign(b6, { columns: footer })
   Object.assign(b6, { note: 'Built in Portland' })
-  const s6 = document.createElement('uv-neon-grid')
+  const s6 = document.createElement('us-neon-grid')
 
   main.append(section(b0), section(b1, s1, 'keycaps'), section(b2), section(b3), section(b4), section(b5), section(b6, s6, 'neon-grid'))
   root.append(main)

@@ -15,7 +15,7 @@
 </script>
 
 <div data-slot="template-page">
-  <main data-template="music-app" data-uv-scheme="dark" style={themeStyle}>
+  <main data-template="music-app" data-us-scheme="dark" style={themeStyle}>
     <div data-slot="template-section"><Navbar brand={'Wavelength'} links={[{ id: 'listen', label: 'Listen' }, { id: 'sessions', label: 'Sessions' }, { id: 'pricing', label: 'Pricing' }]} value={'listen'} cta={'Get the app'} /></div>
     <div data-slot="template-section" data-backdrop="sound-sphere">
       <SoundSphere speed={0.8} />

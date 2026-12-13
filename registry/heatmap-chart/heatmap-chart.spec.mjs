@@ -4,7 +4,7 @@ export default defineComponent({
   name: 'HeatmapChart',
   slug: 'heatmap-chart',
   description: 'Days as a grid of weeks shaded by value, like a contribution graph: columns ripple in, and the day under the pointer or the arrow keys shows its date and value.',
-  controller: { create: 'createHeatmapChart', from: '@uiverse/core/heatmap-chart', types: ['HeatDatum'] },
+  controller: { create: 'createHeatmapChart', from: '@uispace/core/heatmap-chart', types: ['HeatDatum'] },
   props: [
     // One entry per day: an ISO date and a value. Missing days count as zero.
     { name: 'data', type: 'HeatDatum[]', sync: 'setData' },

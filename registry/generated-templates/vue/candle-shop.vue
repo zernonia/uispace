@@ -1,18 +1,18 @@
 <script setup lang="ts">
 // Candle shop: Hearth, hand-poured candles: a warm dark page that opens on real flames, a shop grid, the story of the wax and the refills, reviews and a footer under drifting lanterns.
-import Navbar from './components/uiverse/navbar.vue'
-import HeroCentered from './components/uiverse/hero-centered.vue'
-import ProductGrid from './components/uiverse/product-grid.vue'
-import FeaturesAlternating from './components/uiverse/features-alternating.vue'
-import ReviewsSummary from './components/uiverse/reviews-summary.vue'
-import FooterNewsletter from './components/uiverse/footer-newsletter.vue'
-import Flames from './components/uiverse-pro/flames.vue'
-import Lanterns from './components/uiverse/lanterns.vue'
+import Navbar from './components/uispace/navbar.vue'
+import HeroCentered from './components/uispace/hero-centered.vue'
+import ProductGrid from './components/uispace/product-grid.vue'
+import FeaturesAlternating from './components/uispace/features-alternating.vue'
+import ReviewsSummary from './components/uispace/reviews-summary.vue'
+import FooterNewsletter from './components/uispace/footer-newsletter.vue'
+import Flames from './components/uispace-pro/flames.vue'
+import Lanterns from './components/uispace/lanterns.vue'
 import { candles, footer, nav, reviews, story, theme } from './content'
 </script>
 
 <template>
-  <main data-template="candle-shop" data-uv-scheme="dark" :style="theme">
+  <main data-template="candle-shop" data-us-scheme="dark" :style="theme">
     <div data-slot="template-section"><Navbar :brand="'Hearth'" :links="nav" :value="'shop'" :cta="'Shop candles'" /></div>
     <div data-slot="template-section" data-backdrop="flames">
       <Flames :speed="0.7" />

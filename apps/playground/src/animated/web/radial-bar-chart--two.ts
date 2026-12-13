@@ -5,7 +5,7 @@ import { goals, shuffleGoals } from '../items'
 export function mount(root: HTMLElement) {
   defineRadialBarChart()
   let data = goals.slice(0, 2)
-  const el = document.createElement('uv-radial-bar-chart') as RadialBarChartElement
+  const el = document.createElement('us-radial-bar-chart') as RadialBarChartElement
   const apply = () => {
     el.data = data
     el.label = 'On track'

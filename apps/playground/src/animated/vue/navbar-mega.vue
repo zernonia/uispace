@@ -9,5 +9,5 @@ const log = useLog()
 </script>
 
 <template>
-  <NavbarMega :brand="'uiverse'" :menus="megaMenus" :links="['Pricing', 'Blog']" :cta="'Get started'" @navigate="(e) => log(`Go to ${e.id}`)" />
+  <NavbarMega :brand="'uispace'" :menus="megaMenus" :links="['Pricing', 'Blog']" :cta="'Get started'" @navigate="(e) => log(`Go to ${e.id}`)" />
 </template>

@@ -2,7 +2,7 @@
   // Generated from registry/pro/plasma/plasma.spec.mjs: edit the spec, then run `pnpm generate`.
   // Interfering sine fields in the theme colours; the pointer adds its own wave source.
   import { onMount, untrack, type Snippet } from 'svelte'
-  import { createPlasma } from '@uiverse/pro/plasma'
+  import { createPlasma } from '@uispace/pro/plasma'
 
   let { colors, speed, children }: {
     colors?: string[]

@@ -1,8 +1,8 @@
 // Generated from registry/settings-developer/settings-developer.spec.mjs: edit the spec, then run `pnpm generate`.
 // Developer settings: the API key (rotating it updates the example request), usage on the plan and a first request to copy.
-// <uv-settings-developer>: set `heading`, `subheading`, `apiKey`, `usage`, `endpoint`, `plan` as properties, listen for "rotate" (the event's detail).
-import { createSettingsDeveloper, type Usage } from '@uiverse/core/blocks/settings-developer'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-settings-developer>: set `heading`, `subheading`, `apiKey`, `usage`, `endpoint`, `plan` as properties, listen for "rotate" (the event's detail).
+import { createSettingsDeveloper, type Usage } from '@uispace/core/blocks/settings-developer'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 import { defineApiKey } from './api-key'
 import { defineCodeBlock } from './code-block'
 import { defineUsageMeter } from './usage-meter'
@@ -99,15 +99,15 @@ export class SettingsDeveloperElement extends HTMLElement {
     n7.setAttribute('data-slot', "settings-developer-grid")
     const n8 = document.createElement('div')
     n8.setAttribute('data-slot', "settings-developer-key")
-    const n9 = document.createElement('uv-api-key') as any
+    const n9 = document.createElement('us-api-key') as any
     n9.name = "Production"
     n9.addEventListener('rotate', (ev: Event) => { const $event = (ev as CustomEvent).detail; controller.rotate($event.value) })
     n8.append(n9)
-    const n10 = document.createElement('uv-code-block') as any
+    const n10 = document.createElement('us-code-block') as any
     n10.filename = "request.sh"
     n8.append(n10)
     n7.append(n8)
-    const n11 = document.createElement('uv-usage-meter') as any
+    const n11 = document.createElement('us-usage-meter') as any
     n7.append(n11)
     n0.append(n7)
     const update = () => {
@@ -132,6 +132,6 @@ export class SettingsDeveloperElement extends HTMLElement {
   }
 }
 
-export function defineSettingsDeveloper(tag = 'uv-settings-developer') {
+export function defineSettingsDeveloper(tag = 'us-settings-developer') {
   if (!customElements.get(tag)) customElements.define(tag, SettingsDeveloperElement)
 }

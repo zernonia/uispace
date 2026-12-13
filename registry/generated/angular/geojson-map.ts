@@ -3,10 +3,10 @@
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { createGeojsonMap, type MapFeatureCollection, type MapKind, type LngLat, type MapInstance } from '@uiverse/core/geojson-map'
+import { createGeojsonMap, type MapFeatureCollection, type MapKind, type LngLat, type MapInstance } from '@uispace/core/geojson-map'
 
 @Component({
-  selector: 'uv-geojson-map',
+  selector: 'us-geojson-map',
   imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `

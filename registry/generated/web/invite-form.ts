@@ -1,8 +1,8 @@
 // Generated from registry/invite-form/invite-form.spec.mjs: edit the spec, then run `pnpm generate`.
 // Invite teammates: addresses become chips as you type (bad ones turn red and shake), pick a role, send, and the invites slide into the pending list.
-// <uv-invite-form>: set `roles`, `domain` as properties, listen for "invite" (the event's detail).
-import { createInviteForm } from '@uiverse/core/invite-form'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-invite-form>: set `roles`, `domain` as properties, listen for "invite" (the event's detail).
+import { createInviteForm } from '@uispace/core/invite-form'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 
 export class InviteFormElement extends HTMLElement {
 
@@ -161,6 +161,6 @@ export class InviteFormElement extends HTMLElement {
   }
 }
 
-export function defineInviteForm(tag = 'uv-invite-form') {
+export function defineInviteForm(tag = 'us-invite-form') {
   if (!customElements.get(tag)) customElements.define(tag, InviteFormElement)
 }

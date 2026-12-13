@@ -6,7 +6,7 @@ import { HorizonSun } from '@registry-pro/angular/horizon-sun'
   selector: 'demo-horizon-sun',
   imports: [HorizonSun],
   template: `
-    <uv-horizon-sun><strong class="pro-label">Chase the sunset</strong></uv-horizon-sun>
+    <us-horizon-sun><strong class="pro-label">Chase the sunset</strong></us-horizon-sun>
   `,
 })
 export class Example {

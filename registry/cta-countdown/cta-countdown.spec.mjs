@@ -5,7 +5,7 @@ export default defineComponent({
   slug: 'cta-countdown',
   block: 'CTA',
   description: 'A launch countdown whose digits roll as they change, with a button; when the time comes it turns into a "we’re live" line.',
-  controller: { create: 'createCtaCountdown', from: '@uiverse/core/blocks/cta-countdown', types: [] },
+  controller: { create: 'createCtaCountdown', from: '@uispace/core/blocks/cta-countdown', types: [] },
   props: [
     { name: 'title', type: 'string', sync: 'setTitle' },
     { name: 'subtitle', type: 'string', sync: 'setSubtitle', optional: true },
@@ -34,5 +34,5 @@ export default defineComponent({
       el('button', { type: 'button', 'data-slot': 'button', 'data-variant': 'solid', '@click': 'controller.act()' }, [text('state.button')]),
     ]),
   ]),
-  demo: { props: { title: "'uiverse 2.0 launches soon'", subtitle: "'Forty new blocks and a page builder. Get a reminder when it’s out.'", until: 'Date.now() + 3 * 864e5 + 5 * 36e5 + 17 * 6e4' }, events: { action: "e.live ? 'Open the launch' : 'Reminder set'" } },
+  demo: { props: { title: "'uispace 2.0 launches soon'", subtitle: "'Forty new blocks and a page builder. Get a reminder when it’s out.'", until: 'Date.now() + 3 * 864e5 + 5 * 36e5 + 17 * 6e4' }, events: { action: "e.live ? 'Open the launch' : 'Reminder set'" } },
 })

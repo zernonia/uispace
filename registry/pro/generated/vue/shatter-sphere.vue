@@ -2,7 +2,7 @@
 // Generated from registry/pro/shatter-sphere/shatter-sphere.spec.mjs: edit the spec, then run `pnpm generate`.
 // A faceted sphere that cracks into turning shards on a click and pulls itself back together; shards lift toward the pointer.
 import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
-import { createShatterSphere } from '@uiverse/pro/shatter-sphere'
+import { createShatterSphere } from '@uispace/pro/shatter-sphere'
 
 const props = defineProps<{ colors?: string[]; speed?: number }>()
 defineSlots<{ default?(props: {  }): unknown }>()

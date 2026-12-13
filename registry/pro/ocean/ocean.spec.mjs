@@ -4,7 +4,7 @@ export default defineComponent({
   name: 'Ocean',
   slug: 'ocean',
   description: 'Open water at dusk with long swells and foam under a low sun; the pointer moves the sun, holding whips up the sea.',
-  controller: { create: 'createOcean', from: '@uiverse/pro/ocean', types: [] },
+  controller: { create: 'createOcean', from: '@uispace/pro/ocean', types: [] },
   props: [
     // Up to three CSS colours; default the theme's primary and two partners.
     { name: 'colors', type: 'string[]', sync: 'setColors', optional: true },

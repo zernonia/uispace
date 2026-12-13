@@ -6,7 +6,7 @@ import { worldAtlas, countryMetrics } from '../items'
 export function mount(root: HTMLElement) {
   defineChoroplethReport()
 
-  const el = document.createElement('uv-choropleth-report') as ChoroplethReportElement
+  const el = document.createElement('us-choropleth-report') as ChoroplethReportElement
   const apply = () => {
     el.heading = 'Where the sales come from'
     el.subheading = 'Switch the metric: the map and the ranking follow.'

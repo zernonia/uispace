@@ -1,8 +1,8 @@
 // Generated from registry/onboarding-checklist/onboarding-checklist.spec.mjs: edit the spec, then run `pnpm generate`.
 // An onboarding checklist: a ring fills as steps are done, the open step shows its detail and action, and finishing everything swaps in a well-done note.
-// <uv-onboarding-checklist>: set `tasks`, `heading` as properties, listen for "complete" (the event's detail).
-import { createOnboardingChecklist, type OnboardingTask } from '@uiverse/core/onboarding-checklist'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-onboarding-checklist>: set `tasks`, `heading` as properties, listen for "complete" (the event's detail).
+import { createOnboardingChecklist, type OnboardingTask } from '@uispace/core/onboarding-checklist'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 
 export class OnboardingChecklistElement extends HTMLElement {
 
@@ -161,6 +161,6 @@ export class OnboardingChecklistElement extends HTMLElement {
   }
 }
 
-export function defineOnboardingChecklist(tag = 'uv-onboarding-checklist') {
+export function defineOnboardingChecklist(tag = 'us-onboarding-checklist') {
   if (!customElements.get(tag)) customElements.define(tag, OnboardingChecklistElement)
 }

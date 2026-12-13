@@ -2,7 +2,7 @@
 // Live cursors: teammates’ pointers drift over a shared canvas with their names, gliding on springs to wherever they look next; yours gets a label when you move in.
 import { createEffect, createSignal, For, onSettled } from 'solid-js'
 import type { JSX } from '@solidjs/web'
-import { createLiveCursors, type Peer } from '@uiverse/core/live-cursors'
+import { createLiveCursors, type Peer } from '@uispace/core/live-cursors'
 
 export interface LiveCursorsProps {
   peers: Peer[]

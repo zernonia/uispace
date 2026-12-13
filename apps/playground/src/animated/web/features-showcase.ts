@@ -5,7 +5,7 @@ import { ledgerShowcase } from '../items'
 export function mount(root: HTMLElement) {
   defineFeaturesShowcase()
 
-  const el = document.createElement('uv-features-showcase') as FeaturesShowcaseElement
+  const el = document.createElement('us-features-showcase') as FeaturesShowcaseElement
   const apply = () => {
     el.eyebrow = 'Inside Tally'
     el.title = 'Everything between “sent” and “paid”'

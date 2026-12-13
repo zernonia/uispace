@@ -14,7 +14,7 @@
 </script>
 
 <div data-slot="template-page">
-  <main data-template="ski-resort" data-uv-scheme="light" style={themeStyle}>
+  <main data-template="ski-resort" data-us-scheme="light" style={themeStyle}>
     <div data-slot="template-section"><NavbarMega brand={'Whitepeak'} menus={menus} links={['Snow report', 'Passes']} cta={'Book your week'} /></div>
     <div data-slot="template-section" data-backdrop="snow-globe">
       <SnowGlobe speed={0.5} />

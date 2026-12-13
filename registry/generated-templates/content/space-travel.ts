@@ -1,6 +1,6 @@
 // Orbital: tickets to space. Replace the brand, the copy and the numbers.
-import type { EventItem } from '@uiverse/core/blocks/events-list'
-import type { MegaMenu } from '@uiverse/core/blocks/navbar-mega'
+import type { EventItem } from '@uispace/core/blocks/events-list'
+import type { MegaMenu } from '@uispace/core/blocks/navbar-mega'
 
 export const menus: MegaMenu[] = [
   { id: 'trips', label: 'Trips', items: [
@@ -63,9 +63,9 @@ export const theme: Record<string, string> = {
   "--ui-primary-foreground": "light-dark(oklch(0.99 0.01 230), oklch(0.2 0.05 230))",
   "--ui-ring": "light-dark(oklch(0.52 0.136 230 / 0.24), oklch(0.8 0.136 230 / 0.3))",
   "--ui-ring-border": "light-dark(oklch(0.52 0.136 230 / 0.7), oklch(0.8 0.136 230 / 0.8))",
-  "--uv-chart-1": "var(--ui-primary)",
-  "--uv-focus": "var(--ui-primary)",
+  "--us-chart-1": "var(--ui-primary)",
+  "--us-focus": "var(--ui-primary)",
   "--ui-radius": "6px",
   "--ui-font-sans": "ui-monospace, \"SF Mono\", \"JetBrains Mono\", Menlo, monospace"
 }
-export const themeStyle = "--ui-primary: light-dark(oklch(0.52 0.136 230), oklch(0.8 0.136 230)); --ui-primary-foreground: light-dark(oklch(0.99 0.01 230), oklch(0.2 0.05 230)); --ui-ring: light-dark(oklch(0.52 0.136 230 / 0.24), oklch(0.8 0.136 230 / 0.3)); --ui-ring-border: light-dark(oklch(0.52 0.136 230 / 0.7), oklch(0.8 0.136 230 / 0.8)); --uv-chart-1: var(--ui-primary); --uv-focus: var(--ui-primary); --ui-radius: 6px; --ui-font-sans: ui-monospace, \"SF Mono\", \"JetBrains Mono\", Menlo, monospace"
+export const themeStyle = "--ui-primary: light-dark(oklch(0.52 0.136 230), oklch(0.8 0.136 230)); --ui-primary-foreground: light-dark(oklch(0.99 0.01 230), oklch(0.2 0.05 230)); --ui-ring: light-dark(oklch(0.52 0.136 230 / 0.24), oklch(0.8 0.136 230 / 0.3)); --ui-ring-border: light-dark(oklch(0.52 0.136 230 / 0.7), oklch(0.8 0.136 230 / 0.8)); --us-chart-1: var(--ui-primary); --us-focus: var(--ui-primary); --ui-radius: 6px; --ui-font-sans: ui-monospace, \"SF Mono\", \"JetBrains Mono\", Menlo, monospace"

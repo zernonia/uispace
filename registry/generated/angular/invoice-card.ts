@@ -3,14 +3,14 @@
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { createInvoiceCard, type InvoiceLine } from '@uiverse/core/blocks/invoice-card'
+import { createInvoiceCard, type InvoiceLine } from '@uispace/core/blocks/invoice-card'
 import { Status } from './status'
 import { DataTable } from './data-table'
 import { QrCode } from './qr-code'
 import { Clipboard } from './clipboard'
 
 @Component({
-  selector: 'uv-invoice-card',
+  selector: 'us-invoice-card',
   imports: [NgTemplateOutlet, Status, DataTable, QrCode, Clipboard],
   host: { style: 'display: contents' },
   template: `
@@ -28,19 +28,19 @@ import { Clipboard } from './clipboard'
             <b>{{ state().number }}</b>
             <small>Billed to {{ state().client }}</small>
           </div>
-          <uv-status [status]="state().status" [label]="state().statusLabel"></uv-status>
+          <us-status [status]="state().status" [label]="state().statusLabel"></us-status>
         </header>
-        <uv-data-table [columns]="state().columns" [rows]="state().rows"></uv-data-table>
+        <us-data-table [columns]="state().columns" [rows]="state().rows"></us-data-table>
         <dl data-slot="invoice-card-totals">
           @for (t of state().totals; track t.id) {
             <div><dt>{{ t.label }}</dt><dd>{{ t.value }}</dd></div>
           }
         </dl>
         <footer>
-          <uv-qr-code label="Scan to pay" [value]="state().link"></uv-qr-code>
+          <us-qr-code label="Scan to pay" [value]="state().link"></us-qr-code>
           <div>
             <small>Pay online</small>
-            <uv-clipboard [value]="state().link"></uv-clipboard>
+            <us-clipboard [value]="state().link"></us-clipboard>
             <button type="button" data-slot="button" [disabled]="state().paid" (click)="controller.pay()">{{ state().paidLabel }}</button>
           </div>
         </footer>

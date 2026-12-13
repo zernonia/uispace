@@ -2,7 +2,7 @@
   // Generated from registry/sheet/sheet.spec.mjs: edit the spec, then run `pnpm generate`.
   // A bottom sheet with snap points: drag or flick it between them, it rubber-bands past the ends, and its content scrolls only once it is fully open.
   import { onMount, untrack, type Snippet } from 'svelte'
-  import { createSheet } from '@uiverse/core/sheet'
+  import { createSheet } from '@uispace/core/sheet'
 
   let { snaps, snap, onsnapchange, children }: {
     snaps?: number[]

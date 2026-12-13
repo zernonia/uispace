@@ -2,7 +2,7 @@
   // Generated from registry/orders-table/orders-table.spec.mjs: edit the spec, then run `pnpm generate`.
   // Orders: a sortable table narrowed by a status filter and a search, with counts per status.
   import { onMount, untrack } from 'svelte'
-  import { createOrdersTable, type OrderRow } from '@uiverse/core/blocks/orders-table'
+  import { createOrdersTable, type OrderRow } from '@uispace/core/blocks/orders-table'
   import ExpandingSearch from './expanding-search.svelte'
   import NativeSelect from './native-select.svelte'
   import DataTable from './data-table.svelte'

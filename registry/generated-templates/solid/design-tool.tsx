@@ -1,20 +1,20 @@
-import { NavbarMega } from './components/uiverse/navbar-mega'
-import { HeroCentered } from './components/uiverse/hero-centered'
-import { LogosMarquee } from './components/uiverse/logos-marquee'
-import { FeaturesBento } from './components/uiverse/features-bento'
-import { FeaturesScroll } from './components/uiverse/features-scroll'
-import { TestimonialsMarquee } from './components/uiverse/testimonials-marquee'
-import { PricingToggle } from './components/uiverse/pricing-toggle'
-import { CtaDownload } from './components/uiverse/cta-download'
-import { FooterNewsletter } from './components/uiverse/footer-newsletter'
-import { IridescentKnot } from './components/uiverse-pro/iridescent-knot'
-import { GradientMesh } from './components/uiverse/gradient-mesh'
+import { NavbarMega } from './components/uispace/navbar-mega'
+import { HeroCentered } from './components/uispace/hero-centered'
+import { LogosMarquee } from './components/uispace/logos-marquee'
+import { FeaturesBento } from './components/uispace/features-bento'
+import { FeaturesScroll } from './components/uispace/features-scroll'
+import { TestimonialsMarquee } from './components/uispace/testimonials-marquee'
+import { PricingToggle } from './components/uispace/pricing-toggle'
+import { CtaDownload } from './components/uispace/cta-download'
+import { FooterNewsletter } from './components/uispace/footer-newsletter'
+import { IridescentKnot } from './components/uispace-pro/iridescent-knot'
+import { GradientMesh } from './components/uispace/gradient-mesh'
 import { footer, menus, plans, platforms, story, studios, tiles, voices, theme } from './content'
 
 // Design tool: Prismatic, design for motion and 3D: an iridescent knot turning behind the hero, studios, a bento, the workflow told as you scroll, designers’ words, plans and a download over a gradient mesh.
 export function DesignToolPage() {
   return (
-    <main data-template="design-tool" data-uv-scheme="dark" style={theme}>
+    <main data-template="design-tool" data-us-scheme="dark" style={theme}>
       <div data-slot="template-section"><NavbarMega brand={'Prismatic'} menus={menus} links={['Pricing', 'Enterprise']} cta={'Start designing'} /></div>
       <div data-slot="template-section" data-backdrop="iridescent-knot">
         <IridescentKnot speed={0.5} />

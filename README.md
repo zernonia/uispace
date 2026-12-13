@@ -1,4 +1,4 @@
-# uiverse
+# uispace
 
 **Every component, every framework.** Primitives, UI components, blocks, charts and page templates, ready for **React, Vue, Svelte, Solid, Angular and plain Web Components**, with motion built in.
 Every behaviour is written once in a framework-free core; each framework gets a thin adapter.
@@ -6,61 +6,61 @@ Every behaviour is written once in a framework-free core; each framework gets a 
 ```
 components (copied into your app)
         ↓
-adapters: @uiverse/react · vue · svelte · solid · angular · web   (mount, update, unmount)
+adapters: @uispace/react · vue · svelte · solid · angular · web   (mount, update, unmount)
         ↓
-@uiverse/core   motion · layout group · physics · gestures        (all behaviour)
+@uispace/core   motion · layout group · physics · gestures        (all behaviour)
         ↓
 UI SDK (reads gestures) · anime.js (runs motion)
 ```
 
 ## Install with the shadcn CLI
 
-uiverse is a [shadcn registry](https://ui.shadcn.com/docs/registry). One command adds a component, block or whole page template to `components/uiverse/`, installs its packages and adds `@import "@uiverse/theme"` to your CSS.
+uispace is a [shadcn registry](https://ui.shadcn.com/docs/registry). One command adds a component, block or whole page template to `components/uispace/`, installs its packages and adds `@import "@uispace/theme"` to your CSS.
 
-**React** (`shadcn`) and **Vue** (`shadcn-vue`): add uiverse to `components.json` once, then add by name.
+**React** (`shadcn`) and **Vue** (`shadcn-vue`): add uispace to `components.json` once, then add by name.
 
 ```jsonc
 // components.json
 "registries": {
-  "@uiverse": "https://uiverse.zernonia.workers.dev/r/{name}.json"            // React
-  // "@uiverse": "https://uiverse.zernonia.workers.dev/r/shadcn-vue/{name}.json"  // Vue
+  "@uispace": "https://uispace.dev/r/{name}.json"            // React
+  // "@uispace": "https://uispace.dev/r/shadcn-vue/{name}.json"  // Vue
 }
 ```
 
 ```bash
-npx shadcn@latest add @uiverse/number-ticker @uiverse/pricing-toggle
-npx shadcn-vue@latest add @uiverse/number-ticker
+npx shadcn@latest add @uispace/number-ticker @uispace/pricing-toggle
+npx shadcn-vue@latest add @uispace/number-ticker
 ```
 
 **Svelte** (`shadcn-svelte`, which doesn't read `@namespace` names yet): add by URL.
 
 ```bash
-npx shadcn-svelte@latest add https://uiverse.zernonia.workers.dev/r/shadcn-svelte/number-ticker.json
+npx shadcn-svelte@latest add https://uispace.dev/r/shadcn-svelte/number-ticker.json
 ```
 
-The registries are built with the site (`apps/site/shadcn.mjs`): `/r/registry.json`, `/r/shadcn-vue/registry.json` and `/r/shadcn-svelte/registry.json` list every item. Solid, Angular and Web Components install by hand (below) until uiverse's own CLI.
+The registries are built with the site (`apps/site/shadcn.mjs`): `/r/registry.json`, `/r/shadcn-vue/registry.json` and `/r/shadcn-svelte/registry.json` list every item. Solid, Angular and Web Components install by hand (below) until uispace's own CLI.
 
 ### Publishing the packages
 
-The registry items depend on `@uiverse/core`, `@uiverse/theme` and (for scenes) `@uiverse/scenes` from npm. `pnpm release:check` builds and packs them into `.release/` to inspect; `pnpm release` builds and publishes them (pnpm turns `workspace:*` into real versions). Bump `version` in `packages/{core,theme,scenes,web}/package.json` first.
+The registry items depend on `@uispace/core`, `@uispace/theme` and (for scenes) `@uispace/scenes` from npm. `pnpm release:check` builds and packs them into `.release/` to inspect; `pnpm release` builds and publishes them (pnpm turns `workspace:*` into real versions). Bump `version` in `packages/{core,theme,scenes,web}/package.json` first.
 
 ## Packages
 
 | Package | What it exports |
 | --- | --- |
-| `@uiverse/core` | `createMotion`, `createLayoutGroup`, `spring`, `bindSwipeDeck`, `bindSheet`, `bindDragDismiss` (subpaths: `/motion`, `/layout`, `/physics`, `/gestures`) |
-| `@uiverse/react` | `Motion`, `Presence` |
-| `@uiverse/vue` | `Motion`, `Presence` |
-| `@uiverse/svelte` | `motion` attachment, `motionExit` transition |
-| `@uiverse/solid` | `Motion`, `Presence`, `motion` (Solid 2) |
-| `@uiverse/angular` | `MotionDirective` (`[uiMotion]`, exits via `animate.leave`) |
-| `@uiverse/web` | `<ui-motion>` (`defineUiMotion()`) |
-| `@uiverse/theme` | One stylesheet (soft & tactile, spring motion) that styles UI SDK's 55 components identically in all six frameworks: `import "@uiverse/theme"` |
+| `@uispace/core` | `createMotion`, `createLayoutGroup`, `spring`, `bindSwipeDeck`, `bindSheet`, `bindDragDismiss` (subpaths: `/motion`, `/layout`, `/physics`, `/gestures`) |
+| `@uispace/react` | `Motion`, `Presence` |
+| `@uispace/vue` | `Motion`, `Presence` |
+| `@uispace/svelte` | `motion` attachment, `motionExit` transition |
+| `@uispace/solid` | `Motion`, `Presence`, `motion` (Solid 2) |
+| `@uispace/angular` | `MotionDirective` (`[uiMotion]`, exits via `animate.leave`) |
+| `@uispace/web` | `<ui-motion>` (`defineUiMotion()`) |
+| `@uispace/theme` | One stylesheet (soft & tactile, spring motion) that styles UI SDK's 55 components identically in all six frameworks: `import "@uispace/theme"` |
 
 ## Components: write once, generate six
 
-Each uiverse component is one spec, `registry/<name>/<name>.spec.mjs`: its core controller
-(behaviour lives in `@uiverse/core`), props, events, slots and a template made of `el`,
+Each uispace component is one spec, `registry/<name>/<name>.spec.mjs`: its core controller
+(behaviour lives in `@uispace/core`), props, events, slots and a template made of `el`,
 `text`, `each`, `when` and `slot` (see `registry/spec.mjs`). `pnpm generate` writes the file
 users copy for each framework:
 
@@ -70,8 +70,8 @@ users copy for each framework:
 | Vue | `swipe-deck.vue` | scoped slots | `@swipe` |
 | Svelte 5 | `swipe-deck.svelte` | snippets | `onswipe` |
 | Solid 2 | `swipe-deck.tsx` | `renderCard` props | `onSwipe` |
-| Angular | `swipe-deck.ts` (`<uv-swipe-deck>`) | `<ng-template #card let-item>` | `(swipe)` |
-| Web Components | `swipe-deck.ts` (`<uv-swipe-deck>`) | `renderCard` property | `swipe` CustomEvent |
+| Angular | `swipe-deck.ts` (`<us-swipe-deck>`) | `<ng-template #card let-item>` | `(swipe)` |
+| Web Components | `swipe-deck.ts` (`<us-swipe-deck>`) | `renderCard` property | `swipe` CustomEvent |
 
 So far (29 open): swipe deck, sheet, lightbox, number ticker, dock, toaster, magnetic, tilt card, text reveal, marquee, pill tabs, spotlight, coverflow, confetti, progress ring, typewriter, scramble text, ripple, theme toggle, avatar stack, shine border, steps, todo check, compare slider, expanding search, sortable list, hover preview, flip clock, radial menu. Slots without an argument are plain content: `children`/`<slot>`/`<ng-content>`, or child elements with `slot="name"` for Web Components. A spec's `demo` section generates its gallery example in all six frameworks (`scripts/generate-demos.mjs`); its optional `scene` puts static markup around the component (a settings field, an app bar, a dashboard card) so the example shows it in use. Gallery cards scale each example to fit, so nothing is cropped. Primitives use a fuller UI SDK example where one exists (`PREFER` in `scripts/extract-examples.mjs`).
 
@@ -98,14 +98,14 @@ strength**, **shortcut list**, **agenda**, **weather card**, **video player**, *
 **onboarding checklist**, **invite form**, **member list** (undo on remove), **order summary**,
 **product card**, **settings list**, **uptime bars**, **commit list**, **deploy pipeline**, **event
 ticket** (tear the stub), **live cursors** and **browser tabs**. Small prop-driven controllers use
-`define` (`@uiverse/core/define`): a setter per prop, a view of props plus local state, and `on<Event>`
+`define` (`@uispace/core/define`): a setter per prop, a view of props plus local state, and `on<Event>`
 callbacks.
-Presentational ones share `createView` (`@uiverse/core/view`): props as state, a setter each,
+Presentational ones share `createView` (`@uispace/core/view`): props as state, a setter each,
 and empty parts collapsed.
 
 ## Blocks
 
-Page sections (`@uiverse/core/blocks/<name>`, spec field `block: '<Category>'`), 72 in all:
+Page sections (`@uispace/core/blocks/<name>`, spec field `block: '<Category>'`), 72 in all:
 announcement bar and cookie notice; navbar; heroes (centered, split, terminal, rotating word,
 and **product**: a window of your app drawn in markup that rises and un-tilts as it scrolls in);
 logos (cycle and marquee); features (grid, bento, tabs, steps, alternating rows, a **showcase**
@@ -124,13 +124,13 @@ mobile widths and filters them by category.
 
 ## Charts
 
-Fourteen charts, each with the same behaviour from `@uiverse/core/chart-kit`: values tween,
+Fourteen charts, each with the same behaviour from `@uispace/core/chart-kit`: values tween,
 so charts grow from the baseline on first view and new data morphs into place; legend entries
 hide and show series; the pointer and the arrow keys move one active point with a tooltip;
 and every plot is a focusable `role="img"` labelled with its values. Bar, line, donut, area
 (stacked or overlapping), column (grouped or stacked), radar, radial bar, gauge, pie,
 scatter, activity heatmap, funnel, bar list and sparkline. Colours come from
-`--uv-chart-1` … `--uv-chart-6`, which keep 3:1 contrast in both schemes.
+`--us-chart-1` … `--us-chart-6`, which keep 3:1 contrast in both schemes.
 
 ## Templates
 
@@ -187,26 +187,26 @@ still answers the pointer wherever the block has nothing to press.
   `prefers-reduced-motion`.
 - `focus.css` is one focus system: a 2px ring that snaps in for controls, an inset ring for
   rows, and a border plus soft halo for fields (destructive colour when invalid). Restyle it
-  with `--uv-focus`.
+  with `--us-focus`.
 - Every component passes axe (WCAG 2.2 AA) in light and dark: borders and tracks
-  (`--ui-input`, `--uv-track`) keep 3:1 against the surface, text keeps 4.5:1, and animated
+  (`--ui-input`, `--us-track`) keep 3:1 against the surface, text keeps 4.5:1, and animated
   text has a plain reading for screen readers.
 
 ## Scenes (WebGL and Three.js)
 
-`packages/scenes` (`@uiverse/scenes`, MIT) holds the engine every scene shares (`gl.ts`, `three/*`)
+`packages/scenes` (`@uispace/scenes`, MIT) holds the engine every scene shares (`gl.ts`, `three/*`)
 and twenty open scenes, specced in `registry/<slug>/` like any open component:
 - WebGL: **aurora**, **starfield**, **dot field**, **wave lines** and **halftone**.
 - Three.js: **galaxy**, **nebula**, **flow lines**, **silk**, **constellation**, **topography**,
   **gradient mesh**, **bubbles**, **voxel wave**, **sand dunes**, **neon grid**, **fireflies**,
   **lanterns**, **sakura** and **ripple rings**.
 
-Install `@uiverse/scenes three` and load `@uiverse/scenes/styles.css`.
+Install `@uispace/scenes three` and load `@uispace/scenes/styles.css`.
 
 ## Pro (WebGL)
 
-`packages/pro` (`@uiverse/pro`, not open source) and `registry/pro/` hold the other seventy scenes,
-built on `@uiverse/scenes`. Of the components below, those named above are open; the rest are Pro: **aurora** (background of drifting colour curtains), **particle text** (a word
+`packages/pro` (`@uispace/pro`, not open source) and `registry/pro/` hold the other seventy scenes,
+built on `@uispace/scenes`. Of the components below, those named above are open; the rest are Pro: **aurora** (background of drifting colour curtains), **particle text** (a word
 in particles that scatter from the pointer and re-form into the next word), **globe**
 (dot globe you can spin), **metaballs** (liquid blobs that follow the pointer),
 **dot field** (dots that swell near the pointer; clicks send ripples), **wave lines**,
@@ -233,7 +233,7 @@ composed scenes built from geometry and the shared `three/shade` material: **tor
 **gear train** and **pendulum wave**. All take `colors` (up to three, default the theme's primary and two
 partners) and `speed`.
 
-Every scene, open or Pro, shares one runtime (`@uiverse/scenes/gl`): DPR sizing, frames only while on screen,
+Every scene, open or Pro, shares one runtime (`@uispace/scenes/gl`): DPR sizing, frames only while on screen,
 a still frame under reduced motion, and ONE WebGL context for the whole page: browsers keep
 only about 16, so each component renders into a shared off-screen buffer and copies the
 frame onto its own canvas. Any number of scenes can share a page. Pro ones generate into
@@ -264,13 +264,13 @@ prop (lists and objects get row editors you can add to, duplicate and remove, wi
 switch), the component mounted live in the chosen framework, an event log, and code that matches
 what you see. **Customize theme** in the sidebar sets the accent, its strength, the radius and the
 font for every preview on the site, remembers them, and copies the CSS. Add
-`data-uv-scheme="dark"` (or `"light"`) to any element to force a scheme inside it.
+`data-us-scheme="dark"` (or `"light"`) to any element to force a scheme inside it.
 
 **AI.** Every page has Copy for AI (a prompt with the file, install and usage for your
 framework). The build writes a registry to `/r/` (`/r/index.json`, `/r/<framework>/<slug>.json`,
 and shadcn-compatible `/r/<slug>.json` for React), and `apps/site/worker.ts` serves a remote
 MCP server at `/mcp` with `search_components`, `get_component` and `get_setup`
-(`claude mcp add --transport http uiverse https://uiverse.zernonia.workers.dev/mcp`). The
+(`claude mcp add --transport http uispace https://uispace.dev/mcp`). The
 `/ai/` page shows setup for each agent.
 
 It deploys to Cloudflare Workers (`apps/site/wrangler.jsonc`): static assets, plus the small

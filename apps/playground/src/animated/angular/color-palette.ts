@@ -8,7 +8,7 @@ import { palette } from '../items'
   selector: 'demo-color-palette',
   imports: [ColorPalette],
   template: `
-    <uv-color-palette [colors]="palette" [heading]="'Tidepool'" (copy)="onCopy($event)"></uv-color-palette>
+    <us-color-palette [colors]="palette" [heading]="'Tidepool'" (copy)="onCopy($event)"></us-color-palette>
   `,
 })
 export class Example {

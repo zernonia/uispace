@@ -6,7 +6,7 @@ import { stages } from '../items'
 export function mount(root: HTMLElement) {
   defineDeployPipeline()
 
-  const el = document.createElement('uv-deploy-pipeline') as DeployPipelineElement
+  const el = document.createElement('us-deploy-pipeline') as DeployPipelineElement
   const apply = () => {
     el.stages = stages
     el.speed = 3

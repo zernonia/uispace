@@ -5,7 +5,7 @@ export default defineComponent({
   slug: 'pricing-single',
   block: 'Pricing',
   description: 'One plan priced per seat: a monthly or yearly switch, a seat stepper and a total that follows, with what is included ticking in.',
-  controller: { create: 'createPricingSingle', from: '@uiverse/core/blocks/pricing-single', types: [] },
+  controller: { create: 'createPricingSingle', from: '@uispace/core/blocks/pricing-single', types: [] },
   props: [
     { name: 'plan', type: 'string', sync: 'setPlan' },
     { name: 'text', type: 'string', sync: 'setText', optional: true },
@@ -45,5 +45,5 @@ export default defineComponent({
       ]),
     ]),
   ]),
-  demo: { props: { plan: "'Team'", text: "'Everything in uiverse for the whole team: every block and template, and updates for as long as you stay.'", monthly: '24', yearly: '19', features: "['All 240+ components', 'Every block and template', 'Private Figma kit', 'Priority support']" }, events: { choose: '`${e.seats} seats, ${e.yearly ? "yearly" : "monthly"}: $${e.total}/mo`' } },
+  demo: { props: { plan: "'Team'", text: "'Everything in uispace for the whole team: every block and template, and updates for as long as you stay.'", monthly: '24', yearly: '19', features: "['All 240+ components', 'Every block and template', 'Private Figma kit', 'Priority support']" }, events: { choose: '`${e.seats} seats, ${e.yearly ? "yearly" : "monthly"}: $${e.total}/mo`' } },
 })

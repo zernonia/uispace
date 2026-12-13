@@ -5,7 +5,7 @@ export default defineComponent({
   slug: 'features-scroll',
   block: 'Features',
   description: 'Features told as you scroll: steps pass on one side while a sticky panel on the other cross-fades to the one in the middle of the screen.',
-  controller: { create: 'createFeaturesScroll', from: '@uiverse/core/blocks/features-scroll', types: ['ScrollFeature'] },
+  controller: { create: 'createFeaturesScroll', from: '@uispace/core/blocks/features-scroll', types: ['ScrollFeature'] },
   props: [
     { name: 'heading', type: 'string', sync: 'setHeading' },
     { name: 'subheading', type: 'string', sync: 'setSubheading', optional: true },

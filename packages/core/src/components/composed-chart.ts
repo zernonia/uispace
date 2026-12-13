@@ -16,7 +16,7 @@ export function createComposedChart(options: Options) {
   let curve = options.curve ?? 'smooth'
   let fmt = formatter(options.format)
   const hidden = new Set<string>()
-  const uid = chartId('uv-composed')
+  const uid = chartId('us-composed')
   let active = -1
   let stops: (() => void)[] = []
   const kind = (s: ComposedSeries) => s.kind ?? 'bar'

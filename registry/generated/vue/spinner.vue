@@ -2,7 +2,7 @@
 // Generated from registry/spinner/spinner.spec.mjs: edit the spec, then run `pnpm generate`.
 // A loading indicator, announced to screen readers by its label.
 import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
-import { createSpinner } from '@uiverse/core/spinner'
+import { createSpinner } from '@uispace/core/spinner'
 
 const props = defineProps<{ size?: 'sm' | 'md' | 'lg'; label?: string }>()
 

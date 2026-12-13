@@ -10,7 +10,7 @@ import { populationRows, shufflePairs } from '../items'
     <div class="demo-scene scene-chart">
       <div class="scene-chart-head"><span><small>Population by age</small><b>8.9k</b></span><span class="scene-range">Census 2026</span></div>
       <div data-slot="stack">
-        <uv-pyramid-chart [data]="data()" [left]="'Men'" [right]="'Women'"></uv-pyramid-chart>
+        <us-pyramid-chart [data]="data()" [left]="'Men'" [right]="'Women'"></us-pyramid-chart>
         <div data-slot="controls"><button type="button" (click)="data.set(shufflePairs(data()))">New data</button></div>
       </div>
     </div>

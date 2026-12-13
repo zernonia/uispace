@@ -3,12 +3,12 @@
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { createProjectTeam, type PreviewItem, type TooltipPerson } from '@uiverse/core/blocks/project-team'
+import { createProjectTeam, type PreviewItem, type TooltipPerson } from '@uispace/core/blocks/project-team'
 import { HoverPreview } from './hover-preview'
 import { AnimatedTooltip } from './animated-tooltip'
 
 @Component({
-  selector: 'uv-project-team',
+  selector: 'us-project-team',
   imports: [NgTemplateOutlet, HoverPreview, AnimatedTooltip],
   host: { style: 'display: contents' },
   template: `
@@ -22,11 +22,11 @@ import { AnimatedTooltip } from './animated-tooltip'
       <div data-slot="project-team-grid">
         <article data-slot="block-panel" data-panel="work">
           <header data-slot="block-panel-head"><h3>Selected work</h3></header>
-          <uv-hover-preview [items]="state().projects"></uv-hover-preview>
+          <us-hover-preview [items]="state().projects"></us-hover-preview>
         </article>
         <div data-slot="project-team-people">
           <small>{{ state().count }}</small>
-          <uv-animated-tooltip [items]="state().people"></uv-animated-tooltip>
+          <us-animated-tooltip [items]="state().people"></us-animated-tooltip>
           <p>{{ state().note }}</p>
         </div>
       </div>

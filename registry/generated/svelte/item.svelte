@@ -2,7 +2,7 @@
   // Generated from registry/item/item.spec.mjs: edit the spec, then run `pnpm generate`.
   // A row with media, a title and description, and actions, for lists, settings and results.
   import { onMount, untrack, type Snippet } from 'svelte'
-  import { createItem } from '@uiverse/core/item'
+  import { createItem } from '@uispace/core/item'
 
   let { variant, media, title, children, actions }: {
     variant?: 'default' | 'outline' | 'muted'

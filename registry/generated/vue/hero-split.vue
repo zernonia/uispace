@@ -2,7 +2,7 @@
 // Generated from registry/hero-split/hero-split.spec.mjs: edit the spec, then run `pnpm generate`.
 // A split hero: copy, a checklist and a call to action on one side; a stack of interface cards on the other that leans toward the pointer.
 import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
-import { createHeroSplit } from '@uiverse/core/blocks/hero-split'
+import { createHeroSplit } from '@uispace/core/blocks/hero-split'
 
 const props = defineProps<{ title: string; subtitle?: string; points?: string[]; cta?: string }>()
 const emit = defineEmits<{ action: [event: { action: 'primary' }] }>()

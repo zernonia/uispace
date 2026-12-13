@@ -2,7 +2,7 @@
 // Generated from registry/pro/keycaps/keycaps.spec.mjs: edit the spec, then run `pnpm generate`.
 // A slice of a mechanical keyboard whose keys sink under the pointer and spring back with glowing legends; a click ripples keypresses across it.
 import { useEffect, useRef, useState, type ReactNode } from 'react'
-import { createKeycaps } from '@uiverse/pro/keycaps'
+import { createKeycaps } from '@uispace/pro/keycaps'
 
 export interface KeycapsProps {
   colors?: string[]

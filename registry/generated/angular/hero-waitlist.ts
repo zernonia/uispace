@@ -3,10 +3,10 @@
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { createHeroWaitlist } from '@uiverse/core/blocks/hero-waitlist'
+import { createHeroWaitlist } from '@uispace/core/blocks/hero-waitlist'
 
 @Component({
-  selector: 'uv-hero-waitlist',
+  selector: 'us-hero-waitlist',
   imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `

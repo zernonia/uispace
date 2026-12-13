@@ -2,7 +2,7 @@
 // Weather for a few cities: pick one for its weather card and a chart of the hours ahead.
 import { createEffect, createSignal, onSettled, Show } from 'solid-js'
 import type { JSX } from '@solidjs/web'
-import { createWeatherBoard, type CityWeather } from '@uiverse/core/blocks/weather-board'
+import { createWeatherBoard, type CityWeather } from '@uispace/core/blocks/weather-board'
 import { PillTabs } from './pill-tabs'
 import { WeatherCard } from './weather-card'
 import { LineChart } from './line-chart'

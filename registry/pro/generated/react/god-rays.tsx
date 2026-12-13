@@ -2,7 +2,7 @@
 // Generated from registry/pro/god-rays/god-rays.spec.mjs: edit the spec, then run `pnpm generate`.
 // Shafts of light breaking through a drifting canopy with dust in the beams; the pointer moves the light.
 import { useEffect, useRef, useState, type ReactNode } from 'react'
-import { createGodRays } from '@uiverse/pro/god-rays'
+import { createGodRays } from '@uispace/pro/god-rays'
 
 export interface GodRaysProps {
   colors?: string[]

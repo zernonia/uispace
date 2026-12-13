@@ -1,8 +1,8 @@
 // Beacon House: a hotel in a lighthouse keeper's cottages. Replace the rooms, the stays and the reviews.
-import type { EventItem } from '@uiverse/core/blocks/events-list'
-import type { Review } from '@uiverse/core/blocks/reviews-summary'
-import type { ContactWay } from '@uiverse/core/blocks/contact-split'
-import type { FooterColumn } from '@uiverse/core/blocks/footer-newsletter'
+import type { EventItem } from '@uispace/core/blocks/events-list'
+import type { Review } from '@uispace/core/blocks/reviews-summary'
+import type { ContactWay } from '@uispace/core/blocks/contact-split'
+import type { FooterColumn } from '@uispace/core/blocks/footer-newsletter'
 
 export const nav = [{ id: 'rooms', label: 'Rooms' }, { id: 'stays', label: 'Stays' }, { id: 'kitchen', label: 'Kitchen' }]
 

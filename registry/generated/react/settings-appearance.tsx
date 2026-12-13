@@ -2,7 +2,7 @@
 // Generated from registry/settings-appearance/settings-appearance.spec.mjs: edit the spec, then run `pnpm generate`.
 // Appearance settings: light or dark, an accent from the blossom picker, and a preview that takes both.
 import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties } from 'react'
-import { createSettingsAppearance } from '@uiverse/core/blocks/settings-appearance'
+import { createSettingsAppearance } from '@uispace/core/blocks/settings-appearance'
 import { ThemeToggle } from './theme-toggle'
 import { BlossomPicker } from './blossom-picker'
 

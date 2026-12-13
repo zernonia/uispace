@@ -6,7 +6,7 @@ import { contactDetails } from '../items'
 export function mount(root: HTMLElement) {
   defineContactForm()
 
-  const el = document.createElement('uv-contact-form') as ContactFormElement
+  const el = document.createElement('us-contact-form') as ContactFormElement
   const apply = () => {
     el.title = 'Talk to us'
     el.subtitle = 'Questions about Pro, licences or a custom component? We’re happy to help.'

@@ -2,7 +2,7 @@
 // Generated from registry/faq-split/faq-split.spec.mjs: edit the spec, then run `pnpm generate`.
 // A heading on one side and questions on the other; one answer opens at a time, its height easing open.
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
-import { createFaqSplit, type Faq } from '@uiverse/core/blocks/faq-split'
+import { createFaqSplit, type Faq } from '@uispace/core/blocks/faq-split'
 
 export interface FaqSplitProps {
   title: string

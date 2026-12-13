@@ -6,7 +6,7 @@ import { diffBefore, diffAfter, commits } from '../items'
 export function mount(root: HTMLElement) {
   defineDevReview()
 
-  const el = document.createElement('uv-dev-review') as DevReviewElement
+  const el = document.createElement('us-dev-review') as DevReviewElement
   const apply = () => {
     el.heading = 'Review: spring tuning'
     el.subheading = 'Three commits from Maya, waiting on you.'

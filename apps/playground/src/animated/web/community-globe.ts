@@ -6,7 +6,7 @@ import { worldAtlas, communityMembers } from '../items'
 export function mount(root: HTMLElement) {
   defineCommunityGlobe()
 
-  const el = document.createElement('uv-community-globe') as CommunityGlobeElement
+  const el = document.createElement('us-community-globe') as CommunityGlobeElement
   const apply = () => {
     el.heading = 'Our community'
     el.subheading = 'Members everywhere, and who is up right now.'

@@ -1,8 +1,8 @@
 // Generated from registry/column-chart/column-chart.spec.mjs: edit the spec, then run `pnpm generate`.
 // Columns for several series, grouped or stacked: they grow in turn, spring to new values, re-flow when a series is hidden, and show every value for the group under the pointer.
-// <uv-column-chart>: set `series`, `data`, `stacked`, `format` as properties, listen for  (the event's detail).
-import { createColumnChart, type ChartSeries, type ChartRow } from '@uiverse/core/column-chart'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-column-chart>: set `series`, `data`, `stacked`, `format` as properties, listen for  (the event's detail).
+import { createColumnChart, type ChartSeries, type ChartRow } from '@uispace/core/column-chart'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 
 export class ColumnChartElement extends HTMLElement {
 
@@ -210,6 +210,6 @@ export class ColumnChartElement extends HTMLElement {
   }
 }
 
-export function defineColumnChart(tag = 'uv-column-chart') {
+export function defineColumnChart(tag = 'us-column-chart') {
   if (!customElements.get(tag)) customElements.define(tag, ColumnChartElement)
 }

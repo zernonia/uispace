@@ -7,7 +7,7 @@ export default defineComponent({
   slug: 'site-preview',
   block: 'Developer',
   description: 'A site preview: browser tabs over a page; picking a tab shows that page.',
-  controller: { create: 'createSitePreview', from: '@uiverse/core/blocks/site-preview', types: ['PreviewPage'] },
+  controller: { create: 'createSitePreview', from: '@uispace/core/blocks/site-preview', types: ['PreviewPage'] },
   props: [
     { name: 'heading', type: 'string', sync: 'setHeading', optional: true },
     { name: 'subheading', type: 'string', sync: 'setSubheading', optional: true },

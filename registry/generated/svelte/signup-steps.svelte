@@ -2,7 +2,7 @@
   // Generated from registry/signup-steps/signup-steps.spec.mjs: edit the spec, then run `pnpm generate`.
   // Sign-up in three steps (account, profile, plan): each checks its fields, the panels slide the way you are going and the bar fills to match.
   import { onMount, untrack } from 'svelte'
-  import { createSignupSteps, type SignupPlan, type SignupDone } from '@uiverse/core/blocks/signup-steps'
+  import { createSignupSteps, type SignupPlan, type SignupDone } from '@uispace/core/blocks/signup-steps'
 
   let { title, roles, plans, oncomplete }: {
     title: string

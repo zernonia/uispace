@@ -3,10 +3,10 @@
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { createSunburstChart, type SunburstNode } from '@uiverse/core/sunburst-chart'
+import { createSunburstChart, type SunburstNode } from '@uispace/core/sunburst-chart'
 
 @Component({
-  selector: 'uv-sunburst-chart',
+  selector: 'us-sunburst-chart',
   imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `

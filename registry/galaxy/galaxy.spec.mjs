@@ -4,7 +4,7 @@ export default defineComponent({
   name: 'Galaxy',
   slug: 'galaxy',
   description: 'A spiral galaxy of glowing stars, inner ones orbiting faster; the pointer tilts the disc.',
-  controller: { create: 'createGalaxy', from: '@uiverse/scenes/galaxy', types: [] },
+  controller: { create: 'createGalaxy', from: '@uispace/scenes/galaxy', types: [] },
   props: [
     // Up to three CSS colours; default the theme's primary and two partners.
     { name: 'colors', type: 'string[]', sync: 'setColors', optional: true },

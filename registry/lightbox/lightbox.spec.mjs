@@ -5,7 +5,7 @@ export default defineComponent({
   slug: 'lightbox',
   description: 'A grid of photos; one opens by growing out of its tile, and drags away to shrink back into it.',
   // flush: opening measures the photo right after it renders.
-  controller: { create: 'createLightbox', from: '@uiverse/core/lightbox', types: ['LightboxItem'], flush: true },
+  controller: { create: 'createLightbox', from: '@uispace/core/lightbox', types: ['LightboxItem'], flush: true },
   props: [{ name: 'items', type: 'LightboxItem[]', sync: 'setItems' }],
   events: [{ name: 'openChange', type: '{ item: LightboxItem; open: boolean }', option: 'onOpenChange' }],
   slots: [],

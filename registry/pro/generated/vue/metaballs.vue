@@ -2,7 +2,7 @@
 // Generated from registry/pro/metaballs/metaballs.spec.mjs: edit the spec, then run `pnpm generate`.
 // A WebGL background of liquid blobs that drift and merge; one follows the pointer and pulls the rest in.
 import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
-import { createMetaballs } from '@uiverse/pro/metaballs'
+import { createMetaballs } from '@uispace/pro/metaballs'
 
 const props = defineProps<{ colors?: string[] }>()
 defineSlots<{ default?(props: {  }): unknown }>()

@@ -4,7 +4,7 @@ export default defineComponent({
   name: 'RingedPlanet',
   slug: 'ringed-planet',
   description: 'A banded gas giant with a wide ring of dust and ice; the pointer tilts the view and holding spins the rings faster.',
-  controller: { create: 'createRingedPlanet', from: '@uiverse/pro/ringed-planet', types: [] },
+  controller: { create: 'createRingedPlanet', from: '@uispace/pro/ringed-planet', types: [] },
   props: [
     // Up to three CSS colours; default the theme's primary and two partners.
     { name: 'colors', type: 'string[]', sync: 'setColors', optional: true },

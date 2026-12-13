@@ -1,8 +1,8 @@
 // Generated from registry/spinner/spinner.spec.mjs: edit the spec, then run `pnpm generate`.
 // A loading indicator, announced to screen readers by its label.
-// <uv-spinner>: set `size`, `label` as properties, listen for  (the event's detail).
-import { createSpinner } from '@uiverse/core/spinner'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-spinner>: set `size`, `label` as properties, listen for  (the event's detail).
+import { createSpinner } from '@uispace/core/spinner'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 
 export class SpinnerElement extends HTMLElement {
 
@@ -66,6 +66,6 @@ export class SpinnerElement extends HTMLElement {
   }
 }
 
-export function defineSpinner(tag = 'uv-spinner') {
+export function defineSpinner(tag = 'us-spinner') {
   if (!customElements.get(tag)) customElements.define(tag, SpinnerElement)
 }

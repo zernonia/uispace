@@ -2,7 +2,7 @@
   // Generated from registry/onboarding-welcome/onboarding-welcome.spec.mjs: edit the spec, then run `pnpm generate`.
   // A three-step welcome: what you do, what you are here for, then a ready screen; steps slide sideways under a progress bar and the end bursts into dots.
   import { onMount, untrack } from 'svelte'
-  import { createOnboardingWelcome, type Choice } from '@uiverse/core/blocks/onboarding-welcome'
+  import { createOnboardingWelcome, type Choice } from '@uispace/core/blocks/onboarding-welcome'
 
   let { product, roles, interests, onfinish }: {
     product?: string

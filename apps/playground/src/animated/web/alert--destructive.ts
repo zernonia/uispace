@@ -5,7 +5,7 @@ import { cycle, alertVariants } from '../items'
 export function mount(root: HTMLElement) {
   defineAlert()
   let variant = 'destructive'
-  const el = document.createElement('uv-alert') as AlertElement
+  const el = document.createElement('us-alert') as AlertElement
   el.innerHTML = "<span>Your card was declined. Update it to keep Pro.</span><span slot=\"title\">Payment failed</span>"
   const apply = () => {
     el.variant = variant

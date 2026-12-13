@@ -8,7 +8,7 @@ import { stages, stagesGreen } from '../items'
   selector: 'demo-deploy-pipeline--green',
   imports: [DeployPipeline],
   template: `
-    <uv-deploy-pipeline [stages]="stagesGreen" (finish)="onFinish($event)"></uv-deploy-pipeline>
+    <us-deploy-pipeline [stages]="stagesGreen" (finish)="onFinish($event)"></us-deploy-pipeline>
   `,
 })
 export class Example {

@@ -2,7 +2,7 @@
 // An announcement bar for the top of a page: a tag with a sheen, a line and a link; closing it folds the bar away.
 import { createEffect, createSignal, onSettled, Show } from 'solid-js'
 import type { JSX } from '@solidjs/web'
-import { createBannerAnnouncement } from '@uiverse/core/blocks/banner-announcement'
+import { createBannerAnnouncement } from '@uispace/core/blocks/banner-announcement'
 
 export interface BannerAnnouncementProps {
   tag?: string

@@ -1,8 +1,8 @@
 // Generated from registry/dashboard-overview/dashboard-overview.spec.mjs: edit the spec, then run `pnpm generate`.
 // A dashboard overview: switch the range and the stat cards, the traffic chart and the top pages all redraw.
-// <uv-dashboard-overview>: set `heading`, `subheading`, `ranges`, `range` as properties, listen for "rangechange" (the event's detail).
-import { createDashboardOverview, type OverviewRange } from '@uiverse/core/blocks/dashboard-overview'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-dashboard-overview>: set `heading`, `subheading`, `ranges`, `range` as properties, listen for "rangechange" (the event's detail).
+import { createDashboardOverview, type OverviewRange } from '@uispace/core/blocks/dashboard-overview'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 import { definePillTabs } from './pill-tabs'
 import { defineStatCard } from './stat-card'
 import { defineAreaChart } from './area-chart'
@@ -87,7 +87,7 @@ export class DashboardOverviewElement extends HTMLElement {
     const n9 = document.createTextNode("Overview")
     n8.append(n9)
     n7.append(n8)
-    const n10 = document.createElement('uv-pill-tabs') as any
+    const n10 = document.createElement('us-pill-tabs') as any
     n10.addEventListener('change', (ev: Event) => { const $event = (ev as CustomEvent).detail; controller.range($event.item.id) })
     n7.append(n10)
     n0.append(n7)
@@ -96,7 +96,7 @@ export class DashboardOverviewElement extends HTMLElement {
     const n12 = document.createComment('each')
     const n12list = keyed(n12, (s: any) => s.id, (s: any) => {
       const n13 = document.createElement('li')
-      const n14 = document.createElement('uv-stat-card') as any
+      const n14 = document.createElement('us-stat-card') as any
       n13.append(n14)
       const update = (next: any) => {
         s = next
@@ -125,7 +125,7 @@ export class DashboardOverviewElement extends HTMLElement {
     n18.append(n19)
     n17.append(n18)
     n16.append(n17)
-    const n20 = document.createElement('uv-area-chart') as any
+    const n20 = document.createElement('us-area-chart') as any
     n16.append(n20)
     n15.append(n16)
     const n21 = document.createElement('article')
@@ -138,7 +138,7 @@ export class DashboardOverviewElement extends HTMLElement {
     n23.append(n24)
     n22.append(n23)
     n21.append(n22)
-    const n25 = document.createElement('uv-bar-list') as any
+    const n25 = document.createElement('us-bar-list') as any
     n25.valueLabel = "Views"
     n21.append(n25)
     n15.append(n21)
@@ -167,6 +167,6 @@ export class DashboardOverviewElement extends HTMLElement {
   }
 }
 
-export function defineDashboardOverview(tag = 'uv-dashboard-overview') {
+export function defineDashboardOverview(tag = 'us-dashboard-overview') {
   if (!customElements.get(tag)) customElements.define(tag, DashboardOverviewElement)
 }

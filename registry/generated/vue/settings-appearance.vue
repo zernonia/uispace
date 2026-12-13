@@ -2,7 +2,7 @@
 // Generated from registry/settings-appearance/settings-appearance.spec.mjs: edit the spec, then run `pnpm generate`.
 // Appearance settings: light or dark, an accent from the blossom picker, and a preview that takes both.
 import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
-import { createSettingsAppearance } from '@uiverse/core/blocks/settings-appearance'
+import { createSettingsAppearance } from '@uispace/core/blocks/settings-appearance'
 import ThemeToggle from './theme-toggle.vue'
 import BlossomPicker from './blossom-picker.vue'
 

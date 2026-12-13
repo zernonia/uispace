@@ -2,7 +2,7 @@
 // Sources, a hub and targets joined by curved paths that pulses of light run along, for “how it connects” diagrams.
 import { createEffect, createSignal, For, onSettled } from 'solid-js'
 import type { JSX } from '@solidjs/web'
-import { createAnimatedBeam, type BeamNode } from '@uiverse/core/animated-beam'
+import { createAnimatedBeam, type BeamNode } from '@uispace/core/animated-beam'
 
 export interface AnimatedBeamProps {
   from: BeamNode[]

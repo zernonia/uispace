@@ -3,10 +3,10 @@
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { createOnboardingWelcome, type Choice } from '@uiverse/core/blocks/onboarding-welcome'
+import { createOnboardingWelcome, type Choice } from '@uispace/core/blocks/onboarding-welcome'
 
 @Component({
-  selector: 'uv-onboarding-welcome',
+  selector: 'us-onboarding-welcome',
   imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `

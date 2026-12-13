@@ -3,10 +3,10 @@
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { createTerminal, type TerminalLine } from '@uiverse/core/terminal'
+import { createTerminal, type TerminalLine } from '@uispace/core/terminal'
 
 @Component({
-  selector: 'uv-terminal',
+  selector: 'us-terminal',
   imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `

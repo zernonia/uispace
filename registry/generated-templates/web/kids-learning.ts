@@ -1,14 +1,14 @@
-import { defineNavbar } from './components/uiverse/navbar'
-import { defineHeroCentered } from './components/uiverse/hero-centered'
-import { defineFeaturesSteps } from './components/uiverse/features-steps'
-import { defineOnboardingWelcome } from './components/uiverse/onboarding-welcome'
-import { defineResourceLibrary } from './components/uiverse/resource-library'
-import { defineTestimonialsMarquee } from './components/uiverse/testimonials-marquee'
-import { definePricingToggle } from './components/uiverse/pricing-toggle'
-import { defineCtaBanner } from './components/uiverse/cta-banner'
-import { defineFooterNewsletter } from './components/uiverse/footer-newsletter'
-import { defineBubbles } from './components/uiverse/bubbles'
-import { defineVoxelWave } from './components/uiverse/voxel-wave'
+import { defineNavbar } from './components/uispace/navbar'
+import { defineHeroCentered } from './components/uispace/hero-centered'
+import { defineFeaturesSteps } from './components/uispace/features-steps'
+import { defineOnboardingWelcome } from './components/uispace/onboarding-welcome'
+import { defineResourceLibrary } from './components/uispace/resource-library'
+import { defineTestimonialsMarquee } from './components/uispace/testimonials-marquee'
+import { definePricingToggle } from './components/uispace/pricing-toggle'
+import { defineCtaBanner } from './components/uispace/cta-banner'
+import { defineFooterNewsletter } from './components/uispace/footer-newsletter'
+import { defineBubbles } from './components/uispace/bubbles'
+import { defineVoxelWave } from './components/uispace/voxel-wave'
 import { ages, footer, how, library, loves, nav, parents, plans, themeStyle } from './content'
 
 // Kids learning app: Pebble, maths games for curious kids: a bright, rounded page with bubbles rising behind the hero, three steps, a welcome flow for parents, a resource library, parents’ voices, plans and a banner over bouncing voxels.
@@ -26,7 +26,7 @@ const section = (el: HTMLElement, scene?: HTMLElement, name?: string) => {
 export function mountKidsLearningPage(root: HTMLElement) {
   const main = document.createElement('main')
   main.dataset.template = 'kids-learning'
-  main.dataset.uvScheme = 'light'
+  main.dataset.usScheme = 'light'
   main.setAttribute('style', themeStyle)
   defineNavbar()
   defineHeroCentered()
@@ -39,46 +39,46 @@ export function mountKidsLearningPage(root: HTMLElement) {
   defineFooterNewsletter()
   defineBubbles()
   defineVoxelWave()
-  const b0 = document.createElement('uv-navbar')
+  const b0 = document.createElement('us-navbar')
   Object.assign(b0, { brand: 'Pebble' })
   Object.assign(b0, { links: nav })
   Object.assign(b0, { value: 'games' })
   Object.assign(b0, { cta: 'Play free' })
-  const b1 = document.createElement('uv-hero-centered')
+  const b1 = document.createElement('us-hero-centered')
   Object.assign(b1, { badge: 'No ads. No streaks. No shouting.' })
   Object.assign(b1, { title: 'Maths that feels like playing' })
   Object.assign(b1, { subtitle: 'Ten-minute games about numbers, shapes and patterns for ages 4 to 11, that adjust to your child as they play.' })
   Object.assign(b1, { primary: 'Play free' })
   Object.assign(b1, { secondary: 'For schools' })
-  const s1 = document.createElement('uv-bubbles')
+  const s1 = document.createElement('us-bubbles')
 
-  const b2 = document.createElement('uv-features-steps')
+  const b2 = document.createElement('us-features-steps')
   Object.assign(b2, { title: 'How Pebble works' })
   Object.assign(b2, { subtitle: 'Ten minutes a day is plenty.' })
   Object.assign(b2, { items: how })
-  const b3 = document.createElement('uv-onboarding-welcome')
+  const b3 = document.createElement('us-onboarding-welcome')
   Object.assign(b3, { product: 'Pebble' })
   Object.assign(b3, { roles: ages })
   Object.assign(b3, { interests: loves })
-  const b4 = document.createElement('uv-resource-library')
+  const b4 = document.createElement('us-resource-library')
   Object.assign(b4, { heading: 'For grown-ups' })
   Object.assign(b4, { subheading: 'Guides, songs and printables to play away from the screen.' })
   Object.assign(b4, { resources: library })
-  const b5 = document.createElement('uv-testimonials-marquee')
+  const b5 = document.createElement('us-testimonials-marquee')
   Object.assign(b5, { title: 'Parents say' })
   Object.assign(b5, { items: parents })
-  const b6 = document.createElement('uv-pricing-toggle')
+  const b6 = document.createElement('us-pricing-toggle')
   Object.assign(b6, { title: 'Free to play' })
   Object.assign(b6, { subtitle: 'Five games free forever. Family unlocks the rest.' })
   Object.assign(b6, { plans: plans })
-  const b7 = document.createElement('uv-cta-banner')
+  const b7 = document.createElement('us-cta-banner')
   Object.assign(b7, { title: 'Their first game is ready' })
   Object.assign(b7, { subtitle: 'No sign-up needed to try.' })
   Object.assign(b7, { primary: 'Play now' })
   Object.assign(b7, { secondary: 'Get the app' })
-  const s7 = document.createElement('uv-voxel-wave')
+  const s7 = document.createElement('us-voxel-wave')
   Object.assign(s7, { speed: 0.7 })
-  const b8 = document.createElement('uv-footer-newsletter')
+  const b8 = document.createElement('us-footer-newsletter')
   Object.assign(b8, { brand: 'Pebble' })
   Object.assign(b8, { tagline: 'Maths that feels like playing.' })
   Object.assign(b8, { columns: footer })

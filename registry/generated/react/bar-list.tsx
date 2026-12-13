@@ -2,7 +2,7 @@
 // Generated from registry/bar-list/bar-list.spec.mjs: edit the spec, then run `pnpm generate`.
 // Ranked rows (pages, sources, countries) with a bar behind each label: bars grow in one after another and ease to new widths, with a button for the rest.
 import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties } from 'react'
-import { createBarList, type BarListItem } from '@uiverse/core/bar-list'
+import { createBarList, type BarListItem } from '@uispace/core/bar-list'
 
 export interface BarListProps {
   data: BarListItem[]

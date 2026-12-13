@@ -1,8 +1,8 @@
 // Generated from registry/topography/topography.spec.mjs: edit the spec, then run `pnpm generate`.
 // An animated contour map with heavier index lines; the pointer raises a hill, holding raises it higher.
-// <uv-topography>: set `colors`, `speed` as properties, listen for  (the event's detail); children fill the content.
-import { createTopography } from '@uiverse/scenes/topography'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-topography>: set `colors`, `speed` as properties, listen for  (the event's detail); children fill the content.
+import { createTopography } from '@uispace/scenes/topography'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 
 export class TopographyElement extends HTMLElement {
 
@@ -73,6 +73,6 @@ export class TopographyElement extends HTMLElement {
   }
 }
 
-export function defineTopography(tag = 'uv-topography') {
+export function defineTopography(tag = 'us-topography') {
   if (!customElements.get(tag)) customElements.define(tag, TopographyElement)
 }

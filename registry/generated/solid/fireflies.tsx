@@ -2,7 +2,7 @@
 // Soft lights drifting and blinking in the dark; they swarm around the pointer and flare while held.
 import { createEffect, createSignal, onSettled } from 'solid-js'
 import type { JSX } from '@solidjs/web'
-import { createFireflies } from '@uiverse/scenes/fireflies'
+import { createFireflies } from '@uispace/scenes/fireflies'
 
 export interface FirefliesProps {
   colors?: string[]

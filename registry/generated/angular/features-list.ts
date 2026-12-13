@@ -3,10 +3,10 @@
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { createFeaturesList, type ListFeature } from '@uiverse/core/blocks/features-list'
+import { createFeaturesList, type ListFeature } from '@uispace/core/blocks/features-list'
 
 @Component({
-  selector: 'uv-features-list',
+  selector: 'us-features-list',
   imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `

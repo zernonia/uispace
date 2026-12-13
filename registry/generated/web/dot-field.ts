@@ -1,8 +1,8 @@
 // Generated from registry/dot-field/dot-field.spec.mjs: edit the spec, then run `pnpm generate`.
 // A WebGL grid of dots that swells around the pointer; a click sends a ripple rolling across it.
-// <uv-dot-field>: set `color` as properties, listen for  (the event's detail); children fill the content.
-import { createDotField } from '@uiverse/scenes/dot-field'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-dot-field>: set `color` as properties, listen for  (the event's detail); children fill the content.
+import { createDotField } from '@uispace/scenes/dot-field'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 
 export class DotFieldElement extends HTMLElement {
 
@@ -65,6 +65,6 @@ export class DotFieldElement extends HTMLElement {
   }
 }
 
-export function defineDotField(tag = 'uv-dot-field') {
+export function defineDotField(tag = 'us-dot-field') {
   if (!customElements.get(tag)) customElements.define(tag, DotFieldElement)
 }

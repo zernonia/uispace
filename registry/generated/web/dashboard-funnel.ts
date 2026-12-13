@@ -1,8 +1,8 @@
 // Generated from registry/dashboard-funnel/dashboard-funnel.spec.mjs: edit the spec, then run `pnpm generate`.
 // A conversion funnel beside where sign-ups came from, with the conversion rate and the biggest drop worked out.
-// <uv-dashboard-funnel>: set `heading`, `subheading`, `steps`, `sources`, `sourcesLabel` as properties, listen for  (the event's detail).
-import { createDashboardFunnel, type ChartDatum, type DonutDatum } from '@uiverse/core/blocks/dashboard-funnel'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-dashboard-funnel>: set `heading`, `subheading`, `steps`, `sources`, `sourcesLabel` as properties, listen for  (the event's detail).
+import { createDashboardFunnel, type ChartDatum, type DonutDatum } from '@uispace/core/blocks/dashboard-funnel'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 import { defineFunnelChart } from './funnel-chart'
 import { defineDonutChart } from './donut-chart'
 
@@ -125,7 +125,7 @@ export class DashboardFunnelElement extends HTMLElement {
     n19.append(n20)
     n18.append(n19)
     n17.append(n18)
-    const n21 = document.createElement('uv-funnel-chart') as any
+    const n21 = document.createElement('us-funnel-chart') as any
     n17.append(n21)
     n16.append(n17)
     const n22 = document.createElement('article')
@@ -138,7 +138,7 @@ export class DashboardFunnelElement extends HTMLElement {
     n24.append(n25)
     n23.append(n24)
     n22.append(n23)
-    const n26 = document.createElement('uv-donut-chart') as any
+    const n26 = document.createElement('us-donut-chart') as any
     n22.append(n26)
     n16.append(n22)
     n0.append(n16)
@@ -164,6 +164,6 @@ export class DashboardFunnelElement extends HTMLElement {
   }
 }
 
-export function defineDashboardFunnel(tag = 'uv-dashboard-funnel') {
+export function defineDashboardFunnel(tag = 'us-dashboard-funnel') {
   if (!customElements.get(tag)) customElements.define(tag, DashboardFunnelElement)
 }

@@ -5,7 +5,7 @@ import { log } from '../../components/web/log'
 export function mount(root: HTMLElement) {
   defineCtaBanner()
 
-  const el = document.createElement('uv-cta-banner') as CtaBannerElement
+  const el = document.createElement('us-cta-banner') as CtaBannerElement
   const apply = () => {
     el.title = 'Ship motion you’re proud of'
     el.subtitle = 'Start with the open components today. Copy a block, change the words, ship it.'

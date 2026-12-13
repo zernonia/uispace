@@ -8,7 +8,7 @@ import { Kbd } from '@registry/angular/kbd'
   template: `
     <div class="demo-scene scene-keys">
       <p><span>New file</span><span class="scene-kbd">⌘ N</span></p><p><span>Save all</span><span class="scene-kbd">⌘ ⌥ S</span></p><span class="scene-label">Search everything</span>
-      <uv-kbd [keys]="'esc'"></uv-kbd>
+      <us-kbd [keys]="'esc'"></us-kbd>
     </div>
   `,
 })

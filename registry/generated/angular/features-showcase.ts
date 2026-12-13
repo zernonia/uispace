@@ -3,10 +3,10 @@
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { createFeaturesShowcase, type ShowcaseItem } from '@uiverse/core/blocks/features-showcase'
+import { createFeaturesShowcase, type ShowcaseItem } from '@uispace/core/blocks/features-showcase'
 
 @Component({
-  selector: 'uv-features-showcase',
+  selector: 'us-features-showcase',
   imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `

@@ -6,7 +6,7 @@ import { invoiceLines } from '../items'
 export function mount(root: HTMLElement) {
   defineInvoiceCard()
 
-  const el = document.createElement('uv-invoice-card') as InvoiceCardElement
+  const el = document.createElement('us-invoice-card') as InvoiceCardElement
   const apply = () => {
     el.heading = 'Invoice'
     el.subheading = ''

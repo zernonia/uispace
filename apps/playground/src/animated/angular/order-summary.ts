@@ -8,7 +8,7 @@ import { cart } from '../items'
   selector: 'demo-order-summary',
   imports: [OrderSummary],
   template: `
-    <uv-order-summary [lines]="cart" (checkout)="onCheckout($event)"></uv-order-summary>
+    <us-order-summary [lines]="cart" (checkout)="onCheckout($event)"></us-order-summary>
   `,
 })
 export class Example {

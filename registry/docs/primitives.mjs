@@ -1,4 +1,4 @@
-// Docs for the UI SDK primitives, themed by uiverse (see ui.mjs for the shape). Behaviour,
+// Docs for the UI SDK primitives, themed by uispace (see ui.mjs for the shape). Behaviour,
 // focus and ARIA come from UI SDK; keyboard tables list the standard WAI-ARIA keys.
 const TAB = ['Tab', 'Move focus into and out of the component']
 const ACT = ['Enter / Space', 'Activate the focused control']

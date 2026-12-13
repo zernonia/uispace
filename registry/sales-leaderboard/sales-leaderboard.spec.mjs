@@ -9,7 +9,7 @@ export default defineComponent({
   slug: 'sales-leaderboard',
   block: 'Dashboard',
   description: 'A sales leaderboard: reps ranked, a bar chart and the total; switch the period to re-rank.',
-  controller: { create: 'createSalesLeaderboard', from: '@uiverse/core/blocks/sales-leaderboard', types: ['Rep'] },
+  controller: { create: 'createSalesLeaderboard', from: '@uispace/core/blocks/sales-leaderboard', types: ['Rep'] },
   props: [
     { name: 'heading', type: 'string', sync: 'setHeading', optional: true },
     { name: 'subheading', type: 'string', sync: 'setSubheading', optional: true },

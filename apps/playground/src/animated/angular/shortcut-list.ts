@@ -7,7 +7,7 @@ import { shortcuts } from '../items'
   selector: 'demo-shortcut-list',
   imports: [ShortcutList],
   template: `
-    <uv-shortcut-list [groups]="shortcuts"></uv-shortcut-list>
+    <us-shortcut-list [groups]="shortcuts"></us-shortcut-list>
   `,
 })
 export class Example {

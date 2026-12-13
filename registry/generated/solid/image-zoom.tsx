@@ -2,7 +2,7 @@
 // Hover an image and a lens magnifies what is under the pointer; scroll to change the zoom. Hold on touch.
 import { createEffect, createSignal, onSettled, Show } from 'solid-js'
 import type { JSX } from '@solidjs/web'
-import { createImageZoom } from '@uiverse/core/image-zoom'
+import { createImageZoom } from '@uispace/core/image-zoom'
 
 export interface ImageZoomProps {
   src: string

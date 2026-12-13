@@ -2,7 +2,7 @@
 // Generated from registry/data-list/data-list.spec.mjs: edit the spec, then run `pnpm generate`.
 // Label and value pairs for details panels, with a copy button on values marked copyable.
 import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
-import { createDataList, type DataEntry } from '@uiverse/core/data-list'
+import { createDataList, type DataEntry } from '@uispace/core/data-list'
 
 const props = defineProps<{ items: DataEntry[]; orientation?: 'horizontal' | 'vertical' }>()
 

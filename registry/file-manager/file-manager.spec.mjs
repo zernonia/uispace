@@ -9,7 +9,7 @@ export default defineComponent({
   slug: 'file-manager',
   block: 'Application',
   description: 'A file manager: the tree, details of the file picked, and an upload area whose files join an Uploads folder.',
-  controller: { create: 'createFileManager', from: '@uiverse/core/blocks/file-manager', types: ['FileNode'] },
+  controller: { create: 'createFileManager', from: '@uispace/core/blocks/file-manager', types: ['FileNode'] },
   props: [
     { name: 'heading', type: 'string', sync: 'setHeading', optional: true },
     { name: 'subheading', type: 'string', sync: 'setSubheading', optional: true },

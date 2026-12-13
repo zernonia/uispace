@@ -5,7 +5,7 @@ import { projects } from '../items'
 export function mount(root: HTMLElement) {
   defineHoverPreview()
 
-  const el = document.createElement('uv-hover-preview') as HoverPreviewElement
+  const el = document.createElement('us-hover-preview') as HoverPreviewElement
   const apply = () => {
     el.items = projects.slice(0, 2)
   }

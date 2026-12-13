@@ -4,5 +4,5 @@ export default defineConfig({
   entry: ['src/index.ts'],
   format: 'esm',
   dts: true,
-  external: [/^@uiverse\//, /^react/, /^vue/, /^solid-js/, /^@solidjs\//, /^@solid-primitives\//],
+  external: [/^@uispace\//, /^react/, /^vue/, /^solid-js/, /^@solidjs\//, /^@solid-primitives\//],
 })

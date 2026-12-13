@@ -5,7 +5,7 @@ export default defineComponent({
   name: 'ScatterChart',
   slug: 'scatter-chart',
   description: 'Points on two value axes, sized by a third: they pop in one by one, glide to new positions, fade when their series is hidden, and the nearest one shows its values.',
-  controller: { create: 'createScatterChart', from: '@uiverse/core/scatter-chart', types: ['ChartSeries', 'ScatterPoint'] },
+  controller: { create: 'createScatterChart', from: '@uispace/core/scatter-chart', types: ['ChartSeries', 'ScatterPoint'] },
   props: [
     { name: 'series', type: 'ChartSeries[]', sync: 'setSeries' },
     // Points: id, series id, x and y, and an optional size and label.

@@ -3,10 +3,10 @@
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { createNotificationBell, type Notice } from '@uiverse/core/notification-bell'
+import { createNotificationBell, type Notice } from '@uispace/core/notification-bell'
 
 @Component({
-  selector: 'uv-notification-bell',
+  selector: 'us-notification-bell',
   imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `

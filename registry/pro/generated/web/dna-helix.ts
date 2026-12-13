@@ -1,8 +1,8 @@
 // Generated from registry/pro/dna-helix/dna-helix.spec.mjs: edit the spec, then run `pnpm generate`.
 // A double helix of glossy beads and rungs; the pointer tilts it and holding unwinds it.
-// <uv-dna-helix>: set `colors`, `speed` as properties, listen for  (the event's detail); children fill the content.
-import { createDnaHelix } from '@uiverse/pro/dna-helix'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-dna-helix>: set `colors`, `speed` as properties, listen for  (the event's detail); children fill the content.
+import { createDnaHelix } from '@uispace/pro/dna-helix'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 
 export class DnaHelixElement extends HTMLElement {
 
@@ -73,6 +73,6 @@ export class DnaHelixElement extends HTMLElement {
   }
 }
 
-export function defineDnaHelix(tag = 'uv-dna-helix') {
+export function defineDnaHelix(tag = 'us-dna-helix') {
   if (!customElements.get(tag)) customElements.define(tag, DnaHelixElement)
 }

@@ -8,7 +8,7 @@ import { shortcuts } from '../items'
   selector: 'demo-shortcuts-panel',
   imports: [ShortcutsPanel],
   template: `
-    <uv-shortcuts-panel [heading]="'Keyboard shortcuts'" [subheading]="'Everything without the mouse.'" [groups]="shortcuts" (platformChange)="onPlatformChange($event)"></uv-shortcuts-panel>
+    <us-shortcuts-panel [heading]="'Keyboard shortcuts'" [subheading]="'Everything without the mouse.'" [groups]="shortcuts" (platformChange)="onPlatformChange($event)"></us-shortcuts-panel>
   `,
 })
 export class Example {

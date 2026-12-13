@@ -1,8 +1,8 @@
 // Generated from registry/pro/black-hole/black-hole.spec.mjs: edit the spec, then run `pnpm generate`.
 // A black hole whose accretion disk bends over and under its shadow; the pointer tilts the view, holding feeds it.
-// <uv-black-hole>: set `colors`, `speed` as properties, listen for  (the event's detail); children fill the content.
-import { createBlackHole } from '@uiverse/pro/black-hole'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-black-hole>: set `colors`, `speed` as properties, listen for  (the event's detail); children fill the content.
+import { createBlackHole } from '@uispace/pro/black-hole'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 
 export class BlackHoleElement extends HTMLElement {
 
@@ -73,6 +73,6 @@ export class BlackHoleElement extends HTMLElement {
   }
 }
 
-export function defineBlackHole(tag = 'uv-black-hole') {
+export function defineBlackHole(tag = 'us-black-hole') {
   if (!customElements.get(tag)) customElements.define(tag, BlackHoleElement)
 }

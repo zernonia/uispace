@@ -5,7 +5,7 @@ export default defineComponent({
   slug: 'checkout-summary',
   block: 'Commerce',
   description: 'Checkout on one screen: delivery choices beside the order, a total that includes the chosen delivery, and Place order turning into a drawn tick.',
-  controller: { create: 'createCheckoutSummary', from: '@uiverse/core/blocks/checkout-summary', types: ['CheckoutLine', 'Delivery'] },
+  controller: { create: 'createCheckoutSummary', from: '@uispace/core/blocks/checkout-summary', types: ['CheckoutLine', 'Delivery'] },
   props: [
     { name: 'lines', type: 'CheckoutLine[]', sync: 'setLines' },
     { name: 'deliveries', type: 'Delivery[]', sync: 'setDeliveries' },

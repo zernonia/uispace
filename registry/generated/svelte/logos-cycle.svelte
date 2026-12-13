@@ -2,7 +2,7 @@
   // Generated from registry/logos-cycle/logos-cycle.spec.mjs: edit the spec, then run `pnpm generate`.
   // A wall of customer names where, every few seconds, one tile flips over to a name that wasn’t showing.
   import { onMount, untrack } from 'svelte'
-  import { createLogosCycle } from '@uiverse/core/blocks/logos-cycle'
+  import { createLogosCycle } from '@uispace/core/blocks/logos-cycle'
 
   let { heading, logos, visible }: {
     heading?: string

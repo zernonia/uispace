@@ -2,7 +2,7 @@
 // Generated from registry/cookie-consent/cookie-consent.spec.mjs: edit the spec, then run `pnpm generate`.
 // A cookie notice: accept, reject, or open the choices and switch each kind on or off; once decided the card drops away.
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
-import { createCookieConsent, type CookieKind } from '@uiverse/core/blocks/cookie-consent'
+import { createCookieConsent, type CookieKind } from '@uispace/core/blocks/cookie-consent'
 
 export interface CookieConsentProps {
   title: string

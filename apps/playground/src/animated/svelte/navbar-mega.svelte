@@ -8,4 +8,4 @@
 
 </script>
 
-<NavbarMega brand={'uiverse'} menus={megaMenus} links={['Pricing', 'Blog']} cta={'Get started'} onnavigate={(e) => log(`Go to ${e.id}`)} />
+<NavbarMega brand={'uispace'} menus={megaMenus} links={['Pricing', 'Blog']} cta={'Get started'} onnavigate={(e) => log(`Go to ${e.id}`)} />

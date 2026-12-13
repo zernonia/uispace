@@ -6,7 +6,7 @@ import { codeSample, cssSample } from '../items'
 export function mount(root: HTMLElement) {
   defineCodeBlock()
 
-  const el = document.createElement('uv-code-block') as CodeBlockElement
+  const el = document.createElement('us-code-block') as CodeBlockElement
   const apply = () => {
     el.code = cssSample
     el.filename = 'theme.css'

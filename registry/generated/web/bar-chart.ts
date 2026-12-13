@@ -1,8 +1,8 @@
 // Generated from registry/bar-chart/bar-chart.spec.mjs: edit the spec, then run `pnpm generate`.
 // Bars that grow in one after another on a rounded scale, with the value over the bar you point at.
-// <uv-bar-chart>: set `data`, `format` as properties, listen for  (the event's detail).
-import { createBarChart, type ChartDatum } from '@uiverse/core/bar-chart'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-bar-chart>: set `data`, `format` as properties, listen for  (the event's detail).
+import { createBarChart, type ChartDatum } from '@uispace/core/bar-chart'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 
 export class BarChartElement extends HTMLElement {
 
@@ -111,6 +111,6 @@ export class BarChartElement extends HTMLElement {
   }
 }
 
-export function defineBarChart(tag = 'uv-bar-chart') {
+export function defineBarChart(tag = 'us-bar-chart') {
   if (!customElements.get(tag)) customElements.define(tag, BarChartElement)
 }

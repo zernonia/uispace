@@ -5,7 +5,7 @@ import { bundleTree, shuffleTree, kilobytes } from '../items'
 export function mount(root: HTMLElement) {
   defineTreemapChart()
   let data = bundleTree
-  const el = document.createElement('uv-treemap-chart') as TreemapChartElement
+  const el = document.createElement('us-treemap-chart') as TreemapChartElement
   const apply = () => {
     el.data = data
     el.label = 'Bundle'

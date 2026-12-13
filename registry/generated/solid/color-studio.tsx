@@ -2,7 +2,7 @@
 // A colour studio: pick and shade a colour on the blossom, add it to the palette, copy any swatch.
 import { createEffect, createSignal, onSettled, Show } from 'solid-js'
 import type { JSX } from '@solidjs/web'
-import { createColorStudio, type Swatch } from '@uiverse/core/blocks/color-studio'
+import { createColorStudio, type Swatch } from '@uispace/core/blocks/color-studio'
 import { BlossomPicker } from './blossom-picker'
 import { ColorPalette } from './color-palette'
 

@@ -1,8 +1,8 @@
 // Generated from registry/chat/chat.spec.mjs: edit the spec, then run `pnpm generate`.
 // Message bubbles grouped by sender, a typing indicator, and new messages that spring in from their side.
-// <uv-chat>: set `messages`, `typing` as properties, listen for "send" (the event's detail).
-import { createChat, type ChatMessage } from '@uiverse/core/chat'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-chat>: set `messages`, `typing` as properties, listen for "send" (the event's detail).
+import { createChat, type ChatMessage } from '@uispace/core/chat'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 
 export class ChatElement extends HTMLElement {
 
@@ -134,6 +134,6 @@ export class ChatElement extends HTMLElement {
   }
 }
 
-export function defineChat(tag = 'uv-chat') {
+export function defineChat(tag = 'us-chat') {
   if (!customElements.get(tag)) customElements.define(tag, ChatElement)
 }

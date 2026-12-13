@@ -6,7 +6,7 @@ import { Announcement } from '@registry/angular/announcement'
   selector: 'demo-announcement',
   imports: [Announcement],
   template: `
-    <uv-announcement><span>Page templates are here</span><span slot="tag">New</span></uv-announcement>
+    <us-announcement><span>Page templates are here</span><span slot="tag">New</span></us-announcement>
   `,
 })
 export class Example {

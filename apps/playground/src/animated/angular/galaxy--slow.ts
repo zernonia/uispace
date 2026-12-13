@@ -6,7 +6,7 @@ import { Galaxy } from '@registry/angular/galaxy'
   selector: 'demo-galaxy--slow',
   imports: [Galaxy],
   template: `
-    <uv-galaxy [speed]="0.3"><strong class="scene-label">Tilt the disc</strong></uv-galaxy>
+    <us-galaxy [speed]="0.3"><strong class="scene-label">Tilt the disc</strong></us-galaxy>
   `,
 })
 export class Example {

@@ -2,7 +2,7 @@
   // Generated from registry/pro/synth-terrain/synth-terrain.spec.mjs: edit the spec, then run `pnpm generate`.
   // An endless wireframe landscape rolling toward a striped sun; the pointer steers, holding speeds up.
   import { onMount, untrack, type Snippet } from 'svelte'
-  import { createSynthTerrain } from '@uiverse/pro/synth-terrain'
+  import { createSynthTerrain } from '@uispace/pro/synth-terrain'
 
   let { colors, speed, children }: {
     colors?: string[]

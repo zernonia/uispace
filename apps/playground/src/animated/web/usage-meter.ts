@@ -6,7 +6,7 @@ import { usage } from '../items'
 export function mount(root: HTMLElement) {
   defineUsageMeter()
 
-  const el = document.createElement('uv-usage-meter') as UsageMeterElement
+  const el = document.createElement('us-usage-meter') as UsageMeterElement
   const apply = () => {
     el.items = usage
     el.plan = 'Pro plan'

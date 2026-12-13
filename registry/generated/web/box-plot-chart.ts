@@ -1,8 +1,8 @@
 // Generated from registry/box-plot-chart/box-plot-chart.spec.mjs: edit the spec, then run `pnpm generate`.
 // The spread of each group: quartile boxes open out from the median, whiskers reach the furthest points within range, outliers sit as dots, and the group under the pointer lists its five numbers.
-// <uv-box-plot-chart>: set `data`, `label`, `format` as properties, listen for  (the event's detail).
-import { createBoxPlotChart, type BoxGroup } from '@uiverse/core/box-plot-chart'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-box-plot-chart>: set `data`, `label`, `format` as properties, listen for  (the event's detail).
+import { createBoxPlotChart, type BoxGroup } from '@uispace/core/box-plot-chart'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 
 export class BoxPlotChartElement extends HTMLElement {
 
@@ -200,6 +200,6 @@ export class BoxPlotChartElement extends HTMLElement {
   }
 }
 
-export function defineBoxPlotChart(tag = 'uv-box-plot-chart') {
+export function defineBoxPlotChart(tag = 'us-box-plot-chart') {
   if (!customElements.get(tag)) customElements.define(tag, BoxPlotChartElement)
 }

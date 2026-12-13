@@ -5,7 +5,7 @@ import { log } from '../../components/web/log'
 export function mount(root: HTMLElement) {
   definePricingDial()
 
-  const el = document.createElement('uv-pricing-dial') as PricingDialElement
+  const el = document.createElement('us-pricing-dial') as PricingDialElement
   const apply = () => {
     el.heading = 'Pay for the seats you use'
     el.subheading = 'Turn the dial.'

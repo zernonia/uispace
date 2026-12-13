@@ -1,8 +1,8 @@
 // Generated from registry/dev-explorer/dev-explorer.spec.mjs: edit the spec, then run `pnpm generate`.
 // A code explorer: a file tree beside the open file, with its path as a breadcrumb.
-// <uv-dev-explorer>: set `heading`, `subheading`, `files`, `contents`, `open` as properties, listen for "select" (the event's detail).
-import { createDevExplorer, type FileNode } from '@uiverse/core/blocks/dev-explorer'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-dev-explorer>: set `heading`, `subheading`, `files`, `contents`, `open` as properties, listen for "select" (the event's detail).
+import { createDevExplorer, type FileNode } from '@uispace/core/blocks/dev-explorer'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 import { defineFileTree } from './file-tree'
 import { defineBreadcrumb } from './breadcrumb'
 import { defineCodeBlock } from './code-block'
@@ -99,7 +99,7 @@ export class DevExplorerElement extends HTMLElement {
     n10.append(n11)
     n9.append(n10)
     n8.append(n9)
-    const n12 = document.createElement('uv-file-tree') as any
+    const n12 = document.createElement('us-file-tree') as any
     n12.addEventListener('select', (ev: Event) => { const $event = (ev as CustomEvent).detail; controller.select($event.id, $event.path) })
     n8.append(n12)
     n7.append(n8)
@@ -113,9 +113,9 @@ export class DevExplorerElement extends HTMLElement {
     n15.append(n16)
     n14.append(n15)
     n13.append(n14)
-    const n17 = document.createElement('uv-breadcrumb') as any
+    const n17 = document.createElement('us-breadcrumb') as any
     n13.append(n17)
-    const n18 = document.createElement('uv-code-block') as any
+    const n18 = document.createElement('us-code-block') as any
     n13.append(n18)
     n7.append(n13)
     n0.append(n7)
@@ -142,6 +142,6 @@ export class DevExplorerElement extends HTMLElement {
   }
 }
 
-export function defineDevExplorer(tag = 'uv-dev-explorer') {
+export function defineDevExplorer(tag = 'us-dev-explorer') {
   if (!customElements.get(tag)) customElements.define(tag, DevExplorerElement)
 }

@@ -2,7 +2,7 @@
 // Generated from registry/bento-product/bento-product.spec.mjs: edit the spec, then run `pnpm generate`.
 // A bento of product moments: each card carries a fragment of real interface — a number counting up, bars growing, a command palette typing, a list and a feed filling in — as the grid scrolls into view.
 import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
-import { createBentoProduct, type BentoCard } from '@uiverse/core/blocks/bento-product'
+import { createBentoProduct, type BentoCard } from '@uispace/core/blocks/bento-product'
 
 const props = defineProps<{ eyebrow?: string; title: string; subtitle?: string; cards: BentoCard[] }>()
 

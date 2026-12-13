@@ -3,10 +3,10 @@
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { createGaugeChart, type GaugeZone } from '@uiverse/core/gauge-chart'
+import { createGaugeChart, type GaugeZone } from '@uispace/core/gauge-chart'
 
 @Component({
-  selector: 'uv-gauge-chart',
+  selector: 'us-gauge-chart',
   imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `

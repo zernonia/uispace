@@ -1,8 +1,8 @@
 // Generated from registry/features-showcase/features-showcase.spec.mjs: edit the spec, then run `pnpm generate`.
 // Features beside the product: pick one and the app’s screen for it slides in. It moves on by itself, a bar filling under the current feature, and pauses while you look.
-// <uv-features-showcase>: set `eyebrow`, `title`, `subtitle`, `items`, `interval` as properties, listen for  (the event's detail).
-import { createFeaturesShowcase, type ShowcaseItem } from '@uiverse/core/blocks/features-showcase'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-features-showcase>: set `eyebrow`, `title`, `subtitle`, `items`, `interval` as properties, listen for  (the event's detail).
+import { createFeaturesShowcase, type ShowcaseItem } from '@uispace/core/blocks/features-showcase'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 
 export class FeaturesShowcaseElement extends HTMLElement {
 
@@ -373,6 +373,6 @@ export class FeaturesShowcaseElement extends HTMLElement {
   }
 }
 
-export function defineFeaturesShowcase(tag = 'uv-features-showcase') {
+export function defineFeaturesShowcase(tag = 'us-features-showcase') {
   if (!customElements.get(tag)) customElements.define(tag, FeaturesShowcaseElement)
 }

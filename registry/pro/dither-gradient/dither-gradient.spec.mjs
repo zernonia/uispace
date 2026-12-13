@@ -4,7 +4,7 @@ export default defineComponent({
   name: 'DitherGradient',
   slug: 'dither-gradient',
   description: 'A glowing gradient through an 8x8 ordered dither in retro pixels; the pointer is a spotlight.',
-  controller: { create: 'createDitherGradient', from: '@uiverse/pro/dither-gradient', types: [] },
+  controller: { create: 'createDitherGradient', from: '@uispace/pro/dither-gradient', types: [] },
   props: [
     // Up to three CSS colours; default the theme's primary and two partners.
     { name: 'colors', type: 'string[]', sync: 'setColors', optional: true },

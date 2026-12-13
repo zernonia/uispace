@@ -2,7 +2,7 @@
 // Generated from registry/voxel-wave/voxel-wave.spec.mjs: edit the spec, then run `pnpm generate`.
 // A field of little cubes rising and falling in a wave; cubes jump under the pointer and a click rolls a ripple outward.
 import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
-import { createVoxelWave } from '@uiverse/scenes/voxel-wave'
+import { createVoxelWave } from '@uispace/scenes/voxel-wave'
 
 const props = defineProps<{ colors?: string[]; speed?: number }>()
 defineSlots<{ default?(props: {  }): unknown }>()

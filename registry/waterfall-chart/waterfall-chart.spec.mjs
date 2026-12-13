@@ -4,7 +4,7 @@ export default defineComponent({
   name: 'WaterfallChart',
   slug: 'waterfall-chart',
   description: 'How a starting figure becomes the final one: each change floats from the running total, rising or falling in turn, connectors carry the level across, and totals stand on the baseline.',
-  controller: { create: 'createWaterfallChart', from: '@uiverse/core/waterfall-chart', types: ['WaterfallStep'] },
+  controller: { create: 'createWaterfallChart', from: '@uispace/core/waterfall-chart', types: ['WaterfallStep'] },
   props: [
     // Steps: label and value (a change); or total: true for the running total (with a value, a new level).
     { name: 'data', type: 'WaterfallStep[]', sync: 'setData' },

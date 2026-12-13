@@ -1,8 +1,8 @@
 // Generated from registry/grid-layout/grid-layout.spec.mjs: edit the spec, then run `pnpm generate`.
 // Draggable, resizable tiles on a column grid after react-grid-layout: a placeholder shows where a tile lands, others move aside and float up, and the tile springs into place.
-// <uv-grid-layout>: set `items`, `cols`, `rowHeight`, `gap` as properties, listen for "layoutchange" (the event's detail).
-import { createGridLayout, type GridItem } from '@uiverse/core/grid-layout'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-grid-layout>: set `items`, `cols`, `rowHeight`, `gap` as properties, listen for "layoutchange" (the event's detail).
+import { createGridLayout, type GridItem } from '@uispace/core/grid-layout'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 
 export class GridLayoutElement extends HTMLElement {
 
@@ -170,6 +170,6 @@ export class GridLayoutElement extends HTMLElement {
   }
 }
 
-export function defineGridLayout(tag = 'uv-grid-layout') {
+export function defineGridLayout(tag = 'us-grid-layout') {
   if (!customElements.get(tag)) customElements.define(tag, GridLayoutElement)
 }

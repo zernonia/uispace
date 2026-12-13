@@ -2,7 +2,7 @@
 // A 3×3 twisty cube turning one layer at a time on its own; the pointer turns the cube and a click twists faster.
 import { createEffect, createSignal, onSettled } from 'solid-js'
 import type { JSX } from '@solidjs/web'
-import { createPuzzleCube } from '@uiverse/pro/puzzle-cube'
+import { createPuzzleCube } from '@uispace/pro/puzzle-cube'
 
 export interface PuzzleCubeProps {
   colors?: string[]

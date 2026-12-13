@@ -5,10 +5,10 @@ import { terminalLines } from '../items'
 export function mount(root: HTMLElement) {
   defineTerminal()
 
-  const el = document.createElement('uv-terminal') as TerminalElement
+  const el = document.createElement('us-terminal') as TerminalElement
   const apply = () => {
     el.lines = terminalLines
-    el.heading = 'zsh — uiverse'
+    el.heading = 'zsh — uispace'
   }
   apply()
 

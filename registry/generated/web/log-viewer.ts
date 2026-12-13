@@ -1,8 +1,8 @@
 // Generated from registry/log-viewer/log-viewer.spec.mjs: edit the spec, then run `pnpm generate`.
 // A log viewer that follows new lines as they stream in until you scroll up, filtered by level and search with the matches marked.
-// <uv-log-viewer>: set `lines`, `heading` as properties, listen for  (the event's detail).
-import { createLogViewer, type LogLine } from '@uiverse/core/log-viewer'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-log-viewer>: set `lines`, `heading` as properties, listen for  (the event's detail).
+import { createLogViewer, type LogLine } from '@uispace/core/log-viewer'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 
 export class LogViewerElement extends HTMLElement {
 
@@ -157,6 +157,6 @@ export class LogViewerElement extends HTMLElement {
   }
 }
 
-export function defineLogViewer(tag = 'uv-log-viewer') {
+export function defineLogViewer(tag = 'us-log-viewer') {
   if (!customElements.get(tag)) customElements.define(tag, LogViewerElement)
 }

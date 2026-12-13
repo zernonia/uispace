@@ -2,7 +2,7 @@
 // A glossy pill of coloured gel with light swirling inside, swelling toward the pointer and squashing when pressed.
 import { createEffect, createSignal, onSettled } from 'solid-js'
 import type { JSX } from '@solidjs/web'
-import { createGelButton } from '@uiverse/pro/gel-button'
+import { createGelButton } from '@uispace/pro/gel-button'
 
 export interface GelButtonProps {
   colors?: string[]

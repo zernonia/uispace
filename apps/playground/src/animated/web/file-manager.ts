@@ -6,7 +6,7 @@ import { fileNodes } from '../items'
 export function mount(root: HTMLElement) {
   defineFileManager()
 
-  const el = document.createElement('uv-file-manager') as FileManagerElement
+  const el = document.createElement('us-file-manager') as FileManagerElement
   const apply = () => {
     el.heading = 'Files'
     el.subheading = 'Your project, and anything you drop in.'

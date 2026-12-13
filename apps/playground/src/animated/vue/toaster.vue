@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { createToastStore } from '@uiverse/core/toaster'
+import { createToastStore } from '@uispace/core/toaster'
 import Toaster from '@registry/vue/toaster.vue'
 import { nextToast } from '../items'
 

@@ -3,10 +3,10 @@
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { createTestimonialsGrid, type Review } from '@uiverse/core/blocks/testimonials-grid'
+import { createTestimonialsGrid, type Review } from '@uispace/core/blocks/testimonials-grid'
 
 @Component({
-  selector: 'uv-testimonials-grid',
+  selector: 'us-testimonials-grid',
   imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `

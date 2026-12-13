@@ -2,7 +2,7 @@
 // Recent orders: status tabs with counts, sortable totals and dates, and rows that open in place to show what was bought, with a refund.
 import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
 import type { JSX } from '@solidjs/web'
-import { createDashboardOrders, type Order } from '@uiverse/core/blocks/dashboard-orders'
+import { createDashboardOrders, type Order } from '@uispace/core/blocks/dashboard-orders'
 
 export interface DashboardOrdersProps {
   heading?: string

@@ -2,7 +2,7 @@
 // Generated from registry/range-area-chart/range-area-chart.spec.mjs: edit the spec, then run `pnpm generate`.
 // A band from low to high with a line through the typical value: the band opens out from its middle, morphs to new data, and the point under the pointer shows its range.
 import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
-import { createRangeAreaChart, type RangePoint } from '@uiverse/core/range-area-chart'
+import { createRangeAreaChart, type RangePoint } from '@uispace/core/range-area-chart'
 
 const props = defineProps<{ data: RangePoint[]; label?: string; curve?: 'smooth' | 'linear'; format?: Intl.NumberFormatOptions }>()
 

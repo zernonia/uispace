@@ -1,5 +1,5 @@
 // Orrery: a city planetarium. Replace the shows, the exhibits and the memberships.
-import type { EventItem } from '@uiverse/core/blocks/events-list'
+import type { EventItem } from '@uispace/core/blocks/events-list'
 
 export const nav = [{ id: 'shows', label: 'Shows' }, { id: 'visit', label: 'Visit' }, { id: 'members', label: 'Members' }]
 
@@ -45,9 +45,9 @@ export const theme: Record<string, string> = {
   "--ui-primary-foreground": "light-dark(oklch(0.99 0.01 250), oklch(0.2 0.05 250))",
   "--ui-ring": "light-dark(oklch(0.52 0.119 250 / 0.24), oklch(0.8 0.119 250 / 0.3))",
   "--ui-ring-border": "light-dark(oklch(0.52 0.119 250 / 0.7), oklch(0.8 0.119 250 / 0.8))",
-  "--uv-chart-1": "var(--ui-primary)",
-  "--uv-focus": "var(--ui-primary)",
+  "--us-chart-1": "var(--ui-primary)",
+  "--us-focus": "var(--ui-primary)",
   "--ui-radius": "10px",
   "--ui-font-sans": "\"Newsreader\", \"Iowan Old Style\", \"Palatino Linotype\", Charter, Georgia, serif"
 }
-export const themeStyle = "--ui-primary: light-dark(oklch(0.52 0.119 250), oklch(0.8 0.119 250)); --ui-primary-foreground: light-dark(oklch(0.99 0.01 250), oklch(0.2 0.05 250)); --ui-ring: light-dark(oklch(0.52 0.119 250 / 0.24), oklch(0.8 0.119 250 / 0.3)); --ui-ring-border: light-dark(oklch(0.52 0.119 250 / 0.7), oklch(0.8 0.119 250 / 0.8)); --uv-chart-1: var(--ui-primary); --uv-focus: var(--ui-primary); --ui-radius: 10px; --ui-font-sans: \"Newsreader\", \"Iowan Old Style\", \"Palatino Linotype\", Charter, Georgia, serif"
+export const themeStyle = "--ui-primary: light-dark(oklch(0.52 0.119 250), oklch(0.8 0.119 250)); --ui-primary-foreground: light-dark(oklch(0.99 0.01 250), oklch(0.2 0.05 250)); --ui-ring: light-dark(oklch(0.52 0.119 250 / 0.24), oklch(0.8 0.119 250 / 0.3)); --ui-ring-border: light-dark(oklch(0.52 0.119 250 / 0.7), oklch(0.8 0.119 250 / 0.8)); --us-chart-1: var(--ui-primary); --us-focus: var(--ui-primary); --ui-radius: 10px; --ui-font-sans: \"Newsreader\", \"Iowan Old Style\", \"Palatino Linotype\", Charter, Georgia, serif"

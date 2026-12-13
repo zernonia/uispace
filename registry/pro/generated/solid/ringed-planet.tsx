@@ -2,7 +2,7 @@
 // A banded gas giant with a wide ring of dust and ice; the pointer tilts the view and holding spins the rings faster.
 import { createEffect, createSignal, onSettled } from 'solid-js'
 import type { JSX } from '@solidjs/web'
-import { createRingedPlanet } from '@uiverse/pro/ringed-planet'
+import { createRingedPlanet } from '@uispace/pro/ringed-planet'
 
 export interface RingedPlanetProps {
   colors?: string[]

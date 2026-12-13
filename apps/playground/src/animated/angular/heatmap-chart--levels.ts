@@ -9,7 +9,7 @@ import { activity } from '../items'
   template: `
     <div class="demo-scene scene-chart scene-chart-wide">
       <div class="scene-chart-head"><span><small>Contributions</small><b>845</b></span><em class="scene-delta">↑ 31%</em><span class="scene-range">Last 6 months</span></div>
-      <uv-heatmap-chart [data]="activity" [unit]="'commits'" [levels]="3"></uv-heatmap-chart>
+      <us-heatmap-chart [data]="activity" [unit]="'commits'" [levels]="3"></us-heatmap-chart>
     </div>
   `,
 })

@@ -2,7 +2,7 @@
 // Generated from registry/sortable-list/sortable-list.spec.mjs: edit the spec, then run `pnpm generate`.
 // Drag a row by its handle; the others slide aside, and everything springs into its new place. Alt+Arrow moves a row too.
 import { nextTick, onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
-import { createSortableList, type SortableItem } from '@uiverse/core/sortable-list'
+import { createSortableList, type SortableItem } from '@uispace/core/sortable-list'
 
 const props = defineProps<{ items: SortableItem[] }>()
 const emit = defineEmits<{ reorder: [event: { items: SortableItem[]; item: SortableItem; from: number; to: number }] }>()

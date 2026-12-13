@@ -2,7 +2,7 @@
 // A code review: the diff, the commits in the change, and Approve or Request changes.
 import { createEffect, createSignal, onSettled, Show } from 'solid-js'
 import type { JSX } from '@solidjs/web'
-import { createDevReview, type Commit } from '@uiverse/core/blocks/dev-review'
+import { createDevReview, type Commit } from '@uispace/core/blocks/dev-review'
 import { DiffViewer } from './diff-viewer'
 import { CommitList } from './commit-list'
 

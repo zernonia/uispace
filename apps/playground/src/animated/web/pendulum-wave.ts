@@ -4,7 +4,7 @@ import { definePendulumWave, type PendulumWaveElement } from '@registry-pro/web/
 export function mount(root: HTMLElement) {
   definePendulumWave()
 
-  const el = document.createElement('uv-pendulum-wave') as PendulumWaveElement
+  const el = document.createElement('us-pendulum-wave') as PendulumWaveElement
   el.innerHTML = "<strong class=\"pro-label\">Let them swing</strong>"
   const apply = () => {
     // no props

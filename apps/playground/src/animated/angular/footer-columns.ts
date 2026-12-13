@@ -7,7 +7,7 @@ import { footerColumns } from '../items'
   selector: 'demo-footer-columns',
   imports: [FooterColumns],
   template: `
-    <uv-footer-columns [brand]="'Northwind'" [tagline]="'Interfaces that move the way people expect.'" [columns]="footerColumns" [legal]="'© 2026 Northwind Labs All rights reserved.'"></uv-footer-columns>
+    <us-footer-columns [brand]="'Northwind'" [tagline]="'Interfaces that move the way people expect.'" [columns]="footerColumns" [legal]="'© 2026 Northwind Labs All rights reserved.'"></us-footer-columns>
   `,
 })
 export class Example {

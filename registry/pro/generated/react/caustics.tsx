@@ -2,7 +2,7 @@
 // Generated from registry/pro/caustics/caustics.spec.mjs: edit the spec, then run `pnpm generate`.
 // The shifting web of light on a pool floor; the pointer drags a ripple through the water.
 import { useEffect, useRef, useState, type ReactNode } from 'react'
-import { createCaustics } from '@uiverse/pro/caustics'
+import { createCaustics } from '@uispace/pro/caustics'
 
 export interface CausticsProps {
   colors?: string[]

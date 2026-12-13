@@ -5,7 +5,7 @@ import { tooltipPeople } from '../items'
 export function mount(root: HTMLElement) {
   defineAnimatedTooltip()
 
-  const el = document.createElement('uv-animated-tooltip') as AnimatedTooltipElement
+  const el = document.createElement('us-animated-tooltip') as AnimatedTooltipElement
   const apply = () => {
     el.items = tooltipPeople
   }

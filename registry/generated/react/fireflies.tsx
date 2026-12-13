@@ -2,7 +2,7 @@
 // Generated from registry/fireflies/fireflies.spec.mjs: edit the spec, then run `pnpm generate`.
 // Soft lights drifting and blinking in the dark; they swarm around the pointer and flare while held.
 import { useEffect, useRef, useState, type ReactNode } from 'react'
-import { createFireflies } from '@uiverse/scenes/fireflies'
+import { createFireflies } from '@uispace/scenes/fireflies'
 
 export interface FirefliesProps {
   colors?: string[]

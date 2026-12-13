@@ -8,4 +8,4 @@
 
 </script>
 
-<OnboardingWelcome product={'uiverse'} roles={onboardRoles} interests={onboardInterests} onfinish={(e) => log(`${e.role}: ${e.interests.join(", ")}`)} />
+<OnboardingWelcome product={'uispace'} roles={onboardRoles} interests={onboardInterests} onfinish={(e) => log(`${e.role}: ${e.interests.join(", ")}`)} />

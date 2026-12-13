@@ -4,7 +4,7 @@ export default defineComponent({
   name: 'ToggleGroup',
   slug: 'toggle-group',
   description: 'Options where one (or several) can be on; a pill springs to the chosen one. Arrow keys move between them.',
-  controller: { create: 'createToggleGroup', from: '@uiverse/core/toggle-group', types: ['ToggleOption'] },
+  controller: { create: 'createToggleGroup', from: '@uispace/core/toggle-group', types: ['ToggleOption'] },
   props: [
     { name: 'items', type: 'ToggleOption[]', sync: 'setItems' },
     { name: 'value', type: 'string[]', sync: 'setValue', optional: true },

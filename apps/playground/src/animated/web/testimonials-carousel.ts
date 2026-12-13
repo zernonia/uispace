@@ -5,7 +5,7 @@ import { testimonials } from '../items'
 export function mount(root: HTMLElement) {
   defineTestimonialsCarousel()
 
-  const el = document.createElement('uv-testimonials-carousel') as TestimonialsCarouselElement
+  const el = document.createElement('us-testimonials-carousel') as TestimonialsCarouselElement
   const apply = () => {
     el.heading = 'Loved by people who ship'
     el.items = testimonials

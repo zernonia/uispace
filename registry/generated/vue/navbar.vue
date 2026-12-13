@@ -2,7 +2,7 @@
 // Generated from registry/navbar/navbar.spec.mjs: edit the spec, then run `pnpm generate`.
 // Brand, links and a call to action; a soft pill follows the pointer across the links, and on narrow screens a menu button opens them.
 import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
-import { createNavbar, type NavLink } from '@uiverse/core/blocks/navbar'
+import { createNavbar, type NavLink } from '@uispace/core/blocks/navbar'
 
 const props = defineProps<{ brand: string; links: NavLink[]; cta?: string; value?: string }>()
 const emit = defineEmits<{ navigate: [event: { id: string }] }>()

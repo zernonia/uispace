@@ -5,7 +5,7 @@ export default defineComponent({
   slug: 'team-grid',
   block: 'Team',
   description: 'The people behind the product, as cards that turn over on hover or focus to show a line about each person.',
-  controller: { create: 'createTeamGrid', from: '@uiverse/core/blocks/team-grid', types: ['Member'] },
+  controller: { create: 'createTeamGrid', from: '@uispace/core/blocks/team-grid', types: ['Member'] },
   props: [
     { name: 'title', type: 'string', sync: 'setTitle' },
     { name: 'subtitle', type: 'string', sync: 'setSubtitle', optional: true },

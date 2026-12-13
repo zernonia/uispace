@@ -1,8 +1,8 @@
 // Generated from registry/pro/sound-sphere/sound-sphere.spec.mjs: edit the spec, then run `pnpm generate`.
 // A sphere pulsing to an unheard beat, its surface rippling in rings; it leans toward the pointer and kicks on a click.
-// <uv-sound-sphere>: set `colors`, `speed` as properties, listen for  (the event's detail); children fill the content.
-import { createSoundSphere } from '@uiverse/pro/sound-sphere'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-sound-sphere>: set `colors`, `speed` as properties, listen for  (the event's detail); children fill the content.
+import { createSoundSphere } from '@uispace/pro/sound-sphere'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 
 export class SoundSphereElement extends HTMLElement {
 
@@ -73,6 +73,6 @@ export class SoundSphereElement extends HTMLElement {
   }
 }
 
-export function defineSoundSphere(tag = 'uv-sound-sphere') {
+export function defineSoundSphere(tag = 'us-sound-sphere') {
   if (!customElements.get(tag)) customElements.define(tag, SoundSphereElement)
 }

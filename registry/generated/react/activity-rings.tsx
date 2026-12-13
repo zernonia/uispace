@@ -2,7 +2,7 @@
 // Generated from registry/activity-rings/activity-rings.spec.mjs: edit the spec, then run `pnpm generate`.
 // Activity rings for move, exercise and stand, a sparkline of each over the week, and the day to look at.
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
-import { createActivityRings, type RingDay } from '@uiverse/core/blocks/activity-rings'
+import { createActivityRings, type RingDay } from '@uispace/core/blocks/activity-rings'
 import { PillTabs } from './pill-tabs'
 import { RadialBarChart } from './radial-bar-chart'
 import { Sparkline } from './sparkline'

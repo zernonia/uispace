@@ -3,7 +3,7 @@
    search, CTA banner and countdown, blog, changelog, integrations, an announcement bar, a 404,
    sign-up steps and a cookie notice. Same rules as blocks.css: every block is a container and
    lays itself out by its own width. */
-@layer uiverse {
+@layer uispace {
   /* Shared bits */
   :where([data-slot="hero-terminal"], [data-slot="hero-rotating"], [data-slot="features-tabs"], [data-slot="features-steps"], [data-slot="features-alternating"], [data-slot="stats-cards"], [data-slot="testimonials-carousel"], [data-slot="testimonials-grid"], [data-slot="pricing-slider"], [data-slot="faq-search"], [data-slot="blog-grid"], [data-slot="changelog-timeline"], [data-slot="integrations-grid"], [data-slot="not-found"], [data-slot="signup-steps"]) {
     & h3 {
@@ -27,7 +27,7 @@
     font: inherit;
     font-size: 0.875rem;
     cursor: pointer;
-    transition: background 200ms ease, color 200ms ease, border-color 200ms ease, scale 300ms var(--uv-spring-bouncy);
+    transition: background 200ms ease, color 200ms ease, border-color 200ms ease, scale 300ms var(--us-spring-bouncy);
 
     &:hover {
       color: var(--ui-foreground);
@@ -53,8 +53,8 @@
     padding: 0 12px;
     border: 1px solid var(--ui-input);
     border-radius: calc(var(--ui-radius) + 4px);
-    background: var(--uv-raised);
-    box-shadow: var(--uv-shadow-sm);
+    background: var(--us-raised);
+    box-shadow: var(--us-shadow-sm);
     transition: border-color 200ms ease;
 
     & > svg {
@@ -194,7 +194,7 @@
     overflow: hidden;
     border-radius: 16px;
     background: oklch(0.2 0.02 275);
-    box-shadow: 0 0 0 1px oklch(1 0 0 / 0.08), var(--uv-shadow-lg);
+    box-shadow: 0 0 0 1px oklch(1 0 0 / 0.08), var(--us-shadow-lg);
     color: oklch(0.93 0.01 275);
     font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
     font-size: 0.95rem;
@@ -264,14 +264,14 @@
     margin-left: 2px;
     vertical-align: -0.2em;
     background: currentColor;
-    animation: uv-caret 1s steps(1) infinite;
+    animation: us-caret 1s steps(1) infinite;
 
     &[data-done] {
       animation-delay: 0.4s;
     }
   }
 
-  @keyframes uv-caret {
+  @keyframes us-caret {
     50% { opacity: 0; }
   }
 
@@ -286,7 +286,7 @@
     background: oklch(1 0 0 / 0.06);
     color: inherit;
     cursor: pointer;
-    transition: background 200ms ease, scale 300ms var(--uv-spring-bouncy);
+    transition: background 200ms ease, scale 300ms var(--us-spring-bouncy);
 
     &:hover { background: oklch(1 0 0 / 0.12); }
     &:active { scale: 0.9; }
@@ -297,7 +297,7 @@
       height: 16px;
       stroke-linecap: round;
       stroke-linejoin: round;
-      transition: opacity 200ms ease, scale 400ms var(--uv-spring-bouncy);
+      transition: opacity 200ms ease, scale 400ms var(--us-spring-bouncy);
     }
 
     & svg:last-child {
@@ -321,7 +321,7 @@
     padding: 0 18px 20px;
     color: oklch(0.8 0.14 150);
     font-size: 0.85rem;
-    animation: uv-block-rise 500ms cubic-bezier(0.2, 0.9, 0.3, 1) both;
+    animation: us-block-rise 500ms cubic-bezier(0.2, 0.9, 0.3, 1) both;
   }
 
   /* Hero with a rotating word */
@@ -387,7 +387,7 @@
     white-space: nowrap;
     opacity: 0;
     translate: 0 100%;
-    transition: opacity 400ms ease, translate 600ms var(--uv-spring-bouncy);
+    transition: opacity 400ms ease, translate 600ms var(--us-spring-bouncy);
 
     &[data-active] {
       opacity: 1;
@@ -445,8 +445,8 @@
     }
 
     &[aria-selected="true"] {
-      background: var(--uv-raised);
-      box-shadow: var(--uv-inset), var(--uv-shadow-sm);
+      background: var(--us-raised);
+      box-shadow: var(--us-inset), var(--us-shadow-sm);
       color: var(--ui-foreground);
     }
   }
@@ -459,8 +459,8 @@
     height: 36px;
     border-radius: 10px;
     background: color-mix(in oklab, var(--ui-primary) 12%, transparent);
-    color: var(--uv-primary-ink);
-    transition: scale 400ms var(--uv-spring-bouncy);
+    color: var(--us-primary-ink);
+    transition: scale 400ms var(--us-spring-bouncy);
 
     [aria-selected="true"] > & {
       scale: 1.08;
@@ -493,7 +493,7 @@
     scale: 0 1;
 
     [data-visible][data-auto] [aria-selected="true"] > & {
-      animation: uv-tab-progress var(--duration) linear both;
+      animation: us-tab-progress var(--duration) linear both;
     }
 
     [data-paused] [aria-selected="true"] > & {
@@ -501,7 +501,7 @@
     }
   }
 
-  @keyframes uv-tab-progress {
+  @keyframes us-tab-progress {
     to { scale: 1 1; }
   }
 
@@ -510,7 +510,7 @@
     min-height: 320px;
     border-radius: 20px;
     background: color-mix(in oklab, var(--ui-primary) 9%, var(--ui-muted));
-    box-shadow: var(--uv-inset);
+    box-shadow: var(--us-inset);
   }
 
   [data-slot="features-tabs-panel"] {
@@ -518,7 +518,7 @@
     align-content: center;
     gap: 14px;
     padding: clamp(20px, 4cqi, 40px);
-    animation: uv-tab-panel 500ms cubic-bezier(0.2, 0.9, 0.3, 1.1) both;
+    animation: us-tab-panel 500ms cubic-bezier(0.2, 0.9, 0.3, 1.1) both;
 
     &:not([data-active]) {
       display: none;
@@ -538,11 +538,11 @@
       display: flex;
       gap: 10px;
       color: var(--ui-muted-foreground);
-      animation: uv-block-rise 500ms cubic-bezier(0.2, 0.9, 0.3, 1) both;
+      animation: us-block-rise 500ms cubic-bezier(0.2, 0.9, 0.3, 1) both;
 
       &::before {
         content: "✓";
-        color: var(--uv-primary-ink);
+        color: var(--us-primary-ink);
         font-weight: 700;
       }
 
@@ -551,7 +551,7 @@
     }
   }
 
-  @keyframes uv-tab-panel {
+  @keyframes us-tab-panel {
     from {
       opacity: 0;
       scale: 0.97;
@@ -566,8 +566,8 @@
     align-items: center;
     padding: 18px;
     border-radius: 16px;
-    background: var(--uv-raised);
-    box-shadow: var(--uv-inset), var(--uv-shadow-md);
+    background: var(--us-raised);
+    box-shadow: var(--us-inset), var(--us-shadow-md);
 
     & span {
       display: grid;
@@ -583,9 +583,9 @@
     & i {
       height: 10px;
       border-radius: 5px;
-      background: var(--uv-track);
+      background: var(--us-track);
       transform-origin: left;
-      animation: uv-grow-x 700ms cubic-bezier(0.2, 0.9, 0.3, 1) both;
+      animation: us-grow-x 700ms cubic-bezier(0.2, 0.9, 0.3, 1) both;
 
       &:nth-of-type(1) { width: 85%; }
       &:nth-of-type(2) { width: 60%; animation-delay: 80ms; }
@@ -593,7 +593,7 @@
     }
   }
 
-  @keyframes uv-grow-x {
+  @keyframes us-grow-x {
     from { scale: 0 1; }
   }
 
@@ -621,7 +621,7 @@
         right: calc(100% / var(--count) / 2);
         height: 2px;
         border-radius: 2px;
-        background: var(--uv-track);
+        background: var(--us-track);
       }
 
       &::after {
@@ -679,25 +679,25 @@
     place-items: center;
     width: 56px;
     height: 56px;
-    border: 2px solid var(--uv-track);
+    border: 2px solid var(--us-track);
     border-radius: 50%;
     background: var(--ui-background);
     color: var(--ui-muted-foreground);
     font-size: 1.15rem;
     font-weight: 700;
-    transition: border-color 300ms ease, background 300ms ease, color 300ms ease, scale 500ms var(--uv-spring-bouncy);
+    transition: border-color 300ms ease, background 300ms ease, color 300ms ease, scale 500ms var(--us-spring-bouncy);
     transition-delay: calc(200ms + var(--i) * 450ms);
 
     [data-visible] & {
       border-color: var(--ui-primary);
       background: var(--ui-primary);
       color: var(--ui-primary-foreground);
-      animation: uv-step-pop 500ms var(--uv-spring-bouncy) both;
+      animation: us-step-pop 500ms var(--us-spring-bouncy) both;
       animation-delay: calc(200ms + var(--i) * 450ms);
     }
   }
 
-  @keyframes uv-step-pop {
+  @keyframes us-step-pop {
     50% { scale: 1.15; }
   }
 
@@ -759,7 +759,7 @@
 
     & li::before {
       content: "→ ";
-      color: var(--uv-primary-ink);
+      color: var(--us-primary-ink);
     }
   }
 
@@ -775,7 +775,7 @@
     padding: 24px;
     border-radius: 20px;
     background: color-mix(in oklab, var(--ui-primary) 10%, var(--ui-muted));
-    box-shadow: var(--uv-inset);
+    box-shadow: var(--us-inset);
     opacity: 0;
     translate: 28px 0;
     transition: opacity 700ms ease 120ms, translate 800ms cubic-bezier(0.2, 0.9, 0.3, 1.05) 120ms;
@@ -797,8 +797,8 @@
     height: 180px;
     padding: 16px;
     border-radius: 14px;
-    background: var(--uv-raised);
-    box-shadow: var(--uv-shadow-md);
+    background: var(--us-raised);
+    box-shadow: var(--us-shadow-md);
 
     & span {
       flex: 1;
@@ -840,7 +840,7 @@
     margin: 0;
     padding: 0;
     list-style: none;
-    animation: uv-marquee-x var(--duration) linear infinite;
+    animation: us-marquee-x var(--duration) linear infinite;
 
     [data-slot="logos-marquee-viewport"]:hover & {
       animation-play-state: paused;
@@ -858,7 +858,7 @@
     }
   }
 
-  @keyframes uv-marquee-x {
+  @keyframes us-marquee-x {
     to { translate: calc(-50% - clamp(32px, 6cqi, 64px) / 2) 0; }
   }
 
@@ -894,8 +894,8 @@
     align-items: center;
     padding: 20px;
     border-radius: 16px;
-    background: var(--uv-raised);
-    box-shadow: var(--uv-inset), var(--uv-shadow-sm);
+    background: var(--us-raised);
+    box-shadow: var(--us-inset), var(--us-shadow-sm);
     opacity: 0;
     translate: 0 14px;
     transition: opacity 500ms ease, translate 600ms cubic-bezier(0.2, 0.9, 0.3, 1.1);
@@ -994,10 +994,10 @@
     }
 
     &[data-active] {
-      animation: uv-slide-in-next 600ms cubic-bezier(0.2, 0.9, 0.3, 1.05) both;
+      animation: us-slide-in-next 600ms cubic-bezier(0.2, 0.9, 0.3, 1.05) both;
 
       [data-direction="prev"] & {
-        animation-name: uv-slide-in-prev;
+        animation-name: us-slide-in-prev;
       }
     }
 
@@ -1013,14 +1013,14 @@
         content: "“";
         display: block;
         height: 0.6em;
-        color: var(--uv-primary-ink);
+        color: var(--us-primary-ink);
         font-size: 3em;
         line-height: 1;
       }
     }
   }
 
-  @keyframes uv-slide-in-next {
+  @keyframes us-slide-in-next {
     from {
       opacity: 0;
       translate: 40px 0;
@@ -1028,7 +1028,7 @@
     }
   }
 
-  @keyframes uv-slide-in-prev {
+  @keyframes us-slide-in-prev {
     from {
       opacity: 0;
       translate: -40px 0;
@@ -1051,10 +1051,10 @@
     height: 40px;
     border: 1px solid var(--ui-input);
     border-radius: 50%;
-    background: var(--uv-raised);
+    background: var(--us-raised);
     color: var(--ui-foreground);
     cursor: pointer;
-    transition: background 200ms ease, scale 300ms var(--uv-spring-bouncy);
+    transition: background 200ms ease, scale 300ms var(--us-spring-bouncy);
 
     &:hover { background: var(--ui-muted); }
     &:active { scale: 0.9; }
@@ -1089,12 +1089,12 @@
       height: 8px;
       border-radius: 4px;
       background: var(--ui-input);
-      transition: width 400ms var(--uv-spring-bouncy), background 300ms ease;
+      transition: width 400ms var(--us-spring-bouncy), background 300ms ease;
     }
 
     &[aria-current="true"] {
       width: 36px;
-      transition: width 400ms var(--uv-spring-bouncy);
+      transition: width 400ms var(--us-spring-bouncy);
 
       &::before {
         width: 24px;
@@ -1121,8 +1121,8 @@
     padding: 22px;
     break-inside: avoid;
     border-radius: 16px;
-    background: var(--uv-raised);
-    box-shadow: var(--uv-inset), var(--uv-shadow-sm);
+    background: var(--us-raised);
+    box-shadow: var(--us-inset), var(--us-shadow-sm);
     opacity: 0;
     translate: 0 16px;
     transition: opacity 500ms ease, translate 600ms cubic-bezier(0.2, 0.9, 0.3, 1.1), box-shadow 250ms ease;
@@ -1134,7 +1134,7 @@
     }
 
     &:hover {
-      box-shadow: var(--uv-inset), var(--uv-shadow-md);
+      box-shadow: var(--us-inset), var(--us-shadow-md);
     }
 
     & blockquote {
@@ -1162,8 +1162,8 @@
     margin: 0 auto;
     padding: clamp(22px, 5cqi, 36px);
     border-radius: 22px;
-    background: var(--uv-raised);
-    box-shadow: var(--uv-inset), var(--uv-shadow-md);
+    background: var(--us-raised);
+    box-shadow: var(--us-inset), var(--us-shadow-md);
 
     & > [data-slot="button"] {
       justify-self: stretch;
@@ -1219,13 +1219,13 @@
     &::-webkit-slider-runnable-track {
       height: 8px;
       border-radius: 4px;
-      background: linear-gradient(90deg, var(--ui-primary) var(--fill), var(--uv-track) var(--fill));
+      background: linear-gradient(90deg, var(--ui-primary) var(--fill), var(--us-track) var(--fill));
     }
 
     &::-moz-range-track {
       height: 8px;
       border-radius: 4px;
-      background: linear-gradient(90deg, var(--ui-primary) var(--fill), var(--uv-track) var(--fill));
+      background: linear-gradient(90deg, var(--ui-primary) var(--fill), var(--us-track) var(--fill));
     }
 
     &::-webkit-slider-thumb {
@@ -1235,9 +1235,9 @@
       border: 1px solid var(--ui-input);
       border-radius: 50%;
       background: white;
-      box-shadow: var(--uv-shadow-md);
+      box-shadow: var(--us-shadow-md);
       appearance: none;
-      transition: scale 300ms var(--uv-spring-bouncy);
+      transition: scale 300ms var(--us-spring-bouncy);
     }
 
     &::-moz-range-thumb {
@@ -1246,7 +1246,7 @@
       border: 1px solid var(--ui-input);
       border-radius: 50%;
       background: white;
-      box-shadow: var(--uv-shadow-md);
+      box-shadow: var(--us-shadow-md);
     }
 
     &:active::-webkit-slider-thumb {
@@ -1258,12 +1258,12 @@
     }
 
     &:focus-visible::-webkit-slider-thumb {
-      outline: 2px solid var(--uv-focus, var(--ui-primary));
+      outline: 2px solid var(--us-focus, var(--ui-primary));
       outline-offset: 2px;
     }
 
     &:focus-visible::-moz-range-thumb {
-      outline: 2px solid var(--uv-focus, var(--ui-primary));
+      outline: 2px solid var(--us-focus, var(--ui-primary));
       outline-offset: 2px;
     }
   }
@@ -1302,7 +1302,7 @@
 
     & li::before {
       content: "✓ ";
-      color: var(--uv-primary-ink);
+      color: var(--us-primary-ink);
       font-weight: 700;
     }
   }
@@ -1324,7 +1324,7 @@
     color: var(--ui-foreground);
     font-size: 1rem;
     cursor: pointer;
-    animation: uv-pop 300ms var(--uv-spring-bouncy) both;
+    animation: us-pop 300ms var(--us-spring-bouncy) both;
   }
 
   [data-slot="faq-search-count"] {
@@ -1336,7 +1336,7 @@
 
   [data-slot="faq-search-item"] {
     border-bottom: 1px solid var(--ui-border);
-    animation: uv-block-rise 400ms cubic-bezier(0.2, 0.9, 0.3, 1) both;
+    animation: us-block-rise 400ms cubic-bezier(0.2, 0.9, 0.3, 1) both;
     animation-delay: calc(var(--i) * 40ms);
 
     & h3 {
@@ -1375,7 +1375,7 @@
         height: 2px;
         border-radius: 1px;
         background: currentColor;
-        transition: rotate 300ms var(--uv-spring-bouncy);
+        transition: rotate 300ms var(--us-spring-bouncy);
       }
 
       &::after {
@@ -1391,7 +1391,7 @@
   [data-slot="faq-search-answer"] {
     display: grid;
     grid-template-rows: 0fr;
-    transition: grid-template-rows var(--uv-spring-snappy-duration) var(--uv-spring-snappy);
+    transition: grid-template-rows var(--us-spring-snappy-duration) var(--us-spring-snappy);
 
     [data-open] > & {
       grid-template-rows: 1fr;
@@ -1422,7 +1422,7 @@
     gap: 14px;
     padding: 32px 0;
     color: var(--ui-muted-foreground);
-    animation: uv-block-rise 400ms ease both;
+    animation: us-block-rise 400ms ease both;
   }
 
   /* CTA banner */
@@ -1494,7 +1494,7 @@
     font: inherit;
     font-weight: 600;
     cursor: pointer;
-    transition: background 200ms ease, scale 300ms var(--uv-spring-bouncy), box-shadow 200ms ease;
+    transition: background 200ms ease, scale 300ms var(--us-spring-bouncy), box-shadow 200ms ease;
 
     &:hover { background: oklch(1 0 0 / 0.12); }
     &:active { scale: 0.95; }
@@ -1519,8 +1519,8 @@
     margin: 0 auto;
     padding: clamp(32px, 6cqi, 56px) clamp(18px, 4cqi, 40px);
     border-radius: 24px;
-    background: var(--uv-raised);
-    box-shadow: var(--uv-inset), var(--uv-shadow-md);
+    background: var(--us-raised);
+    box-shadow: var(--us-inset), var(--us-shadow-md);
     text-align: center;
 
     & > p:not([data-slot]) {
@@ -1554,15 +1554,15 @@
     overflow: hidden;
     border-radius: 10px;
     background: var(--ui-muted);
-    box-shadow: var(--uv-well);
-    box-shadow: var(--uv-inset);
+    box-shadow: var(--us-well);
+    box-shadow: var(--us-inset);
     font-size: clamp(1.05rem, 4.2cqi, 2.2rem);
     font-variant-numeric: tabular-nums;
     font-weight: 700;
-    animation: uv-digit-roll 450ms cubic-bezier(0.2, 0.9, 0.3, 1.2) both;
+    animation: us-digit-roll 450ms cubic-bezier(0.2, 0.9, 0.3, 1.2) both;
   }
 
-  @keyframes uv-digit-roll {
+  @keyframes us-digit-roll {
     from {
       opacity: 0;
       translate: 0 -60%;
@@ -1582,7 +1582,7 @@
     background: color-mix(in oklab, oklch(0.65 0.17 150) 16%, transparent);
     color: light-dark(oklch(0.42 0.12 150), oklch(0.82 0.14 150));
     font-weight: 600;
-    animation: uv-pop 500ms var(--uv-spring-bouncy) both;
+    animation: us-pop 500ms var(--us-spring-bouncy) both;
   }
 
   /* Blog grid */
@@ -1611,10 +1611,10 @@
     grid-template-rows: auto 1fr;
     overflow: hidden;
     border-radius: 18px;
-    background: var(--uv-raised);
-    box-shadow: var(--uv-inset), var(--uv-shadow-sm);
-    transition: translate 400ms var(--uv-spring-bouncy), box-shadow 300ms ease;
-    animation: uv-block-rise 550ms cubic-bezier(0.2, 0.9, 0.3, 1.1) both;
+    background: var(--us-raised);
+    box-shadow: var(--us-inset), var(--us-shadow-sm);
+    transition: translate 400ms var(--us-spring-bouncy), box-shadow 300ms ease;
+    animation: us-block-rise 550ms cubic-bezier(0.2, 0.9, 0.3, 1.1) both;
     animation-delay: calc(var(--i) * 60ms);
     animation-play-state: paused;
 
@@ -1625,7 +1625,7 @@
     &:hover,
     &:focus-within {
       translate: 0 -4px;
-      box-shadow: var(--uv-inset), var(--uv-shadow-lg);
+      box-shadow: var(--us-inset), var(--us-shadow-lg);
     }
   }
 
@@ -1657,7 +1657,7 @@
     align-content: start;
     gap: 8px;
     padding: 18px 20px 20px;
-    background: var(--uv-raised);
+    background: var(--us-raised);
   }
 
   [data-slot="blog-grid-meta"],
@@ -1715,7 +1715,7 @@
       left: calc(var(--rail) - 1px);
       width: 2px;
       border-radius: 2px;
-      background: var(--uv-track);
+      background: var(--us-track);
     }
 
     &::after {
@@ -1760,10 +1760,10 @@
     z-index: 1;
     width: 14px;
     height: 14px;
-    border: 2px solid var(--uv-track);
+    border: 2px solid var(--us-track);
     border-radius: 50%;
     background: var(--ui-background);
-    transition: border-color 300ms ease, background 300ms ease, scale 500ms var(--uv-spring-bouncy), box-shadow 400ms ease;
+    transition: border-color 300ms ease, background 300ms ease, scale 500ms var(--us-spring-bouncy), box-shadow 400ms ease;
 
     [data-passed] > & {
       border-color: var(--ui-primary);
@@ -1778,15 +1778,15 @@
     gap: 8px;
     padding: 18px 20px;
     border-radius: 16px;
-    background: var(--uv-raised);
+    background: var(--us-raised);
     /* Entries the line hasn't reached sit flat and nudged aside; they stay fully opaque so
        their text keeps its contrast. */
-    box-shadow: var(--uv-inset);
+    box-shadow: var(--us-inset);
     translate: 8px 0;
     transition: box-shadow 500ms ease, translate 600ms cubic-bezier(0.2, 0.9, 0.3, 1.1);
 
     [data-passed] > & {
-      box-shadow: var(--uv-inset), var(--uv-shadow-sm);
+      box-shadow: var(--us-inset), var(--us-shadow-sm);
       translate: 0 0;
     }
 
@@ -1880,14 +1880,14 @@
     gap: 14px;
     padding: 20px;
     border-radius: 16px;
-    background: var(--uv-raised);
-    box-shadow: var(--uv-inset), var(--uv-shadow-sm);
-    animation: uv-block-rise 450ms cubic-bezier(0.2, 0.9, 0.3, 1.1) both;
+    background: var(--us-raised);
+    box-shadow: var(--us-inset), var(--us-shadow-sm);
+    animation: us-block-rise 450ms cubic-bezier(0.2, 0.9, 0.3, 1.1) both;
     animation-delay: calc(var(--i) * 45ms);
     transition: box-shadow 250ms ease;
 
     &:hover {
-      box-shadow: var(--uv-inset), var(--uv-shadow-md);
+      box-shadow: var(--us-inset), var(--us-shadow-md);
     }
   }
 
@@ -1937,7 +1937,7 @@
     font-size: 0.875rem;
     font-weight: 500;
     cursor: pointer;
-    transition: background 250ms ease, color 250ms ease, border-color 250ms ease, scale 300ms var(--uv-spring-bouncy);
+    transition: background 250ms ease, color 250ms ease, border-color 250ms ease, scale 300ms var(--us-spring-bouncy);
 
     &:hover {
       background: var(--ui-muted);
@@ -1951,7 +1951,7 @@
       border-color: transparent;
       background: color-mix(in oklab, oklch(0.65 0.17 150) 16%, transparent);
       color: light-dark(oklch(0.4 0.12 150), oklch(0.84 0.14 150));
-      animation: uv-pop 400ms var(--uv-spring-bouncy);
+      animation: us-pop 400ms var(--us-spring-bouncy);
 
       &::before {
         content: "✓";
@@ -1999,10 +1999,10 @@
     background: oklch(from var(--ui-primary) 0.36 calc(c * 0.85) h);
     color: white;
     font-size: 0.925rem;
-    animation: uv-banner-in 600ms cubic-bezier(0.2, 0.9, 0.3, 1.1) both;
+    animation: us-banner-in 600ms cubic-bezier(0.2, 0.9, 0.3, 1.1) both;
   }
 
-  @keyframes uv-banner-in {
+  @keyframes us-banner-in {
     from {
       opacity: 0;
       translate: 0 -12px;
@@ -2025,11 +2025,11 @@
       inset: 0;
       background: linear-gradient(105deg, transparent 30%, oklch(0.8 0.12 285 / 0.7), transparent 70%);
       translate: -100% 0;
-      animation: uv-sheen 3s ease-in-out 1s infinite;
+      animation: us-sheen 3s ease-in-out 1s infinite;
     }
   }
 
-  @keyframes uv-sheen {
+  @keyframes us-sheen {
     40%, 100% { translate: 100% 0; }
   }
 
@@ -2045,7 +2045,7 @@
 
     & span {
       display: inline-block;
-      transition: translate 300ms var(--uv-spring-bouncy);
+      transition: translate 300ms var(--us-spring-bouncy);
     }
 
     &:hover span {
@@ -2071,7 +2071,7 @@
     color: white;
     cursor: pointer;
     translate: 0 -50%;
-    transition: background 200ms ease, rotate 300ms var(--uv-spring-bouncy);
+    transition: background 200ms ease, rotate 300ms var(--us-spring-bouncy);
 
     &:hover {
       background: oklch(1 0 0 / 0.14);
@@ -2093,7 +2093,7 @@
     color: var(--ui-muted-foreground);
     font-size: 0.875rem;
     text-align: center;
-    animation: uv-block-rise 400ms ease both;
+    animation: us-block-rise 400ms ease both;
 
     & button {
       padding: 0;
@@ -2146,11 +2146,11 @@
     letter-spacing: -0.06em;
     transform: rotateY(calc(var(--px) * 18deg)) rotateX(calc(var(--py) * -18deg)) translate(calc(var(--px) * (var(--i) - 1) * 6px), calc(var(--py) * 6px));
     transition: transform 500ms cubic-bezier(0.2, 0.9, 0.3, 1);
-    animation: uv-digit-drop 900ms cubic-bezier(0.3, 1.4, 0.4, 1) both;
+    animation: us-digit-drop 900ms cubic-bezier(0.3, 1.4, 0.4, 1) both;
     animation-delay: calc(var(--i) * 110ms);
   }
 
-  @keyframes uv-digit-drop {
+  @keyframes us-digit-drop {
     from {
       opacity: 0;
       translate: 0 -40px;
@@ -2178,7 +2178,7 @@
       padding: 0 12px;
       border: 1px solid var(--ui-input);
       border-radius: calc(var(--ui-radius) + 2px);
-      background: var(--uv-raised);
+      background: var(--us-raised);
       color: var(--ui-foreground);
       font: inherit;
     }
@@ -2203,23 +2203,23 @@
     padding: 14px 16px;
     border: 1px solid var(--ui-border);
     border-radius: 14px;
-    background: var(--uv-raised);
+    background: var(--us-raised);
     color: var(--ui-foreground);
     font: inherit;
     text-align: start;
     cursor: pointer;
-    transition: border-color 200ms ease, translate 300ms var(--uv-spring-bouncy), box-shadow 250ms ease;
+    transition: border-color 200ms ease, translate 300ms var(--us-spring-bouncy), box-shadow 250ms ease;
 
     &:hover {
       border-color: var(--ui-input);
-      box-shadow: var(--uv-shadow-sm);
+      box-shadow: var(--us-shadow-sm);
       translate: 0 -2px;
     }
 
     & strong::after {
       content: " →";
       display: inline-block;
-      transition: translate 300ms var(--uv-spring-bouncy);
+      transition: translate 300ms var(--us-spring-bouncy);
     }
 
     &:hover strong::after {
@@ -2241,8 +2241,8 @@
     margin: 0 auto;
     padding: clamp(22px, 5cqi, 34px);
     border-radius: 22px;
-    background: var(--uv-raised);
-    box-shadow: var(--uv-inset), var(--uv-shadow-md);
+    background: var(--us-raised);
+    box-shadow: var(--us-inset), var(--us-shadow-md);
 
     & h2 {
       font-size: 1.5rem;
@@ -2274,7 +2274,7 @@
       border-radius: 50%;
       font-size: 0.75rem;
       font-weight: 600;
-      transition: background 300ms ease, border-color 300ms ease, color 300ms ease, scale 400ms var(--uv-spring-bouncy);
+      transition: background 300ms ease, border-color 300ms ease, color 300ms ease, scale 400ms var(--us-spring-bouncy);
     }
 
     & [data-current],
@@ -2284,7 +2284,7 @@
 
     & [data-current] > span {
       border-color: var(--ui-primary);
-      color: var(--uv-primary-ink);
+      color: var(--us-primary-ink);
       scale: 1.1;
     }
 
@@ -2300,7 +2300,7 @@
     margin-top: -6px;
     border-radius: 2px;
     overflow: hidden;
-    background: var(--uv-track);
+    background: var(--us-track);
 
     &::before {
       content: "";
@@ -2309,7 +2309,7 @@
       height: 100%;
       border-radius: inherit;
       background: var(--ui-primary);
-      transition: width 600ms var(--uv-spring-bouncy);
+      transition: width 600ms var(--us-spring-bouncy);
     }
   }
 
@@ -2325,10 +2325,10 @@
     margin: 0;
     padding: 0;
     border: 0;
-    animation: uv-slide-in-next 450ms cubic-bezier(0.2, 0.9, 0.3, 1.05) both;
+    animation: us-slide-in-next 450ms cubic-bezier(0.2, 0.9, 0.3, 1.05) both;
 
     [data-direction="prev"] & {
-      animation-name: uv-slide-in-prev;
+      animation-name: us-slide-in-prev;
     }
 
     &:not([data-current]) {
@@ -2392,13 +2392,13 @@
     border: 1px solid var(--ui-input);
     border-radius: 999px;
     font-size: 0.875rem;
-    transition: background 200ms ease, color 200ms ease, border-color 200ms ease, scale 300ms var(--uv-spring-bouncy);
+    transition: background 200ms ease, color 200ms ease, border-color 200ms ease, scale 300ms var(--us-spring-bouncy);
 
     :checked + & {
       border-color: var(--ui-foreground);
       background: var(--ui-foreground);
       color: var(--ui-background);
-      animation: uv-pop 300ms var(--uv-spring-bouncy);
+      animation: us-pop 300ms var(--us-spring-bouncy);
     }
   }
 
@@ -2429,7 +2429,7 @@
 
     &:has(:checked) {
       border-color: transparent;
-      background: var(--uv-selected-bg);
+      background: var(--us-selected-bg);
     }
   }
 
@@ -2451,7 +2451,7 @@
     gap: 8px;
     padding: 12px 0;
     text-align: center;
-    animation: uv-block-rise 500ms cubic-bezier(0.2, 0.9, 0.3, 1.1) both;
+    animation: us-block-rise 500ms cubic-bezier(0.2, 0.9, 0.3, 1.1) both;
 
     & p {
       color: var(--ui-muted-foreground);
@@ -2463,7 +2463,7 @@
     height: 52px;
     border-radius: 50%;
     background: oklch(0.7 0.16 155) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-8.5' stroke-dasharray='20' stroke-dashoffset='20'%3E%3Canimate attributeName='stroke-dashoffset' to='0' dur='0.45s' begin='0.2s' fill='freeze'/%3E%3C/path%3E%3C/svg%3E") center / 28px no-repeat;
-    animation: uv-pop var(--uv-spring-bouncy-duration) var(--uv-spring-bouncy) both;
+    animation: us-pop var(--us-spring-bouncy-duration) var(--us-spring-bouncy) both;
   }
 
   /* Cookie notice */
@@ -2478,9 +2478,9 @@
     margin: 0 auto;
     padding: 22px;
     border-radius: 20px;
-    background: var(--uv-raised);
-    box-shadow: var(--uv-inset), var(--uv-shadow-lg);
-    animation: uv-cookie-in 600ms cubic-bezier(0.2, 0.9, 0.3, 1.15) both;
+    background: var(--us-raised);
+    box-shadow: var(--us-inset), var(--us-shadow-lg);
+    animation: us-cookie-in 600ms cubic-bezier(0.2, 0.9, 0.3, 1.15) both;
     transition: opacity 350ms ease, translate 400ms cubic-bezier(0.5, 0, 0.75, 0);
 
     &[data-leaving] {
@@ -2500,7 +2500,7 @@
     }
   }
 
-  @keyframes uv-cookie-in {
+  @keyframes us-cookie-in {
     from {
       opacity: 0;
       translate: 0 30px;
@@ -2511,7 +2511,7 @@
   [data-slot="cookie-consent-choices"] {
     display: grid;
     grid-template-rows: 0fr;
-    transition: grid-template-rows var(--uv-spring-snappy-duration) var(--uv-spring-snappy);
+    transition: grid-template-rows var(--us-spring-snappy-duration) var(--us-spring-snappy);
 
     [data-open] > & {
       grid-template-rows: 1fr;
@@ -2552,7 +2552,7 @@
     padding: 0;
     border: 0;
     border-radius: 12px;
-    background: var(--uv-track);
+    background: var(--us-track);
     cursor: pointer;
     transition: background 250ms ease;
 
@@ -2564,8 +2564,8 @@
       height: 18px;
       border-radius: 50%;
       background: white;
-      box-shadow: var(--uv-shadow-sm);
-      transition: translate var(--uv-spring-bouncy-duration) var(--uv-spring-bouncy), width 200ms ease;
+      box-shadow: var(--us-shadow-sm);
+      transition: translate var(--us-spring-bouncy-duration) var(--us-spring-bouncy), width 200ms ease;
     }
 
     &:active span {
@@ -2605,7 +2605,7 @@
   [data-slot="cookie-consent-saved"] {
     color: var(--ui-muted-foreground);
     text-align: center;
-    animation: uv-block-rise 400ms ease both;
+    animation: us-block-rise 400ms ease both;
 
     & button {
       padding: 0;

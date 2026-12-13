@@ -4,7 +4,7 @@ import { defineGradientMesh, type GradientMeshElement } from '@registry/web/grad
 export function mount(root: HTMLElement) {
   defineGradientMesh()
 
-  const el = document.createElement('uv-gradient-mesh') as GradientMeshElement
+  const el = document.createElement('us-gradient-mesh') as GradientMeshElement
   el.innerHTML = "<strong class=\"scene-label\">Move around</strong>"
   const apply = () => {
     // no props

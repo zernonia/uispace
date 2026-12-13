@@ -9,7 +9,7 @@ const cell = (v: boolean | string) => ({ yes: v === true, no: v === false, text:
 export function createFeaturesCompare(options: Options) {
   return define(options, {
     props: ['heading', 'subheading', 'us', 'them', 'rows'],
-    defaults: { subheading: '', us: 'uiverse', them: 'Others' },
+    defaults: { subheading: '', us: 'uispace', them: 'Others' },
     local: { diff: false },
     reveal: 0.25,
     view: (p, l) => {

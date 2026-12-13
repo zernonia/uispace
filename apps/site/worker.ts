@@ -1,7 +1,7 @@
 import { itemText } from './prompt'
 
 // The site's Worker: static assets for every page, plus a remote MCP server at /mcp so AI
-// coding agents can search uiverse and pull a component's files straight into a project.
+// coding agents can search uispace and pull a component's files straight into a project.
 // It speaks MCP's Streamable HTTP transport without sessions: each POST carries one JSON-RPC
 // message (or a batch) and gets JSON back. The data is the static registry in /r/.
 
@@ -27,8 +27,8 @@ const CORS = {
 const TOOLS = [
   {
     name: 'search_components',
-    title: 'Search uiverse',
-    description: 'Find uiverse components, page blocks, charts and full-page templates by what they do. Returns slugs to pass to get_component. Leave the query empty to list everything of a kind.',
+    title: 'Search uispace',
+    description: 'Find uispace components, page blocks, charts and full-page templates by what they do. Returns slugs to pass to get_component. Leave the query empty to list everything of a kind.',
     inputSchema: {
       type: 'object',
       properties: {
@@ -42,7 +42,7 @@ const TOOLS = [
   {
     name: 'get_component',
     title: 'Get a component',
-    description: 'Everything needed to add one uiverse component, block or template to a project in a given framework: packages to install, setup, the files to write (path and full content), a usage example, and its props and events.',
+    description: 'Everything needed to add one uispace component, block or template to a project in a given framework: packages to install, setup, the files to write (path and full content), a usage example, and its props and events.',
     inputSchema: {
       type: 'object',
       properties: {
@@ -55,8 +55,8 @@ const TOOLS = [
   },
   {
     name: 'get_setup',
-    title: 'Set up uiverse',
-    description: 'How to add uiverse to a project in a given framework: the packages, the one-time theme import, and how components are copied in.',
+    title: 'Set up uispace',
+    description: 'How to add uispace to a project in a given framework: the packages, the one-time theme import, and how components are copied in.',
     inputSchema: {
       type: 'object',
       properties: { framework: { type: 'string', enum: FRAMEWORKS, description: 'The project\'s framework (default react).' } },
@@ -65,7 +65,7 @@ const TOOLS = [
   },
 ]
 
-const INSTRUCTIONS = 'uiverse is a motion-first component library for React, Vue, Svelte, Solid, Angular and Web Components. Use search_components to find a component, block, chart or page template, then get_component with the project\'s framework to get its files. Write each file at the path given, install the listed packages, and import \'@uiverse/theme\' once. Templates list the blocks they use: fetch each block too.'
+const INSTRUCTIONS = 'uispace is a motion-first component library for React, Vue, Svelte, Solid, Angular and Web Components. Use search_components to find a component, block, chart or page template, then get_component with the project\'s framework to get its files. Write each file at the path given, install the listed packages, and import \'@uispace/theme\' once. Templates list the blocks they use: fetch each block too.'
 
 async function asset<T>(env: Env, origin: string, path: string): Promise<T | null> {
   const res = await env.ASSETS.fetch(new Request(new URL(path, origin)))
@@ -107,16 +107,16 @@ async function callTool(env: Env, origin: string, name: string, args: Json) {
     const slug = String(args.slug ?? '').trim().toLowerCase()
     if (!/^[a-z0-9-]+$/.test(slug)) return text('Give the slug from search_components, e.g. "pricing-slider".', true)
     const item = await asset<Json>(env, origin, `/r/${fw}/${slug}.json`)
-    if (!item) return text(`No uiverse component called "${slug}". Use search_components to find the slug.`, true)
+    if (!item) return text(`No uispace component called "${slug}". Use search_components to find the slug.`, true)
     return text(itemText(item, fw))
   }
   if (name === 'get_setup') {
     const lines = [
-      `# uiverse in ${fw}`,
-      `1. Install: npm install @uiverse/core @uiverse/theme animejs${fw === 'web' ? ' @uiverse/web' : ''}`,
-      "2. Import the theme once, in your app's entry file: import '@uiverse/theme'",
-      '3. Add components with get_component: write each file it returns (they go in components/uiverse/). The files are yours to edit; behaviour lives in @uiverse/core.',
-      '4. Theme with CSS variables: --ui-primary, --ui-radius, --ui-background and friends. Add data-uv-scheme="dark" to any element to force dark mode inside it.',
+      `# uispace in ${fw}`,
+      `1. Install: npm install @uispace/core @uispace/theme animejs${fw === 'web' ? ' @uispace/web' : ''}`,
+      "2. Import the theme once, in your app's entry file: import '@uispace/theme'",
+      '3. Add components with get_component: write each file it returns (they go in components/uispace/). The files are yours to edit; behaviour lives in @uispace/core.',
+      '4. Theme with CSS variables: --ui-primary, --ui-radius, --ui-background and friends. Add data-us-scheme="dark" to any element to force dark mode inside it.',
       `Docs: ${origin}/installation/`,
     ]
     return text(lines.join('\n'))
@@ -137,7 +137,7 @@ async function handle(env: Env, origin: string, msg: Json): Promise<Json | null>
       return reply({
         protocolVersion: PROTOCOLS.includes(asked) ? asked : PROTOCOLS[0],
         capabilities: { tools: { listChanged: false } },
-        serverInfo: { name: 'uiverse', title: 'uiverse components', version: VERSION },
+        serverInfo: { name: 'uispace', title: 'uispace components', version: VERSION },
         instructions: INSTRUCTIONS,
       })
     }

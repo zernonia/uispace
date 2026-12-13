@@ -2,7 +2,7 @@
   // Generated from registry/pro/light-ribbons/light-ribbons.spec.mjs: edit the spec, then run `pnpm generate`.
   // Silky ribbons of light weaving and twisting; they bend toward the pointer and dance while held.
   import { onMount, untrack, type Snippet } from 'svelte'
-  import { createLightRibbons } from '@uiverse/pro/light-ribbons'
+  import { createLightRibbons } from '@uispace/pro/light-ribbons'
 
   let { colors, speed, children }: {
     colors?: string[]

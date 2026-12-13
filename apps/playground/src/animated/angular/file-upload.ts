@@ -7,7 +7,7 @@ import { useLog } from '../../components/angular/log'
   selector: 'demo-file-upload',
   imports: [FileUpload],
   template: `
-    <uv-file-upload [accept]="'image/*,.pdf'" [maxMb]="5" (upload)="onUpload($event)"></uv-file-upload>
+    <us-file-upload [accept]="'image/*,.pdf'" [maxMb]="5" (upload)="onUpload($event)"></us-file-upload>
   `,
 })
 export class Example {

@@ -6,7 +6,7 @@ import { FlipClock } from '@registry/angular/flip-clock'
   selector: 'demo-flip-clock',
   imports: [FlipClock],
   template: `
-    <uv-flip-clock></uv-flip-clock>
+    <us-flip-clock></us-flip-clock>
   `,
 })
 export class Example {

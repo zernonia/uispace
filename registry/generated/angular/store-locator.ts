@@ -3,12 +3,12 @@
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { createStoreLocator, type StoreLocation } from '@uiverse/core/blocks/store-locator'
+import { createStoreLocator, type StoreLocation } from '@uispace/core/blocks/store-locator'
 import { InputGroup } from './input-group'
 import { TileMap } from './tile-map'
 
 @Component({
-  selector: 'uv-store-locator',
+  selector: 'us-store-locator',
   imports: [NgTemplateOutlet, InputGroup, TileMap],
   host: { style: 'display: contents' },
   template: `
@@ -21,7 +21,7 @@ import { TileMap } from './tile-map'
       }
       <div data-slot="store-locator-grid">
         <div data-slot="store-locator-side">
-          <uv-input-group placeholder="Search by name or street" type="search" [value]="state().query" (valueChange)="controller.search($event.value)"></uv-input-group>
+          <us-input-group placeholder="Search by name or street" type="search" [value]="state().query" (valueChange)="controller.search($event.value)"></us-input-group>
           <p data-slot="block-note" role="status">{{ state().count }}</p>
           <ul data-slot="store-locator-list">
             @for (s of state().rows; track s.id) {
@@ -43,7 +43,7 @@ import { TileMap } from './tile-map'
             <p data-slot="store-locator-empty">No store matches. Try a street or a neighbourhood.</p>
           }
         </div>
-        <uv-tile-map [markers]="state().markers" [selected]="state().selected" (select)="controller.select($event.id)"></uv-tile-map>
+        <us-tile-map [markers]="state().markers" [selected]="state().selected" (select)="controller.select($event.id)"></us-tile-map>
       </div>
     </section>
   `,

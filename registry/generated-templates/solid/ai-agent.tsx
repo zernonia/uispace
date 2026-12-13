@@ -1,22 +1,22 @@
-import { NavbarMega } from './components/uiverse/navbar-mega'
-import { HeroWaitlist } from './components/uiverse/hero-waitlist'
-import { LogosMarquee } from './components/uiverse/logos-marquee'
-import { FeaturesScroll } from './components/uiverse/features-scroll'
-import { FeaturesBento } from './components/uiverse/features-bento'
-import { FeaturesCompare } from './components/uiverse/features-compare'
-import { TestimonialsMarquee } from './components/uiverse/testimonials-marquee'
-import { PricingToggle } from './components/uiverse/pricing-toggle'
-import { FaqSearch } from './components/uiverse/faq-search'
-import { CtaDownload } from './components/uiverse/cta-download'
-import { FooterNewsletter } from './components/uiverse/footer-newsletter'
-import { Galaxy } from './components/uiverse/galaxy'
-import { Nebula } from './components/uiverse/nebula'
+import { NavbarMega } from './components/uispace/navbar-mega'
+import { HeroWaitlist } from './components/uispace/hero-waitlist'
+import { LogosMarquee } from './components/uispace/logos-marquee'
+import { FeaturesScroll } from './components/uispace/features-scroll'
+import { FeaturesBento } from './components/uispace/features-bento'
+import { FeaturesCompare } from './components/uispace/features-compare'
+import { TestimonialsMarquee } from './components/uispace/testimonials-marquee'
+import { PricingToggle } from './components/uispace/pricing-toggle'
+import { FaqSearch } from './components/uispace/faq-search'
+import { CtaDownload } from './components/uispace/cta-download'
+import { FooterNewsletter } from './components/uispace/footer-newsletter'
+import { Galaxy } from './components/uispace/galaxy'
+import { Nebula } from './components/uispace/nebula'
 import { bento, faqs, footer, labs, menus, plans, platforms, steps, versus, voices, theme } from './content'
 
 // AI research agent: Lumen, an AI that reads 400 sources and cites every sentence: a deep violet page on a drifting galaxy, a mega menu, a waitlist hero, the method told as you scroll, a bento, a comparison and a download on a nebula.
 export function AiAgentPage() {
   return (
-    <main data-template="ai-agent" data-uv-scheme="dark" style={theme}>
+    <main data-template="ai-agent" data-us-scheme="dark" style={theme}>
       <div data-slot="template-section"><NavbarMega brand={'Lumen'} menus={menus} links={['Pricing', 'Research']} cta={'Try Lumen'} /></div>
       <div data-slot="template-section" data-backdrop="galaxy">
         <Galaxy speed={0.5} />

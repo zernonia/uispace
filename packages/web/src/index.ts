@@ -1,6 +1,6 @@
 // Web Components adapter: <ui-motion> wraps one child and drives it.
 // Props are a JS property (objects don't fit attributes); exit() animates, then removes.
-import { createMotion, type MotionController, type MotionProps } from '@uiverse/core/motion'
+import { createMotion, type MotionController, type MotionProps } from '@uispace/core/motion'
 
 export class UiMotion extends HTMLElement {
   #c?: MotionController
@@ -21,4 +21,4 @@ export function defineUiMotion() {
 }
 
 // Utilities: the framework-free sources, used as they are (createX → get / subscribe).
-export * from '@uiverse/core/utils'
+export * from '@uispace/core/utils'

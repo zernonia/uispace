@@ -2,7 +2,7 @@
 // Generated from registry/status-page/status-page.spec.mjs: edit the spec, then run `pnpm generate`.
 // A public status page: the overall state, each component with uptime bars that rise in, and incidents whose earlier updates unfold as a timeline.
 import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
-import { createStatusPage, type StatusComponent, type Incident } from '@uiverse/core/blocks/status-page'
+import { createStatusPage, type StatusComponent, type Incident } from '@uispace/core/blocks/status-page'
 
 const props = defineProps<{ brand: string; components: StatusComponent[]; incidents?: Incident[] }>()
 const emit = defineEmits<{ subscribe: [event: Record<string, never>] }>()

@@ -1,8 +1,8 @@
 // Generated from registry/candlestick-chart/candlestick-chart.spec.mjs: edit the spec, then run `pnpm generate`.
 // Open, high, low and close per period with volume underneath: candles grow out of their opening price in turn, and a crosshair tags the close on the axis with all four prices and the change.
-// <uv-candlestick-chart>: set `data`, `format` as properties, listen for  (the event's detail).
-import { createCandlestickChart, type Candle } from '@uiverse/core/candlestick-chart'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-candlestick-chart>: set `data`, `format` as properties, listen for  (the event's detail).
+import { createCandlestickChart, type Candle } from '@uispace/core/candlestick-chart'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 
 export class CandlestickChartElement extends HTMLElement {
 
@@ -191,6 +191,6 @@ export class CandlestickChartElement extends HTMLElement {
   }
 }
 
-export function defineCandlestickChart(tag = 'uv-candlestick-chart') {
+export function defineCandlestickChart(tag = 'us-candlestick-chart') {
   if (!customElements.get(tag)) customElements.define(tag, CandlestickChartElement)
 }

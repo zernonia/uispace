@@ -9,7 +9,7 @@ export default defineComponent({
   slug: 'orders-table',
   block: 'Application',
   description: 'Orders: a sortable table narrowed by a status filter and a search, with counts per status.',
-  controller: { create: 'createOrdersTable', from: '@uiverse/core/blocks/orders-table', types: ['OrderRow'] },
+  controller: { create: 'createOrdersTable', from: '@uispace/core/blocks/orders-table', types: ['OrderRow'] },
   props: [
     { name: 'heading', type: 'string', sync: 'setHeading', optional: true },
     { name: 'subheading', type: 'string', sync: 'setSubheading', optional: true },

@@ -5,7 +5,7 @@ import { responseTimes, shuffleGroups, millis, scoreBoxes } from '../items'
 export function mount(root: HTMLElement) {
   defineBoxPlotChart()
   let data = scoreBoxes
-  const el = document.createElement('uv-box-plot-chart') as BoxPlotChartElement
+  const el = document.createElement('us-box-plot-chart') as BoxPlotChartElement
   const apply = () => {
     el.data = data
     el.label = 'Review scores out of 100'

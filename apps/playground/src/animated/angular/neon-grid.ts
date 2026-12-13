@@ -6,7 +6,7 @@ import { NeonGrid } from '@registry/angular/neon-grid'
   selector: 'demo-neon-grid',
   imports: [NeonGrid],
   template: `
-    <uv-neon-grid><strong class="scene-label">Click the floor</strong></uv-neon-grid>
+    <us-neon-grid><strong class="scene-label">Click the floor</strong></us-neon-grid>
   `,
 })
 export class Example {

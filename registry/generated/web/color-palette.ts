@@ -1,8 +1,8 @@
 // Generated from registry/color-palette/color-palette.spec.mjs: edit the spec, then run `pnpm generate`.
 // A colour palette whose swatches widen under the pointer to show their name and value, copied with a click.
-// <uv-color-palette>: set `colors`, `heading` as properties, listen for "copy" (the event's detail).
-import { createColorPalette, type Swatch } from '@uiverse/core/color-palette'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-color-palette>: set `colors`, `heading` as properties, listen for "copy" (the event's detail).
+import { createColorPalette, type Swatch } from '@uispace/core/color-palette'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 
 export class ColorPaletteElement extends HTMLElement {
 
@@ -101,6 +101,6 @@ export class ColorPaletteElement extends HTMLElement {
   }
 }
 
-export function defineColorPalette(tag = 'uv-color-palette') {
+export function defineColorPalette(tag = 'us-color-palette') {
   if (!customElements.get(tag)) customElements.define(tag, ColorPaletteElement)
 }

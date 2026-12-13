@@ -48,7 +48,7 @@ function site(): Plugin {
   let catalog: Awaited<ReturnType<typeof buildCatalog>> = []
   let docs: Record<string, any> = {}
   return {
-    name: 'uiverse-site',
+    name: 'uispace-site',
     async buildStart() {
       catalog = await buildCatalog()
       docs = await buildDocs(catalog)
@@ -80,7 +80,7 @@ function site(): Plugin {
         const route = parse(path)
         const m = meta(catalog as never, route)
         const html = shell
-          .replace('<title>uiverse</title>', () => `<title>${esc(m.title)}</title>`)
+          .replace('<title>uispace</title>', () => `<title>${esc(m.title)}</title>`)
           .replace('<meta name="description" content="">', () => `<meta name="description" content="${esc(m.description)}">`)
           .replace('<link rel="canonical" href="">', () => `<link rel="canonical" href="${SITE}${path}">`)
           .replace('<meta property="og:title" content="">', () => `<meta property="og:title" content="${esc(m.title)}">`)
@@ -96,15 +96,15 @@ function site(): Plugin {
       write('/404/', '404.html')
       // Markdown for every component (Copy Markdown, and for AI tools), plus an llms.txt index.
       for (const c of catalog) if (docs[c.slug]) writeFileSync(join(out, 'c', c.slug, 'index.md'), docs[c.slug].markdown)
-      writeFileSync(join(out, 'llms.txt'), `# uiverse\n\n> Every component, every framework: ${PRO ? 'primitives, UI components, blocks, charts, page templates, Three.js shaders and WebGL' : 'primitives, UI components, blocks, charts and page templates'} for React, Vue, Svelte, Solid, Angular and Web Components.\n\n## Install\n\nuiverse is a shadcn registry. React: add \`"registries": { "@uiverse": "${SITE}/r/{name}.json" }\` to components.json, then \`npx shadcn@latest add @uiverse/<slug>\`. Vue: the same with \`${SITE}/r/shadcn-vue/{name}.json\` and \`npx shadcn-vue@latest add @uiverse/<slug>\`. Svelte: \`npx shadcn-svelte@latest add ${SITE}/r/shadcn-svelte/<slug>.json\`. Each item installs its packages and the theme (\`@import "@uiverse/theme"\`).\n\n## Agent skill\n\nA skill that teaches coding agents to find, add and restyle uiverse components: ${SITE}/skill/SKILL.md\n\n## Utilities\n\nReactive helpers in every framework's package (\`useX\` in React, Vue, Svelte and Solid, \`injectX\` in Angular, \`createX\` from \`@uiverse/core/utils\`): MagicKeys, Hotkey, Pointer, Idle, ElementSize, Intersection, Scroll, MediaQuery, Breakpoints, Spring, ReducedMotion, Inertia, Parallax, Clipboard, LocalStorage, SessionStorage, Dark, Now, TimeAgo, FocusTrap. Docs: ${SITE}/utilities/\n\n## Components\n\n${catalog.map((c) => `- [${c.title}](${SITE}/c/${c.slug}/index.md): ${c.description}`).join('\n')}\n`)
+      writeFileSync(join(out, 'llms.txt'), `# uispace\n\n> Every component, every framework: ${PRO ? 'primitives, UI components, blocks, charts, page templates, Three.js shaders and WebGL' : 'primitives, UI components, blocks, charts and page templates'} for React, Vue, Svelte, Solid, Angular and Web Components.\n\n## Install\n\nuispace is a shadcn registry. React: add \`"registries": { "@uispace": "${SITE}/r/{name}.json" }\` to components.json, then \`npx shadcn@latest add @uispace/<slug>\`. Vue: the same with \`${SITE}/r/shadcn-vue/{name}.json\` and \`npx shadcn-vue@latest add @uispace/<slug>\`. Svelte: \`npx shadcn-svelte@latest add ${SITE}/r/shadcn-svelte/<slug>.json\`. Each item installs its packages and the theme (\`@import "@uispace/theme"\`).\n\n## Agent skill\n\nA skill that teaches coding agents to find, add and restyle uispace components: ${SITE}/skill/SKILL.md\n\n## Utilities\n\nReactive helpers in every framework's package (\`useX\` in React, Vue, Svelte and Solid, \`injectX\` in Angular, \`createX\` from \`@uispace/core/utils\`): MagicKeys, Hotkey, Pointer, Idle, ElementSize, Intersection, Scroll, MediaQuery, Breakpoints, Spring, ReducedMotion, Inertia, Parallax, Clipboard, LocalStorage, SessionStorage, Dark, Now, TimeAgo, FocusTrap. Docs: ${SITE}/utilities/\n\n## Components\n\n${catalog.map((c) => `- [${c.title}](${SITE}/c/${c.slug}/index.md): ${c.description}`).join('\n')}\n`)
       buildRegistry(catalog, docs, out, SITE)
       const urls = routes.filter((r) => !r.startsWith('/preview/'))
       writeFileSync(join(out, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `  <url><loc>${SITE}${u}</loc></url>`).join('\n')}\n</urlset>\n`)
-      // The agent skill: its SKILL.md, and the same file zipped as uiverse.skill for the Claude apps.
-      const skillMd = readFileSync(here('../../skills/uiverse/SKILL.md'))
+      // The agent skill: its SKILL.md, and the same file zipped as uispace.skill for the Claude apps.
+      const skillMd = readFileSync(here('../../skills/uispace/SKILL.md'))
       mkdirSync(join(out, 'skill'), { recursive: true })
       writeFileSync(join(out, 'skill', 'SKILL.md'), skillMd)
-      writeFileSync(join(out, 'skill', 'uiverse.skill'), zip([['uiverse/SKILL.md', skillMd]]))
+      writeFileSync(join(out, 'skill', 'uispace.skill'), zip([['uispace/SKILL.md', skillMd]]))
       writeFileSync(join(out, 'robots.txt'), `User-agent: *\nAllow: /\nDisallow: /preview/\nSitemap: ${SITE}/sitemap.xml\n`)
     },
   }
@@ -112,17 +112,17 @@ function site(): Plugin {
 
 // Without Pro on the site, the Pro scenes and the templates built on them must not ship in its
 // bundle either: the playground's demo globs reach every demo, so their files load as empty stubs,
-// and nothing then imports @uiverse/pro or three.
+// and nothing then imports @uispace/pro or three.
 async function withoutPro(): Promise<Plugin> {
   const templates = (await import('../../registry/templates.mjs')).default as { slug: string; sections: [string, unknown, { backdrop?: string }?][] }[]
   const pro = new Set(readdirSync(here('../../registry/pro')))
   const hidden = new Set([...pro, ...templates.filter((t) => t.sections.some(([, , o]) => o?.backdrop && pro.has(o.backdrop))).map((t) => t.slug)])
   const demo = /\/(?:animated\/(?:react|vue|svelte|solid|angular|web|template-content)|generated-templates\/[a-z]+)\/([a-z0-9-]+?)(?:--[a-z0-9-]+)?\.(tsx|vue|svelte|ts)(\?.*)?$/
   return {
-    name: 'uiverse-site-without-pro',
+    name: 'uispace-site-without-pro',
     enforce: 'pre',
     load(id) {
-      if (/@uiverse\/pro\/styles\.css$|packages\/pro\/.*\.css$/.test(id)) return ''
+      if (/@uispace\/pro\/styles\.css$|packages\/pro\/.*\.css$/.test(id)) return ''
       const m = demo.exec(id)
       if (!m || !hidden.has(m[1])) return null
       if (m[3]?.includes('raw')) return 'export default ""'

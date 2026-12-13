@@ -7,7 +7,7 @@ export default defineComponent({
   name: 'ZoomPan',
   slug: 'zoom-pan',
   description: 'Pan and zoom anything, after react-zoom-pan-pinch: wheel, pinch and double-click to zoom, drag and fling to pan with a rubber-band edge, and a small zoom bar.',
-  controller: { create: 'createZoomPan', from: '@uiverse/core/zoom-pan', types: [] },
+  controller: { create: 'createZoomPan', from: '@uispace/core/zoom-pan', types: [] },
   props: [
     { name: 'minScale', type: 'number', sync: 'setMinScale', optional: true },
     { name: 'maxScale', type: 'number', sync: 'setMaxScale', optional: true },

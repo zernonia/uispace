@@ -8,7 +8,7 @@ import { cookieKinds } from '../items'
   selector: 'demo-cookie-consent',
   imports: [CookieConsent],
   template: `
-    <uv-cookie-consent [title]="'We use cookies'" [text]="'Some keep the site working; others help us understand what people use. You choose which.'" [kinds]="cookieKinds" (decide)="onDecide($event)"></uv-cookie-consent>
+    <us-cookie-consent [title]="'We use cookies'" [text]="'Some keep the site working; others help us understand what people use. You choose which.'" [kinds]="cookieKinds" (decide)="onDecide($event)"></us-cookie-consent>
   `,
 })
 export class Example {

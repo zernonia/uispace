@@ -2,7 +2,7 @@
   // Generated from registry/progress-ring/progress-ring.spec.mjs: edit the spec, then run `pnpm generate`.
   // A circular meter whose arc springs to the value while the number counts along.
   import { onMount, untrack } from 'svelte'
-  import { createProgressRing } from '@uiverse/core/progress-ring'
+  import { createProgressRing } from '@uispace/core/progress-ring'
 
   let { value, max }: {
     value: number

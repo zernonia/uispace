@@ -2,7 +2,7 @@
 // Generated from registry/flow-lines/flow-lines.spec.mjs: edit the spec, then run `pnpm generate`.
 // Fine streaks combed along a slowly turning current; the pointer stirs a vortex into the flow.
 import { useEffect, useRef, useState, type ReactNode } from 'react'
-import { createFlowLines } from '@uiverse/scenes/flow-lines'
+import { createFlowLines } from '@uispace/scenes/flow-lines'
 
 export interface FlowLinesProps {
   colors?: string[]

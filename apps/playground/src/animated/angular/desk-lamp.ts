@@ -6,7 +6,7 @@ import { DeskLamp } from '@registry-pro/angular/desk-lamp'
   selector: 'demo-desk-lamp',
   imports: [DeskLamp],
   template: `
-    <uv-desk-lamp><strong class="pro-label">Point the lamp</strong></uv-desk-lamp>
+    <us-desk-lamp><strong class="pro-label">Point the lamp</strong></us-desk-lamp>
   `,
 })
 export class Example {

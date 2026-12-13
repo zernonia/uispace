@@ -2,7 +2,7 @@
   // Generated from registry/pro/liquid-chrome/liquid-chrome.spec.mjs: edit the spec, then run `pnpm generate`.
   // A molten chrome surface reflecting the theme colours; the pointer dents it, holding ripples it.
   import { onMount, untrack, type Snippet } from 'svelte'
-  import { createLiquidChrome } from '@uiverse/pro/liquid-chrome'
+  import { createLiquidChrome } from '@uispace/pro/liquid-chrome'
 
   let { colors, speed, children }: {
     colors?: string[]

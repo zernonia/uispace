@@ -3,13 +3,13 @@
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { createDealsPipeline, type Deal } from '@uiverse/core/blocks/deals-pipeline'
+import { createDealsPipeline, type Deal } from '@uispace/core/blocks/deals-pipeline'
 import { NativeSelect } from './native-select'
 import { ScatterChart } from './scatter-chart'
 import { DataTable } from './data-table'
 
 @Component({
-  selector: 'uv-deals-pipeline',
+  selector: 'us-deals-pipeline',
   imports: [NgTemplateOutlet, NativeSelect, ScatterChart, DataTable],
   host: { style: 'display: contents' },
   template: `
@@ -26,16 +26,16 @@ import { DataTable } from './data-table'
             <div><dt>{{ f.label }}</dt><dd>{{ f.value }}</dd></div>
           }
         </dl>
-        <uv-native-select [options]="state().options" [value]="state().owner" (valueChange)="controller.filter($event.value)"></uv-native-select>
+        <us-native-select [options]="state().options" [value]="state().owner" (valueChange)="controller.filter($event.value)"></us-native-select>
       </div>
       <div data-slot="deals-pipeline-grid">
         <article data-slot="block-panel" data-panel="scatter">
           <header data-slot="block-panel-head"><h3>Value by days open</h3></header>
-          <uv-scatter-chart xLabel="Days open" yLabel="Value" [series]="state().series" [points]="state().points"></uv-scatter-chart>
+          <us-scatter-chart xLabel="Days open" yLabel="Value" [series]="state().series" [points]="state().points"></us-scatter-chart>
         </article>
         <article data-slot="block-panel" data-panel="top">
           <header data-slot="block-panel-head"><h3>Biggest deals</h3></header>
-          <uv-data-table [columns]="state().columns" [rows]="state().rows"></uv-data-table>
+          <us-data-table [columns]="state().columns" [rows]="state().rows"></us-data-table>
         </article>
       </div>
     </section>

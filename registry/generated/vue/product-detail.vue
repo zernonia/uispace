@@ -2,7 +2,7 @@
 // Generated from registry/product-detail/product-detail.spec.mjs: edit the spec, then run `pnpm generate`.
 // A product page: thumbnails slide the gallery, colours retint it, sizes are required, and Add to bag sends a dot flying to the bag count.
 import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
-import { createProductDetail, type ProductInfo, type ProductShade } from '@uiverse/core/blocks/product-detail'
+import { createProductDetail, type ProductInfo, type ProductShade } from '@uispace/core/blocks/product-detail'
 
 const props = defineProps<{ name: string; price: number; compareAt?: number; currency?: string; description: string; colors: ProductShade[]; sizes: string[]; details?: ProductInfo[]; rating?: number; reviews?: number }>()
 const emit = defineEmits<{ add: [event: { color: string; size: string; qty: number }] }>()

@@ -4,7 +4,7 @@ export default defineComponent({
   name: 'EventTicket',
   slug: 'event-ticket',
   description: 'An event ticket with a perforated stub that tears off and swings away, a scannable-looking pattern from its code and a gentle tilt under the pointer.',
-  controller: { create: 'createEventTicket', from: '@uiverse/core/event-ticket', types: [] },
+  controller: { create: 'createEventTicket', from: '@uispace/core/event-ticket', types: [] },
   props: [
     { name: 'event', type: 'string', sync: 'setEvent' },
     { name: 'date', type: 'string', sync: 'setDate' },

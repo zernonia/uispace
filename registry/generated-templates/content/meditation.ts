@@ -1,6 +1,6 @@
 // Still: a meditation app. Replace the brand, the copy and the numbers.
-import type { ListFeature } from '@uiverse/core/blocks/features-list'
-import type { Choice } from '@uiverse/core/blocks/onboarding-welcome'
+import type { ListFeature } from '@uispace/core/blocks/features-list'
+import type { Choice } from '@uispace/core/blocks/onboarding-welcome'
 
 export const nav = [{ id: 'practice', label: 'Practice' }, { id: 'science', label: 'Science' }, { id: 'pricing', label: 'Pricing' }]
 
@@ -48,9 +48,9 @@ export const theme: Record<string, string> = {
   "--ui-primary-foreground": "light-dark(oklch(0.99 0.01 150), oklch(0.2 0.05 150))",
   "--ui-ring": "light-dark(oklch(0.52 0.094 150 / 0.24), oklch(0.8 0.094 150 / 0.3))",
   "--ui-ring-border": "light-dark(oklch(0.52 0.094 150 / 0.7), oklch(0.8 0.094 150 / 0.8))",
-  "--uv-chart-1": "var(--ui-primary)",
-  "--uv-focus": "var(--ui-primary)",
+  "--us-chart-1": "var(--ui-primary)",
+  "--us-focus": "var(--ui-primary)",
   "--ui-radius": "22px",
   "--ui-font-sans": "ui-rounded, \"SF Pro Rounded\", \"Nunito\", ui-sans-serif, system-ui, sans-serif"
 }
-export const themeStyle = "--ui-primary: light-dark(oklch(0.52 0.094 150), oklch(0.8 0.094 150)); --ui-primary-foreground: light-dark(oklch(0.99 0.01 150), oklch(0.2 0.05 150)); --ui-ring: light-dark(oklch(0.52 0.094 150 / 0.24), oklch(0.8 0.094 150 / 0.3)); --ui-ring-border: light-dark(oklch(0.52 0.094 150 / 0.7), oklch(0.8 0.094 150 / 0.8)); --uv-chart-1: var(--ui-primary); --uv-focus: var(--ui-primary); --ui-radius: 22px; --ui-font-sans: ui-rounded, \"SF Pro Rounded\", \"Nunito\", ui-sans-serif, system-ui, sans-serif"
+export const themeStyle = "--ui-primary: light-dark(oklch(0.52 0.094 150), oklch(0.8 0.094 150)); --ui-primary-foreground: light-dark(oklch(0.99 0.01 150), oklch(0.2 0.05 150)); --ui-ring: light-dark(oklch(0.52 0.094 150 / 0.24), oklch(0.8 0.094 150 / 0.3)); --ui-ring-border: light-dark(oklch(0.52 0.094 150 / 0.7), oklch(0.8 0.094 150 / 0.8)); --us-chart-1: var(--ui-primary); --us-focus: var(--ui-primary); --ui-radius: 22px; --ui-font-sans: ui-rounded, \"SF Pro Rounded\", \"Nunito\", ui-sans-serif, system-ui, sans-serif"

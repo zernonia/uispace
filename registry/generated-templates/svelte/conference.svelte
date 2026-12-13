@@ -1,20 +1,20 @@
 <script lang="ts">
   // Conference: ShaderConf, two days about graphics on the web: a tunnel of neon rings, a countdown, the schedule, flip-card speakers, tickets, searchable FAQs and a sign-off over ribbons of light.
-  import NavbarMega from './components/uiverse/navbar-mega.svelte'
-  import HeroCentered from './components/uiverse/hero-centered.svelte'
-  import CtaCountdown from './components/uiverse/cta-countdown.svelte'
-  import EventsList from './components/uiverse/events-list.svelte'
-  import TeamMembers from './components/uiverse/team-members.svelte'
-  import PricingToggle from './components/uiverse/pricing-toggle.svelte'
-  import FaqSearch from './components/uiverse/faq-search.svelte'
-  import CtaBanner from './components/uiverse/cta-banner.svelte'
-  import FooterColumns from './components/uiverse/footer-columns.svelte'
-  import NeonRings from './components/uiverse-pro/neon-rings.svelte'
-  import LightRibbons from './components/uiverse-pro/light-ribbons.svelte'
+  import NavbarMega from './components/uispace/navbar-mega.svelte'
+  import HeroCentered from './components/uispace/hero-centered.svelte'
+  import CtaCountdown from './components/uispace/cta-countdown.svelte'
+  import EventsList from './components/uispace/events-list.svelte'
+  import TeamMembers from './components/uispace/team-members.svelte'
+  import PricingToggle from './components/uispace/pricing-toggle.svelte'
+  import FaqSearch from './components/uispace/faq-search.svelte'
+  import CtaBanner from './components/uispace/cta-banner.svelte'
+  import FooterColumns from './components/uispace/footer-columns.svelte'
+  import NeonRings from './components/uispace-pro/neon-rings.svelte'
+  import LightRibbons from './components/uispace-pro/light-ribbons.svelte'
   import { faqs, footer, menus, schedule, speakers, tickets, themeStyle } from './content'
 </script>
 
-<main data-template="conference" data-uv-scheme="dark" style={themeStyle}>
+<main data-template="conference" data-us-scheme="dark" style={themeStyle}>
   <div data-slot="template-section"><NavbarMega brand={'ShaderConf'} menus={menus} links={['Sponsors', '2026']} cta={'Get a ticket'} /></div>
   <div data-slot="template-section" data-backdrop="neon-rings">
     <NeonRings />

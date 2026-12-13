@@ -4,7 +4,7 @@ export default defineComponent({
   name: 'Starfield',
   slug: 'starfield',
   description: 'Stars rushing past; the pointer steers, and holding it down engages warp.',
-  controller: { create: 'createStarfield', from: '@uiverse/scenes/starfield', types: [] },
+  controller: { create: 'createStarfield', from: '@uispace/scenes/starfield', types: [] },
   // CSS colour; default the theme's primary.
   props: [{ name: 'color', type: 'string', sync: 'setColor', optional: true }],
   events: [],

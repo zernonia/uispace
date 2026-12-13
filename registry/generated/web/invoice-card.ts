@@ -1,8 +1,8 @@
 // Generated from registry/invoice-card/invoice-card.spec.mjs: edit the spec, then run `pnpm generate`.
 // An invoice: the lines and totals, a link and QR code to pay, and Mark paid.
-// <uv-invoice-card>: set `heading`, `subheading`, `number`, `client`, `due`, `lines`, `tax`, `currency`, `link` as properties, listen for "paid" (the event's detail).
-import { createInvoiceCard, type InvoiceLine } from '@uiverse/core/blocks/invoice-card'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-invoice-card>: set `heading`, `subheading`, `number`, `client`, `due`, `lines`, `tax`, `currency`, `link` as properties, listen for "paid" (the event's detail).
+import { createInvoiceCard, type InvoiceLine } from '@uispace/core/blocks/invoice-card'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 import { defineStatus } from './status'
 import { defineDataTable } from './data-table'
 import { defineQrCode } from './qr-code'
@@ -140,10 +140,10 @@ export class InvoiceCardElement extends HTMLElement {
     n14.append(n16)
     n9.append(n14)
     n8.append(n9)
-    const n17 = document.createElement('uv-status') as any
+    const n17 = document.createElement('us-status') as any
     n8.append(n17)
     n7.append(n8)
-    const n18 = document.createElement('uv-data-table') as any
+    const n18 = document.createElement('us-data-table') as any
     n7.append(n18)
     const n19 = document.createElement('dl')
     n19.setAttribute('data-slot', "invoice-card-totals")
@@ -169,7 +169,7 @@ export class InvoiceCardElement extends HTMLElement {
     n19.append(n20)
     n7.append(n19)
     const n26 = document.createElement('footer')
-    const n27 = document.createElement('uv-qr-code') as any
+    const n27 = document.createElement('us-qr-code') as any
     n27.label = "Scan to pay"
     n26.append(n27)
     const n28 = document.createElement('div')
@@ -177,7 +177,7 @@ export class InvoiceCardElement extends HTMLElement {
     const n30 = document.createTextNode("Pay online")
     n29.append(n30)
     n28.append(n29)
-    const n31 = document.createElement('uv-clipboard') as any
+    const n31 = document.createElement('us-clipboard') as any
     n28.append(n31)
     const n32 = document.createElement('button')
     n32.setAttribute('type', "button")
@@ -219,6 +219,6 @@ export class InvoiceCardElement extends HTMLElement {
   }
 }
 
-export function defineInvoiceCard(tag = 'uv-invoice-card') {
+export function defineInvoiceCard(tag = 'us-invoice-card') {
   if (!customElements.get(tag)) customElements.define(tag, InvoiceCardElement)
 }

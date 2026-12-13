@@ -2,7 +2,7 @@
   // Generated from registry/file-upload/file-upload.spec.mjs: edit the spec, then run `pnpm generate`.
   // A drop zone that lifts and glows as files are dragged over it; each dropped or chosen file uploads with its own progress bar and ends in a tick.
   import { onMount, untrack } from 'svelte'
-  import { createFileUpload } from '@uiverse/core/file-upload'
+  import { createFileUpload } from '@uispace/core/file-upload'
 
   let { accept, maxMb, hint, onupload }: {
     accept?: string

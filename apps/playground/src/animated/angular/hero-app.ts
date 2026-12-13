@@ -8,7 +8,7 @@ import { phoneScreens } from '../items'
   selector: 'demo-hero-app',
   imports: [HeroApp],
   template: `
-    <uv-hero-app [heading]="'Your money, finally in one place'" [subheading]="'Every account, card and goal on one screen, with a nudge before a bill lands. Free for your first year.'" [screens]="phoneScreens" [rating]="'4.9 from 12,000 ratings'" (store)="onStore($event)"></uv-hero-app>
+    <us-hero-app [heading]="'Your money, finally in one place'" [subheading]="'Every account, card and goal on one screen, with a nudge before a bill lands. Free for your first year.'" [screens]="phoneScreens" [rating]="'4.9 from 12,000 ratings'" (store)="onStore($event)"></us-hero-app>
   `,
 })
 export class Example {

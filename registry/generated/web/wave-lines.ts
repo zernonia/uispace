@@ -1,8 +1,8 @@
 // Generated from registry/wave-lines/wave-lines.spec.mjs: edit the spec, then run `pnpm generate`.
 // Rows of fine lines that undulate and bunch up around the pointer.
-// <uv-wave-lines>: set `color` as properties, listen for  (the event's detail); children fill the content.
-import { createWaveLines } from '@uiverse/scenes/wave-lines'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-wave-lines>: set `color` as properties, listen for  (the event's detail); children fill the content.
+import { createWaveLines } from '@uispace/scenes/wave-lines'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 
 export class WaveLinesElement extends HTMLElement {
 
@@ -65,6 +65,6 @@ export class WaveLinesElement extends HTMLElement {
   }
 }
 
-export function defineWaveLines(tag = 'uv-wave-lines') {
+export function defineWaveLines(tag = 'us-wave-lines') {
   if (!customElements.get(tag)) customElements.define(tag, WaveLinesElement)
 }

@@ -1,8 +1,8 @@
 // Generated from registry/marquee/marquee.spec.mjs: edit the spec, then run `pnpm generate`.
 // An endless row that drifts sideways and eases to a crawl while hovered.
-// <uv-marquee>: set `items`, `speed` as properties, listen for  (the event's detail).
-import { createMarquee } from '@uiverse/core/marquee'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-marquee>: set `items`, `speed` as properties, listen for  (the event's detail).
+import { createMarquee } from '@uispace/core/marquee'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 
 export class MarqueeElement extends HTMLElement {
 
@@ -73,6 +73,6 @@ export class MarqueeElement extends HTMLElement {
   }
 }
 
-export function defineMarquee(tag = 'uv-marquee') {
+export function defineMarquee(tag = 'us-marquee') {
   if (!customElements.get(tag)) customElements.define(tag, MarqueeElement)
 }

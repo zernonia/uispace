@@ -5,7 +5,7 @@ import { crumbs } from '../items'
 export function mount(root: HTMLElement) {
   defineBreadcrumb()
 
-  const el = document.createElement('uv-breadcrumb') as BreadcrumbElement
+  const el = document.createElement('us-breadcrumb') as BreadcrumbElement
   const apply = () => {
     el.items = crumbs.slice(3)
   }

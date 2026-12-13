@@ -2,7 +2,7 @@
 // Generated from registry/chat/chat.spec.mjs: edit the spec, then run `pnpm generate`.
 // Message bubbles grouped by sender, a typing indicator, and new messages that spring in from their side.
 import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
-import { createChat, type ChatMessage } from '@uiverse/core/chat'
+import { createChat, type ChatMessage } from '@uispace/core/chat'
 
 // Vue turns a missing boolean into false; undefined keeps the controller's default.
 const props = withDefaults(defineProps<{ messages: ChatMessage[]; typing?: boolean }>(), { typing: undefined })

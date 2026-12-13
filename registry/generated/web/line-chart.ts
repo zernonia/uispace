@@ -1,8 +1,8 @@
 // Generated from registry/line-chart/line-chart.spec.mjs: edit the spec, then run `pnpm generate`.
 // A line that draws itself in over a soft area, with a crosshair and value that follow the pointer or the arrow keys.
-// <uv-line-chart>: set `data`, `format` as properties, listen for  (the event's detail).
-import { createLineChart, type ChartDatum } from '@uiverse/core/line-chart'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-line-chart>: set `data`, `format` as properties, listen for  (the event's detail).
+import { createLineChart, type ChartDatum } from '@uispace/core/line-chart'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 
 export class LineChartElement extends HTMLElement {
 
@@ -157,6 +157,6 @@ export class LineChartElement extends HTMLElement {
   }
 }
 
-export function defineLineChart(tag = 'uv-line-chart') {
+export function defineLineChart(tag = 'us-line-chart') {
   if (!customElements.get(tag)) customElements.define(tag, LineChartElement)
 }

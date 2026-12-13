@@ -2,7 +2,7 @@
 // A spiral galaxy of glowing stars, inner ones orbiting faster; the pointer tilts the disc.
 import { createEffect, createSignal, onSettled } from 'solid-js'
 import type { JSX } from '@solidjs/web'
-import { createGalaxy } from '@uiverse/scenes/galaxy'
+import { createGalaxy } from '@uispace/scenes/galaxy'
 
 export interface GalaxyProps {
   colors?: string[]

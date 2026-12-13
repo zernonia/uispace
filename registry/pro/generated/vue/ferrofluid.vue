@@ -2,7 +2,7 @@
 // Generated from registry/pro/ferrofluid/ferrofluid.spec.mjs: edit the spec, then run `pnpm generate`.
 // A glossy drop of magnetic fluid growing spikes toward the pointer; holding pulls harder.
 import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
-import { createFerrofluid } from '@uiverse/pro/ferrofluid'
+import { createFerrofluid } from '@uispace/pro/ferrofluid'
 
 const props = defineProps<{ colors?: string[]; speed?: number }>()
 defineSlots<{ default?(props: {  }): unknown }>()

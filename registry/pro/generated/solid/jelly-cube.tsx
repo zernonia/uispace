@@ -2,7 +2,7 @@
 // A translucent gummy cube that dents where pressed and jiggles back into shape when let go.
 import { createEffect, createSignal, onSettled } from 'solid-js'
 import type { JSX } from '@solidjs/web'
-import { createJellyCube } from '@uiverse/pro/jelly-cube'
+import { createJellyCube } from '@uispace/pro/jelly-cube'
 
 export interface JellyCubeProps {
   colors?: string[]

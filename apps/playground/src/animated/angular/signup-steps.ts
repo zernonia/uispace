@@ -8,7 +8,7 @@ import { signupRoles, signupPlans } from '../items'
   selector: 'demo-signup-steps',
   imports: [SignupSteps],
   template: `
-    <uv-signup-steps [title]="'Create your account'" [roles]="signupRoles" [plans]="signupPlans" (complete)="onComplete($event)"></uv-signup-steps>
+    <us-signup-steps [title]="'Create your account'" [roles]="signupRoles" [plans]="signupPlans" (complete)="onComplete($event)"></us-signup-steps>
   `,
 })
 export class Example {

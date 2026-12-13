@@ -2,7 +2,7 @@
 // Generated from registry/emoji-picker/emoji-picker.spec.mjs: edit the spec, then run `pnpm generate`.
 // An emoji picker: search, category tabs that follow your scroll, arrow-key navigation, a live preview and your recent picks on top.
 import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
-import { createEmojiPicker, type EmojiCategory } from '@uiverse/core/emoji-picker'
+import { createEmojiPicker, type EmojiCategory } from '@uispace/core/emoji-picker'
 
 const props = defineProps<{ categories?: EmojiCategory[]; recent?: string[]; columns?: number; placeholder?: string }>()
 const emit = defineEmits<{ pick: [event: { emoji: string; name: string }] }>()

@@ -1,13 +1,13 @@
 <script lang="ts">
   // Analytics dashboard: Northstar, product analytics: a dark app shell with a sidebar, a row of KPIs that count up, a revenue panel whose range morphs both charts and a traffic panel with ranked lists.
-  import Sidebar from './components/uiverse/sidebar.svelte'
-  import DashboardKpis from './components/uiverse/dashboard-kpis.svelte'
-  import DashboardRevenue from './components/uiverse/dashboard-revenue.svelte'
-  import DashboardTraffic from './components/uiverse/dashboard-traffic.svelte'
+  import Sidebar from './components/uispace/sidebar.svelte'
+  import DashboardKpis from './components/uispace/dashboard-kpis.svelte'
+  import DashboardRevenue from './components/uispace/dashboard-revenue.svelte'
+  import DashboardTraffic from './components/uispace/dashboard-traffic.svelte'
   import { days, devices, kpis, lists, menu, ranges, streams, themeStyle } from './content'
 </script>
 
-<main data-template="analytics-dashboard" data-uv-scheme="dark" data-template-layout="app" style={themeStyle}>
+<main data-template="analytics-dashboard" data-us-scheme="dark" data-template-layout="app" style={themeStyle}>
   <aside data-slot="template-aside"><Sidebar groups={menu} value={'overview'} /></aside>
   <div data-slot="template-main">
     <div data-slot="template-section"><DashboardKpis items={kpis} heading={'Good morning, Ada. Here’s the last 30 days.'} /></div>

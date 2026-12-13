@@ -1,8 +1,8 @@
 // Generated from registry/choropleth-report/choropleth-report.spec.mjs: edit the spec, then run `pnpm generate`.
 // A metric by country on a choropleth, with tabs that switch the metric and the leading countries ranked beside the map.
-// <uv-choropleth-report>: set `heading`, `subheading`, `geo`, `metrics`, `metric`, `top` as properties, listen for "metricchange" (the event's detail).
-import { createChoroplethReport, type GeoInput, type MapMetric } from '@uiverse/core/blocks/choropleth-report'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-choropleth-report>: set `heading`, `subheading`, `geo`, `metrics`, `metric`, `top` as properties, listen for "metricchange" (the event's detail).
+import { createChoroplethReport, type GeoInput, type MapMetric } from '@uispace/core/blocks/choropleth-report'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 import { definePillTabs } from './pill-tabs'
 import { defineChoroplethMap } from './choropleth-map'
 import { defineBarList } from './bar-list'
@@ -97,7 +97,7 @@ export class ChoroplethReportElement extends HTMLElement {
     n0.append(n1)
     const n7 = document.createElement('div')
     n7.setAttribute('data-slot', "choropleth-report-bar")
-    const n8 = document.createElement('uv-pill-tabs') as any
+    const n8 = document.createElement('us-pill-tabs') as any
     n8.addEventListener('change', (ev: Event) => { const $event = (ev as CustomEvent).detail; controller.metric($event.item.id) })
     n7.append(n8)
     const n9 = document.createElement('small')
@@ -122,7 +122,7 @@ export class ChoroplethReportElement extends HTMLElement {
     n16.append(n17)
     n13.append(n16)
     n12.append(n13)
-    const n18 = document.createElement('uv-choropleth-map') as any
+    const n18 = document.createElement('us-choropleth-map') as any
     n12.append(n18)
     n11.append(n12)
     const n19 = document.createElement('article')
@@ -140,7 +140,7 @@ export class ChoroplethReportElement extends HTMLElement {
     const n24 = document.createTextNode('')
     n23.append(n24)
     n19.append(n23)
-    const n25 = document.createElement('uv-bar-list') as any
+    const n25 = document.createElement('us-bar-list') as any
     n19.append(n25)
     n11.append(n19)
     n0.append(n11)
@@ -176,6 +176,6 @@ export class ChoroplethReportElement extends HTMLElement {
   }
 }
 
-export function defineChoroplethReport(tag = 'uv-choropleth-report') {
+export function defineChoroplethReport(tag = 'us-choropleth-report') {
   if (!customElements.get(tag)) customElements.define(tag, ChoroplethReportElement)
 }

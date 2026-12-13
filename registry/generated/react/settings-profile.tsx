@@ -2,7 +2,7 @@
 // Generated from registry/settings-profile/settings-profile.spec.mjs: edit the spec, then run `pnpm generate`.
 // A profile form: any edit brings up a bar from the bottom with Reset and Save, saving flashes a tick, and the avatar’s colour comes from swatches.
 import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties } from 'react'
-import { createSettingsProfile, type Profile } from '@uiverse/core/blocks/settings-profile'
+import { createSettingsProfile, type Profile } from '@uispace/core/blocks/settings-profile'
 
 export interface SettingsProfileProps {
   profile: Profile

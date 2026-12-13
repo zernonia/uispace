@@ -13,7 +13,7 @@ import { candles, footer, nav, reviews, story, theme } from '../template-content
 export function Example() {
   return (
     <div data-slot="template-page">
-      <main data-template="candle-shop" data-uv-scheme="dark" style={theme}>
+      <main data-template="candle-shop" data-us-scheme="dark" style={theme}>
         <div data-slot="template-section"><Navbar brand={'Hearth'} links={nav} value={'shop'} cta={'Shop candles'} /></div>
         <div data-slot="template-section" data-backdrop="flames">
           <Flames speed={0.7} />

@@ -2,7 +2,7 @@
   // Generated from registry/sparkline/sparkline.spec.mjs: edit the spec, then run `pnpm generate`.
   // A word-sized trend line for tables and stat cards: it draws itself in, ends on a dot that breathes, and colours itself by direction.
   import { onMount, untrack } from 'svelte'
-  import { createSparkline } from '@uiverse/core/sparkline'
+  import { createSparkline } from '@uispace/core/sparkline'
 
   let { data, label, tone, format }: {
     data: number[]

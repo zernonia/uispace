@@ -2,7 +2,7 @@
 // Pricing on a dial: turn it to set the seats, flip monthly or yearly, and the price counts to the total.
 import { createEffect, createSignal, onSettled, Show } from 'solid-js'
 import type { JSX } from '@solidjs/web'
-import { createPricingDial } from '@uiverse/core/blocks/pricing-dial'
+import { createPricingDial } from '@uispace/core/blocks/pricing-dial'
 import { AngleSlider } from './angle-slider'
 import { ToggleGroup } from './toggle-group'
 import { NumberTicker } from './number-ticker'

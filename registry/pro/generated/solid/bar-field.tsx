@@ -2,7 +2,7 @@
 // A city of glowing bars rising and falling in waves; bars swell under the pointer, holding makes them jump.
 import { createEffect, createSignal, onSettled } from 'solid-js'
 import type { JSX } from '@solidjs/web'
-import { createBarField } from '@uiverse/pro/bar-field'
+import { createBarField } from '@uispace/pro/bar-field'
 
 export interface BarFieldProps {
   colors?: string[]

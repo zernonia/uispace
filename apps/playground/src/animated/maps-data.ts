@@ -3,22 +3,22 @@
 import countries from 'world-atlas/countries-110m.json'
 import land from 'world-atlas/land-110m.json'
 import routesSf from './routes-sf.json'
-import type { GeoInput, MapValue } from '@uiverse/core/choropleth-map'
-import type { MapPoint, MapFlow } from '@uiverse/core/flow-map'
-import type { GlobeArc } from '@uiverse/core/globe-map'
-import type { MapMarker } from '@uiverse/core/tile-map'
-import type { MapRoute } from '@uiverse/core/route-map'
-import type { MapFeatureCollection, MapKind } from '@uiverse/core/geojson-map'
-import { features } from '@uiverse/core/map-kit'
-import type { BarListItem } from '@uiverse/core/bar-list'
-import type { DonutDatum } from '@uiverse/core/donut-chart'
-import type { VisitorFigure } from '@uiverse/core/blocks/analytics-map'
-import type { EdgeRegion } from '@uiverse/core/blocks/uptime-monitor'
-import type { MapMetric } from '@uiverse/core/blocks/choropleth-report'
-import type { DeliveryOrder } from '@uiverse/core/blocks/delivery-tracker'
-import type { NetworkFigure } from '@uiverse/core/blocks/logistics-network'
-import type { CommunityMember } from '@uiverse/core/blocks/community-globe'
-import type { StoreLocation } from '@uiverse/core/blocks/store-locator'
+import type { GeoInput, MapValue } from '@uispace/core/choropleth-map'
+import type { MapPoint, MapFlow } from '@uispace/core/flow-map'
+import type { GlobeArc } from '@uispace/core/globe-map'
+import type { MapMarker } from '@uispace/core/tile-map'
+import type { MapRoute } from '@uispace/core/route-map'
+import type { MapFeatureCollection, MapKind } from '@uispace/core/geojson-map'
+import { features } from '@uispace/core/map-kit'
+import type { BarListItem } from '@uispace/core/bar-list'
+import type { DonutDatum } from '@uispace/core/donut-chart'
+import type { VisitorFigure } from '@uispace/core/blocks/analytics-map'
+import type { EdgeRegion } from '@uispace/core/blocks/uptime-monitor'
+import type { MapMetric } from '@uispace/core/blocks/choropleth-report'
+import type { DeliveryOrder } from '@uispace/core/blocks/delivery-tracker'
+import type { NetworkFigure } from '@uispace/core/blocks/logistics-network'
+import type { CommunityMember } from '@uispace/core/blocks/community-globe'
+import type { StoreLocation } from '@uispace/core/blocks/store-locator'
 import { who } from './photos'
 
 export const worldAtlas = countries as unknown as GeoInput
@@ -148,9 +148,9 @@ export const magnitude: Intl.NumberFormatOptions = { minimumFractionDigits: 1, m
 const box = (w: number, s: number, e: number, n: number, bend = 0): [number, number][][] => [[[w, s], [(w + e) / 2, s - bend], [e, s], [e, n], [(w + e) / 2, n + bend], [w, n], [w, s]]]
 export const zoneKinds: MapKind[] = [
   { id: 'zone', label: 'Delivery zones' },
-  { id: 'planned', label: 'Planned', color: 'var(--uv-map-route-alt)' },
-  { id: 'route', label: 'Courier routes', color: 'var(--uv-chart-3)' },
-  { id: 'hub', label: 'Hubs', color: 'var(--uv-chart-2)' },
+  { id: 'planned', label: 'Planned', color: 'var(--us-map-route-alt)' },
+  { id: 'route', label: 'Courier routes', color: 'var(--us-chart-3)' },
+  { id: 'hub', label: 'Hubs', color: 'var(--us-chart-2)' },
 ]
 export const deliveryZones: MapFeatureCollection = {
   type: 'FeatureCollection',
@@ -207,9 +207,9 @@ const SALES: Record<string, [number, number, number]> = {
 }
 const metric = (i: number) => Object.entries(SALES).map(([id, v]) => ({ id, value: v[i] }))
 export const countryMetrics: MapMetric[] = [
-  { id: 'revenue', label: 'Revenue', data: metric(0), format: { style: 'currency', currency: 'USD', notation: 'compact', maximumFractionDigits: 1 }, tint: 'var(--uv-chart-1)' },
-  { id: 'orders', label: 'Orders', data: metric(1), format: { notation: 'compact', maximumFractionDigits: 1 }, tint: 'var(--uv-chart-5)' },
-  { id: 'growth', label: 'Growth', data: metric(2), format: { style: 'percent', maximumFractionDigits: 0 }, tint: 'var(--uv-chart-2)' },
+  { id: 'revenue', label: 'Revenue', data: metric(0), format: { style: 'currency', currency: 'USD', notation: 'compact', maximumFractionDigits: 1 }, tint: 'var(--us-chart-1)' },
+  { id: 'orders', label: 'Orders', data: metric(1), format: { notation: 'compact', maximumFractionDigits: 1 }, tint: 'var(--us-chart-5)' },
+  { id: 'growth', label: 'Growth', data: metric(2), format: { style: 'percent', maximumFractionDigits: 0 }, tint: 'var(--us-chart-2)' },
 ].map((m) => (m.id === 'growth' ? { ...m, data: m.data.map((d) => ({ ...d, value: d.value / 100 })) } : m))
 
 // Delivery tracker: one courier's route and the order in the bag.

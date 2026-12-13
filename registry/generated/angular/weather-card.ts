@@ -3,10 +3,10 @@
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { createWeatherCard, type Sky, type WeatherHour } from '@uiverse/core/weather-card'
+import { createWeatherCard, type Sky, type WeatherHour } from '@uispace/core/weather-card'
 
 @Component({
-  selector: 'uv-weather-card',
+  selector: 'us-weather-card',
   imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `

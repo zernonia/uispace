@@ -1,8 +1,8 @@
 // Generated from registry/editable/editable.spec.mjs: edit the spec, then run `pnpm generate`.
 // Text that becomes a field when clicked: Enter or leaving saves, Escape cancels.
-// <uv-editable>: set `value`, `placeholder` as properties, listen for "valuechange" (the event's detail).
-import { createEditable } from '@uiverse/core/editable'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-editable>: set `value`, `placeholder` as properties, listen for "valuechange" (the event's detail).
+import { createEditable } from '@uispace/core/editable'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 
 export class EditableElement extends HTMLElement {
 
@@ -81,6 +81,6 @@ export class EditableElement extends HTMLElement {
   }
 }
 
-export function defineEditable(tag = 'uv-editable') {
+export function defineEditable(tag = 'us-editable') {
   if (!customElements.get(tag)) customElements.define(tag, EditableElement)
 }

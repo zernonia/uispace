@@ -2,7 +2,7 @@
 // Blog posts in a grid with category chips: choosing one lets the other posts go and the rest settle in.
 import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
 import type { JSX } from '@solidjs/web'
-import { createBlogGrid, type Post } from '@uiverse/core/blocks/blog-grid'
+import { createBlogGrid, type Post } from '@uispace/core/blocks/blog-grid'
 
 export interface BlogGridProps {
   title: string

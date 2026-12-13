@@ -15,7 +15,7 @@ import { footer, nav, people, principles, results, roles, ways, theme } from '..
 
 <template>
   <div data-slot="template-page">
-    <main data-template="architecture" data-uv-scheme="light" data-template-look="guides" :style="theme">
+    <main data-template="architecture" data-us-scheme="light" data-template-look="guides" :style="theme">
       <div data-slot="template-section"><Navbar :brand="'Form & Field'" :links="nav" :value="'projects'" :cta="'Start a project'" /></div>
       <div data-slot="template-section" data-backdrop="topography">
         <Topography :speed="0.4" />

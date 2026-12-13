@@ -1,20 +1,20 @@
-import { Navbar } from './components/uiverse/navbar'
-import { HeroCentered } from './components/uiverse/hero-centered'
-import { FeaturesList } from './components/uiverse/features-list'
-import { OnboardingWelcome } from './components/uiverse/onboarding-welcome'
-import { TestimonialsGrid } from './components/uiverse/testimonials-grid'
-import { PricingToggle } from './components/uiverse/pricing-toggle'
-import { FaqSplit } from './components/uiverse/faq-split'
-import { CtaBanner } from './components/uiverse/cta-banner'
-import { FooterColumns } from './components/uiverse/footer-columns'
-import { BreathingSphere } from './components/uiverse-pro/breathing-sphere'
-import { Aurora } from './components/uiverse/aurora'
+import { Navbar } from './components/uispace/navbar'
+import { HeroCentered } from './components/uispace/hero-centered'
+import { FeaturesList } from './components/uispace/features-list'
+import { OnboardingWelcome } from './components/uispace/onboarding-welcome'
+import { TestimonialsGrid } from './components/uispace/testimonials-grid'
+import { PricingToggle } from './components/uispace/pricing-toggle'
+import { FaqSplit } from './components/uispace/faq-split'
+import { CtaBanner } from './components/uispace/cta-banner'
+import { FooterColumns } from './components/uispace/footer-columns'
+import { BreathingSphere } from './components/uispace-pro/breathing-sphere'
+import { Aurora } from './components/uispace/aurora'
 import { faqs, footer, goals, moments, nav, plans, practices, reviews, theme } from './content'
 
 // Meditation app: Still, three-minute meditations: a soft sage page that breathes, with a sphere that rises and settles behind the hero, practices that open as you hover, a welcome flow, reviews, two plans and aurora behind the sign-off.
 export function MeditationPage() {
   return (
-    <main data-template="meditation" data-uv-scheme="light" style={theme}>
+    <main data-template="meditation" data-us-scheme="light" style={theme}>
       <div data-slot="template-section"><Navbar brand={'Still'} links={nav} value={'practice'} cta={'Start breathing'} /></div>
       <div data-slot="template-section" data-backdrop="breathing-sphere">
         <BreathingSphere speed={0.6} colors={['oklch(0.5 0.12 150)', 'oklch(0.58 0.1 175)', 'oklch(0.56 0.11 125)']} />

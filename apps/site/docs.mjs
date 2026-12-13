@@ -257,7 +257,7 @@ function usage(spec, kind) {
   const ev = spec.events[0]
   const hasDefault = spec.slots.some((s) => s.name === 'default')
   const inner = kind === 'three' || kind === 'webgl' ? '<h2>Your content</h2>' : hasDefault ? '…' : ''
-  const path = `./components/uiverse/${slug}`
+  const path = `./components/uispace/${slug}`
   const jsx = (solid) => {
     const attrs = [...required.map((p) => `${p.name}={${placeholder(p).replace(/^'(.*)'$/, "'$1'")}}`), ...(ev ? [`on${cap(ev.name)}={(e) => console.log(e)}`] : [])]
     return `import { ${N} } from '${path}'\n\n<${N}${attrs.length ? ' ' + attrs.join(' ') : ''}${inner ? `>\n  ${inner}\n</${N}>` : ' />'}`
@@ -265,25 +265,25 @@ function usage(spec, kind) {
   const vueAttrs = [...required.map((p) => `:${kebab(p.name)}="${placeholder(p).replace(/'/g, "'")}"`), ...(ev ? [`@${kebab(ev.name)}="(e) => console.log(e)"`] : [])]
   const svelteAttrs = [...required.map((p) => `${p.name}={${placeholder(p)}}`), ...(ev ? [`on${ev.name.toLowerCase()}={(e) => console.log(e)}`] : [])]
   const ngAttrs = [...required.map((p) => `[${p.name}]="${placeholder(p).replace(/'/g, "'")}"`), ...(ev ? [`(${ev.name})="log($event)"`] : [])]
-  const tag = (t, attrs) => `<${t}${attrs.length ? ' ' + attrs.join(' ') : ''}${inner ? `>\n  ${inner}\n</${t}>` : t.startsWith('uv-') ? `></${t}>` : ' />'}`
+  const tag = (t, attrs) => `<${t}${attrs.length ? ' ' + attrs.join(' ') : ''}${inner ? `>\n  ${inner}\n</${t}>` : t.startsWith('us-') ? `></${t}>` : ' />'}`
   return {
     react: jsx(false),
     solid: jsx(true),
     vue: `<script setup lang="ts">\nimport ${N} from '${path}.vue'\n</script>\n\n<template>\n  ${tag(N, vueAttrs).replace(/\n/g, '\n  ')}\n</template>`,
     svelte: `<script lang="ts">\n  import ${N} from '${path}.svelte'\n</script>\n\n${tag(N, svelteAttrs)}`,
-    angular: `import { ${N} } from '${path}'\n\n@Component({\n  imports: [${N}],\n  template: \`\n    ${tag(`uv-${slug}`, ngAttrs).replace(/\n/g, '\n    ')}\n  \`,\n})`,
-    web: `import { define${N} } from '${path}'\n\ndefine${N}()\nconst el = document.createElement('uv-${slug}')\n${required.map((p) => `el.${p.name} = ${placeholder(p)}`).join('\n')}${required.length ? '\n' : ''}${ev ? `el.addEventListener('${ev.name.toLowerCase()}', (e) => console.log(e.detail))\n` : ''}document.body.append(el)`,
+    angular: `import { ${N} } from '${path}'\n\n@Component({\n  imports: [${N}],\n  template: \`\n    ${tag(`us-${slug}`, ngAttrs).replace(/\n/g, '\n    ')}\n  \`,\n})`,
+    web: `import { define${N} } from '${path}'\n\ndefine${N}()\nconst el = document.createElement('us-${slug}')\n${required.map((p) => `el.${p.name} = ${placeholder(p)}`).join('\n')}${required.length ? '\n' : ''}${ev ? `el.addEventListener('${ev.name.toLowerCase()}', (e) => console.log(e.detail))\n` : ''}document.body.append(el)`,
   }
 }
 
-// The tile maps run on MapLibre, an optional peer of @uiverse/core.
+// The tile maps run on MapLibre, an optional peer of @uispace/core.
 const TILE_MAPS = new Set(['tile-map', 'route-map', 'cluster-map', 'geojson-map', 'heatmap-map', 'uptime-monitor', 'quake-watch', 'delivery-tracker', 'store-locator'])
 
 function install(kind, pro, slug = '') {
-  if (kind === 'primitive') return Object.fromEntries(FWS.map((f) => [f, [`@ui-sdk/${f}`, '@uiverse/theme']]))
+  if (kind === 'primitive') return Object.fromEntries(FWS.map((f) => [f, [`@ui-sdk/${f}`, '@uispace/theme']]))
   const scene = kind === 'three' || kind === 'webgl'
-  const base = ['@uiverse/core', '@uiverse/theme', 'animejs', ...(scene ? [pro ? '@uiverse/pro' : '@uiverse/scenes', 'three'] : []), ...(TILE_MAPS.has(slug) ? ['maplibre-gl'] : [])]
-  return Object.fromEntries(FWS.map((f) => [f, f === 'web' ? [...base, '@uiverse/web'] : base]))
+  const base = ['@uispace/core', '@uispace/theme', 'animejs', ...(scene ? [pro ? '@uispace/pro' : '@uispace/scenes', 'three'] : []), ...(TILE_MAPS.has(slug) ? ['maplibre-gl'] : [])]
+  return Object.fromEntries(FWS.map((f) => [f, f === 'web' ? [...base, '@uispace/web'] : base]))
 }
 
 // ---------------------------------------------------------------- FAQ and accessibility defaults
@@ -297,11 +297,11 @@ function autoFaq(e, spec, doc, reduced) {
     faq.push(['How do I change the colours?', 'Pass up to three CSS colours in `colors`. Without them the scene uses the theme’s primary colour and two partners, and follows the framework accent on this site.'])
   }
   if (e.kind !== 'primitive') {
-    faq.push(['Does it work the same in every framework?', 'Yes. The behaviour lives in one framework-free controller in `@uiverse/core`' + (e.pro ? ' (or `@uiverse/pro`)' : e.kind === 'three' || e.kind === 'webgl' ? ' (or `@uiverse/scenes`)' : '') + '; the React, Vue, Svelte, Solid, Angular and Web Components files only mount it, pass props and forward events.'])
+    faq.push(['Does it work the same in every framework?', 'Yes. The behaviour lives in one framework-free controller in `@uispace/core`' + (e.pro ? ' (or `@uispace/pro`)' : e.kind === 'three' || e.kind === 'webgl' ? ' (or `@uispace/scenes`)' : '') + '; the React, Vue, Svelte, Solid, Angular and Web Components files only mount it, pass props and forward events.'])
     faq.push(['What about reduced motion?', visual ? 'With “reduce motion” turned on, the scene renders one still frame and stops animating; the pointer still answers.' : reduced ? 'It checks `prefers-reduced-motion` and skips its animation, landing straight on the final state. CSS transitions use the theme’s spring tokens, which drop to 0ms too.' : 'Its CSS transitions use the theme’s spring tokens, which drop to 0ms when “reduce motion” is on.'])
     faq.push(['How do I restyle it?', 'Every part has a `data-slot` (see Anatomy) and states show up as data attributes, so plain CSS can target anything. The theme sits in cascade layers, so your rules win without `!important`.'])
   } else {
-    faq.push(['Where does the behaviour come from?', 'From UI SDK: the parts handle focus, keyboard and ARIA. uiverse only adds the soft, tactile theme, so you can follow UI SDK’s own docs for every option.'])
+    faq.push(['Where does the behaviour come from?', 'From UI SDK: the parts handle focus, keyboard and ARIA. uispace only adds the soft, tactile theme, so you can follow UI SDK’s own docs for every option.'])
     faq.push(['How do I restyle it?', 'Each part carries a `data-slot`, and states are data attributes such as `data-open` or `data-checked`. The theme sits in cascade layers, so your CSS wins.'])
   }
   return [...(doc.faq ?? []), ...faq.filter(([q]) => !(doc.faq ?? []).some(([d]) => d === q))]
@@ -339,7 +339,7 @@ function templateDoc(e) {
   const content = read(join(root, 'registry/generated-templates/content', `${e.slug}.ts`)).trim()
   const d = {
     name: '', live: false, intro: [`${e.blocks.length} sections art-directed as one product: a fictional brand with its own accent, scheme, type and copy, written so the page reads like a real launch rather than a block catalogue.`, `The page file sets the look on its \`main\` element (the brand's CSS variables and colour scheme) and imports everything it says from a content file beside it. Copy both, add the blocks it uses, then change the brand in one place and the words in the other. Every block still works on its own, so swap, reorder or drop them freely.`], install: install(e.scenes?.length ? 'three' : 'block', e.pro), anatomy: { tree: [], code: {} }, usage, content,
-    a11y: [], keys: [], demos: [], faq: [], props: [], events: [], slots: [], dataAttrs: [], cssVars: [], pairs: [], related: [], based: 'uiverse blocks',
+    a11y: [], keys: [], demos: [], faq: [], props: [], events: [], slots: [], dataAttrs: [], cssVars: [], pairs: [], related: [], based: 'uispace blocks',
   }
   d.markdown = [`# ${e.title}`, '', e.description, '', `Blocks, top to bottom: ${e.blocks.join(', ')}.`, '', '## Page (React)', '', '```tsx', usage.react, '```', '', '## content.ts', '', '```ts', content, '```', ''].join('\n')
   return d

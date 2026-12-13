@@ -7,7 +7,7 @@ import { useLog } from '../../components/angular/log'
   selector: 'demo-blossom-picker--warm',
   imports: [BlossomPicker],
   template: `
-    <uv-blossom-picker [hues]="[0, 12, 24, 36, 48, 60, 72, 84, 340, 320, 300, 350]" [pastels]="[20, 50, 80, 10]" (change)="onChange($event)"></uv-blossom-picker>
+    <us-blossom-picker [hues]="[0, 12, 24, 36, 48, 60, 72, 84, 340, 320, 300, 350]" [pastels]="[20, 50, 80, 10]" (change)="onChange($event)"></us-blossom-picker>
   `,
 })
 export class Example {

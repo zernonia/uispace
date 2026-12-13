@@ -2,7 +2,7 @@
 // The message box of an AI chat: it grows as you write, Enter sends, files show as chips, a model picker, and Stop while a reply streams.
 import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
 import type { JSX } from '@solidjs/web'
-import { createPromptInput, type PromptModel } from '@uiverse/core/prompt-input'
+import { createPromptInput, type PromptModel } from '@uispace/core/prompt-input'
 
 export interface PromptInputProps {
   value?: string

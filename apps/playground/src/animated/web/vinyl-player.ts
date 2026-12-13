@@ -4,7 +4,7 @@ import { defineVinylPlayer, type VinylPlayerElement } from '@registry-pro/web/vi
 export function mount(root: HTMLElement) {
   defineVinylPlayer()
 
-  const el = document.createElement('uv-vinyl-player') as VinylPlayerElement
+  const el = document.createElement('us-vinyl-player') as VinylPlayerElement
   el.innerHTML = "<strong class=\"pro-label\">Drop the needle</strong>"
   const apply = () => {
     // no props

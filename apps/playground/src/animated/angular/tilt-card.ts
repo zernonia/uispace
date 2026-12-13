@@ -6,7 +6,7 @@ import { TiltCard } from '@registry/angular/tilt-card'
   selector: 'demo-tilt-card',
   imports: [TiltCard],
   template: `
-    <uv-tilt-card><div class="tilt-demo"><small>Membership</small><strong>uiverse Team</strong><span>•••• 2027</span></div></uv-tilt-card>
+    <us-tilt-card><div class="tilt-demo"><small>Membership</small><strong>uispace Team</strong><span>•••• 2027</span></div></us-tilt-card>
   `,
 })
 export class Example {

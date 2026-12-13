@@ -4,7 +4,7 @@ export default defineComponent({
   name: 'BlossomPicker',
   slug: 'blossom-picker',
   description: 'A colour picker that opens like a flower: pick a petal, then shade it lighter or darker on the arc beside it.',
-  controller: { create: 'createBlossomPicker', from: '@uiverse/core/blossom-picker', types: [] },
+  controller: { create: 'createBlossomPicker', from: '@uispace/core/blossom-picker', types: [] },
   props: [
     { name: 'hues', type: 'number[]', sync: 'setHues', optional: true },
     { name: 'pastels', type: 'number[]', sync: 'setPastels', optional: true },

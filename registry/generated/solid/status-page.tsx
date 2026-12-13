@@ -2,7 +2,7 @@
 // A public status page: the overall state, each component with uptime bars that rise in, and incidents whose earlier updates unfold as a timeline.
 import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
 import type { JSX } from '@solidjs/web'
-import { createStatusPage, type StatusComponent, type Incident } from '@uiverse/core/blocks/status-page'
+import { createStatusPage, type StatusComponent, type Incident } from '@uispace/core/blocks/status-page'
 
 export interface StatusPageProps {
   brand: string

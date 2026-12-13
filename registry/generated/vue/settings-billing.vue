@@ -2,7 +2,7 @@
 // Generated from registry/settings-billing/settings-billing.spec.mjs: edit the spec, then run `pnpm generate`.
 // Billing settings: the current plan with a switcher whose highlight slides across the plans, the card on file, and invoices to download.
 import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
-import { createSettingsBilling, type BillingPlan, type Invoice } from '@uiverse/core/blocks/settings-billing'
+import { createSettingsBilling, type BillingPlan, type Invoice } from '@uispace/core/blocks/settings-billing'
 
 const props = defineProps<{ plans: BillingPlan[]; plan: string; card?: { brand: string; last4: string; expires: string }; invoices: Invoice[]; renews?: string; currency?: string }>()
 const emit = defineEmits<{ changePlan: [event: { id: string }]; download: [event: { id: string }] }>()

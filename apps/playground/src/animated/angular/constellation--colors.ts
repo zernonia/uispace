@@ -6,7 +6,7 @@ import { Constellation } from '@registry/angular/constellation'
   selector: 'demo-constellation--colors',
   imports: [Constellation],
   template: `
-    <uv-constellation [colors]="['#22d3ee', '#a78bfa', '#f472b6']"><strong class="scene-label">Connect the stars</strong></uv-constellation>
+    <us-constellation [colors]="['#22d3ee', '#a78bfa', '#f472b6']"><strong class="scene-label">Connect the stars</strong></us-constellation>
   `,
 })
 export class Example {

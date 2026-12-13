@@ -1,6 +1,6 @@
 // Particle text: a word drawn in thousands of particles that spring to their places. The
 // pointer pushes them away; a new `text` sends the same particles flying into the new word.
-import { createStage, program, rgb, cssColor, type Stage } from '@uiverse/scenes/gl'
+import { createStage, program, rgb, cssColor, type Stage } from '@uispace/scenes/gl'
 
 export interface ParticleTextOptions {
   text: string

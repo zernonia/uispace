@@ -1,12 +1,28 @@
 {
-  "name": "@uiverse/solid",
-  "version": "0.0.0",
-  "description": "uiverse adapter for Solid 2.",
+  "name": "@uispace/solid",
+  "version": "0.1.0",
+  "description": "uispace for Solid: Motion helpers and reactive utilities (useDark, useMagicKeys, useSpring…).",
   "license": "MIT",
+  "author": "zernonia",
+  "homepage": "https://uispace.dev",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/zernonia/uispace.git",
+    "directory": "packages/solid"
+  },
+  "bugs": "https://github.com/zernonia/uispace/issues",
+  "keywords": [
+    "uispace",
+    "solid",
+    "components",
+    "motion",
+    "utilities"
+  ],
   "type": "module",
   "sideEffects": false,
   "files": [
-    "dist"
+    "dist",
+    "README.md"
   ],
   "exports": {
     ".": {
@@ -19,7 +35,7 @@
     "typecheck": "tsc -p tsconfig.json"
   },
   "dependencies": {
-    "@uiverse/core": "workspace:*",
+    "@uispace/core": "workspace:*",
     "@solid-primitives/transition-group": "^2.0.0"
   },
   "peerDependencies": {
@@ -29,5 +45,8 @@
   "devDependencies": {
     "solid-js": "^2.0.5",
     "@solidjs/web": "^2.0.5"
+  },
+  "publishConfig": {
+    "access": "public"
   }
 }

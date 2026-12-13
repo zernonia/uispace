@@ -10,7 +10,7 @@ export default defineComponent({
   slug: 'invoice-card',
   block: 'Commerce',
   description: 'An invoice: the lines and totals, a link and QR code to pay, and Mark paid.',
-  controller: { create: 'createInvoiceCard', from: '@uiverse/core/blocks/invoice-card', types: ['InvoiceLine'] },
+  controller: { create: 'createInvoiceCard', from: '@uispace/core/blocks/invoice-card', types: ['InvoiceLine'] },
   props: [
     { name: 'heading', type: 'string', sync: 'setHeading', optional: true },
     { name: 'subheading', type: 'string', sync: 'setSubheading', optional: true },

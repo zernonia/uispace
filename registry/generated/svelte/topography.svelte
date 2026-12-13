@@ -2,7 +2,7 @@
   // Generated from registry/topography/topography.spec.mjs: edit the spec, then run `pnpm generate`.
   // An animated contour map with heavier index lines; the pointer raises a hill, holding raises it higher.
   import { onMount, untrack, type Snippet } from 'svelte'
-  import { createTopography } from '@uiverse/scenes/topography'
+  import { createTopography } from '@uispace/scenes/topography'
 
   let { colors, speed, children }: {
     colors?: string[]

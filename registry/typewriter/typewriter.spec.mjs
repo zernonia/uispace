@@ -4,7 +4,7 @@ export default defineComponent({
   name: 'Typewriter',
   slug: 'typewriter',
   description: 'Types a phrase, pauses, deletes it and types the next, with a blinking caret.',
-  controller: { create: 'createTypewriter', from: '@uiverse/core/typewriter', types: [] },
+  controller: { create: 'createTypewriter', from: '@uispace/core/typewriter', types: [] },
   props: [{ name: 'words', type: 'string[]', sync: 'setWords' }],
   events: [],
   slots: [],

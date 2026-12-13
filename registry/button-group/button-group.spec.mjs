@@ -4,7 +4,7 @@ export default defineComponent({
   name: 'ButtonGroup',
   slug: 'button-group',
   description: 'Buttons joined into one control, horizontal or vertical.',
-  controller: { create: 'createButtonGroup', from: '@uiverse/core/button-group', types: [] },
+  controller: { create: 'createButtonGroup', from: '@uispace/core/button-group', types: [] },
   props: [{ name: 'orientation', type: "'horizontal' | 'vertical'", sync: 'setOrientation', optional: true }],
   events: [],
   slots: [{ name: 'default' }],

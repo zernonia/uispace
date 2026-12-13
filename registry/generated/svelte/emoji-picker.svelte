@@ -2,7 +2,7 @@
   // Generated from registry/emoji-picker/emoji-picker.spec.mjs: edit the spec, then run `pnpm generate`.
   // An emoji picker: search, category tabs that follow your scroll, arrow-key navigation, a live preview and your recent picks on top.
   import { onMount, untrack } from 'svelte'
-  import { createEmojiPicker, type EmojiCategory } from '@uiverse/core/emoji-picker'
+  import { createEmojiPicker, type EmojiCategory } from '@uispace/core/emoji-picker'
 
   let { categories, recent, columns, placeholder, onpick }: {
     categories?: EmojiCategory[]

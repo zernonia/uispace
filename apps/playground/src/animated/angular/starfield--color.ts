@@ -6,7 +6,7 @@ import { Starfield } from '@registry/angular/starfield'
   selector: 'demo-starfield--color',
   imports: [Starfield],
   template: `
-    <uv-starfield [color]="'#f472b6'"><strong class="scene-label">Hold to warp</strong></uv-starfield>
+    <us-starfield [color]="'#f472b6'"><strong class="scene-label">Hold to warp</strong></us-starfield>
   `,
 })
 export class Example {

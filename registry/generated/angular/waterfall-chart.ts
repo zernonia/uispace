@@ -3,10 +3,10 @@
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { createWaterfallChart, type WaterfallStep } from '@uiverse/core/waterfall-chart'
+import { createWaterfallChart, type WaterfallStep } from '@uispace/core/waterfall-chart'
 
 @Component({
-  selector: 'uv-waterfall-chart',
+  selector: 'us-waterfall-chart',
   imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `

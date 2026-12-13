@@ -6,7 +6,7 @@ import { supportMessages, incidentResponders, supportQuick, supportAnswers } fro
 export function mount(root: HTMLElement) {
   defineSupportChat()
 
-  const el = document.createElement('uv-support-chat') as SupportChatElement
+  const el = document.createElement('us-support-chat') as SupportChatElement
   const apply = () => {
     el.heading = 'We’re here to help'
     el.subheading = 'Ask anything.'

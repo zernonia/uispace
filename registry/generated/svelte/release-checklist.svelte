@@ -2,7 +2,7 @@
   // Generated from registry/release-checklist/release-checklist.spec.mjs: edit the spec, then run `pnpm generate`.
   // A release checklist: tick the steps, and Release opens up once every one is done.
   import { onMount, untrack } from 'svelte'
-  import { createReleaseChecklist, type Todo } from '@uiverse/core/blocks/release-checklist'
+  import { createReleaseChecklist, type Todo } from '@uispace/core/blocks/release-checklist'
   import ProgressRing from './progress-ring.svelte'
   import RelativeTime from './relative-time.svelte'
   import TodoCheck from './todo-check.svelte'

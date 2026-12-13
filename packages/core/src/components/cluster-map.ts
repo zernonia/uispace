@@ -67,19 +67,19 @@ export function createClusterMap(options: Options) {
   const paint = (map: MapLibre) => {
     const host = map.getContainer()
     const r = range()
-    const c = [themeColor(host, '--uv-map-low', '#7cc4fa'), themeColor(host, '--uv-map-mid', '#f6b44b'), themeColor(host, '--uv-map-high', '#e5484d')]
-    const casing = themeColor(host, '--uv-map-casing', '#ffffff')
-    setSource(map, 'uv-points', data(), { cluster: true, clusterRadius: opts.radius ?? 50, clusterMaxZoom: 14 })
-    setLayer(map, { id: 'uv-points', type: 'circle', source: 'uv-points', filter: ['!', ['has', 'point_count']], paint: { 'circle-color': ['step', ['get', 'value'], c[0], r.a, c[1], r.b, c[2]], 'circle-radius': ['interpolate', ['linear'], ['get', 'value'], r.lo, 5, r.hi, 9], 'circle-stroke-color': casing, 'circle-stroke-width': 1.5 } })
+    const c = [themeColor(host, '--us-map-low', '#7cc4fa'), themeColor(host, '--us-map-mid', '#f6b44b'), themeColor(host, '--us-map-high', '#e5484d')]
+    const casing = themeColor(host, '--us-map-casing', '#ffffff')
+    setSource(map, 'us-points', data(), { cluster: true, clusterRadius: opts.radius ?? 50, clusterMaxZoom: 14 })
+    setLayer(map, { id: 'us-points', type: 'circle', source: 'us-points', filter: ['!', ['has', 'point_count']], paint: { 'circle-color': ['step', ['get', 'value'], c[0], r.a, c[1], r.b, c[2]], 'circle-radius': ['interpolate', ['linear'], ['get', 'value'], r.lo, 5, r.hi, 9], 'circle-stroke-color': casing, 'circle-stroke-width': 1.5 } })
     // Clusters are drawn as HTML bubbles; this keeps the source's clusters rendered (and queryable).
-    setLayer(map, { id: 'uv-clusters', type: 'circle', source: 'uv-points', filter: ['has', 'point_count'], paint: { 'circle-radius': 1, 'circle-opacity': 0 } })
+    setLayer(map, { id: 'us-clusters', type: 'circle', source: 'us-points', filter: ['has', 'point_count'], paint: { 'circle-radius': 1, 'circle-opacity': 0 } })
   }
   // Bubbles for the clusters in view, kept as markers so they move with the map.
   const sync = () => {
     const map = view?.map
-    if (!map || !map.getSource('uv-points') || !map.isSourceLoaded('uv-points')) return
+    if (!map || !map.getSource('us-points') || !map.isSourceLoaded('us-points')) return
     const seen = new Set<number>()
-    for (const f of map.querySourceFeatures('uv-points')) {
+    for (const f of map.querySourceFeatures('us-points')) {
       const p = f.properties as { cluster?: boolean; cluster_id?: number; point_count?: number }
       if (!p.cluster || p.cluster_id === undefined || seen.has(p.cluster_id)) continue
       seen.add(p.cluster_id)
@@ -98,7 +98,7 @@ export function createClusterMap(options: Options) {
       const id = p.cluster_id
       b.addEventListener('click', async (e) => {
         e.stopPropagation()
-        const src = map.getSource('uv-points') as GeoJSONSource
+        const src = map.getSource('us-points') as GeoJSONSource
         const z = await src.getClusterExpansionZoom(id)
         map.easeTo({ center: at, zoom: z + 0.2, duration: reducedMotion() ? 0 : 600 })
       })
@@ -138,15 +138,15 @@ export function createClusterMap(options: Options) {
         if (!opts.center && points.length) view?.fit(points.map((p) => [p.lng, p.lat]), { animate: false, padding: 40 })
         refresh()
       })
-      map.on('click', 'uv-points', (e) => {
+      map.on('click', 'us-points', (e) => {
         const id = (e.features?.[0]?.properties as { id?: string } | undefined)?.id
         if (id) api.select(id)
       })
       map.on('click', (e) => {
-        if (open && !map.queryRenderedFeatures(e.point, { layers: ['uv-points'] }).length) api.select('')
+        if (open && !map.queryRenderedFeatures(e.point, { layers: ['us-points'] }).length) api.select('')
       })
-      map.on('mouseenter', 'uv-points', () => (map.getCanvas().style.cursor = 'pointer'))
-      map.on('mouseleave', 'uv-points', () => (map.getCanvas().style.cursor = ''))
+      map.on('mouseenter', 'us-points', () => (map.getCanvas().style.cursor = 'pointer'))
+      map.on('mouseleave', 'us-points', () => (map.getCanvas().style.cursor = ''))
       const key = (e: KeyboardEvent) => {
         if (e.key === 'Escape' && open) {
           api.select('')

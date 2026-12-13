@@ -5,7 +5,7 @@ export default defineComponent({
   slug: 'features-grid',
   block: 'Features',
   description: 'A grid of feature cards with icons; a soft light follows the pointer across them, lighting each border as it passes.',
-  controller: { create: 'createFeaturesGrid', from: '@uiverse/core/blocks/features-grid', types: ['Feature'] },
+  controller: { create: 'createFeaturesGrid', from: '@uispace/core/blocks/features-grid', types: ['Feature'] },
   props: [
     { name: 'title', type: 'string', sync: 'setTitle' },
     { name: 'subtitle', type: 'string', sync: 'setSubtitle', optional: true },

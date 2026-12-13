@@ -1,8 +1,8 @@
 // Generated from registry/badge/badge.spec.mjs: edit the spec, then run `pnpm generate`.
 // A small label for status, counts and tags.
-// <uv-badge>: set `variant` as properties, listen for  (the event's detail); children fill the content.
-import { createBadge, type BadgeVariant } from '@uiverse/core/badge'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-badge>: set `variant` as properties, listen for  (the event's detail); children fill the content.
+import { createBadge, type BadgeVariant } from '@uispace/core/badge'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 
 export class BadgeElement extends HTMLElement {
 
@@ -59,6 +59,6 @@ export class BadgeElement extends HTMLElement {
   }
 }
 
-export function defineBadge(tag = 'uv-badge') {
+export function defineBadge(tag = 'us-badge') {
   if (!customElements.get(tag)) customElements.define(tag, BadgeElement)
 }

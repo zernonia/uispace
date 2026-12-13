@@ -4,7 +4,7 @@ export default defineComponent({
   name: 'Bubbles',
   slug: 'bubbles',
   description: 'Soap bubbles rising and swaying, their films swirling with colour; click one to pop it.',
-  controller: { create: 'createBubbles', from: '@uiverse/scenes/bubbles', types: [] },
+  controller: { create: 'createBubbles', from: '@uispace/scenes/bubbles', types: [] },
   props: [
     // Up to three CSS colours; default the theme's primary and two partners.
     { name: 'colors', type: 'string[]', sync: 'setColors', optional: true },

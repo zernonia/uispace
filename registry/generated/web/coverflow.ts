@@ -1,8 +1,8 @@
 // Generated from registry/coverflow/coverflow.spec.mjs: edit the spec, then run `pnpm generate`.
 // Covers in 3D: drag or flick to browse and it lands on the cover the throw carries it to; click one or use the arrow keys.
-// <uv-coverflow>: set `items` as properties, listen for "change" (the event's detail).
-import { createCoverflow, type CoverflowItem } from '@uiverse/core/coverflow'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-coverflow>: set `items` as properties, listen for "change" (the event's detail).
+import { createCoverflow, type CoverflowItem } from '@uispace/core/coverflow'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 
 export class CoverflowElement extends HTMLElement {
 
@@ -94,6 +94,6 @@ export class CoverflowElement extends HTMLElement {
   }
 }
 
-export function defineCoverflow(tag = 'uv-coverflow') {
+export function defineCoverflow(tag = 'us-coverflow') {
   if (!customElements.get(tag)) customElements.define(tag, CoverflowElement)
 }

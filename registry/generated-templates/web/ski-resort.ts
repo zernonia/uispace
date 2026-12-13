@@ -1,12 +1,12 @@
-import { defineNavbarMega } from './components/uiverse/navbar-mega'
-import { defineHeroCentered } from './components/uiverse/hero-centered'
-import { defineFeaturesAlternating } from './components/uiverse/features-alternating'
-import { defineEventsList } from './components/uiverse/events-list'
-import { definePricingCompare } from './components/uiverse/pricing-compare'
-import { defineReviewsSummary } from './components/uiverse/reviews-summary'
-import { defineContactSplit } from './components/uiverse/contact-split'
-import { defineFooterNewsletter } from './components/uiverse/footer-newsletter'
-import { defineSnowGlobe } from './components/uiverse-pro/snow-globe'
+import { defineNavbarMega } from './components/uispace/navbar-mega'
+import { defineHeroCentered } from './components/uispace/hero-centered'
+import { defineFeaturesAlternating } from './components/uispace/features-alternating'
+import { defineEventsList } from './components/uispace/events-list'
+import { definePricingCompare } from './components/uispace/pricing-compare'
+import { defineReviewsSummary } from './components/uispace/reviews-summary'
+import { defineContactSplit } from './components/uispace/contact-split'
+import { defineFooterNewsletter } from './components/uispace/footer-newsletter'
+import { defineSnowGlobe } from './components/uispace-pro/snow-globe'
 import { compare, footer, lessons, menus, reviews, slopes, tiers, ways, themeStyle } from './content'
 
 // Ski resort: Whitepeak, a family-run ski resort: snow swirling in a globe behind the hero, the mountain and the school, lessons with places left, passes compared, reviews and a contact half.
@@ -24,7 +24,7 @@ const section = (el: HTMLElement, scene?: HTMLElement, name?: string) => {
 export function mountSkiResortPage(root: HTMLElement) {
   const main = document.createElement('main')
   main.dataset.template = 'ski-resort'
-  main.dataset.uvScheme = 'light'
+  main.dataset.usScheme = 'light'
   main.setAttribute('style', themeStyle)
   defineNavbarMega()
   defineHeroCentered()
@@ -35,40 +35,40 @@ export function mountSkiResortPage(root: HTMLElement) {
   defineContactSplit()
   defineFooterNewsletter()
   defineSnowGlobe()
-  const b0 = document.createElement('uv-navbar-mega')
+  const b0 = document.createElement('us-navbar-mega')
   Object.assign(b0, { brand: 'Whitepeak' })
   Object.assign(b0, { menus: menus })
   Object.assign(b0, { links: ['Snow report', 'Passes'] })
   Object.assign(b0, { cta: 'Book your week' })
-  const b1 = document.createElement('uv-hero-centered')
+  const b1 = document.createElement('us-hero-centered')
   Object.assign(b1, { badge: '142 cm on top · all lifts open' })
   Object.assign(b1, { title: 'A mountain with room to ski' })
   Object.assign(b1, { subtitle: 'Sixty-four kilometres, capped lift passes and a ski school where most kids ski the blue by Friday.' })
   Object.assign(b1, { primary: 'Book your week' })
   Object.assign(b1, { secondary: 'Today’s snow report' })
-  const s1 = document.createElement('uv-snow-globe')
+  const s1 = document.createElement('us-snow-globe')
   Object.assign(s1, { speed: 0.5 })
-  const b2 = document.createElement('uv-features-alternating')
+  const b2 = document.createElement('us-features-alternating')
   Object.assign(b2, { heading: 'The mountain and the school' })
   Object.assign(b2, { items: slopes })
-  const b3 = document.createElement('uv-events-list')
+  const b3 = document.createElement('us-events-list')
   Object.assign(b3, { heading: 'Lessons with space' })
   Object.assign(b3, { subheading: 'Groups of six, the same instructor all week.' })
   Object.assign(b3, { events: lessons })
-  const b4 = document.createElement('uv-pricing-compare')
+  const b4 = document.createElement('us-pricing-compare')
   Object.assign(b4, { title: 'Lift passes' })
   Object.assign(b4, { plans: tiers })
   Object.assign(b4, { rows: compare })
-  const b5 = document.createElement('uv-reviews-summary')
+  const b5 = document.createElement('us-reviews-summary')
   Object.assign(b5, { reviews: reviews })
   Object.assign(b5, { heading: 'Families say' })
-  const b6 = document.createElement('uv-contact-split')
+  const b6 = document.createElement('us-contact-split')
   Object.assign(b6, { heading: 'Plan your week' })
   Object.assign(b6, { subheading: 'We help with lessons, hire and where to stay.' })
   Object.assign(b6, { ways: ways })
   Object.assign(b6, { city: 'Tyrol' })
   Object.assign(b6, { topics: ['A week', 'Ski school', 'Groups', 'Something else'] })
-  const b7 = document.createElement('uv-footer-newsletter')
+  const b7 = document.createElement('us-footer-newsletter')
   Object.assign(b7, { brand: 'Whitepeak' })
   Object.assign(b7, { tagline: 'A mountain with room to ski.' })
   Object.assign(b7, { columns: footer })

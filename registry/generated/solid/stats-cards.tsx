@@ -2,7 +2,7 @@
 // Stat cards whose numbers count up as they come into view, with a sparkline that draws itself and the change in a coloured pill.
 import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
 import type { JSX } from '@solidjs/web'
-import { createStatsCards, type StatCard } from '@uiverse/core/blocks/stats-cards'
+import { createStatsCards, type StatCard } from '@uispace/core/blocks/stats-cards'
 
 export interface StatsCardsProps {
   heading?: string

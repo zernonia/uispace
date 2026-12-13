@@ -3,10 +3,10 @@
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { createBarList, type BarListItem } from '@uiverse/core/bar-list'
+import { createBarList, type BarListItem } from '@uispace/core/bar-list'
 
 @Component({
-  selector: 'uv-bar-list',
+  selector: 'us-bar-list',
   imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `

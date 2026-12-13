@@ -2,7 +2,7 @@
 // Generated from registry/file-tree/file-tree.spec.mjs: edit the spec, then run `pnpm generate`.
 // Folders and files; folders open with a smooth reveal, arrow keys move and open, Enter picks a file.
 import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
-import { createFileTree, type FileNode } from '@uiverse/core/file-tree'
+import { createFileTree, type FileNode } from '@uispace/core/file-tree'
 
 const props = defineProps<{ items: FileNode[] }>()
 const emit = defineEmits<{ select: [event: { id: string; path: string }] }>()

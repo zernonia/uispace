@@ -1,8 +1,8 @@
 // Generated from registry/dev-incident/dev-incident.spec.mjs: edit the spec, then run `pnpm generate`.
 // An incident in progress: status and stage, responders, and a timeline; Post update moves it on until it is resolved.
-// <uv-dev-incident>: set `heading`, `subheading`, `title`, `steps`, `current`, `lines`, `responders`, `updates` as properties, listen for "resolve" (the event's detail).
-import { createDevIncident, type Step, type LogLine, type Avatar } from '@uiverse/core/blocks/dev-incident'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-dev-incident>: set `heading`, `subheading`, `title`, `steps`, `current`, `lines`, `responders`, `updates` as properties, listen for "resolve" (the event's detail).
+import { createDevIncident, type Step, type LogLine, type Avatar } from '@uispace/core/blocks/dev-incident'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 import { defineStatus } from './status'
 import { defineAvatarStack } from './avatar-stack'
 import { defineSteps } from './steps'
@@ -120,13 +120,13 @@ export class DevIncidentElement extends HTMLElement {
     const n10 = document.createTextNode('')
     n9.append(n10)
     n8.append(n9)
-    const n11 = document.createElement('uv-status') as any
+    const n11 = document.createElement('us-status') as any
     n8.append(n11)
     n7.append(n8)
-    const n12 = document.createElement('uv-avatar-stack') as any
+    const n12 = document.createElement('us-avatar-stack') as any
     n7.append(n12)
     n0.append(n7)
-    const n13 = document.createElement('uv-steps') as any
+    const n13 = document.createElement('us-steps') as any
     n0.append(n13)
     const n14 = document.createElement('div')
     n14.setAttribute('data-slot', "block-actions")
@@ -142,7 +142,7 @@ export class DevIncidentElement extends HTMLElement {
     n17.append(n18)
     n14.append(n17)
     n0.append(n14)
-    const n19 = document.createElement('uv-log-viewer') as any
+    const n19 = document.createElement('us-log-viewer') as any
     n19.heading = "incident"
     n0.append(n19)
     const update = () => {
@@ -173,6 +173,6 @@ export class DevIncidentElement extends HTMLElement {
   }
 }
 
-export function defineDevIncident(tag = 'uv-dev-incident') {
+export function defineDevIncident(tag = 'us-dev-incident') {
   if (!customElements.get(tag)) customElements.define(tag, DevIncidentElement)
 }

@@ -5,7 +5,7 @@ import { phrases } from '../items'
 export function mount(root: HTMLElement) {
   defineTypewriter()
 
-  const el = document.createElement('uv-typewriter') as TypewriterElement
+  const el = document.createElement('us-typewriter') as TypewriterElement
   const apply = () => {
     el.words = phrases
   }

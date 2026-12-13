@@ -2,7 +2,7 @@
   // Generated from registry/empty/empty.spec.mjs: edit the spec, then run `pnpm generate`.
   // The state shown when there is nothing yet: an icon, a title, a line and actions.
   import { onMount, type Snippet } from 'svelte'
-  import { createEmpty } from '@uiverse/core/empty'
+  import { createEmpty } from '@uispace/core/empty'
 
   let { icon, title, children, actions }: {
     icon?: Snippet

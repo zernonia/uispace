@@ -1,21 +1,21 @@
 <script setup lang="ts">
 // Space travel: Orbital, seats to space: a black-hole hero with lensed light, launch numbers that count up, the journey in three acts, launch dates with seats running out, tickets compared and a countdown under the stars.
-import NavbarMega from './components/uiverse/navbar-mega.vue'
-import HeroCentered from './components/uiverse/hero-centered.vue'
-import StatsCounters from './components/uiverse/stats-counters.vue'
-import FeaturesAlternating from './components/uiverse/features-alternating.vue'
-import EventsList from './components/uiverse/events-list.vue'
-import TestimonialsCarousel from './components/uiverse/testimonials-carousel.vue'
-import PricingCompare from './components/uiverse/pricing-compare.vue'
-import CtaCountdown from './components/uiverse/cta-countdown.vue'
-import FooterColumns from './components/uiverse/footer-columns.vue'
-import BlackHole from './components/uiverse-pro/black-hole.vue'
-import Starfield from './components/uiverse/starfield.vue'
+import NavbarMega from './components/uispace/navbar-mega.vue'
+import HeroCentered from './components/uispace/hero-centered.vue'
+import StatsCounters from './components/uispace/stats-counters.vue'
+import FeaturesAlternating from './components/uispace/features-alternating.vue'
+import EventsList from './components/uispace/events-list.vue'
+import TestimonialsCarousel from './components/uispace/testimonials-carousel.vue'
+import PricingCompare from './components/uispace/pricing-compare.vue'
+import CtaCountdown from './components/uispace/cta-countdown.vue'
+import FooterColumns from './components/uispace/footer-columns.vue'
+import BlackHole from './components/uispace-pro/black-hole.vue'
+import Starfield from './components/uispace/starfield.vue'
 import { compare, footer, journey, launches, menus, numbers, tiers, voices, theme } from './content'
 </script>
 
 <template>
-  <main data-template="space-travel" data-uv-scheme="dark" :style="theme">
+  <main data-template="space-travel" data-us-scheme="dark" :style="theme">
     <div data-slot="template-section"><NavbarMega :brand="'ORBITAL'" :menus="menus" :links="['Safety', 'Crew']" :cta="'Reserve a seat'" /></div>
     <div data-slot="template-section" data-backdrop="black-hole">
       <BlackHole :speed="0.6" />

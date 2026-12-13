@@ -1,12 +1,12 @@
 // The site in the browser: routes between pre-rendered pages without reloading, mounts live
 // previews in any framework, and wires search, code views and the theme switch.
-import '@uiverse/theme'
+import '@uispace/theme'
 import '@ui-sdk/web/segmented-control'
 import '@ui-sdk/web/collapsible'
 import '@ui-sdk/web/accordion'
 import '@ui-sdk/web/select'
-import '@uiverse/scenes/styles.css'
-import '@uiverse/pro/styles.css'
+import '@uispace/scenes/styles.css'
+import '@uispace/pro/styles.css'
 import '../../playground/src/components/demos.css'
 import './site.css'
 import { highlight } from 'sugar-high'
@@ -41,10 +41,10 @@ const $$ = <T extends Element = HTMLElement>(sel: string, root: ParentNode = doc
 
 // ---------------------------------------------------------------- framework preference
 
-// Kept in a cookie (uv-fw), like every remembered choice (see cookies.ts).
-const stored = remembered('uv-fw')
+// Kept in a cookie (us-fw), like every remembered choice (see cookies.ts).
+const stored = remembered('us-fw')
 // The theme choice is applied by index.html's inline script; this only moves an old one across.
-remembered('uv-theme')
+remembered('us-theme')
 let fw: Framework = (FRAMEWORKS as readonly string[]).includes(new URLSearchParams(location.search).get('fw') ?? '') ? (new URLSearchParams(location.search).get('fw') as Framework) : (FRAMEWORKS as readonly string[]).includes(stored ?? '') ? (stored as Framework) : 'react'
 // The favicon is the logo in the current accent colour.
 const paintFavicon = () => {
@@ -64,7 +64,7 @@ const setFw = (next: Framework) => {
   fw = next
   document.documentElement.dataset.fw = next
   paintFavicon()
-  setCookie('uv-fw', next)
+  setCookie('us-fw', next)
 }
 document.documentElement.dataset.fw = fw
 paintFavicon()
@@ -129,9 +129,9 @@ const cards: (() => void)[] = []
 
 // For `pnpm shots`: one block or template mounted alone at desktop width, on top of the page.
 ;(window as unknown as { __uvShot: (slug: string) => Promise<HTMLElement> }).__uvShot = async (slug) => {
-  document.querySelector('#uv-shot')?.remove()
+  document.querySelector('#us-shot')?.remove()
   const box = document.createElement('div')
-  box.id = 'uv-shot'
+  box.id = 'us-shot'
   box.style.cssText = 'position:absolute;top:0;left:0;width:1280px;min-height:100vh;box-sizing:border-box;z-index:2147483647;background:var(--ui-background,var(--bg))'
   document.body.append(box)
   await mountInto(box, slug, 'react', [])
@@ -148,7 +148,7 @@ async function mountInto(el: HTMLElement, slug: string, f: Framework, bucket: ((
   el.replaceChildren()
   const frame = document.createElement('div')
   frame.className = 'frame'
-  frame.dataset.uvPlain = ''
+  frame.dataset.usPlain = ''
   // UI SDK's examples bring bare buttons and fields of their own (demos.css styles them).
   if (catalog.find((c) => c.slug === slug.split('--')[0])?.kind === 'primitive') frame.dataset.primitive = ''
   el.append(frame)
@@ -341,7 +341,7 @@ const toast = (text: string) => {
   clearTimeout(hideLog)
   hideLog = setTimeout(() => log.removeAttribute('data-show'), 2200)
 }
-addEventListener('uv-log', (e) => toast((e as CustomEvent<string>).detail))
+addEventListener('us-log', (e) => toast((e as CustomEvent<string>).detail))
 
 async function copyText(text: string) {
   try {
@@ -378,7 +378,7 @@ function enhanceDetail(root: HTMLElement) {
     codeName.textContent = spec ? spec.name : ''
     if (!spec) {
       current = ''
-      code.innerHTML = `<span class="locked">${icon('lock')}The component source comes with <a href="/pricing/">uiverse Pro</a>. The usage example is free.</span>`
+      code.innerHTML = `<span class="locked">${icon('lock')}The component source comes with <a href="/pricing/">uispace Pro</a>. The usage example is free.</span>`
       return
     }
     if (!spec.load) {
@@ -472,7 +472,7 @@ function enhanceDetail(root: HTMLElement) {
 // The docs sections: package-manager tabs, demo code views, Copy Markdown and the
 // on-this-page outline that follows the scroll.
 function enhanceDocs(root: HTMLElement, slug: string) {
-  let pm = remembered('uv-pm') ?? 'pnpm'
+  let pm = remembered('us-pm') ?? 'pnpm'
   // Every install snippet on the page follows the last package manager picked.
   const showPm = () => {
     for (const c of segs(root, 'pm')) if (c.value !== pm) c.value = pm
@@ -480,7 +480,7 @@ function enhanceDocs(root: HTMLElement, slug: string) {
   }
   onSeg(root, 'pm', (v) => {
     pm = v
-    setCookie('uv-pm', pm)
+    setCookie('us-pm', pm)
     // The inline script in index.html sets pages rendered later from this.
     document.documentElement.dataset.pm = pm
     showPm()
@@ -540,7 +540,7 @@ function enhanceDocs(root: HTMLElement, slug: string) {
 
 /** A demo grows to its content once it mounts, which moved the page below it (and a page
  *  restored mid-scroll jumped). Its last height is remembered, so a revisit reserves it. */
-const HEIGHTS = 'uv-demo-heights'
+const HEIGHTS = 'us-demo-heights'
 let heights: Record<string, number> | undefined
 function keepHeight(stage: HTMLElement, id: string) {
   try {
@@ -807,7 +807,7 @@ function syncSidebar() {
 }
 
 function applyTheme(choice: 'light' | 'dark' | 'system') {
-  setCookie('uv-theme', choice)
+  setCookie('us-theme', choice)
   document.documentElement.dataset.themeChoice = choice
   document.documentElement.dataset.theme = choice === 'system' ? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : choice
   for (const c of segs(side, 'theme-choice')) if (c.value !== choice) c.value = choice

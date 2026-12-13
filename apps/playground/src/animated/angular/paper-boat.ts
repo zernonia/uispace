@@ -6,7 +6,7 @@ import { PaperBoat } from '@registry-pro/angular/paper-boat'
   selector: 'demo-paper-boat',
   imports: [PaperBoat],
   template: `
-    <uv-paper-boat><strong class="pro-label">Make it rain</strong></uv-paper-boat>
+    <us-paper-boat><strong class="pro-label">Make it rain</strong></us-paper-boat>
   `,
 })
 export class Example {

@@ -2,7 +2,7 @@
 // Generated from registry/item/item.spec.mjs: edit the spec, then run `pnpm generate`.
 // A row with media, a title and description, and actions, for lists, settings and results.
 import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
-import { createItem } from '@uiverse/core/item'
+import { createItem } from '@uispace/core/item'
 
 const props = defineProps<{ variant?: 'default' | 'outline' | 'muted' }>()
 defineSlots<{ media?(props: {  }): unknown; title?(props: {  }): unknown; default?(props: {  }): unknown; actions?(props: {  }): unknown }>()

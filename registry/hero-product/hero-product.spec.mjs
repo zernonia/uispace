@@ -6,7 +6,7 @@ export default defineComponent({
   slug: 'hero-product',
   block: 'Hero',
   description: 'A hero with the product in it: a tight headline with one phrase underlined by hand, then a window of the real app that rises and un-tilts as it scrolls in, its rows arriving one by one.',
-  controller: { create: 'createHeroProduct', from: '@uiverse/core/blocks/hero-product', types: ['HeroAction', 'AppScreen'] },
+  controller: { create: 'createHeroProduct', from: '@uispace/core/blocks/hero-product', types: ['HeroAction', 'AppScreen'] },
   props: [
     { name: 'badge', type: 'string', sync: 'setBadge', optional: true },
     { name: 'title', type: 'string', sync: 'setTitle' },

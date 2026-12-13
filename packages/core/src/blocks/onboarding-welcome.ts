@@ -8,7 +8,7 @@ type Options = { product?: string; roles: Choice[]; interests: Choice[]; onFinis
 export function createOnboardingWelcome(options: Options) {
   return define(options, {
     props: ['product', 'roles', 'interests'],
-    defaults: { product: 'uiverse' },
+    defaults: { product: 'uispace' },
     local: { step: 0, role: '', interests: [] as string[] },
     reveal: 0.2,
     view: (p, l) => ({

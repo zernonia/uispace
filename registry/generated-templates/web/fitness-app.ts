@@ -1,13 +1,13 @@
-import { defineNavbar } from './components/uiverse/navbar'
-import { defineHeroApp } from './components/uiverse/hero-app'
-import { defineStatsCounters } from './components/uiverse/stats-counters'
-import { defineFeaturesScroll } from './components/uiverse/features-scroll'
-import { defineDashboardActivity } from './components/uiverse/dashboard-activity'
-import { definePricingToggle } from './components/uiverse/pricing-toggle'
-import { defineCtaDownload } from './components/uiverse/cta-download'
-import { defineFooterNewsletter } from './components/uiverse/footer-newsletter'
-import { definePlasma } from './components/uiverse-pro/plasma'
-import { defineRippleRings } from './components/uiverse/ripple-rings'
+import { defineNavbar } from './components/uispace/navbar'
+import { defineHeroApp } from './components/uispace/hero-app'
+import { defineStatsCounters } from './components/uispace/stats-counters'
+import { defineFeaturesScroll } from './components/uispace/features-scroll'
+import { defineDashboardActivity } from './components/uispace/dashboard-activity'
+import { definePricingToggle } from './components/uispace/pricing-toggle'
+import { defineCtaDownload } from './components/uispace/cta-download'
+import { defineFooterNewsletter } from './components/uispace/footer-newsletter'
+import { definePlasma } from './components/uispace-pro/plasma'
+import { defineRippleRings } from './components/uispace/ripple-rings'
 import { coach, feed, footer, incoming, numbers, plans, platforms, screens, themeStyle } from './content'
 
 // Fitness app: Pulse, strength training that adapts: red on black, the app hero on a plasma storm, numbers that count up, coaching told as you scroll, a live feed of PRs, plans and a download over spreading rings.
@@ -25,7 +25,7 @@ const section = (el: HTMLElement, scene?: HTMLElement, name?: string) => {
 export function mountFitnessAppPage(root: HTMLElement) {
   const main = document.createElement('main')
   main.dataset.template = 'fitness-app'
-  main.dataset.uvScheme = 'dark'
+  main.dataset.usScheme = 'dark'
   main.setAttribute('style', themeStyle)
   defineNavbar()
   defineHeroApp()
@@ -37,43 +37,43 @@ export function mountFitnessAppPage(root: HTMLElement) {
   defineFooterNewsletter()
   definePlasma()
   defineRippleRings()
-  const b0 = document.createElement('uv-navbar')
+  const b0 = document.createElement('us-navbar')
   Object.assign(b0, { brand: 'PULSE' })
   Object.assign(b0, { links: [{ id: 'train', label: 'Train' }, { id: 'science', label: 'Science' }, { id: 'pricing', label: 'Pricing' }] })
   Object.assign(b0, { value: 'train' })
   Object.assign(b0, { cta: 'Start training' })
-  const b1 = document.createElement('uv-hero-app')
+  const b1 = document.createElement('us-hero-app')
   Object.assign(b1, { heading: 'Get stronger without guessing' })
   Object.assign(b1, { subheading: 'Pulse writes your programme, checks your form with the camera and tells you when to push and when to rest.' })
   Object.assign(b1, { screens: screens })
   Object.assign(b1, { rating: '4.9 from 58,000 lifters' })
-  const s1 = document.createElement('uv-plasma')
+  const s1 = document.createElement('us-plasma')
   Object.assign(s1, { speed: 0.5 })
-  const b2 = document.createElement('uv-stats-counters')
+  const b2 = document.createElement('us-stats-counters')
   Object.assign(b2, { heading: 'Lifted with Pulse' })
   Object.assign(b2, { subtitle: 'Since launch in 2024.' })
   Object.assign(b2, { items: numbers })
-  const b3 = document.createElement('uv-features-scroll')
+  const b3 = document.createElement('us-features-scroll')
   Object.assign(b3, { heading: 'A coach in your pocket' })
   Object.assign(b3, { subheading: 'Scroll through a training week.' })
   Object.assign(b3, { items: coach })
-  const b4 = document.createElement('uv-dashboard-activity')
+  const b4 = document.createElement('us-dashboard-activity')
   Object.assign(b4, { items: feed })
   Object.assign(b4, { incoming: incoming })
   Object.assign(b4, { heading: 'Happening now in Pulse' })
-  const b5 = document.createElement('uv-pricing-toggle')
+  const b5 = document.createElement('us-pricing-toggle')
   Object.assign(b5, { title: 'Train free, or with a coach' })
   Object.assign(b5, { subtitle: 'Pulse Coach is free for 14 days.' })
   Object.assign(b5, { plans: plans })
-  const b6 = document.createElement('uv-cta-download')
+  const b6 = document.createElement('us-cta-download')
   Object.assign(b6, { heading: 'Your first programme is ready' })
   Object.assign(b6, { subheading: 'Answer four questions; Pulse does the rest.' })
   Object.assign(b6, { app: 'Pulse' })
   Object.assign(b6, { version: '4.0' })
   Object.assign(b6, { platforms: platforms })
-  const s6 = document.createElement('uv-ripple-rings')
+  const s6 = document.createElement('us-ripple-rings')
 
-  const b7 = document.createElement('uv-footer-newsletter')
+  const b7 = document.createElement('us-footer-newsletter')
   Object.assign(b7, { brand: 'Pulse' })
   Object.assign(b7, { tagline: 'Get stronger without guessing.' })
   Object.assign(b7, { columns: footer })

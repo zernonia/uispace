@@ -4,7 +4,7 @@ import { defineBreathingSphere, type BreathingSphereElement } from '@registry-pr
 export function mount(root: HTMLElement) {
   defineBreathingSphere()
 
-  const el = document.createElement('uv-breathing-sphere') as BreathingSphereElement
+  const el = document.createElement('us-breathing-sphere') as BreathingSphereElement
   el.innerHTML = "<strong class=\"pro-label\">Hover to reach</strong>"
   const apply = () => {
     el.colors = ['#22d3ee', '#a78bfa', '#f472b6']

@@ -5,7 +5,7 @@ import { forecast, forecastSun } from '../items'
 export function mount(root: HTMLElement) {
   defineWeatherCard()
   let sky = 'sun'
-  const el = document.createElement('uv-weather-card') as WeatherCardElement
+  const el = document.createElement('us-weather-card') as WeatherCardElement
   const apply = () => {
     el.city = 'Kuala Lumpur'
     el.temp = 31

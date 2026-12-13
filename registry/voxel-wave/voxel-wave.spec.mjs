@@ -4,7 +4,7 @@ export default defineComponent({
   name: 'VoxelWave',
   slug: 'voxel-wave',
   description: 'A field of little cubes rising and falling in a wave; cubes jump under the pointer and a click rolls a ripple outward.',
-  controller: { create: 'createVoxelWave', from: '@uiverse/scenes/voxel-wave', types: [] },
+  controller: { create: 'createVoxelWave', from: '@uispace/scenes/voxel-wave', types: [] },
   props: [
     // Up to three CSS colours; default the theme's primary and two partners.
     { name: 'colors', type: 'string[]', sync: 'setColors', optional: true },

@@ -1,22 +1,22 @@
 <script lang="ts">
   // AI research agent: Lumen, an AI that reads 400 sources and cites every sentence: a deep violet page on a drifting galaxy, a mega menu, a waitlist hero, the method told as you scroll, a bento, a comparison and a download on a nebula.
-  import NavbarMega from './components/uiverse/navbar-mega.svelte'
-  import HeroWaitlist from './components/uiverse/hero-waitlist.svelte'
-  import LogosMarquee from './components/uiverse/logos-marquee.svelte'
-  import FeaturesScroll from './components/uiverse/features-scroll.svelte'
-  import FeaturesBento from './components/uiverse/features-bento.svelte'
-  import FeaturesCompare from './components/uiverse/features-compare.svelte'
-  import TestimonialsMarquee from './components/uiverse/testimonials-marquee.svelte'
-  import PricingToggle from './components/uiverse/pricing-toggle.svelte'
-  import FaqSearch from './components/uiverse/faq-search.svelte'
-  import CtaDownload from './components/uiverse/cta-download.svelte'
-  import FooterNewsletter from './components/uiverse/footer-newsletter.svelte'
-  import Galaxy from './components/uiverse/galaxy.svelte'
-  import Nebula from './components/uiverse/nebula.svelte'
+  import NavbarMega from './components/uispace/navbar-mega.svelte'
+  import HeroWaitlist from './components/uispace/hero-waitlist.svelte'
+  import LogosMarquee from './components/uispace/logos-marquee.svelte'
+  import FeaturesScroll from './components/uispace/features-scroll.svelte'
+  import FeaturesBento from './components/uispace/features-bento.svelte'
+  import FeaturesCompare from './components/uispace/features-compare.svelte'
+  import TestimonialsMarquee from './components/uispace/testimonials-marquee.svelte'
+  import PricingToggle from './components/uispace/pricing-toggle.svelte'
+  import FaqSearch from './components/uispace/faq-search.svelte'
+  import CtaDownload from './components/uispace/cta-download.svelte'
+  import FooterNewsletter from './components/uispace/footer-newsletter.svelte'
+  import Galaxy from './components/uispace/galaxy.svelte'
+  import Nebula from './components/uispace/nebula.svelte'
   import { bento, faqs, footer, labs, menus, plans, platforms, steps, versus, voices, themeStyle } from './content'
 </script>
 
-<main data-template="ai-agent" data-uv-scheme="dark" style={themeStyle}>
+<main data-template="ai-agent" data-us-scheme="dark" style={themeStyle}>
   <div data-slot="template-section"><NavbarMega brand={'Lumen'} menus={menus} links={['Pricing', 'Research']} cta={'Try Lumen'} /></div>
   <div data-slot="template-section" data-backdrop="galaxy">
     <Galaxy speed={0.5} />

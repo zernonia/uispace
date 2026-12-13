@@ -7,7 +7,7 @@ import { kpis } from '../items'
   selector: 'demo-dashboard-kpis',
   imports: [DashboardKpis],
   template: `
-    <uv-dashboard-kpis [items]="kpis"></uv-dashboard-kpis>
+    <us-dashboard-kpis [items]="kpis"></us-dashboard-kpis>
   `,
 })
 export class Example {

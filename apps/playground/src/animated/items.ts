@@ -1,8 +1,8 @@
 import { P, Q, photo, faceN, who, zoom } from './photos'
-import type { SwipeDeckItem } from '@uiverse/core/swipe-deck'
-import type { AppScreen } from '@uiverse/core/blocks/hero-product'
-import type { ShowcaseItem } from '@uiverse/core/blocks/features-showcase'
-import type { BentoCard } from '@uiverse/core/blocks/bento-product'
+import type { SwipeDeckItem } from '@uispace/core/swipe-deck'
+import type { AppScreen } from '@uispace/core/blocks/hero-product'
+import type { ShowcaseItem } from '@uispace/core/blocks/features-showcase'
+import type { BentoCard } from '@uispace/core/blocks/bento-product'
 
 export const trips: SwipeDeckItem[] = [
   { id: 'kyoto', title: 'Kyoto', subtitle: 'Temples and tea houses', color: 'oklch(0.5 0.17 25)', image: photo(P.kyoto, 640, 860) },
@@ -14,7 +14,7 @@ export const trips: SwipeDeckItem[] = [
 
 export const describe = (e: { item: SwipeDeckItem; dir: 1 | -1 }) => `${e.dir > 0 ? 'Liked' : 'Passed on'} ${e.item.title}`
 
-import type { LightboxItem } from '@uiverse/core/lightbox'
+import type { LightboxItem } from '@uispace/core/lightbox'
 
 export const photos: LightboxItem[] = [
   { id: 'dunes', title: 'Dunes at dawn', color: 'oklch(0.72 0.13 65)', src: photo(P.dunes, 1200, 900) },
@@ -29,7 +29,7 @@ export const SNAPS = [0, 0.4, 0.92]
 export const tracks = Array.from({ length: 14 }, (_, i) => `Track ${i + 1}`)
 export const snapName = (snap: number) => ['Closed', 'Half open', 'Fully open'][snap]
 
-import type { DockItem } from '@uiverse/core/dock'
+import type { DockItem } from '@uispace/core/dock'
 
 export const apps: DockItem[] = [
   { id: 'files', label: 'Files', icon: '🗂', color: 'oklch(0.5 0.15 250)' },
@@ -51,7 +51,7 @@ const messages = [
 let shown = 0
 export const nextToast = () => messages[shown++ % messages.length]
 
-export const words = ['uiverse', 'motion', 'any framework']
+export const words = ['uispace', 'motion', 'any framework']
 export const nextWord = (w: string) => words[(words.indexOf(w) + 1) % words.length]
 
 export const tabs = [
@@ -208,7 +208,7 @@ export const tocItems = [
   { id: 'toc-theming', label: 'Theming', depth: 1 },
   { id: 'toc-faq', label: 'FAQ' },
 ]
-export const codeSample = `import { SwipeDeck } from '@uiverse/react/swipe-deck'
+export const codeSample = `import { SwipeDeck } from '@uispace/react/swipe-deck'
 import { trips } from './data'
 
 export function Trips() {
@@ -220,7 +220,7 @@ export function Trips() {
   )
 }`
 export const terminalLines = [
-  { id: 't1', kind: 'command' as const, text: 'pnpm add @uiverse/core @uiverse/theme' },
+  { id: 't1', kind: 'command' as const, text: 'pnpm add @uispace/core @uispace/theme' },
   { id: 't2', kind: 'output' as const, text: 'Packages: +3' },
   { id: 't3', kind: 'output' as const, text: 'Progress: resolved 42, reused 42, downloaded 0, added 3' },
   { id: 't4', kind: 'success' as const, text: '✓ Done in 1.2s' },
@@ -379,7 +379,7 @@ export const teamMembers = [
   { id: 'm4', name: 'Mia Tan', role: 'Developer relations', bio: 'Writes the docs and the demos, and answers every question.', avatar: who('Mia Tan', 96) },
 ]
 export const contactDetails = [
-  { id: 'c1', label: 'Email', value: 'hello@uiverse.dev' },
+  { id: 'c1', label: 'Email', value: 'hello@uispace.dev' },
   { id: 'c2', label: 'Office', value: 'Kuala Lumpur, Malaysia' },
   { id: 'c3', label: 'Hours', value: 'Mon–Fri, 9:00–18:00 MYT' },
 ]
@@ -585,15 +585,15 @@ export const ledgerBento: BentoCard[] = [
 ]
 
 // UI batch 4
-import type { Notice } from '@uiverse/core/notification-list'
-import type { AgendaEvent } from '@uiverse/core/agenda'
-import type { WeatherHour } from '@uiverse/core/weather-card'
-import type { ThreadComment } from '@uiverse/core/comment-thread'
-import type { ShortcutGroup } from '@uiverse/core/shortcut-list'
-import type { Reaction } from '@uiverse/core/reaction-bar'
+import type { Notice } from '@uispace/core/notification-list'
+import type { AgendaEvent } from '@uispace/core/agenda'
+import type { WeatherHour } from '@uispace/core/weather-card'
+import type { ThreadComment } from '@uispace/core/comment-thread'
+import type { ShortcutGroup } from '@uispace/core/shortcut-list'
+import type { Reaction } from '@uispace/core/reaction-bar'
 export const notices: Notice[] = [
   { id: 'n1', kind: 'mention', title: 'Priya mentioned you', text: '“@you can we ship the sheet fix today?”', time: '2m', unread: true },
-  { id: 'n2', kind: 'deploy', title: 'Production deploy finished', text: 'uiverse.dev · 41s · 3 checks passed', time: '18m', unread: true },
+  { id: 'n2', kind: 'deploy', title: 'Production deploy finished', text: 'uispace.dev · 41s · 3 checks passed', time: '18m', unread: true },
   { id: 'n3', kind: 'billing', title: 'Invoice paid', text: 'Northwind paid INV-1042 ($3,200)', time: '1h', unread: true },
   { id: 'n4', kind: 'comment', title: 'Jonas replied in #motion', text: 'Springs feel right at 380ms now.', time: 'Yesterday' },
 ]
@@ -627,11 +627,11 @@ export const reactions: Reaction[] = [
 ]
 
 // UI batch 5
-import type { LogLine } from '@uiverse/core/log-viewer'
-import type { Swatch } from '@uiverse/core/color-palette'
-import type { OnboardingTask } from '@uiverse/core/onboarding-checklist'
-import type { Member } from '@uiverse/core/member-list'
-import type { Usage } from '@uiverse/core/usage-meter'
+import type { LogLine } from '@uispace/core/log-viewer'
+import type { Swatch } from '@uispace/core/color-palette'
+import type { OnboardingTask } from '@uispace/core/onboarding-checklist'
+import type { Member } from '@uispace/core/member-list'
+import type { Usage } from '@uispace/core/usage-meter'
 export const diffBefore = `import { animate } from 'animejs'
 
 export function settle(el: HTMLElement, to: number) {
@@ -662,14 +662,14 @@ export const SNAP = 12
 export const LIMIT = 96`
 export const jsonSample = { id: 'evt_1Q8', type: 'invoice.paid', live: true, created: 1773312000, data: { invoice: 'INV-1042', amount: 3200, currency: 'usd', customer: { name: 'Northwind', email: 'ap@northwind.dev' } }, attempts: [{ at: '10:02', status: 200 }, { at: '10:02', status: 200 }], note: null }
 let logN = 0
-const LOG: [LogLine['level'], string][] = [['info', 'Cloning github.com/zernonia/uiverse (main)'], ['info', 'Installing 412 packages with pnpm'], ['warn', 'peer dep: @angular/core 21 expects typescript ~5.9'], ['info', 'Building @uiverse/core (316 files)'], ['debug', 'tsdown: unbundle mode, 4 externals'], ['info', 'Generating adapters for six frameworks'], ['error', 'check: angular/notification-list.ts type error (retrying)'], ['info', 'Retry passed in 3.1s'], ['info', 'Prerendering 645 pages'], ['info', 'Deployed to uiverse.zernonia.workers.dev in 41s']]
+const LOG: [LogLine['level'], string][] = [['info', 'Cloning github.com/zernonia/uispace (main)'], ['info', 'Installing 412 packages with pnpm'], ['warn', 'peer dep: @angular/core 21 expects typescript ~5.9'], ['info', 'Building @uispace/core (316 files)'], ['debug', 'tsdown: unbundle mode, 4 externals'], ['info', 'Generating adapters for six frameworks'], ['error', 'check: angular/notification-list.ts type error (retrying)'], ['info', 'Retry passed in 3.1s'], ['info', 'Prerendering 645 pages'], ['info', 'Deployed to uispace.dev in 41s']]
 const logAt = (i: number) => { const [level, text] = LOG[i % LOG.length]; return { id: `l${logN++}`, time: `10:0${Math.floor(i / 6)}:${String((i * 7) % 60).padStart(2, '0')}`, level, text } }
 export const logLines: LogLine[] = Array.from({ length: 7 }, (_, i) => logAt(i))
 export const moreLog = (lines: LogLine[]) => [...lines, logAt(lines.length)]
 export const palette: Swatch[] = [{ name: 'Abyss', value: '#0b3954' }, { name: 'Tide', value: '#087e8b' }, { name: 'Foam', value: '#bfd7ea' }, { name: 'Coral', value: '#ff5a5f' }, { name: 'Sand', value: '#f4d6a0' }]
 export const onboarding: OnboardingTask[] = [
-  { id: 'install', title: 'Install the packages', text: 'pnpm add @uiverse/core @uiverse/theme animejs, then the adapter for your framework.', action: 'I’ve installed them', done: true },
-  { id: 'theme', title: 'Load the theme', text: 'Import @uiverse/theme once in your entry file. It sits in cascade layers, so your CSS still wins.', action: 'Done' },
+  { id: 'install', title: 'Install the packages', text: 'pnpm add @uispace/core @uispace/theme animejs, then the adapter for your framework.', action: 'I’ve installed them', done: true },
+  { id: 'theme', title: 'Load the theme', text: 'Import @uispace/theme once in your entry file. It sits in cascade layers, so your CSS still wins.', action: 'Done' },
   { id: 'copy', title: 'Copy your first component', text: 'Pick one on the site, choose your framework and press Copy code.', action: 'Copied one' },
   { id: 'ship', title: 'Ship it', text: 'Deploy and check it on a phone with reduced motion on and off.', action: 'Shipped' },
 ]
@@ -687,14 +687,14 @@ export const usage: Usage[] = [
 ]
 
 // UI batch 6
-import type { OrderLine } from '@uiverse/core/order-summary'
-import type { ProductColor } from '@uiverse/core/product-card'
-import type { SettingsGroup } from '@uiverse/core/settings-list'
-import type { Service, Day } from '@uiverse/core/uptime-bars'
-import type { Commit } from '@uiverse/core/commit-list'
-import type { Stage } from '@uiverse/core/deploy-pipeline'
-import type { Peer } from '@uiverse/core/live-cursors'
-import type { BrowserTab } from '@uiverse/core/browser-tabs'
+import type { OrderLine } from '@uispace/core/order-summary'
+import type { ProductColor } from '@uispace/core/product-card'
+import type { SettingsGroup } from '@uispace/core/settings-list'
+import type { Service, Day } from '@uispace/core/uptime-bars'
+import type { Commit } from '@uispace/core/commit-list'
+import type { Stage } from '@uispace/core/deploy-pipeline'
+import type { Peer } from '@uispace/core/live-cursors'
+import type { BrowserTab } from '@uispace/core/browser-tabs'
 export const cart: OrderLine[] = [
   { id: 'o1', name: 'Trail Runner 2', variant: 'Ember · 9', price: 128, qty: 1, hue: 150, image: photo(P.sneakerRed, 120, 120) },
   { id: 'o2', name: 'Merino crew socks', variant: 'Pack of 3', price: 24, qty: 2, hue: 30, image: photo(Q.socks, 120, 120) },
@@ -729,16 +729,16 @@ export const commits: Commit[] = [
 ]
 export const stages: Stage[] = [{ id: 'clone', name: 'Clone', seconds: 2 }, { id: 'install', name: 'Install', seconds: 6 }, { id: 'build', name: 'Build', seconds: 9 }, { id: 'test', name: 'Test', seconds: 7, fails: true }, { id: 'deploy', name: 'Deploy', seconds: 4 }]
 export const peers: Peer[] = [{ id: 'p1', name: 'Maya', hue: 300 }, { id: 'p2', name: 'Kofi', hue: 160 }, { id: 'p3', name: 'Priya', hue: 40 }]
-export const browserTabs: BrowserTab[] = [{ id: 't1', title: 'uiverse · Components', url: 'uiverse.dev/browse' }, { id: 't2', title: 'Pull request #412', url: 'github.com/zernonia/uiverse/pull/412' }, { id: 't3', title: 'Springs, explained', url: 'uiverse.dev/blog/springs' }]
+export const browserTabs: BrowserTab[] = [{ id: 't1', title: 'uispace · Components', url: 'uispace.dev/browse' }, { id: 't2', title: 'Pull request #412', url: 'github.com/zernonia/uispace/pull/412' }, { id: 't3', title: 'Springs, explained', url: 'uispace.dev/blog/springs' }]
 
 // Blocks, fourth set.
-import type { PhoneScreen } from '@uiverse/core/blocks/hero-app'
-import type { ScrollFeature } from '@uiverse/core/blocks/features-scroll'
-import type { CompareRow } from '@uiverse/core/blocks/features-compare'
-import type { ListFeature } from '@uiverse/core/blocks/features-list'
-import type { CaseMetric } from '@uiverse/core/blocks/case-study'
-import type { Review } from '@uiverse/core/blocks/reviews-summary'
-import type { Platform } from '@uiverse/core/blocks/cta-download'
+import type { PhoneScreen } from '@uispace/core/blocks/hero-app'
+import type { ScrollFeature } from '@uispace/core/blocks/features-scroll'
+import type { CompareRow } from '@uispace/core/blocks/features-compare'
+import type { ListFeature } from '@uispace/core/blocks/features-list'
+import type { CaseMetric } from '@uispace/core/blocks/case-study'
+import type { Review } from '@uispace/core/blocks/reviews-summary'
+import type { Platform } from '@uispace/core/blocks/cta-download'
 
 export const phoneScreens: PhoneScreen[] = [
   { id: 'balance', title: 'Total balance', stat: '$12,480', label: '+ $320 this week', hue: 260 },
@@ -783,16 +783,16 @@ export const platforms: Platform[] = [
   { id: 'win', label: 'Windows', detail: 'Windows 10 and later · 61 MB' },
   { id: 'linux', label: 'Linux', detail: 'AppImage and .deb · 55 MB' },
 ]
-import type { FeaturedPost } from '@uiverse/core/blocks/blog-featured'
-import type { EventItem } from '@uiverse/core/blocks/events-list'
-import type { Job } from '@uiverse/core/blocks/careers-list'
-import type { Episode } from '@uiverse/core/blocks/podcast-episodes'
-import type { Resource } from '@uiverse/core/blocks/resource-library'
-import type { Order } from '@uiverse/core/blocks/dashboard-orders'
-import type { Activity } from '@uiverse/core/blocks/dashboard-activity'
-import type { Profile } from '@uiverse/core/blocks/settings-profile'
-import type { BillingPlan, Invoice } from '@uiverse/core/blocks/settings-billing'
-import type { NotifyEvent } from '@uiverse/core/blocks/settings-notifications'
+import type { FeaturedPost } from '@uispace/core/blocks/blog-featured'
+import type { EventItem } from '@uispace/core/blocks/events-list'
+import type { Job } from '@uispace/core/blocks/careers-list'
+import type { Episode } from '@uispace/core/blocks/podcast-episodes'
+import type { Resource } from '@uispace/core/blocks/resource-library'
+import type { Order } from '@uispace/core/blocks/dashboard-orders'
+import type { Activity } from '@uispace/core/blocks/dashboard-activity'
+import type { Profile } from '@uispace/core/blocks/settings-profile'
+import type { BillingPlan, Invoice } from '@uispace/core/blocks/settings-billing'
+import type { NotifyEvent } from '@uispace/core/blocks/settings-notifications'
 
 export const featuredPosts: FeaturedPost[] = [
   { id: 'springs', title: 'Springs, explained with your own hands', excerpt: 'Why a flick should keep its speed: carrying release velocity into a spring, and the three numbers that make it feel right.', category: 'Motion', date: 'Dec 4', minutes: 9, author: 'Maya Chen', hue: 265, image: photo(Q.swatches, 1000, 640), avatar: who('Maya Chen', 64) },
@@ -820,7 +820,7 @@ export const episodes: Episode[] = [
   { id: 'e39', number: 39, title: 'WebGL on a budget', text: '', minutes: 52, date: 'Nov 14', hue: 30, image: photo(Q.micDesk, 320, 320) },
 ]
 export const resources: Resource[] = [
-  { id: 'r1', title: 'Theming uiverse with tokens', text: 'Colours, radius and type in twelve variables.', kind: 'Guide', minutes: 8, image: photo(Q.swatches, 640, 400) },
+  { id: 'r1', title: 'Theming uispace with tokens', text: 'Colours, radius and type in twelve variables.', kind: 'Guide', minutes: 8, image: photo(Q.swatches, 640, 400) },
   { id: 'r2', title: 'Springs from scratch', text: 'A recorded workshop on physics-based motion.', kind: 'Video', minutes: 42, image: photo(Q.studioDesk, 640, 400) },
   { id: 'r3', title: 'SaaS landing starter', text: 'A whole page built from blocks, ready to fork.', kind: 'Template', image: photo(Q.monitors, 640, 400) },
   { id: 'r4', title: 'Gestures that feel native', text: 'Drag, flick and rubber-banding, step by step.', kind: 'Guide', minutes: 11, image: photo(P.waves, 640, 400) },
@@ -864,21 +864,21 @@ export const notifyEvents: NotifyEvent[] = [
   { id: 'digest', label: 'Weekly digest', text: 'What happened this week.' },
 ]
 export const notifyValue: Record<string, string[]> = { mention: ['Email', 'Push'], deploy: ['Push'], billing: ['Email'], digest: ['Email'] }
-import type { Mail } from '@uiverse/core/blocks/inbox-split'
-import type { Person } from '@uiverse/core/blocks/team-members'
-import type { Choice } from '@uiverse/core/blocks/onboarding-welcome'
-import type { ProductShade, ProductInfo } from '@uiverse/core/blocks/product-detail'
-import type { ShopItem } from '@uiverse/core/blocks/product-grid'
-import type { CheckoutLine, Delivery } from '@uiverse/core/blocks/checkout-summary'
-import type { FooterColumn } from '@uiverse/core/blocks/footer-newsletter'
-import type { MegaMenu } from '@uiverse/core/blocks/navbar-mega'
-import type { ContactWay } from '@uiverse/core/blocks/contact-split'
-import type { StatusComponent, Incident, DayState } from '@uiverse/core/blocks/status-page'
+import type { Mail } from '@uispace/core/blocks/inbox-split'
+import type { Person } from '@uispace/core/blocks/team-members'
+import type { Choice } from '@uispace/core/blocks/onboarding-welcome'
+import type { ProductShade, ProductInfo } from '@uispace/core/blocks/product-detail'
+import type { ShopItem } from '@uispace/core/blocks/product-grid'
+import type { CheckoutLine, Delivery } from '@uispace/core/blocks/checkout-summary'
+import type { FooterColumn } from '@uispace/core/blocks/footer-newsletter'
+import type { MegaMenu } from '@uispace/core/blocks/navbar-mega'
+import type { ContactWay } from '@uispace/core/blocks/contact-split'
+import type { StatusComponent, Incident, DayState } from '@uispace/core/blocks/status-page'
 
 export const mails: Mail[] = [
-  { id: 'm1', from: 'Maya Chen', email: 'maya@uiverse.dev', subject: 'Sheet physics: ready for review', preview: 'I carried the release velocity into the spring, so a flick now keeps its speed…', body: 'Hi team,\n\nI carried the release velocity into the spring, so a flick now keeps its speed and a nudge settles gently. Reduced motion snaps without the bounce.\n\nCould someone try it on a phone before Friday?\n\nMaya', time: '9:41', unread: true, starred: true, label: 'Review', avatar: who('Maya Chen', 96) },
+  { id: 'm1', from: 'Maya Chen', email: 'maya@uispace.dev', subject: 'Sheet physics: ready for review', preview: 'I carried the release velocity into the spring, so a flick now keeps its speed…', body: 'Hi team,\n\nI carried the release velocity into the spring, so a flick now keeps its speed and a nudge settles gently. Reduced motion snaps without the bounce.\n\nCould someone try it on a phone before Friday?\n\nMaya', time: '9:41', unread: true, starred: true, label: 'Review', avatar: who('Maya Chen', 96) },
   { id: 'm2', from: 'Stripe', email: 'receipts@stripe.com', subject: 'Your payout of $4,210.00 is on its way', preview: 'Expected to arrive in your account on Dec 11.', time: '8:02', unread: true },
-  { id: 'm3', from: 'Jonas Weber', email: 'jonas@uiverse.dev', subject: 'Angular build is green again', preview: 'TS2742 is gone after exporting ./define from core. Thanks for the pointer!', time: 'Yesterday', avatar: who('Jonas Weber', 96) },
+  { id: 'm3', from: 'Jonas Weber', email: 'jonas@uispace.dev', subject: 'Angular build is green again', preview: 'TS2742 is gone after exporting ./define from core. Thanks for the pointer!', time: 'Yesterday', avatar: who('Jonas Weber', 96) },
   { id: 'm4', from: 'Priya Nair', email: 'priya@acme.in', subject: 'Invoice question', preview: 'Could you resend November’s invoice with our VAT number on it?', time: 'Mon', label: 'Billing', avatar: who('Priya Nair', 96) },
 ]
 export const teamPeople: Person[] = [
@@ -939,8 +939,8 @@ export const megaMenus: MegaMenu[] = [
   ] },
 ]
 export const contactWays: ContactWay[] = [
-  { id: 'email', label: 'Email', value: 'hello@uiverse.dev' },
-  { id: 'office', label: 'Office', value: 'Level 12, Menara Uiverse, Kuala Lumpur' },
+  { id: 'email', label: 'Email', value: 'hello@uispace.dev' },
+  { id: 'office', label: 'Office', value: 'Level 12, Menara Uispace, Kuala Lumpur' },
   { id: 'hours', label: 'Hours', value: 'Mon–Fri, 9am–6pm MYT' },
 ]
 const sday = (bad: number[] = [], down: number[] = [], none = 0): DayState[] => Array.from({ length: 60 }, (_, i) => (i < none ? 'none' : down.includes(i) ? 'down' : bad.includes(i) ? 'degraded' : 'up'))
@@ -961,7 +961,7 @@ export const incidents: Incident[] = [
   ] },
 ]
 
-import { LOADERS, type LoaderVariant } from '@uiverse/core/loader'
+import { LOADERS, type LoaderVariant } from '@uispace/core/loader'
 
 export const LOADER_CYCLE = Object.keys(LOADERS) as LoaderVariant[]
 
@@ -1014,10 +1014,10 @@ export const devices = [{ label: 'Mobile', value: 5820 }, { label: 'Desktop', va
 export const plansRevenue = [{ label: 'Team', value: 18400, detail: '212 seats' }, { label: 'Pro', value: 12960, detail: '648 seats' }, { label: 'Enterprise', value: 9800, detail: '2 contracts' }, { label: 'Starter', value: 2140 }]
 export const beamFromMore = [...beamFrom, { id: 'qwik', label: 'Qwik', icon: 'Q' }]
 export const shortThought = 'Two lines of reasoning: check the spec, then the adapters.'
-export const cssSample = `@layer uiverse {
+export const cssSample = `@layer uispace {
   [data-slot="button"] {
     border-radius: var(--ui-radius);
-    transition: scale 200ms var(--uv-spring);
+    transition: scale 200ms var(--us-spring);
   }
   [data-slot="button"]:active {
     scale: 0.96;
@@ -1039,14 +1039,14 @@ export const editableLong = 'Quarterly planning — motion, docs and the Angular
 export const waitlistFaces = ['Maya Chen', 'Jonas Weber', 'Priya Nair', 'Kofi Mensah', 'Ada Lovelace'].map((n) => who(n, 96) as string)
 
 // ---------------------------------------------------------------- Composed blocks
-import type { OverviewRange } from '@uiverse/core/blocks/dashboard-overview'
-import type { GoalItem } from '@uiverse/core/blocks/dashboard-goals'
-import type { ReviewItem } from '@uiverse/core/blocks/product-reviews'
-import type { PlayerEpisode } from '@uiverse/core/blocks/podcast-player'
-import type { GalleryItem } from '@uiverse/core/blocks/gallery-coverflow'
-import type { CityWeather } from '@uiverse/core/blocks/weather-board'
-import type { LogLine as IncidentLine } from '@uiverse/core/log-viewer'
-import type { SettingsGroup as SecurityGroup } from '@uiverse/core/settings-list'
+import type { OverviewRange } from '@uispace/core/blocks/dashboard-overview'
+import type { GoalItem } from '@uispace/core/blocks/dashboard-goals'
+import type { ReviewItem } from '@uispace/core/blocks/product-reviews'
+import type { PlayerEpisode } from '@uispace/core/blocks/podcast-player'
+import type { GalleryItem } from '@uispace/core/blocks/gallery-coverflow'
+import type { CityWeather } from '@uispace/core/blocks/weather-board'
+import type { LogLine as IncidentLine } from '@uispace/core/log-viewer'
+import type { SettingsGroup as SecurityGroup } from '@uispace/core/settings-list'
 
 const rangeRows = (n: number, scale: number) => trafficRows.slice(-n).map((r) => ({ label: r.label, values: Object.fromEntries(Object.entries(r.values).map(([k, v]) => [k, Math.round(v * scale)])) }))
 export const overviewRanges: OverviewRange[] = [
@@ -1083,7 +1083,7 @@ export const securityGroups: SecurityGroup[] = [
   ] },
 ]
 export const assistantReplies = [
-  'Every component keeps its behaviour in one controller in @uiverse/core; the six adapters only mount it. See the first source.',
+  'Every component keeps its behaviour in one controller in @uispace/core; the six adapters only mount it. See the first source.',
   'Yes — reduced motion is respected everywhere: springs settle at once and nothing loops.',
   'You can restyle anything through data-slot attributes and the theme’s CSS variables.',
 ]
@@ -1093,10 +1093,10 @@ export const fileContents: Record<string, string> = {
   dialog: `import { Dialog } from '@ui-sdk/react'\n\nexport function Confirm() {\n  return <Dialog.Root>…</Dialog.Root>\n}\n`,
   deck: codeSample,
   main: `import './styles.css'\nimport { mount } from './app'\n\nmount(document.querySelector('#app')!)\n`,
-  styles: `@import "@uiverse/theme";\n\n:root {\n  --ui-radius: 10px;\n}\n`,
+  styles: `@import "@uispace/theme";\n\n:root {\n  --ui-radius: 10px;\n}\n`,
   favicon: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">\n  <rect width="32" height="32" rx="8" fill="#0b7285"/>\n</svg>\n`,
-  pkg: `{\n  "name": "my-app",\n  "dependencies": {\n    "@uiverse/core": "^1.0.0",\n    "@uiverse/theme": "^1.0.0"\n  }\n}\n`,
-  readme: `# My app\n\nBuilt with uiverse.\n`,
+  pkg: `{\n  "name": "my-app",\n  "dependencies": {\n    "@uispace/core": "^1.0.0",\n    "@uispace/theme": "^1.0.0"\n  }\n}\n`,
+  readme: `# My app\n\nBuilt with uispace.\n`,
 }
 export const incidentSteps = [{ id: 'investigating', label: 'Investigating' }, { id: 'identified', label: 'Identified' }, { id: 'monitoring', label: 'Monitoring' }, { id: 'resolved', label: 'Resolved' }]
 export const incidentLines: IncidentLine[] = [
@@ -1145,21 +1145,21 @@ export const weatherCities: CityWeather[] = [
 ]
 
 // ---------------------------------------------------------------- Composed blocks, set two
-import type { MixView } from '@uiverse/core/blocks/revenue-mix'
-import type { SkillPerson } from '@uiverse/core/blocks/team-skills'
-import type { Deal } from '@uiverse/core/blocks/deals-pipeline'
-import type { RingDay } from '@uiverse/core/blocks/activity-rings'
-import type { Rep } from '@uiverse/core/blocks/sales-leaderboard'
-import type { OrderRow } from '@uiverse/core/blocks/orders-table'
-import type { Habit } from '@uiverse/core/blocks/habit-tracker'
-import type { Endpoint } from '@uiverse/core/blocks/api-explorer'
-import type { PreviewPage } from '@uiverse/core/blocks/site-preview'
-import type { Integration } from '@uiverse/core/blocks/integration-hub'
-import type { Lesson } from '@uiverse/core/blocks/video-course'
-import type { DocPage } from '@uiverse/core/blocks/docs-navigator'
-import type { LimelightFeature } from '@uiverse/core/blocks/features-limelight'
-import type { InvoiceLine } from '@uiverse/core/blocks/invoice-card'
-import type { FeedItem } from '@uiverse/core/blocks/activity-feed'
+import type { MixView } from '@uispace/core/blocks/revenue-mix'
+import type { SkillPerson } from '@uispace/core/blocks/team-skills'
+import type { Deal } from '@uispace/core/blocks/deals-pipeline'
+import type { RingDay } from '@uispace/core/blocks/activity-rings'
+import type { Rep } from '@uispace/core/blocks/sales-leaderboard'
+import type { OrderRow } from '@uispace/core/blocks/orders-table'
+import type { Habit } from '@uispace/core/blocks/habit-tracker'
+import type { Endpoint } from '@uispace/core/blocks/api-explorer'
+import type { PreviewPage } from '@uispace/core/blocks/site-preview'
+import type { Integration } from '@uispace/core/blocks/integration-hub'
+import type { Lesson } from '@uispace/core/blocks/video-course'
+import type { DocPage } from '@uispace/core/blocks/docs-navigator'
+import type { LimelightFeature } from '@uispace/core/blocks/features-limelight'
+import type { InvoiceLine } from '@uispace/core/blocks/invoice-card'
+import type { FeedItem } from '@uispace/core/blocks/activity-feed'
 
 const MONTHS6 = ['Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
 export const mixViews: MixView[] = [
@@ -1242,7 +1242,7 @@ export const docGroups = [
   { id: 'guides', label: 'Guides', items: [{ id: 'motion', label: 'Motion', icon: '∿' }, { id: 'a11y', label: 'Accessibility', icon: '♿' }] },
 ]
 export const docPages: DocPage[] = [
-  { id: 'intro', title: 'Introduction', section: 'Getting started', updated: new Date(Date.now() - 2 * 864e5).toISOString(), text: ['uiverse is a set of motion-first components for six frameworks, sharing one behaviour core.', 'Every component is accessible by default and respects reduced motion.'] },
+  { id: 'intro', title: 'Introduction', section: 'Getting started', updated: new Date(Date.now() - 2 * 864e5).toISOString(), text: ['uispace is a set of motion-first components for six frameworks, sharing one behaviour core.', 'Every component is accessible by default and respects reduced motion.'] },
   { id: 'install', title: 'Installation', section: 'Getting started', updated: new Date(Date.now() - 5 * 36e5).toISOString(), text: ['Install the core and the theme, then the package for your framework.', 'Or copy any component with the CLI; it brings its own controller.'] },
   { id: 'theming', title: 'Theming', section: 'Getting started', updated: new Date(Date.now() - 9 * 864e5).toISOString(), text: ['Twelve CSS variables decide colour, radius and type.', 'Every part has a data-slot, so you can restyle anything in your own CSS.'] },
   { id: 'motion', title: 'Motion', section: 'Guides', updated: new Date(Date.now() - 864e5).toISOString(), text: ['Springs carry the velocity of your gesture.', 'Durations come from the spring, not the other way around.'] },
@@ -1279,7 +1279,7 @@ export const feedItems: FeedItem[] = [
   { id: 'f3', who: 'Priya Nair', avatar: who('Priya Nair', 96), action: 'commented on', target: 'Reduced motion audit', at: ago(70), reactions: [{ emoji: '👀', label: 'Eyes', count: 2 }] },
   { id: 'f4', who: 'Kofi Mensah', avatar: who('Kofi Mensah', 96), action: 'published', target: 'Launch post draft', at: ago(180), reactions: [{ emoji: '❤️', label: 'Heart', count: 6 }] },
   { id: 'f5', who: 'Ada Lovelace', avatar: who('Ada Lovelace', 96), action: 'invited', target: '3 people to Northwind', at: ago(600), reactions: [] },
-  { id: 'f6', who: 'Aisha Bello', avatar: who('Aisha Bello', 96), action: 'starred', target: 'uiverse', at: ago(1500), reactions: [{ emoji: '⭐', label: 'Star', count: 1 }] },
+  { id: 'f6', who: 'Aisha Bello', avatar: who('Aisha Bello', 96), action: 'starred', target: 'uispace', at: ago(1500), reactions: [{ emoji: '⭐', label: 'Star', count: 1 }] },
 ]
 
 // ---------------------------------------------------------------- charts, set two
@@ -1410,35 +1410,35 @@ export const wholeNumber: Intl.NumberFormatOptions = { maximumFractionDigits: 0 
 export const flowNodes = [
   { id: 'trigger', type: 'input' as const, position: { x: 0, y: 120 }, label: 'New signup', description: 'Webhook', icon: '⚡', sourcePosition: 'right' as const },
   { id: 'enrich', position: { x: 260, y: 40 }, label: 'Enrich profile', description: 'Clearbit lookup', icon: '◎', sourcePosition: 'right' as const, targetPosition: 'left' as const },
-  { id: 'score', position: { x: 260, y: 200 }, label: 'Score lead', description: 'AI model', icon: '✦', color: 'var(--uv-chart-3)', sourcePosition: 'right' as const, targetPosition: 'left' as const },
-  { id: 'route', position: { x: 520, y: 120 }, label: 'Route', description: 'Score above 70?', icon: '⑂', color: 'var(--uv-chart-2)', sourcePosition: 'right' as const, targetPosition: 'left' as const },
-  { id: 'sales', type: 'output' as const, position: { x: 780, y: 40 }, label: 'Notify sales', description: 'Slack #leads', icon: '✉', color: 'var(--uv-chart-5)', targetPosition: 'left' as const },
-  { id: 'nurture', type: 'output' as const, position: { x: 780, y: 220 }, label: 'Nurture email', description: '5-day sequence', icon: '↻', color: 'var(--uv-chart-4)', targetPosition: 'left' as const },
+  { id: 'score', position: { x: 260, y: 200 }, label: 'Score lead', description: 'AI model', icon: '✦', color: 'var(--us-chart-3)', sourcePosition: 'right' as const, targetPosition: 'left' as const },
+  { id: 'route', position: { x: 520, y: 120 }, label: 'Route', description: 'Score above 70?', icon: '⑂', color: 'var(--us-chart-2)', sourcePosition: 'right' as const, targetPosition: 'left' as const },
+  { id: 'sales', type: 'output' as const, position: { x: 780, y: 40 }, label: 'Notify sales', description: 'Slack #leads', icon: '✉', color: 'var(--us-chart-5)', targetPosition: 'left' as const },
+  { id: 'nurture', type: 'output' as const, position: { x: 780, y: 220 }, label: 'Nurture email', description: '5-day sequence', icon: '↻', color: 'var(--us-chart-4)', targetPosition: 'left' as const },
 ]
 export const flowEdges = [
   { id: 'e1', source: 'trigger', target: 'enrich', animated: true },
   { id: 'e2', source: 'trigger', target: 'score', animated: true },
   { id: 'e3', source: 'enrich', target: 'route', type: 'smoothstep' as const },
   { id: 'e4', source: 'score', target: 'route', type: 'smoothstep' as const },
-  { id: 'e5', source: 'route', target: 'sales', label: 'Hot', markerEnd: 'arrowclosed' as const, color: 'var(--uv-chart-5)' },
+  { id: 'e5', source: 'route', target: 'sales', label: 'Hot', markerEnd: 'arrowclosed' as const, color: 'var(--us-chart-5)' },
   { id: 'e6', source: 'route', target: 'nurture', label: 'Warm', markerEnd: 'arrowclosed' as const },
 ]
 export const cropAspects = [{ label: '1:1', value: 1 }, { label: '4:3', value: 4 / 3 }, { label: '16:9', value: 16 / 9 }, { label: '3:4', value: 3 / 4 }]
 export const gridTiles = [
-  { id: 'revenue', x: 0, y: 0, w: 2, h: 2, title: 'Revenue', value: '$48.2k', description: '↑ 12% on last month', color: 'var(--uv-chart-1)' },
-  { id: 'users', x: 2, y: 0, w: 2, h: 2, title: 'Active users', value: '8,431', description: '312 online now', color: 'var(--uv-chart-2)' },
-  { id: 'churn', x: 4, y: 0, w: 2, h: 2, title: 'Churn', value: '2.1%', description: 'Down from 2.6%', color: 'var(--uv-chart-3)' },
-  { id: 'notes', x: 0, y: 2, w: 3, h: 2, title: 'Notes', description: 'Drag a tile by its header, resize it from the corner. The others make room.', color: 'var(--uv-chart-4)' },
-  { id: 'goals', x: 3, y: 2, w: 3, h: 1, title: 'Q4 goal', value: '72%', color: 'var(--uv-chart-5)' },
-  { id: 'nps', x: 3, y: 3, w: 1, h: 1, title: 'NPS', value: '64', color: 'var(--uv-chart-6)' },
+  { id: 'revenue', x: 0, y: 0, w: 2, h: 2, title: 'Revenue', value: '$48.2k', description: '↑ 12% on last month', color: 'var(--us-chart-1)' },
+  { id: 'users', x: 2, y: 0, w: 2, h: 2, title: 'Active users', value: '8,431', description: '312 online now', color: 'var(--us-chart-2)' },
+  { id: 'churn', x: 4, y: 0, w: 2, h: 2, title: 'Churn', value: '2.1%', description: 'Down from 2.6%', color: 'var(--us-chart-3)' },
+  { id: 'notes', x: 0, y: 2, w: 3, h: 2, title: 'Notes', description: 'Drag a tile by its header, resize it from the corner. The others make room.', color: 'var(--us-chart-4)' },
+  { id: 'goals', x: 3, y: 2, w: 3, h: 1, title: 'Q4 goal', value: '72%', color: 'var(--us-chart-5)' },
+  { id: 'nps', x: 3, y: 3, w: 1, h: 1, title: 'NPS', value: '64', color: 'var(--us-chart-6)' },
   { id: 'pinned', x: 4, y: 3, w: 2, h: 1, title: 'Pinned', description: 'Static: stays put', static: true },
 ]
 export const boardItems = [
   { id: 'photo', kind: 'image' as const, x: 40, y: 48, w: 220, h: 150, rotate: -4, src: 'https://images.unsplash.com/photo-1528164344705-47542687000d?auto=format&fit=crop&w=440&q=75' },
   { id: 'title', kind: 'text' as const, x: 300, y: 60, w: 250, h: 56, label: 'Kyoto in spring' },
-  { id: 'tag', kind: 'rect' as const, x: 300, y: 132, w: 140, h: 44, label: 'Book now', color: 'var(--uv-chart-1)' },
-  { id: 'dot', kind: 'ellipse' as const, x: 470, y: 150, w: 90, h: 90, color: 'var(--uv-chart-3)', rotate: 0 },
-  { id: 'note', kind: 'rect' as const, x: 120, y: 240, w: 180, h: 70, label: '7 nights · from $1,240', color: 'var(--uv-chart-2)', rotate: 3 },
+  { id: 'tag', kind: 'rect' as const, x: 300, y: 132, w: 140, h: 44, label: 'Book now', color: 'var(--us-chart-1)' },
+  { id: 'dot', kind: 'ellipse' as const, x: 470, y: 150, w: 90, h: 90, color: 'var(--us-chart-3)', rotate: 0 },
+  { id: 'note', kind: 'rect' as const, x: 120, y: 240, w: 180, h: 70, label: '7 nights · from $1,240', color: 'var(--us-chart-2)', rotate: 3 },
 ]
 // A doodle for the sketch canvas: a sun, hills, a path and a highlighted note.
 const arcPts = (cx: number, cy: number, r: number, a0: number, a1: number, n = 28): [number, number][] => Array.from({ length: n + 1 }, (_, i) => {
@@ -1446,15 +1446,15 @@ const arcPts = (cx: number, cy: number, r: number, a0: number, a1: number, n = 2
   return [Math.round(cx + Math.cos(a) * r), Math.round(cy + Math.sin(a) * r)]
 })
 export const sketchDoodle = [
-  { id: 'sun', tool: 'pen' as const, color: 'var(--uv-chart-2)', size: 4, points: arcPts(420, 130, 40, 0, Math.PI * 2, 36) },
+  { id: 'sun', tool: 'pen' as const, color: 'var(--us-chart-2)', size: 4, points: arcPts(420, 130, 40, 0, Math.PI * 2, 36) },
   ...Array.from({ length: 8 }, (_, i) => {
     const a = (i / 8) * Math.PI * 2
-    return { id: `ray${i}`, tool: 'pen' as const, color: 'var(--uv-chart-2)', size: 4, points: [[Math.round(420 + Math.cos(a) * 54), Math.round(130 + Math.sin(a) * 54)], [Math.round(420 + Math.cos(a) * 72), Math.round(130 + Math.sin(a) * 72)]] as [number, number][] }
+    return { id: `ray${i}`, tool: 'pen' as const, color: 'var(--us-chart-2)', size: 4, points: [[Math.round(420 + Math.cos(a) * 54), Math.round(130 + Math.sin(a) * 54)], [Math.round(420 + Math.cos(a) * 72), Math.round(130 + Math.sin(a) * 72)]] as [number, number][] }
   }),
-  { id: 'hill1', tool: 'pen' as const, color: 'var(--uv-chart-5)', size: 4, points: arcPts(200, 430, 170, Math.PI, Math.PI * 2, 30) },
-  { id: 'hill2', tool: 'pen' as const, color: 'var(--uv-chart-4)', size: 4, points: arcPts(400, 440, 140, Math.PI, Math.PI * 2, 30) },
+  { id: 'hill1', tool: 'pen' as const, color: 'var(--us-chart-5)', size: 4, points: arcPts(200, 430, 170, Math.PI, Math.PI * 2, 30) },
+  { id: 'hill2', tool: 'pen' as const, color: 'var(--us-chart-4)', size: 4, points: arcPts(400, 440, 140, Math.PI, Math.PI * 2, 30) },
   { id: 'path', tool: 'pen' as const, color: 'var(--ui-foreground)', size: 2, points: Array.from({ length: 24 }, (_, i) => [Math.round(150 + i * 9 + Math.sin(i / 2.5) * 22), Math.round(400 - i * 7)] as [number, number]) },
-  { id: 'note', tool: 'highlighter' as const, color: 'var(--uv-chart-3)', size: 8, points: [[70, 92], [130, 90], [200, 93], [262, 91]] as [number, number][] },
+  { id: 'note', tool: 'highlighter' as const, color: 'var(--us-chart-3)', size: 8, points: [[70, 92], [130, 90], [200, 93], [262, 91]] as [number, number][] },
   { id: 'text', tool: 'pen' as const, color: 'var(--ui-foreground)', size: 2, points: Array.from({ length: 40 }, (_, i) => [74 + i * 4.7, Math.round(92 + Math.sin(i * 1.3) * 9 - (i % 5 === 0 ? 6 : 0))] as [number, number]) },
 ]
 export * from './maps-data'

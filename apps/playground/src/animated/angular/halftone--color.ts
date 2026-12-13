@@ -6,7 +6,7 @@ import { Halftone } from '@registry/angular/halftone'
   selector: 'demo-halftone--color',
   imports: [Halftone],
   template: `
-    <uv-halftone [color]="'#f472b6'"><strong class="scene-label">Halftone</strong></uv-halftone>
+    <us-halftone [color]="'#f472b6'"><strong class="scene-label">Halftone</strong></us-halftone>
   `,
 })
 export class Example {

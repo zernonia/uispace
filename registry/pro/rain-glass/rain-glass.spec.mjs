@@ -4,7 +4,7 @@ export default defineComponent({
   name: 'RainGlass',
   slug: 'rain-glass',
   description: 'Raindrops sliding down a misted window over blurred city lights; the pointer wipes the mist away.',
-  controller: { create: 'createRainGlass', from: '@uiverse/pro/rain-glass', types: [] },
+  controller: { create: 'createRainGlass', from: '@uispace/pro/rain-glass', types: [] },
   props: [
     // Up to three CSS colours; default the theme's primary and two partners.
     { name: 'colors', type: 'string[]', sync: 'setColors', optional: true },

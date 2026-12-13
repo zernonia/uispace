@@ -2,7 +2,7 @@
 // Generated from registry/blossom-picker/blossom-picker.spec.mjs: edit the spec, then run `pnpm generate`.
 // A colour picker that opens like a flower: pick a petal, then shade it lighter or darker on the arc beside it.
 import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
-import { createBlossomPicker } from '@uiverse/core/blossom-picker'
+import { createBlossomPicker } from '@uispace/core/blossom-picker'
 
 // Vue turns a missing boolean into false; undefined keeps the controller's default.
 const props = withDefaults(defineProps<{ hues?: number[]; pastels?: number[]; selected?: number; shade?: number; closed?: boolean }>(), { closed: undefined })

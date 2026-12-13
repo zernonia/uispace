@@ -1,6 +1,6 @@
 // Caustics: the shifting web of light on the floor of a sunlit pool. The pointer drags a
 // ripple through the water; a press sends a ring outward.
-import { threeEffect, fullscreenShader, type ThreeEffectOptions } from '@uiverse/scenes/three/effect'
+import { threeEffect, fullscreenShader, type ThreeEffectOptions } from '@uispace/scenes/three/effect'
 
 const FRAGMENT = /* glsl */ `
 varying vec2 vUv;

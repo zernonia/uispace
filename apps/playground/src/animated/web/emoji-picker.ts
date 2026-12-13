@@ -5,7 +5,7 @@ import { log } from '../../components/web/log'
 export function mount(root: HTMLElement) {
   defineEmojiPicker()
 
-  const el = document.createElement('uv-emoji-picker') as EmojiPickerElement
+  const el = document.createElement('us-emoji-picker') as EmojiPickerElement
   const apply = () => {
     // no props
   }

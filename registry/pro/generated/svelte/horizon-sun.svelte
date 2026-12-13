@@ -2,7 +2,7 @@
   // Generated from registry/pro/horizon-sun/horizon-sun.spec.mjs: edit the spec, then run `pnpm generate`.
   // A low sun over still water at dusk, its reflection broken into ripples; the sun follows the pointer along the horizon and flares when held.
   import { onMount, untrack, type Snippet } from 'svelte'
-  import { createHorizonSun } from '@uiverse/pro/horizon-sun'
+  import { createHorizonSun } from '@uispace/pro/horizon-sun'
 
   let { colors, speed, children }: {
     colors?: string[]

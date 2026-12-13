@@ -5,7 +5,7 @@ export default defineComponent({
   name: 'BrushAreaChart',
   slug: 'brush-area-chart',
   description: 'A long series with a brush: an overview underneath holds a window you drag, resize or draw to choose the range above, the y axis rescales to what is in view, and bands shade a forecast’s bounds.',
-  controller: { create: 'createBrushAreaChart', from: '@uiverse/core/brush-area-chart', types: ['BrushSeries', 'ChartRow'] },
+  controller: { create: 'createBrushAreaChart', from: '@uispace/core/brush-area-chart', types: ['BrushSeries', 'ChartRow'] },
   props: [
     // Series: id, label, kind ('area' or 'line'), optional color, dashed, and low/high keys for a band.
     { name: 'series', type: 'BrushSeries[]', sync: 'setSeries' },

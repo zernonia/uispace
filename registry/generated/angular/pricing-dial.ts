@@ -3,13 +3,13 @@
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { createPricingDial } from '@uiverse/core/blocks/pricing-dial'
+import { createPricingDial } from '@uispace/core/blocks/pricing-dial'
 import { AngleSlider } from './angle-slider'
 import { ToggleGroup } from './toggle-group'
 import { NumberTicker } from './number-ticker'
 
 @Component({
-  selector: 'uv-pricing-dial',
+  selector: 'us-pricing-dial',
   imports: [NgTemplateOutlet, AngleSlider, ToggleGroup, NumberTicker],
   host: { style: 'display: contents' },
   template: `
@@ -22,13 +22,13 @@ import { NumberTicker } from './number-ticker'
       }
       <div data-slot="pricing-dial-card">
         <div data-slot="pricing-dial-knob">
-          <uv-angle-slider [value]="state().angle" [step]="6" (valueChange)="controller.dial($event.value)"></uv-angle-slider>
+          <us-angle-slider [value]="state().angle" [step]="6" (valueChange)="controller.dial($event.value)"></us-angle-slider>
           <b aria-live="polite">{{ state().seatText }}</b>
         </div>
         <div data-slot="pricing-dial-price">
-          <uv-toggle-group [items]="state().billing" [value]="state().billingValue" (valueChange)="controller.billing($event.value)"></uv-toggle-group>
+          <us-toggle-group [items]="state().billing" [value]="state().billingValue" (valueChange)="controller.billing($event.value)"></us-toggle-group>
           <p>
-            <uv-number-ticker [value]="state().total" [format]="state().format"></uv-number-ticker>
+            <us-number-ticker [value]="state().total" [format]="state().format"></us-number-ticker>
             <small>/month</small>
           </p>
           <small>{{ state().per }}</small>

@@ -1,8 +1,8 @@
 // Generated from registry/loader/loader.spec.mjs: edit the spec, then run `pnpm generate`.
 // A loading indicator in 130-odd styles: dots, bars, rings, spinners, morphing shapes, Apple-style and text loaders. Pure CSS, announced once by its label.
-// <uv-loader>: set `variant`, `label`, `text`, `size` as properties, listen for  (the event's detail).
-import { createLoader, type LoaderVariant } from '@uiverse/core/loader'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-loader>: set `variant`, `label`, `text`, `size` as properties, listen for  (the event's detail).
+import { createLoader, type LoaderVariant } from '@uispace/core/loader'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 
 export class LoaderElement extends HTMLElement {
 
@@ -99,6 +99,6 @@ export class LoaderElement extends HTMLElement {
   }
 }
 
-export function defineLoader(tag = 'uv-loader') {
+export function defineLoader(tag = 'us-loader') {
   if (!customElements.get(tag)) customElements.define(tag, LoaderElement)
 }

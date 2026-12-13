@@ -5,7 +5,7 @@ export default defineComponent({
   slug: 'blog-grid',
   block: 'Blog',
   description: 'Blog posts in a grid with category chips: choosing one lets the other posts go and the rest settle in.',
-  controller: { create: 'createBlogGrid', from: '@uiverse/core/blocks/blog-grid', types: ['Post'] },
+  controller: { create: 'createBlogGrid', from: '@uispace/core/blocks/blog-grid', types: ['Post'] },
   props: [
     { name: 'title', type: 'string', sync: 'setTitle' },
     { name: 'subtitle', type: 'string', sync: 'setSubtitle', optional: true },

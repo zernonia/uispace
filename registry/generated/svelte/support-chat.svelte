@@ -2,7 +2,7 @@
   // Generated from registry/support-chat/support-chat.spec.mjs: edit the spec, then run `pnpm generate`.
   // Support chat: who is online, the conversation, and quick replies that send themselves.
   import { onMount, untrack } from 'svelte'
-  import { createSupportChat, type ChatMessage, type Avatar } from '@uiverse/core/blocks/support-chat'
+  import { createSupportChat, type ChatMessage, type Avatar } from '@uispace/core/blocks/support-chat'
   import AvatarStack from './avatar-stack.svelte'
   import Status from './status.svelte'
   import Chat from './chat.svelte'

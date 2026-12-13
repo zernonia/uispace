@@ -5,7 +5,7 @@ import { featureList } from '../items'
 export function mount(root: HTMLElement) {
   defineFeaturesGrid()
 
-  const el = document.createElement('uv-features-grid') as FeaturesGridElement
+  const el = document.createElement('us-features-grid') as FeaturesGridElement
   const apply = () => {
     el.title = 'Everything moves the way it should'
     el.subtitle = 'Springs, gestures and physics, shared across every framework.'

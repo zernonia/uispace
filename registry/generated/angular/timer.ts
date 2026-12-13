@@ -3,10 +3,10 @@
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { createTimer } from '@uiverse/core/timer'
+import { createTimer } from '@uispace/core/timer'
 
 @Component({
-  selector: 'uv-timer',
+  selector: 'us-timer',
   imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `

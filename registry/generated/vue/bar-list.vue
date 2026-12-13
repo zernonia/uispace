@@ -2,7 +2,7 @@
 // Generated from registry/bar-list/bar-list.spec.mjs: edit the spec, then run `pnpm generate`.
 // Ranked rows (pages, sources, countries) with a bar behind each label: bars grow in one after another and ease to new widths, with a button for the rest.
 import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
-import { createBarList, type BarListItem } from '@uiverse/core/bar-list'
+import { createBarList, type BarListItem } from '@uispace/core/bar-list'
 
 const props = defineProps<{ data: BarListItem[]; limit?: number; valueLabel?: string; format?: Intl.NumberFormatOptions }>()
 

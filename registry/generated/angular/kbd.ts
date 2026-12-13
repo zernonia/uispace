@@ -3,10 +3,10 @@
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { createKbd } from '@uiverse/core/kbd'
+import { createKbd } from '@uispace/core/kbd'
 
 @Component({
-  selector: 'uv-kbd',
+  selector: 'us-kbd',
   imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `

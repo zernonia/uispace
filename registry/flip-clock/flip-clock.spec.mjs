@@ -4,7 +4,7 @@ export default defineComponent({
   name: 'FlipClock',
   slug: 'flip-clock',
   description: 'Split-flap digits for the time (or a countdown); each digit flips down when it changes.',
-  controller: { create: 'createFlipClock', from: '@uiverse/core/flip-clock', types: [] },
+  controller: { create: 'createFlipClock', from: '@uispace/core/flip-clock', types: [] },
   // Count down to this moment (ms since epoch) instead of showing the time.
   props: [{ name: 'to', type: 'number', sync: 'setTo', optional: true }],
   events: [],

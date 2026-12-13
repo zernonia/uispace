@@ -2,7 +2,7 @@
 // Generated from registry/notification-center/notification-center.spec.mjs: edit the spec, then run `pnpm generate`.
 // A notification centre: All and Unread tabs with counts, the list (open marks read, dismiss removes), Mark all read, and preferences.
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
-import { createNotificationCenter, type Notice, type SettingsGroup } from '@uiverse/core/blocks/notification-center'
+import { createNotificationCenter, type Notice, type SettingsGroup } from '@uispace/core/blocks/notification-center'
 import { PillTabs } from './pill-tabs'
 import { NotificationList } from './notification-list'
 import { SettingsList } from './settings-list'

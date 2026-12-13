@@ -8,7 +8,7 @@ import { caseMetrics } from '../items'
   selector: 'demo-case-study',
   imports: [CaseStudy],
   template: `
-    <uv-case-study [company]="'Northwind'" [quote]="'We rebuilt our onboarding with uiverse in a sprint. The motion is what people mention first, and it shipped to our React app and our Vue admin from the same code.'" [author]="'Ada Lovelace'" [byline]="'Head of Product, Northwind'" [metrics]="caseMetrics" [hue]="160" (read)="onRead($event)"></uv-case-study>
+    <us-case-study [company]="'Northwind'" [quote]="'We rebuilt our onboarding with uispace in a sprint. The motion is what people mention first, and it shipped to our React app and our Vue admin from the same code.'" [author]="'Ada Lovelace'" [byline]="'Head of Product, Northwind'" [metrics]="caseMetrics" [hue]="160" (read)="onRead($event)"></us-case-study>
   `,
 })
 export class Example {

@@ -6,7 +6,7 @@ import { Keycaps } from '@registry-pro/angular/keycaps'
   selector: 'demo-keycaps',
   imports: [Keycaps],
   template: `
-    <uv-keycaps><strong class="pro-label">Type something</strong></uv-keycaps>
+    <us-keycaps><strong class="pro-label">Type something</strong></us-keycaps>
   `,
 })
 export class Example {

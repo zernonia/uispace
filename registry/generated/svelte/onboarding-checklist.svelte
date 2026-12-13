@@ -2,7 +2,7 @@
   // Generated from registry/onboarding-checklist/onboarding-checklist.spec.mjs: edit the spec, then run `pnpm generate`.
   // An onboarding checklist: a ring fills as steps are done, the open step shows its detail and action, and finishing everything swaps in a well-done note.
   import { onMount, untrack } from 'svelte'
-  import { createOnboardingChecklist, type OnboardingTask } from '@uiverse/core/onboarding-checklist'
+  import { createOnboardingChecklist, type OnboardingTask } from '@uispace/core/onboarding-checklist'
 
   let { tasks, heading, oncomplete }: {
     tasks: OnboardingTask[]

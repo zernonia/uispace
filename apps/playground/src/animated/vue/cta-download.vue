@@ -9,5 +9,5 @@ const log = useLog()
 </script>
 
 <template>
-  <CtaDownload :heading="'Take uiverse offline'" :subheading="'The desktop app keeps every component, block and template on your machine, with copy-paste code for all six frameworks.'" :app="'uiverse for desktop'" :version="'2.4'" :platforms="platforms" @download="(e) => log(`Downloading for ${e.platform}`)" />
+  <CtaDownload :heading="'Take uispace offline'" :subheading="'The desktop app keeps every component, block and template on your machine, with copy-paste code for all six frameworks.'" :app="'uispace for desktop'" :version="'2.4'" :platforms="platforms" @download="(e) => log(`Downloading for ${e.platform}`)" />
 </template>

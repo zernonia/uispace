@@ -2,7 +2,7 @@
   // Generated from registry/flow-lines/flow-lines.spec.mjs: edit the spec, then run `pnpm generate`.
   // Fine streaks combed along a slowly turning current; the pointer stirs a vortex into the flow.
   import { onMount, untrack, type Snippet } from 'svelte'
-  import { createFlowLines } from '@uiverse/scenes/flow-lines'
+  import { createFlowLines } from '@uispace/scenes/flow-lines'
 
   let { colors, speed, children }: {
     colors?: string[]

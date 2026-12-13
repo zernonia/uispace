@@ -2,7 +2,7 @@
 // Generated from registry/dock/dock.spec.mjs: edit the spec, then run `pnpm generate`.
 // A macOS-style dock: icons swell as the pointer passes and push their neighbours aside; a click bounces.
 import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
-import { createDock, type DockItem } from '@uiverse/core/dock'
+import { createDock, type DockItem } from '@uispace/core/dock'
 
 const props = defineProps<{ items: DockItem[] }>()
 const emit = defineEmits<{ select: [event: { item: DockItem }] }>()

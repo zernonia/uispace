@@ -6,7 +6,7 @@ import { phoneScreens } from '../items'
 export function mount(root: HTMLElement) {
   defineHeroApp()
 
-  const el = document.createElement('uv-hero-app') as HeroAppElement
+  const el = document.createElement('us-hero-app') as HeroAppElement
   const apply = () => {
     el.heading = 'Your money, finally in one place'
     el.subheading = 'Every account, card and goal on one screen, with a nudge before a bill lands. Free for your first year.'

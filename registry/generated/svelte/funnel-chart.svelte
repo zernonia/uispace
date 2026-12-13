@@ -2,7 +2,7 @@
   // Generated from registry/funnel-chart/funnel-chart.spec.mjs: edit the spec, then run `pnpm generate`.
   // Stages as bars as wide as their share of the first, growing out from the centre one after another, with the conversion between each pair.
   import { onMount, untrack } from 'svelte'
-  import { createFunnelChart, type ChartDatum } from '@uiverse/core/funnel-chart'
+  import { createFunnelChart, type ChartDatum } from '@uispace/core/funnel-chart'
 
   let { data, format }: {
     data: ChartDatum[]

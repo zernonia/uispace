@@ -2,7 +2,7 @@
   // Generated from registry/shortcut-list/shortcut-list.spec.mjs: edit the spec, then run `pnpm generate`.
   // A keyboard shortcut sheet in groups, filtered as you type with the matching words marked.
   import { onMount, untrack } from 'svelte'
-  import { createShortcutList, type ShortcutGroup } from '@uiverse/core/shortcut-list'
+  import { createShortcutList, type ShortcutGroup } from '@uispace/core/shortcut-list'
 
   let { groups, placeholder }: {
     groups: ShortcutGroup[]

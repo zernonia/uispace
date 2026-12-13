@@ -2,7 +2,7 @@
 // Columns of cards you drag within and between columns; the others make room with a spring. Space and arrows work too.
 import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
 import type { JSX } from '@solidjs/web'
-import { createKanban, type KanbanColumn, type KanbanCard } from '@uiverse/core/kanban'
+import { createKanban, type KanbanColumn, type KanbanCard } from '@uispace/core/kanban'
 
 export interface KanbanProps {
   columns: KanbanColumn[]

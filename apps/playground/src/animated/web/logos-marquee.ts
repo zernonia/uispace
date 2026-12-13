@@ -5,7 +5,7 @@ import { logoNames } from '../items'
 export function mount(root: HTMLElement) {
   defineLogosMarquee()
 
-  const el = document.createElement('uv-logos-marquee') as LogosMarqueeElement
+  const el = document.createElement('us-logos-marquee') as LogosMarqueeElement
   const apply = () => {
     el.heading = 'Trusted by teams shipping every day'
     el.logos = logoNames

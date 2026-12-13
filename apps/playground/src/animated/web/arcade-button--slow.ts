@@ -4,7 +4,7 @@ import { defineArcadeButton, type ArcadeButtonElement } from '@registry-pro/web/
 export function mount(root: HTMLElement) {
   defineArcadeButton()
 
-  const el = document.createElement('uv-arcade-button') as ArcadeButtonElement
+  const el = document.createElement('us-arcade-button') as ArcadeButtonElement
   el.innerHTML = "<strong class=\"pro-label\">Insert coin</strong>"
   const apply = () => {
     el.speed = 0.3

@@ -7,7 +7,7 @@ import { signupFunnel, signupSources } from '../items'
   selector: 'demo-dashboard-funnel',
   imports: [DashboardFunnel],
   template: `
-    <uv-dashboard-funnel [heading]="'From visit to paid'" [subheading]="'Where people come from, and where they leave.'" [steps]="signupFunnel" [sources]="signupSources"></uv-dashboard-funnel>
+    <us-dashboard-funnel [heading]="'From visit to paid'" [subheading]="'Where people come from, and where they leave.'" [steps]="signupFunnel" [sources]="signupSources"></us-dashboard-funnel>
   `,
 })
 export class Example {

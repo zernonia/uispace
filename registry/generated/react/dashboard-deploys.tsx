@@ -2,7 +2,7 @@
 // Generated from registry/dashboard-deploys/dashboard-deploys.spec.mjs: edit the spec, then run `pnpm generate`.
 // Deploys: run the pipeline, see the commits going out, and watch the result land in the build log.
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
-import { createDashboardDeploys, type Stage, type Commit, type LogLine } from '@uiverse/core/blocks/dashboard-deploys'
+import { createDashboardDeploys, type Stage, type Commit, type LogLine } from '@uispace/core/blocks/dashboard-deploys'
 import { DeployPipeline } from './deploy-pipeline'
 import { CommitList } from './commit-list'
 import { LogViewer } from './log-viewer'

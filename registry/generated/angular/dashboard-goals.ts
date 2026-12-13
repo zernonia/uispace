@@ -3,12 +3,12 @@
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { createDashboardGoals, type GoalItem, type GaugeZone } from '@uiverse/core/blocks/dashboard-goals'
+import { createDashboardGoals, type GoalItem, type GaugeZone } from '@uispace/core/blocks/dashboard-goals'
 import { GaugeChart } from './gauge-chart'
 import { ProgressRing } from './progress-ring'
 
 @Component({
-  selector: 'uv-dashboard-goals',
+  selector: 'us-dashboard-goals',
   imports: [NgTemplateOutlet, GaugeChart, ProgressRing],
   host: { style: 'display: contents' },
   template: `
@@ -22,7 +22,7 @@ import { ProgressRing } from './progress-ring'
       <div data-slot="dashboard-goals-grid">
         <article data-slot="block-panel" data-panel="score">
           <header data-slot="block-panel-head"><h3>{{ state().scoreLabel }}</h3></header>
-          <uv-gauge-chart [value]="state().score" [zones]="state().zones" [label]="state().scoreLabel"></uv-gauge-chart>
+          <us-gauge-chart [value]="state().score" [zones]="state().zones" [label]="state().scoreLabel"></us-gauge-chart>
         </article>
         <article data-slot="block-panel" data-panel="goals">
           <header data-slot="block-panel-head">
@@ -32,7 +32,7 @@ import { ProgressRing } from './progress-ring'
           <ul data-slot="dashboard-goals-list">
             @for (g of state().goals; track g.id) {
               <li [attr.data-met]="g.met ? '' : undefined">
-                <uv-progress-ring [value]="g.percent"></uv-progress-ring>
+                <us-progress-ring [value]="g.percent"></us-progress-ring>
                 <div><b>{{ g.label }}</b><small>{{ g.text }}</small></div>
               </li>
             }

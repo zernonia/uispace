@@ -1,18 +1,18 @@
-import { Navbar } from './components/uiverse/navbar'
-import { HeroCentered } from './components/uiverse/hero-centered'
-import { FeaturesAlternating } from './components/uiverse/features-alternating'
-import { EventsList } from './components/uiverse/events-list'
-import { ReviewsSummary } from './components/uiverse/reviews-summary'
-import { ContactSplit } from './components/uiverse/contact-split'
-import { FooterColumns } from './components/uiverse/footer-columns'
-import { LavaLamp } from './components/uiverse-pro/lava-lamp'
-import { NeonSign } from './components/uiverse-pro/neon-sign'
+import { Navbar } from './components/uispace/navbar'
+import { HeroCentered } from './components/uispace/hero-centered'
+import { FeaturesAlternating } from './components/uispace/features-alternating'
+import { EventsList } from './components/uispace/events-list'
+import { ReviewsSummary } from './components/uispace/reviews-summary'
+import { ContactSplit } from './components/uispace/contact-split'
+import { FooterColumns } from './components/uispace/footer-columns'
+import { LavaLamp } from './components/uispace-pro/lava-lamp'
+import { NeonSign } from './components/uispace-pro/neon-sign'
 import { footer, menu, nav, nights, reviews, ways, theme } from './content'
 
 // Cocktail bar: Lava Lounge, a 1970s cocktail bar: lava lamps glowing behind the hero, drinks and the room, nights to book, reviews and a contact half under a buzzing neon sign.
 export function CocktailBarPage() {
   return (
-    <main data-template="cocktail-bar" data-uv-scheme="dark" style={theme}>
+    <main data-template="cocktail-bar" data-us-scheme="dark" style={theme}>
       <div data-slot="template-section"><Navbar brand={'Lava Lounge'} links={nav} value={'drinks'} cta={'Book a booth'} /></div>
       <div data-slot="template-section" data-backdrop="lava-lamp">
         <LavaLamp speed={0.6} />

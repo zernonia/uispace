@@ -2,7 +2,7 @@
 // Generated from registry/box-plot-chart/box-plot-chart.spec.mjs: edit the spec, then run `pnpm generate`.
 // The spread of each group: quartile boxes open out from the median, whiskers reach the furthest points within range, outliers sit as dots, and the group under the pointer lists its five numbers.
 import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
-import { createBoxPlotChart, type BoxGroup } from '@uiverse/core/box-plot-chart'
+import { createBoxPlotChart, type BoxGroup } from '@uispace/core/box-plot-chart'
 
 const props = defineProps<{ data: BoxGroup[]; label?: string; format?: Intl.NumberFormatOptions }>()
 

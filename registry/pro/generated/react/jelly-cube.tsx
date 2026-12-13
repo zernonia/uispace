@@ -2,7 +2,7 @@
 // Generated from registry/pro/jelly-cube/jelly-cube.spec.mjs: edit the spec, then run `pnpm generate`.
 // A translucent gummy cube that dents where pressed and jiggles back into shape when let go.
 import { useEffect, useRef, useState, type ReactNode } from 'react'
-import { createJellyCube } from '@uiverse/pro/jelly-cube'
+import { createJellyCube } from '@uispace/pro/jelly-cube'
 
 export interface JellyCubeProps {
   colors?: string[]

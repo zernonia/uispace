@@ -1,8 +1,8 @@
 // Generated from registry/prose/prose.spec.mjs: edit the spec, then run `pnpm generate`.
 // Readable typography for rich text you don't control: headings, lists, quotes, code and tables.
-// <uv-prose>: set  as properties, listen for  (the event's detail); children fill the content.
-import { createProse } from '@uiverse/core/prose'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-prose>: set  as properties, listen for  (the event's detail); children fill the content.
+import { createProse } from '@uispace/core/prose'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 
 export class ProseElement extends HTMLElement {
 
@@ -50,6 +50,6 @@ export class ProseElement extends HTMLElement {
   }
 }
 
-export function defineProse(tag = 'uv-prose') {
+export function defineProse(tag = 'us-prose') {
   if (!customElements.get(tag)) customElements.define(tag, ProseElement)
 }

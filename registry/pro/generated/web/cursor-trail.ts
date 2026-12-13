@@ -1,8 +1,8 @@
 // Generated from registry/pro/cursor-trail/cursor-trail.spec.mjs: edit the spec, then run `pnpm generate`.
 // A glowing ribbon of light that follows the pointer and fades behind it.
-// <uv-cursor-trail>: set `color` as properties, listen for  (the event's detail); children fill the content.
-import { createCursorTrail } from '@uiverse/pro/cursor-trail'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-cursor-trail>: set `color` as properties, listen for  (the event's detail); children fill the content.
+import { createCursorTrail } from '@uispace/pro/cursor-trail'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 
 export class CursorTrailElement extends HTMLElement {
 
@@ -65,6 +65,6 @@ export class CursorTrailElement extends HTMLElement {
   }
 }
 
-export function defineCursorTrail(tag = 'uv-cursor-trail') {
+export function defineCursorTrail(tag = 'us-cursor-trail') {
   if (!customElements.get(tag)) customElements.define(tag, CursorTrailElement)
 }

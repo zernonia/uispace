@@ -1,8 +1,8 @@
 // Generated from registry/flow-canvas/flow-canvas.spec.mjs: edit the spec, then run `pnpm generate`.
 // A node editor like React Flow: pan and zoom an infinite canvas, drag and box-select nodes, drag from a handle to connect them, with bezier, step and straight edges, a minimap and controls.
-// <uv-flow-canvas>: set `nodes`, `edges`, `fitView`, `background`, `gap`, `snapToGrid`, `minimap`, `controls`, `connectionType`, `panOnScroll`, `minZoom`, `maxZoom` as properties, listen for "nodeschange", "edgeschange", "connect", "selectionchange" (the event's detail).
-import { createFlowCanvas, type FlowNode, type FlowEdge } from '@uiverse/core/flow-canvas'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-flow-canvas>: set `nodes`, `edges`, `fitView`, `background`, `gap`, `snapToGrid`, `minimap`, `controls`, `connectionType`, `panOnScroll`, `minZoom`, `maxZoom` as properties, listen for "nodeschange", "edgeschange", "connect", "selectionchange" (the event's detail).
+import { createFlowCanvas, type FlowNode, type FlowEdge } from '@uispace/core/flow-canvas'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 
 export class FlowCanvasElement extends HTMLElement {
 
@@ -476,6 +476,6 @@ export class FlowCanvasElement extends HTMLElement {
   }
 }
 
-export function defineFlowCanvas(tag = 'uv-flow-canvas') {
+export function defineFlowCanvas(tag = 'us-flow-canvas') {
   if (!customElements.get(tag)) customElements.define(tag, FlowCanvasElement)
 }

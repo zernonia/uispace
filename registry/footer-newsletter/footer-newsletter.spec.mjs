@@ -5,7 +5,7 @@ export default defineComponent({
   slug: 'footer-newsletter',
   block: 'Footer',
   description: 'A footer led by a newsletter sign-up that shakes on a bad address and thanks you on a good one, then link columns and a back-to-top button.',
-  controller: { create: 'createFooterNewsletter', from: '@uiverse/core/blocks/footer-newsletter', types: ['FooterColumn'] },
+  controller: { create: 'createFooterNewsletter', from: '@uispace/core/blocks/footer-newsletter', types: ['FooterColumn'] },
   props: [
     { name: 'brand', type: 'string', sync: 'setBrand' },
     { name: 'tagline', type: 'string', sync: 'setTagline', optional: true },
@@ -41,5 +41,5 @@ export default defineComponent({
       el('button', { type: 'button', 'data-slot': 'footer-newsletter-top', '@click': 'controller.top()' }, ['Back to top', el('i', { 'aria-hidden': 'true' })]),
     ]),
   ]),
-  demo: { imports: ['newsletterColumns'], props: { brand: "'uiverse'", tagline: "'Motion-first components for every framework.'", columns: 'newsletterColumns', note: "'Made in Kuala Lumpur'" }, events: { subscribe: '`Subscribed ${e.email}`', navigate: '`Go to ${e.label}`' } },
+  demo: { imports: ['newsletterColumns'], props: { brand: "'uispace'", tagline: "'Motion-first components for every framework.'", columns: 'newsletterColumns', note: "'Made in Kuala Lumpur'" }, events: { subscribe: '`Subscribed ${e.email}`', navigate: '`Go to ${e.label}`' } },
 })

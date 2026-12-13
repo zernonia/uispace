@@ -8,7 +8,7 @@ import { stepsList } from '../items'
   imports: [Steps],
   template: `
     <div data-slot="stack">
-      <uv-steps [items]="stepsList.slice(0, 3)" [current]="current()"></uv-steps>
+      <us-steps [items]="stepsList.slice(0, 3)" [current]="current()"></us-steps>
       <div data-slot="controls"><button type="button" (click)="current.set(Math.max(0, current() - 1))">Back</button><button type="button" (click)="current.set(Math.min(2, current() + 1))">Next</button></div>
     </div>
   `,

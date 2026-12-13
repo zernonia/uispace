@@ -6,7 +6,7 @@ import { onboarding } from '../items'
 export function mount(root: HTMLElement) {
   defineOnboardingSetup()
 
-  const el = document.createElement('uv-onboarding-setup') as OnboardingSetupElement
+  const el = document.createElement('us-onboarding-setup') as OnboardingSetupElement
   const apply = () => {
     el.heading = 'Welcome aboard'
     el.subheading = 'A few steps and you are set.'

@@ -5,5 +5,5 @@ import { createView } from './view'
 export type Device = 'iphone' | 'android' | 'browser'
 
 export function createDeviceFrame(options: { device?: Device; url?: string }) {
-  return createView<{ device?: Device; url?: string }>({ device: options.device ?? 'iphone', url: options.url ?? 'uiverse.dev' })
+  return createView<{ device?: Device; url?: string }>({ device: options.device ?? 'iphone', url: options.url ?? 'uispace.dev' })
 }

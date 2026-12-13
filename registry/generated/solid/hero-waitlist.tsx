@@ -2,7 +2,7 @@
 // A waitlist hero: the email field shakes on a bad address and turns into your place in the queue, counted up, beside the people who joined before you.
 import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
 import type { JSX } from '@solidjs/web'
-import { createHeroWaitlist } from '@uiverse/core/blocks/hero-waitlist'
+import { createHeroWaitlist } from '@uispace/core/blocks/hero-waitlist'
 
 export interface HeroWaitlistProps {
   heading: string

@@ -1,19 +1,19 @@
 <script setup lang="ts">
 // API platform: Relay, one API for SMS, WhatsApp, email and push: a search-first developer hero over flowing lines, a mega menu, reasons that open on hover, integrations, the live status page and volume pricing over a constellation.
-import NavbarMega from './components/uiverse/navbar-mega.vue'
-import HeroSearch from './components/uiverse/hero-search.vue'
-import FeaturesList from './components/uiverse/features-list.vue'
-import IntegrationsGrid from './components/uiverse/integrations-grid.vue'
-import StatusPage from './components/uiverse/status-page.vue'
-import PricingSlider from './components/uiverse/pricing-slider.vue'
-import FooterColumns from './components/uiverse/footer-columns.vue'
-import FlowLines from './components/uiverse/flow-lines.vue'
-import Constellation from './components/uiverse/constellation.vue'
+import NavbarMega from './components/uispace/navbar-mega.vue'
+import HeroSearch from './components/uispace/hero-search.vue'
+import FeaturesList from './components/uispace/features-list.vue'
+import IntegrationsGrid from './components/uispace/integrations-grid.vue'
+import StatusPage from './components/uispace/status-page.vue'
+import PricingSlider from './components/uispace/pricing-slider.vue'
+import FooterColumns from './components/uispace/footer-columns.vue'
+import FlowLines from './components/uispace/flow-lines.vue'
+import Constellation from './components/uispace/constellation.vue'
 import { examples, footer, incidents, included, integrations, menus, popular, reasons, services, volume, theme } from './content'
 </script>
 
 <template>
-  <main data-template="api-platform" data-uv-scheme="dark" data-template-look="guides" :style="theme">
+  <main data-template="api-platform" data-us-scheme="dark" data-template-look="guides" :style="theme">
     <div data-slot="template-section"><NavbarMega :brand="'relay'" :menus="menus" :links="['Pricing', 'Status']" :cta="'Get API keys'" /></div>
     <div data-slot="template-section" data-backdrop="flow-lines">
       <FlowLines />

@@ -8,7 +8,7 @@ import { contractTerms } from '../items'
   selector: 'demo-sign-contract',
   imports: [SignContract],
   template: `
-    <uv-sign-contract [heading]="'One signature away'" [subheading]="''" [title]="'Contractor agreement — Northwind'" [terms]="contractTerms" (sign)="onSign($event)"></uv-sign-contract>
+    <us-sign-contract [heading]="'One signature away'" [subheading]="''" [title]="'Contractor agreement — Northwind'" [terms]="contractTerms" (sign)="onSign($event)"></us-sign-contract>
   `,
 })
 export class Example {

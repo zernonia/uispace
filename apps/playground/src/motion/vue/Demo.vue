@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ref, onMounted, onBeforeUnmount, nextTick } from 'vue'
-import { Motion, Presence } from '@uiverse/vue'
-import { createLayoutGroup, type LayoutGroup } from '@uiverse/core/layout'
+import { Motion, Presence } from '@uispace/vue'
+import { createLayoutGroup, type LayoutGroup } from '@uispace/core/layout'
 import { cards, notesFactory, basics, noteMotion } from '../../shared/data'
 const { make: makeNote, initial: initialNotes } = notesFactory()
 

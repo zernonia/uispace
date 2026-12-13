@@ -4,7 +4,7 @@ export default defineComponent({
   name: 'Plasma',
   slug: 'plasma',
   description: 'Interfering sine fields in the theme colours; the pointer adds its own wave source.',
-  controller: { create: 'createPlasma', from: '@uiverse/pro/plasma', types: [] },
+  controller: { create: 'createPlasma', from: '@uispace/pro/plasma', types: [] },
   props: [
     // Up to three CSS colours; default the theme's primary and two partners.
     { name: 'colors', type: 'string[]', sync: 'setColors', optional: true },

@@ -4,7 +4,7 @@ export default defineComponent({
   name: 'GodRays',
   slug: 'god-rays',
   description: 'Shafts of light breaking through a drifting canopy with dust in the beams; the pointer moves the light.',
-  controller: { create: 'createGodRays', from: '@uiverse/pro/god-rays', types: [] },
+  controller: { create: 'createGodRays', from: '@uispace/pro/god-rays', types: [] },
   props: [
     // Up to three CSS colours; default the theme's primary and two partners.
     { name: 'colors', type: 'string[]', sync: 'setColors', optional: true },

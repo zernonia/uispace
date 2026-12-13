@@ -2,7 +2,7 @@
 // A double helix of glossy beads and rungs; the pointer tilts it and holding unwinds it.
 import { createEffect, createSignal, onSettled } from 'solid-js'
 import type { JSX } from '@solidjs/web'
-import { createDnaHelix } from '@uiverse/pro/dna-helix'
+import { createDnaHelix } from '@uispace/pro/dna-helix'
 
 export interface DnaHelixProps {
   colors?: string[]

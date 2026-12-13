@@ -1,12 +1,12 @@
 // Generated from registry/nebula/nebula.spec.mjs: edit the spec, then run `pnpm generate`.
 // Layered clouds of glowing gas over a star field with pointer parallax; holding lights a new star.
-// Content: children of <uv-nebula>
+// Content: children of <us-nebula>
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { createNebula } from '@uiverse/scenes/nebula'
+import { createNebula } from '@uispace/scenes/nebula'
 
 @Component({
-  selector: 'uv-nebula',
+  selector: 'us-nebula',
   imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `

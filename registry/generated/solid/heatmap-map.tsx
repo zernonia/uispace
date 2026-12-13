@@ -2,7 +2,7 @@
 // Where points crowd together, as heat on a street map or a globe: far out they melt into density weighted by value; zoom in and the heat gives way to the points themselves, and a click opens a point’s card.
 import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
 import type { JSX } from '@solidjs/web'
-import { createHeatmapMap, type MapPoint, type LngLat, type MapInstance } from '@uiverse/core/heatmap-map'
+import { createHeatmapMap, type MapPoint, type LngLat, type MapInstance } from '@uispace/core/heatmap-map'
 
 export interface HeatmapMapProps {
   points: MapPoint[]

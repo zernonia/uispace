@@ -1,5 +1,5 @@
 // Sidequest: a level editor's blog and changelog. Replace the posts and releases with yours.
-import type { Release } from '@uiverse/core/blocks/changelog-timeline'
+import type { Release } from '@uispace/core/blocks/changelog-timeline'
 export const nav = [{ id: 'editor', label: 'Editor' }, { id: 'blog', label: 'Blog' }, { id: 'changelog', label: 'Changelog' }, { id: 'discord', label: 'Discord' }]
 
 export const posts = [

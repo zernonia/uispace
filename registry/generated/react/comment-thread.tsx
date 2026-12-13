@@ -2,7 +2,7 @@
 // Generated from registry/comment-thread/comment-thread.spec.mjs: edit the spec, then run `pnpm generate`.
 // A comment thread with avatars, likes that pop and count up, and replies that unfold under their comment.
 import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties } from 'react'
-import { createCommentThread, type ThreadComment } from '@uiverse/core/comment-thread'
+import { createCommentThread, type ThreadComment } from '@uispace/core/comment-thread'
 
 export interface CommentThreadProps {
   comments: ThreadComment[]

@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { createToastStore } from '@uiverse/core/toaster'
+  import { createToastStore } from '@uispace/core/toaster'
   import Toaster from '@registry/svelte/toaster.svelte'
   import { nextToast } from '../items'
 

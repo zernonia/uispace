@@ -2,7 +2,7 @@
 // Generated from registry/dev-incident/dev-incident.spec.mjs: edit the spec, then run `pnpm generate`.
 // An incident in progress: status and stage, responders, and a timeline; Post update moves it on until it is resolved.
 import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
-import { createDevIncident, type Step, type LogLine, type Avatar } from '@uiverse/core/blocks/dev-incident'
+import { createDevIncident, type Step, type LogLine, type Avatar } from '@uispace/core/blocks/dev-incident'
 import Status from './status.vue'
 import AvatarStack from './avatar-stack.vue'
 import Steps from './steps.vue'

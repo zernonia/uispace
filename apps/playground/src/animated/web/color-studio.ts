@@ -6,7 +6,7 @@ import { studioColors } from '../items'
 export function mount(root: HTMLElement) {
   defineColorStudio()
 
-  const el = document.createElement('uv-color-studio') as ColorStudioElement
+  const el = document.createElement('us-color-studio') as ColorStudioElement
   const apply = () => {
     el.heading = 'Colour studio'
     el.subheading = 'Bloom, shade, keep.'

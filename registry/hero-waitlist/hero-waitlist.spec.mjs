@@ -5,7 +5,7 @@ export default defineComponent({
   slug: 'hero-waitlist',
   block: 'Hero',
   description: 'A waitlist hero: the email field shakes on a bad address and turns into your place in the queue, counted up, beside the people who joined before you.',
-  controller: { create: 'createHeroWaitlist', from: '@uiverse/core/blocks/hero-waitlist', types: [] },
+  controller: { create: 'createHeroWaitlist', from: '@uispace/core/blocks/hero-waitlist', types: [] },
   props: [
     { name: 'heading', type: 'string', sync: 'setHeading' },
     { name: 'subheading', type: 'string', sync: 'setSubheading', optional: true },
@@ -40,5 +40,5 @@ export default defineComponent({
       ]),
     ]),
   ]),
-  demo: { imports: ['waitlistFaces'], props: { heading: "'Motion that ships to every framework'", subheading: "'uiverse adds new blocks and templates every month. Join the list for early access and launch pricing.'", badge: "'Templates are coming in January'", count: '2418', avatars: 'waitlistFaces' }, events: { join: '`Joined as #${e.position}`' } },
+  demo: { imports: ['waitlistFaces'], props: { heading: "'Motion that ships to every framework'", subheading: "'uispace adds new blocks and templates every month. Join the list for early access and launch pricing.'", badge: "'Templates are coming in January'", count: '2418', avatars: 'waitlistFaces' }, events: { join: '`Joined as #${e.position}`' } },
 })

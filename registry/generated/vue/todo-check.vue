@@ -2,7 +2,7 @@
 // Generated from registry/todo-check/todo-check.spec.mjs: edit the spec, then run `pnpm generate`.
 // A checklist: ticks draw themselves and a line sweeps through finished items.
 import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
-import { createTodoCheck, type Todo } from '@uiverse/core/todo-check'
+import { createTodoCheck, type Todo } from '@uispace/core/todo-check'
 
 const props = defineProps<{ items: Todo[] }>()
 const emit = defineEmits<{ toggle: [event: { item: Todo; done: boolean }] }>()

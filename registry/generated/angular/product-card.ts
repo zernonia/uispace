@@ -3,10 +3,10 @@
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { createProductCard, type ProductColor } from '@uiverse/core/product-card'
+import { createProductCard, type ProductColor } from '@uispace/core/product-card'
 
 @Component({
-  selector: 'uv-product-card',
+  selector: 'us-product-card',
   imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `

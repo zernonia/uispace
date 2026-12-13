@@ -17,7 +17,7 @@ import { faqs, footer, menus, schedule, speakers, tickets, theme } from '../temp
 
 <template>
   <div data-slot="template-page">
-    <main data-template="conference" data-uv-scheme="dark" :style="theme">
+    <main data-template="conference" data-us-scheme="dark" :style="theme">
       <div data-slot="template-section"><NavbarMega :brand="'ShaderConf'" :menus="menus" :links="['Sponsors', '2026']" :cta="'Get a ticket'" /></div>
       <div data-slot="template-section" data-backdrop="neon-rings">
         <NeonRings />

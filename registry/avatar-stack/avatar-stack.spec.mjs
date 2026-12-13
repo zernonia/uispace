@@ -4,7 +4,7 @@ export default defineComponent({
   name: 'AvatarStack',
   slug: 'avatar-stack',
   description: 'Overlapping avatars that fan out on hover, with a count for the rest.',
-  controller: { create: 'createAvatarStack', from: '@uiverse/core/avatar-stack', types: ['Avatar'] },
+  controller: { create: 'createAvatarStack', from: '@uispace/core/avatar-stack', types: ['Avatar'] },
   props: [
     { name: 'items', type: 'Avatar[]', sync: 'setItems' },
     { name: 'max', type: 'number', sync: 'setMax', optional: true },

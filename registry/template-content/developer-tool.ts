@@ -1,5 +1,5 @@
 // Kiln: preview deployments for every pull request. Replace the brand, the copy and the numbers.
-import type { BentoCard } from '@uiverse/core/blocks/bento-product'
+import type { BentoCard } from '@uispace/core/blocks/bento-product'
 
 export const nav = [{ id: 'docs', label: 'Docs' }, { id: 'pricing', label: 'Pricing' }, { id: 'changelog', label: 'Changelog' }, { id: 'github', label: 'GitHub' }]
 

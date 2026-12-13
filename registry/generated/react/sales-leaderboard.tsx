@@ -2,7 +2,7 @@
 // Generated from registry/sales-leaderboard/sales-leaderboard.spec.mjs: edit the spec, then run `pnpm generate`.
 // A sales leaderboard: reps ranked, a bar chart and the total; switch the period to re-rank.
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
-import { createSalesLeaderboard, type Rep } from '@uiverse/core/blocks/sales-leaderboard'
+import { createSalesLeaderboard, type Rep } from '@uispace/core/blocks/sales-leaderboard'
 import { NumberTicker } from './number-ticker'
 import { PillTabs } from './pill-tabs'
 import { BarChart } from './bar-chart'

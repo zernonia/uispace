@@ -4,7 +4,7 @@ import { defineMagnetic, type MagneticElement } from '@registry/web/magnetic'
 export function mount(root: HTMLElement) {
   defineMagnetic()
 
-  const el = document.createElement('uv-magnetic') as MagneticElement
+  const el = document.createElement('us-magnetic') as MagneticElement
   el.innerHTML = "<button type=\"button\" data-slot=\"button\" data-variant=\"solid\">Hover near me</button>"
   const apply = () => {
     // no props

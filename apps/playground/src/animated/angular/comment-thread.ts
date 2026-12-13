@@ -8,7 +8,7 @@ import { thread } from '../items'
   selector: 'demo-comment-thread',
   imports: [CommentThread],
   template: `
-    <uv-comment-thread [comments]="thread" (like)="onLike($event)"></uv-comment-thread>
+    <us-comment-thread [comments]="thread" (like)="onLike($event)"></us-comment-thread>
   `,
 })
 export class Example {

@@ -8,7 +8,7 @@ import { sidebarGroups } from '../items'
   selector: 'demo-sidebar--settings',
   imports: [Sidebar],
   template: `
-    <uv-sidebar [groups]="sidebarGroups" [value]="'settings'" (valueChange)="onValueChange($event)"></uv-sidebar>
+    <us-sidebar [groups]="sidebarGroups" [value]="'settings'" (valueChange)="onValueChange($event)"></us-sidebar>
   `,
 })
 export class Example {

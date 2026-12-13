@@ -1,8 +1,8 @@
 // Generated from registry/pro/puzzle-cube/puzzle-cube.spec.mjs: edit the spec, then run `pnpm generate`.
 // A 3×3 twisty cube turning one layer at a time on its own; the pointer turns the cube and a click twists faster.
-// <uv-puzzle-cube>: set `colors`, `speed` as properties, listen for  (the event's detail); children fill the content.
-import { createPuzzleCube } from '@uiverse/pro/puzzle-cube'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-puzzle-cube>: set `colors`, `speed` as properties, listen for  (the event's detail); children fill the content.
+import { createPuzzleCube } from '@uispace/pro/puzzle-cube'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 
 export class PuzzleCubeElement extends HTMLElement {
 
@@ -73,6 +73,6 @@ export class PuzzleCubeElement extends HTMLElement {
   }
 }
 
-export function definePuzzleCube(tag = 'uv-puzzle-cube') {
+export function definePuzzleCube(tag = 'us-puzzle-cube') {
   if (!customElements.get(tag)) customElements.define(tag, PuzzleCubeElement)
 }

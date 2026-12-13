@@ -4,7 +4,7 @@ import { defineGlassCubes, type GlassCubesElement } from '@registry-pro/web/glas
 export function mount(root: HTMLElement) {
   defineGlassCubes()
 
-  const el = document.createElement('uv-glass-cubes') as GlassCubesElement
+  const el = document.createElement('us-glass-cubes') as GlassCubesElement
   el.innerHTML = "<strong class=\"pro-label\">Scatter the glass</strong>"
   const apply = () => {
     // no props

@@ -8,8 +8,8 @@ import { sourceLinks } from '../items'
   imports: [Sources],
   template: `
     <div class="demo-scene scene-answer">
-      <p class="scene-text"><b>UI SDK</b> gives every framework the same accessible parts; uiverse adds a theme and motion on top, generated for six frameworks from one spec.</p>
-      <uv-sources [items]="sourceLinks.slice(0, 2)"></uv-sources>
+      <p class="scene-text"><b>UI SDK</b> gives every framework the same accessible parts; uispace adds a theme and motion on top, generated for six frameworks from one spec.</p>
+      <us-sources [items]="sourceLinks.slice(0, 2)"></us-sources>
     </div>
   `,
 })

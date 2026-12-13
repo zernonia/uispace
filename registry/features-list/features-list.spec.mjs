@@ -5,7 +5,7 @@ export default defineComponent({
   slug: 'features-list',
   block: 'Features',
   description: 'A heading beside a numbered list of features; the row under the pointer or focus opens to its detail while the rest close.',
-  controller: { create: 'createFeaturesList', from: '@uiverse/core/blocks/features-list', types: ['ListFeature'] },
+  controller: { create: 'createFeaturesList', from: '@uispace/core/blocks/features-list', types: ['ListFeature'] },
   props: [
     { name: 'heading', type: 'string', sync: 'setHeading' },
     { name: 'subheading', type: 'string', sync: 'setSubheading', optional: true },

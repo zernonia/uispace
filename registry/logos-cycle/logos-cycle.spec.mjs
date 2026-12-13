@@ -5,7 +5,7 @@ export default defineComponent({
   slug: 'logos-cycle',
   block: 'Logos',
   description: 'A wall of customer names where, every few seconds, one tile flips over to a name that wasn’t showing.',
-  controller: { create: 'createLogosCycle', from: '@uiverse/core/blocks/logos-cycle', types: [] },
+  controller: { create: 'createLogosCycle', from: '@uispace/core/blocks/logos-cycle', types: [] },
   props: [
     { name: 'heading', type: 'string', sync: 'setHeading', optional: true },
     { name: 'logos', type: 'string[]', sync: 'setLogos' },

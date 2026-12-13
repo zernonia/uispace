@@ -4,7 +4,7 @@ export default defineComponent({
   name: 'Fireflies',
   slug: 'fireflies',
   description: 'Soft lights drifting and blinking in the dark; they swarm around the pointer and flare while held.',
-  controller: { create: 'createFireflies', from: '@uiverse/scenes/fireflies', types: [] },
+  controller: { create: 'createFireflies', from: '@uispace/scenes/fireflies', types: [] },
   props: [
     // Up to three CSS colours; default the theme's primary and two partners.
     { name: 'colors', type: 'string[]', sync: 'setColors', optional: true },

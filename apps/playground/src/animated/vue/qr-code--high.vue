@@ -3,12 +3,12 @@
 import { ref } from 'vue'
 import QrCode from '@registry/vue/qr-code.vue'
 
-const value = ref('https://uiverse.zernonia.workers.dev')
+const value = ref('https://uispace.dev')
 </script>
 
 <template>
   <div data-slot="stack">
     <QrCode :value="value" :level="'H'" />
-    <div data-slot="controls"><button type="button" @click="value = value.endsWith('/components/') ? 'https://uiverse.zernonia.workers.dev' : 'https://uiverse.zernonia.workers.dev/components/'">Change link</button></div>
+    <div data-slot="controls"><button type="button" @click="value = value.endsWith('/components/') ? 'https://uispace.dev' : 'https://uispace.dev/components/'">Change link</button></div>
   </div>
 </template>

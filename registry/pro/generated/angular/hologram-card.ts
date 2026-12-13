@@ -1,12 +1,12 @@
 // Generated from registry/pro/hologram-card/hologram-card.spec.mjs: edit the spec, then run `pnpm generate`.
 // A floating holographic card with foil, scanlines and glitches; it tilts toward the pointer.
-// Content: children of <uv-hologram-card>
+// Content: children of <us-hologram-card>
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { createHologramCard } from '@uiverse/pro/hologram-card'
+import { createHologramCard } from '@uispace/pro/hologram-card'
 
 @Component({
-  selector: 'uv-hologram-card',
+  selector: 'us-hologram-card',
   imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `

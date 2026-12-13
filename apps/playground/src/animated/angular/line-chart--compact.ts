@@ -10,7 +10,7 @@ import { visitors, shuffle } from '../items'
     <div class="demo-scene scene-chart">
       <div class="scene-chart-head"><span><small>Daily visitors</small><b>3,214</b></span><em class="scene-delta">↑ 4.6%</em><span class="scene-range">This week</span></div>
       <div data-slot="stack">
-        <uv-line-chart [data]="data()" [format]="{ notation: 'compact' }"></uv-line-chart>
+        <us-line-chart [data]="data()" [format]="{ notation: 'compact' }"></us-line-chart>
         <div data-slot="controls"><button type="button" (click)="data.set(shuffle(data()))">New data</button></div>
       </div>
     </div>

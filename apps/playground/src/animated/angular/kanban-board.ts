@@ -8,7 +8,7 @@ import { kanbanColumns, boardPeople } from '../items'
   selector: 'demo-kanban-board',
   imports: [KanbanBoard],
   template: `
-    <uv-kanban-board [heading]="'Sprint 14'" [subheading]="'Drag cards between columns.'" [columns]="kanbanColumns" [people]="boardPeople" (move)="onMove($event)"></uv-kanban-board>
+    <us-kanban-board [heading]="'Sprint 14'" [subheading]="'Drag cards between columns.'" [columns]="kanbanColumns" [people]="boardPeople" (move)="onMove($event)"></us-kanban-board>
   `,
 })
 export class Example {

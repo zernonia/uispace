@@ -2,7 +2,7 @@
 // Generated from registry/pro/liquid-chrome/liquid-chrome.spec.mjs: edit the spec, then run `pnpm generate`.
 // A molten chrome surface reflecting the theme colours; the pointer dents it, holding ripples it.
 import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
-import { createLiquidChrome } from '@uiverse/pro/liquid-chrome'
+import { createLiquidChrome } from '@uispace/pro/liquid-chrome'
 
 const props = defineProps<{ colors?: string[]; speed?: number }>()
 defineSlots<{ default?(props: {  }): unknown }>()

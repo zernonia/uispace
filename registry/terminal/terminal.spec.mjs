@@ -4,7 +4,7 @@ export default defineComponent({
   name: 'Terminal',
   slug: 'terminal',
   description: 'A terminal window that types out commands and prints their output line by line, with a blinking cursor.',
-  controller: { create: 'createTerminal', from: '@uiverse/core/terminal', types: ['TerminalLine'] },
+  controller: { create: 'createTerminal', from: '@uispace/core/terminal', types: ['TerminalLine'] },
   props: [
     { name: 'lines', type: 'TerminalLine[]', sync: 'setLines' },
     { name: 'heading', type: 'string', sync: 'setHeading', optional: true },
@@ -24,5 +24,5 @@ export default defineComponent({
       when('state.done', el('div', { 'data-slot': 'terminal-line', 'data-kind': 'command', 'data-typing': '' })),
     ]),
   ]),
-  demo: { imports: ['terminalLines'], props: { lines: 'terminalLines', heading: "'zsh — uiverse'" } },
+  demo: { imports: ['terminalLines'], props: { lines: 'terminalLines', heading: "'zsh — uispace'" } },
 })

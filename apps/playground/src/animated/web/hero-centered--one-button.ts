@@ -5,7 +5,7 @@ import { log } from '../../components/web/log'
 export function mount(root: HTMLElement) {
   defineHeroCentered()
 
-  const el = document.createElement('uv-hero-centered') as HeroCenteredElement
+  const el = document.createElement('us-hero-centered') as HeroCenteredElement
   const apply = () => {
     el.title = 'Motion that feels native, in every framework'
     el.subtitle = 'One behaviour core and generated adapters for React, Vue, Svelte, Solid, Angular and Web Components.'

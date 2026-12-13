@@ -3,10 +3,10 @@
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { createResourceLibrary, type Resource } from '@uiverse/core/blocks/resource-library'
+import { createResourceLibrary, type Resource } from '@uispace/core/blocks/resource-library'
 
 @Component({
-  selector: 'uv-resource-library',
+  selector: 'us-resource-library',
   imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `

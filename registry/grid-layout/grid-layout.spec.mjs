@@ -4,7 +4,7 @@ export default defineComponent({
   name: 'GridLayout',
   slug: 'grid-layout',
   description: 'Draggable, resizable tiles on a column grid after react-grid-layout: a placeholder shows where a tile lands, others move aside and float up, and the tile springs into place.',
-  controller: { create: 'createGridLayout', from: '@uiverse/core/grid-layout', types: ['GridItem'] },
+  controller: { create: 'createGridLayout', from: '@uispace/core/grid-layout', types: ['GridItem'] },
   props: [
     // Items: id, x, y, w, h (in grid cells), title, and optional description, value, color, minW, minH, maxW, maxH, static.
     { name: 'items', type: 'GridItem[]', sync: 'setItems' },

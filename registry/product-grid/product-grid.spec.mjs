@@ -5,7 +5,7 @@ export default defineComponent({
   slug: 'product-grid',
   block: 'Commerce',
   description: 'A shop grid with category chips and a sort; cards lift with a quick-add sliding up and a heart to save, and settle into place when sorted.',
-  controller: { create: 'createProductGrid', from: '@uiverse/core/blocks/product-grid', types: ['ShopItem'] },
+  controller: { create: 'createProductGrid', from: '@uispace/core/blocks/product-grid', types: ['ShopItem'] },
   props: [
     { name: 'heading', type: 'string', sync: 'setHeading' },
     { name: 'subheading', type: 'string', sync: 'setSubheading', optional: true },

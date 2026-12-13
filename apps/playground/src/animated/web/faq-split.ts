@@ -5,7 +5,7 @@ import { faqs } from '../items'
 export function mount(root: HTMLElement) {
   defineFaqSplit()
 
-  const el = document.createElement('uv-faq-split') as FaqSplitElement
+  const el = document.createElement('us-faq-split') as FaqSplitElement
   const apply = () => {
     el.title = 'Questions, answered'
     el.subtitle = 'Can’t find what you need? Write to us and a person will reply.'

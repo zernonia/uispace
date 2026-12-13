@@ -125,7 +125,7 @@ for (const fw of FRAMEWORKS) {
     await wait(300)
     assert.match(await textOf('#hero-waitlist [data-slot=hero-waitlist-error]'), /email/i, 'a bad address is refused')
     await tap('#hero-waitlist input[type=email]')
-    await p.keyboard.type('@uiverse.dev')
+    await p.keyboard.type('@uispace.dev')
     await tap('#hero-waitlist [data-slot=hero-waitlist-form] [data-slot=button]')
     await wait(1400)
     assert.match(await textOf('#hero-waitlist [data-slot=hero-waitlist-place] b'), /#2,419/, 'you get the next place in line')
@@ -155,7 +155,7 @@ for (const fw of FRAMEWORKS) {
 
     await visit('case-study')
     await wait(2400)
-    assert.equal(await p.$eval('#case-study [data-slot=case-study-metric] dd b', (e) => getComputedStyle(e).getPropertyValue('--uv-count').trim()), '38', 'the figure counts up to its value')
+    assert.equal(await p.$eval('#case-study [data-slot=case-study-metric] dd b', (e) => getComputedStyle(e).getPropertyValue('--us-count').trim()), '38', 'the figure counts up to its value')
 
     await visit('reviews-summary')
     const all = await count('#reviews-summary [data-slot=reviews-summary-review]')

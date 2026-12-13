@@ -2,7 +2,7 @@
 // Generated from registry/galaxy/galaxy.spec.mjs: edit the spec, then run `pnpm generate`.
 // A spiral galaxy of glowing stars, inner ones orbiting faster; the pointer tilts the disc.
 import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
-import { createGalaxy } from '@uiverse/scenes/galaxy'
+import { createGalaxy } from '@uispace/scenes/galaxy'
 
 const props = defineProps<{ colors?: string[]; speed?: number }>()
 defineSlots<{ default?(props: {  }): unknown }>()

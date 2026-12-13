@@ -5,7 +5,7 @@ import { browsers, shuffle, devices } from '../items'
 export function mount(root: HTMLElement) {
   definePieChart()
   let data = devices
-  const el = document.createElement('uv-pie-chart') as PieChartElement
+  const el = document.createElement('us-pie-chart') as PieChartElement
   const apply = () => {
     el.data = data
   }

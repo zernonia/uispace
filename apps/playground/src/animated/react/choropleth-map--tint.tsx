@@ -10,7 +10,7 @@ export function Example() {
     <div className="demo-scene scene-map">
       <div className="scene-chart-head"><span><small>Life expectancy at birth</small><b>73.4 years</b></span><span className="scene-range">Tinted</span></div>
       <div data-slot="stack">
-        <ChoroplethMap geo={worldAtlas} data={data} label={'Years'} format={wholeNumber} tint={'var(--uv-chart-5)'} />
+        <ChoroplethMap geo={worldAtlas} data={data} label={'Years'} format={wholeNumber} tint={'var(--us-chart-5)'} />
         <div data-slot="controls"><button type="button" onClick={() => setData(data[0].value === lifeExpectancy[0].value ? lifeExpectancyLater : lifeExpectancy)}>New data</button></div>
       </div>
     </div>

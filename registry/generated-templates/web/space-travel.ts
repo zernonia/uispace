@@ -1,14 +1,14 @@
-import { defineNavbarMega } from './components/uiverse/navbar-mega'
-import { defineHeroCentered } from './components/uiverse/hero-centered'
-import { defineStatsCounters } from './components/uiverse/stats-counters'
-import { defineFeaturesAlternating } from './components/uiverse/features-alternating'
-import { defineEventsList } from './components/uiverse/events-list'
-import { defineTestimonialsCarousel } from './components/uiverse/testimonials-carousel'
-import { definePricingCompare } from './components/uiverse/pricing-compare'
-import { defineCtaCountdown } from './components/uiverse/cta-countdown'
-import { defineFooterColumns } from './components/uiverse/footer-columns'
-import { defineBlackHole } from './components/uiverse-pro/black-hole'
-import { defineStarfield } from './components/uiverse/starfield'
+import { defineNavbarMega } from './components/uispace/navbar-mega'
+import { defineHeroCentered } from './components/uispace/hero-centered'
+import { defineStatsCounters } from './components/uispace/stats-counters'
+import { defineFeaturesAlternating } from './components/uispace/features-alternating'
+import { defineEventsList } from './components/uispace/events-list'
+import { defineTestimonialsCarousel } from './components/uispace/testimonials-carousel'
+import { definePricingCompare } from './components/uispace/pricing-compare'
+import { defineCtaCountdown } from './components/uispace/cta-countdown'
+import { defineFooterColumns } from './components/uispace/footer-columns'
+import { defineBlackHole } from './components/uispace-pro/black-hole'
+import { defineStarfield } from './components/uispace/starfield'
 import { compare, footer, journey, launches, menus, numbers, tiers, voices, themeStyle } from './content'
 
 // Space travel: Orbital, seats to space: a black-hole hero with lensed light, launch numbers that count up, the journey in three acts, launch dates with seats running out, tickets compared and a countdown under the stars.
@@ -26,7 +26,7 @@ const section = (el: HTMLElement, scene?: HTMLElement, name?: string) => {
 export function mountSpaceTravelPage(root: HTMLElement) {
   const main = document.createElement('main')
   main.dataset.template = 'space-travel'
-  main.dataset.uvScheme = 'dark'
+  main.dataset.usScheme = 'dark'
   main.setAttribute('style', themeStyle)
   defineNavbarMega()
   defineHeroCentered()
@@ -39,45 +39,45 @@ export function mountSpaceTravelPage(root: HTMLElement) {
   defineFooterColumns()
   defineBlackHole()
   defineStarfield()
-  const b0 = document.createElement('uv-navbar-mega')
+  const b0 = document.createElement('us-navbar-mega')
   Object.assign(b0, { brand: 'ORBITAL' })
   Object.assign(b0, { menus: menus })
   Object.assign(b0, { links: ['Safety', 'Crew'] })
   Object.assign(b0, { cta: 'Reserve a seat' })
-  const b1 = document.createElement('uv-hero-centered')
+  const b1 = document.createElement('us-hero-centered')
   Object.assign(b1, { badge: 'Flight 31 boards in January' })
   Object.assign(b1, { title: 'The view is worth the training' })
   Object.assign(b1, { subtitle: 'Eleven minutes, three days or a week in orbit. Six weeks of training, a window seat and a crew who have flown it before.' })
   Object.assign(b1, { primary: 'Reserve a seat' })
   Object.assign(b1, { secondary: 'Watch flight 30' })
-  const s1 = document.createElement('uv-black-hole')
+  const s1 = document.createElement('us-black-hole')
   Object.assign(s1, { speed: 0.6 })
-  const b2 = document.createElement('uv-stats-counters')
+  const b2 = document.createElement('us-stats-counters')
   Object.assign(b2, { heading: 'Flown, and home safe' })
   Object.assign(b2, { subtitle: 'Every number since our first flight in 2024.' })
   Object.assign(b2, { items: numbers })
-  const b3 = document.createElement('uv-features-alternating')
+  const b3 = document.createElement('us-features-alternating')
   Object.assign(b3, { heading: 'Your flight, start to splashdown' })
   Object.assign(b3, { items: journey })
-  const b4 = document.createElement('uv-events-list')
+  const b4 = document.createElement('us-events-list')
   Object.assign(b4, { heading: 'Next launches' })
   Object.assign(b4, { subheading: 'Seats are released three months out. Some go fast.' })
   Object.assign(b4, { events: launches })
-  const b5 = document.createElement('uv-testimonials-carousel')
+  const b5 = document.createElement('us-testimonials-carousel')
   Object.assign(b5, { heading: 'From the window seat' })
   Object.assign(b5, { items: voices })
-  const b6 = document.createElement('uv-pricing-compare')
+  const b6 = document.createElement('us-pricing-compare')
   Object.assign(b6, { title: 'Choose your trip' })
   Object.assign(b6, { plans: tiers })
   Object.assign(b6, { rows: compare })
-  const b7 = document.createElement('uv-cta-countdown')
+  const b7 = document.createElement('us-cta-countdown')
   Object.assign(b7, { title: 'Flight 31 lifts off in' })
   Object.assign(b7, { subtitle: 'Watch it live from the pad, or from the window.' })
   Object.assign(b7, { until: Date.now() + 3 * 864e5 + 5 * 36e5 + 17 * 6e4 })
   Object.assign(b7, { button: 'Get a reminder' })
-  const s7 = document.createElement('uv-starfield')
+  const s7 = document.createElement('us-starfield')
 
-  const b8 = document.createElement('uv-footer-columns')
+  const b8 = document.createElement('us-footer-columns')
   Object.assign(b8, { brand: 'ORBITAL' })
   Object.assign(b8, { tagline: 'Seats to space, with a window.' })
   Object.assign(b8, { columns: footer })

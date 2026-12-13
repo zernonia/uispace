@@ -6,7 +6,7 @@ import { reactions } from '../items'
 export function mount(root: HTMLElement) {
   defineReactionBar()
 
-  const el = document.createElement('uv-reaction-bar') as ReactionBarElement
+  const el = document.createElement('us-reaction-bar') as ReactionBarElement
   const apply = () => {
     el.reactions = []
   }

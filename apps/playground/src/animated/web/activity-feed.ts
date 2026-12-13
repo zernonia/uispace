@@ -6,7 +6,7 @@ import { feedItems } from '../items'
 export function mount(root: HTMLElement) {
   defineActivityFeed()
 
-  const el = document.createElement('uv-activity-feed') as ActivityFeedElement
+  const el = document.createElement('us-activity-feed') as ActivityFeedElement
   const apply = () => {
     el.heading = 'What’s happening'
     el.subheading = 'Across your workspace.'

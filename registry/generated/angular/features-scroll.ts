@@ -3,10 +3,10 @@
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { createFeaturesScroll, type ScrollFeature } from '@uiverse/core/blocks/features-scroll'
+import { createFeaturesScroll, type ScrollFeature } from '@uispace/core/blocks/features-scroll'
 
 @Component({
-  selector: 'uv-features-scroll',
+  selector: 'us-features-scroll',
   imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `

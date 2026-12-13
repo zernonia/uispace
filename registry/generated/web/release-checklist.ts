@@ -1,8 +1,8 @@
 // Generated from registry/release-checklist/release-checklist.spec.mjs: edit the spec, then run `pnpm generate`.
 // A release checklist: tick the steps, and Release opens up once every one is done.
-// <uv-release-checklist>: set `heading`, `subheading`, `version`, `items`, `last` as properties, listen for "release" (the event's detail).
-import { createReleaseChecklist, type Todo } from '@uiverse/core/blocks/release-checklist'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-release-checklist>: set `heading`, `subheading`, `version`, `items`, `last` as properties, listen for "release" (the event's detail).
+import { createReleaseChecklist, type Todo } from '@uispace/core/blocks/release-checklist'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 import { defineProgressRing } from './progress-ring'
 import { defineRelativeTime } from './relative-time'
 import { defineTodoCheck } from './todo-check'
@@ -90,7 +90,7 @@ export class ReleaseChecklistElement extends HTMLElement {
     const n7 = document.createElement('div')
     n7.setAttribute('data-slot', "release-checklist-card")
     const n8 = document.createElement('header')
-    const n9 = document.createElement('uv-progress-ring') as any
+    const n9 = document.createElement('us-progress-ring') as any
     n8.append(n9)
     const n10 = document.createElement('div')
     const n11 = document.createElement('b')
@@ -108,11 +108,11 @@ export class ReleaseChecklistElement extends HTMLElement {
     n15.append(n16)
     const n17 = document.createTextNode(" ")
     n15.append(n17)
-    const n18 = document.createElement('uv-relative-time') as any
+    const n18 = document.createElement('us-relative-time') as any
     n15.append(n18)
     n8.append(n15)
     n7.append(n8)
-    const n19 = document.createElement('uv-todo-check') as any
+    const n19 = document.createElement('us-todo-check') as any
     n19.addEventListener('toggle', (ev: Event) => { const $event = (ev as CustomEvent).detail; controller.toggle($event.item.id, $event.done) })
     n7.append(n19)
     const n20 = document.createElement('button')
@@ -150,6 +150,6 @@ export class ReleaseChecklistElement extends HTMLElement {
   }
 }
 
-export function defineReleaseChecklist(tag = 'uv-release-checklist') {
+export function defineReleaseChecklist(tag = 'us-release-checklist') {
   if (!customElements.get(tag)) customElements.define(tag, ReleaseChecklistElement)
 }

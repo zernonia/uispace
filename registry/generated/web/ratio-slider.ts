@@ -1,8 +1,8 @@
 // Generated from registry/ratio-slider/ratio-slider.spec.mjs: edit the spec, then run `pnpm generate`.
 // One bar split in two: drag the divider, press the bar or use the arrow keys to set the ratio; labels step off the bar when their side gets narrow.
-// <uv-ratio-slider>: set `value`, `leftLabel`, `rightLabel`, `step`, `disabled`, `sound` as properties, listen for "change" (the event's detail).
-import { createRatioSlider } from '@uiverse/core/ratio-slider'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-ratio-slider>: set `value`, `leftLabel`, `rightLabel`, `step`, `disabled`, `sound` as properties, listen for "change" (the event's detail).
+import { createRatioSlider } from '@uispace/core/ratio-slider'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 
 export class RatioSliderElement extends HTMLElement {
 
@@ -140,6 +140,6 @@ export class RatioSliderElement extends HTMLElement {
   }
 }
 
-export function defineRatioSlider(tag = 'uv-ratio-slider') {
+export function defineRatioSlider(tag = 'us-ratio-slider') {
   if (!customElements.get(tag)) customElements.define(tag, RatioSliderElement)
 }

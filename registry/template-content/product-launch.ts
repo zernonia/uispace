@@ -1,5 +1,5 @@
 // Halo 2.0: a calendar app's launch. Replace the brand, the copy and the dates.
-import type { ShowcaseItem } from '@uiverse/core/blocks/features-showcase'
+import type { ShowcaseItem } from '@uispace/core/blocks/features-showcase'
 
 export const nav = [{ id: 'whats-new', label: 'What’s new' }, { id: 'download', label: 'Download' }, { id: 'teams', label: 'For teams' }]
 

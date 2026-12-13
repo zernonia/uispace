@@ -8,7 +8,7 @@ export default defineComponent({
   slug: 'roadmap-vote',
   block: 'Product',
   description: 'A roadmap you rank: drag features into your order, see where each stands, and save your vote.',
-  controller: { create: 'createRoadmapVote', from: '@uiverse/core/blocks/roadmap-vote', types: ['SortableItem', 'Step'] },
+  controller: { create: 'createRoadmapVote', from: '@uispace/core/blocks/roadmap-vote', types: ['SortableItem', 'Step'] },
   props: [
     { name: 'heading', type: 'string', sync: 'setHeading', optional: true },
     { name: 'subheading', type: 'string', sync: 'setSubheading', optional: true },

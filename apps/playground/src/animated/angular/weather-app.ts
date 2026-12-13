@@ -17,20 +17,20 @@ import { footer, platforms, reviews, screens, story, themeStyle } from '../templ
   imports: [Navbar, HeroApp, FeaturesScroll, ReviewsSummary, PricingSingle, CtaDownload, FooterNewsletter, RainGlass, BirdFlock],
   template: `
     <div data-slot="template-page">
-      <main data-template="weather-app" data-uv-scheme="dark" [attr.style]="themeStyle">
-        <div data-slot="template-section"><uv-navbar [brand]="'Nimbus'" [links]="[{ id: 'app', label: 'App' }, { id: 'plus', label: 'Nimbus+' }, { id: 'data', label: 'Our data' }]" [value]="'app'" [cta]="'Get Nimbus'"></uv-navbar></div>
+      <main data-template="weather-app" data-us-scheme="dark" [attr.style]="themeStyle">
+        <div data-slot="template-section"><us-navbar [brand]="'Nimbus'" [links]="[{ id: 'app', label: 'App' }, { id: 'plus', label: 'Nimbus+' }, { id: 'data', label: 'Our data' }]" [value]="'app'" [cta]="'Get Nimbus'"></us-navbar></div>
         <div data-slot="template-section" data-backdrop="rain-glass">
-          <uv-rain-glass></uv-rain-glass>
-          <uv-hero-app [heading]="'Know when to take the umbrella'" [subheading]="'Rain to the minute, and what to wear in plain words. Nimbus blends radar from four agencies, so it is right more often than the sky.'" [screens]="screens" [rating]="'4.8 from 96,000 ratings'"></uv-hero-app>
+          <us-rain-glass></us-rain-glass>
+          <us-hero-app [heading]="'Know when to take the umbrella'" [subheading]="'Rain to the minute, and what to wear in plain words. Nimbus blends radar from four agencies, so it is right more often than the sky.'" [screens]="screens" [rating]="'4.8 from 96,000 ratings'"></us-hero-app>
         </div>
-        <div data-slot="template-section"><uv-features-scroll [heading]="'Weather, translated'" [subheading]="'Scroll for the three things Nimbus does differently.'" [items]="story"></uv-features-scroll></div>
-        <div data-slot="template-section"><uv-reviews-summary [reviews]="reviews" [heading]="'Dry, happy people'"></uv-reviews-summary></div>
-        <div data-slot="template-section"><uv-pricing-single [plan]="'Nimbus+'" [text]="'Minute-by-minute rain, plans that move with the weather and no ads. Share with your family.'" [monthly]="3" [yearly]="2" [features]="['Minute rain alerts', 'Plan around rain', 'No ads', 'Family sharing', 'Widgets']" [minSeats]="1"></uv-pricing-single></div>
+        <div data-slot="template-section"><us-features-scroll [heading]="'Weather, translated'" [subheading]="'Scroll for the three things Nimbus does differently.'" [items]="story"></us-features-scroll></div>
+        <div data-slot="template-section"><us-reviews-summary [reviews]="reviews" [heading]="'Dry, happy people'"></us-reviews-summary></div>
+        <div data-slot="template-section"><us-pricing-single [plan]="'Nimbus+'" [text]="'Minute-by-minute rain, plans that move with the weather and no ads. Share with your family.'" [monthly]="3" [yearly]="2" [features]="['Minute rain alerts', 'Plan around rain', 'No ads', 'Family sharing', 'Widgets']" [minSeats]="1"></us-pricing-single></div>
         <div data-slot="template-section" data-backdrop="bird-flock">
-          <uv-bird-flock></uv-bird-flock>
-          <uv-cta-download [heading]="'Free, with no ads for a month'" [subheading]="'Then free forever, or Nimbus+ for the good stuff.'" [app]="'Nimbus'" [version]="'7.1'" [platforms]="platforms"></uv-cta-download>
+          <us-bird-flock></us-bird-flock>
+          <us-cta-download [heading]="'Free, with no ads for a month'" [subheading]="'Then free forever, or Nimbus+ for the good stuff.'" [app]="'Nimbus'" [version]="'7.1'" [platforms]="platforms"></us-cta-download>
         </div>
-        <div data-slot="template-section"><uv-footer-newsletter [brand]="'Nimbus'" [tagline]="'Weather, translated.'" [columns]="footer" [note]="'Made in Edinburgh, where it rains'"></uv-footer-newsletter></div>
+        <div data-slot="template-section"><us-footer-newsletter [brand]="'Nimbus'" [tagline]="'Weather, translated.'" [columns]="footer" [note]="'Made in Edinburgh, where it rains'"></us-footer-newsletter></div>
       </main>
     </div>
   `,

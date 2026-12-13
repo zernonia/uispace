@@ -2,7 +2,7 @@
 // Generated from registry/notification-list/notification-list.spec.mjs: edit the spec, then run `pnpm generate`.
 // Notifications with unread dots that shrink away as they are read, one at a time or all at once, and items that fold out when dismissed.
 import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
-import { createNotificationList, type Notice } from '@uiverse/core/notification-list'
+import { createNotificationList, type Notice } from '@uispace/core/notification-list'
 
 const props = defineProps<{ items: Notice[]; heading?: string }>()
 const emit = defineEmits<{ open: [event: { id: string }]; dismiss: [event: { id: string }] }>()

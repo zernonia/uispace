@@ -1,8 +1,8 @@
 // Generated from registry/features-grid/features-grid.spec.mjs: edit the spec, then run `pnpm generate`.
 // A grid of feature cards with icons; a soft light follows the pointer across them, lighting each border as it passes.
-// <uv-features-grid>: set `title`, `subtitle`, `items` as properties, listen for  (the event's detail).
-import { createFeaturesGrid, type Feature } from '@uiverse/core/blocks/features-grid'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-features-grid>: set `title`, `subtitle`, `items` as properties, listen for  (the event's detail).
+import { createFeaturesGrid, type Feature } from '@uispace/core/blocks/features-grid'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 
 export class FeaturesGridElement extends HTMLElement {
 
@@ -110,6 +110,6 @@ export class FeaturesGridElement extends HTMLElement {
   }
 }
 
-export function defineFeaturesGrid(tag = 'uv-features-grid') {
+export function defineFeaturesGrid(tag = 'us-features-grid') {
   if (!customElements.get(tag)) customElements.define(tag, FeaturesGridElement)
 }

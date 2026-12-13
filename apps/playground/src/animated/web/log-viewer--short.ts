@@ -5,7 +5,7 @@ import { logLines, moreLog } from '../items'
 export function mount(root: HTMLElement) {
   defineLogViewer()
   let lines = logLines.slice(0, 2)
-  const el = document.createElement('uv-log-viewer') as LogViewerElement
+  const el = document.createElement('us-log-viewer') as LogViewerElement
   const apply = () => {
     el.lines = lines
     el.heading = 'deploy · api'

@@ -2,7 +2,7 @@
 // An endless wireframe landscape rolling toward a striped sun; the pointer steers, holding speeds up.
 import { createEffect, createSignal, onSettled } from 'solid-js'
 import type { JSX } from '@solidjs/web'
-import { createSynthTerrain } from '@uiverse/pro/synth-terrain'
+import { createSynthTerrain } from '@uispace/pro/synth-terrain'
 
 export interface SynthTerrainProps {
   colors?: string[]

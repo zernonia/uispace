@@ -1,8 +1,8 @@
 // Generated from registry/pro/keycaps/keycaps.spec.mjs: edit the spec, then run `pnpm generate`.
 // A slice of a mechanical keyboard whose keys sink under the pointer and spring back with glowing legends; a click ripples keypresses across it.
-// <uv-keycaps>: set `colors`, `speed` as properties, listen for  (the event's detail); children fill the content.
-import { createKeycaps } from '@uiverse/pro/keycaps'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-keycaps>: set `colors`, `speed` as properties, listen for  (the event's detail); children fill the content.
+import { createKeycaps } from '@uispace/pro/keycaps'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 
 export class KeycapsElement extends HTMLElement {
 
@@ -73,6 +73,6 @@ export class KeycapsElement extends HTMLElement {
   }
 }
 
-export function defineKeycaps(tag = 'uv-keycaps') {
+export function defineKeycaps(tag = 'us-keycaps') {
   if (!customElements.get(tag)) customElements.define(tag, KeycapsElement)
 }

@@ -1,12 +1,12 @@
 // Generated from registry/pro/kaleidoscope/kaleidoscope.spec.mjs: edit the spec, then run `pnpm generate`.
 // A pattern folded into mirrored wedges, always turning; the pointer zooms and turns, holding adds wedges.
-// Content: children of <uv-kaleidoscope>
+// Content: children of <us-kaleidoscope>
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { createKaleidoscope } from '@uiverse/pro/kaleidoscope'
+import { createKaleidoscope } from '@uispace/pro/kaleidoscope'
 
 @Component({
-  selector: 'uv-kaleidoscope',
+  selector: 'us-kaleidoscope',
   imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `

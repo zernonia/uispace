@@ -15,7 +15,7 @@
 </script>
 
 <div data-slot="template-page">
-  <main data-template="biotech" data-uv-scheme="light" style={themeStyle}>
+  <main data-template="biotech" data-us-scheme="light" style={themeStyle}>
     <div data-slot="template-section"><Navbar brand={'Helixa'} links={nav} value={'science'} cta={'For patients'} /></div>
     <div data-slot="template-section" data-backdrop="dna-helix">
       <DnaHelix speed={0.5} />

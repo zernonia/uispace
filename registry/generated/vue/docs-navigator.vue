@@ -2,7 +2,7 @@
 // Generated from registry/docs-navigator/docs-navigator.spec.mjs: edit the spec, then run `pnpm generate`.
 // Docs: the sidebar picks a page; the breadcrumb, title, text and last updated follow.
 import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
-import { createDocsNavigator, type DocPage, type SidebarGroup } from '@uiverse/core/blocks/docs-navigator'
+import { createDocsNavigator, type DocPage, type SidebarGroup } from '@uispace/core/blocks/docs-navigator'
 import Sidebar from './sidebar.vue'
 import Breadcrumb from './breadcrumb.vue'
 import RelativeTime from './relative-time.vue'

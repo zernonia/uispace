@@ -8,7 +8,7 @@ import { securityGroups } from '../items'
   selector: 'demo-settings-security',
   imports: [SettingsSecurity],
   template: `
-    <uv-settings-security [heading]="'Security'" [subheading]="'Keep the account yours.'" [groups]="securityGroups" (save)="onSave($event)"></uv-settings-security>
+    <us-settings-security [heading]="'Security'" [subheading]="'Keep the account yours.'" [groups]="securityGroups" (save)="onSave($event)"></us-settings-security>
   `,
 })
 export class Example {

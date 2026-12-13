@@ -6,7 +6,7 @@ import { ArcadeButton } from '@registry-pro/angular/arcade-button'
   selector: 'demo-arcade-button',
   imports: [ArcadeButton],
   template: `
-    <uv-arcade-button><strong class="pro-label">Insert coin</strong></uv-arcade-button>
+    <us-arcade-button><strong class="pro-label">Insert coin</strong></us-arcade-button>
   `,
 })
 export class Example {

@@ -1,8 +1,8 @@
 // Generated from registry/timer/timer.spec.mjs: edit the spec, then run `pnpm generate`.
 // A countdown with a draining ring, start, pause and reset, and a pulse when time is up.
-// <uv-timer>: set `duration` as properties, listen for "complete" (the event's detail).
-import { createTimer } from '@uiverse/core/timer'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-timer>: set `duration` as properties, listen for "complete" (the event's detail).
+import { createTimer } from '@uispace/core/timer'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 
 export class TimerElement extends HTMLElement {
 
@@ -83,6 +83,6 @@ export class TimerElement extends HTMLElement {
   }
 }
 
-export function defineTimer(tag = 'uv-timer') {
+export function defineTimer(tag = 'us-timer') {
   if (!customElements.get(tag)) customElements.define(tag, TimerElement)
 }

@@ -1,8 +1,8 @@
 // Generated from registry/data-list/data-list.spec.mjs: edit the spec, then run `pnpm generate`.
 // Label and value pairs for details panels, with a copy button on values marked copyable.
-// <uv-data-list>: set `items`, `orientation` as properties, listen for  (the event's detail).
-import { createDataList, type DataEntry } from '@uiverse/core/data-list'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-data-list>: set `items`, `orientation` as properties, listen for  (the event's detail).
+import { createDataList, type DataEntry } from '@uispace/core/data-list'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 
 export class DataListElement extends HTMLElement {
 
@@ -98,6 +98,6 @@ export class DataListElement extends HTMLElement {
   }
 }
 
-export function defineDataList(tag = 'uv-data-list') {
+export function defineDataList(tag = 'us-data-list') {
   if (!customElements.get(tag)) customElements.define(tag, DataListElement)
 }

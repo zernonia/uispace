@@ -6,7 +6,7 @@ import { shortcuts } from '../items'
 export function mount(root: HTMLElement) {
   defineShortcutsPanel()
 
-  const el = document.createElement('uv-shortcuts-panel') as ShortcutsPanelElement
+  const el = document.createElement('us-shortcuts-panel') as ShortcutsPanelElement
   const apply = () => {
     el.heading = 'Keyboard shortcuts'
     el.subheading = 'Everything without the mouse.'

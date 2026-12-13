@@ -1,19 +1,19 @@
 <script lang="ts">
   // Creative agency: Monograph, a four-person agency: black and red, ink smoke under a rotating headline, a case study whose numbers count up, services in a bento, flip-card people, voices and a contact half over a kaleidoscope.
-  import Navbar from './components/uiverse/navbar.svelte'
-  import HeroRotating from './components/uiverse/hero-rotating.svelte'
-  import CaseStudy from './components/uiverse/case-study.svelte'
-  import FeaturesBento from './components/uiverse/features-bento.svelte'
-  import TeamMembers from './components/uiverse/team-members.svelte'
-  import TestimonialsMarquee from './components/uiverse/testimonials-marquee.svelte'
-  import ContactSplit from './components/uiverse/contact-split.svelte'
-  import FooterColumns from './components/uiverse/footer-columns.svelte'
-  import InkSmoke from './components/uiverse-pro/ink-smoke.svelte'
-  import Kaleidoscope from './components/uiverse-pro/kaleidoscope.svelte'
+  import Navbar from './components/uispace/navbar.svelte'
+  import HeroRotating from './components/uispace/hero-rotating.svelte'
+  import CaseStudy from './components/uispace/case-study.svelte'
+  import FeaturesBento from './components/uispace/features-bento.svelte'
+  import TeamMembers from './components/uispace/team-members.svelte'
+  import TestimonialsMarquee from './components/uispace/testimonials-marquee.svelte'
+  import ContactSplit from './components/uispace/contact-split.svelte'
+  import FooterColumns from './components/uispace/footer-columns.svelte'
+  import InkSmoke from './components/uispace-pro/ink-smoke.svelte'
+  import Kaleidoscope from './components/uispace-pro/kaleidoscope.svelte'
   import { footer, nav, people, results, services, voices, ways, words, themeStyle } from './content'
 </script>
 
-<main data-template="creative-agency" data-uv-scheme="dark" data-template-look="guides" style={themeStyle}>
+<main data-template="creative-agency" data-us-scheme="dark" data-template-look="guides" style={themeStyle}>
   <div data-slot="template-section"><Navbar brand={'Monograph'} links={nav} value={'work'} cta={'Start a project'} /></div>
   <div data-slot="template-section" data-backdrop="ink-smoke">
     <InkSmoke />

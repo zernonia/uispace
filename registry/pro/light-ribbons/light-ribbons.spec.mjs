@@ -4,7 +4,7 @@ export default defineComponent({
   name: 'LightRibbons',
   slug: 'light-ribbons',
   description: 'Silky ribbons of light weaving and twisting; they bend toward the pointer and dance while held.',
-  controller: { create: 'createLightRibbons', from: '@uiverse/pro/light-ribbons', types: [] },
+  controller: { create: 'createLightRibbons', from: '@uispace/pro/light-ribbons', types: [] },
   props: [
     // Up to three CSS colours; default the theme's primary and two partners.
     { name: 'colors', type: 'string[]', sync: 'setColors', optional: true },

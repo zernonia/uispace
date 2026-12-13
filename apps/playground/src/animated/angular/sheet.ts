@@ -11,12 +11,12 @@ import { SNAPS, tracks, snapName } from '../items'
         <button type="button" (click)="snap.set(1)">Open</button>
         <button type="button" (click)="snap.set(2)">Full</button>
       </div>
-      <uv-sheet [snaps]="snaps" [snap]="snap()" (snapChange)="snap.set($event.snap); log(snapName($event.snap))">
+      <us-sheet [snaps]="snaps" [snap]="snap()" (snapChange)="snap.set($event.snap); log(snapName($event.snap))">
         <h3>Up next</h3>
         <ul class="sheet-rows">
           @for (t of tracks; track t) { <li>{{ t }}</li> }
         </ul>
-      </uv-sheet>
+      </us-sheet>
     </div>
   `,
 })

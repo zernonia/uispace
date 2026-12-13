@@ -3,13 +3,13 @@
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { createSettingsTeam, type Member } from '@uiverse/core/blocks/settings-team'
+import { createSettingsTeam, type Member } from '@uispace/core/blocks/settings-team'
 import { AvatarStack } from './avatar-stack'
 import { InviteForm } from './invite-form'
 import { MemberList } from './member-list'
 
 @Component({
-  selector: 'uv-settings-team',
+  selector: 'us-settings-team',
   imports: [NgTemplateOutlet, AvatarStack, InviteForm, MemberList],
   host: { style: 'display: contents' },
   template: `
@@ -21,15 +21,15 @@ import { MemberList } from './member-list'
         </header>
       }
       <div data-slot="settings-team-seats">
-        <uv-avatar-stack [items]="state().avatars" [max]="5"></uv-avatar-stack>
+        <us-avatar-stack [items]="state().avatars" [max]="5"></us-avatar-stack>
         <div>
           <b>{{ state().seatsText }}</b>
           <span data-slot="block-meter" aria-hidden="true" [attr.data-full]="state().full ? '' : undefined" [style.--used]="state().used"><i></i></span>
         </div>
       </div>
       <div data-slot="settings-team-grid">
-        <uv-invite-form [domain]="state().domain" (invite)="controller.invite($event.emails, $event.role)"></uv-invite-form>
-        <uv-member-list [members]="state().members" (remove)="controller.remove($event.id)" (roleChange)="controller.role($event.id, $event.role)"></uv-member-list>
+        <us-invite-form [domain]="state().domain" (invite)="controller.invite($event.emails, $event.role)"></us-invite-form>
+        <us-member-list [members]="state().members" (remove)="controller.remove($event.id)" (roleChange)="controller.role($event.id, $event.role)"></us-member-list>
       </div>
     </section>
   `,

@@ -2,7 +2,7 @@
 // Stages as bars as wide as their share of the first, growing out from the centre one after another, with the conversion between each pair.
 import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
 import type { JSX } from '@solidjs/web'
-import { createFunnelChart, type ChartDatum } from '@uiverse/core/funnel-chart'
+import { createFunnelChart, type ChartDatum } from '@uispace/core/funnel-chart'
 
 export interface FunnelChartProps {
   data: ChartDatum[]

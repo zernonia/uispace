@@ -9,5 +9,5 @@ const log = useLog()
 </script>
 
 <template>
-  <FooterNewsletter :brand="'uiverse'" :tagline="'Motion-first components for every framework.'" :columns="newsletterColumns" :note="'Made in Kuala Lumpur'" @subscribe="(e) => log(`Subscribed ${e.email}`)" @navigate="(e) => log(`Go to ${e.label}`)" />
+  <FooterNewsletter :brand="'uispace'" :tagline="'Motion-first components for every framework.'" :columns="newsletterColumns" :note="'Made in Kuala Lumpur'" @subscribe="(e) => log(`Subscribed ${e.email}`)" @navigate="(e) => log(`Go to ${e.label}`)" />
 </template>

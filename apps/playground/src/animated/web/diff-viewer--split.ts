@@ -5,7 +5,7 @@ import { diffBefore, diffAfter } from '../items'
 export function mount(root: HTMLElement) {
   defineDiffViewer()
 
-  const el = document.createElement('uv-diff-viewer') as DiffViewerElement
+  const el = document.createElement('us-diff-viewer') as DiffViewerElement
   const apply = () => {
     el.original = diffBefore
     el.changed = diffAfter

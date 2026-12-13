@@ -1,8 +1,8 @@
 // Generated from registry/area-chart/area-chart.spec.mjs: edit the spec, then run `pnpm generate`.
 // Series as soft areas, stacked or overlapping: they grow from the baseline, morph to new data, hide from the legend, and a crosshair glides between points.
-// <uv-area-chart>: set `series`, `data`, `stacked`, `curve`, `format` as properties, listen for  (the event's detail).
-import { createAreaChart, type ChartSeries, type ChartRow } from '@uiverse/core/area-chart'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-area-chart>: set `series`, `data`, `stacked`, `curve`, `format` as properties, listen for  (the event's detail).
+import { createAreaChart, type ChartSeries, type ChartRow } from '@uispace/core/area-chart'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 
 export class AreaChartElement extends HTMLElement {
 
@@ -267,6 +267,6 @@ export class AreaChartElement extends HTMLElement {
   }
 }
 
-export function defineAreaChart(tag = 'uv-area-chart') {
+export function defineAreaChart(tag = 'us-area-chart') {
   if (!customElements.get(tag)) customElements.define(tag, AreaChartElement)
 }

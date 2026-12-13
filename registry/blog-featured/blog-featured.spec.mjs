@@ -5,7 +5,7 @@ export default defineComponent({
   slug: 'blog-featured',
   block: 'Blog',
   description: 'A blog front page: one post featured large beside the next few; choosing a side post brings it to the front with a cross-fade.',
-  controller: { create: 'createBlogFeatured', from: '@uiverse/core/blocks/blog-featured', types: ['FeaturedPost'] },
+  controller: { create: 'createBlogFeatured', from: '@uispace/core/blocks/blog-featured', types: ['FeaturedPost'] },
   props: [
     { name: 'heading', type: 'string', sync: 'setHeading' },
     { name: 'subheading', type: 'string', sync: 'setSubheading', optional: true },
@@ -34,5 +34,5 @@ export default defineComponent({
       ]),
     ]),
   ]),
-  demo: { imports: ['featuredPosts'], props: { heading: "'The uiverse journal'", subheading: "'Field notes on motion design, physics and shipping one library to six frameworks.'", posts: 'featuredPosts' }, events: { open: '`Opened ${e.id}`' } },
+  demo: { imports: ['featuredPosts'], props: { heading: "'The uispace journal'", subheading: "'Field notes on motion design, physics and shipping one library to six frameworks.'", posts: 'featuredPosts' }, events: { open: '`Opened ${e.id}`' } },
 })

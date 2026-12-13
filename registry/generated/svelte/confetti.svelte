@@ -2,7 +2,7 @@
   // Generated from registry/confetti/confetti.spec.mjs: edit the spec, then run `pnpm generate`.
   // Wrap a button: clicking it bursts confetti from the click, tumbling and falling around it.
   import { onMount, untrack, type Snippet } from 'svelte'
-  import { createConfetti } from '@uiverse/core/confetti'
+  import { createConfetti } from '@uispace/core/confetti'
 
   let { colors, children }: {
     colors?: string[]

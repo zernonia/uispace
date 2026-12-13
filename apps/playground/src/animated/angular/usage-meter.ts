@@ -8,7 +8,7 @@ import { usage } from '../items'
   selector: 'demo-usage-meter',
   imports: [UsageMeter],
   template: `
-    <uv-usage-meter [items]="usage" [plan]="'Pro plan'" [resets]="'Resets in 9 days'" (upgrade)="onUpgrade($event)"></uv-usage-meter>
+    <us-usage-meter [items]="usage" [plan]="'Pro plan'" [resets]="'Resets in 9 days'" (upgrade)="onUpgrade($event)"></us-usage-meter>
   `,
 })
 export class Example {

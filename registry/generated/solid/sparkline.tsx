@@ -2,7 +2,7 @@
 // A word-sized trend line for tables and stat cards: it draws itself in, ends on a dot that breathes, and colours itself by direction.
 import { createEffect, createSignal, onSettled } from 'solid-js'
 import type { JSX } from '@solidjs/web'
-import { createSparkline } from '@uiverse/core/sparkline'
+import { createSparkline } from '@uispace/core/sparkline'
 
 export interface SparklineProps {
   data: number[]

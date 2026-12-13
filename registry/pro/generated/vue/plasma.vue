@@ -2,7 +2,7 @@
 // Generated from registry/pro/plasma/plasma.spec.mjs: edit the spec, then run `pnpm generate`.
 // Interfering sine fields in the theme colours; the pointer adds its own wave source.
 import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
-import { createPlasma } from '@uiverse/pro/plasma'
+import { createPlasma } from '@uispace/pro/plasma'
 
 const props = defineProps<{ colors?: string[]; speed?: number }>()
 defineSlots<{ default?(props: {  }): unknown }>()

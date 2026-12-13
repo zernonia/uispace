@@ -3,10 +3,10 @@
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { createSpotlight, type SpotlightItem } from '@uiverse/core/spotlight'
+import { createSpotlight, type SpotlightItem } from '@uispace/core/spotlight'
 
 @Component({
-  selector: 'uv-spotlight',
+  selector: 'us-spotlight',
   imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `

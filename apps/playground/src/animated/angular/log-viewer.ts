@@ -8,7 +8,7 @@ import { logLines, moreLog } from '../items'
   imports: [LogViewer],
   template: `
     <div data-slot="stack">
-      <uv-log-viewer [lines]="lines()" [heading]="'build · uiverse-site'"></uv-log-viewer>
+      <us-log-viewer [lines]="lines()" [heading]="'build · uispace-site'"></us-log-viewer>
       <div data-slot="controls"><button type="button" (click)="lines.set(moreLog(lines()))">Stream a line</button></div>
     </div>
   `,

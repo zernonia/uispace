@@ -2,7 +2,7 @@
 // Product reviews: the average and a bar per star count that grow in and filter the reviews when chosen, each review with a Helpful count.
 import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
 import type { JSX } from '@solidjs/web'
-import { createReviewsSummary, type Review } from '@uiverse/core/blocks/reviews-summary'
+import { createReviewsSummary, type Review } from '@uispace/core/blocks/reviews-summary'
 
 export interface ReviewsSummaryProps {
   heading?: string

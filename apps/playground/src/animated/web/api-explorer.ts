@@ -6,7 +6,7 @@ import { endpoints } from '../items'
 export function mount(root: HTMLElement) {
   defineApiExplorer()
 
-  const el = document.createElement('uv-api-explorer') as ApiExplorerElement
+  const el = document.createElement('us-api-explorer') as ApiExplorerElement
   const apply = () => {
     el.heading = 'Try the API'
     el.subheading = 'Real requests, fake data.'

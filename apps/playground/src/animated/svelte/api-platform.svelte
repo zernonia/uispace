@@ -14,7 +14,7 @@
 </script>
 
 <div data-slot="template-page">
-  <main data-template="api-platform" data-uv-scheme="dark" data-template-look="guides" style={themeStyle}>
+  <main data-template="api-platform" data-us-scheme="dark" data-template-look="guides" style={themeStyle}>
     <div data-slot="template-section"><NavbarMega brand={'relay'} menus={menus} links={['Pricing', 'Status']} cta={'Get API keys'} /></div>
     <div data-slot="template-section" data-backdrop="flow-lines">
       <FlowLines />

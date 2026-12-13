@@ -1,12 +1,12 @@
 // Generated from registry/pro/crystal/crystal.spec.mjs: edit the spec, then run `pnpm generate`.
 // A faceted gem splitting light into the theme colours inside a cage of glowing edges.
-// Content: children of <uv-crystal>
+// Content: children of <us-crystal>
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { createCrystal } from '@uiverse/pro/crystal'
+import { createCrystal } from '@uispace/pro/crystal'
 
 @Component({
-  selector: 'uv-crystal',
+  selector: 'us-crystal',
   imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `

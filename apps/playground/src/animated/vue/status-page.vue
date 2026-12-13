@@ -9,5 +9,5 @@ const log = useLog()
 </script>
 
 <template>
-  <StatusPage :brand="'uiverse'" :components="statusComponents" :incidents="incidents" @subscribe="(e) => log('Subscribed')" />
+  <StatusPage :brand="'uispace'" :components="statusComponents" :incidents="incidents" @subscribe="(e) => log('Subscribed')" />
 </template>

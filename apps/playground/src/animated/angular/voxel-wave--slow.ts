@@ -6,7 +6,7 @@ import { VoxelWave } from '@registry/angular/voxel-wave'
   selector: 'demo-voxel-wave--slow',
   imports: [VoxelWave],
   template: `
-    <uv-voxel-wave [speed]="0.3"><strong class="scene-label">Make waves</strong></uv-voxel-wave>
+    <us-voxel-wave [speed]="0.3"><strong class="scene-label">Make waves</strong></us-voxel-wave>
   `,
 })
 export class Example {

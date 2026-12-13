@@ -2,7 +2,7 @@
 // Generated from registry/credit-card/credit-card.spec.mjs: edit the spec, then run `pnpm generate`.
 // A card preview that tilts toward the pointer with a sheen, shows the brand, and flips to show the security code.
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
-import { createCreditCard } from '@uiverse/core/credit-card'
+import { createCreditCard } from '@uispace/core/credit-card'
 
 export interface CreditCardProps {
   number?: string

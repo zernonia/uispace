@@ -4,7 +4,7 @@ export default defineComponent({
   name: 'Reasoning',
   slug: 'reasoning',
   description: 'An AI model’s thinking, folded away: a shimmering “Thinking…” while it streams, then “Thought for 4 seconds” and it folds itself closed.',
-  controller: { create: 'createReasoning', from: '@uiverse/core/reasoning', types: [] },
+  controller: { create: 'createReasoning', from: '@uispace/core/reasoning', types: [] },
   props: [
     { name: 'text', type: 'string', sync: 'setText' },
     // The model is still thinking.

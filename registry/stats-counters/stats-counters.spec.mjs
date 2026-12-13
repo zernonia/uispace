@@ -5,7 +5,7 @@ export default defineComponent({
   slug: 'stats-counters',
   block: 'Stats',
   description: 'Big numbers that count up from zero when the section scrolls into view, each with a label.',
-  controller: { create: 'createStatsCounters', from: '@uiverse/core/blocks/stats-counters', types: ['Stat'] },
+  controller: { create: 'createStatsCounters', from: '@uispace/core/blocks/stats-counters', types: ['Stat'] },
   props: [
     { name: 'heading', type: 'string', sync: 'setHeading', optional: true },
     { name: 'subtitle', type: 'string', sync: 'setSubtitle', optional: true },

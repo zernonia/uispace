@@ -9,7 +9,7 @@ export default defineComponent({
   slug: 'dashboard-deploys',
   block: 'Dashboard',
   description: 'Deploys: run the pipeline, see the commits going out, and watch the result land in the build log.',
-  controller: { create: 'createDashboardDeploys', from: '@uiverse/core/blocks/dashboard-deploys', types: ['Stage', 'Commit', 'LogLine'] },
+  controller: { create: 'createDashboardDeploys', from: '@uispace/core/blocks/dashboard-deploys', types: ['Stage', 'Commit', 'LogLine'] },
   props: [
     { name: 'heading', type: 'string', sync: 'setHeading', optional: true },
     { name: 'subheading', type: 'string', sync: 'setSubheading', optional: true },

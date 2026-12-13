@@ -2,7 +2,7 @@
 // An activity feed: it loads, then shows who did what with reactions; Load more fetches the next page.
 import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
 import type { JSX } from '@solidjs/web'
-import { createActivityFeed, type FeedItem } from '@uiverse/core/blocks/activity-feed'
+import { createActivityFeed, type FeedItem } from '@uispace/core/blocks/activity-feed'
 import { RelativeTime } from './relative-time'
 import { ReactionBar } from './reaction-bar'
 import { Loader } from './loader'

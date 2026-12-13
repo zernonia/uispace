@@ -2,7 +2,7 @@
 // A hand of glossy cards fanned out in 3D; the card under the pointer rises toward you and a click riffles them into a new order.
 import { createEffect, createSignal, onSettled } from 'solid-js'
 import type { JSX } from '@solidjs/web'
-import { createCardFan } from '@uiverse/pro/card-fan'
+import { createCardFan } from '@uispace/pro/card-fan'
 
 export interface CardFanProps {
   colors?: string[]

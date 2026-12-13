@@ -2,7 +2,7 @@
   // Generated from registry/tile-map/tile-map.spec.mjs: edit the spec, then run `pnpm generate`.
   // A real street map you can drag, pinch and turn (MapLibre on CARTO basemaps, light or dark with the page) with markers on it: choosing one flies to it and opens its card, and the buttons zoom, point north again and fit every marker in view.
   import { onMount, untrack } from 'svelte'
-  import { createTileMap, type MapMarker, type LngLat, type MapInstance } from '@uiverse/core/tile-map'
+  import { createTileMap, type MapMarker, type LngLat, type MapInstance } from '@uispace/core/tile-map'
 
   let { markers, center, zoom, selected, mapStyle, onselect, onviewportchange, onmapload }: {
     markers?: MapMarker[]

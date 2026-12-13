@@ -15,7 +15,7 @@ import { faqs, footer, how, nav, numbers, reviews, tours, theme } from '../templ
 
 <template>
   <div data-slot="template-page">
-    <main data-template="storm-tours" data-uv-scheme="dark" :style="theme">
+    <main data-template="storm-tours" data-us-scheme="dark" :style="theme">
       <div data-slot="template-section"><Navbar :brand="'Stormfront'" :links="nav" :value="'tours'" :cta="'Book a seat'" /></div>
       <div data-slot="template-section" data-backdrop="tornado">
         <Tornado :speed="0.6" />

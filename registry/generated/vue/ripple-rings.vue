@@ -2,7 +2,7 @@
 // Generated from registry/ripple-rings/ripple-rings.spec.mjs: edit the spec, then run `pnpm generate`.
 // A dark pool where every click drops a stone; rings spread, cross and catch the light.
 import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
-import { createRippleRings } from '@uiverse/scenes/ripple-rings'
+import { createRippleRings } from '@uispace/scenes/ripple-rings'
 
 const props = defineProps<{ colors?: string[]; speed?: number }>()
 defineSlots<{ default?(props: {  }): unknown }>()

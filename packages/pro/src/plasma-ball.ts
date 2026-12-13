@@ -1,6 +1,6 @@
 // Plasma ball: a glass globe with lightning tendrils crawling from a glowing core to the
 // glass. Hover and one tendril reaches for the pointer; holding down makes it crackle.
-import { threeEffect, fullscreenShader, type ThreeEffectOptions } from '@uiverse/scenes/three/effect'
+import { threeEffect, fullscreenShader, type ThreeEffectOptions } from '@uispace/scenes/three/effect'
 
 const FRAGMENT = /* glsl */ `
 varying vec2 vUv;

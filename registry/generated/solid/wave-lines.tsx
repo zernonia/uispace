@@ -2,7 +2,7 @@
 // Rows of fine lines that undulate and bunch up around the pointer.
 import { createEffect, createSignal, onSettled } from 'solid-js'
 import type { JSX } from '@solidjs/web'
-import { createWaveLines } from '@uiverse/scenes/wave-lines'
+import { createWaveLines } from '@uispace/scenes/wave-lines'
 
 export interface WaveLinesProps {
   color?: string

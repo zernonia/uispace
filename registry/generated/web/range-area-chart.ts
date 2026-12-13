@@ -1,8 +1,8 @@
 // Generated from registry/range-area-chart/range-area-chart.spec.mjs: edit the spec, then run `pnpm generate`.
 // A band from low to high with a line through the typical value: the band opens out from its middle, morphs to new data, and the point under the pointer shows its range.
-// <uv-range-area-chart>: set `data`, `label`, `curve`, `format` as properties, listen for  (the event's detail).
-import { createRangeAreaChart, type RangePoint } from '@uiverse/core/range-area-chart'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-range-area-chart>: set `data`, `label`, `curve`, `format` as properties, listen for  (the event's detail).
+import { createRangeAreaChart, type RangePoint } from '@uispace/core/range-area-chart'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 
 export class RangeAreaChartElement extends HTMLElement {
 
@@ -194,6 +194,6 @@ export class RangeAreaChartElement extends HTMLElement {
   }
 }
 
-export function defineRangeAreaChart(tag = 'uv-range-area-chart') {
+export function defineRangeAreaChart(tag = 'us-range-area-chart') {
   if (!customElements.get(tag)) customElements.define(tag, RangeAreaChartElement)
 }

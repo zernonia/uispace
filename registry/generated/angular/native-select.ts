@@ -3,10 +3,10 @@
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { createNativeSelect, type SelectOption } from '@uiverse/core/native-select'
+import { createNativeSelect, type SelectOption } from '@uispace/core/native-select'
 
 @Component({
-  selector: 'uv-native-select',
+  selector: 'us-native-select',
   imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `

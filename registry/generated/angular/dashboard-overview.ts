@@ -3,14 +3,14 @@
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { createDashboardOverview, type OverviewRange } from '@uiverse/core/blocks/dashboard-overview'
+import { createDashboardOverview, type OverviewRange } from '@uispace/core/blocks/dashboard-overview'
 import { PillTabs } from './pill-tabs'
 import { StatCard } from './stat-card'
 import { AreaChart } from './area-chart'
 import { BarList } from './bar-list'
 
 @Component({
-  selector: 'uv-dashboard-overview',
+  selector: 'us-dashboard-overview',
   imports: [NgTemplateOutlet, PillTabs, StatCard, AreaChart, BarList],
   host: { style: 'display: contents' },
   template: `
@@ -23,23 +23,23 @@ import { BarList } from './bar-list'
       }
       <div data-slot="dashboard-overview-bar">
         <p>Overview</p>
-        <uv-pill-tabs [items]="state().tabs" [value]="state().rangeId" (change)="controller.range($event.item.id)"></uv-pill-tabs>
+        <us-pill-tabs [items]="state().tabs" [value]="state().rangeId" (change)="controller.range($event.item.id)"></us-pill-tabs>
       </div>
       <ul data-slot="dashboard-overview-stats">
         @for (s of state().stats; track s.id) {
           <li>
-            <uv-stat-card [label]="s.label" [value]="s.value" [previous]="s.previous" [format]="s.format" [points]="s.points" [better]="s.better" [period]="s.period"></uv-stat-card>
+            <us-stat-card [label]="s.label" [value]="s.value" [previous]="s.previous" [format]="s.format" [points]="s.points" [better]="s.better" [period]="s.period"></us-stat-card>
           </li>
         }
       </ul>
       <div data-slot="dashboard-overview-grid">
         <article data-slot="block-panel" data-panel="traffic">
           <header data-slot="block-panel-head"><h3>Traffic by source</h3></header>
-          <uv-area-chart [series]="state().series" [data]="state().rows"></uv-area-chart>
+          <us-area-chart [series]="state().series" [data]="state().rows"></us-area-chart>
         </article>
         <article data-slot="block-panel" data-panel="pages">
           <header data-slot="block-panel-head"><h3>Top pages</h3></header>
-          <uv-bar-list valueLabel="Views" [data]="state().pages"></uv-bar-list>
+          <us-bar-list valueLabel="Views" [data]="state().pages"></us-bar-list>
         </article>
       </div>
     </section>

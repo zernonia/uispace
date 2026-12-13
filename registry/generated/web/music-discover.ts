@@ -1,8 +1,8 @@
 // Generated from registry/music-discover/music-discover.spec.mjs: edit the spec, then run `pnpm generate`.
 // Discover music: swipe albums right to keep them, left to skip; kept ones pile up in a list you can pin.
-// <uv-music-discover>: set `heading`, `subheading`, `albums` as properties, listen for "keep" (the event's detail).
-import { createMusicDiscover, type SwipeDeckItem } from '@uiverse/core/blocks/music-discover'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-music-discover>: set `heading`, `subheading`, `albums` as properties, listen for "keep" (the event's detail).
+import { createMusicDiscover, type SwipeDeckItem } from '@uispace/core/blocks/music-discover'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 import { defineSwipeDeck } from './swipe-deck'
 import { definePinList } from './pin-list'
 
@@ -73,7 +73,7 @@ export class MusicDiscoverElement extends HTMLElement {
     n7.setAttribute('data-slot', "music-discover-grid")
     const n8 = document.createElement('div')
     n8.setAttribute('data-slot', "music-discover-deck")
-    const n9 = document.createElement('uv-swipe-deck') as any
+    const n9 = document.createElement('us-swipe-deck') as any
     n9.addEventListener('swipe', (ev: Event) => { const $event = (ev as CustomEvent).detail; controller.swipe($event.item, $event.dir) })
     n8.append(n9)
     const n10 = document.createElement('p')
@@ -102,7 +102,7 @@ export class MusicDiscoverElement extends HTMLElement {
       return { nodes: [n17], update: () => {
       } }
     }, () => {
-      const n19 = document.createElement('uv-pin-list') as any
+      const n19 = document.createElement('us-pin-list') as any
       return { nodes: [n19], update: () => {
         if (n19.items !== (state.kept)) n19.items = state.kept
       } }
@@ -131,6 +131,6 @@ export class MusicDiscoverElement extends HTMLElement {
   }
 }
 
-export function defineMusicDiscover(tag = 'uv-music-discover') {
+export function defineMusicDiscover(tag = 'us-music-discover') {
   if (!customElements.get(tag)) customElements.define(tag, MusicDiscoverElement)
 }

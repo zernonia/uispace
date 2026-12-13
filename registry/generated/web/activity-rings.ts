@@ -1,8 +1,8 @@
 // Generated from registry/activity-rings/activity-rings.spec.mjs: edit the spec, then run `pnpm generate`.
 // Activity rings for move, exercise and stand, a sparkline of each over the week, and the day to look at.
-// <uv-activity-rings>: set `heading`, `subheading`, `days`, `day` as properties, listen for "daychange" (the event's detail).
-import { createActivityRings, type RingDay } from '@uiverse/core/blocks/activity-rings'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-activity-rings>: set `heading`, `subheading`, `days`, `day` as properties, listen for "daychange" (the event's detail).
+import { createActivityRings, type RingDay } from '@uispace/core/blocks/activity-rings'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 import { definePillTabs } from './pill-tabs'
 import { defineRadialBarChart } from './radial-bar-chart'
 import { defineSparkline } from './sparkline'
@@ -79,7 +79,7 @@ export class ActivityRingsElement extends HTMLElement {
       } }
     }, undefined)
     n0.append(n1)
-    const n7 = document.createElement('uv-pill-tabs') as any
+    const n7 = document.createElement('us-pill-tabs') as any
     n7.addEventListener('change', (ev: Event) => { const $event = (ev as CustomEvent).detail; controller.pick($event.item.id) })
     n0.append(n7)
     const n8 = document.createElement('div')
@@ -94,7 +94,7 @@ export class ActivityRingsElement extends HTMLElement {
     n11.append(n12)
     n10.append(n11)
     n9.append(n10)
-    const n13 = document.createElement('uv-radial-bar-chart') as any
+    const n13 = document.createElement('us-radial-bar-chart') as any
     n9.append(n13)
     n8.append(n9)
     const n14 = document.createElement('ul')
@@ -112,7 +112,7 @@ export class ActivityRingsElement extends HTMLElement {
       n20.append(n21)
       n17.append(n20)
       n16.append(n17)
-      const n22 = document.createElement('uv-sparkline') as any
+      const n22 = document.createElement('us-sparkline') as any
       n16.append(n22)
       const update = (next: any) => {
         t = next
@@ -150,6 +150,6 @@ export class ActivityRingsElement extends HTMLElement {
   }
 }
 
-export function defineActivityRings(tag = 'uv-activity-rings') {
+export function defineActivityRings(tag = 'us-activity-rings') {
   if (!customElements.get(tag)) customElements.define(tag, ActivityRingsElement)
 }

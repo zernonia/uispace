@@ -2,7 +2,7 @@
 // A footer led by a newsletter sign-up that shakes on a bad address and thanks you on a good one, then link columns and a back-to-top button.
 import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
 import type { JSX } from '@solidjs/web'
-import { createFooterNewsletter, type FooterColumn } from '@uiverse/core/blocks/footer-newsletter'
+import { createFooterNewsletter, type FooterColumn } from '@uispace/core/blocks/footer-newsletter'
 
 export interface FooterNewsletterProps {
   brand: string

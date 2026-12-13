@@ -2,7 +2,7 @@
 // Generated from registry/pie-chart/pie-chart.spec.mjs: edit the spec, then run `pnpm generate`.
 // Slices open like a fan as the chart appears and re-divide smoothly on new data; pointing at a slice or its entry pulls it out and shows its share.
 import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
-import { createPieChart, type PieDatum } from '@uiverse/core/pie-chart'
+import { createPieChart, type PieDatum } from '@uispace/core/pie-chart'
 
 const props = defineProps<{ data: PieDatum[]; format?: Intl.NumberFormatOptions }>()
 

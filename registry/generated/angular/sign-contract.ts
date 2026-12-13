@@ -3,13 +3,13 @@
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { createSignContract } from '@uiverse/core/blocks/sign-contract'
+import { createSignContract } from '@uispace/core/blocks/sign-contract'
 import { Status } from './status'
 import { Steps } from './steps'
 import { SignaturePad } from './signature-pad'
 
 @Component({
-  selector: 'uv-sign-contract',
+  selector: 'us-sign-contract',
   imports: [NgTemplateOutlet, Status, Steps, SignaturePad],
   host: { style: 'display: contents' },
   template: `
@@ -23,16 +23,16 @@ import { SignaturePad } from './signature-pad'
       <article data-slot="sign-contract-card">
         <header>
           <h3>{{ state().title }}</h3>
-          <uv-status [status]="state().status" [label]="state().statusLabel"></uv-status>
+          <us-status [status]="state().status" [label]="state().statusLabel"></us-status>
         </header>
-        <uv-steps [items]="state().steps" [current]="state().current"></uv-steps>
+        <us-steps [items]="state().steps" [current]="state().current"></us-steps>
         <ol data-slot="sign-contract-terms">
           @for (t of state().terms; track t.id) {
             <li>{{ t.t }}</li>
           }
         </ol>
         <div data-slot="sign-contract-pad" [attr.data-signed]="state().signed ? '' : undefined">
-          <uv-signature-pad (change)="controller.drawn($event.empty)"></uv-signature-pad>
+          <us-signature-pad (change)="controller.drawn($event.empty)"></us-signature-pad>
           <small>Sign as {{ state().signer }}</small>
         </div>
         <div data-slot="block-actions">

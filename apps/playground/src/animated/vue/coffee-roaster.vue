@@ -15,7 +15,7 @@ import { coffees, cuppings, footer, nav, reviews, story, theme } from '../templa
 
 <template>
   <div data-slot="template-page">
-    <main data-template="coffee-roaster" data-uv-scheme="light" :style="theme">
+    <main data-template="coffee-roaster" data-us-scheme="light" :style="theme">
       <div data-slot="template-section"><Navbar :brand="'Ember & Bean'" :links="nav" :value="'shop'" :cta="'Subscribe'" /></div>
       <div data-slot="template-section" data-backdrop="god-rays">
         <GodRays :speed="0.6" />

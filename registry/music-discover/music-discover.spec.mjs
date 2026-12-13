@@ -8,7 +8,7 @@ export default defineComponent({
   slug: 'music-discover',
   block: 'Media',
   description: 'Discover music: swipe albums right to keep them, left to skip; kept ones pile up in a list you can pin.',
-  controller: { create: 'createMusicDiscover', from: '@uiverse/core/blocks/music-discover', types: ['SwipeDeckItem', 'PinItem'] },
+  controller: { create: 'createMusicDiscover', from: '@uispace/core/blocks/music-discover', types: ['SwipeDeckItem', 'PinItem'] },
   props: [
     { name: 'heading', type: 'string', sync: 'setHeading', optional: true },
     { name: 'subheading', type: 'string', sync: 'setSubheading', optional: true },

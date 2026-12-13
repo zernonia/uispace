@@ -123,7 +123,7 @@ async function picture(e, scheme) {
   await page.setViewport({ width: W, height: H, deviceScaleFactor: 2 })
   await page.evaluate(async (slug) => {
     const frame = await window.__uvShot(slug)
-    const shot = document.querySelector('#uv-shot')
+    const shot = document.querySelector('#us-shot')
     // Transparent, so the card's own surface shows through in either theme.
     document.documentElement.style.background = document.body.style.background = shot.style.background = 'transparent'
     for (const c of document.body.children) if (c !== shot) c.style.visibility = 'hidden'
@@ -153,7 +153,7 @@ async function picture(e, scheme) {
   })
   const measure = () => page.evaluate(() => {
     scrollTo(0, 0)
-    const frame = document.querySelector('#uv-shot .frame')
+    const frame = document.querySelector('#us-shot .frame')
     let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity
     for (const el of frame.querySelectorAll('*')) {
       const r = el.getBoundingClientRect()
@@ -177,7 +177,7 @@ async function picture(e, scheme) {
   // has on a docs page, so its text stays readable on a card.
   if (box && box.w > 600) {
     await page.evaluate(() => {
-      const frame = document.querySelector('#uv-shot .frame')
+      const frame = document.querySelector('#us-shot .frame')
       frame.style.width = '656px'
     })
     await new Promise((r) => setTimeout(r, 900))
@@ -188,14 +188,14 @@ async function picture(e, scheme) {
     await page.addStyleTag({ content: '::backdrop{background:transparent!important;backdrop-filter:none!important}[data-slot$="backdrop"],[data-slot$="overlay"]{visibility:hidden!important}' })
     // The first trigger that is drawn, pressed (or pointed at) with the mouse.
     const at = await page.evaluate((sel) => {
-      for (const el of document.querySelectorAll(`#uv-shot .frame :is(${sel})`)) {
+      for (const el of document.querySelectorAll(`#us-shot .frame :is(${sel})`)) {
         const r = el.getBoundingClientRect()
         if (r.width > 2 && r.height > 2) return { x: r.left + r.width / 2, y: r.top + r.height / 2 }
       }
       return null
     }, open.sel ?? 'button, [data-slot$="trigger"]')
     if (open.how === 'press') {
-      await page.evaluate((sel) => document.querySelector(`#uv-shot .frame :is(${sel})`)?.click(), open.sel)
+      await page.evaluate((sel) => document.querySelector(`#us-shot .frame :is(${sel})`)?.click(), open.sel)
       await new Promise((r) => setTimeout(r, 1400))
       box = (await measure()) ?? box
     } else if (at) {
@@ -231,7 +231,7 @@ async function picture(e, scheme) {
 }
 
 for (const scheme of heightsOnly ? ['light'] : SCHEMES) {
-  await page.evaluateOnNewDocument((s) => { document.cookie = `uv-theme=${s}; Path=/` }, scheme)
+  await page.evaluateOnNewDocument((s) => { document.cookie = `us-theme=${s}; Path=/` }, scheme)
   await page.goto(`${base}installation/`, { waitUntil: 'networkidle0' })
   await page.evaluate((s) => { document.documentElement.dataset.theme = s }, scheme)
   for (const e of todo) {
@@ -247,11 +247,11 @@ for (const scheme of heightsOnly ? ['light'] : SCHEMES) {
       await document.fonts.ready
       await new Promise((r) => setTimeout(r, 1800)) // entrance motion settles
     }, e.slug)
-    if (e.kind === 'block' && scheme === 'light') heights[e.slug] = await page.evaluate(() => Math.round(document.querySelector('#uv-shot .frame').getBoundingClientRect().height))
+    if (e.kind === 'block' && scheme === 'light') heights[e.slug] = await page.evaluate(() => Math.round(document.querySelector('#us-shot .frame').getBoundingClientRect().height))
     if (heightsOnly) continue
     const measure = () => page.evaluate(() => {
       scrollTo(0, 0)
-      const frame = document.querySelector('#uv-shot .frame')
+      const frame = document.querySelector('#us-shot .frame')
       const f = frame.getBoundingClientRect()
       let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity
       const walk = (el, depth) => {
@@ -277,7 +277,7 @@ for (const scheme of heightsOnly ? ['light'] : SCHEMES) {
     if (e.kind === 'block' && box.w > 640 && box.h < 260) {
       const at = /navbar|banner/.test(e.slug) ? 'top' : /footer/.test(e.slug) ? 'bottom' : 'middle'
       mock = await page.evaluate((at, banner) => {
-        const shot = document.querySelector('#uv-shot')
+        const shot = document.querySelector('#us-shot')
         const frame = shot.querySelector('.frame')
         shot.style.width = frame.style.width = '960px'
         shot.style.paddingTop = '0px'
@@ -286,7 +286,7 @@ for (const scheme of heightsOnly ? ['light'] : SCHEMES) {
         const hero = `<div style="display:grid;justify-items:center;gap:14px;padding:56px 0 40px">${bar(120, 22, 7, 99)}${bar(520, 34, 12)}${bar(380, 34, 12)}<div style="height:6px"></div>${bar(440, 11)}${bar(360, 11)}<div style="display:flex;gap:10px;margin-top:14px">${bar(116, 36, 16, 8)}${bar(100, 36, 8, 8)}</div></div>`
         const cards = `<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:20px;padding:24px 48px">${[0, 1, 2].map(() => `<div style="display:grid;gap:10px;align-content:start;height:150px;padding:20px;border-radius:14px;border:1px solid ${ink(10)}">${bar(36, 36, 9, 10)}${bar(140, 13, 12)}${bar(200, 10)}${bar(170, 10)}</div>`).join('')}</div>`
         const nav = `<div style="display:flex;align-items:center;gap:22px;padding:18px 48px">${bar(110, 18, 12)}<span style="flex:1"></span>${bar(56, 10)}${bar(56, 10)}${bar(56, 10)}<span style="flex:1"></span>${bar(96, 34, 14, 8)}</div>`
-        const wrap = (html) => { const d = document.createElement('div'); d.className = 'uv-shot-mock'; d.innerHTML = html; return d }
+        const wrap = (html) => { const d = document.createElement('div'); d.className = 'us-shot-mock'; d.innerHTML = html; return d }
         // A banner sits above a navbar; a navbar above the page.
         const before = { top: '', middle: hero, bottom: hero + cards }[at]
         const after = { top: (banner ? nav : '') + hero + cards, middle: cards, bottom: '' }[at]
@@ -298,15 +298,15 @@ for (const scheme of heightsOnly ? ['light'] : SCHEMES) {
       box = await measure()
       // Too wide for 960 (a fixed-width layout): back to the full width.
       if (box.x + box.w > 962) {
-        await page.evaluate(() => { const shot = document.querySelector('#uv-shot'); shot.style.width = shot.querySelector('.frame').style.width = '1280px' })
+        await page.evaluate(() => { const shot = document.querySelector('#us-shot'); shot.style.width = shot.querySelector('.frame').style.width = '1280px' })
         await new Promise((r) => setTimeout(r, 300))
         box = await measure()
       }
-      mockW = await page.evaluate(() => document.querySelector('#uv-shot').offsetWidth)
+      mockW = await page.evaluate(() => document.querySelector('#us-shot').offsetWidth)
     }
     // A short block is moved down to the middle of the 1280x720 view, so its window stays on screen.
     if (!mock && e.kind === 'block' && box.h < H - 112 && box.y + box.h / 2 < H / 2) {
-      await page.evaluate((d) => { document.querySelector('#uv-shot').style.paddingTop = `${d}px` }, Math.round(H / 2 - (box.y + box.h / 2)))
+      await page.evaluate((d) => { document.querySelector('#us-shot').style.paddingTop = `${d}px` }, Math.round(H / 2 - (box.y + box.h / 2)))
       await new Promise((r) => setTimeout(r, 300))
       box = await measure()
     }
@@ -316,7 +316,7 @@ for (const scheme of heightsOnly ? ['light'] : SCHEMES) {
     else if (mock) {
       // The whole 960px page width; the window at the top, the bottom, or round the block.
       const w = mockW, h = w * (H / W)
-      const total = await page.evaluate(() => document.querySelector('#uv-shot').scrollHeight)
+      const total = await page.evaluate(() => document.querySelector('#us-shot').scrollHeight)
       const y = mock === 'top' ? 0 : mock === 'bottom' ? Math.max(0, Math.min(H - h, total - h)) : Math.max(0, Math.min(H - h, box.y + box.h / 2 - h / 2))
       clip = { x: 0, y, width: w, height: h, scale: W / w }
     }

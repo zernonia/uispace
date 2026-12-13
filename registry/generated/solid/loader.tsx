@@ -2,7 +2,7 @@
 // A loading indicator in 130-odd styles: dots, bars, rings, spinners, morphing shapes, Apple-style and text loaders. Pure CSS, announced once by its label.
 import { createEffect, createSignal, For, onSettled } from 'solid-js'
 import type { JSX } from '@solidjs/web'
-import { createLoader, type LoaderVariant } from '@uiverse/core/loader'
+import { createLoader, type LoaderVariant } from '@uispace/core/loader'
 
 export interface LoaderProps {
   variant?: LoaderVariant

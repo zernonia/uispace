@@ -2,7 +2,7 @@
 // Thousands of particles flowing between a sphere, torus, helix and cube; click for the next shape.
 import { createEffect, createSignal, onSettled } from 'solid-js'
 import type { JSX } from '@solidjs/web'
-import { createParticleMorph } from '@uiverse/pro/particle-morph'
+import { createParticleMorph } from '@uispace/pro/particle-morph'
 
 export interface ParticleMorphProps {
   colors?: string[]

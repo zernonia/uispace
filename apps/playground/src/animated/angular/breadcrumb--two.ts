@@ -8,7 +8,7 @@ import { crumbs } from '../items'
   imports: [Breadcrumb],
   template: `
     <div class="demo-scene scene-page">
-      <uv-breadcrumb [items]="crumbs.slice(3)"></uv-breadcrumb>
+      <us-breadcrumb [items]="crumbs.slice(3)"></us-breadcrumb>
       <b class="scene-title">Data table</b><p class="scene-text">Sortable columns, row selection and a sticky header, in six frameworks.</p>
     </div>
   `,

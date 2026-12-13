@@ -8,7 +8,7 @@ import { thought, researchAnswer, sourceLinks, promptModels } from '../items'
   selector: 'demo-ai-research',
   imports: [AiResearch],
   template: `
-    <uv-ai-research [heading]="'Research'" [subheading]="'Ask anything about building components.'" [thought]="thought" [answer]="researchAnswer" [sources]="sourceLinks" [models]="promptModels" (ask)="onAsk($event)"></uv-ai-research>
+    <us-ai-research [heading]="'Research'" [subheading]="'Ask anything about building components.'" [thought]="thought" [answer]="researchAnswer" [sources]="sourceLinks" [models]="promptModels" (ask)="onAsk($event)"></us-ai-research>
   `,
 })
 export class Example {

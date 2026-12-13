@@ -14,7 +14,7 @@ export function createInputGroup(options: { value?: string; placeholder?: string
       if (field && options.value !== undefined) field.value = options.value
       field?.addEventListener('input', onInput)
       // Addons nobody filled take no room.
-      root?.querySelectorAll<HTMLElement>('[data-slot="input-group-addon"]').forEach((a) => a.toggleAttribute('data-uv-empty', !a.textContent?.trim() && !a.querySelector('*')))
+      root?.querySelectorAll<HTMLElement>('[data-slot="input-group-addon"]').forEach((a) => a.toggleAttribute('data-us-empty', !a.textContent?.trim() && !a.querySelector('*')))
     },
     setOptions(next: { onValueChange?: (e: { value: string }) => void }) {
       opts = { ...opts, ...next }

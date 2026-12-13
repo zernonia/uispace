@@ -1,8 +1,8 @@
 // Generated from registry/features-scroll/features-scroll.spec.mjs: edit the spec, then run `pnpm generate`.
 // Features told as you scroll: steps pass on one side while a sticky panel on the other cross-fades to the one in the middle of the screen.
-// <uv-features-scroll>: set `heading`, `subheading`, `items` as properties, listen for  (the event's detail).
-import { createFeaturesScroll, type ScrollFeature } from '@uiverse/core/blocks/features-scroll'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-features-scroll>: set `heading`, `subheading`, `items` as properties, listen for  (the event's detail).
+import { createFeaturesScroll, type ScrollFeature } from '@uispace/core/blocks/features-scroll'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 
 export class FeaturesScrollElement extends HTMLElement {
 
@@ -163,6 +163,6 @@ export class FeaturesScrollElement extends HTMLElement {
   }
 }
 
-export function defineFeaturesScroll(tag = 'uv-features-scroll') {
+export function defineFeaturesScroll(tag = 'us-features-scroll') {
   if (!customElements.get(tag)) customElements.define(tag, FeaturesScrollElement)
 }

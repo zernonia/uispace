@@ -4,8 +4,8 @@ export default defineComponent({
   name: 'Toaster',
   slug: 'toaster',
   description: 'Stacked toasts: older ones tuck behind the newest, hovering fans them out and pauses their timers, and each swipes away sideways. Call toast({ title }) from anywhere.',
-  controller: { create: 'createToaster', from: '@uiverse/core/toaster', types: ['ToastStore'] },
-  // Leave out `store` to use the shared one behind toast() from '@uiverse/core/toaster'.
+  controller: { create: 'createToaster', from: '@uispace/core/toaster', types: ['ToastStore'] },
+  // Leave out `store` to use the shared one behind toast() from '@uispace/core/toaster'.
   props: [{ name: 'store', type: 'ToastStore', sync: 'setStore', optional: true }],
   events: [],
   slots: [],

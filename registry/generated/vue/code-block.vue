@@ -2,7 +2,7 @@
 // Generated from registry/code-block/code-block.spec.mjs: edit the spec, then run `pnpm generate`.
 // Code with a file name, line numbers, highlighted lines and a copy button; long blocks fold with Show more.
 import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
-import { createCodeBlock } from '@uiverse/core/code-block'
+import { createCodeBlock } from '@uispace/core/code-block'
 
 const props = defineProps<{ code: string; filename?: string; highlight?: string }>()
 const emit = defineEmits<{ copied: [event: { code: string }] }>()

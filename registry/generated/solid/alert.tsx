@@ -2,7 +2,7 @@
 // A callout with an optional icon, a title and a description, in five tones.
 import { createEffect, createSignal, onSettled } from 'solid-js'
 import type { JSX } from '@solidjs/web'
-import { createAlert, type AlertVariant } from '@uiverse/core/alert'
+import { createAlert, type AlertVariant } from '@uispace/core/alert'
 
 export interface AlertProps {
   variant?: AlertVariant

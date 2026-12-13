@@ -1,17 +1,17 @@
 <script lang="ts">
   // Online shop: Stride, running shoes: a bright shop with glass cubes tumbling behind the hero, a mega menu, a filterable grid with quick add, a full product page, reviews and a one-screen checkout.
-  import NavbarMega from './components/uiverse/navbar-mega.svelte'
-  import HeroSplit from './components/uiverse/hero-split.svelte'
-  import ProductGrid from './components/uiverse/product-grid.svelte'
-  import ProductDetail from './components/uiverse/product-detail.svelte'
-  import ReviewsSummary from './components/uiverse/reviews-summary.svelte'
-  import CheckoutSummary from './components/uiverse/checkout-summary.svelte'
-  import FooterNewsletter from './components/uiverse/footer-newsletter.svelte'
-  import GlassCubes from './components/uiverse-pro/glass-cubes.svelte'
+  import NavbarMega from './components/uispace/navbar-mega.svelte'
+  import HeroSplit from './components/uispace/hero-split.svelte'
+  import ProductGrid from './components/uispace/product-grid.svelte'
+  import ProductDetail from './components/uispace/product-detail.svelte'
+  import ReviewsSummary from './components/uispace/reviews-summary.svelte'
+  import CheckoutSummary from './components/uispace/checkout-summary.svelte'
+  import FooterNewsletter from './components/uispace/footer-newsletter.svelte'
+  import GlassCubes from './components/uispace-pro/glass-cubes.svelte'
   import { bag, details, footer, menus, points, reviews, shades, shipping, shoes, themeStyle } from './content'
 </script>
 
-<main data-template="sneaker-shop" data-uv-scheme="light" style={themeStyle}>
+<main data-template="sneaker-shop" data-us-scheme="light" style={themeStyle}>
   <div data-slot="template-section"><NavbarMega brand={'Stride'} menus={menus} links={['Run club', 'Stories']} cta={'Find your shoe'} /></div>
   <div data-slot="template-section" data-backdrop="glass-cubes">
     <GlassCubes speed={0.6} />

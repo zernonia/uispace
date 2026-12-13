@@ -1,11 +1,11 @@
-import { defineNavbar } from './components/uiverse/navbar'
-import { defineHeroCentered } from './components/uiverse/hero-centered'
-import { defineBlogFeatured } from './components/uiverse/blog-featured'
-import { defineFeaturesBento } from './components/uiverse/features-bento'
-import { defineTestimonialsCarousel } from './components/uiverse/testimonials-carousel'
-import { definePricingSingle } from './components/uiverse/pricing-single'
-import { defineFooterNewsletter } from './components/uiverse/footer-newsletter'
-import { defineHalftone } from './components/uiverse/halftone'
+import { defineNavbar } from './components/uispace/navbar'
+import { defineHeroCentered } from './components/uispace/hero-centered'
+import { defineBlogFeatured } from './components/uispace/blog-featured'
+import { defineFeaturesBento } from './components/uispace/features-bento'
+import { defineTestimonialsCarousel } from './components/uispace/testimonials-carousel'
+import { definePricingSingle } from './components/uispace/pricing-single'
+import { defineFooterNewsletter } from './components/uispace/footer-newsletter'
+import { defineHalftone } from './components/uispace/halftone'
 import { footer, nav, perks, stories, words, themeStyle } from './content'
 
 // Print magazine: Inkwell, a printed quarterly about cities: a paper-white page with a moving halftone behind the hero, stories with a cover feature, why subscribe, readers’ words and one plan.
@@ -23,7 +23,7 @@ const section = (el: HTMLElement, scene?: HTMLElement, name?: string) => {
 export function mountPrintMagazinePage(root: HTMLElement) {
   const main = document.createElement('main')
   main.dataset.template = 'print-magazine'
-  main.dataset.uvScheme = 'light'
+  main.dataset.usScheme = 'light'
   main.dataset.templateLook = 'guides'
   main.setAttribute('style', themeStyle)
   defineNavbar()
@@ -34,38 +34,38 @@ export function mountPrintMagazinePage(root: HTMLElement) {
   definePricingSingle()
   defineFooterNewsletter()
   defineHalftone()
-  const b0 = document.createElement('uv-navbar')
+  const b0 = document.createElement('us-navbar')
   Object.assign(b0, { brand: 'Inkwell' })
   Object.assign(b0, { links: nav })
   Object.assign(b0, { value: 'issues' })
   Object.assign(b0, { cta: 'Subscribe' })
-  const b1 = document.createElement('uv-hero-centered')
+  const b1 = document.createElement('us-hero-centered')
   Object.assign(b1, { badge: 'Issue 24: Night shifts' })
   Object.assign(b1, { title: 'Cities, told by the people awake in them' })
   Object.assign(b1, { subtitle: 'A printed quarterly of long stories, photographs and drawings. One hundred and ninety-six pages, no adverts.' })
   Object.assign(b1, { primary: 'Subscribe' })
   Object.assign(b1, { secondary: 'Read a story' })
-  const s1 = document.createElement('uv-halftone')
+  const s1 = document.createElement('us-halftone')
   Object.assign(s1, { color: 'oklch(0.86 0.05 15)' })
-  const b2 = document.createElement('uv-blog-featured')
+  const b2 = document.createElement('us-blog-featured')
   Object.assign(b2, { heading: 'From the latest issue' })
   Object.assign(b2, { subheading: 'Three of the twelve stories.' })
   Object.assign(b2, { posts: stories })
-  const b3 = document.createElement('uv-features-bento')
+  const b3 = document.createElement('us-features-bento')
   Object.assign(b3, { title: 'Why print' })
   Object.assign(b3, { subtitle: 'Because some things deserve paper.' })
   Object.assign(b3, { items: perks })
-  const b4 = document.createElement('uv-testimonials-carousel')
+  const b4 = document.createElement('us-testimonials-carousel')
   Object.assign(b4, { heading: 'Readers' })
   Object.assign(b4, { items: words })
-  const b5 = document.createElement('uv-pricing-single')
+  const b5 = document.createElement('us-pricing-single')
   Object.assign(b5, { plan: 'A year of Inkwell' })
   Object.assign(b5, { text: 'Four issues, every back issue online and a seat at reader nights. Delivered anywhere.' })
   Object.assign(b5, { monthly: 6 })
   Object.assign(b5, { yearly: 5 })
   Object.assign(b5, { features: ['4 printed issues', 'Back issues online', 'Reader nights', 'Free worldwide delivery'] })
   Object.assign(b5, { minSeats: 1 })
-  const b6 = document.createElement('uv-footer-newsletter')
+  const b6 = document.createElement('us-footer-newsletter')
   Object.assign(b6, { brand: 'Inkwell' })
   Object.assign(b6, { tagline: 'Cities, in print.' })
   Object.assign(b6, { columns: footer })

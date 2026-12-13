@@ -2,7 +2,7 @@
   // Generated from registry/pricing-dial/pricing-dial.spec.mjs: edit the spec, then run `pnpm generate`.
   // Pricing on a dial: turn it to set the seats, flip monthly or yearly, and the price counts to the total.
   import { onMount, untrack } from 'svelte'
-  import { createPricingDial } from '@uiverse/core/blocks/pricing-dial'
+  import { createPricingDial } from '@uispace/core/blocks/pricing-dial'
   import AngleSlider from './angle-slider.svelte'
   import ToggleGroup from './toggle-group.svelte'
   import NumberTicker from './number-ticker.svelte'

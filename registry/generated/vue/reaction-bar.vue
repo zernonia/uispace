@@ -2,7 +2,7 @@
 // Generated from registry/reaction-bar/reaction-bar.spec.mjs: edit the spec, then run `pnpm generate`.
 // Emoji reactions: pills with counts that pop when you add yours, and a picker that springs open to add a new one.
 import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
-import { createReactionBar, type Reaction } from '@uiverse/core/reaction-bar'
+import { createReactionBar, type Reaction } from '@uispace/core/reaction-bar'
 
 const props = defineProps<{ reactions: Reaction[]; palette?: { emoji: string; label: string }[] }>()
 const emit = defineEmits<{ react: [event: { emoji: string; on: boolean }] }>()

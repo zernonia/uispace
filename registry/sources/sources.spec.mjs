@@ -4,7 +4,7 @@ export default defineComponent({
   name: 'Sources',
   slug: 'sources',
   description: 'The links an AI answer drew on, folded into “Used 4 sources” with a stack of site badges; they slide in when opened.',
-  controller: { create: 'createSources', from: '@uiverse/core/sources', types: ['Source'] },
+  controller: { create: 'createSources', from: '@uispace/core/sources', types: ['Source'] },
   props: [
     { name: 'items', type: 'Source[]', sync: 'setItems' },
     { name: 'open', type: 'boolean', sync: 'setOpen', optional: true },
@@ -31,5 +31,5 @@ export default defineComponent({
       ]),
     ]),
   ]),
-  demo: { scene: { class: 'scene-answer', before: '<p class="scene-text"><b>UI SDK</b> gives every framework the same accessible parts; uiverse adds a theme and motion on top, generated for six frameworks from one spec.</p>' }, imports: ['sourceLinks'], props: { items: 'sourceLinks' } },
+  demo: { scene: { class: 'scene-answer', before: '<p class="scene-text"><b>UI SDK</b> gives every framework the same accessible parts; uispace adds a theme and motion on top, generated for six frameworks from one spec.</p>' }, imports: ['sourceLinks'], props: { items: 'sourceLinks' } },
 })

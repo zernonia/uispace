@@ -3,13 +3,13 @@
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { createDeliveryTracker, type MapRoute, type MapMarker, type DeliveryOrder } from '@uiverse/core/blocks/delivery-tracker'
+import { createDeliveryTracker, type MapRoute, type MapMarker, type DeliveryOrder } from '@uispace/core/blocks/delivery-tracker'
 import { RouteMap } from './route-map'
 import { Steps } from './steps'
 import { DataList } from './data-list'
 
 @Component({
-  selector: 'uv-delivery-tracker',
+  selector: 'us-delivery-tracker',
   imports: [NgTemplateOutlet, RouteMap, Steps, DataList],
   host: { style: 'display: contents' },
   template: `
@@ -22,12 +22,12 @@ import { DataList } from './data-list'
       }
       <div data-slot="delivery-tracker-grid">
         <div data-slot="delivery-tracker-map">
-          <uv-route-map [routes]="state().routes" [stops]="state().stops" (arrive)="controller.arrive()"></uv-route-map>
+          <us-route-map [routes]="state().routes" [stops]="state().stops" (arrive)="controller.arrive()"></us-route-map>
         </div>
         <article data-slot="block-panel" data-panel="order">
           <header data-slot="block-panel-head"><h3>{{ state().orderId }}</h3></header>
           <div data-slot="delivery-tracker-status" role="status" [attr.data-done]="state().delivered ? '' : undefined"><b>{{ state().status }}</b><small>{{ state().eta }}</small></div>
-          <uv-steps [items]="state().steps" [current]="state().current"></uv-steps>
+          <us-steps [items]="state().steps" [current]="state().current"></us-steps>
           <div data-slot="delivery-tracker-courier">
             <span data-slot="delivery-tracker-avatar" aria-hidden="true">
               @if (state().photo) {
@@ -44,7 +44,7 @@ import { DataList } from './data-list'
             <small>From {{ state().place }}</small>
             <b>{{ state().address }}</b>
           </div>
-          <uv-data-list [items]="state().items"></uv-data-list>
+          <us-data-list [items]="state().items"></us-data-list>
           <p data-slot="delivery-tracker-total"><span>Total</span><b>{{ state().total }}</b></p>
         </article>
       </div>

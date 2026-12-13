@@ -4,7 +4,7 @@ export default defineComponent({
   name: 'BarField',
   slug: 'bar-field',
   description: 'A city of glowing bars rising and falling in waves; bars swell under the pointer, holding makes them jump.',
-  controller: { create: 'createBarField', from: '@uiverse/pro/bar-field', types: [] },
+  controller: { create: 'createBarField', from: '@uispace/pro/bar-field', types: [] },
   props: [
     // Up to three CSS colours; default the theme's primary and two partners.
     { name: 'colors', type: 'string[]', sync: 'setColors', optional: true },

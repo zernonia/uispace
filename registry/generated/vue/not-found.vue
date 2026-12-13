@@ -2,7 +2,7 @@
 // Generated from registry/not-found/not-found.spec.mjs: edit the spec, then run `pnpm generate`.
 // A 404 page with big digits that lean toward the pointer, a search field and a few places to go instead.
 import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
-import { createNotFound, type PageLink } from '@uiverse/core/blocks/not-found'
+import { createNotFound, type PageLink } from '@uispace/core/blocks/not-found'
 
 const props = defineProps<{ code?: string; title: string; subtitle?: string; links?: PageLink[]; placeholder?: string }>()
 const emit = defineEmits<{ find: [event: { query: string }]; navigate: [event: { id: string }] }>()

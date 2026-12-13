@@ -6,7 +6,7 @@ export default defineComponent({
   slug: 'features-showcase',
   block: 'Features',
   description: 'Features beside the product: pick one and the app’s screen for it slides in. It moves on by itself, a bar filling under the current feature, and pauses while you look.',
-  controller: { create: 'createFeaturesShowcase', from: '@uiverse/core/blocks/features-showcase', types: ['ShowcaseItem'] },
+  controller: { create: 'createFeaturesShowcase', from: '@uispace/core/blocks/features-showcase', types: ['ShowcaseItem'] },
   props: [
     { name: 'eyebrow', type: 'string', sync: 'setEyebrow', optional: true },
     { name: 'title', type: 'string', sync: 'setTitle' },

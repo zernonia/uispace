@@ -1,11 +1,11 @@
 /* Blocks, third set: the product hero, the feature showcase and the product bento, and the
    app window they share. Same rules as blocks.css: each block is a container. */
-@layer uiverse {
+@layer uispace {
   /* A small mono label above a section heading. */
   [data-slot="block-eyebrow"],
   [data-slot="bento-product-eyebrow"] {
     margin: 0 0 12px !important;
-    color: var(--uv-primary-ink);
+    color: var(--us-primary-ink);
     font-family: var(--ui-font-mono, ui-monospace, "SF Mono", Menlo, monospace);
     font-size: 0.72rem;
     font-weight: 600;
@@ -19,7 +19,7 @@
     overflow: hidden;
     border: 1px solid color-mix(in oklab, var(--ui-border) 80%, transparent);
     border-radius: 14px;
-    background: var(--uv-raised);
+    background: var(--us-raised);
     box-shadow: 0 1px 0 color-mix(in oklab, white 40%, transparent) inset, 0 40px 80px -30px oklch(0.2 0.05 270 / 0.35), 0 12px 24px -12px oklch(0.2 0.02 270 / 0.2);
     color: var(--app-ink);
     font-size: 13px;
@@ -35,7 +35,7 @@
     height: 38px;
     padding: 0 14px;
     border-bottom: 1px solid var(--ui-border);
-    background: color-mix(in oklab, var(--ui-muted) 70%, var(--uv-raised));
+    background: color-mix(in oklab, var(--ui-muted) 70%, var(--us-raised));
 
     & > i {
       width: 10px;
@@ -69,7 +69,7 @@
     gap: 2px;
     padding: 14px 10px;
     border-right: 1px solid var(--ui-border);
-    background: color-mix(in oklab, var(--ui-muted) 45%, var(--uv-raised));
+    background: color-mix(in oklab, var(--ui-muted) 45%, var(--us-raised));
   }
 
   [data-slot="app-brand"] {
@@ -97,10 +97,10 @@
     color: var(--ui-muted-foreground);
 
     &[data-active] {
-      background: var(--uv-raised);
+      background: var(--us-raised);
       color: var(--ui-foreground);
       font-weight: 550;
-      box-shadow: var(--uv-inset), 0 1px 2px oklch(0 0 0 / 0.06);
+      box-shadow: var(--us-inset), 0 1px 2px oklch(0 0 0 / 0.06);
     }
   }
 
@@ -213,8 +213,8 @@
       width: 24px;
       height: 24px;
       border-radius: 50%;
-      background: color-mix(in oklab, var(--ui-primary) 14%, var(--uv-raised));
-      color: var(--uv-primary-ink);
+      background: color-mix(in oklab, var(--ui-primary) 14%, var(--us-raised));
+      color: var(--us-primary-ink);
       font-size: 9.5px;
       font-style: normal;
       font-weight: 700;
@@ -225,9 +225,9 @@
   [data-slot="bento-product-line"] {
     --tone: var(--ui-muted-foreground);
 
-    &[data-tone="good"] { --tone: var(--uv-chart-5); }
-    &[data-tone="warn"] { --tone: var(--uv-chart-2); }
-    &[data-tone="bad"] { --tone: var(--uv-chart-3); }
+    &[data-tone="good"] { --tone: var(--us-chart-5); }
+    &[data-tone="warn"] { --tone: var(--us-chart-2); }
+    &[data-tone="bad"] { --tone: var(--us-chart-3); }
     &[data-tone="accent"] { --tone: var(--ui-primary); }
   }
 
@@ -312,8 +312,8 @@
     padding: 5px 12px 5px 8px;
     border: 1px solid var(--ui-border);
     border-radius: 999px;
-    background: var(--uv-raised);
-    box-shadow: var(--uv-shadow-sm);
+    background: var(--us-raised);
+    box-shadow: var(--us-shadow-sm);
     font-size: 0.82rem;
     font-weight: 500;
 
@@ -339,7 +339,7 @@
   [data-slot="hero-product-mark"] {
     position: relative;
     background: none;
-    color: var(--uv-primary-ink);
+    color: var(--us-primary-ink);
     white-space: nowrap;
 
     & svg {
@@ -513,8 +513,8 @@
     }
 
     &[aria-selected="true"] {
-      background: var(--uv-raised);
-      box-shadow: var(--uv-inset), var(--uv-shadow-md);
+      background: var(--us-raised);
+      box-shadow: var(--us-inset), var(--us-shadow-md);
     }
 
     &:not([aria-selected="true"]) strong {
@@ -536,7 +536,7 @@
 
     [data-auto][data-visible] [aria-selected="true"] > & {
       opacity: 1;
-      animation: uv-showcase-progress var(--duration, 6s) linear forwards;
+      animation: us-showcase-progress var(--duration, 6s) linear forwards;
     }
 
     [data-paused] [aria-selected="true"] > & {
@@ -544,7 +544,7 @@
     }
   }
 
-  @keyframes uv-showcase-progress {
+  @keyframes us-showcase-progress {
     to {
       scale: 1 1;
     }
@@ -555,7 +555,7 @@
     padding: clamp(12px, 2.4cqi, 28px);
     border-radius: 22px;
     background: color-mix(in oklab, var(--ui-muted) 70%, transparent);
-    box-shadow: var(--uv-well);
+    box-shadow: var(--us-well);
   }
 
   [data-slot="features-showcase-screen"] {
@@ -577,12 +577,12 @@
     }
 
     &[data-side="here"] [data-slot="app-row"]:not([data-head]) {
-      animation: uv-row-in 500ms cubic-bezier(0.2, 0.9, 0.3, 1) backwards;
+      animation: us-row-in 500ms cubic-bezier(0.2, 0.9, 0.3, 1) backwards;
       animation-delay: calc(120ms + var(--i) * 70ms);
     }
   }
 
-  @keyframes uv-row-in {
+  @keyframes us-row-in {
     from {
       opacity: 0;
       translate: 10px 0;
@@ -613,8 +613,8 @@
     grid-template-rows: 210px auto;
     overflow: hidden;
     border-radius: 22px;
-    background: var(--uv-raised);
-    box-shadow: var(--uv-inset), var(--uv-shadow-md);
+    background: var(--us-raised);
+    box-shadow: var(--us-inset), var(--us-shadow-md);
     opacity: 0;
     translate: 0 18px;
     transition: opacity 600ms ease, translate 800ms cubic-bezier(0.2, 0.9, 0.3, 1);
@@ -730,8 +730,8 @@
     border: 1px solid var(--ui-border);
     border-bottom: 0;
     border-radius: 14px 14px 0 0;
-    background: var(--uv-raised);
-    box-shadow: var(--uv-shadow-lg, var(--uv-shadow-md));
+    background: var(--us-raised);
+    box-shadow: var(--us-shadow-lg, var(--us-shadow-md));
 
     & > ul {
       margin: 0;
@@ -761,11 +761,11 @@
       height: 1.1em;
       margin-left: -6px;
       background: var(--ui-primary);
-      animation: uv-caret 1s steps(1) infinite;
+      animation: us-caret 1s steps(1) infinite;
     }
   }
 
-  @keyframes uv-caret {
+  @keyframes us-caret {
     50% {
       opacity: 0;
     }
@@ -799,8 +799,8 @@
 
     [data-slot="bento-product-list"] & {
       border: 1px solid var(--ui-border);
-      background: var(--uv-raised);
-      box-shadow: var(--uv-shadow-sm);
+      background: var(--us-raised);
+      box-shadow: var(--us-shadow-sm);
     }
 
     [data-slot="bento-product-command"] &:first-child {
@@ -813,7 +813,7 @@
       width: 26px;
       height: 26px;
       border-radius: 8px;
-      background: color-mix(in oklab, var(--tone) 16%, var(--uv-raised));
+      background: color-mix(in oklab, var(--tone) 16%, var(--us-raised));
       color: color-mix(in oklab, var(--tone) 85%, var(--ui-foreground));
       font-size: 10px;
       font-style: normal;

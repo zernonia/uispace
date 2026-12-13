@@ -2,7 +2,7 @@
 // Generated from registry/faq-split/faq-split.spec.mjs: edit the spec, then run `pnpm generate`.
 // A heading on one side and questions on the other; one answer opens at a time, its height easing open.
 import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
-import { createFaqSplit, type Faq } from '@uiverse/core/blocks/faq-split'
+import { createFaqSplit, type Faq } from '@uispace/core/blocks/faq-split'
 
 const props = defineProps<{ title: string; subtitle?: string; items: Faq[]; open?: string }>()
 

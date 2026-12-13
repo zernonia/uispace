@@ -17,7 +17,7 @@ import { footer, menus, plans, platforms, story, studios, tiles, voices, theme }
 
 <template>
   <div data-slot="template-page">
-    <main data-template="design-tool" data-uv-scheme="dark" :style="theme">
+    <main data-template="design-tool" data-us-scheme="dark" :style="theme">
       <div data-slot="template-section"><NavbarMega :brand="'Prismatic'" :menus="menus" :links="['Pricing', 'Enterprise']" :cta="'Start designing'" /></div>
       <div data-slot="template-section" data-backdrop="iridescent-knot">
         <IridescentKnot :speed="0.5" />

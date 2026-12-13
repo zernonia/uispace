@@ -2,7 +2,7 @@
 // Generated from registry/timer/timer.spec.mjs: edit the spec, then run `pnpm generate`.
 // A countdown with a draining ring, start, pause and reset, and a pulse when time is up.
 import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties } from 'react'
-import { createTimer } from '@uiverse/core/timer'
+import { createTimer } from '@uispace/core/timer'
 
 export interface TimerProps {
   duration: number

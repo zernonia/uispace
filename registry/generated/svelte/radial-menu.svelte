@@ -2,7 +2,7 @@
   // Generated from registry/radial-menu/radial-menu.spec.mjs: edit the spec, then run `pnpm generate`.
   // A round button that fans its actions out in an arc, one after another.
   import { onMount, untrack } from 'svelte'
-  import { createRadialMenu, type RadialItem } from '@uiverse/core/radial-menu'
+  import { createRadialMenu, type RadialItem } from '@uispace/core/radial-menu'
 
   let { items, onselect }: {
     items: RadialItem[]

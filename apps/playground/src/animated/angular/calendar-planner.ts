@@ -8,7 +8,7 @@ import { plannerDays } from '../items'
   selector: 'demo-calendar-planner',
   imports: [CalendarPlanner],
   template: `
-    <uv-calendar-planner [heading]="'Your week'" [subheading]="'Pick a day to see what is on.'" [days]="plannerDays" [value]="'2026-12-15'" (select)="onSelect($event)"></uv-calendar-planner>
+    <us-calendar-planner [heading]="'Your week'" [subheading]="'Pick a day to see what is on.'" [days]="plannerDays" [value]="'2026-12-15'" (select)="onSelect($event)"></us-calendar-planner>
   `,
 })
 export class Example {

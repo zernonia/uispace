@@ -1,8 +1,8 @@
 // Generated from registry/reaction-bar/reaction-bar.spec.mjs: edit the spec, then run `pnpm generate`.
 // Emoji reactions: pills with counts that pop when you add yours, and a picker that springs open to add a new one.
-// <uv-reaction-bar>: set `reactions`, `palette` as properties, listen for "react" (the event's detail).
-import { createReactionBar, type Reaction } from '@uiverse/core/reaction-bar'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-reaction-bar>: set `reactions`, `palette` as properties, listen for "react" (the event's detail).
+import { createReactionBar, type Reaction } from '@uispace/core/reaction-bar'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 
 export class ReactionBarElement extends HTMLElement {
 
@@ -127,6 +127,6 @@ export class ReactionBarElement extends HTMLElement {
   }
 }
 
-export function defineReactionBar(tag = 'uv-reaction-bar') {
+export function defineReactionBar(tag = 'us-reaction-bar') {
   if (!customElements.get(tag)) customElements.define(tag, ReactionBarElement)
 }

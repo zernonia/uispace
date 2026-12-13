@@ -4,7 +4,7 @@ export default defineComponent({
   name: 'AudioPlayer',
   slug: 'audio-player',
   description: 'Play and pause, a waveform you click or drag to seek that fills as it plays, and the time.',
-  controller: { create: 'createAudioPlayer', from: '@uiverse/core/audio-player', types: [] },
+  controller: { create: 'createAudioPlayer', from: '@uispace/core/audio-player', types: [] },
   props: [
     // The audio file's URL.
     { name: 'src', type: 'string', sync: 'setSrc' },

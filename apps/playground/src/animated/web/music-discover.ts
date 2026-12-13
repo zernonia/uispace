@@ -6,7 +6,7 @@ import { albums } from '../items'
 export function mount(root: HTMLElement) {
   defineMusicDiscover()
 
-  const el = document.createElement('uv-music-discover') as MusicDiscoverElement
+  const el = document.createElement('us-music-discover') as MusicDiscoverElement
   const apply = () => {
     el.heading = 'Find your next album'
     el.subheading = 'Right to keep, left to skip.'

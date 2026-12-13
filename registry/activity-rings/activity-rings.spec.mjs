@@ -9,7 +9,7 @@ export default defineComponent({
   slug: 'activity-rings',
   block: 'Health',
   description: 'Activity rings for move, exercise and stand, a sparkline of each over the week, and the day to look at.',
-  controller: { create: 'createActivityRings', from: '@uiverse/core/blocks/activity-rings', types: ['RingDay'] },
+  controller: { create: 'createActivityRings', from: '@uispace/core/blocks/activity-rings', types: ['RingDay'] },
   props: [
     { name: 'heading', type: 'string', sync: 'setHeading', optional: true },
     { name: 'subheading', type: 'string', sync: 'setSubheading', optional: true },

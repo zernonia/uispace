@@ -5,7 +5,7 @@ export default defineComponent({
   slug: 'dashboard-activity',
   block: 'Dashboard',
   description: 'A live activity feed: while Live is on, new events slide in at the top and the counters tick up; pausing holds it still.',
-  controller: { create: 'createDashboardActivity', from: '@uiverse/core/blocks/dashboard-activity', types: ['Activity'] },
+  controller: { create: 'createDashboardActivity', from: '@uispace/core/blocks/dashboard-activity', types: ['Activity'] },
   props: [
     { name: 'heading', type: 'string', sync: 'setHeading', optional: true },
     { name: 'items', type: 'Activity[]', sync: 'setItems' },

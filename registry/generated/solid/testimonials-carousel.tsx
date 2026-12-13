@@ -2,7 +2,7 @@
 // One big quote at a time, sliding in from the side you are heading; it moves on by itself and pauses while you read.
 import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
 import type { JSX } from '@solidjs/web'
-import { createTestimonialsCarousel, type Quote } from '@uiverse/core/blocks/testimonials-carousel'
+import { createTestimonialsCarousel, type Quote } from '@uispace/core/blocks/testimonials-carousel'
 
 export interface TestimonialsCarouselProps {
   heading?: string

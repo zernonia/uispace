@@ -2,7 +2,7 @@
 // Generated from registry/aurora/aurora.spec.mjs: edit the spec, then run `pnpm generate`.
 // A WebGL background of slow, folded colour curtains that lean toward the pointer. Content sits on top.
 import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
-import { createAurora } from '@uiverse/scenes/aurora'
+import { createAurora } from '@uispace/scenes/aurora'
 
 const props = defineProps<{ colors?: string[]; speed?: number }>()
 defineSlots<{ default?(props: {  }): unknown }>()

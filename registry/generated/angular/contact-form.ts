@@ -3,10 +3,10 @@
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { createContactForm, type ContactDetail } from '@uiverse/core/blocks/contact-form'
+import { createContactForm, type ContactDetail } from '@uispace/core/blocks/contact-form'
 
 @Component({
-  selector: 'uv-contact-form',
+  selector: 'us-contact-form',
   imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `

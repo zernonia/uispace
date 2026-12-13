@@ -2,7 +2,7 @@
 // A three-step welcome: what you do, what you are here for, then a ready screen; steps slide sideways under a progress bar and the end bursts into dots.
 import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
 import type { JSX } from '@solidjs/web'
-import { createOnboardingWelcome, type Choice } from '@uiverse/core/blocks/onboarding-welcome'
+import { createOnboardingWelcome, type Choice } from '@uispace/core/blocks/onboarding-welcome'
 
 export interface OnboardingWelcomeProps {
   product?: string

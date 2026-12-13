@@ -4,7 +4,7 @@ import { defineNeonSign, type NeonSignElement } from '@registry-pro/web/neon-sig
 export function mount(root: HTMLElement) {
   defineNeonSign()
 
-  const el = document.createElement('uv-neon-sign') as NeonSignElement
+  const el = document.createElement('us-neon-sign') as NeonSignElement
   const apply = () => {
     el.text = 'open late'
   }

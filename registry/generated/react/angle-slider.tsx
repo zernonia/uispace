@@ -2,7 +2,7 @@
 // Generated from registry/angle-slider/angle-slider.spec.mjs: edit the spec, then run `pnpm generate`.
 // A dial you turn by dragging around it (or with the arrow keys) to pick an angle; the arc fills as it turns.
 import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties } from 'react'
-import { createAngleSlider } from '@uiverse/core/angle-slider'
+import { createAngleSlider } from '@uispace/core/angle-slider'
 
 export interface AngleSliderProps {
   value?: number

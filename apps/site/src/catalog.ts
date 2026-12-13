@@ -40,7 +40,7 @@ const ALL_KINDS: { id: Kind; label: string; latest: string; blurb: string }[] = 
   { id: 'animated', label: 'Motion', latest: 'Latest Motion', blurb: 'Springs, gestures and physics: decks, docks, sheets and more.' },
 ]
 
-// Every category has open entries: the Three.js and WebGL ones from @uiverse/scenes.
+// Every category has open entries: the Three.js and WebGL ones from @uispace/scenes.
 export const KINDS = ALL_KINDS
 
 export const FRAMEWORK_LABELS: Record<string, string> = { react: 'React', vue: 'Vue', svelte: 'Svelte', solid: 'Solid', angular: 'Angular', web: 'Web' }

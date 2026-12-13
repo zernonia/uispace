@@ -5,7 +5,7 @@ export default defineComponent({
   slug: 'cta-download',
   block: 'CTA',
   description: 'A download call to action: choose the platform and the button fills like a progress bar before saying the download started, beside a floating app icon.',
-  controller: { create: 'createCtaDownload', from: '@uiverse/core/blocks/cta-download', types: ['Platform'] },
+  controller: { create: 'createCtaDownload', from: '@uispace/core/blocks/cta-download', types: ['Platform'] },
   props: [
     { name: 'heading', type: 'string', sync: 'setHeading' },
     { name: 'subheading', type: 'string', sync: 'setSubheading', optional: true },
@@ -30,5 +30,5 @@ export default defineComponent({
       ]),
     ]),
   ]),
-  demo: { imports: ['platforms'], props: { heading: "'Take uiverse offline'", subheading: "'The desktop app keeps every component, block and template on your machine, with copy-paste code for all six frameworks.'", app: "'uiverse for desktop'", version: "'2.4'", platforms: 'platforms' }, events: { download: '`Downloading for ${e.platform}`' } },
+  demo: { imports: ['platforms'], props: { heading: "'Take uispace offline'", subheading: "'The desktop app keeps every component, block and template on your machine, with copy-paste code for all six frameworks.'", app: "'uispace for desktop'", version: "'2.4'", platforms: 'platforms' }, events: { download: '`Downloading for ${e.platform}`' } },
 })

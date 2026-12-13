@@ -5,7 +5,7 @@ import { signupFunnel, signupSources } from '../items'
 export function mount(root: HTMLElement) {
   defineDashboardFunnel()
 
-  const el = document.createElement('uv-dashboard-funnel') as DashboardFunnelElement
+  const el = document.createElement('us-dashboard-funnel') as DashboardFunnelElement
   const apply = () => {
     el.heading = 'From visit to paid'
     el.subheading = 'Where people come from, and where they leave.'

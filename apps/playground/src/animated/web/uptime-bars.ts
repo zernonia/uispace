@@ -5,7 +5,7 @@ import { services } from '../items'
 export function mount(root: HTMLElement) {
   defineUptimeBars()
 
-  const el = document.createElement('uv-uptime-bars') as UptimeBarsElement
+  const el = document.createElement('us-uptime-bars') as UptimeBarsElement
   const apply = () => {
     el.services = services
   }

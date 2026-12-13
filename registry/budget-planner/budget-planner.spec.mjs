@@ -8,7 +8,7 @@ export default defineComponent({
   slug: 'budget-planner',
   block: 'Tools',
   description: 'A budget planner: two ratio sliders split income into spending and saving, and spending into needs and wants; the donut follows.',
-  controller: { create: 'createBudgetPlanner', from: '@uiverse/core/blocks/budget-planner', types: [] },
+  controller: { create: 'createBudgetPlanner', from: '@uispace/core/blocks/budget-planner', types: [] },
   props: [
     { name: 'heading', type: 'string', sync: 'setHeading', optional: true },
     { name: 'subheading', type: 'string', sync: 'setSubheading', optional: true },

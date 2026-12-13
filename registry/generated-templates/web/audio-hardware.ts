@@ -1,13 +1,13 @@
-import { defineNavbarMega } from './components/uiverse/navbar-mega'
-import { defineHeroSplit } from './components/uiverse/hero-split'
-import { defineFeaturesBento } from './components/uiverse/features-bento'
-import { defineProductDetail } from './components/uiverse/product-detail'
-import { defineReviewsSummary } from './components/uiverse/reviews-summary'
-import { defineFaqSplit } from './components/uiverse/faq-split'
-import { defineCtaEmail } from './components/uiverse/cta-email'
-import { defineFooterColumns } from './components/uiverse/footer-columns'
-import { defineFerrofluid } from './components/uiverse-pro/ferrofluid'
-import { defineMetaballs } from './components/uiverse-pro/metaballs'
+import { defineNavbarMega } from './components/uispace/navbar-mega'
+import { defineHeroSplit } from './components/uispace/hero-split'
+import { defineFeaturesBento } from './components/uispace/features-bento'
+import { defineProductDetail } from './components/uispace/product-detail'
+import { defineReviewsSummary } from './components/uispace/reviews-summary'
+import { defineFaqSplit } from './components/uispace/faq-split'
+import { defineCtaEmail } from './components/uispace/cta-email'
+import { defineFooterColumns } from './components/uispace/footer-columns'
+import { defineFerrofluid } from './components/uispace-pro/ferrofluid'
+import { defineMetaballs } from './components/uispace-pro/metaballs'
 import { details, faqs, footer, menus, points, reviews, shades, tiles, themeStyle } from './content'
 
 // Hardware product: Ferro, a speaker with a magnetic-fluid driver: a dark page whose hero sits beside living ferrofluid, a bento of measured numbers, the product page, reviews, answers and a sign-up over drifting metaballs.
@@ -25,7 +25,7 @@ const section = (el: HTMLElement, scene?: HTMLElement, name?: string) => {
 export function mountAudioHardwarePage(root: HTMLElement) {
   const main = document.createElement('main')
   main.dataset.template = 'audio-hardware'
-  main.dataset.uvScheme = 'dark'
+  main.dataset.usScheme = 'dark'
   main.dataset.templateLook = 'guides'
   main.setAttribute('style', themeStyle)
   defineNavbarMega()
@@ -38,23 +38,23 @@ export function mountAudioHardwarePage(root: HTMLElement) {
   defineFooterColumns()
   defineFerrofluid()
   defineMetaballs()
-  const b0 = document.createElement('uv-navbar-mega')
+  const b0 = document.createElement('us-navbar-mega')
   Object.assign(b0, { brand: 'Ferro' })
   Object.assign(b0, { menus: menus })
   Object.assign(b0, { links: ['Reviews', 'Support'] })
   Object.assign(b0, { cta: 'Buy Ferro One' })
-  const b1 = document.createElement('uv-hero-split')
+  const b1 = document.createElement('us-hero-split')
   Object.assign(b1, { title: 'Bass you can see moving' })
   Object.assign(b1, { subtitle: 'Ferro One uses a drop of magnetic fluid instead of rubber, so the driver moves further and stops cleaner. It is the deepest sound we have heard from a bookshelf.' })
   Object.assign(b1, { points: points })
   Object.assign(b1, { cta: 'Buy Ferro One' })
-  const s1 = document.createElement('uv-ferrofluid')
+  const s1 = document.createElement('us-ferrofluid')
   Object.assign(s1, { speed: 0.6 })
-  const b2 = document.createElement('uv-features-bento')
+  const b2 = document.createElement('us-features-bento')
   Object.assign(b2, { title: 'Measured, then published' })
   Object.assign(b2, { subtitle: 'The numbers our lab and an independent one agree on.' })
   Object.assign(b2, { items: tiles })
-  const b3 = document.createElement('uv-product-detail')
+  const b3 = document.createElement('us-product-detail')
   Object.assign(b3, { name: 'Ferro One' })
   Object.assign(b3, { price: 890 })
   Object.assign(b3, { description: 'A powered bookshelf speaker with a ferrofluid-damped driver, room tuning and every input you need.' })
@@ -63,21 +63,21 @@ export function mountAudioHardwarePage(root: HTMLElement) {
   Object.assign(b3, { details: details })
   Object.assign(b3, { rating: 4.9 })
   Object.assign(b3, { reviews: 642 })
-  const b4 = document.createElement('uv-reviews-summary')
+  const b4 = document.createElement('us-reviews-summary')
   Object.assign(b4, { reviews: reviews })
   Object.assign(b4, { heading: 'From people who listen closely' })
-  const b5 = document.createElement('uv-faq-split')
+  const b5 = document.createElement('us-faq-split')
   Object.assign(b5, { title: 'How it works' })
   Object.assign(b5, { subtitle: 'Or book an hour in a listening room.' })
   Object.assign(b5, { items: faqs })
-  const b6 = document.createElement('uv-cta-email')
+  const b6 = document.createElement('us-cta-email')
   Object.assign(b6, { title: 'Engineering notes, when we have them' })
   Object.assign(b6, { subtitle: 'How the driver works, what we measured and what we got wrong.' })
   Object.assign(b6, { placeholder: 'you@email.com' })
   Object.assign(b6, { button: 'Subscribe' })
-  const s6 = document.createElement('uv-metaballs')
+  const s6 = document.createElement('us-metaballs')
 
-  const b7 = document.createElement('uv-footer-columns')
+  const b7 = document.createElement('us-footer-columns')
   Object.assign(b7, { brand: 'Ferro' })
   Object.assign(b7, { tagline: 'Speakers with a magnetic heart.' })
   Object.assign(b7, { columns: footer })

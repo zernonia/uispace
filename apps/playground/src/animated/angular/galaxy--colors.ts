@@ -6,7 +6,7 @@ import { Galaxy } from '@registry/angular/galaxy'
   selector: 'demo-galaxy--colors',
   imports: [Galaxy],
   template: `
-    <uv-galaxy [colors]="['#22d3ee', '#a78bfa', '#f472b6']"><strong class="scene-label">Tilt the disc</strong></uv-galaxy>
+    <us-galaxy [colors]="['#22d3ee', '#a78bfa', '#f472b6']"><strong class="scene-label">Tilt the disc</strong></us-galaxy>
   `,
 })
 export class Example {

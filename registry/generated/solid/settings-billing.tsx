@@ -2,7 +2,7 @@
 // Billing settings: the current plan with a switcher whose highlight slides across the plans, the card on file, and invoices to download.
 import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
 import type { JSX } from '@solidjs/web'
-import { createSettingsBilling, type BillingPlan, type Invoice } from '@uiverse/core/blocks/settings-billing'
+import { createSettingsBilling, type BillingPlan, type Invoice } from '@uispace/core/blocks/settings-billing'
 
 export interface SettingsBillingProps {
   plans: BillingPlan[]

@@ -1,8 +1,8 @@
 // Generated from registry/flip-clock/flip-clock.spec.mjs: edit the spec, then run `pnpm generate`.
 // Split-flap digits for the time (or a countdown); each digit flips down when it changes.
-// <uv-flip-clock>: set `to` as properties, listen for  (the event's detail).
-import { createFlipClock } from '@uiverse/core/flip-clock'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-flip-clock>: set `to` as properties, listen for  (the event's detail).
+import { createFlipClock } from '@uispace/core/flip-clock'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 
 export class FlipClockElement extends HTMLElement {
 
@@ -97,6 +97,6 @@ export class FlipClockElement extends HTMLElement {
   }
 }
 
-export function defineFlipClock(tag = 'uv-flip-clock') {
+export function defineFlipClock(tag = 'us-flip-clock') {
   if (!customElements.get(tag)) customElements.define(tag, FlipClockElement)
 }

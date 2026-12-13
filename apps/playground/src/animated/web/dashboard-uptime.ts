@@ -5,7 +5,7 @@ import { services, latency } from '../items'
 export function mount(root: HTMLElement) {
   defineDashboardUptime()
 
-  const el = document.createElement('uv-dashboard-uptime') as DashboardUptimeElement
+  const el = document.createElement('us-dashboard-uptime') as DashboardUptimeElement
   const apply = () => {
     el.heading = 'Status'
     el.subheading = 'Every service, the last ninety days.'

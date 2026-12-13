@@ -1,6 +1,6 @@
 // Tidewater: an ocean conservation charity. Replace the name, the numbers and the events.
-import type { EventItem } from '@uiverse/core/blocks/events-list'
-import type { FooterColumn } from '@uiverse/core/blocks/footer-newsletter'
+import type { EventItem } from '@uispace/core/blocks/events-list'
+import type { FooterColumn } from '@uispace/core/blocks/footer-newsletter'
 
 export const nav = [{ id: 'work', label: 'Our work' }, { id: 'volunteer', label: 'Volunteer' }, { id: 'reports', label: 'Reports' }]
 

@@ -5,7 +5,7 @@ export default defineComponent({
   name: 'GeojsonMap',
   slug: 'geojson-map',
   description: 'Your own shapes on a street map: areas, lines and points from GeoJSON, coloured by kind, with a legend that shows or hides each kind. Pointing at a shape names it; clicking one fits the map to it and opens its card.',
-  controller: { create: 'createGeojsonMap', from: '@uiverse/core/geojson-map', types: ['MapFeatureCollection', 'MapKind', 'LngLat', 'MapInstance'] },
+  controller: { create: 'createGeojsonMap', from: '@uispace/core/geojson-map', types: ['MapFeatureCollection', 'MapKind', 'LngLat', 'MapInstance'] },
   props: [
     // A GeoJSON FeatureCollection; each feature's properties may carry id, name, kind and detail.
     { name: 'data', type: 'MapFeatureCollection', sync: 'setData' },

@@ -2,7 +2,7 @@
 // A settings list of switches and choices in groups, each change confirmed with a small “Saved” that fades in beside it.
 import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
 import type { JSX } from '@solidjs/web'
-import { createSettingsList, type SettingsGroup } from '@uiverse/core/settings-list'
+import { createSettingsList, type SettingsGroup } from '@uispace/core/settings-list'
 
 export interface SettingsListProps {
   groups: SettingsGroup[]

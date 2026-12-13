@@ -4,7 +4,7 @@ export default defineComponent({
   name: 'Ferrofluid',
   slug: 'ferrofluid',
   description: 'A glossy drop of magnetic fluid growing spikes toward the pointer; holding pulls harder.',
-  controller: { create: 'createFerrofluid', from: '@uiverse/pro/ferrofluid', types: [] },
+  controller: { create: 'createFerrofluid', from: '@uispace/pro/ferrofluid', types: [] },
   props: [
     // Up to three CSS colours; default the theme's primary and two partners.
     { name: 'colors', type: 'string[]', sync: 'setColors', optional: true },

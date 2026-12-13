@@ -2,7 +2,7 @@
   // Generated from registry/focus-session/focus-session.spec.mjs: edit the spec, then run `pnpm generate`.
   // A focus session: a timer beside today’s tasks; finished sessions are counted and ticked tasks fill the ring.
   import { onMount, untrack } from 'svelte'
-  import { createFocusSession, type Todo } from '@uiverse/core/blocks/focus-session'
+  import { createFocusSession, type Todo } from '@uispace/core/blocks/focus-session'
   import Timer from './timer.svelte'
   import ProgressRing from './progress-ring.svelte'
   import TodoCheck from './todo-check.svelte'

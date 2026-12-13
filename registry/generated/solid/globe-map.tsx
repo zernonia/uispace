@@ -2,7 +2,7 @@
 // An orthographic Earth that turns slowly by itself: drag to spin it and fling to let it coast, places breathe on its face, arcs follow great circles with a light running along them, and choosing a place turns the globe to face it.
 import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
 import type { JSX } from '@solidjs/web'
-import { createGlobeMap, type MapPoint, type GlobeArc, type GeoInput } from '@uiverse/core/globe-map'
+import { createGlobeMap, type MapPoint, type GlobeArc, type GeoInput } from '@uispace/core/globe-map'
 
 export interface GlobeMapProps {
   geo: GeoInput

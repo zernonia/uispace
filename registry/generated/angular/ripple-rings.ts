@@ -1,12 +1,12 @@
 // Generated from registry/ripple-rings/ripple-rings.spec.mjs: edit the spec, then run `pnpm generate`.
 // A dark pool where every click drops a stone; rings spread, cross and catch the light.
-// Content: children of <uv-ripple-rings>
+// Content: children of <us-ripple-rings>
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { createRippleRings } from '@uiverse/scenes/ripple-rings'
+import { createRippleRings } from '@uispace/scenes/ripple-rings'
 
 @Component({
-  selector: 'uv-ripple-rings',
+  selector: 'us-ripple-rings',
   imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `

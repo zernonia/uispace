@@ -1,8 +1,8 @@
 // Generated from registry/photo-cropper/photo-cropper.spec.mjs: edit the spec, then run `pnpm generate`.
 // Crop an image after react-easy-crop: drag the image under a fixed frame, zoom with the wheel, a pinch or the slider, turn it in quarter turns, pick an aspect, and get the crop in pixels.
-// <uv-photo-cropper>: set `image`, `alt`, `aspect`, `aspects`, `shape`, `maxZoom` as properties, listen for "cropchange" (the event's detail).
-import { createPhotoCropper, type CropAspect } from '@uiverse/core/photo-cropper'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-photo-cropper>: set `image`, `alt`, `aspect`, `aspects`, `shape`, `maxZoom` as properties, listen for "cropchange" (the event's detail).
+import { createPhotoCropper, type CropAspect } from '@uispace/core/photo-cropper'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 
 export class PhotoCropperElement extends HTMLElement {
 
@@ -252,6 +252,6 @@ export class PhotoCropperElement extends HTMLElement {
   }
 }
 
-export function definePhotoCropper(tag = 'uv-photo-cropper') {
+export function definePhotoCropper(tag = 'us-photo-cropper') {
   if (!customElements.get(tag)) customElements.define(tag, PhotoCropperElement)
 }

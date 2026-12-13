@@ -10,7 +10,7 @@ import { responseTimes, shuffleGroups, millis, scoreBoxes } from '../items'
     <div class="demo-scene scene-chart">
       <div class="scene-chart-head"><span><small>Review scores</small><b>Median 69</b></span><span class="scene-range">Spring cohort</span></div>
       <div data-slot="stack">
-        <uv-box-plot-chart [data]="data()" [label]="'Review scores out of 100'"></uv-box-plot-chart>
+        <us-box-plot-chart [data]="data()" [label]="'Review scores out of 100'"></us-box-plot-chart>
         <div data-slot="controls"><button type="button" (click)="data.set(shuffleGroups(data()))">New data</button></div>
       </div>
     </div>

@@ -8,7 +8,7 @@ import { weatherCities } from '../items'
   selector: 'demo-weather-board',
   imports: [WeatherBoard],
   template: `
-    <uv-weather-board [heading]="'Weather'" [subheading]="'Where the team is today.'" [cities]="weatherCities" (cityChange)="onCityChange($event)"></uv-weather-board>
+    <us-weather-board [heading]="'Weather'" [subheading]="'Where the team is today.'" [cities]="weatherCities" (cityChange)="onCityChange($event)"></us-weather-board>
   `,
 })
 export class Example {

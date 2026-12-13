@@ -9,7 +9,7 @@ export default defineComponent({
   slug: 'delivery-tracker',
   block: 'Maps',
   description: 'An order on its way: play the courier’s trip on the route map while the panel shows the order’s steps, the courier and what is in the bag, and marks it delivered when they arrive.',
-  controller: { create: 'createDeliveryTracker', from: '@uiverse/core/blocks/delivery-tracker', types: ['MapRoute', 'MapMarker', 'DataEntry', 'DeliveryOrder'] },
+  controller: { create: 'createDeliveryTracker', from: '@uispace/core/blocks/delivery-tracker', types: ['MapRoute', 'MapMarker', 'DataEntry', 'DeliveryOrder'] },
   props: [
     { name: 'heading', type: 'string', sync: 'setHeading', optional: true },
     { name: 'subheading', type: 'string', sync: 'setSubheading', optional: true },

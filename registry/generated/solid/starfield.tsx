@@ -2,7 +2,7 @@
 // Stars rushing past; the pointer steers, and holding it down engages warp.
 import { createEffect, createSignal, onSettled } from 'solid-js'
 import type { JSX } from '@solidjs/web'
-import { createStarfield } from '@uiverse/scenes/starfield'
+import { createStarfield } from '@uispace/scenes/starfield'
 
 export interface StarfieldProps {
   color?: string

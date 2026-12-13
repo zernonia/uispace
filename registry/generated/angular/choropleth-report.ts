@@ -3,13 +3,13 @@
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { createChoroplethReport, type GeoInput, type MapMetric } from '@uiverse/core/blocks/choropleth-report'
+import { createChoroplethReport, type GeoInput, type MapMetric } from '@uispace/core/blocks/choropleth-report'
 import { PillTabs } from './pill-tabs'
 import { ChoroplethMap } from './choropleth-map'
 import { BarList } from './bar-list'
 
 @Component({
-  selector: 'uv-choropleth-report',
+  selector: 'us-choropleth-report',
   imports: [NgTemplateOutlet, PillTabs, ChoroplethMap, BarList],
   host: { style: 'display: contents' },
   template: `
@@ -21,7 +21,7 @@ import { BarList } from './bar-list'
         </header>
       }
       <div data-slot="choropleth-report-bar">
-        <uv-pill-tabs [items]="state().tabs" [value]="state().metricId" (change)="controller.metric($event.item.id)"></uv-pill-tabs>
+        <us-pill-tabs [items]="state().tabs" [value]="state().metricId" (change)="controller.metric($event.item.id)"></us-pill-tabs>
         <small>{{ state().best }}</small>
       </div>
       <div data-slot="choropleth-report-grid">
@@ -30,12 +30,12 @@ import { BarList } from './bar-list'
             <h3>By country</h3>
             <small data-slot="block-note">{{ state().countries }}</small>
           </header>
-          <uv-choropleth-map [geo]="state().geo" [data]="state().data" [label]="state().label" [format]="state().format" [tint]="state().tint"></uv-choropleth-map>
+          <us-choropleth-map [geo]="state().geo" [data]="state().data" [label]="state().label" [format]="state().format" [tint]="state().tint"></us-choropleth-map>
         </article>
         <article data-slot="block-panel" data-panel="rank">
           <header data-slot="block-panel-head"><h3>Leaders</h3></header>
           <p data-slot="block-note">{{ state().rankTitle }}</p>
-          <uv-bar-list [data]="state().top" [limit]="state().topCount" [valueLabel]="state().label" [format]="state().format"></uv-bar-list>
+          <us-bar-list [data]="state().top" [limit]="state().topCount" [valueLabel]="state().label" [format]="state().format"></us-bar-list>
         </article>
       </div>
     </section>

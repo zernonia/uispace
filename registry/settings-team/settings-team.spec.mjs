@@ -9,7 +9,7 @@ export default defineComponent({
   slug: 'settings-team',
   block: 'Settings',
   description: 'Team settings: invite people (they join the list at once), change roles, remove people, and see the seats used.',
-  controller: { create: 'createSettingsTeam', from: '@uiverse/core/blocks/settings-team', types: ['Member'] },
+  controller: { create: 'createSettingsTeam', from: '@uispace/core/blocks/settings-team', types: ['Member'] },
   props: [
     { name: 'heading', type: 'string', sync: 'setHeading', optional: true },
     { name: 'subheading', type: 'string', sync: 'setSubheading', optional: true },

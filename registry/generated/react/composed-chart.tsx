@@ -2,7 +2,7 @@
 // Generated from registry/composed-chart/composed-chart.spec.mjs: edit the spec, then run `pnpm generate`.
 // Bars, lines and areas on one axis: everything grows from the baseline and morphs to new data, hiding a series re-flows the rest, and the column under the pointer lists every value.
 import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties } from 'react'
-import { createComposedChart, type ComposedSeries, type ChartRow } from '@uiverse/core/composed-chart'
+import { createComposedChart, type ComposedSeries, type ChartRow } from '@uispace/core/composed-chart'
 
 export interface ComposedChartProps {
   series: ComposedSeries[]

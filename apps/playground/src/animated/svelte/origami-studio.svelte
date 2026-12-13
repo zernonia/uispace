@@ -15,7 +15,7 @@
 </script>
 
 <div data-slot="template-page">
-  <main data-template="origami-studio" data-uv-scheme="light" style={themeStyle}>
+  <main data-template="origami-studio" data-us-scheme="light" style={themeStyle}>
     <div data-slot="template-section"><Navbar brand={'Fold'} links={nav} value={'shop'} cta={'Shop kits'} /></div>
     <div data-slot="template-section" data-backdrop="origami-crane">
       <OrigamiCrane speed={0.5} />

@@ -1,8 +1,8 @@
 // Generated from registry/pro/ferrofluid/ferrofluid.spec.mjs: edit the spec, then run `pnpm generate`.
 // A glossy drop of magnetic fluid growing spikes toward the pointer; holding pulls harder.
-// <uv-ferrofluid>: set `colors`, `speed` as properties, listen for  (the event's detail); children fill the content.
-import { createFerrofluid } from '@uiverse/pro/ferrofluid'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-ferrofluid>: set `colors`, `speed` as properties, listen for  (the event's detail); children fill the content.
+import { createFerrofluid } from '@uispace/pro/ferrofluid'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 
 export class FerrofluidElement extends HTMLElement {
 
@@ -73,6 +73,6 @@ export class FerrofluidElement extends HTMLElement {
   }
 }
 
-export function defineFerrofluid(tag = 'uv-ferrofluid') {
+export function defineFerrofluid(tag = 'us-ferrofluid') {
   if (!customElements.get(tag)) customElements.define(tag, FerrofluidElement)
 }

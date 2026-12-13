@@ -1,8 +1,8 @@
 // Generated from registry/pro/retro-tv/retro-tv.spec.mjs: edit the spec, then run `pnpm generate`.
 // A chunky old television on a side table, its curved screen flickering with colour bars and scanlines; a click changes the channel through static.
-// <uv-retro-tv>: set `colors`, `speed` as properties, listen for  (the event's detail); children fill the content.
-import { createRetroTv } from '@uiverse/pro/retro-tv'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-retro-tv>: set `colors`, `speed` as properties, listen for  (the event's detail); children fill the content.
+import { createRetroTv } from '@uispace/pro/retro-tv'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 
 export class RetroTvElement extends HTMLElement {
 
@@ -73,6 +73,6 @@ export class RetroTvElement extends HTMLElement {
   }
 }
 
-export function defineRetroTv(tag = 'uv-retro-tv') {
+export function defineRetroTv(tag = 'us-retro-tv') {
   if (!customElements.get(tag)) customElements.define(tag, RetroTvElement)
 }

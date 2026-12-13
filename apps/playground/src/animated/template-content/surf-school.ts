@@ -1,7 +1,7 @@
 // Generated from registry/templates.mjs and registry/template-content: edit those, then run `pnpm generate`.
 // Swell: a surf school on the Atlantic coast. Replace the lessons, the coaches and the prices.
-import type { EventItem } from '@uiverse/core/blocks/events-list'
-import type { FooterColumn } from '@uiverse/core/blocks/footer-newsletter'
+import type { EventItem } from '@uispace/core/blocks/events-list'
+import type { FooterColumn } from '@uispace/core/blocks/footer-newsletter'
 
 export const nav = [{ id: 'lessons', label: 'Lessons' }, { id: 'camps', label: 'Camps' }, { id: 'forecast', label: 'Forecast' }]
 
@@ -52,9 +52,9 @@ export const theme: Record<string, string> = {
   "--ui-primary-foreground": "light-dark(oklch(0.99 0.01 200), oklch(0.2 0.05 200))",
   "--ui-ring": "light-dark(oklch(0.52 0.153 200 / 0.24), oklch(0.8 0.153 200 / 0.3))",
   "--ui-ring-border": "light-dark(oklch(0.52 0.153 200 / 0.7), oklch(0.8 0.153 200 / 0.8))",
-  "--uv-chart-1": "var(--ui-primary)",
-  "--uv-focus": "var(--ui-primary)",
+  "--us-chart-1": "var(--ui-primary)",
+  "--us-focus": "var(--ui-primary)",
   "--ui-radius": "20px",
   "--ui-font-sans": "ui-rounded, \"SF Pro Rounded\", \"Nunito\", ui-sans-serif, system-ui, sans-serif"
 }
-export const themeStyle = "--ui-primary: light-dark(oklch(0.52 0.153 200), oklch(0.8 0.153 200)); --ui-primary-foreground: light-dark(oklch(0.99 0.01 200), oklch(0.2 0.05 200)); --ui-ring: light-dark(oklch(0.52 0.153 200 / 0.24), oklch(0.8 0.153 200 / 0.3)); --ui-ring-border: light-dark(oklch(0.52 0.153 200 / 0.7), oklch(0.8 0.153 200 / 0.8)); --uv-chart-1: var(--ui-primary); --uv-focus: var(--ui-primary); --ui-radius: 20px; --ui-font-sans: ui-rounded, \"SF Pro Rounded\", \"Nunito\", ui-sans-serif, system-ui, sans-serif"
+export const themeStyle = "--ui-primary: light-dark(oklch(0.52 0.153 200), oklch(0.8 0.153 200)); --ui-primary-foreground: light-dark(oklch(0.99 0.01 200), oklch(0.2 0.05 200)); --ui-ring: light-dark(oklch(0.52 0.153 200 / 0.24), oklch(0.8 0.153 200 / 0.3)); --ui-ring-border: light-dark(oklch(0.52 0.153 200 / 0.7), oklch(0.8 0.153 200 / 0.8)); --us-chart-1: var(--ui-primary); --us-focus: var(--ui-primary); --ui-radius: 20px; --ui-font-sans: ui-rounded, \"SF Pro Rounded\", \"Nunito\", ui-sans-serif, system-ui, sans-serif"

@@ -3,12 +3,12 @@
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { createDashboardTraffic, type TrafficList, type ChartSeries, type ChartRow } from '@uiverse/core/blocks/dashboard-traffic'
+import { createDashboardTraffic, type TrafficList, type ChartSeries, type ChartRow } from '@uispace/core/blocks/dashboard-traffic'
 import { ColumnChart } from './column-chart'
 import { BarList } from './bar-list'
 
 @Component({
-  selector: 'uv-dashboard-traffic',
+  selector: 'us-dashboard-traffic',
   imports: [NgTemplateOutlet, ColumnChart, BarList],
   host: { style: 'display: contents' },
   template: `
@@ -24,7 +24,7 @@ import { BarList } from './bar-list'
               </p>
             </div>
           </header>
-          <uv-column-chart [series]="state().series" [data]="state().days" [stacked]="true" [format]="{ notation: 'compact' }"></uv-column-chart>
+          <us-column-chart [series]="state().series" [data]="state().days" [stacked]="true" [format]="{ notation: 'compact' }"></us-column-chart>
         </div>
         <div data-slot="dashboard-card">
           <div data-slot="dashboard-tabs" role="tablist" aria-label="Top lists">
@@ -33,7 +33,7 @@ import { BarList } from './bar-list'
             }
           </div>
           <div data-slot="dashboard-tab-panel" role="tabpanel" [attr.aria-label]="state().listLabel">
-            <uv-bar-list [data]="state().items" [limit]="6" [valueLabel]="'visitors'"></uv-bar-list>
+            <us-bar-list [data]="state().items" [limit]="6" [valueLabel]="'visitors'"></us-bar-list>
           </div>
         </div>
       </div>

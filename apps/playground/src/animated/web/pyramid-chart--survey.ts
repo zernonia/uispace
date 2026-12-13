@@ -5,7 +5,7 @@ import { populationRows, shufflePairs, surveyRows } from '../items'
 export function mount(root: HTMLElement) {
   definePyramidChart()
   let data = surveyRows
-  const el = document.createElement('uv-pyramid-chart') as PyramidChartElement
+  const el = document.createElement('us-pyramid-chart') as PyramidChartElement
   const apply = () => {
     el.data = data
     el.left = 'Disagree'

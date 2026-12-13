@@ -2,7 +2,7 @@
 // A cookie notice: accept, reject, or open the choices and switch each kind on or off; once decided the card drops away.
 import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
 import type { JSX } from '@solidjs/web'
-import { createCookieConsent, type CookieKind } from '@uiverse/core/blocks/cookie-consent'
+import { createCookieConsent, type CookieKind } from '@uispace/core/blocks/cookie-consent'
 
 export interface CookieConsentProps {
   title: string

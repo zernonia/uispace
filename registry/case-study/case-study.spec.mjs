@@ -5,7 +5,7 @@ export default defineComponent({
   slug: 'case-study',
   block: 'Testimonials',
   description: 'A customer story: the quote and who said it beside the results, as figures that count up when the section scrolls in.',
-  controller: { create: 'createCaseStudy', from: '@uiverse/core/blocks/case-study', types: ['CaseMetric'] },
+  controller: { create: 'createCaseStudy', from: '@uispace/core/blocks/case-study', types: ['CaseMetric'] },
   props: [
     { name: 'company', type: 'string', sync: 'setCompany' },
     { name: 'quote', type: 'string', sync: 'setQuote' },
@@ -34,5 +34,5 @@ export default defineComponent({
       ]),
     ]),
   ]),
-  demo: { imports: ['caseMetrics'], props: { company: "'Northwind'", quote: "'We rebuilt our onboarding with uiverse in a sprint. The motion is what people mention first, and it shipped to our React app and our Vue admin from the same code.'", author: "'Ada Lovelace'", byline: "'Head of Product, Northwind'", metrics: 'caseMetrics', hue: '160' }, events: { read: "'Read the story'" } },
+  demo: { imports: ['caseMetrics'], props: { company: "'Northwind'", quote: "'We rebuilt our onboarding with uispace in a sprint. The motion is what people mention first, and it shipped to our React app and our Vue admin from the same code.'", author: "'Ada Lovelace'", byline: "'Head of Product, Northwind'", metrics: 'caseMetrics', hue: '160' }, events: { read: "'Read the story'" } },
 })

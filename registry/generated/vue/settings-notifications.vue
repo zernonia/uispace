@@ -2,7 +2,7 @@
 // Generated from registry/settings-notifications/settings-notifications.spec.mjs: edit the spec, then run `pnpm generate`.
 // Notification preferences as a grid of events by channel: a channel’s heading toggles its column, and Pause all dims the grid without losing the choices.
 import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
-import { createSettingsNotifications, type NotifyEvent } from '@uiverse/core/blocks/settings-notifications'
+import { createSettingsNotifications, type NotifyEvent } from '@uispace/core/blocks/settings-notifications'
 
 const props = defineProps<{ events: NotifyEvent[]; channels?: string[]; value?: Record<string, string[]> }>()
 const emit = defineEmits<{ change: [event: { value: Record<string, string[]>; paused: boolean }] }>()

@@ -9,7 +9,7 @@ import { cookies, lost, plans, providers, roles, theme } from '../template-conte
 export function Example() {
   return (
     <div data-slot="template-page">
-      <main data-template="auth-pages" data-uv-scheme="light" style={theme}>
+      <main data-template="auth-pages" data-us-scheme="light" style={theme}>
         <div data-slot="template-section"><LoginCard providers={providers} heading={'Welcome back to Tally'} subtitle={'Your clients are waiting to pay you.'} /></div>
         <div data-slot="template-section"><SignupSteps title={'Start your free month'} roles={roles} plans={plans} /></div>
         <div data-slot="template-section"><NotFound title={'This invoice wandered off'} subtitle={'The link may be old, or it was deleted. These usually help.'} links={lost} /></div>

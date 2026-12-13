@@ -2,7 +2,7 @@
   // Generated from registry/pro/jelly-cube/jelly-cube.spec.mjs: edit the spec, then run `pnpm generate`.
   // A translucent gummy cube that dents where pressed and jiggles back into shape when let go.
   import { onMount, untrack, type Snippet } from 'svelte'
-  import { createJellyCube } from '@uiverse/pro/jelly-cube'
+  import { createJellyCube } from '@uispace/pro/jelly-cube'
 
   let { colors, speed, children }: {
     colors?: string[]

@@ -4,7 +4,7 @@ export default defineComponent({
   name: 'RadialBarChart',
   slug: 'radial-bar-chart',
   description: 'Each value an arc on its own ring: the arcs sweep round as the chart appears and ease to new values; pointing at an entry lifts its ring and shows it in the middle.',
-  controller: { create: 'createRadialBarChart', from: '@uiverse/core/radial-bar-chart', types: ['RadialDatum'] },
+  controller: { create: 'createRadialBarChart', from: '@uispace/core/radial-bar-chart', types: ['RadialDatum'] },
   props: [
     // Rings from the outside in: label, value, and an optional max and colour.
     { name: 'data', type: 'RadialDatum[]', sync: 'setData' },

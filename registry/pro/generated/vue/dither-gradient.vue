@@ -2,7 +2,7 @@
 // Generated from registry/pro/dither-gradient/dither-gradient.spec.mjs: edit the spec, then run `pnpm generate`.
 // A glowing gradient through an 8x8 ordered dither in retro pixels; the pointer is a spotlight.
 import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
-import { createDitherGradient } from '@uiverse/pro/dither-gradient'
+import { createDitherGradient } from '@uispace/pro/dither-gradient'
 
 const props = defineProps<{ colors?: string[]; speed?: number }>()
 defineSlots<{ default?(props: {  }): unknown }>()

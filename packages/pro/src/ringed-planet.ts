@@ -1,7 +1,7 @@
 // Ringed planet: a banded gas giant with a wide ring of dust and ice casting its shadow,
 // among faint stars. The pointer tilts the view; holding down spins the rings faster.
 import { Mesh, SphereGeometry, RingGeometry, Group, DoubleSide, BufferGeometry, BufferAttribute, Points, AdditiveBlending } from 'three'
-import { threeEffect, material, type ThreeEffectOptions } from '@uiverse/scenes/three/effect'
+import { threeEffect, material, type ThreeEffectOptions } from '@uispace/scenes/three/effect'
 
 const PLANET = /* glsl */ `
 varying vec3 vNormal;

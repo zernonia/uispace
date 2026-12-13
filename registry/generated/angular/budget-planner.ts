@@ -3,12 +3,12 @@
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { createBudgetPlanner } from '@uiverse/core/blocks/budget-planner'
+import { createBudgetPlanner } from '@uispace/core/blocks/budget-planner'
 import { RatioSlider } from './ratio-slider'
 import { DonutChart } from './donut-chart'
 
 @Component({
-  selector: 'uv-budget-planner',
+  selector: 'us-budget-planner',
   imports: [NgTemplateOutlet, RatioSlider, DonutChart],
   host: { style: 'display: contents' },
   template: `
@@ -26,13 +26,13 @@ import { DonutChart } from './donut-chart'
             <span data-slot="block-note">a month</span>
           </header>
           <p data-slot="block-note">Spend or save</p>
-          <uv-ratio-slider leftLabel="Spend" rightLabel="Save" [value]="state().spend" [step]="5" (change)="controller.spend($event.value)"></uv-ratio-slider>
+          <us-ratio-slider leftLabel="Spend" rightLabel="Save" [value]="state().spend" [step]="5" (change)="controller.spend($event.value)"></us-ratio-slider>
           <p data-slot="block-note">Of what you spend</p>
-          <uv-ratio-slider leftLabel="Needs" rightLabel="Wants" [value]="state().needsShare" [step]="5" (change)="controller.needs($event.value)"></uv-ratio-slider>
+          <us-ratio-slider leftLabel="Needs" rightLabel="Wants" [value]="state().needsShare" [step]="5" (change)="controller.needs($event.value)"></us-ratio-slider>
         </article>
         <article data-slot="block-panel" data-panel="result">
           <header data-slot="block-panel-head"><h3>Your month</h3></header>
-          <uv-donut-chart label="Monthly" [data]="state().slices"></uv-donut-chart>
+          <us-donut-chart label="Monthly" [data]="state().slices"></us-donut-chart>
           <dl data-slot="block-figures">
             @for (f of state().figures; track f.id) {
               <div>

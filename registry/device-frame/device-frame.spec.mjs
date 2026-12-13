@@ -4,7 +4,7 @@ export default defineComponent({
   name: 'DeviceFrame',
   slug: 'device-frame',
   description: 'An iPhone, an Android phone or a browser window around whatever you put inside, for screenshots and live demos.',
-  controller: { create: 'createDeviceFrame', from: '@uiverse/core/device-frame', types: ['Device'] },
+  controller: { create: 'createDeviceFrame', from: '@uispace/core/device-frame', types: ['Device'] },
   props: [
     // iphone, android or browser.
     { name: 'device', type: 'Device', sync: 'setDevice', optional: true },

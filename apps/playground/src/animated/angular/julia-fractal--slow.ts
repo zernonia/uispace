@@ -6,7 +6,7 @@ import { JuliaFractal } from '@registry-pro/angular/julia-fractal'
   selector: 'demo-julia-fractal--slow',
   imports: [JuliaFractal],
   template: `
-    <uv-julia-fractal [speed]="0.3"><strong class="pro-label">Reshape the set</strong></uv-julia-fractal>
+    <us-julia-fractal [speed]="0.3"><strong class="pro-label">Reshape the set</strong></us-julia-fractal>
   `,
 })
 export class Example {

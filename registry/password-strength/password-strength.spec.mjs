@@ -4,7 +4,7 @@ export default defineComponent({
   name: 'PasswordStrength',
   slug: 'password-strength',
   description: 'A new-password field scored as it is typed: a four-part meter fills and changes colour, and each rule ticks off once met.',
-  controller: { create: 'createPasswordStrength', from: '@uiverse/core/password-strength', types: [] },
+  controller: { create: 'createPasswordStrength', from: '@uispace/core/password-strength', types: [] },
   props: [
     { name: 'label', type: 'string', sync: 'setLabel', optional: true },
     { name: 'minLength', type: 'number', sync: 'setMinLength', optional: true },

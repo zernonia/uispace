@@ -1,18 +1,18 @@
 <script lang="ts">
   // Weather app: Nimbus, weather that tells you what to wear: a rain-on-glass hero with the app sliding through screens, the features told as you scroll, reviews, one plan and a download with birds wheeling behind it.
-  import Navbar from './components/uiverse/navbar.svelte'
-  import HeroApp from './components/uiverse/hero-app.svelte'
-  import FeaturesScroll from './components/uiverse/features-scroll.svelte'
-  import ReviewsSummary from './components/uiverse/reviews-summary.svelte'
-  import PricingSingle from './components/uiverse/pricing-single.svelte'
-  import CtaDownload from './components/uiverse/cta-download.svelte'
-  import FooterNewsletter from './components/uiverse/footer-newsletter.svelte'
-  import RainGlass from './components/uiverse-pro/rain-glass.svelte'
-  import BirdFlock from './components/uiverse-pro/bird-flock.svelte'
+  import Navbar from './components/uispace/navbar.svelte'
+  import HeroApp from './components/uispace/hero-app.svelte'
+  import FeaturesScroll from './components/uispace/features-scroll.svelte'
+  import ReviewsSummary from './components/uispace/reviews-summary.svelte'
+  import PricingSingle from './components/uispace/pricing-single.svelte'
+  import CtaDownload from './components/uispace/cta-download.svelte'
+  import FooterNewsletter from './components/uispace/footer-newsletter.svelte'
+  import RainGlass from './components/uispace-pro/rain-glass.svelte'
+  import BirdFlock from './components/uispace-pro/bird-flock.svelte'
   import { footer, platforms, reviews, screens, story, themeStyle } from './content'
 </script>
 
-<main data-template="weather-app" data-uv-scheme="dark" style={themeStyle}>
+<main data-template="weather-app" data-us-scheme="dark" style={themeStyle}>
   <div data-slot="template-section"><Navbar brand={'Nimbus'} links={[{ id: 'app', label: 'App' }, { id: 'plus', label: 'Nimbus+' }, { id: 'data', label: 'Our data' }]} value={'app'} cta={'Get Nimbus'} /></div>
   <div data-slot="template-section" data-backdrop="rain-glass">
     <RainGlass />

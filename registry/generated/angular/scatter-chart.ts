@@ -3,10 +3,10 @@
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { createScatterChart, type ChartSeries, type ScatterPoint } from '@uiverse/core/scatter-chart'
+import { createScatterChart, type ChartSeries, type ScatterPoint } from '@uispace/core/scatter-chart'
 
 @Component({
-  selector: 'uv-scatter-chart',
+  selector: 'us-scatter-chart',
   imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `

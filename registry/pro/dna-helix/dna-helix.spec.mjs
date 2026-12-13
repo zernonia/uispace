@@ -4,7 +4,7 @@ export default defineComponent({
   name: 'DnaHelix',
   slug: 'dna-helix',
   description: 'A double helix of glossy beads and rungs; the pointer tilts it and holding unwinds it.',
-  controller: { create: 'createDnaHelix', from: '@uiverse/pro/dna-helix', types: [] },
+  controller: { create: 'createDnaHelix', from: '@uispace/pro/dna-helix', types: [] },
   props: [
     // Up to three CSS colours; default the theme's primary and two partners.
     { name: 'colors', type: 'string[]', sync: 'setColors', optional: true },

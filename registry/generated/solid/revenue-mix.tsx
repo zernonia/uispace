@@ -2,7 +2,7 @@
 // Revenue mix: switch the view and the pie, the monthly columns and the total all redraw.
 import { createEffect, createSignal, onSettled, Show } from 'solid-js'
 import type { JSX } from '@solidjs/web'
-import { createRevenueMix, type MixView } from '@uiverse/core/blocks/revenue-mix'
+import { createRevenueMix, type MixView } from '@uispace/core/blocks/revenue-mix'
 import { NumberTicker } from './number-ticker'
 import { PillTabs } from './pill-tabs'
 import { PieChart } from './pie-chart'

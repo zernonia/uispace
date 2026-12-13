@@ -1,8 +1,8 @@
 // Generated from registry/community-globe/community-globe.spec.mjs: edit the spec, then run `pnpm generate`.
 // Where the members of a community are, on a turning globe, beside a list with each one’s local time; “Awake now” keeps only those in daytime, and choosing a member turns the globe to them.
-// <uv-community-globe>: set `heading`, `subheading`, `geo`, `members`, `awakeOnly` as properties, listen for "select" (the event's detail).
-import { createCommunityGlobe, type GeoInput, type CommunityMember } from '@uiverse/core/blocks/community-globe'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-community-globe>: set `heading`, `subheading`, `geo`, `members`, `awakeOnly` as properties, listen for "select" (the event's detail).
+import { createCommunityGlobe, type GeoInput, type CommunityMember } from '@uispace/core/blocks/community-globe'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 import { defineGlobeMap } from './globe-map'
 
 export class CommunityGlobeElement extends HTMLElement {
@@ -87,7 +87,7 @@ export class CommunityGlobeElement extends HTMLElement {
     n7.setAttribute('data-slot', "community-globe-grid")
     const n8 = document.createElement('div')
     n8.setAttribute('data-slot', "community-globe-stage")
-    const n9 = document.createElement('uv-globe-map') as any
+    const n9 = document.createElement('us-globe-map') as any
     n9.addEventListener('select', (ev: Event) => { const $event = (ev as CustomEvent).detail; controller.select($event.id) })
     n8.append(n9)
     n7.append(n8)
@@ -222,6 +222,6 @@ export class CommunityGlobeElement extends HTMLElement {
   }
 }
 
-export function defineCommunityGlobe(tag = 'uv-community-globe') {
+export function defineCommunityGlobe(tag = 'us-community-globe') {
   if (!customElements.get(tag)) customElements.define(tag, CommunityGlobeElement)
 }

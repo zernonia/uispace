@@ -3,10 +3,10 @@
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { createRangeAreaChart, type RangePoint } from '@uiverse/core/range-area-chart'
+import { createRangeAreaChart, type RangePoint } from '@uispace/core/range-area-chart'
 
 @Component({
-  selector: 'uv-range-area-chart',
+  selector: 'us-range-area-chart',
   imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `

@@ -6,7 +6,7 @@ import { JellyCube } from '@registry-pro/angular/jelly-cube'
   selector: 'demo-jelly-cube--colors',
   imports: [JellyCube],
   template: `
-    <uv-jelly-cube [colors]="['#22d3ee', '#a78bfa', '#f472b6']"><strong class="pro-label">Poke the jelly</strong></uv-jelly-cube>
+    <us-jelly-cube [colors]="['#22d3ee', '#a78bfa', '#f472b6']"><strong class="pro-label">Poke the jelly</strong></us-jelly-cube>
   `,
 })
 export class Example {

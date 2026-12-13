@@ -2,7 +2,7 @@
 // A guided walk through an interface: a spotlight glides from target to target with a card explaining each.
 import { createEffect, createSignal, onSettled, Show } from 'solid-js'
 import type { JSX } from '@solidjs/web'
-import { createTour, type TourStep } from '@uiverse/core/tour'
+import { createTour, type TourStep } from '@uispace/core/tour'
 
 export interface TourProps {
   steps: TourStep[]

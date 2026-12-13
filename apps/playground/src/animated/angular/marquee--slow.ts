@@ -7,7 +7,7 @@ import { frameworks } from '../items'
   selector: 'demo-marquee--slow',
   imports: [Marquee],
   template: `
-    <uv-marquee [items]="frameworks" [speed]="30"></uv-marquee>
+    <us-marquee [items]="frameworks" [speed]="30"></us-marquee>
   `,
 })
 export class Example {

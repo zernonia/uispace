@@ -5,7 +5,7 @@ import { zoomImage } from '../items'
 export function mount(root: HTMLElement) {
   defineImageZoom()
 
-  const el = document.createElement('uv-image-zoom') as ImageZoomElement
+  const el = document.createElement('us-image-zoom') as ImageZoomElement
   const apply = () => {
     el.src = zoomImage
     el.alt = 'Spices, baskets and dried flowers on a market stall'

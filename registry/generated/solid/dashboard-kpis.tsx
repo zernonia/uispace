@@ -2,7 +2,7 @@
 // A row of metric cards for a dashboard: numbers count up as it appears, each with its change and a sparkline of the trend.
 import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
 import type { JSX } from '@solidjs/web'
-import { createDashboardKpis, type Kpi } from '@uiverse/core/blocks/dashboard-kpis'
+import { createDashboardKpis, type Kpi } from '@uispace/core/blocks/dashboard-kpis'
 import { Sparkline } from './sparkline'
 
 export interface DashboardKpisProps {

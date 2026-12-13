@@ -2,7 +2,7 @@
 // The team as cards dealt in one after another; each flips over to say what the person does and where they are.
 import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
 import type { JSX } from '@solidjs/web'
-import { createTeamMembers, type Person } from '@uiverse/core/blocks/team-members'
+import { createTeamMembers, type Person } from '@uispace/core/blocks/team-members'
 
 export interface TeamMembersProps {
   heading: string

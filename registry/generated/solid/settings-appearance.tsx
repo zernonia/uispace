@@ -2,7 +2,7 @@
 // Appearance settings: light or dark, an accent from the blossom picker, and a preview that takes both.
 import { createEffect, createSignal, onSettled, Show } from 'solid-js'
 import type { JSX } from '@solidjs/web'
-import { createSettingsAppearance } from '@uiverse/core/blocks/settings-appearance'
+import { createSettingsAppearance } from '@uispace/core/blocks/settings-appearance'
 import { ThemeToggle } from './theme-toggle'
 import { BlossomPicker } from './blossom-picker'
 

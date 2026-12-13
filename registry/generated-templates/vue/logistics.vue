@@ -1,21 +1,21 @@
 <script setup lang="ts">
 // Freight forwarder: Meridian Freight, shipping with live tracking: a globe turning behind the hero, carriers, numbers that count up, the journey told as you scroll, a customer story, volume pricing and a field of dots.
-import NavbarMega from './components/uiverse/navbar-mega.vue'
-import HeroCentered from './components/uiverse/hero-centered.vue'
-import LogosCycle from './components/uiverse/logos-cycle.vue'
-import StatsCounters from './components/uiverse/stats-counters.vue'
-import FeaturesScroll from './components/uiverse/features-scroll.vue'
-import CaseStudy from './components/uiverse/case-study.vue'
-import PricingSlider from './components/uiverse/pricing-slider.vue'
-import CtaEmail from './components/uiverse/cta-email.vue'
-import FooterColumns from './components/uiverse/footer-columns.vue'
-import Globe from './components/uiverse-pro/globe.vue'
-import DotField from './components/uiverse/dot-field.vue'
+import NavbarMega from './components/uispace/navbar-mega.vue'
+import HeroCentered from './components/uispace/hero-centered.vue'
+import LogosCycle from './components/uispace/logos-cycle.vue'
+import StatsCounters from './components/uispace/stats-counters.vue'
+import FeaturesScroll from './components/uispace/features-scroll.vue'
+import CaseStudy from './components/uispace/case-study.vue'
+import PricingSlider from './components/uispace/pricing-slider.vue'
+import CtaEmail from './components/uispace/cta-email.vue'
+import FooterColumns from './components/uispace/footer-columns.vue'
+import Globe from './components/uispace-pro/globe.vue'
+import DotField from './components/uispace/dot-field.vue'
 import { carriers, footer, included, menus, numbers, results, steps, volume, theme } from './content'
 </script>
 
 <template>
-  <main data-template="logistics" data-uv-scheme="dark" data-template-look="guides" :style="theme">
+  <main data-template="logistics" data-us-scheme="dark" data-template-look="guides" :style="theme">
     <div data-slot="template-section"><NavbarMega :brand="'Meridian'" :menus="menus" :links="['Pricing', 'Track']" :cta="'Get a quote'" /></div>
     <div data-slot="template-section" data-backdrop="globe">
       <Globe :speed="0.5" />

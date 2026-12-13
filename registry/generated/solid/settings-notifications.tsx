@@ -2,7 +2,7 @@
 // Notification preferences as a grid of events by channel: a channel’s heading toggles its column, and Pause all dims the grid without losing the choices.
 import { createEffect, createSignal, For, onSettled } from 'solid-js'
 import type { JSX } from '@solidjs/web'
-import { createSettingsNotifications, type NotifyEvent } from '@uiverse/core/blocks/settings-notifications'
+import { createSettingsNotifications, type NotifyEvent } from '@uispace/core/blocks/settings-notifications'
 
 export interface SettingsNotificationsProps {
   events: NotifyEvent[]

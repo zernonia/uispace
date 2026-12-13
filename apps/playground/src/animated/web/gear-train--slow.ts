@@ -4,7 +4,7 @@ import { defineGearTrain, type GearTrainElement } from '@registry-pro/web/gear-t
 export function mount(root: HTMLElement) {
   defineGearTrain()
 
-  const el = document.createElement('uv-gear-train') as GearTrainElement
+  const el = document.createElement('us-gear-train') as GearTrainElement
   el.innerHTML = "<strong class=\"pro-label\">Drive the gears</strong>"
   const apply = () => {
     el.speed = 0.3

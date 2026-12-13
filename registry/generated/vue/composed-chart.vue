@@ -2,7 +2,7 @@
 // Generated from registry/composed-chart/composed-chart.spec.mjs: edit the spec, then run `pnpm generate`.
 // Bars, lines and areas on one axis: everything grows from the baseline and morphs to new data, hiding a series re-flows the rest, and the column under the pointer lists every value.
 import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
-import { createComposedChart, type ComposedSeries, type ChartRow } from '@uiverse/core/composed-chart'
+import { createComposedChart, type ComposedSeries, type ChartRow } from '@uispace/core/composed-chart'
 
 const props = defineProps<{ series: ComposedSeries[]; data: ChartRow[]; curve?: 'smooth' | 'linear'; format?: Intl.NumberFormatOptions }>()
 

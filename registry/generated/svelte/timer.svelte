@@ -2,7 +2,7 @@
   // Generated from registry/timer/timer.spec.mjs: edit the spec, then run `pnpm generate`.
   // A countdown with a draining ring, start, pause and reset, and a pulse when time is up.
   import { onMount, untrack } from 'svelte'
-  import { createTimer } from '@uiverse/core/timer'
+  import { createTimer } from '@uispace/core/timer'
 
   let { duration, oncomplete }: {
     duration: number

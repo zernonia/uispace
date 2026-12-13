@@ -2,7 +2,7 @@
 // Generated from registry/pro/orb/orb.spec.mjs: edit the spec, then run `pnpm generate`.
 // A glossy, slowly churning sphere that turns to face the pointer.
 import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
-import { createOrb } from '@uiverse/pro/orb'
+import { createOrb } from '@uispace/pro/orb'
 
 const props = defineProps<{ color?: string }>()
 defineSlots<{ default?(props: {  }): unknown }>()

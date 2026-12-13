@@ -1,8 +1,8 @@
 // Generated from registry/file-tree/file-tree.spec.mjs: edit the spec, then run `pnpm generate`.
 // Folders and files; folders open with a smooth reveal, arrow keys move and open, Enter picks a file.
-// <uv-file-tree>: set `items` as properties, listen for "select" (the event's detail).
-import { createFileTree, type FileNode } from '@uiverse/core/file-tree'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-file-tree>: set `items` as properties, listen for "select" (the event's detail).
+import { createFileTree, type FileNode } from '@uispace/core/file-tree'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 
 export class FileTreeElement extends HTMLElement {
 
@@ -81,6 +81,6 @@ export class FileTreeElement extends HTMLElement {
   }
 }
 
-export function defineFileTree(tag = 'uv-file-tree') {
+export function defineFileTree(tag = 'us-file-tree') {
   if (!customElements.get(tag)) customElements.define(tag, FileTreeElement)
 }

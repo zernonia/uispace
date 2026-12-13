@@ -7,7 +7,7 @@ export default defineComponent({
   slug: 'integration-hub',
   block: 'Integrations',
   description: 'An integration hub: switch integrations on and beams draw from them into your app.',
-  controller: { create: 'createIntegrationHub', from: '@uiverse/core/blocks/integration-hub', types: ['Integration', 'BeamNode'] },
+  controller: { create: 'createIntegrationHub', from: '@uispace/core/blocks/integration-hub', types: ['Integration', 'BeamNode'] },
   props: [
     { name: 'heading', type: 'string', sync: 'setHeading', optional: true },
     { name: 'subheading', type: 'string', sync: 'setSubheading', optional: true },
@@ -33,5 +33,5 @@ export default defineComponent({
       panel('flow', 'Data flow', [use(AnimatedBeam, { ':from': 'state.from', ':to': 'state.to', ':hub': 'state.hub' })], { aside: el('span', { 'data-slot': 'block-note', 'aria-live': 'polite' }, [text('state.count')]) }),
     ]),
   ]),
-  demo: { imports: ['hubIntegrations', 'beamTo'], props: { heading: "'Connect your stack'", subheading: "'Switch one on to see it flow.'", integrations: 'hubIntegrations', hub: "'uiverse'", outputs: 'beamTo' }, events: { toggle: '`${e.id}: ${e.on}`' } },
+  demo: { imports: ['hubIntegrations', 'beamTo'], props: { heading: "'Connect your stack'", subheading: "'Switch one on to see it flow.'", integrations: 'hubIntegrations', hub: "'uispace'", outputs: 'beamTo' }, events: { toggle: '`${e.id}: ${e.on}`' } },
 })

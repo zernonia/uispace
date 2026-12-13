@@ -1,8 +1,8 @@
 // Generated from registry/contact-form/contact-form.spec.mjs: edit the spec, then run `pnpm generate`.
 // Contact details beside a form that checks each field on submit, shows what to fix, and thanks the sender when it is sent.
-// <uv-contact-form>: set `title`, `subtitle`, `details` as properties, listen for "send" (the event's detail).
-import { createContactForm, type ContactDetail } from '@uiverse/core/blocks/contact-form'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-contact-form>: set `title`, `subtitle`, `details` as properties, listen for "send" (the event's detail).
+import { createContactForm, type ContactDetail } from '@uispace/core/blocks/contact-form'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 
 export class ContactFormElement extends HTMLElement {
 
@@ -202,6 +202,6 @@ export class ContactFormElement extends HTMLElement {
   }
 }
 
-export function defineContactForm(tag = 'uv-contact-form') {
+export function defineContactForm(tag = 'us-contact-form') {
   if (!customElements.get(tag)) customElements.define(tag, ContactFormElement)
 }

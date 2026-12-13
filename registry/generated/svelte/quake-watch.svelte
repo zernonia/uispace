@@ -2,7 +2,7 @@
   // Generated from registry/quake-watch/quake-watch.spec.mjs: edit the spec, then run `pnpm generate`.
   // A heatmap of where earthquakes cluster, on a globe, with a magnitude filter that thins the heat and the strongest of them listed beside it.
   import { onMount, untrack } from 'svelte'
-  import { createQuakeWatch, type MapPoint } from '@uiverse/core/blocks/quake-watch'
+  import { createQuakeWatch, type MapPoint } from '@uispace/core/blocks/quake-watch'
   import ToggleGroup from './toggle-group.svelte'
   import HeatmapMap from './heatmap-map.svelte'
   import BarList from './bar-list.svelte'

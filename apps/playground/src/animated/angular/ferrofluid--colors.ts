@@ -6,7 +6,7 @@ import { Ferrofluid } from '@registry-pro/angular/ferrofluid'
   selector: 'demo-ferrofluid--colors',
   imports: [Ferrofluid],
   template: `
-    <uv-ferrofluid [colors]="['#22d3ee', '#a78bfa', '#f472b6']"><strong class="pro-label">Bring the magnet</strong></uv-ferrofluid>
+    <us-ferrofluid [colors]="['#22d3ee', '#a78bfa', '#f472b6']"><strong class="pro-label">Bring the magnet</strong></us-ferrofluid>
   `,
 })
 export class Example {

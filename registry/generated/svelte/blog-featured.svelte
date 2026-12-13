@@ -2,7 +2,7 @@
   // Generated from registry/blog-featured/blog-featured.spec.mjs: edit the spec, then run `pnpm generate`.
   // A blog front page: one post featured large beside the next few; choosing a side post brings it to the front with a cross-fade.
   import { onMount, untrack } from 'svelte'
-  import { createBlogFeatured, type FeaturedPost } from '@uiverse/core/blocks/blog-featured'
+  import { createBlogFeatured, type FeaturedPost } from '@uispace/core/blocks/blog-featured'
 
   let { heading, subheading, posts, onopen }: {
     heading: string

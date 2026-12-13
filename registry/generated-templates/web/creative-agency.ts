@@ -1,13 +1,13 @@
-import { defineNavbar } from './components/uiverse/navbar'
-import { defineHeroRotating } from './components/uiverse/hero-rotating'
-import { defineCaseStudy } from './components/uiverse/case-study'
-import { defineFeaturesBento } from './components/uiverse/features-bento'
-import { defineTeamMembers } from './components/uiverse/team-members'
-import { defineTestimonialsMarquee } from './components/uiverse/testimonials-marquee'
-import { defineContactSplit } from './components/uiverse/contact-split'
-import { defineFooterColumns } from './components/uiverse/footer-columns'
-import { defineInkSmoke } from './components/uiverse-pro/ink-smoke'
-import { defineKaleidoscope } from './components/uiverse-pro/kaleidoscope'
+import { defineNavbar } from './components/uispace/navbar'
+import { defineHeroRotating } from './components/uispace/hero-rotating'
+import { defineCaseStudy } from './components/uispace/case-study'
+import { defineFeaturesBento } from './components/uispace/features-bento'
+import { defineTeamMembers } from './components/uispace/team-members'
+import { defineTestimonialsMarquee } from './components/uispace/testimonials-marquee'
+import { defineContactSplit } from './components/uispace/contact-split'
+import { defineFooterColumns } from './components/uispace/footer-columns'
+import { defineInkSmoke } from './components/uispace-pro/ink-smoke'
+import { defineKaleidoscope } from './components/uispace-pro/kaleidoscope'
 import { footer, nav, people, results, services, voices, ways, words, themeStyle } from './content'
 
 // Creative agency: Monograph, a four-person agency: black and red, ink smoke under a rotating headline, a case study whose numbers count up, services in a bento, flip-card people, voices and a contact half over a kaleidoscope.
@@ -25,7 +25,7 @@ const section = (el: HTMLElement, scene?: HTMLElement, name?: string) => {
 export function mountCreativeAgencyPage(root: HTMLElement) {
   const main = document.createElement('main')
   main.dataset.template = 'creative-agency'
-  main.dataset.uvScheme = 'dark'
+  main.dataset.usScheme = 'dark'
   main.dataset.templateLook = 'guides'
   main.setAttribute('style', themeStyle)
   defineNavbar()
@@ -38,46 +38,46 @@ export function mountCreativeAgencyPage(root: HTMLElement) {
   defineFooterColumns()
   defineInkSmoke()
   defineKaleidoscope()
-  const b0 = document.createElement('uv-navbar')
+  const b0 = document.createElement('us-navbar')
   Object.assign(b0, { brand: 'Monograph' })
   Object.assign(b0, { links: nav })
   Object.assign(b0, { value: 'work' })
   Object.assign(b0, { cta: 'Start a project' })
-  const b1 = document.createElement('uv-hero-rotating')
+  const b1 = document.createElement('us-hero-rotating')
   Object.assign(b1, { title: 'We make' })
   Object.assign(b1, { words: words })
   Object.assign(b1, { subtitle: 'Monograph is a four-person studio in Porto. We name, draw, animate and launch things for people who care how they look.' })
   Object.assign(b1, { secondary: 'Studio' })
   Object.assign(b1, { primary: 'See the work' })
-  const s1 = document.createElement('uv-ink-smoke')
+  const s1 = document.createElement('us-ink-smoke')
 
-  const b2 = document.createElement('uv-case-study')
+  const b2 = document.createElement('us-case-study')
   Object.assign(b2, { company: 'Halcyon Audio' })
   Object.assign(b2, { quote: 'They named us, drew us and launched us in six weeks. The motion is what people share; pre-orders did the rest.' })
   Object.assign(b2, { author: 'Clara Voss' })
   Object.assign(b2, { byline: 'Founder, Halcyon Audio' })
   Object.assign(b2, { metrics: results })
   Object.assign(b2, { hue: 25 })
-  const b3 = document.createElement('uv-features-bento')
+  const b3 = document.createElement('us-features-bento')
   Object.assign(b3, { title: 'What we do' })
   Object.assign(b3, { subtitle: 'Four things, done properly.' })
   Object.assign(b3, { items: services })
-  const b4 = document.createElement('uv-team-members')
+  const b4 = document.createElement('us-team-members')
   Object.assign(b4, { heading: 'The studio' })
   Object.assign(b4, { subheading: 'Four people. You meet all of us.' })
   Object.assign(b4, { people: people })
-  const b5 = document.createElement('uv-testimonials-marquee')
+  const b5 = document.createElement('us-testimonials-marquee')
   Object.assign(b5, { title: 'Said about us' })
   Object.assign(b5, { items: voices })
-  const b6 = document.createElement('uv-contact-split')
+  const b6 = document.createElement('us-contact-split')
   Object.assign(b6, { heading: 'Tell us about it' })
   Object.assign(b6, { subheading: 'A paragraph is enough. We reply to every message.' })
   Object.assign(b6, { ways: ways })
   Object.assign(b6, { city: 'Porto' })
   Object.assign(b6, { topics: ['Brand', 'Website', 'Motion', 'Launch'] })
-  const s6 = document.createElement('uv-kaleidoscope')
+  const s6 = document.createElement('us-kaleidoscope')
   Object.assign(s6, { speed: 0.4 })
-  const b7 = document.createElement('uv-footer-columns')
+  const b7 = document.createElement('us-footer-columns')
   Object.assign(b7, { brand: 'Monograph' })
   Object.assign(b7, { tagline: 'Brands, motion and launches.' })
   Object.assign(b7, { columns: footer })

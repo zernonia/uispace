@@ -6,7 +6,7 @@ import { actions } from '../items'
 export function mount(root: HTMLElement) {
   defineRadialMenu()
 
-  const el = document.createElement('uv-radial-menu') as RadialMenuElement
+  const el = document.createElement('us-radial-menu') as RadialMenuElement
   const apply = () => {
     el.items = actions
   }

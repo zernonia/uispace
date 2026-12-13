@@ -8,7 +8,7 @@ export default defineComponent({
   slug: 'habit-tracker',
   block: 'Productivity',
   description: 'Habits for the week: tick each day, see streaks, the week’s ring and a trend per habit.',
-  controller: { create: 'createHabitTracker', from: '@uiverse/core/blocks/habit-tracker', types: ['Habit'] },
+  controller: { create: 'createHabitTracker', from: '@uispace/core/blocks/habit-tracker', types: ['Habit'] },
   props: [
     { name: 'heading', type: 'string', sync: 'setHeading', optional: true },
     { name: 'subheading', type: 'string', sync: 'setSubheading', optional: true },

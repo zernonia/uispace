@@ -5,7 +5,7 @@ import { testimonials } from '../items'
 export function mount(root: HTMLElement) {
   defineTestimonialsMarquee()
 
-  const el = document.createElement('uv-testimonials-marquee') as TestimonialsMarqueeElement
+  const el = document.createElement('us-testimonials-marquee') as TestimonialsMarqueeElement
   const apply = () => {
     el.title = 'Loved by people who ship'
     el.items = testimonials

@@ -2,7 +2,7 @@
 // Play and pause, a waveform you click or drag to seek that fills as it plays, and the time.
 import { createEffect, createSignal, For, onSettled } from 'solid-js'
 import type { JSX } from '@solidjs/web'
-import { createAudioPlayer } from '@uiverse/core/audio-player'
+import { createAudioPlayer } from '@uispace/core/audio-player'
 
 export interface AudioPlayerProps {
   src: string

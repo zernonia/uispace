@@ -1,8 +1,8 @@
 // Generated from registry/logistics-network/logistics-network.spec.mjs: edit the spec, then run `pnpm generate`.
 // Freight between a country’s hubs on a flow map, each lane as thick as its volume, with the network’s figures and its busiest lanes in a sidebar.
-// <uv-logistics-network>: set `heading`, `subheading`, `geo`, `hubs`, `lanes`, `figures`, `unit` as properties, listen for  (the event's detail).
-import { createLogisticsNetwork, type MapPoint, type MapFlow, type GeoInput, type NetworkFigure } from '@uiverse/core/blocks/logistics-network'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-logistics-network>: set `heading`, `subheading`, `geo`, `hubs`, `lanes`, `figures`, `unit` as properties, listen for  (the event's detail).
+import { createLogisticsNetwork, type MapPoint, type MapFlow, type GeoInput, type NetworkFigure } from '@uispace/core/blocks/logistics-network'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 import { defineFlowMap } from './flow-map'
 import { defineBarList } from './bar-list'
 
@@ -112,7 +112,7 @@ export class LogisticsNetworkElement extends HTMLElement {
     n10.append(n11)
     n9.append(n10)
     n8.append(n9)
-    const n12 = document.createElement('uv-flow-map') as any
+    const n12 = document.createElement('us-flow-map') as any
     n12.projection = "mercator"
     n8.append(n12)
     n7.append(n8)
@@ -164,7 +164,7 @@ export class LogisticsNetworkElement extends HTMLElement {
     n26.append(n27)
     n25.append(n26)
     n24.append(n25)
-    const n28 = document.createElement('uv-bar-list') as any
+    const n28 = document.createElement('us-bar-list') as any
     n24.append(n28)
     n13.append(n24)
     n7.append(n13)
@@ -195,6 +195,6 @@ export class LogisticsNetworkElement extends HTMLElement {
   }
 }
 
-export function defineLogisticsNetwork(tag = 'uv-logistics-network') {
+export function defineLogisticsNetwork(tag = 'us-logistics-network') {
   if (!customElements.get(tag)) customElements.define(tag, LogisticsNetworkElement)
 }

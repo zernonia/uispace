@@ -6,7 +6,7 @@ import { PlasmaBall } from '@registry-pro/angular/plasma-ball'
   selector: 'demo-plasma-ball',
   imports: [PlasmaBall],
   template: `
-    <uv-plasma-ball><strong class="pro-label">Touch the glass</strong></uv-plasma-ball>
+    <us-plasma-ball><strong class="pro-label">Touch the glass</strong></us-plasma-ball>
   `,
 })
 export class Example {

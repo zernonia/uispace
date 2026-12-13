@@ -1,8 +1,8 @@
-// Docs for the map blocks: sections built from the maps and other uiverse components (see
+// Docs for the map blocks: sections built from the maps and other uispace components (see
 // blocks.mjs for the shape).
 const RESPONSIVE = ['How does it adapt to small screens?', 'The block is a CSS container and its panels use container queries, so it follows the space it is given rather than the window. The map and its side panel stack on narrow screens.']
 const CONTENT = ['How do I change the content?', 'Pass your own props. Every place, number and word comes from props, so the copied file stays a template you fill.']
-const PARTS = ['Can I use the parts on their own?', 'Yes. The map and every panel are uiverse components you can install by themselves; the block only wires them together and keeps the state they share.']
+const PARTS = ['Can I use the parts on their own?', 'Yes. The map and every panel are uispace components you can install by themselves; the block only wires them together and keeps the state they share.']
 const TILES = ['Does it need an API key?', 'No. The street map is MapLibre on CARTO’s free basemaps; add `maplibre-gl` (version 5). Pass your own style URL to the map for heavy production traffic.']
 const b = (doc, tiles = false) => ({ ...doc, faq: [...(doc.faq ?? []), ...(tiles ? [TILES] : []), PARTS, CONTENT, RESPONSIVE] })
 const HEAD = { heading: ["''", 'The section heading; the header is hidden when it is empty.'], subheading: ["''", 'A line under the heading.'] }

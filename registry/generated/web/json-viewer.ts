@@ -1,8 +1,8 @@
 // Generated from registry/json-viewer/json-viewer.spec.mjs: edit the spec, then run `pnpm generate`.
 // A JSON tree whose objects and arrays fold and unfold with a turning caret, values coloured by type and folded nodes previewing their size.
-// <uv-json-viewer>: set `data`, `expand`, `label` as properties, listen for  (the event's detail).
-import { createJsonViewer } from '@uiverse/core/json-viewer'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-json-viewer>: set `data`, `expand`, `label` as properties, listen for  (the event's detail).
+import { createJsonViewer } from '@uispace/core/json-viewer'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 
 export class JsonViewerElement extends HTMLElement {
 
@@ -130,6 +130,6 @@ export class JsonViewerElement extends HTMLElement {
   }
 }
 
-export function defineJsonViewer(tag = 'uv-json-viewer') {
+export function defineJsonViewer(tag = 'us-json-viewer') {
   if (!customElements.get(tag)) customElements.define(tag, JsonViewerElement)
 }

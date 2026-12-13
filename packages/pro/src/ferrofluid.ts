@@ -1,7 +1,7 @@
 // Ferrofluid: a glossy black drop of magnetic fluid that grows spikes toward the pointer,
 // like a magnet held close. Holding down pulls harder.
 import { IcosahedronGeometry, Mesh, Vector3 } from 'three'
-import { threeEffect, material, type ThreeEffectOptions } from '@uiverse/scenes/three/effect'
+import { threeEffect, material, type ThreeEffectOptions } from '@uispace/scenes/three/effect'
 
 const SPIKES = 150
 

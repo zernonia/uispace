@@ -2,7 +2,7 @@
 // An assistant chat: send a message and it answers after a moment of typing, with its sources listed beside the conversation.
 import { createEffect, createSignal, onSettled, Show } from 'solid-js'
 import type { JSX } from '@solidjs/web'
-import { createAiChat, type ChatMessage, type Source } from '@uiverse/core/blocks/ai-chat'
+import { createAiChat, type ChatMessage, type Source } from '@uispace/core/blocks/ai-chat'
 import { Chat } from './chat'
 import { Sources } from './sources'
 

@@ -5,7 +5,7 @@ import { trafficSeries, trafficRows, shuffleRows } from '../items'
 export function mount(root: HTMLElement) {
   defineAreaChart()
   let data = trafficRows
-  const el = document.createElement('uv-area-chart') as AreaChartElement
+  const el = document.createElement('us-area-chart') as AreaChartElement
   const apply = () => {
     el.series = trafficSeries
     el.data = data

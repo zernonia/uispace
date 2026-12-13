@@ -8,7 +8,7 @@ import { limelightItems } from '../items'
   selector: 'demo-limelight-nav--three',
   imports: [LimelightNav],
   template: `
-    <uv-limelight-nav [items]="limelightItems.slice(0, 3)" (valueChange)="onValueChange($event)"></uv-limelight-nav>
+    <us-limelight-nav [items]="limelightItems.slice(0, 3)" (valueChange)="onValueChange($event)"></us-limelight-nav>
   `,
 })
 export class Example {

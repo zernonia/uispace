@@ -1,8 +1,8 @@
 // Generated from registry/roadmap-vote/roadmap-vote.spec.mjs: edit the spec, then run `pnpm generate`.
 // A roadmap you rank: drag features into your order, see where each stands, and save your vote.
-// <uv-roadmap-vote>: set `heading`, `subheading`, `items`, `stages`, `stage` as properties, listen for "reorder" (the event's detail).
-import { createRoadmapVote, type SortableItem, type Step } from '@uiverse/core/blocks/roadmap-vote'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-roadmap-vote>: set `heading`, `subheading`, `items`, `stages`, `stage` as properties, listen for "reorder" (the event's detail).
+import { createRoadmapVote, type SortableItem, type Step } from '@uispace/core/blocks/roadmap-vote'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 import { defineSortableList } from './sortable-list'
 import { defineSteps } from './steps'
 
@@ -97,7 +97,7 @@ export class RoadmapVoteElement extends HTMLElement {
     n10.append(n11)
     n9.append(n10)
     n8.append(n9)
-    const n12 = document.createElement('uv-sortable-list') as any
+    const n12 = document.createElement('us-sortable-list') as any
     n12.addEventListener('reorder', (ev: Event) => { const $event = (ev as CustomEvent).detail; controller.reorder($event.items) })
     n8.append(n12)
     const n13 = document.createElement('div')
@@ -126,7 +126,7 @@ export class RoadmapVoteElement extends HTMLElement {
     n20.append(n21)
     n19.append(n20)
     n18.append(n19)
-    const n22 = document.createElement('uv-steps') as any
+    const n22 = document.createElement('us-steps') as any
     n18.append(n22)
     n7.append(n18)
     n0.append(n7)
@@ -154,6 +154,6 @@ export class RoadmapVoteElement extends HTMLElement {
   }
 }
 
-export function defineRoadmapVote(tag = 'uv-roadmap-vote') {
+export function defineRoadmapVote(tag = 'us-roadmap-vote') {
   if (!customElements.get(tag)) customElements.define(tag, RoadmapVoteElement)
 }

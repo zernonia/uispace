@@ -2,7 +2,7 @@
 // Generated from registry/pricing-slider/pricing-slider.spec.mjs: edit the spec, then run `pnpm generate`.
 // Usage-based pricing: drag the slider to your volume and the price counts to match.
 import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
-import { createPricingSlider, type PriceStop } from '@uiverse/core/blocks/pricing-slider'
+import { createPricingSlider, type PriceStop } from '@uispace/core/blocks/pricing-slider'
 
 const props = defineProps<{ title: string; subtitle?: string; unit: string; stops: PriceStop[]; index?: number; currency?: string; cta?: string; features?: string[] }>()
 const emit = defineEmits<{ select: [event: { value: number; price: number }] }>()

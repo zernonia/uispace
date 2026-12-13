@@ -4,7 +4,7 @@ import { defineGalaxy, type GalaxyElement } from '@registry/web/galaxy'
 export function mount(root: HTMLElement) {
   defineGalaxy()
 
-  const el = document.createElement('uv-galaxy') as GalaxyElement
+  const el = document.createElement('us-galaxy') as GalaxyElement
   el.innerHTML = "<strong class=\"scene-label\">Tilt the disc</strong>"
   const apply = () => {
     el.speed = 0.3

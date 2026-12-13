@@ -1,8 +1,8 @@
 // Generated from registry/app-launcher/app-launcher.spec.mjs: edit the spec, then run `pnpm generate`.
 // A desktop: apps in a dock open their window, and a radial menu holds quick actions.
-// <uv-app-launcher>: set `heading`, `subheading`, `apps`, `actions` as properties, listen for "open" (the event's detail).
-import { createAppLauncher, type DockItem, type RadialItem } from '@uiverse/core/blocks/app-launcher'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-app-launcher>: set `heading`, `subheading`, `apps`, `actions` as properties, listen for "open" (the event's detail).
+import { createAppLauncher, type DockItem, type RadialItem } from '@uispace/core/blocks/app-launcher'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 import { defineRadialMenu } from './radial-menu'
 import { defineDock } from './dock'
 
@@ -123,7 +123,7 @@ export class AppLauncherElement extends HTMLElement {
     n7.append(n8)
     const n22 = document.createElement('div')
     n22.setAttribute('data-slot', "app-launcher-menu")
-    const n23 = document.createElement('uv-radial-menu') as any
+    const n23 = document.createElement('us-radial-menu') as any
     n23.addEventListener('select', (ev: Event) => { const $event = (ev as CustomEvent).detail; controller.action($event.item.label) })
     n22.append(n23)
     const n24 = document.createElement('small')
@@ -132,7 +132,7 @@ export class AppLauncherElement extends HTMLElement {
     n24.append(n25)
     n22.append(n24)
     n7.append(n22)
-    const n26 = document.createElement('uv-dock') as any
+    const n26 = document.createElement('us-dock') as any
     n26.addEventListener('select', (ev: Event) => { const $event = (ev as CustomEvent).detail; controller.open($event.item.id) })
     n7.append(n26)
     n0.append(n7)
@@ -158,6 +158,6 @@ export class AppLauncherElement extends HTMLElement {
   }
 }
 
-export function defineAppLauncher(tag = 'uv-app-launcher') {
+export function defineAppLauncher(tag = 'us-app-launcher') {
   if (!customElements.get(tag)) customElements.define(tag, AppLauncherElement)
 }

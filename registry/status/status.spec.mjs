@@ -4,7 +4,7 @@ export default defineComponent({
   name: 'Status',
   slug: 'status',
   description: 'A live dot and label for operational, degraded, down and maintenance states.',
-  controller: { create: 'createStatus', from: '@uiverse/core/status', types: ['StatusKind'] },
+  controller: { create: 'createStatus', from: '@uispace/core/status', types: ['StatusKind'] },
   props: [
     { name: 'status', type: 'StatusKind', sync: 'setStatus', optional: true },
     { name: 'label', type: 'string', sync: 'setLabel', optional: true },

@@ -1,8 +1,8 @@
 // Generated from registry/pro/origami-crane/origami-crane.spec.mjs: edit the spec, then run `pnpm generate`.
 // A folded paper crane gliding in slow circles against a paper sky; the pointer tilts its flight and holding makes it climb.
-// <uv-origami-crane>: set `colors`, `speed` as properties, listen for  (the event's detail); children fill the content.
-import { createOrigamiCrane } from '@uiverse/pro/origami-crane'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-origami-crane>: set `colors`, `speed` as properties, listen for  (the event's detail); children fill the content.
+import { createOrigamiCrane } from '@uispace/pro/origami-crane'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 
 export class OrigamiCraneElement extends HTMLElement {
 
@@ -73,6 +73,6 @@ export class OrigamiCraneElement extends HTMLElement {
   }
 }
 
-export function defineOrigamiCrane(tag = 'uv-origami-crane') {
+export function defineOrigamiCrane(tag = 'us-origami-crane') {
   if (!customElements.get(tag)) customElements.define(tag, OrigamiCraneElement)
 }

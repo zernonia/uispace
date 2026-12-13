@@ -3,10 +3,10 @@
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { createEditable } from '@uiverse/core/editable'
+import { createEditable } from '@uispace/core/editable'
 
 @Component({
-  selector: 'uv-editable',
+  selector: 'us-editable',
   imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `

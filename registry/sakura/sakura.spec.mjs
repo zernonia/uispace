@@ -4,7 +4,7 @@ export default defineComponent({
   name: 'Sakura',
   slug: 'sakura',
   description: 'Cherry blossom petals tumbling down through soft light; the pointer’s breeze blows them aside and a click sends a gust.',
-  controller: { create: 'createSakura', from: '@uiverse/scenes/sakura', types: [] },
+  controller: { create: 'createSakura', from: '@uispace/scenes/sakura', types: [] },
   props: [
     // Up to three CSS colours; default the theme's primary and two partners.
     { name: 'colors', type: 'string[]', sync: 'setColors', optional: true },

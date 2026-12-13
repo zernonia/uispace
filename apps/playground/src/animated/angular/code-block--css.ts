@@ -8,7 +8,7 @@ import { codeSample, cssSample } from '../items'
   selector: 'demo-code-block--css',
   imports: [CodeBlock],
   template: `
-    <uv-code-block [code]="cssSample" [filename]="'theme.css'" [highlight]="'6-8'" (copied)="onCopied($event)"></uv-code-block>
+    <us-code-block [code]="cssSample" [filename]="'theme.css'" [highlight]="'6-8'" (copied)="onCopied($event)"></us-code-block>
   `,
 })
 export class Example {

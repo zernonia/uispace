@@ -2,7 +2,7 @@
 // Generated from registry/pro/black-hole/black-hole.spec.mjs: edit the spec, then run `pnpm generate`.
 // A black hole whose accretion disk bends over and under its shadow; the pointer tilts the view, holding feeds it.
 import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
-import { createBlackHole } from '@uiverse/pro/black-hole'
+import { createBlackHole } from '@uispace/pro/black-hole'
 
 const props = defineProps<{ colors?: string[]; speed?: number }>()
 defineSlots<{ default?(props: {  }): unknown }>()

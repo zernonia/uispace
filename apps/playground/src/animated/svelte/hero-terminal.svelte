@@ -7,4 +7,4 @@
 
 </script>
 
-<HeroTerminal badge={'v1.0 is out'} title={'Motion-first components for every framework'} subtitle={'One install, six frameworks. Springs, gestures and physics that feel the same everywhere.'} command={'npx uiverse add pricing-toggle'} oncopy={(e) => log(`Copied ${e.command}`)} onstart={(e) => log('Get started')} />
+<HeroTerminal badge={'v1.0 is out'} title={'Motion-first components for every framework'} subtitle={'One install, six frameworks. Springs, gestures and physics that feel the same everywhere.'} command={'npx uispace add pricing-toggle'} oncopy={(e) => log(`Copied ${e.command}`)} onstart={(e) => log('Get started')} />

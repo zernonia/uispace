@@ -1,8 +1,8 @@
 // Generated from registry/banner-announcement/banner-announcement.spec.mjs: edit the spec, then run `pnpm generate`.
 // An announcement bar for the top of a page: a tag with a sheen, a line and a link; closing it folds the bar away.
-// <uv-banner-announcement>: set `tag`, `text`, `link`, `persistent` as properties, listen for "action", "dismiss" (the event's detail).
-import { createBannerAnnouncement } from '@uiverse/core/blocks/banner-announcement'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-banner-announcement>: set `tag`, `text`, `link`, `persistent` as properties, listen for "action", "dismiss" (the event's detail).
+import { createBannerAnnouncement } from '@uispace/core/blocks/banner-announcement'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 
 export class BannerAnnouncementElement extends HTMLElement {
 
@@ -164,6 +164,6 @@ export class BannerAnnouncementElement extends HTMLElement {
   }
 }
 
-export function defineBannerAnnouncement(tag = 'uv-banner-announcement') {
+export function defineBannerAnnouncement(tag = 'us-banner-announcement') {
   if (!customElements.get(tag)) customElements.define(tag, BannerAnnouncementElement)
 }

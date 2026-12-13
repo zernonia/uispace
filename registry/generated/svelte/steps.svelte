@@ -2,7 +2,7 @@
   // Generated from registry/steps/steps.spec.mjs: edit the spec, then run `pnpm generate`.
   // Numbered steps; the line fills toward the current one and finished steps pop a check.
   import { onMount, untrack } from 'svelte'
-  import { createSteps, type Step } from '@uiverse/core/steps'
+  import { createSteps, type Step } from '@uispace/core/steps'
 
   let { items, current }: {
     items: Step[]

@@ -7,7 +7,7 @@ import { logoNames } from '../items'
   selector: 'demo-logos-cycle',
   imports: [LogosCycle],
   template: `
-    <uv-logos-cycle [heading]="'Trusted by teams at'" [logos]="logoNames"></uv-logos-cycle>
+    <us-logos-cycle [heading]="'Trusted by teams at'" [logos]="logoNames"></us-logos-cycle>
   `,
 })
 export class Example {

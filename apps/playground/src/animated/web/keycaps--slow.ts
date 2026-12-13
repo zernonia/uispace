@@ -4,7 +4,7 @@ import { defineKeycaps, type KeycapsElement } from '@registry-pro/web/keycaps'
 export function mount(root: HTMLElement) {
   defineKeycaps()
 
-  const el = document.createElement('uv-keycaps') as KeycapsElement
+  const el = document.createElement('us-keycaps') as KeycapsElement
   el.innerHTML = "<strong class=\"pro-label\">Type something</strong>"
   const apply = () => {
     el.speed = 0.3

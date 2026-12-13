@@ -8,7 +8,7 @@ import { thought } from '../items'
   imports: [Reasoning],
   template: `
     <div data-slot="stack">
-      <uv-reasoning [text]="thought" [streaming]="streaming()"></uv-reasoning>
+      <us-reasoning [text]="thought" [streaming]="streaming()"></us-reasoning>
       <div data-slot="controls"><button type="button" (click)="streaming.set(!streaming())">Toggle streaming</button></div>
     </div>
   `,

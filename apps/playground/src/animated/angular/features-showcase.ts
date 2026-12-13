@@ -7,7 +7,7 @@ import { ledgerShowcase } from '../items'
   selector: 'demo-features-showcase',
   imports: [FeaturesShowcase],
   template: `
-    <uv-features-showcase [eyebrow]="'Inside Tally'" [title]="'Everything between “sent” and “paid”'" [subtitle]="'Four screens you will actually use. The rest of the app stays out of the way.'" [items]="ledgerShowcase"></uv-features-showcase>
+    <us-features-showcase [eyebrow]="'Inside Tally'" [title]="'Everything between “sent” and “paid”'" [subtitle]="'Four screens you will actually use. The rest of the app stays out of the way.'" [items]="ledgerShowcase"></us-features-showcase>
   `,
 })
 export class Example {

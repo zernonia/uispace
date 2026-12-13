@@ -11,7 +11,7 @@ export default {
       'Under reduced motion the styles slow to a third of their speed rather than stopping, so the page still shows it is busy.',
     ],
     props: {
-      variant: ["'bounce-dots'", 'The style, e.g. `ring-sweep`, `siri-wave`, `dynamic-island`, `morph`, `text-shimmer`. All names are listed in `LOADERS` from `@uiverse/core/loader`.'],
+      variant: ["'bounce-dots'", 'The style, e.g. `ring-sweep`, `siri-wave`, `dynamic-island`, `morph`, `text-shimmer`. All names are listed in `LOADERS` from `@uispace/core/loader`.'],
       label: ["'Loading…'", 'What is loading, for screen readers.'],
       text: ['by style', 'The words shown by the text styles (`typing`, `text-shimmer`, `spring-text-pop`…).'],
       size: ["'md'", '`sm`, `md` or `lg`.'],

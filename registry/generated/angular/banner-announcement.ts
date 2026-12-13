@@ -3,10 +3,10 @@
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { createBannerAnnouncement } from '@uiverse/core/blocks/banner-announcement'
+import { createBannerAnnouncement } from '@uispace/core/blocks/banner-announcement'
 
 @Component({
-  selector: 'uv-banner-announcement',
+  selector: 'us-banner-announcement',
   imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `

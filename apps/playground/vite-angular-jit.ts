@@ -5,7 +5,7 @@ import type { Plugin } from 'vite'
 
 export function angularJitSignals(include: RegExp): Plugin {
   return {
-    name: 'uiverse:angular-jit-signals',
+    name: 'uispace:angular-jit-signals',
     enforce: 'pre',
     transform(code, id) {
       if (!include.test(id)) return

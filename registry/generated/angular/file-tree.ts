@@ -3,10 +3,10 @@
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { createFileTree, type FileNode } from '@uiverse/core/file-tree'
+import { createFileTree, type FileNode } from '@uispace/core/file-tree'
 
 @Component({
-  selector: 'uv-file-tree',
+  selector: 'us-file-tree',
   imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `

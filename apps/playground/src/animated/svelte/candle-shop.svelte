@@ -13,7 +13,7 @@
 </script>
 
 <div data-slot="template-page">
-  <main data-template="candle-shop" data-uv-scheme="dark" style={themeStyle}>
+  <main data-template="candle-shop" data-us-scheme="dark" style={themeStyle}>
     <div data-slot="template-section"><Navbar brand={'Hearth'} links={nav} value={'shop'} cta={'Shop candles'} /></div>
     <div data-slot="template-section" data-backdrop="flames">
       <Flames speed={0.7} />

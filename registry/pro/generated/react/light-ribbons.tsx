@@ -2,7 +2,7 @@
 // Generated from registry/pro/light-ribbons/light-ribbons.spec.mjs: edit the spec, then run `pnpm generate`.
 // Silky ribbons of light weaving and twisting; they bend toward the pointer and dance while held.
 import { useEffect, useRef, useState, type ReactNode } from 'react'
-import { createLightRibbons } from '@uiverse/pro/light-ribbons'
+import { createLightRibbons } from '@uispace/pro/light-ribbons'
 
 export interface LightRibbonsProps {
   colors?: string[]

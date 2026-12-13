@@ -2,7 +2,7 @@
 // Generated from registry/pill-tabs/pill-tabs.spec.mjs: edit the spec, then run `pnpm generate`.
 // Tabs with a raised pill that springs to the chosen one, and a faint pill that follows the pointer.
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
-import { createPillTabs, type PillTab } from '@uiverse/core/pill-tabs'
+import { createPillTabs, type PillTab } from '@uispace/core/pill-tabs'
 
 export interface PillTabsProps {
   items: PillTab[]

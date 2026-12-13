@@ -2,7 +2,7 @@
 // A gallery: covers to flick through, with the one in front described below.
 import { createEffect, createSignal, onSettled, Show } from 'solid-js'
 import type { JSX } from '@solidjs/web'
-import { createGalleryCoverflow, type GalleryItem } from '@uiverse/core/blocks/gallery-coverflow'
+import { createGalleryCoverflow, type GalleryItem } from '@uispace/core/blocks/gallery-coverflow'
 import { Coverflow } from './coverflow'
 
 export interface GalleryCoverflowProps {

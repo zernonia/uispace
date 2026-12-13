@@ -4,7 +4,7 @@ export default defineComponent({
   name: 'Metaballs',
   slug: 'metaballs',
   description: 'A WebGL background of liquid blobs that drift and merge; one follows the pointer and pulls the rest in.',
-  controller: { create: 'createMetaballs', from: '@uiverse/pro/metaballs', types: [] },
+  controller: { create: 'createMetaballs', from: '@uispace/pro/metaballs', types: [] },
   props: [{ name: 'colors', type: 'string[]', sync: 'setColors', optional: true }],
   events: [],
   slots: [{ name: 'default' }],

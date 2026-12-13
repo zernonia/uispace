@@ -3,11 +3,11 @@
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { createPodcastPlayer, type PlayerEpisode } from '@uiverse/core/blocks/podcast-player'
+import { createPodcastPlayer, type PlayerEpisode } from '@uispace/core/blocks/podcast-player'
 import { AudioPlayer } from './audio-player'
 
 @Component({
-  selector: 'uv-podcast-player',
+  selector: 'us-podcast-player',
   imports: [NgTemplateOutlet, AudioPlayer],
   host: { style: 'display: contents' },
   template: `
@@ -32,7 +32,7 @@ import { AudioPlayer } from './audio-player'
             <small>{{ state().show }} · {{ state().number }}</small>
             <b>{{ state().title }}</b>
           </p>
-          <uv-audio-player [src]="state().src" [track]="state().track" (playChange)="controller.playing($event.playing)"></uv-audio-player>
+          <us-audio-player [src]="state().src" [track]="state().track" (playChange)="controller.playing($event.playing)"></us-audio-player>
         </div>
         <ol data-slot="podcast-player-list">
           @for (e of state().list; track e.id) {

@@ -4,7 +4,7 @@ export default defineComponent({
   name: 'WeatherCard',
   slug: 'weather-card',
   description: 'A weather card with an animated sky (turning sun, falling rain, drifting snow), the temperature in °C or °F, and the next hours with a bar for how warm each is.',
-  controller: { create: 'createWeatherCard', from: '@uiverse/core/weather-card', types: ['Sky', 'WeatherHour'] },
+  controller: { create: 'createWeatherCard', from: '@uispace/core/weather-card', types: ['Sky', 'WeatherHour'] },
   props: [
     { name: 'city', type: 'string', sync: 'setCity' },
     // Temperatures are in °C; the card converts them for °F.

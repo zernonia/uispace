@@ -1,20 +1,20 @@
 <script setup lang="ts">
 // Ocean charity: Tidewater, saving reefs and beaches: a sea-blue page that opens on rolling ocean, impact numbers counting up, three steps, clean-ups to join, the team and a call to give over drifting jellyfish.
-import Navbar from './components/uiverse/navbar.vue'
-import HeroCentered from './components/uiverse/hero-centered.vue'
-import StatsCounters from './components/uiverse/stats-counters.vue'
-import FeaturesSteps from './components/uiverse/features-steps.vue'
-import EventsList from './components/uiverse/events-list.vue'
-import TeamGrid from './components/uiverse/team-grid.vue'
-import CtaBanner from './components/uiverse/cta-banner.vue'
-import FooterNewsletter from './components/uiverse/footer-newsletter.vue'
-import Ocean from './components/uiverse-pro/ocean.vue'
-import Jellyfish from './components/uiverse-pro/jellyfish.vue'
+import Navbar from './components/uispace/navbar.vue'
+import HeroCentered from './components/uispace/hero-centered.vue'
+import StatsCounters from './components/uispace/stats-counters.vue'
+import FeaturesSteps from './components/uispace/features-steps.vue'
+import EventsList from './components/uispace/events-list.vue'
+import TeamGrid from './components/uispace/team-grid.vue'
+import CtaBanner from './components/uispace/cta-banner.vue'
+import FooterNewsletter from './components/uispace/footer-newsletter.vue'
+import Ocean from './components/uispace-pro/ocean.vue'
+import Jellyfish from './components/uispace-pro/jellyfish.vue'
 import { cleanups, crew, footer, how, impact, nav, theme } from './content'
 </script>
 
 <template>
-  <main data-template="ocean-charity" data-uv-scheme="light" :style="theme">
+  <main data-template="ocean-charity" data-us-scheme="light" :style="theme">
     <div data-slot="template-section"><Navbar :brand="'Tidewater'" :links="nav" :value="'work'" :cta="'Donate'" /></div>
     <div data-slot="template-section" data-backdrop="ocean">
       <Ocean :speed="0.6" />

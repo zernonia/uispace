@@ -3,10 +3,10 @@
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { createHeroSearch } from '@uiverse/core/blocks/hero-search'
+import { createHeroSearch } from '@uispace/core/blocks/hero-search'
 
 @Component({
-  selector: 'uv-hero-search',
+  selector: 'us-hero-search',
   imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `

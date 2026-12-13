@@ -6,7 +6,7 @@ import { thread } from '../items'
 export function mount(root: HTMLElement) {
   defineCommentThread()
 
-  const el = document.createElement('uv-comment-thread') as CommentThreadElement
+  const el = document.createElement('us-comment-thread') as CommentThreadElement
   const apply = () => {
     el.comments = thread
   }

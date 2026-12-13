@@ -5,7 +5,7 @@ export default defineComponent({
   slug: 'features-tabs',
   block: 'Features',
   description: 'Features as tabs with a preview beside them; it moves on by itself, a bar filling under the current tab, and pauses while you look.',
-  controller: { create: 'createFeaturesTabs', from: '@uiverse/core/blocks/features-tabs', types: ['FeatureTab'] },
+  controller: { create: 'createFeaturesTabs', from: '@uispace/core/blocks/features-tabs', types: ['FeatureTab'] },
   props: [
     { name: 'title', type: 'string', sync: 'setTitle' },
     { name: 'subtitle', type: 'string', sync: 'setSubtitle', optional: true },

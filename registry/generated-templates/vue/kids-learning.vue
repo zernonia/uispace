@@ -1,21 +1,21 @@
 <script setup lang="ts">
 // Kids learning app: Pebble, maths games for curious kids: a bright, rounded page with bubbles rising behind the hero, three steps, a welcome flow for parents, a resource library, parents’ voices, plans and a banner over bouncing voxels.
-import Navbar from './components/uiverse/navbar.vue'
-import HeroCentered from './components/uiverse/hero-centered.vue'
-import FeaturesSteps from './components/uiverse/features-steps.vue'
-import OnboardingWelcome from './components/uiverse/onboarding-welcome.vue'
-import ResourceLibrary from './components/uiverse/resource-library.vue'
-import TestimonialsMarquee from './components/uiverse/testimonials-marquee.vue'
-import PricingToggle from './components/uiverse/pricing-toggle.vue'
-import CtaBanner from './components/uiverse/cta-banner.vue'
-import FooterNewsletter from './components/uiverse/footer-newsletter.vue'
-import Bubbles from './components/uiverse/bubbles.vue'
-import VoxelWave from './components/uiverse/voxel-wave.vue'
+import Navbar from './components/uispace/navbar.vue'
+import HeroCentered from './components/uispace/hero-centered.vue'
+import FeaturesSteps from './components/uispace/features-steps.vue'
+import OnboardingWelcome from './components/uispace/onboarding-welcome.vue'
+import ResourceLibrary from './components/uispace/resource-library.vue'
+import TestimonialsMarquee from './components/uispace/testimonials-marquee.vue'
+import PricingToggle from './components/uispace/pricing-toggle.vue'
+import CtaBanner from './components/uispace/cta-banner.vue'
+import FooterNewsletter from './components/uispace/footer-newsletter.vue'
+import Bubbles from './components/uispace/bubbles.vue'
+import VoxelWave from './components/uispace/voxel-wave.vue'
 import { ages, footer, how, library, loves, nav, parents, plans, theme } from './content'
 </script>
 
 <template>
-  <main data-template="kids-learning" data-uv-scheme="light" :style="theme">
+  <main data-template="kids-learning" data-us-scheme="light" :style="theme">
     <div data-slot="template-section"><Navbar :brand="'Pebble'" :links="nav" :value="'games'" :cta="'Play free'" /></div>
     <div data-slot="template-section" data-backdrop="bubbles">
       <Bubbles />

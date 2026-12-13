@@ -4,7 +4,7 @@ export default defineComponent({
   name: 'VideoPlayer',
   slug: 'video-player',
   description: 'A video player with its own controls: a big play button that shrinks away, a scrubber to click or drag, time, mute and full screen.',
-  controller: { create: 'createVideoPlayer', from: '@uiverse/core/video-player', types: [] },
+  controller: { create: 'createVideoPlayer', from: '@uispace/core/video-player', types: [] },
   props: [
     { name: 'src', type: 'string', sync: 'setSrc', optional: true },
     { name: 'poster', type: 'string', sync: 'setPoster', optional: true },

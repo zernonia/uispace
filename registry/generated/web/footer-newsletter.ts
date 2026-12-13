@@ -1,8 +1,8 @@
 // Generated from registry/footer-newsletter/footer-newsletter.spec.mjs: edit the spec, then run `pnpm generate`.
 // A footer led by a newsletter sign-up that shakes on a bad address and thanks you on a good one, then link columns and a back-to-top button.
-// <uv-footer-newsletter>: set `brand`, `tagline`, `columns`, `note` as properties, listen for "subscribe", "navigate" (the event's detail).
-import { createFooterNewsletter, type FooterColumn } from '@uiverse/core/blocks/footer-newsletter'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-footer-newsletter>: set `brand`, `tagline`, `columns`, `note` as properties, listen for "subscribe", "navigate" (the event's detail).
+import { createFooterNewsletter, type FooterColumn } from '@uispace/core/blocks/footer-newsletter'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 
 export class FooterNewsletterElement extends HTMLElement {
 
@@ -229,6 +229,6 @@ export class FooterNewsletterElement extends HTMLElement {
   }
 }
 
-export function defineFooterNewsletter(tag = 'uv-footer-newsletter') {
+export function defineFooterNewsletter(tag = 'us-footer-newsletter') {
   if (!customElements.get(tag)) customElements.define(tag, FooterNewsletterElement)
 }

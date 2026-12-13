@@ -3,11 +3,11 @@
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { createTeamSkills, type SkillPerson } from '@uiverse/core/blocks/team-skills'
+import { createTeamSkills, type SkillPerson } from '@uispace/core/blocks/team-skills'
 import { RadarChart } from './radar-chart'
 
 @Component({
-  selector: 'uv-team-skills',
+  selector: 'us-team-skills',
   imports: [NgTemplateOutlet, RadarChart],
   host: { style: 'display: contents' },
   template: `
@@ -39,7 +39,7 @@ import { RadarChart } from './radar-chart'
             <h3>{{ state().name }}</h3>
             <span data-slot="block-note">{{ state().role }}</span>
           </header>
-          <uv-radar-chart [series]="state().series" [data]="state().rows" [max]="100"></uv-radar-chart>
+          <us-radar-chart [series]="state().series" [data]="state().rows" [max]="100"></us-radar-chart>
           <p data-slot="block-note" aria-live="polite">{{ state().best }}</p>
         </article>
       </div>

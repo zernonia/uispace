@@ -1,8 +1,8 @@
 // Generated from registry/card/card.spec.mjs: edit the spec, then run `pnpm generate`.
 // A surface with a header (title, description, action), content and a footer.
-// <uv-card>: set  as properties, listen for  (the event's detail); children fill slot="title", slot="description", slot="action", the content, slot="footer".
-import { createCard } from '@uiverse/core/card'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-card>: set  as properties, listen for  (the event's detail); children fill slot="title", slot="description", slot="action", the content, slot="footer".
+import { createCard } from '@uispace/core/card'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 
 export class CardElement extends HTMLElement {
 
@@ -116,6 +116,6 @@ export class CardElement extends HTMLElement {
   }
 }
 
-export function defineCard(tag = 'uv-card') {
+export function defineCard(tag = 'us-card') {
   if (!customElements.get(tag)) customElements.define(tag, CardElement)
 }

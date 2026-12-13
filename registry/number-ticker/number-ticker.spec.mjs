@@ -4,7 +4,7 @@ export default defineComponent({
   name: 'NumberTicker',
   slug: 'number-ticker',
   description: 'A number whose digits roll to their new value on a spring, place by place.',
-  controller: { create: 'createNumberTicker', from: '@uiverse/core/number-ticker', types: [] },
+  controller: { create: 'createNumberTicker', from: '@uispace/core/number-ticker', types: [] },
   props: [
     { name: 'value', type: 'number', sync: 'setValue' },
     // Intl.NumberFormat options: currency, percent, compact, decimals…

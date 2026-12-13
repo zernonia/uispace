@@ -2,7 +2,7 @@
 // A glowing ribbon of light that follows the pointer and fades behind it.
 import { createEffect, createSignal, onSettled } from 'solid-js'
 import type { JSX } from '@solidjs/web'
-import { createCursorTrail } from '@uiverse/pro/cursor-trail'
+import { createCursorTrail } from '@uispace/pro/cursor-trail'
 
 export interface CursorTrailProps {
   color?: string

@@ -6,7 +6,7 @@ import { SynthTerrain } from '@registry-pro/angular/synth-terrain'
   selector: 'demo-synth-terrain',
   imports: [SynthTerrain],
   template: `
-    <uv-synth-terrain><strong class="pro-label">Hold to speed up</strong></uv-synth-terrain>
+    <us-synth-terrain><strong class="pro-label">Hold to speed up</strong></us-synth-terrain>
   `,
 })
 export class Example {

@@ -1,8 +1,8 @@
 // Generated from registry/tour/tour.spec.mjs: edit the spec, then run `pnpm generate`.
 // A guided walk through an interface: a spotlight glides from target to target with a card explaining each.
-// <uv-tour>: set `steps` as properties, listen for "finish" (the event's detail); children fill the content.
-import { createTour, type TourStep } from '@uiverse/core/tour'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-tour>: set `steps` as properties, listen for "finish" (the event's detail); children fill the content.
+import { createTour, type TourStep } from '@uispace/core/tour'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 
 export class TourElement extends HTMLElement {
 
@@ -146,6 +146,6 @@ export class TourElement extends HTMLElement {
   }
 }
 
-export function defineTour(tag = 'uv-tour') {
+export function defineTour(tag = 'us-tour') {
   if (!customElements.get(tag)) customElements.define(tag, TourElement)
 }

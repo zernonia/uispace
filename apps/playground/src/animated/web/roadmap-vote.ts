@@ -6,7 +6,7 @@ import { roadmapItems, stepsList } from '../items'
 export function mount(root: HTMLElement) {
   defineRoadmapVote()
 
-  const el = document.createElement('uv-roadmap-vote') as RoadmapVoteElement
+  const el = document.createElement('us-roadmap-vote') as RoadmapVoteElement
   const apply = () => {
     el.heading = 'What should we build next?'
     el.subheading = 'Put it in your order.'

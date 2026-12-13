@@ -4,7 +4,7 @@ export default defineComponent({
   name: 'IridescentKnot',
   slug: 'iridescent-knot',
   description: 'A torus knot in thin-film colours, like oil on chrome; the pointer tilts it and holding winds it up.',
-  controller: { create: 'createIridescentKnot', from: '@uiverse/pro/iridescent-knot', types: [] },
+  controller: { create: 'createIridescentKnot', from: '@uispace/pro/iridescent-knot', types: [] },
   props: [
     // Up to three CSS colours; default the theme's primary and two partners.
     { name: 'colors', type: 'string[]', sync: 'setColors', optional: true },

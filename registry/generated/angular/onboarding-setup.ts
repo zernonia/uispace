@@ -3,12 +3,12 @@
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { createOnboardingSetup, type OnboardingTask } from '@uiverse/core/blocks/onboarding-setup'
+import { createOnboardingSetup, type OnboardingTask } from '@uispace/core/blocks/onboarding-setup'
 import { ProgressRing } from './progress-ring'
 import { OnboardingChecklist } from './onboarding-checklist'
 
 @Component({
-  selector: 'uv-onboarding-setup',
+  selector: 'us-onboarding-setup',
   imports: [NgTemplateOutlet, ProgressRing, OnboardingChecklist],
   host: { style: 'display: contents' },
   template: `
@@ -21,11 +21,11 @@ import { OnboardingChecklist } from './onboarding-checklist'
       }
       <div data-slot="onboarding-setup-grid" [attr.data-complete]="state().complete ? '' : undefined">
         <div data-slot="onboarding-setup-progress">
-          <uv-progress-ring [value]="state().percent"></uv-progress-ring>
+          <us-progress-ring [value]="state().percent"></us-progress-ring>
           <b aria-live="polite">{{ state().progressText }}</b>
           <small>{{ state().nextText }}</small>
         </div>
-        <uv-onboarding-checklist [tasks]="state().tasks" [heading]="state().listHeading" (complete)="controller.complete($event.id)"></uv-onboarding-checklist>
+        <us-onboarding-checklist [tasks]="state().tasks" [heading]="state().listHeading" (complete)="controller.complete($event.id)"></us-onboarding-checklist>
       </div>
     </section>
   `,

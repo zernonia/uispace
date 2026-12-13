@@ -8,7 +8,7 @@ import { orders } from '../items'
   selector: 'demo-dashboard-orders',
   imports: [DashboardOrders],
   template: `
-    <uv-dashboard-orders [orders]="orders" (refund)="onRefund($event)"></uv-dashboard-orders>
+    <us-dashboard-orders [orders]="orders" (refund)="onRefund($event)"></us-dashboard-orders>
   `,
 })
 export class Example {

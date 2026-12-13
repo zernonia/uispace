@@ -2,7 +2,7 @@
 // Generated from registry/dashboard-overview/dashboard-overview.spec.mjs: edit the spec, then run `pnpm generate`.
 // A dashboard overview: switch the range and the stat cards, the traffic chart and the top pages all redraw.
 import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
-import { createDashboardOverview, type OverviewRange } from '@uiverse/core/blocks/dashboard-overview'
+import { createDashboardOverview, type OverviewRange } from '@uispace/core/blocks/dashboard-overview'
 import PillTabs from './pill-tabs.vue'
 import StatCard from './stat-card.vue'
 import AreaChart from './area-chart.vue'

@@ -3,7 +3,7 @@
 // A grid of photos; one opens by growing out of its tile, and drags away to shrink back into it.
 import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties } from 'react'
 import { flushSync } from 'react-dom'
-import { createLightbox, type LightboxItem } from '@uiverse/core/lightbox'
+import { createLightbox, type LightboxItem } from '@uispace/core/lightbox'
 
 export interface LightboxProps {
   items: LightboxItem[]

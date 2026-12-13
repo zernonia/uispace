@@ -7,7 +7,7 @@ import { useLog } from '../../components/angular/log'
   selector: 'demo-ticket-checkout',
   imports: [TicketCheckout],
   template: `
-    <uv-ticket-checkout [heading]="'Get your ticket'" [subheading]="'Your card fills in as you type.'" [event]="'Motion Meetup Lisbon'" [date]="'Fri 23 Jan · 19:00'" [venue]="'LX Factory, Lisbon'" [price]="24" [currency]="'EUR'" [seat]="'GA · Row 4'" (pay)="onPay($event)"></uv-ticket-checkout>
+    <us-ticket-checkout [heading]="'Get your ticket'" [subheading]="'Your card fills in as you type.'" [event]="'Motion Meetup Lisbon'" [date]="'Fri 23 Jan · 19:00'" [venue]="'LX Factory, Lisbon'" [price]="24" [currency]="'EUR'" [seat]="'GA · Row 4'" (pay)="onPay($event)"></us-ticket-checkout>
   `,
 })
 export class Example {

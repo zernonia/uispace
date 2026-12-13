@@ -9,7 +9,7 @@ import { quakes, magnitude } from '../items'
   imports: [ClusterMap],
   template: `
     <div class="demo-scene scene-map scene-tiles">
-      <uv-cluster-map [points]="quakes" [label]="'Earthquakes'" [format]="magnitude" [radius]="30" (select)="onSelect($event)"></uv-cluster-map>
+      <us-cluster-map [points]="quakes" [label]="'Earthquakes'" [format]="magnitude" [radius]="30" (select)="onSelect($event)"></us-cluster-map>
     </div>
   `,
 })

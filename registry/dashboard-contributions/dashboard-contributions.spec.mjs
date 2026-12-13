@@ -9,7 +9,7 @@ export default defineComponent({
   slug: 'dashboard-contributions',
   block: 'Dashboard',
   description: 'A year of activity: a heatmap, the total counting up, streaks, the best day and a breakdown by language.',
-  controller: { create: 'createDashboardContributions', from: '@uiverse/core/blocks/dashboard-contributions', types: ['HeatDatum', 'BarListItem'] },
+  controller: { create: 'createDashboardContributions', from: '@uispace/core/blocks/dashboard-contributions', types: ['HeatDatum', 'BarListItem'] },
   props: [
     { name: 'heading', type: 'string', sync: 'setHeading', optional: true },
     { name: 'subheading', type: 'string', sync: 'setSubheading', optional: true },

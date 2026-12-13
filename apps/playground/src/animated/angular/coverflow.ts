@@ -8,7 +8,7 @@ import { covers } from '../items'
   selector: 'demo-coverflow',
   imports: [Coverflow],
   template: `
-    <uv-coverflow [items]="covers" (change)="onChange($event)"></uv-coverflow>
+    <us-coverflow [items]="covers" (change)="onChange($event)"></us-coverflow>
   `,
 })
 export class Example {

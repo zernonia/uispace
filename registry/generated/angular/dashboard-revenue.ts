@@ -3,12 +3,12 @@
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { createDashboardRevenue, type RevenueRange, type ChartSeries } from '@uiverse/core/blocks/dashboard-revenue'
+import { createDashboardRevenue, type RevenueRange, type ChartSeries } from '@uispace/core/blocks/dashboard-revenue'
 import { AreaChart } from './area-chart'
 import { PieChart } from './pie-chart'
 
 @Component({
-  selector: 'uv-dashboard-revenue',
+  selector: 'us-dashboard-revenue',
   imports: [NgTemplateOutlet, AreaChart, PieChart],
   host: { style: 'display: contents' },
   template: `
@@ -33,7 +33,7 @@ import { PieChart } from './pie-chart'
               }
             </div>
           </header>
-          <uv-area-chart [series]="state().series" [data]="state().rows" [stacked]="true" [format]="{ notation: 'compact' }"></uv-area-chart>
+          <us-area-chart [series]="state().series" [data]="state().rows" [stacked]="true" [format]="{ notation: 'compact' }"></us-area-chart>
         </div>
         <div data-slot="dashboard-card">
           <header data-slot="dashboard-card-head">
@@ -42,7 +42,7 @@ import { PieChart } from './pie-chart'
               <p data-slot="dashboard-note">{{ state().period }}</p>
             </div>
           </header>
-          <uv-pie-chart [data]="state().breakdown" [format]="{ style: 'currency', currency: 'USD', notation: 'compact' }"></uv-pie-chart>
+          <us-pie-chart [data]="state().breakdown" [format]="{ style: 'currency', currency: 'USD', notation: 'compact' }"></us-pie-chart>
         </div>
       </div>
     </section>

@@ -1,8 +1,8 @@
 // Generated from registry/pro/shatter-sphere/shatter-sphere.spec.mjs: edit the spec, then run `pnpm generate`.
 // A faceted sphere that cracks into turning shards on a click and pulls itself back together; shards lift toward the pointer.
-// <uv-shatter-sphere>: set `colors`, `speed` as properties, listen for  (the event's detail); children fill the content.
-import { createShatterSphere } from '@uiverse/pro/shatter-sphere'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-shatter-sphere>: set `colors`, `speed` as properties, listen for  (the event's detail); children fill the content.
+import { createShatterSphere } from '@uispace/pro/shatter-sphere'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 
 export class ShatterSphereElement extends HTMLElement {
 
@@ -73,6 +73,6 @@ export class ShatterSphereElement extends HTMLElement {
   }
 }
 
-export function defineShatterSphere(tag = 'uv-shatter-sphere') {
+export function defineShatterSphere(tag = 'us-shatter-sphere') {
   if (!customElements.get(tag)) customElements.define(tag, ShatterSphereElement)
 }

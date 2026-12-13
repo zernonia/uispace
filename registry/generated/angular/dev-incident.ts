@@ -3,14 +3,14 @@
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { createDevIncident, type Step, type LogLine, type Avatar } from '@uiverse/core/blocks/dev-incident'
+import { createDevIncident, type Step, type LogLine, type Avatar } from '@uispace/core/blocks/dev-incident'
 import { Status } from './status'
 import { AvatarStack } from './avatar-stack'
 import { Steps } from './steps'
 import { LogViewer } from './log-viewer'
 
 @Component({
-  selector: 'uv-dev-incident',
+  selector: 'us-dev-incident',
   imports: [NgTemplateOutlet, Status, AvatarStack, Steps, LogViewer],
   host: { style: 'display: contents' },
   template: `
@@ -24,16 +24,16 @@ import { LogViewer } from './log-viewer'
       <div data-slot="dev-incident-head">
         <div>
           <h3>{{ state().title }}</h3>
-          <uv-status [status]="state().status" [label]="state().statusLabel"></uv-status>
+          <us-status [status]="state().status" [label]="state().statusLabel"></us-status>
         </div>
-        <uv-avatar-stack [items]="state().responders" [max]="4"></uv-avatar-stack>
+        <us-avatar-stack [items]="state().responders" [max]="4"></us-avatar-stack>
       </div>
-      <uv-steps [items]="state().steps" [current]="state().current"></uv-steps>
+      <us-steps [items]="state().steps" [current]="state().current"></us-steps>
       <div data-slot="block-actions">
         <small>Timeline</small>
         <button type="button" data-slot="button" [disabled]="state().resolved" (click)="controller.next()">{{ state().nextLabel }}</button>
       </div>
-      <uv-log-viewer heading="incident" [lines]="state().lines"></uv-log-viewer>
+      <us-log-viewer heading="incident" [lines]="state().lines"></us-log-viewer>
     </section>
   `,
 })

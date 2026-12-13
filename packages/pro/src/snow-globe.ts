@@ -1,7 +1,7 @@
 // Snow globe: a glass globe with a little winter scene inside and snow drifting down. Click to
 // shake it: the snow whirls up and slowly settles again. The pointer turns the globe.
 import { Mesh, SphereGeometry, ConeGeometry, CylinderGeometry, Group, BufferGeometry, BufferAttribute, Points, AdditiveBlending, BackSide } from 'three'
-import { threeEffect, material, type ThreeEffectOptions } from '@uiverse/scenes/three/effect'
+import { threeEffect, material, type ThreeEffectOptions } from '@uispace/scenes/three/effect'
 
 const FLAKES = 900
 

@@ -2,7 +2,7 @@
   // Generated from registry/logos-marquee/logos-marquee.spec.mjs: edit the spec, then run `pnpm generate`.
   // Customer names in a strip that scrolls on its own, fading at both edges and pausing under the pointer.
   import { onMount, untrack } from 'svelte'
-  import { createLogosMarquee } from '@uiverse/core/blocks/logos-marquee'
+  import { createLogosMarquee } from '@uispace/core/blocks/logos-marquee'
 
   let { heading, logos, duration }: {
     heading?: string

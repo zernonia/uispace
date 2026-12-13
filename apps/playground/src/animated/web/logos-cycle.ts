@@ -5,7 +5,7 @@ import { logoNames } from '../items'
 export function mount(root: HTMLElement) {
   defineLogosCycle()
 
-  const el = document.createElement('uv-logos-cycle') as LogosCycleElement
+  const el = document.createElement('us-logos-cycle') as LogosCycleElement
   const apply = () => {
     el.heading = 'Trusted by teams at'
     el.logos = logoNames

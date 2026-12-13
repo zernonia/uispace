@@ -2,7 +2,7 @@
 // Generated from registry/pricing-single/pricing-single.spec.mjs: edit the spec, then run `pnpm generate`.
 // One plan priced per seat: a monthly or yearly switch, a seat stepper and a total that follows, with what is included ticking in.
 import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
-import { createPricingSingle } from '@uiverse/core/blocks/pricing-single'
+import { createPricingSingle } from '@uispace/core/blocks/pricing-single'
 
 const props = defineProps<{ plan: string; text?: string; monthly: number; yearly: number; currency?: string; features: string[]; minSeats?: number }>()
 const emit = defineEmits<{ choose: [event: { seats: number; yearly: boolean; total: number }] }>()

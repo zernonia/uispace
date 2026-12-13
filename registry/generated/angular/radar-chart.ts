@@ -3,10 +3,10 @@
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { createRadarChart, type ChartSeries, type ChartRow } from '@uiverse/core/radar-chart'
+import { createRadarChart, type ChartSeries, type ChartRow } from '@uispace/core/radar-chart'
 
 @Component({
-  selector: 'uv-radar-chart',
+  selector: 'us-radar-chart',
   imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `

@@ -1,8 +1,8 @@
 // Generated from registry/notification-center/notification-center.spec.mjs: edit the spec, then run `pnpm generate`.
 // A notification centre: All and Unread tabs with counts, the list (open marks read, dismiss removes), Mark all read, and preferences.
-// <uv-notification-center>: set `heading`, `subheading`, `items`, `groups` as properties, listen for "open" (the event's detail).
-import { createNotificationCenter, type Notice, type SettingsGroup } from '@uiverse/core/blocks/notification-center'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-notification-center>: set `heading`, `subheading`, `items`, `groups` as properties, listen for "open" (the event's detail).
+import { createNotificationCenter, type Notice, type SettingsGroup } from '@uispace/core/blocks/notification-center'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 import { definePillTabs } from './pill-tabs'
 import { defineNotificationList } from './notification-list'
 import { defineSettingsList } from './settings-list'
@@ -83,10 +83,10 @@ export class NotificationCenterElement extends HTMLElement {
     n7.setAttribute('data-slot', "notification-center-grid")
     const n8 = document.createElement('div')
     n8.setAttribute('data-slot', "notification-center-inbox")
-    const n9 = document.createElement('uv-pill-tabs') as any
+    const n9 = document.createElement('us-pill-tabs') as any
     n9.addEventListener('change', (ev: Event) => { const $event = (ev as CustomEvent).detail; controller.tab($event.item.id) })
     n8.append(n9)
-    const n10 = document.createElement('uv-notification-list') as any
+    const n10 = document.createElement('us-notification-list') as any
     n10.addEventListener('open', (ev: Event) => { const $event = (ev as CustomEvent).detail; controller.open($event.id) })
     n10.addEventListener('dismiss', (ev: Event) => { const $event = (ev as CustomEvent).detail; controller.dismiss($event.id) })
     n8.append(n10)
@@ -101,7 +101,7 @@ export class NotificationCenterElement extends HTMLElement {
     }, undefined)
     n8.append(n11)
     n7.append(n8)
-    const n14 = document.createElement('uv-settings-list') as any
+    const n14 = document.createElement('us-settings-list') as any
     n7.append(n14)
     n0.append(n7)
     const update = () => {
@@ -127,6 +127,6 @@ export class NotificationCenterElement extends HTMLElement {
   }
 }
 
-export function defineNotificationCenter(tag = 'uv-notification-center') {
+export function defineNotificationCenter(tag = 'us-notification-center') {
   if (!customElements.get(tag)) customElements.define(tag, NotificationCenterElement)
 }

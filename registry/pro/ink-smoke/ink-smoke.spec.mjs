@@ -4,7 +4,7 @@ export default defineComponent({
   name: 'InkSmoke',
   slug: 'ink-smoke',
   description: 'Coloured ink curling through water from folded noise; the pointer stirs it, holding pours more.',
-  controller: { create: 'createInkSmoke', from: '@uiverse/pro/ink-smoke', types: [] },
+  controller: { create: 'createInkSmoke', from: '@uispace/pro/ink-smoke', types: [] },
   props: [
     // Up to three CSS colours; default the theme's primary and two partners.
     { name: 'colors', type: 'string[]', sync: 'setColors', optional: true },

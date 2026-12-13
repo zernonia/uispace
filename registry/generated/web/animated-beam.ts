@@ -1,8 +1,8 @@
 // Generated from registry/animated-beam/animated-beam.spec.mjs: edit the spec, then run `pnpm generate`.
 // Sources, a hub and targets joined by curved paths that pulses of light run along, for “how it connects” diagrams.
-// <uv-animated-beam>: set `from`, `to`, `hub` as properties, listen for  (the event's detail).
-import { createAnimatedBeam, type BeamNode } from '@uiverse/core/animated-beam'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-animated-beam>: set `from`, `to`, `hub` as properties, listen for  (the event's detail).
+import { createAnimatedBeam, type BeamNode } from '@uispace/core/animated-beam'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 
 export class AnimatedBeamElement extends HTMLElement {
 
@@ -154,6 +154,6 @@ export class AnimatedBeamElement extends HTMLElement {
   }
 }
 
-export function defineAnimatedBeam(tag = 'uv-animated-beam') {
+export function defineAnimatedBeam(tag = 'us-animated-beam') {
   if (!customElements.get(tag)) customElements.define(tag, AnimatedBeamElement)
 }

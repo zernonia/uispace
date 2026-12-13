@@ -1,17 +1,17 @@
-import { Navbar } from './components/uiverse/navbar'
-import { HeroSearch } from './components/uiverse/hero-search'
-import { FeaturesCompare } from './components/uiverse/features-compare'
-import { FeaturesGrid } from './components/uiverse/features-grid'
-import { TestimonialsGrid } from './components/uiverse/testimonials-grid'
-import { ContactSplit } from './components/uiverse/contact-split'
-import { FooterColumns } from './components/uiverse/footer-columns'
-import { IsometricCity } from './components/uiverse-pro/isometric-city'
+import { Navbar } from './components/uispace/navbar'
+import { HeroSearch } from './components/uispace/hero-search'
+import { FeaturesCompare } from './components/uispace/features-compare'
+import { FeaturesGrid } from './components/uispace/features-grid'
+import { TestimonialsGrid } from './components/uispace/testimonials-grid'
+import { ContactSplit } from './components/uispace/contact-split'
+import { FooterColumns } from './components/uispace/footer-columns'
+import { IsometricCity } from './components/uispace-pro/isometric-city'
 import { examples, footer, nav, perks, popular, reviews, versus, ways, theme } from './content'
 
 // City rentals: Skyline, homes to rent in fast cities: a search hero over a city whose windows light up, a comparison with agencies, what you get, renters’ words and a contact half, in night-blue and amber.
 export function CityRentalsPage() {
   return (
-    <main data-template="city-rentals" data-uv-scheme="dark" style={theme}>
+    <main data-template="city-rentals" data-us-scheme="dark" style={theme}>
       <div data-slot="template-section"><Navbar brand={'Skyline'} links={nav} value={'rent'} cta={'List a home'} /></div>
       <div data-slot="template-section" data-backdrop="isometric-city">
         <IsometricCity speed={0.6} />

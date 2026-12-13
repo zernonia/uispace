@@ -1,14 +1,14 @@
-import { defineNavbarMega } from './components/uiverse/navbar-mega'
-import { defineHeroCentered } from './components/uiverse/hero-centered'
-import { defineLogosCycle } from './components/uiverse/logos-cycle'
-import { defineStatsCounters } from './components/uiverse/stats-counters'
-import { defineFeaturesScroll } from './components/uiverse/features-scroll'
-import { defineCaseStudy } from './components/uiverse/case-study'
-import { definePricingSlider } from './components/uiverse/pricing-slider'
-import { defineCtaEmail } from './components/uiverse/cta-email'
-import { defineFooterColumns } from './components/uiverse/footer-columns'
-import { defineGlobe } from './components/uiverse-pro/globe'
-import { defineDotField } from './components/uiverse/dot-field'
+import { defineNavbarMega } from './components/uispace/navbar-mega'
+import { defineHeroCentered } from './components/uispace/hero-centered'
+import { defineLogosCycle } from './components/uispace/logos-cycle'
+import { defineStatsCounters } from './components/uispace/stats-counters'
+import { defineFeaturesScroll } from './components/uispace/features-scroll'
+import { defineCaseStudy } from './components/uispace/case-study'
+import { definePricingSlider } from './components/uispace/pricing-slider'
+import { defineCtaEmail } from './components/uispace/cta-email'
+import { defineFooterColumns } from './components/uispace/footer-columns'
+import { defineGlobe } from './components/uispace-pro/globe'
+import { defineDotField } from './components/uispace/dot-field'
 import { carriers, footer, included, menus, numbers, results, steps, volume, themeStyle } from './content'
 
 // Freight forwarder: Meridian Freight, shipping with live tracking: a globe turning behind the hero, carriers, numbers that count up, the journey told as you scroll, a customer story, volume pricing and a field of dots.
@@ -26,7 +26,7 @@ const section = (el: HTMLElement, scene?: HTMLElement, name?: string) => {
 export function mountLogisticsPage(root: HTMLElement) {
   const main = document.createElement('main')
   main.dataset.template = 'logistics'
-  main.dataset.uvScheme = 'dark'
+  main.dataset.usScheme = 'dark'
   main.dataset.templateLook = 'guides'
   main.setAttribute('style', themeStyle)
   defineNavbarMega()
@@ -40,52 +40,52 @@ export function mountLogisticsPage(root: HTMLElement) {
   defineFooterColumns()
   defineGlobe()
   defineDotField()
-  const b0 = document.createElement('uv-navbar-mega')
+  const b0 = document.createElement('us-navbar-mega')
   Object.assign(b0, { brand: 'Meridian' })
   Object.assign(b0, { menus: menus })
   Object.assign(b0, { links: ['Pricing', 'Track'] })
   Object.assign(b0, { cta: 'Get a quote' })
-  const b1 = document.createElement('uv-hero-centered')
+  const b1 = document.createElement('us-hero-centered')
   Object.assign(b1, { badge: 'Live tracking on every container' })
   Object.assign(b1, { title: 'Ship anywhere, and know where it is' })
   Object.assign(b1, { subtitle: 'Ocean, air and rail across 142 ports, with customs filed for you and a real person who answers the phone.' })
   Object.assign(b1, { primary: 'Get a quote' })
   Object.assign(b1, { secondary: 'Track a shipment' })
-  const s1 = document.createElement('uv-globe')
+  const s1 = document.createElement('us-globe')
   Object.assign(s1, { speed: 0.5 })
-  const b2 = document.createElement('uv-logos-cycle')
+  const b2 = document.createElement('us-logos-cycle')
   Object.assign(b2, { heading: 'Booking space with' })
   Object.assign(b2, { logos: carriers })
-  const b3 = document.createElement('uv-stats-counters')
+  const b3 = document.createElement('us-stats-counters')
   Object.assign(b3, { heading: 'This year on Meridian' })
   Object.assign(b3, { subtitle: 'Updated every Monday.' })
   Object.assign(b3, { items: numbers })
-  const b4 = document.createElement('uv-features-scroll')
+  const b4 = document.createElement('us-features-scroll')
   Object.assign(b4, { heading: 'From quote to quayside' })
   Object.assign(b4, { subheading: 'Scroll through a shipment.' })
   Object.assign(b4, { items: steps })
-  const b5 = document.createElement('uv-case-study')
+  const b5 = document.createElement('us-case-study')
   Object.assign(b5, { company: 'Oakleaf Home' })
   Object.assign(b5, { quote: 'We ship 900 containers a year from Asia. Meridian cut late deliveries by forty percent and nobody chases paperwork any more.' })
   Object.assign(b5, { author: 'Grace Lin' })
   Object.assign(b5, { byline: 'Head of supply chain, Oakleaf Home' })
   Object.assign(b5, { metrics: results })
   Object.assign(b5, { hue: 220 })
-  const b6 = document.createElement('uv-pricing-slider')
+  const b6 = document.createElement('us-pricing-slider')
   Object.assign(b6, { title: 'Platform pricing' })
   Object.assign(b6, { subtitle: 'Freight is quoted per shipment. The platform is priced by volume.' })
   Object.assign(b6, { unit: 'shipments a year' })
   Object.assign(b6, { stops: volume })
   Object.assign(b6, { index: 1 })
   Object.assign(b6, { features: included })
-  const b7 = document.createElement('uv-cta-email')
+  const b7 = document.createElement('us-cta-email')
   Object.assign(b7, { title: 'Rates move. We tell you first.' })
   Object.assign(b7, { subtitle: 'A weekly note on freight rates and port delays.' })
   Object.assign(b7, { placeholder: 'you@company.com' })
   Object.assign(b7, { button: 'Subscribe' })
-  const s7 = document.createElement('uv-dot-field')
+  const s7 = document.createElement('us-dot-field')
 
-  const b8 = document.createElement('uv-footer-columns')
+  const b8 = document.createElement('us-footer-columns')
   Object.assign(b8, { brand: 'Meridian Freight' })
   Object.assign(b8, { tagline: 'Shipping you can see.' })
   Object.assign(b8, { columns: footer })

@@ -2,7 +2,7 @@
 // A torus knot in thin-film colours, like oil on chrome; the pointer tilts it and holding winds it up.
 import { createEffect, createSignal, onSettled } from 'solid-js'
 import type { JSX } from '@solidjs/web'
-import { createIridescentKnot } from '@uiverse/pro/iridescent-knot'
+import { createIridescentKnot } from '@uispace/pro/iridescent-knot'
 
 export interface IridescentKnotProps {
   colors?: string[]

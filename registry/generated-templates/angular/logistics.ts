@@ -1,15 +1,15 @@
 import { Component } from '@angular/core'
-import { NavbarMega } from './components/uiverse/navbar-mega'
-import { HeroCentered } from './components/uiverse/hero-centered'
-import { LogosCycle } from './components/uiverse/logos-cycle'
-import { StatsCounters } from './components/uiverse/stats-counters'
-import { FeaturesScroll } from './components/uiverse/features-scroll'
-import { CaseStudy } from './components/uiverse/case-study'
-import { PricingSlider } from './components/uiverse/pricing-slider'
-import { CtaEmail } from './components/uiverse/cta-email'
-import { FooterColumns } from './components/uiverse/footer-columns'
-import { Globe } from './components/uiverse-pro/globe'
-import { DotField } from './components/uiverse/dot-field'
+import { NavbarMega } from './components/uispace/navbar-mega'
+import { HeroCentered } from './components/uispace/hero-centered'
+import { LogosCycle } from './components/uispace/logos-cycle'
+import { StatsCounters } from './components/uispace/stats-counters'
+import { FeaturesScroll } from './components/uispace/features-scroll'
+import { CaseStudy } from './components/uispace/case-study'
+import { PricingSlider } from './components/uispace/pricing-slider'
+import { CtaEmail } from './components/uispace/cta-email'
+import { FooterColumns } from './components/uispace/footer-columns'
+import { Globe } from './components/uispace-pro/globe'
+import { DotField } from './components/uispace/dot-field'
 import { carriers, footer, included, menus, numbers, results, steps, volume, themeStyle } from './content'
 
 // Freight forwarder: Meridian Freight, shipping with live tracking: a globe turning behind the hero, carriers, numbers that count up, the journey told as you scroll, a customer story, volume pricing and a field of dots.
@@ -17,22 +17,22 @@ import { carriers, footer, included, menus, numbers, results, steps, volume, the
   selector: 'app-logistics',
   imports: [NavbarMega, HeroCentered, LogosCycle, StatsCounters, FeaturesScroll, CaseStudy, PricingSlider, CtaEmail, FooterColumns, Globe, DotField],
   template: `
-    <main data-template="logistics" data-uv-scheme="dark" data-template-look="guides" [attr.style]="themeStyle">
-      <div data-slot="template-section"><uv-navbar-mega [brand]="'Meridian'" [menus]="menus" [links]="['Pricing', 'Track']" [cta]="'Get a quote'"></uv-navbar-mega></div>
+    <main data-template="logistics" data-us-scheme="dark" data-template-look="guides" [attr.style]="themeStyle">
+      <div data-slot="template-section"><us-navbar-mega [brand]="'Meridian'" [menus]="menus" [links]="['Pricing', 'Track']" [cta]="'Get a quote'"></us-navbar-mega></div>
       <div data-slot="template-section" data-backdrop="globe">
-        <uv-globe [speed]="0.5"></uv-globe>
-        <uv-hero-centered [badge]="'Live tracking on every container'" [title]="'Ship anywhere, and know where it is'" [subtitle]="'Ocean, air and rail across 142 ports, with customs filed for you and a real person who answers the phone.'" [primary]="'Get a quote'" [secondary]="'Track a shipment'"></uv-hero-centered>
+        <us-globe [speed]="0.5"></us-globe>
+        <us-hero-centered [badge]="'Live tracking on every container'" [title]="'Ship anywhere, and know where it is'" [subtitle]="'Ocean, air and rail across 142 ports, with customs filed for you and a real person who answers the phone.'" [primary]="'Get a quote'" [secondary]="'Track a shipment'"></us-hero-centered>
       </div>
-      <div data-slot="template-section"><uv-logos-cycle [heading]="'Booking space with'" [logos]="carriers"></uv-logos-cycle></div>
-      <div data-slot="template-section"><uv-stats-counters [heading]="'This year on Meridian'" [subtitle]="'Updated every Monday.'" [items]="numbers"></uv-stats-counters></div>
-      <div data-slot="template-section"><uv-features-scroll [heading]="'From quote to quayside'" [subheading]="'Scroll through a shipment.'" [items]="steps"></uv-features-scroll></div>
-      <div data-slot="template-section"><uv-case-study [company]="'Oakleaf Home'" [quote]="'We ship 900 containers a year from Asia. Meridian cut late deliveries by forty percent and nobody chases paperwork any more.'" [author]="'Grace Lin'" [byline]="'Head of supply chain, Oakleaf Home'" [metrics]="results" [hue]="220"></uv-case-study></div>
-      <div data-slot="template-section"><uv-pricing-slider [title]="'Platform pricing'" [subtitle]="'Freight is quoted per shipment. The platform is priced by volume.'" [unit]="'shipments a year'" [stops]="volume" [index]="1" [features]="included"></uv-pricing-slider></div>
+      <div data-slot="template-section"><us-logos-cycle [heading]="'Booking space with'" [logos]="carriers"></us-logos-cycle></div>
+      <div data-slot="template-section"><us-stats-counters [heading]="'This year on Meridian'" [subtitle]="'Updated every Monday.'" [items]="numbers"></us-stats-counters></div>
+      <div data-slot="template-section"><us-features-scroll [heading]="'From quote to quayside'" [subheading]="'Scroll through a shipment.'" [items]="steps"></us-features-scroll></div>
+      <div data-slot="template-section"><us-case-study [company]="'Oakleaf Home'" [quote]="'We ship 900 containers a year from Asia. Meridian cut late deliveries by forty percent and nobody chases paperwork any more.'" [author]="'Grace Lin'" [byline]="'Head of supply chain, Oakleaf Home'" [metrics]="results" [hue]="220"></us-case-study></div>
+      <div data-slot="template-section"><us-pricing-slider [title]="'Platform pricing'" [subtitle]="'Freight is quoted per shipment. The platform is priced by volume.'" [unit]="'shipments a year'" [stops]="volume" [index]="1" [features]="included"></us-pricing-slider></div>
       <div data-slot="template-section" data-backdrop="dot-field">
-        <uv-dot-field></uv-dot-field>
-        <uv-cta-email [title]="'Rates move. We tell you first.'" [subtitle]="'A weekly note on freight rates and port delays.'" [placeholder]="'you@company.com'" [button]="'Subscribe'"></uv-cta-email>
+        <us-dot-field></us-dot-field>
+        <us-cta-email [title]="'Rates move. We tell you first.'" [subtitle]="'A weekly note on freight rates and port delays.'" [placeholder]="'you@company.com'" [button]="'Subscribe'"></us-cta-email>
       </div>
-      <div data-slot="template-section"><uv-footer-columns [brand]="'Meridian Freight'" [tagline]="'Shipping you can see.'" [columns]="footer" [legal]="'© 2026 Meridian Freight Ltd.'"></uv-footer-columns></div>
+      <div data-slot="template-section"><us-footer-columns [brand]="'Meridian Freight'" [tagline]="'Shipping you can see.'" [columns]="footer" [legal]="'© 2026 Meridian Freight Ltd.'"></us-footer-columns></div>
     </main>
   `,
 })

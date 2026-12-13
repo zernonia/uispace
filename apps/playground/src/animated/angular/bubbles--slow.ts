@@ -6,7 +6,7 @@ import { Bubbles } from '@registry/angular/bubbles'
   selector: 'demo-bubbles--slow',
   imports: [Bubbles],
   template: `
-    <uv-bubbles [speed]="0.3"><strong class="scene-label">Pop a bubble</strong></uv-bubbles>
+    <us-bubbles [speed]="0.3"><strong class="scene-label">Pop a bubble</strong></us-bubbles>
   `,
 })
 export class Example {

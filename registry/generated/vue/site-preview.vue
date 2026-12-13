@@ -2,7 +2,7 @@
 // Generated from registry/site-preview/site-preview.spec.mjs: edit the spec, then run `pnpm generate`.
 // A site preview: browser tabs over a page; picking a tab shows that page.
 import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
-import { createSitePreview, type PreviewPage } from '@uiverse/core/blocks/site-preview'
+import { createSitePreview, type PreviewPage } from '@uispace/core/blocks/site-preview'
 import BrowserTabs from './browser-tabs.vue'
 
 const props = defineProps<{ heading?: string; subheading?: string; pages: PreviewPage[] }>()

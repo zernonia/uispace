@@ -83,7 +83,7 @@ function markup(node, f) {
 
 const children = (list, f) => list.map((c) => markup(c, f)).join('\n')
 
-/** The other uiverse components a template uses, once each. */
+/** The other uispace components a template uses, once each. */
 function usesOf(node, out = new Map()) {
   if (!node || typeof node === 'string') return out
   if (node.t === 'use') out.set(node.component.slug, node.component)
@@ -369,20 +369,20 @@ function angular(spec) {
       : `@if (${n.name}Template(); as template) {\n  <ng-container *ngTemplateOutlet="template${n.arg ? `; context: { $implicit: ${n.arg} }` : ''}" />\n} @else {\n${indent(children(n.fallback, f), 2)}\n}`,
     use: (n) => {
       const p = useParts(n)
-      return `<uv-${n.component.slug} ${[...p.attrs.map(([k, v]) => `${k}="${attrEsc(v)}"`), ...p.binds.map(([k, v]) => `[${k}]="${attrEsc(x(v))}"`), ...p.events.map(([k, v]) => `(${k})="${attrEsc(x(v))}"`)].join(' ')}></uv-${n.component.slug}>`
+      return `<us-${n.component.slug} ${[...p.attrs.map(([k, v]) => `${k}="${attrEsc(v)}"`), ...p.binds.map(([k, v]) => `[${k}]="${attrEsc(x(v))}"`), ...p.events.map(([k, v]) => `(${k})="${attrEsc(x(v))}"`)].join(' ')}></us-${n.component.slug}>`
     },
   }
   const types = spec.controller.types
   return `// ${header(spec)}
 // ${spec.description}
-${spec.slots.map((s) => `// ${s.name === 'default' ? 'Content' : `Slot "${s.name}"`}: ${s.arg ? `<ng-template #${s.name} let-${s.arg.name}>…</ng-template>` : s.name === 'default' ? 'children of <uv-' + spec.slug + '>' : `an element with slot="${s.name}"`}`).join('\n')}
+${spec.slots.map((s) => `// ${s.name === 'default' ? 'Content' : `Slot "${s.name}"`}: ${s.arg ? `<ng-template #${s.name} let-${s.arg.name}>…</ng-template>` : s.name === 'default' ? 'children of <us-' + spec.slug + '>' : `an element with slot="${s.name}"`}`).join('\n')}
 import { afterNextRender, ChangeDetectorRef, Component, contentChild, DestroyRef, ElementRef, effect, inject, input, output, signal, TemplateRef } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
 import { ${[spec.controller.create, ...types.map((t) => `type ${t}`)].join(', ')} } from '${spec.controller.from}'
 ${usesOf(spec.template).map((c) => `import { ${c.name} } from './${c.slug}'`).join('\n')}
 
 @Component({
-  selector: 'uv-${spec.slug}',
+  selector: 'us-${spec.slug}',
   imports: [${['NgTemplateOutlet', ...usesOf(spec.template).map((c) => c.name)].join(', ')}],
   host: { style: 'display: contents' },
   template: \`
@@ -492,10 +492,10 @@ ${indent(bu.join('\n'), 4)}
         return v
       }
       case 'use': {
-        // Another uiverse element: props are properties, set only when they change, so a
+        // Another uispace element: props are properties, set only when they change, so a
         // parent update never restarts the child's animations.
         const p = useParts(node)
-        lines.push(`const ${v} = document.createElement('uv-${node.component.slug}') as any`)
+        lines.push(`const ${v} = document.createElement('us-${node.component.slug}') as any`)
         for (const [k, val] of p.attrs) lines.push(`${v}.${k} = ${JSON.stringify(val)}`)
         for (const [k, e] of p.binds) u.push(`if (${v}.${k} !== (${e})) ${v}.${k} = ${e}`)
         for (const [k, e] of p.events) lines.push(`${v}.addEventListener('${lower(k)}', (ev: Event) => { const $event = (ev as CustomEvent).detail; ${e} })`)
@@ -518,9 +518,9 @@ ${indent(bu.join('\n'), 4)}
   const types = spec.controller.types
   return `// ${header(spec)}
 // ${spec.description}
-// <uv-${spec.slug}>: set ${spec.props.map((p) => `\`${p.name}\``).join(', ')} as properties, listen for ${spec.events.map((e) => `"${lower(e.name)}"`).join(', ')} (the event's detail)${spec.slots.some((s) => !s.arg) ? `; children fill ${spec.slots.filter((s) => !s.arg).map((s) => (s.name === 'default' ? 'the content' : `slot="${s.name}"`)).join(', ')}` : ''}.
+// <us-${spec.slug}>: set ${spec.props.map((p) => `\`${p.name}\``).join(', ')} as properties, listen for ${spec.events.map((e) => `"${lower(e.name)}"`).join(', ')} (the event's detail)${spec.slots.some((s) => !s.arg) ? `; children fill ${spec.slots.filter((s) => !s.arg).map((s) => (s.name === 'default' ? 'the content' : `slot="${s.name}"`)).join(', ')}` : ''}.
 import { ${[spec.controller.create, ...types.map((t) => `type ${t}`)].join(', ')} } from '${spec.controller.from}'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 ${usesOf(spec.template).map((c) => `import { define${c.name} } from './${c.slug}'`).join('\n')}
 
 export class ${N}Element extends HTMLElement {
@@ -565,7 +565,7 @@ ${indent(u.join('\n'), 6)}
   }
 }
 
-export function define${N}(tag = 'uv-${spec.slug}') {
+export function define${N}(tag = 'us-${spec.slug}') {
   if (!customElements.get(tag)) customElements.define(tag, ${N}Element)
 }
 `

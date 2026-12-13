@@ -2,7 +2,7 @@
   // Generated from registry/testimonials-marquee/testimonials-marquee.spec.mjs: edit the spec, then run `pnpm generate`.
   // Testimonials in two rows drifting in opposite directions; hovering a row eases it to a stop so a quote can be read.
   import { onMount, untrack } from 'svelte'
-  import { createTestimonialsMarquee, type Testimonial } from '@uiverse/core/blocks/testimonials-marquee'
+  import { createTestimonialsMarquee, type Testimonial } from '@uispace/core/blocks/testimonials-marquee'
 
   let { title, items }: {
     title: string

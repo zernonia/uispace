@@ -1,14 +1,14 @@
-import { defineNavbar } from './components/uiverse/navbar'
-import { defineHeroTerminal } from './components/uiverse/hero-terminal'
-import { defineLogosMarquee } from './components/uiverse/logos-marquee'
-import { defineFeaturesCompare } from './components/uiverse/features-compare'
-import { defineBentoProduct } from './components/uiverse/bento-product'
-import { defineStatusPage } from './components/uiverse/status-page'
-import { definePricingToggle } from './components/uiverse/pricing-toggle'
-import { defineCtaEmail } from './components/uiverse/cta-email'
-import { defineFooterColumns } from './components/uiverse/footer-columns'
-import { defineCodeRain } from './components/uiverse-pro/code-rain'
-import { defineHexGrid } from './components/uiverse-pro/hex-grid'
+import { defineNavbar } from './components/uispace/navbar'
+import { defineHeroTerminal } from './components/uispace/hero-terminal'
+import { defineLogosMarquee } from './components/uispace/logos-marquee'
+import { defineFeaturesCompare } from './components/uispace/features-compare'
+import { defineBentoProduct } from './components/uispace/bento-product'
+import { defineStatusPage } from './components/uispace/status-page'
+import { definePricingToggle } from './components/uispace/pricing-toggle'
+import { defineCtaEmail } from './components/uispace/cta-email'
+import { defineFooterColumns } from './components/uispace/footer-columns'
+import { defineCodeRain } from './components/uispace-pro/code-rain'
+import { defineHexGrid } from './components/uispace-pro/hex-grid'
 import { bento, footer, incidents, nav, plans, services, teams, versus, themeStyle } from './content'
 
 // Security platform: Bastion, runtime security: green on black, code raining behind a terminal hero, a comparison, a live product bento, the public status page and plans, signed off over a glowing hex grid.
@@ -26,7 +26,7 @@ const section = (el: HTMLElement, scene?: HTMLElement, name?: string) => {
 export function mountSecurityPage(root: HTMLElement) {
   const main = document.createElement('main')
   main.dataset.template = 'security'
-  main.dataset.uvScheme = 'dark'
+  main.dataset.usScheme = 'dark'
   main.dataset.templateLook = 'guides'
   main.setAttribute('style', themeStyle)
   defineNavbar()
@@ -40,49 +40,49 @@ export function mountSecurityPage(root: HTMLElement) {
   defineFooterColumns()
   defineCodeRain()
   defineHexGrid()
-  const b0 = document.createElement('uv-navbar')
+  const b0 = document.createElement('us-navbar')
   Object.assign(b0, { brand: 'bastion' })
   Object.assign(b0, { links: nav })
   Object.assign(b0, { value: 'platform' })
   Object.assign(b0, { cta: 'Protect an app' })
-  const b1 = document.createElement('uv-hero-terminal')
+  const b1 = document.createElement('us-hero-terminal')
   Object.assign(b1, { badge: 'New: leaked-key rotation' })
   Object.assign(b1, { title: 'Stops the attack, not just the alert' })
   Object.assign(b1, { subtitle: 'Bastion runs beside your services and blocks injection, SSRF and leaked keys as they happen, with under a millisecond of overhead.' })
   Object.assign(b1, { command: 'curl -fsSL bastion.sh | sh' })
   Object.assign(b1, { primary: 'Read the docs' })
-  const s1 = document.createElement('uv-code-rain')
+  const s1 = document.createElement('us-code-rain')
   Object.assign(s1, { speed: 0.6 })
-  const b2 = document.createElement('uv-logos-marquee')
+  const b2 = document.createElement('us-logos-marquee')
   Object.assign(b2, { heading: 'Protecting production at' })
   Object.assign(b2, { logos: teams })
-  const b3 = document.createElement('uv-features-compare')
+  const b3 = document.createElement('us-features-compare')
   Object.assign(b3, { heading: 'Scanners tell you. Bastion stops it.' })
   Object.assign(b3, { subheading: 'Runtime protection against the tools you already have.' })
   Object.assign(b3, { us: 'Bastion' })
   Object.assign(b3, { them: 'Scanners' })
   Object.assign(b3, { rows: versus })
-  const b4 = document.createElement('uv-bento-product')
+  const b4 = document.createElement('us-bento-product')
   Object.assign(b4, { eyebrow: 'Inside the console' })
   Object.assign(b4, { title: 'Quiet until it matters' })
   Object.assign(b4, { cards: bento })
   Object.assign(b4, { subtitle: 'Everything Bastion did today, on one screen.' })
-  const b5 = document.createElement('uv-status-page')
+  const b5 = document.createElement('us-status-page')
   Object.assign(b5, { brand: 'Bastion' })
   Object.assign(b5, { components: services })
   Object.assign(b5, { incidents: incidents })
-  const b6 = document.createElement('uv-pricing-toggle')
+  const b6 = document.createElement('us-pricing-toggle')
   Object.assign(b6, { title: 'Priced by services, not requests' })
   Object.assign(b6, { subtitle: 'Free for your first five. No overage fees.' })
   Object.assign(b6, { plans: plans })
-  const b7 = document.createElement('uv-cta-email')
+  const b7 = document.createElement('us-cta-email')
   Object.assign(b7, { title: 'Security notes, monthly' })
   Object.assign(b7, { subtitle: 'What attackers tried this month, and what stopped them.' })
   Object.assign(b7, { placeholder: 'you@company.dev' })
   Object.assign(b7, { button: 'Subscribe' })
-  const s7 = document.createElement('uv-hex-grid')
+  const s7 = document.createElement('us-hex-grid')
 
-  const b8 = document.createElement('uv-footer-columns')
+  const b8 = document.createElement('us-footer-columns')
   Object.assign(b8, { brand: 'bastion' })
   Object.assign(b8, { tagline: 'Runtime security for cloud apps.' })
   Object.assign(b8, { columns: footer })

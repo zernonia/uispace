@@ -4,7 +4,7 @@ export default defineComponent({
   name: 'MemberList',
   slug: 'member-list',
   description: 'Team members with roles: press a role to cycle it and the badge flips to the new one; remove someone and undo it for a few seconds.',
-  controller: { create: 'createMemberList', from: '@uiverse/core/member-list', types: ['Member'] },
+  controller: { create: 'createMemberList', from: '@uispace/core/member-list', types: ['Member'] },
   props: [{ name: 'members', type: 'Member[]', sync: 'setMembers' }],
   events: [
     { name: 'roleChange', type: '{ id: string; role: string }', option: 'onRoleChange' },

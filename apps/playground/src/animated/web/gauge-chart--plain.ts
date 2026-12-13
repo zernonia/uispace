@@ -5,7 +5,7 @@ import { gaugeZones, nextScore } from '../items'
 export function mount(root: HTMLElement) {
   defineGaugeChart()
   let value = 72
-  const el = document.createElement('uv-gauge-chart') as GaugeChartElement
+  const el = document.createElement('us-gauge-chart') as GaugeChartElement
   const apply = () => {
     el.value = value
     el.label = 'CPU'

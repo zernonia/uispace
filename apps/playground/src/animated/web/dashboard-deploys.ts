@@ -6,7 +6,7 @@ import { stages, commits, logLines } from '../items'
 export function mount(root: HTMLElement) {
   defineDashboardDeploys()
 
-  const el = document.createElement('uv-dashboard-deploys') as DashboardDeploysElement
+  const el = document.createElement('us-dashboard-deploys') as DashboardDeploysElement
   const apply = () => {
     el.heading = 'Ship it'
     el.subheading = 'Press Deploy: the result joins the log.'

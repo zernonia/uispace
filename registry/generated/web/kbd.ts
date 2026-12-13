@@ -1,8 +1,8 @@
 // Generated from registry/kbd/kbd.spec.mjs: edit the spec, then run `pnpm generate`.
 // A keyboard shortcut as keycaps ("mod+k" shows ⌘ K on a Mac); the keys press down when it is typed.
-// <uv-kbd>: set `keys` as properties, listen for  (the event's detail).
-import { createKbd } from '@uiverse/core/kbd'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-kbd>: set `keys` as properties, listen for  (the event's detail).
+import { createKbd } from '@uispace/core/kbd'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 
 export class KbdElement extends HTMLElement {
 
@@ -62,6 +62,6 @@ export class KbdElement extends HTMLElement {
   }
 }
 
-export function defineKbd(tag = 'uv-kbd') {
+export function defineKbd(tag = 'us-kbd') {
   if (!customElements.get(tag)) customElements.define(tag, KbdElement)
 }

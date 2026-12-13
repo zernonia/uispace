@@ -8,7 +8,7 @@ export default defineComponent({
   slug: 'dashboard-funnel',
   block: 'Dashboard',
   description: 'A conversion funnel beside where sign-ups came from, with the conversion rate and the biggest drop worked out.',
-  controller: { create: 'createDashboardFunnel', from: '@uiverse/core/blocks/dashboard-funnel', types: ['ChartDatum', 'DonutDatum'] },
+  controller: { create: 'createDashboardFunnel', from: '@uispace/core/blocks/dashboard-funnel', types: ['ChartDatum', 'DonutDatum'] },
   props: [
     { name: 'heading', type: 'string', sync: 'setHeading', optional: true },
     { name: 'subheading', type: 'string', sync: 'setSubheading', optional: true },

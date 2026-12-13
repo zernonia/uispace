@@ -81,7 +81,7 @@ for (const fw of FRAMEWORKS) {
 
     await visit('card')
     assert.equal(await textOf('#card [data-slot=card-title]'), 'Upgrade to Team')
-    assert.equal(await has('#card [data-slot=card-footer]:not([data-uv-empty])'), true)
+    assert.equal(await has('#card [data-slot=card-footer]:not([data-us-empty])'), true)
 
     await visit('empty')
     assert.equal(await textOf('#empty [data-slot=empty-title]'), 'No projects yet')
@@ -119,7 +119,7 @@ for (const fw of FRAMEWORKS) {
     await clickSel('#clipboard [data-slot=clipboard-button]')
     await wait(200)
     assert.equal(await has('#clipboard [data-slot=clipboard][data-copied]'), true, 'shows it copied')
-    assert.equal(await lastLog(), 'Copied “pnpm add @uiverse/react”')
+    assert.equal(await lastLog(), 'Copied “pnpm add @uispace/react”')
 
     await visit('status')
     await pressText('#status', 'Next state')

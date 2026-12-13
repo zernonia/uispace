@@ -1,8 +1,8 @@
 // Generated from registry/audio-player/audio-player.spec.mjs: edit the spec, then run `pnpm generate`.
 // Play and pause, a waveform you click or drag to seek that fills as it plays, and the time.
-// <uv-audio-player>: set `src`, `track` as properties, listen for "playchange" (the event's detail).
-import { createAudioPlayer } from '@uiverse/core/audio-player'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-audio-player>: set `src`, `track` as properties, listen for "playchange" (the event's detail).
+import { createAudioPlayer } from '@uispace/core/audio-player'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 
 export class AudioPlayerElement extends HTMLElement {
 
@@ -107,6 +107,6 @@ export class AudioPlayerElement extends HTMLElement {
   }
 }
 
-export function defineAudioPlayer(tag = 'uv-audio-player') {
+export function defineAudioPlayer(tag = 'us-audio-player') {
   if (!customElements.get(tag)) customElements.define(tag, AudioPlayerElement)
 }

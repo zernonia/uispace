@@ -6,7 +6,7 @@ import { commits } from '../items'
 export function mount(root: HTMLElement) {
   defineCommitList()
 
-  const el = document.createElement('uv-commit-list') as CommitListElement
+  const el = document.createElement('us-commit-list') as CommitListElement
   const apply = () => {
     el.commits = commits
   }

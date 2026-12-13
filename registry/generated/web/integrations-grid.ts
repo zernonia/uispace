@@ -1,8 +1,8 @@
 // Generated from registry/integrations-grid/integrations-grid.spec.mjs: edit the spec, then run `pnpm generate`.
 // A searchable grid of integrations filtered by category; each Connect button turns into a ticked "Connected".
-// <uv-integrations-grid>: set `title`, `subtitle`, `items` as properties, listen for "connect" (the event's detail).
-import { createIntegrationsGrid, type Integration } from '@uiverse/core/blocks/integrations-grid'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-integrations-grid>: set `title`, `subtitle`, `items` as properties, listen for "connect" (the event's detail).
+import { createIntegrationsGrid, type Integration } from '@uispace/core/blocks/integrations-grid'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 
 export class IntegrationsGridElement extends HTMLElement {
 
@@ -205,6 +205,6 @@ export class IntegrationsGridElement extends HTMLElement {
   }
 }
 
-export function defineIntegrationsGrid(tag = 'uv-integrations-grid') {
+export function defineIntegrationsGrid(tag = 'us-integrations-grid') {
   if (!customElements.get(tag)) customElements.define(tag, IntegrationsGridElement)
 }

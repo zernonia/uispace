@@ -8,7 +8,7 @@ import { zoomImage, photos } from '../items'
   selector: 'demo-photo-grid',
   imports: [PhotoGrid],
   template: `
-    <uv-photo-grid [heading]="'Seven days in Morocco'" [subheading]="'A photo story.'" [cover]="zoomImage" [coverAlt]="'A spice stall in the souk'" [photos]="photos" [story]="'Marrakesh, early morning: the souk before the crowds. Hover the photo to look closer.'" (open)="onOpen($event)"></uv-photo-grid>
+    <us-photo-grid [heading]="'Seven days in Morocco'" [subheading]="'A photo story.'" [cover]="zoomImage" [coverAlt]="'A spice stall in the souk'" [photos]="photos" [story]="'Marrakesh, early morning: the souk before the crowds. Hover the photo to look closer.'" (open)="onOpen($event)"></us-photo-grid>
   `,
 })
 export class Example {

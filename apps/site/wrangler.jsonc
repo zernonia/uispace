@@ -3,8 +3,10 @@
   // `wrangler deploy` builds first (packages, then the site), so it works on its own,
   // locally or as Cloudflare's deploy command, whatever the build command is set to.
   "$schema": "../../node_modules/wrangler/config-schema.json",
-  "name": "uiverse",
+  "name": "uispace",
   "main": "./worker.ts",
+  // Served at uispace.dev (the domain must be a zone on the same Cloudflare account).
+  "routes": [{ "pattern": "uispace.dev", "custom_domain": true }],
   "compatibility_date": "2026-12-01",
   "build": {
     "command": "pnpm build:site",

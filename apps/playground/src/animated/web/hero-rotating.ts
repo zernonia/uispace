@@ -6,7 +6,7 @@ import { heroWords } from '../items'
 export function mount(root: HTMLElement) {
   defineHeroRotating()
 
-  const el = document.createElement('uv-hero-rotating') as HeroRotatingElement
+  const el = document.createElement('us-hero-rotating') as HeroRotatingElement
   const apply = () => {
     el.title = 'Build interfaces that'
     el.words = heroWords

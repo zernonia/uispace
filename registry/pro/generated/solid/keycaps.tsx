@@ -2,7 +2,7 @@
 // A slice of a mechanical keyboard whose keys sink under the pointer and spring back with glowing legends; a click ripples keypresses across it.
 import { createEffect, createSignal, onSettled } from 'solid-js'
 import type { JSX } from '@solidjs/web'
-import { createKeycaps } from '@uiverse/pro/keycaps'
+import { createKeycaps } from '@uispace/pro/keycaps'
 
 export interface KeycapsProps {
   colors?: string[]

@@ -3,7 +3,7 @@
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { createCollabDoc, type Avatar, type Reaction, type ThreadComment } from '@uiverse/core/blocks/collab-doc'
+import { createCollabDoc, type Avatar, type Reaction, type ThreadComment } from '@uispace/core/blocks/collab-doc'
 import { Editable } from './editable'
 import { Status } from './status'
 import { AvatarStack } from './avatar-stack'
@@ -11,7 +11,7 @@ import { ReactionBar } from './reaction-bar'
 import { CommentThread } from './comment-thread'
 
 @Component({
-  selector: 'uv-collab-doc',
+  selector: 'us-collab-doc',
   imports: [NgTemplateOutlet, Editable, Status, AvatarStack, ReactionBar, CommentThread],
   host: { style: 'display: contents' },
   template: `
@@ -25,20 +25,20 @@ import { CommentThread } from './comment-thread'
       <div data-slot="collab-doc-grid">
         <article data-slot="collab-doc-page">
           <header>
-            <uv-editable [value]="state().title" (valueChange)="controller.rename($event.value)"></uv-editable>
+            <us-editable [value]="state().title" (valueChange)="controller.rename($event.value)"></us-editable>
             <div>
-              <uv-status [status]="state().status" [label]="state().statusLabel"></uv-status>
-              <uv-avatar-stack [items]="state().editors" [max]="4"></uv-avatar-stack>
+              <us-status [status]="state().status" [label]="state().statusLabel"></us-status>
+              <us-avatar-stack [items]="state().editors" [max]="4"></us-avatar-stack>
             </div>
           </header>
           @for (b of state().body; track b.id) {
             <p>{{ b.t }}</p>
           }
           <footer>
-            <uv-reaction-bar [reactions]="state().reactions"></uv-reaction-bar>
+            <us-reaction-bar [reactions]="state().reactions"></us-reaction-bar>
           </footer>
         </article>
-        <uv-comment-thread [comments]="state().comments"></uv-comment-thread>
+        <us-comment-thread [comments]="state().comments"></us-comment-thread>
       </div>
     </section>
   `,

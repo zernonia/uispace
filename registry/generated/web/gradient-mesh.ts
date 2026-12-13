@@ -1,8 +1,8 @@
 // Generated from registry/gradient-mesh/gradient-mesh.spec.mjs: edit the spec, then run `pnpm generate`.
 // Soft blobs of the theme colours drifting and folding together with fine grain; one follows the pointer.
-// <uv-gradient-mesh>: set `colors`, `speed` as properties, listen for  (the event's detail); children fill the content.
-import { createGradientMesh } from '@uiverse/scenes/gradient-mesh'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-gradient-mesh>: set `colors`, `speed` as properties, listen for  (the event's detail); children fill the content.
+import { createGradientMesh } from '@uispace/scenes/gradient-mesh'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 
 export class GradientMeshElement extends HTMLElement {
 
@@ -73,6 +73,6 @@ export class GradientMeshElement extends HTMLElement {
   }
 }
 
-export function defineGradientMesh(tag = 'uv-gradient-mesh') {
+export function defineGradientMesh(tag = 'us-gradient-mesh') {
   if (!customElements.get(tag)) customElements.define(tag, GradientMeshElement)
 }

@@ -1,7 +1,7 @@
 // Warpline: a fast, private VPN. Replace the numbers, the plans and the answers.
-import type { MegaMenu } from '@uiverse/core/blocks/navbar-mega'
-import type { CompareRow } from '@uiverse/core/blocks/features-compare'
-import type { Platform } from '@uiverse/core/blocks/cta-download'
+import type { MegaMenu } from '@uispace/core/blocks/navbar-mega'
+import type { CompareRow } from '@uispace/core/blocks/features-compare'
+import type { Platform } from '@uispace/core/blocks/cta-download'
 
 export const menus: MegaMenu[] = [
   { id: 'product', label: 'Product', items: [
@@ -62,9 +62,9 @@ export const theme: Record<string, string> = {
   "--ui-primary-foreground": "light-dark(oklch(0.99 0.01 200), oklch(0.2 0.05 200))",
   "--ui-ring": "light-dark(oklch(0.52 0.187 200 / 0.24), oklch(0.8 0.187 200 / 0.3))",
   "--ui-ring-border": "light-dark(oklch(0.52 0.187 200 / 0.7), oklch(0.8 0.187 200 / 0.8))",
-  "--uv-chart-1": "var(--ui-primary)",
-  "--uv-focus": "var(--ui-primary)",
+  "--us-chart-1": "var(--ui-primary)",
+  "--us-focus": "var(--ui-primary)",
   "--ui-radius": "12px",
   "--ui-font-sans": "ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif"
 }
-export const themeStyle = "--ui-primary: light-dark(oklch(0.52 0.187 200), oklch(0.8 0.187 200)); --ui-primary-foreground: light-dark(oklch(0.99 0.01 200), oklch(0.2 0.05 200)); --ui-ring: light-dark(oklch(0.52 0.187 200 / 0.24), oklch(0.8 0.187 200 / 0.3)); --ui-ring-border: light-dark(oklch(0.52 0.187 200 / 0.7), oklch(0.8 0.187 200 / 0.8)); --uv-chart-1: var(--ui-primary); --uv-focus: var(--ui-primary); --ui-radius: 12px; --ui-font-sans: ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif"
+export const themeStyle = "--ui-primary: light-dark(oklch(0.52 0.187 200), oklch(0.8 0.187 200)); --ui-primary-foreground: light-dark(oklch(0.99 0.01 200), oklch(0.2 0.05 200)); --ui-ring: light-dark(oklch(0.52 0.187 200 / 0.24), oklch(0.8 0.187 200 / 0.3)); --ui-ring-border: light-dark(oklch(0.52 0.187 200 / 0.7), oklch(0.8 0.187 200 / 0.8)); --us-chart-1: var(--ui-primary); --us-focus: var(--ui-primary); --ui-radius: 12px; --ui-font-sans: ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif"

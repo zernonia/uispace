@@ -1,10 +1,10 @@
 // Stride: running shoes. Replace the brand, the products and the prices.
-import type { MegaMenu } from '@uiverse/core/blocks/navbar-mega'
-import type { ShopItem } from '@uiverse/core/blocks/product-grid'
-import type { ProductShade, ProductInfo } from '@uiverse/core/blocks/product-detail'
-import type { Review } from '@uiverse/core/blocks/reviews-summary'
-import type { CheckoutLine, Delivery } from '@uiverse/core/blocks/checkout-summary'
-import type { FooterColumn } from '@uiverse/core/blocks/footer-newsletter'
+import type { MegaMenu } from '@uispace/core/blocks/navbar-mega'
+import type { ShopItem } from '@uispace/core/blocks/product-grid'
+import type { ProductShade, ProductInfo } from '@uispace/core/blocks/product-detail'
+import type { Review } from '@uispace/core/blocks/reviews-summary'
+import type { CheckoutLine, Delivery } from '@uispace/core/blocks/checkout-summary'
+import type { FooterColumn } from '@uispace/core/blocks/footer-newsletter'
 // Photos are from Unsplash (images.unsplash.com); swap in your own.
 const photo = (id: string, w: number, h: number) => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}&h=${h}&q=75`
 
@@ -66,8 +66,8 @@ export const theme: Record<string, string> = {
   "--ui-primary-foreground": "light-dark(oklch(0.99 0.01 205), oklch(0.2 0.05 205))",
   "--ui-ring": "light-dark(oklch(0.52 0.170 205 / 0.24), oklch(0.8 0.170 205 / 0.3))",
   "--ui-ring-border": "light-dark(oklch(0.52 0.170 205 / 0.7), oklch(0.8 0.170 205 / 0.8))",
-  "--uv-chart-1": "var(--ui-primary)",
-  "--uv-focus": "var(--ui-primary)",
+  "--us-chart-1": "var(--ui-primary)",
+  "--us-focus": "var(--ui-primary)",
   "--ui-radius": "14px"
 }
-export const themeStyle = "--ui-primary: light-dark(oklch(0.52 0.170 205), oklch(0.8 0.170 205)); --ui-primary-foreground: light-dark(oklch(0.99 0.01 205), oklch(0.2 0.05 205)); --ui-ring: light-dark(oklch(0.52 0.170 205 / 0.24), oklch(0.8 0.170 205 / 0.3)); --ui-ring-border: light-dark(oklch(0.52 0.170 205 / 0.7), oklch(0.8 0.170 205 / 0.8)); --uv-chart-1: var(--ui-primary); --uv-focus: var(--ui-primary); --ui-radius: 14px"
+export const themeStyle = "--ui-primary: light-dark(oklch(0.52 0.170 205), oklch(0.8 0.170 205)); --ui-primary-foreground: light-dark(oklch(0.99 0.01 205), oklch(0.2 0.05 205)); --ui-ring: light-dark(oklch(0.52 0.170 205 / 0.24), oklch(0.8 0.170 205 / 0.3)); --ui-ring-border: light-dark(oklch(0.52 0.170 205 / 0.7), oklch(0.8 0.170 205 / 0.8)); --us-chart-1: var(--ui-primary); --us-focus: var(--ui-primary); --ui-radius: 14px"

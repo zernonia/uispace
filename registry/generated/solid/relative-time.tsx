@@ -2,7 +2,7 @@
 // "3 minutes ago" that stays true: it updates only when the wording changes, and the new words slide in.
 import { createEffect, createSignal, onSettled } from 'solid-js'
 import type { JSX } from '@solidjs/web'
-import { createRelativeTime } from '@uiverse/core/relative-time'
+import { createRelativeTime } from '@uispace/core/relative-time'
 
 export interface RelativeTimeProps {
   date: string | number | Date

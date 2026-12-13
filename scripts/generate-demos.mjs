@@ -107,7 +107,7 @@ function angular(spec, d, from) {
     ...Object.entries(d.events ?? {}).map(([k]) => `(${k})="on${cap(k)}($event)"`),
   ]
   const named = Object.entries(d.slots ?? {}).map(([k, html]) => html.replace(/^<(\w+)/, `<$1 slot="${k}"`)).join('')
-  const tag = `<uv-${spec.slug}${attrs.length ? ' ' + attrs.join(' ') : ''}>${d.content ?? ''}${named}</uv-${spec.slug}>`
+  const tag = `<us-${spec.slug}${attrs.length ? ' ' + attrs.join(' ') : ''}>${d.content ?? ''}${named}</us-${spec.slug}>`
   const controls = (d.controls ?? []).map((c) => `<button type="button" (click)="${c.set[0]}.set(${call(d, c.set[1]).replace(/"/g, "'")})">${c.label}</button>`)
   const body = scened(d, controls.length ? `<div data-slot="stack">\n  ${tag}\n  <div data-slot="controls">${controls.join('')}</div>\n</div>` : tag)
   // Angular templates only see the component's fields, so globals they use become fields too.
@@ -147,7 +147,7 @@ ${usesLog(d) ? "import { log } from '../../components/web/log'\n" : ''}${itemsIm
 export function mount(root: HTMLElement) {
   define${N}()
 ${vars(d).map((k) => `  let ${k} = ${d.state[k]}`).join('\n')}
-  const el = document.createElement('uv-${spec.slug}') as ${N}Element
+  const el = document.createElement('us-${spec.slug}') as ${N}Element
 ${d.content || d.slots ? `  el.innerHTML = ${JSON.stringify((d.content ?? '') + Object.entries(d.slots ?? {}).map(([k, html]) => html.replace(/^<(\w+)/, `<$1 slot="${k}"`)).join(''))}\n` : ''}  const apply = () => {
 ${indent(assign.join('\n') || '  // no props', 2)}
   }

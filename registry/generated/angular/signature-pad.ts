@@ -3,10 +3,10 @@
 
 import { afterNextRender, Component, DestroyRef, ElementRef, inject, output, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { createSignaturePad } from '@uiverse/core/signature-pad'
+import { createSignaturePad } from '@uispace/core/signature-pad'
 
 @Component({
-  selector: 'uv-signature-pad',
+  selector: 'us-signature-pad',
   imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `

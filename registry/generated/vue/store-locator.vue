@@ -2,7 +2,7 @@
 // Generated from registry/store-locator/store-locator.spec.mjs: edit the spec, then run `pnpm generate`.
 // Find a store: search the list, pick one in the list or on the map and both follow, and see which are open now.
 import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
-import { createStoreLocator, type StoreLocation } from '@uiverse/core/blocks/store-locator'
+import { createStoreLocator, type StoreLocation } from '@uispace/core/blocks/store-locator'
 import InputGroup from './input-group.vue'
 import TileMap from './tile-map.vue'
 

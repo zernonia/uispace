@@ -3,10 +3,10 @@
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { createCommitList, type Commit } from '@uiverse/core/commit-list'
+import { createCommitList, type Commit } from '@uispace/core/commit-list'
 
 @Component({
-  selector: 'uv-commit-list',
+  selector: 'us-commit-list',
   imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `

@@ -3,10 +3,10 @@
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { createSidebar, type SidebarGroup } from '@uiverse/core/sidebar'
+import { createSidebar, type SidebarGroup } from '@uispace/core/sidebar'
 
 @Component({
-  selector: 'uv-sidebar',
+  selector: 'us-sidebar',
   imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `

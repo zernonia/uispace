@@ -1,8 +1,8 @@
 // Generated from registry/weather-card/weather-card.spec.mjs: edit the spec, then run `pnpm generate`.
 // A weather card with an animated sky (turning sun, falling rain, drifting snow), the temperature in °C or °F, and the next hours with a bar for how warm each is.
-// <uv-weather-card>: set `city`, `temp`, `sky`, `high`, `low`, `hours`, `unit` as properties, listen for  (the event's detail).
-import { createWeatherCard, type Sky, type WeatherHour } from '@uiverse/core/weather-card'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-weather-card>: set `city`, `temp`, `sky`, `high`, `low`, `hours`, `unit` as properties, listen for  (the event's detail).
+import { createWeatherCard, type Sky, type WeatherHour } from '@uispace/core/weather-card'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 
 export class WeatherCardElement extends HTMLElement {
 
@@ -199,6 +199,6 @@ export class WeatherCardElement extends HTMLElement {
   }
 }
 
-export function defineWeatherCard(tag = 'uv-weather-card') {
+export function defineWeatherCard(tag = 'us-weather-card') {
   if (!customElements.get(tag)) customElements.define(tag, WeatherCardElement)
 }

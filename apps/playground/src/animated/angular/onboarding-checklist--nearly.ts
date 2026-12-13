@@ -8,7 +8,7 @@ import { onboarding, onboardingNearly } from '../items'
   selector: 'demo-onboarding-checklist--nearly',
   imports: [OnboardingChecklist],
   template: `
-    <uv-onboarding-checklist [tasks]="onboardingNearly" [heading]="'Set up your workspace'" (complete)="onComplete($event)"></uv-onboarding-checklist>
+    <us-onboarding-checklist [tasks]="onboardingNearly" [heading]="'Set up your workspace'" (complete)="onComplete($event)"></us-onboarding-checklist>
   `,
 })
 export class Example {

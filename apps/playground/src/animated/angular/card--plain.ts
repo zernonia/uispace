@@ -6,7 +6,7 @@ import { Card } from '@registry/angular/card'
   selector: 'demo-card--plain',
   imports: [Card],
   template: `
-    <uv-card><p class="card-demo">12 new subscribers, 3 cancellations.</p><span slot="title">Weekly report</span><span slot="description">Sent every Monday</span></uv-card>
+    <us-card><p class="card-demo">12 new subscribers, 3 cancellations.</p><span slot="title">Weekly report</span><span slot="description">Sent every Monday</span></us-card>
   `,
 })
 export class Example {

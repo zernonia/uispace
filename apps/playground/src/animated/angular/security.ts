@@ -19,22 +19,22 @@ import { bento, footer, incidents, nav, plans, services, teams, versus, themeSty
   imports: [Navbar, HeroTerminal, LogosMarquee, FeaturesCompare, BentoProduct, StatusPage, PricingToggle, CtaEmail, FooterColumns, CodeRain, HexGrid],
   template: `
     <div data-slot="template-page">
-      <main data-template="security" data-uv-scheme="dark" data-template-look="guides" [attr.style]="themeStyle">
-        <div data-slot="template-section"><uv-navbar [brand]="'bastion'" [links]="nav" [value]="'platform'" [cta]="'Protect an app'"></uv-navbar></div>
+      <main data-template="security" data-us-scheme="dark" data-template-look="guides" [attr.style]="themeStyle">
+        <div data-slot="template-section"><us-navbar [brand]="'bastion'" [links]="nav" [value]="'platform'" [cta]="'Protect an app'"></us-navbar></div>
         <div data-slot="template-section" data-backdrop="code-rain">
-          <uv-code-rain [speed]="0.6"></uv-code-rain>
-          <uv-hero-terminal [badge]="'New: leaked-key rotation'" [title]="'Stops the attack, not just the alert'" [subtitle]="'Bastion runs beside your services and blocks injection, SSRF and leaked keys as they happen, with under a millisecond of overhead.'" [command]="'curl -fsSL bastion.sh | sh'" [primary]="'Read the docs'"></uv-hero-terminal>
+          <us-code-rain [speed]="0.6"></us-code-rain>
+          <us-hero-terminal [badge]="'New: leaked-key rotation'" [title]="'Stops the attack, not just the alert'" [subtitle]="'Bastion runs beside your services and blocks injection, SSRF and leaked keys as they happen, with under a millisecond of overhead.'" [command]="'curl -fsSL bastion.sh | sh'" [primary]="'Read the docs'"></us-hero-terminal>
         </div>
-        <div data-slot="template-section"><uv-logos-marquee [heading]="'Protecting production at'" [logos]="teams"></uv-logos-marquee></div>
-        <div data-slot="template-section"><uv-features-compare [heading]="'Scanners tell you. Bastion stops it.'" [subheading]="'Runtime protection against the tools you already have.'" [us]="'Bastion'" [them]="'Scanners'" [rows]="versus"></uv-features-compare></div>
-        <div data-slot="template-section"><uv-bento-product [eyebrow]="'Inside the console'" [title]="'Quiet until it matters'" [cards]="bento" [subtitle]="'Everything Bastion did today, on one screen.'"></uv-bento-product></div>
-        <div data-slot="template-section"><uv-status-page [brand]="'Bastion'" [components]="services" [incidents]="incidents"></uv-status-page></div>
-        <div data-slot="template-section"><uv-pricing-toggle [title]="'Priced by services, not requests'" [subtitle]="'Free for your first five. No overage fees.'" [plans]="plans"></uv-pricing-toggle></div>
+        <div data-slot="template-section"><us-logos-marquee [heading]="'Protecting production at'" [logos]="teams"></us-logos-marquee></div>
+        <div data-slot="template-section"><us-features-compare [heading]="'Scanners tell you. Bastion stops it.'" [subheading]="'Runtime protection against the tools you already have.'" [us]="'Bastion'" [them]="'Scanners'" [rows]="versus"></us-features-compare></div>
+        <div data-slot="template-section"><us-bento-product [eyebrow]="'Inside the console'" [title]="'Quiet until it matters'" [cards]="bento" [subtitle]="'Everything Bastion did today, on one screen.'"></us-bento-product></div>
+        <div data-slot="template-section"><us-status-page [brand]="'Bastion'" [components]="services" [incidents]="incidents"></us-status-page></div>
+        <div data-slot="template-section"><us-pricing-toggle [title]="'Priced by services, not requests'" [subtitle]="'Free for your first five. No overage fees.'" [plans]="plans"></us-pricing-toggle></div>
         <div data-slot="template-section" data-backdrop="hex-grid">
-          <uv-hex-grid></uv-hex-grid>
-          <uv-cta-email [title]="'Security notes, monthly'" [subtitle]="'What attackers tried this month, and what stopped them.'" [placeholder]="'you@company.dev'" [button]="'Subscribe'"></uv-cta-email>
+          <us-hex-grid></us-hex-grid>
+          <us-cta-email [title]="'Security notes, monthly'" [subtitle]="'What attackers tried this month, and what stopped them.'" [placeholder]="'you@company.dev'" [button]="'Subscribe'"></us-cta-email>
         </div>
-        <div data-slot="template-section"><uv-footer-columns [brand]="'bastion'" [tagline]="'Runtime security for cloud apps.'" [columns]="footer" [legal]="'© 2026 Bastion Security, Inc. SOC 2 Type II.'"></uv-footer-columns></div>
+        <div data-slot="template-section"><us-footer-columns [brand]="'bastion'" [tagline]="'Runtime security for cloud apps.'" [columns]="footer" [legal]="'© 2026 Bastion Security, Inc. SOC 2 Type II.'"></us-footer-columns></div>
       </main>
     </div>
   `,

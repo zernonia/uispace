@@ -3,10 +3,10 @@
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { createHeroCentered, type HeroAction } from '@uiverse/core/blocks/hero-centered'
+import { createHeroCentered, type HeroAction } from '@uispace/core/blocks/hero-centered'
 
 @Component({
-  selector: 'uv-hero-centered',
+  selector: 'us-hero-centered',
   imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `

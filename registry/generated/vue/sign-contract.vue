@@ -2,7 +2,7 @@
 // Generated from registry/sign-contract/sign-contract.spec.mjs: edit the spec, then run `pnpm generate`.
 // Sign a contract: read the terms, sign the pad (Sign waits for a signature) and it is marked signed.
 import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
-import { createSignContract } from '@uiverse/core/blocks/sign-contract'
+import { createSignContract } from '@uispace/core/blocks/sign-contract'
 import Status from './status.vue'
 import Steps from './steps.vue'
 import SignaturePad from './signature-pad.vue'

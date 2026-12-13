@@ -8,7 +8,7 @@ export default defineComponent({
   slug: 'launch-countdown',
   block: 'CTA',
   description: 'A launch countdown: a flip clock to the date, the people waiting, and an email form that adds you.',
-  controller: { create: 'createLaunchCountdown', from: '@uiverse/core/blocks/launch-countdown', types: ['Avatar'] },
+  controller: { create: 'createLaunchCountdown', from: '@uispace/core/blocks/launch-countdown', types: ['Avatar'] },
   props: [
     { name: 'heading', type: 'string', sync: 'setHeading', optional: true },
     { name: 'subheading', type: 'string', sync: 'setSubheading', optional: true },
@@ -35,5 +35,5 @@ export default defineComponent({
     when('state.error', el('p', { 'data-slot': 'launch-countdown-error', role: 'alert' }, [text('state.error')])),
     el('div', { 'data-slot': 'launch-countdown-people' }, [use(AvatarStack, { ':items': 'state.people', ':max': '5' }), el('small', {}, [text('state.countText')])]),
   ]),
-  demo: { imports: ['boardPeople'], props: { heading: "'uiverse 1.0 lands soon'", subheading: "'Be first to know.'", days: '3', people: 'boardPeople', count: '1280' }, events: { join: '`Joined: ${e.email}`' } },
+  demo: { imports: ['boardPeople'], props: { heading: "'uispace 1.0 lands soon'", subheading: "'Be first to know.'", days: '3', people: 'boardPeople', count: '1280' }, events: { join: '`Joined: ${e.email}`' } },
 })

@@ -8,7 +8,7 @@ import { onboardRoles, onboardInterests } from '../items'
   selector: 'demo-onboarding-welcome',
   imports: [OnboardingWelcome],
   template: `
-    <uv-onboarding-welcome [product]="'uiverse'" [roles]="onboardRoles" [interests]="onboardInterests" (finish)="onFinish($event)"></uv-onboarding-welcome>
+    <us-onboarding-welcome [product]="'uispace'" [roles]="onboardRoles" [interests]="onboardInterests" (finish)="onFinish($event)"></us-onboarding-welcome>
   `,
 })
 export class Example {

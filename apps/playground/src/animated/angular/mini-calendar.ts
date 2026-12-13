@@ -7,7 +7,7 @@ import { useLog } from '../../components/angular/log'
   selector: 'demo-mini-calendar',
   imports: [MiniCalendar],
   template: `
-    <uv-mini-calendar (valueChange)="onValueChange($event)"></uv-mini-calendar>
+    <us-mini-calendar (valueChange)="onValueChange($event)"></us-mini-calendar>
   `,
 })
 export class Example {

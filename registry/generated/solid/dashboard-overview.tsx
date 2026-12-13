@@ -2,7 +2,7 @@
 // A dashboard overview: switch the range and the stat cards, the traffic chart and the top pages all redraw.
 import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
 import type { JSX } from '@solidjs/web'
-import { createDashboardOverview, type OverviewRange } from '@uiverse/core/blocks/dashboard-overview'
+import { createDashboardOverview, type OverviewRange } from '@uispace/core/blocks/dashboard-overview'
 import { PillTabs } from './pill-tabs'
 import { StatCard } from './stat-card'
 import { AreaChart } from './area-chart'

@@ -1,8 +1,8 @@
 // Generated from registry/funnel-chart/funnel-chart.spec.mjs: edit the spec, then run `pnpm generate`.
 // Stages as bars as wide as their share of the first, growing out from the centre one after another, with the conversion between each pair.
-// <uv-funnel-chart>: set `data`, `format` as properties, listen for  (the event's detail).
-import { createFunnelChart, type ChartDatum } from '@uiverse/core/funnel-chart'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-funnel-chart>: set `data`, `format` as properties, listen for  (the event's detail).
+import { createFunnelChart, type ChartDatum } from '@uispace/core/funnel-chart'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 
 export class FunnelChartElement extends HTMLElement {
 
@@ -131,6 +131,6 @@ export class FunnelChartElement extends HTMLElement {
   }
 }
 
-export function defineFunnelChart(tag = 'uv-funnel-chart') {
+export function defineFunnelChart(tag = 'us-funnel-chart') {
   if (!customElements.get(tag)) customElements.define(tag, FunnelChartElement)
 }

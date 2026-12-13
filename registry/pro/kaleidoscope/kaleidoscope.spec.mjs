@@ -4,7 +4,7 @@ export default defineComponent({
   name: 'Kaleidoscope',
   slug: 'kaleidoscope',
   description: 'A pattern folded into mirrored wedges, always turning; the pointer zooms and turns, holding adds wedges.',
-  controller: { create: 'createKaleidoscope', from: '@uiverse/pro/kaleidoscope', types: [] },
+  controller: { create: 'createKaleidoscope', from: '@uispace/pro/kaleidoscope', types: [] },
   props: [
     // Up to three CSS colours; default the theme's primary and two partners.
     { name: 'colors', type: 'string[]', sync: 'setColors', optional: true },

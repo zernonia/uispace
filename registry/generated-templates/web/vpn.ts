@@ -1,13 +1,13 @@
-import { defineNavbarMega } from './components/uiverse/navbar-mega'
-import { defineHeroCentered } from './components/uiverse/hero-centered'
-import { defineFeaturesCompare } from './components/uiverse/features-compare'
-import { defineStatsCards } from './components/uiverse/stats-cards'
-import { definePricingToggle } from './components/uiverse/pricing-toggle'
-import { defineFaqSplit } from './components/uiverse/faq-split'
-import { defineCtaDownload } from './components/uiverse/cta-download'
-import { defineFooterColumns } from './components/uiverse/footer-columns'
-import { defineWarpTunnel } from './components/uiverse-pro/warp-tunnel'
-import { defineNeonGrid } from './components/uiverse/neon-grid'
+import { defineNavbarMega } from './components/uispace/navbar-mega'
+import { defineHeroCentered } from './components/uispace/hero-centered'
+import { defineFeaturesCompare } from './components/uispace/features-compare'
+import { defineStatsCards } from './components/uispace/stats-cards'
+import { definePricingToggle } from './components/uispace/pricing-toggle'
+import { defineFaqSplit } from './components/uispace/faq-split'
+import { defineCtaDownload } from './components/uispace/cta-download'
+import { defineFooterColumns } from './components/uispace/footer-columns'
+import { defineWarpTunnel } from './components/uispace-pro/warp-tunnel'
+import { defineNeonGrid } from './components/uispace/neon-grid'
 import { cards, faqs, footer, menus, plans, platforms, versus, themeStyle } from './content'
 
 // VPN: Warpline, a fast private VPN: a warp tunnel behind the hero, a comparison, live numbers, plans, answers and a download over a neon grid.
@@ -25,7 +25,7 @@ const section = (el: HTMLElement, scene?: HTMLElement, name?: string) => {
 export function mountVpnPage(root: HTMLElement) {
   const main = document.createElement('main')
   main.dataset.template = 'vpn'
-  main.dataset.uvScheme = 'dark'
+  main.dataset.usScheme = 'dark'
   main.dataset.templateLook = 'guides'
   main.setAttribute('style', themeStyle)
   defineNavbarMega()
@@ -38,45 +38,45 @@ export function mountVpnPage(root: HTMLElement) {
   defineFooterColumns()
   defineWarpTunnel()
   defineNeonGrid()
-  const b0 = document.createElement('uv-navbar-mega')
+  const b0 = document.createElement('us-navbar-mega')
   Object.assign(b0, { brand: 'Warpline' })
   Object.assign(b0, { menus: menus })
   Object.assign(b0, { links: ['Pricing', 'Servers'] })
   Object.assign(b0, { cta: 'Get Warpline' })
-  const b1 = document.createElement('uv-hero-centered')
+  const b1 = document.createElement('us-hero-centered')
   Object.assign(b1, { badge: 'Audited no-logs, December 2026' })
   Object.assign(b1, { title: 'Private, at the speed of your line' })
   Object.assign(b1, { subtitle: 'WireGuard on our own network in 94 countries. You keep 97% of your speed and we keep nothing at all.' })
   Object.assign(b1, { primary: 'Get Warpline' })
   Object.assign(b1, { secondary: 'Read the audit' })
-  const s1 = document.createElement('uv-warp-tunnel')
+  const s1 = document.createElement('us-warp-tunnel')
   Object.assign(s1, { speed: 0.6 })
-  const b2 = document.createElement('uv-features-compare')
+  const b2 = document.createElement('us-features-compare')
   Object.assign(b2, { heading: 'Faster, and checked' })
   Object.assign(b2, { subheading: 'Warpline against the average big-name VPN.' })
   Object.assign(b2, { us: 'Warpline' })
   Object.assign(b2, { them: 'Typical VPN' })
   Object.assign(b2, { rows: versus })
-  const b3 = document.createElement('uv-stats-cards')
+  const b3 = document.createElement('us-stats-cards')
   Object.assign(b3, { items: cards })
   Object.assign(b3, { heading: 'Right now on the network' })
-  const b4 = document.createElement('uv-pricing-toggle')
+  const b4 = document.createElement('us-pricing-toggle')
   Object.assign(b4, { title: 'Free, or everything' })
   Object.assign(b4, { subtitle: 'Thirty-day refund, no questions.' })
   Object.assign(b4, { plans: plans })
-  const b5 = document.createElement('uv-faq-split')
+  const b5 = document.createElement('us-faq-split')
   Object.assign(b5, { title: 'Privacy questions' })
   Object.assign(b5, { subtitle: 'Our transparency report has the rest.' })
   Object.assign(b5, { items: faqs })
-  const b6 = document.createElement('uv-cta-download')
+  const b6 = document.createElement('us-cta-download')
   Object.assign(b6, { heading: 'Every device, one account' })
   Object.assign(b6, { subheading: 'Ten devices on Plus. Open-source apps on every platform.' })
   Object.assign(b6, { app: 'Warpline' })
   Object.assign(b6, { version: '6.2' })
   Object.assign(b6, { platforms: platforms })
-  const s6 = document.createElement('uv-neon-grid')
+  const s6 = document.createElement('us-neon-grid')
 
-  const b7 = document.createElement('uv-footer-columns')
+  const b7 = document.createElement('us-footer-columns')
   Object.assign(b7, { brand: 'Warpline' })
   Object.assign(b7, { tagline: 'Private, at full speed.' })
   Object.assign(b7, { columns: footer })

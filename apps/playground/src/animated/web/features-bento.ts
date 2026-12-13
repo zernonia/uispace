@@ -5,7 +5,7 @@ import { bentoTiles } from '../items'
 export function mount(root: HTMLElement) {
   defineFeaturesBento()
 
-  const el = document.createElement('uv-features-bento') as FeaturesBentoElement
+  const el = document.createElement('us-features-bento') as FeaturesBentoElement
   const apply = () => {
     el.title = 'Built for the details'
     el.subtitle = 'The parts of a UI kit you usually have to write yourself.'

@@ -2,7 +2,7 @@
 // A faceted gem splitting light into the theme colours inside a cage of glowing edges.
 import { createEffect, createSignal, onSettled } from 'solid-js'
 import type { JSX } from '@solidjs/web'
-import { createCrystal } from '@uiverse/pro/crystal'
+import { createCrystal } from '@uispace/pro/crystal'
 
 export interface CrystalProps {
   colors?: string[]

@@ -2,7 +2,7 @@
 // Generated from registry/careers-list/careers-list.spec.mjs: edit the spec, then run `pnpm generate`.
 // Open roles with team chips and a search that filter as you type, a count that follows, and rows whose arrow slides on hover.
 import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties } from 'react'
-import { createCareersList, type Job } from '@uiverse/core/blocks/careers-list'
+import { createCareersList, type Job } from '@uispace/core/blocks/careers-list'
 
 export interface CareersListProps {
   heading: string

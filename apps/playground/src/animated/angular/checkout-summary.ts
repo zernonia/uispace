@@ -8,7 +8,7 @@ import { checkoutLines, deliveries } from '../items'
   selector: 'demo-checkout-summary',
   imports: [CheckoutSummary],
   template: `
-    <uv-checkout-summary [lines]="checkoutLines" [deliveries]="deliveries" (place)="onPlace($event)"></uv-checkout-summary>
+    <us-checkout-summary [lines]="checkoutLines" [deliveries]="deliveries" (place)="onPlace($event)"></us-checkout-summary>
   `,
 })
 export class Example {

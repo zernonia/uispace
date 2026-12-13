@@ -2,7 +2,7 @@
 // it, and it keeps the spin you gave it before easing back to its own pace.
 import { bindDrag, dragThreshold } from '@ui-sdk/core'
 import { createVelocityTracker } from '@ui-sdk/core/gesture'
-import { createStage, program, rgb, cssColor, type Stage } from '@uiverse/scenes/gl'
+import { createStage, program, rgb, cssColor, type Stage } from '@uispace/scenes/gl'
 
 export interface GlobeOptions {
   /** CSS colour of the dots; default the theme's primary. */

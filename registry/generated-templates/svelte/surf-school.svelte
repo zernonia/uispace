@@ -1,20 +1,20 @@
 <script lang="ts">
   // Surf school: Swell, a surf school in Portugal: a bright sea-blue page with drawn wave lines behind the hero, three steps to standing up, lessons with places left, coaches, reviews, prices and a sign-off over moving dunes.
-  import Navbar from './components/uiverse/navbar.svelte'
-  import HeroCentered from './components/uiverse/hero-centered.svelte'
-  import FeaturesSteps from './components/uiverse/features-steps.svelte'
-  import EventsList from './components/uiverse/events-list.svelte'
-  import TeamGrid from './components/uiverse/team-grid.svelte'
-  import TestimonialsGrid from './components/uiverse/testimonials-grid.svelte'
-  import PricingToggle from './components/uiverse/pricing-toggle.svelte'
-  import CtaBanner from './components/uiverse/cta-banner.svelte'
-  import FooterNewsletter from './components/uiverse/footer-newsletter.svelte'
-  import WaveLines from './components/uiverse/wave-lines.svelte'
-  import SandDunes from './components/uiverse/sand-dunes.svelte'
+  import Navbar from './components/uispace/navbar.svelte'
+  import HeroCentered from './components/uispace/hero-centered.svelte'
+  import FeaturesSteps from './components/uispace/features-steps.svelte'
+  import EventsList from './components/uispace/events-list.svelte'
+  import TeamGrid from './components/uispace/team-grid.svelte'
+  import TestimonialsGrid from './components/uispace/testimonials-grid.svelte'
+  import PricingToggle from './components/uispace/pricing-toggle.svelte'
+  import CtaBanner from './components/uispace/cta-banner.svelte'
+  import FooterNewsletter from './components/uispace/footer-newsletter.svelte'
+  import WaveLines from './components/uispace/wave-lines.svelte'
+  import SandDunes from './components/uispace/sand-dunes.svelte'
   import { coaches, footer, how, lessons, nav, plans, reviews, themeStyle } from './content'
 </script>
 
-<main data-template="surf-school" data-uv-scheme="light" style={themeStyle}>
+<main data-template="surf-school" data-us-scheme="light" style={themeStyle}>
   <div data-slot="template-section"><Navbar brand={'Swell'} links={nav} value={'lessons'} cta={'Book a lesson'} /></div>
   <div data-slot="template-section" data-backdrop="wave-lines">
     <WaveLines />

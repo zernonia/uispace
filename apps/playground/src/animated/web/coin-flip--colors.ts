@@ -4,7 +4,7 @@ import { defineCoinFlip, type CoinFlipElement } from '@registry-pro/web/coin-fli
 export function mount(root: HTMLElement) {
   defineCoinFlip()
 
-  const el = document.createElement('uv-coin-flip') as CoinFlipElement
+  const el = document.createElement('us-coin-flip') as CoinFlipElement
   el.innerHTML = "<strong class=\"pro-label\">Heads or tails</strong>"
   const apply = () => {
     el.colors = ['#22d3ee', '#a78bfa', '#f472b6']

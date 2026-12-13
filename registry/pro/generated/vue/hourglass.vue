@@ -2,7 +2,7 @@
 // Generated from registry/pro/hourglass/hourglass.spec.mjs: edit the spec, then run `pnpm generate`.
 // Sand pouring in a thin stream from one bulb to the other as a pile grows below; a click flips the glass with a spin.
 import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
-import { createHourglass } from '@uiverse/pro/hourglass'
+import { createHourglass } from '@uispace/pro/hourglass'
 
 const props = defineProps<{ colors?: string[]; speed?: number }>()
 defineSlots<{ default?(props: {  }): unknown }>()

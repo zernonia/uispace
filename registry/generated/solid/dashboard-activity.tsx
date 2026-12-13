@@ -2,7 +2,7 @@
 // A live activity feed: while Live is on, new events slide in at the top and the counters tick up; pausing holds it still.
 import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
 import type { JSX } from '@solidjs/web'
-import { createDashboardActivity, type Activity } from '@uiverse/core/blocks/dashboard-activity'
+import { createDashboardActivity, type Activity } from '@uispace/core/blocks/dashboard-activity'
 
 export interface DashboardActivityProps {
   heading?: string

@@ -7,7 +7,7 @@ import { releases } from '../items'
   selector: 'demo-changelog-timeline',
   imports: [ChangelogTimeline],
   template: `
-    <uv-changelog-timeline [title]="'Changelog'" [subtitle]="'New components, fixes and improvements, every week.'" [items]="releases"></uv-changelog-timeline>
+    <us-changelog-timeline [title]="'Changelog'" [subtitle]="'New components, fixes and improvements, every week.'" [items]="releases"></us-changelog-timeline>
   `,
 })
 export class Example {

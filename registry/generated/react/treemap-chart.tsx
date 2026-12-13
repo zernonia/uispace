@@ -2,7 +2,7 @@
 // Generated from registry/treemap-chart/treemap-chart.spec.mjs: edit the spec, then run `pnpm generate`.
 // Rectangles sized by value in a squarified layout: a tile with children opens into them as the tiles fly to their new places, a breadcrumb leads back up, and the tile under the pointer shows its share.
 import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties } from 'react'
-import { createTreemapChart, type TreemapNode } from '@uiverse/core/treemap-chart'
+import { createTreemapChart, type TreemapNode } from '@uispace/core/treemap-chart'
 
 export interface TreemapChartProps {
   data: TreemapNode[]

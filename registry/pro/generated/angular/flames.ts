@@ -1,12 +1,12 @@
 // Generated from registry/pro/flames/flames.spec.mjs: edit the spec, then run `pnpm generate`.
 // A fire licking up from the bottom edge to a white-hot core; it leans toward the pointer, holding stokes it.
-// Content: children of <uv-flames>
+// Content: children of <us-flames>
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { createFlames } from '@uiverse/pro/flames'
+import { createFlames } from '@uispace/pro/flames'
 
 @Component({
-  selector: 'uv-flames',
+  selector: 'us-flames',
   imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `

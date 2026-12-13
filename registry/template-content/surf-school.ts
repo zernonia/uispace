@@ -1,6 +1,6 @@
 // Swell: a surf school on the Atlantic coast. Replace the lessons, the coaches and the prices.
-import type { EventItem } from '@uiverse/core/blocks/events-list'
-import type { FooterColumn } from '@uiverse/core/blocks/footer-newsletter'
+import type { EventItem } from '@uispace/core/blocks/events-list'
+import type { FooterColumn } from '@uispace/core/blocks/footer-newsletter'
 
 export const nav = [{ id: 'lessons', label: 'Lessons' }, { id: 'camps', label: 'Camps' }, { id: 'forecast', label: 'Forecast' }]
 

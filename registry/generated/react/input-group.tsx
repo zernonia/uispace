@@ -2,7 +2,7 @@
 // Generated from registry/input-group/input-group.spec.mjs: edit the spec, then run `pnpm generate`.
 // A text field with addons inside its border: an icon, a prefix like https://, a unit or a button.
 import { useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from 'react'
-import { createInputGroup } from '@uiverse/core/input-group'
+import { createInputGroup } from '@uispace/core/input-group'
 
 export interface InputGroupProps {
   value?: string

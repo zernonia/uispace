@@ -2,7 +2,7 @@
 // Generated from registry/angle-slider/angle-slider.spec.mjs: edit the spec, then run `pnpm generate`.
 // A dial you turn by dragging around it (or with the arrow keys) to pick an angle; the arc fills as it turns.
 import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
-import { createAngleSlider } from '@uiverse/core/angle-slider'
+import { createAngleSlider } from '@uispace/core/angle-slider'
 
 const props = defineProps<{ value?: number; step?: number }>()
 const emit = defineEmits<{ valueChange: [event: { value: number }] }>()

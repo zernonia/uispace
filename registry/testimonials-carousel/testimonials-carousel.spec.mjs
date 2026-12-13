@@ -7,7 +7,7 @@ export default defineComponent({
   slug: 'testimonials-carousel',
   block: 'Testimonials',
   description: 'One big quote at a time, sliding in from the side you are heading; it moves on by itself and pauses while you read.',
-  controller: { create: 'createTestimonialsCarousel', from: '@uiverse/core/blocks/testimonials-carousel', types: ['Quote'] },
+  controller: { create: 'createTestimonialsCarousel', from: '@uispace/core/blocks/testimonials-carousel', types: ['Quote'] },
   props: [
     { name: 'heading', type: 'string', sync: 'setHeading', optional: true },
     { name: 'items', type: 'Quote[]', sync: 'setItems' },

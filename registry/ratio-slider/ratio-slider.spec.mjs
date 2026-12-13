@@ -4,7 +4,7 @@ export default defineComponent({
   name: 'RatioSlider',
   slug: 'ratio-slider',
   description: 'One bar split in two: drag the divider, press the bar or use the arrow keys to set the ratio; labels step off the bar when their side gets narrow.',
-  controller: { create: 'createRatioSlider', from: '@uiverse/core/ratio-slider', types: [] },
+  controller: { create: 'createRatioSlider', from: '@uispace/core/ratio-slider', types: [] },
   props: [
     { name: 'value', type: 'number', sync: 'setValue', optional: true },
     { name: 'leftLabel', type: 'string', sync: 'setLeftLabel', optional: true },

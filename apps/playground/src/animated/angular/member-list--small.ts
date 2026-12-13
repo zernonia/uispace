@@ -8,7 +8,7 @@ import { members } from '../items'
   selector: 'demo-member-list--small',
   imports: [MemberList],
   template: `
-    <uv-member-list [members]="members.slice(0, 2)" (roleChange)="onRoleChange($event)" (remove)="onRemove($event)"></uv-member-list>
+    <us-member-list [members]="members.slice(0, 2)" (roleChange)="onRoleChange($event)" (remove)="onRemove($event)"></us-member-list>
   `,
 })
 export class Example {

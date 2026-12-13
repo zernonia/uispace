@@ -10,7 +10,7 @@ import { composedSeries, composedRows, shuffleRows, usdWhole, trendSeries, trend
     <div class="demo-scene scene-chart">
       <div class="scene-chart-head"><span><small>Sign-ups against target</small><b>2,846</b></span><span class="scene-range">This week</span></div>
       <div data-slot="stack">
-        <uv-composed-chart [series]="trendSeries" [data]="data()"></uv-composed-chart>
+        <us-composed-chart [series]="trendSeries" [data]="data()"></us-composed-chart>
         <div data-slot="controls"><button type="button" (click)="data.set(shuffleRows(data()))">New data</button></div>
       </div>
     </div>

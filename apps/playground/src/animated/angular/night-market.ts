@@ -18,20 +18,20 @@ import { faqs, footer, nav, nights, stalls, traders, themeStyle } from '../templ
   imports: [Navbar, HeroCentered, CtaCountdown, EventsList, FeaturesGrid, TeamMembers, FaqSplit, FooterNewsletter, Lanterns, Fireflies],
   template: `
     <div data-slot="template-page">
-      <main data-template="night-market" data-uv-scheme="dark" [attr.style]="themeStyle">
-        <div data-slot="template-section"><uv-navbar [brand]="'Lantern Row'" [links]="nav" [value]="'nights'" [cta]="'Next night'"></uv-navbar></div>
+      <main data-template="night-market" data-us-scheme="dark" [attr.style]="themeStyle">
+        <div data-slot="template-section"><us-navbar [brand]="'Lantern Row'" [links]="nav" [value]="'nights'" [cta]="'Next night'"></us-navbar></div>
         <div data-slot="template-section" data-backdrop="lanterns">
-          <uv-lanterns [speed]="0.6"></uv-lanterns>
-          <uv-hero-centered [badge]="'Free entry · first Saturday of every month'" [title]="'Two thousand lanterns and forty kitchens'" [subtitle]="'Dumplings, live brass and lanterns along the canal, from five till eleven. Bring friends, bring the dog, bring cash for the churro van.'" [primary]="'Plan your night'" [secondary]="'Trade with us'"></uv-hero-centered>
+          <us-lanterns [speed]="0.6"></us-lanterns>
+          <us-hero-centered [badge]="'Free entry · first Saturday of every month'" [title]="'Two thousand lanterns and forty kitchens'" [subtitle]="'Dumplings, live brass and lanterns along the canal, from five till eleven. Bring friends, bring the dog, bring cash for the churro van.'" [primary]="'Plan your night'" [secondary]="'Trade with us'"></us-hero-centered>
         </div>
-        <div data-slot="template-section"><uv-cta-countdown [title]="'The lanterns go up in'" [subtitle]="'Lunar New Year night, Canal Yard.'" [until]="Date.now() + 3 * 864e5 + 5 * 36e5 + 17 * 6e4" [button]="'Add to calendar'"></uv-cta-countdown></div>
-        <div data-slot="template-section"><uv-events-list [heading]="'Coming nights'" [subheading]="'Plus workshops to make your own lantern.'" [events]="nights"></uv-events-list></div>
-        <div data-slot="template-section"><uv-features-grid [title]="'What is on'" [subtitle]="'Every night, rain or shine.'" [items]="stalls"></uv-features-grid></div>
-        <div data-slot="template-section"><uv-team-members [heading]="'Meet the traders'" [subheading]="'Tap a card to see their stall.'" [people]="traders"></uv-team-members></div>
-        <div data-slot="template-section"><uv-faq-split [title]="'Before you come'" [subtitle]="'Anything else: hello@lanternrow.co'" [items]="faqs"></uv-faq-split></div>
+        <div data-slot="template-section"><us-cta-countdown [title]="'The lanterns go up in'" [subtitle]="'Lunar New Year night, Canal Yard.'" [until]="Date.now() + 3 * 864e5 + 5 * 36e5 + 17 * 6e4" [button]="'Add to calendar'"></us-cta-countdown></div>
+        <div data-slot="template-section"><us-events-list [heading]="'Coming nights'" [subheading]="'Plus workshops to make your own lantern.'" [events]="nights"></us-events-list></div>
+        <div data-slot="template-section"><us-features-grid [title]="'What is on'" [subtitle]="'Every night, rain or shine.'" [items]="stalls"></us-features-grid></div>
+        <div data-slot="template-section"><us-team-members [heading]="'Meet the traders'" [subheading]="'Tap a card to see their stall.'" [people]="traders"></us-team-members></div>
+        <div data-slot="template-section"><us-faq-split [title]="'Before you come'" [subtitle]="'Anything else: hello@lanternrow.co'" [items]="faqs"></us-faq-split></div>
         <div data-slot="template-section" data-backdrop="fireflies">
-          <uv-fireflies></uv-fireflies>
-          <uv-footer-newsletter [brand]="'Lantern Row'" [tagline]="'A night market by the canal.'" [columns]="footer" [note]="'Manchester'"></uv-footer-newsletter>
+          <us-fireflies></us-fireflies>
+          <us-footer-newsletter [brand]="'Lantern Row'" [tagline]="'A night market by the canal.'" [columns]="footer" [note]="'Manchester'"></us-footer-newsletter>
         </div>
       </main>
     </div>

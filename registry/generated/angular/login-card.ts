@@ -3,10 +3,10 @@
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { createLoginCard } from '@uiverse/core/blocks/login-card'
+import { createLoginCard } from '@uispace/core/blocks/login-card'
 
 @Component({
-  selector: 'uv-login-card',
+  selector: 'us-login-card',
   imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `

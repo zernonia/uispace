@@ -6,7 +6,7 @@ import { signupRoles, signupPlans } from '../items'
 export function mount(root: HTMLElement) {
   defineSignupSteps()
 
-  const el = document.createElement('uv-signup-steps') as SignupStepsElement
+  const el = document.createElement('us-signup-steps') as SignupStepsElement
   const apply = () => {
     el.title = 'Create your account'
     el.roles = signupRoles

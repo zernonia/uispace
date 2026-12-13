@@ -4,7 +4,7 @@ export default defineComponent({
   name: 'TextReveal',
   slug: 'text-reveal',
   description: 'Text that rises into place word by word (or letter by letter) when it scrolls into view, and again when it changes.',
-  controller: { create: 'createTextReveal', from: '@uiverse/core/text-reveal', types: [] },
+  controller: { create: 'createTextReveal', from: '@uispace/core/text-reveal', types: [] },
   props: [
     { name: 'text', type: 'string', sync: 'setText' },
     { name: 'by', type: "'word' | 'letter'", sync: 'setBy', optional: true },

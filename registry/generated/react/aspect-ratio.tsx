@@ -2,7 +2,7 @@
 // Generated from registry/aspect-ratio/aspect-ratio.spec.mjs: edit the spec, then run `pnpm generate`.
 // Keeps its content at a ratio (16 / 9 by default) at any width.
 import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from 'react'
-import { createAspectRatio } from '@uiverse/core/aspect-ratio'
+import { createAspectRatio } from '@uispace/core/aspect-ratio'
 
 export interface AspectRatioProps {
   ratio?: number

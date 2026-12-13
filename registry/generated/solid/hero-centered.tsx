@@ -2,7 +2,7 @@
 // A centred hero: an announcement pill, a headline whose words rise in one after another, a line of copy and two buttons over a soft grid.
 import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
 import type { JSX } from '@solidjs/web'
-import { createHeroCentered, type HeroAction } from '@uiverse/core/blocks/hero-centered'
+import { createHeroCentered, type HeroAction } from '@uispace/core/blocks/hero-centered'
 
 export interface HeroCenteredProps {
   badge?: string

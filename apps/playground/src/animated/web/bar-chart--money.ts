@@ -5,7 +5,7 @@ import { monthly, shuffle } from '../items'
 export function mount(root: HTMLElement) {
   defineBarChart()
   let data = monthly
-  const el = document.createElement('uv-bar-chart') as BarChartElement
+  const el = document.createElement('us-bar-chart') as BarChartElement
   const apply = () => {
     el.data = data
     el.format = { style: 'currency', currency: 'USD', maximumFractionDigits: 0 }

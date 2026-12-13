@@ -2,7 +2,7 @@
 // Generated from registry/credit-card/credit-card.spec.mjs: edit the spec, then run `pnpm generate`.
 // A card preview that tilts toward the pointer with a sheen, shows the brand, and flips to show the security code.
 import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
-import { createCreditCard } from '@uiverse/core/credit-card'
+import { createCreditCard } from '@uispace/core/credit-card'
 
 // Vue turns a missing boolean into false; undefined keeps the controller's default.
 const props = withDefaults(defineProps<{ number?: string; name?: string; expiry?: string; cvc?: string; flipped?: boolean }>(), { flipped: undefined })

@@ -2,7 +2,7 @@
 // Generated from registry/pro/ink-smoke/ink-smoke.spec.mjs: edit the spec, then run `pnpm generate`.
 // Coloured ink curling through water from folded noise; the pointer stirs it, holding pours more.
 import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
-import { createInkSmoke } from '@uiverse/pro/ink-smoke'
+import { createInkSmoke } from '@uispace/pro/ink-smoke'
 
 const props = defineProps<{ colors?: string[]; speed?: number }>()
 defineSlots<{ default?(props: {  }): unknown }>()

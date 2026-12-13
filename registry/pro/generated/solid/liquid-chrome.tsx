@@ -2,7 +2,7 @@
 // A molten chrome surface reflecting the theme colours; the pointer dents it, holding ripples it.
 import { createEffect, createSignal, onSettled } from 'solid-js'
 import type { JSX } from '@solidjs/web'
-import { createLiquidChrome } from '@uiverse/pro/liquid-chrome'
+import { createLiquidChrome } from '@uispace/pro/liquid-chrome'
 
 export interface LiquidChromeProps {
   colors?: string[]

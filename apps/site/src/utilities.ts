@@ -1,8 +1,8 @@
-// The live cards on the Utilities page: each runs the real source from @uiverse/core/utils.
+// The live cards on the Utilities page: each runs the real source from @uispace/core/utils.
 import {
   createMagicKeys, bindHotkey, formatCombo, createPointer, createIdle, createElementSize, createScroll, createBreakpoints,
   createSpring, createInertia, createParallax, createClipboard, createStoredValue, createTimeAgo,
-} from '@uiverse/core/utils'
+} from '@uispace/core/utils'
 
 export function mountUtilities(root: HTMLElement): () => void {
   const stops: (() => void)[] = []
@@ -118,7 +118,7 @@ export function mountUtilities(root: HTMLElement): () => void {
   const store = card('storage')
   if (store) {
     const btn = q<HTMLButtonElement>(store, '[data-ut-btn]'), out = q(store, '[data-ut-out]')
-    const likes = createStoredValue('uv-docs-likes', 0)
+    const likes = createStoredValue('us-docs-likes', 0)
     stops.push(likes.subscribe((n) => (out.textContent = String(n))))
     btn.onclick = () => likes.set((n) => n + 1)
   }

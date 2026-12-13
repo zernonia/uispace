@@ -3,10 +3,10 @@
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { createPasswordStrength } from '@uiverse/core/password-strength'
+import { createPasswordStrength } from '@uispace/core/password-strength'
 
 @Component({
-  selector: 'uv-password-strength',
+  selector: 'us-password-strength',
   imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `

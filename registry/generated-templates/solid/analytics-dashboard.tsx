@@ -1,13 +1,13 @@
-import { Sidebar } from './components/uiverse/sidebar'
-import { DashboardKpis } from './components/uiverse/dashboard-kpis'
-import { DashboardRevenue } from './components/uiverse/dashboard-revenue'
-import { DashboardTraffic } from './components/uiverse/dashboard-traffic'
+import { Sidebar } from './components/uispace/sidebar'
+import { DashboardKpis } from './components/uispace/dashboard-kpis'
+import { DashboardRevenue } from './components/uispace/dashboard-revenue'
+import { DashboardTraffic } from './components/uispace/dashboard-traffic'
 import { days, devices, kpis, lists, menu, ranges, streams, theme } from './content'
 
 // Analytics dashboard: Northstar, product analytics: a dark app shell with a sidebar, a row of KPIs that count up, a revenue panel whose range morphs both charts and a traffic panel with ranked lists.
 export function AnalyticsDashboardPage() {
   return (
-    <main data-template="analytics-dashboard" data-uv-scheme="dark" data-template-layout="app" style={theme}>
+    <main data-template="analytics-dashboard" data-us-scheme="dark" data-template-layout="app" style={theme}>
       <aside data-slot="template-aside"><Sidebar groups={menu} value={'overview'} /></aside>
       <div data-slot="template-main">
         <div data-slot="template-section"><DashboardKpis items={kpis} heading={'Good morning, Ada. Here’s the last 30 days.'} /></div>

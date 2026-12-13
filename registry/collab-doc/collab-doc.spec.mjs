@@ -11,7 +11,7 @@ export default defineComponent({
   slug: 'collab-doc',
   block: 'Social',
   description: 'A shared document: rename it in place (it saves), see who is editing, react, and read the comments beside it.',
-  controller: { create: 'createCollabDoc', from: '@uiverse/core/blocks/collab-doc', types: ['Avatar', 'Reaction', 'ThreadComment'] },
+  controller: { create: 'createCollabDoc', from: '@uispace/core/blocks/collab-doc', types: ['Avatar', 'Reaction', 'ThreadComment'] },
   props: [
     { name: 'heading', type: 'string', sync: 'setHeading', optional: true },
     { name: 'subheading', type: 'string', sync: 'setSubheading', optional: true },
@@ -40,5 +40,5 @@ export default defineComponent({
       use(CommentThread, { ':comments': 'state.comments' }),
     ]),
   ]),
-  demo: { imports: ['boardPeople', 'reactions', 'thread', 'docBody'], props: { heading: "'Write together'", subheading: "'Click the title to rename it.'", title: "'Launch plan: uiverse 1.0'", editors: 'boardPeople', reactions: 'reactions', comments: 'thread', body: 'docBody' }, events: { rename: '`Renamed to ${e.title}`' } },
+  demo: { imports: ['boardPeople', 'reactions', 'thread', 'docBody'], props: { heading: "'Write together'", subheading: "'Click the title to rename it.'", title: "'Launch plan: uispace 1.0'", editors: 'boardPeople', reactions: 'reactions', comments: 'thread', body: 'docBody' }, events: { rename: '`Renamed to ${e.title}`' } },
 })

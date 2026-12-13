@@ -9,7 +9,7 @@ import { cafes } from '../items'
   imports: [TileMap],
   template: `
     <div class="demo-scene scene-map scene-tiles">
-      <uv-tile-map [markers]="cafes" (select)="onSelect($event)"></uv-tile-map>
+      <us-tile-map [markers]="cafes" (select)="onSelect($event)"></us-tile-map>
     </div>
   `,
 })

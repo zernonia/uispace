@@ -4,10 +4,10 @@
 // Slot "empty": an element with slot="empty"
 import { afterNextRender, Component, contentChild, DestroyRef, ElementRef, effect, inject, input, output, signal, TemplateRef } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { createSwipeDeck, type SwipeDeckItem, type SwipeDeckSwipe } from '@uiverse/core/swipe-deck'
+import { createSwipeDeck, type SwipeDeckItem, type SwipeDeckSwipe } from '@uispace/core/swipe-deck'
 
 @Component({
-  selector: 'uv-swipe-deck',
+  selector: 'us-swipe-deck',
   imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `

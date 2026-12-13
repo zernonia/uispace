@@ -4,7 +4,7 @@ export default defineComponent({
   name: 'CreditCard',
   slug: 'credit-card',
   description: 'A card preview that tilts toward the pointer with a sheen, shows the brand, and flips to show the security code.',
-  controller: { create: 'createCreditCard', from: '@uiverse/core/credit-card', types: [] },
+  controller: { create: 'createCreditCard', from: '@uispace/core/credit-card', types: [] },
   props: [
     { name: 'number', type: 'string', sync: 'setNumber', optional: true },
     { name: 'name', type: 'string', sync: 'setName', optional: true },

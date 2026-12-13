@@ -1,5 +1,5 @@
 import { Component } from '@angular/core'
-import { createToastStore } from '@uiverse/core/toaster'
+import { createToastStore } from '@uispace/core/toaster'
 import { Toaster } from '@registry/angular/toaster'
 import { nextToast } from '../items'
 
@@ -8,7 +8,7 @@ import { nextToast } from '../items'
   template: `
     <div class="toast-demo">
       <div data-slot="controls"><button type="button" (click)="store.toast(nextToast())">Show a toast</button></div>
-      <uv-toaster [store]="store" />
+      <us-toaster [store]="store" />
     </div>
   `,
 })

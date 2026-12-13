@@ -4,6 +4,6 @@ import { beamFrom, beamTo } from '../items'
 
 export function Example() {
   return (
-    <AnimatedBeam from={beamFrom} to={beamTo} hub={'uiverse'} />
+    <AnimatedBeam from={beamFrom} to={beamTo} hub={'uispace'} />
   )
 }

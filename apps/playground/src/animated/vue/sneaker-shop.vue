@@ -14,7 +14,7 @@ import { bag, details, footer, menus, points, reviews, shades, shipping, shoes, 
 
 <template>
   <div data-slot="template-page">
-    <main data-template="sneaker-shop" data-uv-scheme="light" :style="theme">
+    <main data-template="sneaker-shop" data-us-scheme="light" :style="theme">
       <div data-slot="template-section"><NavbarMega :brand="'Stride'" :menus="menus" :links="['Run club', 'Stories']" :cta="'Find your shoe'" /></div>
       <div data-slot="template-section" data-backdrop="glass-cubes">
         <GlassCubes :speed="0.6" />

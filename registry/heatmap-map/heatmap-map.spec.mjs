@@ -5,7 +5,7 @@ export default defineComponent({
   name: 'HeatmapMap',
   slug: 'heatmap-map',
   description: 'Where points crowd together, as heat on a street map or a globe: far out they melt into density weighted by value; zoom in and the heat gives way to the points themselves, and a click opens a point’s card.',
-  controller: { create: 'createHeatmapMap', from: '@uiverse/core/heatmap-map', types: ['MapPoint', 'LngLat', 'MapInstance'] },
+  controller: { create: 'createHeatmapMap', from: '@uispace/core/heatmap-map', types: ['MapPoint', 'LngLat', 'MapInstance'] },
   props: [
     // Places: id, label, lng, lat and a value that weights their heat.
     { name: 'points', type: 'MapPoint[]', sync: 'setPoints' },

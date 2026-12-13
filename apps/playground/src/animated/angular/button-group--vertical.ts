@@ -6,7 +6,7 @@ import { ButtonGroup } from '@registry/angular/button-group'
   selector: 'demo-button-group--vertical',
   imports: [ButtonGroup],
   template: `
-    <uv-button-group [orientation]="orientation()"><div class="group-demo"><button data-slot="button" data-variant="outline" type="button">Archive</button><button data-slot="button" data-variant="outline" type="button">Report</button><button data-slot="button" data-variant="outline" type="button">Snooze</button></div></uv-button-group>
+    <us-button-group [orientation]="orientation()"><div class="group-demo"><button data-slot="button" data-variant="outline" type="button">Archive</button><button data-slot="button" data-variant="outline" type="button">Report</button><button data-slot="button" data-variant="outline" type="button">Snooze</button></div></us-button-group>
   `,
 })
 export class Example {

@@ -1,19 +1,19 @@
 <script setup lang="ts">
 // Ski resort: Whitepeak, a family-run ski resort: snow swirling in a globe behind the hero, the mountain and the school, lessons with places left, passes compared, reviews and a contact half.
-import NavbarMega from './components/uiverse/navbar-mega.vue'
-import HeroCentered from './components/uiverse/hero-centered.vue'
-import FeaturesAlternating from './components/uiverse/features-alternating.vue'
-import EventsList from './components/uiverse/events-list.vue'
-import PricingCompare from './components/uiverse/pricing-compare.vue'
-import ReviewsSummary from './components/uiverse/reviews-summary.vue'
-import ContactSplit from './components/uiverse/contact-split.vue'
-import FooterNewsletter from './components/uiverse/footer-newsletter.vue'
-import SnowGlobe from './components/uiverse-pro/snow-globe.vue'
+import NavbarMega from './components/uispace/navbar-mega.vue'
+import HeroCentered from './components/uispace/hero-centered.vue'
+import FeaturesAlternating from './components/uispace/features-alternating.vue'
+import EventsList from './components/uispace/events-list.vue'
+import PricingCompare from './components/uispace/pricing-compare.vue'
+import ReviewsSummary from './components/uispace/reviews-summary.vue'
+import ContactSplit from './components/uispace/contact-split.vue'
+import FooterNewsletter from './components/uispace/footer-newsletter.vue'
+import SnowGlobe from './components/uispace-pro/snow-globe.vue'
 import { compare, footer, lessons, menus, reviews, slopes, tiers, ways, theme } from './content'
 </script>
 
 <template>
-  <main data-template="ski-resort" data-uv-scheme="light" :style="theme">
+  <main data-template="ski-resort" data-us-scheme="light" :style="theme">
     <div data-slot="template-section"><NavbarMega :brand="'Whitepeak'" :menus="menus" :links="['Snow report', 'Passes']" :cta="'Book your week'" /></div>
     <div data-slot="template-section" data-backdrop="snow-globe">
       <SnowGlobe :speed="0.5" />

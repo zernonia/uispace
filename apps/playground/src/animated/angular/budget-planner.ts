@@ -7,7 +7,7 @@ import { useLog } from '../../components/angular/log'
   selector: 'demo-budget-planner',
   imports: [BudgetPlanner],
   template: `
-    <uv-budget-planner [heading]="'Plan your month'" [subheading]="'Slide the splits; the money follows.'" [income]="5400" (change)="onChange($event)"></uv-budget-planner>
+    <us-budget-planner [heading]="'Plan your month'" [subheading]="'Slide the splits; the money follows.'" [income]="5400" (change)="onChange($event)"></us-budget-planner>
   `,
 })
 export class Example {

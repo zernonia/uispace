@@ -5,7 +5,7 @@ export default defineComponent({
   slug: 'pricing-compare',
   block: 'Pricing',
   description: 'A plan comparison table: plans across the top, features down the side, ticks and values in the cells; the column under the pointer lights up.',
-  controller: { create: 'createPricingCompare', from: '@uiverse/core/blocks/pricing-compare', types: ['CompareRow'] },
+  controller: { create: 'createPricingCompare', from: '@uispace/core/blocks/pricing-compare', types: ['CompareRow'] },
   props: [
     { name: 'title', type: 'string', sync: 'setTitle' },
     { name: 'plans', type: 'string[]', sync: 'setPlans' },

@@ -3,12 +3,12 @@
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { createSettingsAppearance } from '@uiverse/core/blocks/settings-appearance'
+import { createSettingsAppearance } from '@uispace/core/blocks/settings-appearance'
 import { ThemeToggle } from './theme-toggle'
 import { BlossomPicker } from './blossom-picker'
 
 @Component({
-  selector: 'uv-settings-appearance',
+  selector: 'us-settings-appearance',
   imports: [NgTemplateOutlet, ThemeToggle, BlossomPicker],
   host: { style: 'display: contents' },
   template: `
@@ -23,7 +23,7 @@ import { BlossomPicker } from './blossom-picker'
         <article data-slot="block-panel" data-panel="theme">
           <header data-slot="block-panel-head"><h3>Theme</h3></header>
           <div data-slot="settings-appearance-mode">
-            <uv-theme-toggle [dark]="state().dark" (change)="controller.mode($event.dark)"></uv-theme-toggle>
+            <us-theme-toggle [dark]="state().dark" (change)="controller.mode($event.dark)"></us-theme-toggle>
             <p>
               <b>{{ state().mode }}</b>
               <small>{{ state().modeText }}</small>
@@ -37,7 +37,7 @@ import { BlossomPicker } from './blossom-picker'
         </article>
         <article data-slot="block-panel" data-panel="accent">
           <header data-slot="block-panel-head"><h3>Accent</h3></header>
-          <uv-blossom-picker [selected]="state().selected" (change)="controller.accent($event.hex)"></uv-blossom-picker>
+          <us-blossom-picker [selected]="state().selected" (change)="controller.accent($event.hex)"></us-blossom-picker>
         </article>
       </div>
     </section>

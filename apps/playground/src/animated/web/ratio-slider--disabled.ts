@@ -5,7 +5,7 @@ import { log } from '../../components/web/log'
 export function mount(root: HTMLElement) {
   defineRatioSlider()
 
-  const el = document.createElement('uv-ratio-slider') as RatioSliderElement
+  const el = document.createElement('us-ratio-slider') as RatioSliderElement
   const apply = () => {
     el.value = 45
     el.disabled = true

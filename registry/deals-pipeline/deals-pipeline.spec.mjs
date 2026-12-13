@@ -9,7 +9,7 @@ export default defineComponent({
   slug: 'deals-pipeline',
   block: 'Dashboard',
   description: 'Deals by size and days open on a scatter, the biggest in a table, and an owner filter that narrows both.',
-  controller: { create: 'createDealsPipeline', from: '@uiverse/core/blocks/deals-pipeline', types: ['Deal'] },
+  controller: { create: 'createDealsPipeline', from: '@uispace/core/blocks/deals-pipeline', types: ['Deal'] },
   props: [
     { name: 'heading', type: 'string', sync: 'setHeading', optional: true },
     { name: 'subheading', type: 'string', sync: 'setSubheading', optional: true },

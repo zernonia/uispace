@@ -1,8 +1,8 @@
 // Generated from registry/checkout-summary/checkout-summary.spec.mjs: edit the spec, then run `pnpm generate`.
 // Checkout on one screen: delivery choices beside the order, a total that includes the chosen delivery, and Place order turning into a drawn tick.
-// <uv-checkout-summary>: set `lines`, `deliveries`, `currency`, `tax` as properties, listen for "place" (the event's detail).
-import { createCheckoutSummary, type CheckoutLine, type Delivery } from '@uiverse/core/blocks/checkout-summary'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-checkout-summary>: set `lines`, `deliveries`, `currency`, `tax` as properties, listen for "place" (the event's detail).
+import { createCheckoutSummary, type CheckoutLine, type Delivery } from '@uispace/core/blocks/checkout-summary'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 
 export class CheckoutSummaryElement extends HTMLElement {
 
@@ -319,6 +319,6 @@ export class CheckoutSummaryElement extends HTMLElement {
   }
 }
 
-export function defineCheckoutSummary(tag = 'uv-checkout-summary') {
+export function defineCheckoutSummary(tag = 'us-checkout-summary') {
   if (!customElements.get(tag)) customElements.define(tag, CheckoutSummaryElement)
 }

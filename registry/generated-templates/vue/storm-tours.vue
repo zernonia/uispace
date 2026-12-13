@@ -1,19 +1,19 @@
 <script setup lang="ts">
 // Adventure tours: Stormfront, storm-chasing tours on the Great Plains: a tornado twisting behind the hero, numbers, how a day goes, dates with seats left, guests’ words and honest answers.
-import Navbar from './components/uiverse/navbar.vue'
-import HeroCentered from './components/uiverse/hero-centered.vue'
-import StatsCounters from './components/uiverse/stats-counters.vue'
-import FeaturesSteps from './components/uiverse/features-steps.vue'
-import EventsList from './components/uiverse/events-list.vue'
-import TestimonialsGrid from './components/uiverse/testimonials-grid.vue'
-import FaqSplit from './components/uiverse/faq-split.vue'
-import FooterNewsletter from './components/uiverse/footer-newsletter.vue'
-import Tornado from './components/uiverse-pro/tornado.vue'
+import Navbar from './components/uispace/navbar.vue'
+import HeroCentered from './components/uispace/hero-centered.vue'
+import StatsCounters from './components/uispace/stats-counters.vue'
+import FeaturesSteps from './components/uispace/features-steps.vue'
+import EventsList from './components/uispace/events-list.vue'
+import TestimonialsGrid from './components/uispace/testimonials-grid.vue'
+import FaqSplit from './components/uispace/faq-split.vue'
+import FooterNewsletter from './components/uispace/footer-newsletter.vue'
+import Tornado from './components/uispace-pro/tornado.vue'
 import { faqs, footer, how, nav, numbers, reviews, tours, theme } from './content'
 </script>
 
 <template>
-  <main data-template="storm-tours" data-uv-scheme="dark" :style="theme">
+  <main data-template="storm-tours" data-us-scheme="dark" :style="theme">
     <div data-slot="template-section"><Navbar :brand="'Stormfront'" :links="nav" :value="'tours'" :cta="'Book a seat'" /></div>
     <div data-slot="template-section" data-backdrop="tornado">
       <Tornado :speed="0.6" />

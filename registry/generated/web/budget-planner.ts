@@ -1,8 +1,8 @@
 // Generated from registry/budget-planner/budget-planner.spec.mjs: edit the spec, then run `pnpm generate`.
 // A budget planner: two ratio sliders split income into spending and saving, and spending into needs and wants; the donut follows.
-// <uv-budget-planner>: set `heading`, `subheading`, `income`, `save`, `needs`, `currency` as properties, listen for "change" (the event's detail).
-import { createBudgetPlanner } from '@uiverse/core/blocks/budget-planner'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-budget-planner>: set `heading`, `subheading`, `income`, `save`, `needs`, `currency` as properties, listen for "change" (the event's detail).
+import { createBudgetPlanner } from '@uispace/core/blocks/budget-planner'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 import { defineRatioSlider } from './ratio-slider'
 import { defineDonutChart } from './donut-chart'
 
@@ -115,7 +115,7 @@ export class BudgetPlannerElement extends HTMLElement {
     const n15 = document.createTextNode("Spend or save")
     n14.append(n15)
     n8.append(n14)
-    const n16 = document.createElement('uv-ratio-slider') as any
+    const n16 = document.createElement('us-ratio-slider') as any
     n16.leftLabel = "Spend"
     n16.rightLabel = "Save"
     n16.addEventListener('change', (ev: Event) => { const $event = (ev as CustomEvent).detail; controller.spend($event.value) })
@@ -125,7 +125,7 @@ export class BudgetPlannerElement extends HTMLElement {
     const n18 = document.createTextNode("Of what you spend")
     n17.append(n18)
     n8.append(n17)
-    const n19 = document.createElement('uv-ratio-slider') as any
+    const n19 = document.createElement('us-ratio-slider') as any
     n19.leftLabel = "Needs"
     n19.rightLabel = "Wants"
     n19.addEventListener('change', (ev: Event) => { const $event = (ev as CustomEvent).detail; controller.needs($event.value) })
@@ -141,7 +141,7 @@ export class BudgetPlannerElement extends HTMLElement {
     n22.append(n23)
     n21.append(n22)
     n20.append(n21)
-    const n24 = document.createElement('uv-donut-chart') as any
+    const n24 = document.createElement('us-donut-chart') as any
     n24.label = "Monthly"
     n20.append(n24)
     const n25 = document.createElement('dl')
@@ -206,6 +206,6 @@ export class BudgetPlannerElement extends HTMLElement {
   }
 }
 
-export function defineBudgetPlanner(tag = 'uv-budget-planner') {
+export function defineBudgetPlanner(tag = 'us-budget-planner') {
   if (!customElements.get(tag)) customElements.define(tag, BudgetPlannerElement)
 }

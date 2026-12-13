@@ -3,12 +3,12 @@
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { createShopCart, type ProductColor, type OrderLine } from '@uiverse/core/blocks/shop-cart'
+import { createShopCart, type ProductColor, type OrderLine } from '@uispace/core/blocks/shop-cart'
 import { ProductCard } from './product-card'
 import { OrderSummary } from './order-summary'
 
 @Component({
-  selector: 'uv-shop-cart',
+  selector: 'us-shop-cart',
   imports: [NgTemplateOutlet, ProductCard, OrderSummary],
   host: { style: 'display: contents' },
   template: `
@@ -20,8 +20,8 @@ import { OrderSummary } from './order-summary'
         </header>
       }
       <div data-slot="shop-cart-grid">
-        <uv-product-card [name]="state().name" [price]="state().price" [compareAt]="state().compareAt" [colors]="state().colors" [sizes]="state().sizes" [rating]="state().rating" [reviews]="state().reviews" [badge]="state().badge" (add)="controller.add($event.color, $event.size)"></uv-product-card>
-        <uv-order-summary [lines]="state().lines" [freeOver]="state().freeOver" (checkout)="controller.checkout($event.total)"></uv-order-summary>
+        <us-product-card [name]="state().name" [price]="state().price" [compareAt]="state().compareAt" [colors]="state().colors" [sizes]="state().sizes" [rating]="state().rating" [reviews]="state().reviews" [badge]="state().badge" (add)="controller.add($event.color, $event.size)"></us-product-card>
+        <us-order-summary [lines]="state().lines" [freeOver]="state().freeOver" (checkout)="controller.checkout($event.total)"></us-order-summary>
       </div>
     </section>
   `,

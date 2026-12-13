@@ -1,6 +1,6 @@
 /* Dashboard blocks: a KPI row, a revenue panel and a traffic panel, built from the chart
    components. Charts inside a dashboard card drop their own surface and fill the card. */
-@layer uiverse {
+@layer uispace {
   :where([data-slot="dashboard-kpis"], [data-slot="dashboard-revenue"], [data-slot="dashboard-traffic"]) {
     & ul {
       margin: 0;
@@ -9,7 +9,7 @@
     }
 
     /* Web components wrap each nested chart in its own element: let it vanish from layout. */
-    & :is(uv-area-chart, uv-pie-chart, uv-column-chart, uv-bar-list, uv-sparkline) {
+    & :is(us-area-chart, us-pie-chart, us-column-chart, us-bar-list, us-sparkline) {
       display: contents;
     }
   }
@@ -55,14 +55,14 @@
     min-width: 0;
     padding: 22px;
     border-radius: calc(var(--ui-radius) + 10px);
-    background: var(--uv-raised);
-    box-shadow: var(--uv-inset), var(--uv-shadow-md);
+    background: var(--us-raised);
+    box-shadow: var(--us-inset), var(--us-shadow-md);
 
     /* Charts sit flat in the card and take its width. */
     & :is([data-slot="area-chart"], [data-slot="pie-chart"], [data-slot="column-chart"], [data-slot="bar-list"]) {
-      --uv-chart-pad: 0px;
-      --uv-chart-surface: transparent;
-      --uv-chart-shadow: none;
+      --us-chart-pad: 0px;
+      --us-chart-surface: transparent;
+      --us-chart-shadow: none;
       width: 100%;
       border-radius: 0;
     }
@@ -105,14 +105,14 @@
     align-items: center;
     padding: 2px 8px;
     border-radius: 999px;
-    background: color-mix(in oklab, var(--uv-chart-3) 14%, transparent);
+    background: color-mix(in oklab, var(--us-chart-3) 14%, transparent);
     color: light-dark(oklch(0.48 0.17 350), oklch(0.8 0.13 350));
     font-size: 0.78rem;
     font-weight: 600;
     font-variant-numeric: tabular-nums;
 
     &[data-up] {
-      background: color-mix(in oklab, var(--uv-chart-5) 16%, transparent);
+      background: color-mix(in oklab, var(--us-chart-5) 16%, transparent);
       color: light-dark(oklch(0.45 0.13 150), oklch(0.82 0.15 150));
     }
   }
@@ -137,7 +137,7 @@
     font-size: 0.8rem;
     font-weight: 500;
     cursor: pointer;
-    transition: background 200ms ease, color 200ms ease, box-shadow 200ms ease, scale 300ms var(--uv-spring-bouncy);
+    transition: background 200ms ease, color 200ms ease, box-shadow 200ms ease, scale 300ms var(--us-spring-bouncy);
 
     &:hover {
       color: var(--ui-foreground);
@@ -150,9 +150,9 @@
 
   [data-slot="dashboard-range"][aria-pressed="true"],
   [data-slot="dashboard-tab"][aria-selected="true"] {
-    background: var(--uv-raised);
+    background: var(--us-raised);
     color: var(--ui-foreground);
-    box-shadow: var(--uv-inset), var(--uv-shadow-sm);
+    box-shadow: var(--us-inset), var(--us-shadow-sm);
   }
 
   [data-slot="dashboard-tabs"] {
@@ -179,8 +179,8 @@
     gap: 8px;
     padding: 20px;
     border-radius: calc(var(--ui-radius) + 10px);
-    background: var(--uv-raised);
-    box-shadow: var(--uv-inset), var(--uv-shadow-md);
+    background: var(--us-raised);
+    box-shadow: var(--us-inset), var(--us-shadow-md);
     opacity: 0;
     translate: 0 14px;
     transition: opacity 500ms ease, translate 600ms cubic-bezier(0.2, 0.9, 0.3, 1.1);

@@ -2,7 +2,7 @@
 // Draggable, resizable tiles on a column grid after react-grid-layout: a placeholder shows where a tile lands, others move aside and float up, and the tile springs into place.
 import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
 import type { JSX } from '@solidjs/web'
-import { createGridLayout, type GridItem } from '@uiverse/core/grid-layout'
+import { createGridLayout, type GridItem } from '@uispace/core/grid-layout'
 
 export interface GridLayoutProps {
   items: GridItem[]

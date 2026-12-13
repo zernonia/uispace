@@ -6,7 +6,7 @@ import { IsometricCity } from '@registry-pro/angular/isometric-city'
   selector: 'demo-isometric-city--slow',
   imports: [IsometricCity],
   template: `
-    <uv-isometric-city [speed]="0.3"><strong class="pro-label">Light up the city</strong></uv-isometric-city>
+    <us-isometric-city [speed]="0.3"><strong class="pro-label">Light up the city</strong></us-isometric-city>
   `,
 })
 export class Example {

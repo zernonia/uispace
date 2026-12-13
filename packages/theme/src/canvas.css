@@ -1,7 +1,7 @@
 /* Canvas components after popular React libraries: sketch canvas (react-sketch-canvas), pan
    and zoom (react-zoom-pan-pinch), image cropper (react-easy-crop), grid layout
    (react-grid-layout) and transform box (react-moveable). */
-@layer uiverse {
+@layer uispace {
   :where([data-slot="sketch-canvas"], [data-slot="zoom-pan"], [data-slot="photo-cropper"], [data-slot="grid-layout"], [data-slot="transform-box"]) {
     position: relative;
     box-sizing: border-box;
@@ -25,8 +25,8 @@
     padding: 4px;
     border: 1px solid var(--ui-border);
     border-radius: 14px;
-    background: var(--uv-raised);
-    box-shadow: var(--uv-inset), var(--uv-shadow-md);
+    background: var(--us-raised);
+    box-shadow: var(--us-inset), var(--us-shadow-md);
   }
 
   :where([data-slot="sketch-canvas-button"], [data-slot="zoom-pan-button"], [data-slot="photo-cropper-button"], [data-slot="transform-box-button"]) {
@@ -41,7 +41,7 @@
     color: var(--ui-foreground);
     font: inherit;
     cursor: pointer;
-    transition: background 140ms ease, color 140ms ease, scale 220ms var(--uv-spring-bouncy);
+    transition: background 140ms ease, color 140ms ease, scale 220ms var(--us-spring-bouncy);
 
     &:hover:not(:disabled) {
       background: var(--ui-muted);
@@ -57,12 +57,12 @@
     }
 
     &[aria-pressed="true"] {
-      background: var(--uv-selected-bg);
-      color: var(--uv-primary-ink);
+      background: var(--us-selected-bg);
+      color: var(--us-primary-ink);
     }
 
     &:focus-visible {
-      outline: 2px solid var(--uv-focus, var(--ui-primary));
+      outline: 2px solid var(--us-focus, var(--ui-primary));
       outline-offset: -2px;
     }
 
@@ -86,8 +86,8 @@
     overflow: hidden;
     border: 1px solid var(--ui-border);
     border-radius: calc(var(--ui-radius) + 10px);
-    background: var(--uv-raised);
-    box-shadow: var(--uv-inset), var(--uv-shadow-md);
+    background: var(--us-raised);
+    box-shadow: var(--us-inset), var(--us-shadow-md);
   }
 
   [data-slot="sketch-canvas-toolbar"] {
@@ -128,7 +128,7 @@
     &::before {
       content: "";
       border-radius: 50%;
-      transition: scale 220ms var(--uv-spring-bouncy), box-shadow 160ms ease;
+      transition: scale 220ms var(--us-spring-bouncy), box-shadow 160ms ease;
     }
 
     &:hover::before {
@@ -136,7 +136,7 @@
     }
 
     &:focus-visible {
-      outline: 2px solid var(--uv-focus, var(--ui-primary));
+      outline: 2px solid var(--us-focus, var(--ui-primary));
       outline-offset: -2px;
     }
   }
@@ -149,7 +149,7 @@
   }
 
   [data-slot="sketch-canvas-swatch"][aria-checked="true"]::before {
-    box-shadow: 0 0 0 2px var(--uv-raised), 0 0 0 4px var(--c);
+    box-shadow: 0 0 0 2px var(--us-raised), 0 0 0 4px var(--c);
     scale: 0.85;
   }
 
@@ -174,7 +174,7 @@
     touch-action: none;
 
     &:focus-visible {
-      box-shadow: inset 0 0 0 2px var(--uv-focus, var(--ui-primary));
+      box-shadow: inset 0 0 0 2px var(--us-focus, var(--ui-primary));
     }
   }
 
@@ -241,7 +241,7 @@
     border: 1px solid var(--ui-border);
     border-radius: calc(var(--ui-radius) + 10px);
     background: color-mix(in oklab, var(--ui-foreground) 4%, var(--ui-background));
-    box-shadow: var(--uv-inset), var(--uv-shadow-md);
+    box-shadow: var(--us-inset), var(--us-shadow-md);
     outline: none;
     cursor: grab;
     touch-action: none;
@@ -252,7 +252,7 @@
     }
 
     &:focus-visible {
-      outline: 2px solid var(--uv-focus, var(--ui-primary));
+      outline: 2px solid var(--us-focus, var(--ui-primary));
       outline-offset: 2px;
     }
   }
@@ -309,7 +309,7 @@
     user-select: none;
 
     &:focus-visible {
-      box-shadow: 0 0 0 2px var(--uv-focus, var(--ui-primary));
+      box-shadow: 0 0 0 2px var(--us-focus, var(--ui-primary));
     }
   }
 
@@ -324,7 +324,7 @@
     rotate: var(--rotate);
     scale: var(--scale);
     opacity: 0;
-    transition: rotate 380ms var(--uv-spring-snappy), opacity 300ms ease;
+    transition: rotate 380ms var(--us-spring-snappy), opacity 300ms ease;
     -webkit-user-drag: none;
 
     [data-ready] & {
@@ -344,7 +344,7 @@
     /* Everything outside the frame dims. */
     box-shadow: 0 0 0 100vmax rgb(0 0 0 / 0.55);
     pointer-events: none;
-    transition: width 320ms var(--uv-spring-snappy), height 320ms var(--uv-spring-snappy), border-radius 320ms ease;
+    transition: width 320ms var(--us-spring-snappy), height 320ms var(--us-spring-snappy), border-radius 320ms ease;
 
     [data-round] & {
       border-radius: 50%;
@@ -411,8 +411,8 @@
     }
 
     &[aria-checked="true"] {
-      background: var(--uv-selected-bg);
-      color: var(--uv-primary-ink);
+      background: var(--us-selected-bg);
+      color: var(--us-primary-ink);
       font-weight: 600;
     }
   }
@@ -455,7 +455,7 @@
   [data-slot="grid-layout-board"] {
     position: relative;
     height: var(--height);
-    transition: height 300ms var(--uv-spring-snappy);
+    transition: height 300ms var(--us-spring-snappy);
   }
 
   :where([data-slot="grid-layout-item"], [data-slot="grid-layout-placeholder"]) {
@@ -471,7 +471,7 @@
     border: 1.5px dashed color-mix(in oklab, var(--ui-primary) 60%, transparent);
     border-radius: 14px;
     background: color-mix(in oklab, var(--ui-primary) 9%, transparent);
-    transition: translate 200ms var(--uv-spring-snappy), width 200ms var(--uv-spring-snappy), height 200ms var(--uv-spring-snappy);
+    transition: translate 200ms var(--us-spring-snappy), width 200ms var(--us-spring-snappy), height 200ms var(--us-spring-snappy);
   }
 
   [data-slot="grid-layout-item"] {
@@ -484,20 +484,20 @@
     padding: 10px 14px 14px;
     border: 1px solid var(--ui-border);
     border-radius: 14px;
-    background: var(--uv-raised);
-    box-shadow: var(--uv-inset), var(--uv-shadow-sm);
+    background: var(--us-raised);
+    box-shadow: var(--us-inset), var(--us-shadow-sm);
     outline: none;
-    transition: translate 420ms var(--uv-spring-bouncy), width 420ms var(--uv-spring-bouncy), height 420ms var(--uv-spring-bouncy), box-shadow 200ms ease, scale 260ms var(--uv-spring-bouncy);
+    transition: translate 420ms var(--us-spring-bouncy), width 420ms var(--us-spring-bouncy), height 420ms var(--us-spring-bouncy), box-shadow 200ms ease, scale 260ms var(--us-spring-bouncy);
 
     &:focus-visible {
-      box-shadow: 0 0 0 2px var(--uv-focus, var(--ui-primary));
+      box-shadow: 0 0 0 2px var(--us-focus, var(--ui-primary));
     }
 
     /* The tile in hand: on top, lifted, following the pointer without lag. */
     &[data-moving] {
       z-index: 3;
-      transition: box-shadow 200ms ease, scale 260ms var(--uv-spring-bouncy);
-      box-shadow: var(--uv-shadow-lg, var(--uv-shadow-md)), 0 0 0 1px color-mix(in oklab, var(--ui-primary) 50%, transparent);
+      transition: box-shadow 200ms ease, scale 260ms var(--us-spring-bouncy);
+      box-shadow: var(--us-shadow-lg, var(--us-shadow-md)), 0 0 0 1px color-mix(in oklab, var(--ui-primary) 50%, transparent);
     }
 
     &[data-mode="move"] {
@@ -516,7 +516,7 @@
     }
 
     &[data-static] {
-      background: repeating-linear-gradient(135deg, transparent 0 8px, color-mix(in oklab, var(--ui-foreground) 4%, transparent) 8px 9px), var(--uv-raised);
+      background: repeating-linear-gradient(135deg, transparent 0 8px, color-mix(in oklab, var(--ui-foreground) 4%, transparent) 8px 9px), var(--us-raised);
     }
   }
 
@@ -664,7 +664,7 @@
 
     &[data-kind="image"] {
       overflow: hidden;
-      box-shadow: var(--uv-shadow-md);
+      box-shadow: var(--us-shadow-md);
 
       & img {
         width: 100%;
@@ -680,7 +680,7 @@
     }
 
     &:focus-visible {
-      box-shadow: 0 0 0 2px var(--uv-focus, var(--ui-primary));
+      box-shadow: 0 0 0 2px var(--us-focus, var(--ui-primary));
     }
   }
 
@@ -701,7 +701,7 @@
   [data-slot="transform-box-guide"] {
     position: absolute;
     z-index: 900;
-    background: var(--uv-chart-3);
+    background: var(--us-chart-3);
     pointer-events: none;
 
     &[data-axis="x"] {
@@ -742,7 +742,7 @@
     background: white;
     pointer-events: auto;
     cursor: var(--cursor);
-    transition: scale 180ms var(--uv-spring-bouncy);
+    transition: scale 180ms var(--us-spring-bouncy);
 
     &:hover {
       scale: 1.3;
@@ -819,10 +819,10 @@
     top: 12px;
     right: 12px;
     z-index: 1001;
-    animation: uv-canvas-pop 260ms var(--uv-spring-bouncy);
+    animation: us-canvas-pop 260ms var(--us-spring-bouncy);
   }
 
-  @keyframes uv-canvas-pop {
+  @keyframes us-canvas-pop {
     from {
       opacity: 0;
       scale: 0.9;

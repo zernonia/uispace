@@ -2,7 +2,7 @@
 // A grid of cards a soft light follows across, lighting borders and surfaces as it passes.
 import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
 import type { JSX } from '@solidjs/web'
-import { createSpotlight, type SpotlightItem } from '@uiverse/core/spotlight'
+import { createSpotlight, type SpotlightItem } from '@uispace/core/spotlight'
 
 export interface SpotlightProps {
   items: SpotlightItem[]

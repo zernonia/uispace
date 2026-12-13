@@ -2,7 +2,7 @@
 // Generated from registry/alert/alert.spec.mjs: edit the spec, then run `pnpm generate`.
 // A callout with an optional icon, a title and a description, in five tones.
 import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
-import { createAlert, type AlertVariant } from '@uiverse/core/alert'
+import { createAlert, type AlertVariant } from '@uispace/core/alert'
 
 const props = defineProps<{ variant?: AlertVariant }>()
 defineSlots<{ icon?(props: {  }): unknown; title?(props: {  }): unknown; default?(props: {  }): unknown }>()

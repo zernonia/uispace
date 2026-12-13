@@ -5,7 +5,7 @@ import { composedSeries, composedRows, shuffleRows, usdWhole, trendSeries, trend
 export function mount(root: HTMLElement) {
   defineComposedChart()
   let data = trendRows
-  const el = document.createElement('uv-composed-chart') as ComposedChartElement
+  const el = document.createElement('us-composed-chart') as ComposedChartElement
   const apply = () => {
     el.series = trendSeries
     el.data = data

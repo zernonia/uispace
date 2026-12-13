@@ -1,8 +1,8 @@
 // Generated from registry/ripple-rings/ripple-rings.spec.mjs: edit the spec, then run `pnpm generate`.
 // A dark pool where every click drops a stone; rings spread, cross and catch the light.
-// <uv-ripple-rings>: set `colors`, `speed` as properties, listen for  (the event's detail); children fill the content.
-import { createRippleRings } from '@uiverse/scenes/ripple-rings'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-ripple-rings>: set `colors`, `speed` as properties, listen for  (the event's detail); children fill the content.
+import { createRippleRings } from '@uispace/scenes/ripple-rings'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 
 export class RippleRingsElement extends HTMLElement {
 
@@ -73,6 +73,6 @@ export class RippleRingsElement extends HTMLElement {
   }
 }
 
-export function defineRippleRings(tag = 'uv-ripple-rings') {
+export function defineRippleRings(tag = 'us-ripple-rings') {
   if (!customElements.get(tag)) customElements.define(tag, RippleRingsElement)
 }

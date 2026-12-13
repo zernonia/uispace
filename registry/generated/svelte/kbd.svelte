@@ -2,7 +2,7 @@
   // Generated from registry/kbd/kbd.spec.mjs: edit the spec, then run `pnpm generate`.
   // A keyboard shortcut as keycaps ("mod+k" shows ⌘ K on a Mac); the keys press down when it is typed.
   import { onMount, untrack } from 'svelte'
-  import { createKbd } from '@uiverse/core/kbd'
+  import { createKbd } from '@uispace/core/kbd'
 
   let { keys }: {
     keys: string[] | string

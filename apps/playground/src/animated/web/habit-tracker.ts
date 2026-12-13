@@ -6,7 +6,7 @@ import { habits } from '../items'
 export function mount(root: HTMLElement) {
   defineHabitTracker()
 
-  const el = document.createElement('uv-habit-tracker') as HabitTrackerElement
+  const el = document.createElement('us-habit-tracker') as HabitTrackerElement
   const apply = () => {
     el.heading = 'This week'
     el.subheading = 'Small things, every day.'

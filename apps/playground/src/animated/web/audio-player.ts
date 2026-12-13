@@ -6,7 +6,7 @@ import { demoTone } from '../items'
 export function mount(root: HTMLElement) {
   defineAudioPlayer()
 
-  const el = document.createElement('uv-audio-player') as AudioPlayerElement
+  const el = document.createElement('us-audio-player') as AudioPlayerElement
   const apply = () => {
     el.src = demoTone
     el.track = 'Lofi tone'

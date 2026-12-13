@@ -2,7 +2,7 @@
   // Generated from registry/animated-tooltip/animated-tooltip.spec.mjs: edit the spec, then run `pnpm generate`.
   // A row of avatars; hovering one springs up a name card that swings with the pointer like it hangs from a thread.
   import { onMount, untrack } from 'svelte'
-  import { createAnimatedTooltip, type TooltipPerson } from '@uiverse/core/animated-tooltip'
+  import { createAnimatedTooltip, type TooltipPerson } from '@uispace/core/animated-tooltip'
 
   let { items }: {
     items: TooltipPerson[]

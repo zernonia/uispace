@@ -2,7 +2,7 @@
 // Columns of flickering glyphs falling, each led by a bright head; columns near the pointer glow, holding floods it.
 import { createEffect, createSignal, onSettled } from 'solid-js'
 import type { JSX } from '@solidjs/web'
-import { createCodeRain } from '@uiverse/pro/code-rain'
+import { createCodeRain } from '@uispace/pro/code-rain'
 
 export interface CodeRainProps {
   colors?: string[]

@@ -6,7 +6,7 @@ import { securityGroups } from '../items'
 export function mount(root: HTMLElement) {
   defineSettingsSecurity()
 
-  const el = document.createElement('uv-settings-security') as SettingsSecurityElement
+  const el = document.createElement('us-settings-security') as SettingsSecurityElement
   const apply = () => {
     el.heading = 'Security'
     el.subheading = 'Keep the account yours.'

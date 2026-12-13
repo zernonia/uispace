@@ -6,7 +6,7 @@ import { tableColumns, tableRows } from '../items'
 export function mount(root: HTMLElement) {
   defineDataTable()
 
-  const el = document.createElement('uv-data-table') as DataTableElement
+  const el = document.createElement('us-data-table') as DataTableElement
   const apply = () => {
     el.columns = tableColumns.slice(0, 2)
     el.rows = tableRows

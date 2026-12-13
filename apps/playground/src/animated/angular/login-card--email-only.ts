@@ -8,7 +8,7 @@ import { loginProviders } from '../items'
   selector: 'demo-login-card--email-only',
   imports: [LoginCard],
   template: `
-    <uv-login-card (login)="onLogin($event)" (provider)="onProvider($event)"></uv-login-card>
+    <us-login-card (login)="onLogin($event)" (provider)="onProvider($event)"></us-login-card>
   `,
 })
 export class Example {

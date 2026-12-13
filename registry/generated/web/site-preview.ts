@@ -1,8 +1,8 @@
 // Generated from registry/site-preview/site-preview.spec.mjs: edit the spec, then run `pnpm generate`.
 // A site preview: browser tabs over a page; picking a tab shows that page.
-// <uv-site-preview>: set `heading`, `subheading`, `pages` as properties, listen for "open" (the event's detail).
-import { createSitePreview, type PreviewPage } from '@uiverse/core/blocks/site-preview'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-site-preview>: set `heading`, `subheading`, `pages` as properties, listen for "open" (the event's detail).
+import { createSitePreview, type PreviewPage } from '@uispace/core/blocks/site-preview'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 import { defineBrowserTabs } from './browser-tabs'
 
 export class SitePreviewElement extends HTMLElement {
@@ -69,7 +69,7 @@ export class SitePreviewElement extends HTMLElement {
     n0.append(n1)
     const n7 = document.createElement('div')
     n7.setAttribute('data-slot', "site-preview-window")
-    const n8 = document.createElement('uv-browser-tabs') as any
+    const n8 = document.createElement('us-browser-tabs') as any
     n8.addEventListener('select', (ev: Event) => { const $event = (ev as CustomEvent).detail; controller.open($event.id) })
     n7.append(n8)
     const n9 = document.createElement('div')
@@ -120,6 +120,6 @@ export class SitePreviewElement extends HTMLElement {
   }
 }
 
-export function defineSitePreview(tag = 'uv-site-preview') {
+export function defineSitePreview(tag = 'us-site-preview') {
   if (!customElements.get(tag)) customElements.define(tag, SitePreviewElement)
 }

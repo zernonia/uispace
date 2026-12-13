@@ -3,13 +3,13 @@
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { createShortcutsPanel, type ShortcutGroup } from '@uiverse/core/blocks/shortcuts-panel'
+import { createShortcutsPanel, type ShortcutGroup } from '@uispace/core/blocks/shortcuts-panel'
 import { Kbd } from './kbd'
 import { ToggleGroup } from './toggle-group'
 import { ShortcutList } from './shortcut-list'
 
 @Component({
-  selector: 'uv-shortcuts-panel',
+  selector: 'us-shortcuts-panel',
   imports: [NgTemplateOutlet, Kbd, ToggleGroup, ShortcutList],
   host: { style: 'display: contents' },
   template: `
@@ -23,11 +23,11 @@ import { ShortcutList } from './shortcut-list'
       <div data-slot="shortcuts-panel-bar">
         <p>
           Open this anytime with 
-          <uv-kbd [keys]="state().hint"></uv-kbd>
+          <us-kbd [keys]="state().hint"></us-kbd>
         </p>
-        <uv-toggle-group [items]="state().platforms" [value]="state().value" (valueChange)="controller.platform($event.value)"></uv-toggle-group>
+        <us-toggle-group [items]="state().platforms" [value]="state().value" (valueChange)="controller.platform($event.value)"></us-toggle-group>
       </div>
-      <uv-shortcut-list placeholder="Search shortcuts" [groups]="state().groups"></uv-shortcut-list>
+      <us-shortcut-list placeholder="Search shortcuts" [groups]="state().groups"></us-shortcut-list>
       <p data-slot="block-note">{{ state().count }}</p>
     </section>
   `,

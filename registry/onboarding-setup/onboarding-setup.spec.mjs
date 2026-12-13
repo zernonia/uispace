@@ -8,7 +8,7 @@ export default defineComponent({
   slug: 'onboarding-setup',
   block: 'Onboarding',
   description: 'Onboarding: a ring of how far setup has got and what comes next, beside the checklist.',
-  controller: { create: 'createOnboardingSetup', from: '@uiverse/core/blocks/onboarding-setup', types: ['OnboardingTask'] },
+  controller: { create: 'createOnboardingSetup', from: '@uispace/core/blocks/onboarding-setup', types: ['OnboardingTask'] },
   props: [
     { name: 'heading', type: 'string', sync: 'setHeading', optional: true },
     { name: 'subheading', type: 'string', sync: 'setSubheading', optional: true },

@@ -2,7 +2,7 @@
   // Generated from registry/badge/badge.spec.mjs: edit the spec, then run `pnpm generate`.
   // A small label for status, counts and tags.
   import { onMount, untrack, type Snippet } from 'svelte'
-  import { createBadge, type BadgeVariant } from '@uiverse/core/badge'
+  import { createBadge, type BadgeVariant } from '@uispace/core/badge'
 
   let { variant, children }: {
     variant?: BadgeVariant

@@ -6,9 +6,9 @@ import { megaMenus } from '../items'
 export function mount(root: HTMLElement) {
   defineNavbarMega()
 
-  const el = document.createElement('uv-navbar-mega') as NavbarMegaElement
+  const el = document.createElement('us-navbar-mega') as NavbarMegaElement
   const apply = () => {
-    el.brand = 'uiverse'
+    el.brand = 'uispace'
     el.menus = megaMenus
     el.links = ['Pricing', 'Blog']
     el.cta = 'Get started'

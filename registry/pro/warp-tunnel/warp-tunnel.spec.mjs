@@ -4,7 +4,7 @@ export default defineComponent({
   name: 'WarpTunnel',
   slug: 'warp-tunnel',
   description: 'A ribbed tunnel of light rushing toward the viewer; the pointer bends it, holding goes to warp.',
-  controller: { create: 'createWarpTunnel', from: '@uiverse/pro/warp-tunnel', types: [] },
+  controller: { create: 'createWarpTunnel', from: '@uispace/pro/warp-tunnel', types: [] },
   props: [
     // Up to three CSS colours; default the theme's primary and two partners.
     { name: 'colors', type: 'string[]', sync: 'setColors', optional: true },

@@ -1,8 +1,8 @@
 // Generated from registry/toc/toc.spec.mjs: edit the spec, then run `pnpm generate`.
 // A table of contents that follows your scroll: the current section lights up and a pill slides behind it.
-// <uv-toc>: set `items` as properties, listen for "navigate" (the event's detail); children fill the content.
-import { createToc, type TocEntry } from '@uiverse/core/toc'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-toc>: set `items` as properties, listen for "navigate" (the event's detail); children fill the content.
+import { createToc, type TocEntry } from '@uispace/core/toc'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 
 export class TocElement extends HTMLElement {
 
@@ -99,6 +99,6 @@ export class TocElement extends HTMLElement {
   }
 }
 
-export function defineToc(tag = 'uv-toc') {
+export function defineToc(tag = 'us-toc') {
   if (!customElements.get(tag)) customElements.define(tag, TocElement)
 }

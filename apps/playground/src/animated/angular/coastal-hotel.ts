@@ -17,19 +17,19 @@ import { footer, nav, reviews, rooms, stays, ways, themeStyle } from '../templat
   imports: [Navbar, HeroCentered, FeaturesAlternating, EventsList, ReviewsSummary, ContactSplit, FooterNewsletter, Lighthouse, WaveLines],
   template: `
     <div data-slot="template-page">
-      <main data-template="coastal-hotel" data-uv-scheme="dark" [attr.style]="themeStyle">
-        <div data-slot="template-section"><uv-navbar [brand]="'Beacon House'" [links]="nav" [value]="'rooms'" [cta]="'Book a stay'"></uv-navbar></div>
+      <main data-template="coastal-hotel" data-us-scheme="dark" [attr.style]="themeStyle">
+        <div data-slot="template-section"><us-navbar [brand]="'Beacon House'" [links]="nav" [value]="'rooms'" [cta]="'Book a stay'"></us-navbar></div>
         <div data-slot="template-section" data-backdrop="lighthouse">
-          <uv-lighthouse [speed]="0.5"></uv-lighthouse>
-          <uv-hero-centered [badge]="'Storm season, from £180 a night'" [title]="'Sleep where the keepers slept'" [subtitle]="'Six rooms in the old keepers’ cottages, a hundred metres from a working lighthouse at the end of Cornwall.'" [primary]="'Book a stay'" [secondary]="'See the rooms'"></uv-hero-centered>
+          <us-lighthouse [speed]="0.5"></us-lighthouse>
+          <us-hero-centered [badge]="'Storm season, from £180 a night'" [title]="'Sleep where the keepers slept'" [subtitle]="'Six rooms in the old keepers’ cottages, a hundred metres from a working lighthouse at the end of Cornwall.'" [primary]="'Book a stay'" [secondary]="'See the rooms'"></us-hero-centered>
         </div>
-        <div data-slot="template-section"><uv-features-alternating [heading]="'Rooms and the long table'" [items]="rooms"></uv-features-alternating></div>
-        <div data-slot="template-section"><uv-events-list [heading]="'Stays to book'" [subheading]="'Small, seasonal and slightly wild.'" [events]="stays"></uv-events-list></div>
-        <div data-slot="template-section"><uv-reviews-summary [reviews]="reviews" [heading]="'From the guest book'"></uv-reviews-summary></div>
-        <div data-slot="template-section"><uv-contact-split [heading]="'Ask us anything'" [subheading]="'Dogs, dietary needs, the road in: we reply the same day.'" [ways]="ways" [city]="'Penwith'" [topics]="['A stay', 'Dinner', 'Exclusive hire', 'Something else']"></uv-contact-split></div>
+        <div data-slot="template-section"><us-features-alternating [heading]="'Rooms and the long table'" [items]="rooms"></us-features-alternating></div>
+        <div data-slot="template-section"><us-events-list [heading]="'Stays to book'" [subheading]="'Small, seasonal and slightly wild.'" [events]="stays"></us-events-list></div>
+        <div data-slot="template-section"><us-reviews-summary [reviews]="reviews" [heading]="'From the guest book'"></us-reviews-summary></div>
+        <div data-slot="template-section"><us-contact-split [heading]="'Ask us anything'" [subheading]="'Dogs, dietary needs, the road in: we reply the same day.'" [ways]="ways" [city]="'Penwith'" [topics]="['A stay', 'Dinner', 'Exclusive hire', 'Something else']"></us-contact-split></div>
         <div data-slot="template-section" data-backdrop="wave-lines">
-          <uv-wave-lines></uv-wave-lines>
-          <uv-footer-newsletter [brand]="'Beacon House'" [tagline]="'Six rooms by the light.'" [columns]="footer" [note]="'Penwith Point, Cornwall'"></uv-footer-newsletter>
+          <us-wave-lines></us-wave-lines>
+          <us-footer-newsletter [brand]="'Beacon House'" [tagline]="'Six rooms by the light.'" [columns]="footer" [note]="'Penwith Point, Cornwall'"></us-footer-newsletter>
         </div>
       </main>
     </div>

@@ -4,7 +4,7 @@ export default defineComponent({
   name: 'Kbd',
   slug: 'kbd',
   description: 'A keyboard shortcut as keycaps ("mod+k" shows ⌘ K on a Mac); the keys press down when it is typed.',
-  controller: { create: 'createKbd', from: '@uiverse/core/kbd', types: [] },
+  controller: { create: 'createKbd', from: '@uispace/core/kbd', types: [] },
   props: [{ name: 'keys', type: 'string[] | string', sync: 'setKeys' }],
   events: [],
   slots: [],

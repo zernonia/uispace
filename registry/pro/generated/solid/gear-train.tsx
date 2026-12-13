@@ -2,7 +2,7 @@
 // Brass and steel gears meshing on a dark plate, each turning at the speed its teeth demand; the pointer drives them and a click reverses the train.
 import { createEffect, createSignal, onSettled } from 'solid-js'
 import type { JSX } from '@solidjs/web'
-import { createGearTrain } from '@uiverse/pro/gear-train'
+import { createGearTrain } from '@uispace/pro/gear-train'
 
 export interface GearTrainProps {
   colors?: string[]

@@ -1,8 +1,8 @@
 // Generated from registry/dashboard-orders/dashboard-orders.spec.mjs: edit the spec, then run `pnpm generate`.
 // Recent orders: status tabs with counts, sortable totals and dates, and rows that open in place to show what was bought, with a refund.
-// <uv-dashboard-orders>: set `heading`, `orders`, `currency` as properties, listen for "refund" (the event's detail).
-import { createDashboardOrders, type Order } from '@uiverse/core/blocks/dashboard-orders'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-dashboard-orders>: set `heading`, `orders`, `currency` as properties, listen for "refund" (the event's detail).
+import { createDashboardOrders, type Order } from '@uispace/core/blocks/dashboard-orders'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 
 export class DashboardOrdersElement extends HTMLElement {
 
@@ -290,6 +290,6 @@ export class DashboardOrdersElement extends HTMLElement {
   }
 }
 
-export function defineDashboardOrders(tag = 'uv-dashboard-orders') {
+export function defineDashboardOrders(tag = 'us-dashboard-orders') {
   if (!customElements.get(tag)) customElements.define(tag, DashboardOrdersElement)
 }

@@ -15,7 +15,7 @@
 </script>
 
 <div data-slot="template-page">
-  <main data-template="planetarium" data-uv-scheme="dark" style={themeStyle}>
+  <main data-template="planetarium" data-us-scheme="dark" style={themeStyle}>
     <div data-slot="template-section"><Navbar brand={'Orrery'} links={nav} value={'shows'} cta={'Book tickets'} /></div>
     <div data-slot="template-section" data-backdrop="orrery">
       <Orrery speed={0.5} />

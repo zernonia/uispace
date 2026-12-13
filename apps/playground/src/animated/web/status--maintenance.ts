@@ -5,7 +5,7 @@ import { cycle, statuses } from '../items'
 export function mount(root: HTMLElement) {
   defineStatus()
   let status = 'maintenance'
-  const el = document.createElement('uv-status') as StatusElement
+  const el = document.createElement('us-status') as StatusElement
   const apply = () => {
     el.status = status
   }

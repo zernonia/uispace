@@ -2,7 +2,7 @@
 // Generated from registry/spotlight/spotlight.spec.mjs: edit the spec, then run `pnpm generate`.
 // A grid of cards a soft light follows across, lighting borders and surfaces as it passes.
 import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
-import { createSpotlight, type SpotlightItem } from '@uiverse/core/spotlight'
+import { createSpotlight, type SpotlightItem } from '@uispace/core/spotlight'
 
 const props = defineProps<{ items: SpotlightItem[] }>()
 

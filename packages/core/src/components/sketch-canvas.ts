@@ -16,7 +16,7 @@ type Options = {
   onChange?: (e: { strokes: SketchStroke[] }) => void
 }
 
-const COLORS = ['var(--ui-foreground)', 'var(--uv-chart-1)', 'var(--uv-chart-3)', 'var(--uv-chart-2)', 'var(--uv-chart-5)', 'var(--uv-chart-4)']
+const COLORS = ['var(--ui-foreground)', 'var(--us-chart-1)', 'var(--us-chart-3)', 'var(--us-chart-2)', 'var(--us-chart-5)', 'var(--us-chart-4)']
 const SIZES = [2, 4, 8, 14]
 
 /** A smooth path through the points: quadratic curves through each pair's midpoint. */

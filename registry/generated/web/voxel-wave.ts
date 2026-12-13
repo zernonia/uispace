@@ -1,8 +1,8 @@
 // Generated from registry/voxel-wave/voxel-wave.spec.mjs: edit the spec, then run `pnpm generate`.
 // A field of little cubes rising and falling in a wave; cubes jump under the pointer and a click rolls a ripple outward.
-// <uv-voxel-wave>: set `colors`, `speed` as properties, listen for  (the event's detail); children fill the content.
-import { createVoxelWave } from '@uiverse/scenes/voxel-wave'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-voxel-wave>: set `colors`, `speed` as properties, listen for  (the event's detail); children fill the content.
+import { createVoxelWave } from '@uispace/scenes/voxel-wave'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 
 export class VoxelWaveElement extends HTMLElement {
 
@@ -73,6 +73,6 @@ export class VoxelWaveElement extends HTMLElement {
   }
 }
 
-export function defineVoxelWave(tag = 'uv-voxel-wave') {
+export function defineVoxelWave(tag = 'us-voxel-wave') {
   if (!customElements.get(tag)) customElements.define(tag, VoxelWaveElement)
 }

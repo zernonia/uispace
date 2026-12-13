@@ -1,8 +1,8 @@
 // Generated from registry/theme-toggle/theme-toggle.spec.mjs: edit the spec, then run `pnpm generate`.
 // A sun that turns into a moon: rays tuck in and a bite slides across.
-// <uv-theme-toggle>: set `dark` as properties, listen for "change" (the event's detail).
-import { createThemeToggle } from '@uiverse/core/theme-toggle'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-theme-toggle>: set `dark` as properties, listen for "change" (the event's detail).
+import { createThemeToggle } from '@uispace/core/theme-toggle'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 
 export class ThemeToggleElement extends HTMLElement {
 
@@ -55,6 +55,6 @@ export class ThemeToggleElement extends HTMLElement {
   }
 }
 
-export function defineThemeToggle(tag = 'uv-theme-toggle') {
+export function defineThemeToggle(tag = 'us-theme-toggle') {
   if (!customElements.get(tag)) customElements.define(tag, ThemeToggleElement)
 }

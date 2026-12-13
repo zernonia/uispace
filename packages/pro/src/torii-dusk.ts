@@ -2,8 +2,8 @@
 // paper lanterns floating past and the moon rising behind. The pointer swings the view around
 // the gate; a click lights the lanterns brighter.
 import { Mesh, BoxGeometry, CylinderGeometry, Group, PlaneGeometry, InstancedMesh, Object3D, SphereGeometry } from 'three'
-import { threeEffect, type ThreeEffectOptions } from '@uiverse/scenes/three/effect'
-import { shade, backdrop, surface } from '@uiverse/scenes/three/shade'
+import { threeEffect, type ThreeEffectOptions } from '@uispace/scenes/three/effect'
+import { shade, backdrop, surface } from '@uispace/scenes/three/shade'
 
 const SKY = /* glsl */ `
 varying vec2 vUv;

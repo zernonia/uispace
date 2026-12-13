@@ -2,7 +2,7 @@
 // Generated from registry/launch-countdown/launch-countdown.spec.mjs: edit the spec, then run `pnpm generate`.
 // A launch countdown: a flip clock to the date, the people waiting, and an email form that adds you.
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
-import { createLaunchCountdown, type Avatar } from '@uiverse/core/blocks/launch-countdown'
+import { createLaunchCountdown, type Avatar } from '@uispace/core/blocks/launch-countdown'
 import { FlipClock } from './flip-clock'
 import { AvatarStack } from './avatar-stack'
 

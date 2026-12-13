@@ -34,7 +34,7 @@ export function createBrushAreaChart(options: Options) {
   let fmt = formatter(options.format)
   let opts = options
   const hidden = new Set<string>()
-  const uid = chartId('uv-brush')
+  const uid = chartId('us-brush')
   let last = () => Math.max(1, data.length - 1)
   let win: [number, number] = options.range ? [options.range[0], options.range[1]] : [0, last()]
   let active = -1

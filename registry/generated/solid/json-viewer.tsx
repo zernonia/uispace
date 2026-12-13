@@ -2,7 +2,7 @@
 // A JSON tree whose objects and arrays fold and unfold with a turning caret, values coloured by type and folded nodes previewing their size.
 import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
 import type { JSX } from '@solidjs/web'
-import { createJsonViewer } from '@uiverse/core/json-viewer'
+import { createJsonViewer } from '@uispace/core/json-viewer'
 
 export interface JsonViewerProps {
   data: unknown

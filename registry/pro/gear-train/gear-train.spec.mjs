@@ -4,7 +4,7 @@ export default defineComponent({
   name: 'GearTrain',
   slug: 'gear-train',
   description: 'Brass and steel gears meshing on a dark plate, each turning at the speed its teeth demand; the pointer drives them and a click reverses the train.',
-  controller: { create: 'createGearTrain', from: '@uiverse/pro/gear-train', types: [] },
+  controller: { create: 'createGearTrain', from: '@uispace/pro/gear-train', types: [] },
   props: [
     // Up to three CSS colours; default the theme's primary and two partners.
     { name: 'colors', type: 'string[]', sync: 'setColors', optional: true },

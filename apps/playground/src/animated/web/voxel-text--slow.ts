@@ -4,9 +4,9 @@ import { defineVoxelText, type VoxelTextElement } from '@registry-pro/web/voxel-
 export function mount(root: HTMLElement) {
   defineVoxelText()
 
-  const el = document.createElement('uv-voxel-text') as VoxelTextElement
+  const el = document.createElement('us-voxel-text') as VoxelTextElement
   const apply = () => {
-    el.text = 'uiverse'
+    el.text = 'uispace'
     el.speed = 0.3
   }
   apply()

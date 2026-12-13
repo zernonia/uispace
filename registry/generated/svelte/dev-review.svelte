@@ -2,7 +2,7 @@
   // Generated from registry/dev-review/dev-review.spec.mjs: edit the spec, then run `pnpm generate`.
   // A code review: the diff, the commits in the change, and Approve or Request changes.
   import { onMount, untrack } from 'svelte'
-  import { createDevReview, type Commit } from '@uiverse/core/blocks/dev-review'
+  import { createDevReview, type Commit } from '@uispace/core/blocks/dev-review'
   import DiffViewer from './diff-viewer.svelte'
   import CommitList from './commit-list.svelte'
 

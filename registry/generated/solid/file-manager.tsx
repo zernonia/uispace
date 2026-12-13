@@ -2,7 +2,7 @@
 // A file manager: the tree, details of the file picked, and an upload area whose files join an Uploads folder.
 import { createEffect, createSignal, onSettled, Show } from 'solid-js'
 import type { JSX } from '@solidjs/web'
-import { createFileManager, type FileNode } from '@uiverse/core/blocks/file-manager'
+import { createFileManager, type FileNode } from '@uispace/core/blocks/file-manager'
 import { FileTree } from './file-tree'
 import { DataList } from './data-list'
 import { FileUpload } from './file-upload'

@@ -4,7 +4,7 @@ export default defineComponent({
   name: 'ThemeToggle',
   slug: 'theme-toggle',
   description: 'A sun that turns into a moon: rays tuck in and a bite slides across.',
-  controller: { create: 'createThemeToggle', from: '@uiverse/core/theme-toggle', types: [] },
+  controller: { create: 'createThemeToggle', from: '@uispace/core/theme-toggle', types: [] },
   props: [{ name: 'dark', type: 'boolean', sync: 'setDark', optional: true }],
   events: [{ name: 'change', type: '{ dark: boolean }', option: 'onChange' }],
   slots: [],

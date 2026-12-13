@@ -2,7 +2,7 @@
 // Places on a world map joined by arcs as thick as their flow, each with a light running along it: pointing at a place lights its routes and totals them, pointing at an arc shows its value.
 import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
 import type { JSX } from '@solidjs/web'
-import { createFlowMap, type MapPoint, type MapFlow, type GeoInput, type MapProjection } from '@uiverse/core/flow-map'
+import { createFlowMap, type MapPoint, type MapFlow, type GeoInput, type MapProjection } from '@uispace/core/flow-map'
 
 export interface FlowMapProps {
   geo: GeoInput

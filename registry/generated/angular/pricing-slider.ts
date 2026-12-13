@@ -3,10 +3,10 @@
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { createPricingSlider, type PriceStop } from '@uiverse/core/blocks/pricing-slider'
+import { createPricingSlider, type PriceStop } from '@uispace/core/blocks/pricing-slider'
 
 @Component({
-  selector: 'uv-pricing-slider',
+  selector: 'us-pricing-slider',
   imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `

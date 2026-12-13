@@ -6,7 +6,7 @@ import { RainGlass } from '@registry-pro/angular/rain-glass'
   selector: 'demo-rain-glass--colors',
   imports: [RainGlass],
   template: `
-    <uv-rain-glass [colors]="['#22d3ee', '#a78bfa', '#f472b6']"><strong class="pro-label">Wipe the glass</strong></uv-rain-glass>
+    <us-rain-glass [colors]="['#22d3ee', '#a78bfa', '#f472b6']"><strong class="pro-label">Wipe the glass</strong></us-rain-glass>
   `,
 })
 export class Example {

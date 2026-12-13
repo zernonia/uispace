@@ -3,13 +3,13 @@
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { createActivityRings, type RingDay } from '@uiverse/core/blocks/activity-rings'
+import { createActivityRings, type RingDay } from '@uispace/core/blocks/activity-rings'
 import { PillTabs } from './pill-tabs'
 import { RadialBarChart } from './radial-bar-chart'
 import { Sparkline } from './sparkline'
 
 @Component({
-  selector: 'uv-activity-rings',
+  selector: 'us-activity-rings',
   imports: [NgTemplateOutlet, PillTabs, RadialBarChart, Sparkline],
   host: { style: 'display: contents' },
   template: `
@@ -20,17 +20,17 @@ import { Sparkline } from './sparkline'
           <p>{{ state().subheading }}</p>
         </header>
       }
-      <uv-pill-tabs [items]="state().tabs" [value]="state().dayId" (change)="controller.pick($event.item.id)"></uv-pill-tabs>
+      <us-pill-tabs [items]="state().tabs" [value]="state().dayId" (change)="controller.pick($event.item.id)"></us-pill-tabs>
       <div data-slot="activity-rings-grid">
         <article data-slot="block-panel" data-panel="rings">
           <header data-slot="block-panel-head"><h3>Today</h3></header>
-          <uv-radial-bar-chart [data]="state().rings" [label]="state().closed"></uv-radial-bar-chart>
+          <us-radial-bar-chart [data]="state().rings" [label]="state().closed"></us-radial-bar-chart>
         </article>
         <ul data-slot="activity-rings-trends">
           @for (t of state().trends; track t.id) {
             <li>
               <div><b>{{ t.label }}</b><small>{{ t.text }}</small></div>
-              <uv-sparkline [data]="t.data" [label]="t.label"></uv-sparkline>
+              <us-sparkline [data]="t.data" [label]="t.label"></us-sparkline>
             </li>
           }
         </ul>

@@ -4,7 +4,7 @@ export default defineComponent({
   name: 'NotificationList',
   slug: 'notification-list',
   description: 'Notifications with unread dots that shrink away as they are read, one at a time or all at once, and items that fold out when dismissed.',
-  controller: { create: 'createNotificationList', from: '@uiverse/core/notification-list', types: ['Notice'] },
+  controller: { create: 'createNotificationList', from: '@uispace/core/notification-list', types: ['Notice'] },
   props: [
     { name: 'items', type: 'Notice[]', sync: 'setItems' },
     { name: 'heading', type: 'string', sync: 'setHeading', optional: true },

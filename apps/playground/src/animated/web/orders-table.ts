@@ -5,7 +5,7 @@ import { orderRows } from '../items'
 export function mount(root: HTMLElement) {
   defineOrdersTable()
 
-  const el = document.createElement('uv-orders-table') as OrdersTableElement
+  const el = document.createElement('us-orders-table') as OrdersTableElement
   const apply = () => {
     el.heading = 'Orders'
     el.subheading = 'Search, filter, sort.'

@@ -8,7 +8,7 @@ import { navLinks } from '../items'
   selector: 'demo-navbar',
   imports: [Navbar],
   template: `
-    <uv-navbar [brand]="'Northwind'" [links]="navLinks" [value]="'product'" [cta]="'Get started'" (navigate)="onNavigate($event)"></uv-navbar>
+    <us-navbar [brand]="'Northwind'" [links]="navLinks" [value]="'product'" [cta]="'Get started'" (navigate)="onNavigate($event)"></us-navbar>
   `,
 })
 export class Example {

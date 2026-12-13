@@ -99,26 +99,26 @@ export function createRouteMap(options: Options) {
 
   const paint = (map: MapLibre) => {
     const host = map.getContainer()
-    const tint = themeColor(host, '--uv-map-tint', '#2f80ed')
-    const other = themeColor(host, '--uv-map-route-alt', '#9aa4b2')
-    const casing = themeColor(host, '--uv-map-casing', '#ffffff')
-    const done = themeColor(host, '--uv-map-route-done', '#9aa4b2')
+    const tint = themeColor(host, '--us-map-tint', '#2f80ed')
+    const other = themeColor(host, '--us-map-route-alt', '#9aa4b2')
+    const casing = themeColor(host, '--us-map-casing', '#ffffff')
+    const done = themeColor(host, '--us-map-route-done', '#9aa4b2')
     const alt = routes.filter((r) => r.id !== selected)
-    setSource(map, 'uv-route-alt', { type: 'FeatureCollection', features: alt.map((r) => ({ type: 'Feature', properties: { id: r.id }, geometry: { type: 'LineString', coordinates: r.coords } })) })
-    setSource(map, 'uv-route', { type: 'Feature', properties: {}, geometry: { type: 'LineString', coordinates: route()?.coords ?? [] } })
-    setSource(map, 'uv-route-done', { type: 'Feature', properties: {}, geometry: { type: 'LineString', coordinates: at(progress).done } })
+    setSource(map, 'us-route-alt', { type: 'FeatureCollection', features: alt.map((r) => ({ type: 'Feature', properties: { id: r.id }, geometry: { type: 'LineString', coordinates: r.coords } })) })
+    setSource(map, 'us-route', { type: 'Feature', properties: {}, geometry: { type: 'LineString', coordinates: route()?.coords ?? [] } })
+    setSource(map, 'us-route-done', { type: 'Feature', properties: {}, geometry: { type: 'LineString', coordinates: at(progress).done } })
     const round = { 'line-join': 'round', 'line-cap': 'round' }
-    setLayer(map, { id: 'uv-route-alt-casing', type: 'line', source: 'uv-route-alt', layout: round, paint: { 'line-color': casing, 'line-width': 9 } })
-    setLayer(map, { id: 'uv-route-alt', type: 'line', source: 'uv-route-alt', layout: round, paint: { 'line-color': other, 'line-width': 5 } })
-    setLayer(map, { id: 'uv-route-casing', type: 'line', source: 'uv-route', layout: round, paint: { 'line-color': casing, 'line-width': 10 } })
-    setLayer(map, { id: 'uv-route', type: 'line', source: 'uv-route', layout: round, paint: { 'line-color': tint, 'line-width': 6 } })
-    setLayer(map, { id: 'uv-route-done', type: 'line', source: 'uv-route-done', layout: round, paint: { 'line-color': done, 'line-width': 6 } })
+    setLayer(map, { id: 'us-route-alt-casing', type: 'line', source: 'us-route-alt', layout: round, paint: { 'line-color': casing, 'line-width': 9 } })
+    setLayer(map, { id: 'us-route-alt', type: 'line', source: 'us-route-alt', layout: round, paint: { 'line-color': other, 'line-width': 5 } })
+    setLayer(map, { id: 'us-route-casing', type: 'line', source: 'us-route', layout: round, paint: { 'line-color': casing, 'line-width': 10 } })
+    setLayer(map, { id: 'us-route', type: 'line', source: 'us-route', layout: round, paint: { 'line-color': tint, 'line-width': 6 } })
+    setLayer(map, { id: 'us-route-done', type: 'line', source: 'us-route-done', layout: round, paint: { 'line-color': done, 'line-width': 6 } })
   }
   const move = () => {
     const map = view?.map
-    if (!map || !map.getSource('uv-route-done')) return
+    if (!map || !map.getSource('us-route-done')) return
     const { p, heading, done } = at(progress)
-    ;(map.getSource('uv-route-done') as unknown as { setData(d: unknown): void }).setData({ type: 'Feature', properties: {}, geometry: { type: 'LineString', coordinates: done } })
+    ;(map.getSource('us-route-done') as unknown as { setData(d: unknown): void }).setData({ type: 'Feature', properties: {}, geometry: { type: 'LineString', coordinates: done } })
     vehicle?.setLngLat(p)
     vehicle?.getElement().style.setProperty('--heading', `${heading - map.getBearing()}deg`)
   }
@@ -180,12 +180,12 @@ export function createRouteMap(options: Options) {
         fitRoute(false)
         refresh()
       })
-      map.on('click', 'uv-route-alt', (e) => {
+      map.on('click', 'us-route-alt', (e) => {
         const id = (e.features?.[0]?.properties as { id?: string } | undefined)?.id
         if (id) api.select(id)
       })
-      map.on('mouseenter', 'uv-route-alt', () => (map.getCanvas().style.cursor = 'pointer'))
-      map.on('mouseleave', 'uv-route-alt', () => (map.getCanvas().style.cursor = ''))
+      map.on('mouseenter', 'us-route-alt', () => (map.getCanvas().style.cursor = 'pointer'))
+      map.on('mouseleave', 'us-route-alt', () => (map.getCanvas().style.cursor = ''))
     },
     /** Chooses the route with this id (the trip starts over). */
     select(id: string) {

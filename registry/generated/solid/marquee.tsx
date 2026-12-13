@@ -2,7 +2,7 @@
 // An endless row that drifts sideways and eases to a crawl while hovered.
 import { createEffect, createSignal, For, onSettled } from 'solid-js'
 import type { JSX } from '@solidjs/web'
-import { createMarquee } from '@uiverse/core/marquee'
+import { createMarquee } from '@uispace/core/marquee'
 
 export interface MarqueeProps {
   items: string[]

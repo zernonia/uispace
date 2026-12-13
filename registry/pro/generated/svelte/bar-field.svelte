@@ -2,7 +2,7 @@
   // Generated from registry/pro/bar-field/bar-field.spec.mjs: edit the spec, then run `pnpm generate`.
   // A city of glowing bars rising and falling in waves; bars swell under the pointer, holding makes them jump.
   import { onMount, untrack, type Snippet } from 'svelte'
-  import { createBarField } from '@uiverse/pro/bar-field'
+  import { createBarField } from '@uispace/pro/bar-field'
 
   let { colors, speed, children }: {
     colors?: string[]

@@ -2,7 +2,7 @@
 // A wall of reviews in staggered columns, each with its stars; a button brings in the rest, rising into place one by one.
 import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
 import type { JSX } from '@solidjs/web'
-import { createTestimonialsGrid, type Review } from '@uiverse/core/blocks/testimonials-grid'
+import { createTestimonialsGrid, type Review } from '@uispace/core/blocks/testimonials-grid'
 
 export interface TestimonialsGridProps {
   title: string

@@ -1,8 +1,8 @@
 // Generated from registry/ai-chat/ai-chat.spec.mjs: edit the spec, then run `pnpm generate`.
 // An assistant chat: send a message and it answers after a moment of typing, with its sources listed beside the conversation.
-// <uv-ai-chat>: set `heading`, `subheading`, `messages`, `replies`, `sources` as properties, listen for "send" (the event's detail).
-import { createAiChat, type ChatMessage, type Source } from '@uiverse/core/blocks/ai-chat'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-ai-chat>: set `heading`, `subheading`, `messages`, `replies`, `sources` as properties, listen for "send" (the event's detail).
+import { createAiChat, type ChatMessage, type Source } from '@uispace/core/blocks/ai-chat'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 import { defineChat } from './chat'
 import { defineSources } from './sources'
 
@@ -87,7 +87,7 @@ export class AiChatElement extends HTMLElement {
     n0.append(n1)
     const n7 = document.createElement('div')
     n7.setAttribute('data-slot', "ai-chat-grid")
-    const n8 = document.createElement('uv-chat') as any
+    const n8 = document.createElement('us-chat') as any
     n8.addEventListener('send', (ev: Event) => { const $event = (ev as CustomEvent).detail; controller.send($event.text) })
     n7.append(n8)
     const n9 = document.createElement('article')
@@ -105,7 +105,7 @@ export class AiChatElement extends HTMLElement {
     n13.append(n14)
     n10.append(n13)
     n9.append(n10)
-    const n15 = document.createElement('uv-sources') as any
+    const n15 = document.createElement('us-sources') as any
     n9.append(n15)
     n7.append(n9)
     n0.append(n7)
@@ -132,6 +132,6 @@ export class AiChatElement extends HTMLElement {
   }
 }
 
-export function defineAiChat(tag = 'uv-ai-chat') {
+export function defineAiChat(tag = 'us-ai-chat') {
   if (!customElements.get(tag)) customElements.define(tag, AiChatElement)
 }

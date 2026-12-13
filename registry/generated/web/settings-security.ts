@@ -1,8 +1,8 @@
 // Generated from registry/settings-security/settings-security.spec.mjs: edit the spec, then run `pnpm generate`.
 // Security settings: a new password (Save waits for a strong one), an authenticator QR code and sign-in preferences.
-// <uv-settings-security>: set `heading`, `subheading`, `groups`, `issuer`, `account` as properties, listen for "save" (the event's detail).
-import { createSettingsSecurity, type SettingsGroup } from '@uiverse/core/blocks/settings-security'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-settings-security>: set `heading`, `subheading`, `groups`, `issuer`, `account` as properties, listen for "save" (the event's detail).
+import { createSettingsSecurity, type SettingsGroup } from '@uispace/core/blocks/settings-security'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 import { definePasswordStrength } from './password-strength'
 import { defineQrCode } from './qr-code'
 import { defineSettingsList } from './settings-list'
@@ -91,7 +91,7 @@ export class SettingsSecurityElement extends HTMLElement {
     n7.setAttribute('data-slot', "settings-security-grid")
     const n8 = document.createElement('div')
     n8.setAttribute('data-slot', "settings-security-password")
-    const n9 = document.createElement('uv-password-strength') as any
+    const n9 = document.createElement('us-password-strength') as any
     n9.label = "New password"
     n9.addEventListener('score', (ev: Event) => { const $event = (ev as CustomEvent).detail; controller.score($event.score, $event.strong) })
     n8.append(n9)
@@ -120,7 +120,7 @@ export class SettingsSecurityElement extends HTMLElement {
     n17.append(n18)
     n16.append(n17)
     n15.append(n16)
-    const n19 = document.createElement('uv-qr-code') as any
+    const n19 = document.createElement('us-qr-code') as any
     n19.label = "Scan to add the account"
     n15.append(n19)
     const n20 = document.createElement('p')
@@ -129,7 +129,7 @@ export class SettingsSecurityElement extends HTMLElement {
     n20.append(n21)
     n15.append(n20)
     n7.append(n15)
-    const n22 = document.createElement('uv-settings-list') as any
+    const n22 = document.createElement('us-settings-list') as any
     n7.append(n22)
     n0.append(n7)
     const update = () => {
@@ -157,6 +157,6 @@ export class SettingsSecurityElement extends HTMLElement {
   }
 }
 
-export function defineSettingsSecurity(tag = 'uv-settings-security') {
+export function defineSettingsSecurity(tag = 'us-settings-security') {
   if (!customElements.get(tag)) customElements.define(tag, SettingsSecurityElement)
 }

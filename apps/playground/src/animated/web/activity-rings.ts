@@ -6,7 +6,7 @@ import { ringDays } from '../items'
 export function mount(root: HTMLElement) {
   defineActivityRings()
 
-  const el = document.createElement('uv-activity-rings') as ActivityRingsElement
+  const el = document.createElement('us-activity-rings') as ActivityRingsElement
   const apply = () => {
     el.heading = 'Close your rings'
     el.subheading = 'Move, exercise, stand.'

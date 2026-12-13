@@ -2,7 +2,7 @@
 // Generated from registry/scramble-text/scramble-text.spec.mjs: edit the spec, then run `pnpm generate`.
 // Letters churn through random glyphs and settle into the text, on show, on change and on hover.
 import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
-import { createScrambleText } from '@uiverse/core/scramble-text'
+import { createScrambleText } from '@uispace/core/scramble-text'
 
 const props = defineProps<{ text: string }>()
 

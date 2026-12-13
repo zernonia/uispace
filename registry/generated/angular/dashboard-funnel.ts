@@ -3,12 +3,12 @@
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { createDashboardFunnel, type ChartDatum, type DonutDatum } from '@uiverse/core/blocks/dashboard-funnel'
+import { createDashboardFunnel, type ChartDatum, type DonutDatum } from '@uispace/core/blocks/dashboard-funnel'
 import { FunnelChart } from './funnel-chart'
 import { DonutChart } from './donut-chart'
 
 @Component({
-  selector: 'uv-dashboard-funnel',
+  selector: 'us-dashboard-funnel',
   imports: [NgTemplateOutlet, FunnelChart, DonutChart],
   host: { style: 'display: contents' },
   template: `
@@ -30,11 +30,11 @@ import { DonutChart } from './donut-chart'
       <div data-slot="dashboard-funnel-grid">
         <article data-slot="block-panel" data-panel="funnel">
           <header data-slot="block-panel-head"><h3>Funnel</h3></header>
-          <uv-funnel-chart [data]="state().steps"></uv-funnel-chart>
+          <us-funnel-chart [data]="state().steps"></us-funnel-chart>
         </article>
         <article data-slot="block-panel" data-panel="sources">
           <header data-slot="block-panel-head"><h3>Where they came from</h3></header>
-          <uv-donut-chart [data]="state().sources" [label]="state().sourcesLabel"></uv-donut-chart>
+          <us-donut-chart [data]="state().sources" [label]="state().sourcesLabel"></us-donut-chart>
         </article>
       </div>
     </section>

@@ -4,7 +4,7 @@ export default defineComponent({
   name: 'Tornado',
   slug: 'tornado',
   description: 'Thousands of specks spiralling up a twisting funnel whose foot follows the pointer; holding spins it into a storm.',
-  controller: { create: 'createTornado', from: '@uiverse/pro/tornado', types: [] },
+  controller: { create: 'createTornado', from: '@uispace/pro/tornado', types: [] },
   props: [
     // Up to three CSS colours; default the theme's primary and two partners.
     { name: 'colors', type: 'string[]', sync: 'setColors', optional: true },

@@ -4,7 +4,7 @@ export default defineComponent({
   name: 'HorizonSun',
   slug: 'horizon-sun',
   description: 'A low sun over still water at dusk, its reflection broken into ripples; the sun follows the pointer along the horizon and flares when held.',
-  controller: { create: 'createHorizonSun', from: '@uiverse/pro/horizon-sun', types: [] },
+  controller: { create: 'createHorizonSun', from: '@uispace/pro/horizon-sun', types: [] },
   props: [
     // Up to three CSS colours; default the theme's primary and two partners.
     { name: 'colors', type: 'string[]', sync: 'setColors', optional: true },

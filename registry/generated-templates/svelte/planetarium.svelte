@@ -1,19 +1,19 @@
 <script lang="ts">
   // Planetarium: Orrery, a city planetarium: a brass orrery turning behind the hero, tonight’s shows, the exhibits, the people under the dome, memberships compared and a countdown beside a ringed planet.
-  import Navbar from './components/uiverse/navbar.svelte'
-  import HeroCentered from './components/uiverse/hero-centered.svelte'
-  import EventsList from './components/uiverse/events-list.svelte'
-  import FeaturesAlternating from './components/uiverse/features-alternating.svelte'
-  import TeamGrid from './components/uiverse/team-grid.svelte'
-  import PricingCompare from './components/uiverse/pricing-compare.svelte'
-  import CtaCountdown from './components/uiverse/cta-countdown.svelte'
-  import FooterColumns from './components/uiverse/footer-columns.svelte'
-  import Orrery from './components/uiverse-pro/orrery.svelte'
-  import RingedPlanet from './components/uiverse-pro/ringed-planet.svelte'
+  import Navbar from './components/uispace/navbar.svelte'
+  import HeroCentered from './components/uispace/hero-centered.svelte'
+  import EventsList from './components/uispace/events-list.svelte'
+  import FeaturesAlternating from './components/uispace/features-alternating.svelte'
+  import TeamGrid from './components/uispace/team-grid.svelte'
+  import PricingCompare from './components/uispace/pricing-compare.svelte'
+  import CtaCountdown from './components/uispace/cta-countdown.svelte'
+  import FooterColumns from './components/uispace/footer-columns.svelte'
+  import Orrery from './components/uispace-pro/orrery.svelte'
+  import RingedPlanet from './components/uispace-pro/ringed-planet.svelte'
   import { compare, exhibits, footer, nav, shows, team, tiers, themeStyle } from './content'
 </script>
 
-<main data-template="planetarium" data-uv-scheme="dark" style={themeStyle}>
+<main data-template="planetarium" data-us-scheme="dark" style={themeStyle}>
   <div data-slot="template-section"><Navbar brand={'Orrery'} links={nav} value={'shows'} cta={'Book tickets'} /></div>
   <div data-slot="template-section" data-backdrop="orrery">
     <Orrery speed={0.5} />

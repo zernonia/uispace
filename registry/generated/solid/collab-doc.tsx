@@ -2,7 +2,7 @@
 // A shared document: rename it in place (it saves), see who is editing, react, and read the comments beside it.
 import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
 import type { JSX } from '@solidjs/web'
-import { createCollabDoc, type Avatar, type Reaction, type ThreadComment } from '@uiverse/core/blocks/collab-doc'
+import { createCollabDoc, type Avatar, type Reaction, type ThreadComment } from '@uispace/core/blocks/collab-doc'
 import { Editable } from './editable'
 import { Status } from './status'
 import { AvatarStack } from './avatar-stack'

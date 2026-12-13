@@ -1,8 +1,8 @@
 // Generated from registry/pro/god-rays/god-rays.spec.mjs: edit the spec, then run `pnpm generate`.
 // Shafts of light breaking through a drifting canopy with dust in the beams; the pointer moves the light.
-// <uv-god-rays>: set `colors`, `speed` as properties, listen for  (the event's detail); children fill the content.
-import { createGodRays } from '@uiverse/pro/god-rays'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-god-rays>: set `colors`, `speed` as properties, listen for  (the event's detail); children fill the content.
+import { createGodRays } from '@uispace/pro/god-rays'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 
 export class GodRaysElement extends HTMLElement {
 
@@ -73,6 +73,6 @@ export class GodRaysElement extends HTMLElement {
   }
 }
 
-export function defineGodRays(tag = 'uv-god-rays') {
+export function defineGodRays(tag = 'us-god-rays') {
   if (!customElements.get(tag)) customElements.define(tag, GodRaysElement)
 }

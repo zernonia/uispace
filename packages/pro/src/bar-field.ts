@@ -1,7 +1,7 @@
 // Bar field: a city of glowing bars rising and falling in waves, seen from above at an
 // angle. Bars swell under the pointer; holding down makes the whole field jump.
 import { InstancedMesh, BoxGeometry, Object3D, InstancedBufferAttribute, Raycaster, Plane, Vector2, Vector3 } from 'three'
-import { threeEffect, material, type ThreeEffectOptions } from '@uiverse/scenes/three/effect'
+import { threeEffect, material, type ThreeEffectOptions } from '@uispace/scenes/three/effect'
 
 const N = 26
 

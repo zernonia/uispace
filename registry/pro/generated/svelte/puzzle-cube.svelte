@@ -2,7 +2,7 @@
   // Generated from registry/pro/puzzle-cube/puzzle-cube.spec.mjs: edit the spec, then run `pnpm generate`.
   // A 3×3 twisty cube turning one layer at a time on its own; the pointer turns the cube and a click twists faster.
   import { onMount, untrack, type Snippet } from 'svelte'
-  import { createPuzzleCube } from '@uiverse/pro/puzzle-cube'
+  import { createPuzzleCube } from '@uispace/pro/puzzle-cube'
 
   let { colors, speed, children }: {
     colors?: string[]

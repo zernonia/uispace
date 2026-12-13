@@ -4,7 +4,7 @@ export default defineComponent({
   name: 'LogViewer',
   slug: 'log-viewer',
   description: 'A log viewer that follows new lines as they stream in until you scroll up, filtered by level and search with the matches marked.',
-  controller: { create: 'createLogViewer', from: '@uiverse/core/log-viewer', types: ['LogLine'] },
+  controller: { create: 'createLogViewer', from: '@uispace/core/log-viewer', types: ['LogLine'] },
   props: [
     { name: 'lines', type: 'LogLine[]', sync: 'setLines' },
     { name: 'heading', type: 'string', sync: 'setHeading', optional: true },
@@ -30,5 +30,5 @@ export default defineComponent({
     when('state.none', el('p', { 'data-slot': 'log-viewer-empty' }, ['No lines match.'])),
     when('state.paused', el('button', { type: 'button', 'data-slot': 'log-viewer-resume', '@click': 'controller.resume()' }, ['↓ Follow new lines'])),
   ]),
-  demo: { imports: ['logLines', 'moreLog'], state: { lines: 'logLines' }, props: { lines: 'lines', heading: "'build · uiverse-site'" }, controls: [{ label: 'Stream a line', set: ['lines', 'moreLog(lines)'] }] },
+  demo: { imports: ['logLines', 'moreLog'], state: { lines: 'logLines' }, props: { lines: 'lines', heading: "'build · uispace-site'" }, controls: [{ label: 'Stream a line', set: ['lines', 'moreLog(lines)'] }] },
 })

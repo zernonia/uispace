@@ -5,7 +5,7 @@ import { sunspotSeries, sunspots, sunspotRange, wholeNumber } from '../items'
 export function mount(root: HTMLElement) {
   defineBrushAreaChart()
 
-  const el = document.createElement('uv-brush-area-chart') as BrushAreaChartElement
+  const el = document.createElement('us-brush-area-chart') as BrushAreaChartElement
   const apply = () => {
     el.series = sunspotSeries
     el.data = sunspots

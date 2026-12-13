@@ -5,7 +5,7 @@ import { log } from '../../components/web/log'
 export function mount(root: HTMLElement) {
   defineAngleSlider()
 
-  const el = document.createElement('uv-angle-slider') as AngleSliderElement
+  const el = document.createElement('us-angle-slider') as AngleSliderElement
   const apply = () => {
     el.value = 45
     el.step = 1

@@ -5,7 +5,7 @@ import { comparePlans, compareRows } from '../items'
 export function mount(root: HTMLElement) {
   definePricingCompare()
 
-  const el = document.createElement('uv-pricing-compare') as PricingCompareElement
+  const el = document.createElement('us-pricing-compare') as PricingCompareElement
   const apply = () => {
     el.title = 'Compare plans'
     el.plans = comparePlans

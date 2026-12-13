@@ -1,8 +1,8 @@
 // Generated from registry/dashboard-deploys/dashboard-deploys.spec.mjs: edit the spec, then run `pnpm generate`.
 // Deploys: run the pipeline, see the commits going out, and watch the result land in the build log.
-// <uv-dashboard-deploys>: set `heading`, `subheading`, `stages`, `commits`, `lines`, `branch` as properties, listen for "finish" (the event's detail).
-import { createDashboardDeploys, type Stage, type Commit, type LogLine } from '@uiverse/core/blocks/dashboard-deploys'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-dashboard-deploys>: set `heading`, `subheading`, `stages`, `commits`, `lines`, `branch` as properties, listen for "finish" (the event's detail).
+import { createDashboardDeploys, type Stage, type Commit, type LogLine } from '@uispace/core/blocks/dashboard-deploys'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 import { defineDeployPipeline } from './deploy-pipeline'
 import { defineCommitList } from './commit-list'
 import { defineLogViewer } from './log-viewer'
@@ -104,12 +104,12 @@ export class DashboardDeploysElement extends HTMLElement {
     n0.append(n7)
     const n9 = document.createElement('div')
     n9.setAttribute('data-slot', "dashboard-deploys-grid")
-    const n10 = document.createElement('uv-deploy-pipeline') as any
+    const n10 = document.createElement('us-deploy-pipeline') as any
     n10.addEventListener('finish', (ev: Event) => { const $event = (ev as CustomEvent).detail; controller.finish($event.ok, $event.stage) })
     n9.append(n10)
-    const n11 = document.createElement('uv-commit-list') as any
+    const n11 = document.createElement('us-commit-list') as any
     n9.append(n11)
-    const n12 = document.createElement('uv-log-viewer') as any
+    const n12 = document.createElement('us-log-viewer') as any
     n12.heading = "production"
     n9.append(n12)
     n0.append(n9)
@@ -137,6 +137,6 @@ export class DashboardDeploysElement extends HTMLElement {
   }
 }
 
-export function defineDashboardDeploys(tag = 'uv-dashboard-deploys') {
+export function defineDashboardDeploys(tag = 'us-dashboard-deploys') {
   if (!customElements.get(tag)) customElements.define(tag, DashboardDeploysElement)
 }

@@ -4,7 +4,7 @@ export default defineComponent({
   name: 'InviteForm',
   slug: 'invite-form',
   description: 'Invite teammates: addresses become chips as you type (bad ones turn red and shake), pick a role, send, and the invites slide into the pending list.',
-  controller: { create: 'createInviteForm', from: '@uiverse/core/invite-form', types: [] },
+  controller: { create: 'createInviteForm', from: '@uispace/core/invite-form', types: [] },
   props: [
     { name: 'roles', type: "('admin' | 'member' | 'viewer')[]", sync: 'setRoles', optional: true },
     // Used for the placeholder, e.g. "name@acme.com".

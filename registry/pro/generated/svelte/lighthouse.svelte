@@ -2,7 +2,7 @@
   // Generated from registry/pro/lighthouse/lighthouse.spec.mjs: edit the spec, then run `pnpm generate`.
   // A striped lighthouse on a rock at night, its beam sweeping through sea spray over a rolling sea; the pointer turns the view and a click flashes the lamp.
   import { onMount, untrack, type Snippet } from 'svelte'
-  import { createLighthouse } from '@uiverse/pro/lighthouse'
+  import { createLighthouse } from '@uispace/pro/lighthouse'
 
   let { colors, speed, children }: {
     colors?: string[]

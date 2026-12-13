@@ -2,7 +2,7 @@
 // A checklist: ticks draw themselves and a line sweeps through finished items.
 import { createEffect, createSignal, For, onSettled } from 'solid-js'
 import type { JSX } from '@solidjs/web'
-import { createTodoCheck, type Todo } from '@uiverse/core/todo-check'
+import { createTodoCheck, type Todo } from '@uispace/core/todo-check'
 
 export interface TodoCheckProps {
   items: Todo[]

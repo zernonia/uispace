@@ -1,20 +1,20 @@
 <script setup lang="ts">
 // VPN: Warpline, a fast private VPN: a warp tunnel behind the hero, a comparison, live numbers, plans, answers and a download over a neon grid.
-import NavbarMega from './components/uiverse/navbar-mega.vue'
-import HeroCentered from './components/uiverse/hero-centered.vue'
-import FeaturesCompare from './components/uiverse/features-compare.vue'
-import StatsCards from './components/uiverse/stats-cards.vue'
-import PricingToggle from './components/uiverse/pricing-toggle.vue'
-import FaqSplit from './components/uiverse/faq-split.vue'
-import CtaDownload from './components/uiverse/cta-download.vue'
-import FooterColumns from './components/uiverse/footer-columns.vue'
-import WarpTunnel from './components/uiverse-pro/warp-tunnel.vue'
-import NeonGrid from './components/uiverse/neon-grid.vue'
+import NavbarMega from './components/uispace/navbar-mega.vue'
+import HeroCentered from './components/uispace/hero-centered.vue'
+import FeaturesCompare from './components/uispace/features-compare.vue'
+import StatsCards from './components/uispace/stats-cards.vue'
+import PricingToggle from './components/uispace/pricing-toggle.vue'
+import FaqSplit from './components/uispace/faq-split.vue'
+import CtaDownload from './components/uispace/cta-download.vue'
+import FooterColumns from './components/uispace/footer-columns.vue'
+import WarpTunnel from './components/uispace-pro/warp-tunnel.vue'
+import NeonGrid from './components/uispace/neon-grid.vue'
 import { cards, faqs, footer, menus, plans, platforms, versus, theme } from './content'
 </script>
 
 <template>
-  <main data-template="vpn" data-uv-scheme="dark" data-template-look="guides" :style="theme">
+  <main data-template="vpn" data-us-scheme="dark" data-template-look="guides" :style="theme">
     <div data-slot="template-section"><NavbarMega :brand="'Warpline'" :menus="menus" :links="['Pricing', 'Servers']" :cta="'Get Warpline'" /></div>
     <div data-slot="template-section" data-backdrop="warp-tunnel">
       <WarpTunnel :speed="0.6" />

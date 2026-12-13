@@ -1,8 +1,8 @@
 // Generated from registry/constellation/constellation.spec.mjs: edit the spec, then run `pnpm generate`.
 // Stars drifting in depth, linked by faint lines when close; stars near the pointer light up and a click sends a pulse.
-// <uv-constellation>: set `colors`, `speed` as properties, listen for  (the event's detail); children fill the content.
-import { createConstellation } from '@uiverse/scenes/constellation'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-constellation>: set `colors`, `speed` as properties, listen for  (the event's detail); children fill the content.
+import { createConstellation } from '@uispace/scenes/constellation'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 
 export class ConstellationElement extends HTMLElement {
 
@@ -73,6 +73,6 @@ export class ConstellationElement extends HTMLElement {
   }
 }
 
-export function defineConstellation(tag = 'uv-constellation') {
+export function defineConstellation(tag = 'us-constellation') {
   if (!customElements.get(tag)) customElements.define(tag, ConstellationElement)
 }

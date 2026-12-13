@@ -1,8 +1,8 @@
 // Generated from registry/pro/voxel-text/voxel-text.spec.mjs: edit the spec, then run `pnpm generate`.
 // Your word built from glossy blocks that tumble in and lock into place; the pointer pushes blocks aside and a click blows the word apart.
-// <uv-voxel-text>: set `colors`, `speed`, `text` as properties, listen for  (the event's detail); children fill the content.
-import { createVoxelText } from '@uiverse/pro/voxel-text'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-voxel-text>: set `colors`, `speed`, `text` as properties, listen for  (the event's detail); children fill the content.
+import { createVoxelText } from '@uispace/pro/voxel-text'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 
 export class VoxelTextElement extends HTMLElement {
 
@@ -81,6 +81,6 @@ export class VoxelTextElement extends HTMLElement {
   }
 }
 
-export function defineVoxelText(tag = 'uv-voxel-text') {
+export function defineVoxelText(tag = 'us-voxel-text') {
   if (!customElements.get(tag)) customElements.define(tag, VoxelTextElement)
 }

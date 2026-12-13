@@ -2,7 +2,7 @@
 // A glass globe of lightning tendrils; one reaches for the pointer and holding makes them crackle.
 import { createEffect, createSignal, onSettled } from 'solid-js'
 import type { JSX } from '@solidjs/web'
-import { createPlasmaBall } from '@uiverse/pro/plasma-ball'
+import { createPlasmaBall } from '@uispace/pro/plasma-ball'
 
 export interface PlasmaBallProps {
   colors?: string[]

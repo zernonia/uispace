@@ -2,7 +2,7 @@
 // Team skills: pick a person and the radar compares them with the team average.
 import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
 import type { JSX } from '@solidjs/web'
-import { createTeamSkills, type SkillPerson } from '@uiverse/core/blocks/team-skills'
+import { createTeamSkills, type SkillPerson } from '@uispace/core/blocks/team-skills'
 import { RadarChart } from './radar-chart'
 
 export interface TeamSkillsProps {

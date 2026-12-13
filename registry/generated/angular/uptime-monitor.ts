@@ -3,13 +3,13 @@
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { createUptimeMonitor, type EdgeRegion } from '@uiverse/core/blocks/uptime-monitor'
+import { createUptimeMonitor, type EdgeRegion } from '@uispace/core/blocks/uptime-monitor'
 import { Status } from './status'
 import { TileMap } from './tile-map'
 import { UptimeBars } from './uptime-bars'
 
 @Component({
-  selector: 'uv-uptime-monitor',
+  selector: 'us-uptime-monitor',
   imports: [NgTemplateOutlet, Status, TileMap, UptimeBars],
   host: { style: 'display: contents' },
   template: `
@@ -21,13 +21,13 @@ import { UptimeBars } from './uptime-bars'
         </header>
       }
       <div data-slot="uptime-monitor-bar">
-        <uv-status [status]="state().overallStatus" [label]="state().overall"></uv-status>
+        <us-status [status]="state().overallStatus" [label]="state().overall"></us-status>
         <small>{{ state().summary }}</small>
       </div>
       <div data-slot="uptime-monitor-grid">
         <article data-slot="block-panel" data-panel="map">
           <header data-slot="block-panel-head"><h3>Edge network</h3></header>
-          <uv-tile-map [markers]="state().markers" [selected]="state().selected" [zoom]="0.85" [center]="[30, 18]" (select)="controller.fromMap($event.id)"></uv-tile-map>
+          <us-tile-map [markers]="state().markers" [selected]="state().selected" [zoom]="0.85" [center]="[30, 18]" (select)="controller.fromMap($event.id)"></us-tile-map>
         </article>
         <article data-slot="block-panel" data-panel="list">
           <header data-slot="block-panel-head"><h3>Locations</h3></header>
@@ -47,7 +47,7 @@ import { UptimeBars } from './uptime-bars'
       <article data-slot="block-panel" data-panel="history">
         <header data-slot="block-panel-head"><h3>History</h3></header>
         <p data-slot="block-note">{{ state().historyTitle }}</p>
-        <uv-uptime-bars [services]="state().services"></uv-uptime-bars>
+        <us-uptime-bars [services]="state().services"></us-uptime-bars>
       </article>
     </section>
   `,

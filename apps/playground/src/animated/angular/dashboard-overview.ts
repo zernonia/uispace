@@ -8,7 +8,7 @@ import { overviewRanges } from '../items'
   selector: 'demo-dashboard-overview',
   imports: [DashboardOverview],
   template: `
-    <uv-dashboard-overview [heading]="'Your numbers at a glance'" [subheading]="'Switch the range: every card and chart follows.'" [ranges]="overviewRanges" (rangeChange)="onRangeChange($event)"></uv-dashboard-overview>
+    <us-dashboard-overview [heading]="'Your numbers at a glance'" [subheading]="'Switch the range: every card and chart follows.'" [ranges]="overviewRanges" (rangeChange)="onRangeChange($event)"></us-dashboard-overview>
   `,
 })
 export class Example {

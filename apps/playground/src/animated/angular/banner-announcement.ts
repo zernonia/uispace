@@ -7,7 +7,7 @@ import { useLog } from '../../components/angular/log'
   selector: 'demo-banner-announcement',
   imports: [BannerAnnouncement],
   template: `
-    <uv-banner-announcement [tag]="'New'" [text]="'Twenty new blocks just landed, from pricing sliders to cookie notices.'" [link]="'See what’s new'" (action)="onAction($event)" (dismiss)="onDismiss($event)"></uv-banner-announcement>
+    <us-banner-announcement [tag]="'New'" [text]="'Twenty new blocks just landed, from pricing sliders to cookie notices.'" [link]="'See what’s new'" (action)="onAction($event)" (dismiss)="onDismiss($event)"></us-banner-announcement>
   `,
 })
 export class Example {

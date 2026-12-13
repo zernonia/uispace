@@ -18,7 +18,7 @@ import { faqs, footer, goals, moments, nav, plans, practices, reviews, theme } f
 export function Example() {
   return (
     <div data-slot="template-page">
-      <main data-template="meditation" data-uv-scheme="light" style={theme as CSSProperties}>
+      <main data-template="meditation" data-us-scheme="light" style={theme as CSSProperties}>
         <div data-slot="template-section"><Navbar brand={'Still'} links={nav} value={'practice'} cta={'Start breathing'} /></div>
         <div data-slot="template-section" data-backdrop="breathing-sphere">
           <BreathingSphere speed={0.6} colors={['oklch(0.5 0.12 150)', 'oklch(0.58 0.1 175)', 'oklch(0.56 0.11 125)']} />

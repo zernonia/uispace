@@ -1,18 +1,18 @@
 <script lang="ts">
   // Keyboard shop: Keystroke, mechanical keyboards: keycaps tumbling behind a split hero, a mega menu, the shop grid, a comparison, reviews and a one-screen checkout, on a neon grid at the end.
-  import NavbarMega from './components/uiverse/navbar-mega.svelte'
-  import HeroSplit from './components/uiverse/hero-split.svelte'
-  import ProductGrid from './components/uiverse/product-grid.svelte'
-  import FeaturesCompare from './components/uiverse/features-compare.svelte'
-  import ReviewsSummary from './components/uiverse/reviews-summary.svelte'
-  import CheckoutSummary from './components/uiverse/checkout-summary.svelte'
-  import FooterNewsletter from './components/uiverse/footer-newsletter.svelte'
-  import Keycaps from './components/uiverse-pro/keycaps.svelte'
-  import NeonGrid from './components/uiverse/neon-grid.svelte'
+  import NavbarMega from './components/uispace/navbar-mega.svelte'
+  import HeroSplit from './components/uispace/hero-split.svelte'
+  import ProductGrid from './components/uispace/product-grid.svelte'
+  import FeaturesCompare from './components/uispace/features-compare.svelte'
+  import ReviewsSummary from './components/uispace/reviews-summary.svelte'
+  import CheckoutSummary from './components/uispace/checkout-summary.svelte'
+  import FooterNewsletter from './components/uispace/footer-newsletter.svelte'
+  import Keycaps from './components/uispace-pro/keycaps.svelte'
+  import NeonGrid from './components/uispace/neon-grid.svelte'
   import { boards, cart, footer, menus, points, reviews, shipping, versus, themeStyle } from './content'
 </script>
 
-<main data-template="keyboard-shop" data-uv-scheme="dark" style={themeStyle}>
+<main data-template="keyboard-shop" data-us-scheme="dark" style={themeStyle}>
   <div data-slot="template-section"><NavbarMega brand={'keystroke'} menus={menus} links={['Sound tests', 'Build guide']} cta={'Shop boards'} /></div>
   <div data-slot="template-section" data-backdrop="keycaps">
     <Keycaps speed={0.6} />

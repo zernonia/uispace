@@ -2,7 +2,7 @@
 // Generated from registry/hero-search/hero-search.spec.mjs: edit the spec, then run `pnpm generate`.
 // A search-first hero whose placeholder types out example searches until you focus it, with popular searches below that fill it in.
 import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
-import { createHeroSearch } from '@uiverse/core/blocks/hero-search'
+import { createHeroSearch } from '@uispace/core/blocks/hero-search'
 
 const props = defineProps<{ heading: string; subheading?: string; examples?: string[]; popular?: string[]; button?: string }>()
 const emit = defineEmits<{ search: [event: { query: string }] }>()

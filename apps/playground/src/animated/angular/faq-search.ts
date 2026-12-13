@@ -7,7 +7,7 @@ import { faqs } from '../items'
   selector: 'demo-faq-search',
   imports: [FaqSearch],
   template: `
-    <uv-faq-search [title]="'How can we help?'" [subtitle]="'Search the questions people ask most.'" [items]="faqs"></uv-faq-search>
+    <us-faq-search [title]="'How can we help?'" [subtitle]="'Search the questions people ask most.'" [items]="faqs"></us-faq-search>
   `,
 })
 export class Example {

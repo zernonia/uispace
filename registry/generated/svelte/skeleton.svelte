@@ -2,7 +2,7 @@
   // Generated from registry/skeleton/skeleton.spec.mjs: edit the spec, then run `pnpm generate`.
   // A shimmering placeholder shaped like what is loading; the real content fades in when it arrives.
   import { onMount, untrack, type Snippet } from 'svelte'
-  import { createSkeleton } from '@uiverse/core/skeleton'
+  import { createSkeleton } from '@uispace/core/skeleton'
 
   let { loading, lines, avatar, children }: {
     loading?: boolean

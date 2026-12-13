@@ -8,7 +8,7 @@ import { members } from '../items'
   selector: 'demo-settings-team',
   imports: [SettingsTeam],
   template: `
-    <uv-settings-team [heading]="'Team'" [subheading]="'Invite people and choose what they can do.'" [members]="members" [seats]="6" [domain]="'tally.studio'" (invite)="onInvite($event)" (remove)="onRemove($event)"></uv-settings-team>
+    <us-settings-team [heading]="'Team'" [subheading]="'Invite people and choose what they can do.'" [members]="members" [seats]="6" [domain]="'tally.studio'" (invite)="onInvite($event)" (remove)="onRemove($event)"></us-settings-team>
   `,
 })
 export class Example {

@@ -6,7 +6,7 @@ import { todos } from '../items'
 export function mount(root: HTMLElement) {
   defineFocusSession()
 
-  const el = document.createElement('uv-focus-session') as FocusSessionElement
+  const el = document.createElement('us-focus-session') as FocusSessionElement
   const apply = () => {
     el.heading = 'Deep work'
     el.subheading = 'One timer, one list.'

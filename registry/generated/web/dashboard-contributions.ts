@@ -1,8 +1,8 @@
 // Generated from registry/dashboard-contributions/dashboard-contributions.spec.mjs: edit the spec, then run `pnpm generate`.
 // A year of activity: a heatmap, the total counting up, streaks, the best day and a breakdown by language.
-// <uv-dashboard-contributions>: set `heading`, `subheading`, `days`, `languages`, `unit` as properties, listen for  (the event's detail).
-import { createDashboardContributions, type HeatDatum, type BarListItem } from '@uiverse/core/blocks/dashboard-contributions'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-dashboard-contributions>: set `heading`, `subheading`, `days`, `languages`, `unit` as properties, listen for  (the event's detail).
+import { createDashboardContributions, type HeatDatum, type BarListItem } from '@uispace/core/blocks/dashboard-contributions'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 import { defineNumberTicker } from './number-ticker'
 import { defineHeatmapChart } from './heatmap-chart'
 import { defineBarList } from './bar-list'
@@ -90,7 +90,7 @@ export class DashboardContributionsElement extends HTMLElement {
     n7.setAttribute('data-slot', "dashboard-contributions-top")
     const n8 = document.createElement('p')
     n8.setAttribute('data-slot', "dashboard-contributions-total")
-    const n9 = document.createElement('uv-number-ticker') as any
+    const n9 = document.createElement('us-number-ticker') as any
     n8.append(n9)
     const n10 = document.createElement('span')
     const n11 = document.createTextNode('')
@@ -135,7 +135,7 @@ export class DashboardContributionsElement extends HTMLElement {
     n23.append(n24)
     n22.append(n23)
     n21.append(n22)
-    const n25 = document.createElement('uv-heatmap-chart') as any
+    const n25 = document.createElement('us-heatmap-chart') as any
     n21.append(n25)
     n20.append(n21)
     const n26 = document.createElement('article')
@@ -148,7 +148,7 @@ export class DashboardContributionsElement extends HTMLElement {
     n28.append(n29)
     n27.append(n28)
     n26.append(n27)
-    const n30 = document.createElement('uv-bar-list') as any
+    const n30 = document.createElement('us-bar-list') as any
     n30.valueLabel = "Commits"
     n26.append(n30)
     n20.append(n26)
@@ -177,6 +177,6 @@ export class DashboardContributionsElement extends HTMLElement {
   }
 }
 
-export function defineDashboardContributions(tag = 'uv-dashboard-contributions') {
+export function defineDashboardContributions(tag = 'us-dashboard-contributions') {
   if (!customElements.get(tag)) customElements.define(tag, DashboardContributionsElement)
 }

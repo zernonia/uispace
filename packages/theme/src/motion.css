@@ -4,7 +4,7 @@
    - state: chevrons turn, indicators pop, current items ease their colours
    - feedback: every compact button and icon button presses down on a spring
    Baselines use :where() (no specificity), so a component's own transition always wins. */
-@layer uiverse {
+@layer uispace {
   /* Feedback: colours ease and compact buttons press on a spring. */
   :where(
     [data-slot="code-block-copy"], [data-slot="data-list-copy"], [data-slot="credit-card-flip"], [data-slot="mini-calendar-prev"],
@@ -25,8 +25,8 @@
       border-color 150ms ease,
       box-shadow 200ms ease,
       opacity 150ms ease,
-      scale var(--uv-spring-snappy-duration) var(--uv-spring-snappy),
-      rotate var(--uv-spring-snappy-duration) var(--uv-spring-snappy);
+      scale var(--us-spring-snappy-duration) var(--us-spring-snappy),
+      rotate var(--us-spring-snappy-duration) var(--us-spring-snappy);
 
     &:active:not(:disabled, [data-disabled]) {
       scale: 0.94;
@@ -54,7 +54,7 @@
      an icon nested in its content (a logo, an avatar). The date picker's calendar icon stays put. */
   :is([data-slot="accordion-trigger"], [data-slot="collapsible-trigger"], [data-slot="navigation-menu-trigger"], [data-slot="select-trigger"],
     [data-slot="combobox-trigger"], [data-slot="menu-trigger"]) > svg:last-child {
-    transition: rotate var(--uv-spring-snappy-duration) var(--uv-spring-snappy);
+    transition: rotate var(--us-spring-snappy-duration) var(--us-spring-snappy);
   }
 
   :is([data-slot="accordion-trigger"], [data-slot="collapsible-trigger"], [data-slot="navigation-menu-trigger"], [data-slot="select-trigger"],
@@ -63,7 +63,7 @@
   }
 
   [data-slot="tree-indicator"] {
-    transition: rotate var(--uv-spring-snappy-duration) var(--uv-spring-snappy);
+    transition: rotate var(--us-spring-snappy-duration) var(--us-spring-snappy);
 
     &[data-expanded] {
       rotate: 90deg;
@@ -72,7 +72,7 @@
 
   /* Tree branches and other parts that appear in place. */
   [data-slot="tree-group"] {
-    transition: opacity 200ms ease, translate var(--uv-spring-snappy-duration) var(--uv-spring-snappy);
+    transition: opacity 200ms ease, translate var(--us-spring-snappy-duration) var(--us-spring-snappy);
 
     &:is([data-starting-style], [data-ending-style]) {
       opacity: 0;
@@ -81,10 +81,10 @@
   }
 
   :where([data-slot="tree-group"][data-open]) {
-    animation: uv-appear 240ms ease both;
+    animation: us-appear 240ms ease both;
   }
 
-  @keyframes uv-appear {
+  @keyframes us-appear {
     from {
       opacity: 0;
       translate: 0 -4px;
@@ -94,14 +94,14 @@
   /* Indicators pop when they turn on. */
   :is([data-slot="listbox-item-indicator"], [data-slot="select-item-indicator"], [data-slot="combobox-item-indicator"], [data-slot="menu-item-indicator"])[data-selected],
   :is([data-slot="select-item-indicator"], [data-slot="combobox-item-indicator"], [data-slot="menu-item-indicator"]) {
-    animation: uv-pop var(--uv-spring-bouncy-duration) var(--uv-spring-bouncy);
+    animation: us-pop var(--us-spring-bouncy-duration) var(--us-spring-bouncy);
   }
 
   [data-slot="rating-item"] {
-    transition: color 150ms ease, scale var(--uv-spring-bouncy-duration) var(--uv-spring-bouncy);
+    transition: color 150ms ease, scale var(--us-spring-bouncy-duration) var(--us-spring-bouncy);
 
     &[data-checked] {
-      animation: uv-pop var(--uv-spring-bouncy-duration) var(--uv-spring-bouncy);
+      animation: us-pop var(--us-spring-bouncy-duration) var(--us-spring-bouncy);
     }
 
     &:hover {
@@ -111,21 +111,21 @@
 
   /* Tabs: the panel slides in from the side the new tab is on. */
   [data-slot="tabs-panel"][data-activation-direction="right"] {
-    animation: uv-from-right 280ms var(--uv-spring-snappy);
+    animation: us-from-right 280ms var(--us-spring-snappy);
   }
 
   [data-slot="tabs-panel"][data-activation-direction="left"] {
-    animation: uv-from-left 280ms var(--uv-spring-snappy);
+    animation: us-from-left 280ms var(--us-spring-snappy);
   }
 
-  @keyframes uv-from-right {
+  @keyframes us-from-right {
     from {
       opacity: 0;
       translate: 10px 0;
     }
   }
 
-  @keyframes uv-from-left {
+  @keyframes us-from-left {
     from {
       opacity: 0;
       translate: -10px 0;
@@ -134,7 +134,7 @@
 
   /* Drawers slide from their edge; toasts rise in and fall away. */
   [data-slot="drawer-content"] {
-    transition: translate var(--uv-spring-gentle-duration) var(--uv-spring-gentle), opacity 200ms ease;
+    transition: translate var(--us-spring-gentle-duration) var(--us-spring-gentle), opacity 200ms ease;
 
     &:is([data-starting-style], [data-ending-style]) {
       translate: 0 100%;
@@ -160,7 +160,7 @@
   }
 
   [data-slot="toast"] {
-    transition: opacity 200ms ease, translate var(--uv-spring-snappy-duration) var(--uv-spring-snappy), scale var(--uv-spring-snappy-duration) var(--uv-spring-snappy);
+    transition: opacity 200ms ease, translate var(--us-spring-snappy-duration) var(--us-spring-snappy), scale var(--us-spring-snappy-duration) var(--us-spring-snappy);
 
     &[data-starting-style] {
       opacity: 0;
@@ -188,10 +188,10 @@
 
   /* Items that arrive in lists: chips, files, timeline entries, waterfall rows. */
   :where([data-slot="token-input-token"], [data-slot="token-input-item"], [data-slot="file-input-item"], [data-slot="toast-list"] > *) {
-    animation: uv-chip-arrive var(--uv-spring-bouncy-duration) var(--uv-spring-bouncy) both;
+    animation: us-chip-arrive var(--us-spring-bouncy-duration) var(--us-spring-bouncy) both;
   }
 
-  @keyframes uv-chip-arrive {
+  @keyframes us-chip-arrive {
     from {
       opacity: 0;
       scale: 0.8;
@@ -199,15 +199,15 @@
   }
 
   :where([data-slot="timeline-item"], [data-slot="waterfall-row"]) {
-    animation: uv-appear 400ms ease both;
+    animation: us-appear 400ms ease both;
   }
 
   :where([data-slot="waterfall-bar"]) {
     transform-origin: left center;
-    animation: uv-bar-grow 700ms var(--uv-spring-gentle) both;
+    animation: us-bar-grow 700ms var(--us-spring-gentle) both;
   }
 
-  @keyframes uv-bar-grow {
+  @keyframes us-bar-grow {
     from {
       scale: 0 1;
     }
@@ -215,7 +215,7 @@
 
   /* Calendars: a new month fades in. */
   :where([data-slot="calendar-grid"]) {
-    animation: uv-appear 260ms ease both;
+    animation: us-appear 260ms ease both;
   }
 
   /* The resize handle shows it can be grabbed. */

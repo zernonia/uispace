@@ -6,7 +6,7 @@ import { posts } from '../items'
 export function mount(root: HTMLElement) {
   defineBlogGrid()
 
-  const el = document.createElement('uv-blog-grid') as BlogGridElement
+  const el = document.createElement('us-blog-grid') as BlogGridElement
   const apply = () => {
     el.title = 'From the blog'
     el.subtitle = 'Notes on motion, physics and shipping components to six frameworks.'

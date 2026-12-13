@@ -3,12 +3,12 @@
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { createDevPlayground, type TerminalLine } from '@uiverse/core/blocks/dev-playground'
+import { createDevPlayground, type TerminalLine } from '@uispace/core/blocks/dev-playground'
 import { CodeBlock } from './code-block'
 import { Terminal } from './terminal'
 
 @Component({
-  selector: 'uv-dev-playground',
+  selector: 'us-dev-playground',
   imports: [NgTemplateOutlet, CodeBlock, Terminal],
   host: { style: 'display: contents' },
   template: `
@@ -25,11 +25,11 @@ import { Terminal } from './terminal'
             <h3>Editor</h3>
             <button type="button" data-slot="button" [disabled]="state().running" (click)="controller.run()">{{ state().runLabel }}</button>
           </header>
-          <uv-code-block [code]="state().code" [filename]="state().filename"></uv-code-block>
+          <us-code-block [code]="state().code" [filename]="state().filename"></us-code-block>
         </article>
         <article data-slot="block-panel" data-panel="output">
           <header data-slot="block-panel-head"><h3>Output</h3></header>
-          <uv-terminal heading="zsh — playground" [lines]="state().lines"></uv-terminal>
+          <us-terminal heading="zsh — playground" [lines]="state().lines"></us-terminal>
           @if (state().empty) {
             <p data-slot="block-note">Press Run to see the output.</p>
           }

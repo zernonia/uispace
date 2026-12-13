@@ -1,19 +1,19 @@
 <script setup lang="ts">
 // Travel journeys: Kumo, small-group journeys through Japan: a serif page that opens on a torii gate at dusk, days told in alternating rows, departures with seats left, reviews, a contact half with a map and cherry blossom falling behind the footer.
-import Navbar from './components/uiverse/navbar.vue'
-import HeroCentered from './components/uiverse/hero-centered.vue'
-import FeaturesAlternating from './components/uiverse/features-alternating.vue'
-import EventsList from './components/uiverse/events-list.vue'
-import ReviewsSummary from './components/uiverse/reviews-summary.vue'
-import ContactSplit from './components/uiverse/contact-split.vue'
-import FooterNewsletter from './components/uiverse/footer-newsletter.vue'
-import ToriiDusk from './components/uiverse-pro/torii-dusk.vue'
-import Sakura from './components/uiverse/sakura.vue'
+import Navbar from './components/uispace/navbar.vue'
+import HeroCentered from './components/uispace/hero-centered.vue'
+import FeaturesAlternating from './components/uispace/features-alternating.vue'
+import EventsList from './components/uispace/events-list.vue'
+import ReviewsSummary from './components/uispace/reviews-summary.vue'
+import ContactSplit from './components/uispace/contact-split.vue'
+import FooterNewsletter from './components/uispace/footer-newsletter.vue'
+import ToriiDusk from './components/uispace-pro/torii-dusk.vue'
+import Sakura from './components/uispace/sakura.vue'
 import { days, departures, footer, nav, reviews, ways, theme } from './content'
 </script>
 
 <template>
-  <main data-template="japan-travel" data-uv-scheme="light" :style="theme">
+  <main data-template="japan-travel" data-us-scheme="light" :style="theme">
     <div data-slot="template-section"><Navbar :brand="'Kumo'" :links="nav" :value="'journeys'" :cta="'Plan a journey'" /></div>
     <div data-slot="template-section" data-backdrop="torii-dusk">
       <ToriiDusk :speed="0.6" />

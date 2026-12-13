@@ -2,7 +2,7 @@
 // A metric by country on a choropleth, with tabs that switch the metric and the leading countries ranked beside the map.
 import { createEffect, createSignal, onSettled, Show } from 'solid-js'
 import type { JSX } from '@solidjs/web'
-import { createChoroplethReport, type GeoInput, type MapMetric } from '@uiverse/core/blocks/choropleth-report'
+import { createChoroplethReport, type GeoInput, type MapMetric } from '@uispace/core/blocks/choropleth-report'
 import { PillTabs } from './pill-tabs'
 import { ChoroplethMap } from './choropleth-map'
 import { BarList } from './bar-list'

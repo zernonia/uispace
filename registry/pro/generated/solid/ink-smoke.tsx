@@ -2,7 +2,7 @@
 // Coloured ink curling through water from folded noise; the pointer stirs it, holding pours more.
 import { createEffect, createSignal, onSettled } from 'solid-js'
 import type { JSX } from '@solidjs/web'
-import { createInkSmoke } from '@uiverse/pro/ink-smoke'
+import { createInkSmoke } from '@uispace/pro/ink-smoke'
 
 export interface InkSmokeProps {
   colors?: string[]

@@ -9,7 +9,7 @@ export default defineComponent({
   slug: 'weather-board',
   block: 'Application',
   description: 'Weather for a few cities: pick one for its weather card and a chart of the hours ahead.',
-  controller: { create: 'createWeatherBoard', from: '@uiverse/core/blocks/weather-board', types: ['CityWeather', 'Sky', 'WeatherHour'] },
+  controller: { create: 'createWeatherBoard', from: '@uispace/core/blocks/weather-board', types: ['CityWeather', 'Sky', 'WeatherHour'] },
   props: [
     { name: 'heading', type: 'string', sync: 'setHeading', optional: true },
     { name: 'subheading', type: 'string', sync: 'setSubheading', optional: true },

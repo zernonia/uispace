@@ -1,19 +1,19 @@
 <script lang="ts">
   // Biotech company: Helixa, one-time gene therapies: a clean light page with a turning double helix behind the hero, numbers, the pipeline, the people, open roles and news, over a cell pattern at the foot.
-  import Navbar from './components/uiverse/navbar.svelte'
-  import HeroCentered from './components/uiverse/hero-centered.svelte'
-  import StatsCounters from './components/uiverse/stats-counters.svelte'
-  import FeaturesList from './components/uiverse/features-list.svelte'
-  import TeamMembers from './components/uiverse/team-members.svelte'
-  import CareersList from './components/uiverse/careers-list.svelte'
-  import BlogFeatured from './components/uiverse/blog-featured.svelte'
-  import FooterColumns from './components/uiverse/footer-columns.svelte'
-  import DnaHelix from './components/uiverse-pro/dna-helix.svelte'
-  import Voronoi from './components/uiverse-pro/voronoi.svelte'
+  import Navbar from './components/uispace/navbar.svelte'
+  import HeroCentered from './components/uispace/hero-centered.svelte'
+  import StatsCounters from './components/uispace/stats-counters.svelte'
+  import FeaturesList from './components/uispace/features-list.svelte'
+  import TeamMembers from './components/uispace/team-members.svelte'
+  import CareersList from './components/uispace/careers-list.svelte'
+  import BlogFeatured from './components/uispace/blog-featured.svelte'
+  import FooterColumns from './components/uispace/footer-columns.svelte'
+  import DnaHelix from './components/uispace-pro/dna-helix.svelte'
+  import Voronoi from './components/uispace-pro/voronoi.svelte'
   import { footer, nav, news, numbers, people, programmes, roles, themeStyle } from './content'
 </script>
 
-<main data-template="biotech" data-uv-scheme="light" style={themeStyle}>
+<main data-template="biotech" data-us-scheme="light" style={themeStyle}>
   <div data-slot="template-section"><Navbar brand={'Helixa'} links={nav} value={'science'} cta={'For patients'} /></div>
   <div data-slot="template-section" data-backdrop="dna-helix">
     <DnaHelix speed={0.5} />

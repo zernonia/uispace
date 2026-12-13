@@ -7,7 +7,7 @@ import { useLog } from '../../components/angular/log'
   selector: 'demo-timer--pomodoro',
   imports: [Timer],
   template: `
-    <uv-timer [duration]="1500" (complete)="onComplete($event)"></uv-timer>
+    <us-timer [duration]="1500" (complete)="onComplete($event)"></us-timer>
   `,
 })
 export class Example {

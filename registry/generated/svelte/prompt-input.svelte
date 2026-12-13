@@ -2,7 +2,7 @@
   // Generated from registry/prompt-input/prompt-input.spec.mjs: edit the spec, then run `pnpm generate`.
   // The message box of an AI chat: it grows as you write, Enter sends, files show as chips, a model picker, and Stop while a reply streams.
   import { onMount, untrack } from 'svelte'
-  import { createPromptInput, type PromptModel } from '@uiverse/core/prompt-input'
+  import { createPromptInput, type PromptModel } from '@uispace/core/prompt-input'
 
   let { value, placeholder, loading, models, model, onsend, onstop, onvaluechange, onmodelchange }: {
     value?: string

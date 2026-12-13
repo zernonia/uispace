@@ -2,7 +2,7 @@
 // A value (a command, a key, a link) with a copy button whose icon morphs into a check.
 import { createEffect, createSignal, onSettled } from 'solid-js'
 import type { JSX } from '@solidjs/web'
-import { createClipboard } from '@uiverse/core/clipboard'
+import { createClipboard } from '@uispace/core/clipboard'
 
 export interface ClipboardProps {
   value: string

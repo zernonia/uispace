@@ -2,7 +2,7 @@
 // A row with media, a title and description, and actions, for lists, settings and results.
 import { createEffect, createSignal, onSettled } from 'solid-js'
 import type { JSX } from '@solidjs/web'
-import { createItem } from '@uiverse/core/item'
+import { createItem } from '@uispace/core/item'
 
 export interface ItemProps {
   variant?: 'default' | 'outline' | 'muted'

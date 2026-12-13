@@ -1,8 +1,8 @@
 // Generated from registry/donut-chart/donut-chart.spec.mjs: edit the spec, then run `pnpm generate`.
 // Segments that sweep in around a ring; point at one, or its legend entry, to lift it and see its share in the middle.
-// <uv-donut-chart>: set `data`, `label`, `format` as properties, listen for  (the event's detail).
-import { createDonutChart, type DonutDatum } from '@uiverse/core/donut-chart'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-donut-chart>: set `data`, `label`, `format` as properties, listen for  (the event's detail).
+import { createDonutChart, type DonutDatum } from '@uispace/core/donut-chart'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 
 export class DonutChartElement extends HTMLElement {
 
@@ -150,6 +150,6 @@ export class DonutChartElement extends HTMLElement {
   }
 }
 
-export function defineDonutChart(tag = 'uv-donut-chart') {
+export function defineDonutChart(tag = 'us-donut-chart') {
   if (!customElements.get(tag)) customElements.define(tag, DonutChartElement)
 }

@@ -3,10 +3,10 @@
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { createDock, type DockItem } from '@uiverse/core/dock'
+import { createDock, type DockItem } from '@uispace/core/dock'
 
 @Component({
-  selector: 'uv-dock',
+  selector: 'us-dock',
   imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `

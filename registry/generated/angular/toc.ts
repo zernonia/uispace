@@ -1,12 +1,12 @@
 // Generated from registry/toc/toc.spec.mjs: edit the spec, then run `pnpm generate`.
 // A table of contents that follows your scroll: the current section lights up and a pill slides behind it.
-// Content: children of <uv-toc>
+// Content: children of <us-toc>
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { createToc, type TocEntry } from '@uiverse/core/toc'
+import { createToc, type TocEntry } from '@uispace/core/toc'
 
 @Component({
-  selector: 'uv-toc',
+  selector: 'us-toc',
   imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `

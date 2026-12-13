@@ -5,6 +5,6 @@ import { useLog } from '../../components/solid/log'
 export function Example() {
   const log = useLog()
   return (
-    <HeroTerminal title={'Motion-first components for every framework'} subtitle={'One install, six frameworks. Springs, gestures and physics that feel the same everywhere.'} command={'npx uiverse add pricing-toggle'} onCopy={(e) => log(`Copied ${e.command}`)} onStart={(e) => log('Get started')} />
+    <HeroTerminal title={'Motion-first components for every framework'} subtitle={'One install, six frameworks. Springs, gestures and physics that feel the same everywhere.'} command={'npx uispace add pricing-toggle'} onCopy={(e) => log(`Copied ${e.command}`)} onStart={(e) => log('Get started')} />
   )
 }

@@ -1,18 +1,18 @@
 <script lang="ts">
   // Adventure tours: Stormfront, storm-chasing tours on the Great Plains: a tornado twisting behind the hero, numbers, how a day goes, dates with seats left, guests’ words and honest answers.
-  import Navbar from './components/uiverse/navbar.svelte'
-  import HeroCentered from './components/uiverse/hero-centered.svelte'
-  import StatsCounters from './components/uiverse/stats-counters.svelte'
-  import FeaturesSteps from './components/uiverse/features-steps.svelte'
-  import EventsList from './components/uiverse/events-list.svelte'
-  import TestimonialsGrid from './components/uiverse/testimonials-grid.svelte'
-  import FaqSplit from './components/uiverse/faq-split.svelte'
-  import FooterNewsletter from './components/uiverse/footer-newsletter.svelte'
-  import Tornado from './components/uiverse-pro/tornado.svelte'
+  import Navbar from './components/uispace/navbar.svelte'
+  import HeroCentered from './components/uispace/hero-centered.svelte'
+  import StatsCounters from './components/uispace/stats-counters.svelte'
+  import FeaturesSteps from './components/uispace/features-steps.svelte'
+  import EventsList from './components/uispace/events-list.svelte'
+  import TestimonialsGrid from './components/uispace/testimonials-grid.svelte'
+  import FaqSplit from './components/uispace/faq-split.svelte'
+  import FooterNewsletter from './components/uispace/footer-newsletter.svelte'
+  import Tornado from './components/uispace-pro/tornado.svelte'
   import { faqs, footer, how, nav, numbers, reviews, tours, themeStyle } from './content'
 </script>
 
-<main data-template="storm-tours" data-uv-scheme="dark" style={themeStyle}>
+<main data-template="storm-tours" data-us-scheme="dark" style={themeStyle}>
   <div data-slot="template-section"><Navbar brand={'Stormfront'} links={nav} value={'tours'} cta={'Book a seat'} /></div>
   <div data-slot="template-section" data-backdrop="tornado">
     <Tornado speed={0.6} />

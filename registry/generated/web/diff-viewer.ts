@@ -1,8 +1,8 @@
 // Generated from registry/diff-viewer/diff-viewer.spec.mjs: edit the spec, then run `pnpm generate`.
 // A code diff in one column or side by side: removed and added lines in red and green, long unchanged runs folded into a bar that opens in place.
-// <uv-diff-viewer>: set `original`, `changed`, `file`, `mode`, `context` as properties, listen for  (the event's detail).
-import { createDiffViewer } from '@uiverse/core/diff-viewer'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-diff-viewer>: set `original`, `changed`, `file`, `mode`, `context` as properties, listen for  (the event's detail).
+import { createDiffViewer } from '@uispace/core/diff-viewer'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 
 export class DiffViewerElement extends HTMLElement {
 
@@ -217,6 +217,6 @@ export class DiffViewerElement extends HTMLElement {
   }
 }
 
-export function defineDiffViewer(tag = 'uv-diff-viewer') {
+export function defineDiffViewer(tag = 'us-diff-viewer') {
   if (!customElements.get(tag)) customElements.define(tag, DiffViewerElement)
 }

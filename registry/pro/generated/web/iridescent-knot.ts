@@ -1,8 +1,8 @@
 // Generated from registry/pro/iridescent-knot/iridescent-knot.spec.mjs: edit the spec, then run `pnpm generate`.
 // A torus knot in thin-film colours, like oil on chrome; the pointer tilts it and holding winds it up.
-// <uv-iridescent-knot>: set `colors`, `speed` as properties, listen for  (the event's detail); children fill the content.
-import { createIridescentKnot } from '@uiverse/pro/iridescent-knot'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-iridescent-knot>: set `colors`, `speed` as properties, listen for  (the event's detail); children fill the content.
+import { createIridescentKnot } from '@uispace/pro/iridescent-knot'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 
 export class IridescentKnotElement extends HTMLElement {
 
@@ -73,6 +73,6 @@ export class IridescentKnotElement extends HTMLElement {
   }
 }
 
-export function defineIridescentKnot(tag = 'uv-iridescent-knot') {
+export function defineIridescentKnot(tag = 'us-iridescent-knot') {
   if (!customElements.get(tag)) customElements.define(tag, IridescentKnotElement)
 }

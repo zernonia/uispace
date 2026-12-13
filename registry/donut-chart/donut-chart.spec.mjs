@@ -4,7 +4,7 @@ export default defineComponent({
   name: 'DonutChart',
   slug: 'donut-chart',
   description: 'Segments that sweep in around a ring; point at one, or its legend entry, to lift it and see its share in the middle.',
-  controller: { create: 'createDonutChart', from: '@uiverse/core/donut-chart', types: ['DonutDatum'] },
+  controller: { create: 'createDonutChart', from: '@uispace/core/donut-chart', types: ['DonutDatum'] },
   props: [
     { name: 'data', type: 'DonutDatum[]', sync: 'setData' },
     // The caption under the total.

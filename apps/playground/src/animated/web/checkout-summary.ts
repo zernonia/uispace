@@ -6,7 +6,7 @@ import { checkoutLines, deliveries } from '../items'
 export function mount(root: HTMLElement) {
   defineCheckoutSummary()
 
-  const el = document.createElement('uv-checkout-summary') as CheckoutSummaryElement
+  const el = document.createElement('us-checkout-summary') as CheckoutSummaryElement
   const apply = () => {
     el.lines = checkoutLines
     el.deliveries = deliveries

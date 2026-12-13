@@ -4,7 +4,7 @@ export default defineComponent({
   name: 'PieChart',
   slug: 'pie-chart',
   description: 'Slices open like a fan as the chart appears and re-divide smoothly on new data; pointing at a slice or its entry pulls it out and shows its share.',
-  controller: { create: 'createPieChart', from: '@uiverse/core/pie-chart', types: ['PieDatum'] },
+  controller: { create: 'createPieChart', from: '@uispace/core/pie-chart', types: ['PieDatum'] },
   props: [
     { name: 'data', type: 'PieDatum[]', sync: 'setData' },
     { name: 'format', type: 'Intl.NumberFormatOptions', sync: 'setFormat', optional: true },

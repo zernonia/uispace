@@ -2,7 +2,7 @@
 // Generated from registry/hero-app/hero-app.spec.mjs: edit the spec, then run `pnpm generate`.
 // A hero for a phone app: store buttons beside a phone whose screens slide by on their own, pausing under the pointer, with dots to choose one.
 import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
-import { createHeroApp, type PhoneScreen } from '@uiverse/core/blocks/hero-app'
+import { createHeroApp, type PhoneScreen } from '@uispace/core/blocks/hero-app'
 
 const props = defineProps<{ heading: string; subheading?: string; screens: PhoneScreen[]; rating?: string; interval?: number }>()
 const emit = defineEmits<{ store: [event: { store: 'apple' | 'google' }] }>()

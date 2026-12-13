@@ -1,7 +1,7 @@
 // Copies the first example of every UI SDK component doc, in each of the six
 // frameworks, into apps/playground/src/components/<framework>/<component>.<ext>.
 // UI SDK (MIT, vercel-labs/ui) ships the same example per framework; the gallery
-// renders all of them under @uiverse/theme so one stylesheet is checked everywhere.
+// renders all of them under @uispace/theme so one stylesheet is checked everywhere.
 import { readdirSync, readFileSync, writeFileSync, mkdirSync, rmSync } from 'node:fs'
 import { join, dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'

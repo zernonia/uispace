@@ -10,7 +10,7 @@ import { actions, actionsMore } from '../items'
   template: `
     <div class="demo-scene scene-canvas">
       <p class="scene-hint">Press + for quick actions</p>
-      <uv-radial-menu [items]="actionsMore" (select)="onSelect($event)"></uv-radial-menu>
+      <us-radial-menu [items]="actionsMore" (select)="onSelect($event)"></us-radial-menu>
     </div>
   `,
 })

@@ -1,8 +1,8 @@
 // Generated from registry/uptime-monitor/uptime-monitor.spec.mjs: edit the spec, then run `pnpm generate`.
 // A status map of edge locations, each pin coloured by its health, beside a list of every location with its latency and uptime; choosing one on the map or in the list opens it in both, with its last 90 days.
-// <uv-uptime-monitor>: set `heading`, `subheading`, `regions`, `selected` as properties, listen for "select" (the event's detail).
-import { createUptimeMonitor, type EdgeRegion } from '@uiverse/core/blocks/uptime-monitor'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-uptime-monitor>: set `heading`, `subheading`, `regions`, `selected` as properties, listen for "select" (the event's detail).
+import { createUptimeMonitor, type EdgeRegion } from '@uispace/core/blocks/uptime-monitor'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 import { defineStatus } from './status'
 import { defineTileMap } from './tile-map'
 import { defineUptimeBars } from './uptime-bars'
@@ -81,7 +81,7 @@ export class UptimeMonitorElement extends HTMLElement {
     n0.append(n1)
     const n7 = document.createElement('div')
     n7.setAttribute('data-slot', "uptime-monitor-bar")
-    const n8 = document.createElement('uv-status') as any
+    const n8 = document.createElement('us-status') as any
     n7.append(n8)
     const n9 = document.createElement('small')
     const n10 = document.createTextNode('')
@@ -100,7 +100,7 @@ export class UptimeMonitorElement extends HTMLElement {
     n14.append(n15)
     n13.append(n14)
     n12.append(n13)
-    const n16 = document.createElement('uv-tile-map') as any
+    const n16 = document.createElement('us-tile-map') as any
     n16.addEventListener('select', (ev: Event) => { const $event = (ev as CustomEvent).detail; controller.fromMap($event.id) })
     n12.append(n16)
     n11.append(n12)
@@ -178,7 +178,7 @@ export class UptimeMonitorElement extends HTMLElement {
     const n41 = document.createTextNode('')
     n40.append(n41)
     n36.append(n40)
-    const n42 = document.createElement('uv-uptime-bars') as any
+    const n42 = document.createElement('us-uptime-bars') as any
     n36.append(n42)
     n0.append(n36)
     const update = () => {
@@ -209,6 +209,6 @@ export class UptimeMonitorElement extends HTMLElement {
   }
 }
 
-export function defineUptimeMonitor(tag = 'uv-uptime-monitor') {
+export function defineUptimeMonitor(tag = 'us-uptime-monitor') {
   if (!customElements.get(tag)) customElements.define(tag, UptimeMonitorElement)
 }

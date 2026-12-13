@@ -5,7 +5,7 @@ import { releases } from '../items'
 export function mount(root: HTMLElement) {
   defineChangelogTimeline()
 
-  const el = document.createElement('uv-changelog-timeline') as ChangelogTimelineElement
+  const el = document.createElement('us-changelog-timeline') as ChangelogTimelineElement
   const apply = () => {
     el.title = 'Changelog'
     el.subtitle = 'New components, fixes and improvements, every week.'

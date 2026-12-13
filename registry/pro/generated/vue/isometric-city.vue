@@ -2,7 +2,7 @@
 // Generated from registry/pro/isometric-city/isometric-city.spec.mjs: edit the spec, then run `pnpm generate`.
 // A block of towers whose windows light up at dusk, turning slowly; the pointer turns it and a click sends a wave of lights.
 import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
-import { createIsometricCity } from '@uiverse/pro/isometric-city'
+import { createIsometricCity } from '@uispace/pro/isometric-city'
 
 const props = defineProps<{ colors?: string[]; speed?: number }>()
 defineSlots<{ default?(props: {  }): unknown }>()

@@ -1,20 +1,20 @@
 <script setup lang="ts">
 // Record store: Groove, an independent record shop: a dithered gradient behind a rotating genre, the new arrivals, Sunday listening sessions, in-store gigs, a banner with a record spinning behind it and the regulars.
-import Navbar from './components/uiverse/navbar.vue'
-import HeroRotating from './components/uiverse/hero-rotating.vue'
-import ProductGrid from './components/uiverse/product-grid.vue'
-import PodcastEpisodes from './components/uiverse/podcast-episodes.vue'
-import EventsList from './components/uiverse/events-list.vue'
-import CtaBanner from './components/uiverse/cta-banner.vue'
-import TestimonialsMarquee from './components/uiverse/testimonials-marquee.vue'
-import FooterNewsletter from './components/uiverse/footer-newsletter.vue'
-import DitherGradient from './components/uiverse-pro/dither-gradient.vue'
-import VinylPlayer from './components/uiverse-pro/vinyl-player.vue'
+import Navbar from './components/uispace/navbar.vue'
+import HeroRotating from './components/uispace/hero-rotating.vue'
+import ProductGrid from './components/uispace/product-grid.vue'
+import PodcastEpisodes from './components/uispace/podcast-episodes.vue'
+import EventsList from './components/uispace/events-list.vue'
+import CtaBanner from './components/uispace/cta-banner.vue'
+import TestimonialsMarquee from './components/uispace/testimonials-marquee.vue'
+import FooterNewsletter from './components/uispace/footer-newsletter.vue'
+import DitherGradient from './components/uispace-pro/dither-gradient.vue'
+import VinylPlayer from './components/uispace-pro/vinyl-player.vue'
 import { footer, gigs, nav, records, sessions, voices, words, theme } from './content'
 </script>
 
 <template>
-  <main data-template="record-store" data-uv-scheme="dark" :style="theme">
+  <main data-template="record-store" data-us-scheme="dark" :style="theme">
     <div data-slot="template-section"><Navbar :brand="'Groove'" :links="nav" :value="'records'" :cta="'Sell us records'" /></div>
     <div data-slot="template-section" data-backdrop="dither-gradient">
       <DitherGradient :speed="0.5" />

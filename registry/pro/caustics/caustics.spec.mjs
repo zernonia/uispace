@@ -4,7 +4,7 @@ export default defineComponent({
   name: 'Caustics',
   slug: 'caustics',
   description: 'The shifting web of light on a pool floor; the pointer drags a ripple through the water.',
-  controller: { create: 'createCaustics', from: '@uiverse/pro/caustics', types: [] },
+  controller: { create: 'createCaustics', from: '@uispace/pro/caustics', types: [] },
   props: [
     // Up to three CSS colours; default the theme's primary and two partners.
     { name: 'colors', type: 'string[]', sync: 'setColors', optional: true },

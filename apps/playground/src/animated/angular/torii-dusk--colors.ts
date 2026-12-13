@@ -6,7 +6,7 @@ import { ToriiDusk } from '@registry-pro/angular/torii-dusk'
   selector: 'demo-torii-dusk--colors',
   imports: [ToriiDusk],
   template: `
-    <uv-torii-dusk [colors]="['#22d3ee', '#a78bfa', '#f472b6']"><strong class="pro-label">Walk around the gate</strong></uv-torii-dusk>
+    <us-torii-dusk [colors]="['#22d3ee', '#a78bfa', '#f472b6']"><strong class="pro-label">Walk around the gate</strong></us-torii-dusk>
   `,
 })
 export class Example {

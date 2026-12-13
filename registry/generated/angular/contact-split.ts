@@ -3,10 +3,10 @@
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { createContactSplit, type ContactWay } from '@uiverse/core/blocks/contact-split'
+import { createContactSplit, type ContactWay } from '@uispace/core/blocks/contact-split'
 
 @Component({
-  selector: 'uv-contact-split',
+  selector: 'us-contact-split',
   imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `

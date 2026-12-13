@@ -4,7 +4,7 @@ import { defineClothFlag, type ClothFlagElement } from '@registry-pro/web/cloth-
 export function mount(root: HTMLElement) {
   defineClothFlag()
 
-  const el = document.createElement('uv-cloth-flag') as ClothFlagElement
+  const el = document.createElement('us-cloth-flag') as ClothFlagElement
   el.innerHTML = "<strong class=\"pro-label\">Raise the wind</strong>"
   const apply = () => {
     // no props

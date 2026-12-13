@@ -2,7 +2,7 @@
 // Generated from registry/photo-cropper/photo-cropper.spec.mjs: edit the spec, then run `pnpm generate`.
 // Crop an image after react-easy-crop: drag the image under a fixed frame, zoom with the wheel, a pinch or the slider, turn it in quarter turns, pick an aspect, and get the crop in pixels.
 import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties } from 'react'
-import { createPhotoCropper, type CropArea, type CropAspect } from '@uiverse/core/photo-cropper'
+import { createPhotoCropper, type CropArea, type CropAspect } from '@uispace/core/photo-cropper'
 
 export interface PhotoCropperProps {
   image: string

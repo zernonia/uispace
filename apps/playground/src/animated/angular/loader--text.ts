@@ -9,7 +9,7 @@ import { LOADER_CYCLE } from '../items'
   template: `
     <div class="demo-scene scene-loaders scene-cycle">
       <span class="scene-who"><b>Generating your report</b><small>Usually under a minute</small></span>
-      <uv-loader [variant]="variant()" [text]="'Thinking it through'"></uv-loader>
+      <us-loader [variant]="variant()" [text]="'Thinking it through'"></us-loader>
     </div>
   `,
 })

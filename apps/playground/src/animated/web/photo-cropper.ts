@@ -6,7 +6,7 @@ import { cropAspects } from '../items'
 export function mount(root: HTMLElement) {
   definePhotoCropper()
 
-  const el = document.createElement('uv-photo-cropper') as PhotoCropperElement
+  const el = document.createElement('us-photo-cropper') as PhotoCropperElement
   const apply = () => {
     el.image = 'https://images.unsplash.com/photo-1528164344705-47542687000d?auto=format&fit=crop&w=1600&q=75'
     el.alt = 'Mount Fuji behind the Chureito pagoda'

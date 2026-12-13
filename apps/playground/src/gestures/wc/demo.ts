@@ -1,8 +1,8 @@
 // No framework: plain DOM plus the same three core behaviours.
-import { bindSwipeDeck } from '@uiverse/core/gestures'
-import { bindSheet } from '@uiverse/core/gestures'
-import { bindDragDismiss } from '@uiverse/core/gestures'
-import { createLayoutGroup } from '@uiverse/core/layout'
+import { bindSwipeDeck } from '@uispace/core/gestures'
+import { bindSheet } from '@uispace/core/gestures'
+import { bindDragDismiss } from '@uispace/core/gestures'
+import { createLayoutGroup } from '@uispace/core/layout'
 import { deckCards, sheetRows, photos, snapLabels, SNAPS } from '../data'
 
 const h = (tag: string, attrs: Record<string, any> = {}, ...kids: (Node | string)[]) => {

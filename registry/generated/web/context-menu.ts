@@ -1,8 +1,8 @@
 // Generated from registry/context-menu/context-menu.spec.mjs: edit the spec, then run `pnpm generate`.
 // Right-click, long-press or Shift+F10 on an area for a menu at the pointer; arrows, Enter and Escape work.
-// <uv-context-menu>: set `items` as properties, listen for "select" (the event's detail); children fill the content.
-import { createContextMenu, type MenuEntry } from '@uiverse/core/context-menu'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-context-menu>: set `items` as properties, listen for "select" (the event's detail); children fill the content.
+import { createContextMenu, type MenuEntry } from '@uispace/core/context-menu'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 
 export class ContextMenuElement extends HTMLElement {
 
@@ -130,6 +130,6 @@ export class ContextMenuElement extends HTMLElement {
   }
 }
 
-export function defineContextMenu(tag = 'uv-context-menu') {
+export function defineContextMenu(tag = 'us-context-menu') {
   if (!customElements.get(tag)) customElements.define(tag, ContextMenuElement)
 }

@@ -1,8 +1,8 @@
 // Generated from registry/signup-steps/signup-steps.spec.mjs: edit the spec, then run `pnpm generate`.
 // Sign-up in three steps (account, profile, plan): each checks its fields, the panels slide the way you are going and the bar fills to match.
-// <uv-signup-steps>: set `title`, `roles`, `plans` as properties, listen for "complete" (the event's detail).
-import { createSignupSteps, type SignupPlan } from '@uiverse/core/blocks/signup-steps'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-signup-steps>: set `title`, `roles`, `plans` as properties, listen for "complete" (the event's detail).
+import { createSignupSteps, type SignupPlan } from '@uispace/core/blocks/signup-steps'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 
 export class SignupStepsElement extends HTMLElement {
 
@@ -308,6 +308,6 @@ export class SignupStepsElement extends HTMLElement {
   }
 }
 
-export function defineSignupSteps(tag = 'uv-signup-steps') {
+export function defineSignupSteps(tag = 'us-signup-steps') {
   if (!customElements.get(tag)) customElements.define(tag, SignupStepsElement)
 }

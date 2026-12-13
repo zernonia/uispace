@@ -2,7 +2,7 @@
 // Generated from registry/integrations-grid/integrations-grid.spec.mjs: edit the spec, then run `pnpm generate`.
 // A searchable grid of integrations filtered by category; each Connect button turns into a ticked "Connected".
 import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
-import { createIntegrationsGrid, type Integration } from '@uiverse/core/blocks/integrations-grid'
+import { createIntegrationsGrid, type Integration } from '@uispace/core/blocks/integrations-grid'
 
 const props = defineProps<{ title: string; subtitle?: string; items: Integration[] }>()
 const emit = defineEmits<{ connect: [event: { id: string; connected: boolean }] }>()

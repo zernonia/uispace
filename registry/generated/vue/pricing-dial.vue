@@ -2,7 +2,7 @@
 // Generated from registry/pricing-dial/pricing-dial.spec.mjs: edit the spec, then run `pnpm generate`.
 // Pricing on a dial: turn it to set the seats, flip monthly or yearly, and the price counts to the total.
 import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
-import { createPricingDial } from '@uiverse/core/blocks/pricing-dial'
+import { createPricingDial } from '@uispace/core/blocks/pricing-dial'
 import AngleSlider from './angle-slider.vue'
 import ToggleGroup from './toggle-group.vue'
 import NumberTicker from './number-ticker.vue'

@@ -6,7 +6,7 @@ import { Orrery } from '@registry-pro/angular/orrery'
   selector: 'demo-orrery--colors',
   imports: [Orrery],
   template: `
-    <uv-orrery [colors]="['#22d3ee', '#a78bfa', '#f472b6']"><strong class="pro-label">Wind it up</strong></uv-orrery>
+    <us-orrery [colors]="['#22d3ee', '#a78bfa', '#f472b6']"><strong class="pro-label">Wind it up</strong></us-orrery>
   `,
 })
 export class Example {

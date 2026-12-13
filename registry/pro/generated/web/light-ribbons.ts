@@ -1,8 +1,8 @@
 // Generated from registry/pro/light-ribbons/light-ribbons.spec.mjs: edit the spec, then run `pnpm generate`.
 // Silky ribbons of light weaving and twisting; they bend toward the pointer and dance while held.
-// <uv-light-ribbons>: set `colors`, `speed` as properties, listen for  (the event's detail); children fill the content.
-import { createLightRibbons } from '@uiverse/pro/light-ribbons'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-light-ribbons>: set `colors`, `speed` as properties, listen for  (the event's detail); children fill the content.
+import { createLightRibbons } from '@uispace/pro/light-ribbons'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 
 export class LightRibbonsElement extends HTMLElement {
 
@@ -73,6 +73,6 @@ export class LightRibbonsElement extends HTMLElement {
   }
 }
 
-export function defineLightRibbons(tag = 'uv-light-ribbons') {
+export function defineLightRibbons(tag = 'us-light-ribbons') {
   if (!customElements.get(tag)) customElements.define(tag, LightRibbonsElement)
 }

@@ -17,18 +17,18 @@ import { faqs, footer, how, nav, numbers, reviews, tours, themeStyle } from '../
   imports: [Navbar, HeroCentered, StatsCounters, FeaturesSteps, EventsList, TestimonialsGrid, FaqSplit, FooterNewsletter, Tornado],
   template: `
     <div data-slot="template-page">
-      <main data-template="storm-tours" data-uv-scheme="dark" [attr.style]="themeStyle">
-        <div data-slot="template-section"><uv-navbar [brand]="'Stormfront'" [links]="nav" [value]="'tours'" [cta]="'Book a seat'"></uv-navbar></div>
+      <main data-template="storm-tours" data-us-scheme="dark" [attr.style]="themeStyle">
+        <div data-slot="template-section"><us-navbar [brand]="'Stormfront'" [links]="nav" [value]="'tours'" [cta]="'Book a seat'"></us-navbar></div>
         <div data-slot="template-section" data-backdrop="tornado">
-          <uv-tornado [speed]="0.6"></uv-tornado>
-          <uv-hero-centered [badge]="'2027 season: May 8 – July 2'" [title]="'Chase the biggest weather on Earth'" [subtitle]="'Seven to ten days on the Great Plains with meteorologists who have seen 214 tornadoes, from a safe and very good view.'" [primary]="'See the tours'" [secondary]="'How we stay safe'"></uv-hero-centered>
+          <us-tornado [speed]="0.6"></us-tornado>
+          <us-hero-centered [badge]="'2027 season: May 8 – July 2'" [title]="'Chase the biggest weather on Earth'" [subtitle]="'Seven to ten days on the Great Plains with meteorologists who have seen 214 tornadoes, from a safe and very good view.'" [primary]="'See the tours'" [secondary]="'How we stay safe'"></us-hero-centered>
         </div>
-        <div data-slot="template-section"><uv-stats-counters [heading]="'Sixteen seasons'" [subtitle]="'Counted carefully, chased carefully.'" [items]="numbers"></uv-stats-counters></div>
-        <div data-slot="template-section"><uv-features-steps [title]="'A day on tour'" [subtitle]="'Forecast, drive, watch, repeat.'" [items]="how"></uv-features-steps></div>
-        <div data-slot="template-section"><uv-events-list [heading]="'2027 tours'" [subheading]="'Eight guests per van, two guides.'" [events]="tours"></uv-events-list></div>
-        <div data-slot="template-section"><uv-testimonials-grid [title]="'From the van'" [subtitle]="'Guests, in their own words.'" [items]="reviews"></uv-testimonials-grid></div>
-        <div data-slot="template-section"><uv-faq-split [title]="'The honest answers'" [subtitle]="'Or call us: we love talking about weather.'" [items]="faqs"></uv-faq-split></div>
-        <div data-slot="template-section"><uv-footer-newsletter [brand]="'Stormfront'" [tagline]="'Storm-chasing tours since 2011.'" [columns]="footer" [note]="'Norman, Oklahoma'"></uv-footer-newsletter></div>
+        <div data-slot="template-section"><us-stats-counters [heading]="'Sixteen seasons'" [subtitle]="'Counted carefully, chased carefully.'" [items]="numbers"></us-stats-counters></div>
+        <div data-slot="template-section"><us-features-steps [title]="'A day on tour'" [subtitle]="'Forecast, drive, watch, repeat.'" [items]="how"></us-features-steps></div>
+        <div data-slot="template-section"><us-events-list [heading]="'2027 tours'" [subheading]="'Eight guests per van, two guides.'" [events]="tours"></us-events-list></div>
+        <div data-slot="template-section"><us-testimonials-grid [title]="'From the van'" [subtitle]="'Guests, in their own words.'" [items]="reviews"></us-testimonials-grid></div>
+        <div data-slot="template-section"><us-faq-split [title]="'The honest answers'" [subtitle]="'Or call us: we love talking about weather.'" [items]="faqs"></us-faq-split></div>
+        <div data-slot="template-section"><us-footer-newsletter [brand]="'Stormfront'" [tagline]="'Storm-chasing tours since 2011.'" [columns]="footer" [note]="'Norman, Oklahoma'"></us-footer-newsletter></div>
       </main>
     </div>
   `,

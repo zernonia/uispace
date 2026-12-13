@@ -1,6 +1,6 @@
 // Vue adapter: create on mount, update on prop change, destroy on unmount. No behaviour.
 import { defineComponent, h, ref, onMounted, onBeforeUnmount, watch, TransitionGroup, type PropType } from 'vue'
-import { createMotion, controllers, type MotionController, type MotionProps } from '@uiverse/core/motion'
+import { createMotion, controllers, type MotionController, type MotionProps } from '@uispace/core/motion'
 
 const pick = (p: any): MotionProps => ({
   initial: p.initial, animate: p.animate, exit: p.exit, variants: p.variants,

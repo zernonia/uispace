@@ -5,7 +5,7 @@ import { flowNodes, flowEdges } from '../items'
 export function mount(root: HTMLElement) {
   defineFlowCanvas()
 
-  const el = document.createElement('uv-flow-canvas') as FlowCanvasElement
+  const el = document.createElement('us-flow-canvas') as FlowCanvasElement
   const apply = () => {
     el.nodes = flowNodes
     el.edges = flowEdges

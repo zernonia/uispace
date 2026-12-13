@@ -1,19 +1,19 @@
 <script lang="ts">
   // Hardware product: Ferro, a speaker with a magnetic-fluid driver: a dark page whose hero sits beside living ferrofluid, a bento of measured numbers, the product page, reviews, answers and a sign-up over drifting metaballs.
-  import NavbarMega from './components/uiverse/navbar-mega.svelte'
-  import HeroSplit from './components/uiverse/hero-split.svelte'
-  import FeaturesBento from './components/uiverse/features-bento.svelte'
-  import ProductDetail from './components/uiverse/product-detail.svelte'
-  import ReviewsSummary from './components/uiverse/reviews-summary.svelte'
-  import FaqSplit from './components/uiverse/faq-split.svelte'
-  import CtaEmail from './components/uiverse/cta-email.svelte'
-  import FooterColumns from './components/uiverse/footer-columns.svelte'
-  import Ferrofluid from './components/uiverse-pro/ferrofluid.svelte'
-  import Metaballs from './components/uiverse-pro/metaballs.svelte'
+  import NavbarMega from './components/uispace/navbar-mega.svelte'
+  import HeroSplit from './components/uispace/hero-split.svelte'
+  import FeaturesBento from './components/uispace/features-bento.svelte'
+  import ProductDetail from './components/uispace/product-detail.svelte'
+  import ReviewsSummary from './components/uispace/reviews-summary.svelte'
+  import FaqSplit from './components/uispace/faq-split.svelte'
+  import CtaEmail from './components/uispace/cta-email.svelte'
+  import FooterColumns from './components/uispace/footer-columns.svelte'
+  import Ferrofluid from './components/uispace-pro/ferrofluid.svelte'
+  import Metaballs from './components/uispace-pro/metaballs.svelte'
   import { details, faqs, footer, menus, points, reviews, shades, tiles, themeStyle } from './content'
 </script>
 
-<main data-template="audio-hardware" data-uv-scheme="dark" data-template-look="guides" style={themeStyle}>
+<main data-template="audio-hardware" data-us-scheme="dark" data-template-look="guides" style={themeStyle}>
   <div data-slot="template-section"><NavbarMega brand={'Ferro'} menus={menus} links={['Reviews', 'Support']} cta={'Buy Ferro One'} /></div>
   <div data-slot="template-section" data-backdrop="ferrofluid">
     <Ferrofluid speed={0.6} />

@@ -2,7 +2,7 @@
 // Generated from registry/pro/voxel-text/voxel-text.spec.mjs: edit the spec, then run `pnpm generate`.
 // Your word built from glossy blocks that tumble in and lock into place; the pointer pushes blocks aside and a click blows the word apart.
 import { useEffect, useRef, useState, type ReactNode } from 'react'
-import { createVoxelText } from '@uiverse/pro/voxel-text'
+import { createVoxelText } from '@uispace/pro/voxel-text'
 
 export interface VoxelTextProps {
   colors?: string[]

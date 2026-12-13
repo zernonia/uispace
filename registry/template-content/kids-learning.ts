@@ -1,7 +1,7 @@
 // Pebble: maths games for curious kids. Replace the copy and the plans.
-import type { Choice } from '@uiverse/core/blocks/onboarding-welcome'
-import type { Resource } from '@uiverse/core/blocks/resource-library'
-import type { FooterColumn } from '@uiverse/core/blocks/footer-newsletter'
+import type { Choice } from '@uispace/core/blocks/onboarding-welcome'
+import type { Resource } from '@uispace/core/blocks/resource-library'
+import type { FooterColumn } from '@uispace/core/blocks/footer-newsletter'
 // Photos are from Unsplash (images.unsplash.com); swap in your own.
 const photo = (id: string, w: number, h: number) => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}&h=${h}&q=75`
 

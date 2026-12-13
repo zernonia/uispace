@@ -18,20 +18,20 @@ import { footer, nav, news, numbers, people, programmes, roles, themeStyle } fro
   imports: [Navbar, HeroCentered, StatsCounters, FeaturesList, TeamMembers, CareersList, BlogFeatured, FooterColumns, DnaHelix, Voronoi],
   template: `
     <div data-slot="template-page">
-      <main data-template="biotech" data-uv-scheme="light" [attr.style]="themeStyle">
-        <div data-slot="template-section"><uv-navbar [brand]="'Helixa'" [links]="nav" [value]="'science'" [cta]="'For patients'"></uv-navbar></div>
+      <main data-template="biotech" data-us-scheme="light" [attr.style]="themeStyle">
+        <div data-slot="template-section"><us-navbar [brand]="'Helixa'" [links]="nav" [value]="'science'" [cta]="'For patients'"></us-navbar></div>
         <div data-slot="template-section" data-backdrop="dna-helix">
-          <uv-dna-helix [speed]="0.5"></uv-dna-helix>
-          <uv-hero-centered [badge]="'HLX-101 Phase 3 fully enrolled'" [title]="'One treatment, for life'" [subtitle]="'Helixa designs gene therapies for inherited diseases, so a single dose can replace a lifetime of treatment.'" [primary]="'Our pipeline'" [secondary]="'Clinical trials'"></uv-hero-centered>
+          <us-dna-helix [speed]="0.5"></us-dna-helix>
+          <us-hero-centered [badge]="'HLX-101 Phase 3 fully enrolled'" [title]="'One treatment, for life'" [subtitle]="'Helixa designs gene therapies for inherited diseases, so a single dose can replace a lifetime of treatment.'" [primary]="'Our pipeline'" [secondary]="'Clinical trials'"></us-hero-centered>
         </div>
-        <div data-slot="template-section"><uv-stats-counters [heading]="'Where we are'" [subtitle]="'As of December 2026.'" [items]="numbers"></uv-stats-counters></div>
-        <div data-slot="template-section"><uv-features-list [heading]="'The pipeline'" [subheading]="'Three programmes in the clinic, one platform behind them.'" [eyebrow]="'Programmes'" [items]="programmes" [button]="'Read the science'"></uv-features-list></div>
-        <div data-slot="template-section"><uv-team-members [heading]="'Leadership'" [subheading]="'Tap a card.'" [people]="people"></uv-team-members></div>
-        <div data-slot="template-section"><uv-careers-list [heading]="'Join Helixa'" [subheading]="'Ninety-six people, one lab, a lot of hope.'" [jobs]="roles"></uv-careers-list></div>
-        <div data-slot="template-section"><uv-blog-featured [heading]="'News'" [subheading]="'From the lab and the clinic.'" [posts]="news"></uv-blog-featured></div>
+        <div data-slot="template-section"><us-stats-counters [heading]="'Where we are'" [subtitle]="'As of December 2026.'" [items]="numbers"></us-stats-counters></div>
+        <div data-slot="template-section"><us-features-list [heading]="'The pipeline'" [subheading]="'Three programmes in the clinic, one platform behind them.'" [eyebrow]="'Programmes'" [items]="programmes" [button]="'Read the science'"></us-features-list></div>
+        <div data-slot="template-section"><us-team-members [heading]="'Leadership'" [subheading]="'Tap a card.'" [people]="people"></us-team-members></div>
+        <div data-slot="template-section"><us-careers-list [heading]="'Join Helixa'" [subheading]="'Ninety-six people, one lab, a lot of hope.'" [jobs]="roles"></us-careers-list></div>
+        <div data-slot="template-section"><us-blog-featured [heading]="'News'" [subheading]="'From the lab and the clinic.'" [posts]="news"></us-blog-featured></div>
         <div data-slot="template-section" data-backdrop="voronoi">
-          <uv-voronoi [speed]="0.4"></uv-voronoi>
-          <uv-footer-columns [brand]="'Helixa'" [tagline]="'Gene therapies for inherited disease.'" [columns]="footer" [legal]="'© 2026 Helixa Therapeutics Ltd.'"></uv-footer-columns>
+          <us-voronoi [speed]="0.4"></us-voronoi>
+          <us-footer-columns [brand]="'Helixa'" [tagline]="'Gene therapies for inherited disease.'" [columns]="footer" [legal]="'© 2026 Helixa Therapeutics Ltd.'"></us-footer-columns>
         </div>
       </main>
     </div>

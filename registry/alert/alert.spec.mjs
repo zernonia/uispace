@@ -4,7 +4,7 @@ export default defineComponent({
   name: 'Alert',
   slug: 'alert',
   description: 'A callout with an optional icon, a title and a description, in five tones.',
-  controller: { create: 'createAlert', from: '@uiverse/core/alert', types: ['AlertVariant'] },
+  controller: { create: 'createAlert', from: '@uispace/core/alert', types: ['AlertVariant'] },
   props: [{ name: 'variant', type: 'AlertVariant', sync: 'setVariant', optional: true }],
   events: [],
   slots: [{ name: 'icon' }, { name: 'title' }, { name: 'default' }],

@@ -8,7 +8,7 @@ import { revenueStreams, revenueRanges } from '../items'
   selector: 'demo-dashboard-revenue',
   imports: [DashboardRevenue],
   template: `
-    <uv-dashboard-revenue [heading]="'Revenue'" [series]="revenueStreams" [ranges]="revenueRanges" (rangeChange)="onRangeChange($event)"></uv-dashboard-revenue>
+    <us-dashboard-revenue [heading]="'Revenue'" [series]="revenueStreams" [ranges]="revenueRanges" (rangeChange)="onRangeChange($event)"></us-dashboard-revenue>
   `,
 })
 export class Example {

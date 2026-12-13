@@ -1,9 +1,9 @@
 // Nimbus: a weather app that tells you what to wear. Replace the copy and the screens.
-import type { PhoneScreen } from '@uiverse/core/blocks/hero-app'
-import type { ScrollFeature } from '@uiverse/core/blocks/features-scroll'
-import type { Review } from '@uiverse/core/blocks/reviews-summary'
-import type { Platform } from '@uiverse/core/blocks/cta-download'
-import type { FooterColumn } from '@uiverse/core/blocks/footer-newsletter'
+import type { PhoneScreen } from '@uispace/core/blocks/hero-app'
+import type { ScrollFeature } from '@uispace/core/blocks/features-scroll'
+import type { Review } from '@uispace/core/blocks/reviews-summary'
+import type { Platform } from '@uispace/core/blocks/cta-download'
+import type { FooterColumn } from '@uispace/core/blocks/footer-newsletter'
 
 export const screens: PhoneScreen[] = [
   { id: 'now', title: 'Edinburgh · now', stat: '7°', label: 'Rain at 15:40 — take the umbrella', hue: 220, bars: [20, 35, 80, 95, 70, 40, 25] },

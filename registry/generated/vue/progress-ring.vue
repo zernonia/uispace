@@ -2,7 +2,7 @@
 // Generated from registry/progress-ring/progress-ring.spec.mjs: edit the spec, then run `pnpm generate`.
 // A circular meter whose arc springs to the value while the number counts along.
 import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
-import { createProgressRing } from '@uiverse/core/progress-ring'
+import { createProgressRing } from '@uispace/core/progress-ring'
 
 const props = defineProps<{ value: number; max?: number }>()
 

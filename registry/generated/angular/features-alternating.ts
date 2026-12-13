@@ -3,10 +3,10 @@
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { createFeaturesAlternating, type FeatureRow } from '@uiverse/core/blocks/features-alternating'
+import { createFeaturesAlternating, type FeatureRow } from '@uispace/core/blocks/features-alternating'
 
 @Component({
-  selector: 'uv-features-alternating',
+  selector: 'us-features-alternating',
   imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `

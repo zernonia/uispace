@@ -1,5 +1,5 @@
 /* Floating surfaces (menus, popovers, dialogs, toasts) and the motion that brings them in. */
-@layer uiverse {
+@layer uispace {
   :is(
     [data-slot="popover-content"],
     [data-slot="menu-content"],
@@ -13,13 +13,13 @@
   ) {
     border: 1px solid var(--ui-border);
     border-radius: calc(var(--ui-radius) + 2px);
-    background: var(--uv-raised);
-    box-shadow: var(--uv-inset), var(--uv-shadow-lg);
+    background: var(--us-raised);
+    box-shadow: var(--us-inset), var(--us-shadow-lg);
     transform-origin: var(--transform-origin, center top);
     transition:
       opacity 140ms ease,
-      scale var(--uv-spring-snappy-duration) var(--uv-spring-snappy),
-      translate var(--uv-spring-snappy-duration) var(--uv-spring-snappy);
+      scale var(--us-spring-snappy-duration) var(--us-spring-snappy),
+      translate var(--us-spring-snappy-duration) var(--us-spring-snappy);
 
     &[data-starting-style],
     &[data-ending-style] {
@@ -54,7 +54,7 @@
     transition: background-color 90ms ease, color 90ms ease;
 
     &[data-highlighted] {
-      background: color-mix(in oklab, var(--ui-primary) 10%, var(--uv-raised));
+      background: color-mix(in oklab, var(--ui-primary) 10%, var(--us-raised));
       color: var(--ui-foreground);
     }
   }
@@ -64,11 +64,11 @@
     border-radius: calc(var(--ui-radius) - 2px);
     background: var(--ui-foreground);
     color: var(--ui-background);
-    box-shadow: var(--uv-shadow-md);
+    box-shadow: var(--us-shadow-md);
     transform-origin: var(--transform-origin, center bottom);
     transition:
       opacity 120ms ease,
-      scale var(--uv-spring-snappy-duration) var(--uv-spring-snappy);
+      scale var(--us-spring-snappy-duration) var(--us-spring-snappy);
 
     &[data-starting-style],
     &[data-ending-style] {
@@ -81,12 +81,12 @@
   :is([data-slot="dialog-content"], [data-slot="alert-dialog-content"]) {
     border: 1px solid var(--ui-border);
     border-radius: calc(var(--ui-radius) + 6px);
-    background: var(--uv-raised);
-    box-shadow: var(--uv-inset), var(--uv-shadow-lg);
+    background: var(--us-raised);
+    box-shadow: var(--us-inset), var(--us-shadow-lg);
     transition:
       opacity 180ms ease,
-      scale var(--uv-spring-gentle-duration) var(--uv-spring-gentle),
-      translate var(--uv-spring-gentle-duration) var(--uv-spring-gentle);
+      scale var(--us-spring-gentle-duration) var(--us-spring-gentle),
+      translate var(--us-spring-gentle-duration) var(--us-spring-gentle);
 
     &[data-starting-style],
     &[data-ending-style] {
@@ -114,15 +114,15 @@
 
   [data-slot="drawer-content"] {
     border-color: var(--ui-border);
-    background: var(--uv-raised);
-    box-shadow: var(--uv-inset), var(--uv-shadow-lg);
+    background: var(--us-raised);
+    box-shadow: var(--us-inset), var(--us-shadow-lg);
   }
 
   /* Toasts: raised cards; UI SDK owns their stacking and swipe. */
   [data-slot="toast"] {
     border-radius: calc(var(--ui-radius) + 4px);
-    background: var(--uv-raised);
-    box-shadow: var(--uv-inset), var(--uv-shadow-lg);
+    background: var(--us-raised);
+    box-shadow: var(--us-inset), var(--us-shadow-lg);
   }
 
   /* Panels that open in place grow to their measured height on a spring. */
@@ -130,7 +130,7 @@
     overflow: hidden;
     height: var(--accordion-panel-height, auto);
     transition:
-      height var(--uv-spring-snappy-duration) var(--uv-spring-snappy),
+      height var(--us-spring-snappy-duration) var(--us-spring-snappy),
       opacity 180ms ease;
 
     &[data-starting-style],
@@ -144,7 +144,7 @@
     overflow: hidden;
     height: var(--collapsible-panel-height, auto);
     transition:
-      height var(--uv-spring-snappy-duration) var(--uv-spring-snappy),
+      height var(--us-spring-snappy-duration) var(--us-spring-snappy),
       opacity 180ms ease;
 
     &[data-starting-style],
@@ -180,10 +180,10 @@
   }
 
   [data-slot="tabs-panel"] {
-    animation: uv-rise 260ms var(--uv-spring-snappy);
+    animation: us-rise 260ms var(--us-spring-snappy);
   }
 
-  @keyframes uv-rise {
+  @keyframes us-rise {
     from {
       opacity: 0;
       translate: 0 4px;
@@ -193,7 +193,7 @@
   /* Calendars and command palettes: rounded cells with a raised selection. */
   [data-slot="calendar-day"] {
     border-radius: calc(var(--ui-radius) - 3px);
-    transition: background-color 90ms ease, scale var(--uv-spring-snappy-duration) var(--uv-spring-snappy);
+    transition: background-color 90ms ease, scale var(--us-spring-snappy-duration) var(--us-spring-snappy);
 
     &:active:not([data-disabled]) {
       scale: 0.92;
@@ -208,8 +208,8 @@
 
   [data-slot="command"] {
     border-radius: calc(var(--ui-radius) + 4px);
-    background: var(--uv-raised);
-    box-shadow: var(--uv-inset), var(--uv-shadow-md);
+    background: var(--us-raised);
+    box-shadow: var(--us-inset), var(--us-shadow-md);
   }
 
   @media (prefers-reduced-motion: reduce) {

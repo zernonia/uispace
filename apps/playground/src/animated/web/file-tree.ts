@@ -6,7 +6,7 @@ import { fileNodes } from '../items'
 export function mount(root: HTMLElement) {
   defineFileTree()
 
-  const el = document.createElement('uv-file-tree') as FileTreeElement
+  const el = document.createElement('us-file-tree') as FileTreeElement
   const apply = () => {
     el.items = fileNodes
   }

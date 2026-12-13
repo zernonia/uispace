@@ -1,8 +1,8 @@
 // Dice roll: two dice on a felt tray. A click throws them: they tumble across the felt,
 // bounce off the rim and settle on a random face. The pointer tilts the tray a little.
 import { Mesh, BoxGeometry, PlaneGeometry, Group, Quaternion, Vector3, Euler } from 'three'
-import { threeEffect, type ThreeEffectOptions } from '@uiverse/scenes/three/effect'
-import { shade, surface } from '@uiverse/scenes/three/shade'
+import { threeEffect, type ThreeEffectOptions } from '@uispace/scenes/three/effect'
+import { shade, surface } from '@uispace/scenes/three/shade'
 
 const FELT = /* glsl */ `
 void main() {

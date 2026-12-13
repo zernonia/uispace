@@ -13,7 +13,7 @@
 </script>
 
 <div data-slot="template-page">
-  <main data-template="city-rentals" data-uv-scheme="dark" style={themeStyle}>
+  <main data-template="city-rentals" data-us-scheme="dark" style={themeStyle}>
     <div data-slot="template-section"><Navbar brand={'Skyline'} links={nav} value={'rent'} cta={'List a home'} /></div>
     <div data-slot="template-section" data-backdrop="isometric-city">
       <IsometricCity speed={0.6} />

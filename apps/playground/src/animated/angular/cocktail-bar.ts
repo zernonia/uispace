@@ -17,20 +17,20 @@ import { footer, menu, nav, nights, reviews, ways, themeStyle } from '../templat
   imports: [Navbar, HeroCentered, FeaturesAlternating, EventsList, ReviewsSummary, ContactSplit, FooterColumns, LavaLamp, NeonSign],
   template: `
     <div data-slot="template-page">
-      <main data-template="cocktail-bar" data-uv-scheme="dark" [attr.style]="themeStyle">
-        <div data-slot="template-section"><uv-navbar [brand]="'Lava Lounge'" [links]="nav" [value]="'drinks'" [cta]="'Book a booth'"></uv-navbar></div>
+      <main data-template="cocktail-bar" data-us-scheme="dark" [attr.style]="themeStyle">
+        <div data-slot="template-section"><us-navbar [brand]="'Lava Lounge'" [links]="nav" [value]="'drinks'" [cta]="'Book a booth'"></us-navbar></div>
         <div data-slot="template-section" data-backdrop="lava-lamp">
-          <uv-lava-lamp [speed]="0.6"></uv-lava-lamp>
-          <uv-hero-centered [badge]="'Open Wednesday to Sunday from 5'" [title]="'Pour one out for 1976'" [subtitle]="'Seventies cocktails, fondue and sixty lava lamps in a basement on Mill Hill. Records only; nobody takes requests.'" [primary]="'Book a booth'" [secondary]="'See the drinks'"></uv-hero-centered>
+          <us-lava-lamp [speed]="0.6"></us-lava-lamp>
+          <us-hero-centered [badge]="'Open Wednesday to Sunday from 5'" [title]="'Pour one out for 1976'" [subtitle]="'Seventies cocktails, fondue and sixty lava lamps in a basement on Mill Hill. Records only; nobody takes requests.'" [primary]="'Book a booth'" [secondary]="'See the drinks'"></us-hero-centered>
         </div>
-        <div data-slot="template-section"><uv-features-alternating [heading]="'Drinks and the room'" [items]="menu"></uv-features-alternating></div>
-        <div data-slot="template-section"><uv-events-list [heading]="'Nights'" [subheading]="'Booths go fast on Thursdays.'" [events]="nights"></uv-events-list></div>
-        <div data-slot="template-section"><uv-reviews-summary [reviews]="reviews" [heading]="'Overheard at the bar'"></uv-reviews-summary></div>
+        <div data-slot="template-section"><us-features-alternating [heading]="'Drinks and the room'" [items]="menu"></us-features-alternating></div>
+        <div data-slot="template-section"><us-events-list [heading]="'Nights'" [subheading]="'Booths go fast on Thursdays.'" [events]="nights"></us-events-list></div>
+        <div data-slot="template-section"><us-reviews-summary [reviews]="reviews" [heading]="'Overheard at the bar'"></us-reviews-summary></div>
         <div data-slot="template-section" data-backdrop="neon-sign">
-          <uv-neon-sign [text]="'OPEN'" [speed]="0.6"></uv-neon-sign>
-          <uv-contact-split [heading]="'Book a booth'" [subheading]="'Parties up to twelve; for more, ask about the back bar.'" [ways]="ways" [city]="'Leeds'" [topics]="['A booth', 'A party', 'A class', 'Something else']"></uv-contact-split>
+          <us-neon-sign [text]="'OPEN'" [speed]="0.6"></us-neon-sign>
+          <us-contact-split [heading]="'Book a booth'" [subheading]="'Parties up to twelve; for more, ask about the back bar.'" [ways]="ways" [city]="'Leeds'" [topics]="['A booth', 'A party', 'A class', 'Something else']"></us-contact-split>
         </div>
-        <div data-slot="template-section"><uv-footer-columns [brand]="'Lava Lounge'" [tagline]="'Cocktails like it is 1976.'" [columns]="footer" [legal]="'© 2026 Lava Lounge Ltd. Please drink responsibly.'"></uv-footer-columns></div>
+        <div data-slot="template-section"><us-footer-columns [brand]="'Lava Lounge'" [tagline]="'Cocktails like it is 1976.'" [columns]="footer" [legal]="'© 2026 Lava Lounge Ltd. Please drink responsibly.'"></us-footer-columns></div>
       </main>
     </div>
   `,

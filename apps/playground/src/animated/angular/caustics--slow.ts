@@ -6,7 +6,7 @@ import { Caustics } from '@registry-pro/angular/caustics'
   selector: 'demo-caustics--slow',
   imports: [Caustics],
   template: `
-    <uv-caustics [speed]="0.3"><strong class="pro-label">Drag a ripple</strong></uv-caustics>
+    <us-caustics [speed]="0.3"><strong class="pro-label">Drag a ripple</strong></us-caustics>
   `,
 })
 export class Example {

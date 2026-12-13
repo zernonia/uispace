@@ -8,7 +8,7 @@ import { commits } from '../items'
   selector: 'demo-commit-list--few',
   imports: [CommitList],
   template: `
-    <uv-commit-list [commits]="commits.slice(0, 2)" (copy)="onCopy($event)"></uv-commit-list>
+    <us-commit-list [commits]="commits.slice(0, 2)" (copy)="onCopy($event)"></us-commit-list>
   `,
 })
 export class Example {

@@ -8,7 +8,7 @@ import { demoTone } from '../items'
   selector: 'demo-audio-player',
   imports: [AudioPlayer],
   template: `
-    <uv-audio-player [src]="demoTone" [track]="'Lofi tone'" (playChange)="onPlayChange($event)"></uv-audio-player>
+    <us-audio-player [src]="demoTone" [track]="'Lofi tone'" (playChange)="onPlayChange($event)"></us-audio-player>
   `,
 })
 export class Example {

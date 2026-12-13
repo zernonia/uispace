@@ -8,7 +8,7 @@ import { commits } from '../items'
   selector: 'demo-commit-list--branch',
   imports: [CommitList],
   template: `
-    <uv-commit-list [commits]="commits" [branch]="'feat/sheet-fling'" (copy)="onCopy($event)"></uv-commit-list>
+    <us-commit-list [commits]="commits" [branch]="'feat/sheet-fling'" (copy)="onCopy($event)"></us-commit-list>
   `,
 })
 export class Example {

@@ -2,7 +2,7 @@
 // Generated from registry/limelight-nav/limelight-nav.spec.mjs: edit the spec, then run `pnpm generate`.
 // A bar of icon tabs with a lamp over the active one; the lamp and its cone of light glide to whichever you pick.
 import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
-import { createLimelightNav, type LimelightItem } from '@uiverse/core/limelight-nav'
+import { createLimelightNav, type LimelightItem } from '@uispace/core/limelight-nav'
 
 const props = defineProps<{ items: LimelightItem[]; value?: string }>()
 const emit = defineEmits<{ valueChange: [event: { value: string }] }>()

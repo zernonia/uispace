@@ -3,10 +3,10 @@
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { createOrderSummary, type OrderLine } from '@uiverse/core/order-summary'
+import { createOrderSummary, type OrderLine } from '@uispace/core/order-summary'
 
 @Component({
-  selector: 'uv-order-summary',
+  selector: 'us-order-summary',
   imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `

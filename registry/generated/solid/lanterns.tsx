@@ -2,7 +2,7 @@
 // Paper sky lanterns rising through the night over a dark hill; they drift with the pointer’s breeze and a click lets more go.
 import { createEffect, createSignal, onSettled } from 'solid-js'
 import type { JSX } from '@solidjs/web'
-import { createLanterns } from '@uiverse/scenes/lanterns'
+import { createLanterns } from '@uispace/scenes/lanterns'
 
 export interface LanternsProps {
   colors?: string[]

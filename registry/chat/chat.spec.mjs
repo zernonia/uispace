@@ -4,7 +4,7 @@ export default defineComponent({
   name: 'Chat',
   slug: 'chat',
   description: 'Message bubbles grouped by sender, a typing indicator, and new messages that spring in from their side.',
-  controller: { create: 'createChat', from: '@uiverse/core/chat', types: ['ChatMessage'] },
+  controller: { create: 'createChat', from: '@uispace/core/chat', types: ['ChatMessage'] },
   props: [
     { name: 'messages', type: 'ChatMessage[]', sync: 'setMessages' },
     { name: 'typing', type: 'boolean', sync: 'setTyping', optional: true },

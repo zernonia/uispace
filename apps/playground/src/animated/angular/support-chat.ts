@@ -8,7 +8,7 @@ import { supportMessages, incidentResponders, supportQuick, supportAnswers } fro
   selector: 'demo-support-chat',
   imports: [SupportChat],
   template: `
-    <uv-support-chat [heading]="'We’re here to help'" [subheading]="'Ask anything.'" [messages]="supportMessages" [agents]="incidentResponders" [quick]="supportQuick" [answers]="supportAnswers" (send)="onSend($event)"></uv-support-chat>
+    <us-support-chat [heading]="'We’re here to help'" [subheading]="'Ask anything.'" [messages]="supportMessages" [agents]="incidentResponders" [quick]="supportQuick" [answers]="supportAnswers" (send)="onSend($event)"></us-support-chat>
   `,
 })
 export class Example {

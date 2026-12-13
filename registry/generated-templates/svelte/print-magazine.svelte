@@ -1,17 +1,17 @@
 <script lang="ts">
   // Print magazine: Inkwell, a printed quarterly about cities: a paper-white page with a moving halftone behind the hero, stories with a cover feature, why subscribe, readers’ words and one plan.
-  import Navbar from './components/uiverse/navbar.svelte'
-  import HeroCentered from './components/uiverse/hero-centered.svelte'
-  import BlogFeatured from './components/uiverse/blog-featured.svelte'
-  import FeaturesBento from './components/uiverse/features-bento.svelte'
-  import TestimonialsCarousel from './components/uiverse/testimonials-carousel.svelte'
-  import PricingSingle from './components/uiverse/pricing-single.svelte'
-  import FooterNewsletter from './components/uiverse/footer-newsletter.svelte'
-  import Halftone from './components/uiverse/halftone.svelte'
+  import Navbar from './components/uispace/navbar.svelte'
+  import HeroCentered from './components/uispace/hero-centered.svelte'
+  import BlogFeatured from './components/uispace/blog-featured.svelte'
+  import FeaturesBento from './components/uispace/features-bento.svelte'
+  import TestimonialsCarousel from './components/uispace/testimonials-carousel.svelte'
+  import PricingSingle from './components/uispace/pricing-single.svelte'
+  import FooterNewsletter from './components/uispace/footer-newsletter.svelte'
+  import Halftone from './components/uispace/halftone.svelte'
   import { footer, nav, perks, stories, words, themeStyle } from './content'
 </script>
 
-<main data-template="print-magazine" data-uv-scheme="light" data-template-look="guides" style={themeStyle}>
+<main data-template="print-magazine" data-us-scheme="light" data-template-look="guides" style={themeStyle}>
   <div data-slot="template-section"><Navbar brand={'Inkwell'} links={nav} value={'issues'} cta={'Subscribe'} /></div>
   <div data-slot="template-section" data-backdrop="halftone">
     <Halftone color={'oklch(0.86 0.05 15)'} />

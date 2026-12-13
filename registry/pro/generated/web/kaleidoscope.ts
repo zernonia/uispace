@@ -1,8 +1,8 @@
 // Generated from registry/pro/kaleidoscope/kaleidoscope.spec.mjs: edit the spec, then run `pnpm generate`.
 // A pattern folded into mirrored wedges, always turning; the pointer zooms and turns, holding adds wedges.
-// <uv-kaleidoscope>: set `colors`, `speed` as properties, listen for  (the event's detail); children fill the content.
-import { createKaleidoscope } from '@uiverse/pro/kaleidoscope'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-kaleidoscope>: set `colors`, `speed` as properties, listen for  (the event's detail); children fill the content.
+import { createKaleidoscope } from '@uispace/pro/kaleidoscope'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 
 export class KaleidoscopeElement extends HTMLElement {
 
@@ -73,6 +73,6 @@ export class KaleidoscopeElement extends HTMLElement {
   }
 }
 
-export function defineKaleidoscope(tag = 'uv-kaleidoscope') {
+export function defineKaleidoscope(tag = 'us-kaleidoscope') {
   if (!customElements.get(tag)) customElements.define(tag, KaleidoscopeElement)
 }

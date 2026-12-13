@@ -5,7 +5,7 @@ export default defineComponent({
   slug: 'status-page',
   block: 'Status',
   description: 'A public status page: the overall state, each component with uptime bars that rise in, and incidents whose earlier updates unfold as a timeline.',
-  controller: { create: 'createStatusPage', from: '@uiverse/core/blocks/status-page', types: ['StatusComponent', 'Incident'] },
+  controller: { create: 'createStatusPage', from: '@uispace/core/blocks/status-page', types: ['StatusComponent', 'Incident'] },
   props: [
     { name: 'brand', type: 'string', sync: 'setBrand' },
     { name: 'components', type: 'StatusComponent[]', sync: 'setComponents' },
@@ -41,5 +41,5 @@ export default defineComponent({
       ])),
     ]),
   ]),
-  demo: { imports: ['statusComponents', 'incidents'], props: { brand: "'uiverse'", components: 'statusComponents', incidents: 'incidents' }, events: { subscribe: "'Subscribed'" } },
+  demo: { imports: ['statusComponents', 'incidents'], props: { brand: "'uispace'", components: 'statusComponents', incidents: 'incidents' }, events: { subscribe: "'Subscribed'" } },
 })

@@ -6,7 +6,7 @@ import { Sakura } from '@registry/angular/sakura'
   selector: 'demo-sakura',
   imports: [Sakura],
   template: `
-    <uv-sakura><strong class="scene-label">Make a breeze</strong></uv-sakura>
+    <us-sakura><strong class="scene-label">Make a breeze</strong></us-sakura>
   `,
 })
 export class Example {

@@ -1,7 +1,7 @@
 // Bastion: runtime security for cloud apps. Replace the brand, the copy and the numbers.
-import type { CompareRow } from '@uiverse/core/blocks/features-compare'
-import type { BentoCard } from '@uiverse/core/blocks/bento-product'
-import type { StatusComponent, Incident, DayState } from '@uiverse/core/blocks/status-page'
+import type { CompareRow } from '@uispace/core/blocks/features-compare'
+import type { BentoCard } from '@uispace/core/blocks/bento-product'
+import type { StatusComponent, Incident, DayState } from '@uispace/core/blocks/status-page'
 
 export const nav = [{ id: 'platform', label: 'Platform' }, { id: 'docs', label: 'Docs' }, { id: 'pricing', label: 'Pricing' }, { id: 'trust', label: 'Trust' }]
 export const teams = ['Rentwise', 'Kiln', 'Quillstone', 'Arclight', 'Northwind', 'Oakwell', 'Sundial', 'Tidepool']
@@ -53,9 +53,9 @@ export const theme: Record<string, string> = {
   "--ui-primary-foreground": "light-dark(oklch(0.99 0.01 145), oklch(0.2 0.05 145))",
   "--ui-ring": "light-dark(oklch(0.52 0.187 145 / 0.24), oklch(0.8 0.187 145 / 0.3))",
   "--ui-ring-border": "light-dark(oklch(0.52 0.187 145 / 0.7), oklch(0.8 0.187 145 / 0.8))",
-  "--uv-chart-1": "var(--ui-primary)",
-  "--uv-focus": "var(--ui-primary)",
+  "--us-chart-1": "var(--ui-primary)",
+  "--us-focus": "var(--ui-primary)",
   "--ui-radius": "6px",
   "--ui-font-sans": "ui-monospace, \"SF Mono\", \"JetBrains Mono\", Menlo, monospace"
 }
-export const themeStyle = "--ui-primary: light-dark(oklch(0.52 0.187 145), oklch(0.8 0.187 145)); --ui-primary-foreground: light-dark(oklch(0.99 0.01 145), oklch(0.2 0.05 145)); --ui-ring: light-dark(oklch(0.52 0.187 145 / 0.24), oklch(0.8 0.187 145 / 0.3)); --ui-ring-border: light-dark(oklch(0.52 0.187 145 / 0.7), oklch(0.8 0.187 145 / 0.8)); --uv-chart-1: var(--ui-primary); --uv-focus: var(--ui-primary); --ui-radius: 6px; --ui-font-sans: ui-monospace, \"SF Mono\", \"JetBrains Mono\", Menlo, monospace"
+export const themeStyle = "--ui-primary: light-dark(oklch(0.52 0.187 145), oklch(0.8 0.187 145)); --ui-primary-foreground: light-dark(oklch(0.99 0.01 145), oklch(0.2 0.05 145)); --ui-ring: light-dark(oklch(0.52 0.187 145 / 0.24), oklch(0.8 0.187 145 / 0.3)); --ui-ring-border: light-dark(oklch(0.52 0.187 145 / 0.7), oklch(0.8 0.187 145 / 0.8)); --us-chart-1: var(--ui-primary); --us-focus: var(--ui-primary); --ui-radius: 6px; --ui-font-sans: ui-monospace, \"SF Mono\", \"JetBrains Mono\", Menlo, monospace"

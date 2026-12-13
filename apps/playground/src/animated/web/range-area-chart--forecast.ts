@@ -5,7 +5,7 @@ import { temperatures, celsius, shuffleRanges, salesForecast } from '../items'
 export function mount(root: HTMLElement) {
   defineRangeAreaChart()
   let data = salesForecast
-  const el = document.createElement('uv-range-area-chart') as RangeAreaChartElement
+  const el = document.createElement('us-range-area-chart') as RangeAreaChartElement
   const apply = () => {
     el.data = data
     el.label = 'Forecast'

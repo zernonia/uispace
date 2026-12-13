@@ -2,7 +2,7 @@
 // Generated from registry/pro/tornado/tornado.spec.mjs: edit the spec, then run `pnpm generate`.
 // Thousands of specks spiralling up a twisting funnel whose foot follows the pointer; holding spins it into a storm.
 import { useEffect, useRef, useState, type ReactNode } from 'react'
-import { createTornado } from '@uiverse/pro/tornado'
+import { createTornado } from '@uispace/pro/tornado'
 
 export interface TornadoProps {
   colors?: string[]

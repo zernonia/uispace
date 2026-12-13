@@ -8,7 +8,7 @@ import { productReviews } from '../items'
   selector: 'demo-reviews-summary',
   imports: [ReviewsSummary],
   template: `
-    <uv-reviews-summary [reviews]="productReviews" (helpful)="onHelpful($event)"></uv-reviews-summary>
+    <us-reviews-summary [reviews]="productReviews" (helpful)="onHelpful($event)"></us-reviews-summary>
   `,
 })
 export class Example {

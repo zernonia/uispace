@@ -1,5 +1,5 @@
 // Web Components flavour: the core sources used as they are.
-import { createMagicKeys, bindHotkey, createElementSize, createStoredValue, createSpring, createMediaQuery, createDark } from '@uiverse/web'
+import { createMagicKeys, bindHotkey, createElementSize, createStoredValue, createSpring, createMediaQuery, createDark } from '@uispace/web'
 
 export function mountWc(host: HTMLElement) {
   host.innerHTML = `<div class="ud">

@@ -7,7 +7,7 @@ export default defineComponent({
   slug: 'onboarding-welcome',
   block: 'Onboarding',
   description: 'A three-step welcome: what you do, what you are here for, then a ready screen; steps slide sideways under a progress bar and the end bursts into dots.',
-  controller: { create: 'createOnboardingWelcome', from: '@uiverse/core/blocks/onboarding-welcome', types: ['Choice'] },
+  controller: { create: 'createOnboardingWelcome', from: '@uispace/core/blocks/onboarding-welcome', types: ['Choice'] },
   props: [
     { name: 'product', type: 'string', sync: 'setProduct', optional: true },
     { name: 'roles', type: 'Choice[]', sync: 'setRoles' },
@@ -48,5 +48,5 @@ export default defineComponent({
       ])),
     ]),
   ]),
-  demo: { imports: ['onboardRoles', 'onboardInterests'], props: { product: "'uiverse'", roles: 'onboardRoles', interests: 'onboardInterests' }, events: { finish: '`${e.role}: ${e.interests.join(", ")}`' } },
+  demo: { imports: ['onboardRoles', 'onboardInterests'], props: { product: "'uispace'", roles: 'onboardRoles', interests: 'onboardInterests' }, events: { finish: '`${e.role}: ${e.interests.join(", ")}`' } },
 })

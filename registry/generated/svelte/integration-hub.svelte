@@ -2,7 +2,7 @@
   // Generated from registry/integration-hub/integration-hub.spec.mjs: edit the spec, then run `pnpm generate`.
   // An integration hub: switch integrations on and beams draw from them into your app.
   import { onMount, untrack } from 'svelte'
-  import { createIntegrationHub, type Integration, type BeamNode } from '@uiverse/core/blocks/integration-hub'
+  import { createIntegrationHub, type Integration, type BeamNode } from '@uispace/core/blocks/integration-hub'
   import AnimatedBeam from './animated-beam.svelte'
 
   let { heading, subheading, integrations, hub, outputs, ontoggle }: {

@@ -2,7 +2,7 @@
 // Big numbers that count up from zero when the section scrolls into view, each with a label.
 import { createEffect, createSignal, For, onSettled } from 'solid-js'
 import type { JSX } from '@solidjs/web'
-import { createStatsCounters, type Stat } from '@uiverse/core/blocks/stats-counters'
+import { createStatsCounters, type Stat } from '@uispace/core/blocks/stats-counters'
 
 export interface StatsCountersProps {
   heading?: string

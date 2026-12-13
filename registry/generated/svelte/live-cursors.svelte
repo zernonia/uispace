@@ -2,7 +2,7 @@
   // Generated from registry/live-cursors/live-cursors.spec.mjs: edit the spec, then run `pnpm generate`.
   // Live cursors: teammates’ pointers drift over a shared canvas with their names, gliding on springs to wherever they look next; yours gets a label when you move in.
   import { onMount, untrack, type Snippet } from 'svelte'
-  import { createLiveCursors, type Peer } from '@uiverse/core/live-cursors'
+  import { createLiveCursors, type Peer } from '@uispace/core/live-cursors'
 
   let { peers, you, children }: {
     peers: Peer[]

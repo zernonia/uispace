@@ -2,7 +2,7 @@
 // Generated from registry/halftone/halftone.spec.mjs: edit the spec, then run `pnpm generate`.
 // Print-style dots whose size follows a slow gradient and swells into a lens around the pointer.
 import { useEffect, useRef, useState, type ReactNode } from 'react'
-import { createHalftone } from '@uiverse/scenes/halftone'
+import { createHalftone } from '@uispace/scenes/halftone'
 
 export interface HalftoneProps {
   color?: string

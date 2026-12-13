@@ -1,9 +1,9 @@
 // Whitepeak: a family-run ski resort. Replace the slopes, the passes and the reviews.
-import type { MegaMenu } from '@uiverse/core/blocks/navbar-mega'
-import type { EventItem } from '@uiverse/core/blocks/events-list'
-import type { Review } from '@uiverse/core/blocks/reviews-summary'
-import type { ContactWay } from '@uiverse/core/blocks/contact-split'
-import type { FooterColumn } from '@uiverse/core/blocks/footer-newsletter'
+import type { MegaMenu } from '@uispace/core/blocks/navbar-mega'
+import type { EventItem } from '@uispace/core/blocks/events-list'
+import type { Review } from '@uispace/core/blocks/reviews-summary'
+import type { ContactWay } from '@uispace/core/blocks/contact-split'
+import type { FooterColumn } from '@uispace/core/blocks/footer-newsletter'
 
 export const menus: MegaMenu[] = [
   { id: 'ski', label: 'Ski', items: [
@@ -63,9 +63,9 @@ export const theme: Record<string, string> = {
   "--ui-primary-foreground": "light-dark(oklch(0.99 0.01 220), oklch(0.2 0.05 220))",
   "--ui-ring": "light-dark(oklch(0.52 0.128 220 / 0.24), oklch(0.8 0.128 220 / 0.3))",
   "--ui-ring-border": "light-dark(oklch(0.52 0.128 220 / 0.7), oklch(0.8 0.128 220 / 0.8))",
-  "--uv-chart-1": "var(--ui-primary)",
-  "--uv-focus": "var(--ui-primary)",
+  "--us-chart-1": "var(--ui-primary)",
+  "--us-focus": "var(--ui-primary)",
   "--ui-radius": "18px",
   "--ui-font-sans": "ui-rounded, \"SF Pro Rounded\", \"Nunito\", ui-sans-serif, system-ui, sans-serif"
 }
-export const themeStyle = "--ui-primary: light-dark(oklch(0.52 0.128 220), oklch(0.8 0.128 220)); --ui-primary-foreground: light-dark(oklch(0.99 0.01 220), oklch(0.2 0.05 220)); --ui-ring: light-dark(oklch(0.52 0.128 220 / 0.24), oklch(0.8 0.128 220 / 0.3)); --ui-ring-border: light-dark(oklch(0.52 0.128 220 / 0.7), oklch(0.8 0.128 220 / 0.8)); --uv-chart-1: var(--ui-primary); --uv-focus: var(--ui-primary); --ui-radius: 18px; --ui-font-sans: ui-rounded, \"SF Pro Rounded\", \"Nunito\", ui-sans-serif, system-ui, sans-serif"
+export const themeStyle = "--ui-primary: light-dark(oklch(0.52 0.128 220), oklch(0.8 0.128 220)); --ui-primary-foreground: light-dark(oklch(0.99 0.01 220), oklch(0.2 0.05 220)); --ui-ring: light-dark(oklch(0.52 0.128 220 / 0.24), oklch(0.8 0.128 220 / 0.3)); --ui-ring-border: light-dark(oklch(0.52 0.128 220 / 0.7), oklch(0.8 0.128 220 / 0.8)); --us-chart-1: var(--ui-primary); --us-focus: var(--ui-primary); --ui-radius: 18px; --ui-font-sans: ui-rounded, \"SF Pro Rounded\", \"Nunito\", ui-sans-serif, system-ui, sans-serif"

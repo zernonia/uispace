@@ -7,7 +7,7 @@ import { frameworks, tagsList } from '../items'
   selector: 'demo-marquee--tags',
   imports: [Marquee],
   template: `
-    <uv-marquee [items]="tagsList"></uv-marquee>
+    <us-marquee [items]="tagsList"></us-marquee>
   `,
 })
 export class Example {

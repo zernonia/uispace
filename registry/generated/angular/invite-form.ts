@@ -3,10 +3,10 @@
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { createInviteForm } from '@uiverse/core/invite-form'
+import { createInviteForm } from '@uispace/core/invite-form'
 
 @Component({
-  selector: 'uv-invite-form',
+  selector: 'us-invite-form',
   imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `

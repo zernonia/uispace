@@ -3,10 +3,10 @@
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { createCandlestickChart, type Candle } from '@uiverse/core/candlestick-chart'
+import { createCandlestickChart, type Candle } from '@uispace/core/candlestick-chart'
 
 @Component({
-  selector: 'uv-candlestick-chart',
+  selector: 'us-candlestick-chart',
   imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `

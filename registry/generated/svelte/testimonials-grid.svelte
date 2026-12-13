@@ -2,7 +2,7 @@
   // Generated from registry/testimonials-grid/testimonials-grid.spec.mjs: edit the spec, then run `pnpm generate`.
   // A wall of reviews in staggered columns, each with its stars; a button brings in the rest, rising into place one by one.
   import { onMount, untrack } from 'svelte'
-  import { createTestimonialsGrid, type Review } from '@uiverse/core/blocks/testimonials-grid'
+  import { createTestimonialsGrid, type Review } from '@uispace/core/blocks/testimonials-grid'
 
   let { title, subtitle, items, limit }: {
     title: string

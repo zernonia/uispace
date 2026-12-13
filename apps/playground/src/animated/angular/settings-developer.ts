@@ -8,7 +8,7 @@ import { usage } from '../items'
   selector: 'demo-settings-developer',
   imports: [SettingsDeveloper],
   template: `
-    <uv-settings-developer [heading]="'Developers'" [subheading]="'Keys, limits and a request to start from.'" [apiKey]="'uv_live_8f2c1a9e4b7d3f60'" [usage]="usage" (rotate)="onRotate($event)"></uv-settings-developer>
+    <us-settings-developer [heading]="'Developers'" [subheading]="'Keys, limits and a request to start from.'" [apiKey]="'uv_live_8f2c1a9e4b7d3f60'" [usage]="usage" (rotate)="onRotate($event)"></us-settings-developer>
   `,
 })
 export class Example {

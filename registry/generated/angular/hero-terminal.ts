@@ -3,10 +3,10 @@
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { createHeroTerminal } from '@uiverse/core/blocks/hero-terminal'
+import { createHeroTerminal } from '@uispace/core/blocks/hero-terminal'
 
 @Component({
-  selector: 'uv-hero-terminal',
+  selector: 'us-hero-terminal',
   imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `

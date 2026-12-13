@@ -4,7 +4,7 @@ export default defineComponent({
   name: 'Aurora',
   slug: 'aurora',
   description: 'A WebGL background of slow, folded colour curtains that lean toward the pointer. Content sits on top.',
-  controller: { create: 'createAurora', from: '@uiverse/scenes/aurora', types: [] },
+  controller: { create: 'createAurora', from: '@uispace/scenes/aurora', types: [] },
   props: [
     // Up to four CSS colours; default the theme's primary and two partners.
     { name: 'colors', type: 'string[]', sync: 'setColors', optional: true },

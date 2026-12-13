@@ -2,7 +2,7 @@
   // Generated from registry/pro/metaballs/metaballs.spec.mjs: edit the spec, then run `pnpm generate`.
   // A WebGL background of liquid blobs that drift and merge; one follows the pointer and pulls the rest in.
   import { onMount, untrack, type Snippet } from 'svelte'
-  import { createMetaballs } from '@uiverse/pro/metaballs'
+  import { createMetaballs } from '@uispace/pro/metaballs'
 
   let { colors, children }: {
     colors?: string[]

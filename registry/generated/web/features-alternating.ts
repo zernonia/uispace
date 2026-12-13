@@ -1,8 +1,8 @@
 // Generated from registry/features-alternating/features-alternating.spec.mjs: edit the spec, then run `pnpm generate`.
 // Features in rows that swap sides, words on one side and a chart on the other, each row sliding in from its own side.
-// <uv-features-alternating>: set `heading`, `items` as properties, listen for  (the event's detail).
-import { createFeaturesAlternating, type FeatureRow } from '@uiverse/core/blocks/features-alternating'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-features-alternating>: set `heading`, `items` as properties, listen for  (the event's detail).
+import { createFeaturesAlternating, type FeatureRow } from '@uispace/core/blocks/features-alternating'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 
 export class FeaturesAlternatingElement extends HTMLElement {
 
@@ -148,6 +148,6 @@ export class FeaturesAlternatingElement extends HTMLElement {
   }
 }
 
-export function defineFeaturesAlternating(tag = 'uv-features-alternating') {
+export function defineFeaturesAlternating(tag = 'us-features-alternating') {
   if (!customElements.get(tag)) customElements.define(tag, FeaturesAlternatingElement)
 }

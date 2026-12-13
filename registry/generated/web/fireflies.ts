@@ -1,8 +1,8 @@
 // Generated from registry/fireflies/fireflies.spec.mjs: edit the spec, then run `pnpm generate`.
 // Soft lights drifting and blinking in the dark; they swarm around the pointer and flare while held.
-// <uv-fireflies>: set `colors`, `speed` as properties, listen for  (the event's detail); children fill the content.
-import { createFireflies } from '@uiverse/scenes/fireflies'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-fireflies>: set `colors`, `speed` as properties, listen for  (the event's detail); children fill the content.
+import { createFireflies } from '@uispace/scenes/fireflies'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 
 export class FirefliesElement extends HTMLElement {
 
@@ -73,6 +73,6 @@ export class FirefliesElement extends HTMLElement {
   }
 }
 
-export function defineFireflies(tag = 'uv-fireflies') {
+export function defineFireflies(tag = 'us-fireflies') {
   if (!customElements.get(tag)) customElements.define(tag, FirefliesElement)
 }

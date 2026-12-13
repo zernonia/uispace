@@ -6,7 +6,7 @@ import { VinylPlayer } from '@registry-pro/angular/vinyl-player'
   selector: 'demo-vinyl-player',
   imports: [VinylPlayer],
   template: `
-    <uv-vinyl-player><strong class="pro-label">Drop the needle</strong></uv-vinyl-player>
+    <us-vinyl-player><strong class="pro-label">Drop the needle</strong></us-vinyl-player>
   `,
 })
 export class Example {

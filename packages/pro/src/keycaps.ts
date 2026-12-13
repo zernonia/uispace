@@ -1,8 +1,8 @@
 // Keycaps: a slice of a mechanical keyboard. Keys sink as the pointer passes over them and
 // spring back up, their legends glowing; a click sends a ripple of keypresses across the board.
 import { InstancedMesh, BoxGeometry, Object3D, InstancedBufferAttribute, Mesh, Raycaster, Plane, Vector2, Vector3 } from 'three'
-import { threeEffect, type ThreeEffectOptions } from '@uiverse/scenes/three/effect'
-import { shade } from '@uiverse/scenes/three/shade'
+import { threeEffect, type ThreeEffectOptions } from '@uispace/scenes/three/effect'
+import { shade } from '@uispace/scenes/three/shade'
 
 const COLS = 14
 const ROWS = 5

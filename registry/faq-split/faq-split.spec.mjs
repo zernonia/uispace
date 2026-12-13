@@ -5,7 +5,7 @@ export default defineComponent({
   slug: 'faq-split',
   block: 'FAQ',
   description: 'A heading on one side and questions on the other; one answer opens at a time, its height easing open.',
-  controller: { create: 'createFaqSplit', from: '@uiverse/core/blocks/faq-split', types: ['Faq'] },
+  controller: { create: 'createFaqSplit', from: '@uispace/core/blocks/faq-split', types: ['Faq'] },
   props: [
     { name: 'title', type: 'string', sync: 'setTitle' },
     { name: 'subtitle', type: 'string', sync: 'setSubtitle', optional: true },

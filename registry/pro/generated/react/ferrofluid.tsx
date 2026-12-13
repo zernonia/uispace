@@ -2,7 +2,7 @@
 // Generated from registry/pro/ferrofluid/ferrofluid.spec.mjs: edit the spec, then run `pnpm generate`.
 // A glossy drop of magnetic fluid growing spikes toward the pointer; holding pulls harder.
 import { useEffect, useRef, useState, type ReactNode } from 'react'
-import { createFerrofluid } from '@uiverse/pro/ferrofluid'
+import { createFerrofluid } from '@uispace/pro/ferrofluid'
 
 export interface FerrofluidProps {
   colors?: string[]

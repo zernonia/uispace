@@ -2,7 +2,7 @@
 // A bottom sheet with snap points: drag or flick it between them, it rubber-bands past the ends, and its content scrolls only once it is fully open.
 import { createEffect, createSignal, onSettled } from 'solid-js'
 import type { JSX } from '@solidjs/web'
-import { createSheet } from '@uiverse/core/sheet'
+import { createSheet } from '@uispace/core/sheet'
 
 export interface SheetProps {
   snaps?: number[]

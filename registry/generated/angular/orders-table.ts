@@ -3,13 +3,13 @@
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { createOrdersTable, type OrderRow } from '@uiverse/core/blocks/orders-table'
+import { createOrdersTable, type OrderRow } from '@uispace/core/blocks/orders-table'
 import { ExpandingSearch } from './expanding-search'
 import { NativeSelect } from './native-select'
 import { DataTable } from './data-table'
 
 @Component({
-  selector: 'uv-orders-table',
+  selector: 'us-orders-table',
   imports: [NgTemplateOutlet, ExpandingSearch, NativeSelect, DataTable],
   host: { style: 'display: contents' },
   template: `
@@ -29,11 +29,11 @@ import { DataTable } from './data-table'
           }
         </ul>
         <div>
-          <uv-expanding-search (query)="controller.search($event.query)"></uv-expanding-search>
-          <uv-native-select [options]="state().options" [value]="state().status" (valueChange)="controller.status($event.value)"></uv-native-select>
+          <us-expanding-search (query)="controller.search($event.query)"></us-expanding-search>
+          <us-native-select [options]="state().options" [value]="state().status" (valueChange)="controller.status($event.value)"></us-native-select>
         </div>
       </div>
-      <uv-data-table [columns]="state().columns" [rows]="state().rows"></uv-data-table>
+      <us-data-table [columns]="state().columns" [rows]="state().rows"></us-data-table>
       <p data-slot="block-note" aria-live="polite">{{ state().shown }}</p>
     </section>
   `,

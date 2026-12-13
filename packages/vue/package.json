@@ -1,14 +1,49 @@
 {
-  "name": "@uiverse/vue",
-  "version": "0.0.0",
-  "description": "uiverse adapter for Vue.",
+  "name": "@uispace/vue",
+  "version": "0.1.0",
+  "description": "uispace for Vue: Motion helpers and reactive utilities (useDark, useMagicKeys, useSpring…).",
   "license": "MIT",
+  "author": "zernonia",
+  "homepage": "https://uispace.dev",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/zernonia/uispace.git",
+    "directory": "packages/vue"
+  },
+  "bugs": "https://github.com/zernonia/uispace/issues",
+  "keywords": [
+    "uispace",
+    "vue",
+    "components",
+    "motion",
+    "utilities"
+  ],
   "type": "module",
   "sideEffects": false,
-  "files": ["dist"],
-  "exports": { ".": { "types": "./dist/index.d.ts", "import": "./dist/index.js" } },
-  "scripts": { "build": "tsdown", "typecheck": "tsc -p tsconfig.json" },
-  "dependencies": { "@uiverse/core": "workspace:*" },
-  "peerDependencies": { "vue": ">=3.5" },
-  "devDependencies": { "vue": "^3.5.0" }
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsdown",
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "@uispace/core": "workspace:*"
+  },
+  "peerDependencies": {
+    "vue": ">=3.5"
+  },
+  "devDependencies": {
+    "vue": "^3.5.0"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
 }

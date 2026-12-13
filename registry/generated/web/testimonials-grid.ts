@@ -1,8 +1,8 @@
 // Generated from registry/testimonials-grid/testimonials-grid.spec.mjs: edit the spec, then run `pnpm generate`.
 // A wall of reviews in staggered columns, each with its stars; a button brings in the rest, rising into place one by one.
-// <uv-testimonials-grid>: set `title`, `subtitle`, `items`, `limit` as properties, listen for  (the event's detail).
-import { createTestimonialsGrid, type Review } from '@uiverse/core/blocks/testimonials-grid'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-testimonials-grid>: set `title`, `subtitle`, `items`, `limit` as properties, listen for  (the event's detail).
+import { createTestimonialsGrid, type Review } from '@uispace/core/blocks/testimonials-grid'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 
 export class TestimonialsGridElement extends HTMLElement {
 
@@ -175,6 +175,6 @@ export class TestimonialsGridElement extends HTMLElement {
   }
 }
 
-export function defineTestimonialsGrid(tag = 'uv-testimonials-grid') {
+export function defineTestimonialsGrid(tag = 'us-testimonials-grid') {
   if (!customElements.get(tag)) customElements.define(tag, TestimonialsGridElement)
 }

@@ -9,7 +9,7 @@ import { phrases } from '../items'
   template: `
     <div class="demo-scene scene-hero">
       <small class="scene-eyebrow">Write it once</small>
-      <uv-typewriter [words]="phrases"></uv-typewriter>
+      <us-typewriter [words]="phrases"></us-typewriter>
     </div>
   `,
 })

@@ -3,10 +3,10 @@
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { createAreaChart, type ChartSeries, type ChartRow } from '@uiverse/core/area-chart'
+import { createAreaChart, type ChartSeries, type ChartRow } from '@uispace/core/area-chart'
 
 @Component({
-  selector: 'uv-area-chart',
+  selector: 'us-area-chart',
   imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `

@@ -2,7 +2,7 @@
 // Generated from registry/pro/bar-field/bar-field.spec.mjs: edit the spec, then run `pnpm generate`.
 // A city of glowing bars rising and falling in waves; bars swell under the pointer, holding makes them jump.
 import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
-import { createBarField } from '@uiverse/pro/bar-field'
+import { createBarField } from '@uispace/pro/bar-field'
 
 const props = defineProps<{ colors?: string[]; speed?: number }>()
 defineSlots<{ default?(props: {  }): unknown }>()

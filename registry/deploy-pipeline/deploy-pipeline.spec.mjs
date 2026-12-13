@@ -4,7 +4,7 @@ export default defineComponent({
   name: 'DeployPipeline',
   slug: 'deploy-pipeline',
   description: 'A deploy pipeline whose stages run one after another, each with a spinner and a clock and the connector filling as it finishes; a failed stage can be retried.',
-  controller: { create: 'createDeployPipeline', from: '@uiverse/core/deploy-pipeline', types: ['Stage'] },
+  controller: { create: 'createDeployPipeline', from: '@uispace/core/deploy-pipeline', types: ['Stage'] },
   props: [
     { name: 'stages', type: 'Stage[]', sync: 'setStages' },
     // How much faster than real time the stand-in runs.

@@ -15,7 +15,7 @@ import { cleanups, crew, footer, how, impact, nav, theme } from '../template-con
 export function Example() {
   return (
     <div data-slot="template-page">
-      <main data-template="ocean-charity" data-uv-scheme="light" style={theme}>
+      <main data-template="ocean-charity" data-us-scheme="light" style={theme}>
         <div data-slot="template-section"><Navbar brand={'Tidewater'} links={nav} value={'work'} cta={'Donate'} /></div>
         <div data-slot="template-section" data-backdrop="ocean">
           <Ocean speed={0.6} />

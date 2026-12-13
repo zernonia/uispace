@@ -4,7 +4,7 @@ export default defineComponent({
   name: 'CommentThread',
   slug: 'comment-thread',
   description: 'A comment thread with avatars, likes that pop and count up, and replies that unfold under their comment.',
-  controller: { create: 'createCommentThread', from: '@uiverse/core/comment-thread', types: ['ThreadComment'] },
+  controller: { create: 'createCommentThread', from: '@uispace/core/comment-thread', types: ['ThreadComment'] },
   props: [{ name: 'comments', type: 'ThreadComment[]', sync: 'setComments' }],
   events: [{ name: 'like', type: '{ id: string; liked: boolean }', option: 'onLike' }],
   slots: [],

@@ -1,8 +1,8 @@
 // Generated from registry/settings-billing/settings-billing.spec.mjs: edit the spec, then run `pnpm generate`.
 // Billing settings: the current plan with a switcher whose highlight slides across the plans, the card on file, and invoices to download.
-// <uv-settings-billing>: set `plans`, `plan`, `card`, `invoices`, `renews`, `currency` as properties, listen for "changeplan", "download" (the event's detail).
-import { createSettingsBilling, type BillingPlan, type Invoice } from '@uiverse/core/blocks/settings-billing'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-settings-billing>: set `plans`, `plan`, `card`, `invoices`, `renews`, `currency` as properties, listen for "changeplan", "download" (the event's detail).
+import { createSettingsBilling, type BillingPlan, type Invoice } from '@uispace/core/blocks/settings-billing'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 
 export class SettingsBillingElement extends HTMLElement {
 
@@ -312,6 +312,6 @@ export class SettingsBillingElement extends HTMLElement {
   }
 }
 
-export function defineSettingsBilling(tag = 'uv-settings-billing') {
+export function defineSettingsBilling(tag = 'us-settings-billing') {
   if (!customElements.get(tag)) customElements.define(tag, SettingsBillingElement)
 }

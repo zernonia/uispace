@@ -6,7 +6,7 @@ import { Lighthouse } from '@registry-pro/angular/lighthouse'
   selector: 'demo-lighthouse--slow',
   imports: [Lighthouse],
   template: `
-    <uv-lighthouse [speed]="0.3"><strong class="pro-label">Signal the ships</strong></uv-lighthouse>
+    <us-lighthouse [speed]="0.3"><strong class="pro-label">Signal the ships</strong></us-lighthouse>
   `,
 })
 export class Example {

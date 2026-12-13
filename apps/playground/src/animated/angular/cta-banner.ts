@@ -7,7 +7,7 @@ import { useLog } from '../../components/angular/log'
   selector: 'demo-cta-banner',
   imports: [CtaBanner],
   template: `
-    <uv-cta-banner [title]="'Ship motion you’re proud of'" [subtitle]="'Start with the open components today. Copy a block, change the words, ship it.'" [primary]="'Start building'" [secondary]="'Talk to us'" (action)="onAction($event)"></uv-cta-banner>
+    <us-cta-banner [title]="'Ship motion you’re proud of'" [subtitle]="'Start with the open components today. Copy a block, change the words, ship it.'" [primary]="'Start building'" [secondary]="'Talk to us'" (action)="onAction($event)"></us-cta-banner>
   `,
 })
 export class Example {

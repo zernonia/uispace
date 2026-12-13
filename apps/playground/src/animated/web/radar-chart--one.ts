@@ -5,7 +5,7 @@ import { skillSeries, skillRows, shuffleRows } from '../items'
 export function mount(root: HTMLElement) {
   defineRadarChart()
   let data = skillRows
-  const el = document.createElement('uv-radar-chart') as RadarChartElement
+  const el = document.createElement('us-radar-chart') as RadarChartElement
   const apply = () => {
     el.series = skillSeries.slice(0, 1)
     el.data = data

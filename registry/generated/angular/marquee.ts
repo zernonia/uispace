@@ -3,10 +3,10 @@
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { createMarquee } from '@uiverse/core/marquee'
+import { createMarquee } from '@uispace/core/marquee'
 
 @Component({
-  selector: 'uv-marquee',
+  selector: 'us-marquee',
   imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `

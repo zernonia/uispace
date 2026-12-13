@@ -6,7 +6,7 @@ import { Voronoi } from '@registry-pro/angular/voronoi'
   selector: 'demo-voronoi--slow',
   imports: [Voronoi],
   template: `
-    <uv-voronoi [speed]="0.3"><strong class="pro-label">Find a cell</strong></uv-voronoi>
+    <us-voronoi [speed]="0.3"><strong class="pro-label">Find a cell</strong></us-voronoi>
   `,
 })
 export class Example {

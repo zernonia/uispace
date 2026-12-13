@@ -5,7 +5,7 @@ export default defineComponent({
   slug: 'team-members',
   block: 'Team',
   description: 'The team as cards dealt in one after another; each flips over to say what the person does and where they are.',
-  controller: { create: 'createTeamMembers', from: '@uiverse/core/blocks/team-members', types: ['Person'] },
+  controller: { create: 'createTeamMembers', from: '@uispace/core/blocks/team-members', types: ['Person'] },
   props: [
     { name: 'heading', type: 'string', sync: 'setHeading' },
     { name: 'subheading', type: 'string', sync: 'setSubheading', optional: true },

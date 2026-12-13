@@ -6,7 +6,7 @@ import { orders } from '../items'
 export function mount(root: HTMLElement) {
   defineDashboardOrders()
 
-  const el = document.createElement('uv-dashboard-orders') as DashboardOrdersElement
+  const el = document.createElement('us-dashboard-orders') as DashboardOrdersElement
   const apply = () => {
     el.orders = orders
   }

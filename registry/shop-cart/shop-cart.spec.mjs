@@ -8,7 +8,7 @@ export default defineComponent({
   slug: 'shop-cart',
   block: 'Commerce',
   description: 'A product card beside the cart: Add to cart puts the chosen colour and size in the order summary.',
-  controller: { create: 'createShopCart', from: '@uiverse/core/blocks/shop-cart', types: ['ProductColor', 'OrderLine'] },
+  controller: { create: 'createShopCart', from: '@uispace/core/blocks/shop-cart', types: ['ProductColor', 'OrderLine'] },
   props: [
     { name: 'heading', type: 'string', sync: 'setHeading', optional: true },
     { name: 'subheading', type: 'string', sync: 'setSubheading', optional: true },

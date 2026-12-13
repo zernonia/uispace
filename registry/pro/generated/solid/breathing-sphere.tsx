@@ -2,7 +2,7 @@
 // A sphere of dots that slowly breathes; dots rise toward the pointer, holding makes it hold its breath.
 import { createEffect, createSignal, onSettled } from 'solid-js'
 import type { JSX } from '@solidjs/web'
-import { createBreathingSphere } from '@uiverse/pro/breathing-sphere'
+import { createBreathingSphere } from '@uispace/pro/breathing-sphere'
 
 export interface BreathingSphereProps {
   colors?: string[]

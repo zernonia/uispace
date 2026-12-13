@@ -5,7 +5,7 @@ export default defineComponent({
   slug: 'logos-marquee',
   block: 'Logos',
   description: 'Customer names in a strip that scrolls on its own, fading at both edges and pausing under the pointer.',
-  controller: { create: 'createLogosMarquee', from: '@uiverse/core/blocks/logos-marquee', types: [] },
+  controller: { create: 'createLogosMarquee', from: '@uispace/core/blocks/logos-marquee', types: [] },
   props: [
     { name: 'heading', type: 'string', sync: 'setHeading', optional: true },
     { name: 'logos', type: 'string[]', sync: 'setLogos' },

@@ -2,7 +2,7 @@
 // The shifting web of light on a pool floor; the pointer drags a ripple through the water.
 import { createEffect, createSignal, onSettled } from 'solid-js'
 import type { JSX } from '@solidjs/web'
-import { createCaustics } from '@uiverse/pro/caustics'
+import { createCaustics } from '@uispace/pro/caustics'
 
 export interface CausticsProps {
   colors?: string[]

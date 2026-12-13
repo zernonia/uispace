@@ -3,10 +3,10 @@
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { createFileUpload } from '@uiverse/core/file-upload'
+import { createFileUpload } from '@uispace/core/file-upload'
 
 @Component({
-  selector: 'uv-file-upload',
+  selector: 'us-file-upload',
   imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `

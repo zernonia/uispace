@@ -5,9 +5,9 @@ import { log } from '../../components/web/log'
 export function mount(root: HTMLElement) {
   defineCtaCountdown()
 
-  const el = document.createElement('uv-cta-countdown') as CtaCountdownElement
+  const el = document.createElement('us-cta-countdown') as CtaCountdownElement
   const apply = () => {
-    el.title = 'uiverse 2.0 launches soon'
+    el.title = 'uispace 2.0 launches soon'
     el.subtitle = 'Forty new blocks and a page builder. Get a reminder when it’s out.'
     el.until = '2026-01-01'
     el.button = 'See what’s new'

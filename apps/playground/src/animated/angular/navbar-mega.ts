@@ -8,7 +8,7 @@ import { megaMenus } from '../items'
   selector: 'demo-navbar-mega',
   imports: [NavbarMega],
   template: `
-    <uv-navbar-mega [brand]="'uiverse'" [menus]="megaMenus" [links]="['Pricing', 'Blog']" [cta]="'Get started'" (navigate)="onNavigate($event)"></uv-navbar-mega>
+    <us-navbar-mega [brand]="'uispace'" [menus]="megaMenus" [links]="['Pricing', 'Blog']" [cta]="'Get started'" (navigate)="onNavigate($event)"></us-navbar-mega>
   `,
 })
 export class Example {

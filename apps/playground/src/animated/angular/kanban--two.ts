@@ -8,7 +8,7 @@ import { kanbanColumns } from '../items'
   selector: 'demo-kanban--two',
   imports: [Kanban],
   template: `
-    <uv-kanban [columns]="kanbanColumns.slice(0, 2)" (move)="onMove($event)"></uv-kanban>
+    <us-kanban [columns]="kanbanColumns.slice(0, 2)" (move)="onMove($event)"></us-kanban>
   `,
 })
 export class Example {

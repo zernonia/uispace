@@ -2,7 +2,7 @@
   // Generated from registry/pro/vinyl-player/vinyl-player.spec.mjs: edit the spec, then run `pnpm generate`.
   // A turntable with grooves catching a moving sheen as the record spins; a click lifts or drops the tonearm and the platter spins up or winds down.
   import { onMount, untrack, type Snippet } from 'svelte'
-  import { createVinylPlayer } from '@uiverse/pro/vinyl-player'
+  import { createVinylPlayer } from '@uispace/pro/vinyl-player'
 
   let { colors, speed, children }: {
     colors?: string[]

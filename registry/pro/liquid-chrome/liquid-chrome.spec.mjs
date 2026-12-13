@@ -4,7 +4,7 @@ export default defineComponent({
   name: 'LiquidChrome',
   slug: 'liquid-chrome',
   description: 'A molten chrome surface reflecting the theme colours; the pointer dents it, holding ripples it.',
-  controller: { create: 'createLiquidChrome', from: '@uiverse/pro/liquid-chrome', types: [] },
+  controller: { create: 'createLiquidChrome', from: '@uispace/pro/liquid-chrome', types: [] },
   props: [
     // Up to three CSS colours; default the theme's primary and two partners.
     { name: 'colors', type: 'string[]', sync: 'setColors', optional: true },

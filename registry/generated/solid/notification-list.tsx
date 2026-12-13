@@ -2,7 +2,7 @@
 // Notifications with unread dots that shrink away as they are read, one at a time or all at once, and items that fold out when dismissed.
 import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
 import type { JSX } from '@solidjs/web'
-import { createNotificationList, type Notice } from '@uiverse/core/notification-list'
+import { createNotificationList, type Notice } from '@uispace/core/notification-list'
 
 export interface NotificationListProps {
   items: Notice[]

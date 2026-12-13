@@ -2,7 +2,7 @@
 // Generated from registry/pro/glass-blob/glass-blob.spec.mjs: edit the spec, then run `pnpm generate`.
 // A liquid glass blob in iridescent colours; it swells toward the pointer and churns while held.
 import { useEffect, useRef, useState, type ReactNode } from 'react'
-import { createGlassBlob } from '@uiverse/pro/glass-blob'
+import { createGlassBlob } from '@uispace/pro/glass-blob'
 
 export interface GlassBlobProps {
   colors?: string[]

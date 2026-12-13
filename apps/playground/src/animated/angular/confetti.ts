@@ -8,7 +8,7 @@ import { Confetti } from '@registry/angular/confetti'
   template: `
     <div class="demo-scene scene-success">
       <span class="scene-check">✓</span><span class="scene-who"><b>Payment received</b><small>$24 · Team plan, monthly</small></span>
-      <uv-confetti><button type="button" data-slot="button" data-variant="solid">Celebrate</button></uv-confetti>
+      <us-confetti><button type="button" data-slot="button" data-variant="solid">Celebrate</button></us-confetti>
     </div>
   `,
 })

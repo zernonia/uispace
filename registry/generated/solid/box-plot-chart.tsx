@@ -2,7 +2,7 @@
 // The spread of each group: quartile boxes open out from the median, whiskers reach the furthest points within range, outliers sit as dots, and the group under the pointer lists its five numbers.
 import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
 import type { JSX } from '@solidjs/web'
-import { createBoxPlotChart, type BoxGroup } from '@uiverse/core/box-plot-chart'
+import { createBoxPlotChart, type BoxGroup } from '@uispace/core/box-plot-chart'
 
 export interface BoxPlotChartProps {
   data: BoxGroup[]

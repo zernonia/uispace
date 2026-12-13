@@ -1,8 +1,8 @@
 // Generated from registry/agenda/agenda.spec.mjs: edit the spec, then run `pnpm generate`.
 // A day agenda: events placed on an hour grid by their times, a line for now, and the chosen event lifted with its details.
-// <uv-agenda>: set `events`, `day`, `from`, `to`, `now` as properties, listen for "select" (the event's detail).
-import { createAgenda, type AgendaEvent } from '@uiverse/core/agenda'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-agenda>: set `events`, `day`, `from`, `to`, `now` as properties, listen for "select" (the event's detail).
+import { createAgenda, type AgendaEvent } from '@uispace/core/agenda'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 
 export class AgendaElement extends HTMLElement {
 
@@ -166,6 +166,6 @@ export class AgendaElement extends HTMLElement {
   }
 }
 
-export function defineAgenda(tag = 'uv-agenda') {
+export function defineAgenda(tag = 'us-agenda') {
   if (!customElements.get(tag)) customElements.define(tag, AgendaElement)
 }

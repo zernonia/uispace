@@ -1,8 +1,8 @@
 // Generated from registry/native-select/native-select.spec.mjs: edit the spec, then run `pnpm generate`.
 // The platform's own select, styled to match: best for forms and phones.
-// <uv-native-select>: set `options`, `value`, `placeholder` as properties, listen for "valuechange" (the event's detail).
-import { createNativeSelect, type SelectOption } from '@uiverse/core/native-select'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-native-select>: set `options`, `value`, `placeholder` as properties, listen for "valuechange" (the event's detail).
+import { createNativeSelect, type SelectOption } from '@uispace/core/native-select'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 
 export class NativeSelectElement extends HTMLElement {
 
@@ -96,6 +96,6 @@ export class NativeSelectElement extends HTMLElement {
   }
 }
 
-export function defineNativeSelect(tag = 'uv-native-select') {
+export function defineNativeSelect(tag = 'us-native-select') {
   if (!customElements.get(tag)) customElements.define(tag, NativeSelectElement)
 }

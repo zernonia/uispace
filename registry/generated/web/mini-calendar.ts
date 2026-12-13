@@ -1,8 +1,8 @@
 // Generated from registry/mini-calendar/mini-calendar.spec.mjs: edit the spec, then run `pnpm generate`.
 // A week strip: step a week at a time with the days sliding across, pick a day; today is marked.
-// <uv-mini-calendar>: set `value`, `locale` as properties, listen for "valuechange" (the event's detail).
-import { createMiniCalendar } from '@uiverse/core/mini-calendar'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-mini-calendar>: set `value`, `locale` as properties, listen for "valuechange" (the event's detail).
+import { createMiniCalendar } from '@uispace/core/mini-calendar'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 
 export class MiniCalendarElement extends HTMLElement {
 
@@ -131,6 +131,6 @@ export class MiniCalendarElement extends HTMLElement {
   }
 }
 
-export function defineMiniCalendar(tag = 'uv-mini-calendar') {
+export function defineMiniCalendar(tag = 'us-mini-calendar') {
   if (!customElements.get(tag)) customElements.define(tag, MiniCalendarElement)
 }

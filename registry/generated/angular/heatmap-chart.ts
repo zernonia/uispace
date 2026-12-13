@@ -3,10 +3,10 @@
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { createHeatmapChart, type HeatDatum } from '@uiverse/core/heatmap-chart'
+import { createHeatmapChart, type HeatDatum } from '@uispace/core/heatmap-chart'
 
 @Component({
-  selector: 'uv-heatmap-chart',
+  selector: 'us-heatmap-chart',
   imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `

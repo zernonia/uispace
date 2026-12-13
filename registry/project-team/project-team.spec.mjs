@@ -8,7 +8,7 @@ export default defineComponent({
   slug: 'project-team',
   block: 'Team',
   description: 'A project and its people: hover the work for a preview and the faces for who they are.',
-  controller: { create: 'createProjectTeam', from: '@uiverse/core/blocks/project-team', types: ['PreviewItem', 'TooltipPerson'] },
+  controller: { create: 'createProjectTeam', from: '@uispace/core/blocks/project-team', types: ['PreviewItem', 'TooltipPerson'] },
   props: [
     { name: 'heading', type: 'string', sync: 'setHeading', optional: true },
     { name: 'subheading', type: 'string', sync: 'setSubheading', optional: true },

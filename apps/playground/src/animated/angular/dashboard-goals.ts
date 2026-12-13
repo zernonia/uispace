@@ -7,7 +7,7 @@ import { quarterGoals, gaugeZones } from '../items'
   selector: 'demo-dashboard-goals',
   imports: [DashboardGoals],
   template: `
-    <uv-dashboard-goals [heading]="'This quarter'" [subheading]="'Four goals, one score.'" [goals]="quarterGoals" [score]="78" [zones]="gaugeZones"></uv-dashboard-goals>
+    <us-dashboard-goals [heading]="'This quarter'" [subheading]="'Four goals, one score.'" [goals]="quarterGoals" [score]="78" [zones]="gaugeZones"></us-dashboard-goals>
   `,
 })
 export class Example {

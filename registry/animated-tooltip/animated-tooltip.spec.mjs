@@ -4,7 +4,7 @@ export default defineComponent({
   name: 'AnimatedTooltip',
   slug: 'animated-tooltip',
   description: 'A row of avatars; hovering one springs up a name card that swings with the pointer like it hangs from a thread.',
-  controller: { create: 'createAnimatedTooltip', from: '@uiverse/core/animated-tooltip', types: ['TooltipPerson'] },
+  controller: { create: 'createAnimatedTooltip', from: '@uispace/core/animated-tooltip', types: ['TooltipPerson'] },
   props: [{ name: 'items', type: 'TooltipPerson[]', sync: 'setItems' }],
   events: [],
   slots: [],

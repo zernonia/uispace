@@ -1,8 +1,8 @@
 // Generated from registry/ai-research/ai-research.spec.mjs: edit the spec, then run `pnpm generate`.
 // Research with an assistant: ask, watch the reasoning stream, then read the answer and its sources.
-// <uv-ai-research>: set `heading`, `subheading`, `thought`, `answer`, `sources`, `placeholder`, `models` as properties, listen for "ask" (the event's detail).
-import { createAiResearch, type Source, type PromptModel } from '@uiverse/core/blocks/ai-research'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-ai-research>: set `heading`, `subheading`, `thought`, `answer`, `sources`, `placeholder`, `models` as properties, listen for "ask" (the event's detail).
+import { createAiResearch, type Source, type PromptModel } from '@uispace/core/blocks/ai-research'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 import { definePromptInput } from './prompt-input'
 import { defineReasoning } from './reasoning'
 import { defineSources } from './sources'
@@ -105,7 +105,7 @@ export class AiResearchElement extends HTMLElement {
     n0.append(n1)
     const n7 = document.createElement('div')
     n7.setAttribute('data-slot', "ai-research-body")
-    const n8 = document.createElement('uv-prompt-input') as any
+    const n8 = document.createElement('us-prompt-input') as any
     n8.addEventListener('send', (ev: Event) => { const $event = (ev as CustomEvent).detail; controller.ask($event.text) })
     n7.append(n8)
     const n9 = document.createComment('if')
@@ -117,7 +117,7 @@ export class AiResearchElement extends HTMLElement {
       const n12 = document.createTextNode('')
       n11.append(n12)
       n10.append(n11)
-      const n13 = document.createElement('uv-reasoning') as any
+      const n13 = document.createElement('us-reasoning') as any
       n10.append(n13)
       const n14 = document.createComment('if')
       const n14show = toggle(n14, () => {
@@ -128,7 +128,7 @@ export class AiResearchElement extends HTMLElement {
         const n17 = document.createTextNode('')
         n16.append(n17)
         n15.append(n16)
-        const n18 = document.createElement('uv-sources') as any
+        const n18 = document.createElement('us-sources') as any
         n15.append(n18)
         return { nodes: [n15], update: () => {
           n17.data = text(state.answer)
@@ -167,6 +167,6 @@ export class AiResearchElement extends HTMLElement {
   }
 }
 
-export function defineAiResearch(tag = 'uv-ai-research') {
+export function defineAiResearch(tag = 'us-ai-research') {
   if (!customElements.get(tag)) customElements.define(tag, AiResearchElement)
 }

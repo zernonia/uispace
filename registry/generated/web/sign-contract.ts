@@ -1,8 +1,8 @@
 // Generated from registry/sign-contract/sign-contract.spec.mjs: edit the spec, then run `pnpm generate`.
 // Sign a contract: read the terms, sign the pad (Sign waits for a signature) and it is marked signed.
-// <uv-sign-contract>: set `heading`, `subheading`, `title`, `terms`, `signer` as properties, listen for "sign" (the event's detail).
-import { createSignContract } from '@uiverse/core/blocks/sign-contract'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-sign-contract>: set `heading`, `subheading`, `title`, `terms`, `signer` as properties, listen for "sign" (the event's detail).
+import { createSignContract } from '@uispace/core/blocks/sign-contract'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 import { defineStatus } from './status'
 import { defineSteps } from './steps'
 import { defineSignaturePad } from './signature-pad'
@@ -94,10 +94,10 @@ export class SignContractElement extends HTMLElement {
     const n10 = document.createTextNode('')
     n9.append(n10)
     n8.append(n9)
-    const n11 = document.createElement('uv-status') as any
+    const n11 = document.createElement('us-status') as any
     n8.append(n11)
     n7.append(n8)
-    const n12 = document.createElement('uv-steps') as any
+    const n12 = document.createElement('us-steps') as any
     n7.append(n12)
     const n13 = document.createElement('ol')
     n13.setAttribute('data-slot', "sign-contract-terms")
@@ -117,7 +117,7 @@ export class SignContractElement extends HTMLElement {
     n7.append(n13)
     const n17 = document.createElement('div')
     n17.setAttribute('data-slot', "sign-contract-pad")
-    const n18 = document.createElement('uv-signature-pad') as any
+    const n18 = document.createElement('us-signature-pad') as any
     n18.addEventListener('change', (ev: Event) => { const $event = (ev as CustomEvent).detail; controller.drawn($event.empty) })
     n17.append(n18)
     const n19 = document.createElement('small')
@@ -166,6 +166,6 @@ export class SignContractElement extends HTMLElement {
   }
 }
 
-export function defineSignContract(tag = 'uv-sign-contract') {
+export function defineSignContract(tag = 'us-sign-contract') {
   if (!customElements.get(tag)) customElements.define(tag, SignContractElement)
 }

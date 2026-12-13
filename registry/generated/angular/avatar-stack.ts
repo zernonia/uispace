@@ -3,10 +3,10 @@
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { createAvatarStack, type Avatar } from '@uiverse/core/avatar-stack'
+import { createAvatarStack, type Avatar } from '@uispace/core/avatar-stack'
 
 @Component({
-  selector: 'uv-avatar-stack',
+  selector: 'us-avatar-stack',
   imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `

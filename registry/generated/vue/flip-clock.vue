@@ -2,7 +2,7 @@
 // Generated from registry/flip-clock/flip-clock.spec.mjs: edit the spec, then run `pnpm generate`.
 // Split-flap digits for the time (or a countdown); each digit flips down when it changes.
 import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
-import { createFlipClock } from '@uiverse/core/flip-clock'
+import { createFlipClock } from '@uispace/core/flip-clock'
 
 const props = defineProps<{ to?: number }>()
 

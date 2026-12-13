@@ -16,7 +16,7 @@
 </script>
 
 <div data-slot="template-page">
-  <main data-template="surf-school" data-uv-scheme="light" style={themeStyle}>
+  <main data-template="surf-school" data-us-scheme="light" style={themeStyle}>
     <div data-slot="template-section"><Navbar brand={'Swell'} links={nav} value={'lessons'} cta={'Book a lesson'} /></div>
     <div data-slot="template-section" data-backdrop="wave-lines">
       <WaveLines />

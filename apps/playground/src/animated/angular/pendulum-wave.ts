@@ -6,7 +6,7 @@ import { PendulumWave } from '@registry-pro/angular/pendulum-wave'
   selector: 'demo-pendulum-wave',
   imports: [PendulumWave],
   template: `
-    <uv-pendulum-wave><strong class="pro-label">Let them swing</strong></uv-pendulum-wave>
+    <us-pendulum-wave><strong class="pro-label">Let them swing</strong></us-pendulum-wave>
   `,
 })
 export class Example {

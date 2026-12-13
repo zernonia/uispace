@@ -2,14 +2,14 @@
 // A row with media, a title and description, and actions, for lists, settings and results.
 // Slot "media": an element with slot="media"
 // Slot "title": an element with slot="title"
-// Content: children of <uv-item>
+// Content: children of <us-item>
 // Slot "actions": an element with slot="actions"
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { createItem } from '@uiverse/core/item'
+import { createItem } from '@uispace/core/item'
 
 @Component({
-  selector: 'uv-item',
+  selector: 'us-item',
   imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `

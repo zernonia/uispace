@@ -5,7 +5,7 @@ import { log } from '../../components/web/log'
 export function mount(root: HTMLElement) {
   defineCtaEmail()
 
-  const el = document.createElement('uv-cta-email') as CtaEmailElement
+  const el = document.createElement('us-cta-email') as CtaEmailElement
   const apply = () => {
     el.title = 'Be first to see new blocks'
     el.subtitle = 'New components and blocks every month. No spam, unsubscribe any time.'

@@ -4,7 +4,7 @@ import { defineCaustics, type CausticsElement } from '@registry-pro/web/caustics
 export function mount(root: HTMLElement) {
   defineCaustics()
 
-  const el = document.createElement('uv-caustics') as CausticsElement
+  const el = document.createElement('us-caustics') as CausticsElement
   el.innerHTML = "<strong class=\"pro-label\">Drag a ripple</strong>"
   const apply = () => {
     // no props

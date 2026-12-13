@@ -6,7 +6,7 @@ import { Plasma } from '@registry-pro/angular/plasma'
   selector: 'demo-plasma--slow',
   imports: [Plasma],
   template: `
-    <uv-plasma [speed]="0.3"><strong class="pro-label">Stir the plasma</strong></uv-plasma>
+    <us-plasma [speed]="0.3"><strong class="pro-label">Stir the plasma</strong></us-plasma>
   `,
 })
 export class Example {

@@ -1,8 +1,8 @@
 // Generated from registry/team-skills/team-skills.spec.mjs: edit the spec, then run `pnpm generate`.
 // Team skills: pick a person and the radar compares them with the team average.
-// <uv-team-skills>: set `heading`, `subheading`, `people`, `skills`, `person` as properties, listen for "pick" (the event's detail).
-import { createTeamSkills, type SkillPerson } from '@uiverse/core/blocks/team-skills'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-team-skills>: set `heading`, `subheading`, `people`, `skills`, `person` as properties, listen for "pick" (the event's detail).
+import { createTeamSkills, type SkillPerson } from '@uispace/core/blocks/team-skills'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 import { defineRadarChart } from './radar-chart'
 
 export class TeamSkillsElement extends HTMLElement {
@@ -148,7 +148,7 @@ export class TeamSkillsElement extends HTMLElement {
     n25.append(n26)
     n22.append(n25)
     n21.append(n22)
-    const n27 = document.createElement('uv-radar-chart') as any
+    const n27 = document.createElement('us-radar-chart') as any
     n21.append(n27)
     const n28 = document.createElement('p')
     n28.setAttribute('data-slot', "block-note")
@@ -183,6 +183,6 @@ export class TeamSkillsElement extends HTMLElement {
   }
 }
 
-export function defineTeamSkills(tag = 'uv-team-skills') {
+export function defineTeamSkills(tag = 'us-team-skills') {
   if (!customElements.get(tag)) customElements.define(tag, TeamSkillsElement)
 }

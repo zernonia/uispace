@@ -1,8 +1,8 @@
 // Generated from registry/pro/vinyl-player/vinyl-player.spec.mjs: edit the spec, then run `pnpm generate`.
 // A turntable with grooves catching a moving sheen as the record spins; a click lifts or drops the tonearm and the platter spins up or winds down.
-// <uv-vinyl-player>: set `colors`, `speed` as properties, listen for  (the event's detail); children fill the content.
-import { createVinylPlayer } from '@uiverse/pro/vinyl-player'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-vinyl-player>: set `colors`, `speed` as properties, listen for  (the event's detail); children fill the content.
+import { createVinylPlayer } from '@uispace/pro/vinyl-player'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 
 export class VinylPlayerElement extends HTMLElement {
 
@@ -73,6 +73,6 @@ export class VinylPlayerElement extends HTMLElement {
   }
 }
 
-export function defineVinylPlayer(tag = 'uv-vinyl-player') {
+export function defineVinylPlayer(tag = 'us-vinyl-player') {
   if (!customElements.get(tag)) customElements.define(tag, VinylPlayerElement)
 }

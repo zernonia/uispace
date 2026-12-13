@@ -2,7 +2,7 @@
 // Translucent jellyfish pulsing through deep water with long tentacles trailing; they drift toward the pointer and all pulse at once on a click.
 import { createEffect, createSignal, onSettled } from 'solid-js'
 import type { JSX } from '@solidjs/web'
-import { createJellyfish } from '@uiverse/pro/jellyfish'
+import { createJellyfish } from '@uispace/pro/jellyfish'
 
 export interface JellyfishProps {
   colors?: string[]

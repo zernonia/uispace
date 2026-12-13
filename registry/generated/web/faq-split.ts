@@ -1,8 +1,8 @@
 // Generated from registry/faq-split/faq-split.spec.mjs: edit the spec, then run `pnpm generate`.
 // A heading on one side and questions on the other; one answer opens at a time, its height easing open.
-// <uv-faq-split>: set `title`, `subtitle`, `items`, `open` as properties, listen for  (the event's detail).
-import { createFaqSplit, type Faq } from '@uiverse/core/blocks/faq-split'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-faq-split>: set `title`, `subtitle`, `items`, `open` as properties, listen for  (the event's detail).
+import { createFaqSplit, type Faq } from '@uispace/core/blocks/faq-split'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 
 export class FaqSplitElement extends HTMLElement {
 
@@ -129,6 +129,6 @@ export class FaqSplitElement extends HTMLElement {
   }
 }
 
-export function defineFaqSplit(tag = 'uv-faq-split') {
+export function defineFaqSplit(tag = 'us-faq-split') {
   if (!customElements.get(tag)) customElements.define(tag, FaqSplitElement)
 }

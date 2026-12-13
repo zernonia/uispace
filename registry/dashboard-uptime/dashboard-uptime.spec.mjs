@@ -9,7 +9,7 @@ export default defineComponent({
   slug: 'dashboard-uptime',
   block: 'Status',
   description: 'Uptime at a glance: the overall status and figures, bars per service and a response-time chart.',
-  controller: { create: 'createDashboardUptime', from: '@uiverse/core/blocks/dashboard-uptime', types: ['Service', 'ChartDatum', 'StatusKind'] },
+  controller: { create: 'createDashboardUptime', from: '@uispace/core/blocks/dashboard-uptime', types: ['Service', 'ChartDatum', 'StatusKind'] },
   props: [
     { name: 'heading', type: 'string', sync: 'setHeading', optional: true },
     { name: 'subheading', type: 'string', sync: 'setSubheading', optional: true },

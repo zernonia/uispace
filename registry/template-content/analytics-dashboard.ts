@@ -1,7 +1,7 @@
 // Northstar: a product analytics dashboard. Replace the numbers with your own data.
-import type { Kpi } from '@uiverse/core/blocks/dashboard-kpis'
-import type { RevenueRange } from '@uiverse/core/blocks/dashboard-revenue'
-import type { TrafficList } from '@uiverse/core/blocks/dashboard-traffic'
+import type { Kpi } from '@uispace/core/blocks/dashboard-kpis'
+import type { RevenueRange } from '@uispace/core/blocks/dashboard-revenue'
+import type { TrafficList } from '@uispace/core/blocks/dashboard-traffic'
 
 export const menu = [
   { id: 'main', label: 'Northstar', items: [

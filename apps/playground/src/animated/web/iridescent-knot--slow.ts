@@ -4,7 +4,7 @@ import { defineIridescentKnot, type IridescentKnotElement } from '@registry-pro/
 export function mount(root: HTMLElement) {
   defineIridescentKnot()
 
-  const el = document.createElement('uv-iridescent-knot') as IridescentKnotElement
+  const el = document.createElement('us-iridescent-knot') as IridescentKnotElement
   el.innerHTML = "<strong class=\"pro-label\">Hold to spin</strong>"
   const apply = () => {
     el.speed = 0.3

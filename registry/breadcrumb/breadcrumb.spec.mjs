@@ -4,7 +4,7 @@ export default defineComponent({
   name: 'Breadcrumb',
   slug: 'breadcrumb',
   description: 'A trail of links to the current page; long trails fold their middle into an ellipsis.',
-  controller: { create: 'createBreadcrumb', from: '@uiverse/core/breadcrumb', types: ['Crumb'] },
+  controller: { create: 'createBreadcrumb', from: '@uispace/core/breadcrumb', types: ['Crumb'] },
   props: [
     { name: 'items', type: 'Crumb[]', sync: 'setItems' },
     { name: 'max', type: 'number', sync: 'setMax', optional: true },

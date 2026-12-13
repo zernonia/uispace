@@ -4,7 +4,7 @@ import { definePlasmaBall, type PlasmaBallElement } from '@registry-pro/web/plas
 export function mount(root: HTMLElement) {
   definePlasmaBall()
 
-  const el = document.createElement('uv-plasma-ball') as PlasmaBallElement
+  const el = document.createElement('us-plasma-ball') as PlasmaBallElement
   el.innerHTML = "<strong class=\"pro-label\">Touch the glass</strong>"
   const apply = () => {
     el.colors = ['#22d3ee', '#a78bfa', '#f472b6']

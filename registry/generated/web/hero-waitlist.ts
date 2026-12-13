@@ -1,8 +1,8 @@
 // Generated from registry/hero-waitlist/hero-waitlist.spec.mjs: edit the spec, then run `pnpm generate`.
 // A waitlist hero: the email field shakes on a bad address and turns into your place in the queue, counted up, beside the people who joined before you.
-// <uv-hero-waitlist>: set `heading`, `subheading`, `badge`, `count`, `avatars`, `button` as properties, listen for "join" (the event's detail).
-import { createHeroWaitlist } from '@uiverse/core/blocks/hero-waitlist'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-hero-waitlist>: set `heading`, `subheading`, `badge`, `count`, `avatars`, `button` as properties, listen for "join" (the event's detail).
+import { createHeroWaitlist } from '@uispace/core/blocks/hero-waitlist'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 
 export class HeroWaitlistElement extends HTMLElement {
 
@@ -224,6 +224,6 @@ export class HeroWaitlistElement extends HTMLElement {
   }
 }
 
-export function defineHeroWaitlist(tag = 'uv-hero-waitlist') {
+export function defineHeroWaitlist(tag = 'us-hero-waitlist') {
   if (!customElements.get(tag)) customElements.define(tag, HeroWaitlistElement)
 }

@@ -1,8 +1,8 @@
 // Generated from registry/blossom-picker/blossom-picker.spec.mjs: edit the spec, then run `pnpm generate`.
 // A colour picker that opens like a flower: pick a petal, then shade it lighter or darker on the arc beside it.
-// <uv-blossom-picker>: set `hues`, `pastels`, `selected`, `shade`, `closed` as properties, listen for "change", "openchange" (the event's detail).
-import { createBlossomPicker } from '@uiverse/core/blossom-picker'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-blossom-picker>: set `hues`, `pastels`, `selected`, `shade`, `closed` as properties, listen for "change", "openchange" (the event's detail).
+import { createBlossomPicker } from '@uispace/core/blossom-picker'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 
 export class BlossomPickerElement extends HTMLElement {
 
@@ -160,6 +160,6 @@ export class BlossomPickerElement extends HTMLElement {
   }
 }
 
-export function defineBlossomPicker(tag = 'uv-blossom-picker') {
+export function defineBlossomPicker(tag = 'us-blossom-picker') {
   if (!customElements.get(tag)) customElements.define(tag, BlossomPickerElement)
 }

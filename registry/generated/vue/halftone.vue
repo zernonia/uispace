@@ -2,7 +2,7 @@
 // Generated from registry/halftone/halftone.spec.mjs: edit the spec, then run `pnpm generate`.
 // Print-style dots whose size follows a slow gradient and swells into a lens around the pointer.
 import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
-import { createHalftone } from '@uiverse/scenes/halftone'
+import { createHalftone } from '@uispace/scenes/halftone'
 
 const props = defineProps<{ color?: string }>()
 defineSlots<{ default?(props: {  }): unknown }>()

@@ -2,7 +2,7 @@
 // Generated from registry/kanban-board/kanban-board.spec.mjs: edit the spec, then run `pnpm generate`.
 // A project board: the people on it, a count per column and how much is done, and the kanban itself.
 import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
-import { createKanbanBoard, type KanbanColumn, type Avatar } from '@uiverse/core/blocks/kanban-board'
+import { createKanbanBoard, type KanbanColumn, type Avatar } from '@uispace/core/blocks/kanban-board'
 import AvatarStack from './avatar-stack.vue'
 import Kanban from './kanban.vue'
 

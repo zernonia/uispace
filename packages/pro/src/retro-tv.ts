@@ -2,8 +2,8 @@
 // colour bars, static and rolling scanlines. The pointer turns the set; a click changes the
 // channel with a burst of snow.
 import { Mesh, BoxGeometry, CylinderGeometry, Group, PlaneGeometry, SphereGeometry } from 'three'
-import { threeEffect, type ThreeEffectOptions } from '@uiverse/scenes/three/effect'
-import { shade, backdrop, surface } from '@uiverse/scenes/three/shade'
+import { threeEffect, type ThreeEffectOptions } from '@uispace/scenes/three/effect'
+import { shade, backdrop, surface } from '@uispace/scenes/three/shade'
 
 const ROOM = /* glsl */ `
 varying vec2 vUv;

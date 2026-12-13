@@ -4,7 +4,7 @@ export default defineComponent({
   name: 'HologramCard',
   slug: 'hologram-card',
   description: 'A floating holographic card with foil, scanlines and glitches; it tilts toward the pointer.',
-  controller: { create: 'createHologramCard', from: '@uiverse/pro/hologram-card', types: [] },
+  controller: { create: 'createHologramCard', from: '@uispace/pro/hologram-card', types: [] },
   props: [
     // Up to three CSS colours; default the theme's primary and two partners.
     { name: 'colors', type: 'string[]', sync: 'setColors', optional: true },

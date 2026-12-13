@@ -2,7 +2,7 @@
 // Generated from registry/pro/plasma-ball/plasma-ball.spec.mjs: edit the spec, then run `pnpm generate`.
 // A glass globe of lightning tendrils; one reaches for the pointer and holding makes them crackle.
 import { useEffect, useRef, useState, type ReactNode } from 'react'
-import { createPlasmaBall } from '@uiverse/pro/plasma-ball'
+import { createPlasmaBall } from '@uispace/pro/plasma-ball'
 
 export interface PlasmaBallProps {
   colors?: string[]

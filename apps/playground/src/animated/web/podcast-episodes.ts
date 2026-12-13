@@ -6,7 +6,7 @@ import { episodes } from '../items'
 export function mount(root: HTMLElement) {
   definePodcastEpisodes()
 
-  const el = document.createElement('uv-podcast-episodes') as PodcastEpisodesElement
+  const el = document.createElement('us-podcast-episodes') as PodcastEpisodesElement
   const apply = () => {
     el.show = 'Spring Loaded · a podcast'
     el.heading = 'Latest episodes'

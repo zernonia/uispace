@@ -2,7 +2,7 @@
 // A heading on one side and questions on the other; one answer opens at a time, its height easing open.
 import { createEffect, createSignal, For, onSettled } from 'solid-js'
 import type { JSX } from '@solidjs/web'
-import { createFaqSplit, type Faq } from '@uiverse/core/blocks/faq-split'
+import { createFaqSplit, type Faq } from '@uispace/core/blocks/faq-split'
 
 export interface FaqSplitProps {
   title: string

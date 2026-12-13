@@ -10,7 +10,7 @@ export default defineComponent({
   slug: 'api-explorer',
   block: 'Developer',
   description: 'An API explorer: pick an endpoint, Send, and see the request and the JSON that comes back.',
-  controller: { create: 'createApiExplorer', from: '@uiverse/core/blocks/api-explorer', types: ['Endpoint'] },
+  controller: { create: 'createApiExplorer', from: '@uispace/core/blocks/api-explorer', types: ['Endpoint'] },
   props: [
     { name: 'heading', type: 'string', sync: 'setHeading', optional: true },
     { name: 'subheading', type: 'string', sync: 'setSubheading', optional: true },

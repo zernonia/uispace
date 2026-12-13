@@ -7,7 +7,7 @@ import { scrollFeatures } from '../items'
   selector: 'demo-features-scroll',
   imports: [FeaturesScroll],
   template: `
-    <uv-features-scroll [heading]="'From sketch to shipped in one afternoon'" [subheading]="'Scroll through how a component goes from an idea to six frameworks.'" [items]="scrollFeatures"></uv-features-scroll>
+    <us-features-scroll [heading]="'From sketch to shipped in one afternoon'" [subheading]="'Scroll through how a component goes from an idea to six frameworks.'" [items]="scrollFeatures"></us-features-scroll>
   `,
 })
 export class Example {

@@ -1,8 +1,8 @@
 // Generated from registry/toggle-group/toggle-group.spec.mjs: edit the spec, then run `pnpm generate`.
 // Options where one (or several) can be on; a pill springs to the chosen one. Arrow keys move between them.
-// <uv-toggle-group>: set `items`, `value`, `multiple` as properties, listen for "valuechange" (the event's detail).
-import { createToggleGroup, type ToggleOption } from '@uiverse/core/toggle-group'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-toggle-group>: set `items`, `value`, `multiple` as properties, listen for "valuechange" (the event's detail).
+import { createToggleGroup, type ToggleOption } from '@uispace/core/toggle-group'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 
 export class ToggleGroupElement extends HTMLElement {
 
@@ -91,6 +91,6 @@ export class ToggleGroupElement extends HTMLElement {
   }
 }
 
-export function defineToggleGroup(tag = 'uv-toggle-group') {
+export function defineToggleGroup(tag = 'us-toggle-group') {
   if (!customElements.get(tag)) customElements.define(tag, ToggleGroupElement)
 }

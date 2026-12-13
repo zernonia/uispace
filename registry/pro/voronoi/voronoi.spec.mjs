@@ -4,7 +4,7 @@ export default defineComponent({
   name: 'Voronoi',
   slug: 'voronoi',
   description: 'Living cells with glowing seams; the cell under the pointer lights up, holding makes them shiver.',
-  controller: { create: 'createVoronoi', from: '@uiverse/pro/voronoi', types: [] },
+  controller: { create: 'createVoronoi', from: '@uispace/pro/voronoi', types: [] },
   props: [
     // Up to three CSS colours; default the theme's primary and two partners.
     { name: 'colors', type: 'string[]', sync: 'setColors', optional: true },

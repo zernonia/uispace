@@ -1,8 +1,8 @@
 // Generated from registry/cookie-consent/cookie-consent.spec.mjs: edit the spec, then run `pnpm generate`.
 // A cookie notice: accept, reject, or open the choices and switch each kind on or off; once decided the card drops away.
-// <uv-cookie-consent>: set `title`, `text`, `kinds` as properties, listen for "decide" (the event's detail).
-import { createCookieConsent, type CookieKind } from '@uiverse/core/blocks/cookie-consent'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-cookie-consent>: set `title`, `text`, `kinds` as properties, listen for "decide" (the event's detail).
+import { createCookieConsent, type CookieKind } from '@uispace/core/blocks/cookie-consent'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 
 export class CookieConsentElement extends HTMLElement {
 
@@ -187,6 +187,6 @@ export class CookieConsentElement extends HTMLElement {
   }
 }
 
-export function defineCookieConsent(tag = 'uv-cookie-consent') {
+export function defineCookieConsent(tag = 'us-cookie-consent') {
   if (!customElements.get(tag)) customElements.define(tag, CookieConsentElement)
 }

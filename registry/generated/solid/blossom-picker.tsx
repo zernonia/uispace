@@ -2,7 +2,7 @@
 // A colour picker that opens like a flower: pick a petal, then shade it lighter or darker on the arc beside it.
 import { createEffect, createSignal, For, onSettled } from 'solid-js'
 import type { JSX } from '@solidjs/web'
-import { createBlossomPicker } from '@uiverse/core/blossom-picker'
+import { createBlossomPicker } from '@uispace/core/blossom-picker'
 
 export interface BlossomPickerProps {
   hues?: number[]

@@ -4,7 +4,7 @@ import { defineGodRays, type GodRaysElement } from '@registry-pro/web/god-rays'
 export function mount(root: HTMLElement) {
   defineGodRays()
 
-  const el = document.createElement('uv-god-rays') as GodRaysElement
+  const el = document.createElement('us-god-rays') as GodRaysElement
   el.innerHTML = "<strong class=\"pro-label\">Move the light</strong>"
   const apply = () => {
     el.colors = ['#22d3ee', '#a78bfa', '#f472b6']

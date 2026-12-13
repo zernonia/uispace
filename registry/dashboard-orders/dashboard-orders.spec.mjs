@@ -5,7 +5,7 @@ export default defineComponent({
   slug: 'dashboard-orders',
   block: 'Dashboard',
   description: 'Recent orders: status tabs with counts, sortable totals and dates, and rows that open in place to show what was bought, with a refund.',
-  controller: { create: 'createDashboardOrders', from: '@uiverse/core/blocks/dashboard-orders', types: ['Order'] },
+  controller: { create: 'createDashboardOrders', from: '@uispace/core/blocks/dashboard-orders', types: ['Order'] },
   props: [
     { name: 'heading', type: 'string', sync: 'setHeading', optional: true },
     { name: 'orders', type: 'Order[]', sync: 'setOrders' },

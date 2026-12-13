@@ -2,7 +2,7 @@
 // Generated from registry/login-card/login-card.spec.mjs: edit the spec, then run `pnpm generate`.
 // Sign in with email and password (with a show / hide toggle) or another provider; it shakes when the details are wrong.
 import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
-import { createLoginCard } from '@uiverse/core/blocks/login-card'
+import { createLoginCard } from '@uispace/core/blocks/login-card'
 
 // Vue turns a missing boolean into false; undefined keeps the controller's default.
 const props = withDefaults(defineProps<{ heading?: string; subtitle?: string; providers?: string[]; error?: string; loading?: boolean }>(), { loading: undefined })

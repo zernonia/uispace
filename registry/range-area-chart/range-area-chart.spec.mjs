@@ -4,7 +4,7 @@ export default defineComponent({
   name: 'RangeAreaChart',
   slug: 'range-area-chart',
   description: 'A band from low to high with a line through the typical value: the band opens out from its middle, morphs to new data, and the point under the pointer shows its range.',
-  controller: { create: 'createRangeAreaChart', from: '@uiverse/core/range-area-chart', types: ['RangePoint'] },
+  controller: { create: 'createRangeAreaChart', from: '@uispace/core/range-area-chart', types: ['RangePoint'] },
   props: [
     // Points: label, low, high and an optional value for the line.
     { name: 'data', type: 'RangePoint[]', sync: 'setData' },

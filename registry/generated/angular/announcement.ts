@@ -1,13 +1,13 @@
 // Generated from registry/announcement/announcement.spec.mjs: edit the spec, then run `pnpm generate`.
 // A pill that links to news ("New · Page templates are here →"), with a light running across it.
 // Slot "tag": an element with slot="tag"
-// Content: children of <uv-announcement>
+// Content: children of <us-announcement>
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { createAnnouncement } from '@uiverse/core/announcement'
+import { createAnnouncement } from '@uispace/core/announcement'
 
 @Component({
-  selector: 'uv-announcement',
+  selector: 'us-announcement',
   imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `

@@ -2,7 +2,7 @@
   // Generated from registry/sketch-canvas/sketch-canvas.spec.mjs: edit the spec, then run `pnpm generate`.
   // Freehand drawing after react-sketch-canvas: pen, highlighter and eraser, colours and sizes, smoothed strokes that follow pen pressure, undo and redo, clear, and download as PNG.
   import { onMount, untrack } from 'svelte'
-  import { createSketchCanvas, type SketchStroke } from '@uiverse/core/sketch-canvas'
+  import { createSketchCanvas, type SketchStroke } from '@uispace/core/sketch-canvas'
 
   let { strokes, colors, sizes, background, onchange }: {
     strokes?: SketchStroke[]

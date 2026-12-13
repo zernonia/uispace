@@ -2,7 +2,7 @@
   // Generated from registry/faq-search/faq-search.spec.mjs: edit the spec, then run `pnpm generate`.
   // Questions with a search field: typing filters them and marks the words that matched; answers ease open and shut.
   import { onMount, untrack } from 'svelte'
-  import { createFaqSearch, type FaqEntry } from '@uiverse/core/blocks/faq-search'
+  import { createFaqSearch, type FaqEntry } from '@uispace/core/blocks/faq-search'
 
   let { title, subtitle, items, placeholder }: {
     title: string

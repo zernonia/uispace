@@ -7,7 +7,7 @@ import { bentoTiles } from '../items'
   selector: 'demo-features-bento',
   imports: [FeaturesBento],
   template: `
-    <uv-features-bento [title]="'Built for the details'" [subtitle]="'The parts of a UI kit you usually have to write yourself.'" [items]="bentoTiles"></uv-features-bento>
+    <us-features-bento [title]="'Built for the details'" [subtitle]="'The parts of a UI kit you usually have to write yourself.'" [items]="bentoTiles"></us-features-bento>
   `,
 })
 export class Example {

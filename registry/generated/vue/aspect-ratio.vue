@@ -2,7 +2,7 @@
 // Generated from registry/aspect-ratio/aspect-ratio.spec.mjs: edit the spec, then run `pnpm generate`.
 // Keeps its content at a ratio (16 / 9 by default) at any width.
 import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
-import { createAspectRatio } from '@uiverse/core/aspect-ratio'
+import { createAspectRatio } from '@uispace/core/aspect-ratio'
 
 const props = defineProps<{ ratio?: number }>()
 defineSlots<{ default?(props: {  }): unknown }>()

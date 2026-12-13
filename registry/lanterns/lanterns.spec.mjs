@@ -4,7 +4,7 @@ export default defineComponent({
   name: 'Lanterns',
   slug: 'lanterns',
   description: 'Paper sky lanterns rising through the night over a dark hill; they drift with the pointer’s breeze and a click lets more go.',
-  controller: { create: 'createLanterns', from: '@uiverse/scenes/lanterns', types: [] },
+  controller: { create: 'createLanterns', from: '@uispace/scenes/lanterns', types: [] },
   props: [
     // Up to three CSS colours; default the theme's primary and two partners.
     { name: 'colors', type: 'string[]', sync: 'setColors', optional: true },

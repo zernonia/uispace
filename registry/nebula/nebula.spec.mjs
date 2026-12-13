@@ -4,7 +4,7 @@ export default defineComponent({
   name: 'Nebula',
   slug: 'nebula',
   description: 'Layered clouds of glowing gas over a star field with pointer parallax; holding lights a new star.',
-  controller: { create: 'createNebula', from: '@uiverse/scenes/nebula', types: [] },
+  controller: { create: 'createNebula', from: '@uispace/scenes/nebula', types: [] },
   props: [
     // Up to three CSS colours; default the theme's primary and two partners.
     { name: 'colors', type: 'string[]', sync: 'setColors', optional: true },

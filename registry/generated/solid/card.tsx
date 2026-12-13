@@ -2,7 +2,7 @@
 // A surface with a header (title, description, action), content and a footer.
 import { createSignal, onSettled } from 'solid-js'
 import type { JSX } from '@solidjs/web'
-import { createCard } from '@uiverse/core/card'
+import { createCard } from '@uispace/core/card'
 
 export interface CardProps {
 

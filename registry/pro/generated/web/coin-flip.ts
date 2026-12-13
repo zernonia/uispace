@@ -1,8 +1,8 @@
 // Generated from registry/pro/coin-flip/coin-flip.spec.mjs: edit the spec, then run `pnpm generate`.
 // A heavy gold coin spinning on its edge on a dark table; a click tosses it high and it tumbles, lands and settles.
-// <uv-coin-flip>: set `colors`, `speed` as properties, listen for  (the event's detail); children fill the content.
-import { createCoinFlip } from '@uiverse/pro/coin-flip'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-coin-flip>: set `colors`, `speed` as properties, listen for  (the event's detail); children fill the content.
+import { createCoinFlip } from '@uispace/pro/coin-flip'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 
 export class CoinFlipElement extends HTMLElement {
 
@@ -73,6 +73,6 @@ export class CoinFlipElement extends HTMLElement {
   }
 }
 
-export function defineCoinFlip(tag = 'uv-coin-flip') {
+export function defineCoinFlip(tag = 'us-coin-flip') {
   if (!customElements.get(tag)) customElements.define(tag, CoinFlipElement)
 }

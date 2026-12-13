@@ -1,8 +1,8 @@
 // Generated from registry/api-key/api-key.spec.mjs: edit the spec, then run `pnpm generate`.
 // An API key field: masked until revealed, copied with a tick, and rolled into a new key whose characters scramble into place.
-// <uv-api-key>: set `value`, `name`, `created`, `keyPrefix` as properties, listen for "rotate", "copy" (the event's detail).
-import { createApiKey } from '@uiverse/core/api-key'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-api-key>: set `value`, `name`, `created`, `keyPrefix` as properties, listen for "rotate", "copy" (the event's detail).
+import { createApiKey } from '@uispace/core/api-key'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 
 export class ApiKeyElement extends HTMLElement {
 
@@ -128,6 +128,6 @@ export class ApiKeyElement extends HTMLElement {
   }
 }
 
-export function defineApiKey(tag = 'uv-api-key') {
+export function defineApiKey(tag = 'us-api-key') {
   if (!customElements.get(tag)) customElements.define(tag, ApiKeyElement)
 }

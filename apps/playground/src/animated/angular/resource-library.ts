@@ -8,7 +8,7 @@ import { resources } from '../items'
   selector: 'demo-resource-library',
   imports: [ResourceLibrary],
   template: `
-    <uv-resource-library [heading]="'Learn motion, one piece at a time'" [subheading]="'Guides, recorded workshops and starter templates from the team.'" [resources]="resources" (open)="onOpen($event)"></uv-resource-library>
+    <us-resource-library [heading]="'Learn motion, one piece at a time'" [subheading]="'Guides, recorded workshops and starter templates from the team.'" [resources]="resources" (open)="onOpen($event)"></us-resource-library>
   `,
 })
 export class Example {

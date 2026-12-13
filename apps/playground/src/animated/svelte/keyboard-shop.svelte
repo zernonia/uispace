@@ -14,7 +14,7 @@
 </script>
 
 <div data-slot="template-page">
-  <main data-template="keyboard-shop" data-uv-scheme="dark" style={themeStyle}>
+  <main data-template="keyboard-shop" data-us-scheme="dark" style={themeStyle}>
     <div data-slot="template-section"><NavbarMega brand={'keystroke'} menus={menus} links={['Sound tests', 'Build guide']} cta={'Shop boards'} /></div>
     <div data-slot="template-section" data-backdrop="keycaps">
       <Keycaps speed={0.6} />

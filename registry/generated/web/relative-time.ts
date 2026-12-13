@@ -1,8 +1,8 @@
 // Generated from registry/relative-time/relative-time.spec.mjs: edit the spec, then run `pnpm generate`.
 // "3 minutes ago" that stays true: it updates only when the wording changes, and the new words slide in.
-// <uv-relative-time>: set `date`, `locale` as properties, listen for  (the event's detail).
-import { createRelativeTime } from '@uiverse/core/relative-time'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-relative-time>: set `date`, `locale` as properties, listen for  (the event's detail).
+import { createRelativeTime } from '@uispace/core/relative-time'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 
 export class RelativeTimeElement extends HTMLElement {
 
@@ -59,6 +59,6 @@ export class RelativeTimeElement extends HTMLElement {
   }
 }
 
-export function defineRelativeTime(tag = 'uv-relative-time') {
+export function defineRelativeTime(tag = 'us-relative-time') {
   if (!customElements.get(tag)) customElements.define(tag, RelativeTimeElement)
 }

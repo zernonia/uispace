@@ -4,7 +4,7 @@ export default defineComponent({
   name: 'ToriiDusk',
   slug: 'torii-dusk',
   description: 'A vermilion shrine gate standing in still water at dusk, mist on the surface and lanterns drifting past; the pointer swings the view and a click brightens the lanterns.',
-  controller: { create: 'createToriiDusk', from: '@uiverse/pro/torii-dusk', types: [] },
+  controller: { create: 'createToriiDusk', from: '@uispace/pro/torii-dusk', types: [] },
   props: [
     // Up to three CSS colours; default the theme's primary and two partners.
     { name: 'colors', type: 'string[]', sync: 'setColors', optional: true },

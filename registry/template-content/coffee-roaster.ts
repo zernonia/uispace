@@ -1,8 +1,8 @@
 // Ember & Bean: a small coffee roaster. Replace the coffees, the prices and the dates.
-import type { ShopItem } from '@uiverse/core/blocks/product-grid'
-import type { Review } from '@uiverse/core/blocks/reviews-summary'
-import type { EventItem } from '@uiverse/core/blocks/events-list'
-import type { FooterColumn } from '@uiverse/core/blocks/footer-newsletter'
+import type { ShopItem } from '@uispace/core/blocks/product-grid'
+import type { Review } from '@uispace/core/blocks/reviews-summary'
+import type { EventItem } from '@uispace/core/blocks/events-list'
+import type { FooterColumn } from '@uispace/core/blocks/footer-newsletter'
 // Photos are from Unsplash (images.unsplash.com); swap in your own.
 const photo = (id: string, w: number, h: number) => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}&h=${h}&q=75`
 

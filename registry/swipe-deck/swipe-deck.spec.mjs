@@ -4,7 +4,7 @@ export default defineComponent({
   name: 'SwipeDeck',
   slug: 'swipe-deck',
   description: 'A stack of cards you throw left or right; the stack behind follows your drag and undo flies a card back in.',
-  controller: { create: 'createSwipeDeck', from: '@uiverse/core/swipe-deck', types: ['SwipeDeckItem', 'SwipeDeckSwipe'] },
+  controller: { create: 'createSwipeDeck', from: '@uispace/core/swipe-deck', types: ['SwipeDeckItem', 'SwipeDeckSwipe'] },
   props: [{ name: 'items', type: 'SwipeDeckItem[]', sync: 'setItems' }],
   events: [
     { name: 'swipe', type: 'SwipeDeckSwipe', option: 'onSwipe' },

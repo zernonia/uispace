@@ -2,7 +2,7 @@
 // Generated from registry/avatar-stack/avatar-stack.spec.mjs: edit the spec, then run `pnpm generate`.
 // Overlapping avatars that fan out on hover, with a count for the rest.
 import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
-import { createAvatarStack, type Avatar } from '@uiverse/core/avatar-stack'
+import { createAvatarStack, type Avatar } from '@uispace/core/avatar-stack'
 
 const props = defineProps<{ items: Avatar[]; max?: number }>()
 

@@ -1,8 +1,8 @@
 // Generated from registry/api-explorer/api-explorer.spec.mjs: edit the spec, then run `pnpm generate`.
 // An API explorer: pick an endpoint, Send, and see the request and the JSON that comes back.
-// <uv-api-explorer>: set `heading`, `subheading`, `endpoints`, `base` as properties, listen for "send" (the event's detail).
-import { createApiExplorer, type Endpoint } from '@uiverse/core/blocks/api-explorer'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-api-explorer>: set `heading`, `subheading`, `endpoints`, `base` as properties, listen for "send" (the event's detail).
+import { createApiExplorer, type Endpoint } from '@uispace/core/blocks/api-explorer'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 import { defineNativeSelect } from './native-select'
 import { defineSpinner } from './spinner'
 import { defineCodeBlock } from './code-block'
@@ -83,7 +83,7 @@ export class ApiExplorerElement extends HTMLElement {
     n0.append(n1)
     const n7 = document.createElement('div')
     n7.setAttribute('data-slot', "api-explorer-bar")
-    const n8 = document.createElement('uv-native-select') as any
+    const n8 = document.createElement('us-native-select') as any
     n8.addEventListener('valuechange', (ev: Event) => { const $event = (ev as CustomEvent).detail; controller.pick($event.value) })
     n7.append(n8)
     const n9 = document.createElement('button')
@@ -92,7 +92,7 @@ export class ApiExplorerElement extends HTMLElement {
     n9.addEventListener('click', () => controller.send())
     const n10 = document.createComment('if')
     const n10show = toggle(n10, () => {
-      const n11 = document.createElement('uv-spinner') as any
+      const n11 = document.createElement('us-spinner') as any
       n11.size = "sm"
       n11.label = "Sending"
       return { nodes: [n11], update: () => {
@@ -111,12 +111,12 @@ export class ApiExplorerElement extends HTMLElement {
     n0.append(n7)
     const n15 = document.createElement('div')
     n15.setAttribute('data-slot', "api-explorer-grid")
-    const n16 = document.createElement('uv-code-block') as any
+    const n16 = document.createElement('us-code-block') as any
     n16.filename = "request.sh"
     n15.append(n16)
     const n17 = document.createComment('if')
     const n17show = toggle(n17, () => {
-      const n18 = document.createElement('uv-json-viewer') as any
+      const n18 = document.createElement('us-json-viewer') as any
       n18.label = "response"
       return { nodes: [n18], update: () => {
         if (n18.data !== (state.response)) n18.data = state.response
@@ -160,6 +160,6 @@ export class ApiExplorerElement extends HTMLElement {
   }
 }
 
-export function defineApiExplorer(tag = 'uv-api-explorer') {
+export function defineApiExplorer(tag = 'us-api-explorer') {
   if (!customElements.get(tag)) customElements.define(tag, ApiExplorerElement)
 }

@@ -3,10 +3,10 @@
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { createLineChart, type ChartDatum } from '@uiverse/core/line-chart'
+import { createLineChart, type ChartDatum } from '@uispace/core/line-chart'
 
 @Component({
-  selector: 'uv-line-chart',
+  selector: 'us-line-chart',
   imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `

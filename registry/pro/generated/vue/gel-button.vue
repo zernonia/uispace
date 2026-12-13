@@ -2,7 +2,7 @@
 // Generated from registry/pro/gel-button/gel-button.spec.mjs: edit the spec, then run `pnpm generate`.
 // A glossy pill of coloured gel with light swirling inside, swelling toward the pointer and squashing when pressed.
 import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
-import { createGelButton } from '@uiverse/pro/gel-button'
+import { createGelButton } from '@uispace/pro/gel-button'
 
 const props = defineProps<{ colors?: string[]; speed?: number }>()
 defineSlots<{ default?(props: {  }): unknown }>()

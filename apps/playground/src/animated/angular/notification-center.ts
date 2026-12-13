@@ -8,7 +8,7 @@ import { notices, settings } from '../items'
   selector: 'demo-notification-center',
   imports: [NotificationCenter],
   template: `
-    <uv-notification-center [heading]="'Inbox'" [subheading]="'What happened while you were away.'" [items]="notices" [groups]="settings" (open)="onOpen($event)"></uv-notification-center>
+    <us-notification-center [heading]="'Inbox'" [subheading]="'What happened while you were away.'" [items]="notices" [groups]="settings" (open)="onOpen($event)"></us-notification-center>
   `,
 })
 export class Example {

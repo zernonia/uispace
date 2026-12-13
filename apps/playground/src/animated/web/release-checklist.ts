@@ -6,7 +6,7 @@ import { releaseItems } from '../items'
 export function mount(root: HTMLElement) {
   defineReleaseChecklist()
 
-  const el = document.createElement('uv-release-checklist') as ReleaseChecklistElement
+  const el = document.createElement('us-release-checklist') as ReleaseChecklistElement
   const apply = () => {
     el.heading = 'Ready to ship?'
     el.subheading = 'Every box, then the button.'

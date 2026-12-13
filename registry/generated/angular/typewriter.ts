@@ -3,10 +3,10 @@
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { createTypewriter } from '@uiverse/core/typewriter'
+import { createTypewriter } from '@uispace/core/typewriter'
 
 @Component({
-  selector: 'uv-typewriter',
+  selector: 'us-typewriter',
   imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `

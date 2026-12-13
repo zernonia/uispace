@@ -1,7 +1,7 @@
 // Lava Lounge: a 1970s cocktail bar. Replace the drinks, the nights and the reviews.
-import type { EventItem } from '@uiverse/core/blocks/events-list'
-import type { Review } from '@uiverse/core/blocks/reviews-summary'
-import type { ContactWay } from '@uiverse/core/blocks/contact-split'
+import type { EventItem } from '@uispace/core/blocks/events-list'
+import type { Review } from '@uispace/core/blocks/reviews-summary'
+import type { ContactWay } from '@uispace/core/blocks/contact-split'
 
 export const nav = [{ id: 'drinks', label: 'Drinks' }, { id: 'nights', label: 'Nights' }, { id: 'book', label: 'Book' }]
 

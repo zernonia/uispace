@@ -8,7 +8,7 @@ import { contactWays } from '../items'
   selector: 'demo-contact-split',
   imports: [ContactSplit],
   template: `
-    <uv-contact-split [heading]="'Talk to a human'" [subheading]="'Questions about licences, a bug in a block, or a talk invitation: we read everything.'" [ways]="contactWays" [city]="'Kuala Lumpur'" (send)="onSend($event)"></uv-contact-split>
+    <us-contact-split [heading]="'Talk to a human'" [subheading]="'Questions about licences, a bug in a block, or a talk invitation: we read everything.'" [ways]="contactWays" [city]="'Kuala Lumpur'" (send)="onSend($event)"></us-contact-split>
   `,
 })
 export class Example {

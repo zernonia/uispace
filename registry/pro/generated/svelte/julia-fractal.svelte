@@ -2,7 +2,7 @@
   // Generated from registry/pro/julia-fractal/julia-fractal.spec.mjs: edit the spec, then run `pnpm generate`.
   // An endlessly shifting Julia set; the pointer sets its constant and holding zooms in.
   import { onMount, untrack, type Snippet } from 'svelte'
-  import { createJuliaFractal } from '@uiverse/pro/julia-fractal'
+  import { createJuliaFractal } from '@uispace/pro/julia-fractal'
 
   let { colors, speed, children }: {
     colors?: string[]

@@ -9,7 +9,7 @@ import { notices, pushNotice } from '../items'
   imports: [NotificationBell],
   template: `
     <div data-slot="stack">
-      <uv-notification-bell [items]="items()" (open)="onOpen($event)"></uv-notification-bell>
+      <us-notification-bell [items]="items()" (open)="onOpen($event)"></us-notification-bell>
       <div data-slot="controls"><button type="button" (click)="items.set(pushNotice(items()))">Something new</button></div>
     </div>
   `,

@@ -8,7 +8,7 @@ import { notifyEvents, notifyValue } from '../items'
   selector: 'demo-settings-notifications',
   imports: [SettingsNotifications],
   template: `
-    <uv-settings-notifications [events]="notifyEvents" [value]="notifyValue" (change)="onChange($event)"></uv-settings-notifications>
+    <us-settings-notifications [events]="notifyEvents" [value]="notifyValue" (change)="onChange($event)"></us-settings-notifications>
   `,
 })
 export class Example {

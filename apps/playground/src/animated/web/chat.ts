@@ -7,7 +7,7 @@ export function mount(root: HTMLElement) {
   defineChat()
   let messages = chatMessages
   let typing = true
-  const el = document.createElement('uv-chat') as ChatElement
+  const el = document.createElement('us-chat') as ChatElement
   const apply = () => {
     el.messages = messages
     el.typing = typing

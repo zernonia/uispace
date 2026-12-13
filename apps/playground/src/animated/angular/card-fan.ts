@@ -6,7 +6,7 @@ import { CardFan } from '@registry-pro/angular/card-fan'
   selector: 'demo-card-fan',
   imports: [CardFan],
   template: `
-    <uv-card-fan><strong class="pro-label">Pick a card</strong></uv-card-fan>
+    <us-card-fan><strong class="pro-label">Pick a card</strong></us-card-fan>
   `,
 })
 export class Example {

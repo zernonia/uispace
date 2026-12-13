@@ -7,7 +7,7 @@ import { useLog } from '../../components/angular/log'
   selector: 'demo-video-player--short',
   imports: [VideoPlayer],
   template: `
-    <uv-video-player [caption]="'Dock magnify, 30 seconds'" [duration]="30" (playChange)="onPlayChange($event)"></uv-video-player>
+    <us-video-player [caption]="'Dock magnify, 30 seconds'" [duration]="30" (playChange)="onPlayChange($event)"></us-video-player>
   `,
 })
 export class Example {

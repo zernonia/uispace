@@ -1,6 +1,6 @@
 // Truchet: a woven maze of quarter-circle arcs, tiles quietly turning to rewire the paths.
 // Tiles near the pointer turn as it passes; holding down turns them all.
-import { threeEffect, fullscreenShader, type ThreeEffectOptions } from '@uiverse/scenes/three/effect'
+import { threeEffect, fullscreenShader, type ThreeEffectOptions } from '@uispace/scenes/three/effect'
 
 const FRAGMENT = /* glsl */ `
 varying vec2 vUv;

@@ -2,7 +2,7 @@
 // Generated from registry/pro/puzzle-cube/puzzle-cube.spec.mjs: edit the spec, then run `pnpm generate`.
 // A 3×3 twisty cube turning one layer at a time on its own; the pointer turns the cube and a click twists faster.
 import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
-import { createPuzzleCube } from '@uiverse/pro/puzzle-cube'
+import { createPuzzleCube } from '@uispace/pro/puzzle-cube'
 
 const props = defineProps<{ colors?: string[]; speed?: number }>()
 defineSlots<{ default?(props: {  }): unknown }>()

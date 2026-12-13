@@ -5,7 +5,7 @@ export default defineComponent({
   slug: 'resource-library',
   block: 'Resources',
   description: 'Guides, videos and templates under tabs with a sliding indicator; switching tabs lets the cards go and the new ones rise in.',
-  controller: { create: 'createResourceLibrary', from: '@uiverse/core/blocks/resource-library', types: ['Resource'] },
+  controller: { create: 'createResourceLibrary', from: '@uispace/core/blocks/resource-library', types: ['Resource'] },
   props: [
     { name: 'heading', type: 'string', sync: 'setHeading' },
     { name: 'subheading', type: 'string', sync: 'setSubheading', optional: true },

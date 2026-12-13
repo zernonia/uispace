@@ -4,7 +4,7 @@ export default defineComponent({
   name: 'Lighthouse',
   slug: 'lighthouse',
   description: 'A striped lighthouse on a rock at night, its beam sweeping through sea spray over a rolling sea; the pointer turns the view and a click flashes the lamp.',
-  controller: { create: 'createLighthouse', from: '@uiverse/pro/lighthouse', types: [] },
+  controller: { create: 'createLighthouse', from: '@uispace/pro/lighthouse', types: [] },
   props: [
     // Up to three CSS colours; default the theme's primary and two partners.
     { name: 'colors', type: 'string[]', sync: 'setColors', optional: true },

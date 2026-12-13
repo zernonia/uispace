@@ -3,10 +3,10 @@
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { createCreditCard } from '@uiverse/core/credit-card'
+import { createCreditCard } from '@uispace/core/credit-card'
 
 @Component({
-  selector: 'uv-credit-card',
+  selector: 'us-credit-card',
   imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `

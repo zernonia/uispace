@@ -1,12 +1,12 @@
 // Generated from registry/neon-grid/neon-grid.spec.mjs: edit the spec, then run `pnpm generate`.
 // A glowing floor grid to the horizon; it lights up near the pointer and a click sends a ring across it.
-// Content: children of <uv-neon-grid>
+// Content: children of <us-neon-grid>
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { createNeonGrid } from '@uiverse/scenes/neon-grid'
+import { createNeonGrid } from '@uispace/scenes/neon-grid'
 
 @Component({
-  selector: 'uv-neon-grid',
+  selector: 'us-neon-grid',
   imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `

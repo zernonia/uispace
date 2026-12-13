@@ -8,7 +8,7 @@ import { worldLand, liveVisitors, visitorCountries, visitorDevices, visitorFigur
   selector: 'demo-analytics-map',
   imports: [AnalyticsMap],
   template: `
-    <uv-analytics-map [heading]="'Who’s on the site'" [subheading]="'Live visitors, where they are and what they use.'" [geo]="worldLand" [visitors]="liveVisitors" [countries]="visitorCountries" [devices]="visitorDevices" [figures]="visitorFigures" (visit)="onVisit($event)"></uv-analytics-map>
+    <us-analytics-map [heading]="'Who’s on the site'" [subheading]="'Live visitors, where they are and what they use.'" [geo]="worldLand" [visitors]="liveVisitors" [countries]="visitorCountries" [devices]="visitorDevices" [figures]="visitorFigures" (visit)="onVisit($event)"></us-analytics-map>
   `,
 })
 export class Example {

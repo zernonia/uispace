@@ -7,7 +7,7 @@ export default defineComponent({
   slug: 'product-reviews',
   block: 'Commerce',
   description: 'Product reviews: the rating summary (pick a row of stars to filter) beside the reviews.',
-  controller: { create: 'createProductReviews', from: '@uiverse/core/blocks/product-reviews', types: ['ReviewItem'] },
+  controller: { create: 'createProductReviews', from: '@uispace/core/blocks/product-reviews', types: ['ReviewItem'] },
   props: [
     { name: 'heading', type: 'string', sync: 'setHeading', optional: true },
     { name: 'subheading', type: 'string', sync: 'setSubheading', optional: true },

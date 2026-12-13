@@ -6,7 +6,7 @@ import { GlassCubes } from '@registry-pro/angular/glass-cubes'
   selector: 'demo-glass-cubes',
   imports: [GlassCubes],
   template: `
-    <uv-glass-cubes><strong class="pro-label">Scatter the glass</strong></uv-glass-cubes>
+    <us-glass-cubes><strong class="pro-label">Scatter the glass</strong></us-glass-cubes>
   `,
 })
 export class Example {

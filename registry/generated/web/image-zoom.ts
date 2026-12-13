@@ -1,8 +1,8 @@
 // Generated from registry/image-zoom/image-zoom.spec.mjs: edit the spec, then run `pnpm generate`.
 // Hover an image and a lens magnifies what is under the pointer; scroll to change the zoom. Hold on touch.
-// <uv-image-zoom>: set `src`, `alt`, `zoom` as properties, listen for  (the event's detail).
-import { createImageZoom } from '@uiverse/core/image-zoom'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-image-zoom>: set `src`, `alt`, `zoom` as properties, listen for  (the event's detail).
+import { createImageZoom } from '@uispace/core/image-zoom'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 
 export class ImageZoomElement extends HTMLElement {
 
@@ -87,6 +87,6 @@ export class ImageZoomElement extends HTMLElement {
   }
 }
 
-export function defineImageZoom(tag = 'uv-image-zoom') {
+export function defineImageZoom(tag = 'us-image-zoom') {
   if (!customElements.get(tag)) customElements.define(tag, ImageZoomElement)
 }

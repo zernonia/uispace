@@ -1,8 +1,8 @@
 // Generated from registry/pro/cloth-flag/cloth-flag.spec.mjs: edit the spec, then run `pnpm generate`.
 // A silk banner pinned to its pole, rippling in a wind the pointer sets; holding down gusts.
-// <uv-cloth-flag>: set `colors`, `speed` as properties, listen for  (the event's detail); children fill the content.
-import { createClothFlag } from '@uiverse/pro/cloth-flag'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-cloth-flag>: set `colors`, `speed` as properties, listen for  (the event's detail); children fill the content.
+import { createClothFlag } from '@uispace/pro/cloth-flag'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 
 export class ClothFlagElement extends HTMLElement {
 
@@ -73,6 +73,6 @@ export class ClothFlagElement extends HTMLElement {
   }
 }
 
-export function defineClothFlag(tag = 'uv-cloth-flag') {
+export function defineClothFlag(tag = 'us-cloth-flag') {
   if (!customElements.get(tag)) customElements.define(tag, ClothFlagElement)
 }

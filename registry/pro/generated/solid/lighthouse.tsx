@@ -2,7 +2,7 @@
 // A striped lighthouse on a rock at night, its beam sweeping through sea spray over a rolling sea; the pointer turns the view and a click flashes the lamp.
 import { createEffect, createSignal, onSettled } from 'solid-js'
 import type { JSX } from '@solidjs/web'
-import { createLighthouse } from '@uiverse/pro/lighthouse'
+import { createLighthouse } from '@uispace/pro/lighthouse'
 
 export interface LighthouseProps {
   colors?: string[]

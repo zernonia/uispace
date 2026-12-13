@@ -5,7 +5,7 @@ import { LOADER_CYCLE } from '../items'
 export function mount(root: HTMLElement) {
   defineLoader()
   let variant = 'bounce-dots'
-  const el = document.createElement('uv-loader') as LoaderElement
+  const el = document.createElement('us-loader') as LoaderElement
   const apply = () => {
     el.variant = variant
   }

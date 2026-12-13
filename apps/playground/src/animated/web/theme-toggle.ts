@@ -5,7 +5,7 @@ import { log } from '../../components/web/log'
 export function mount(root: HTMLElement) {
   defineThemeToggle()
 
-  const el = document.createElement('uv-theme-toggle') as ThemeToggleElement
+  const el = document.createElement('us-theme-toggle') as ThemeToggleElement
   const apply = () => {
     // no props
   }

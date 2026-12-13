@@ -8,7 +8,7 @@ import { sidebarGroups } from '../items'
   selector: 'demo-sidebar--collapsed',
   imports: [Sidebar],
   template: `
-    <uv-sidebar [groups]="sidebarGroups" [value]="'inbox'" [collapsed]="true" (valueChange)="onValueChange($event)"></uv-sidebar>
+    <us-sidebar [groups]="sidebarGroups" [value]="'inbox'" [collapsed]="true" (valueChange)="onValueChange($event)"></us-sidebar>
   `,
 })
 export class Example {

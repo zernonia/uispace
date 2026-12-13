@@ -1,12 +1,12 @@
 // Generated from registry/prose/prose.spec.mjs: edit the spec, then run `pnpm generate`.
 // Readable typography for rich text you don't control: headings, lists, quotes, code and tables.
-// Content: children of <uv-prose>
+// Content: children of <us-prose>
 import { afterNextRender, Component, DestroyRef, ElementRef, inject, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { createProse } from '@uiverse/core/prose'
+import { createProse } from '@uispace/core/prose'
 
 @Component({
-  selector: 'uv-prose',
+  selector: 'us-prose',
   imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `

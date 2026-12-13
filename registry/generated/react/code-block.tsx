@@ -2,7 +2,7 @@
 // Generated from registry/code-block/code-block.spec.mjs: edit the spec, then run `pnpm generate`.
 // Code with a file name, line numbers, highlighted lines and a copy button; long blocks fold with Show more.
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
-import { createCodeBlock } from '@uiverse/core/code-block'
+import { createCodeBlock } from '@uispace/core/code-block'
 
 export interface CodeBlockProps {
   code: string

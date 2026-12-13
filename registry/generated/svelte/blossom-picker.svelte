@@ -2,7 +2,7 @@
   // Generated from registry/blossom-picker/blossom-picker.spec.mjs: edit the spec, then run `pnpm generate`.
   // A colour picker that opens like a flower: pick a petal, then shade it lighter or darker on the arc beside it.
   import { onMount, untrack } from 'svelte'
-  import { createBlossomPicker } from '@uiverse/core/blossom-picker'
+  import { createBlossomPicker } from '@uispace/core/blossom-picker'
 
   let { hues, pastels, selected, shade, closed, onchange, onopenchange }: {
     hues?: number[]

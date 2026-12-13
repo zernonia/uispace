@@ -8,7 +8,7 @@ import { stages } from '../items'
   selector: 'demo-deploy-pipeline--fast',
   imports: [DeployPipeline],
   template: `
-    <uv-deploy-pipeline [stages]="stages" [speed]="3" (finish)="onFinish($event)"></uv-deploy-pipeline>
+    <us-deploy-pipeline [stages]="stages" [speed]="3" (finish)="onFinish($event)"></us-deploy-pipeline>
   `,
 })
 export class Example {

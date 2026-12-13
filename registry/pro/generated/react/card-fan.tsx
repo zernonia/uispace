@@ -2,7 +2,7 @@
 // Generated from registry/pro/card-fan/card-fan.spec.mjs: edit the spec, then run `pnpm generate`.
 // A hand of glossy cards fanned out in 3D; the card under the pointer rises toward you and a click riffles them into a new order.
 import { useEffect, useRef, useState, type ReactNode } from 'react'
-import { createCardFan } from '@uiverse/pro/card-fan'
+import { createCardFan } from '@uispace/pro/card-fan'
 
 export interface CardFanProps {
   colors?: string[]

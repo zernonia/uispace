@@ -6,7 +6,7 @@ import { Flames } from '@registry-pro/angular/flames'
   selector: 'demo-flames--colors',
   imports: [Flames],
   template: `
-    <uv-flames [colors]="['#22d3ee', '#a78bfa', '#f472b6']"><strong class="pro-label">Hold to stoke</strong></uv-flames>
+    <us-flames [colors]="['#22d3ee', '#a78bfa', '#f472b6']"><strong class="pro-label">Hold to stoke</strong></us-flames>
   `,
 })
 export class Example {

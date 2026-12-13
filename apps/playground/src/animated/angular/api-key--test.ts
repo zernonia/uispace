@@ -7,7 +7,7 @@ import { useLog } from '../../components/angular/log'
   selector: 'demo-api-key--test',
   imports: [ApiKey],
   template: `
-    <uv-api-key [value]="'sk_test_4eC39HqLyjWDarjtT1zdp7dc'" [name]="'Test key'" [created]="'Created today · never used'" [keyPrefix]="'sk_test_'" (rotate)="onRotate($event)" (copy)="onCopy($event)"></uv-api-key>
+    <us-api-key [value]="'sk_test_4eC39HqLyjWDarjtT1zdp7dc'" [name]="'Test key'" [created]="'Created today · never used'" [keyPrefix]="'sk_test_'" (rotate)="onRotate($event)" (copy)="onCopy($event)"></us-api-key>
   `,
 })
 export class Example {

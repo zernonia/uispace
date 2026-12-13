@@ -6,7 +6,7 @@ import { resources } from '../items'
 export function mount(root: HTMLElement) {
   defineResourceLibrary()
 
-  const el = document.createElement('uv-resource-library') as ResourceLibraryElement
+  const el = document.createElement('us-resource-library') as ResourceLibraryElement
   const apply = () => {
     el.heading = 'Learn motion, one piece at a time'
     el.subheading = 'Guides, recorded workshops and starter templates from the team.'

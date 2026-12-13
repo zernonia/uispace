@@ -2,7 +2,7 @@
 // Ticket checkout: the card fills in as you type and turns over for the security code; paying swaps it for your ticket.
 import { createEffect, createSignal, onSettled, Show } from 'solid-js'
 import type { JSX } from '@solidjs/web'
-import { createTicketCheckout } from '@uiverse/core/blocks/ticket-checkout'
+import { createTicketCheckout } from '@uispace/core/blocks/ticket-checkout'
 import { EventTicket } from './event-ticket'
 import { CreditCard } from './credit-card'
 

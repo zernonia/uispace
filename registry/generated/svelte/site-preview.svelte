@@ -2,7 +2,7 @@
   // Generated from registry/site-preview/site-preview.spec.mjs: edit the spec, then run `pnpm generate`.
   // A site preview: browser tabs over a page; picking a tab shows that page.
   import { onMount, untrack } from 'svelte'
-  import { createSitePreview, type PreviewPage } from '@uiverse/core/blocks/site-preview'
+  import { createSitePreview, type PreviewPage } from '@uispace/core/blocks/site-preview'
   import BrowserTabs from './browser-tabs.svelte'
 
   let { heading, subheading, pages, onopen }: {

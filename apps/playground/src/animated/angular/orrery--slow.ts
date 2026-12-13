@@ -6,7 +6,7 @@ import { Orrery } from '@registry-pro/angular/orrery'
   selector: 'demo-orrery--slow',
   imports: [Orrery],
   template: `
-    <uv-orrery [speed]="0.3"><strong class="pro-label">Wind it up</strong></uv-orrery>
+    <us-orrery [speed]="0.3"><strong class="pro-label">Wind it up</strong></us-orrery>
   `,
 })
 export class Example {

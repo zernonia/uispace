@@ -6,7 +6,7 @@ import { VoxelText } from '@registry-pro/angular/voxel-text'
   selector: 'demo-voxel-text--slow',
   imports: [VoxelText],
   template: `
-    <uv-voxel-text [text]="'uiverse'" [speed]="0.3"></uv-voxel-text>
+    <us-voxel-text [text]="'uispace'" [speed]="0.3"></us-voxel-text>
   `,
 })
 export class Example {

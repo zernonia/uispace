@@ -4,7 +4,7 @@ export default defineComponent({
   name: 'Truchet',
   slug: 'truchet',
   description: 'A woven maze of arcs whose tiles keep turning to rewire the paths; tiles turn as the pointer passes.',
-  controller: { create: 'createTruchet', from: '@uiverse/pro/truchet', types: [] },
+  controller: { create: 'createTruchet', from: '@uispace/pro/truchet', types: [] },
   props: [
     // Up to three CSS colours; default the theme's primary and two partners.
     { name: 'colors', type: 'string[]', sync: 'setColors', optional: true },

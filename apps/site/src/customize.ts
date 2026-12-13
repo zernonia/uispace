@@ -65,7 +65,7 @@ function literal(v: unknown, depth = 0): string {
 }
 
 export function codeFor(fw: Framework, slug: string, N: string, props: Record<string, unknown>, events: string[]) {
-  const path = `./components/uiverse/${slug}`
+  const path = `./components/uispace/${slug}`
   const entries = Object.entries(props).filter(([, v]) => v !== undefined && v !== '')
   const big = entries.filter(([, v]) => typeof v === 'object' && v !== null)
   const consts = big.map(([k, v]) => `const ${k} = ${literal(v)}`).join('\n')
@@ -89,10 +89,10 @@ export function codeFor(fw: Framework, slug: string, N: string, props: Record<st
     case 'angular': {
       const attrs = [...entries.map(([k, v]) => (typeof v === 'string' ? `${k}="${esc(v)}"` : `[${k}]="${typeof v === 'object' ? k : v}"`)), ...(ev ? [`(${ev})="log($event)"`] : [])]
       const fields = big.map(([k, v]) => `  protected readonly ${k} = ${literal(v, 1)}`).join('\n')
-      return `import { Component } from '@angular/core'\nimport { ${N} } from '${path}'\n\n@Component({\n  selector: 'app-example',\n  imports: [${N}],\n  template: \`\n${lines(attrs, `<uv-${slug}`, `></uv-${slug}>`, '    ')}\n  \`,\n})\nexport class Example {\n${fields}${fields ? '\n' : ''}${ev ? '  protected log = (e: unknown) => console.log(e)\n' : ''}}`
+      return `import { Component } from '@angular/core'\nimport { ${N} } from '${path}'\n\n@Component({\n  selector: 'app-example',\n  imports: [${N}],\n  template: \`\n${lines(attrs, `<us-${slug}`, `></us-${slug}>`, '    ')}\n  \`,\n})\nexport class Example {\n${fields}${fields ? '\n' : ''}${ev ? '  protected log = (e: unknown) => console.log(e)\n' : ''}}`
     }
     case 'web':
-      return `import { define${N} } from '${path}'\n\ndefine${N}()\nconst el = document.createElement('uv-${slug}')\n${entries.map(([k, v]) => `el.${k} = ${literal(v)}`).join('\n')}\n${ev ? `el.addEventListener('${ev.toLowerCase()}', (e) => console.log(e.detail))\n` : ''}document.body.append(el)`
+      return `import { define${N} } from '${path}'\n\ndefine${N}()\nconst el = document.createElement('us-${slug}')\n${entries.map(([k, v]) => `el.${k} = ${literal(v)}`).join('\n')}\n${ev ? `el.addEventListener('${ev.toLowerCase()}', (e) => console.log(e.detail))\n` : ''}document.body.append(el)`
   }
 }
 
@@ -162,7 +162,7 @@ export function setupCustomize(o: CustomizeOptions) {
     o.stage.replaceChildren()
     const frame = document.createElement('div')
     frame.className = 'frame'
-    frame.dataset.uvPlain = ''
+    frame.dataset.usPlain = ''
     o.stage.append(frame)
     const fw = o.fw()
     if (!canLive(fw, o.slug)) return o.remountDemo()

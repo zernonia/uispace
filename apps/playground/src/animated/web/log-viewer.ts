@@ -5,10 +5,10 @@ import { logLines, moreLog } from '../items'
 export function mount(root: HTMLElement) {
   defineLogViewer()
   let lines = logLines
-  const el = document.createElement('uv-log-viewer') as LogViewerElement
+  const el = document.createElement('us-log-viewer') as LogViewerElement
   const apply = () => {
     el.lines = lines
-    el.heading = 'build · uiverse-site'
+    el.heading = 'build · uispace-site'
   }
   apply()
 

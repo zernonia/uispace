@@ -3,7 +3,7 @@
 // Drag a row by its handle; the others slide aside, and everything springs into its new place. Alt+Arrow moves a row too.
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
 import { flushSync } from 'react-dom'
-import { createSortableList, type SortableItem } from '@uiverse/core/sortable-list'
+import { createSortableList, type SortableItem } from '@uispace/core/sortable-list'
 
 export interface SortableListProps {
   items: SortableItem[]

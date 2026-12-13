@@ -1,18 +1,18 @@
 import type { CSSProperties } from 'react'
-import { NavbarMega } from './components/uiverse/navbar-mega'
-import { HeroSplit } from './components/uiverse/hero-split'
-import { ProductGrid } from './components/uiverse/product-grid'
-import { ProductDetail } from './components/uiverse/product-detail'
-import { ReviewsSummary } from './components/uiverse/reviews-summary'
-import { CheckoutSummary } from './components/uiverse/checkout-summary'
-import { FooterNewsletter } from './components/uiverse/footer-newsletter'
-import { GlassCubes } from './components/uiverse-pro/glass-cubes'
+import { NavbarMega } from './components/uispace/navbar-mega'
+import { HeroSplit } from './components/uispace/hero-split'
+import { ProductGrid } from './components/uispace/product-grid'
+import { ProductDetail } from './components/uispace/product-detail'
+import { ReviewsSummary } from './components/uispace/reviews-summary'
+import { CheckoutSummary } from './components/uispace/checkout-summary'
+import { FooterNewsletter } from './components/uispace/footer-newsletter'
+import { GlassCubes } from './components/uispace-pro/glass-cubes'
 import { bag, details, footer, menus, points, reviews, shades, shipping, shoes, theme } from './content'
 
 // Online shop: Stride, running shoes: a bright shop with glass cubes tumbling behind the hero, a mega menu, a filterable grid with quick add, a full product page, reviews and a one-screen checkout.
 export function SneakerShopPage() {
   return (
-    <main data-template="sneaker-shop" data-uv-scheme="light" style={theme as CSSProperties}>
+    <main data-template="sneaker-shop" data-us-scheme="light" style={theme as CSSProperties}>
       <div data-slot="template-section"><NavbarMega brand={'Stride'} menus={menus} links={['Run club', 'Stories']} cta={'Find your shoe'} /></div>
       <div data-slot="template-section" data-backdrop="glass-cubes">
         <GlassCubes speed={0.6} />

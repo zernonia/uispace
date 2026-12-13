@@ -7,7 +7,7 @@ import { terminalLines, terminalError } from '../items'
   selector: 'demo-terminal--build',
   imports: [Terminal],
   template: `
-    <uv-terminal [lines]="terminalError" [heading]="'~/projects/app'"></uv-terminal>
+    <us-terminal [lines]="terminalError" [heading]="'~/projects/app'"></us-terminal>
   `,
 })
 export class Example {

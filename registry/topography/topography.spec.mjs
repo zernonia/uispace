@@ -4,7 +4,7 @@ export default defineComponent({
   name: 'Topography',
   slug: 'topography',
   description: 'An animated contour map with heavier index lines; the pointer raises a hill, holding raises it higher.',
-  controller: { create: 'createTopography', from: '@uiverse/scenes/topography', types: [] },
+  controller: { create: 'createTopography', from: '@uispace/scenes/topography', types: [] },
   props: [
     // Up to three CSS colours; default the theme's primary and two partners.
     { name: 'colors', type: 'string[]', sync: 'setColors', optional: true },

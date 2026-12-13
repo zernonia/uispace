@@ -1,8 +1,8 @@
 // Generated from registry/terminal/terminal.spec.mjs: edit the spec, then run `pnpm generate`.
 // A terminal window that types out commands and prints their output line by line, with a blinking cursor.
-// <uv-terminal>: set `lines`, `heading` as properties, listen for  (the event's detail).
-import { createTerminal, type TerminalLine } from '@uiverse/core/terminal'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-terminal>: set `lines`, `heading` as properties, listen for  (the event's detail).
+import { createTerminal, type TerminalLine } from '@uispace/core/terminal'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 
 export class TerminalElement extends HTMLElement {
 
@@ -109,6 +109,6 @@ export class TerminalElement extends HTMLElement {
   }
 }
 
-export function defineTerminal(tag = 'uv-terminal') {
+export function defineTerminal(tag = 'us-terminal') {
   if (!customElements.get(tag)) customElements.define(tag, TerminalElement)
 }

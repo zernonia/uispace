@@ -2,7 +2,7 @@
 // A loading indicator, announced to screen readers by its label.
 import { createEffect, createSignal, onSettled } from 'solid-js'
 import type { JSX } from '@solidjs/web'
-import { createSpinner } from '@uiverse/core/spinner'
+import { createSpinner } from '@uispace/core/spinner'
 
 export interface SpinnerProps {
   size?: 'sm' | 'md' | 'lg'

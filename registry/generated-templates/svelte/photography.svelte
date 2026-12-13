@@ -1,18 +1,18 @@
 <script lang="ts">
   // Photographer portfolio: Afterlight, a landscape photographer: a dusky serif page opening on a low sun over water, stories with a featured cover, prints and workshops in a bento, kind words and a contact half beside a paper boat in the rain.
-  import Navbar from './components/uiverse/navbar.svelte'
-  import HeroCentered from './components/uiverse/hero-centered.svelte'
-  import BlogFeatured from './components/uiverse/blog-featured.svelte'
-  import FeaturesBento from './components/uiverse/features-bento.svelte'
-  import TestimonialsCarousel from './components/uiverse/testimonials-carousel.svelte'
-  import ContactSplit from './components/uiverse/contact-split.svelte'
-  import FooterColumns from './components/uiverse/footer-columns.svelte'
-  import HorizonSun from './components/uiverse-pro/horizon-sun.svelte'
-  import PaperBoat from './components/uiverse-pro/paper-boat.svelte'
+  import Navbar from './components/uispace/navbar.svelte'
+  import HeroCentered from './components/uispace/hero-centered.svelte'
+  import BlogFeatured from './components/uispace/blog-featured.svelte'
+  import FeaturesBento from './components/uispace/features-bento.svelte'
+  import TestimonialsCarousel from './components/uispace/testimonials-carousel.svelte'
+  import ContactSplit from './components/uispace/contact-split.svelte'
+  import FooterColumns from './components/uispace/footer-columns.svelte'
+  import HorizonSun from './components/uispace-pro/horizon-sun.svelte'
+  import PaperBoat from './components/uispace-pro/paper-boat.svelte'
   import { footer, nav, offers, stories, ways, words, themeStyle } from './content'
 </script>
 
-<main data-template="photography" data-uv-scheme="dark" style={themeStyle}>
+<main data-template="photography" data-us-scheme="dark" style={themeStyle}>
   <div data-slot="template-section"><Navbar brand={'Afterlight'} links={nav} value={'stories'} cta={'Shop prints'} /></div>
   <div data-slot="template-section" data-backdrop="horizon-sun">
     <HorizonSun speed={0.5} />

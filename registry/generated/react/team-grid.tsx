@@ -2,7 +2,7 @@
 // Generated from registry/team-grid/team-grid.spec.mjs: edit the spec, then run `pnpm generate`.
 // The people behind the product, as cards that turn over on hover or focus to show a line about each person.
 import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties } from 'react'
-import { createTeamGrid, type Member } from '@uiverse/core/blocks/team-grid'
+import { createTeamGrid, type Member } from '@uispace/core/blocks/team-grid'
 
 export interface TeamGridProps {
   title: string

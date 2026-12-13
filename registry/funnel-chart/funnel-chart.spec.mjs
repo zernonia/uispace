@@ -4,7 +4,7 @@ export default defineComponent({
   name: 'FunnelChart',
   slug: 'funnel-chart',
   description: 'Stages as bars as wide as their share of the first, growing out from the centre one after another, with the conversion between each pair.',
-  controller: { create: 'createFunnelChart', from: '@uiverse/core/funnel-chart', types: ['ChartDatum'] },
+  controller: { create: 'createFunnelChart', from: '@uispace/core/funnel-chart', types: ['ChartDatum'] },
   props: [
     // Stages from the top of the funnel down: label and value.
     { name: 'data', type: 'ChartDatum[]', sync: 'setData' },

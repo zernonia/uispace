@@ -5,7 +5,7 @@ export default defineComponent({
   name: 'ComposedChart',
   slug: 'composed-chart',
   description: 'Bars, lines and areas on one axis: everything grows from the baseline and morphs to new data, hiding a series re-flows the rest, and the column under the pointer lists every value.',
-  controller: { create: 'createComposedChart', from: '@uiverse/core/composed-chart', types: ['ComposedSeries', 'ChartRow'] },
+  controller: { create: 'createComposedChart', from: '@uispace/core/composed-chart', types: ['ComposedSeries', 'ChartRow'] },
   props: [
     // Series: id, label, kind ('bar', 'line' or 'area'), optional color and dashed.
     { name: 'series', type: 'ComposedSeries[]', sync: 'setSeries' },

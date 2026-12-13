@@ -1,8 +1,8 @@
 // Generated from registry/logos-cycle/logos-cycle.spec.mjs: edit the spec, then run `pnpm generate`.
 // A wall of customer names where, every few seconds, one tile flips over to a name that wasn’t showing.
-// <uv-logos-cycle>: set `heading`, `logos`, `visible` as properties, listen for  (the event's detail).
-import { createLogosCycle } from '@uiverse/core/blocks/logos-cycle'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-logos-cycle>: set `heading`, `logos`, `visible` as properties, listen for  (the event's detail).
+import { createLogosCycle } from '@uispace/core/blocks/logos-cycle'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 
 export class LogosCycleElement extends HTMLElement {
 
@@ -89,6 +89,6 @@ export class LogosCycleElement extends HTMLElement {
   }
 }
 
-export function defineLogosCycle(tag = 'uv-logos-cycle') {
+export function defineLogosCycle(tag = 'us-logos-cycle') {
   if (!customElements.get(tag)) customElements.define(tag, LogosCycleElement)
 }

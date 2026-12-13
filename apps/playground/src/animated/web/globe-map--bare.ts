@@ -6,7 +6,7 @@ import { worldAtlas, offices, officeLinks, wholeNumber } from '../items'
 export function mount(root: HTMLElement) {
   defineGlobeMap()
 
-  const el = document.createElement('uv-globe-map') as GlobeMapElement
+  const el = document.createElement('us-globe-map') as GlobeMapElement
   const apply = () => {
     el.geo = worldAtlas
     el.markers = offices

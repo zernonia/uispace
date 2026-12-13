@@ -1,9 +1,9 @@
 /* Buttons, inputs and toggles: a lit top edge, a soft drop, and a spring when pressed. */
-@layer uiverse {
-  /* Plain <button>s inside helper rows, or any container marked data-uv-plain, look like Button.
+@layer uispace {
+  /* Plain <button>s inside helper rows, or any container marked data-us-plain, look like Button.
      UI SDK styles these parts itself; this gives the same base to the few it leaves bare. */
   :is(
-    :where([data-slot="controls"], [data-slot="row"], [data-uv-plain]) > button:not([data-slot]),
+    :where([data-slot="controls"], [data-slot="row"], [data-us-plain]) > button:not([data-slot]),
     [data-slot="image-cropper-flip"],
     [data-slot="image-cropper-rotate"],
     [data-slot="image-cropper-zoom-in"],
@@ -30,7 +30,7 @@
 
     &[aria-pressed="true"] {
       background: var(--ui-muted);
-      box-shadow: var(--uv-well);
+      box-shadow: var(--us-well);
     }
   }
 
@@ -55,7 +55,7 @@
     [data-slot="file-input-trigger"],
     [data-slot="carousel-previous"],
     [data-slot="carousel-next"],
-    :where([data-slot="controls"], [data-slot="row"], [data-uv-plain]) > button:not([data-slot]),
+    :where([data-slot="controls"], [data-slot="row"], [data-us-plain]) > button:not([data-slot]),
     [data-slot="image-cropper-flip"],
     [data-slot="image-cropper-rotate"],
     [data-slot="image-cropper-zoom-in"],
@@ -66,21 +66,21 @@
     padding-inline: calc(var(--ui-spacing) * 3.5);
     border-color: var(--ui-border);
     border-radius: var(--ui-radius);
-    background: var(--uv-raised);
-    box-shadow: var(--uv-inset), var(--uv-shadow-sm);
+    background: var(--us-raised);
+    box-shadow: var(--us-inset), var(--us-shadow-sm);
     transition:
-      scale var(--uv-spring-snappy-duration) var(--uv-spring-snappy),
+      scale var(--us-spring-snappy-duration) var(--us-spring-snappy),
       box-shadow 160ms ease,
       background-color 160ms ease;
 
     &:hover:not([data-disabled]) {
-      background: var(--uv-raised);
-      box-shadow: var(--uv-inset), var(--uv-shadow-md);
+      background: var(--us-raised);
+      box-shadow: var(--us-inset), var(--us-shadow-md);
     }
 
     &:active:not([data-disabled]) {
       scale: 0.96;
-      box-shadow: var(--uv-well);
+      box-shadow: var(--us-well);
     }
 
     &[data-variant="solid"] {
@@ -101,7 +101,7 @@
     }
 
     &[data-variant="destructive"] {
-      background: var(--uv-raised);
+      background: var(--us-raised);
     }
 
     &[data-variant="ghost"] {
@@ -135,7 +135,7 @@
     border-color: var(--ui-input);
     border-radius: var(--ui-radius);
     background: var(--ui-background);
-    box-shadow: var(--uv-well);
+    box-shadow: var(--us-well);
     transition:
       border-color 160ms ease,
       box-shadow 200ms ease;
@@ -150,8 +150,8 @@
   }
 
   [data-slot="select-trigger"] {
-    background: var(--uv-raised);
-    box-shadow: var(--uv-inset), var(--uv-shadow-sm);
+    background: var(--us-raised);
+    box-shadow: var(--us-inset), var(--us-shadow-sm);
   }
 
   /* Switch: a thumb that travels on a bouncy spring and squashes while pressed. */
@@ -159,8 +159,8 @@
     width: 2.375rem;
     height: 1.375rem;
     padding: 2px;
-    background: var(--uv-track);
-    box-shadow: var(--uv-well);
+    background: var(--us-track);
+    box-shadow: var(--us-well);
     transition: background-color 200ms ease, border-color 200ms ease;
 
     &[data-checked] {
@@ -176,8 +176,8 @@
     background: light-dark(oklch(1 0 0), oklch(0.86 0.008 275));
     box-shadow: 0 1px 2px oklch(0 0 0 / 0.2), 0 2px 6px -1px oklch(0 0 0 / 0.15);
     transition:
-      translate var(--uv-spring-bouncy-duration) var(--uv-spring-bouncy),
-      width var(--uv-spring-snappy-duration) var(--uv-spring-snappy);
+      translate var(--us-spring-bouncy-duration) var(--us-spring-bouncy),
+      width var(--us-spring-snappy-duration) var(--us-spring-snappy);
 
     &[data-checked] {
       margin-inline-start: 0;
@@ -201,9 +201,9 @@
   /* Checkbox and radio: raised when off, filled when on, the mark pops in. */
   :is([data-slot="checkbox"], [data-slot="radio"]) {
     border-color: var(--ui-input);
-    background: var(--uv-raised);
-    box-shadow: var(--uv-inset), var(--uv-shadow-sm);
-    transition: background-color 160ms ease, border-color 160ms ease, scale var(--uv-spring-snappy-duration) var(--uv-spring-snappy);
+    background: var(--us-raised);
+    box-shadow: var(--us-inset), var(--us-shadow-sm);
+    transition: background-color 160ms ease, border-color 160ms ease, scale var(--us-spring-snappy-duration) var(--us-spring-snappy);
 
     &:active:not([data-disabled]) {
       scale: 0.9;
@@ -220,10 +220,10 @@
   }
 
   :is([data-slot="checkbox-indicator"], [data-slot="radio-indicator"])[data-checked] {
-    animation: uv-pop var(--uv-spring-bouncy-duration) var(--uv-spring-bouncy);
+    animation: us-pop var(--us-spring-bouncy-duration) var(--us-spring-bouncy);
   }
 
-  @keyframes uv-pop {
+  @keyframes us-pop {
     from {
       scale: 0.3;
       opacity: 0;
@@ -234,8 +234,8 @@
   [data-slot="slider-track"] {
     height: 0.375rem;
     border-radius: 999px;
-    background: var(--uv-track);
-    box-shadow: var(--uv-well);
+    background: var(--us-track);
+    box-shadow: var(--us-well);
 
     &[data-orientation="vertical"] {
       width: 0.375rem;
@@ -252,9 +252,9 @@
     width: 1.125rem;
     height: 1.125rem;
     border-color: var(--ui-input);
-    background: var(--uv-raised);
-    box-shadow: var(--uv-inset), var(--uv-shadow-md);
-    transition: scale var(--uv-spring-snappy-duration) var(--uv-spring-snappy);
+    background: var(--us-raised);
+    box-shadow: var(--us-inset), var(--us-shadow-md);
+    transition: scale var(--us-spring-snappy-duration) var(--us-spring-snappy);
 
     &:active,
     &[data-dragging] {
@@ -265,15 +265,15 @@
   /* Progress and meter: a well with a gently easing fill. */
   :is([data-slot="progress-track"], [data-slot="meter-track"]) {
     border-radius: 999px;
-    background: var(--uv-track);
-    box-shadow: var(--uv-well);
+    background: var(--us-track);
+    box-shadow: var(--us-well);
     overflow: hidden;
   }
 
   :is([data-slot="progress-indicator"], [data-slot="meter-indicator"]) {
     border-radius: 999px;
     background: var(--ui-primary);
-    transition: inset-inline-end var(--uv-spring-gentle-duration) var(--uv-spring-gentle), width var(--uv-spring-gentle-duration) var(--uv-spring-gentle);
+    transition: inset-inline-end var(--us-spring-gentle-duration) var(--us-spring-gentle), width var(--us-spring-gentle-duration) var(--us-spring-gentle);
   }
 
   /* Tabs, segmented control and toggle groups: the selected item is a raised pill. */
@@ -283,7 +283,7 @@
     padding: 3px;
     border-radius: calc(var(--ui-radius) + 3px);
     background: var(--ui-muted);
-    box-shadow: var(--uv-well);
+    box-shadow: var(--us-well);
   }
 
   [data-slot="tabs-list"] {
@@ -325,8 +325,8 @@
 
   /* Without an indicator in the list, the selected tab carries the pill itself. */
   [data-slot="tabs-list"]:not(:has(> [data-slot="tabs-indicator"][data-visible])) > [data-slot="tabs-tab"][data-selected] {
-    background: var(--uv-raised);
-    box-shadow: var(--uv-inset), var(--uv-shadow-sm);
+    background: var(--us-raised);
+    box-shadow: var(--us-inset), var(--us-shadow-sm);
   }
 
   [data-slot="tabs-list"] { position: relative; }
@@ -339,14 +339,14 @@
     width: var(--active-tab-width);
     height: var(--active-tab-height);
     border-radius: var(--ui-radius);
-    background: var(--uv-raised);
-    box-shadow: var(--uv-inset), var(--uv-shadow-sm);
+    background: var(--us-raised);
+    box-shadow: var(--us-inset), var(--us-shadow-sm);
     pointer-events: none;
     transition:
-      left var(--uv-spring-bouncy-duration) var(--uv-spring-bouncy),
-      top var(--uv-spring-bouncy-duration) var(--uv-spring-bouncy),
-      width var(--uv-spring-bouncy-duration) var(--uv-spring-bouncy),
-      height var(--uv-spring-bouncy-duration) var(--uv-spring-bouncy);
+      left var(--us-spring-bouncy-duration) var(--us-spring-bouncy),
+      top var(--us-spring-bouncy-duration) var(--us-spring-bouncy),
+      width var(--us-spring-bouncy-duration) var(--us-spring-bouncy),
+      height var(--us-spring-bouncy-duration) var(--us-spring-bouncy);
 
     &:not([data-visible]) { opacity: 0; }
 
@@ -356,18 +356,18 @@
   [data-slot="segmented-control-indicator"] {
     border-color: transparent;
     border-radius: var(--ui-radius);
-    background: var(--uv-raised);
-    box-shadow: var(--uv-inset), var(--uv-shadow-sm);
+    background: var(--us-raised);
+    box-shadow: var(--us-inset), var(--us-shadow-sm);
     transition:
-      left var(--uv-spring-bouncy-duration) var(--uv-spring-bouncy),
-      top var(--uv-spring-bouncy-duration) var(--uv-spring-bouncy),
-      width var(--uv-spring-bouncy-duration) var(--uv-spring-bouncy),
-      height var(--uv-spring-bouncy-duration) var(--uv-spring-bouncy);
+      left var(--us-spring-bouncy-duration) var(--us-spring-bouncy),
+      top var(--us-spring-bouncy-duration) var(--us-spring-bouncy),
+      width var(--us-spring-bouncy-duration) var(--us-spring-bouncy),
+      height var(--us-spring-bouncy-duration) var(--us-spring-bouncy);
   }
 
   [data-slot="avatar"] {
     border-radius: 999px;
-    box-shadow: 0 0 0 2px var(--ui-background), var(--uv-shadow-sm);
+    box-shadow: 0 0 0 2px var(--ui-background), var(--us-shadow-sm);
   }
 
   [data-slot="kbd"],

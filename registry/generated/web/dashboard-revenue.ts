@@ -1,8 +1,8 @@
 // Generated from registry/dashboard-revenue/dashboard-revenue.spec.mjs: edit the spec, then run `pnpm generate`.
 // A revenue panel: switch the range and the total counts to its new value while the stacked area chart and the breakdown pie morph with it.
-// <uv-dashboard-revenue>: set `heading`, `series`, `ranges`, `range`, `currency` as properties, listen for "rangechange" (the event's detail).
-import { createDashboardRevenue, type RevenueRange, type ChartSeries } from '@uiverse/core/blocks/dashboard-revenue'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-dashboard-revenue>: set `heading`, `series`, `ranges`, `range`, `currency` as properties, listen for "rangechange" (the event's detail).
+import { createDashboardRevenue, type RevenueRange, type ChartSeries } from '@uispace/core/blocks/dashboard-revenue'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 import { defineAreaChart } from './area-chart'
 import { definePieChart } from './pie-chart'
 
@@ -130,7 +130,7 @@ export class DashboardRevenueElement extends HTMLElement {
     n17.append(n18)
     n3.append(n17)
     n2.append(n3)
-    const n21 = document.createElement('uv-area-chart') as any
+    const n21 = document.createElement('us-area-chart') as any
     n2.append(n21)
     n1.append(n2)
     const n22 = document.createElement('div')
@@ -150,7 +150,7 @@ export class DashboardRevenueElement extends HTMLElement {
     n24.append(n27)
     n23.append(n24)
     n22.append(n23)
-    const n29 = document.createElement('uv-pie-chart') as any
+    const n29 = document.createElement('us-pie-chart') as any
     n22.append(n29)
     n1.append(n22)
     n0.append(n1)
@@ -185,6 +185,6 @@ export class DashboardRevenueElement extends HTMLElement {
   }
 }
 
-export function defineDashboardRevenue(tag = 'uv-dashboard-revenue') {
+export function defineDashboardRevenue(tag = 'us-dashboard-revenue') {
   if (!customElements.get(tag)) customElements.define(tag, DashboardRevenueElement)
 }

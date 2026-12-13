@@ -4,7 +4,7 @@ export default defineComponent({
   name: 'EmojiPicker',
   slug: 'emoji-picker',
   description: 'An emoji picker: search, category tabs that follow your scroll, arrow-key navigation, a live preview and your recent picks on top.',
-  controller: { create: 'createEmojiPicker', from: '@uiverse/core/emoji-picker', types: ['EmojiCategory', 'EmojiItem'] },
+  controller: { create: 'createEmojiPicker', from: '@uispace/core/emoji-picker', types: ['EmojiCategory', 'EmojiItem'] },
   props: [
     { name: 'categories', type: 'EmojiCategory[]', sync: 'setCategories', optional: true },
     { name: 'recent', type: 'string[]', sync: 'setRecent', optional: true },

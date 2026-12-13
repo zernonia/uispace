@@ -5,7 +5,7 @@ import { lines, nextLine } from '../items'
 export function mount(root: HTMLElement) {
   defineScrambleText()
   let line = lines[1]
-  const el = document.createElement('uv-scramble-text') as ScrambleTextElement
+  const el = document.createElement('us-scramble-text') as ScrambleTextElement
   const apply = () => {
     el.text = line
   }

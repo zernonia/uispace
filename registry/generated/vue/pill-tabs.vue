@@ -2,7 +2,7 @@
 // Generated from registry/pill-tabs/pill-tabs.spec.mjs: edit the spec, then run `pnpm generate`.
 // Tabs with a raised pill that springs to the chosen one, and a faint pill that follows the pointer.
 import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
-import { createPillTabs, type PillTab } from '@uiverse/core/pill-tabs'
+import { createPillTabs, type PillTab } from '@uispace/core/pill-tabs'
 
 const props = defineProps<{ items: PillTab[]; value?: string }>()
 const emit = defineEmits<{ change: [event: { item: PillTab }] }>()

@@ -4,7 +4,7 @@ export default defineComponent({
   name: 'Editable',
   slug: 'editable',
   description: 'Text that becomes a field when clicked: Enter or leaving saves, Escape cancels.',
-  controller: { create: 'createEditable', from: '@uiverse/core/editable', types: [] },
+  controller: { create: 'createEditable', from: '@uispace/core/editable', types: [] },
   props: [
     { name: 'value', type: 'string', sync: 'setValue' },
     { name: 'placeholder', type: 'string', sync: 'setPlaceholder', optional: true },

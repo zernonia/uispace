@@ -1,8 +1,8 @@
 // Generated from registry/bubbles/bubbles.spec.mjs: edit the spec, then run `pnpm generate`.
 // Soap bubbles rising and swaying, their films swirling with colour; click one to pop it.
-// <uv-bubbles>: set `colors`, `speed` as properties, listen for  (the event's detail); children fill the content.
-import { createBubbles } from '@uiverse/scenes/bubbles'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-bubbles>: set `colors`, `speed` as properties, listen for  (the event's detail); children fill the content.
+import { createBubbles } from '@uispace/scenes/bubbles'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 
 export class BubblesElement extends HTMLElement {
 
@@ -73,6 +73,6 @@ export class BubblesElement extends HTMLElement {
   }
 }
 
-export function defineBubbles(tag = 'uv-bubbles') {
+export function defineBubbles(tag = 'us-bubbles') {
   if (!customElements.get(tag)) customElements.define(tag, BubblesElement)
 }

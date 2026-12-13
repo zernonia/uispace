@@ -2,7 +2,7 @@
 // Buttons joined into one control, horizontal or vertical.
 import { createEffect, createSignal, onSettled } from 'solid-js'
 import type { JSX } from '@solidjs/web'
-import { createButtonGroup } from '@uiverse/core/button-group'
+import { createButtonGroup } from '@uispace/core/button-group'
 
 export interface ButtonGroupProps {
   orientation?: 'horizontal' | 'vertical'

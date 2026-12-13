@@ -1,19 +1,19 @@
 import type { CSSProperties } from 'react'
-import { Navbar } from './components/uiverse/navbar'
-import { HeroCentered } from './components/uiverse/hero-centered'
-import { FeaturesAlternating } from './components/uiverse/features-alternating'
-import { EventsList } from './components/uiverse/events-list'
-import { ReviewsSummary } from './components/uiverse/reviews-summary'
-import { ContactSplit } from './components/uiverse/contact-split'
-import { FooterNewsletter } from './components/uiverse/footer-newsletter'
-import { Lighthouse } from './components/uiverse-pro/lighthouse'
-import { WaveLines } from './components/uiverse/wave-lines'
+import { Navbar } from './components/uispace/navbar'
+import { HeroCentered } from './components/uispace/hero-centered'
+import { FeaturesAlternating } from './components/uispace/features-alternating'
+import { EventsList } from './components/uispace/events-list'
+import { ReviewsSummary } from './components/uispace/reviews-summary'
+import { ContactSplit } from './components/uispace/contact-split'
+import { FooterNewsletter } from './components/uispace/footer-newsletter'
+import { Lighthouse } from './components/uispace-pro/lighthouse'
+import { WaveLines } from './components/uispace/wave-lines'
 import { footer, nav, reviews, rooms, stays, ways, theme } from './content'
 
 // Boutique hotel: Beacon House, six rooms by a working lighthouse: the beam sweeping behind the hero, the rooms and the kitchen, stays to book, guest reviews, a contact half and waves drawn under the footer.
 export function CoastalHotelPage() {
   return (
-    <main data-template="coastal-hotel" data-uv-scheme="dark" style={theme as CSSProperties}>
+    <main data-template="coastal-hotel" data-us-scheme="dark" style={theme as CSSProperties}>
       <div data-slot="template-section"><Navbar brand={'Beacon House'} links={nav} value={'rooms'} cta={'Book a stay'} /></div>
       <div data-slot="template-section" data-backdrop="lighthouse">
         <Lighthouse speed={0.5} />

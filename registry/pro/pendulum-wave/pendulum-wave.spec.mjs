@@ -4,7 +4,7 @@ export default defineComponent({
   name: 'PendulumWave',
   slug: 'pendulum-wave',
   description: 'A row of pendulums of slightly different lengths drifting in and out of step into snakes, waves and chaos; a click lets them all go again.',
-  controller: { create: 'createPendulumWave', from: '@uiverse/pro/pendulum-wave', types: [] },
+  controller: { create: 'createPendulumWave', from: '@uispace/pro/pendulum-wave', types: [] },
   props: [
     // Up to three CSS colours; default the theme's primary and two partners.
     { name: 'colors', type: 'string[]', sync: 'setColors', optional: true },

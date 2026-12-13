@@ -6,7 +6,7 @@ import { ShatterSphere } from '@registry-pro/angular/shatter-sphere'
   selector: 'demo-shatter-sphere--colors',
   imports: [ShatterSphere],
   template: `
-    <uv-shatter-sphere [colors]="['#22d3ee', '#a78bfa', '#f472b6']"><strong class="pro-label">Break it</strong></uv-shatter-sphere>
+    <us-shatter-sphere [colors]="['#22d3ee', '#a78bfa', '#f472b6']"><strong class="pro-label">Break it</strong></us-shatter-sphere>
   `,
 })
 export class Example {

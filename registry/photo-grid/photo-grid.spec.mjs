@@ -8,7 +8,7 @@ export default defineComponent({
   slug: 'photo-grid',
   block: 'Media',
   description: 'A photo story: a cover to zoom into and the rest as a grid that opens in a lightbox.',
-  controller: { create: 'createPhotoGrid', from: '@uiverse/core/blocks/photo-grid', types: ['LightboxItem'] },
+  controller: { create: 'createPhotoGrid', from: '@uispace/core/blocks/photo-grid', types: ['LightboxItem'] },
   props: [
     { name: 'heading', type: 'string', sync: 'setHeading', optional: true },
     { name: 'subheading', type: 'string', sync: 'setSubheading', optional: true },

@@ -2,7 +2,7 @@
 // Generated from registry/pro/bird-flock/bird-flock.spec.mjs: edit the spec, then run `pnpm generate`.
 // A murmuration of paper birds wheeling across a dusk sky; the flock chases the pointer and startles on a click.
 import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
-import { createBirdFlock } from '@uiverse/pro/bird-flock'
+import { createBirdFlock } from '@uispace/pro/bird-flock'
 
 const props = defineProps<{ colors?: string[]; speed?: number }>()
 defineSlots<{ default?(props: {  }): unknown }>()

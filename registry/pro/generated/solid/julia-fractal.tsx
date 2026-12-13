@@ -2,7 +2,7 @@
 // An endlessly shifting Julia set; the pointer sets its constant and holding zooms in.
 import { createEffect, createSignal, onSettled } from 'solid-js'
 import type { JSX } from '@solidjs/web'
-import { createJuliaFractal } from '@uiverse/pro/julia-fractal'
+import { createJuliaFractal } from '@uispace/pro/julia-fractal'
 
 export interface JuliaFractalProps {
   colors?: string[]

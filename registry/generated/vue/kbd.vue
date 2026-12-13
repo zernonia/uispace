@@ -2,7 +2,7 @@
 // Generated from registry/kbd/kbd.spec.mjs: edit the spec, then run `pnpm generate`.
 // A keyboard shortcut as keycaps ("mod+k" shows ⌘ K on a Mac); the keys press down when it is typed.
 import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
-import { createKbd } from '@uiverse/core/kbd'
+import { createKbd } from '@uispace/core/kbd'
 
 const props = defineProps<{ keys: string[] | string }>()
 

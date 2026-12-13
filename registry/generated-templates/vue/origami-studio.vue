@@ -1,20 +1,20 @@
 <script setup lang="ts">
 // Craft shop: Fold, paper and lessons for origami: a crane folding itself behind the hero, the kits, three steps, a tutorial library, customers’ words and a sign-up over paper particles that change shape.
-import Navbar from './components/uiverse/navbar.vue'
-import HeroCentered from './components/uiverse/hero-centered.vue'
-import ProductGrid from './components/uiverse/product-grid.vue'
-import FeaturesSteps from './components/uiverse/features-steps.vue'
-import ResourceLibrary from './components/uiverse/resource-library.vue'
-import TestimonialsMarquee from './components/uiverse/testimonials-marquee.vue'
-import CtaEmail from './components/uiverse/cta-email.vue'
-import FooterNewsletter from './components/uiverse/footer-newsletter.vue'
-import OrigamiCrane from './components/uiverse-pro/origami-crane.vue'
-import ParticleMorph from './components/uiverse-pro/particle-morph.vue'
+import Navbar from './components/uispace/navbar.vue'
+import HeroCentered from './components/uispace/hero-centered.vue'
+import ProductGrid from './components/uispace/product-grid.vue'
+import FeaturesSteps from './components/uispace/features-steps.vue'
+import ResourceLibrary from './components/uispace/resource-library.vue'
+import TestimonialsMarquee from './components/uispace/testimonials-marquee.vue'
+import CtaEmail from './components/uispace/cta-email.vue'
+import FooterNewsletter from './components/uispace/footer-newsletter.vue'
+import OrigamiCrane from './components/uispace-pro/origami-crane.vue'
+import ParticleMorph from './components/uispace-pro/particle-morph.vue'
 import { footer, how, kits, nav, tutorials, voices, theme } from './content'
 </script>
 
 <template>
-  <main data-template="origami-studio" data-uv-scheme="light" :style="theme">
+  <main data-template="origami-studio" data-us-scheme="light" :style="theme">
     <div data-slot="template-section"><Navbar :brand="'Fold'" :links="nav" :value="'shop'" :cta="'Shop kits'" /></div>
     <div data-slot="template-section" data-backdrop="origami-crane">
       <OrigamiCrane :speed="0.5" />

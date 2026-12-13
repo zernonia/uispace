@@ -6,7 +6,7 @@ import { productShades, productInfo } from '../items'
 export function mount(root: HTMLElement) {
   defineProductDetail()
 
-  const el = document.createElement('uv-product-detail') as ProductDetailElement
+  const el = document.createElement('us-product-detail') as ProductDetailElement
   const apply = () => {
     el.name = 'Trail Runner 2'
     el.price = 128

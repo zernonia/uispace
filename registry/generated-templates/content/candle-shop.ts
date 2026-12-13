@@ -1,7 +1,7 @@
 // Hearth: hand-poured candles. Replace the candles, the story and the reviews.
-import type { ShopItem } from '@uiverse/core/blocks/product-grid'
-import type { Review } from '@uiverse/core/blocks/reviews-summary'
-import type { FooterColumn } from '@uiverse/core/blocks/footer-newsletter'
+import type { ShopItem } from '@uispace/core/blocks/product-grid'
+import type { Review } from '@uispace/core/blocks/reviews-summary'
+import type { FooterColumn } from '@uispace/core/blocks/footer-newsletter'
 // Photos are from Unsplash (images.unsplash.com); swap in your own.
 const photo = (id: string, w: number, h: number) => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}&h=${h}&q=75`
 
@@ -40,9 +40,9 @@ export const theme: Record<string, string> = {
   "--ui-primary-foreground": "light-dark(oklch(0.99 0.01 45), oklch(0.2 0.05 45))",
   "--ui-ring": "light-dark(oklch(0.52 0.128 45 / 0.24), oklch(0.8 0.128 45 / 0.3))",
   "--ui-ring-border": "light-dark(oklch(0.52 0.128 45 / 0.7), oklch(0.8 0.128 45 / 0.8))",
-  "--uv-chart-1": "var(--ui-primary)",
-  "--uv-focus": "var(--ui-primary)",
+  "--us-chart-1": "var(--ui-primary)",
+  "--us-focus": "var(--ui-primary)",
   "--ui-radius": "12px",
   "--ui-font-sans": "\"Newsreader\", \"Iowan Old Style\", \"Palatino Linotype\", Charter, Georgia, serif"
 }
-export const themeStyle = "--ui-primary: light-dark(oklch(0.52 0.128 45), oklch(0.8 0.128 45)); --ui-primary-foreground: light-dark(oklch(0.99 0.01 45), oklch(0.2 0.05 45)); --ui-ring: light-dark(oklch(0.52 0.128 45 / 0.24), oklch(0.8 0.128 45 / 0.3)); --ui-ring-border: light-dark(oklch(0.52 0.128 45 / 0.7), oklch(0.8 0.128 45 / 0.8)); --uv-chart-1: var(--ui-primary); --uv-focus: var(--ui-primary); --ui-radius: 12px; --ui-font-sans: \"Newsreader\", \"Iowan Old Style\", \"Palatino Linotype\", Charter, Georgia, serif"
+export const themeStyle = "--ui-primary: light-dark(oklch(0.52 0.128 45), oklch(0.8 0.128 45)); --ui-primary-foreground: light-dark(oklch(0.99 0.01 45), oklch(0.2 0.05 45)); --ui-ring: light-dark(oklch(0.52 0.128 45 / 0.24), oklch(0.8 0.128 45 / 0.3)); --ui-ring-border: light-dark(oklch(0.52 0.128 45 / 0.7), oklch(0.8 0.128 45 / 0.8)); --us-chart-1: var(--ui-primary); --us-focus: var(--ui-primary); --ui-radius: 12px; --ui-font-sans: \"Newsreader\", \"Iowan Old Style\", \"Palatino Linotype\", Charter, Georgia, serif"

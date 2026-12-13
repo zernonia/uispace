@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { useMagicKeys, useHotkey, useElementSize, useLocalStorage, useSpring, useMediaQuery, useDark } from '@uiverse/svelte'
+  import { useMagicKeys, useHotkey, useElementSize, useLocalStorage, useSpring, useMediaQuery, useDark } from '@uispace/svelte'
 
   const keys = useMagicKeys()
   let hits = $state(0)

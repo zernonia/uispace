@@ -2,7 +2,7 @@
 // Generated from registry/cta-download/cta-download.spec.mjs: edit the spec, then run `pnpm generate`.
 // A download call to action: choose the platform and the button fills like a progress bar before saying the download started, beside a floating app icon.
 import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
-import { createCtaDownload, type Platform } from '@uiverse/core/blocks/cta-download'
+import { createCtaDownload, type Platform } from '@uispace/core/blocks/cta-download'
 
 const props = defineProps<{ heading: string; subheading?: string; app?: string; version?: string; platforms: Platform[] }>()
 const emit = defineEmits<{ download: [event: { platform: string }] }>()

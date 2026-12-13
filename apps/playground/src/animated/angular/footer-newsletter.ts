@@ -8,7 +8,7 @@ import { newsletterColumns } from '../items'
   selector: 'demo-footer-newsletter',
   imports: [FooterNewsletter],
   template: `
-    <uv-footer-newsletter [brand]="'uiverse'" [tagline]="'Motion-first components for every framework.'" [columns]="newsletterColumns" [note]="'Made in Kuala Lumpur'" (subscribe)="onSubscribe($event)" (navigate)="onNavigate($event)"></uv-footer-newsletter>
+    <us-footer-newsletter [brand]="'uispace'" [tagline]="'Motion-first components for every framework.'" [columns]="newsletterColumns" [note]="'Made in Kuala Lumpur'" (subscribe)="onSubscribe($event)" (navigate)="onNavigate($event)"></us-footer-newsletter>
   `,
 })
 export class Example {

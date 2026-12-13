@@ -1,8 +1,8 @@
 // Generated from registry/hero-rotating/hero-rotating.spec.mjs: edit the spec, then run `pnpm generate`.
 // A hero whose headline ends in a word that keeps changing, each word rolling up and out as the next rolls in.
-// <uv-hero-rotating>: set `title`, `words`, `subtitle`, `primary`, `secondary`, `interval` as properties, listen for "action" (the event's detail).
-import { createHeroRotating } from '@uiverse/core/blocks/hero-rotating'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-hero-rotating>: set `title`, `words`, `subtitle`, `primary`, `secondary`, `interval` as properties, listen for "action" (the event's detail).
+import { createHeroRotating } from '@uispace/core/blocks/hero-rotating'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 
 export class HeroRotatingElement extends HTMLElement {
 
@@ -160,6 +160,6 @@ export class HeroRotatingElement extends HTMLElement {
   }
 }
 
-export function defineHeroRotating(tag = 'uv-hero-rotating') {
+export function defineHeroRotating(tag = 'us-hero-rotating') {
   if (!customElements.get(tag)) customElements.define(tag, HeroRotatingElement)
 }

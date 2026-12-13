@@ -4,7 +4,7 @@ export default defineComponent({
   name: 'CardFan',
   slug: 'card-fan',
   description: 'A hand of glossy cards fanned out in 3D; the card under the pointer rises toward you and a click riffles them into a new order.',
-  controller: { create: 'createCardFan', from: '@uiverse/pro/card-fan', types: [] },
+  controller: { create: 'createCardFan', from: '@uispace/pro/card-fan', types: [] },
   props: [
     // Up to three CSS colours; default the theme's primary and two partners.
     { name: 'colors', type: 'string[]', sync: 'setColors', optional: true },

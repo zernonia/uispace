@@ -1,8 +1,8 @@
 // Generated from registry/bento-product/bento-product.spec.mjs: edit the spec, then run `pnpm generate`.
 // A bento of product moments: each card carries a fragment of real interface — a number counting up, bars growing, a command palette typing, a list and a feed filling in — as the grid scrolls into view.
-// <uv-bento-product>: set `eyebrow`, `title`, `subtitle`, `cards` as properties, listen for  (the event's detail).
-import { createBentoProduct, type BentoCard } from '@uiverse/core/blocks/bento-product'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-bento-product>: set `eyebrow`, `title`, `subtitle`, `cards` as properties, listen for  (the event's detail).
+import { createBentoProduct, type BentoCard } from '@uispace/core/blocks/bento-product'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 
 export class BentoProductElement extends HTMLElement {
 
@@ -308,6 +308,6 @@ export class BentoProductElement extends HTMLElement {
   }
 }
 
-export function defineBentoProduct(tag = 'uv-bento-product') {
+export function defineBentoProduct(tag = 'us-bento-product') {
   if (!customElements.get(tag)) customElements.define(tag, BentoProductElement)
 }

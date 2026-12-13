@@ -2,7 +2,7 @@
 // Generated from registry/pro/liquid-chrome/liquid-chrome.spec.mjs: edit the spec, then run `pnpm generate`.
 // A molten chrome surface reflecting the theme colours; the pointer dents it, holding ripples it.
 import { useEffect, useRef, useState, type ReactNode } from 'react'
-import { createLiquidChrome } from '@uiverse/pro/liquid-chrome'
+import { createLiquidChrome } from '@uispace/pro/liquid-chrome'
 
 export interface LiquidChromeProps {
   colors?: string[]

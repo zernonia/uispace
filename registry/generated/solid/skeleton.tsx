@@ -2,7 +2,7 @@
 // A shimmering placeholder shaped like what is loading; the real content fades in when it arrives.
 import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
 import type { JSX } from '@solidjs/web'
-import { createSkeleton } from '@uiverse/core/skeleton'
+import { createSkeleton } from '@uispace/core/skeleton'
 
 export interface SkeletonProps {
   loading?: boolean

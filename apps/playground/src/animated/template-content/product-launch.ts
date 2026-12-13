@@ -1,6 +1,6 @@
 // Generated from registry/templates.mjs and registry/template-content: edit those, then run `pnpm generate`.
 // Halo 2.0: a calendar app's launch. Replace the brand, the copy and the dates.
-import type { ShowcaseItem } from '@uiverse/core/blocks/features-showcase'
+import type { ShowcaseItem } from '@uispace/core/blocks/features-showcase'
 
 export const nav = [{ id: 'whats-new', label: 'What’s new' }, { id: 'download', label: 'Download' }, { id: 'teams', label: 'For teams' }]
 
@@ -45,9 +45,9 @@ export const theme: Record<string, string> = {
   "--ui-primary-foreground": "light-dark(oklch(0.99 0.01 42), oklch(0.2 0.05 42))",
   "--ui-ring": "light-dark(oklch(0.52 0.170 42 / 0.24), oklch(0.8 0.170 42 / 0.3))",
   "--ui-ring-border": "light-dark(oklch(0.52 0.170 42 / 0.7), oklch(0.8 0.170 42 / 0.8))",
-  "--uv-chart-1": "var(--ui-primary)",
-  "--uv-focus": "var(--ui-primary)",
+  "--us-chart-1": "var(--ui-primary)",
+  "--us-focus": "var(--ui-primary)",
   "--ui-radius": "18px",
   "--ui-font-sans": "ui-rounded, \"SF Pro Rounded\", \"Nunito\", ui-sans-serif, system-ui, sans-serif"
 }
-export const themeStyle = "--ui-primary: light-dark(oklch(0.52 0.170 42), oklch(0.8 0.170 42)); --ui-primary-foreground: light-dark(oklch(0.99 0.01 42), oklch(0.2 0.05 42)); --ui-ring: light-dark(oklch(0.52 0.170 42 / 0.24), oklch(0.8 0.170 42 / 0.3)); --ui-ring-border: light-dark(oklch(0.52 0.170 42 / 0.7), oklch(0.8 0.170 42 / 0.8)); --uv-chart-1: var(--ui-primary); --uv-focus: var(--ui-primary); --ui-radius: 18px; --ui-font-sans: ui-rounded, \"SF Pro Rounded\", \"Nunito\", ui-sans-serif, system-ui, sans-serif"
+export const themeStyle = "--ui-primary: light-dark(oklch(0.52 0.170 42), oklch(0.8 0.170 42)); --ui-primary-foreground: light-dark(oklch(0.99 0.01 42), oklch(0.2 0.05 42)); --ui-ring: light-dark(oklch(0.52 0.170 42 / 0.24), oklch(0.8 0.170 42 / 0.3)); --ui-ring-border: light-dark(oklch(0.52 0.170 42 / 0.7), oklch(0.8 0.170 42 / 0.8)); --us-chart-1: var(--ui-primary); --us-focus: var(--ui-primary); --ui-radius: 18px; --ui-font-sans: ui-rounded, \"SF Pro Rounded\", \"Nunito\", ui-sans-serif, system-ui, sans-serif"

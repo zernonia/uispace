@@ -3,10 +3,10 @@
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { createProgressRing } from '@uiverse/core/progress-ring'
+import { createProgressRing } from '@uispace/core/progress-ring'
 
 @Component({
-  selector: 'uv-progress-ring',
+  selector: 'us-progress-ring',
   imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `

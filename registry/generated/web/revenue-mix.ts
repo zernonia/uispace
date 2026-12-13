@@ -1,8 +1,8 @@
 // Generated from registry/revenue-mix/revenue-mix.spec.mjs: edit the spec, then run `pnpm generate`.
 // Revenue mix: switch the view and the pie, the monthly columns and the total all redraw.
-// <uv-revenue-mix>: set `heading`, `subheading`, `views`, `current` as properties, listen for "viewchange" (the event's detail).
-import { createRevenueMix, type MixView } from '@uiverse/core/blocks/revenue-mix'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-revenue-mix>: set `heading`, `subheading`, `views`, `current` as properties, listen for "viewchange" (the event's detail).
+import { createRevenueMix, type MixView } from '@uispace/core/blocks/revenue-mix'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 import { defineNumberTicker } from './number-ticker'
 import { definePillTabs } from './pill-tabs'
 import { definePieChart } from './pie-chart'
@@ -89,7 +89,7 @@ export class RevenueMixElement extends HTMLElement {
     n9.append(n10)
     n8.append(n9)
     const n11 = document.createElement('b')
-    const n12 = document.createElement('uv-number-ticker') as any
+    const n12 = document.createElement('us-number-ticker') as any
     n11.append(n12)
     n8.append(n11)
     const n13 = document.createElement('span')
@@ -98,7 +98,7 @@ export class RevenueMixElement extends HTMLElement {
     n13.append(n14)
     n8.append(n13)
     n7.append(n8)
-    const n15 = document.createElement('uv-pill-tabs') as any
+    const n15 = document.createElement('us-pill-tabs') as any
     n15.addEventListener('change', (ev: Event) => { const $event = (ev as CustomEvent).detail; controller.pick($event.item.id) })
     n7.append(n15)
     n0.append(n7)
@@ -114,7 +114,7 @@ export class RevenueMixElement extends HTMLElement {
     n19.append(n20)
     n18.append(n19)
     n17.append(n18)
-    const n21 = document.createElement('uv-pie-chart') as any
+    const n21 = document.createElement('us-pie-chart') as any
     n17.append(n21)
     n16.append(n17)
     const n22 = document.createElement('article')
@@ -127,7 +127,7 @@ export class RevenueMixElement extends HTMLElement {
     n24.append(n25)
     n23.append(n24)
     n22.append(n23)
-    const n26 = document.createElement('uv-column-chart') as any
+    const n26 = document.createElement('us-column-chart') as any
     n22.append(n26)
     n16.append(n22)
     n0.append(n16)
@@ -158,6 +158,6 @@ export class RevenueMixElement extends HTMLElement {
   }
 }
 
-export function defineRevenueMix(tag = 'uv-revenue-mix') {
+export function defineRevenueMix(tag = 'us-revenue-mix') {
   if (!customElements.get(tag)) customElements.define(tag, RevenueMixElement)
 }

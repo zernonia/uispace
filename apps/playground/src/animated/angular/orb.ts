@@ -6,7 +6,7 @@ import { Orb } from '@registry-pro/angular/orb'
   selector: 'demo-orb',
   imports: [Orb],
   template: `
-    <uv-orb></uv-orb>
+    <us-orb></us-orb>
   `,
 })
 export class Example {

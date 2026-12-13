@@ -8,7 +8,7 @@ import { fileNodes, fileContents } from '../items'
   selector: 'demo-dev-explorer',
   imports: [DevExplorer],
   template: `
-    <uv-dev-explorer [heading]="'Browse the source'" [subheading]="'Pick a file to read it.'" [files]="fileNodes" [contents]="fileContents" (select)="onSelect($event)"></uv-dev-explorer>
+    <us-dev-explorer [heading]="'Browse the source'" [subheading]="'Pick a file to read it.'" [files]="fileNodes" [contents]="fileContents" (select)="onSelect($event)"></us-dev-explorer>
   `,
 })
 export class Example {

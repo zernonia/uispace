@@ -5,23 +5,23 @@
    - Rows inside lists, trees and menus get the ring inset, so it is never clipped.
    - Invalid fields use the destructive colour for both.
    Outlines follow border-radius and never fight a component's own box-shadow. */
-@layer uiverse {
+@layer uispace {
   :where(:root, :host) {
-    --uv-focus: var(--ui-primary);
-    --uv-focus-soft: var(--ui-ring);
-    --uv-focus-invalid: var(--ui-destructive, oklch(0.6 0.2 25));
+    --us-focus: var(--ui-primary);
+    --us-focus-soft: var(--ui-ring);
+    --us-focus-invalid: var(--ui-destructive, oklch(0.6 0.2 25));
   }
 
   /* Controls: anything focusable that is a part, or sits inside one. */
   :where(
     :where([data-slot], [data-block], [data-slot] *):is(button, a[href], summary, select, [role="button"], [role="tab"], [role="switch"], [role="checkbox"], [role="radio"], [role="slider"], [role="link"], [tabindex]:not([tabindex="-1"]))
   ):focus-visible {
-    outline: 2px solid var(--uv-focus);
+    outline: 2px solid var(--us-focus);
     outline-offset: 1px;
-    animation: uv-focus-in 220ms cubic-bezier(0.2, 0.9, 0.3, 1.25);
+    animation: us-focus-in 220ms cubic-bezier(0.2, 0.9, 0.3, 1.25);
   }
 
-  @keyframes uv-focus-in {
+  @keyframes us-focus-in {
     from {
       outline-color: transparent;
       outline-offset: 5px;
@@ -34,12 +34,12 @@
     [data-slot="sidebar-link"], [data-slot="sidebar-sublink"], [data-slot="toc-link"], [data-slot="file-tree-row"], [data-slot="donut-chart-key"],
     [data-slot="faq-split-question"], [data-slot="faq-search-question"], [data-slot="navbar-link"], [data-slot="data-table-sort"], [data-slot="accordion-trigger"]
   ):focus-visible {
-    outline: 2px solid var(--uv-focus);
+    outline: 2px solid var(--us-focus);
     outline-offset: -2px;
-    animation: uv-focus-in-inset 220ms cubic-bezier(0.2, 0.9, 0.3, 1.25);
+    animation: us-focus-in-inset 220ms cubic-bezier(0.2, 0.9, 0.3, 1.25);
   }
 
-  @keyframes uv-focus-in-inset {
+  @keyframes us-focus-in-inset {
     from {
       outline-color: transparent;
       outline-offset: 2px;
@@ -60,13 +60,13 @@
     [data-slot="faq-search-field"], [data-slot="integrations-grid-field"], [data-slot="combobox-chips"]
   ):has(:focus-visible),
   :where([data-slot="editable-input"]):focus-visible {
-    border-color: var(--uv-focus);
-    outline: 3px solid var(--uv-focus-soft);
+    border-color: var(--us-focus);
+    outline: 3px solid var(--us-focus-soft);
     outline-offset: 0;
-    animation: uv-focus-field 240ms ease-out;
+    animation: us-focus-field 240ms ease-out;
   }
 
-  @keyframes uv-focus-field {
+  @keyframes us-focus-field {
     from {
       outline-color: transparent;
       outline-offset: 3px;
@@ -83,19 +83,19 @@
   /* Invalid fields keep their error colour while focused. */
   :where([aria-invalid="true"], [data-invalid]):is(input, textarea, [data-slot]),
   :where([aria-invalid="true"], [data-invalid]):is(input, textarea, [data-slot]):focus-visible {
-    border-color: var(--uv-focus-invalid);
+    border-color: var(--us-focus-invalid);
   }
 
   :where([aria-invalid="true"], [data-invalid]):is(input, textarea, [data-slot]):focus-visible {
-    outline-color: color-mix(in oklab, var(--uv-focus-invalid) 24%, transparent);
+    outline-color: color-mix(in oklab, var(--us-focus-invalid) 24%, transparent);
   }
 
   /* Hidden radios: the visible chip or card carries the ring. */
   :where([data-slot="signup-steps-chip"]):has(:focus-visible) span,
   :where([data-slot="signup-steps-plan"]):has(:focus-visible) {
-    outline: 2px solid var(--uv-focus);
+    outline: 2px solid var(--us-focus);
     outline-offset: 2px;
-    animation: uv-focus-in 220ms cubic-bezier(0.2, 0.9, 0.3, 1.25);
+    animation: us-focus-in 220ms cubic-bezier(0.2, 0.9, 0.3, 1.25);
   }
 
   /* Things you drag (slider thumbs, the angle dial) also lift a little. */

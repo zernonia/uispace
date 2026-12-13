@@ -2,7 +2,7 @@
 // You against the usual way: a two-column comparison whose ticks and crosses land row by row, with a switch for only the rows that differ.
 import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
 import type { JSX } from '@solidjs/web'
-import { createFeaturesCompare, type CompareRow } from '@uiverse/core/blocks/features-compare'
+import { createFeaturesCompare, type CompareRow } from '@uispace/core/blocks/features-compare'
 
 export interface FeaturesCompareProps {
   heading: string

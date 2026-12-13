@@ -4,7 +4,7 @@ export default defineComponent({
   name: 'CodeRain',
   slug: 'code-rain',
   description: 'Columns of flickering glyphs falling, each led by a bright head; columns near the pointer glow, holding floods it.',
-  controller: { create: 'createCodeRain', from: '@uiverse/pro/code-rain', types: [] },
+  controller: { create: 'createCodeRain', from: '@uispace/pro/code-rain', types: [] },
   props: [
     // Up to three CSS colours; default the theme's primary and two partners.
     { name: 'colors', type: 'string[]', sync: 'setColors', optional: true },

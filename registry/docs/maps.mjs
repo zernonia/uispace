@@ -9,7 +9,7 @@ const POINTS = ['', 'Places: `id`, `label`, `lng`, `lat` and an optional `value`
 const STYLE = ['', 'A MapLibre style URL. Leave it out for CARTO’s Positron or Dark Matter, swapped as the page goes light or dark.']
 const TILES_FAQ = [
   ['Do the tile maps need an API key?', 'No. They use CARTO’s free basemaps with OpenStreetMap data, credited in the corner. For heavy production traffic, use your own style URL (MapTiler, Stadia, Protomaps…) through `mapStyle`.'],
-  ['What do I install?', '`maplibre-gl` (version 5), an optional peer dependency of `@uiverse/core`: the drawn maps don’t need it. The theme already carries the few MapLibre styles the map needs.'],
+  ['What do I install?', '`maplibre-gl` (version 5), an optional peer dependency of `@uispace/core`: the drawn maps don’t need it. The theme already carries the few MapLibre styles the map needs.'],
   ['Why doesn’t the wheel zoom the map?', 'So the page can scroll past it. The wheel zooms once the map has been clicked or focused, and the buttons and pinch always do.'],
   ['Can I control the camera or add my own layers?', 'Yes. `viewportChange` reports `{ center, zoom, bearing }` after every move; feed `center` and `zoom` back in to control the camera (a value it is already at starts no move, so there is no loop). `mapLoad` hands you the MapLibre map once, for your own sources, layers and `easeTo` calls.'],
 ]
@@ -19,7 +19,7 @@ export default {
     intro: ['A choropleth for values by region: life expectancy, sales or sign-ups by country. Each region is filled in stepped shades of one colour, with a legend of the steps, so similar values read as one band.', 'The shades fade in when the map scrolls into view. Pointing at a region shows its value; a click zooms in on it (the borders stay hairline), and a second click, Escape or the button zooms back out.'],
     a11y: ['The map is a focusable `role="img"` labelled with what it shows and its range. The arrow keys walk the regions west to east with the tooltip, and Enter zooms in on the one shown.', 'Regions without a value are drawn plain and read “no data”.'],
     keys: [['← / →', 'Previous or next region, west to east'], ['Enter', 'Zoom in on the region'], ['Escape', 'Zoom out and hide the tooltip']],
-    props: { geo: GEO, data: ['', 'Values: `{ id, value }`, where `id` is a feature’s id or name (world-atlas uses country names like `Brazil`).'], object: OBJECT, projection: PROJECTION, steps: ['5', 'How many shades the range is cut into (2 to 9).'], label: ["'Value'", 'The name of the values, for the legend and label.'], format: FORMAT, tint: ["'var(--uv-chart-1)'", 'The colour the shades are made from.'] },
+    props: { geo: GEO, data: ['', 'Values: `{ id, value }`, where `id` is a feature’s id or name (world-atlas uses country names like `Brazil`).'], object: OBJECT, projection: PROJECTION, steps: ['5', 'How many shades the range is cut into (2 to 9).'], label: ["'Value'", 'The name of the values, for the legend and label.'], format: FORMAT, tint: ["'var(--us-chart-1)'", 'The colour the shades are made from.'] },
     faq: [['Where does the map come from?', 'Any TopoJSON or GeoJSON. Antarctica is left out of world maps, since it takes a fifth of the space and rarely has data.']],
     pairs: ['card', 'bar-list', 'stats-cards'],
     related: ['dot-map', 'flow-map', 'heatmap-chart', 'treemap-chart'],
@@ -90,7 +90,7 @@ export default {
     a11y: ['The map is a labelled group with the count of points; the legend repeats the count and what the colours mean as text.', 'Points open a labelled card that closes with Escape; the zoom and fit buttons are labelled.'],
     keys: [['Tab', 'Move through the buttons'], ['+ / −', 'Zoom (MapLibre’s own keys, once the map is focused)'], ['Escape', 'Close the card']],
     props: { points: ['', 'Places: `id`, `label`, `lng`, `lat` and a `value` that weights their heat.'], center: ['', '`[longitude, latitude]` to start at.'], zoom: ['1.2', 'The zoom level to start at.'], globe: ['false', 'Draws the map as a globe instead of flat.'], radius: ['18', 'Pixels each point spreads its heat over; it grows as you zoom in.'], label: ["'Points'", 'What the points are, for the count and labels.'], format: FORMAT, mapStyle: STYLE },
-    faq: [['Isn’t the heat a gradient?', 'Yes, on purpose: density is continuous, so the heat blends five theme colours (`--uv-map-heat-1` to `-5`). The legend shows them as steps.'], ...TILES_FAQ],
+    faq: [['Isn’t the heat a gradient?', 'Yes, on purpose: density is continuous, so the heat blends five theme colours (`--us-map-heat-1` to `-5`). The legend shows them as steps.'], ...TILES_FAQ],
     pairs: ['card', 'stats-cards', 'bar-list'],
     related: ['cluster-map', 'dot-map', 'globe-map', 'choropleth-map'],
   },

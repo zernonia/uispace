@@ -6,7 +6,7 @@ import { ParticleMorph } from '@registry-pro/angular/particle-morph'
   selector: 'demo-particle-morph',
   imports: [ParticleMorph],
   template: `
-    <uv-particle-morph><strong class="pro-label">Click to morph</strong></uv-particle-morph>
+    <us-particle-morph><strong class="pro-label">Click to morph</strong></us-particle-morph>
   `,
 })
 export class Example {

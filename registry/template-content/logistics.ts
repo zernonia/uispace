@@ -1,7 +1,7 @@
 // Meridian Freight: freight forwarding with live tracking. Replace the numbers, the story and the prices.
-import type { MegaMenu } from '@uiverse/core/blocks/navbar-mega'
-import type { ScrollFeature } from '@uiverse/core/blocks/features-scroll'
-import type { CaseMetric } from '@uiverse/core/blocks/case-study'
+import type { MegaMenu } from '@uispace/core/blocks/navbar-mega'
+import type { ScrollFeature } from '@uispace/core/blocks/features-scroll'
+import type { CaseMetric } from '@uispace/core/blocks/case-study'
 
 export const menus: MegaMenu[] = [
   { id: 'ship', label: 'Shipping', items: [

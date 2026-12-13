@@ -1,6 +1,6 @@
 // Julia fractal: an endlessly shifting Julia set. Its constant drifts along a loop; hover
 // and the pointer takes over the constant, reshaping the whole set. Holding down zooms in.
-import { threeEffect, fullscreenShader, type ThreeEffectOptions } from '@uiverse/scenes/three/effect'
+import { threeEffect, fullscreenShader, type ThreeEffectOptions } from '@uispace/scenes/three/effect'
 
 const FRAGMENT = /* glsl */ `
 varying vec2 vUv;

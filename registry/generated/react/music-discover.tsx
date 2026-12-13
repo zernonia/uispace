@@ -2,7 +2,7 @@
 // Generated from registry/music-discover/music-discover.spec.mjs: edit the spec, then run `pnpm generate`.
 // Discover music: swipe albums right to keep them, left to skip; kept ones pile up in a list you can pin.
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
-import { createMusicDiscover, type SwipeDeckItem } from '@uiverse/core/blocks/music-discover'
+import { createMusicDiscover, type SwipeDeckItem } from '@uispace/core/blocks/music-discover'
 import { SwipeDeck } from './swipe-deck'
 import { PinList } from './pin-list'
 

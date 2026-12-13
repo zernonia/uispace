@@ -6,7 +6,7 @@ import { RippleRings } from '@registry/angular/ripple-rings'
   selector: 'demo-ripple-rings--slow',
   imports: [RippleRings],
   template: `
-    <uv-ripple-rings [speed]="0.3"><strong class="scene-label">Click the water</strong></uv-ripple-rings>
+    <us-ripple-rings [speed]="0.3"><strong class="scene-label">Click the water</strong></us-ripple-rings>
   `,
 })
 export class Example {

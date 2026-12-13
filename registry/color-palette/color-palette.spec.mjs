@@ -4,7 +4,7 @@ export default defineComponent({
   name: 'ColorPalette',
   slug: 'color-palette',
   description: 'A colour palette whose swatches widen under the pointer to show their name and value, copied with a click.',
-  controller: { create: 'createColorPalette', from: '@uiverse/core/color-palette', types: ['Swatch'] },
+  controller: { create: 'createColorPalette', from: '@uispace/core/color-palette', types: ['Swatch'] },
   props: [
     { name: 'colors', type: 'Swatch[]', sync: 'setColors' },
     { name: 'heading', type: 'string', sync: 'setHeading', optional: true },

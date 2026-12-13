@@ -6,7 +6,7 @@ import { notices, settings } from '../items'
 export function mount(root: HTMLElement) {
   defineNotificationCenter()
 
-  const el = document.createElement('uv-notification-center') as NotificationCenterElement
+  const el = document.createElement('us-notification-center') as NotificationCenterElement
   const apply = () => {
     el.heading = 'Inbox'
     el.subheading = 'What happened while you were away.'

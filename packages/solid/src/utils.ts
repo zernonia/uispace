@@ -1,7 +1,7 @@
-// Solid 2 wrappers for @uiverse/core/utils: an accessor that starts at the source's
+// Solid 2 wrappers for @uispace/core/utils: an accessor that starts at the source's
 // `initialState` and follows it once the owner settles. No behaviour here.
 import { createSignal, onSettled, createEffect, type Accessor } from 'solid-js'
-import * as u from '@uiverse/core/utils'
+import * as u from '@uispace/core/utils'
 
 /** An element, or an accessor for one (a signal set by `ref`). */
 export type ElementTarget<E extends Element = Element> = E | null | undefined | (() => E | null | undefined)
@@ -79,4 +79,4 @@ export function useFocusTrap(target: ElementTarget<HTMLElement>, options: u.Focu
   return { state: useSource(src), activate: src.activate, deactivate: src.deactivate }
 }
 
-export { formatCombo, formatTimeAgo, BREAKPOINTS } from '@uiverse/core/utils'
+export { formatCombo, formatTimeAgo, BREAKPOINTS } from '@uispace/core/utils'

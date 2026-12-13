@@ -5,6 +5,6 @@ import { useLog } from '../../components/solid/log'
 export function Example() {
   const log = useLog()
   return (
-    <CtaCountdown title={'uiverse 2.0 launches soon'} subtitle={'Forty new blocks and a page builder. Get a reminder when it’s out.'} until={Date.now() + 3 * 864e5 + 5 * 36e5 + 17 * 6e4} onAction={(e) => log(e.live ? 'Open the launch' : 'Reminder set')} />
+    <CtaCountdown title={'uispace 2.0 launches soon'} subtitle={'Forty new blocks and a page builder. Get a reminder when it’s out.'} until={Date.now() + 3 * 864e5 + 5 * 36e5 + 17 * 6e4} onAction={(e) => log(e.live ? 'Open the launch' : 'Reminder set')} />
   )
 }

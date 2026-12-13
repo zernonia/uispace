@@ -1,8 +1,8 @@
 // Generated from registry/pro/lava-lamp/lava-lamp.spec.mjs: edit the spec, then run `pnpm generate`.
 // A retro lava lamp whose glowing wax rises, stretches and sinks inside the glass; the pointer warms it and a click sends up a big blob.
-// <uv-lava-lamp>: set `colors`, `speed` as properties, listen for  (the event's detail); children fill the content.
-import { createLavaLamp } from '@uiverse/pro/lava-lamp'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-lava-lamp>: set `colors`, `speed` as properties, listen for  (the event's detail); children fill the content.
+import { createLavaLamp } from '@uispace/pro/lava-lamp'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 
 export class LavaLampElement extends HTMLElement {
 
@@ -73,6 +73,6 @@ export class LavaLampElement extends HTMLElement {
   }
 }
 
-export function defineLavaLamp(tag = 'uv-lava-lamp') {
+export function defineLavaLamp(tag = 'us-lava-lamp') {
   if (!customElements.get(tag)) customElements.define(tag, LavaLampElement)
 }

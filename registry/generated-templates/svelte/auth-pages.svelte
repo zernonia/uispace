@@ -1,13 +1,13 @@
 <script lang="ts">
   // Sign-in, sign-up and 404: Tally’s account pages: a sign-in card, sign-up in three steps, a 404 that leans toward the pointer and a cookie notice, all in the brand’s green.
-  import LoginCard from './components/uiverse/login-card.svelte'
-  import SignupSteps from './components/uiverse/signup-steps.svelte'
-  import NotFound from './components/uiverse/not-found.svelte'
-  import CookieConsent from './components/uiverse/cookie-consent.svelte'
+  import LoginCard from './components/uispace/login-card.svelte'
+  import SignupSteps from './components/uispace/signup-steps.svelte'
+  import NotFound from './components/uispace/not-found.svelte'
+  import CookieConsent from './components/uispace/cookie-consent.svelte'
   import { cookies, lost, plans, providers, roles, themeStyle } from './content'
 </script>
 
-<main data-template="auth-pages" data-uv-scheme="light" style={themeStyle}>
+<main data-template="auth-pages" data-us-scheme="light" style={themeStyle}>
   <div data-slot="template-section"><LoginCard providers={providers} heading={'Welcome back to Tally'} subtitle={'Your clients are waiting to pay you.'} /></div>
   <div data-slot="template-section"><SignupSteps title={'Start your free month'} roles={roles} plans={plans} /></div>
   <div data-slot="template-section"><NotFound title={'This invoice wandered off'} subtitle={'The link may be old, or it was deleted. These usually help.'} links={lost} /></div>

@@ -3,10 +3,10 @@
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { createTextReveal } from '@uiverse/core/text-reveal'
+import { createTextReveal } from '@uispace/core/text-reveal'
 
 @Component({
-  selector: 'uv-text-reveal',
+  selector: 'us-text-reveal',
   imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `

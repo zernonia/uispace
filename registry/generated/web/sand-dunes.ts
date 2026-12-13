@@ -1,8 +1,8 @@
 // Generated from registry/sand-dunes/sand-dunes.spec.mjs: edit the spec, then run `pnpm generate`.
 // Rolling dunes at golden hour with sand streaming off the crests as the camera glides over them; the pointer steers and holding lifts the wind.
-// <uv-sand-dunes>: set `colors`, `speed` as properties, listen for  (the event's detail); children fill the content.
-import { createSandDunes } from '@uiverse/scenes/sand-dunes'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-sand-dunes>: set `colors`, `speed` as properties, listen for  (the event's detail); children fill the content.
+import { createSandDunes } from '@uispace/scenes/sand-dunes'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 
 export class SandDunesElement extends HTMLElement {
 
@@ -73,6 +73,6 @@ export class SandDunesElement extends HTMLElement {
   }
 }
 
-export function defineSandDunes(tag = 'uv-sand-dunes') {
+export function defineSandDunes(tag = 'us-sand-dunes') {
   if (!customElements.get(tag)) customElements.define(tag, SandDunesElement)
 }

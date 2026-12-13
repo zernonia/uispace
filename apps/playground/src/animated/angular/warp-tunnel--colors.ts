@@ -6,7 +6,7 @@ import { WarpTunnel } from '@registry-pro/angular/warp-tunnel'
   selector: 'demo-warp-tunnel--colors',
   imports: [WarpTunnel],
   template: `
-    <uv-warp-tunnel [colors]="['#22d3ee', '#a78bfa', '#f472b6']"><strong class="pro-label">Hold for warp</strong></uv-warp-tunnel>
+    <us-warp-tunnel [colors]="['#22d3ee', '#a78bfa', '#f472b6']"><strong class="pro-label">Hold for warp</strong></us-warp-tunnel>
   `,
 })
 export class Example {

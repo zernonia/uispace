@@ -2,7 +2,7 @@
 // Generated from registry/pro/shatter-sphere/shatter-sphere.spec.mjs: edit the spec, then run `pnpm generate`.
 // A faceted sphere that cracks into turning shards on a click and pulls itself back together; shards lift toward the pointer.
 import { useEffect, useRef, useState, type ReactNode } from 'react'
-import { createShatterSphere } from '@uiverse/pro/shatter-sphere'
+import { createShatterSphere } from '@uispace/pro/shatter-sphere'
 
 export interface ShatterSphereProps {
   colors?: string[]

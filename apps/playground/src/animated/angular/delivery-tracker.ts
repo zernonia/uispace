@@ -8,7 +8,7 @@ import { courierRoute, deliveryStops, deliveryOrder } from '../items'
   selector: 'demo-delivery-tracker',
   imports: [DeliveryTracker],
   template: `
-    <uv-delivery-tracker [heading]="'Your order is on its way'" [subheading]="'Press play to follow the courier.'" [route]="courierRoute" [stops]="deliveryStops" [order]="deliveryOrder" (delivered)="onDelivered($event)"></uv-delivery-tracker>
+    <us-delivery-tracker [heading]="'Your order is on its way'" [subheading]="'Press play to follow the courier.'" [route]="courierRoute" [stops]="deliveryStops" [order]="deliveryOrder" (delivered)="onDelivered($event)"></us-delivery-tracker>
   `,
 })
 export class Example {

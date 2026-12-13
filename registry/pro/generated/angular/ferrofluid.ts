@@ -1,12 +1,12 @@
 // Generated from registry/pro/ferrofluid/ferrofluid.spec.mjs: edit the spec, then run `pnpm generate`.
 // A glossy drop of magnetic fluid growing spikes toward the pointer; holding pulls harder.
-// Content: children of <uv-ferrofluid>
+// Content: children of <us-ferrofluid>
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { createFerrofluid } from '@uiverse/pro/ferrofluid'
+import { createFerrofluid } from '@uispace/pro/ferrofluid'
 
 @Component({
-  selector: 'uv-ferrofluid',
+  selector: 'us-ferrofluid',
   imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `

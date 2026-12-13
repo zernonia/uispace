@@ -1,8 +1,8 @@
 // Generated from registry/file-upload/file-upload.spec.mjs: edit the spec, then run `pnpm generate`.
 // A drop zone that lifts and glows as files are dragged over it; each dropped or chosen file uploads with its own progress bar and ends in a tick.
-// <uv-file-upload>: set `accept`, `maxMb`, `hint` as properties, listen for "upload" (the event's detail).
-import { createFileUpload } from '@uiverse/core/file-upload'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-file-upload>: set `accept`, `maxMb`, `hint` as properties, listen for "upload" (the event's detail).
+import { createFileUpload } from '@uispace/core/file-upload'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 
 export class FileUploadElement extends HTMLElement {
 
@@ -161,6 +161,6 @@ export class FileUploadElement extends HTMLElement {
   }
 }
 
-export function defineFileUpload(tag = 'uv-file-upload') {
+export function defineFileUpload(tag = 'us-file-upload') {
   if (!customElements.get(tag)) customElements.define(tag, FileUploadElement)
 }

@@ -3,11 +3,11 @@
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { createAnalyticsCard, type MapPoint, type GeoInput } from '@uiverse/core/blocks/analytics-card'
+import { createAnalyticsCard, type MapPoint, type GeoInput } from '@uispace/core/blocks/analytics-card'
 import { DotMap } from './dot-map'
 
 @Component({
-  selector: 'uv-analytics-card',
+  selector: 'us-analytics-card',
   imports: [NgTemplateOutlet, DotMap],
   host: { style: 'display: contents' },
   template: `
@@ -28,7 +28,7 @@ import { DotMap } from './dot-map'
         }
       </header>
       <div data-slot="analytics-card-map">
-        <uv-dot-map [geo]="state().geo" [points]="state().points" [top]="0" [spacing]="11"></uv-dot-map>
+        <us-dot-map [geo]="state().geo" [points]="state().points" [top]="0" [spacing]="11"></us-dot-map>
       </div>
     </article>
   `,

@@ -1,8 +1,8 @@
 // Generated from registry/steps/steps.spec.mjs: edit the spec, then run `pnpm generate`.
 // Numbered steps; the line fills toward the current one and finished steps pop a check.
-// <uv-steps>: set `items`, `current` as properties, listen for  (the event's detail).
-import { createSteps, type Step } from '@uiverse/core/steps'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-steps>: set `items`, `current` as properties, listen for  (the event's detail).
+import { createSteps, type Step } from '@uispace/core/steps'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 
 export class StepsElement extends HTMLElement {
 
@@ -84,6 +84,6 @@ export class StepsElement extends HTMLElement {
   }
 }
 
-export function defineSteps(tag = 'uv-steps') {
+export function defineSteps(tag = 'us-steps') {
   if (!customElements.get(tag)) customElements.define(tag, StepsElement)
 }

@@ -2,7 +2,7 @@
   // Generated from registry/lightbox/lightbox.spec.mjs: edit the spec, then run `pnpm generate`.
   // A grid of photos; one opens by growing out of its tile, and drags away to shrink back into it.
   import { flushSync, onMount, untrack } from 'svelte'
-  import { createLightbox, type LightboxItem } from '@uiverse/core/lightbox'
+  import { createLightbox, type LightboxItem } from '@uispace/core/lightbox'
 
   let { items, onopenchange }: {
     items: LightboxItem[]

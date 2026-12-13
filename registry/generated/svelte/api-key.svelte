@@ -2,7 +2,7 @@
   // Generated from registry/api-key/api-key.spec.mjs: edit the spec, then run `pnpm generate`.
   // An API key field: masked until revealed, copied with a tick, and rolled into a new key whose characters scramble into place.
   import { onMount, untrack } from 'svelte'
-  import { createApiKey } from '@uiverse/core/api-key'
+  import { createApiKey } from '@uispace/core/api-key'
 
   let { value, name, created, keyPrefix, onrotate, oncopy }: {
     value: string

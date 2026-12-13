@@ -5,7 +5,7 @@ export default defineComponent({
   slug: 'stats-cards',
   block: 'Stats',
   description: 'Stat cards whose numbers count up as they come into view, with a sparkline that draws itself and the change in a coloured pill.',
-  controller: { create: 'createStatsCards', from: '@uiverse/core/blocks/stats-cards', types: ['StatCard'] },
+  controller: { create: 'createStatsCards', from: '@uispace/core/blocks/stats-cards', types: ['StatCard'] },
   props: [
     { name: 'heading', type: 'string', sync: 'setHeading', optional: true },
     { name: 'items', type: 'StatCard[]', sync: 'setItems' },

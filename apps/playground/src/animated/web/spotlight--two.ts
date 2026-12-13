@@ -5,7 +5,7 @@ import { features } from '../items'
 export function mount(root: HTMLElement) {
   defineSpotlight()
 
-  const el = document.createElement('uv-spotlight') as SpotlightElement
+  const el = document.createElement('us-spotlight') as SpotlightElement
   const apply = () => {
     el.items = features.slice(0, 2)
   }

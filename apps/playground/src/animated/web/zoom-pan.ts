@@ -4,7 +4,7 @@ import { defineZoomPan, type ZoomPanElement } from '@registry/web/zoom-pan'
 export function mount(root: HTMLElement) {
   defineZoomPan()
 
-  const el = document.createElement('uv-zoom-pan') as ZoomPanElement
+  const el = document.createElement('us-zoom-pan') as ZoomPanElement
   el.innerHTML = "<img class=\"zoom-pan-demo\" src=\"https://images.unsplash.com/photo-1545569341-9eb8b30979d9?auto=format&fit=crop&w=2000&q=75\" alt=\"Yasaka pagoda above the rooftops of Kyoto\" width=\"2000\" height=\"1333\" decoding=\"async\" draggable=\"false\" />"
   const apply = () => {
     el.controls = true

@@ -2,7 +2,7 @@
 // A block of towers whose windows light up at dusk, turning slowly; the pointer turns it and a click sends a wave of lights.
 import { createEffect, createSignal, onSettled } from 'solid-js'
 import type { JSX } from '@solidjs/web'
-import { createIsometricCity } from '@uiverse/pro/isometric-city'
+import { createIsometricCity } from '@uispace/pro/isometric-city'
 
 export interface IsometricCityProps {
   colors?: string[]

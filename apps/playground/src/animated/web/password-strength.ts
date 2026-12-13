@@ -5,7 +5,7 @@ import { log } from '../../components/web/log'
 export function mount(root: HTMLElement) {
   definePasswordStrength()
 
-  const el = document.createElement('uv-password-strength') as PasswordStrengthElement
+  const el = document.createElement('us-password-strength') as PasswordStrengthElement
   const apply = () => {
     // no props
   }

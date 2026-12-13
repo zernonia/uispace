@@ -4,7 +4,7 @@ export default defineComponent({
   name: 'GradientMesh',
   slug: 'gradient-mesh',
   description: 'Soft blobs of the theme colours drifting and folding together with fine grain; one follows the pointer.',
-  controller: { create: 'createGradientMesh', from: '@uiverse/scenes/gradient-mesh', types: [] },
+  controller: { create: 'createGradientMesh', from: '@uispace/scenes/gradient-mesh', types: [] },
   props: [
     // Up to three CSS colours; default the theme's primary and two partners.
     { name: 'colors', type: 'string[]', sync: 'setColors', optional: true },

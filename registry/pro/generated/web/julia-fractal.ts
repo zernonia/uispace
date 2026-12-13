@@ -1,8 +1,8 @@
 // Generated from registry/pro/julia-fractal/julia-fractal.spec.mjs: edit the spec, then run `pnpm generate`.
 // An endlessly shifting Julia set; the pointer sets its constant and holding zooms in.
-// <uv-julia-fractal>: set `colors`, `speed` as properties, listen for  (the event's detail); children fill the content.
-import { createJuliaFractal } from '@uiverse/pro/julia-fractal'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-julia-fractal>: set `colors`, `speed` as properties, listen for  (the event's detail); children fill the content.
+import { createJuliaFractal } from '@uispace/pro/julia-fractal'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 
 export class JuliaFractalElement extends HTMLElement {
 
@@ -73,6 +73,6 @@ export class JuliaFractalElement extends HTMLElement {
   }
 }
 
-export function defineJuliaFractal(tag = 'uv-julia-fractal') {
+export function defineJuliaFractal(tag = 'us-julia-fractal') {
   if (!customElements.get(tag)) customElements.define(tag, JuliaFractalElement)
 }

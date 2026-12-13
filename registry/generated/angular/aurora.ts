@@ -1,12 +1,12 @@
 // Generated from registry/aurora/aurora.spec.mjs: edit the spec, then run `pnpm generate`.
 // A WebGL background of slow, folded colour curtains that lean toward the pointer. Content sits on top.
-// Content: children of <uv-aurora>
+// Content: children of <us-aurora>
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { createAurora } from '@uiverse/scenes/aurora'
+import { createAurora } from '@uispace/scenes/aurora'
 
 @Component({
-  selector: 'uv-aurora',
+  selector: 'us-aurora',
   imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `

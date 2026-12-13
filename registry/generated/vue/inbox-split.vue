@@ -2,7 +2,7 @@
 // Generated from registry/inbox-split/inbox-split.spec.mjs: edit the spec, then run `pnpm generate`.
 // A mail client in two panes: stars pop, archiving folds a message away, and on a narrow screen the message slides over the list.
 import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
-import { createInboxSplit, type Mail } from '@uiverse/core/blocks/inbox-split'
+import { createInboxSplit, type Mail } from '@uispace/core/blocks/inbox-split'
 
 const props = defineProps<{ mails: Mail[] }>()
 const emit = defineEmits<{ archive: [event: { id: string }]; reply: [event: { id: string }] }>()

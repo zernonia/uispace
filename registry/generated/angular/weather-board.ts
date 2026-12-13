@@ -3,13 +3,13 @@
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { createWeatherBoard, type CityWeather } from '@uiverse/core/blocks/weather-board'
+import { createWeatherBoard, type CityWeather } from '@uispace/core/blocks/weather-board'
 import { PillTabs } from './pill-tabs'
 import { WeatherCard } from './weather-card'
 import { LineChart } from './line-chart'
 
 @Component({
-  selector: 'uv-weather-board',
+  selector: 'us-weather-board',
   imports: [NgTemplateOutlet, PillTabs, WeatherCard, LineChart],
   host: { style: 'display: contents' },
   template: `
@@ -20,12 +20,12 @@ import { LineChart } from './line-chart'
           <p>{{ state().subheading }}</p>
         </header>
       }
-      <uv-pill-tabs [items]="state().tabs" [value]="state().cityId" (change)="controller.city($event.item.id)"></uv-pill-tabs>
+      <us-pill-tabs [items]="state().tabs" [value]="state().cityId" (change)="controller.city($event.item.id)"></us-pill-tabs>
       <div data-slot="weather-board-grid">
-        <uv-weather-card [city]="state().city" [temp]="state().temp" [sky]="state().sky" [high]="state().high" [low]="state().low" [hours]="state().hours" [unit]="state().unit"></uv-weather-card>
+        <us-weather-card [city]="state().city" [temp]="state().temp" [sky]="state().sky" [high]="state().high" [low]="state().low" [hours]="state().hours" [unit]="state().unit"></us-weather-card>
         <article data-slot="block-panel" data-panel="hours">
           <header data-slot="block-panel-head"><h3>Next hours</h3></header>
-          <uv-line-chart [data]="state().temps"></uv-line-chart>
+          <us-line-chart [data]="state().temps"></us-line-chart>
           <p data-slot="block-note">{{ state().summary }}</p>
         </article>
       </div>

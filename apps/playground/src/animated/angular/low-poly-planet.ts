@@ -6,7 +6,7 @@ import { LowPolyPlanet } from '@registry-pro/angular/low-poly-planet'
   selector: 'demo-low-poly-planet',
   imports: [LowPolyPlanet],
   template: `
-    <uv-low-poly-planet><strong class="pro-label">Turn the world</strong></uv-low-poly-planet>
+    <us-low-poly-planet><strong class="pro-label">Turn the world</strong></us-low-poly-planet>
   `,
 })
 export class Example {

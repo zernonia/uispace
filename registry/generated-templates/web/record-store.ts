@@ -1,13 +1,13 @@
-import { defineNavbar } from './components/uiverse/navbar'
-import { defineHeroRotating } from './components/uiverse/hero-rotating'
-import { defineProductGrid } from './components/uiverse/product-grid'
-import { definePodcastEpisodes } from './components/uiverse/podcast-episodes'
-import { defineEventsList } from './components/uiverse/events-list'
-import { defineCtaBanner } from './components/uiverse/cta-banner'
-import { defineTestimonialsMarquee } from './components/uiverse/testimonials-marquee'
-import { defineFooterNewsletter } from './components/uiverse/footer-newsletter'
-import { defineDitherGradient } from './components/uiverse-pro/dither-gradient'
-import { defineVinylPlayer } from './components/uiverse-pro/vinyl-player'
+import { defineNavbar } from './components/uispace/navbar'
+import { defineHeroRotating } from './components/uispace/hero-rotating'
+import { defineProductGrid } from './components/uispace/product-grid'
+import { definePodcastEpisodes } from './components/uispace/podcast-episodes'
+import { defineEventsList } from './components/uispace/events-list'
+import { defineCtaBanner } from './components/uispace/cta-banner'
+import { defineTestimonialsMarquee } from './components/uispace/testimonials-marquee'
+import { defineFooterNewsletter } from './components/uispace/footer-newsletter'
+import { defineDitherGradient } from './components/uispace-pro/dither-gradient'
+import { defineVinylPlayer } from './components/uispace-pro/vinyl-player'
 import { footer, gigs, nav, records, sessions, voices, words, themeStyle } from './content'
 
 // Record store: Groove, an independent record shop: a dithered gradient behind a rotating genre, the new arrivals, Sunday listening sessions, in-store gigs, a banner with a record spinning behind it and the regulars.
@@ -25,7 +25,7 @@ const section = (el: HTMLElement, scene?: HTMLElement, name?: string) => {
 export function mountRecordStorePage(root: HTMLElement) {
   const main = document.createElement('main')
   main.dataset.template = 'record-store'
-  main.dataset.uvScheme = 'dark'
+  main.dataset.usScheme = 'dark'
   main.setAttribute('style', themeStyle)
   defineNavbar()
   defineHeroRotating()
@@ -37,43 +37,43 @@ export function mountRecordStorePage(root: HTMLElement) {
   defineFooterNewsletter()
   defineDitherGradient()
   defineVinylPlayer()
-  const b0 = document.createElement('uv-navbar')
+  const b0 = document.createElement('us-navbar')
   Object.assign(b0, { brand: 'Groove' })
   Object.assign(b0, { links: nav })
   Object.assign(b0, { value: 'records' })
   Object.assign(b0, { cta: 'Sell us records' })
-  const b1 = document.createElement('uv-hero-rotating')
+  const b1 = document.createElement('us-hero-rotating')
   Object.assign(b1, { title: 'Thirty thousand records of' })
   Object.assign(b1, { words: words })
   Object.assign(b1, { subtitle: 'An independent record shop in Leeds since 1994: new and second-hand vinyl, staff picks and gigs in the back room.' })
   Object.assign(b1, { secondary: 'This week’s gig' })
   Object.assign(b1, { primary: 'Shop new arrivals' })
-  const s1 = document.createElement('uv-dither-gradient')
+  const s1 = document.createElement('us-dither-gradient')
   Object.assign(s1, { speed: 0.5 })
-  const b2 = document.createElement('uv-product-grid')
+  const b2 = document.createElement('us-product-grid')
   Object.assign(b2, { heading: 'New in this week' })
   Object.assign(b2, { subheading: 'Picked by the people behind the counter.' })
   Object.assign(b2, { items: records })
   Object.assign(b2, { currency: 'GBP' })
-  const b3 = document.createElement('uv-podcast-episodes')
+  const b3 = document.createElement('us-podcast-episodes')
   Object.assign(b3, { show: 'Sunday sessions' })
   Object.assign(b3, { heading: 'From the back room' })
   Object.assign(b3, { episodes: sessions })
-  const b4 = document.createElement('uv-events-list')
+  const b4 = document.createElement('us-events-list')
   Object.assign(b4, { heading: 'In-store' })
   Object.assign(b4, { subheading: 'Gigs, fairs and a listening club.' })
   Object.assign(b4, { events: gigs })
-  const b5 = document.createElement('uv-cta-banner')
+  const b5 = document.createElement('us-cta-banner')
   Object.assign(b5, { title: 'Drop the needle' })
   Object.assign(b5, { subtitle: 'Bring a stack of records you are done with; leave with credit and something new.' })
   Object.assign(b5, { primary: 'Sell us records' })
   Object.assign(b5, { secondary: 'Opening hours' })
-  const s5 = document.createElement('uv-vinyl-player')
+  const s5 = document.createElement('us-vinyl-player')
   Object.assign(s5, { speed: 0.6 })
-  const b6 = document.createElement('uv-testimonials-marquee')
+  const b6 = document.createElement('us-testimonials-marquee')
   Object.assign(b6, { title: 'Regulars' })
   Object.assign(b6, { items: voices })
-  const b7 = document.createElement('uv-footer-newsletter')
+  const b7 = document.createElement('us-footer-newsletter')
   Object.assign(b7, { brand: 'Groove' })
   Object.assign(b7, { tagline: 'Records since 1994.' })
   Object.assign(b7, { columns: footer })

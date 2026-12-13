@@ -6,7 +6,7 @@ import { Fireflies } from '@registry/angular/fireflies'
   selector: 'demo-fireflies',
   imports: [Fireflies],
   template: `
-    <uv-fireflies><strong class="scene-label">Gather them</strong></uv-fireflies>
+    <us-fireflies><strong class="scene-label">Gather them</strong></us-fireflies>
   `,
 })
 export class Example {

@@ -4,7 +4,7 @@ import { defineRetroTv, type RetroTvElement } from '@registry-pro/web/retro-tv'
 export function mount(root: HTMLElement) {
   defineRetroTv()
 
-  const el = document.createElement('uv-retro-tv') as RetroTvElement
+  const el = document.createElement('us-retro-tv') as RetroTvElement
   el.innerHTML = "<strong class=\"pro-label\">Change the channel</strong>"
   const apply = () => {
     el.speed = 0.3

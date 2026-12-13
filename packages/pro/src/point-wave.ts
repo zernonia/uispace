@@ -1,7 +1,7 @@
 // Point wave: a field of glowing points rolling like a sea seen from the side. Moving over it
 // lifts a swell under the pointer; each click drops a ring that spreads across the field.
 import { BufferGeometry, BufferAttribute, Points, AdditiveBlending, Vector3, Vector4, Raycaster, Plane, Vector2 } from 'three'
-import { threeEffect, material, type ThreeEffectOptions } from '@uiverse/scenes/three/effect'
+import { threeEffect, material, type ThreeEffectOptions } from '@uispace/scenes/three/effect'
 
 const W = 160
 const D = 90

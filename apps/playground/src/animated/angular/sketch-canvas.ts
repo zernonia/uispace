@@ -8,7 +8,7 @@ import { sketchDoodle } from '../items'
   imports: [SketchCanvas],
   template: `
     <div class="demo-scene scene-board">
-      <uv-sketch-canvas [strokes]="sketchDoodle"></uv-sketch-canvas>
+      <us-sketch-canvas [strokes]="sketchDoodle"></us-sketch-canvas>
     </div>
   `,
 })

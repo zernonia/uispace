@@ -3,10 +3,10 @@
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { createStatsCounters, type Stat } from '@uiverse/core/blocks/stats-counters'
+import { createStatsCounters, type Stat } from '@uispace/core/blocks/stats-counters'
 
 @Component({
-  selector: 'uv-stats-counters',
+  selector: 'us-stats-counters',
   imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `

@@ -4,7 +4,7 @@ import { defineLowPolyPlanet, type LowPolyPlanetElement } from '@registry-pro/we
 export function mount(root: HTMLElement) {
   defineLowPolyPlanet()
 
-  const el = document.createElement('uv-low-poly-planet') as LowPolyPlanetElement
+  const el = document.createElement('us-low-poly-planet') as LowPolyPlanetElement
   el.innerHTML = "<strong class=\"pro-label\">Turn the world</strong>"
   const apply = () => {
     el.speed = 0.3

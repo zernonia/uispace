@@ -1,8 +1,8 @@
-import { defineNavbar } from './components/uiverse/navbar'
-import { defineBlogGrid } from './components/uiverse/blog-grid'
-import { defineChangelogTimeline } from './components/uiverse/changelog-timeline'
-import { defineCtaEmail } from './components/uiverse/cta-email'
-import { defineFooterColumns } from './components/uiverse/footer-columns'
+import { defineNavbar } from './components/uispace/navbar'
+import { defineBlogGrid } from './components/uispace/blog-grid'
+import { defineChangelogTimeline } from './components/uispace/changelog-timeline'
+import { defineCtaEmail } from './components/uispace/cta-email'
+import { defineFooterColumns } from './components/uispace/footer-columns'
 import { footer, nav, posts, releases, themeStyle } from './content'
 
 // Blog and changelog: Sidequest, a level editor for indie games: a dark violet content hub with the blog and its category filters, a changelog that fills as you scroll and a newsletter sign-up.
@@ -20,7 +20,7 @@ const section = (el: HTMLElement, scene?: HTMLElement, name?: string) => {
 export function mountBlogAndChangelogPage(root: HTMLElement) {
   const main = document.createElement('main')
   main.dataset.template = 'blog-and-changelog'
-  main.dataset.uvScheme = 'dark'
+  main.dataset.usScheme = 'dark'
   main.dataset.templateLook = 'guides'
   main.setAttribute('style', themeStyle)
   defineNavbar()
@@ -28,25 +28,25 @@ export function mountBlogAndChangelogPage(root: HTMLElement) {
   defineChangelogTimeline()
   defineCtaEmail()
   defineFooterColumns()
-  const b0 = document.createElement('uv-navbar')
+  const b0 = document.createElement('us-navbar')
   Object.assign(b0, { brand: 'Sidequest' })
   Object.assign(b0, { links: nav })
   Object.assign(b0, { value: 'blog' })
   Object.assign(b0, { cta: 'Open the editor' })
-  const b1 = document.createElement('uv-blog-grid')
+  const b1 = document.createElement('us-blog-grid')
   Object.assign(b1, { title: 'Notes from the editor' })
   Object.assign(b1, { subtitle: 'How we build Sidequest, and what our community builds with it.' })
   Object.assign(b1, { posts: posts })
-  const b2 = document.createElement('uv-changelog-timeline')
+  const b2 = document.createElement('us-changelog-timeline')
   Object.assign(b2, { title: 'Changelog' })
   Object.assign(b2, { subtitle: 'Every release since the rewrite. Subscribe below to get them by email.' })
   Object.assign(b2, { items: releases })
-  const b3 = document.createElement('uv-cta-email')
+  const b3 = document.createElement('us-cta-email')
   Object.assign(b3, { title: 'One email per release' })
   Object.assign(b3, { subtitle: 'Patch notes and the best levels of the month. Nothing else.' })
   Object.assign(b3, { placeholder: 'player@one.com' })
   Object.assign(b3, { button: 'Subscribe' })
-  const b4 = document.createElement('uv-footer-columns')
+  const b4 = document.createElement('us-footer-columns')
   Object.assign(b4, { brand: 'Sidequest' })
   Object.assign(b4, { tagline: 'A level editor for people who finish games.' })
   Object.assign(b4, { columns: footer })

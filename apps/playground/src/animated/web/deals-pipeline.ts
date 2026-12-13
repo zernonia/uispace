@@ -6,7 +6,7 @@ import { deals } from '../items'
 export function mount(root: HTMLElement) {
   defineDealsPipeline()
 
-  const el = document.createElement('uv-deals-pipeline') as DealsPipelineElement
+  const el = document.createElement('us-deals-pipeline') as DealsPipelineElement
   const apply = () => {
     el.heading = 'Pipeline'
     el.subheading = 'Every open and won deal this quarter.'

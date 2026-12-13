@@ -2,7 +2,7 @@
 // Generated from registry/stats-counters/stats-counters.spec.mjs: edit the spec, then run `pnpm generate`.
 // Big numbers that count up from zero when the section scrolls into view, each with a label.
 import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
-import { createStatsCounters, type Stat } from '@uiverse/core/blocks/stats-counters'
+import { createStatsCounters, type Stat } from '@uispace/core/blocks/stats-counters'
 
 const props = defineProps<{ heading?: string; subtitle?: string; items: Stat[] }>()
 

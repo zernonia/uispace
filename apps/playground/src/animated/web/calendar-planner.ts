@@ -6,7 +6,7 @@ import { plannerDays } from '../items'
 export function mount(root: HTMLElement) {
   defineCalendarPlanner()
 
-  const el = document.createElement('uv-calendar-planner') as CalendarPlannerElement
+  const el = document.createElement('us-calendar-planner') as CalendarPlannerElement
   const apply = () => {
     el.heading = 'Your week'
     el.subheading = 'Pick a day to see what is on.'

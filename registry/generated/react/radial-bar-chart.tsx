@@ -2,7 +2,7 @@
 // Generated from registry/radial-bar-chart/radial-bar-chart.spec.mjs: edit the spec, then run `pnpm generate`.
 // Each value an arc on its own ring: the arcs sweep round as the chart appears and ease to new values; pointing at an entry lifts its ring and shows it in the middle.
 import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties } from 'react'
-import { createRadialBarChart, type RadialDatum } from '@uiverse/core/radial-bar-chart'
+import { createRadialBarChart, type RadialDatum } from '@uispace/core/radial-bar-chart'
 
 export interface RadialBarChartProps {
   data: RadialDatum[]

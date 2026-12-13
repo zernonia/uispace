@@ -6,7 +6,7 @@ import { CursorTrail } from '@registry-pro/angular/cursor-trail'
   selector: 'demo-cursor-trail',
   imports: [CursorTrail],
   template: `
-    <uv-cursor-trail><strong class="pro-label">Draw with the pointer</strong></uv-cursor-trail>
+    <us-cursor-trail><strong class="pro-label">Draw with the pointer</strong></us-cursor-trail>
   `,
 })
 export class Example {

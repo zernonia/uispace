@@ -9,7 +9,7 @@ export default defineComponent({
   slug: 'notification-center',
   block: 'Application',
   description: 'A notification centre: All and Unread tabs with counts, the list (open marks read, dismiss removes), Mark all read, and preferences.',
-  controller: { create: 'createNotificationCenter', from: '@uiverse/core/blocks/notification-center', types: ['Notice', 'SettingsGroup'] },
+  controller: { create: 'createNotificationCenter', from: '@uispace/core/blocks/notification-center', types: ['Notice', 'SettingsGroup'] },
   props: [
     { name: 'heading', type: 'string', sync: 'setHeading', optional: true },
     { name: 'subheading', type: 'string', sync: 'setSubheading', optional: true },

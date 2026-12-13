@@ -1,8 +1,8 @@
 // Generated from registry/activity-feed/activity-feed.spec.mjs: edit the spec, then run `pnpm generate`.
 // An activity feed: it loads, then shows who did what with reactions; Load more fetches the next page.
-// <uv-activity-feed>: set `heading`, `subheading`, `items`, `pageSize`, `delay` as properties, listen for "more" (the event's detail).
-import { createActivityFeed, type FeedItem } from '@uiverse/core/blocks/activity-feed'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-activity-feed>: set `heading`, `subheading`, `items`, `pageSize`, `delay` as properties, listen for "more" (the event's detail).
+import { createActivityFeed, type FeedItem } from '@uispace/core/blocks/activity-feed'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 import { defineRelativeTime } from './relative-time'
 import { defineReactionBar } from './reaction-bar'
 import { defineLoader } from './loader'
@@ -127,10 +127,10 @@ export class ActivityFeedElement extends HTMLElement {
       n16.append(n22)
       n15.append(n16)
       const n24 = document.createElement('small')
-      const n25 = document.createElement('uv-relative-time') as any
+      const n25 = document.createElement('us-relative-time') as any
       n24.append(n25)
       n15.append(n24)
-      const n26 = document.createElement('uv-reaction-bar') as any
+      const n26 = document.createElement('us-reaction-bar') as any
       n15.append(n26)
       n10.append(n15)
       const update = (next: any) => {
@@ -152,7 +152,7 @@ export class ActivityFeedElement extends HTMLElement {
     const n27show = toggle(n27, () => {
       const n28 = document.createElement('div')
       n28.setAttribute('data-slot', "activity-feed-loading")
-      const n29 = document.createElement('uv-loader') as any
+      const n29 = document.createElement('us-loader') as any
       n29.label = "Loading activity"
       n29.size = "sm"
       n28.append(n29)
@@ -209,6 +209,6 @@ export class ActivityFeedElement extends HTMLElement {
   }
 }
 
-export function defineActivityFeed(tag = 'uv-activity-feed') {
+export function defineActivityFeed(tag = 'us-activity-feed') {
   if (!customElements.get(tag)) customElements.define(tag, ActivityFeedElement)
 }

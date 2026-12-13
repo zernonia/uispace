@@ -7,7 +7,7 @@ import { cycle, alertVariants } from '../items'
   selector: 'demo-alert--warning',
   imports: [Alert],
   template: `
-    <uv-alert [variant]="variant()"><span>Update it before 1 January to keep Pro.</span><span slot="title">Card expires soon</span></uv-alert>
+    <us-alert [variant]="variant()"><span>Update it before 1 January to keep Pro.</span><span slot="title">Card expires soon</span></us-alert>
   `,
 })
 export class Example {

@@ -1,8 +1,8 @@
 // Pixel Forge: an indie game studio. Replace the brand, the copy and the numbers.
-import type { Person } from '@uiverse/core/blocks/team-members'
-import type { Job } from '@uiverse/core/blocks/careers-list'
-import type { FeaturedPost } from '@uiverse/core/blocks/blog-featured'
-import type { FooterColumn } from '@uiverse/core/blocks/footer-newsletter'
+import type { Person } from '@uispace/core/blocks/team-members'
+import type { Job } from '@uispace/core/blocks/careers-list'
+import type { FeaturedPost } from '@uispace/core/blocks/blog-featured'
+import type { FooterColumn } from '@uispace/core/blocks/footer-newsletter'
 // Photos are from Unsplash (images.unsplash.com); swap in your own.
 const photo = (id: string, w: number, h: number) => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}&h=${h}&q=75`
 const face = (id: string) => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=320&h=320&q=75&crop=faces`

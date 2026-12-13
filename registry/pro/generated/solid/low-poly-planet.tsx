@@ -2,7 +2,7 @@
 // A faceted little world with seas, peaks, clouds and an atmosphere; the pointer turns it, holding spins it.
 import { createEffect, createSignal, onSettled } from 'solid-js'
 import type { JSX } from '@solidjs/web'
-import { createLowPolyPlanet } from '@uiverse/pro/low-poly-planet'
+import { createLowPolyPlanet } from '@uispace/pro/low-poly-planet'
 
 export interface LowPolyPlanetProps {
   colors?: string[]

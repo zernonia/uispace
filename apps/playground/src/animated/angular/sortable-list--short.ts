@@ -8,7 +8,7 @@ import { tracksList } from '../items'
   selector: 'demo-sortable-list--short',
   imports: [SortableList],
   template: `
-    <uv-sortable-list [items]="tracksList.slice(0, 3)" (reorder)="onReorder($event)"></uv-sortable-list>
+    <us-sortable-list [items]="tracksList.slice(0, 3)" (reorder)="onReorder($event)"></us-sortable-list>
   `,
 })
 export class Example {

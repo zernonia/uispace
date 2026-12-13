@@ -2,7 +2,7 @@
 // Generated from registry/release-checklist/release-checklist.spec.mjs: edit the spec, then run `pnpm generate`.
 // A release checklist: tick the steps, and Release opens up once every one is done.
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
-import { createReleaseChecklist, type Todo } from '@uiverse/core/blocks/release-checklist'
+import { createReleaseChecklist, type Todo } from '@uispace/core/blocks/release-checklist'
 import { ProgressRing } from './progress-ring'
 import { RelativeTime } from './relative-time'
 import { TodoCheck } from './todo-check'

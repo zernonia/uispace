@@ -8,7 +8,7 @@ import { listFeatures } from '../items'
   selector: 'demo-features-list',
   imports: [FeaturesList],
   template: `
-    <uv-features-list [heading]="'Everything a component needs, nothing it doesn’t'" [subheading]="'Behaviour lives in one core; each framework gets a thin adapter that only mounts and updates.'" [eyebrow]="'Under the hood'" [items]="listFeatures" [button]="'Read the architecture'" (action)="onAction($event)"></uv-features-list>
+    <us-features-list [heading]="'Everything a component needs, nothing it doesn’t'" [subheading]="'Behaviour lives in one core; each framework gets a thin adapter that only mounts and updates.'" [eyebrow]="'Under the hood'" [items]="listFeatures" [button]="'Read the architecture'" (action)="onAction($event)"></us-features-list>
   `,
 })
 export class Example {

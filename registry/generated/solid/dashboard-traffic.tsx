@@ -2,7 +2,7 @@
 // A traffic panel: visitors by day as stacked columns, beside a ranked list with tabs for pages, sources and countries whose bars ease to each list.
 import { createEffect, createSignal, For, onSettled } from 'solid-js'
 import type { JSX } from '@solidjs/web'
-import { createDashboardTraffic, type TrafficList, type ChartSeries, type ChartRow } from '@uiverse/core/blocks/dashboard-traffic'
+import { createDashboardTraffic, type TrafficList, type ChartSeries, type ChartRow } from '@uispace/core/blocks/dashboard-traffic'
 import { ColumnChart } from './column-chart'
 import { BarList } from './bar-list'
 

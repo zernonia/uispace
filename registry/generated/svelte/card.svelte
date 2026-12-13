@@ -2,7 +2,7 @@
   // Generated from registry/card/card.spec.mjs: edit the spec, then run `pnpm generate`.
   // A surface with a header (title, description, action), content and a footer.
   import { onMount, type Snippet } from 'svelte'
-  import { createCard } from '@uiverse/core/card'
+  import { createCard } from '@uispace/core/card'
 
   let { title, description, action, children, footer }: {
     title?: Snippet

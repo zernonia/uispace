@@ -1,8 +1,8 @@
 // Generated from registry/live-cursors/live-cursors.spec.mjs: edit the spec, then run `pnpm generate`.
 // Live cursors: teammates’ pointers drift over a shared canvas with their names, gliding on springs to wherever they look next; yours gets a label when you move in.
-// <uv-live-cursors>: set `peers`, `you` as properties, listen for  (the event's detail); children fill the content.
-import { createLiveCursors, type Peer } from '@uiverse/core/live-cursors'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-live-cursors>: set `peers`, `you` as properties, listen for  (the event's detail); children fill the content.
+import { createLiveCursors, type Peer } from '@uispace/core/live-cursors'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 
 export class LiveCursorsElement extends HTMLElement {
 
@@ -100,6 +100,6 @@ export class LiveCursorsElement extends HTMLElement {
   }
 }
 
-export function defineLiveCursors(tag = 'uv-live-cursors') {
+export function defineLiveCursors(tag = 'us-live-cursors') {
   if (!customElements.get(tag)) customElements.define(tag, LiveCursorsElement)
 }

@@ -2,7 +2,7 @@
 // Generated from registry/confetti/confetti.spec.mjs: edit the spec, then run `pnpm generate`.
 // Wrap a button: clicking it bursts confetti from the click, tumbling and falling around it.
 import { useEffect, useRef, useState, type ReactNode } from 'react'
-import { createConfetti } from '@uiverse/core/confetti'
+import { createConfetti } from '@uispace/core/confetti'
 
 export interface ConfettiProps {
   colors?: string[]

@@ -3,10 +3,10 @@
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { createBlossomPicker } from '@uiverse/core/blossom-picker'
+import { createBlossomPicker } from '@uispace/core/blossom-picker'
 
 @Component({
-  selector: 'uv-blossom-picker',
+  selector: 'us-blossom-picker',
   imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `

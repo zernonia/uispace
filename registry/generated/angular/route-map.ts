@@ -3,10 +3,10 @@
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { createRouteMap, type MapRoute, type MapMarker, type LngLat, type MapInstance } from '@uiverse/core/route-map'
+import { createRouteMap, type MapRoute, type MapMarker, type LngLat, type MapInstance } from '@uispace/core/route-map'
 
 @Component({
-  selector: 'uv-route-map',
+  selector: 'us-route-map',
   imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `

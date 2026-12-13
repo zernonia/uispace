@@ -3,10 +3,10 @@
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { createHeatmapMap, type MapPoint, type LngLat, type MapInstance } from '@uiverse/core/heatmap-map'
+import { createHeatmapMap, type MapPoint, type LngLat, type MapInstance } from '@uispace/core/heatmap-map'
 
 @Component({
-  selector: 'uv-heatmap-map',
+  selector: 'us-heatmap-map',
   imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `

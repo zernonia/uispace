@@ -6,7 +6,7 @@ import { DiceRoll } from '@registry-pro/angular/dice-roll'
   selector: 'demo-dice-roll',
   imports: [DiceRoll],
   template: `
-    <uv-dice-roll><strong class="pro-label">Roll the dice</strong></uv-dice-roll>
+    <us-dice-roll><strong class="pro-label">Roll the dice</strong></us-dice-roll>
   `,
 })
 export class Example {

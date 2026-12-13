@@ -3,10 +3,10 @@
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { createAudioPlayer } from '@uiverse/core/audio-player'
+import { createAudioPlayer } from '@uispace/core/audio-player'
 
 @Component({
-  selector: 'uv-audio-player',
+  selector: 'us-audio-player',
   imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `

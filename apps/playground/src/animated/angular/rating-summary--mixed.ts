@@ -7,7 +7,7 @@ import { useLog } from '../../components/angular/log'
   selector: 'demo-rating-summary--mixed',
   imports: [RatingSummary],
   template: `
-    <uv-rating-summary [counts]="[120, 140, 90, 60, 80]" (filter)="onFilter($event)"></uv-rating-summary>
+    <us-rating-summary [counts]="[120, 140, 90, 60, 80]" (filter)="onFilter($event)"></us-rating-summary>
   `,
 })
 export class Example {

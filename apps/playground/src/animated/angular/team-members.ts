@@ -7,7 +7,7 @@ import { teamPeople } from '../items'
   selector: 'demo-team-members',
   imports: [TeamMembers],
   template: `
-    <uv-team-members [heading]="'The people behind the motion'" [subheading]="'Tap a card to meet them.'" [people]="teamPeople"></uv-team-members>
+    <us-team-members [heading]="'The people behind the motion'" [subheading]="'Tap a card to meet them.'" [people]="teamPeople"></us-team-members>
   `,
 })
 export class Example {

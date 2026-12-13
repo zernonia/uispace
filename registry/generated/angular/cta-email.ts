@@ -3,10 +3,10 @@
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { createCtaEmail } from '@uiverse/core/blocks/cta-email'
+import { createCtaEmail } from '@uispace/core/blocks/cta-email'
 
 @Component({
-  selector: 'uv-cta-email',
+  selector: 'us-cta-email',
   imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `

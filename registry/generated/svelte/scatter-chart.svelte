@@ -2,7 +2,7 @@
   // Generated from registry/scatter-chart/scatter-chart.spec.mjs: edit the spec, then run `pnpm generate`.
   // Points on two value axes, sized by a third: they pop in one by one, glide to new positions, fade when their series is hidden, and the nearest one shows its values.
   import { onMount, untrack } from 'svelte'
-  import { createScatterChart, type ChartSeries, type ScatterPoint } from '@uiverse/core/scatter-chart'
+  import { createScatterChart, type ChartSeries, type ScatterPoint } from '@uispace/core/scatter-chart'
 
   let { series, points, xLabel, yLabel, format }: {
     series: ChartSeries[]

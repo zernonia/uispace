@@ -2,7 +2,7 @@
 // Generated from registry/ticket-checkout/ticket-checkout.spec.mjs: edit the spec, then run `pnpm generate`.
 // Ticket checkout: the card fills in as you type and turns over for the security code; paying swaps it for your ticket.
 import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
-import { createTicketCheckout } from '@uiverse/core/blocks/ticket-checkout'
+import { createTicketCheckout } from '@uispace/core/blocks/ticket-checkout'
 import EventTicket from './event-ticket.vue'
 import CreditCard from './credit-card.vue'
 

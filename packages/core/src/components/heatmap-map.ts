@@ -68,15 +68,15 @@ export function createHeatmapMap(options: Options) {
   const paint = (map: MapLibre) => {
     const host = map.getContainer()
     const r = range()
-    const c = [1, 2, 3, 4, 5].map((n) => themeColor(host, `--uv-map-heat-${n}`, '#f59e0b'))
-    const casing = themeColor(host, '--uv-map-casing', '#ffffff')
+    const c = [1, 2, 3, 4, 5].map((n) => themeColor(host, `--us-map-heat-${n}`, '#f59e0b'))
+    const casing = themeColor(host, '--us-map-casing', '#ffffff')
     const transparent = c[0].replace(/^rgb\((.*)\)$/, 'rgba($1, 0)')
     if (opts.globe) map.setProjection({ type: 'globe' })
     else map.setProjection({ type: 'mercator' })
     const rad = opts.radius ?? 18
-    setSource(map, 'uv-heat', data())
+    setSource(map, 'us-heat', data())
     setLayer(map, {
-      id: 'uv-heat', type: 'heatmap', source: 'uv-heat', maxzoom: POINTS_AT + 1,
+      id: 'us-heat', type: 'heatmap', source: 'us-heat', maxzoom: POINTS_AT + 1,
       paint: {
         'heatmap-weight': ['interpolate', ['linear'], ['get', 'value'], r.lo, 0.12, r.hi, 0.7],
         'heatmap-intensity': ['interpolate', ['linear'], ['zoom'], 0, 0.45, POINTS_AT, 1.6],
@@ -87,7 +87,7 @@ export function createHeatmapMap(options: Options) {
       },
     })
     setLayer(map, {
-      id: 'uv-heat-points', type: 'circle', source: 'uv-heat', minzoom: POINTS_AT - 2,
+      id: 'us-heat-points', type: 'circle', source: 'us-heat', minzoom: POINTS_AT - 2,
       paint: {
         'circle-radius': ['interpolate', ['linear'], ['get', 'value'], r.lo, 4, r.hi, 10],
         'circle-color': ['interpolate', ['linear'], ['get', 'value'], r.lo, c[1], (r.lo + r.hi) / 2, c[3], r.hi, c[4]],
@@ -120,15 +120,15 @@ export function createHeatmapMap(options: Options) {
       const map = view.map
       reportMap(map, () => opts)
       map.once('idle', () => { ready = true; refresh() })
-      map.on('click', 'uv-heat-points', (e) => {
+      map.on('click', 'us-heat-points', (e) => {
         const id = (e.features?.[0]?.properties as { id?: string } | undefined)?.id
         if (id) api.select(id)
       })
       map.on('click', (e) => {
-        if (open && !map.queryRenderedFeatures(e.point, { layers: ['uv-heat-points'] }).length) api.select('')
+        if (open && !map.queryRenderedFeatures(e.point, { layers: ['us-heat-points'] }).length) api.select('')
       })
-      map.on('mouseenter', 'uv-heat-points', () => (map.getCanvas().style.cursor = 'pointer'))
-      map.on('mouseleave', 'uv-heat-points', () => (map.getCanvas().style.cursor = ''))
+      map.on('mouseenter', 'us-heat-points', () => (map.getCanvas().style.cursor = 'pointer'))
+      map.on('mouseleave', 'us-heat-points', () => (map.getCanvas().style.cursor = ''))
       const key = (e: KeyboardEvent) => {
         if (e.key === 'Escape' && open) {
           api.select('')

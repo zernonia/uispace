@@ -4,7 +4,7 @@ export default defineComponent({
   name: 'SettingsList',
   slug: 'settings-list',
   description: 'A settings list of switches and choices in groups, each change confirmed with a small “Saved” that fades in beside it.',
-  controller: { create: 'createSettingsList', from: '@uiverse/core/settings-list', types: ['SettingsGroup', 'Setting'] },
+  controller: { create: 'createSettingsList', from: '@uispace/core/settings-list', types: ['SettingsGroup', 'Setting'] },
   props: [{ name: 'groups', type: 'SettingsGroup[]', sync: 'setGroups' }],
   events: [{ name: 'change', type: '{ id: string; value: boolean | string }', option: 'onChange' }],
   slots: [],

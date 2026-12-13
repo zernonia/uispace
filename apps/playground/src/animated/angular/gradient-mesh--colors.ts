@@ -6,7 +6,7 @@ import { GradientMesh } from '@registry/angular/gradient-mesh'
   selector: 'demo-gradient-mesh--colors',
   imports: [GradientMesh],
   template: `
-    <uv-gradient-mesh [colors]="['#22d3ee', '#a78bfa', '#f472b6']"><strong class="scene-label">Move around</strong></uv-gradient-mesh>
+    <us-gradient-mesh [colors]="['#22d3ee', '#a78bfa', '#f472b6']"><strong class="scene-label">Move around</strong></us-gradient-mesh>
   `,
 })
 export class Example {

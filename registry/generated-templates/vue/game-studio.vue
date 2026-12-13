@@ -1,19 +1,19 @@
 <script setup lang="ts">
 // Indie game studio: Pixel Forge, a four-person game studio: a synthwave terrain hero with a rotating word, games in tabs, flip-card team, open roles, the devlog and a newsletter over a wave of voxels.
-import Navbar from './components/uiverse/navbar.vue'
-import HeroRotating from './components/uiverse/hero-rotating.vue'
-import FeaturesTabs from './components/uiverse/features-tabs.vue'
-import TeamMembers from './components/uiverse/team-members.vue'
-import CareersList from './components/uiverse/careers-list.vue'
-import BlogFeatured from './components/uiverse/blog-featured.vue'
-import FooterNewsletter from './components/uiverse/footer-newsletter.vue'
-import SynthTerrain from './components/uiverse-pro/synth-terrain.vue'
-import VoxelWave from './components/uiverse/voxel-wave.vue'
+import Navbar from './components/uispace/navbar.vue'
+import HeroRotating from './components/uispace/hero-rotating.vue'
+import FeaturesTabs from './components/uispace/features-tabs.vue'
+import TeamMembers from './components/uispace/team-members.vue'
+import CareersList from './components/uispace/careers-list.vue'
+import BlogFeatured from './components/uispace/blog-featured.vue'
+import FooterNewsletter from './components/uispace/footer-newsletter.vue'
+import SynthTerrain from './components/uispace-pro/synth-terrain.vue'
+import VoxelWave from './components/uispace/voxel-wave.vue'
 import { crew, devlog, footer, games, roles, words, theme } from './content'
 </script>
 
 <template>
-  <main data-template="game-studio" data-uv-scheme="dark" :style="theme">
+  <main data-template="game-studio" data-us-scheme="dark" :style="theme">
     <div data-slot="template-section"><Navbar :brand="'PIXEL FORGE'" :links="[{ id: 'games', label: 'Games' }, { id: 'devlog', label: 'Devlog' }, { id: 'jobs', label: 'Jobs' }]" :value="'games'" :cta="'Wishlist Neon Drift'" /></div>
     <div data-slot="template-section" data-backdrop="synth-terrain">
       <SynthTerrain />

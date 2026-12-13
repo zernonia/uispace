@@ -6,7 +6,7 @@ import { shopItems } from '../items'
 export function mount(root: HTMLElement) {
   defineProductGrid()
 
-  const el = document.createElement('uv-product-grid') as ProductGridElement
+  const el = document.createElement('us-product-grid') as ProductGridElement
   const apply = () => {
     el.heading = 'New this season'
     el.subheading = 'Made for long days outside.'

@@ -2,7 +2,7 @@
   // Generated from registry/bubbles/bubbles.spec.mjs: edit the spec, then run `pnpm generate`.
   // Soap bubbles rising and swaying, their films swirling with colour; click one to pop it.
   import { onMount, untrack, type Snippet } from 'svelte'
-  import { createBubbles } from '@uiverse/scenes/bubbles'
+  import { createBubbles } from '@uispace/scenes/bubbles'
 
   let { colors, speed, children }: {
     colors?: string[]

@@ -3,10 +3,10 @@
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { createDashboardOrders, type Order } from '@uiverse/core/blocks/dashboard-orders'
+import { createDashboardOrders, type Order } from '@uispace/core/blocks/dashboard-orders'
 
 @Component({
-  selector: 'uv-dashboard-orders',
+  selector: 'us-dashboard-orders',
   imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `

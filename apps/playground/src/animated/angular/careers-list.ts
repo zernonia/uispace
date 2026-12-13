@@ -8,7 +8,7 @@ import { jobs } from '../items'
   selector: 'demo-careers-list',
   imports: [CareersList],
   template: `
-    <uv-careers-list [heading]="'Build the motion layer of the web'" [subheading]="'We are a small, remote-first team. Every role ships to production in the first week.'" [jobs]="jobs" (apply)="onApply($event)"></uv-careers-list>
+    <us-careers-list [heading]="'Build the motion layer of the web'" [subheading]="'We are a small, remote-first team. Every role ships to production in the first week.'" [jobs]="jobs" (apply)="onApply($event)"></us-careers-list>
   `,
 })
 export class Example {

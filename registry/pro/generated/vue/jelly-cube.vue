@@ -2,7 +2,7 @@
 // Generated from registry/pro/jelly-cube/jelly-cube.spec.mjs: edit the spec, then run `pnpm generate`.
 // A translucent gummy cube that dents where pressed and jiggles back into shape when let go.
 import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
-import { createJellyCube } from '@uiverse/pro/jelly-cube'
+import { createJellyCube } from '@uispace/pro/jelly-cube'
 
 const props = defineProps<{ colors?: string[]; speed?: number }>()
 defineSlots<{ default?(props: {  }): unknown }>()

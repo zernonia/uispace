@@ -6,7 +6,7 @@ export default defineComponent({
   slug: 'dashboard-kpis',
   block: 'Dashboard',
   description: 'A row of metric cards for a dashboard: numbers count up as it appears, each with its change and a sparkline of the trend.',
-  controller: { create: 'createDashboardKpis', from: '@uiverse/core/blocks/dashboard-kpis', types: ['Kpi'] },
+  controller: { create: 'createDashboardKpis', from: '@uispace/core/blocks/dashboard-kpis', types: ['Kpi'] },
   props: [
     { name: 'heading', type: 'string', sync: 'setHeading', optional: true },
     // Cards: id, label, value, and optional prefix, suffix, decimals, delta (percent), trend, hint and better ('down' when a fall is good).

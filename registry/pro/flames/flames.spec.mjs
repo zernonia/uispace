@@ -4,7 +4,7 @@ export default defineComponent({
   name: 'Flames',
   slug: 'flames',
   description: 'A fire licking up from the bottom edge to a white-hot core; it leans toward the pointer, holding stokes it.',
-  controller: { create: 'createFlames', from: '@uiverse/pro/flames', types: [] },
+  controller: { create: 'createFlames', from: '@uispace/pro/flames', types: [] },
   props: [
     // Up to three CSS colours; default the theme's primary and two partners.
     { name: 'colors', type: 'string[]', sync: 'setColors', optional: true },

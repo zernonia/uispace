@@ -2,7 +2,7 @@
 // Generated from registry/photo-cropper/photo-cropper.spec.mjs: edit the spec, then run `pnpm generate`.
 // Crop an image after react-easy-crop: drag the image under a fixed frame, zoom with the wheel, a pinch or the slider, turn it in quarter turns, pick an aspect, and get the crop in pixels.
 import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
-import { createPhotoCropper, type CropArea, type CropAspect } from '@uiverse/core/photo-cropper'
+import { createPhotoCropper, type CropArea, type CropAspect } from '@uispace/core/photo-cropper'
 
 const props = defineProps<{ image: string; alt?: string; aspect?: number; aspects?: CropAspect[]; shape?: 'rect' | 'round'; maxZoom?: number }>()
 const emit = defineEmits<{ cropChange: [event: { pixels: CropArea; percent: CropArea; zoom: number; rotation: number }] }>()

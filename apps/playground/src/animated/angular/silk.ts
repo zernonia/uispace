@@ -6,7 +6,7 @@ import { Silk } from '@registry/angular/silk'
   selector: 'demo-silk',
   imports: [Silk],
   template: `
-    <uv-silk><strong class="scene-label">Touch the fabric</strong></uv-silk>
+    <us-silk><strong class="scene-label">Touch the fabric</strong></us-silk>
   `,
 })
 export class Example {

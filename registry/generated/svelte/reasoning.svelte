@@ -2,7 +2,7 @@
   // Generated from registry/reasoning/reasoning.spec.mjs: edit the spec, then run `pnpm generate`.
   // An AI model’s thinking, folded away: a shimmering “Thinking…” while it streams, then “Thought for 4 seconds” and it folds itself closed.
   import { onMount, untrack } from 'svelte'
-  import { createReasoning } from '@uiverse/core/reasoning'
+  import { createReasoning } from '@uispace/core/reasoning'
 
   let { text, streaming, duration }: {
     text: string

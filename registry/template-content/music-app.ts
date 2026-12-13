@@ -1,10 +1,10 @@
 // Wavelength: a music app for focus and late nights. Replace the brand, the copy and the numbers.
-import type { PhoneScreen } from '@uiverse/core/blocks/hero-app'
-import type { ListFeature } from '@uiverse/core/blocks/features-list'
-import type { Episode } from '@uiverse/core/blocks/podcast-episodes'
-import type { Review } from '@uiverse/core/blocks/reviews-summary'
-import type { Platform } from '@uiverse/core/blocks/cta-download'
-import type { FooterColumn } from '@uiverse/core/blocks/footer-newsletter'
+import type { PhoneScreen } from '@uispace/core/blocks/hero-app'
+import type { ListFeature } from '@uispace/core/blocks/features-list'
+import type { Episode } from '@uispace/core/blocks/podcast-episodes'
+import type { Review } from '@uispace/core/blocks/reviews-summary'
+import type { Platform } from '@uispace/core/blocks/cta-download'
+import type { FooterColumn } from '@uispace/core/blocks/footer-newsletter'
 // Photos are from Unsplash (images.unsplash.com); swap in your own.
 const photo = (id: string, w: number, h: number) => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}&h=${h}&q=75`
 

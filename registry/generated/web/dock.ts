@@ -1,8 +1,8 @@
 // Generated from registry/dock/dock.spec.mjs: edit the spec, then run `pnpm generate`.
 // A macOS-style dock: icons swell as the pointer passes and push their neighbours aside; a click bounces.
-// <uv-dock>: set `items` as properties, listen for "select" (the event's detail).
-import { createDock, type DockItem } from '@uiverse/core/dock'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-dock>: set `items` as properties, listen for "select" (the event's detail).
+import { createDock, type DockItem } from '@uispace/core/dock'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 
 export class DockElement extends HTMLElement {
 
@@ -78,6 +78,6 @@ export class DockElement extends HTMLElement {
   }
 }
 
-export function defineDock(tag = 'uv-dock') {
+export function defineDock(tag = 'us-dock') {
   if (!customElements.get(tag)) customElements.define(tag, DockElement)
 }

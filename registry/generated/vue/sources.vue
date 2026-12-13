@@ -2,7 +2,7 @@
 // Generated from registry/sources/sources.spec.mjs: edit the spec, then run `pnpm generate`.
 // The links an AI answer drew on, folded into “Used 4 sources” with a stack of site badges; they slide in when opened.
 import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
-import { createSources, type Source } from '@uiverse/core/sources'
+import { createSources, type Source } from '@uispace/core/sources'
 
 // Vue turns a missing boolean into false; undefined keeps the controller's default.
 const props = withDefaults(defineProps<{ items: Source[]; open?: boolean }>(), { open: undefined })

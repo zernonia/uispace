@@ -1,12 +1,12 @@
 // Generated from registry/shine-border/shine-border.spec.mjs: edit the spec, then run `pnpm generate`.
 // A light that runs around the border of whatever is inside.
-// Content: children of <uv-shine-border>
+// Content: children of <us-shine-border>
 import { afterNextRender, Component, DestroyRef, ElementRef, inject, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { createShineBorder } from '@uiverse/core/shine-border'
+import { createShineBorder } from '@uispace/core/shine-border'
 
 @Component({
-  selector: 'uv-shine-border',
+  selector: 'us-shine-border',
   imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `

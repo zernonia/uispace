@@ -2,7 +2,7 @@
 // A video course: the lesson playing, the lesson list with progress, Mark complete and a course ring.
 import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
 import type { JSX } from '@solidjs/web'
-import { createVideoCourse, type Lesson } from '@uiverse/core/blocks/video-course'
+import { createVideoCourse, type Lesson } from '@uispace/core/blocks/video-course'
 import { VideoPlayer } from './video-player'
 import { ProgressRing } from './progress-ring'
 

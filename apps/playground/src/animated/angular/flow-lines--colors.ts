@@ -6,7 +6,7 @@ import { FlowLines } from '@registry/angular/flow-lines'
   selector: 'demo-flow-lines--colors',
   imports: [FlowLines],
   template: `
-    <uv-flow-lines [colors]="['#22d3ee', '#a78bfa', '#f472b6']"><strong class="scene-label">Stir the current</strong></uv-flow-lines>
+    <us-flow-lines [colors]="['#22d3ee', '#a78bfa', '#f472b6']"><strong class="scene-label">Stir the current</strong></us-flow-lines>
   `,
 })
 export class Example {

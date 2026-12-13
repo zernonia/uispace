@@ -4,7 +4,7 @@ export default defineComponent({
   name: 'BarList',
   slug: 'bar-list',
   description: 'Ranked rows (pages, sources, countries) with a bar behind each label: bars grow in one after another and ease to new widths, with a button for the rest.',
-  controller: { create: 'createBarList', from: '@uiverse/core/bar-list', types: ['BarListItem'] },
+  controller: { create: 'createBarList', from: '@uispace/core/bar-list', types: ['BarListItem'] },
   props: [
     // Rows in any order: label, value and an optional detail; sorted largest first.
     { name: 'data', type: 'BarListItem[]', sync: 'setData' },

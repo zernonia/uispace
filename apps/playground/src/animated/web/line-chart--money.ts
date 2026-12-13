@@ -5,7 +5,7 @@ import { visitors, shuffle, money, monthly } from '../items'
 export function mount(root: HTMLElement) {
   defineLineChart()
   let data = monthly
-  const el = document.createElement('uv-line-chart') as LineChartElement
+  const el = document.createElement('us-line-chart') as LineChartElement
   const apply = () => {
     el.data = data
     el.format = money

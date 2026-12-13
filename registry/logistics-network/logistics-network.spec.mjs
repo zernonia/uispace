@@ -8,7 +8,7 @@ export default defineComponent({
   slug: 'logistics-network',
   block: 'Maps',
   description: 'Freight between a country’s hubs on a flow map, each lane as thick as its volume, with the network’s figures and its busiest lanes in a sidebar.',
-  controller: { create: 'createLogisticsNetwork', from: '@uiverse/core/blocks/logistics-network', types: ['MapPoint', 'MapFlow', 'GeoInput', 'NetworkFigure'] },
+  controller: { create: 'createLogisticsNetwork', from: '@uispace/core/blocks/logistics-network', types: ['MapPoint', 'MapFlow', 'GeoInput', 'NetworkFigure'] },
   props: [
     { name: 'heading', type: 'string', sync: 'setHeading', optional: true },
     { name: 'subheading', type: 'string', sync: 'setSubheading', optional: true },

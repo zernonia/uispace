@@ -5,7 +5,7 @@ import { log } from '../../components/web/log'
 export function mount(root: HTMLElement) {
   defineRatingSummary()
 
-  const el = document.createElement('uv-rating-summary') as RatingSummaryElement
+  const el = document.createElement('us-rating-summary') as RatingSummaryElement
   const apply = () => {
     el.counts = [3, 1, 0, 0, 1]
     el.label = '5 reviews'

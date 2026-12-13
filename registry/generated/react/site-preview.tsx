@@ -2,7 +2,7 @@
 // Generated from registry/site-preview/site-preview.spec.mjs: edit the spec, then run `pnpm generate`.
 // A site preview: browser tabs over a page; picking a tab shows that page.
 import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties } from 'react'
-import { createSitePreview, type PreviewPage } from '@uiverse/core/blocks/site-preview'
+import { createSitePreview, type PreviewPage } from '@uispace/core/blocks/site-preview'
 import { BrowserTabs } from './browser-tabs'
 
 export interface SitePreviewProps {

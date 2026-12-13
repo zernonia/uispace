@@ -26,7 +26,7 @@ type Options = {
 
 type Shape = { uid: string; name: string; kind: string; detail: string; geometry: GeoJSON.Geometry; type: 'area' | 'line' | 'point' }
 
-const LAYERS = ['uv-geo-fill', 'uv-geo-outline', 'uv-geo-line', 'uv-geo-point']
+const LAYERS = ['us-geo-fill', 'us-geo-outline', 'us-geo-line', 'us-geo-point']
 const AREA = ['in', ['geometry-type'], ['literal', ['Polygon', 'MultiPolygon']]]
 const LINE = ['in', ['geometry-type'], ['literal', ['LineString', 'MultiLineString']]]
 const POINT = ['in', ['geometry-type'], ['literal', ['Point', 'MultiPoint']]]
@@ -74,7 +74,7 @@ export function createGeojsonMap(options: Options) {
   }
   read(options.data)
 
-  const colorOf = (k: MapKind, i: number) => k.color ?? `var(--uv-chart-${(i % 6) + 1})`
+  const colorOf = (k: MapKind, i: number) => k.color ?? `var(--us-chart-${(i % 6) + 1})`
   const build = () => {
     const sel = shapes.find((s) => s.uid === selected)
     const kindLabel = (id: string) => kinds.find((k) => k.id === id)?.label ?? id
@@ -102,21 +102,21 @@ export function createGeojsonMap(options: Options) {
     const host = map.getContainer()
     const match: unknown[] = ['match', ['get', 'kind']]
     kinds.forEach((k, i) => match.push(k.id, themeColor(host, '--x', colorOf(k, i))))
-    match.push(themeColor(host, '--uv-map-tint', '#3b82f6'))
-    const casing = themeColor(host, '--uv-map-casing', '#ffffff')
+    match.push(themeColor(host, '--us-map-tint', '#3b82f6'))
+    const casing = themeColor(host, '--us-map-casing', '#ffffff')
     const on = ['boolean', ['feature-state', 'hover'], false]
     const picked = ['boolean', ['feature-state', 'selected'], false]
-    setSource(map, 'uv-geo', data())
-    setLayer(map, { id: 'uv-geo-fill', type: 'fill', source: 'uv-geo', filter: ['all', AREA, shown()], paint: { 'fill-color': match, 'fill-opacity': ['case', picked, 0.42, on, 0.34, 0.2] } })
-    setLayer(map, { id: 'uv-geo-outline', type: 'line', source: 'uv-geo', filter: ['all', AREA, shown()], paint: { 'line-color': match, 'line-width': ['case', picked, 3, on, 2.5, 1.5] } })
-    setLayer(map, { id: 'uv-geo-line', type: 'line', source: 'uv-geo', filter: ['all', LINE, shown()], layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': match, 'line-width': ['case', picked, 6, on, 5, 4] } })
-    setLayer(map, { id: 'uv-geo-point', type: 'circle', source: 'uv-geo', filter: ['all', POINT, shown()], paint: { 'circle-color': match, 'circle-radius': ['case', picked, 9, on, 8, 6], 'circle-stroke-color': casing, 'circle-stroke-width': 2 } })
-    for (const id of LAYERS) map.setFilter(id, ['all', id === 'uv-geo-point' ? POINT : id === 'uv-geo-line' ? LINE : AREA, shown()] as never)
+    setSource(map, 'us-geo', data())
+    setLayer(map, { id: 'us-geo-fill', type: 'fill', source: 'us-geo', filter: ['all', AREA, shown()], paint: { 'fill-color': match, 'fill-opacity': ['case', picked, 0.42, on, 0.34, 0.2] } })
+    setLayer(map, { id: 'us-geo-outline', type: 'line', source: 'us-geo', filter: ['all', AREA, shown()], paint: { 'line-color': match, 'line-width': ['case', picked, 3, on, 2.5, 1.5] } })
+    setLayer(map, { id: 'us-geo-line', type: 'line', source: 'us-geo', filter: ['all', LINE, shown()], layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': match, 'line-width': ['case', picked, 6, on, 5, 4] } })
+    setLayer(map, { id: 'us-geo-point', type: 'circle', source: 'us-geo', filter: ['all', POINT, shown()], paint: { 'circle-color': match, 'circle-radius': ['case', picked, 9, on, 8, 6], 'circle-stroke-color': casing, 'circle-stroke-width': 2 } })
+    for (const id of LAYERS) map.setFilter(id, ['all', id === 'us-geo-point' ? POINT : id === 'us-geo-line' ? LINE : AREA, shown()] as never)
     states(map)
   }
   const states = (map: MapLibre) => {
-    if (!map.getSource('uv-geo')) return
-    shapes.forEach((sh, i) => map.setFeatureState({ source: 'uv-geo', id: i }, { hover: i === hover, selected: sh.uid === selected }))
+    if (!map.getSource('us-geo')) return
+    shapes.forEach((sh, i) => map.setFeatureState({ source: 'us-geo', id: i }, { hover: i === hover, selected: sh.uid === selected }))
   }
   const place = (map: MapLibre) => {
     const sel = shapes.find((x) => x.uid === selected)
@@ -149,7 +149,7 @@ export function createGeojsonMap(options: Options) {
         if (sel) fitTo([sel], false)
         place(map)
       })
-      const layers = LAYERS.filter((l) => l !== 'uv-geo-outline')
+      const layers = LAYERS.filter((l) => l !== 'us-geo-outline')
       const move = (e: MapMouseEvent & { features?: { id?: string | number }[] }) => {
         const i = Number(e.features?.[0]?.id ?? -1)
         const sh = shapes[i]

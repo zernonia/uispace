@@ -2,7 +2,7 @@
 // Generated from registry/silk/silk.spec.mjs: edit the spec, then run `pnpm generate`.
 // A sheet of silk rippling in slow folds with a sliding sheen; the pointer dents it, holding sends a wave.
 import { useEffect, useRef, useState, type ReactNode } from 'react'
-import { createSilk } from '@uiverse/scenes/silk'
+import { createSilk } from '@uispace/scenes/silk'
 
 export interface SilkProps {
   colors?: string[]

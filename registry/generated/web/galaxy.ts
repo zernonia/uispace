@@ -1,8 +1,8 @@
 // Generated from registry/galaxy/galaxy.spec.mjs: edit the spec, then run `pnpm generate`.
 // A spiral galaxy of glowing stars, inner ones orbiting faster; the pointer tilts the disc.
-// <uv-galaxy>: set `colors`, `speed` as properties, listen for  (the event's detail); children fill the content.
-import { createGalaxy } from '@uiverse/scenes/galaxy'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-galaxy>: set `colors`, `speed` as properties, listen for  (the event's detail); children fill the content.
+import { createGalaxy } from '@uispace/scenes/galaxy'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 
 export class GalaxyElement extends HTMLElement {
 
@@ -73,6 +73,6 @@ export class GalaxyElement extends HTMLElement {
   }
 }
 
-export function defineGalaxy(tag = 'uv-galaxy') {
+export function defineGalaxy(tag = 'us-galaxy') {
   if (!customElements.get(tag)) customElements.define(tag, GalaxyElement)
 }

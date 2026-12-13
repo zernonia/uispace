@@ -2,7 +2,7 @@
 // Generated from registry/hover-preview/hover-preview.spec.mjs: edit the spec, then run `pnpm generate`.
 // A list whose rows show a preview card that trails the pointer and leans with its speed.
 import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
-import { createHoverPreview, type PreviewItem } from '@uiverse/core/hover-preview'
+import { createHoverPreview, type PreviewItem } from '@uispace/core/hover-preview'
 
 const props = defineProps<{ items: PreviewItem[] }>()
 

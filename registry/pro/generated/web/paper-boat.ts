@@ -1,8 +1,8 @@
 // Generated from registry/pro/paper-boat/paper-boat.spec.mjs: edit the spec, then run `pnpm generate`.
 // A folded paper boat bobbing on a rainy puddle with rings spreading where drops land; rain falls under the pointer and a click rocks the boat.
-// <uv-paper-boat>: set `colors`, `speed` as properties, listen for  (the event's detail); children fill the content.
-import { createPaperBoat } from '@uiverse/pro/paper-boat'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-paper-boat>: set `colors`, `speed` as properties, listen for  (the event's detail); children fill the content.
+import { createPaperBoat } from '@uispace/pro/paper-boat'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 
 export class PaperBoatElement extends HTMLElement {
 
@@ -73,6 +73,6 @@ export class PaperBoatElement extends HTMLElement {
   }
 }
 
-export function definePaperBoat(tag = 'uv-paper-boat') {
+export function definePaperBoat(tag = 'us-paper-boat') {
   if (!customElements.get(tag)) customElements.define(tag, PaperBoatElement)
 }

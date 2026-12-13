@@ -2,7 +2,7 @@
   // Generated from registry/hero-search/hero-search.spec.mjs: edit the spec, then run `pnpm generate`.
   // A search-first hero whose placeholder types out example searches until you focus it, with popular searches below that fill it in.
   import { onMount, untrack } from 'svelte'
-  import { createHeroSearch } from '@uiverse/core/blocks/hero-search'
+  import { createHeroSearch } from '@uispace/core/blocks/hero-search'
 
   let { heading, subheading, examples, popular, button, onsearch }: {
     heading: string

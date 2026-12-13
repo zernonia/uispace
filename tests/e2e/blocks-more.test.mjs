@@ -81,10 +81,10 @@ for (const fw of FRAMEWORKS) {
 
     await visit('hero-terminal')
     await wait(2600)
-    assert.equal(await textOf('#hero-terminal code span[aria-hidden=true]'), 'npx uiverse add pricing-toggle', 'the command types itself out')
+    assert.equal(await textOf('#hero-terminal code span[aria-hidden=true]'), 'npx uispace add pricing-toggle', 'the command types itself out')
     await clickSel('#hero-terminal [data-slot=hero-terminal-copy-button]')
     await wait(150)
-    assert.equal(await lastLog(), 'Copied npx uiverse add pricing-toggle')
+    assert.equal(await lastLog(), 'Copied npx uispace add pricing-toggle')
     assert.equal(await has('#hero-terminal [data-copied]'), true)
 
     await visit('hero-rotating')

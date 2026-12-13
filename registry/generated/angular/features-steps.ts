@@ -3,10 +3,10 @@
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { createFeaturesSteps, type Step } from '@uiverse/core/blocks/features-steps'
+import { createFeaturesSteps, type Step } from '@uispace/core/blocks/features-steps'
 
 @Component({
-  selector: 'uv-features-steps',
+  selector: 'us-features-steps',
   imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `

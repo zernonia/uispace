@@ -7,7 +7,7 @@ import { services, latency } from '../items'
   selector: 'demo-dashboard-uptime',
   imports: [DashboardUptime],
   template: `
-    <uv-dashboard-uptime [heading]="'Status'" [subheading]="'Every service, the last ninety days.'" [services]="services" [latency]="latency"></uv-dashboard-uptime>
+    <us-dashboard-uptime [heading]="'Status'" [subheading]="'Every service, the last ninety days.'" [services]="services" [latency]="latency"></us-dashboard-uptime>
   `,
 })
 export class Example {

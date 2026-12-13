@@ -6,7 +6,7 @@ import { CodeRain } from '@registry-pro/angular/code-rain'
   selector: 'demo-code-rain',
   imports: [CodeRain],
   template: `
-    <uv-code-rain><strong class="pro-label">Hold to flood</strong></uv-code-rain>
+    <us-code-rain><strong class="pro-label">Hold to flood</strong></us-code-rain>
   `,
 })
 export class Example {

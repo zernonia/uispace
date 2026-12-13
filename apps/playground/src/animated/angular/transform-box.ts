@@ -8,7 +8,7 @@ import { boardItems } from '../items'
   imports: [TransformBox],
   template: `
     <div class="demo-scene scene-board">
-      <uv-transform-box [items]="boardItems"></uv-transform-box>
+      <us-transform-box [items]="boardItems"></us-transform-box>
     </div>
   `,
 })

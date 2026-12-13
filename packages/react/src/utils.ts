@@ -1,7 +1,7 @@
-// React wrappers for @uiverse/core/utils: each source is created once and read with
+// React wrappers for @uispace/core/utils: each source is created once and read with
 // useSyncExternalStore (the server and hydration read `initialState`). No behaviour here.
 import { useEffect, useRef, useState, useSyncExternalStore, type RefObject } from 'react'
-import * as u from '@uiverse/core/utils'
+import * as u from '@uispace/core/utils'
 
 /** An element, or a ref to one. */
 export type ElementTarget<E extends Element = Element> = RefObject<E | null> | E | null | undefined
@@ -92,4 +92,4 @@ export function useFocusTrap(target: ElementTarget<HTMLElement>, options: Omit<u
   return { state: useSource(src), activate: src.activate, deactivate: src.deactivate }
 }
 
-export { formatCombo, formatTimeAgo, BREAKPOINTS } from '@uiverse/core/utils'
+export { formatCombo, formatTimeAgo, BREAKPOINTS } from '@uispace/core/utils'

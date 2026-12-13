@@ -2,7 +2,7 @@
 // Generated from registry/marquee/marquee.spec.mjs: edit the spec, then run `pnpm generate`.
 // An endless row that drifts sideways and eases to a crawl while hovered.
 import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
-import { createMarquee } from '@uiverse/core/marquee'
+import { createMarquee } from '@uispace/core/marquee'
 
 const props = defineProps<{ items: string[]; speed?: number }>()
 

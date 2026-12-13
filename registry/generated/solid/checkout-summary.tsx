@@ -2,7 +2,7 @@
 // Checkout on one screen: delivery choices beside the order, a total that includes the chosen delivery, and Place order turning into a drawn tick.
 import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
 import type { JSX } from '@solidjs/web'
-import { createCheckoutSummary, type CheckoutLine, type Delivery } from '@uiverse/core/blocks/checkout-summary'
+import { createCheckoutSummary, type CheckoutLine, type Delivery } from '@uispace/core/blocks/checkout-summary'
 
 export interface CheckoutSummaryProps {
   lines: CheckoutLine[]

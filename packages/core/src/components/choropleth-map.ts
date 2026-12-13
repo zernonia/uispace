@@ -41,7 +41,7 @@ export function createChoroplethMap(options: Options) {
     const n = Math.max(2, Math.min(9, Math.round(steps)))
     const span = hi - lo || 1
     const bin = (v: number) => Math.min(n - 1, Math.floor(((v - lo) / span) * n))
-    const shade = (i: number) => `color-mix(in oklab, ${tint ?? 'var(--uv-map-tint)'} ${Math.round(18 + (i / (n - 1)) * 82)}%, var(--uv-map-land))`
+    const shade = (i: number) => `color-mix(in oklab, ${tint ?? 'var(--us-map-tint)'} ${Math.round(18 + (i / (n - 1)) * 82)}%, var(--us-map-land))`
     const areas = shapes.map((s, i) => {
       const v = valueOf(s.f)
       const has = Number.isFinite(v)
@@ -49,7 +49,7 @@ export function createChoroplethMap(options: Options) {
         id: featureId(s.f) || String(i),
         d: s.d,
         index: i,
-        color: has ? shade(bin(v as number)) : 'var(--uv-map-land)',
+        color: has ? shade(bin(v as number)) : 'var(--us-map-land)',
         has,
         active: i === active,
         dim: zoomed >= 0 && i !== zoomed,

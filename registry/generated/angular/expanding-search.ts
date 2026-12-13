@@ -3,10 +3,10 @@
 
 import { afterNextRender, Component, DestroyRef, ElementRef, inject, input, output, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { createExpandingSearch } from '@uiverse/core/expanding-search'
+import { createExpandingSearch } from '@uispace/core/expanding-search'
 
 @Component({
-  selector: 'uv-expanding-search',
+  selector: 'us-expanding-search',
   imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `

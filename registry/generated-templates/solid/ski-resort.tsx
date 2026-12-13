@@ -1,18 +1,18 @@
-import { NavbarMega } from './components/uiverse/navbar-mega'
-import { HeroCentered } from './components/uiverse/hero-centered'
-import { FeaturesAlternating } from './components/uiverse/features-alternating'
-import { EventsList } from './components/uiverse/events-list'
-import { PricingCompare } from './components/uiverse/pricing-compare'
-import { ReviewsSummary } from './components/uiverse/reviews-summary'
-import { ContactSplit } from './components/uiverse/contact-split'
-import { FooterNewsletter } from './components/uiverse/footer-newsletter'
-import { SnowGlobe } from './components/uiverse-pro/snow-globe'
+import { NavbarMega } from './components/uispace/navbar-mega'
+import { HeroCentered } from './components/uispace/hero-centered'
+import { FeaturesAlternating } from './components/uispace/features-alternating'
+import { EventsList } from './components/uispace/events-list'
+import { PricingCompare } from './components/uispace/pricing-compare'
+import { ReviewsSummary } from './components/uispace/reviews-summary'
+import { ContactSplit } from './components/uispace/contact-split'
+import { FooterNewsletter } from './components/uispace/footer-newsletter'
+import { SnowGlobe } from './components/uispace-pro/snow-globe'
 import { compare, footer, lessons, menus, reviews, slopes, tiers, ways, theme } from './content'
 
 // Ski resort: Whitepeak, a family-run ski resort: snow swirling in a globe behind the hero, the mountain and the school, lessons with places left, passes compared, reviews and a contact half.
 export function SkiResortPage() {
   return (
-    <main data-template="ski-resort" data-uv-scheme="light" style={theme}>
+    <main data-template="ski-resort" data-us-scheme="light" style={theme}>
       <div data-slot="template-section"><NavbarMega brand={'Whitepeak'} menus={menus} links={['Snow report', 'Passes']} cta={'Book your week'} /></div>
       <div data-slot="template-section" data-backdrop="snow-globe">
         <SnowGlobe speed={0.5} />

@@ -6,7 +6,7 @@ import { quakes, magnitude } from '../items'
 export function mount(root: HTMLElement) {
   defineHeatmapMap()
 
-  const el = document.createElement('uv-heatmap-map') as HeatmapMapElement
+  const el = document.createElement('us-heatmap-map') as HeatmapMapElement
   const apply = () => {
     el.points = quakes
     el.label = 'Earthquakes'

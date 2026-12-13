@@ -1,8 +1,8 @@
 // Generated from registry/stat-card/stat-card.spec.mjs: edit the spec, then run `pnpm generate`.
 // A stat card: a figure, its change against the last period coloured by whether up is good, and a sparkline that draws itself in.
-// <uv-stat-card>: set `label`, `value`, `previous`, `format`, `currency`, `points`, `better`, `period` as properties, listen for  (the event's detail).
-import { createStatCard } from '@uiverse/core/stat-card'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-stat-card>: set `label`, `value`, `previous`, `format`, `currency`, `points`, `better`, `period` as properties, listen for  (the event's detail).
+import { createStatCard } from '@uispace/core/stat-card'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 
 export class StatCardElement extends HTMLElement {
 
@@ -153,6 +153,6 @@ export class StatCardElement extends HTMLElement {
   }
 }
 
-export function defineStatCard(tag = 'uv-stat-card') {
+export function defineStatCard(tag = 'us-stat-card') {
   if (!customElements.get(tag)) customElements.define(tag, StatCardElement)
 }

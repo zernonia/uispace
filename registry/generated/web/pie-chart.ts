@@ -1,8 +1,8 @@
 // Generated from registry/pie-chart/pie-chart.spec.mjs: edit the spec, then run `pnpm generate`.
 // Slices open like a fan as the chart appears and re-divide smoothly on new data; pointing at a slice or its entry pulls it out and shows its share.
-// <uv-pie-chart>: set `data`, `format` as properties, listen for  (the event's detail).
-import { createPieChart, type PieDatum } from '@uiverse/core/pie-chart'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-pie-chart>: set `data`, `format` as properties, listen for  (the event's detail).
+import { createPieChart, type PieDatum } from '@uispace/core/pie-chart'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 
 export class PieChartElement extends HTMLElement {
 
@@ -145,6 +145,6 @@ export class PieChartElement extends HTMLElement {
   }
 }
 
-export function definePieChart(tag = 'uv-pie-chart') {
+export function definePieChart(tag = 'us-pie-chart') {
   if (!customElements.get(tag)) customElements.define(tag, PieChartElement)
 }

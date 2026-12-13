@@ -2,7 +2,7 @@
 // Keeps its content at a ratio (16 / 9 by default) at any width.
 import { createEffect, createSignal, onSettled } from 'solid-js'
 import type { JSX } from '@solidjs/web'
-import { createAspectRatio } from '@uiverse/core/aspect-ratio'
+import { createAspectRatio } from '@uispace/core/aspect-ratio'
 
 export interface AspectRatioProps {
   ratio?: number

@@ -5,7 +5,7 @@ import { thought, shortThought } from '../items'
 export function mount(root: HTMLElement) {
   defineReasoning()
   let streaming = true
-  const el = document.createElement('uv-reasoning') as ReasoningElement
+  const el = document.createElement('us-reasoning') as ReasoningElement
   const apply = () => {
     el.text = shortThought
     el.streaming = streaming

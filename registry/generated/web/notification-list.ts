@@ -1,8 +1,8 @@
 // Generated from registry/notification-list/notification-list.spec.mjs: edit the spec, then run `pnpm generate`.
 // Notifications with unread dots that shrink away as they are read, one at a time or all at once, and items that fold out when dismissed.
-// <uv-notification-list>: set `items`, `heading` as properties, listen for "open", "dismiss" (the event's detail).
-import { createNotificationList, type Notice } from '@uiverse/core/notification-list'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-notification-list>: set `items`, `heading` as properties, listen for "open", "dismiss" (the event's detail).
+import { createNotificationList, type Notice } from '@uispace/core/notification-list'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 
 export class NotificationListElement extends HTMLElement {
 
@@ -148,6 +148,6 @@ export class NotificationListElement extends HTMLElement {
   }
 }
 
-export function defineNotificationList(tag = 'uv-notification-list') {
+export function defineNotificationList(tag = 'us-notification-list') {
   if (!customElements.get(tag)) customElements.define(tag, NotificationListElement)
 }

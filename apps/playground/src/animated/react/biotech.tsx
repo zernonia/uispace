@@ -17,7 +17,7 @@ import { footer, nav, news, numbers, people, programmes, roles, theme } from '..
 export function Example() {
   return (
     <div data-slot="template-page">
-      <main data-template="biotech" data-uv-scheme="light" style={theme as CSSProperties}>
+      <main data-template="biotech" data-us-scheme="light" style={theme as CSSProperties}>
         <div data-slot="template-section"><Navbar brand={'Helixa'} links={nav} value={'science'} cta={'For patients'} /></div>
         <div data-slot="template-section" data-backdrop="dna-helix">
           <DnaHelix speed={0.5} />

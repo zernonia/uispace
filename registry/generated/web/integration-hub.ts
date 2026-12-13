@@ -1,8 +1,8 @@
 // Generated from registry/integration-hub/integration-hub.spec.mjs: edit the spec, then run `pnpm generate`.
 // An integration hub: switch integrations on and beams draw from them into your app.
-// <uv-integration-hub>: set `heading`, `subheading`, `integrations`, `hub`, `outputs` as properties, listen for "toggle" (the event's detail).
-import { createIntegrationHub, type Integration, type BeamNode } from '@uiverse/core/blocks/integration-hub'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-integration-hub>: set `heading`, `subheading`, `integrations`, `hub`, `outputs` as properties, listen for "toggle" (the event's detail).
+import { createIntegrationHub, type Integration, type BeamNode } from '@uispace/core/blocks/integration-hub'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 import { defineAnimatedBeam } from './animated-beam'
 
 export class IntegrationHubElement extends HTMLElement {
@@ -143,7 +143,7 @@ export class IntegrationHubElement extends HTMLElement {
     n24.append(n25)
     n21.append(n24)
     n20.append(n21)
-    const n26 = document.createElement('uv-animated-beam') as any
+    const n26 = document.createElement('us-animated-beam') as any
     n20.append(n26)
     n7.append(n20)
     n0.append(n7)
@@ -170,6 +170,6 @@ export class IntegrationHubElement extends HTMLElement {
   }
 }
 
-export function defineIntegrationHub(tag = 'uv-integration-hub') {
+export function defineIntegrationHub(tag = 'us-integration-hub') {
   if (!customElements.get(tag)) customElements.define(tag, IntegrationHubElement)
 }

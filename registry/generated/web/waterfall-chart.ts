@@ -1,8 +1,8 @@
 // Generated from registry/waterfall-chart/waterfall-chart.spec.mjs: edit the spec, then run `pnpm generate`.
 // How a starting figure becomes the final one: each change floats from the running total, rising or falling in turn, connectors carry the level across, and totals stand on the baseline.
-// <uv-waterfall-chart>: set `data`, `format` as properties, listen for  (the event's detail).
-import { createWaterfallChart, type WaterfallStep } from '@uiverse/core/waterfall-chart'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-waterfall-chart>: set `data`, `format` as properties, listen for  (the event's detail).
+import { createWaterfallChart, type WaterfallStep } from '@uispace/core/waterfall-chart'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 
 export class WaterfallChartElement extends HTMLElement {
 
@@ -175,6 +175,6 @@ export class WaterfallChartElement extends HTMLElement {
   }
 }
 
-export function defineWaterfallChart(tag = 'uv-waterfall-chart') {
+export function defineWaterfallChart(tag = 'us-waterfall-chart') {
   if (!customElements.get(tag)) customElements.define(tag, WaterfallChartElement)
 }

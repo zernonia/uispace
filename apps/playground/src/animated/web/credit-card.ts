@@ -4,7 +4,7 @@ import { defineCreditCard, type CreditCardElement } from '@registry/web/credit-c
 export function mount(root: HTMLElement) {
   defineCreditCard()
 
-  const el = document.createElement('uv-credit-card') as CreditCardElement
+  const el = document.createElement('us-credit-card') as CreditCardElement
   const apply = () => {
     el.number = '4242 4242 4242 4242'
     el.name = 'Zernonia'

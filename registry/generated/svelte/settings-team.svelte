@@ -2,7 +2,7 @@
   // Generated from registry/settings-team/settings-team.spec.mjs: edit the spec, then run `pnpm generate`.
   // Team settings: invite people (they join the list at once), change roles, remove people, and see the seats used.
   import { onMount, untrack } from 'svelte'
-  import { createSettingsTeam, type Member } from '@uiverse/core/blocks/settings-team'
+  import { createSettingsTeam, type Member } from '@uispace/core/blocks/settings-team'
   import AvatarStack from './avatar-stack.svelte'
   import InviteForm from './invite-form.svelte'
   import MemberList from './member-list.svelte'

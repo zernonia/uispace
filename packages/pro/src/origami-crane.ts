@@ -2,8 +2,8 @@
 // soft paper sky with a few cranes far behind. The pointer tilts its flight; a click makes it
 // flap harder and climb.
 import { Mesh, BufferGeometry, BufferAttribute, Group, InstancedMesh, Object3D } from 'three'
-import { threeEffect, type ThreeEffectOptions } from '@uiverse/scenes/three/effect'
-import { shade, backdrop } from '@uiverse/scenes/three/shade'
+import { threeEffect, type ThreeEffectOptions } from '@uispace/scenes/three/effect'
+import { shade, backdrop } from '@uispace/scenes/three/shade'
 
 const SKY = /* glsl */ `
 varying vec2 vUv;

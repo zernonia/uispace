@@ -1,19 +1,19 @@
 <script lang="ts">
   // Game engine: Facet, a small fast 3D engine for the web: a low-poly planet turning behind a terminal hero, why it is different, integrations, the showcase, plans and a banner in spinning voxel letters.
-  import NavbarMega from './components/uiverse/navbar-mega.svelte'
-  import HeroTerminal from './components/uiverse/hero-terminal.svelte'
-  import FeaturesList from './components/uiverse/features-list.svelte'
-  import IntegrationsGrid from './components/uiverse/integrations-grid.svelte'
-  import BlogFeatured from './components/uiverse/blog-featured.svelte'
-  import PricingToggle from './components/uiverse/pricing-toggle.svelte'
-  import CtaBanner from './components/uiverse/cta-banner.svelte'
-  import FooterColumns from './components/uiverse/footer-columns.svelte'
-  import LowPolyPlanet from './components/uiverse-pro/low-poly-planet.svelte'
-  import VoxelText from './components/uiverse-pro/voxel-text.svelte'
+  import NavbarMega from './components/uispace/navbar-mega.svelte'
+  import HeroTerminal from './components/uispace/hero-terminal.svelte'
+  import FeaturesList from './components/uispace/features-list.svelte'
+  import IntegrationsGrid from './components/uispace/integrations-grid.svelte'
+  import BlogFeatured from './components/uispace/blog-featured.svelte'
+  import PricingToggle from './components/uispace/pricing-toggle.svelte'
+  import CtaBanner from './components/uispace/cta-banner.svelte'
+  import FooterColumns from './components/uispace/footer-columns.svelte'
+  import LowPolyPlanet from './components/uispace-pro/low-poly-planet.svelte'
+  import VoxelText from './components/uispace-pro/voxel-text.svelte'
   import { footer, integrations, menus, plans, reasons, showcase, themeStyle } from './content'
 </script>
 
-<main data-template="game-engine" data-uv-scheme="dark" data-template-look="guides" style={themeStyle}>
+<main data-template="game-engine" data-us-scheme="dark" data-template-look="guides" style={themeStyle}>
   <div data-slot="template-section"><NavbarMega brand={'facet'} menus={menus} links={['Showcase', 'Pricing']} cta={'Get started'} /></div>
   <div data-slot="template-section" data-backdrop="low-poly-planet">
     <LowPolyPlanet speed={0.5} />

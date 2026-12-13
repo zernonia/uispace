@@ -6,7 +6,7 @@ import { JellyCube } from '@registry-pro/angular/jelly-cube'
   selector: 'demo-jelly-cube--slow',
   imports: [JellyCube],
   template: `
-    <uv-jelly-cube [speed]="0.3"><strong class="pro-label">Poke the jelly</strong></uv-jelly-cube>
+    <us-jelly-cube [speed]="0.3"><strong class="pro-label">Poke the jelly</strong></us-jelly-cube>
   `,
 })
 export class Example {

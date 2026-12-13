@@ -8,7 +8,7 @@ export default defineComponent({
   slug: 'dashboard-goals',
   block: 'Dashboard',
   description: 'Goals as rings that fill to how far along each is, and an overall score on a gauge.',
-  controller: { create: 'createDashboardGoals', from: '@uiverse/core/blocks/dashboard-goals', types: ['GoalItem', 'GaugeZone'] },
+  controller: { create: 'createDashboardGoals', from: '@uispace/core/blocks/dashboard-goals', types: ['GoalItem', 'GaugeZone'] },
   props: [
     { name: 'heading', type: 'string', sync: 'setHeading', optional: true },
     { name: 'subheading', type: 'string', sync: 'setSubheading', optional: true },

@@ -2,7 +2,7 @@
   // Generated from registry/gradient-mesh/gradient-mesh.spec.mjs: edit the spec, then run `pnpm generate`.
   // Soft blobs of the theme colours drifting and folding together with fine grain; one follows the pointer.
   import { onMount, untrack, type Snippet } from 'svelte'
-  import { createGradientMesh } from '@uiverse/scenes/gradient-mesh'
+  import { createGradientMesh } from '@uispace/scenes/gradient-mesh'
 
   let { colors, speed, children }: {
     colors?: string[]

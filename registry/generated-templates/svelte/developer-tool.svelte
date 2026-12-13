@@ -1,19 +1,19 @@
 <script lang="ts">
   // Developer tool: Kiln, preview deployments for every pull request: a dark, lime-accented page with a terminal hero, three steps, a bento of build stats and a live CLI, integrations and usage pricing.
-  import Navbar from './components/uiverse/navbar.svelte'
-  import HeroTerminal from './components/uiverse/hero-terminal.svelte'
-  import LogosMarquee from './components/uiverse/logos-marquee.svelte'
-  import FeaturesSteps from './components/uiverse/features-steps.svelte'
-  import BentoProduct from './components/uiverse/bento-product.svelte'
-  import IntegrationsGrid from './components/uiverse/integrations-grid.svelte'
-  import PricingSlider from './components/uiverse/pricing-slider.svelte'
-  import TestimonialsMarquee from './components/uiverse/testimonials-marquee.svelte'
-  import CtaEmail from './components/uiverse/cta-email.svelte'
-  import FooterColumns from './components/uiverse/footer-columns.svelte'
+  import Navbar from './components/uispace/navbar.svelte'
+  import HeroTerminal from './components/uispace/hero-terminal.svelte'
+  import LogosMarquee from './components/uispace/logos-marquee.svelte'
+  import FeaturesSteps from './components/uispace/features-steps.svelte'
+  import BentoProduct from './components/uispace/bento-product.svelte'
+  import IntegrationsGrid from './components/uispace/integrations-grid.svelte'
+  import PricingSlider from './components/uispace/pricing-slider.svelte'
+  import TestimonialsMarquee from './components/uispace/testimonials-marquee.svelte'
+  import CtaEmail from './components/uispace/cta-email.svelte'
+  import FooterColumns from './components/uispace/footer-columns.svelte'
   import { bento, footer, included, integrations, minutes, nav, steps, teams, testimonials, themeStyle } from './content'
 </script>
 
-<main data-template="developer-tool" data-uv-scheme="dark" data-template-look="guides" style={themeStyle}>
+<main data-template="developer-tool" data-us-scheme="dark" data-template-look="guides" style={themeStyle}>
   <div data-slot="template-section"><Navbar brand={'kiln'} links={nav} value={'docs'} cta={'Deploy a preview'} /></div>
   <div data-slot="template-section"><HeroTerminal badge={'v2 · database branching is here'} title={'A preview for every pull request, in 400ms'} subtitle={'Kiln boots your branch with its own URL, its own database and real seed data, then tears it down when you merge.'} command={'npx kiln init'} primary={'Read the quickstart'} /></div>
   <div data-slot="template-section"><LogosMarquee heading={'Shipping previews at'} logos={teams} /></div>

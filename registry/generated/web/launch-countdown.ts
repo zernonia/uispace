@@ -1,8 +1,8 @@
 // Generated from registry/launch-countdown/launch-countdown.spec.mjs: edit the spec, then run `pnpm generate`.
 // A launch countdown: a flip clock to the date, the people waiting, and an email form that adds you.
-// <uv-launch-countdown>: set `heading`, `subheading`, `to`, `days`, `people`, `count`, `button` as properties, listen for "join" (the event's detail).
-import { createLaunchCountdown, type Avatar } from '@uiverse/core/blocks/launch-countdown'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-launch-countdown>: set `heading`, `subheading`, `to`, `days`, `people`, `count`, `button` as properties, listen for "join" (the event's detail).
+import { createLaunchCountdown, type Avatar } from '@uispace/core/blocks/launch-countdown'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 import { defineFlipClock } from './flip-clock'
 import { defineAvatarStack } from './avatar-stack'
 
@@ -101,7 +101,7 @@ export class LaunchCountdownElement extends HTMLElement {
       } }
     }, undefined)
     n0.append(n1)
-    const n7 = document.createElement('uv-flip-clock') as any
+    const n7 = document.createElement('us-flip-clock') as any
     n0.append(n7)
     const n8 = document.createComment('if')
     const n8show = toggle(n8, () => {
@@ -150,7 +150,7 @@ export class LaunchCountdownElement extends HTMLElement {
     n0.append(n15)
     const n18 = document.createElement('div')
     n18.setAttribute('data-slot', "launch-countdown-people")
-    const n19 = document.createElement('uv-avatar-stack') as any
+    const n19 = document.createElement('us-avatar-stack') as any
     n18.append(n19)
     const n20 = document.createElement('small')
     const n21 = document.createTextNode('')
@@ -181,6 +181,6 @@ export class LaunchCountdownElement extends HTMLElement {
   }
 }
 
-export function defineLaunchCountdown(tag = 'uv-launch-countdown') {
+export function defineLaunchCountdown(tag = 'us-launch-countdown') {
   if (!customElements.get(tag)) customElements.define(tag, LaunchCountdownElement)
 }

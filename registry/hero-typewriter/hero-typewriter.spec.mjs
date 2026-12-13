@@ -9,7 +9,7 @@ export default defineComponent({
   slug: 'hero-typewriter',
   block: 'Hero',
   description: 'A hero whose headline types its last word, with a scrambled badge and logos scrolling underneath.',
-  controller: { create: 'createHeroTypewriter', from: '@uiverse/core/blocks/hero-typewriter', types: [] },
+  controller: { create: 'createHeroTypewriter', from: '@uispace/core/blocks/hero-typewriter', types: [] },
   props: [
     { name: 'heading', type: 'string', sync: 'setHeading', optional: true },
     { name: 'subheading', type: 'string', sync: 'setSubheading', optional: true },

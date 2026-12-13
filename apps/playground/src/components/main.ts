@@ -1,8 +1,8 @@
 // Gallery: every UI SDK component example in one framework at a time (?fw=react),
-// all styled by the single @uiverse/theme stylesheet.
-import '@uiverse/theme'
-import '@uiverse/scenes/styles.css'
-import '@uiverse/pro/styles.css'
+// all styled by the single @uispace/theme stylesheet.
+import '@uispace/theme'
+import '@uispace/scenes/styles.css'
+import '@uispace/pro/styles.css'
 import './demos.css'
 import names from './names.json'
 
@@ -30,7 +30,7 @@ if (params.get('theme')) document.documentElement.dataset.theme = params.get('th
 
 const log = document.getElementById('log')!
 let hide: ReturnType<typeof setTimeout>
-addEventListener('uv-log', (e) => {
+addEventListener('us-log', (e) => {
   log.textContent = (e as CustomEvent<string>).detail
   log.toggleAttribute('data-show', true)
   clearTimeout(hide)
@@ -41,7 +41,7 @@ const gallery = document.getElementById('gallery')!
 const only = params.get('c')?.split(',')
 const list = [...ANIMATED, ...(names as string[])].filter((n) => !only || only.includes(n))
 gallery.innerHTML = list
-  .map((n) => `<section class="card" id="${n}" data-component="${n}"${ANIMATED.includes(n) ? ' data-uiverse' : ''}><h2>${n.replace(/-/g, ' ')}<small>${PRO.includes(n) ? 'uiverse pro · ' : ANIMATED.includes(n) ? 'uiverse · ' : ''}${n}.${ext}</small></h2><div class="demo"><div class="frame" data-uv-plain></div></div></section>`)
+  .map((n) => `<section class="card" id="${n}" data-component="${n}"${ANIMATED.includes(n) ? ' data-uispace' : ''}><h2>${n.replace(/-/g, ' ')}<small>${PRO.includes(n) ? 'uispace pro · ' : ANIMATED.includes(n) ? 'uispace · ' : ''}${n}.${ext}</small></h2><div class="demo"><div class="frame" data-us-plain></div></div></section>`)
   .join('')
 
 const mount = await mounter(fw)

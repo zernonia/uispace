@@ -1,19 +1,19 @@
 import type { CSSProperties } from 'react'
-import { Navbar } from './components/uiverse/navbar'
-import { HeroCentered } from './components/uiverse/hero-centered'
-import { FeaturesAlternating } from './components/uiverse/features-alternating'
-import { EventsList } from './components/uiverse/events-list'
-import { ReviewsSummary } from './components/uiverse/reviews-summary'
-import { ContactSplit } from './components/uiverse/contact-split'
-import { FooterNewsletter } from './components/uiverse/footer-newsletter'
-import { ToriiDusk } from './components/uiverse-pro/torii-dusk'
-import { Sakura } from './components/uiverse/sakura'
+import { Navbar } from './components/uispace/navbar'
+import { HeroCentered } from './components/uispace/hero-centered'
+import { FeaturesAlternating } from './components/uispace/features-alternating'
+import { EventsList } from './components/uispace/events-list'
+import { ReviewsSummary } from './components/uispace/reviews-summary'
+import { ContactSplit } from './components/uispace/contact-split'
+import { FooterNewsletter } from './components/uispace/footer-newsletter'
+import { ToriiDusk } from './components/uispace-pro/torii-dusk'
+import { Sakura } from './components/uispace/sakura'
 import { days, departures, footer, nav, reviews, ways, theme } from './content'
 
 // Travel journeys: Kumo, small-group journeys through Japan: a serif page that opens on a torii gate at dusk, days told in alternating rows, departures with seats left, reviews, a contact half with a map and cherry blossom falling behind the footer.
 export function JapanTravelPage() {
   return (
-    <main data-template="japan-travel" data-uv-scheme="light" style={theme as CSSProperties}>
+    <main data-template="japan-travel" data-us-scheme="light" style={theme as CSSProperties}>
       <div data-slot="template-section"><Navbar brand={'Kumo'} links={nav} value={'journeys'} cta={'Plan a journey'} /></div>
       <div data-slot="template-section" data-backdrop="torii-dusk">
         <ToriiDusk speed={0.6} />

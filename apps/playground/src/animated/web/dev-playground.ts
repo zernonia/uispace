@@ -6,7 +6,7 @@ import { codeSample, terminalLines } from '../items'
 export function mount(root: HTMLElement) {
   defineDevPlayground()
 
-  const el = document.createElement('uv-dev-playground') as DevPlaygroundElement
+  const el = document.createElement('us-dev-playground') as DevPlaygroundElement
   const apply = () => {
     el.heading = 'Try it'
     el.subheading = 'Edit nothing, press Run, watch it build.'

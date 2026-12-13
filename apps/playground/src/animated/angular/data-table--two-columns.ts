@@ -8,7 +8,7 @@ import { tableColumns, tableRows } from '../items'
   selector: 'demo-data-table--two-columns',
   imports: [DataTable],
   template: `
-    <uv-data-table [columns]="tableColumns.slice(0, 2)" [rows]="tableRows" (sort)="onSort($event)"></uv-data-table>
+    <us-data-table [columns]="tableColumns.slice(0, 2)" [rows]="tableRows" (sort)="onSort($event)"></us-data-table>
   `,
 })
 export class Example {

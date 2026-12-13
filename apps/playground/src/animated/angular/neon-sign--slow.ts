@@ -6,7 +6,7 @@ import { NeonSign } from '@registry-pro/angular/neon-sign'
   selector: 'demo-neon-sign--slow',
   imports: [NeonSign],
   template: `
-    <uv-neon-sign [text]="'open late'" [speed]="0.3"></uv-neon-sign>
+    <us-neon-sign [text]="'open late'" [speed]="0.3"></us-neon-sign>
   `,
 })
 export class Example {

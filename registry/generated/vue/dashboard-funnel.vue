@@ -2,7 +2,7 @@
 // Generated from registry/dashboard-funnel/dashboard-funnel.spec.mjs: edit the spec, then run `pnpm generate`.
 // A conversion funnel beside where sign-ups came from, with the conversion rate and the biggest drop worked out.
 import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
-import { createDashboardFunnel, type ChartDatum, type DonutDatum } from '@uiverse/core/blocks/dashboard-funnel'
+import { createDashboardFunnel, type ChartDatum, type DonutDatum } from '@uispace/core/blocks/dashboard-funnel'
 import FunnelChart from './funnel-chart.vue'
 import DonutChart from './donut-chart.vue'
 

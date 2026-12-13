@@ -2,7 +2,7 @@
 // A terminal window that types out commands and prints their output line by line, with a blinking cursor.
 import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
 import type { JSX } from '@solidjs/web'
-import { createTerminal, type TerminalLine } from '@uiverse/core/terminal'
+import { createTerminal, type TerminalLine } from '@uispace/core/terminal'
 
 export interface TerminalProps {
   lines: TerminalLine[]

@@ -6,7 +6,7 @@ import { Nebula } from '@registry/angular/nebula'
   selector: 'demo-nebula--colors',
   imports: [Nebula],
   template: `
-    <uv-nebula [colors]="['#22d3ee', '#a78bfa', '#f472b6']"><strong class="scene-label">Hold for a star</strong></uv-nebula>
+    <us-nebula [colors]="['#22d3ee', '#a78bfa', '#f472b6']"><strong class="scene-label">Hold for a star</strong></us-nebula>
   `,
 })
 export class Example {

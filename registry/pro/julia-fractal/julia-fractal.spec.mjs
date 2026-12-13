@@ -4,7 +4,7 @@ export default defineComponent({
   name: 'JuliaFractal',
   slug: 'julia-fractal',
   description: 'An endlessly shifting Julia set; the pointer sets its constant and holding zooms in.',
-  controller: { create: 'createJuliaFractal', from: '@uiverse/pro/julia-fractal', types: [] },
+  controller: { create: 'createJuliaFractal', from: '@uispace/pro/julia-fractal', types: [] },
   props: [
     // Up to three CSS colours; default the theme's primary and two partners.
     { name: 'colors', type: 'string[]', sync: 'setColors', optional: true },

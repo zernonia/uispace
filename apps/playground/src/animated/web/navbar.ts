@@ -6,7 +6,7 @@ import { navLinks } from '../items'
 export function mount(root: HTMLElement) {
   defineNavbar()
 
-  const el = document.createElement('uv-navbar') as NavbarElement
+  const el = document.createElement('us-navbar') as NavbarElement
   const apply = () => {
     el.brand = 'Northwind'
     el.links = navLinks

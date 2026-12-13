@@ -2,7 +2,7 @@
 // Habits for the week: tick each day, see streaks, the week’s ring and a trend per habit.
 import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
 import type { JSX } from '@solidjs/web'
-import { createHabitTracker, type Habit } from '@uiverse/core/blocks/habit-tracker'
+import { createHabitTracker, type Habit } from '@uispace/core/blocks/habit-tracker'
 import { ProgressRing } from './progress-ring'
 import { Sparkline } from './sparkline'
 

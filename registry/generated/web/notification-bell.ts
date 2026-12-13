@@ -1,8 +1,8 @@
 // Generated from registry/notification-bell/notification-bell.spec.mjs: edit the spec, then run `pnpm generate`.
 // A notification bell that swings and bumps its badge when something new arrives; it opens to the latest, and the count clears once they are seen.
-// <uv-notification-bell>: set `items` as properties, listen for "open" (the event's detail).
-import { createNotificationBell, type Notice } from '@uiverse/core/notification-bell'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-notification-bell>: set `items` as properties, listen for "open" (the event's detail).
+import { createNotificationBell, type Notice } from '@uispace/core/notification-bell'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 
 export class NotificationBellElement extends HTMLElement {
 
@@ -119,6 +119,6 @@ export class NotificationBellElement extends HTMLElement {
   }
 }
 
-export function defineNotificationBell(tag = 'uv-notification-bell') {
+export function defineNotificationBell(tag = 'us-notification-bell') {
   if (!customElements.get(tag)) customElements.define(tag, NotificationBellElement)
 }

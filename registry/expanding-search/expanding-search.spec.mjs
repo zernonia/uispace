@@ -4,7 +4,7 @@ export default defineComponent({
   name: 'ExpandingSearch',
   slug: 'expanding-search',
   description: 'A search button that springs open into a field; Escape or leaving it empty closes it, Enter searches.',
-  controller: { create: 'createExpandingSearch', from: '@uiverse/core/expanding-search', types: [] },
+  controller: { create: 'createExpandingSearch', from: '@uispace/core/expanding-search', types: [] },
   props: [],
   // Not "search": <input type=search> fires a native event by that name.
   events: [{ name: 'query', type: '{ query: string }', option: 'onSearch' }],

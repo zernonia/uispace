@@ -4,7 +4,7 @@ export default defineComponent({
   name: 'Announcement',
   slug: 'announcement',
   description: 'A pill that links to news ("New · Page templates are here →"), with a light running across it.',
-  controller: { create: 'createAnnouncement', from: '@uiverse/core/announcement', types: [] },
+  controller: { create: 'createAnnouncement', from: '@uispace/core/announcement', types: [] },
   props: [{ name: 'href', type: 'string', sync: 'setHref', optional: true }],
   events: [],
   slots: [{ name: 'tag' }, { name: 'default' }],

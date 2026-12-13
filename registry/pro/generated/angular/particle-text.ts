@@ -3,10 +3,10 @@
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { createParticleText } from '@uiverse/pro/particle-text'
+import { createParticleText } from '@uispace/pro/particle-text'
 
 @Component({
-  selector: 'uv-particle-text',
+  selector: 'us-particle-text',
   imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `

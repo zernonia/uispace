@@ -3,10 +3,10 @@
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { createPodcastEpisodes, type Episode } from '@uiverse/core/blocks/podcast-episodes'
+import { createPodcastEpisodes, type Episode } from '@uispace/core/blocks/podcast-episodes'
 
 @Component({
-  selector: 'uv-podcast-episodes',
+  selector: 'us-podcast-episodes',
   imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `

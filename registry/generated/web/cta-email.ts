@@ -1,8 +1,8 @@
 // Generated from registry/cta-email/cta-email.spec.mjs: edit the spec, then run `pnpm generate`.
 // A call to action with an email field that checks the address, shakes when it is wrong and turns into a thank-you with a drawn check.
-// <uv-cta-email>: set `title`, `subtitle`, `placeholder`, `button` as properties, listen for "subscribe" (the event's detail).
-import { createCtaEmail } from '@uiverse/core/blocks/cta-email'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-cta-email>: set `title`, `subtitle`, `placeholder`, `button` as properties, listen for "subscribe" (the event's detail).
+import { createCtaEmail } from '@uispace/core/blocks/cta-email'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 
 export class CtaEmailElement extends HTMLElement {
 
@@ -139,6 +139,6 @@ export class CtaEmailElement extends HTMLElement {
   }
 }
 
-export function defineCtaEmail(tag = 'uv-cta-email') {
+export function defineCtaEmail(tag = 'us-cta-email') {
   if (!customElements.get(tag)) customElements.define(tag, CtaEmailElement)
 }

@@ -1,8 +1,8 @@
 // Generated from registry/heatmap-chart/heatmap-chart.spec.mjs: edit the spec, then run `pnpm generate`.
 // Days as a grid of weeks shaded by value, like a contribution graph: columns ripple in, and the day under the pointer or the arrow keys shows its date and value.
-// <uv-heatmap-chart>: set `data`, `unit`, `levels`, `format` as properties, listen for  (the event's detail).
-import { createHeatmapChart, type HeatDatum } from '@uiverse/core/heatmap-chart'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-heatmap-chart>: set `data`, `unit`, `levels`, `format` as properties, listen for  (the event's detail).
+import { createHeatmapChart, type HeatDatum } from '@uispace/core/heatmap-chart'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 
 export class HeatmapChartElement extends HTMLElement {
 
@@ -205,6 +205,6 @@ export class HeatmapChartElement extends HTMLElement {
   }
 }
 
-export function defineHeatmapChart(tag = 'uv-heatmap-chart') {
+export function defineHeatmapChart(tag = 'us-heatmap-chart') {
   if (!customElements.get(tag)) customElements.define(tag, HeatmapChartElement)
 }

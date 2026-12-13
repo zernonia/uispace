@@ -1,20 +1,20 @@
 import type { CSSProperties } from 'react'
-import { NavbarMega } from './components/uiverse/navbar-mega'
-import { HeroTerminal } from './components/uiverse/hero-terminal'
-import { FeaturesList } from './components/uiverse/features-list'
-import { IntegrationsGrid } from './components/uiverse/integrations-grid'
-import { BlogFeatured } from './components/uiverse/blog-featured'
-import { PricingToggle } from './components/uiverse/pricing-toggle'
-import { CtaBanner } from './components/uiverse/cta-banner'
-import { FooterColumns } from './components/uiverse/footer-columns'
-import { LowPolyPlanet } from './components/uiverse-pro/low-poly-planet'
-import { VoxelText } from './components/uiverse-pro/voxel-text'
+import { NavbarMega } from './components/uispace/navbar-mega'
+import { HeroTerminal } from './components/uispace/hero-terminal'
+import { FeaturesList } from './components/uispace/features-list'
+import { IntegrationsGrid } from './components/uispace/integrations-grid'
+import { BlogFeatured } from './components/uispace/blog-featured'
+import { PricingToggle } from './components/uispace/pricing-toggle'
+import { CtaBanner } from './components/uispace/cta-banner'
+import { FooterColumns } from './components/uispace/footer-columns'
+import { LowPolyPlanet } from './components/uispace-pro/low-poly-planet'
+import { VoxelText } from './components/uispace-pro/voxel-text'
 import { footer, integrations, menus, plans, reasons, showcase, theme } from './content'
 
 // Game engine: Facet, a small fast 3D engine for the web: a low-poly planet turning behind a terminal hero, why it is different, integrations, the showcase, plans and a banner in spinning voxel letters.
 export function GameEnginePage() {
   return (
-    <main data-template="game-engine" data-uv-scheme="dark" data-template-look="guides" style={theme as CSSProperties}>
+    <main data-template="game-engine" data-us-scheme="dark" data-template-look="guides" style={theme as CSSProperties}>
       <div data-slot="template-section"><NavbarMega brand={'facet'} menus={menus} links={['Showcase', 'Pricing']} cta={'Get started'} /></div>
       <div data-slot="template-section" data-backdrop="low-poly-planet">
         <LowPolyPlanet speed={0.5} />

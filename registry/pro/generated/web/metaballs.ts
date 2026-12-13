@@ -1,8 +1,8 @@
 // Generated from registry/pro/metaballs/metaballs.spec.mjs: edit the spec, then run `pnpm generate`.
 // A WebGL background of liquid blobs that drift and merge; one follows the pointer and pulls the rest in.
-// <uv-metaballs>: set `colors` as properties, listen for  (the event's detail); children fill the content.
-import { createMetaballs } from '@uiverse/pro/metaballs'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-metaballs>: set `colors` as properties, listen for  (the event's detail); children fill the content.
+import { createMetaballs } from '@uispace/pro/metaballs'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 
 export class MetaballsElement extends HTMLElement {
 
@@ -65,6 +65,6 @@ export class MetaballsElement extends HTMLElement {
   }
 }
 
-export function defineMetaballs(tag = 'uv-metaballs') {
+export function defineMetaballs(tag = 'us-metaballs') {
   if (!customElements.get(tag)) customElements.define(tag, MetaballsElement)
 }

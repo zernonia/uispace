@@ -2,7 +2,7 @@
 // Overlapping avatars that fan out on hover, with a count for the rest.
 import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
 import type { JSX } from '@solidjs/web'
-import { createAvatarStack, type Avatar } from '@uiverse/core/avatar-stack'
+import { createAvatarStack, type Avatar } from '@uispace/core/avatar-stack'
 
 export interface AvatarStackProps {
   items: Avatar[]

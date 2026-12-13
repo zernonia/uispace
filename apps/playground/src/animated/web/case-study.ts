@@ -6,10 +6,10 @@ import { caseMetrics } from '../items'
 export function mount(root: HTMLElement) {
   defineCaseStudy()
 
-  const el = document.createElement('uv-case-study') as CaseStudyElement
+  const el = document.createElement('us-case-study') as CaseStudyElement
   const apply = () => {
     el.company = 'Northwind'
-    el.quote = 'We rebuilt our onboarding with uiverse in a sprint. The motion is what people mention first, and it shipped to our React app and our Vue admin from the same code.'
+    el.quote = 'We rebuilt our onboarding with uispace in a sprint. The motion is what people mention first, and it shipped to our React app and our Vue admin from the same code.'
     el.author = 'Ada Lovelace'
     el.byline = 'Head of Product, Northwind'
     el.metrics = caseMetrics

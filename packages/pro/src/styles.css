@@ -1,5 +1,5 @@
-/* uiverse Pro: the shapes of the WebGL components. Layered with the theme (@layer uiverse). */
-@layer uiverse {
+/* uispace Pro: the shapes of the WebGL components. Layered with the theme (@layer uispace). */
+@layer uispace {
 
   :is([data-slot="particle-text-canvas"], [data-slot="globe-canvas"]) {
     display: block;

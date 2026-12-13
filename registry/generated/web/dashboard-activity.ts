@@ -1,8 +1,8 @@
 // Generated from registry/dashboard-activity/dashboard-activity.spec.mjs: edit the spec, then run `pnpm generate`.
 // A live activity feed: while Live is on, new events slide in at the top and the counters tick up; pausing holds it still.
-// <uv-dashboard-activity>: set `heading`, `items`, `incoming`, `interval` as properties, listen for  (the event's detail).
-import { createDashboardActivity, type Activity } from '@uiverse/core/blocks/dashboard-activity'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-dashboard-activity>: set `heading`, `items`, `incoming`, `interval` as properties, listen for  (the event's detail).
+import { createDashboardActivity, type Activity } from '@uispace/core/blocks/dashboard-activity'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 
 export class DashboardActivityElement extends HTMLElement {
 
@@ -183,6 +183,6 @@ export class DashboardActivityElement extends HTMLElement {
   }
 }
 
-export function defineDashboardActivity(tag = 'uv-dashboard-activity') {
+export function defineDashboardActivity(tag = 'us-dashboard-activity') {
   if (!customElements.get(tag)) customElements.define(tag, DashboardActivityElement)
 }

@@ -1,8 +1,8 @@
 // Generated from registry/ripple/ripple.spec.mjs: edit the spec, then run `pnpm generate`.
 // Wrap a button: each press sends a ripple out from the point you pressed.
-// <uv-ripple>: set  as properties, listen for  (the event's detail); children fill the content.
-import { createRipple } from '@uiverse/core/ripple'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-ripple>: set  as properties, listen for  (the event's detail); children fill the content.
+import { createRipple } from '@uispace/core/ripple'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 
 export class RippleElement extends HTMLElement {
 
@@ -54,6 +54,6 @@ export class RippleElement extends HTMLElement {
   }
 }
 
-export function defineRipple(tag = 'uv-ripple') {
+export function defineRipple(tag = 'us-ripple') {
   if (!customElements.get(tag)) customElements.define(tag, RippleElement)
 }

@@ -4,7 +4,7 @@
    Times are multiples of --s (1s; 3s under reduced motion: slower, never still, since a loader
    has to show that something is happening). Colours: --ink (the text colour), --mid, --soft,
    and --accent (the theme's primary). Shared keyframes read their amounts from custom properties. */
-@layer uiverse {
+@layer uispace {
   [data-slot="loader"] {
     --loader-u: 4px;
     --s: 1s;
@@ -519,9 +519,9 @@
     & > i:nth-child(2) { height: 3em; }
     & > i:nth-child(3) { grid-column: 1 / -1; }
     & > i:nth-child(4) { grid-column: 1 / -1; width: 80%; } }
-  [data-loader="mac-terminal"] { color: var(--ink); font: 500 calc(var(--loader-u) * 3.5)/1 var(--uv-font-mono, ui-monospace, monospace); white-space: pre;
+  [data-loader="mac-terminal"] { color: var(--ink); font: 500 calc(var(--loader-u) * 3.5)/1 var(--us-font-mono, ui-monospace, monospace); white-space: pre;
     & > i::after { content: ""; display: inline-block; width: 0.55em; height: 1.1em; margin-inline-start: 0.4em; vertical-align: -0.2em; background: currentColor; animation: l-blink var(--s) infinite steps(1); } }
-  [data-loader="terminal-loader"] { flex-direction: column; align-items: flex-start; justify-content: flex-end; gap: 0.4em; width: 16em; height: 6.4em; padding: 1.2em; border-radius: 0.6em; background: #18181b; color: #f4f4f5; font: calc(var(--loader-u) * 2.5)/1 var(--uv-font-mono, ui-monospace, monospace);
+  [data-loader="terminal-loader"] { flex-direction: column; align-items: flex-start; justify-content: flex-end; gap: 0.4em; width: 16em; height: 6.4em; padding: 1.2em; border-radius: 0.6em; background: #18181b; color: #f4f4f5; font: calc(var(--loader-u) * 2.5)/1 var(--us-font-mono, ui-monospace, monospace);
     & > i:nth-child(1) { color: #71717a; &::before { content: "$\00a0\00a0"; } }
     & > i:nth-child(2) { display: flex; align-items: center; &::before { content: ">"; color: #34d399; } &::after { content: ""; width: 0.6em; height: 1em; margin-inline-start: 0.8em; background: currentColor; animation: l-blink calc(var(--s) * 0.8) infinite steps(1); } } }
 

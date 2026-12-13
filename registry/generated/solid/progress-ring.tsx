@@ -2,7 +2,7 @@
 // A circular meter whose arc springs to the value while the number counts along.
 import { createEffect, createSignal, onSettled } from 'solid-js'
 import type { JSX } from '@solidjs/web'
-import { createProgressRing } from '@uiverse/core/progress-ring'
+import { createProgressRing } from '@uispace/core/progress-ring'
 
 export interface ProgressRingProps {
   value: number

@@ -2,7 +2,7 @@
 // Interfering sine fields in the theme colours; the pointer adds its own wave source.
 import { createEffect, createSignal, onSettled } from 'solid-js'
 import type { JSX } from '@solidjs/web'
-import { createPlasma } from '@uiverse/pro/plasma'
+import { createPlasma } from '@uispace/pro/plasma'
 
 export interface PlasmaProps {
   colors?: string[]

@@ -1,8 +1,8 @@
 // Generated from registry/pro/ringed-planet/ringed-planet.spec.mjs: edit the spec, then run `pnpm generate`.
 // A banded gas giant with a wide ring of dust and ice; the pointer tilts the view and holding spins the rings faster.
-// <uv-ringed-planet>: set `colors`, `speed` as properties, listen for  (the event's detail); children fill the content.
-import { createRingedPlanet } from '@uiverse/pro/ringed-planet'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-ringed-planet>: set `colors`, `speed` as properties, listen for  (the event's detail); children fill the content.
+import { createRingedPlanet } from '@uispace/pro/ringed-planet'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 
 export class RingedPlanetElement extends HTMLElement {
 
@@ -73,6 +73,6 @@ export class RingedPlanetElement extends HTMLElement {
   }
 }
 
-export function defineRingedPlanet(tag = 'uv-ringed-planet') {
+export function defineRingedPlanet(tag = 'us-ringed-planet') {
   if (!customElements.get(tag)) customElements.define(tag, RingedPlanetElement)
 }

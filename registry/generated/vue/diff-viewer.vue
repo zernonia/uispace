@@ -2,7 +2,7 @@
 // Generated from registry/diff-viewer/diff-viewer.spec.mjs: edit the spec, then run `pnpm generate`.
 // A code diff in one column or side by side: removed and added lines in red and green, long unchanged runs folded into a bar that opens in place.
 import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
-import { createDiffViewer } from '@uiverse/core/diff-viewer'
+import { createDiffViewer } from '@uispace/core/diff-viewer'
 
 const props = defineProps<{ original: string; changed: string; file?: string; mode?: 'unified' | 'split'; context?: number }>()
 

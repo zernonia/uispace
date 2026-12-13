@@ -1,21 +1,21 @@
-import { Navbar } from './components/uiverse/navbar'
-import { HeroSplit } from './components/uiverse/hero-split'
-import { LogosCycle } from './components/uiverse/logos-cycle'
-import { StatsCards } from './components/uiverse/stats-cards'
-import { FeaturesBento } from './components/uiverse/features-bento'
-import { CaseStudy } from './components/uiverse/case-study'
-import { PricingSlider } from './components/uiverse/pricing-slider'
-import { FaqSplit } from './components/uiverse/faq-split'
-import { CtaEmail } from './components/uiverse/cta-email'
-import { FooterColumns } from './components/uiverse/footer-columns'
-import { Silk } from './components/uiverse/silk'
-import { FlowLines } from './components/uiverse/flow-lines'
+import { Navbar } from './components/uispace/navbar'
+import { HeroSplit } from './components/uispace/hero-split'
+import { LogosCycle } from './components/uispace/logos-cycle'
+import { StatsCards } from './components/uispace/stats-cards'
+import { FeaturesBento } from './components/uispace/features-bento'
+import { CaseStudy } from './components/uispace/case-study'
+import { PricingSlider } from './components/uispace/pricing-slider'
+import { FaqSplit } from './components/uispace/faq-split'
+import { CtaEmail } from './components/uispace/cta-email'
+import { FooterColumns } from './components/uispace/footer-columns'
+import { Silk } from './components/uispace/silk'
+import { FlowLines } from './components/uispace/flow-lines'
 import { cards, clients, faqs, footer, included, nav, points, results, tiles, volume, theme } from './content'
 
 // Fintech platform: Ledgerline, payouts for marketplaces: a teal page with a split hero on drifting silk, live volume cards, a bento, a customer story that counts its results, usage pricing and a sign-up over flowing lines.
 export function FintechPage() {
   return (
-    <main data-template="fintech" data-uv-scheme="dark" data-template-look="guides" style={theme}>
+    <main data-template="fintech" data-us-scheme="dark" data-template-look="guides" style={theme}>
       <div data-slot="template-section"><Navbar brand={'Ledgerline'} links={nav} value={'product'} cta={'Get API keys'} /></div>
       <div data-slot="template-section" data-backdrop="silk">
         <Silk speed={0.5} />

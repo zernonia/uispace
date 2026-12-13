@@ -3,13 +3,13 @@
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { createDashboardUptime, type Service, type ChartDatum, type StatusKind } from '@uiverse/core/blocks/dashboard-uptime'
+import { createDashboardUptime, type Service, type ChartDatum, type StatusKind } from '@uispace/core/blocks/dashboard-uptime'
 import { Status } from './status'
 import { UptimeBars } from './uptime-bars'
 import { LineChart } from './line-chart'
 
 @Component({
-  selector: 'uv-dashboard-uptime',
+  selector: 'us-dashboard-uptime',
   imports: [NgTemplateOutlet, Status, UptimeBars, LineChart],
   host: { style: 'display: contents' },
   template: `
@@ -21,7 +21,7 @@ import { LineChart } from './line-chart'
         </header>
       }
       <div data-slot="dashboard-uptime-top">
-        <uv-status [status]="state().status" [label]="state().label"></uv-status>
+        <us-status [status]="state().status" [label]="state().label"></us-status>
         <dl data-slot="block-figures">
           @for (f of state().figures; track f.id) {
             <div><dt>{{ f.label }}</dt><dd>{{ f.value }}</dd></div>
@@ -29,10 +29,10 @@ import { LineChart } from './line-chart'
         </dl>
       </div>
       <div data-slot="dashboard-uptime-grid">
-        <uv-uptime-bars [services]="state().services"></uv-uptime-bars>
+        <us-uptime-bars [services]="state().services"></us-uptime-bars>
         <article data-slot="block-panel" data-panel="latency">
           <header data-slot="block-panel-head"><h3>Response time (ms)</h3></header>
-          <uv-line-chart [data]="state().latency"></uv-line-chart>
+          <us-line-chart [data]="state().latency"></us-line-chart>
         </article>
       </div>
     </section>

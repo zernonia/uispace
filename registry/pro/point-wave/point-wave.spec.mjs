@@ -4,7 +4,7 @@ export default defineComponent({
   name: 'PointWave',
   slug: 'point-wave',
   description: 'A sea of glowing points rolling in waves; a swell rises under the pointer and each click drops a spreading ring.',
-  controller: { create: 'createPointWave', from: '@uiverse/pro/point-wave', types: [] },
+  controller: { create: 'createPointWave', from: '@uispace/pro/point-wave', types: [] },
   props: [
     // Up to three CSS colours; default the theme's primary and two partners.
     { name: 'colors', type: 'string[]', sync: 'setColors', optional: true },

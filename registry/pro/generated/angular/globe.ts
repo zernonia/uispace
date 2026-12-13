@@ -3,10 +3,10 @@
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { createGlobe } from '@uiverse/pro/globe'
+import { createGlobe } from '@uispace/pro/globe'
 
 @Component({
-  selector: 'uv-globe',
+  selector: 'us-globe',
   imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `

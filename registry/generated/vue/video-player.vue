@@ -2,7 +2,7 @@
 // Generated from registry/video-player/video-player.spec.mjs: edit the spec, then run `pnpm generate`.
 // A video player with its own controls: a big play button that shrinks away, a scrubber to click or drag, time, mute and full screen.
 import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
-import { createVideoPlayer } from '@uiverse/core/video-player'
+import { createVideoPlayer } from '@uispace/core/video-player'
 
 const props = defineProps<{ src?: string; poster?: string; caption?: string; captions?: string; captionsLang?: string; duration?: number }>()
 const emit = defineEmits<{ playChange: [event: { playing: boolean }] }>()

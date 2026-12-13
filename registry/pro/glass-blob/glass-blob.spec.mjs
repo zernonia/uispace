@@ -4,7 +4,7 @@ export default defineComponent({
   name: 'GlassBlob',
   slug: 'glass-blob',
   description: 'A liquid glass blob in iridescent colours; it swells toward the pointer and churns while held.',
-  controller: { create: 'createGlassBlob', from: '@uiverse/pro/glass-blob', types: [] },
+  controller: { create: 'createGlassBlob', from: '@uispace/pro/glass-blob', types: [] },
   props: [
     // Up to three CSS colours; default the theme's primary and two partners.
     { name: 'colors', type: 'string[]', sync: 'setColors', optional: true },

@@ -2,7 +2,7 @@
 // Generated from registry/flow-lines/flow-lines.spec.mjs: edit the spec, then run `pnpm generate`.
 // Fine streaks combed along a slowly turning current; the pointer stirs a vortex into the flow.
 import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
-import { createFlowLines } from '@uiverse/scenes/flow-lines'
+import { createFlowLines } from '@uispace/scenes/flow-lines'
 
 const props = defineProps<{ colors?: string[]; speed?: number }>()
 defineSlots<{ default?(props: {  }): unknown }>()

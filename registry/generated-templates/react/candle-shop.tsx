@@ -1,18 +1,18 @@
 import type { CSSProperties } from 'react'
-import { Navbar } from './components/uiverse/navbar'
-import { HeroCentered } from './components/uiverse/hero-centered'
-import { ProductGrid } from './components/uiverse/product-grid'
-import { FeaturesAlternating } from './components/uiverse/features-alternating'
-import { ReviewsSummary } from './components/uiverse/reviews-summary'
-import { FooterNewsletter } from './components/uiverse/footer-newsletter'
-import { Flames } from './components/uiverse-pro/flames'
-import { Lanterns } from './components/uiverse/lanterns'
+import { Navbar } from './components/uispace/navbar'
+import { HeroCentered } from './components/uispace/hero-centered'
+import { ProductGrid } from './components/uispace/product-grid'
+import { FeaturesAlternating } from './components/uispace/features-alternating'
+import { ReviewsSummary } from './components/uispace/reviews-summary'
+import { FooterNewsletter } from './components/uispace/footer-newsletter'
+import { Flames } from './components/uispace-pro/flames'
+import { Lanterns } from './components/uispace/lanterns'
 import { candles, footer, nav, reviews, story, theme } from './content'
 
 // Candle shop: Hearth, hand-poured candles: a warm dark page that opens on real flames, a shop grid, the story of the wax and the refills, reviews and a footer under drifting lanterns.
 export function CandleShopPage() {
   return (
-    <main data-template="candle-shop" data-uv-scheme="dark" style={theme as CSSProperties}>
+    <main data-template="candle-shop" data-us-scheme="dark" style={theme as CSSProperties}>
       <div data-slot="template-section"><Navbar brand={'Hearth'} links={nav} value={'shop'} cta={'Shop candles'} /></div>
       <div data-slot="template-section" data-backdrop="flames">
         <Flames speed={0.7} />

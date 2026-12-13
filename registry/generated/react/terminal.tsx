@@ -2,7 +2,7 @@
 // Generated from registry/terminal/terminal.spec.mjs: edit the spec, then run `pnpm generate`.
 // A terminal window that types out commands and prints their output line by line, with a blinking cursor.
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
-import { createTerminal, type TerminalLine } from '@uiverse/core/terminal'
+import { createTerminal, type TerminalLine } from '@uispace/core/terminal'
 
 export interface TerminalProps {
   lines: TerminalLine[]

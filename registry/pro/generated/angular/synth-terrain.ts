@@ -1,12 +1,12 @@
 // Generated from registry/pro/synth-terrain/synth-terrain.spec.mjs: edit the spec, then run `pnpm generate`.
 // An endless wireframe landscape rolling toward a striped sun; the pointer steers, holding speeds up.
-// Content: children of <uv-synth-terrain>
+// Content: children of <us-synth-terrain>
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { createSynthTerrain } from '@uiverse/pro/synth-terrain'
+import { createSynthTerrain } from '@uispace/pro/synth-terrain'
 
 @Component({
-  selector: 'uv-synth-terrain',
+  selector: 'us-synth-terrain',
   imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `

@@ -6,7 +6,7 @@ import { members } from '../items'
 export function mount(root: HTMLElement) {
   defineMemberList()
 
-  const el = document.createElement('uv-member-list') as MemberListElement
+  const el = document.createElement('us-member-list') as MemberListElement
   const apply = () => {
     el.members = members
   }

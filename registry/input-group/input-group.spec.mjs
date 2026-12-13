@@ -4,7 +4,7 @@ export default defineComponent({
   name: 'InputGroup',
   slug: 'input-group',
   description: 'A text field with addons inside its border: an icon, a prefix like https://, a unit or a button.',
-  controller: { create: 'createInputGroup', from: '@uiverse/core/input-group', types: [] },
+  controller: { create: 'createInputGroup', from: '@uispace/core/input-group', types: [] },
   props: [
     { name: 'value', type: 'string', sync: 'setValue', optional: true },
     { name: 'placeholder', type: 'string', sync: 'setPlaceholder', optional: true },
@@ -20,7 +20,7 @@ export default defineComponent({
   ]),
   demo: { scene: { class: 'scene-field', before: '<small class="scene-eyebrow">Your site address</small>', after: '<p class="scene-hint">Lowercase letters, numbers and dashes. You can add your own domain later.</p>' },
     props: { placeholder: "'my-site'" },
-    slots: { prefix: '<span>https://</span>', suffix: '<span>.uiverse.dev</span>' },
+    slots: { prefix: '<span>https://</span>', suffix: '<span>.uispace.dev</span>' },
     events: { valueChange: '`Address: ${e.value}`' },
   },
 })

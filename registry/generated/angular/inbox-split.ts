@@ -3,10 +3,10 @@
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { createInboxSplit, type Mail } from '@uiverse/core/blocks/inbox-split'
+import { createInboxSplit, type Mail } from '@uispace/core/blocks/inbox-split'
 
 @Component({
-  selector: 'uv-inbox-split',
+  selector: 'us-inbox-split',
   imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `

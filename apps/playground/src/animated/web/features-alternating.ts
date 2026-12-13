@@ -5,7 +5,7 @@ import { featureRows } from '../items'
 export function mount(root: HTMLElement) {
   defineFeaturesAlternating()
 
-  const el = document.createElement('uv-features-alternating') as FeaturesAlternatingElement
+  const el = document.createElement('us-features-alternating') as FeaturesAlternatingElement
   const apply = () => {
     el.heading = 'Built for the details'
     el.items = featureRows

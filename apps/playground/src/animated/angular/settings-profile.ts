@@ -8,7 +8,7 @@ import { profile } from '../items'
   selector: 'demo-settings-profile',
   imports: [SettingsProfile],
   template: `
-    <uv-settings-profile [profile]="profile" (save)="onSave($event)"></uv-settings-profile>
+    <us-settings-profile [profile]="profile" (save)="onSave($event)"></us-settings-profile>
   `,
 })
 export class Example {

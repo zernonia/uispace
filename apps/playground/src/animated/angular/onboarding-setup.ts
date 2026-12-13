@@ -8,7 +8,7 @@ import { onboarding } from '../items'
   selector: 'demo-onboarding-setup',
   imports: [OnboardingSetup],
   template: `
-    <uv-onboarding-setup [heading]="'Welcome aboard'" [subheading]="'A few steps and you are set.'" [tasks]="onboarding" (complete)="onComplete($event)"></uv-onboarding-setup>
+    <us-onboarding-setup [heading]="'Welcome aboard'" [subheading]="'A few steps and you are set.'" [tasks]="onboarding" (complete)="onComplete($event)"></us-onboarding-setup>
   `,
 })
 export class Example {

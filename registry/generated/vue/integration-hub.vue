@@ -2,7 +2,7 @@
 // Generated from registry/integration-hub/integration-hub.spec.mjs: edit the spec, then run `pnpm generate`.
 // An integration hub: switch integrations on and beams draw from them into your app.
 import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
-import { createIntegrationHub, type Integration, type BeamNode } from '@uiverse/core/blocks/integration-hub'
+import { createIntegrationHub, type Integration, type BeamNode } from '@uispace/core/blocks/integration-hub'
 import AnimatedBeam from './animated-beam.vue'
 
 const props = defineProps<{ heading?: string; subheading?: string; integrations: Integration[]; hub?: string; outputs?: BeamNode[] }>()

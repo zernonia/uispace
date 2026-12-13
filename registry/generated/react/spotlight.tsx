@@ -2,7 +2,7 @@
 // Generated from registry/spotlight/spotlight.spec.mjs: edit the spec, then run `pnpm generate`.
 // A grid of cards a soft light follows across, lighting borders and surfaces as it passes.
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
-import { createSpotlight, type SpotlightItem } from '@uiverse/core/spotlight'
+import { createSpotlight, type SpotlightItem } from '@uispace/core/spotlight'
 
 export interface SpotlightProps {
   items: SpotlightItem[]

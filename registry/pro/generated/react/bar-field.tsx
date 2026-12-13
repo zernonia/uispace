@@ -2,7 +2,7 @@
 // Generated from registry/pro/bar-field/bar-field.spec.mjs: edit the spec, then run `pnpm generate`.
 // A city of glowing bars rising and falling in waves; bars swell under the pointer, holding makes them jump.
 import { useEffect, useRef, useState, type ReactNode } from 'react'
-import { createBarField } from '@uiverse/pro/bar-field'
+import { createBarField } from '@uispace/pro/bar-field'
 
 export interface BarFieldProps {
   colors?: string[]

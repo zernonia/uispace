@@ -2,7 +2,7 @@
   // Generated from registry/dashboard-orders/dashboard-orders.spec.mjs: edit the spec, then run `pnpm generate`.
   // Recent orders: status tabs with counts, sortable totals and dates, and rows that open in place to show what was bought, with a refund.
   import { onMount, untrack } from 'svelte'
-  import { createDashboardOrders, type Order } from '@uiverse/core/blocks/dashboard-orders'
+  import { createDashboardOrders, type Order } from '@uispace/core/blocks/dashboard-orders'
 
   let { heading, orders, currency, onrefund }: {
     heading?: string

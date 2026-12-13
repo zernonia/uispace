@@ -7,7 +7,7 @@ import { useLog } from '../../components/angular/log'
   selector: 'demo-angle-slider',
   imports: [AngleSlider],
   template: `
-    <uv-angle-slider [value]="45" [step]="1" (valueChange)="onValueChange($event)"></uv-angle-slider>
+    <us-angle-slider [value]="45" [step]="1" (valueChange)="onValueChange($event)"></us-angle-slider>
   `,
 })
 export class Example {

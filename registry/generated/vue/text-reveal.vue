@@ -2,7 +2,7 @@
 // Generated from registry/text-reveal/text-reveal.spec.mjs: edit the spec, then run `pnpm generate`.
 // Text that rises into place word by word (or letter by letter) when it scrolls into view, and again when it changes.
 import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
-import { createTextReveal } from '@uiverse/core/text-reveal'
+import { createTextReveal } from '@uispace/core/text-reveal'
 
 const props = defineProps<{ text: string; by?: 'word' | 'letter' }>()
 

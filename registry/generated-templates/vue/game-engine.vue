@@ -1,20 +1,20 @@
 <script setup lang="ts">
 // Game engine: Facet, a small fast 3D engine for the web: a low-poly planet turning behind a terminal hero, why it is different, integrations, the showcase, plans and a banner in spinning voxel letters.
-import NavbarMega from './components/uiverse/navbar-mega.vue'
-import HeroTerminal from './components/uiverse/hero-terminal.vue'
-import FeaturesList from './components/uiverse/features-list.vue'
-import IntegrationsGrid from './components/uiverse/integrations-grid.vue'
-import BlogFeatured from './components/uiverse/blog-featured.vue'
-import PricingToggle from './components/uiverse/pricing-toggle.vue'
-import CtaBanner from './components/uiverse/cta-banner.vue'
-import FooterColumns from './components/uiverse/footer-columns.vue'
-import LowPolyPlanet from './components/uiverse-pro/low-poly-planet.vue'
-import VoxelText from './components/uiverse-pro/voxel-text.vue'
+import NavbarMega from './components/uispace/navbar-mega.vue'
+import HeroTerminal from './components/uispace/hero-terminal.vue'
+import FeaturesList from './components/uispace/features-list.vue'
+import IntegrationsGrid from './components/uispace/integrations-grid.vue'
+import BlogFeatured from './components/uispace/blog-featured.vue'
+import PricingToggle from './components/uispace/pricing-toggle.vue'
+import CtaBanner from './components/uispace/cta-banner.vue'
+import FooterColumns from './components/uispace/footer-columns.vue'
+import LowPolyPlanet from './components/uispace-pro/low-poly-planet.vue'
+import VoxelText from './components/uispace-pro/voxel-text.vue'
 import { footer, integrations, menus, plans, reasons, showcase, theme } from './content'
 </script>
 
 <template>
-  <main data-template="game-engine" data-uv-scheme="dark" data-template-look="guides" :style="theme">
+  <main data-template="game-engine" data-us-scheme="dark" data-template-look="guides" :style="theme">
     <div data-slot="template-section"><NavbarMega :brand="'facet'" :menus="menus" :links="['Showcase', 'Pricing']" :cta="'Get started'" /></div>
     <div data-slot="template-section" data-backdrop="low-poly-planet">
       <LowPolyPlanet :speed="0.5" />

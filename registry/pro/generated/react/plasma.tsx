@@ -2,7 +2,7 @@
 // Generated from registry/pro/plasma/plasma.spec.mjs: edit the spec, then run `pnpm generate`.
 // Interfering sine fields in the theme colours; the pointer adds its own wave source.
 import { useEffect, useRef, useState, type ReactNode } from 'react'
-import { createPlasma } from '@uiverse/pro/plasma'
+import { createPlasma } from '@uispace/pro/plasma'
 
 export interface PlasmaProps {
   colors?: string[]

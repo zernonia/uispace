@@ -114,20 +114,20 @@ export interface DarkSource extends Source<DarkState> {
 }
 
 export interface DarkOptions {
-  /** Where `data-uv-scheme` goes. Defaults to `<html>`; the theme's tokens follow it. */
+  /** Where `data-us-scheme` goes. Defaults to `<html>`; the theme's tokens follow it. */
   target?: Target
-  /** The key the choice is saved under, in localStorage. Defaults to `uv-scheme`; `false` saves nothing. */
+  /** The key the choice is saved under, in localStorage. Defaults to `us-scheme`; `false` saves nothing. */
   storageKey?: string | false
   /** The choice before anything is saved. Defaults to `system`. */
   defaultScheme?: Scheme
 }
 
 /**
- * Light or dark for uiverse's theme: sets `data-uv-scheme` (removed for `system`, where the
+ * Light or dark for uispace's theme: sets `data-us-scheme` (removed for `system`, where the
  * tokens follow `prefers-color-scheme` on their own), saves the choice, and follows the OS.
  */
 export function createDark(options: DarkOptions = {}): DarkSource {
-  const { storageKey = 'uv-scheme', defaultScheme = 'system' } = options
+  const { storageKey = 'us-scheme', defaultScheme = 'system' } = options
   const saved = storageKey ? createStoredValue<Scheme>(storageKey, defaultScheme, { serialize: String, deserialize: (r) => r as Scheme }) : undefined
   let scheme: Scheme = defaultScheme
   const os = () => inBrowser && matchMedia('(prefers-color-scheme: dark)').matches
@@ -135,8 +135,8 @@ export function createDark(options: DarkOptions = {}): DarkSource {
   const apply = () => {
     const el = resolve(options.target) ?? (inBrowser ? document.documentElement : undefined)
     if (!el) return
-    if (scheme === 'system') el.removeAttribute('data-uv-scheme')
-    else el.setAttribute('data-uv-scheme', scheme)
+    if (scheme === 'system') el.removeAttribute('data-us-scheme')
+    else el.setAttribute('data-us-scheme', scheme)
   }
   const src = createSource<DarkState>({ scheme: defaultScheme, dark: defaultScheme === 'dark' }, ({ set }) => {
     const mq = matchMedia('(prefers-color-scheme: dark)')

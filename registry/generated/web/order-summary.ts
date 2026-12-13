@@ -1,8 +1,8 @@
 // Generated from registry/order-summary/order-summary.spec.mjs: edit the spec, then run `pnpm generate`.
 // An order summary whose totals follow the quantities as they step up and down; lines can be removed, a promo code takes its discount off, and shipping turns free past a threshold.
-// <uv-order-summary>: set `lines`, `currency`, `freeOver`, `shipping`, `codes` as properties, listen for "checkout" (the event's detail).
-import { createOrderSummary, type OrderLine } from '@uiverse/core/order-summary'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-order-summary>: set `lines`, `currency`, `freeOver`, `shipping`, `codes` as properties, listen for "checkout" (the event's detail).
+import { createOrderSummary, type OrderLine } from '@uispace/core/order-summary'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 
 export class OrderSummaryElement extends HTMLElement {
 
@@ -306,6 +306,6 @@ export class OrderSummaryElement extends HTMLElement {
   }
 }
 
-export function defineOrderSummary(tag = 'uv-order-summary') {
+export function defineOrderSummary(tag = 'us-order-summary') {
   if (!customElements.get(tag)) customElements.define(tag, OrderSummaryElement)
 }

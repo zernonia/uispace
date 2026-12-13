@@ -1,8 +1,8 @@
 // Generated from registry/pricing-toggle/pricing-toggle.spec.mjs: edit the spec, then run `pnpm generate`.
 // Pricing plans with a monthly / yearly switch: the pill slides, prices count to their new amounts and the featured plan stands forward.
-// <uv-pricing-toggle>: set `title`, `subtitle`, `plans`, `yearly`, `currency` as properties, listen for "select" (the event's detail).
-import { createPricingToggle, type Plan } from '@uiverse/core/blocks/pricing-toggle'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-pricing-toggle>: set `title`, `subtitle`, `plans`, `yearly`, `currency` as properties, listen for "select" (the event's detail).
+import { createPricingToggle, type Plan } from '@uispace/core/blocks/pricing-toggle'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 
 export class PricingToggleElement extends HTMLElement {
 
@@ -199,6 +199,6 @@ export class PricingToggleElement extends HTMLElement {
   }
 }
 
-export function definePricingToggle(tag = 'uv-pricing-toggle') {
+export function definePricingToggle(tag = 'us-pricing-toggle') {
   if (!customElements.get(tag)) customElements.define(tag, PricingToggleElement)
 }

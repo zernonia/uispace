@@ -1,18 +1,18 @@
 {
-  "name": "@uiverse/web",
+  "name": "@uispace/web",
   "version": "0.1.0",
-  "description": "uiverse adapter for Web Components (no framework).",
+  "description": "uispace adapter for Web Components (no framework).",
   "license": "MIT",
   "author": "zernonia",
-  "homepage": "https://uiverse.zernonia.workers.dev",
+  "homepage": "https://uispace.dev",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/zernonia/uiverse.git",
+    "url": "git+https://github.com/zernonia/uispace.git",
     "directory": "packages/web"
   },
-  "bugs": "https://github.com/zernonia/uiverse/issues",
+  "bugs": "https://github.com/zernonia/uispace/issues",
   "keywords": [
-    "uiverse",
+    "uispace",
     "ui-sdk",
     "components",
     "motion",
@@ -45,7 +45,7 @@
     "typecheck": "tsc -p tsconfig.json"
   },
   "dependencies": {
-    "@uiverse/core": "workspace:*"
+    "@uispace/core": "workspace:*"
   },
   "peerDependencies": {},
   "devDependencies": {},

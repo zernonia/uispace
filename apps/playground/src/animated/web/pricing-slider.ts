@@ -6,7 +6,7 @@ import { priceStops, sliderFeatures } from '../items'
 export function mount(root: HTMLElement) {
   definePricingSlider()
 
-  const el = document.createElement('uv-pricing-slider') as PricingSliderElement
+  const el = document.createElement('us-pricing-slider') as PricingSliderElement
   const apply = () => {
     el.title = 'Pay for what you use'
     el.subtitle = 'Every feature on every plan. The price follows your traffic.'

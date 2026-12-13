@@ -2,7 +2,7 @@
   // Generated from registry/notification-center/notification-center.spec.mjs: edit the spec, then run `pnpm generate`.
   // A notification centre: All and Unread tabs with counts, the list (open marks read, dismiss removes), Mark all read, and preferences.
   import { onMount, untrack } from 'svelte'
-  import { createNotificationCenter, type Notice, type SettingsGroup } from '@uiverse/core/blocks/notification-center'
+  import { createNotificationCenter, type Notice, type SettingsGroup } from '@uispace/core/blocks/notification-center'
   import PillTabs from './pill-tabs.svelte'
   import NotificationList from './notification-list.svelte'
   import SettingsList from './settings-list.svelte'

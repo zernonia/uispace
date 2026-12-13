@@ -2,7 +2,7 @@
 // Generated from registry/magnetic/magnetic.spec.mjs: edit the spec, then run `pnpm generate`.
 // Whatever you put inside leans toward a nearby pointer and springs back when it leaves.
 import { useEffect, useRef, useState, type ReactNode } from 'react'
-import { createMagnetic } from '@uiverse/core/magnetic'
+import { createMagnetic } from '@uispace/core/magnetic'
 
 export interface MagneticProps {
   strength?: number

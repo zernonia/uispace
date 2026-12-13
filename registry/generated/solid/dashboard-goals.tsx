@@ -2,7 +2,7 @@
 // Goals as rings that fill to how far along each is, and an overall score on a gauge.
 import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
 import type { JSX } from '@solidjs/web'
-import { createDashboardGoals, type GoalItem, type GaugeZone } from '@uiverse/core/blocks/dashboard-goals'
+import { createDashboardGoals, type GoalItem, type GaugeZone } from '@uispace/core/blocks/dashboard-goals'
 import { GaugeChart } from './gauge-chart'
 import { ProgressRing } from './progress-ring'
 

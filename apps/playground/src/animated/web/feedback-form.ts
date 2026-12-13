@@ -6,7 +6,7 @@ import { feedbackTopics } from '../items'
 export function mount(root: HTMLElement) {
   defineFeedbackForm()
 
-  const el = document.createElement('uv-feedback-form') as FeedbackFormElement
+  const el = document.createElement('us-feedback-form') as FeedbackFormElement
   const apply = () => {
     el.heading = 'How are we doing?'
     el.subheading = 'Thirty seconds, tops.'

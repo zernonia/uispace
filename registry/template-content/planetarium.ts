@@ -1,5 +1,5 @@
 // Orrery: a city planetarium. Replace the shows, the exhibits and the memberships.
-import type { EventItem } from '@uiverse/core/blocks/events-list'
+import type { EventItem } from '@uispace/core/blocks/events-list'
 
 export const nav = [{ id: 'shows', label: 'Shows' }, { id: 'visit', label: 'Visit' }, { id: 'members', label: 'Members' }]
 

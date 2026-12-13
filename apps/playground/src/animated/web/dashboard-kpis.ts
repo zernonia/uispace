@@ -5,7 +5,7 @@ import { kpis } from '../items'
 export function mount(root: HTMLElement) {
   defineDashboardKpis()
 
-  const el = document.createElement('uv-dashboard-kpis') as DashboardKpisElement
+  const el = document.createElement('us-dashboard-kpis') as DashboardKpisElement
   const apply = () => {
     el.items = kpis
   }

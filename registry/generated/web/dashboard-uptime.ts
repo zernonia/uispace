@@ -1,8 +1,8 @@
 // Generated from registry/dashboard-uptime/dashboard-uptime.spec.mjs: edit the spec, then run `pnpm generate`.
 // Uptime at a glance: the overall status and figures, bars per service and a response-time chart.
-// <uv-dashboard-uptime>: set `heading`, `subheading`, `services`, `latency`, `status`, `label` as properties, listen for  (the event's detail).
-import { createDashboardUptime, type Service, type ChartDatum, type StatusKind } from '@uiverse/core/blocks/dashboard-uptime'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-dashboard-uptime>: set `heading`, `subheading`, `services`, `latency`, `status`, `label` as properties, listen for  (the event's detail).
+import { createDashboardUptime, type Service, type ChartDatum, type StatusKind } from '@uispace/core/blocks/dashboard-uptime'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 import { defineStatus } from './status'
 import { defineUptimeBars } from './uptime-bars'
 import { defineLineChart } from './line-chart'
@@ -96,7 +96,7 @@ export class DashboardUptimeElement extends HTMLElement {
     n0.append(n1)
     const n7 = document.createElement('div')
     n7.setAttribute('data-slot', "dashboard-uptime-top")
-    const n8 = document.createElement('uv-status') as any
+    const n8 = document.createElement('us-status') as any
     n7.append(n8)
     const n9 = document.createElement('dl')
     n9.setAttribute('data-slot', "block-figures")
@@ -124,7 +124,7 @@ export class DashboardUptimeElement extends HTMLElement {
     n0.append(n7)
     const n16 = document.createElement('div')
     n16.setAttribute('data-slot', "dashboard-uptime-grid")
-    const n17 = document.createElement('uv-uptime-bars') as any
+    const n17 = document.createElement('us-uptime-bars') as any
     n16.append(n17)
     const n18 = document.createElement('article')
     n18.setAttribute('data-slot', "block-panel")
@@ -136,7 +136,7 @@ export class DashboardUptimeElement extends HTMLElement {
     n20.append(n21)
     n19.append(n20)
     n18.append(n19)
-    const n22 = document.createElement('uv-line-chart') as any
+    const n22 = document.createElement('us-line-chart') as any
     n18.append(n22)
     n16.append(n18)
     n0.append(n16)
@@ -163,6 +163,6 @@ export class DashboardUptimeElement extends HTMLElement {
   }
 }
 
-export function defineDashboardUptime(tag = 'uv-dashboard-uptime') {
+export function defineDashboardUptime(tag = 'us-dashboard-uptime') {
   if (!customElements.get(tag)) customElements.define(tag, DashboardUptimeElement)
 }

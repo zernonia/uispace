@@ -5,7 +5,7 @@ export default defineComponent({
   slug: 'reviews-summary',
   block: 'Testimonials',
   description: 'Product reviews: the average and a bar per star count that grow in and filter the reviews when chosen, each review with a Helpful count.',
-  controller: { create: 'createReviewsSummary', from: '@uiverse/core/blocks/reviews-summary', types: ['Review'] },
+  controller: { create: 'createReviewsSummary', from: '@uispace/core/blocks/reviews-summary', types: ['Review'] },
   props: [
     { name: 'heading', type: 'string', sync: 'setHeading', optional: true },
     { name: 'reviews', type: 'Review[]', sync: 'setReviews' },

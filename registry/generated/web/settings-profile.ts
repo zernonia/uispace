@@ -1,8 +1,8 @@
 // Generated from registry/settings-profile/settings-profile.spec.mjs: edit the spec, then run `pnpm generate`.
 // A profile form: any edit brings up a bar from the bottom with Reset and Save, saving flashes a tick, and the avatar’s colour comes from swatches.
-// <uv-settings-profile>: set `profile`, `hues` as properties, listen for "save" (the event's detail).
-import { createSettingsProfile, type Profile } from '@uiverse/core/blocks/settings-profile'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-settings-profile>: set `profile`, `hues` as properties, listen for "save" (the event's detail).
+import { createSettingsProfile, type Profile } from '@uispace/core/blocks/settings-profile'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 
 export class SettingsProfileElement extends HTMLElement {
 
@@ -221,6 +221,6 @@ export class SettingsProfileElement extends HTMLElement {
   }
 }
 
-export function defineSettingsProfile(tag = 'uv-settings-profile') {
+export function defineSettingsProfile(tag = 'us-settings-profile') {
   if (!customElements.get(tag)) customElements.define(tag, SettingsProfileElement)
 }

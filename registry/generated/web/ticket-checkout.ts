@@ -1,8 +1,8 @@
 // Generated from registry/ticket-checkout/ticket-checkout.spec.mjs: edit the spec, then run `pnpm generate`.
 // Ticket checkout: the card fills in as you type and turns over for the security code; paying swaps it for your ticket.
-// <uv-ticket-checkout>: set `heading`, `subheading`, `event`, `date`, `venue`, `price`, `currency`, `seat` as properties, listen for "pay" (the event's detail).
-import { createTicketCheckout } from '@uiverse/core/blocks/ticket-checkout'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-ticket-checkout>: set `heading`, `subheading`, `event`, `date`, `venue`, `price`, `currency`, `seat` as properties, listen for "pay" (the event's detail).
+import { createTicketCheckout } from '@uispace/core/blocks/ticket-checkout'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 import { defineEventTicket } from './event-ticket'
 import { defineCreditCard } from './credit-card'
 
@@ -213,7 +213,7 @@ export class TicketCheckoutElement extends HTMLElement {
     n40.setAttribute('aria-live', "polite")
     const n41 = document.createComment('if')
     const n41show = toggle(n41, () => {
-      const n42 = document.createElement('uv-event-ticket') as any
+      const n42 = document.createElement('us-event-ticket') as any
       return { nodes: [n42], update: () => {
         if (n42.event !== (state.event)) n42.event = state.event
         if (n42.date !== (state.date)) n42.date = state.date
@@ -223,7 +223,7 @@ export class TicketCheckoutElement extends HTMLElement {
         if (n42.code !== (state.code)) n42.code = state.code
       } }
     }, () => {
-      const n43 = document.createElement('uv-credit-card') as any
+      const n43 = document.createElement('us-credit-card') as any
       return { nodes: [n43], update: () => {
         if (n43.number !== (state.number)) n43.number = state.number
         if (n43.name !== (state.name)) n43.name = state.name
@@ -265,6 +265,6 @@ export class TicketCheckoutElement extends HTMLElement {
   }
 }
 
-export function defineTicketCheckout(tag = 'uv-ticket-checkout') {
+export function defineTicketCheckout(tag = 'us-ticket-checkout') {
   if (!customElements.get(tag)) customElements.define(tag, TicketCheckoutElement)
 }

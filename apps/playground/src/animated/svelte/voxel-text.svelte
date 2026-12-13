@@ -5,4 +5,4 @@
 
 </script>
 
-<VoxelText text={'uiverse'} />
+<VoxelText text={'uispace'} />

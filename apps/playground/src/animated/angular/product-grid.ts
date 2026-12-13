@@ -8,7 +8,7 @@ import { shopItems } from '../items'
   selector: 'demo-product-grid',
   imports: [ProductGrid],
   template: `
-    <uv-product-grid [heading]="'New this season'" [subheading]="'Made for long days outside.'" [items]="shopItems" (add)="onAdd($event)"></uv-product-grid>
+    <us-product-grid [heading]="'New this season'" [subheading]="'Made for long days outside.'" [items]="shopItems" (add)="onAdd($event)"></us-product-grid>
   `,
 })
 export class Example {

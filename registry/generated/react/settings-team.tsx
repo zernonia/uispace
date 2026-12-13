@@ -2,7 +2,7 @@
 // Generated from registry/settings-team/settings-team.spec.mjs: edit the spec, then run `pnpm generate`.
 // Team settings: invite people (they join the list at once), change roles, remove people, and see the seats used.
 import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties } from 'react'
-import { createSettingsTeam, type Member } from '@uiverse/core/blocks/settings-team'
+import { createSettingsTeam, type Member } from '@uispace/core/blocks/settings-team'
 import { AvatarStack } from './avatar-stack'
 import { InviteForm } from './invite-form'
 import { MemberList } from './member-list'

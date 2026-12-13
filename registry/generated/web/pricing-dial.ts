@@ -1,8 +1,8 @@
 // Generated from registry/pricing-dial/pricing-dial.spec.mjs: edit the spec, then run `pnpm generate`.
 // Pricing on a dial: turn it to set the seats, flip monthly or yearly, and the price counts to the total.
-// <uv-pricing-dial>: set `heading`, `subheading`, `perSeat`, `maxSeats`, `discount`, `currency` as properties, listen for "change" (the event's detail).
-import { createPricingDial } from '@uiverse/core/blocks/pricing-dial'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-pricing-dial>: set `heading`, `subheading`, `perSeat`, `maxSeats`, `discount`, `currency` as properties, listen for "change" (the event's detail).
+import { createPricingDial } from '@uispace/core/blocks/pricing-dial'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 import { defineAngleSlider } from './angle-slider'
 import { defineToggleGroup } from './toggle-group'
 import { defineNumberTicker } from './number-ticker'
@@ -99,7 +99,7 @@ export class PricingDialElement extends HTMLElement {
     n7.setAttribute('data-slot', "pricing-dial-card")
     const n8 = document.createElement('div')
     n8.setAttribute('data-slot', "pricing-dial-knob")
-    const n9 = document.createElement('uv-angle-slider') as any
+    const n9 = document.createElement('us-angle-slider') as any
     n9.addEventListener('valuechange', (ev: Event) => { const $event = (ev as CustomEvent).detail; controller.dial($event.value) })
     n8.append(n9)
     const n10 = document.createElement('b')
@@ -110,11 +110,11 @@ export class PricingDialElement extends HTMLElement {
     n7.append(n8)
     const n12 = document.createElement('div')
     n12.setAttribute('data-slot', "pricing-dial-price")
-    const n13 = document.createElement('uv-toggle-group') as any
+    const n13 = document.createElement('us-toggle-group') as any
     n13.addEventListener('valuechange', (ev: Event) => { const $event = (ev as CustomEvent).detail; controller.billing($event.value) })
     n12.append(n13)
     const n14 = document.createElement('p')
-    const n15 = document.createElement('uv-number-ticker') as any
+    const n15 = document.createElement('us-number-ticker') as any
     n14.append(n15)
     const n16 = document.createElement('small')
     const n17 = document.createTextNode("/month")
@@ -165,6 +165,6 @@ export class PricingDialElement extends HTMLElement {
   }
 }
 
-export function definePricingDial(tag = 'uv-pricing-dial') {
+export function definePricingDial(tag = 'us-pricing-dial') {
   if (!customElements.get(tag)) customElements.define(tag, PricingDialElement)
 }

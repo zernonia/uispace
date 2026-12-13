@@ -8,7 +8,7 @@
 </script>
 
 <div class="demo-scene scene-field">
-  <small class="scene-eyebrow">Install</small><b>Add uiverse to a React app</b>
-  <Clipboard value={'pnpm add @uiverse/react'} oncopied={(e) => log(`Copied “${e.value}”`)} />
+  <small class="scene-eyebrow">Install</small><b>Add uispace to a React app</b>
+  <Clipboard value={'pnpm add @uispace/react'} oncopied={(e) => log(`Copied “${e.value}”`)} />
   <p class="scene-hint">Then import the theme once in your entry file.</p>
 </div>

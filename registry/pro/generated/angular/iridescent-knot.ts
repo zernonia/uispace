@@ -1,12 +1,12 @@
 // Generated from registry/pro/iridescent-knot/iridescent-knot.spec.mjs: edit the spec, then run `pnpm generate`.
 // A torus knot in thin-film colours, like oil on chrome; the pointer tilts it and holding winds it up.
-// Content: children of <uv-iridescent-knot>
+// Content: children of <us-iridescent-knot>
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { createIridescentKnot } from '@uiverse/pro/iridescent-knot'
+import { createIridescentKnot } from '@uispace/pro/iridescent-knot'
 
 @Component({
-  selector: 'uv-iridescent-knot',
+  selector: 'us-iridescent-knot',
   imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `

@@ -5,7 +5,7 @@ export default defineComponent({
   slug: 'features-alternating',
   block: 'Features',
   description: 'Features in rows that swap sides, words on one side and a chart on the other, each row sliding in from its own side.',
-  controller: { create: 'createFeaturesAlternating', from: '@uiverse/core/blocks/features-alternating', types: ['FeatureRow'] },
+  controller: { create: 'createFeaturesAlternating', from: '@uispace/core/blocks/features-alternating', types: ['FeatureRow'] },
   props: [
     { name: 'heading', type: 'string', sync: 'setHeading', optional: true },
     { name: 'items', type: 'FeatureRow[]', sync: 'setItems' },

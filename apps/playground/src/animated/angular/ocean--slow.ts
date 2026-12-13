@@ -6,7 +6,7 @@ import { Ocean } from '@registry-pro/angular/ocean'
   selector: 'demo-ocean--slow',
   imports: [Ocean],
   template: `
-    <uv-ocean [speed]="0.3"><strong class="pro-label">Hold for a storm</strong></uv-ocean>
+    <us-ocean [speed]="0.3"><strong class="pro-label">Hold for a storm</strong></us-ocean>
   `,
 })
 export class Example {

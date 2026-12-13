@@ -1,8 +1,8 @@
 // Generated from registry/pricing-compare/pricing-compare.spec.mjs: edit the spec, then run `pnpm generate`.
 // A plan comparison table: plans across the top, features down the side, ticks and values in the cells; the column under the pointer lights up.
-// <uv-pricing-compare>: set `title`, `plans`, `rows` as properties, listen for  (the event's detail).
-import { createPricingCompare, type CompareRow } from '@uiverse/core/blocks/pricing-compare'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-pricing-compare>: set `title`, `plans`, `rows` as properties, listen for  (the event's detail).
+import { createPricingCompare, type CompareRow } from '@uispace/core/blocks/pricing-compare'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 
 export class PricingCompareElement extends HTMLElement {
 
@@ -176,6 +176,6 @@ export class PricingCompareElement extends HTMLElement {
   }
 }
 
-export function definePricingCompare(tag = 'uv-pricing-compare') {
+export function definePricingCompare(tag = 'us-pricing-compare') {
   if (!customElements.get(tag)) customElements.define(tag, PricingCompareElement)
 }

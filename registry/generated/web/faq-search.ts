@@ -1,8 +1,8 @@
 // Generated from registry/faq-search/faq-search.spec.mjs: edit the spec, then run `pnpm generate`.
 // Questions with a search field: typing filters them and marks the words that matched; answers ease open and shut.
-// <uv-faq-search>: set `title`, `subtitle`, `items`, `placeholder` as properties, listen for  (the event's detail).
-import { createFaqSearch, type FaqEntry } from '@uiverse/core/blocks/faq-search'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-faq-search>: set `title`, `subtitle`, `items`, `placeholder` as properties, listen for  (the event's detail).
+import { createFaqSearch, type FaqEntry } from '@uispace/core/blocks/faq-search'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 
 export class FaqSearchElement extends HTMLElement {
 
@@ -226,6 +226,6 @@ export class FaqSearchElement extends HTMLElement {
   }
 }
 
-export function defineFaqSearch(tag = 'uv-faq-search') {
+export function defineFaqSearch(tag = 'us-faq-search') {
   if (!customElements.get(tag)) customElements.define(tag, FaqSearchElement)
 }

@@ -9,7 +9,7 @@ export default defineComponent({
   slug: 'support-chat',
   block: 'Support',
   description: 'Support chat: who is online, the conversation, and quick replies that send themselves.',
-  controller: { create: 'createSupportChat', from: '@uiverse/core/blocks/support-chat', types: ['ChatMessage', 'Avatar'] },
+  controller: { create: 'createSupportChat', from: '@uispace/core/blocks/support-chat', types: ['ChatMessage', 'Avatar'] },
   props: [
     { name: 'heading', type: 'string', sync: 'setHeading', optional: true },
     { name: 'subheading', type: 'string', sync: 'setSubheading', optional: true },

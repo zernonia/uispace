@@ -3,10 +3,10 @@
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { createIntegrationsGrid, type Integration } from '@uiverse/core/blocks/integrations-grid'
+import { createIntegrationsGrid, type Integration } from '@uispace/core/blocks/integrations-grid'
 
 @Component({
-  selector: 'uv-integrations-grid',
+  selector: 'us-integrations-grid',
   imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `

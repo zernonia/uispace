@@ -3,10 +3,10 @@
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { createPricingSingle } from '@uiverse/core/blocks/pricing-single'
+import { createPricingSingle } from '@uispace/core/blocks/pricing-single'
 
 @Component({
-  selector: 'uv-pricing-single',
+  selector: 'us-pricing-single',
   imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `

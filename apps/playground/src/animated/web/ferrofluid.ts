@@ -4,7 +4,7 @@ import { defineFerrofluid, type FerrofluidElement } from '@registry-pro/web/ferr
 export function mount(root: HTMLElement) {
   defineFerrofluid()
 
-  const el = document.createElement('uv-ferrofluid') as FerrofluidElement
+  const el = document.createElement('us-ferrofluid') as FerrofluidElement
   el.innerHTML = "<strong class=\"pro-label\">Bring the magnet</strong>"
   const apply = () => {
     // no props

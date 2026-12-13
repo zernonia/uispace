@@ -2,7 +2,7 @@
 // A node editor like React Flow: pan and zoom an infinite canvas, drag and box-select nodes, drag from a handle to connect them, with bezier, step and straight edges, a minimap and controls.
 import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
 import type { JSX } from '@solidjs/web'
-import { createFlowCanvas, type FlowNode, type FlowEdge } from '@uiverse/core/flow-canvas'
+import { createFlowCanvas, type FlowNode, type FlowEdge } from '@uispace/core/flow-canvas'
 
 export interface FlowCanvasProps {
   nodes: FlowNode[]

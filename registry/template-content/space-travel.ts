@@ -1,6 +1,6 @@
 // Orbital: tickets to space. Replace the brand, the copy and the numbers.
-import type { EventItem } from '@uiverse/core/blocks/events-list'
-import type { MegaMenu } from '@uiverse/core/blocks/navbar-mega'
+import type { EventItem } from '@uispace/core/blocks/events-list'
+import type { MegaMenu } from '@uispace/core/blocks/navbar-mega'
 
 export const menus: MegaMenu[] = [
   { id: 'trips', label: 'Trips', items: [

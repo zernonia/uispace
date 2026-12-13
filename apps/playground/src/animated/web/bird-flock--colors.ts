@@ -4,7 +4,7 @@ import { defineBirdFlock, type BirdFlockElement } from '@registry-pro/web/bird-f
 export function mount(root: HTMLElement) {
   defineBirdFlock()
 
-  const el = document.createElement('uv-bird-flock') as BirdFlockElement
+  const el = document.createElement('us-bird-flock') as BirdFlockElement
   el.innerHTML = "<strong class=\"pro-label\">Lead the flock</strong>"
   const apply = () => {
     el.colors = ['#22d3ee', '#a78bfa', '#f472b6']

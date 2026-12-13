@@ -9,7 +9,7 @@ export default defineComponent({
   slug: 'uptime-monitor',
   block: 'Maps',
   description: 'A status map of edge locations, each pin coloured by its health, beside a list of every location with its latency and uptime; choosing one on the map or in the list opens it in both, with its last 90 days.',
-  controller: { create: 'createUptimeMonitor', from: '@uiverse/core/blocks/uptime-monitor', types: ['EdgeRegion', 'EdgeHealth', 'Day'] },
+  controller: { create: 'createUptimeMonitor', from: '@uispace/core/blocks/uptime-monitor', types: ['EdgeRegion', 'EdgeHealth', 'Day'] },
   props: [
     { name: 'heading', type: 'string', sync: 'setHeading', optional: true },
     { name: 'subheading', type: 'string', sync: 'setSubheading', optional: true },

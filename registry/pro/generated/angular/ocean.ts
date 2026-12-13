@@ -1,12 +1,12 @@
 // Generated from registry/pro/ocean/ocean.spec.mjs: edit the spec, then run `pnpm generate`.
 // Open water at dusk with long swells and foam under a low sun; the pointer moves the sun, holding whips up the sea.
-// Content: children of <uv-ocean>
+// Content: children of <us-ocean>
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { createOcean } from '@uiverse/pro/ocean'
+import { createOcean } from '@uispace/pro/ocean'
 
 @Component({
-  selector: 'uv-ocean',
+  selector: 'us-ocean',
   imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `

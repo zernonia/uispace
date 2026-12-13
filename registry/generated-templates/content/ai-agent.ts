@@ -1,10 +1,10 @@
 // Lumen: an AI research agent. Replace the brand, the copy and the numbers.
-import type { ScrollFeature } from '@uiverse/core/blocks/features-scroll'
-import type { CompareRow } from '@uiverse/core/blocks/features-compare'
-import type { MegaMenu } from '@uiverse/core/blocks/navbar-mega'
-import type { FooterColumn } from '@uiverse/core/blocks/footer-newsletter'
-import type { Platform } from '@uiverse/core/blocks/cta-download'
-import type { BentoTile } from '@uiverse/core/blocks/features-bento'
+import type { ScrollFeature } from '@uispace/core/blocks/features-scroll'
+import type { CompareRow } from '@uispace/core/blocks/features-compare'
+import type { MegaMenu } from '@uispace/core/blocks/navbar-mega'
+import type { FooterColumn } from '@uispace/core/blocks/footer-newsletter'
+import type { Platform } from '@uispace/core/blocks/cta-download'
+import type { BentoTile } from '@uispace/core/blocks/features-bento'
 
 export const menus: MegaMenu[] = [
   { id: 'product', label: 'Product', items: [
@@ -83,8 +83,8 @@ export const theme: Record<string, string> = {
   "--ui-primary-foreground": "light-dark(oklch(0.99 0.01 285), oklch(0.2 0.05 285))",
   "--ui-ring": "light-dark(oklch(0.52 0.179 285 / 0.24), oklch(0.8 0.179 285 / 0.3))",
   "--ui-ring-border": "light-dark(oklch(0.52 0.179 285 / 0.7), oklch(0.8 0.179 285 / 0.8))",
-  "--uv-chart-1": "var(--ui-primary)",
-  "--uv-focus": "var(--ui-primary)",
+  "--us-chart-1": "var(--ui-primary)",
+  "--us-focus": "var(--ui-primary)",
   "--ui-radius": "14px"
 }
-export const themeStyle = "--ui-primary: light-dark(oklch(0.52 0.179 285), oklch(0.8 0.179 285)); --ui-primary-foreground: light-dark(oklch(0.99 0.01 285), oklch(0.2 0.05 285)); --ui-ring: light-dark(oklch(0.52 0.179 285 / 0.24), oklch(0.8 0.179 285 / 0.3)); --ui-ring-border: light-dark(oklch(0.52 0.179 285 / 0.7), oklch(0.8 0.179 285 / 0.8)); --uv-chart-1: var(--ui-primary); --uv-focus: var(--ui-primary); --ui-radius: 14px"
+export const themeStyle = "--ui-primary: light-dark(oklch(0.52 0.179 285), oklch(0.8 0.179 285)); --ui-primary-foreground: light-dark(oklch(0.99 0.01 285), oklch(0.2 0.05 285)); --ui-ring: light-dark(oklch(0.52 0.179 285 / 0.24), oklch(0.8 0.179 285 / 0.3)); --ui-ring-border: light-dark(oklch(0.52 0.179 285 / 0.7), oklch(0.8 0.179 285 / 0.8)); --us-chart-1: var(--ui-primary); --us-focus: var(--ui-primary); --ui-radius: 14px"

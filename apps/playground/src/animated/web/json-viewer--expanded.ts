@@ -5,7 +5,7 @@ import { jsonSample } from '../items'
 export function mount(root: HTMLElement) {
   defineJsonViewer()
 
-  const el = document.createElement('uv-json-viewer') as JsonViewerElement
+  const el = document.createElement('us-json-viewer') as JsonViewerElement
   const apply = () => {
     el.data = jsonSample
     el.expand = 5

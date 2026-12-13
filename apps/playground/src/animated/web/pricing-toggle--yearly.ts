@@ -6,7 +6,7 @@ import { plans } from '../items'
 export function mount(root: HTMLElement) {
   definePricingToggle()
 
-  const el = document.createElement('uv-pricing-toggle') as PricingToggleElement
+  const el = document.createElement('us-pricing-toggle') as PricingToggleElement
   const apply = () => {
     el.title = 'Simple pricing'
     el.subtitle = 'Start free. Upgrade when your team grows.'

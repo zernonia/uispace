@@ -2,7 +2,7 @@
 // Fine streaks combed along a slowly turning current; the pointer stirs a vortex into the flow.
 import { createEffect, createSignal, onSettled } from 'solid-js'
 import type { JSX } from '@solidjs/web'
-import { createFlowLines } from '@uiverse/scenes/flow-lines'
+import { createFlowLines } from '@uispace/scenes/flow-lines'
 
 export interface FlowLinesProps {
   colors?: string[]

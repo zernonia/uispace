@@ -3,10 +3,10 @@
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { createToaster, type ToastStore } from '@uiverse/core/toaster'
+import { createToaster, type ToastStore } from '@uispace/core/toaster'
 
 @Component({
-  selector: 'uv-toaster',
+  selector: 'us-toaster',
   imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `

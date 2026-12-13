@@ -1,8 +1,8 @@
 // Generated from registry/sparkline/sparkline.spec.mjs: edit the spec, then run `pnpm generate`.
 // A word-sized trend line for tables and stat cards: it draws itself in, ends on a dot that breathes, and colours itself by direction.
-// <uv-sparkline>: set `data`, `label`, `tone`, `format` as properties, listen for  (the event's detail).
-import { createSparkline } from '@uiverse/core/sparkline'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-sparkline>: set `data`, `label`, `tone`, `format` as properties, listen for  (the event's detail).
+import { createSparkline } from '@uispace/core/sparkline'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 
 export class SparklineElement extends HTMLElement {
 
@@ -93,6 +93,6 @@ export class SparklineElement extends HTMLElement {
   }
 }
 
-export function defineSparkline(tag = 'uv-sparkline') {
+export function defineSparkline(tag = 'us-sparkline') {
   if (!customElements.get(tag)) customElements.define(tag, SparklineElement)
 }

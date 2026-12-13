@@ -2,7 +2,7 @@
 // Generated from registry/settings-team/settings-team.spec.mjs: edit the spec, then run `pnpm generate`.
 // Team settings: invite people (they join the list at once), change roles, remove people, and see the seats used.
 import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
-import { createSettingsTeam, type Member } from '@uiverse/core/blocks/settings-team'
+import { createSettingsTeam, type Member } from '@uispace/core/blocks/settings-team'
 import AvatarStack from './avatar-stack.vue'
 import InviteForm from './invite-form.vue'
 import MemberList from './member-list.vue'

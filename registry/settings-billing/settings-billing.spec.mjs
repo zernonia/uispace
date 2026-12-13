@@ -5,7 +5,7 @@ export default defineComponent({
   slug: 'settings-billing',
   block: 'Settings',
   description: 'Billing settings: the current plan with a switcher whose highlight slides across the plans, the card on file, and invoices to download.',
-  controller: { create: 'createSettingsBilling', from: '@uiverse/core/blocks/settings-billing', types: ['BillingPlan', 'Invoice'] },
+  controller: { create: 'createSettingsBilling', from: '@uispace/core/blocks/settings-billing', types: ['BillingPlan', 'Invoice'] },
   props: [
     { name: 'plans', type: 'BillingPlan[]', sync: 'setPlans' },
     { name: 'plan', type: 'string', sync: 'setPlan' },

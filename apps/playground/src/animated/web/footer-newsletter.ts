@@ -6,9 +6,9 @@ import { newsletterColumns } from '../items'
 export function mount(root: HTMLElement) {
   defineFooterNewsletter()
 
-  const el = document.createElement('uv-footer-newsletter') as FooterNewsletterElement
+  const el = document.createElement('us-footer-newsletter') as FooterNewsletterElement
   const apply = () => {
-    el.brand = 'uiverse'
+    el.brand = 'uispace'
     el.tagline = 'Motion-first components for every framework.'
     el.columns = newsletterColumns
     el.note = 'Made in Kuala Lumpur'

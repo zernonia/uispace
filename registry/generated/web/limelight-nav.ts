@@ -1,8 +1,8 @@
 // Generated from registry/limelight-nav/limelight-nav.spec.mjs: edit the spec, then run `pnpm generate`.
 // A bar of icon tabs with a lamp over the active one; the lamp and its cone of light glide to whichever you pick.
-// <uv-limelight-nav>: set `items`, `value` as properties, listen for "valuechange" (the event's detail).
-import { createLimelightNav, type LimelightItem } from '@uiverse/core/limelight-nav'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-limelight-nav>: set `items`, `value` as properties, listen for "valuechange" (the event's detail).
+import { createLimelightNav, type LimelightItem } from '@uispace/core/limelight-nav'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 
 export class LimelightNavElement extends HTMLElement {
 
@@ -83,6 +83,6 @@ export class LimelightNavElement extends HTMLElement {
   }
 }
 
-export function defineLimelightNav(tag = 'uv-limelight-nav') {
+export function defineLimelightNav(tag = 'us-limelight-nav') {
   if (!customElements.get(tag)) customElements.define(tag, LimelightNavElement)
 }

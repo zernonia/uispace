@@ -5,6 +5,6 @@ import { terminalLines } from '../items'
 
 export function Example() {
   return (
-    <Terminal lines={terminalLines} heading={'zsh — uiverse'} />
+    <Terminal lines={terminalLines} heading={'zsh — uispace'} />
   )
 }

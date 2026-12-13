@@ -6,7 +6,7 @@ import { previewPages } from '../items'
 export function mount(root: HTMLElement) {
   defineSitePreview()
 
-  const el = document.createElement('uv-site-preview') as SitePreviewElement
+  const el = document.createElement('us-site-preview') as SitePreviewElement
   const apply = () => {
     el.heading = 'Your site, live'
     el.subheading = 'Click a tab.'

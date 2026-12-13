@@ -3,10 +3,10 @@
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { createCoverflow, type CoverflowItem } from '@uiverse/core/coverflow'
+import { createCoverflow, type CoverflowItem } from '@uispace/core/coverflow'
 
 @Component({
-  selector: 'uv-coverflow',
+  selector: 'us-coverflow',
   imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `

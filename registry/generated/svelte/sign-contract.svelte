@@ -2,7 +2,7 @@
   // Generated from registry/sign-contract/sign-contract.spec.mjs: edit the spec, then run `pnpm generate`.
   // Sign a contract: read the terms, sign the pad (Sign waits for a signature) and it is marked signed.
   import { onMount, untrack } from 'svelte'
-  import { createSignContract } from '@uiverse/core/blocks/sign-contract'
+  import { createSignContract } from '@uispace/core/blocks/sign-contract'
   import Status from './status.svelte'
   import Steps from './steps.svelte'
   import SignaturePad from './signature-pad.svelte'

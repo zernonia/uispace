@@ -1,8 +1,8 @@
 // Generated from registry/product-card/product-card.spec.mjs: edit the spec, then run `pnpm generate`.
 // A product card: choosing a colour slides the picture to it, sizes are chips, the heart pops when saved, and Add to cart turns into a tick.
-// <uv-product-card>: set `name`, `price`, `compareAt`, `currency`, `colors`, `sizes`, `rating`, `reviews`, `badge` as properties, listen for "add" (the event's detail).
-import { createProductCard, type ProductColor } from '@uiverse/core/product-card'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-product-card>: set `name`, `price`, `compareAt`, `currency`, `colors`, `sizes`, `rating`, `reviews`, `badge` as properties, listen for "add" (the event's detail).
+import { createProductCard, type ProductColor } from '@uispace/core/product-card'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 
 export class ProductCardElement extends HTMLElement {
 
@@ -287,6 +287,6 @@ export class ProductCardElement extends HTMLElement {
   }
 }
 
-export function defineProductCard(tag = 'uv-product-card') {
+export function defineProductCard(tag = 'us-product-card') {
   if (!customElements.get(tag)) customElements.define(tag, ProductCardElement)
 }

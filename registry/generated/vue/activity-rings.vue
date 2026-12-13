@@ -2,7 +2,7 @@
 // Generated from registry/activity-rings/activity-rings.spec.mjs: edit the spec, then run `pnpm generate`.
 // Activity rings for move, exercise and stand, a sparkline of each over the week, and the day to look at.
 import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
-import { createActivityRings, type RingDay } from '@uiverse/core/blocks/activity-rings'
+import { createActivityRings, type RingDay } from '@uispace/core/blocks/activity-rings'
 import PillTabs from './pill-tabs.vue'
 import RadialBarChart from './radial-bar-chart.vue'
 import Sparkline from './sparkline.vue'

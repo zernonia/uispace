@@ -1,10 +1,10 @@
 // Stride: running shoes. Replace the brand, the products and the prices.
-import type { MegaMenu } from '@uiverse/core/blocks/navbar-mega'
-import type { ShopItem } from '@uiverse/core/blocks/product-grid'
-import type { ProductShade, ProductInfo } from '@uiverse/core/blocks/product-detail'
-import type { Review } from '@uiverse/core/blocks/reviews-summary'
-import type { CheckoutLine, Delivery } from '@uiverse/core/blocks/checkout-summary'
-import type { FooterColumn } from '@uiverse/core/blocks/footer-newsletter'
+import type { MegaMenu } from '@uispace/core/blocks/navbar-mega'
+import type { ShopItem } from '@uispace/core/blocks/product-grid'
+import type { ProductShade, ProductInfo } from '@uispace/core/blocks/product-detail'
+import type { Review } from '@uispace/core/blocks/reviews-summary'
+import type { CheckoutLine, Delivery } from '@uispace/core/blocks/checkout-summary'
+import type { FooterColumn } from '@uispace/core/blocks/footer-newsletter'
 // Photos are from Unsplash (images.unsplash.com); swap in your own.
 const photo = (id: string, w: number, h: number) => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}&h=${h}&q=75`
 

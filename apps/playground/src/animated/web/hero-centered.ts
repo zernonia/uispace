@@ -5,7 +5,7 @@ import { log } from '../../components/web/log'
 export function mount(root: HTMLElement) {
   defineHeroCentered()
 
-  const el = document.createElement('uv-hero-centered') as HeroCenteredElement
+  const el = document.createElement('us-hero-centered') as HeroCenteredElement
   const apply = () => {
     el.badge = 'Page templates are here'
     el.title = 'Motion that feels native, in every framework'

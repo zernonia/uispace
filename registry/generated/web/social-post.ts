@@ -1,8 +1,8 @@
 // Generated from registry/social-post/social-post.spec.mjs: edit the spec, then run `pnpm generate`.
 // A social post: author, text and image, reactions, a link to copy, Follow, and the comments under it.
-// <uv-social-post>: set `heading`, `subheading`, `author`, `avatar`, `byline`, `time`, `text`, `image`, `reactions`, `comments`, `link` as properties, listen for "follow" (the event's detail).
-import { createSocialPost, type Reaction, type ThreadComment } from '@uiverse/core/blocks/social-post'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-social-post>: set `heading`, `subheading`, `author`, `avatar`, `byline`, `time`, `text`, `image`, `reactions`, `comments`, `link` as properties, listen for "follow" (the event's detail).
+import { createSocialPost, type Reaction, type ThreadComment } from '@uispace/core/blocks/social-post'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 import { defineReactionBar } from './reaction-bar'
 import { defineClipboard } from './clipboard'
 import { defineCommentThread } from './comment-thread'
@@ -194,9 +194,9 @@ export class SocialPostElement extends HTMLElement {
     }, undefined)
     n7.append(n24)
     const n26 = document.createElement('footer')
-    const n27 = document.createElement('uv-reaction-bar') as any
+    const n27 = document.createElement('us-reaction-bar') as any
     n26.append(n27)
-    const n28 = document.createElement('uv-clipboard') as any
+    const n28 = document.createElement('us-clipboard') as any
     n26.append(n28)
     n7.append(n26)
     const n29 = document.createElement('p')
@@ -204,7 +204,7 @@ export class SocialPostElement extends HTMLElement {
     const n30 = document.createTextNode('')
     n29.append(n30)
     n7.append(n29)
-    const n31 = document.createElement('uv-comment-thread') as any
+    const n31 = document.createElement('us-comment-thread') as any
     n7.append(n31)
     n0.append(n7)
     const update = () => {
@@ -238,6 +238,6 @@ export class SocialPostElement extends HTMLElement {
   }
 }
 
-export function defineSocialPost(tag = 'uv-social-post') {
+export function defineSocialPost(tag = 'us-social-post') {
   if (!customElements.get(tag)) customElements.define(tag, SocialPostElement)
 }

@@ -2,7 +2,7 @@
 // Generated from registry/browser-tabs/browser-tabs.spec.mjs: edit the spec, then run `pnpm generate`.
 // A browser’s tab strip: tabs squeeze in and out as they open and close, the active one joins the toolbar below, and the address follows it.
 import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
-import { createBrowserTabs, type BrowserTab } from '@uiverse/core/browser-tabs'
+import { createBrowserTabs, type BrowserTab } from '@uispace/core/browser-tabs'
 
 const props = defineProps<{ tabs: BrowserTab[] }>()
 const emit = defineEmits<{ select: [event: { id: string }] }>()

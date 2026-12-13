@@ -8,7 +8,7 @@ import { codeSample, terminalLines } from '../items'
   selector: 'demo-dev-playground',
   imports: [DevPlayground],
   template: `
-    <uv-dev-playground [heading]="'Try it'" [subheading]="'Edit nothing, press Run, watch it build.'" [code]="codeSample" [filename]="'Trips.tsx'" [output]="terminalLines" (run)="onRun($event)"></uv-dev-playground>
+    <us-dev-playground [heading]="'Try it'" [subheading]="'Edit nothing, press Run, watch it build.'" [code]="codeSample" [filename]="'Trips.tsx'" [output]="terminalLines" (run)="onRun($event)"></us-dev-playground>
   `,
 })
 export class Example {

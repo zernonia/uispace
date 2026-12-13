@@ -1,12 +1,12 @@
 // Generated from registry/device-frame/device-frame.spec.mjs: edit the spec, then run `pnpm generate`.
 // An iPhone, an Android phone or a browser window around whatever you put inside, for screenshots and live demos.
-// Content: children of <uv-device-frame>
+// Content: children of <us-device-frame>
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { createDeviceFrame, type Device } from '@uiverse/core/device-frame'
+import { createDeviceFrame, type Device } from '@uispace/core/device-frame'
 
 @Component({
-  selector: 'uv-device-frame',
+  selector: 'us-device-frame',
   imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `

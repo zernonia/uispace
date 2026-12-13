@@ -2,7 +2,7 @@
 // Generated from registry/pro/julia-fractal/julia-fractal.spec.mjs: edit the spec, then run `pnpm generate`.
 // An endlessly shifting Julia set; the pointer sets its constant and holding zooms in.
 import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
-import { createJuliaFractal } from '@uiverse/pro/julia-fractal'
+import { createJuliaFractal } from '@uispace/pro/julia-fractal'
 
 const props = defineProps<{ colors?: string[]; speed?: number }>()
 defineSlots<{ default?(props: {  }): unknown }>()

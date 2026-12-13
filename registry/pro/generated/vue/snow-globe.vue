@@ -2,7 +2,7 @@
 // Generated from registry/pro/snow-globe/snow-globe.spec.mjs: edit the spec, then run `pnpm generate`.
 // A glass globe around a tiny winter forest with snow drifting down; click to shake it and watch the snow settle.
 import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
-import { createSnowGlobe } from '@uiverse/pro/snow-globe'
+import { createSnowGlobe } from '@uispace/pro/snow-globe'
 
 const props = defineProps<{ colors?: string[]; speed?: number }>()
 defineSlots<{ default?(props: {  }): unknown }>()

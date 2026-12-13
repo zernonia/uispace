@@ -2,7 +2,7 @@
   // Generated from registry/announcement/announcement.spec.mjs: edit the spec, then run `pnpm generate`.
   // A pill that links to news ("New · Page templates are here →"), with a light running across it.
   import { onMount, untrack, type Snippet } from 'svelte'
-  import { createAnnouncement } from '@uiverse/core/announcement'
+  import { createAnnouncement } from '@uispace/core/announcement'
 
   let { href, tag, children }: {
     href?: string

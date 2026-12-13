@@ -9,7 +9,7 @@ export default defineComponent({
   slug: 'docs-navigator',
   block: 'Docs',
   description: 'Docs: the sidebar picks a page; the breadcrumb, title, text and last updated follow.',
-  controller: { create: 'createDocsNavigator', from: '@uiverse/core/blocks/docs-navigator', types: ['DocPage', 'SidebarGroup'] },
+  controller: { create: 'createDocsNavigator', from: '@uispace/core/blocks/docs-navigator', types: ['DocPage', 'SidebarGroup'] },
   props: [
     { name: 'heading', type: 'string', sync: 'setHeading', optional: true },
     { name: 'subheading', type: 'string', sync: 'setSubheading', optional: true },

@@ -4,7 +4,7 @@ import { defineVoxelWave, type VoxelWaveElement } from '@registry/web/voxel-wave
 export function mount(root: HTMLElement) {
   defineVoxelWave()
 
-  const el = document.createElement('uv-voxel-wave') as VoxelWaveElement
+  const el = document.createElement('us-voxel-wave') as VoxelWaveElement
   el.innerHTML = "<strong class=\"scene-label\">Make waves</strong>"
   const apply = () => {
     el.speed = 0.3

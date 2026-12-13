@@ -8,7 +8,7 @@ import { priceStops, sliderFeatures } from '../items'
   selector: 'demo-pricing-slider--euros',
   imports: [PricingSlider],
   template: `
-    <uv-pricing-slider [title]="'Pay for what you use'" [subtitle]="'Every feature on every plan. The price follows your traffic.'" [unit]="'monthly active users'" [stops]="priceStops" [features]="sliderFeatures" [currency]="'EUR'" (select)="onSelect($event)"></uv-pricing-slider>
+    <us-pricing-slider [title]="'Pay for what you use'" [subtitle]="'Every feature on every plan. The price follows your traffic.'" [unit]="'monthly active users'" [stops]="priceStops" [features]="sliderFeatures" [currency]="'EUR'" (select)="onSelect($event)"></us-pricing-slider>
   `,
 })
 export class Example {

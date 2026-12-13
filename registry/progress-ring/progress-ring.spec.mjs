@@ -4,7 +4,7 @@ export default defineComponent({
   name: 'ProgressRing',
   slug: 'progress-ring',
   description: 'A circular meter whose arc springs to the value while the number counts along.',
-  controller: { create: 'createProgressRing', from: '@uiverse/core/progress-ring', types: [] },
+  controller: { create: 'createProgressRing', from: '@uispace/core/progress-ring', types: [] },
   props: [
     { name: 'value', type: 'number', sync: 'setValue' },
     { name: 'max', type: 'number', sync: 'setMax', optional: true },

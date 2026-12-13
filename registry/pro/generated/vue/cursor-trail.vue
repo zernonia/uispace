@@ -2,7 +2,7 @@
 // Generated from registry/pro/cursor-trail/cursor-trail.spec.mjs: edit the spec, then run `pnpm generate`.
 // A glowing ribbon of light that follows the pointer and fades behind it.
 import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
-import { createCursorTrail } from '@uiverse/pro/cursor-trail'
+import { createCursorTrail } from '@uispace/pro/cursor-trail'
 
 const props = defineProps<{ color?: string }>()
 defineSlots<{ default?(props: {  }): unknown }>()

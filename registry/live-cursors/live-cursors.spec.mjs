@@ -4,7 +4,7 @@ export default defineComponent({
   name: 'LiveCursors',
   slug: 'live-cursors',
   description: 'Live cursors: teammates’ pointers drift over a shared canvas with their names, gliding on springs to wherever they look next; yours gets a label when you move in.',
-  controller: { create: 'createLiveCursors', from: '@uiverse/core/live-cursors', types: ['Peer'] },
+  controller: { create: 'createLiveCursors', from: '@uispace/core/live-cursors', types: ['Peer'] },
   props: [
     { name: 'peers', type: 'Peer[]', sync: 'setPeers' },
     { name: 'you', type: 'string', sync: 'setYou', optional: true },

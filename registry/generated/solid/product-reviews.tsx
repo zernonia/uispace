@@ -2,7 +2,7 @@
 // Product reviews: the rating summary (pick a row of stars to filter) beside the reviews.
 import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
 import type { JSX } from '@solidjs/web'
-import { createProductReviews, type ReviewItem } from '@uiverse/core/blocks/product-reviews'
+import { createProductReviews, type ReviewItem } from '@uispace/core/blocks/product-reviews'
 import { RatingSummary } from './rating-summary'
 
 export interface ProductReviewsProps {

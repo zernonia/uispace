@@ -8,7 +8,7 @@ import { todos } from '../items'
   selector: 'demo-focus-session',
   imports: [FocusSession],
   template: `
-    <uv-focus-session [heading]="'Deep work'" [subheading]="'One timer, one list.'" [tasks]="todos" [minutes]="25" (session)="onSession($event)"></uv-focus-session>
+    <us-focus-session [heading]="'Deep work'" [subheading]="'One timer, one list.'" [tasks]="todos" [minutes]="25" (session)="onSession($event)"></us-focus-session>
   `,
 })
 export class Example {

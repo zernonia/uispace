@@ -3,13 +3,13 @@
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { createReleaseChecklist, type Todo } from '@uiverse/core/blocks/release-checklist'
+import { createReleaseChecklist, type Todo } from '@uispace/core/blocks/release-checklist'
 import { ProgressRing } from './progress-ring'
 import { RelativeTime } from './relative-time'
 import { TodoCheck } from './todo-check'
 
 @Component({
-  selector: 'uv-release-checklist',
+  selector: 'us-release-checklist',
   imports: [NgTemplateOutlet, ProgressRing, RelativeTime, TodoCheck],
   host: { style: 'display: contents' },
   template: `
@@ -22,7 +22,7 @@ import { TodoCheck } from './todo-check'
       }
       <div data-slot="release-checklist-card" [attr.data-released]="state().released ? '' : undefined">
         <header>
-          <uv-progress-ring [value]="state().percent"></uv-progress-ring>
+          <us-progress-ring [value]="state().percent"></us-progress-ring>
           <div>
             <b>{{ state().version }}</b>
             <small>{{ state().doneText }}</small>
@@ -30,10 +30,10 @@ import { TodoCheck } from './todo-check'
           <small data-slot="release-checklist-last">
             {{ state().lastLabel }}
 
-            <uv-relative-time [date]="state().last"></uv-relative-time>
+            <us-relative-time [date]="state().last"></us-relative-time>
           </small>
         </header>
-        <uv-todo-check [items]="state().items" (toggle)="controller.toggle($event.item.id, $event.done)"></uv-todo-check>
+        <us-todo-check [items]="state().items" (toggle)="controller.toggle($event.item.id, $event.done)"></us-todo-check>
         <button type="button" data-slot="button" [disabled]="!state().ready" (click)="controller.release()">{{ state().buttonLabel }}</button>
       </div>
     </section>

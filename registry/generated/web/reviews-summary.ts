@@ -1,8 +1,8 @@
 // Generated from registry/reviews-summary/reviews-summary.spec.mjs: edit the spec, then run `pnpm generate`.
 // Product reviews: the average and a bar per star count that grow in and filter the reviews when chosen, each review with a Helpful count.
-// <uv-reviews-summary>: set `heading`, `reviews` as properties, listen for "helpful" (the event's detail).
-import { createReviewsSummary, type Review } from '@uiverse/core/blocks/reviews-summary'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-reviews-summary>: set `heading`, `reviews` as properties, listen for "helpful" (the event's detail).
+import { createReviewsSummary, type Review } from '@uispace/core/blocks/reviews-summary'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 
 export class ReviewsSummaryElement extends HTMLElement {
 
@@ -195,6 +195,6 @@ export class ReviewsSummaryElement extends HTMLElement {
   }
 }
 
-export function defineReviewsSummary(tag = 'uv-reviews-summary') {
+export function defineReviewsSummary(tag = 'us-reviews-summary') {
   if (!customElements.get(tag)) customElements.define(tag, ReviewsSummaryElement)
 }

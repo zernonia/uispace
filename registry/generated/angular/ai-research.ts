@@ -3,13 +3,13 @@
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { createAiResearch, type Source, type PromptModel } from '@uiverse/core/blocks/ai-research'
+import { createAiResearch, type Source, type PromptModel } from '@uispace/core/blocks/ai-research'
 import { PromptInput } from './prompt-input'
 import { Reasoning } from './reasoning'
 import { Sources } from './sources'
 
 @Component({
-  selector: 'uv-ai-research',
+  selector: 'us-ai-research',
   imports: [NgTemplateOutlet, PromptInput, Reasoning, Sources],
   host: { style: 'display: contents' },
   template: `
@@ -21,15 +21,15 @@ import { Sources } from './sources'
         </header>
       }
       <div data-slot="ai-research-body">
-        <uv-prompt-input [placeholder]="state().placeholder" [loading]="state().streaming" [models]="state().models" (send)="controller.ask($event.text)"></uv-prompt-input>
+        <us-prompt-input [placeholder]="state().placeholder" [loading]="state().streaming" [models]="state().models" (send)="controller.ask($event.text)"></us-prompt-input>
         @if (state().asked) {
           <div data-slot="ai-research-run">
             <p data-slot="ai-research-question">{{ state().question }}</p>
-            <uv-reasoning [text]="state().thought" [streaming]="state().streaming"></uv-reasoning>
+            <us-reasoning [text]="state().thought" [streaming]="state().streaming"></us-reasoning>
             @if (state().done) {
               <div data-slot="ai-research-answer" aria-live="polite">
                 <p>{{ state().answer }}</p>
-                <uv-sources [items]="state().sources"></uv-sources>
+                <us-sources [items]="state().sources"></us-sources>
               </div>
             }
           </div>

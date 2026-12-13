@@ -6,7 +6,7 @@ import { incidentSteps, incidentLines, incidentResponders, incidentUpdates } fro
 export function mount(root: HTMLElement) {
   defineDevIncident()
 
-  const el = document.createElement('uv-dev-incident') as DevIncidentElement
+  const el = document.createElement('us-dev-incident') as DevIncidentElement
   const apply = () => {
     el.heading = 'Incident'
     el.subheading = 'Investigating since 09:12.'

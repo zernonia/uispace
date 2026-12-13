@@ -1,8 +1,8 @@
 // Generated from registry/testimonials-carousel/testimonials-carousel.spec.mjs: edit the spec, then run `pnpm generate`.
 // One big quote at a time, sliding in from the side you are heading; it moves on by itself and pauses while you read.
-// <uv-testimonials-carousel>: set `heading`, `items`, `interval` as properties, listen for  (the event's detail).
-import { createTestimonialsCarousel, type Quote } from '@uiverse/core/blocks/testimonials-carousel'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-testimonials-carousel>: set `heading`, `items`, `interval` as properties, listen for  (the event's detail).
+import { createTestimonialsCarousel, type Quote } from '@uispace/core/blocks/testimonials-carousel'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 
 export class TestimonialsCarouselElement extends HTMLElement {
 
@@ -196,6 +196,6 @@ export class TestimonialsCarouselElement extends HTMLElement {
   }
 }
 
-export function defineTestimonialsCarousel(tag = 'uv-testimonials-carousel') {
+export function defineTestimonialsCarousel(tag = 'us-testimonials-carousel') {
   if (!customElements.get(tag)) customElements.define(tag, TestimonialsCarouselElement)
 }

@@ -7,7 +7,7 @@ import { cycle, alertVariants } from '../items'
   selector: 'demo-alert--no-icon',
   imports: [Alert],
   template: `
-    <uv-alert [variant]="variant()"><span>Your changes are live.</span><span slot="title">Saved</span></uv-alert>
+    <us-alert [variant]="variant()"><span>Your changes are live.</span><span slot="title">Saved</span></us-alert>
   `,
 })
 export class Example {

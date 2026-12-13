@@ -7,7 +7,7 @@ export default defineComponent({
   slug: 'gallery-coverflow',
   block: 'Media',
   description: 'A gallery: covers to flick through, with the one in front described below.',
-  controller: { create: 'createGalleryCoverflow', from: '@uiverse/core/blocks/gallery-coverflow', types: ['GalleryItem'] },
+  controller: { create: 'createGalleryCoverflow', from: '@uispace/core/blocks/gallery-coverflow', types: ['GalleryItem'] },
   props: [
     { name: 'heading', type: 'string', sync: 'setHeading', optional: true },
     { name: 'subheading', type: 'string', sync: 'setSubheading', optional: true },

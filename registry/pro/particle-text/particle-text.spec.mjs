@@ -4,7 +4,7 @@ export default defineComponent({
   name: 'ParticleText',
   slug: 'particle-text',
   description: 'A word drawn in WebGL particles that spring into place, scatter from the pointer, and fly into the next word when the text changes.',
-  controller: { create: 'createParticleText', from: '@uiverse/pro/particle-text', types: [] },
+  controller: { create: 'createParticleText', from: '@uispace/pro/particle-text', types: [] },
   props: [
     { name: 'text', type: 'string', sync: 'setText' },
     // CSS colour; default the theme's foreground.

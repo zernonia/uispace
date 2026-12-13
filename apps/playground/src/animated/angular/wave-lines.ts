@@ -6,7 +6,7 @@ import { WaveLines } from '@registry/angular/wave-lines'
   selector: 'demo-wave-lines',
   imports: [WaveLines],
   template: `
-    <uv-wave-lines><strong class="scene-label">Lines that listen</strong></uv-wave-lines>
+    <us-wave-lines><strong class="scene-label">Lines that listen</strong></us-wave-lines>
   `,
 })
 export class Example {

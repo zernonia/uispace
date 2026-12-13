@@ -2,7 +2,7 @@
 // Generated from registry/pro/dither-gradient/dither-gradient.spec.mjs: edit the spec, then run `pnpm generate`.
 // A glowing gradient through an 8x8 ordered dither in retro pixels; the pointer is a spotlight.
 import { useEffect, useRef, useState, type ReactNode } from 'react'
-import { createDitherGradient } from '@uiverse/pro/dither-gradient'
+import { createDitherGradient } from '@uispace/pro/dither-gradient'
 
 export interface DitherGradientProps {
   colors?: string[]

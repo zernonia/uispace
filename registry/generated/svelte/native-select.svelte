@@ -2,7 +2,7 @@
   // Generated from registry/native-select/native-select.spec.mjs: edit the spec, then run `pnpm generate`.
   // The platform's own select, styled to match: best for forms and phones.
   import { onMount, untrack } from 'svelte'
-  import { createNativeSelect, type SelectOption } from '@uiverse/core/native-select'
+  import { createNativeSelect, type SelectOption } from '@uispace/core/native-select'
 
   let { options, value, placeholder, onvaluechange }: {
     options: SelectOption[]

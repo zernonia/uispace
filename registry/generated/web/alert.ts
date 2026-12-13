@@ -1,8 +1,8 @@
 // Generated from registry/alert/alert.spec.mjs: edit the spec, then run `pnpm generate`.
 // A callout with an optional icon, a title and a description, in five tones.
-// <uv-alert>: set `variant` as properties, listen for  (the event's detail); children fill slot="icon", slot="title", the content.
-import { createAlert, type AlertVariant } from '@uiverse/core/alert'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-alert>: set `variant` as properties, listen for  (the event's detail); children fill slot="icon", slot="title", the content.
+import { createAlert, type AlertVariant } from '@uispace/core/alert'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 
 export class AlertElement extends HTMLElement {
 
@@ -94,6 +94,6 @@ export class AlertElement extends HTMLElement {
   }
 }
 
-export function defineAlert(tag = 'uv-alert') {
+export function defineAlert(tag = 'us-alert') {
   if (!customElements.get(tag)) customElements.define(tag, AlertElement)
 }

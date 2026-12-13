@@ -7,7 +7,7 @@ export default defineComponent({
   slug: 'feedback-form',
   block: 'Forms',
   description: 'A feedback form: five faces for how it felt, topics, a note and Send; it thanks you once sent.',
-  controller: { create: 'createFeedbackForm', from: '@uiverse/core/blocks/feedback-form', types: ['ToggleOption'] },
+  controller: { create: 'createFeedbackForm', from: '@uispace/core/blocks/feedback-form', types: ['ToggleOption'] },
   props: [
     { name: 'heading', type: 'string', sync: 'setHeading', optional: true },
     { name: 'subheading', type: 'string', sync: 'setSubheading', optional: true },

@@ -8,7 +8,7 @@ import { shoeColors, cart } from '../items'
   selector: 'demo-shop-cart',
   imports: [ShopCart],
   template: `
-    <uv-shop-cart [heading]="'Shop'" [subheading]="'Pick a colour and size, add it, check out.'" [name]="'Trail Runner 2'" [price]="128" [compareAt]="160" [colors]="shoeColors" [sizes]="['7', '8', '9', '10', '11']" [rating]="4.7" [reviews]="312" [badge]="'New'" [lines]="cart.slice(1)" (add)="onAdd($event)" (checkout)="onCheckout($event)"></uv-shop-cart>
+    <us-shop-cart [heading]="'Shop'" [subheading]="'Pick a colour and size, add it, check out.'" [name]="'Trail Runner 2'" [price]="128" [compareAt]="160" [colors]="shoeColors" [sizes]="['7', '8', '9', '10', '11']" [rating]="4.7" [reviews]="312" [badge]="'New'" [lines]="cart.slice(1)" (add)="onAdd($event)" (checkout)="onCheckout($event)"></us-shop-cart>
   `,
 })
 export class Example {

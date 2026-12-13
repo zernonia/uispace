@@ -6,7 +6,7 @@ import { Jellyfish } from '@registry-pro/angular/jellyfish'
   selector: 'demo-jellyfish--slow',
   imports: [Jellyfish],
   template: `
-    <uv-jellyfish [speed]="0.3"><strong class="pro-label">Follow the glow</strong></uv-jellyfish>
+    <us-jellyfish [speed]="0.3"><strong class="pro-label">Follow the glow</strong></us-jellyfish>
   `,
 })
 export class Example {

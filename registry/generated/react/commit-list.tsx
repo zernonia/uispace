@@ -2,7 +2,7 @@
 // Generated from registry/commit-list/commit-list.spec.mjs: edit the spec, then run `pnpm generate`.
 // Commits grouped by day on a branch line, each with its check status, a copyable short hash and a body that unfolds.
 import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties } from 'react'
-import { createCommitList, type Commit } from '@uiverse/core/commit-list'
+import { createCommitList, type Commit } from '@uispace/core/commit-list'
 
 export interface CommitListProps {
   commits: Commit[]

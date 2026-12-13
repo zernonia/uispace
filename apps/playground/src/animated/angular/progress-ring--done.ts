@@ -6,7 +6,7 @@ import { ProgressRing } from '@registry/angular/progress-ring'
   selector: 'demo-progress-ring--done',
   imports: [ProgressRing],
   template: `
-    <uv-progress-ring [value]="value()"></uv-progress-ring>
+    <us-progress-ring [value]="value()"></us-progress-ring>
   `,
 })
 export class Example {

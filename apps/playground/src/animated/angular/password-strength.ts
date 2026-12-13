@@ -7,7 +7,7 @@ import { useLog } from '../../components/angular/log'
   selector: 'demo-password-strength',
   imports: [PasswordStrength],
   template: `
-    <uv-password-strength (score)="onScore($event)"></uv-password-strength>
+    <us-password-strength (score)="onScore($event)"></us-password-strength>
   `,
 })
 export class Example {

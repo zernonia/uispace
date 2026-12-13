@@ -6,7 +6,7 @@ import { palette, paletteSorbet } from '../items'
 export function mount(root: HTMLElement) {
   defineColorPalette()
 
-  const el = document.createElement('uv-color-palette') as ColorPaletteElement
+  const el = document.createElement('us-color-palette') as ColorPaletteElement
   const apply = () => {
     el.colors = paletteSorbet
     el.heading = 'Sorbet'

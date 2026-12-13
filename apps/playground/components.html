@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <link rel="icon" href="data:,">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>uiverse components</title>
+<title>uispace components</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
 <style>
-/* Gallery chrome only. Everything inside .demo is styled by @uiverse/theme. */
+/* Gallery chrome only. Everything inside .demo is styled by @uispace/theme. */
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
@@ -17,22 +17,22 @@ body{background:var(--ui-muted);color:var(--ui-foreground);font:14px/1.5 var(--u
 .brand{display:flex;align-items:baseline;gap:10px}
 .brand b{font-size:18px;letter-spacing:-.01em}
 .brand span{color:var(--ui-muted-foreground)}
-.fws{display:flex;gap:4px;padding:4px;border-radius:12px;background:var(--ui-background);box-shadow:var(--uv-well);flex-wrap:wrap}
+.fws{display:flex;gap:4px;padding:4px;border-radius:12px;background:var(--ui-background);box-shadow:var(--us-well);flex-wrap:wrap}
 .fws a{padding:6px 12px;border-radius:8px;color:var(--ui-muted-foreground);text-decoration:none;font-weight:500}
-.fws a[aria-current]{background:var(--uv-raised);color:var(--ui-foreground);box-shadow:var(--uv-shadow-sm),var(--uv-inset)}
+.fws a[aria-current]{background:var(--us-raised);color:var(--ui-foreground);box-shadow:var(--us-shadow-sm),var(--us-inset)}
 .tools{display:flex;gap:8px;align-items:center}
 main{max-width:1440px;margin:0 auto;padding:24px max(4vw,16px) 64px;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:16px}
-.card{background:var(--ui-background);border:1px solid var(--ui-border);border-radius:14px;box-shadow:var(--uv-shadow-sm);display:grid;grid-template-rows:auto 1fr}
+.card{background:var(--ui-background);border:1px solid var(--ui-border);border-radius:14px;box-shadow:var(--us-shadow-sm);display:grid;grid-template-rows:auto 1fr}
 .card>h2{margin:0;padding:10px 14px;font-size:13px;font-weight:600;display:flex;justify-content:space-between;border-bottom:1px solid var(--ui-border)}
 .card>h2 small{font-weight:400;color:var(--ui-muted-foreground)}
 .demo{padding:24px 16px;display:grid;place-items:center;min-height:180px;overflow:auto}
-.log{position:fixed;right:16px;bottom:16px;z-index:20;max-width:min(360px,90vw);padding:10px 14px;border-radius:12px;background:var(--ui-foreground);color:var(--ui-background);box-shadow:var(--uv-shadow-lg);opacity:0;translate:0 8px;transition:opacity .2s,translate .2s;pointer-events:none}
+.log{position:fixed;right:16px;bottom:16px;z-index:20;max-width:min(360px,90vw);padding:10px 14px;border-radius:12px;background:var(--ui-foreground);color:var(--ui-background);box-shadow:var(--us-shadow-lg);opacity:0;translate:0 8px;transition:opacity .2s,translate .2s;pointer-events:none}
 .log[data-show]{opacity:1;translate:0 0}
 </style>
 </head>
 <body>
 <header class="top">
-  <div class="brand"><b>uiverse</b><span id="count">components</span></div>
+  <div class="brand"><b>uispace</b><span id="count">components</span></div>
   <nav class="fws" id="fws" aria-label="Framework"></nav>
   <div class="tools"><button type="button" id="theme" data-slot="button" data-variant="ghost">Toggle theme</button></div>
 </header>

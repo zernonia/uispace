@@ -3,10 +3,10 @@
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { createRatioSlider } from '@uiverse/core/ratio-slider'
+import { createRatioSlider } from '@uispace/core/ratio-slider'
 
 @Component({
-  selector: 'uv-ratio-slider',
+  selector: 'us-ratio-slider',
   imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `

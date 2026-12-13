@@ -6,7 +6,7 @@ import { listFeatures } from '../items'
 export function mount(root: HTMLElement) {
   defineFeaturesList()
 
-  const el = document.createElement('uv-features-list') as FeaturesListElement
+  const el = document.createElement('us-features-list') as FeaturesListElement
   const apply = () => {
     el.heading = 'Everything a component needs, nothing it doesn’t'
     el.subheading = 'Behaviour lives in one core; each framework gets a thin adapter that only mounts and updates.'

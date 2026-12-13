@@ -3,12 +3,12 @@
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { createKanbanBoard, type KanbanColumn, type Avatar } from '@uiverse/core/blocks/kanban-board'
+import { createKanbanBoard, type KanbanColumn, type Avatar } from '@uispace/core/blocks/kanban-board'
 import { AvatarStack } from './avatar-stack'
 import { Kanban } from './kanban'
 
 @Component({
-  selector: 'uv-kanban-board',
+  selector: 'us-kanban-board',
   imports: [NgTemplateOutlet, AvatarStack, Kanban],
   host: { style: 'display: contents' },
   template: `
@@ -20,7 +20,7 @@ import { Kanban } from './kanban'
         </header>
       }
       <div data-slot="kanban-board-bar">
-        <uv-avatar-stack [items]="state().people" [max]="4"></uv-avatar-stack>
+        <us-avatar-stack [items]="state().people" [max]="4"></us-avatar-stack>
         <ul>
           @for (c of state().summary; track c.id) {
             <li>{{ c.title }}<b>{{ c.count }}</b></li>
@@ -31,7 +31,7 @@ import { Kanban } from './kanban'
           <small>{{ state().doneText }}</small>
         </div>
       </div>
-      <uv-kanban [columns]="state().columns" (move)="controller.move($event.card.title, $event.from, $event.to)"></uv-kanban>
+      <us-kanban [columns]="state().columns" (move)="controller.move($event.card.title, $event.from, $event.to)"></us-kanban>
       <p data-slot="block-note" aria-live="polite">{{ state().last }}</p>
     </section>
   `,

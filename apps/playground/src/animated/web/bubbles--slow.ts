@@ -4,7 +4,7 @@ import { defineBubbles, type BubblesElement } from '@registry/web/bubbles'
 export function mount(root: HTMLElement) {
   defineBubbles()
 
-  const el = document.createElement('uv-bubbles') as BubblesElement
+  const el = document.createElement('us-bubbles') as BubblesElement
   el.innerHTML = "<strong class=\"scene-label\">Pop a bubble</strong>"
   const apply = () => {
     el.speed = 0.3

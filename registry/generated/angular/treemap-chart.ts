@@ -3,10 +3,10 @@
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { createTreemapChart, type TreemapNode } from '@uiverse/core/treemap-chart'
+import { createTreemapChart, type TreemapNode } from '@uispace/core/treemap-chart'
 
 @Component({
-  selector: 'uv-treemap-chart',
+  selector: 'us-treemap-chart',
   imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `

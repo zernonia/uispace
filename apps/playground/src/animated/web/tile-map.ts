@@ -6,7 +6,7 @@ import { cafes } from '../items'
 export function mount(root: HTMLElement) {
   defineTileMap()
 
-  const el = document.createElement('uv-tile-map') as TileMapElement
+  const el = document.createElement('us-tile-map') as TileMapElement
   const apply = () => {
     el.markers = cafes
     el.selected = 'ritual'

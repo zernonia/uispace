@@ -7,7 +7,7 @@ import { deviceSeries, weekDays, trafficLists } from '../items'
   selector: 'demo-dashboard-traffic',
   imports: [DashboardTraffic],
   template: `
-    <uv-dashboard-traffic [heading]="'Visitors'" [subtitle]="'last 7 days'" [series]="deviceSeries" [days]="weekDays" [lists]="trafficLists"></uv-dashboard-traffic>
+    <us-dashboard-traffic [heading]="'Visitors'" [subtitle]="'last 7 days'" [series]="deviceSeries" [days]="weekDays" [lists]="trafficLists"></us-dashboard-traffic>
   `,
 })
 export class Example {

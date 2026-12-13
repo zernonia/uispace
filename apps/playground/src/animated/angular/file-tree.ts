@@ -8,7 +8,7 @@ import { fileNodes } from '../items'
   selector: 'demo-file-tree',
   imports: [FileTree],
   template: `
-    <uv-file-tree [items]="fileNodes" (select)="onSelect($event)"></uv-file-tree>
+    <us-file-tree [items]="fileNodes" (select)="onSelect($event)"></us-file-tree>
   `,
 })
 export class Example {

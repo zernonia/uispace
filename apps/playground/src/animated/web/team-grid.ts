@@ -5,7 +5,7 @@ import { teamMembers } from '../items'
 export function mount(root: HTMLElement) {
   defineTeamGrid()
 
-  const el = document.createElement('uv-team-grid') as TeamGridElement
+  const el = document.createElement('us-team-grid') as TeamGridElement
   const apply = () => {
     el.title = 'Meet the team'
     el.subtitle = 'A small team that sweats the details.'

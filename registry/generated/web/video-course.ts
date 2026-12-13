@@ -1,8 +1,8 @@
 // Generated from registry/video-course/video-course.spec.mjs: edit the spec, then run `pnpm generate`.
 // A video course: the lesson playing, the lesson list with progress, Mark complete and a course ring.
-// <uv-video-course>: set `heading`, `subheading`, `course`, `lessons`, `poster`, `src` as properties, listen for "complete" (the event's detail).
-import { createVideoCourse, type Lesson } from '@uiverse/core/blocks/video-course'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-video-course>: set `heading`, `subheading`, `course`, `lessons`, `poster`, `src` as properties, listen for "complete" (the event's detail).
+import { createVideoCourse, type Lesson } from '@uispace/core/blocks/video-course'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 import { defineVideoPlayer } from './video-player'
 import { defineProgressRing } from './progress-ring'
 
@@ -97,7 +97,7 @@ export class VideoCourseElement extends HTMLElement {
     n7.setAttribute('data-slot', "video-course-grid")
     const n8 = document.createElement('div')
     n8.setAttribute('data-slot', "video-course-main")
-    const n9 = document.createElement('uv-video-player') as any
+    const n9 = document.createElement('us-video-player') as any
     n8.append(n9)
     const n10 = document.createElement('div')
     n10.setAttribute('data-slot', "block-actions")
@@ -126,7 +126,7 @@ export class VideoCourseElement extends HTMLElement {
     n15.append(n16)
     const n19 = document.createElement('div')
     n19.setAttribute('data-slot', "video-course-progress")
-    const n20 = document.createElement('uv-progress-ring') as any
+    const n20 = document.createElement('us-progress-ring') as any
     n19.append(n20)
     const n21 = document.createElement('b')
     n21.setAttribute('aria-live', "polite")
@@ -202,6 +202,6 @@ export class VideoCourseElement extends HTMLElement {
   }
 }
 
-export function defineVideoCourse(tag = 'uv-video-course') {
+export function defineVideoCourse(tag = 'us-video-course') {
   if (!customElements.get(tag)) customElements.define(tag, VideoCourseElement)
 }

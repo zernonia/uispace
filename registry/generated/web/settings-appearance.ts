@@ -1,8 +1,8 @@
 // Generated from registry/settings-appearance/settings-appearance.spec.mjs: edit the spec, then run `pnpm generate`.
 // Appearance settings: light or dark, an accent from the blossom picker, and a preview that takes both.
-// <uv-settings-appearance>: set `heading`, `subheading`, `dark`, `selected` as properties, listen for "change" (the event's detail).
-import { createSettingsAppearance } from '@uiverse/core/blocks/settings-appearance'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-settings-appearance>: set `heading`, `subheading`, `dark`, `selected` as properties, listen for "change" (the event's detail).
+import { createSettingsAppearance } from '@uispace/core/blocks/settings-appearance'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 import { defineThemeToggle } from './theme-toggle'
 import { defineBlossomPicker } from './blossom-picker'
 
@@ -91,7 +91,7 @@ export class SettingsAppearanceElement extends HTMLElement {
     n8.append(n9)
     const n12 = document.createElement('div')
     n12.setAttribute('data-slot', "settings-appearance-mode")
-    const n13 = document.createElement('uv-theme-toggle') as any
+    const n13 = document.createElement('us-theme-toggle') as any
     n13.addEventListener('change', (ev: Event) => { const $event = (ev as CustomEvent).detail; controller.mode($event.dark) })
     n12.append(n13)
     const n14 = document.createElement('p')
@@ -148,7 +148,7 @@ export class SettingsAppearanceElement extends HTMLElement {
     n36.append(n37)
     n35.append(n36)
     n34.append(n35)
-    const n38 = document.createElement('uv-blossom-picker') as any
+    const n38 = document.createElement('us-blossom-picker') as any
     n38.addEventListener('change', (ev: Event) => { const $event = (ev as CustomEvent).detail; controller.accent($event.hex) })
     n34.append(n38)
     n7.append(n34)
@@ -177,6 +177,6 @@ export class SettingsAppearanceElement extends HTMLElement {
   }
 }
 
-export function defineSettingsAppearance(tag = 'uv-settings-appearance') {
+export function defineSettingsAppearance(tag = 'us-settings-appearance') {
   if (!customElements.get(tag)) customElements.define(tag, SettingsAppearanceElement)
 }

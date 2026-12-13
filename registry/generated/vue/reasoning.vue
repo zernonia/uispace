@@ -2,7 +2,7 @@
 // Generated from registry/reasoning/reasoning.spec.mjs: edit the spec, then run `pnpm generate`.
 // An AI model’s thinking, folded away: a shimmering “Thinking…” while it streams, then “Thought for 4 seconds” and it folds itself closed.
 import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
-import { createReasoning } from '@uiverse/core/reasoning'
+import { createReasoning } from '@uispace/core/reasoning'
 
 // Vue turns a missing boolean into false; undefined keeps the controller's default.
 const props = withDefaults(defineProps<{ text: string; streaming?: boolean; duration?: number }>(), { streaming: undefined })

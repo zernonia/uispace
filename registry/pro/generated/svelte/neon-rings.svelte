@@ -2,7 +2,7 @@
   // Generated from registry/pro/neon-rings/neon-rings.spec.mjs: edit the spec, then run `pnpm generate`.
   // Glowing rings receding like a tunnel of light; the tunnel bends toward the pointer and a click sends a pulse down it.
   import { onMount, untrack, type Snippet } from 'svelte'
-  import { createNeonRings } from '@uiverse/pro/neon-rings'
+  import { createNeonRings } from '@uispace/pro/neon-rings'
 
   let { colors, speed, children }: {
     colors?: string[]

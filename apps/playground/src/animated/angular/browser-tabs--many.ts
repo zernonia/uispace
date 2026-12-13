@@ -8,7 +8,7 @@ import { browserTabs, browserTabsMany } from '../items'
   selector: 'demo-browser-tabs--many',
   imports: [BrowserTabs],
   template: `
-    <uv-browser-tabs [tabs]="browserTabsMany" (select)="onSelect($event)"></uv-browser-tabs>
+    <us-browser-tabs [tabs]="browserTabsMany" (select)="onSelect($event)"></us-browser-tabs>
   `,
 })
 export class Example {

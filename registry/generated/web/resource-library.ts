@@ -1,8 +1,8 @@
 // Generated from registry/resource-library/resource-library.spec.mjs: edit the spec, then run `pnpm generate`.
 // Guides, videos and templates under tabs with a sliding indicator; switching tabs lets the cards go and the new ones rise in.
-// <uv-resource-library>: set `heading`, `subheading`, `resources` as properties, listen for "open" (the event's detail).
-import { createResourceLibrary, type Resource } from '@uiverse/core/blocks/resource-library'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-resource-library>: set `heading`, `subheading`, `resources` as properties, listen for "open" (the event's detail).
+import { createResourceLibrary, type Resource } from '@uispace/core/blocks/resource-library'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 
 export class ResourceLibraryElement extends HTMLElement {
 
@@ -172,6 +172,6 @@ export class ResourceLibraryElement extends HTMLElement {
   }
 }
 
-export function defineResourceLibrary(tag = 'uv-resource-library') {
+export function defineResourceLibrary(tag = 'us-resource-library') {
   if (!customElements.get(tag)) customElements.define(tag, ResourceLibraryElement)
 }

@@ -39,7 +39,7 @@ export default {
   'features-compare': b({
     intro: ['You against the usual way, as a two-column table. Ticks and crosses pop in row by row as it scrolls into view, and a switch hides the rows where both sides are the same.'],
     a11y: ['Marks have spoken labels (“Yes”, “No” or the value), not just icons.', 'The filter is a real switch (`role="switch"`).', RM],
-    props: { heading: ['', 'The section heading.'], subheading: ['', 'A line under it.'], us: ["'uiverse'", 'Your column’s name.'], them: ["'Others'", 'The other column’s name.'], rows: ['', 'Rows: `id`, `label`, `us` and `them`, each `true`, `false` or a short value.'] },
+    props: { heading: ['', 'The section heading.'], subheading: ['', 'A line under it.'], us: ["'uispace'", 'Your column’s name.'], them: ["'Others'", 'The other column’s name.'], rows: ['', 'Rows: `id`, `label`, `us` and `them`, each `true`, `false` or a short value.'] },
     pairs: ['pricing-single', 'testimonials-grid', 'cta-banner'],
     related: ['pricing-compare', 'features-grid', 'features-list'],
   }),
@@ -181,7 +181,7 @@ export default {
   'onboarding-welcome': b({
     intro: ['A three-step welcome: what you do, what you are here for, then a ready screen. Steps slide sideways under a progress bar that springs forward, and the last step bursts into coloured dots.'],
     a11y: ['Roles are a radio group and interests checkboxes; steps not on screen are hidden from screen readers.', 'Continue is disabled until the step has an answer.', RM],
-    props: { product: ["'uiverse'", 'The product’s name.'], roles: ['', 'Roles: `id`, `label` and `emoji`.'], interests: ['', 'Interests, the same shape.'] },
+    props: { product: ["'uispace'", 'The product’s name.'], roles: ['', 'Roles: `id`, `label` and `emoji`.'], interests: ['', 'Interests, the same shape.'] },
     events: { finish: 'When the last step is reached, with `role` and `interests`.' },
     pairs: ['onboarding-checklist', 'confetti'],
     related: ['signup-steps', 'onboarding-checklist', 'stepper'],

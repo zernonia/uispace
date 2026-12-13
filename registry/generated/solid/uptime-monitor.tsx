@@ -2,7 +2,7 @@
 // A status map of edge locations, each pin coloured by its health, beside a list of every location with its latency and uptime; choosing one on the map or in the list opens it in both, with its last 90 days.
 import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
 import type { JSX } from '@solidjs/web'
-import { createUptimeMonitor, type EdgeRegion } from '@uiverse/core/blocks/uptime-monitor'
+import { createUptimeMonitor, type EdgeRegion } from '@uispace/core/blocks/uptime-monitor'
 import { Status } from './status'
 import { TileMap } from './tile-map'
 import { UptimeBars } from './uptime-bars'

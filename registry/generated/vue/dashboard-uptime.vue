@@ -2,7 +2,7 @@
 // Generated from registry/dashboard-uptime/dashboard-uptime.spec.mjs: edit the spec, then run `pnpm generate`.
 // Uptime at a glance: the overall status and figures, bars per service and a response-time chart.
 import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
-import { createDashboardUptime, type Service, type ChartDatum, type StatusKind } from '@uiverse/core/blocks/dashboard-uptime'
+import { createDashboardUptime, type Service, type ChartDatum, type StatusKind } from '@uispace/core/blocks/dashboard-uptime'
 import Status from './status.vue'
 import UptimeBars from './uptime-bars.vue'
 import LineChart from './line-chart.vue'

@@ -3,10 +3,10 @@
 
 import { afterNextRender, ChangeDetectorRef, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { createSortableList, type SortableItem } from '@uiverse/core/sortable-list'
+import { createSortableList, type SortableItem } from '@uispace/core/sortable-list'
 
 @Component({
-  selector: 'uv-sortable-list',
+  selector: 'us-sortable-list',
   imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `

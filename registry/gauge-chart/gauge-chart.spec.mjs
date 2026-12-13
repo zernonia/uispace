@@ -8,7 +8,7 @@ export default defineComponent({
   name: 'GaugeChart',
   slug: 'gauge-chart',
   description: 'A half dial with coloured zones: the needle springs to the value, overshooting a touch like a real one, and the number counts to match.',
-  controller: { create: 'createGaugeChart', from: '@uiverse/core/gauge-chart', types: ['GaugeZone'] },
+  controller: { create: 'createGaugeChart', from: '@uispace/core/gauge-chart', types: ['GaugeZone'] },
   props: [
     { name: 'value', type: 'number', sync: 'setValue' },
     { name: 'min', type: 'number', sync: 'setMin', optional: true },

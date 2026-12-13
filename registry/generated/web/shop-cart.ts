@@ -1,8 +1,8 @@
 // Generated from registry/shop-cart/shop-cart.spec.mjs: edit the spec, then run `pnpm generate`.
 // A product card beside the cart: Add to cart puts the chosen colour and size in the order summary.
-// <uv-shop-cart>: set `heading`, `subheading`, `name`, `price`, `compareAt`, `colors`, `sizes`, `rating`, `reviews`, `badge`, `lines`, `freeOver` as properties, listen for "add", "checkout" (the event's detail).
-import { createShopCart, type ProductColor, type OrderLine } from '@uiverse/core/blocks/shop-cart'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-shop-cart>: set `heading`, `subheading`, `name`, `price`, `compareAt`, `colors`, `sizes`, `rating`, `reviews`, `badge`, `lines`, `freeOver` as properties, listen for "add", "checkout" (the event's detail).
+import { createShopCart, type ProductColor, type OrderLine } from '@uispace/core/blocks/shop-cart'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 import { defineProductCard } from './product-card'
 import { defineOrderSummary } from './order-summary'
 
@@ -144,10 +144,10 @@ export class ShopCartElement extends HTMLElement {
     n0.append(n1)
     const n7 = document.createElement('div')
     n7.setAttribute('data-slot', "shop-cart-grid")
-    const n8 = document.createElement('uv-product-card') as any
+    const n8 = document.createElement('us-product-card') as any
     n8.addEventListener('add', (ev: Event) => { const $event = (ev as CustomEvent).detail; controller.add($event.color, $event.size) })
     n7.append(n8)
-    const n9 = document.createElement('uv-order-summary') as any
+    const n9 = document.createElement('us-order-summary') as any
     n9.addEventListener('checkout', (ev: Event) => { const $event = (ev as CustomEvent).detail; controller.checkout($event.total) })
     n7.append(n9)
     n0.append(n7)
@@ -179,6 +179,6 @@ export class ShopCartElement extends HTMLElement {
   }
 }
 
-export function defineShopCart(tag = 'uv-shop-cart') {
+export function defineShopCart(tag = 'us-shop-cart') {
   if (!customElements.get(tag)) customElements.define(tag, ShopCartElement)
 }

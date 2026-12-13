@@ -1,8 +1,8 @@
 // Generated from registry/sheet/sheet.spec.mjs: edit the spec, then run `pnpm generate`.
 // A bottom sheet with snap points: drag or flick it between them, it rubber-bands past the ends, and its content scrolls only once it is fully open.
-// <uv-sheet>: set `snaps`, `snap` as properties, listen for "snapchange" (the event's detail); children fill the content.
-import { createSheet } from '@uiverse/core/sheet'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-sheet>: set `snaps`, `snap` as properties, listen for "snapchange" (the event's detail); children fill the content.
+import { createSheet } from '@uispace/core/sheet'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 
 export class SheetElement extends HTMLElement {
 
@@ -85,6 +85,6 @@ export class SheetElement extends HTMLElement {
   }
 }
 
-export function defineSheet(tag = 'uv-sheet') {
+export function defineSheet(tag = 'us-sheet') {
   if (!customElements.get(tag)) customElements.define(tag, SheetElement)
 }

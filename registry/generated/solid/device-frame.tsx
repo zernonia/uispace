@@ -2,7 +2,7 @@
 // An iPhone, an Android phone or a browser window around whatever you put inside, for screenshots and live demos.
 import { createEffect, createSignal, onSettled, Show } from 'solid-js'
 import type { JSX } from '@solidjs/web'
-import { createDeviceFrame, type Device } from '@uiverse/core/device-frame'
+import { createDeviceFrame, type Device } from '@uispace/core/device-frame'
 
 export interface DeviceFrameProps {
   device?: Device

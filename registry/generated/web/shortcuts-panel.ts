@@ -1,8 +1,8 @@
 // Generated from registry/shortcuts-panel/shortcuts-panel.spec.mjs: edit the spec, then run `pnpm generate`.
 // Keyboard shortcuts, searchable, with a macOS / Windows switch that rewrites the keys.
-// <uv-shortcuts-panel>: set `heading`, `subheading`, `groups`, `platform` as properties, listen for "platformchange" (the event's detail).
-import { createShortcutsPanel, type ShortcutGroup } from '@uiverse/core/blocks/shortcuts-panel'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-shortcuts-panel>: set `heading`, `subheading`, `groups`, `platform` as properties, listen for "platformchange" (the event's detail).
+import { createShortcutsPanel, type ShortcutGroup } from '@uispace/core/blocks/shortcuts-panel'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 import { defineKbd } from './kbd'
 import { defineToggleGroup } from './toggle-group'
 import { defineShortcutList } from './shortcut-list'
@@ -84,14 +84,14 @@ export class ShortcutsPanelElement extends HTMLElement {
     const n8 = document.createElement('p')
     const n9 = document.createTextNode("Open this anytime with ")
     n8.append(n9)
-    const n10 = document.createElement('uv-kbd') as any
+    const n10 = document.createElement('us-kbd') as any
     n8.append(n10)
     n7.append(n8)
-    const n11 = document.createElement('uv-toggle-group') as any
+    const n11 = document.createElement('us-toggle-group') as any
     n11.addEventListener('valuechange', (ev: Event) => { const $event = (ev as CustomEvent).detail; controller.platform($event.value) })
     n7.append(n11)
     n0.append(n7)
-    const n12 = document.createElement('uv-shortcut-list') as any
+    const n12 = document.createElement('us-shortcut-list') as any
     n12.placeholder = "Search shortcuts"
     n0.append(n12)
     const n13 = document.createElement('p')
@@ -122,6 +122,6 @@ export class ShortcutsPanelElement extends HTMLElement {
   }
 }
 
-export function defineShortcutsPanel(tag = 'uv-shortcuts-panel') {
+export function defineShortcutsPanel(tag = 'us-shortcuts-panel') {
   if (!customElements.get(tag)) customElements.define(tag, ShortcutsPanelElement)
 }

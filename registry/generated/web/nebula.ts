@@ -1,8 +1,8 @@
 // Generated from registry/nebula/nebula.spec.mjs: edit the spec, then run `pnpm generate`.
 // Layered clouds of glowing gas over a star field with pointer parallax; holding lights a new star.
-// <uv-nebula>: set `colors`, `speed` as properties, listen for  (the event's detail); children fill the content.
-import { createNebula } from '@uiverse/scenes/nebula'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-nebula>: set `colors`, `speed` as properties, listen for  (the event's detail); children fill the content.
+import { createNebula } from '@uispace/scenes/nebula'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 
 export class NebulaElement extends HTMLElement {
 
@@ -73,6 +73,6 @@ export class NebulaElement extends HTMLElement {
   }
 }
 
-export function defineNebula(tag = 'uv-nebula') {
+export function defineNebula(tag = 'us-nebula') {
   if (!customElements.get(tag)) customElements.define(tag, NebulaElement)
 }

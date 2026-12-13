@@ -6,10 +6,10 @@ import { waitlistFaces } from '../items'
 export function mount(root: HTMLElement) {
   defineHeroWaitlist()
 
-  const el = document.createElement('uv-hero-waitlist') as HeroWaitlistElement
+  const el = document.createElement('us-hero-waitlist') as HeroWaitlistElement
   const apply = () => {
     el.heading = 'Motion that ships to every framework'
-    el.subheading = 'uiverse adds new blocks and templates every month. Join the list for early access and launch pricing.'
+    el.subheading = 'uispace adds new blocks and templates every month. Join the list for early access and launch pricing.'
     el.badge = 'Templates are coming in January'
     el.count = 2418
     el.avatars = waitlistFaces

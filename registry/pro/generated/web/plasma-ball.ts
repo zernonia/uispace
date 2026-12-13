@@ -1,8 +1,8 @@
 // Generated from registry/pro/plasma-ball/plasma-ball.spec.mjs: edit the spec, then run `pnpm generate`.
 // A glass globe of lightning tendrils; one reaches for the pointer and holding makes them crackle.
-// <uv-plasma-ball>: set `colors`, `speed` as properties, listen for  (the event's detail); children fill the content.
-import { createPlasmaBall } from '@uiverse/pro/plasma-ball'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-plasma-ball>: set `colors`, `speed` as properties, listen for  (the event's detail); children fill the content.
+import { createPlasmaBall } from '@uispace/pro/plasma-ball'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 
 export class PlasmaBallElement extends HTMLElement {
 
@@ -73,6 +73,6 @@ export class PlasmaBallElement extends HTMLElement {
   }
 }
 
-export function definePlasmaBall(tag = 'uv-plasma-ball') {
+export function definePlasmaBall(tag = 'us-plasma-ball') {
   if (!customElements.get(tag)) customElements.define(tag, PlasmaBallElement)
 }

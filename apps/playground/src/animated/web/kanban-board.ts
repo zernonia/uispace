@@ -6,7 +6,7 @@ import { kanbanColumns, boardPeople } from '../items'
 export function mount(root: HTMLElement) {
   defineKanbanBoard()
 
-  const el = document.createElement('uv-kanban-board') as KanbanBoardElement
+  const el = document.createElement('us-kanban-board') as KanbanBoardElement
   const apply = () => {
     el.heading = 'Sprint 14'
     el.subheading = 'Drag cards between columns.'

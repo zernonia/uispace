@@ -5,7 +5,7 @@ export default defineComponent({
   slug: 'hero-rotating',
   block: 'Hero',
   description: 'A hero whose headline ends in a word that keeps changing, each word rolling up and out as the next rolls in.',
-  controller: { create: 'createHeroRotating', from: '@uiverse/core/blocks/hero-rotating', types: [] },
+  controller: { create: 'createHeroRotating', from: '@uispace/core/blocks/hero-rotating', types: [] },
   props: [
     { name: 'title', type: 'string', sync: 'setTitle' },
     // The words that take turns at the end of the headline.

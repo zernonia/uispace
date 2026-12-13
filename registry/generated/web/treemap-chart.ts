@@ -1,8 +1,8 @@
 // Generated from registry/treemap-chart/treemap-chart.spec.mjs: edit the spec, then run `pnpm generate`.
 // Rectangles sized by value in a squarified layout: a tile with children opens into them as the tiles fly to their new places, a breadcrumb leads back up, and the tile under the pointer shows its share.
-// <uv-treemap-chart>: set `data`, `label`, `format` as properties, listen for  (the event's detail).
-import { createTreemapChart, type TreemapNode } from '@uiverse/core/treemap-chart'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-treemap-chart>: set `data`, `label`, `format` as properties, listen for  (the event's detail).
+import { createTreemapChart, type TreemapNode } from '@uispace/core/treemap-chart'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 
 export class TreemapChartElement extends HTMLElement {
 
@@ -186,6 +186,6 @@ export class TreemapChartElement extends HTMLElement {
   }
 }
 
-export function defineTreemapChart(tag = 'uv-treemap-chart') {
+export function defineTreemapChart(tag = 'us-treemap-chart') {
   if (!customElements.get(tag)) customElements.define(tag, TreemapChartElement)
 }

@@ -3,10 +3,10 @@
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { createEventsList, type EventItem } from '@uiverse/core/blocks/events-list'
+import { createEventsList, type EventItem } from '@uispace/core/blocks/events-list'
 
 @Component({
-  selector: 'uv-events-list',
+  selector: 'us-events-list',
   imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `

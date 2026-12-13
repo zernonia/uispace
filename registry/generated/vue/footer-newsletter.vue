@@ -2,7 +2,7 @@
 // Generated from registry/footer-newsletter/footer-newsletter.spec.mjs: edit the spec, then run `pnpm generate`.
 // A footer led by a newsletter sign-up that shakes on a bad address and thanks you on a good one, then link columns and a back-to-top button.
 import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
-import { createFooterNewsletter, type FooterColumn } from '@uiverse/core/blocks/footer-newsletter'
+import { createFooterNewsletter, type FooterColumn } from '@uispace/core/blocks/footer-newsletter'
 
 const props = defineProps<{ brand: string; tagline?: string; columns: FooterColumn[]; note?: string }>()
 const emit = defineEmits<{ subscribe: [event: { email: string }]; navigate: [event: { label: string }] }>()

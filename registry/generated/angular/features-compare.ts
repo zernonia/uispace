@@ -3,10 +3,10 @@
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { createFeaturesCompare, type CompareRow } from '@uiverse/core/blocks/features-compare'
+import { createFeaturesCompare, type CompareRow } from '@uispace/core/blocks/features-compare'
 
 @Component({
-  selector: 'uv-features-compare',
+  selector: 'us-features-compare',
   imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `

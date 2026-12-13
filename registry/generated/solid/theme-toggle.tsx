@@ -2,7 +2,7 @@
 // A sun that turns into a moon: rays tuck in and a bite slides across.
 import { createEffect, createSignal, onSettled } from 'solid-js'
 import type { JSX } from '@solidjs/web'
-import { createThemeToggle } from '@uiverse/core/theme-toggle'
+import { createThemeToggle } from '@uispace/core/theme-toggle'
 
 export interface ThemeToggleProps {
   dark?: boolean

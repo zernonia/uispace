@@ -3,10 +3,10 @@
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { createCookieConsent, type CookieKind } from '@uiverse/core/blocks/cookie-consent'
+import { createCookieConsent, type CookieKind } from '@uispace/core/blocks/cookie-consent'
 
 @Component({
-  selector: 'uv-cookie-consent',
+  selector: 'us-cookie-consent',
   imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `

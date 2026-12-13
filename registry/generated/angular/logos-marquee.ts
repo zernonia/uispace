@@ -3,10 +3,10 @@
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { createLogosMarquee } from '@uiverse/core/blocks/logos-marquee'
+import { createLogosMarquee } from '@uispace/core/blocks/logos-marquee'
 
 @Component({
-  selector: 'uv-logos-marquee',
+  selector: 'us-logos-marquee',
   imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `

@@ -7,7 +7,7 @@ import { Skeleton } from '@registry/angular/skeleton'
   imports: [Skeleton],
   template: `
     <div data-slot="stack">
-      <uv-skeleton [loading]="loading()" [lines]="2" [avatar]="false"><div class="skeleton-demo"><span class="skeleton-demo-avatar">Z</span><div><b>zernonia</b><p>Shipped 20 more Pro scenes today.</p></div></div></uv-skeleton>
+      <us-skeleton [loading]="loading()" [lines]="2" [avatar]="false"><div class="skeleton-demo"><span class="skeleton-demo-avatar">Z</span><div><b>zernonia</b><p>Shipped 20 more Pro scenes today.</p></div></div></us-skeleton>
       <div data-slot="controls"><button type="button" (click)="loading.set(!loading())">Toggle loading</button></div>
     </div>
   `,

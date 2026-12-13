@@ -2,7 +2,7 @@
 // Generated from registry/pro/flames/flames.spec.mjs: edit the spec, then run `pnpm generate`.
 // A fire licking up from the bottom edge to a white-hot core; it leans toward the pointer, holding stokes it.
 import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
-import { createFlames } from '@uiverse/pro/flames'
+import { createFlames } from '@uispace/pro/flames'
 
 const props = defineProps<{ colors?: string[]; speed?: number }>()
 defineSlots<{ default?(props: {  }): unknown }>()

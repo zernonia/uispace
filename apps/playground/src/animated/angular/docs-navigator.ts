@@ -8,7 +8,7 @@ import { docGroups, docPages } from '../items'
   selector: 'demo-docs-navigator',
   imports: [DocsNavigator],
   template: `
-    <uv-docs-navigator [heading]="'Documentation'" [subheading]="''" [groups]="docGroups" [pages]="docPages" (navigate)="onNavigate($event)"></uv-docs-navigator>
+    <us-docs-navigator [heading]="'Documentation'" [subheading]="''" [groups]="docGroups" [pages]="docPages" (navigate)="onNavigate($event)"></us-docs-navigator>
   `,
 })
 export class Example {

@@ -2,7 +2,7 @@
 // Generated from registry/limelight-nav/limelight-nav.spec.mjs: edit the spec, then run `pnpm generate`.
 // A bar of icon tabs with a lamp over the active one; the lamp and its cone of light glide to whichever you pick.
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
-import { createLimelightNav, type LimelightItem } from '@uiverse/core/limelight-nav'
+import { createLimelightNav, type LimelightItem } from '@uispace/core/limelight-nav'
 
 export interface LimelightNavProps {
   items: LimelightItem[]

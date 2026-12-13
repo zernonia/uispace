@@ -1,21 +1,21 @@
 <script setup lang="ts">
 // Online school: Fractal School, courses in creative coding: an endlessly morphing Julia set behind a rotating word, courses in tabs, a library, students, plans, searchable answers and a banner on Truchet tiles.
-import Navbar from './components/uiverse/navbar.vue'
-import HeroRotating from './components/uiverse/hero-rotating.vue'
-import FeaturesTabs from './components/uiverse/features-tabs.vue'
-import ResourceLibrary from './components/uiverse/resource-library.vue'
-import TestimonialsMarquee from './components/uiverse/testimonials-marquee.vue'
-import PricingToggle from './components/uiverse/pricing-toggle.vue'
-import FaqSearch from './components/uiverse/faq-search.vue'
-import CtaBanner from './components/uiverse/cta-banner.vue'
-import FooterNewsletter from './components/uiverse/footer-newsletter.vue'
-import JuliaFractal from './components/uiverse-pro/julia-fractal.vue'
-import Truchet from './components/uiverse-pro/truchet.vue'
+import Navbar from './components/uispace/navbar.vue'
+import HeroRotating from './components/uispace/hero-rotating.vue'
+import FeaturesTabs from './components/uispace/features-tabs.vue'
+import ResourceLibrary from './components/uispace/resource-library.vue'
+import TestimonialsMarquee from './components/uispace/testimonials-marquee.vue'
+import PricingToggle from './components/uispace/pricing-toggle.vue'
+import FaqSearch from './components/uispace/faq-search.vue'
+import CtaBanner from './components/uispace/cta-banner.vue'
+import FooterNewsletter from './components/uispace/footer-newsletter.vue'
+import JuliaFractal from './components/uispace-pro/julia-fractal.vue'
+import Truchet from './components/uispace-pro/truchet.vue'
 import { courses, faqs, footer, library, nav, plans, voices, words, theme } from './content'
 </script>
 
 <template>
-  <main data-template="coding-school" data-uv-scheme="dark" :style="theme">
+  <main data-template="coding-school" data-us-scheme="dark" :style="theme">
     <div data-slot="template-section"><Navbar :brand="'fractal.school'" :links="nav" :value="'courses'" :cta="'Enrol'" /></div>
     <div data-slot="template-section" data-backdrop="julia-fractal">
       <JuliaFractal :speed="0.5" />

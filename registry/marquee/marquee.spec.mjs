@@ -4,7 +4,7 @@ export default defineComponent({
   name: 'Marquee',
   slug: 'marquee',
   description: 'An endless row that drifts sideways and eases to a crawl while hovered.',
-  controller: { create: 'createMarquee', from: '@uiverse/core/marquee', types: [] },
+  controller: { create: 'createMarquee', from: '@uispace/core/marquee', types: [] },
   props: [
     { name: 'items', type: 'string[]', sync: 'setItems' },
     // Pixels per second; negative runs the other way. Default 60.

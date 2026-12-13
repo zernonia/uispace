@@ -1,8 +1,8 @@
 // Generated from registry/pro/hex-grid/hex-grid.spec.mjs: edit the spec, then run `pnpm generate`.
 // A honeycomb lighting up in slow waves; cells glow near the pointer and a click sends a shockwave.
-// <uv-hex-grid>: set `colors`, `speed` as properties, listen for  (the event's detail); children fill the content.
-import { createHexGrid } from '@uiverse/pro/hex-grid'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-hex-grid>: set `colors`, `speed` as properties, listen for  (the event's detail); children fill the content.
+import { createHexGrid } from '@uispace/pro/hex-grid'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 
 export class HexGridElement extends HTMLElement {
 
@@ -73,6 +73,6 @@ export class HexGridElement extends HTMLElement {
   }
 }
 
-export function defineHexGrid(tag = 'uv-hex-grid') {
+export function defineHexGrid(tag = 'us-hex-grid') {
   if (!customElements.get(tag)) customElements.define(tag, HexGridElement)
 }

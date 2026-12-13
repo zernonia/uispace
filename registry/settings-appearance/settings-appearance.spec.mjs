@@ -8,7 +8,7 @@ export default defineComponent({
   slug: 'settings-appearance',
   block: 'Settings',
   description: 'Appearance settings: light or dark, an accent from the blossom picker, and a preview that takes both.',
-  controller: { create: 'createSettingsAppearance', from: '@uiverse/core/blocks/settings-appearance', types: [] },
+  controller: { create: 'createSettingsAppearance', from: '@uispace/core/blocks/settings-appearance', types: [] },
   props: [
     { name: 'heading', type: 'string', sync: 'setHeading', optional: true },
     { name: 'subheading', type: 'string', sync: 'setSubheading', optional: true },

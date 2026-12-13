@@ -2,7 +2,7 @@
 // Generated from registry/constellation/constellation.spec.mjs: edit the spec, then run `pnpm generate`.
 // Stars drifting in depth, linked by faint lines when close; stars near the pointer light up and a click sends a pulse.
 import { useEffect, useRef, useState, type ReactNode } from 'react'
-import { createConstellation } from '@uiverse/scenes/constellation'
+import { createConstellation } from '@uispace/scenes/constellation'
 
 export interface ConstellationProps {
   colors?: string[]

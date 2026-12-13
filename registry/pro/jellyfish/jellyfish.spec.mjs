@@ -4,7 +4,7 @@ export default defineComponent({
   name: 'Jellyfish',
   slug: 'jellyfish',
   description: 'Translucent jellyfish pulsing through deep water with long tentacles trailing; they drift toward the pointer and all pulse at once on a click.',
-  controller: { create: 'createJellyfish', from: '@uiverse/pro/jellyfish', types: [] },
+  controller: { create: 'createJellyfish', from: '@uispace/pro/jellyfish', types: [] },
   props: [
     // Up to three CSS colours; default the theme's primary and two partners.
     { name: 'colors', type: 'string[]', sync: 'setColors', optional: true },

@@ -2,7 +2,7 @@
 // A searchable grid of integrations filtered by category; each Connect button turns into a ticked "Connected".
 import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
 import type { JSX } from '@solidjs/web'
-import { createIntegrationsGrid, type Integration } from '@uiverse/core/blocks/integrations-grid'
+import { createIntegrationsGrid, type Integration } from '@uispace/core/blocks/integrations-grid'
 
 export interface IntegrationsGridProps {
   title: string

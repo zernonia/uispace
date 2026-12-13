@@ -1,8 +1,8 @@
 // Generated from registry/dashboard-goals/dashboard-goals.spec.mjs: edit the spec, then run `pnpm generate`.
 // Goals as rings that fill to how far along each is, and an overall score on a gauge.
-// <uv-dashboard-goals>: set `heading`, `subheading`, `goals`, `score`, `scoreLabel`, `zones` as properties, listen for  (the event's detail).
-import { createDashboardGoals, type GoalItem, type GaugeZone } from '@uiverse/core/blocks/dashboard-goals'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-dashboard-goals>: set `heading`, `subheading`, `goals`, `score`, `scoreLabel`, `zones` as properties, listen for  (the event's detail).
+import { createDashboardGoals, type GoalItem, type GaugeZone } from '@uispace/core/blocks/dashboard-goals'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 import { defineGaugeChart } from './gauge-chart'
 import { defineProgressRing } from './progress-ring'
 
@@ -104,7 +104,7 @@ export class DashboardGoalsElement extends HTMLElement {
     n10.append(n11)
     n9.append(n10)
     n8.append(n9)
-    const n12 = document.createElement('uv-gauge-chart') as any
+    const n12 = document.createElement('us-gauge-chart') as any
     n8.append(n12)
     n7.append(n8)
     const n13 = document.createElement('article')
@@ -127,7 +127,7 @@ export class DashboardGoalsElement extends HTMLElement {
     const n20 = document.createComment('each')
     const n20list = keyed(n20, (g: any) => g.id, (g: any) => {
       const n21 = document.createElement('li')
-      const n22 = document.createElement('uv-progress-ring') as any
+      const n22 = document.createElement('us-progress-ring') as any
       n21.append(n22)
       const n23 = document.createElement('div')
       const n24 = document.createElement('b')
@@ -177,6 +177,6 @@ export class DashboardGoalsElement extends HTMLElement {
   }
 }
 
-export function defineDashboardGoals(tag = 'uv-dashboard-goals') {
+export function defineDashboardGoals(tag = 'us-dashboard-goals') {
   if (!customElements.get(tag)) customElements.define(tag, DashboardGoalsElement)
 }

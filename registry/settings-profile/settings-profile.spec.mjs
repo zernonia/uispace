@@ -7,7 +7,7 @@ export default defineComponent({
   slug: 'settings-profile',
   block: 'Settings',
   description: 'A profile form: any edit brings up a bar from the bottom with Reset and Save, saving flashes a tick, and the avatar’s colour comes from swatches.',
-  controller: { create: 'createSettingsProfile', from: '@uiverse/core/blocks/settings-profile', types: ['Profile'] },
+  controller: { create: 'createSettingsProfile', from: '@uispace/core/blocks/settings-profile', types: ['Profile'] },
   props: [
     { name: 'profile', type: 'Profile', sync: 'setProfile' },
     { name: 'hues', type: 'number[]', sync: 'setHues', optional: true },

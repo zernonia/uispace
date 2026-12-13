@@ -9,7 +9,7 @@ import { quakes, magnitude } from '../items'
   imports: [HeatmapMap],
   template: `
     <div class="demo-scene scene-map scene-tiles">
-      <uv-heatmap-map [points]="quakes" [label]="'Earthquakes'" [format]="magnitude" [globe]="true" (select)="onSelect($event)"></uv-heatmap-map>
+      <us-heatmap-map [points]="quakes" [label]="'Earthquakes'" [format]="magnitude" [globe]="true" (select)="onSelect($event)"></us-heatmap-map>
     </div>
   `,
 })

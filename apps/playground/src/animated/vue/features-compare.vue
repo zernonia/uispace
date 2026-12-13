@@ -7,5 +7,5 @@ import { compareFeatures } from '../items'
 </script>
 
 <template>
-  <FeaturesCompare :heading="'Why teams switch'" :subheading="'The same components, minus the glue code.'" :us="'uiverse'" :them="'A typical kit'" :rows="compareFeatures" />
+  <FeaturesCompare :heading="'Why teams switch'" :subheading="'The same components, minus the glue code.'" :us="'uispace'" :them="'A typical kit'" :rows="compareFeatures" />
 </template>

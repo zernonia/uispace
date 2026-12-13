@@ -7,7 +7,7 @@ import { usLand, usHubs, usLanes, networkFigures } from '../items'
   selector: 'demo-logistics-network',
   imports: [LogisticsNetwork],
   template: `
-    <uv-logistics-network [heading]="'Freight network'" [subheading]="'Shipments between our hubs this week.'" [geo]="usLand" [hubs]="usHubs" [lanes]="usLanes" [figures]="networkFigures"></uv-logistics-network>
+    <us-logistics-network [heading]="'Freight network'" [subheading]="'Shipments between our hubs this week.'" [geo]="usLand" [hubs]="usHubs" [lanes]="usLanes" [figures]="networkFigures"></us-logistics-network>
   `,
 })
 export class Example {

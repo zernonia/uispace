@@ -1,8 +1,8 @@
 // Generated from registry/lightbox/lightbox.spec.mjs: edit the spec, then run `pnpm generate`.
 // A grid of photos; one opens by growing out of its tile, and drags away to shrink back into it.
-// <uv-lightbox>: set `items` as properties, listen for "openchange" (the event's detail).
-import { createLightbox, type LightboxItem } from '@uiverse/core/lightbox'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-lightbox>: set `items` as properties, listen for "openchange" (the event's detail).
+import { createLightbox, type LightboxItem } from '@uispace/core/lightbox'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 
 export class LightboxElement extends HTMLElement {
 
@@ -130,6 +130,6 @@ export class LightboxElement extends HTMLElement {
   }
 }
 
-export function defineLightbox(tag = 'uv-lightbox') {
+export function defineLightbox(tag = 'us-lightbox') {
   if (!customElements.get(tag)) customElements.define(tag, LightboxElement)
 }

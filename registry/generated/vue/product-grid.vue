@@ -2,7 +2,7 @@
 // Generated from registry/product-grid/product-grid.spec.mjs: edit the spec, then run `pnpm generate`.
 // A shop grid with category chips and a sort; cards lift with a quick-add sliding up and a heart to save, and settle into place when sorted.
 import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
-import { createProductGrid, type ShopItem } from '@uiverse/core/blocks/product-grid'
+import { createProductGrid, type ShopItem } from '@uispace/core/blocks/product-grid'
 
 const props = defineProps<{ heading: string; subheading?: string; items: ShopItem[]; currency?: string }>()
 const emit = defineEmits<{ add: [event: { id: string }] }>()

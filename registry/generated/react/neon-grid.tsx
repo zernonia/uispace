@@ -2,7 +2,7 @@
 // Generated from registry/neon-grid/neon-grid.spec.mjs: edit the spec, then run `pnpm generate`.
 // A glowing floor grid to the horizon; it lights up near the pointer and a click sends a ring across it.
 import { useEffect, useRef, useState, type ReactNode } from 'react'
-import { createNeonGrid } from '@uiverse/scenes/neon-grid'
+import { createNeonGrid } from '@uispace/scenes/neon-grid'
 
 export interface NeonGridProps {
   colors?: string[]

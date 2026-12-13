@@ -2,7 +2,7 @@
 // A sheet of silk rippling in slow folds with a sliding sheen; the pointer dents it, holding sends a wave.
 import { createEffect, createSignal, onSettled } from 'solid-js'
 import type { JSX } from '@solidjs/web'
-import { createSilk } from '@uiverse/scenes/silk'
+import { createSilk } from '@uispace/scenes/silk'
 
 export interface SilkProps {
   colors?: string[]

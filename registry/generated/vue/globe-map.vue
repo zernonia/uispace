@@ -2,7 +2,7 @@
 // Generated from registry/globe-map/globe-map.spec.mjs: edit the spec, then run `pnpm generate`.
 // An orthographic Earth that turns slowly by itself: drag to spin it and fling to let it coast, places breathe on its face, arcs follow great circles with a light running along them, and choosing a place turns the globe to face it.
 import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
-import { createGlobeMap, type MapPoint, type GlobeArc, type GeoInput } from '@uiverse/core/globe-map'
+import { createGlobeMap, type MapPoint, type GlobeArc, type GeoInput } from '@uispace/core/globe-map'
 
 // Vue turns a missing boolean into false; undefined keeps the controller's default.
 const props = withDefaults(defineProps<{ geo: GeoInput; markers?: MapPoint[]; arcs?: GlobeArc[]; object?: string; still?: boolean; speed?: number; format?: Intl.NumberFormatOptions; selected?: string; list?: boolean }>(), { still: undefined, list: undefined })

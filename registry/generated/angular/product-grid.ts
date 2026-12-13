@@ -3,10 +3,10 @@
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { createProductGrid, type ShopItem } from '@uiverse/core/blocks/product-grid'
+import { createProductGrid, type ShopItem } from '@uispace/core/blocks/product-grid'
 
 @Component({
-  selector: 'uv-product-grid',
+  selector: 'us-product-grid',
   imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `

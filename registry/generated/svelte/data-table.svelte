@@ -2,7 +2,7 @@
   // Generated from registry/data-table/data-table.spec.mjs: edit the spec, then run `pnpm generate`.
   // A table sortable by any column (again to reverse, again to clear); rows glide to their new places.
   import { onMount, untrack } from 'svelte'
-  import { createDataTable, type TableColumn, type TableRow } from '@uiverse/core/data-table'
+  import { createDataTable, type TableColumn, type TableRow } from '@uispace/core/data-table'
 
   let { columns, rows, onsort }: {
     columns: TableColumn[]

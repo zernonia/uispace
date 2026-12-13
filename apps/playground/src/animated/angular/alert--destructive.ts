@@ -7,7 +7,7 @@ import { cycle, alertVariants } from '../items'
   selector: 'demo-alert--destructive',
   imports: [Alert],
   template: `
-    <uv-alert [variant]="variant()"><span>Your card was declined. Update it to keep Pro.</span><span slot="title">Payment failed</span></uv-alert>
+    <us-alert [variant]="variant()"><span>Your card was declined. Update it to keep Pro.</span><span slot="title">Payment failed</span></us-alert>
   `,
 })
 export class Example {

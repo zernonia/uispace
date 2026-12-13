@@ -1,4 +1,4 @@
-// The composed blocks (sections built from uiverse components), driven with a real mouse and
+// The composed blocks (sections built from uispace components), driven with a real mouse and
 // keyboard in all six frameworks: each block wires its components together, so these check that
 // an event from one component reaches the others.
 import { test, beforeAll, afterAll } from 'vitest'

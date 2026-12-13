@@ -6,7 +6,7 @@ import { BlackHole } from '@registry-pro/angular/black-hole'
   selector: 'demo-black-hole',
   imports: [BlackHole],
   template: `
-    <uv-black-hole><strong class="pro-label">Hold to feed it</strong></uv-black-hole>
+    <us-black-hole><strong class="pro-label">Hold to feed it</strong></us-black-hole>
   `,
 })
 export class Example {

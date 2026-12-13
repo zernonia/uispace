@@ -18,21 +18,21 @@ import { footer, gigs, nav, records, sessions, voices, words, themeStyle } from 
   imports: [Navbar, HeroRotating, ProductGrid, PodcastEpisodes, EventsList, CtaBanner, TestimonialsMarquee, FooterNewsletter, DitherGradient, VinylPlayer],
   template: `
     <div data-slot="template-page">
-      <main data-template="record-store" data-uv-scheme="dark" [attr.style]="themeStyle">
-        <div data-slot="template-section"><uv-navbar [brand]="'Groove'" [links]="nav" [value]="'records'" [cta]="'Sell us records'"></uv-navbar></div>
+      <main data-template="record-store" data-us-scheme="dark" [attr.style]="themeStyle">
+        <div data-slot="template-section"><us-navbar [brand]="'Groove'" [links]="nav" [value]="'records'" [cta]="'Sell us records'"></us-navbar></div>
         <div data-slot="template-section" data-backdrop="dither-gradient">
-          <uv-dither-gradient [speed]="0.5"></uv-dither-gradient>
-          <uv-hero-rotating [title]="'Thirty thousand records of'" [words]="words" [subtitle]="'An independent record shop in Leeds since 1994: new and second-hand vinyl, staff picks and gigs in the back room.'" [secondary]="'This week’s gig'" [primary]="'Shop new arrivals'"></uv-hero-rotating>
+          <us-dither-gradient [speed]="0.5"></us-dither-gradient>
+          <us-hero-rotating [title]="'Thirty thousand records of'" [words]="words" [subtitle]="'An independent record shop in Leeds since 1994: new and second-hand vinyl, staff picks and gigs in the back room.'" [secondary]="'This week’s gig'" [primary]="'Shop new arrivals'"></us-hero-rotating>
         </div>
-        <div data-slot="template-section"><uv-product-grid [heading]="'New in this week'" [subheading]="'Picked by the people behind the counter.'" [items]="records" [currency]="'GBP'"></uv-product-grid></div>
-        <div data-slot="template-section"><uv-podcast-episodes [show]="'Sunday sessions'" [heading]="'From the back room'" [episodes]="sessions"></uv-podcast-episodes></div>
-        <div data-slot="template-section"><uv-events-list [heading]="'In-store'" [subheading]="'Gigs, fairs and a listening club.'" [events]="gigs"></uv-events-list></div>
+        <div data-slot="template-section"><us-product-grid [heading]="'New in this week'" [subheading]="'Picked by the people behind the counter.'" [items]="records" [currency]="'GBP'"></us-product-grid></div>
+        <div data-slot="template-section"><us-podcast-episodes [show]="'Sunday sessions'" [heading]="'From the back room'" [episodes]="sessions"></us-podcast-episodes></div>
+        <div data-slot="template-section"><us-events-list [heading]="'In-store'" [subheading]="'Gigs, fairs and a listening club.'" [events]="gigs"></us-events-list></div>
         <div data-slot="template-section" data-backdrop="vinyl-player">
-          <uv-vinyl-player [speed]="0.6"></uv-vinyl-player>
-          <uv-cta-banner [title]="'Drop the needle'" [subtitle]="'Bring a stack of records you are done with; leave with credit and something new.'" [primary]="'Sell us records'" [secondary]="'Opening hours'"></uv-cta-banner>
+          <us-vinyl-player [speed]="0.6"></us-vinyl-player>
+          <us-cta-banner [title]="'Drop the needle'" [subtitle]="'Bring a stack of records you are done with; leave with credit and something new.'" [primary]="'Sell us records'" [secondary]="'Opening hours'"></us-cta-banner>
         </div>
-        <div data-slot="template-section"><uv-testimonials-marquee [title]="'Regulars'" [items]="voices"></uv-testimonials-marquee></div>
-        <div data-slot="template-section"><uv-footer-newsletter [brand]="'Groove'" [tagline]="'Records since 1994.'" [columns]="footer" [note]="'Call Lane, Leeds'"></uv-footer-newsletter></div>
+        <div data-slot="template-section"><us-testimonials-marquee [title]="'Regulars'" [items]="voices"></us-testimonials-marquee></div>
+        <div data-slot="template-section"><us-footer-newsletter [brand]="'Groove'" [tagline]="'Records since 1994.'" [columns]="footer" [note]="'Call Lane, Leeds'"></us-footer-newsletter></div>
       </main>
     </div>
   `,

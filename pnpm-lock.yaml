@@ -74,34 +74,34 @@ importers:
       '@ui-sdk/web':
         specifier: 0.1.0-beta.23
         version: 0.1.0-beta.23(@ui-sdk/core@0.1.0-beta.24)
-      '@uiverse/angular':
+      '@uispace/angular':
         specifier: workspace:*
         version: link:../../packages/angular
-      '@uiverse/core':
+      '@uispace/core':
         specifier: workspace:*
         version: link:../../packages/core
-      '@uiverse/pro':
+      '@uispace/pro':
         specifier: workspace:*
         version: link:../../packages/pro
-      '@uiverse/react':
+      '@uispace/react':
         specifier: workspace:*
         version: link:../../packages/react
-      '@uiverse/scenes':
+      '@uispace/scenes':
         specifier: workspace:*
         version: link:../../packages/scenes
-      '@uiverse/solid':
+      '@uispace/solid':
         specifier: workspace:*
         version: link:../../packages/solid
-      '@uiverse/svelte':
+      '@uispace/svelte':
         specifier: workspace:*
         version: link:../../packages/svelte
-      '@uiverse/theme':
+      '@uispace/theme':
         specifier: workspace:*
         version: link:../../packages/theme
-      '@uiverse/vue':
+      '@uispace/vue':
         specifier: workspace:*
         version: link:../../packages/vue
-      '@uiverse/web':
+      '@uispace/web':
         specifier: workspace:*
         version: link:../../packages/web
       animejs:
@@ -216,34 +216,34 @@ importers:
       '@ui-sdk/web':
         specifier: 0.1.0-beta.23
         version: 0.1.0-beta.23(@ui-sdk/core@0.1.0-beta.24)
-      '@uiverse/angular':
+      '@uispace/angular':
         specifier: workspace:*
         version: link:../../packages/angular
-      '@uiverse/core':
+      '@uispace/core':
         specifier: workspace:*
         version: link:../../packages/core
-      '@uiverse/pro':
+      '@uispace/pro':
         specifier: workspace:*
         version: link:../../packages/pro
-      '@uiverse/react':
+      '@uispace/react':
         specifier: workspace:*
         version: link:../../packages/react
-      '@uiverse/scenes':
+      '@uispace/scenes':
         specifier: workspace:*
         version: link:../../packages/scenes
-      '@uiverse/solid':
+      '@uispace/solid':
         specifier: workspace:*
         version: link:../../packages/solid
-      '@uiverse/svelte':
+      '@uispace/svelte':
         specifier: workspace:*
         version: link:../../packages/svelte
-      '@uiverse/theme':
+      '@uispace/theme':
         specifier: workspace:*
         version: link:../../packages/theme
-      '@uiverse/vue':
+      '@uispace/vue':
         specifier: workspace:*
         version: link:../../packages/vue
-      '@uiverse/web':
+      '@uispace/web':
         specifier: workspace:*
         version: link:../../packages/web
       animejs:
@@ -313,7 +313,7 @@ importers:
 
   packages/angular:
     dependencies:
-      '@uiverse/core':
+      '@uispace/core':
         specifier: workspace:*
         version: link:../core
       tslib:
@@ -378,10 +378,10 @@ importers:
 
   packages/pro:
     dependencies:
-      '@uiverse/core':
+      '@uispace/core':
         specifier: workspace:*
         version: link:../core
-      '@uiverse/scenes':
+      '@uispace/scenes':
         specifier: workspace:*
         version: link:../scenes
       three:
@@ -397,7 +397,7 @@ importers:
 
   packages/react:
     dependencies:
-      '@uiverse/core':
+      '@uispace/core':
         specifier: workspace:*
         version: link:../core
     devDependencies:
@@ -410,7 +410,7 @@ importers:
 
   packages/scenes:
     dependencies:
-      '@uiverse/core':
+      '@uispace/core':
         specifier: workspace:*
         version: link:../core
       three:
@@ -429,7 +429,7 @@ importers:
       '@solid-primitives/transition-group':
         specifier: ^2.0.0
         version: 2.0.0(@solidjs/web@2.0.5(solid-js@2.0.5))(solid-js@2.0.5)
-      '@uiverse/core':
+      '@uispace/core':
         specifier: workspace:*
         version: link:../core
     devDependencies:
@@ -442,7 +442,7 @@ importers:
 
   packages/svelte:
     dependencies:
-      '@uiverse/core':
+      '@uispace/core':
         specifier: workspace:*
         version: link:../core
     devDependencies:
@@ -467,7 +467,7 @@ importers:
 
   packages/vue:
     dependencies:
-      '@uiverse/core':
+      '@uispace/core':
         specifier: workspace:*
         version: link:../core
     devDependencies:
@@ -477,7 +477,7 @@ importers:
 
   packages/web:
     dependencies:
-      '@uiverse/core':
+      '@uispace/core':
         specifier: workspace:*
         version: link:../core
 

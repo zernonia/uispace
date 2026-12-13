@@ -1,8 +1,8 @@
 // Generated from registry/features-list/features-list.spec.mjs: edit the spec, then run `pnpm generate`.
 // A heading beside a numbered list of features; the row under the pointer or focus opens to its detail while the rest close.
-// <uv-features-list>: set `heading`, `subheading`, `eyebrow`, `items`, `button` as properties, listen for "action" (the event's detail).
-import { createFeaturesList, type ListFeature } from '@uiverse/core/blocks/features-list'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-features-list>: set `heading`, `subheading`, `eyebrow`, `items`, `button` as properties, listen for "action" (the event's detail).
+import { createFeaturesList, type ListFeature } from '@uispace/core/blocks/features-list'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 
 export class FeaturesListElement extends HTMLElement {
 
@@ -174,6 +174,6 @@ export class FeaturesListElement extends HTMLElement {
   }
 }
 
-export function defineFeaturesList(tag = 'uv-features-list') {
+export function defineFeaturesList(tag = 'us-features-list') {
   if (!customElements.get(tag)) customElements.define(tag, FeaturesListElement)
 }

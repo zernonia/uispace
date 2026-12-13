@@ -5,7 +5,7 @@ export default defineComponent({
   slug: 'features-steps',
   block: 'Features',
   description: 'How it works, in numbered steps joined by a line that draws from one to the next as the section comes into view.',
-  controller: { create: 'createFeaturesSteps', from: '@uiverse/core/blocks/features-steps', types: ['Step'] },
+  controller: { create: 'createFeaturesSteps', from: '@uispace/core/blocks/features-steps', types: ['Step'] },
   props: [
     { name: 'title', type: 'string', sync: 'setTitle' },
     { name: 'subtitle', type: 'string', sync: 'setSubtitle', optional: true },

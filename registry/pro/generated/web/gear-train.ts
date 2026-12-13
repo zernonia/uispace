@@ -1,8 +1,8 @@
 // Generated from registry/pro/gear-train/gear-train.spec.mjs: edit the spec, then run `pnpm generate`.
 // Brass and steel gears meshing on a dark plate, each turning at the speed its teeth demand; the pointer drives them and a click reverses the train.
-// <uv-gear-train>: set `colors`, `speed` as properties, listen for  (the event's detail); children fill the content.
-import { createGearTrain } from '@uiverse/pro/gear-train'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-gear-train>: set `colors`, `speed` as properties, listen for  (the event's detail); children fill the content.
+import { createGearTrain } from '@uispace/pro/gear-train'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 
 export class GearTrainElement extends HTMLElement {
 
@@ -73,6 +73,6 @@ export class GearTrainElement extends HTMLElement {
   }
 }
 
-export function defineGearTrain(tag = 'uv-gear-train') {
+export function defineGearTrain(tag = 'us-gear-train') {
   if (!customElements.get(tag)) customElements.define(tag, GearTrainElement)
 }

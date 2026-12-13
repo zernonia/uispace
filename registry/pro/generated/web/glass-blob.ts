@@ -1,8 +1,8 @@
 // Generated from registry/pro/glass-blob/glass-blob.spec.mjs: edit the spec, then run `pnpm generate`.
 // A liquid glass blob in iridescent colours; it swells toward the pointer and churns while held.
-// <uv-glass-blob>: set `colors`, `speed` as properties, listen for  (the event's detail); children fill the content.
-import { createGlassBlob } from '@uiverse/pro/glass-blob'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-glass-blob>: set `colors`, `speed` as properties, listen for  (the event's detail); children fill the content.
+import { createGlassBlob } from '@uispace/pro/glass-blob'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 
 export class GlassBlobElement extends HTMLElement {
 
@@ -73,6 +73,6 @@ export class GlassBlobElement extends HTMLElement {
   }
 }
 
-export function defineGlassBlob(tag = 'uv-glass-blob') {
+export function defineGlassBlob(tag = 'us-glass-blob') {
   if (!customElements.get(tag)) customElements.define(tag, GlassBlobElement)
 }

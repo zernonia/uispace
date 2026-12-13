@@ -1,8 +1,8 @@
 // Generated from registry/sortable-list/sortable-list.spec.mjs: edit the spec, then run `pnpm generate`.
 // Drag a row by its handle; the others slide aside, and everything springs into its new place. Alt+Arrow moves a row too.
-// <uv-sortable-list>: set `items` as properties, listen for "reorder" (the event's detail).
-import { createSortableList, type SortableItem } from '@uiverse/core/sortable-list'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-sortable-list>: set `items` as properties, listen for "reorder" (the event's detail).
+import { createSortableList, type SortableItem } from '@uispace/core/sortable-list'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 
 export class SortableListElement extends HTMLElement {
 
@@ -71,6 +71,6 @@ export class SortableListElement extends HTMLElement {
   }
 }
 
-export function defineSortableList(tag = 'uv-sortable-list') {
+export function defineSortableList(tag = 'us-sortable-list') {
   if (!customElements.get(tag)) customElements.define(tag, SortableListElement)
 }

@@ -2,7 +2,7 @@
   // Generated from registry/pricing-slider/pricing-slider.spec.mjs: edit the spec, then run `pnpm generate`.
   // Usage-based pricing: drag the slider to your volume and the price counts to match.
   import { onMount, untrack } from 'svelte'
-  import { createPricingSlider, type PriceStop } from '@uiverse/core/blocks/pricing-slider'
+  import { createPricingSlider, type PriceStop } from '@uispace/core/blocks/pricing-slider'
 
   let { title, subtitle, unit, stops, index, currency, cta, features, onselect }: {
     title: string

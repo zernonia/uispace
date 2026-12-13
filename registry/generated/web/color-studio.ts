@@ -1,8 +1,8 @@
 // Generated from registry/color-studio/color-studio.spec.mjs: edit the spec, then run `pnpm generate`.
 // A colour studio: pick and shade a colour on the blossom, add it to the palette, copy any swatch.
-// <uv-color-studio>: set `heading`, `subheading`, `colors`, `max` as properties, listen for "add" (the event's detail).
-import { createColorStudio, type Swatch } from '@uiverse/core/blocks/color-studio'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-color-studio>: set `heading`, `subheading`, `colors`, `max` as properties, listen for "add" (the event's detail).
+import { createColorStudio, type Swatch } from '@uispace/core/blocks/color-studio'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 import { defineBlossomPicker } from './blossom-picker'
 import { defineColorPalette } from './color-palette'
 
@@ -89,7 +89,7 @@ export class ColorStudioElement extends HTMLElement {
     n10.append(n11)
     n9.append(n10)
     n8.append(n9)
-    const n12 = document.createElement('uv-blossom-picker') as any
+    const n12 = document.createElement('us-blossom-picker') as any
     n12.addEventListener('change', (ev: Event) => { const $event = (ev as CustomEvent).detail; controller.pick($event.hex) })
     n8.append(n12)
     const n13 = document.createElement('button')
@@ -103,7 +103,7 @@ export class ColorStudioElement extends HTMLElement {
     n13.append(n15)
     n8.append(n13)
     n7.append(n8)
-    const n16 = document.createElement('uv-color-palette') as any
+    const n16 = document.createElement('us-color-palette') as any
     n7.append(n16)
     n0.append(n7)
     const update = () => {
@@ -129,6 +129,6 @@ export class ColorStudioElement extends HTMLElement {
   }
 }
 
-export function defineColorStudio(tag = 'uv-color-studio') {
+export function defineColorStudio(tag = 'us-color-studio') {
   if (!customElements.get(tag)) customElements.define(tag, ColorStudioElement)
 }

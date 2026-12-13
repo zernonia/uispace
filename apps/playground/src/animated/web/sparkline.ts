@@ -5,7 +5,7 @@ import { sparkSets } from '../items'
 export function mount(root: HTMLElement) {
   defineSparkline()
 
-  const el = document.createElement('uv-sparkline') as SparklineElement
+  const el = document.createElement('us-sparkline') as SparklineElement
   const apply = () => {
     el.data = sparkSets[0]
     el.label = 'Signups this week'

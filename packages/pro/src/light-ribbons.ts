@@ -1,7 +1,7 @@
 // Light ribbons: silky bands of light weaving across, twisting so they flash bright face-on
 // and thin to a line edge-on. They bend toward the pointer; holding down makes them dance.
 import { BufferGeometry, BufferAttribute, Mesh, AdditiveBlending, DoubleSide } from 'three'
-import { threeEffect, material, type ThreeEffectOptions } from '@uiverse/scenes/three/effect'
+import { threeEffect, material, type ThreeEffectOptions } from '@uispace/scenes/three/effect'
 
 const RIBBONS = 7
 const STEPS = 260

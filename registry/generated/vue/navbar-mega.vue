@@ -2,7 +2,7 @@
 // Generated from registry/navbar-mega/navbar-mega.spec.mjs: edit the spec, then run `pnpm generate`.
 // A navigation bar whose menus share one panel: moving between them slides the content and resizes the panel; on narrow screens it folds into a menu button.
 import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
-import { createNavbarMega, type MegaMenu } from '@uiverse/core/blocks/navbar-mega'
+import { createNavbarMega, type MegaMenu } from '@uispace/core/blocks/navbar-mega'
 
 const props = defineProps<{ brand: string; menus: MegaMenu[]; links?: string[]; cta?: string }>()
 const emit = defineEmits<{ navigate: [event: { id: string }] }>()

@@ -1,8 +1,8 @@
 // Generated from registry/tilt-card/tilt-card.spec.mjs: edit the spec, then run `pnpm generate`.
 // A card that turns toward the pointer in 3D, with glare where the light catches it.
-// <uv-tilt-card>: set `max` as properties, listen for  (the event's detail); children fill the content.
-import { createTiltCard } from '@uiverse/core/tilt-card'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-tilt-card>: set `max` as properties, listen for  (the event's detail); children fill the content.
+import { createTiltCard } from '@uispace/core/tilt-card'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 
 export class TiltCardElement extends HTMLElement {
 
@@ -65,6 +65,6 @@ export class TiltCardElement extends HTMLElement {
   }
 }
 
-export function defineTiltCard(tag = 'uv-tilt-card') {
+export function defineTiltCard(tag = 'us-tilt-card') {
   if (!customElements.get(tag)) customElements.define(tag, TiltCardElement)
 }

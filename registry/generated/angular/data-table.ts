@@ -3,10 +3,10 @@
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { createDataTable, type TableColumn, type TableRow } from '@uiverse/core/data-table'
+import { createDataTable, type TableColumn, type TableRow } from '@uispace/core/data-table'
 
 @Component({
-  selector: 'uv-data-table',
+  selector: 'us-data-table',
   imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `

@@ -2,7 +2,7 @@
   // Generated from registry/pro/hologram-card/hologram-card.spec.mjs: edit the spec, then run `pnpm generate`.
   // A floating holographic card with foil, scanlines and glitches; it tilts toward the pointer.
   import { onMount, untrack, type Snippet } from 'svelte'
-  import { createHologramCard } from '@uiverse/pro/hologram-card'
+  import { createHologramCard } from '@uispace/pro/hologram-card'
 
   let { colors, speed, children }: {
     colors?: string[]

@@ -1,12 +1,12 @@
 // Generated from registry/topography/topography.spec.mjs: edit the spec, then run `pnpm generate`.
 // An animated contour map with heavier index lines; the pointer raises a hill, holding raises it higher.
-// Content: children of <uv-topography>
+// Content: children of <us-topography>
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { createTopography } from '@uiverse/scenes/topography'
+import { createTopography } from '@uispace/scenes/topography'
 
 @Component({
-  selector: 'uv-topography',
+  selector: 'us-topography',
   imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `

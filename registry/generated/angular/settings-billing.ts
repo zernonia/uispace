@@ -3,10 +3,10 @@
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { createSettingsBilling, type BillingPlan, type Invoice } from '@uiverse/core/blocks/settings-billing'
+import { createSettingsBilling, type BillingPlan, type Invoice } from '@uispace/core/blocks/settings-billing'
 
 @Component({
-  selector: 'uv-settings-billing',
+  selector: 'us-settings-billing',
   imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `

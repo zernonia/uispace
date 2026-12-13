@@ -7,7 +7,7 @@ import { activity, languages } from '../items'
   selector: 'demo-dashboard-contributions',
   imports: [DashboardContributions],
   template: `
-    <uv-dashboard-contributions [heading]="'Contributions'" [subheading]="'Every day you shipped something.'" [days]="activity" [languages]="languages"></uv-dashboard-contributions>
+    <us-dashboard-contributions [heading]="'Contributions'" [subheading]="'Every day you shipped something.'" [days]="activity" [languages]="languages"></us-dashboard-contributions>
   `,
 })
 export class Example {

@@ -2,7 +2,7 @@
 // A grid of feature cards with icons; a soft light follows the pointer across them, lighting each border as it passes.
 import { createEffect, createSignal, For, onSettled } from 'solid-js'
 import type { JSX } from '@solidjs/web'
-import { createFeaturesGrid, type Feature } from '@uiverse/core/blocks/features-grid'
+import { createFeaturesGrid, type Feature } from '@uispace/core/blocks/features-grid'
 
 export interface FeaturesGridProps {
   title: string

@@ -1,8 +1,8 @@
 // Generated from registry/sidebar/sidebar.spec.mjs: edit the spec, then run `pnpm generate`.
 // App navigation in labelled groups, with nested items that unfold, an active pill that glides to the current page, and a collapse to icons.
-// <uv-sidebar>: set `groups`, `value`, `collapsed` as properties, listen for "valuechange", "collapsedchange" (the event's detail).
-import { createSidebar, type SidebarGroup } from '@uiverse/core/sidebar'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-sidebar>: set `groups`, `value`, `collapsed` as properties, listen for "valuechange", "collapsedchange" (the event's detail).
+import { createSidebar, type SidebarGroup } from '@uispace/core/sidebar'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 
 export class SidebarElement extends HTMLElement {
 
@@ -202,6 +202,6 @@ export class SidebarElement extends HTMLElement {
   }
 }
 
-export function defineSidebar(tag = 'uv-sidebar') {
+export function defineSidebar(tag = 'us-sidebar') {
   if (!customElements.get(tag)) customElements.define(tag, SidebarElement)
 }

@@ -1,19 +1,19 @@
 <script lang="ts">
   // Music app: Wavelength, music that adapts to what you are doing: a hot-pink night page whose app hero sits on a pulsing sound sphere, with live sessions, reviews, one plan and a download over a rolling sea of points.
-  import Navbar from './components/uiverse/navbar.svelte'
-  import HeroApp from './components/uiverse/hero-app.svelte'
-  import FeaturesList from './components/uiverse/features-list.svelte'
-  import PodcastEpisodes from './components/uiverse/podcast-episodes.svelte'
-  import ReviewsSummary from './components/uiverse/reviews-summary.svelte'
-  import PricingSingle from './components/uiverse/pricing-single.svelte'
-  import CtaDownload from './components/uiverse/cta-download.svelte'
-  import FooterNewsletter from './components/uiverse/footer-newsletter.svelte'
-  import SoundSphere from './components/uiverse-pro/sound-sphere.svelte'
-  import PointWave from './components/uiverse-pro/point-wave.svelte'
+  import Navbar from './components/uispace/navbar.svelte'
+  import HeroApp from './components/uispace/hero-app.svelte'
+  import FeaturesList from './components/uispace/features-list.svelte'
+  import PodcastEpisodes from './components/uispace/podcast-episodes.svelte'
+  import ReviewsSummary from './components/uispace/reviews-summary.svelte'
+  import PricingSingle from './components/uispace/pricing-single.svelte'
+  import CtaDownload from './components/uispace/cta-download.svelte'
+  import FooterNewsletter from './components/uispace/footer-newsletter.svelte'
+  import SoundSphere from './components/uispace-pro/sound-sphere.svelte'
+  import PointWave from './components/uispace-pro/point-wave.svelte'
   import { features, footer, platforms, reviews, screens, sessions, themeStyle } from './content'
 </script>
 
-<main data-template="music-app" data-uv-scheme="dark" style={themeStyle}>
+<main data-template="music-app" data-us-scheme="dark" style={themeStyle}>
   <div data-slot="template-section"><Navbar brand={'Wavelength'} links={[{ id: 'listen', label: 'Listen' }, { id: 'sessions', label: 'Sessions' }, { id: 'pricing', label: 'Pricing' }]} value={'listen'} cta={'Get the app'} /></div>
   <div data-slot="template-section" data-backdrop="sound-sphere">
     <SoundSphere speed={0.8} />

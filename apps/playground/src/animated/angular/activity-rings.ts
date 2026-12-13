@@ -8,7 +8,7 @@ import { ringDays } from '../items'
   selector: 'demo-activity-rings',
   imports: [ActivityRings],
   template: `
-    <uv-activity-rings [heading]="'Close your rings'" [subheading]="'Move, exercise, stand.'" [days]="ringDays" (dayChange)="onDayChange($event)"></uv-activity-rings>
+    <us-activity-rings [heading]="'Close your rings'" [subheading]="'Move, exercise, stand.'" [days]="ringDays" (dayChange)="onDayChange($event)"></us-activity-rings>
   `,
 })
 export class Example {

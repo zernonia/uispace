@@ -2,7 +2,7 @@
 // Generated from registry/invoice-card/invoice-card.spec.mjs: edit the spec, then run `pnpm generate`.
 // An invoice: the lines and totals, a link and QR code to pay, and Mark paid.
 import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
-import { createInvoiceCard, type InvoiceLine } from '@uiverse/core/blocks/invoice-card'
+import { createInvoiceCard, type InvoiceLine } from '@uispace/core/blocks/invoice-card'
 import Status from './status.vue'
 import DataTable from './data-table.vue'
 import QrCode from './qr-code.vue'

@@ -8,7 +8,7 @@ import { boardPeople } from '../items'
   selector: 'demo-launch-countdown',
   imports: [LaunchCountdown],
   template: `
-    <uv-launch-countdown [heading]="'uiverse 1.0 lands soon'" [subheading]="'Be first to know.'" [days]="3" [people]="boardPeople" [count]="1280" (join)="onJoin($event)"></uv-launch-countdown>
+    <us-launch-countdown [heading]="'uispace 1.0 lands soon'" [subheading]="'Be first to know.'" [days]="3" [people]="boardPeople" [count]="1280" (join)="onJoin($event)"></us-launch-countdown>
   `,
 })
 export class Example {

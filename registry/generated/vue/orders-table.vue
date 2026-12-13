@@ -2,7 +2,7 @@
 // Generated from registry/orders-table/orders-table.spec.mjs: edit the spec, then run `pnpm generate`.
 // Orders: a sortable table narrowed by a status filter and a search, with counts per status.
 import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
-import { createOrdersTable, type OrderRow } from '@uiverse/core/blocks/orders-table'
+import { createOrdersTable, type OrderRow } from '@uispace/core/blocks/orders-table'
 import ExpandingSearch from './expanding-search.vue'
 import NativeSelect from './native-select.vue'
 import DataTable from './data-table.vue'

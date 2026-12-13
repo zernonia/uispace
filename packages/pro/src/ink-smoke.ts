@@ -1,6 +1,6 @@
 // Ink smoke: coloured ink curling through water, built from folded noise. The pointer
 // stirs the ink; holding down pours more in.
-import { threeEffect, fullscreenShader, type ThreeEffectOptions } from '@uiverse/scenes/three/effect'
+import { threeEffect, fullscreenShader, type ThreeEffectOptions } from '@uispace/scenes/three/effect'
 
 const FRAGMENT = /* glsl */ `
 varying vec2 vUv;

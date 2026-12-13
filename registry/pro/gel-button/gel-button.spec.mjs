@@ -4,7 +4,7 @@ export default defineComponent({
   name: 'GelButton',
   slug: 'gel-button',
   description: 'A glossy pill of coloured gel with light swirling inside, swelling toward the pointer and squashing when pressed.',
-  controller: { create: 'createGelButton', from: '@uiverse/pro/gel-button', types: [] },
+  controller: { create: 'createGelButton', from: '@uispace/pro/gel-button', types: [] },
   props: [
     // Up to three CSS colours; default the theme's primary and two partners.
     { name: 'colors', type: 'string[]', sync: 'setColors', optional: true },

@@ -3,10 +3,10 @@
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { createChangelogTimeline, type Release } from '@uiverse/core/blocks/changelog-timeline'
+import { createChangelogTimeline, type Release } from '@uispace/core/blocks/changelog-timeline'
 
 @Component({
-  selector: 'uv-changelog-timeline',
+  selector: 'us-changelog-timeline',
   imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `

@@ -5,13 +5,13 @@ import { worldAtlas, lifeExpectancy, lifeExpectancyLater, wholeNumber } from '..
 export function mount(root: HTMLElement) {
   defineChoroplethMap()
   let data = lifeExpectancy
-  const el = document.createElement('uv-choropleth-map') as ChoroplethMapElement
+  const el = document.createElement('us-choropleth-map') as ChoroplethMapElement
   const apply = () => {
     el.geo = worldAtlas
     el.data = data
     el.label = 'Years'
     el.format = wholeNumber
-    el.tint = 'var(--uv-chart-5)'
+    el.tint = 'var(--us-chart-5)'
   }
   apply()
 

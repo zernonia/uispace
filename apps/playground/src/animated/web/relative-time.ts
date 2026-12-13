@@ -5,7 +5,7 @@ import { hoursAgo } from '../items'
 export function mount(root: HTMLElement) {
   defineRelativeTime()
   let date = Date.now() - 4000
-  const el = document.createElement('uv-relative-time') as RelativeTimeElement
+  const el = document.createElement('us-relative-time') as RelativeTimeElement
   const apply = () => {
     el.date = date
   }

@@ -2,7 +2,7 @@
 // Generated from registry/bar-chart/bar-chart.spec.mjs: edit the spec, then run `pnpm generate`.
 // Bars that grow in one after another on a rounded scale, with the value over the bar you point at.
 import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
-import { createBarChart, type ChartDatum } from '@uiverse/core/bar-chart'
+import { createBarChart, type ChartDatum } from '@uispace/core/bar-chart'
 
 const props = defineProps<{ data: ChartDatum[]; format?: Intl.NumberFormatOptions }>()
 

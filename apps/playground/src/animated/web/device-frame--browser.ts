@@ -4,7 +4,7 @@ import { defineDeviceFrame, type DeviceFrameElement } from '@registry/web/device
 export function mount(root: HTMLElement) {
   defineDeviceFrame()
   let device = 'browser'
-  const el = document.createElement('uv-device-frame') as DeviceFrameElement
+  const el = document.createElement('us-device-frame') as DeviceFrameElement
   el.innerHTML = "<div class=\"device-demo\"><small>9:41</small><strong>Good morning</strong><span>3 tasks today</span><i></i><i></i><i></i></div>"
   const apply = () => {
     el.device = device

@@ -1,4 +1,4 @@
-import { createToastStore } from '@uiverse/core/toaster'
+import { createToastStore } from '@uispace/core/toaster'
 import { Toaster } from '@registry/solid/toaster'
 import { nextToast } from '../items'
 

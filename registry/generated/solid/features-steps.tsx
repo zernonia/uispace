@@ -2,7 +2,7 @@
 // How it works, in numbered steps joined by a line that draws from one to the next as the section comes into view.
 import { createEffect, createSignal, For, onSettled } from 'solid-js'
 import type { JSX } from '@solidjs/web'
-import { createFeaturesSteps, type Step } from '@uiverse/core/blocks/features-steps'
+import { createFeaturesSteps, type Step } from '@uispace/core/blocks/features-steps'
 
 export interface FeaturesStepsProps {
   title: string

@@ -2,7 +2,7 @@
 // Generated from registry/features-tabs/features-tabs.spec.mjs: edit the spec, then run `pnpm generate`.
 // Features as tabs with a preview beside them; it moves on by itself, a bar filling under the current tab, and pauses while you look.
 import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
-import { createFeaturesTabs, type FeatureTab } from '@uiverse/core/blocks/features-tabs'
+import { createFeaturesTabs, type FeatureTab } from '@uispace/core/blocks/features-tabs'
 
 const props = defineProps<{ title: string; subtitle?: string; items: FeatureTab[]; interval?: number }>()
 

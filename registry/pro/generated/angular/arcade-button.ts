@@ -1,12 +1,12 @@
 // Generated from registry/pro/arcade-button/arcade-button.spec.mjs: edit the spec, then run `pnpm generate`.
 // A big glossy arcade button in a metal bezel that lifts toward the pointer, sinks on a click and sends a ring of light across the floor.
-// Content: children of <uv-arcade-button>
+// Content: children of <us-arcade-button>
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { createArcadeButton } from '@uiverse/pro/arcade-button'
+import { createArcadeButton } from '@uispace/pro/arcade-button'
 
 @Component({
-  selector: 'uv-arcade-button',
+  selector: 'us-arcade-button',
   imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `

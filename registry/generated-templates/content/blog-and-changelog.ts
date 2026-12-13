@@ -1,5 +1,5 @@
 // Sidequest: a level editor's blog and changelog. Replace the posts and releases with yours.
-import type { Release } from '@uiverse/core/blocks/changelog-timeline'
+import type { Release } from '@uispace/core/blocks/changelog-timeline'
 export const nav = [{ id: 'editor', label: 'Editor' }, { id: 'blog', label: 'Blog' }, { id: 'changelog', label: 'Changelog' }, { id: 'discord', label: 'Discord' }]
 
 export const posts = [
@@ -31,9 +31,9 @@ export const theme: Record<string, string> = {
   "--ui-primary-foreground": "light-dark(oklch(0.99 0.01 298), oklch(0.2 0.05 298))",
   "--ui-ring": "light-dark(oklch(0.52 0.170 298 / 0.24), oklch(0.8 0.170 298 / 0.3))",
   "--ui-ring-border": "light-dark(oklch(0.52 0.170 298 / 0.7), oklch(0.8 0.170 298 / 0.8))",
-  "--uv-chart-1": "var(--ui-primary)",
-  "--uv-focus": "var(--ui-primary)",
+  "--us-chart-1": "var(--ui-primary)",
+  "--us-focus": "var(--ui-primary)",
   "--ui-radius": "10px",
   "--ui-font-sans": "ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif"
 }
-export const themeStyle = "--ui-primary: light-dark(oklch(0.52 0.170 298), oklch(0.8 0.170 298)); --ui-primary-foreground: light-dark(oklch(0.99 0.01 298), oklch(0.2 0.05 298)); --ui-ring: light-dark(oklch(0.52 0.170 298 / 0.24), oklch(0.8 0.170 298 / 0.3)); --ui-ring-border: light-dark(oklch(0.52 0.170 298 / 0.7), oklch(0.8 0.170 298 / 0.8)); --uv-chart-1: var(--ui-primary); --uv-focus: var(--ui-primary); --ui-radius: 10px; --ui-font-sans: ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif"
+export const themeStyle = "--ui-primary: light-dark(oklch(0.52 0.170 298), oklch(0.8 0.170 298)); --ui-primary-foreground: light-dark(oklch(0.99 0.01 298), oklch(0.2 0.05 298)); --ui-ring: light-dark(oklch(0.52 0.170 298 / 0.24), oklch(0.8 0.170 298 / 0.3)); --ui-ring-border: light-dark(oklch(0.52 0.170 298 / 0.7), oklch(0.8 0.170 298 / 0.8)); --us-chart-1: var(--ui-primary); --us-focus: var(--ui-primary); --ui-radius: 10px; --ui-font-sans: ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif"

@@ -16,7 +16,7 @@
 </script>
 
 <div data-slot="template-page">
-  <main data-template="coding-school" data-uv-scheme="dark" style={themeStyle}>
+  <main data-template="coding-school" data-us-scheme="dark" style={themeStyle}>
     <div data-slot="template-section"><Navbar brand={'fractal.school'} links={nav} value={'courses'} cta={'Enrol'} /></div>
     <div data-slot="template-section" data-backdrop="julia-fractal">
       <JuliaFractal speed={0.5} />

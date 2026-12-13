@@ -2,7 +2,7 @@
   // Generated from registry/pro/kaleidoscope/kaleidoscope.spec.mjs: edit the spec, then run `pnpm generate`.
   // A pattern folded into mirrored wedges, always turning; the pointer zooms and turns, holding adds wedges.
   import { onMount, untrack, type Snippet } from 'svelte'
-  import { createKaleidoscope } from '@uiverse/pro/kaleidoscope'
+  import { createKaleidoscope } from '@uispace/pro/kaleidoscope'
 
   let { colors, speed, children }: {
     colors?: string[]

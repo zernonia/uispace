@@ -6,7 +6,7 @@ import { SnowGlobe } from '@registry-pro/angular/snow-globe'
   selector: 'demo-snow-globe--colors',
   imports: [SnowGlobe],
   template: `
-    <uv-snow-globe [colors]="['#22d3ee', '#a78bfa', '#f472b6']"><strong class="pro-label">Shake it</strong></uv-snow-globe>
+    <us-snow-globe [colors]="['#22d3ee', '#a78bfa', '#f472b6']"><strong class="pro-label">Shake it</strong></us-snow-globe>
   `,
 })
 export class Example {

@@ -1,8 +1,8 @@
 // Generated from registry/heatmap-map/heatmap-map.spec.mjs: edit the spec, then run `pnpm generate`.
 // Where points crowd together, as heat on a street map or a globe: far out they melt into density weighted by value; zoom in and the heat gives way to the points themselves, and a click opens a point’s card.
-// <uv-heatmap-map>: set `points`, `center`, `zoom`, `globe`, `radius`, `label`, `format`, `mapStyle` as properties, listen for "select", "viewportchange", "mapload" (the event's detail).
-import { createHeatmapMap, type MapPoint, type LngLat } from '@uiverse/core/heatmap-map'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-heatmap-map>: set `points`, `center`, `zoom`, `globe`, `radius`, `label`, `format`, `mapStyle` as properties, listen for "select", "viewportchange", "mapload" (the event's detail).
+import { createHeatmapMap, type MapPoint, type LngLat } from '@uispace/core/heatmap-map'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 
 export class HeatmapMapElement extends HTMLElement {
 
@@ -268,6 +268,6 @@ export class HeatmapMapElement extends HTMLElement {
   }
 }
 
-export function defineHeatmapMap(tag = 'uv-heatmap-map') {
+export function defineHeatmapMap(tag = 'us-heatmap-map') {
   if (!customElements.get(tag)) customElements.define(tag, HeatmapMapElement)
 }

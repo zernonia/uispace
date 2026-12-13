@@ -5,7 +5,7 @@ export default defineComponent({
   slug: 'contact-form',
   block: 'Contact',
   description: 'Contact details beside a form that checks each field on submit, shows what to fix, and thanks the sender when it is sent.',
-  controller: { create: 'createContactForm', from: '@uiverse/core/blocks/contact-form', types: ['ContactDetail'] },
+  controller: { create: 'createContactForm', from: '@uispace/core/blocks/contact-form', types: ['ContactDetail'] },
   props: [
     { name: 'title', type: 'string', sync: 'setTitle' },
     { name: 'subtitle', type: 'string', sync: 'setSubtitle', optional: true },

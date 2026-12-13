@@ -1,8 +1,8 @@
 // Generated from registry/pro/dice-roll/dice-roll.spec.mjs: edit the spec, then run `pnpm generate`.
 // Two dice on a felt tray; a click throws them tumbling across the felt to bounce off the rim and settle on a face.
-// <uv-dice-roll>: set `colors`, `speed` as properties, listen for  (the event's detail); children fill the content.
-import { createDiceRoll } from '@uiverse/pro/dice-roll'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-dice-roll>: set `colors`, `speed` as properties, listen for  (the event's detail); children fill the content.
+import { createDiceRoll } from '@uispace/pro/dice-roll'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 
 export class DiceRollElement extends HTMLElement {
 
@@ -73,6 +73,6 @@ export class DiceRollElement extends HTMLElement {
   }
 }
 
-export function defineDiceRoll(tag = 'uv-dice-roll') {
+export function defineDiceRoll(tag = 'us-dice-roll') {
   if (!customElements.get(tag)) customElements.define(tag, DiceRollElement)
 }

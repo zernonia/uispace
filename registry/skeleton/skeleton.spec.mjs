@@ -4,7 +4,7 @@ export default defineComponent({
   name: 'Skeleton',
   slug: 'skeleton',
   description: 'A shimmering placeholder shaped like what is loading; the real content fades in when it arrives.',
-  controller: { create: 'createSkeleton', from: '@uiverse/core/skeleton', types: [] },
+  controller: { create: 'createSkeleton', from: '@uispace/core/skeleton', types: [] },
   props: [
     { name: 'loading', type: 'boolean', sync: 'setLoading', optional: true },
     { name: 'lines', type: 'number', sync: 'setLines', optional: true },

@@ -4,7 +4,7 @@ export default defineComponent({
   name: 'UsageMeter',
   slug: 'usage-meter',
   description: 'Plan usage: a meter per limit that fills as it scrolls in, turning amber near the limit and red past it, with what is left and when it resets.',
-  controller: { create: 'createUsageMeter', from: '@uiverse/core/usage-meter', types: ['Usage'] },
+  controller: { create: 'createUsageMeter', from: '@uispace/core/usage-meter', types: ['Usage'] },
   props: [
     { name: 'items', type: 'Usage[]', sync: 'setItems' },
     { name: 'plan', type: 'string', sync: 'setPlan', optional: true },

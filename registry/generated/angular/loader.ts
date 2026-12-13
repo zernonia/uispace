@@ -3,10 +3,10 @@
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { createLoader, type LoaderVariant } from '@uiverse/core/loader'
+import { createLoader, type LoaderVariant } from '@uispace/core/loader'
 
 @Component({
-  selector: 'uv-loader',
+  selector: 'us-loader',
   imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `

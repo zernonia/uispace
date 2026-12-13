@@ -2,7 +2,7 @@
 // Generated from registry/lanterns/lanterns.spec.mjs: edit the spec, then run `pnpm generate`.
 // Paper sky lanterns rising through the night over a dark hill; they drift with the pointer’s breeze and a click lets more go.
 import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
-import { createLanterns } from '@uiverse/scenes/lanterns'
+import { createLanterns } from '@uispace/scenes/lanterns'
 
 const props = defineProps<{ colors?: string[]; speed?: number }>()
 defineSlots<{ default?(props: {  }): unknown }>()

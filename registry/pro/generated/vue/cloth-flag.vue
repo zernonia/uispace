@@ -2,7 +2,7 @@
 // Generated from registry/pro/cloth-flag/cloth-flag.spec.mjs: edit the spec, then run `pnpm generate`.
 // A silk banner pinned to its pole, rippling in a wind the pointer sets; holding down gusts.
 import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
-import { createClothFlag } from '@uiverse/pro/cloth-flag'
+import { createClothFlag } from '@uispace/pro/cloth-flag'
 
 const props = defineProps<{ colors?: string[]; speed?: number }>()
 defineSlots<{ default?(props: {  }): unknown }>()

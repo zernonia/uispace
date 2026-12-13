@@ -2,7 +2,7 @@
 // Generated from registry/sakura/sakura.spec.mjs: edit the spec, then run `pnpm generate`.
 // Cherry blossom petals tumbling down through soft light; the pointer’s breeze blows them aside and a click sends a gust.
 import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
-import { createSakura } from '@uiverse/scenes/sakura'
+import { createSakura } from '@uispace/scenes/sakura'
 
 const props = defineProps<{ colors?: string[]; speed?: number }>()
 defineSlots<{ default?(props: {  }): unknown }>()

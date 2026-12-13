@@ -1,5 +1,5 @@
 // Orb: a glossy, slowly churning sphere (raymarched noise) that turns to face the pointer.
-import { shaderBackground, HEADER } from '@uiverse/scenes/shader-background'
+import { shaderBackground, HEADER } from '@uispace/scenes/shader-background'
 
 const FRAGMENT = HEADER + `
 float hash(vec3 p) { return fract(sin(dot(p, vec3(127.1, 311.7, 74.7))) * 43758.5453); }

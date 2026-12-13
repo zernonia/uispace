@@ -2,7 +2,7 @@
 // Generated from registry/prose/prose.spec.mjs: edit the spec, then run `pnpm generate`.
 // Readable typography for rich text you don't control: headings, lists, quotes, code and tables.
 import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef } from 'vue'
-import { createProse } from '@uiverse/core/prose'
+import { createProse } from '@uispace/core/prose'
 
 const props = defineProps<{  }>()
 defineSlots<{ default?(props: {  }): unknown }>()

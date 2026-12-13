@@ -11,7 +11,7 @@ export function createAnimatedBeam(options: { from: BeamNode[]; to: BeamNode[]; 
   let to = options.to ?? []
   let root: HTMLElement | undefined
   let observer: ResizeObserver | undefined
-  const s = store({ from, to, hub: options.hub ?? 'uiverse', paths: [] as BeamPath[], width: 0, height: 0 })
+  const s = store({ from, to, hub: options.hub ?? 'uispace', paths: [] as BeamPath[], width: 0, height: 0 })
   const measure = () => {
     if (!root) return
     const box = root.getBoundingClientRect()
@@ -52,7 +52,7 @@ export function createAnimatedBeam(options: { from: BeamNode[]; to: BeamNode[]; 
       requestAnimationFrame(measure)
     },
     setHub(next: string | undefined) {
-      s.set({ hub: next ?? 'uiverse' })
+      s.set({ hub: next ?? 'uispace' })
     },
     destroy() {
       observer?.disconnect()

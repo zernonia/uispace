@@ -1,8 +1,8 @@
 // Puzzle cube: a 3×3 twisty cube with coloured stickers that turns one layer at a time on its
 // own, the twists easing in and out. The pointer turns the whole cube; a click twists faster.
 import { Mesh, BoxGeometry, Group, Object3D, Vector3, Quaternion, BufferAttribute } from 'three'
-import { threeEffect, type ThreeEffectOptions } from '@uiverse/scenes/three/effect'
-import { shade } from '@uiverse/scenes/three/shade'
+import { threeEffect, type ThreeEffectOptions } from '@uispace/scenes/three/effect'
+import { shade } from '@uispace/scenes/three/shade'
 
 // Sticker colours by face, from the theme and three fixed partners.
 const FACE = /* glsl */ `

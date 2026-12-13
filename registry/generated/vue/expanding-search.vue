@@ -2,7 +2,7 @@
 // Generated from registry/expanding-search/expanding-search.spec.mjs: edit the spec, then run `pnpm generate`.
 // A search button that springs open into a field; Escape or leaving it empty closes it, Enter searches.
 import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef } from 'vue'
-import { createExpandingSearch } from '@uiverse/core/expanding-search'
+import { createExpandingSearch } from '@uispace/core/expanding-search'
 
 const props = defineProps<{  }>()
 const emit = defineEmits<{ query: [event: { query: string }] }>()

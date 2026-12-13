@@ -7,11 +7,11 @@ import { QrCode } from '@registry/angular/qr-code'
   imports: [QrCode],
   template: `
     <div data-slot="stack">
-      <uv-qr-code [value]="value()"></uv-qr-code>
-      <div data-slot="controls"><button type="button" (click)="value.set(value().endsWith('/components/') ? 'https://uiverse.zernonia.workers.dev' : 'https://uiverse.zernonia.workers.dev/components/')">Change link</button></div>
+      <us-qr-code [value]="value()"></us-qr-code>
+      <div data-slot="controls"><button type="button" (click)="value.set(value().endsWith('/components/') ? 'https://uispace.dev' : 'https://uispace.dev/components/')">Change link</button></div>
     </div>
   `,
 })
 export class Example {
-  protected readonly value = signal('https://uiverse.zernonia.workers.dev')
+  protected readonly value = signal('https://uispace.dev')
 }

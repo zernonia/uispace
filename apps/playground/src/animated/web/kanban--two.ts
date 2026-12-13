@@ -6,7 +6,7 @@ import { kanbanColumns } from '../items'
 export function mount(root: HTMLElement) {
   defineKanban()
 
-  const el = document.createElement('uv-kanban') as KanbanElement
+  const el = document.createElement('us-kanban') as KanbanElement
   const apply = () => {
     el.columns = kanbanColumns.slice(0, 2)
   }

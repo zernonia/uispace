@@ -1,19 +1,19 @@
 <script lang="ts">
   // Craft shop: Fold, paper and lessons for origami: a crane folding itself behind the hero, the kits, three steps, a tutorial library, customers’ words and a sign-up over paper particles that change shape.
-  import Navbar from './components/uiverse/navbar.svelte'
-  import HeroCentered from './components/uiverse/hero-centered.svelte'
-  import ProductGrid from './components/uiverse/product-grid.svelte'
-  import FeaturesSteps from './components/uiverse/features-steps.svelte'
-  import ResourceLibrary from './components/uiverse/resource-library.svelte'
-  import TestimonialsMarquee from './components/uiverse/testimonials-marquee.svelte'
-  import CtaEmail from './components/uiverse/cta-email.svelte'
-  import FooterNewsletter from './components/uiverse/footer-newsletter.svelte'
-  import OrigamiCrane from './components/uiverse-pro/origami-crane.svelte'
-  import ParticleMorph from './components/uiverse-pro/particle-morph.svelte'
+  import Navbar from './components/uispace/navbar.svelte'
+  import HeroCentered from './components/uispace/hero-centered.svelte'
+  import ProductGrid from './components/uispace/product-grid.svelte'
+  import FeaturesSteps from './components/uispace/features-steps.svelte'
+  import ResourceLibrary from './components/uispace/resource-library.svelte'
+  import TestimonialsMarquee from './components/uispace/testimonials-marquee.svelte'
+  import CtaEmail from './components/uispace/cta-email.svelte'
+  import FooterNewsletter from './components/uispace/footer-newsletter.svelte'
+  import OrigamiCrane from './components/uispace-pro/origami-crane.svelte'
+  import ParticleMorph from './components/uispace-pro/particle-morph.svelte'
   import { footer, how, kits, nav, tutorials, voices, themeStyle } from './content'
 </script>
 
-<main data-template="origami-studio" data-uv-scheme="light" style={themeStyle}>
+<main data-template="origami-studio" data-us-scheme="light" style={themeStyle}>
   <div data-slot="template-section"><Navbar brand={'Fold'} links={nav} value={'shop'} cta={'Shop kits'} /></div>
   <div data-slot="template-section" data-backdrop="origami-crane">
     <OrigamiCrane speed={0.5} />

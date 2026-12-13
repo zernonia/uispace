@@ -97,7 +97,7 @@ export function createTreemapChart(options: Options) {
     const tiles = list.map((n, i) => {
       const b = boxes[i]
       const share = values[i] / sum
-      const color = base ? `color-mix(in oklab, ${n.color ?? base} ${Math.round(45 + (values[i] / max) * 55)}%, var(--uv-raised))` : seriesColor(i, n.color)
+      const color = base ? `color-mix(in oklab, ${n.color ?? base} ${Math.round(45 + (values[i] / max) * 55)}%, var(--us-raised))` : seriesColor(i, n.color)
       return {
         id: [...path, n.label].join('/'),
         label: n.label,

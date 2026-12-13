@@ -6,7 +6,7 @@ import { lessons, coursePoster } from '../items'
 export function mount(root: HTMLElement) {
   defineVideoCourse()
 
-  const el = document.createElement('uv-video-course') as VideoCourseElement
+  const el = document.createElement('us-video-course') as VideoCourseElement
   const apply = () => {
     el.heading = 'Learn motion'
     el.subheading = 'Six short lessons.'

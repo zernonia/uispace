@@ -2,7 +2,7 @@
 // Generated from registry/qr-code/qr-code.spec.mjs: edit the spec, then run `pnpm generate`.
 // Any text or link as a scannable QR code, crisp at any size and in the theme colour; it ripples in on change.
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
-import { createQrCode, type QrLevel } from '@uiverse/core/qr-code'
+import { createQrCode, type QrLevel } from '@uispace/core/qr-code'
 
 export interface QrCodeProps {
   value: string

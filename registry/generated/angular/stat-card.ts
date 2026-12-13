@@ -3,10 +3,10 @@
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { createStatCard } from '@uiverse/core/stat-card'
+import { createStatCard } from '@uispace/core/stat-card'
 
 @Component({
-  selector: 'uv-stat-card',
+  selector: 'us-stat-card',
   imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `

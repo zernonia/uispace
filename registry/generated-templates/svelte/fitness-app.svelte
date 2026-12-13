@@ -1,19 +1,19 @@
 <script lang="ts">
   // Fitness app: Pulse, strength training that adapts: red on black, the app hero on a plasma storm, numbers that count up, coaching told as you scroll, a live feed of PRs, plans and a download over spreading rings.
-  import Navbar from './components/uiverse/navbar.svelte'
-  import HeroApp from './components/uiverse/hero-app.svelte'
-  import StatsCounters from './components/uiverse/stats-counters.svelte'
-  import FeaturesScroll from './components/uiverse/features-scroll.svelte'
-  import DashboardActivity from './components/uiverse/dashboard-activity.svelte'
-  import PricingToggle from './components/uiverse/pricing-toggle.svelte'
-  import CtaDownload from './components/uiverse/cta-download.svelte'
-  import FooterNewsletter from './components/uiverse/footer-newsletter.svelte'
-  import Plasma from './components/uiverse-pro/plasma.svelte'
-  import RippleRings from './components/uiverse/ripple-rings.svelte'
+  import Navbar from './components/uispace/navbar.svelte'
+  import HeroApp from './components/uispace/hero-app.svelte'
+  import StatsCounters from './components/uispace/stats-counters.svelte'
+  import FeaturesScroll from './components/uispace/features-scroll.svelte'
+  import DashboardActivity from './components/uispace/dashboard-activity.svelte'
+  import PricingToggle from './components/uispace/pricing-toggle.svelte'
+  import CtaDownload from './components/uispace/cta-download.svelte'
+  import FooterNewsletter from './components/uispace/footer-newsletter.svelte'
+  import Plasma from './components/uispace-pro/plasma.svelte'
+  import RippleRings from './components/uispace/ripple-rings.svelte'
   import { coach, feed, footer, incoming, numbers, plans, platforms, screens, themeStyle } from './content'
 </script>
 
-<main data-template="fitness-app" data-uv-scheme="dark" style={themeStyle}>
+<main data-template="fitness-app" data-us-scheme="dark" style={themeStyle}>
   <div data-slot="template-section"><Navbar brand={'PULSE'} links={[{ id: 'train', label: 'Train' }, { id: 'science', label: 'Science' }, { id: 'pricing', label: 'Pricing' }]} value={'train'} cta={'Start training'} /></div>
   <div data-slot="template-section" data-backdrop="plasma">
     <Plasma speed={0.5} />

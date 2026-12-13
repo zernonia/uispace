@@ -5,7 +5,7 @@ import { lines, nextLine } from '../items'
 export function mount(root: HTMLElement) {
   defineTextReveal()
   let line = lines[0]
-  const el = document.createElement('uv-text-reveal') as TextRevealElement
+  const el = document.createElement('us-text-reveal') as TextRevealElement
   const apply = () => {
     el.text = line
     el.by = 'letter'

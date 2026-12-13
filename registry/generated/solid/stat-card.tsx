@@ -2,7 +2,7 @@
 // A stat card: a figure, its change against the last period coloured by whether up is good, and a sparkline that draws itself in.
 import { createEffect, createSignal, onSettled } from 'solid-js'
 import type { JSX } from '@solidjs/web'
-import { createStatCard } from '@uiverse/core/stat-card'
+import { createStatCard } from '@uispace/core/stat-card'
 
 export interface StatCardProps {
   label: string

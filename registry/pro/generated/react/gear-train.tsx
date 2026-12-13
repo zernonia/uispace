@@ -2,7 +2,7 @@
 // Generated from registry/pro/gear-train/gear-train.spec.mjs: edit the spec, then run `pnpm generate`.
 // Brass and steel gears meshing on a dark plate, each turning at the speed its teeth demand; the pointer drives them and a click reverses the train.
 import { useEffect, useRef, useState, type ReactNode } from 'react'
-import { createGearTrain } from '@uiverse/pro/gear-train'
+import { createGearTrain } from '@uispace/pro/gear-train'
 
 export interface GearTrainProps {
   colors?: string[]

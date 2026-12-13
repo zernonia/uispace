@@ -8,7 +8,7 @@ import { cart } from '../items'
   selector: 'demo-order-summary--promo',
   imports: [OrderSummary],
   template: `
-    <uv-order-summary [lines]="cart" [codes]="{ SPRING: 0.1 }" (checkout)="onCheckout($event)"></uv-order-summary>
+    <us-order-summary [lines]="cart" [codes]="{ SPRING: 0.1 }" (checkout)="onCheckout($event)"></us-order-summary>
   `,
 })
 export class Example {

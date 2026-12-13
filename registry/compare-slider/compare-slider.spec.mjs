@@ -4,7 +4,7 @@ export default defineComponent({
   name: 'CompareSlider',
   slug: 'compare-slider',
   description: 'Two layers, before and after: drag anywhere (or use the arrow keys) to wipe between them.',
-  controller: { create: 'createCompareSlider', from: '@uiverse/core/compare-slider', types: [] },
+  controller: { create: 'createCompareSlider', from: '@uispace/core/compare-slider', types: [] },
   props: [{ name: 'position', type: 'number', sync: 'setPosition', optional: true }],
   events: [{ name: 'change', type: '{ position: number }', option: 'onChange' }],
   slots: [{ name: 'before' }, { name: 'after' }],

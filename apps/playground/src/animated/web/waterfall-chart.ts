@@ -5,7 +5,7 @@ import { profitBridge, shuffleSteps, usdWhole } from '../items'
 export function mount(root: HTMLElement) {
   defineWaterfallChart()
   let data = profitBridge
-  const el = document.createElement('uv-waterfall-chart') as WaterfallChartElement
+  const el = document.createElement('us-waterfall-chart') as WaterfallChartElement
   const apply = () => {
     el.data = data
     el.format = usdWhole

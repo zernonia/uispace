@@ -2,7 +2,7 @@
 // Generated from registry/color-studio/color-studio.spec.mjs: edit the spec, then run `pnpm generate`.
 // A colour studio: pick and shade a colour on the blossom, add it to the palette, copy any swatch.
 import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
-import { createColorStudio, type Swatch } from '@uiverse/core/blocks/color-studio'
+import { createColorStudio, type Swatch } from '@uispace/core/blocks/color-studio'
 import BlossomPicker from './blossom-picker.vue'
 import ColorPalette from './color-palette.vue'
 

@@ -2,7 +2,7 @@
 // Generated from registry/banner-announcement/banner-announcement.spec.mjs: edit the spec, then run `pnpm generate`.
 // An announcement bar for the top of a page: a tag with a sheen, a line and a link; closing it folds the bar away.
 import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
-import { createBannerAnnouncement } from '@uiverse/core/blocks/banner-announcement'
+import { createBannerAnnouncement } from '@uispace/core/blocks/banner-announcement'
 
 // Vue turns a missing boolean into false; undefined keeps the controller's default.
 const props = withDefaults(defineProps<{ tag?: string; text: string; link?: string; persistent?: boolean }>(), { persistent: undefined })

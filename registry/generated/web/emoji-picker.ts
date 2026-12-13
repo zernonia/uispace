@@ -1,8 +1,8 @@
 // Generated from registry/emoji-picker/emoji-picker.spec.mjs: edit the spec, then run `pnpm generate`.
 // An emoji picker: search, category tabs that follow your scroll, arrow-key navigation, a live preview and your recent picks on top.
-// <uv-emoji-picker>: set `categories`, `recent`, `columns`, `placeholder` as properties, listen for "pick" (the event's detail).
-import { createEmojiPicker, type EmojiCategory } from '@uiverse/core/emoji-picker'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-emoji-picker>: set `categories`, `recent`, `columns`, `placeholder` as properties, listen for "pick" (the event's detail).
+import { createEmojiPicker, type EmojiCategory } from '@uispace/core/emoji-picker'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 
 export class EmojiPickerElement extends HTMLElement {
 
@@ -192,6 +192,6 @@ export class EmojiPickerElement extends HTMLElement {
   }
 }
 
-export function defineEmojiPicker(tag = 'uv-emoji-picker') {
+export function defineEmojiPicker(tag = 'us-emoji-picker') {
   if (!customElements.get(tag)) customElements.define(tag, EmojiPickerElement)
 }

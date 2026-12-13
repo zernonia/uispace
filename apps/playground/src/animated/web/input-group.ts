@@ -5,8 +5,8 @@ import { log } from '../../components/web/log'
 export function mount(root: HTMLElement) {
   defineInputGroup()
 
-  const el = document.createElement('uv-input-group') as InputGroupElement
-  el.innerHTML = "<span slot=\"prefix\">https://</span><span slot=\"suffix\">.uiverse.dev</span>"
+  const el = document.createElement('us-input-group') as InputGroupElement
+  el.innerHTML = "<span slot=\"prefix\">https://</span><span slot=\"suffix\">.uispace.dev</span>"
   const apply = () => {
     el.placeholder = 'my-site'
   }

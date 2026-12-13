@@ -2,7 +2,7 @@
 // Generated from registry/status/status.spec.mjs: edit the spec, then run `pnpm generate`.
 // A live dot and label for operational, degraded, down and maintenance states.
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
-import { createStatus, type StatusKind } from '@uiverse/core/status'
+import { createStatus, type StatusKind } from '@uispace/core/status'
 
 export interface StatusProps {
   status?: StatusKind

@@ -2,7 +2,7 @@
 // A product card: choosing a colour slides the picture to it, sizes are chips, the heart pops when saved, and Add to cart turns into a tick.
 import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
 import type { JSX } from '@solidjs/web'
-import { createProductCard, type ProductColor } from '@uiverse/core/product-card'
+import { createProductCard, type ProductColor } from '@uispace/core/product-card'
 
 export interface ProductCardProps {
   name: string

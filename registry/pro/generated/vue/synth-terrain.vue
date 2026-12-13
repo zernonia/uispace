@@ -2,7 +2,7 @@
 // Generated from registry/pro/synth-terrain/synth-terrain.spec.mjs: edit the spec, then run `pnpm generate`.
 // An endless wireframe landscape rolling toward a striped sun; the pointer steers, holding speeds up.
 import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
-import { createSynthTerrain } from '@uiverse/pro/synth-terrain'
+import { createSynthTerrain } from '@uispace/pro/synth-terrain'
 
 const props = defineProps<{ colors?: string[]; speed?: number }>()
 defineSlots<{ default?(props: {  }): unknown }>()

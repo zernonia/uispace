@@ -2,7 +2,7 @@
   // Generated from registry/credit-card/credit-card.spec.mjs: edit the spec, then run `pnpm generate`.
   // A card preview that tilts toward the pointer with a sheen, shows the brand, and flips to show the security code.
   import { onMount, untrack } from 'svelte'
-  import { createCreditCard } from '@uiverse/core/credit-card'
+  import { createCreditCard } from '@uispace/core/credit-card'
 
   let { number, name, expiry, cvc, flipped }: {
     number?: string

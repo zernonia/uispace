@@ -1,4 +1,4 @@
-// uiverse scenes: open WebGL and Three.js components, and the engine Pro builds on.
+// uispace scenes: open WebGL and Three.js components, and the engine Pro builds on.
 export * from './gl'
 export * from './shader-background'
 export * from './three/effect'

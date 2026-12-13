@@ -7,7 +7,7 @@ export default defineComponent({
   slug: 'dashboard-traffic',
   block: 'Dashboard',
   description: 'A traffic panel: visitors by day as stacked columns, beside a ranked list with tabs for pages, sources and countries whose bars ease to each list.',
-  controller: { create: 'createDashboardTraffic', from: '@uiverse/core/blocks/dashboard-traffic', types: ['TrafficList', 'ChartSeries', 'ChartRow'] },
+  controller: { create: 'createDashboardTraffic', from: '@uispace/core/blocks/dashboard-traffic', types: ['TrafficList', 'ChartSeries', 'ChartRow'] },
   props: [
     { name: 'heading', type: 'string', sync: 'setHeading' },
     { name: 'subtitle', type: 'string', sync: 'setSubtitle', optional: true },

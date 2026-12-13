@@ -4,7 +4,7 @@ export default defineComponent({
   name: 'Tour',
   slug: 'tour',
   description: 'A guided walk through an interface: a spotlight glides from target to target with a card explaining each.',
-  controller: { create: 'createTour', from: '@uiverse/core/tour', types: ['TourStep'] },
+  controller: { create: 'createTour', from: '@uispace/core/tour', types: ['TourStep'] },
   props: [{ name: 'steps', type: 'TourStep[]', sync: 'setSteps' }],
   events: [{ name: 'finish', type: '{ completed: boolean }', option: 'onFinish' }],
   slots: [{ name: 'default' }],

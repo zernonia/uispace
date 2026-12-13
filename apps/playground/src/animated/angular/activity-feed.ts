@@ -8,7 +8,7 @@ import { feedItems } from '../items'
   selector: 'demo-activity-feed',
   imports: [ActivityFeed],
   template: `
-    <uv-activity-feed [heading]="'What’s happening'" [subheading]="'Across your workspace.'" [items]="feedItems" (more)="onMore($event)"></uv-activity-feed>
+    <us-activity-feed [heading]="'What’s happening'" [subheading]="'Across your workspace.'" [items]="feedItems" (more)="onMore($event)"></us-activity-feed>
   `,
 })
 export class Example {

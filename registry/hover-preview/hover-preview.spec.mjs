@@ -4,7 +4,7 @@ export default defineComponent({
   name: 'HoverPreview',
   slug: 'hover-preview',
   description: 'A list whose rows show a preview card that trails the pointer and leans with its speed.',
-  controller: { create: 'createHoverPreview', from: '@uiverse/core/hover-preview', types: ['PreviewItem'] },
+  controller: { create: 'createHoverPreview', from: '@uispace/core/hover-preview', types: ['PreviewItem'] },
   props: [{ name: 'items', type: 'PreviewItem[]', sync: 'setItems' }],
   events: [],
   slots: [],

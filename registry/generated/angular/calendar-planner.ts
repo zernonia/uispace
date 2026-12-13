@@ -3,12 +3,12 @@
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { createCalendarPlanner, type AgendaEvent } from '@uiverse/core/blocks/calendar-planner'
+import { createCalendarPlanner, type AgendaEvent } from '@uispace/core/blocks/calendar-planner'
 import { MiniCalendar } from './mini-calendar'
 import { Agenda } from './agenda'
 
 @Component({
-  selector: 'uv-calendar-planner',
+  selector: 'us-calendar-planner',
   imports: [NgTemplateOutlet, MiniCalendar, Agenda],
   host: { style: 'display: contents' },
   template: `
@@ -22,7 +22,7 @@ import { Agenda } from './agenda'
       <div data-slot="calendar-planner-grid">
         <article data-slot="block-panel" data-panel="calendar">
           <header data-slot="block-panel-head"><h3>This week</h3></header>
-          <uv-mini-calendar [value]="state().value" (valueChange)="controller.pick($event.value)"></uv-mini-calendar>
+          <us-mini-calendar [value]="state().value" (valueChange)="controller.pick($event.value)"></us-mini-calendar>
           <ul data-slot="calendar-planner-busy">
             @for (d of state().busy; track d.id) {
               <li>
@@ -31,7 +31,7 @@ import { Agenda } from './agenda'
             }
           </ul>
         </article>
-        <uv-agenda [events]="state().events" [day]="state().day" [from]="state().from" [to]="state().to"></uv-agenda>
+        <us-agenda [events]="state().events" [day]="state().day" [from]="state().from" [to]="state().to"></us-agenda>
       </div>
     </section>
   `,

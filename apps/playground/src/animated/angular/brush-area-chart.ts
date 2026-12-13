@@ -9,7 +9,7 @@ import { sunspotSeries, sunspots, sunspotRange, wholeNumber } from '../items'
   template: `
     <div class="demo-scene scene-chart scene-chart-wide">
       <div class="scene-chart-head"><span><small>Solar cycle 25 forecast</small><b>Sunspot number</b></span><span class="scene-range">Drag the window below</span></div>
-      <uv-brush-area-chart [series]="sunspotSeries" [data]="sunspots" [range]="sunspotRange" [format]="wholeNumber"></uv-brush-area-chart>
+      <us-brush-area-chart [series]="sunspotSeries" [data]="sunspots" [range]="sunspotRange" [format]="wholeNumber"></us-brush-area-chart>
     </div>
   `,
 })

@@ -3,10 +3,10 @@
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { createRelativeTime } from '@uiverse/core/relative-time'
+import { createRelativeTime } from '@uispace/core/relative-time'
 
 @Component({
-  selector: 'uv-relative-time',
+  selector: 'us-relative-time',
   imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `

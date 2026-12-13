@@ -5,11 +5,11 @@ import { compareFeatures } from '../items'
 export function mount(root: HTMLElement) {
   defineFeaturesCompare()
 
-  const el = document.createElement('uv-features-compare') as FeaturesCompareElement
+  const el = document.createElement('us-features-compare') as FeaturesCompareElement
   const apply = () => {
     el.heading = 'Why teams switch'
     el.subheading = 'The same components, minus the glue code.'
-    el.us = 'uiverse'
+    el.us = 'uispace'
     el.them = 'A typical kit'
     el.rows = compareFeatures
   }

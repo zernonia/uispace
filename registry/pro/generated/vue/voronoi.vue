@@ -2,7 +2,7 @@
 // Generated from registry/pro/voronoi/voronoi.spec.mjs: edit the spec, then run `pnpm generate`.
 // Living cells with glowing seams; the cell under the pointer lights up, holding makes them shiver.
 import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
-import { createVoronoi } from '@uiverse/pro/voronoi'
+import { createVoronoi } from '@uispace/pro/voronoi'
 
 const props = defineProps<{ colors?: string[]; speed?: number }>()
 defineSlots<{ default?(props: {  }): unknown }>()

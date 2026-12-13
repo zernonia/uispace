@@ -1,8 +1,8 @@
-/* uiverse tokens: soft & tactile. Overrides UI SDK's --ui-* tokens and adds --uv-* ones. */
-@layer uiverse {
-  /* data-uv-scheme="light" or "dark" forces one scheme on part of a page: the tokens are declared
+/* uispace tokens: soft & tactile. Overrides UI SDK's --ui-* tokens and adds --us-* ones. */
+@layer uispace {
+  /* data-us-scheme="light" or "dark" forces one scheme on part of a page: the tokens are declared
      again there, because light-dark() resolves where a token is declared. */
-  :where(:root, :host, [data-uv-scheme]) {
+  :where(:root, :host, [data-us-scheme]) {
     color-scheme: light dark;
 
     /* Warm neutrals, one indigo accent. */
@@ -12,16 +12,16 @@
     --ui-muted-foreground: light-dark(oklch(0.48 0.012 60), oklch(0.74 0.01 275));
     --ui-border: light-dark(oklch(0.915 0.008 80), oklch(0.3 0.012 275));
     --ui-input: light-dark(oklch(0.66 0.012 70), oklch(0.56 0.014 275));
-    --uv-track: light-dark(oklch(0.86 0.008 80), oklch(0.36 0.012 275));
+    --us-track: light-dark(oklch(0.86 0.008 80), oklch(0.36 0.012 275));
 
     /* Chart series: distinct hues, each at least 3:1 against the background in both schemes. */
-    --uv-chart-1: var(--ui-primary);
-    --uv-chart-2: light-dark(oklch(0.62 0.16 48), oklch(0.79 0.14 60));
-    --uv-chart-3: light-dark(oklch(0.57 0.2 350), oklch(0.75 0.15 350));
-    --uv-chart-4: light-dark(oklch(0.56 0.1 195), oklch(0.79 0.11 195));
-    --uv-chart-5: light-dark(oklch(0.54 0.13 150), oklch(0.78 0.15 150));
-    --uv-chart-6: light-dark(oklch(0.52 0.12 300), oklch(0.76 0.1 300));
-    --uv-chart-grid: color-mix(in oklab, var(--ui-foreground) 11%, transparent);
+    --us-chart-1: var(--ui-primary);
+    --us-chart-2: light-dark(oklch(0.62 0.16 48), oklch(0.79 0.14 60));
+    --us-chart-3: light-dark(oklch(0.57 0.2 350), oklch(0.75 0.15 350));
+    --us-chart-4: light-dark(oklch(0.56 0.1 195), oklch(0.79 0.11 195));
+    --us-chart-5: light-dark(oklch(0.54 0.13 150), oklch(0.78 0.15 150));
+    --us-chart-6: light-dark(oklch(0.52 0.12 300), oklch(0.76 0.1 300));
+    --us-chart-grid: color-mix(in oklab, var(--ui-foreground) 11%, transparent);
     --ui-primary: light-dark(oklch(0.53 0.2 277), oklch(0.68 0.16 277));
     --ui-primary-foreground: light-dark(oklch(0.99 0.004 277), oklch(0.2 0.04 277));
     --ui-destructive: light-dark(oklch(0.58 0.2 25), oklch(0.7 0.17 23));
@@ -36,47 +36,47 @@
     --ui-font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 
     /* Surfaces: a lit top edge and layered, warm shadows. */
-    --uv-surface: var(--ui-background);
-    --uv-raised: light-dark(oklch(1 0 0), oklch(0.225 0.01 275));
-    --uv-highlight: light-dark(oklch(1 0 0 / 0.9), oklch(1 0 0 / 0.07));
-    --uv-shade: light-dark(oklch(0.3 0.03 60 / 0.07), oklch(0 0 0 / 0.35));
-    --uv-shadow-sm: 0 1px 1px var(--uv-shade), 0 2px 4px -2px var(--uv-shade);
-    --uv-shadow-md: 0 1px 2px var(--uv-shade), 0 4px 10px -2px var(--uv-shade), 0 10px 24px -10px var(--uv-shade);
-    --uv-shadow-lg: 0 1px 2px var(--uv-shade), 0 8px 20px -6px var(--uv-shade), 0 24px 56px -16px light-dark(oklch(0.3 0.03 60 / 0.18), oklch(0 0 0 / 0.55));
-    --uv-inset: inset 0 1px 0 var(--uv-highlight);
+    --us-surface: var(--ui-background);
+    --us-raised: light-dark(oklch(1 0 0), oklch(0.225 0.01 275));
+    --us-highlight: light-dark(oklch(1 0 0 / 0.9), oklch(1 0 0 / 0.07));
+    --us-shade: light-dark(oklch(0.3 0.03 60 / 0.07), oklch(0 0 0 / 0.35));
+    --us-shadow-sm: 0 1px 1px var(--us-shade), 0 2px 4px -2px var(--us-shade);
+    --us-shadow-md: 0 1px 2px var(--us-shade), 0 4px 10px -2px var(--us-shade), 0 10px 24px -10px var(--us-shade);
+    --us-shadow-lg: 0 1px 2px var(--us-shade), 0 8px 20px -6px var(--us-shade), 0 24px 56px -16px light-dark(oklch(0.3 0.03 60 / 0.18), oklch(0 0 0 / 0.55));
+    --us-inset: inset 0 1px 0 var(--us-highlight);
     /* Text in a colour, dark enough (light) or light enough (dark) to read at 4.5:1 on the page
        and on the tinted fills below: the accent, and the status greens, ambers and reds. */
-    --uv-primary-ink: light-dark(color-mix(in oklab, var(--ui-primary) 74%, black), color-mix(in oklab, var(--ui-primary) 72%, white));
-    --uv-ink-ok: light-dark(oklch(0.47 0.13 155), oklch(0.8 0.15 155));
-    --uv-ink-warn: light-dark(oklch(0.5 0.12 65), oklch(0.83 0.14 75));
-    --uv-ink-danger: light-dark(oklch(0.5 0.19 25), oklch(0.76 0.16 23));
+    --us-primary-ink: light-dark(color-mix(in oklab, var(--ui-primary) 74%, black), color-mix(in oklab, var(--ui-primary) 72%, white));
+    --us-ink-ok: light-dark(oklch(0.47 0.13 155), oklch(0.8 0.15 155));
+    --us-ink-warn: light-dark(oklch(0.5 0.12 65), oklch(0.83 0.14 75));
+    --us-ink-danger: light-dark(oklch(0.5 0.19 25), oklch(0.76 0.16 23));
     /* Every selected, pressed or current item: a tinted fill, no outline or bar. */
-    --uv-selected-bg: color-mix(in oklab, var(--ui-primary) 12%, transparent);
-    --uv-well: inset 0 1px 2px light-dark(oklch(0.3 0.03 60 / 0.06), oklch(0 0 0 / 0.3));
-    --ui-shadow: var(--uv-shadow-lg);
+    --us-selected-bg: color-mix(in oklab, var(--ui-primary) 12%, transparent);
+    --us-well: inset 0 1px 2px light-dark(oklch(0.3 0.03 60 / 0.06), oklch(0 0 0 / 0.3));
+    --ui-shadow: var(--us-shadow-lg);
 
     /* Springs, generated from UI SDK's solveSpring (see scripts/springs.mjs). */
-    --uv-spring-snappy: linear(0, 0.0499, 0.1634, 0.3016, 0.4407, 0.5677, 0.6766, 0.7657, 0.8358, 0.8892, 0.9285, 0.9565, 0.9759, 0.9887, 0.9967, 1.0014, 1.0039, 1.0049, 1.005, 1.0046, 1.004, 1.0032, 1.0026, 1.002, 1.0014, 1.001, 1);
-    --uv-spring-snappy-duration: 423ms;
-    --uv-spring-bouncy: linear(0, 0.028, 0.1002, 0.2011, 0.3177, 0.4395, 0.5588, 0.6698, 0.7689, 0.8539, 0.9241, 0.9796, 1.0215, 1.0511, 1.0701, 1.0803, 1.0835, 1.0815, 1.0756, 1.0673, 1.0576, 1.0474, 1.0374, 1.0281, 1.0198, 1.0126, 1.0067, 1.0019, 0.9984, 0.9959, 0.9942, 0.9933, 0.993, 0.9932, 0.9936, 0.9943, 0.9951, 0.996, 0.9968, 0.9976, 0.9983, 0.9989, 0.9994, 0.9998, 1);
-    --uv-spring-bouncy-duration: 720ms;
-    --uv-spring-gentle: linear(0, 0.0193, 0.068, 0.1349, 0.2118, 0.2927, 0.3734, 0.451, 0.5237, 0.5904, 0.6507, 0.7043, 0.7515, 0.7926, 0.8281, 0.8585, 0.8843, 0.9061, 0.9242, 0.9394, 0.9519, 0.9621, 0.9704, 0.9772, 0.9826, 0.9869, 0.9903, 0.993, 0.9951, 0.9966, 0.9979, 0.9987, 0.9994, 0.9999, 1);
-    --uv-spring-gentle-duration: 557ms;
+    --us-spring-snappy: linear(0, 0.0499, 0.1634, 0.3016, 0.4407, 0.5677, 0.6766, 0.7657, 0.8358, 0.8892, 0.9285, 0.9565, 0.9759, 0.9887, 0.9967, 1.0014, 1.0039, 1.0049, 1.005, 1.0046, 1.004, 1.0032, 1.0026, 1.002, 1.0014, 1.001, 1);
+    --us-spring-snappy-duration: 423ms;
+    --us-spring-bouncy: linear(0, 0.028, 0.1002, 0.2011, 0.3177, 0.4395, 0.5588, 0.6698, 0.7689, 0.8539, 0.9241, 0.9796, 1.0215, 1.0511, 1.0701, 1.0803, 1.0835, 1.0815, 1.0756, 1.0673, 1.0576, 1.0474, 1.0374, 1.0281, 1.0198, 1.0126, 1.0067, 1.0019, 0.9984, 0.9959, 0.9942, 0.9933, 0.993, 0.9932, 0.9936, 0.9943, 0.9951, 0.996, 0.9968, 0.9976, 0.9983, 0.9989, 0.9994, 0.9998, 1);
+    --us-spring-bouncy-duration: 720ms;
+    --us-spring-gentle: linear(0, 0.0193, 0.068, 0.1349, 0.2118, 0.2927, 0.3734, 0.451, 0.5237, 0.5904, 0.6507, 0.7043, 0.7515, 0.7926, 0.8281, 0.8585, 0.8843, 0.9061, 0.9242, 0.9394, 0.9519, 0.9621, 0.9704, 0.9772, 0.9826, 0.9869, 0.9903, 0.993, 0.9951, 0.9966, 0.9979, 0.9987, 0.9994, 0.9999, 1);
+    --us-spring-gentle-duration: 557ms;
   }
 
   @media (prefers-reduced-motion: reduce) {
     :where(:root, :host) {
-      --uv-spring-snappy-duration: 0ms;
-      --uv-spring-bouncy-duration: 0ms;
-      --uv-spring-gentle-duration: 0ms;
+      --us-spring-snappy-duration: 0ms;
+      --us-spring-bouncy-duration: 0ms;
+      --us-spring-gentle-duration: 0ms;
     }
   }
 
-  :where([data-uv-scheme="light"]) {
+  :where([data-us-scheme="light"]) {
     color-scheme: light;
   }
 
-  :where([data-uv-scheme="dark"]) {
+  :where([data-us-scheme="dark"]) {
     color-scheme: dark;
   }
 }

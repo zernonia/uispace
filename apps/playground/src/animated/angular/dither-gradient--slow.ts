@@ -6,7 +6,7 @@ import { DitherGradient } from '@registry-pro/angular/dither-gradient'
   selector: 'demo-dither-gradient--slow',
   imports: [DitherGradient],
   template: `
-    <uv-dither-gradient [speed]="0.3"><strong class="pro-label">Shine a light</strong></uv-dither-gradient>
+    <us-dither-gradient [speed]="0.3"><strong class="pro-label">Shine a light</strong></us-dither-gradient>
   `,
 })
 export class Example {

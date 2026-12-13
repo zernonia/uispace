@@ -8,7 +8,7 @@ import { diffBefore, diffAfter, commits } from '../items'
   selector: 'demo-dev-review',
   imports: [DevReview],
   template: `
-    <uv-dev-review [heading]="'Review: spring tuning'" [subheading]="'Three commits from Maya, waiting on you.'" [original]="diffBefore" [changed]="diffAfter" [file]="'core/src/physics.ts'" [commits]="commits" (review)="onReview($event)"></uv-dev-review>
+    <us-dev-review [heading]="'Review: spring tuning'" [subheading]="'Three commits from Maya, waiting on you.'" [original]="diffBefore" [changed]="diffAfter" [file]="'core/src/physics.ts'" [commits]="commits" (review)="onReview($event)"></us-dev-review>
   `,
 })
 export class Example {

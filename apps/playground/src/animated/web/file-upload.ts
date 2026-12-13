@@ -5,7 +5,7 @@ import { log } from '../../components/web/log'
 export function mount(root: HTMLElement) {
   defineFileUpload()
 
-  const el = document.createElement('uv-file-upload') as FileUploadElement
+  const el = document.createElement('us-file-upload') as FileUploadElement
   const apply = () => {
     el.accept = 'image/*,.pdf'
     el.maxMb = 5

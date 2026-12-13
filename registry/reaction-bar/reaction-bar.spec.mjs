@@ -4,7 +4,7 @@ export default defineComponent({
   name: 'ReactionBar',
   slug: 'reaction-bar',
   description: 'Emoji reactions: pills with counts that pop when you add yours, and a picker that springs open to add a new one.',
-  controller: { create: 'createReactionBar', from: '@uiverse/core/reaction-bar', types: ['Reaction'] },
+  controller: { create: 'createReactionBar', from: '@uispace/core/reaction-bar', types: ['Reaction'] },
   props: [
     { name: 'reactions', type: 'Reaction[]', sync: 'setReactions' },
     { name: 'palette', type: '{ emoji: string; label: string }[]', sync: 'setPalette', optional: true },

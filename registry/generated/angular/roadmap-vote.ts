@@ -3,12 +3,12 @@
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { createRoadmapVote, type SortableItem, type Step } from '@uiverse/core/blocks/roadmap-vote'
+import { createRoadmapVote, type SortableItem, type Step } from '@uispace/core/blocks/roadmap-vote'
 import { SortableList } from './sortable-list'
 import { Steps } from './steps'
 
 @Component({
-  selector: 'uv-roadmap-vote',
+  selector: 'us-roadmap-vote',
   imports: [NgTemplateOutlet, SortableList, Steps],
   host: { style: 'display: contents' },
   template: `
@@ -22,7 +22,7 @@ import { Steps } from './steps'
       <div data-slot="roadmap-vote-grid">
         <article data-slot="block-panel" data-panel="rank">
           <header data-slot="block-panel-head"><h3>Drag to rank</h3></header>
-          <uv-sortable-list [items]="state().items" (reorder)="controller.reorder($event.items)"></uv-sortable-list>
+          <us-sortable-list [items]="state().items" (reorder)="controller.reorder($event.items)"></us-sortable-list>
           <div data-slot="block-actions">
             <small aria-live="polite">{{ state().top }}</small>
             <button type="button" data-slot="button" [disabled]="!state().changed || state().saved" (click)="controller.save()">{{ state().saveLabel }}</button>
@@ -30,7 +30,7 @@ import { Steps } from './steps'
         </article>
         <article data-slot="block-panel" data-panel="stage">
           <header data-slot="block-panel-head"><h3>Where we are</h3></header>
-          <uv-steps [items]="state().stages" [current]="state().stage"></uv-steps>
+          <us-steps [items]="state().stages" [current]="state().stage"></us-steps>
         </article>
       </div>
     </section>

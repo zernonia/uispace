@@ -4,7 +4,7 @@ export default defineComponent({
   name: 'ImageZoom',
   slug: 'image-zoom',
   description: 'Hover an image and a lens magnifies what is under the pointer; scroll to change the zoom. Hold on touch.',
-  controller: { create: 'createImageZoom', from: '@uiverse/core/image-zoom', types: [] },
+  controller: { create: 'createImageZoom', from: '@uispace/core/image-zoom', types: [] },
   props: [
     { name: 'src', type: 'string', sync: 'setSrc' },
     { name: 'alt', type: 'string', sync: 'setAlt', optional: true },

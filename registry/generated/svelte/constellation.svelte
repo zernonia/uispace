@@ -2,7 +2,7 @@
   // Generated from registry/constellation/constellation.spec.mjs: edit the spec, then run `pnpm generate`.
   // Stars drifting in depth, linked by faint lines when close; stars near the pointer light up and a click sends a pulse.
   import { onMount, untrack, type Snippet } from 'svelte'
-  import { createConstellation } from '@uiverse/scenes/constellation'
+  import { createConstellation } from '@uispace/scenes/constellation'
 
   let { colors, speed, children }: {
     colors?: string[]

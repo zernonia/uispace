@@ -1,9 +1,9 @@
 // Whitepeak: a family-run ski resort. Replace the slopes, the passes and the reviews.
-import type { MegaMenu } from '@uiverse/core/blocks/navbar-mega'
-import type { EventItem } from '@uiverse/core/blocks/events-list'
-import type { Review } from '@uiverse/core/blocks/reviews-summary'
-import type { ContactWay } from '@uiverse/core/blocks/contact-split'
-import type { FooterColumn } from '@uiverse/core/blocks/footer-newsletter'
+import type { MegaMenu } from '@uispace/core/blocks/navbar-mega'
+import type { EventItem } from '@uispace/core/blocks/events-list'
+import type { Review } from '@uispace/core/blocks/reviews-summary'
+import type { ContactWay } from '@uispace/core/blocks/contact-split'
+import type { FooterColumn } from '@uispace/core/blocks/footer-newsletter'
 
 export const menus: MegaMenu[] = [
   { id: 'ski', label: 'Ski', items: [

@@ -2,7 +2,7 @@
 // Generated from registry/pro/coin-flip/coin-flip.spec.mjs: edit the spec, then run `pnpm generate`.
 // A heavy gold coin spinning on its edge on a dark table; a click tosses it high and it tumbles, lands and settles.
 import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
-import { createCoinFlip } from '@uiverse/pro/coin-flip'
+import { createCoinFlip } from '@uispace/pro/coin-flip'
 
 const props = defineProps<{ colors?: string[]; speed?: number }>()
 defineSlots<{ default?(props: {  }): unknown }>()

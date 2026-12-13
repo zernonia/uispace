@@ -7,7 +7,7 @@ import { featureRows } from '../items'
   selector: 'demo-features-alternating',
   imports: [FeaturesAlternating],
   template: `
-    <uv-features-alternating [heading]="'Built for the details'" [items]="featureRows"></uv-features-alternating>
+    <us-features-alternating [heading]="'Built for the details'" [items]="featureRows"></us-features-alternating>
   `,
 })
 export class Example {

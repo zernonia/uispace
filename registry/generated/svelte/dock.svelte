@@ -2,7 +2,7 @@
   // Generated from registry/dock/dock.spec.mjs: edit the spec, then run `pnpm generate`.
   // A macOS-style dock: icons swell as the pointer passes and push their neighbours aside; a click bounces.
   import { onMount, untrack } from 'svelte'
-  import { createDock, type DockItem } from '@uiverse/core/dock'
+  import { createDock, type DockItem } from '@uispace/core/dock'
 
   let { items, onselect }: {
     items: DockItem[]

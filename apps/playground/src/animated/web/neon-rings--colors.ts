@@ -4,7 +4,7 @@ import { defineNeonRings, type NeonRingsElement } from '@registry-pro/web/neon-r
 export function mount(root: HTMLElement) {
   defineNeonRings()
 
-  const el = document.createElement('uv-neon-rings') as NeonRingsElement
+  const el = document.createElement('us-neon-rings') as NeonRingsElement
   el.innerHTML = "<strong class=\"pro-label\">Send a pulse</strong>"
   const apply = () => {
     el.colors = ['#22d3ee', '#a78bfa', '#f472b6']

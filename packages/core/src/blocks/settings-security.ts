@@ -9,7 +9,7 @@ type Options = { heading?: string; subheading?: string; groups: SettingsGroup[];
 export function createSettingsSecurity(options: Options) {
   return define(options, {
     props: ['heading', 'subheading', 'groups', 'issuer', 'account'],
-    defaults: { issuer: 'uiverse', account: 'ada@northwind.io' },
+    defaults: { issuer: 'uispace', account: 'ada@northwind.io' },
     local: { score: 0, strong: false, saved: false },
     reveal: 0.15,
     view: (p, l) => ({

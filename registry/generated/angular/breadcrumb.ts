@@ -3,10 +3,10 @@
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { createBreadcrumb, type Crumb } from '@uiverse/core/breadcrumb'
+import { createBreadcrumb, type Crumb } from '@uispace/core/breadcrumb'
 
 @Component({
-  selector: 'uv-breadcrumb',
+  selector: 'us-breadcrumb',
   imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `

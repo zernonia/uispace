@@ -7,5 +7,5 @@ import { beamFrom, beamTo, beamFromMore } from '../items'
 </script>
 
 <template>
-  <AnimatedBeam :from="beamFromMore" :to="beamTo" :hub="'uiverse'" />
+  <AnimatedBeam :from="beamFromMore" :to="beamTo" :hub="'uispace'" />
 </template>

@@ -5,7 +5,7 @@ import { worldAtlas, airports, flights, flightsLater, wholeNumber } from '../ite
 export function mount(root: HTMLElement) {
   defineFlowMap()
   let flows = flights
-  const el = document.createElement('uv-flow-map') as FlowMapElement
+  const el = document.createElement('us-flow-map') as FlowMapElement
   const apply = () => {
     el.geo = worldAtlas
     el.points = airports

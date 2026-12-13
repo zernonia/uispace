@@ -1,8 +1,8 @@
 // Generated from registry/settings-team/settings-team.spec.mjs: edit the spec, then run `pnpm generate`.
 // Team settings: invite people (they join the list at once), change roles, remove people, and see the seats used.
-// <uv-settings-team>: set `heading`, `subheading`, `members`, `seats`, `domain` as properties, listen for "invite", "remove" (the event's detail).
-import { createSettingsTeam, type Member } from '@uiverse/core/blocks/settings-team'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-settings-team>: set `heading`, `subheading`, `members`, `seats`, `domain` as properties, listen for "invite", "remove" (the event's detail).
+import { createSettingsTeam, type Member } from '@uispace/core/blocks/settings-team'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 import { defineAvatarStack } from './avatar-stack'
 import { defineInviteForm } from './invite-form'
 import { defineMemberList } from './member-list'
@@ -90,7 +90,7 @@ export class SettingsTeamElement extends HTMLElement {
     n0.append(n1)
     const n7 = document.createElement('div')
     n7.setAttribute('data-slot', "settings-team-seats")
-    const n8 = document.createElement('uv-avatar-stack') as any
+    const n8 = document.createElement('us-avatar-stack') as any
     n7.append(n8)
     const n9 = document.createElement('div')
     const n10 = document.createElement('b')
@@ -107,10 +107,10 @@ export class SettingsTeamElement extends HTMLElement {
     n0.append(n7)
     const n14 = document.createElement('div')
     n14.setAttribute('data-slot', "settings-team-grid")
-    const n15 = document.createElement('uv-invite-form') as any
+    const n15 = document.createElement('us-invite-form') as any
     n15.addEventListener('invite', (ev: Event) => { const $event = (ev as CustomEvent).detail; controller.invite($event.emails, $event.role) })
     n14.append(n15)
-    const n16 = document.createElement('uv-member-list') as any
+    const n16 = document.createElement('us-member-list') as any
     n16.addEventListener('remove', (ev: Event) => { const $event = (ev as CustomEvent).detail; controller.remove($event.id) })
     n16.addEventListener('rolechange', (ev: Event) => { const $event = (ev as CustomEvent).detail; controller.role($event.id, $event.role) })
     n14.append(n16)
@@ -140,6 +140,6 @@ export class SettingsTeamElement extends HTMLElement {
   }
 }
 
-export function defineSettingsTeam(tag = 'uv-settings-team') {
+export function defineSettingsTeam(tag = 'us-settings-team') {
   if (!customElements.get(tag)) customElements.define(tag, SettingsTeamElement)
 }

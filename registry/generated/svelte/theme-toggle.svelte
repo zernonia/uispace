@@ -2,7 +2,7 @@
   // Generated from registry/theme-toggle/theme-toggle.spec.mjs: edit the spec, then run `pnpm generate`.
   // A sun that turns into a moon: rays tuck in and a bite slides across.
   import { onMount, untrack } from 'svelte'
-  import { createThemeToggle } from '@uiverse/core/theme-toggle'
+  import { createThemeToggle } from '@uispace/core/theme-toggle'
 
   let { dark, onchange }: {
     dark?: boolean

@@ -5,7 +5,7 @@ import { faqs } from '../items'
 export function mount(root: HTMLElement) {
   defineFaqSearch()
 
-  const el = document.createElement('uv-faq-search') as FaqSearchElement
+  const el = document.createElement('us-faq-search') as FaqSearchElement
   const apply = () => {
     el.title = 'How can we help?'
     el.subtitle = 'Search the questions people ask most.'

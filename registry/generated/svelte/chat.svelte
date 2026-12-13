@@ -2,7 +2,7 @@
   // Generated from registry/chat/chat.spec.mjs: edit the spec, then run `pnpm generate`.
   // Message bubbles grouped by sender, a typing indicator, and new messages that spring in from their side.
   import { onMount, untrack } from 'svelte'
-  import { createChat, type ChatMessage } from '@uiverse/core/chat'
+  import { createChat, type ChatMessage } from '@uispace/core/chat'
 
   let { messages, typing, onsend }: {
     messages: ChatMessage[]

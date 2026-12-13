@@ -1,8 +1,8 @@
 // Generated from registry/cta-banner/cta-banner.spec.mjs: edit the spec, then run `pnpm generate`.
 // A bold call-to-action panel with a glow that follows the pointer, a line of copy and two buttons.
-// <uv-cta-banner>: set `title`, `subtitle`, `primary`, `secondary` as properties, listen for "action" (the event's detail).
-import { createCtaBanner } from '@uiverse/core/blocks/cta-banner'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-cta-banner>: set `title`, `subtitle`, `primary`, `secondary` as properties, listen for "action" (the event's detail).
+import { createCtaBanner } from '@uispace/core/blocks/cta-banner'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 
 export class CtaBannerElement extends HTMLElement {
 
@@ -111,6 +111,6 @@ export class CtaBannerElement extends HTMLElement {
   }
 }
 
-export function defineCtaBanner(tag = 'uv-cta-banner') {
+export function defineCtaBanner(tag = 'us-cta-banner') {
   if (!customElements.get(tag)) customElements.define(tag, CtaBannerElement)
 }

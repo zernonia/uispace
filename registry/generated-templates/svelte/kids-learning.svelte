@@ -1,20 +1,20 @@
 <script lang="ts">
   // Kids learning app: Pebble, maths games for curious kids: a bright, rounded page with bubbles rising behind the hero, three steps, a welcome flow for parents, a resource library, parents’ voices, plans and a banner over bouncing voxels.
-  import Navbar from './components/uiverse/navbar.svelte'
-  import HeroCentered from './components/uiverse/hero-centered.svelte'
-  import FeaturesSteps from './components/uiverse/features-steps.svelte'
-  import OnboardingWelcome from './components/uiverse/onboarding-welcome.svelte'
-  import ResourceLibrary from './components/uiverse/resource-library.svelte'
-  import TestimonialsMarquee from './components/uiverse/testimonials-marquee.svelte'
-  import PricingToggle from './components/uiverse/pricing-toggle.svelte'
-  import CtaBanner from './components/uiverse/cta-banner.svelte'
-  import FooterNewsletter from './components/uiverse/footer-newsletter.svelte'
-  import Bubbles from './components/uiverse/bubbles.svelte'
-  import VoxelWave from './components/uiverse/voxel-wave.svelte'
+  import Navbar from './components/uispace/navbar.svelte'
+  import HeroCentered from './components/uispace/hero-centered.svelte'
+  import FeaturesSteps from './components/uispace/features-steps.svelte'
+  import OnboardingWelcome from './components/uispace/onboarding-welcome.svelte'
+  import ResourceLibrary from './components/uispace/resource-library.svelte'
+  import TestimonialsMarquee from './components/uispace/testimonials-marquee.svelte'
+  import PricingToggle from './components/uispace/pricing-toggle.svelte'
+  import CtaBanner from './components/uispace/cta-banner.svelte'
+  import FooterNewsletter from './components/uispace/footer-newsletter.svelte'
+  import Bubbles from './components/uispace/bubbles.svelte'
+  import VoxelWave from './components/uispace/voxel-wave.svelte'
   import { ages, footer, how, library, loves, nav, parents, plans, themeStyle } from './content'
 </script>
 
-<main data-template="kids-learning" data-uv-scheme="light" style={themeStyle}>
+<main data-template="kids-learning" data-us-scheme="light" style={themeStyle}>
   <div data-slot="template-section"><Navbar brand={'Pebble'} links={nav} value={'games'} cta={'Play free'} /></div>
   <div data-slot="template-section" data-backdrop="bubbles">
     <Bubbles />

@@ -4,7 +4,7 @@ import { defineDeskLamp, type DeskLampElement } from '@registry-pro/web/desk-lam
 export function mount(root: HTMLElement) {
   defineDeskLamp()
 
-  const el = document.createElement('uv-desk-lamp') as DeskLampElement
+  const el = document.createElement('us-desk-lamp') as DeskLampElement
   el.innerHTML = "<strong class=\"pro-label\">Point the lamp</strong>"
   const apply = () => {
     // no props

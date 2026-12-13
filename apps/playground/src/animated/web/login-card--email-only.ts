@@ -6,7 +6,7 @@ import { loginProviders } from '../items'
 export function mount(root: HTMLElement) {
   defineLoginCard()
 
-  const el = document.createElement('uv-login-card') as LoginCardElement
+  const el = document.createElement('us-login-card') as LoginCardElement
   const apply = () => {
     // no props
   }

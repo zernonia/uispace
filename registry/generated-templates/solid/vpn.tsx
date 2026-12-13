@@ -1,19 +1,19 @@
-import { NavbarMega } from './components/uiverse/navbar-mega'
-import { HeroCentered } from './components/uiverse/hero-centered'
-import { FeaturesCompare } from './components/uiverse/features-compare'
-import { StatsCards } from './components/uiverse/stats-cards'
-import { PricingToggle } from './components/uiverse/pricing-toggle'
-import { FaqSplit } from './components/uiverse/faq-split'
-import { CtaDownload } from './components/uiverse/cta-download'
-import { FooterColumns } from './components/uiverse/footer-columns'
-import { WarpTunnel } from './components/uiverse-pro/warp-tunnel'
-import { NeonGrid } from './components/uiverse/neon-grid'
+import { NavbarMega } from './components/uispace/navbar-mega'
+import { HeroCentered } from './components/uispace/hero-centered'
+import { FeaturesCompare } from './components/uispace/features-compare'
+import { StatsCards } from './components/uispace/stats-cards'
+import { PricingToggle } from './components/uispace/pricing-toggle'
+import { FaqSplit } from './components/uispace/faq-split'
+import { CtaDownload } from './components/uispace/cta-download'
+import { FooterColumns } from './components/uispace/footer-columns'
+import { WarpTunnel } from './components/uispace-pro/warp-tunnel'
+import { NeonGrid } from './components/uispace/neon-grid'
 import { cards, faqs, footer, menus, plans, platforms, versus, theme } from './content'
 
 // VPN: Warpline, a fast private VPN: a warp tunnel behind the hero, a comparison, live numbers, plans, answers and a download over a neon grid.
 export function VpnPage() {
   return (
-    <main data-template="vpn" data-uv-scheme="dark" data-template-look="guides" style={theme}>
+    <main data-template="vpn" data-us-scheme="dark" data-template-look="guides" style={theme}>
       <div data-slot="template-section"><NavbarMega brand={'Warpline'} menus={menus} links={['Pricing', 'Servers']} cta={'Get Warpline'} /></div>
       <div data-slot="template-section" data-backdrop="warp-tunnel">
         <WarpTunnel speed={0.6} />

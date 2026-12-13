@@ -2,7 +2,7 @@
   // Generated from registry/reviews-summary/reviews-summary.spec.mjs: edit the spec, then run `pnpm generate`.
   // Product reviews: the average and a bar per star count that grow in and filter the reviews when chosen, each review with a Helpful count.
   import { onMount, untrack } from 'svelte'
-  import { createReviewsSummary, type Review } from '@uiverse/core/blocks/reviews-summary'
+  import { createReviewsSummary, type Review } from '@uispace/core/blocks/reviews-summary'
 
   let { heading, reviews, onhelpful }: {
     heading?: string

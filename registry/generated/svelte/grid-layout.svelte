@@ -2,7 +2,7 @@
   // Generated from registry/grid-layout/grid-layout.spec.mjs: edit the spec, then run `pnpm generate`.
   // Draggable, resizable tiles on a column grid after react-grid-layout: a placeholder shows where a tile lands, others move aside and float up, and the tile springs into place.
   import { onMount, untrack } from 'svelte'
-  import { createGridLayout, type GridItem } from '@uiverse/core/grid-layout'
+  import { createGridLayout, type GridItem } from '@uispace/core/grid-layout'
 
   let { items, cols, rowHeight, gap, onlayoutchange }: {
     items: GridItem[]

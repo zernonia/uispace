@@ -1,8 +1,8 @@
 // Generated from registry/typewriter/typewriter.spec.mjs: edit the spec, then run `pnpm generate`.
 // Types a phrase, pauses, deletes it and types the next, with a blinking caret.
-// <uv-typewriter>: set `words` as properties, listen for  (the event's detail).
-import { createTypewriter } from '@uiverse/core/typewriter'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-typewriter>: set `words` as properties, listen for  (the event's detail).
+import { createTypewriter } from '@uispace/core/typewriter'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 
 export class TypewriterElement extends HTMLElement {
 
@@ -57,6 +57,6 @@ export class TypewriterElement extends HTMLElement {
   }
 }
 
-export function defineTypewriter(tag = 'uv-typewriter') {
+export function defineTypewriter(tag = 'us-typewriter') {
   if (!customElements.get(tag)) customElements.define(tag, TypewriterElement)
 }

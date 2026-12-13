@@ -6,7 +6,7 @@ import { HexGrid } from '@registry-pro/angular/hex-grid'
   selector: 'demo-hex-grid--colors',
   imports: [HexGrid],
   template: `
-    <uv-hex-grid [colors]="['#22d3ee', '#a78bfa', '#f472b6']"><strong class="pro-label">Click a cell</strong></uv-hex-grid>
+    <us-hex-grid [colors]="['#22d3ee', '#a78bfa', '#f472b6']"><strong class="pro-label">Click a cell</strong></us-hex-grid>
   `,
 })
 export class Example {

@@ -2,7 +2,7 @@
 // Generated from registry/hero-centered/hero-centered.spec.mjs: edit the spec, then run `pnpm generate`.
 // A centred hero: an announcement pill, a headline whose words rise in one after another, a line of copy and two buttons over a soft grid.
 import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
-import { createHeroCentered, type HeroAction } from '@uiverse/core/blocks/hero-centered'
+import { createHeroCentered, type HeroAction } from '@uispace/core/blocks/hero-centered'
 
 const props = defineProps<{ badge?: string; title: string; subtitle?: string; primary?: string; secondary?: string }>()
 const emit = defineEmits<{ action: [event: HeroAction] }>()

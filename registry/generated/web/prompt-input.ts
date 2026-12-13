@@ -1,8 +1,8 @@
 // Generated from registry/prompt-input/prompt-input.spec.mjs: edit the spec, then run `pnpm generate`.
 // The message box of an AI chat: it grows as you write, Enter sends, files show as chips, a model picker, and Stop while a reply streams.
-// <uv-prompt-input>: set `value`, `placeholder`, `loading`, `models`, `model` as properties, listen for "send", "stop", "valuechange", "modelchange" (the event's detail).
-import { createPromptInput, type PromptModel } from '@uiverse/core/prompt-input'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-prompt-input>: set `value`, `placeholder`, `loading`, `models`, `model` as properties, listen for "send", "stop", "valuechange", "modelchange" (the event's detail).
+import { createPromptInput, type PromptModel } from '@uispace/core/prompt-input'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 
 export class PromptInputElement extends HTMLElement {
 
@@ -165,6 +165,6 @@ export class PromptInputElement extends HTMLElement {
   }
 }
 
-export function definePromptInput(tag = 'uv-prompt-input') {
+export function definePromptInput(tag = 'us-prompt-input') {
   if (!customElements.get(tag)) customElements.define(tag, PromptInputElement)
 }

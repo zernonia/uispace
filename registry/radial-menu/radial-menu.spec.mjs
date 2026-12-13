@@ -4,7 +4,7 @@ export default defineComponent({
   name: 'RadialMenu',
   slug: 'radial-menu',
   description: 'A round button that fans its actions out in an arc, one after another.',
-  controller: { create: 'createRadialMenu', from: '@uiverse/core/radial-menu', types: ['RadialItem'] },
+  controller: { create: 'createRadialMenu', from: '@uispace/core/radial-menu', types: ['RadialItem'] },
   props: [{ name: 'items', type: 'RadialItem[]', sync: 'setItems' }],
   events: [{ name: 'select', type: '{ item: RadialItem }', option: 'onSelect' }],
   slots: [],

@@ -3,10 +3,10 @@
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { createSettingsNotifications, type NotifyEvent } from '@uiverse/core/blocks/settings-notifications'
+import { createSettingsNotifications, type NotifyEvent } from '@uispace/core/blocks/settings-notifications'
 
 @Component({
-  selector: 'uv-settings-notifications',
+  selector: 'us-settings-notifications',
   imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `

@@ -2,7 +2,7 @@
   // Generated from registry/dashboard-activity/dashboard-activity.spec.mjs: edit the spec, then run `pnpm generate`.
   // A live activity feed: while Live is on, new events slide in at the top and the counters tick up; pausing holds it still.
   import { onMount, untrack } from 'svelte'
-  import { createDashboardActivity, type Activity } from '@uiverse/core/blocks/dashboard-activity'
+  import { createDashboardActivity, type Activity } from '@uispace/core/blocks/dashboard-activity'
 
   let { heading, items, incoming, interval }: {
     heading?: string

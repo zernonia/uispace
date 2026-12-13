@@ -6,7 +6,7 @@ import { LavaLamp } from '@registry-pro/angular/lava-lamp'
   selector: 'demo-lava-lamp--slow',
   imports: [LavaLamp],
   template: `
-    <uv-lava-lamp [speed]="0.3"><strong class="pro-label">Warm it up</strong></uv-lava-lamp>
+    <us-lava-lamp [speed]="0.3"><strong class="pro-label">Warm it up</strong></us-lava-lamp>
   `,
 })
 export class Example {

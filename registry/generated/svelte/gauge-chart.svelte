@@ -2,7 +2,7 @@
   // Generated from registry/gauge-chart/gauge-chart.spec.mjs: edit the spec, then run `pnpm generate`.
   // A half dial with coloured zones: the needle springs to the value, overshooting a touch like a real one, and the number counts to match.
   import { onMount, untrack } from 'svelte'
-  import { createGaugeChart, type GaugeZone } from '@uiverse/core/gauge-chart'
+  import { createGaugeChart, type GaugeZone } from '@uispace/core/gauge-chart'
 
   let { value, min, max, label, zones, format }: {
     value: number

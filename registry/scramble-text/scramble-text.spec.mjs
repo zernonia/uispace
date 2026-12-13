@@ -4,7 +4,7 @@ export default defineComponent({
   name: 'ScrambleText',
   slug: 'scramble-text',
   description: 'Letters churn through random glyphs and settle into the text, on show, on change and on hover.',
-  controller: { create: 'createScrambleText', from: '@uiverse/core/scramble-text', types: [] },
+  controller: { create: 'createScrambleText', from: '@uispace/core/scramble-text', types: [] },
   props: [{ name: 'text', type: 'string', sync: 'setText' }],
   events: [],
   slots: [],

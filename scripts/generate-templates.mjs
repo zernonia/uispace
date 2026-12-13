@@ -41,8 +41,8 @@ function themeOf(b) {
     '--ui-primary-foreground': `light-dark(oklch(0.99 0.01 ${h}), oklch(0.2 0.05 ${h}))`,
     '--ui-ring': `light-dark(oklch(0.52 ${c(0.17)} ${h} / 0.24), oklch(0.8 ${c(0.17)} ${h} / 0.3))`,
     '--ui-ring-border': `light-dark(oklch(0.52 ${c(0.17)} ${h} / 0.7), oklch(0.8 ${c(0.17)} ${h} / 0.8))`,
-    '--uv-chart-1': 'var(--ui-primary)',
-    '--uv-focus': 'var(--ui-primary)',
+    '--us-chart-1': 'var(--ui-primary)',
+    '--us-focus': 'var(--ui-primary)',
   }
   if (b.radius !== undefined) vars['--ui-radius'] = `${b.radius}px`
   if (FONTS[b.font]) vars['--ui-font-sans'] = FONTS[b.font]
@@ -94,11 +94,11 @@ const identifiers = (expr) => [...expr.replace(/'(?:[^'\\]|\\.)*'|"(?:[^"\\]|\\.
 function code(fw, t, sections, names, mode) {
   const demo = mode === 'demo'
   const b = t.brand ?? {}
-  const pathOf = (s) => (s.pro ? (demo ? `@registry-pro/${fw}/${s.slug}` : `./components/uiverse-pro/${s.slug}`) : demo ? `@registry/${fw}/${s.slug}` : `./components/uiverse/${s.slug}`)
+  const pathOf = (s) => (s.pro ? (demo ? `@registry-pro/${fw}/${s.slug}` : `./components/uispace-pro/${s.slug}`) : demo ? `@registry/${fw}/${s.slug}` : `./components/uispace/${s.slug}`)
   // Every component the page uses once: blocks, then the Pro scenes behind them.
   const used_ = [...sections.map(({ spec }) => spec), ...sections.filter((x) => x.backdrop).map((x) => x.backdrop.spec)].filter((s, i, l) => l.findIndex((o) => o.slug === s.slug) === i)
   const contentPath = demo ? `../template-content/${t.slug}` : './content'
-  const attrs = (styleAttr) => [`data-template="${t.slug}"`, b.scheme ? `data-uv-scheme="${b.scheme}"` : '', b.look ? `data-template-look="${b.look}"` : '', b.layout === 'app' ? 'data-template-layout="app"' : '', styleAttr].filter(Boolean).join(' ')
+  const attrs = (styleAttr) => [`data-template="${t.slug}"`, b.scheme ? `data-us-scheme="${b.scheme}"` : '', b.look ? `data-template-look="${b.look}"` : '', b.layout === 'app' ? 'data-template-layout="app"' : '', styleAttr].filter(Boolean).join(' ')
   const app = b.layout === 'app'
   // Each section in a wrapper; in an app layout the first one is the sidebar.
   const wrap = (tags, indent) => {
@@ -139,20 +139,20 @@ function code(fw, t, sections, names, mode) {
     }
     case 'angular': {
       const globals = ['Math', 'JSON', 'Date'].filter((g) => sections.some(({ props }) => props.some(([, e]) => e.includes(`${g}.`))))
-      const one = (spec, props) => `<uv-${spec.slug} ${props.map(([k, e]) => `[${k}]="${e.replace(/"/g, "'")}"`).join(' ')}></uv-${spec.slug}>`.replace(/ +>/, '>')
+      const one = (spec, props) => `<us-${spec.slug} ${props.map(([k, e]) => `[${k}]="${e.replace(/"/g, "'")}"`).join(' ')}></us-${spec.slug}>`.replace(/ +>/, '>')
       const tags = sections.map(({ spec, props, backdrop }) => ({ tag: one(spec, props), bd: backdrop?.spec, bdTag: backdrop && one(backdrop.spec, backdrop.props) }))
       const main = `<main ${attrs('[attr.style]="themeStyle"')}>\n${wrap(tags, demo ? '        ' : '      ')}\n${demo ? '      ' : '    '}</main>`
       const fields = [...globals, ...names, 'themeStyle'].map((n) => `  protected readonly ${n} = ${n}`).join('\n')
       return `${head}import { Component } from '@angular/core'\n${used_.map((spec) => `import { ${spec.name} } from '${pathOf(spec)}'`).join('\n')}\nimport { ${[used, 'themeStyle'].filter(Boolean).join(', ')} } from '${contentPath}'\n\n${about}\n@Component({\n  selector: '${demo ? `demo-${t.slug}` : `app-${t.slug}`}',\n  imports: [${used_.map((spec) => spec.name).join(', ')}],\n  template: \`\n    ${demo ? '<div data-slot="template-page">\n      ' : ''}${main}${demo ? '\n    </div>' : ''}\n  \`,\n})\nexport class ${demo ? 'Example' : `${pascal(t.slug)}Page`} {\n${fields}\n}\n`
     }
     case 'web': {
-      const one = (spec, props, v) => `  const ${v} = document.createElement('uv-${spec.slug}')\n${props.map(([k, e]) => `  Object.assign(${v}, { ${k}: ${e} })`).join('\n')}`
+      const one = (spec, props, v) => `  const ${v} = document.createElement('us-${spec.slug}')\n${props.map(([k, e]) => `  Object.assign(${v}, { ${k}: ${e} })`).join('\n')}`
       const make = [`  ${used_.map((spec) => `define${spec.name}()`).join('\n  ')}`, ...sections.map(({ spec, props, backdrop }, i) => [one(spec, props, `b${i}`), backdrop ? one(backdrop.spec, backdrop.props, `s${i}`) : ''].filter(Boolean).join('\n'))]
       const section = (i) => (sections[i].backdrop ? `section(b${i}, s${i}, '${sections[i].backdrop.spec.slug}')` : `section(b${i})`)
       const place = app
         ? `  const aside = document.createElement('aside')\n  aside.dataset.slot = 'template-aside'\n  aside.append(b0)\n  const body = document.createElement('div')\n  body.dataset.slot = 'template-main'\n  body.append(${sections.slice(1).map((_, i) => section(i + 1)).join(', ')})\n  main.append(aside, body)`
         : `  main.append(${sections.map((_, i) => section(i)).join(', ')})`
-      const setAttrs = [`  main.dataset.template = '${t.slug}'`, b.scheme ? `  main.dataset.uvScheme = '${b.scheme}'` : '', b.look ? `  main.dataset.templateLook = '${b.look}'` : '', app ? "  main.dataset.templateLayout = 'app'" : '', "  main.setAttribute('style', themeStyle)"].filter(Boolean).join('\n')
+      const setAttrs = [`  main.dataset.template = '${t.slug}'`, b.scheme ? `  main.dataset.usScheme = '${b.scheme}'` : '', b.look ? `  main.dataset.templateLook = '${b.look}'` : '', app ? "  main.dataset.templateLayout = 'app'" : '', "  main.setAttribute('style', themeStyle)"].filter(Boolean).join('\n')
       return `${head}${used_.map((spec) => `import { define${spec.name} } from '${pathOf(spec)}'`).join('\n')}\nimport { ${[used, 'themeStyle'].filter(Boolean).join(', ')} } from '${contentPath}'\n\n${about}\nconst section = (el: HTMLElement, scene?: HTMLElement, name?: string) => {\n  const wrap = document.createElement('div')\n  wrap.dataset.slot = 'template-section'\n  if (scene && name) {\n    wrap.dataset.backdrop = name\n    wrap.append(scene)\n  }\n  wrap.append(el)\n  return wrap\n}\n\nexport function ${demo ? 'mount' : `mount${pascal(t.slug)}Page`}(root: HTMLElement) {\n  const main = document.createElement('main')\n${setAttrs}\n${make.join('\n')}\n${place}\n  ${demo ? "const page = document.createElement('div')\n  page.dataset.slot = 'template-page'\n  page.append(main)\n  root.append(page)" : 'root.append(main)'}\n}\n`
     }
   }
@@ -170,7 +170,7 @@ for (const t of templates) {
     const spec = (await import(pathToFileURL(join(root, 'registry', slug, `${slug}.spec.mjs`)).href)).default
     let backdrop
     if (opts.backdrop) {
-      // A scene is open (registry/<slug>, @uiverse/scenes) or Pro (registry/pro/<slug>).
+      // A scene is open (registry/<slug>, @uispace/scenes) or Pro (registry/pro/<slug>).
       const open = existsSync(join(root, 'registry', opts.backdrop, `${opts.backdrop}.spec.mjs`))
       const bd = { ...(await import(pathToFileURL(join(root, open ? 'registry' : 'registry/pro', opts.backdrop, `${opts.backdrop}.spec.mjs`)).href)).default, pro: !open }
       backdrop = { spec: bd, props: Object.entries(opts.scene ?? {}) }

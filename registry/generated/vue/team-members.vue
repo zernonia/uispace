@@ -2,7 +2,7 @@
 // Generated from registry/team-members/team-members.spec.mjs: edit the spec, then run `pnpm generate`.
 // The team as cards dealt in one after another; each flips over to say what the person does and where they are.
 import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
-import { createTeamMembers, type Person } from '@uiverse/core/blocks/team-members'
+import { createTeamMembers, type Person } from '@uispace/core/blocks/team-members'
 
 const props = defineProps<{ heading: string; subheading?: string; people: Person[] }>()
 

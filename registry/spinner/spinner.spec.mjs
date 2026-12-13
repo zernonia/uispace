@@ -4,7 +4,7 @@ export default defineComponent({
   name: 'Spinner',
   slug: 'spinner',
   description: 'A loading indicator, announced to screen readers by its label.',
-  controller: { create: 'createSpinner', from: '@uiverse/core/spinner', types: [] },
+  controller: { create: 'createSpinner', from: '@uispace/core/spinner', types: [] },
   props: [
     { name: 'size', type: "'sm' | 'md' | 'lg'", sync: 'setSize', optional: true },
     { name: 'label', type: 'string', sync: 'setLabel', optional: true },

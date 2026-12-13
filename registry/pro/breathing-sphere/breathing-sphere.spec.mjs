@@ -4,7 +4,7 @@ export default defineComponent({
   name: 'BreathingSphere',
   slug: 'breathing-sphere',
   description: 'A sphere of dots that slowly breathes; dots rise toward the pointer, holding makes it hold its breath.',
-  controller: { create: 'createBreathingSphere', from: '@uiverse/pro/breathing-sphere', types: [] },
+  controller: { create: 'createBreathingSphere', from: '@uispace/pro/breathing-sphere', types: [] },
   props: [
     // Up to three CSS colours; default the theme's primary and two partners.
     { name: 'colors', type: 'string[]', sync: 'setColors', optional: true },

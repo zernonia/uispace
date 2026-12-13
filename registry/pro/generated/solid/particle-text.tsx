@@ -2,7 +2,7 @@
 // A word drawn in WebGL particles that spring into place, scatter from the pointer, and fly into the next word when the text changes.
 import { createEffect, createSignal, onSettled } from 'solid-js'
 import type { JSX } from '@solidjs/web'
-import { createParticleText } from '@uiverse/pro/particle-text'
+import { createParticleText } from '@uispace/pro/particle-text'
 
 export interface ParticleTextProps {
   text: string

@@ -2,7 +2,7 @@
   // Generated from registry/button-group/button-group.spec.mjs: edit the spec, then run `pnpm generate`.
   // Buttons joined into one control, horizontal or vertical.
   import { onMount, untrack, type Snippet } from 'svelte'
-  import { createButtonGroup } from '@uiverse/core/button-group'
+  import { createButtonGroup } from '@uispace/core/button-group'
 
   let { orientation, children }: {
     orientation?: 'horizontal' | 'vertical'

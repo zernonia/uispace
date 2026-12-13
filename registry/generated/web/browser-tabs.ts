@@ -1,8 +1,8 @@
 // Generated from registry/browser-tabs/browser-tabs.spec.mjs: edit the spec, then run `pnpm generate`.
 // A browser’s tab strip: tabs squeeze in and out as they open and close, the active one joins the toolbar below, and the address follows it.
-// <uv-browser-tabs>: set `tabs` as properties, listen for "select" (the event's detail).
-import { createBrowserTabs, type BrowserTab } from '@uiverse/core/browser-tabs'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-browser-tabs>: set `tabs` as properties, listen for "select" (the event's detail).
+import { createBrowserTabs, type BrowserTab } from '@uispace/core/browser-tabs'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 
 export class BrowserTabsElement extends HTMLElement {
 
@@ -152,6 +152,6 @@ export class BrowserTabsElement extends HTMLElement {
   }
 }
 
-export function defineBrowserTabs(tag = 'uv-browser-tabs') {
+export function defineBrowserTabs(tag = 'us-browser-tabs') {
   if (!customElements.get(tag)) customElements.define(tag, BrowserTabsElement)
 }

@@ -6,7 +6,7 @@ export function mount(root: HTMLElement) {
   defineColumnChart()
   let data = revenueRows
   let stacked = true
-  const el = document.createElement('uv-column-chart') as ColumnChartElement
+  const el = document.createElement('us-column-chart') as ColumnChartElement
   const apply = () => {
     el.series = revenueSeries
     el.data = data

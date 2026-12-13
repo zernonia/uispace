@@ -6,7 +6,7 @@ import { heroPoints } from '../items'
 export function mount(root: HTMLElement) {
   defineHeroSplit()
 
-  const el = document.createElement('uv-hero-split') as HeroSplitElement
+  const el = document.createElement('us-hero-split') as HeroSplitElement
   const apply = () => {
     el.title = 'Ship the interface your product deserves'
     el.subtitle = 'Copy a block, keep the motion. Every piece works in six frameworks.'

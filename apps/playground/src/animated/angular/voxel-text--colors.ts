@@ -6,7 +6,7 @@ import { VoxelText } from '@registry-pro/angular/voxel-text'
   selector: 'demo-voxel-text--colors',
   imports: [VoxelText],
   template: `
-    <uv-voxel-text [text]="'uiverse'" [colors]="['#22d3ee', '#a78bfa', '#f472b6']"></uv-voxel-text>
+    <us-voxel-text [text]="'uispace'" [colors]="['#22d3ee', '#a78bfa', '#f472b6']"></us-voxel-text>
   `,
 })
 export class Example {

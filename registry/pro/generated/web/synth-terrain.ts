@@ -1,8 +1,8 @@
 // Generated from registry/pro/synth-terrain/synth-terrain.spec.mjs: edit the spec, then run `pnpm generate`.
 // An endless wireframe landscape rolling toward a striped sun; the pointer steers, holding speeds up.
-// <uv-synth-terrain>: set `colors`, `speed` as properties, listen for  (the event's detail); children fill the content.
-import { createSynthTerrain } from '@uiverse/pro/synth-terrain'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-synth-terrain>: set `colors`, `speed` as properties, listen for  (the event's detail); children fill the content.
+import { createSynthTerrain } from '@uispace/pro/synth-terrain'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 
 export class SynthTerrainElement extends HTMLElement {
 
@@ -73,6 +73,6 @@ export class SynthTerrainElement extends HTMLElement {
   }
 }
 
-export function defineSynthTerrain(tag = 'uv-synth-terrain') {
+export function defineSynthTerrain(tag = 'us-synth-terrain') {
   if (!customElements.get(tag)) customElements.define(tag, SynthTerrainElement)
 }

@@ -1,8 +1,8 @@
 // Generated from registry/changelog-timeline/changelog-timeline.spec.mjs: edit the spec, then run `pnpm generate`.
 // Releases on a timeline whose line fills as you scroll down it, lighting each release as it passes; older ones load in below.
-// <uv-changelog-timeline>: set `title`, `subtitle`, `items`, `limit` as properties, listen for  (the event's detail).
-import { createChangelogTimeline, type Release } from '@uiverse/core/blocks/changelog-timeline'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-changelog-timeline>: set `title`, `subtitle`, `items`, `limit` as properties, listen for  (the event's detail).
+import { createChangelogTimeline, type Release } from '@uispace/core/blocks/changelog-timeline'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 
 export class ChangelogTimelineElement extends HTMLElement {
 
@@ -173,6 +173,6 @@ export class ChangelogTimelineElement extends HTMLElement {
   }
 }
 
-export function defineChangelogTimeline(tag = 'uv-changelog-timeline') {
+export function defineChangelogTimeline(tag = 'us-changelog-timeline') {
   if (!customElements.get(tag)) customElements.define(tag, ChangelogTimelineElement)
 }

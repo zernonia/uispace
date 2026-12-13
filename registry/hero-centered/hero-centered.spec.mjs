@@ -5,7 +5,7 @@ export default defineComponent({
   slug: 'hero-centered',
   block: 'Hero',
   description: 'A centred hero: an announcement pill, a headline whose words rise in one after another, a line of copy and two buttons over a soft grid.',
-  controller: { create: 'createHeroCentered', from: '@uiverse/core/blocks/hero-centered', types: ['HeroAction'] },
+  controller: { create: 'createHeroCentered', from: '@uispace/core/blocks/hero-centered', types: ['HeroAction'] },
   props: [
     { name: 'badge', type: 'string', sync: 'setBadge', optional: true },
     { name: 'title', type: 'string', sync: 'setTitle' },

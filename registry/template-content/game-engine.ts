@@ -1,7 +1,7 @@
 // Facet: a small, fast 3D engine for the web. Replace the features, the integrations and the showcase.
-import type { MegaMenu } from '@uiverse/core/blocks/navbar-mega'
-import type { ListFeature } from '@uiverse/core/blocks/features-list'
-import type { FeaturedPost } from '@uiverse/core/blocks/blog-featured'
+import type { MegaMenu } from '@uispace/core/blocks/navbar-mega'
+import type { ListFeature } from '@uispace/core/blocks/features-list'
+import type { FeaturedPost } from '@uispace/core/blocks/blog-featured'
 // Photos are from Unsplash (images.unsplash.com); swap in your own.
 const photo = (id: string, w: number, h: number) => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}&h=${h}&q=75`
 

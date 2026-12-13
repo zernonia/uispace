@@ -1,12 +1,12 @@
-import { defineNavbar } from './components/uiverse/navbar'
-import { defineHeroCentered } from './components/uiverse/hero-centered'
-import { defineBlogFeatured } from './components/uiverse/blog-featured'
-import { defineFeaturesBento } from './components/uiverse/features-bento'
-import { defineTestimonialsCarousel } from './components/uiverse/testimonials-carousel'
-import { defineContactSplit } from './components/uiverse/contact-split'
-import { defineFooterColumns } from './components/uiverse/footer-columns'
-import { defineHorizonSun } from './components/uiverse-pro/horizon-sun'
-import { definePaperBoat } from './components/uiverse-pro/paper-boat'
+import { defineNavbar } from './components/uispace/navbar'
+import { defineHeroCentered } from './components/uispace/hero-centered'
+import { defineBlogFeatured } from './components/uispace/blog-featured'
+import { defineFeaturesBento } from './components/uispace/features-bento'
+import { defineTestimonialsCarousel } from './components/uispace/testimonials-carousel'
+import { defineContactSplit } from './components/uispace/contact-split'
+import { defineFooterColumns } from './components/uispace/footer-columns'
+import { defineHorizonSun } from './components/uispace-pro/horizon-sun'
+import { definePaperBoat } from './components/uispace-pro/paper-boat'
 import { footer, nav, offers, stories, ways, words, themeStyle } from './content'
 
 // Photographer portfolio: Afterlight, a landscape photographer: a dusky serif page opening on a low sun over water, stories with a featured cover, prints and workshops in a bento, kind words and a contact half beside a paper boat in the rain.
@@ -24,7 +24,7 @@ const section = (el: HTMLElement, scene?: HTMLElement, name?: string) => {
 export function mountPhotographyPage(root: HTMLElement) {
   const main = document.createElement('main')
   main.dataset.template = 'photography'
-  main.dataset.uvScheme = 'dark'
+  main.dataset.usScheme = 'dark'
   main.setAttribute('style', themeStyle)
   defineNavbar()
   defineHeroCentered()
@@ -35,39 +35,39 @@ export function mountPhotographyPage(root: HTMLElement) {
   defineFooterColumns()
   defineHorizonSun()
   definePaperBoat()
-  const b0 = document.createElement('uv-navbar')
+  const b0 = document.createElement('us-navbar')
   Object.assign(b0, { brand: 'Afterlight' })
   Object.assign(b0, { links: nav })
   Object.assign(b0, { value: 'stories' })
   Object.assign(b0, { cta: 'Shop prints' })
-  const b1 = document.createElement('uv-hero-centered')
+  const b1 = document.createElement('us-hero-centered')
   Object.assign(b1, { badge: 'New print edition: Skye, November' })
   Object.assign(b1, { title: 'I wait for the light so you do not have to' })
   Object.assign(b1, { subtitle: 'Elin Hart photographs the north of Scotland and Norway, mostly at the edges of the day. Prints, books and small workshops.' })
   Object.assign(b1, { primary: 'See the stories' })
   Object.assign(b1, { secondary: 'Shop prints' })
-  const s1 = document.createElement('uv-horizon-sun')
+  const s1 = document.createElement('us-horizon-sun')
   Object.assign(s1, { speed: 0.5 })
-  const b2 = document.createElement('uv-blog-featured')
+  const b2 = document.createElement('us-blog-featured')
   Object.assign(b2, { heading: 'Stories' })
   Object.assign(b2, { subheading: 'Where the pictures came from.' })
   Object.assign(b2, { posts: stories })
-  const b3 = document.createElement('uv-features-bento')
+  const b3 = document.createElement('us-features-bento')
   Object.assign(b3, { title: 'Prints, workshops and commissions' })
   Object.assign(b3, { subtitle: 'Ways to take the light home.' })
   Object.assign(b3, { items: offers })
-  const b4 = document.createElement('uv-testimonials-carousel')
+  const b4 = document.createElement('us-testimonials-carousel')
   Object.assign(b4, { heading: 'Kind words' })
   Object.assign(b4, { items: words })
-  const b5 = document.createElement('uv-contact-split')
+  const b5 = document.createElement('us-contact-split')
   Object.assign(b5, { heading: 'Commissions and questions' })
   Object.assign(b5, { subheading: 'Hotels, books, albums and the occasional wedding on a hill.' })
   Object.assign(b5, { ways: ways })
   Object.assign(b5, { city: 'Isle of Skye' })
   Object.assign(b5, { topics: ['Prints', 'Workshop', 'Commission', 'Licensing'] })
-  const s5 = document.createElement('uv-paper-boat')
+  const s5 = document.createElement('us-paper-boat')
   Object.assign(s5, { speed: 0.6 })
-  const b6 = document.createElement('uv-footer-columns')
+  const b6 = document.createElement('us-footer-columns')
   Object.assign(b6, { brand: 'Afterlight' })
   Object.assign(b6, { tagline: 'Landscape photography from the far north.' })
   Object.assign(b6, { columns: footer })

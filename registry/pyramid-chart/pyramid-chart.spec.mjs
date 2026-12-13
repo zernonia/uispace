@@ -4,7 +4,7 @@ export default defineComponent({
   name: 'PyramidChart',
   slug: 'pyramid-chart',
   description: 'Two sides compared row by row on one scale, like a population pyramid: bars grow out from a centre column of labels, the row under the pointer lights with both values and the gap, and a side heading toggles it.',
-  controller: { create: 'createPyramidChart', from: '@uiverse/core/pyramid-chart', types: ['PyramidRow'] },
+  controller: { create: 'createPyramidChart', from: '@uispace/core/pyramid-chart', types: ['PyramidRow'] },
   props: [
     // Rows: label, left and right.
     { name: 'data', type: 'PyramidRow[]', sync: 'setData' },

@@ -8,7 +8,7 @@ import { studioColors } from '../items'
   selector: 'demo-color-studio',
   imports: [ColorStudio],
   template: `
-    <uv-color-studio [heading]="'Colour studio'" [subheading]="'Bloom, shade, keep.'" [colors]="studioColors" (add)="onAdd($event)"></uv-color-studio>
+    <us-color-studio [heading]="'Colour studio'" [subheading]="'Bloom, shade, keep.'" [colors]="studioColors" (add)="onAdd($event)"></us-color-studio>
   `,
 })
 export class Example {

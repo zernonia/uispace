@@ -2,7 +2,7 @@
 // Generated from registry/lightbox/lightbox.spec.mjs: edit the spec, then run `pnpm generate`.
 // A grid of photos; one opens by growing out of its tile, and drags away to shrink back into it.
 import { nextTick, onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
-import { createLightbox, type LightboxItem } from '@uiverse/core/lightbox'
+import { createLightbox, type LightboxItem } from '@uispace/core/lightbox'
 
 const props = defineProps<{ items: LightboxItem[] }>()
 const emit = defineEmits<{ openChange: [event: { item: LightboxItem; open: boolean }] }>()

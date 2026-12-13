@@ -7,7 +7,7 @@ export default defineComponent({
   slug: 'features-compare',
   block: 'Features',
   description: 'You against the usual way: a two-column comparison whose ticks and crosses land row by row, with a switch for only the rows that differ.',
-  controller: { create: 'createFeaturesCompare', from: '@uiverse/core/blocks/features-compare', types: ['CompareRow'] },
+  controller: { create: 'createFeaturesCompare', from: '@uispace/core/blocks/features-compare', types: ['CompareRow'] },
   props: [
     { name: 'heading', type: 'string', sync: 'setHeading' },
     { name: 'subheading', type: 'string', sync: 'setSubheading', optional: true },
@@ -38,5 +38,5 @@ export default defineComponent({
       when('state.hidden', el('p', { 'data-slot': 'features-compare-note' }, [text('state.hidden'), ' rows are the same for both.'])),
     ]),
   ]),
-  demo: { imports: ['compareFeatures'], props: { heading: "'Why teams switch'", subheading: "'The same components, minus the glue code.'", us: "'uiverse'", them: "'A typical kit'", rows: 'compareFeatures' } },
+  demo: { imports: ['compareFeatures'], props: { heading: "'Why teams switch'", subheading: "'The same components, minus the glue code.'", us: "'uispace'", them: "'A typical kit'", rows: 'compareFeatures' } },
 })

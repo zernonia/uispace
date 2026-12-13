@@ -2,7 +2,7 @@
 // Generated from registry/api-explorer/api-explorer.spec.mjs: edit the spec, then run `pnpm generate`.
 // An API explorer: pick an endpoint, Send, and see the request and the JSON that comes back.
 import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
-import { createApiExplorer, type Endpoint } from '@uiverse/core/blocks/api-explorer'
+import { createApiExplorer, type Endpoint } from '@uispace/core/blocks/api-explorer'
 import NativeSelect from './native-select.vue'
 import Spinner from './spinner.vue'
 import CodeBlock from './code-block.vue'

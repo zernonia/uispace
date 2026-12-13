@@ -1,12 +1,12 @@
 // Generated from registry/pro/ink-smoke/ink-smoke.spec.mjs: edit the spec, then run `pnpm generate`.
 // Coloured ink curling through water from folded noise; the pointer stirs it, holding pours more.
-// Content: children of <uv-ink-smoke>
+// Content: children of <us-ink-smoke>
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { createInkSmoke } from '@uiverse/pro/ink-smoke'
+import { createInkSmoke } from '@uispace/pro/ink-smoke'
 
 @Component({
-  selector: 'uv-ink-smoke',
+  selector: 'us-ink-smoke',
   imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `

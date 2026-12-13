@@ -2,7 +2,7 @@
 // Generated from registry/settings-developer/settings-developer.spec.mjs: edit the spec, then run `pnpm generate`.
 // Developer settings: the API key (rotating it updates the example request), usage on the plan and a first request to copy.
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
-import { createSettingsDeveloper, type Usage } from '@uiverse/core/blocks/settings-developer'
+import { createSettingsDeveloper, type Usage } from '@uispace/core/blocks/settings-developer'
 import { ApiKey } from './api-key'
 import { CodeBlock } from './code-block'
 import { UsageMeter } from './usage-meter'

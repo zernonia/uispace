@@ -8,7 +8,7 @@ import { billingPlans, invoices } from '../items'
   selector: 'demo-settings-billing',
   imports: [SettingsBilling],
   template: `
-    <uv-settings-billing [plans]="billingPlans" [plan]="'pro'" [card]="{ brand: 'Visa', last4: '4417', expires: '08/28' }" [invoices]="invoices" [renews]="'Jan 9, 2027'" (changePlan)="onChangePlan($event)" (download)="onDownload($event)"></uv-settings-billing>
+    <us-settings-billing [plans]="billingPlans" [plan]="'pro'" [card]="{ brand: 'Visa', last4: '4417', expires: '08/28' }" [invoices]="invoices" [renews]="'Jan 9, 2027'" (changePlan)="onChangePlan($event)" (download)="onDownload($event)"></us-settings-billing>
   `,
 })
 export class Example {

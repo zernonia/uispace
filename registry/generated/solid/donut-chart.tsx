@@ -2,7 +2,7 @@
 // Segments that sweep in around a ring; point at one, or its legend entry, to lift it and see its share in the middle.
 import { createEffect, createSignal, For, onSettled } from 'solid-js'
 import type { JSX } from '@solidjs/web'
-import { createDonutChart, type DonutDatum } from '@uiverse/core/donut-chart'
+import { createDonutChart, type DonutDatum } from '@uispace/core/donut-chart'
 
 export interface DonutChartProps {
   data: DonutDatum[]

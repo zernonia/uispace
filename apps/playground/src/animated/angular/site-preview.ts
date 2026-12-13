@@ -8,7 +8,7 @@ import { previewPages } from '../items'
   selector: 'demo-site-preview',
   imports: [SitePreview],
   template: `
-    <uv-site-preview [heading]="'Your site, live'" [subheading]="'Click a tab.'" [pages]="previewPages" (open)="onOpen($event)"></uv-site-preview>
+    <us-site-preview [heading]="'Your site, live'" [subheading]="'Click a tab.'" [pages]="previewPages" (open)="onOpen($event)"></us-site-preview>
   `,
 })
 export class Example {

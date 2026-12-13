@@ -10,7 +10,7 @@ import { gaugeZones, nextScore, latencyZones } from '../items'
     <div class="demo-scene scene-chart scene-chart-gauge">
       <div class="scene-chart-head"><span><small>API gateway</small><b>Latency</b></span><span class="scene-range">Updated 1m ago</span></div>
       <div data-slot="stack">
-        <uv-gauge-chart [value]="value()" [label]="'Latency, ms'" [zones]="latencyZones" [max]="400"></uv-gauge-chart>
+        <us-gauge-chart [value]="value()" [label]="'Latency, ms'" [zones]="latencyZones" [max]="400"></us-gauge-chart>
         <div data-slot="controls"><button type="button" (click)="value.set(nextScore(value()))">New value</button></div>
       </div>
     </div>

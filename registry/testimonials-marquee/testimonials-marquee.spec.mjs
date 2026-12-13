@@ -5,7 +5,7 @@ export default defineComponent({
   slug: 'testimonials-marquee',
   block: 'Testimonials',
   description: 'Testimonials in two rows drifting in opposite directions; hovering a row eases it to a stop so a quote can be read.',
-  controller: { create: 'createTestimonialsMarquee', from: '@uiverse/core/blocks/testimonials-marquee', types: ['Testimonial'] },
+  controller: { create: 'createTestimonialsMarquee', from: '@uispace/core/blocks/testimonials-marquee', types: ['Testimonial'] },
   props: [
     { name: 'title', type: 'string', sync: 'setTitle' },
     { name: 'items', type: 'Testimonial[]', sync: 'setItems' },

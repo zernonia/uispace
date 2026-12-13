@@ -3,10 +3,10 @@
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { createReactionBar, type Reaction } from '@uiverse/core/reaction-bar'
+import { createReactionBar, type Reaction } from '@uispace/core/reaction-bar'
 
 @Component({
-  selector: 'uv-reaction-bar',
+  selector: 'us-reaction-bar',
   imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `

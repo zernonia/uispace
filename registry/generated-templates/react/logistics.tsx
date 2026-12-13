@@ -1,21 +1,21 @@
 import type { CSSProperties } from 'react'
-import { NavbarMega } from './components/uiverse/navbar-mega'
-import { HeroCentered } from './components/uiverse/hero-centered'
-import { LogosCycle } from './components/uiverse/logos-cycle'
-import { StatsCounters } from './components/uiverse/stats-counters'
-import { FeaturesScroll } from './components/uiverse/features-scroll'
-import { CaseStudy } from './components/uiverse/case-study'
-import { PricingSlider } from './components/uiverse/pricing-slider'
-import { CtaEmail } from './components/uiverse/cta-email'
-import { FooterColumns } from './components/uiverse/footer-columns'
-import { Globe } from './components/uiverse-pro/globe'
-import { DotField } from './components/uiverse/dot-field'
+import { NavbarMega } from './components/uispace/navbar-mega'
+import { HeroCentered } from './components/uispace/hero-centered'
+import { LogosCycle } from './components/uispace/logos-cycle'
+import { StatsCounters } from './components/uispace/stats-counters'
+import { FeaturesScroll } from './components/uispace/features-scroll'
+import { CaseStudy } from './components/uispace/case-study'
+import { PricingSlider } from './components/uispace/pricing-slider'
+import { CtaEmail } from './components/uispace/cta-email'
+import { FooterColumns } from './components/uispace/footer-columns'
+import { Globe } from './components/uispace-pro/globe'
+import { DotField } from './components/uispace/dot-field'
 import { carriers, footer, included, menus, numbers, results, steps, volume, theme } from './content'
 
 // Freight forwarder: Meridian Freight, shipping with live tracking: a globe turning behind the hero, carriers, numbers that count up, the journey told as you scroll, a customer story, volume pricing and a field of dots.
 export function LogisticsPage() {
   return (
-    <main data-template="logistics" data-uv-scheme="dark" data-template-look="guides" style={theme as CSSProperties}>
+    <main data-template="logistics" data-us-scheme="dark" data-template-look="guides" style={theme as CSSProperties}>
       <div data-slot="template-section"><NavbarMega brand={'Meridian'} menus={menus} links={['Pricing', 'Track']} cta={'Get a quote'} /></div>
       <div data-slot="template-section" data-backdrop="globe">
         <Globe speed={0.5} />

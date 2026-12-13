@@ -5,7 +5,7 @@ import { apps } from '../items'
 
 @Component({
   imports: [Dock],
-  template: `<uv-dock [items]="apps" (select)="log('Opened ' + $event.item.label)" />`,
+  template: `<us-dock [items]="apps" (select)="log('Opened ' + $event.item.label)" />`,
 })
 export class Example {
   protected readonly apps = apps

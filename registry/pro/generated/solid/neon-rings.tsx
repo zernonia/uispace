@@ -2,7 +2,7 @@
 // Glowing rings receding like a tunnel of light; the tunnel bends toward the pointer and a click sends a pulse down it.
 import { createEffect, createSignal, onSettled } from 'solid-js'
 import type { JSX } from '@solidjs/web'
-import { createNeonRings } from '@uiverse/pro/neon-rings'
+import { createNeonRings } from '@uispace/pro/neon-rings'
 
 export interface NeonRingsProps {
   colors?: string[]

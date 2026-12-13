@@ -1,8 +1,8 @@
 // Generated from registry/empty/empty.spec.mjs: edit the spec, then run `pnpm generate`.
 // The state shown when there is nothing yet: an icon, a title, a line and actions.
-// <uv-empty>: set  as properties, listen for  (the event's detail); children fill slot="icon", slot="title", the content, slot="actions".
-import { createEmpty } from '@uiverse/core/empty'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-empty>: set  as properties, listen for  (the event's detail); children fill slot="icon", slot="title", the content, slot="actions".
+import { createEmpty } from '@uispace/core/empty'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 
 export class EmptyElement extends HTMLElement {
 
@@ -99,6 +99,6 @@ export class EmptyElement extends HTMLElement {
   }
 }
 
-export function defineEmpty(tag = 'uv-empty') {
+export function defineEmpty(tag = 'us-empty') {
   if (!customElements.get(tag)) customElements.define(tag, EmptyElement)
 }

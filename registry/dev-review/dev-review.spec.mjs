@@ -8,7 +8,7 @@ export default defineComponent({
   slug: 'dev-review',
   block: 'Developer',
   description: 'A code review: the diff, the commits in the change, and Approve or Request changes.',
-  controller: { create: 'createDevReview', from: '@uiverse/core/blocks/dev-review', types: ['Commit'] },
+  controller: { create: 'createDevReview', from: '@uispace/core/blocks/dev-review', types: ['Commit'] },
   props: [
     { name: 'heading', type: 'string', sync: 'setHeading', optional: true },
     { name: 'subheading', type: 'string', sync: 'setSubheading', optional: true },

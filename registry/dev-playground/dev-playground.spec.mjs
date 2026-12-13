@@ -8,7 +8,7 @@ export default defineComponent({
   slug: 'dev-playground',
   block: 'Developer',
   description: 'A code playground: the file beside a terminal; Run plays the output into the terminal.',
-  controller: { create: 'createDevPlayground', from: '@uiverse/core/blocks/dev-playground', types: ['TerminalLine'] },
+  controller: { create: 'createDevPlayground', from: '@uispace/core/blocks/dev-playground', types: ['TerminalLine'] },
   props: [
     { name: 'heading', type: 'string', sync: 'setHeading', optional: true },
     { name: 'subheading', type: 'string', sync: 'setSubheading', optional: true },

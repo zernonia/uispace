@@ -9,7 +9,7 @@ import { deliveryRoutes, deliveryStops } from '../items'
   imports: [RouteMap],
   template: `
     <div class="demo-scene scene-map scene-tiles">
-      <uv-route-map [routes]="deliveryRoutes" [stops]="deliveryStops" (select)="onSelect($event)" (arrive)="onArrive($event)"></uv-route-map>
+      <us-route-map [routes]="deliveryRoutes" [stops]="deliveryStops" (select)="onSelect($event)" (arrive)="onArrive($event)"></us-route-map>
     </div>
   `,
 })

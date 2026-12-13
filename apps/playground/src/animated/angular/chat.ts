@@ -9,7 +9,7 @@ import { chatMessages, addReply } from '../items'
   imports: [Chat],
   template: `
     <div data-slot="stack">
-      <uv-chat [messages]="messages()" [typing]="typing()" (send)="onSend($event)"></uv-chat>
+      <us-chat [messages]="messages()" [typing]="typing()" (send)="onSend($event)"></us-chat>
       <div data-slot="controls"><button type="button" (click)="messages.set(addReply(messages()))">New message</button><button type="button" (click)="typing.set(!typing())">Typing</button></div>
     </div>
   `,

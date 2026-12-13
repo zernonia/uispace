@@ -4,7 +4,7 @@ export default defineComponent({
   name: 'DiceRoll',
   slug: 'dice-roll',
   description: 'Two dice on a felt tray; a click throws them tumbling across the felt to bounce off the rim and settle on a face.',
-  controller: { create: 'createDiceRoll', from: '@uiverse/pro/dice-roll', types: [] },
+  controller: { create: 'createDiceRoll', from: '@uispace/pro/dice-roll', types: [] },
   props: [
     // Up to three CSS colours; default the theme's primary and two partners.
     { name: 'colors', type: 'string[]', sync: 'setColors', optional: true },

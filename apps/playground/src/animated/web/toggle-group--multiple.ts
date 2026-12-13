@@ -6,7 +6,7 @@ import { alignOptions } from '../items'
 export function mount(root: HTMLElement) {
   defineToggleGroup()
 
-  const el = document.createElement('uv-toggle-group') as ToggleGroupElement
+  const el = document.createElement('us-toggle-group') as ToggleGroupElement
   const apply = () => {
     el.items = alignOptions
     el.multiple = true

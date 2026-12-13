@@ -3,10 +3,10 @@
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { createBrushAreaChart, type BrushSeries, type ChartRow } from '@uiverse/core/brush-area-chart'
+import { createBrushAreaChart, type BrushSeries, type ChartRow } from '@uispace/core/brush-area-chart'
 
 @Component({
-  selector: 'uv-brush-area-chart',
+  selector: 'us-brush-area-chart',
   imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `

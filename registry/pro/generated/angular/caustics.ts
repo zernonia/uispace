@@ -1,12 +1,12 @@
 // Generated from registry/pro/caustics/caustics.spec.mjs: edit the spec, then run `pnpm generate`.
 // The shifting web of light on a pool floor; the pointer drags a ripple through the water.
-// Content: children of <uv-caustics>
+// Content: children of <us-caustics>
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { createCaustics } from '@uiverse/pro/caustics'
+import { createCaustics } from '@uispace/pro/caustics'
 
 @Component({
-  selector: 'uv-caustics',
+  selector: 'us-caustics',
   imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `

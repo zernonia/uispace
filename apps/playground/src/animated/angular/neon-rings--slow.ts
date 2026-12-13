@@ -6,7 +6,7 @@ import { NeonRings } from '@registry-pro/angular/neon-rings'
   selector: 'demo-neon-rings--slow',
   imports: [NeonRings],
   template: `
-    <uv-neon-rings [speed]="0.3"><strong class="pro-label">Send a pulse</strong></uv-neon-rings>
+    <us-neon-rings [speed]="0.3"><strong class="pro-label">Send a pulse</strong></us-neon-rings>
   `,
 })
 export class Example {

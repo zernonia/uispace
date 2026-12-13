@@ -5,7 +5,7 @@ import { traffic } from '../items'
 export function mount(root: HTMLElement) {
   defineDonutChart()
 
-  const el = document.createElement('uv-donut-chart') as DonutChartElement
+  const el = document.createElement('us-donut-chart') as DonutChartElement
   const apply = () => {
     el.data = traffic
     el.label = 'Visits'

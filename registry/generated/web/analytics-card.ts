@@ -1,8 +1,8 @@
 // Generated from registry/analytics-card/analytics-card.spec.mjs: edit the spec, then run `pnpm generate`.
 // A compact card with one headline number and its change, over a small dot map of where it comes from.
-// <uv-analytics-card>: set `label`, `value`, `previous`, `period`, `geo`, `points` as properties, listen for  (the event's detail).
-import { createAnalyticsCard, type MapPoint, type GeoInput } from '@uiverse/core/blocks/analytics-card'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-analytics-card>: set `label`, `value`, `previous`, `period`, `geo`, `points` as properties, listen for  (the event's detail).
+import { createAnalyticsCard, type MapPoint, type GeoInput } from '@uispace/core/blocks/analytics-card'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 import { defineDotMap } from './dot-map'
 
 export class AnalyticsCardElement extends HTMLElement {
@@ -125,7 +125,7 @@ export class AnalyticsCardElement extends HTMLElement {
     n0.append(n1)
     const n19 = document.createElement('div')
     n19.setAttribute('data-slot', "analytics-card-map")
-    const n20 = document.createElement('uv-dot-map') as any
+    const n20 = document.createElement('us-dot-map') as any
     n19.append(n20)
     n0.append(n19)
     const update = () => {
@@ -152,6 +152,6 @@ export class AnalyticsCardElement extends HTMLElement {
   }
 }
 
-export function defineAnalyticsCard(tag = 'uv-analytics-card') {
+export function defineAnalyticsCard(tag = 'us-analytics-card') {
   if (!customElements.get(tag)) customElements.define(tag, AnalyticsCardElement)
 }

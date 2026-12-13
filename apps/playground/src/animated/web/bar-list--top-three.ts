@@ -5,7 +5,7 @@ import { topPages } from '../items'
 export function mount(root: HTMLElement) {
   defineBarList()
 
-  const el = document.createElement('uv-bar-list') as BarListElement
+  const el = document.createElement('us-bar-list') as BarListElement
   const apply = () => {
     el.data = topPages
     el.valueLabel = 'views'

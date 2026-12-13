@@ -2,7 +2,7 @@
 // Generated from registry/navbar/navbar.spec.mjs: edit the spec, then run `pnpm generate`.
 // Brand, links and a call to action; a soft pill follows the pointer across the links, and on narrow screens a menu button opens them.
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
-import { createNavbar, type NavLink } from '@uiverse/core/blocks/navbar'
+import { createNavbar, type NavLink } from '@uispace/core/blocks/navbar'
 
 export interface NavbarProps {
   brand: string

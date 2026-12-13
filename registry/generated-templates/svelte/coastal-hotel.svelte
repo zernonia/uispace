@@ -1,18 +1,18 @@
 <script lang="ts">
   // Boutique hotel: Beacon House, six rooms by a working lighthouse: the beam sweeping behind the hero, the rooms and the kitchen, stays to book, guest reviews, a contact half and waves drawn under the footer.
-  import Navbar from './components/uiverse/navbar.svelte'
-  import HeroCentered from './components/uiverse/hero-centered.svelte'
-  import FeaturesAlternating from './components/uiverse/features-alternating.svelte'
-  import EventsList from './components/uiverse/events-list.svelte'
-  import ReviewsSummary from './components/uiverse/reviews-summary.svelte'
-  import ContactSplit from './components/uiverse/contact-split.svelte'
-  import FooterNewsletter from './components/uiverse/footer-newsletter.svelte'
-  import Lighthouse from './components/uiverse-pro/lighthouse.svelte'
-  import WaveLines from './components/uiverse/wave-lines.svelte'
+  import Navbar from './components/uispace/navbar.svelte'
+  import HeroCentered from './components/uispace/hero-centered.svelte'
+  import FeaturesAlternating from './components/uispace/features-alternating.svelte'
+  import EventsList from './components/uispace/events-list.svelte'
+  import ReviewsSummary from './components/uispace/reviews-summary.svelte'
+  import ContactSplit from './components/uispace/contact-split.svelte'
+  import FooterNewsletter from './components/uispace/footer-newsletter.svelte'
+  import Lighthouse from './components/uispace-pro/lighthouse.svelte'
+  import WaveLines from './components/uispace/wave-lines.svelte'
   import { footer, nav, reviews, rooms, stays, ways, themeStyle } from './content'
 </script>
 
-<main data-template="coastal-hotel" data-uv-scheme="dark" style={themeStyle}>
+<main data-template="coastal-hotel" data-us-scheme="dark" style={themeStyle}>
   <div data-slot="template-section"><Navbar brand={'Beacon House'} links={nav} value={'rooms'} cta={'Book a stay'} /></div>
   <div data-slot="template-section" data-backdrop="lighthouse">
     <Lighthouse speed={0.5} />

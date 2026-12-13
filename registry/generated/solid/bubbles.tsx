@@ -2,7 +2,7 @@
 // Soap bubbles rising and swaying, their films swirling with colour; click one to pop it.
 import { createEffect, createSignal, onSettled } from 'solid-js'
 import type { JSX } from '@solidjs/web'
-import { createBubbles } from '@uiverse/scenes/bubbles'
+import { createBubbles } from '@uispace/scenes/bubbles'
 
 export interface BubblesProps {
   colors?: string[]

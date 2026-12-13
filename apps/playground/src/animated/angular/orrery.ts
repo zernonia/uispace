@@ -6,7 +6,7 @@ import { Orrery } from '@registry-pro/angular/orrery'
   selector: 'demo-orrery',
   imports: [Orrery],
   template: `
-    <uv-orrery><strong class="pro-label">Wind it up</strong></uv-orrery>
+    <us-orrery><strong class="pro-label">Wind it up</strong></us-orrery>
   `,
 })
 export class Example {

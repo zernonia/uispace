@@ -6,7 +6,7 @@ import { Truchet } from '@registry-pro/angular/truchet'
   selector: 'demo-truchet',
   imports: [Truchet],
   template: `
-    <uv-truchet><strong class="pro-label">Rewire the maze</strong></uv-truchet>
+    <us-truchet><strong class="pro-label">Rewire the maze</strong></us-truchet>
   `,
 })
 export class Example {

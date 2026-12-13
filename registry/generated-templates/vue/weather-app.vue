@@ -1,19 +1,19 @@
 <script setup lang="ts">
 // Weather app: Nimbus, weather that tells you what to wear: a rain-on-glass hero with the app sliding through screens, the features told as you scroll, reviews, one plan and a download with birds wheeling behind it.
-import Navbar from './components/uiverse/navbar.vue'
-import HeroApp from './components/uiverse/hero-app.vue'
-import FeaturesScroll from './components/uiverse/features-scroll.vue'
-import ReviewsSummary from './components/uiverse/reviews-summary.vue'
-import PricingSingle from './components/uiverse/pricing-single.vue'
-import CtaDownload from './components/uiverse/cta-download.vue'
-import FooterNewsletter from './components/uiverse/footer-newsletter.vue'
-import RainGlass from './components/uiverse-pro/rain-glass.vue'
-import BirdFlock from './components/uiverse-pro/bird-flock.vue'
+import Navbar from './components/uispace/navbar.vue'
+import HeroApp from './components/uispace/hero-app.vue'
+import FeaturesScroll from './components/uispace/features-scroll.vue'
+import ReviewsSummary from './components/uispace/reviews-summary.vue'
+import PricingSingle from './components/uispace/pricing-single.vue'
+import CtaDownload from './components/uispace/cta-download.vue'
+import FooterNewsletter from './components/uispace/footer-newsletter.vue'
+import RainGlass from './components/uispace-pro/rain-glass.vue'
+import BirdFlock from './components/uispace-pro/bird-flock.vue'
 import { footer, platforms, reviews, screens, story, theme } from './content'
 </script>
 
 <template>
-  <main data-template="weather-app" data-uv-scheme="dark" :style="theme">
+  <main data-template="weather-app" data-us-scheme="dark" :style="theme">
     <div data-slot="template-section"><Navbar :brand="'Nimbus'" :links="[{ id: 'app', label: 'App' }, { id: 'plus', label: 'Nimbus+' }, { id: 'data', label: 'Our data' }]" :value="'app'" :cta="'Get Nimbus'" /></div>
     <div data-slot="template-section" data-backdrop="rain-glass">
       <RainGlass />

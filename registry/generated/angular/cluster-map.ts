@@ -3,10 +3,10 @@
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { createClusterMap, type MapPoint, type LngLat, type MapInstance } from '@uiverse/core/cluster-map'
+import { createClusterMap, type MapPoint, type LngLat, type MapInstance } from '@uispace/core/cluster-map'
 
 @Component({
-  selector: 'uv-cluster-map',
+  selector: 'us-cluster-map',
   imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `

@@ -2,7 +2,7 @@
 // Pin an item and it flies up into the pinned group (unpin sends it back), with the rest making room.
 import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
 import type { JSX } from '@solidjs/web'
-import { createPinList, type PinItem } from '@uiverse/core/pin-list'
+import { createPinList, type PinItem } from '@uispace/core/pin-list'
 
 export interface PinListProps {
   items: PinItem[]

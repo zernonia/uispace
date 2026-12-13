@@ -6,7 +6,7 @@ import { Caustics } from '@registry-pro/angular/caustics'
   selector: 'demo-caustics--colors',
   imports: [Caustics],
   template: `
-    <uv-caustics [colors]="['#22d3ee', '#a78bfa', '#f472b6']"><strong class="pro-label">Drag a ripple</strong></uv-caustics>
+    <us-caustics [colors]="['#22d3ee', '#a78bfa', '#f472b6']"><strong class="pro-label">Drag a ripple</strong></us-caustics>
   `,
 })
 export class Example {

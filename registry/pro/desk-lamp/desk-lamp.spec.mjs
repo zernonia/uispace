@@ -4,7 +4,7 @@ export default defineComponent({
   name: 'DeskLamp',
   slug: 'desk-lamp',
   description: 'An articulated desk lamp that turns its head to watch the pointer, casting a warm pool of light on the desk; a click switches it off and on.',
-  controller: { create: 'createDeskLamp', from: '@uiverse/pro/desk-lamp', types: [] },
+  controller: { create: 'createDeskLamp', from: '@uispace/pro/desk-lamp', types: [] },
   props: [
     // Up to three CSS colours; default the theme's primary and two partners.
     { name: 'colors', type: 'string[]', sync: 'setColors', optional: true },

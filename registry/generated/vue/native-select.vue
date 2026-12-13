@@ -2,7 +2,7 @@
 // Generated from registry/native-select/native-select.spec.mjs: edit the spec, then run `pnpm generate`.
 // The platform's own select, styled to match: best for forms and phones.
 import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
-import { createNativeSelect, type SelectOption } from '@uiverse/core/native-select'
+import { createNativeSelect, type SelectOption } from '@uispace/core/native-select'
 
 const props = defineProps<{ options: SelectOption[]; value?: string; placeholder?: string }>()
 const emit = defineEmits<{ valueChange: [event: { value: string }] }>()

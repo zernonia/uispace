@@ -1,8 +1,8 @@
 // Generated from registry/dashboard-kpis/dashboard-kpis.spec.mjs: edit the spec, then run `pnpm generate`.
 // A row of metric cards for a dashboard: numbers count up as it appears, each with its change and a sparkline of the trend.
-// <uv-dashboard-kpis>: set `heading`, `items` as properties, listen for  (the event's detail).
-import { createDashboardKpis, type Kpi } from '@uiverse/core/blocks/dashboard-kpis'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-dashboard-kpis>: set `heading`, `items` as properties, listen for  (the event's detail).
+import { createDashboardKpis, type Kpi } from '@uispace/core/blocks/dashboard-kpis'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 import { defineSparkline } from './sparkline'
 
 export class DashboardKpisElement extends HTMLElement {
@@ -90,7 +90,7 @@ export class DashboardKpisElement extends HTMLElement {
       n18.append(n19)
       n15.append(n18)
       n14.append(n15)
-      const n20 = document.createElement('uv-sparkline') as any
+      const n20 = document.createElement('us-sparkline') as any
       n14.append(n20)
       n6.append(n14)
       const n21 = document.createComment('if')
@@ -142,6 +142,6 @@ export class DashboardKpisElement extends HTMLElement {
   }
 }
 
-export function defineDashboardKpis(tag = 'uv-dashboard-kpis') {
+export function defineDashboardKpis(tag = 'us-dashboard-kpis') {
   if (!customElements.get(tag)) customElements.define(tag, DashboardKpisElement)
 }

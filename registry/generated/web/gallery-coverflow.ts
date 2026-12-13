@@ -1,8 +1,8 @@
 // Generated from registry/gallery-coverflow/gallery-coverflow.spec.mjs: edit the spec, then run `pnpm generate`.
 // A gallery: covers to flick through, with the one in front described below.
-// <uv-gallery-coverflow>: set `heading`, `subheading`, `items` as properties, listen for "change" (the event's detail).
-import { createGalleryCoverflow, type GalleryItem } from '@uiverse/core/blocks/gallery-coverflow'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-gallery-coverflow>: set `heading`, `subheading`, `items` as properties, listen for "change" (the event's detail).
+import { createGalleryCoverflow, type GalleryItem } from '@uispace/core/blocks/gallery-coverflow'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 import { defineCoverflow } from './coverflow'
 
 export class GalleryCoverflowElement extends HTMLElement {
@@ -67,7 +67,7 @@ export class GalleryCoverflowElement extends HTMLElement {
       } }
     }, undefined)
     n0.append(n1)
-    const n7 = document.createElement('uv-coverflow') as any
+    const n7 = document.createElement('us-coverflow') as any
     n7.addEventListener('change', (ev: Event) => { const $event = (ev as CustomEvent).detail; controller.at($event.index) })
     n0.append(n7)
     const n8 = document.createElement('div')
@@ -113,6 +113,6 @@ export class GalleryCoverflowElement extends HTMLElement {
   }
 }
 
-export function defineGalleryCoverflow(tag = 'uv-gallery-coverflow') {
+export function defineGalleryCoverflow(tag = 'us-gallery-coverflow') {
   if (!customElements.get(tag)) customElements.define(tag, GalleryCoverflowElement)
 }

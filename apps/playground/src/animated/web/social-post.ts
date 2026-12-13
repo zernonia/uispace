@@ -6,7 +6,7 @@ import { postImage, reactions, thread, postAvatar } from '../items'
 export function mount(root: HTMLElement) {
   defineSocialPost()
 
-  const el = document.createElement('uv-social-post') as SocialPostElement
+  const el = document.createElement('us-social-post') as SocialPostElement
   const apply = () => {
     el.heading = 'From the community'
     el.subheading = ''

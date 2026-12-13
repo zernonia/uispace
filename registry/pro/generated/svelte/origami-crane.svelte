@@ -2,7 +2,7 @@
   // Generated from registry/pro/origami-crane/origami-crane.spec.mjs: edit the spec, then run `pnpm generate`.
   // A folded paper crane gliding in slow circles against a paper sky; the pointer tilts its flight and holding makes it climb.
   import { onMount, untrack, type Snippet } from 'svelte'
-  import { createOrigamiCrane } from '@uiverse/pro/origami-crane'
+  import { createOrigamiCrane } from '@uispace/pro/origami-crane'
 
   let { colors, speed, children }: {
     colors?: string[]

@@ -1,20 +1,20 @@
 <script setup lang="ts">
 // Night market: Lantern Row, a monthly night market by the canal: lanterns rising behind the hero, a countdown to the next night, dates, what is on, the traders and fireflies over the footer.
-import Navbar from './components/uiverse/navbar.vue'
-import HeroCentered from './components/uiverse/hero-centered.vue'
-import CtaCountdown from './components/uiverse/cta-countdown.vue'
-import EventsList from './components/uiverse/events-list.vue'
-import FeaturesGrid from './components/uiverse/features-grid.vue'
-import TeamMembers from './components/uiverse/team-members.vue'
-import FaqSplit from './components/uiverse/faq-split.vue'
-import FooterNewsletter from './components/uiverse/footer-newsletter.vue'
-import Lanterns from './components/uiverse/lanterns.vue'
-import Fireflies from './components/uiverse/fireflies.vue'
+import Navbar from './components/uispace/navbar.vue'
+import HeroCentered from './components/uispace/hero-centered.vue'
+import CtaCountdown from './components/uispace/cta-countdown.vue'
+import EventsList from './components/uispace/events-list.vue'
+import FeaturesGrid from './components/uispace/features-grid.vue'
+import TeamMembers from './components/uispace/team-members.vue'
+import FaqSplit from './components/uispace/faq-split.vue'
+import FooterNewsletter from './components/uispace/footer-newsletter.vue'
+import Lanterns from './components/uispace/lanterns.vue'
+import Fireflies from './components/uispace/fireflies.vue'
 import { faqs, footer, nav, nights, stalls, traders, theme } from './content'
 </script>
 
 <template>
-  <main data-template="night-market" data-uv-scheme="dark" :style="theme">
+  <main data-template="night-market" data-us-scheme="dark" :style="theme">
     <div data-slot="template-section"><Navbar :brand="'Lantern Row'" :links="nav" :value="'nights'" :cta="'Next night'" /></div>
     <div data-slot="template-section" data-backdrop="lanterns">
       <Lanterns :speed="0.6" />

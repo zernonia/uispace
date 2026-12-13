@@ -3,7 +3,7 @@
 import { omit, merge, onSettled, createEffect, children } from 'solid-js'
 import { Dynamic, createComponent, type JSX } from '@solidjs/web'
 import { createListTransition } from '@solid-primitives/transition-group'
-import { createMotion, controllers, type MotionController, type MotionProps } from '@uiverse/core/motion'
+import { createMotion, controllers, type MotionController, type MotionProps } from '@uispace/core/motion'
 
 const KEYS = ['initial', 'animate', 'exit', 'variants', 'transition', 'whileHover', 'whilePress', 'layoutSiblings'] as const
 

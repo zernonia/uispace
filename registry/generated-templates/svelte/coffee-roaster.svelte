@@ -1,18 +1,18 @@
 <script lang="ts">
   // Coffee roaster: Ember & Bean, a small roaster: warm cream and espresso brown, light pouring through the hero, the story in two rows, a coffee shop grid, reviews, cuppings to book and a footer with caustics like light through a glass.
-  import Navbar from './components/uiverse/navbar.svelte'
-  import HeroCentered from './components/uiverse/hero-centered.svelte'
-  import FeaturesAlternating from './components/uiverse/features-alternating.svelte'
-  import ProductGrid from './components/uiverse/product-grid.svelte'
-  import ReviewsSummary from './components/uiverse/reviews-summary.svelte'
-  import EventsList from './components/uiverse/events-list.svelte'
-  import FooterNewsletter from './components/uiverse/footer-newsletter.svelte'
-  import GodRays from './components/uiverse-pro/god-rays.svelte'
-  import Caustics from './components/uiverse-pro/caustics.svelte'
+  import Navbar from './components/uispace/navbar.svelte'
+  import HeroCentered from './components/uispace/hero-centered.svelte'
+  import FeaturesAlternating from './components/uispace/features-alternating.svelte'
+  import ProductGrid from './components/uispace/product-grid.svelte'
+  import ReviewsSummary from './components/uispace/reviews-summary.svelte'
+  import EventsList from './components/uispace/events-list.svelte'
+  import FooterNewsletter from './components/uispace/footer-newsletter.svelte'
+  import GodRays from './components/uispace-pro/god-rays.svelte'
+  import Caustics from './components/uispace-pro/caustics.svelte'
   import { coffees, cuppings, footer, nav, reviews, story, themeStyle } from './content'
 </script>
 
-<main data-template="coffee-roaster" data-uv-scheme="light" style={themeStyle}>
+<main data-template="coffee-roaster" data-us-scheme="light" style={themeStyle}>
   <div data-slot="template-section"><Navbar brand={'Ember & Bean'} links={nav} value={'shop'} cta={'Subscribe'} /></div>
   <div data-slot="template-section" data-backdrop="god-rays">
     <GodRays speed={0.6} />

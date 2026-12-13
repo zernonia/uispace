@@ -6,7 +6,7 @@ import { usage } from '../items'
 export function mount(root: HTMLElement) {
   defineSettingsDeveloper()
 
-  const el = document.createElement('uv-settings-developer') as SettingsDeveloperElement
+  const el = document.createElement('us-settings-developer') as SettingsDeveloperElement
   const apply = () => {
     el.heading = 'Developers'
     el.subheading = 'Keys, limits and a request to start from.'

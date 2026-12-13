@@ -4,7 +4,7 @@ import { defineStarfield, type StarfieldElement } from '@registry/web/starfield'
 export function mount(root: HTMLElement) {
   defineStarfield()
 
-  const el = document.createElement('uv-starfield') as StarfieldElement
+  const el = document.createElement('us-starfield') as StarfieldElement
   el.innerHTML = "<strong class=\"scene-label\">Hold to warp</strong>"
   const apply = () => {
     // no props

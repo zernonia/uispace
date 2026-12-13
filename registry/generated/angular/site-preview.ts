@@ -3,11 +3,11 @@
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { createSitePreview, type PreviewPage } from '@uiverse/core/blocks/site-preview'
+import { createSitePreview, type PreviewPage } from '@uispace/core/blocks/site-preview'
 import { BrowserTabs } from './browser-tabs'
 
 @Component({
-  selector: 'uv-site-preview',
+  selector: 'us-site-preview',
   imports: [NgTemplateOutlet, BrowserTabs],
   host: { style: 'display: contents' },
   template: `
@@ -19,7 +19,7 @@ import { BrowserTabs } from './browser-tabs'
         </header>
       }
       <div data-slot="site-preview-window">
-        <uv-browser-tabs [tabs]="state().tabs" (select)="controller.open($event.id)"></uv-browser-tabs>
+        <us-browser-tabs [tabs]="state().tabs" (select)="controller.open($event.id)"></us-browser-tabs>
         <div data-slot="site-preview-page" aria-live="polite" [style.--hue]="state().hue">
           @if (state().image) {
             <img alt decoding="async" [attr.src]="state().image" />

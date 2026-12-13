@@ -3,10 +3,10 @@
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { createPyramidChart, type PyramidRow } from '@uiverse/core/pyramid-chart'
+import { createPyramidChart, type PyramidRow } from '@uispace/core/pyramid-chart'
 
 @Component({
-  selector: 'uv-pyramid-chart',
+  selector: 'us-pyramid-chart',
   imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `

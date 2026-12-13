@@ -2,7 +2,7 @@
 // Generated from registry/log-viewer/log-viewer.spec.mjs: edit the spec, then run `pnpm generate`.
 // A log viewer that follows new lines as they stream in until you scroll up, filtered by level and search with the matches marked.
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
-import { createLogViewer, type LogLine } from '@uiverse/core/log-viewer'
+import { createLogViewer, type LogLine } from '@uispace/core/log-viewer'
 
 export interface LogViewerProps {
   lines: LogLine[]

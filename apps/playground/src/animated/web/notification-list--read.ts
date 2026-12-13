@@ -6,7 +6,7 @@ import { notices, noticesRead } from '../items'
 export function mount(root: HTMLElement) {
   defineNotificationList()
 
-  const el = document.createElement('uv-notification-list') as NotificationListElement
+  const el = document.createElement('us-notification-list') as NotificationListElement
   const apply = () => {
     el.items = noticesRead
   }

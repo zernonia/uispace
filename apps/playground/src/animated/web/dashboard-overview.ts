@@ -6,7 +6,7 @@ import { overviewRanges } from '../items'
 export function mount(root: HTMLElement) {
   defineDashboardOverview()
 
-  const el = document.createElement('uv-dashboard-overview') as DashboardOverviewElement
+  const el = document.createElement('us-dashboard-overview') as DashboardOverviewElement
   const apply = () => {
     el.heading = 'Your numbers at a glance'
     el.subheading = 'Switch the range: every card and chart follows.'

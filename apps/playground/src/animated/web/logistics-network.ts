@@ -5,7 +5,7 @@ import { usLand, usHubs, usLanes, networkFigures } from '../items'
 export function mount(root: HTMLElement) {
   defineLogisticsNetwork()
 
-  const el = document.createElement('uv-logistics-network') as LogisticsNetworkElement
+  const el = document.createElement('us-logistics-network') as LogisticsNetworkElement
   const apply = () => {
     el.heading = 'Freight network'
     el.subheading = 'Shipments between our hubs this week.'

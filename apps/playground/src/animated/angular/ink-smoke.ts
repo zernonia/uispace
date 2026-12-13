@@ -6,7 +6,7 @@ import { InkSmoke } from '@registry-pro/angular/ink-smoke'
   selector: 'demo-ink-smoke',
   imports: [InkSmoke],
   template: `
-    <uv-ink-smoke><strong class="pro-label">Stir the ink</strong></uv-ink-smoke>
+    <us-ink-smoke><strong class="pro-label">Stir the ink</strong></us-ink-smoke>
   `,
 })
 export class Example {

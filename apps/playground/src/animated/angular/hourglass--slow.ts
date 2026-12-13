@@ -6,7 +6,7 @@ import { Hourglass } from '@registry-pro/angular/hourglass'
   selector: 'demo-hourglass--slow',
   imports: [Hourglass],
   template: `
-    <uv-hourglass [speed]="0.3"><strong class="pro-label">Flip time</strong></uv-hourglass>
+    <us-hourglass [speed]="0.3"><strong class="pro-label">Flip time</strong></us-hourglass>
   `,
 })
 export class Example {

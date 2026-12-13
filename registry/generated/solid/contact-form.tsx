@@ -2,7 +2,7 @@
 // Contact details beside a form that checks each field on submit, shows what to fix, and thanks the sender when it is sent.
 import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
 import type { JSX } from '@solidjs/web'
-import { createContactForm, type ContactDetail } from '@uiverse/core/blocks/contact-form'
+import { createContactForm, type ContactDetail } from '@uispace/core/blocks/contact-form'
 
 export interface ContactFormProps {
   title: string

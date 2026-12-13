@@ -4,7 +4,7 @@ export default defineComponent({
   name: 'CoinFlip',
   slug: 'coin-flip',
   description: 'A heavy gold coin spinning on its edge on a dark table; a click tosses it high and it tumbles, lands and settles.',
-  controller: { create: 'createCoinFlip', from: '@uiverse/pro/coin-flip', types: [] },
+  controller: { create: 'createCoinFlip', from: '@uispace/pro/coin-flip', types: [] },
   props: [
     // Up to three CSS colours; default the theme's primary and two partners.
     { name: 'colors', type: 'string[]', sync: 'setColors', optional: true },

@@ -1,8 +1,8 @@
 // Generated from registry/calendar-planner/calendar-planner.spec.mjs: edit the spec, then run `pnpm generate`.
 // A planner: a week calendar beside the day’s agenda; picking a day shows its events.
-// <uv-calendar-planner>: set `heading`, `subheading`, `days`, `value`, `from`, `to` as properties, listen for "select" (the event's detail).
-import { createCalendarPlanner, type AgendaEvent } from '@uiverse/core/blocks/calendar-planner'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-calendar-planner>: set `heading`, `subheading`, `days`, `value`, `from`, `to` as properties, listen for "select" (the event's detail).
+import { createCalendarPlanner, type AgendaEvent } from '@uispace/core/blocks/calendar-planner'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 import { defineMiniCalendar } from './mini-calendar'
 import { defineAgenda } from './agenda'
 
@@ -105,7 +105,7 @@ export class CalendarPlannerElement extends HTMLElement {
     n10.append(n11)
     n9.append(n10)
     n8.append(n9)
-    const n12 = document.createElement('uv-mini-calendar') as any
+    const n12 = document.createElement('us-mini-calendar') as any
     n12.addEventListener('valuechange', (ev: Event) => { const $event = (ev as CustomEvent).detail; controller.pick($event.value) })
     n8.append(n12)
     const n13 = document.createElement('ul')
@@ -135,7 +135,7 @@ export class CalendarPlannerElement extends HTMLElement {
     n13.append(n14)
     n8.append(n13)
     n7.append(n8)
-    const n20 = document.createElement('uv-agenda') as any
+    const n20 = document.createElement('us-agenda') as any
     n7.append(n20)
     n0.append(n7)
     const update = () => {
@@ -162,6 +162,6 @@ export class CalendarPlannerElement extends HTMLElement {
   }
 }
 
-export function defineCalendarPlanner(tag = 'uv-calendar-planner') {
+export function defineCalendarPlanner(tag = 'us-calendar-planner') {
   if (!customElements.get(tag)) customElements.define(tag, CalendarPlannerElement)
 }

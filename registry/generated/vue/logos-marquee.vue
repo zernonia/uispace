@@ -2,7 +2,7 @@
 // Generated from registry/logos-marquee/logos-marquee.spec.mjs: edit the spec, then run `pnpm generate`.
 // Customer names in a strip that scrolls on its own, fading at both edges and pausing under the pointer.
 import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
-import { createLogosMarquee } from '@uiverse/core/blocks/logos-marquee'
+import { createLogosMarquee } from '@uispace/core/blocks/logos-marquee'
 
 const props = defineProps<{ heading?: string; logos: string[]; duration?: number }>()
 

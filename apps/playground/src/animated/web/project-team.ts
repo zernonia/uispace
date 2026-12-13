@@ -5,7 +5,7 @@ import { projects, tooltipPeople } from '../items'
 export function mount(root: HTMLElement) {
   defineProjectTeam()
 
-  const el = document.createElement('uv-project-team') as ProjectTeamElement
+  const el = document.createElement('us-project-team') as ProjectTeamElement
   const apply = () => {
     el.heading = 'Made by people'
     el.subheading = 'Hover the work, hover the faces.'

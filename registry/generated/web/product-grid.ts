@@ -1,8 +1,8 @@
 // Generated from registry/product-grid/product-grid.spec.mjs: edit the spec, then run `pnpm generate`.
 // A shop grid with category chips and a sort; cards lift with a quick-add sliding up and a heart to save, and settle into place when sorted.
-// <uv-product-grid>: set `heading`, `subheading`, `items`, `currency` as properties, listen for "add" (the event's detail).
-import { createProductGrid, type ShopItem } from '@uiverse/core/blocks/product-grid'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-product-grid>: set `heading`, `subheading`, `items`, `currency` as properties, listen for "add" (the event's detail).
+import { createProductGrid, type ShopItem } from '@uispace/core/blocks/product-grid'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 
 export class ProductGridElement extends HTMLElement {
 
@@ -240,6 +240,6 @@ export class ProductGridElement extends HTMLElement {
   }
 }
 
-export function defineProductGrid(tag = 'uv-product-grid') {
+export function defineProductGrid(tag = 'us-product-grid') {
   if (!customElements.get(tag)) customElements.define(tag, ProductGridElement)
 }

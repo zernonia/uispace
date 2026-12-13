@@ -1,8 +1,8 @@
 // Generated from registry/feedback-form/feedback-form.spec.mjs: edit the spec, then run `pnpm generate`.
 // A feedback form: five faces for how it felt, topics, a note and Send; it thanks you once sent.
-// <uv-feedback-form>: set `heading`, `subheading`, `topics` as properties, listen for "send" (the event's detail).
-import { createFeedbackForm, type ToggleOption } from '@uiverse/core/blocks/feedback-form'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-feedback-form>: set `heading`, `subheading`, `topics` as properties, listen for "send" (the event's detail).
+import { createFeedbackForm, type ToggleOption } from '@uispace/core/blocks/feedback-form'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 import { defineToggleGroup } from './toggle-group'
 
 export class FeedbackFormElement extends HTMLElement {
@@ -131,7 +131,7 @@ export class FeedbackFormElement extends HTMLElement {
       const n26 = document.createTextNode("What about?")
       n25.append(n26)
       n16.append(n25)
-      const n27 = document.createElement('uv-toggle-group') as any
+      const n27 = document.createElement('us-toggle-group') as any
       n27.addEventListener('valuechange', (ev: Event) => { const $event = (ev as CustomEvent).detail; controller.topics($event.value) })
       n16.append(n27)
       const n28 = document.createElement('textarea')
@@ -176,6 +176,6 @@ export class FeedbackFormElement extends HTMLElement {
   }
 }
 
-export function defineFeedbackForm(tag = 'uv-feedback-form') {
+export function defineFeedbackForm(tag = 'us-feedback-form') {
   if (!customElements.get(tag)) customElements.define(tag, FeedbackFormElement)
 }

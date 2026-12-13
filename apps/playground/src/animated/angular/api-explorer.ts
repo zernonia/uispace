@@ -8,7 +8,7 @@ import { endpoints } from '../items'
   selector: 'demo-api-explorer',
   imports: [ApiExplorer],
   template: `
-    <uv-api-explorer [heading]="'Try the API'" [subheading]="'Real requests, fake data.'" [endpoints]="endpoints" (send)="onSend($event)"></uv-api-explorer>
+    <us-api-explorer [heading]="'Try the API'" [subheading]="'Real requests, fake data.'" [endpoints]="endpoints" (send)="onSend($event)"></us-api-explorer>
   `,
 })
 export class Example {

@@ -3,10 +3,10 @@
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { createFlipClock } from '@uiverse/core/flip-clock'
+import { createFlipClock } from '@uispace/core/flip-clock'
 
 @Component({
-  selector: 'uv-flip-clock',
+  selector: 'us-flip-clock',
   imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `

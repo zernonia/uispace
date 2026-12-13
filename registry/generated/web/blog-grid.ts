@@ -1,8 +1,8 @@
 // Generated from registry/blog-grid/blog-grid.spec.mjs: edit the spec, then run `pnpm generate`.
 // Blog posts in a grid with category chips: choosing one lets the other posts go and the rest settle in.
-// <uv-blog-grid>: set `title`, `subtitle`, `posts`, `all` as properties, listen for "open" (the event's detail).
-import { createBlogGrid, type Post } from '@uiverse/core/blocks/blog-grid'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-blog-grid>: set `title`, `subtitle`, `posts`, `all` as properties, listen for "open" (the event's detail).
+import { createBlogGrid, type Post } from '@uispace/core/blocks/blog-grid'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 
 export class BlogGridElement extends HTMLElement {
 
@@ -186,6 +186,6 @@ export class BlogGridElement extends HTMLElement {
   }
 }
 
-export function defineBlogGrid(tag = 'uv-blog-grid') {
+export function defineBlogGrid(tag = 'us-blog-grid') {
   if (!customElements.get(tag)) customElements.define(tag, BlogGridElement)
 }

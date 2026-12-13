@@ -2,7 +2,7 @@
 // Generated from registry/sunburst-chart/sunburst-chart.spec.mjs: edit the spec, then run `pnpm generate`.
 // A hierarchy as rings that sweep open: pointing at a segment lights its path to the centre and shows its share, and a segment with children opens to fill the circle while the rest morph away.
 import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
-import { createSunburstChart, type SunburstNode } from '@uiverse/core/sunburst-chart'
+import { createSunburstChart, type SunburstNode } from '@uispace/core/sunburst-chart'
 
 const props = defineProps<{ data: SunburstNode[]; label?: string; format?: Intl.NumberFormatOptions }>()
 

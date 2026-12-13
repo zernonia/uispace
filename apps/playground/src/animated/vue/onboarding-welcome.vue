@@ -9,5 +9,5 @@ const log = useLog()
 </script>
 
 <template>
-  <OnboardingWelcome :product="'uiverse'" :roles="onboardRoles" :interests="onboardInterests" @finish="(e) => log(`${e.role}: ${e.interests.join(', ')}`)" />
+  <OnboardingWelcome :product="'uispace'" :roles="onboardRoles" :interests="onboardInterests" @finish="(e) => log(`${e.role}: ${e.interests.join(', ')}`)" />
 </template>

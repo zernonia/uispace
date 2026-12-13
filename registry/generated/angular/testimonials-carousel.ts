@@ -3,10 +3,10 @@
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { createTestimonialsCarousel, type Quote } from '@uiverse/core/blocks/testimonials-carousel'
+import { createTestimonialsCarousel, type Quote } from '@uispace/core/blocks/testimonials-carousel'
 
 @Component({
-  selector: 'uv-testimonials-carousel',
+  selector: 'us-testimonials-carousel',
   imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `

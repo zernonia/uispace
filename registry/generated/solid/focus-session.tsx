@@ -2,7 +2,7 @@
 // A focus session: a timer beside today’s tasks; finished sessions are counted and ticked tasks fill the ring.
 import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
 import type { JSX } from '@solidjs/web'
-import { createFocusSession, type Todo } from '@uiverse/core/blocks/focus-session'
+import { createFocusSession, type Todo } from '@uispace/core/blocks/focus-session'
 import { Timer } from './timer'
 import { ProgressRing } from './progress-ring'
 import { TodoCheck } from './todo-check'

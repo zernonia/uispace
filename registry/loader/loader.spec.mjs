@@ -5,7 +5,7 @@ export default defineComponent({
   name: 'Loader',
   slug: 'loader',
   description: 'A loading indicator in 130-odd styles: dots, bars, rings, spinners, morphing shapes, Apple-style and text loaders. Pure CSS, announced once by its label.',
-  controller: { create: 'createLoader', from: '@uiverse/core/loader', types: ['LoaderVariant'] },
+  controller: { create: 'createLoader', from: '@uispace/core/loader', types: ['LoaderVariant'] },
   props: [
     { name: 'variant', type: 'LoaderVariant', sync: 'setVariant', optional: true },
     { name: 'label', type: 'string', sync: 'setLabel', optional: true },

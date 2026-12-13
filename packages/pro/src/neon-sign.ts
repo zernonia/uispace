@@ -2,8 +2,8 @@
 // real sign, its light washing over the bricks. A click switches it off and it stutters back
 // on; the pointer brightens the glow near it.
 import { Mesh, PlaneGeometry, CanvasTexture, LinearMipmapLinearFilter } from 'three'
-import { threeEffect, type ThreeEffectOptions, type ThreeController } from '@uiverse/scenes/three/effect'
-import { surface } from '@uiverse/scenes/three/shade'
+import { threeEffect, type ThreeEffectOptions, type ThreeController } from '@uispace/scenes/three/effect'
+import { surface } from '@uispace/scenes/three/shade'
 
 export interface NeonSignOptions extends ThreeEffectOptions {
   /** The words on the sign. */

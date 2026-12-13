@@ -4,7 +4,7 @@ export default defineComponent({
   name: 'NeonGrid',
   slug: 'neon-grid',
   description: 'A glowing floor grid to the horizon; it lights up near the pointer and a click sends a ring across it.',
-  controller: { create: 'createNeonGrid', from: '@uiverse/scenes/neon-grid', types: [] },
+  controller: { create: 'createNeonGrid', from: '@uispace/scenes/neon-grid', types: [] },
   props: [
     // Up to three CSS colours; default the theme's primary and two partners.
     { name: 'colors', type: 'string[]', sync: 'setColors', optional: true },

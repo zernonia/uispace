@@ -6,7 +6,7 @@ import { sidebarGroups } from '../items'
 export function mount(root: HTMLElement) {
   defineSidebar()
 
-  const el = document.createElement('uv-sidebar') as SidebarElement
+  const el = document.createElement('us-sidebar') as SidebarElement
   const apply = () => {
     el.groups = sidebarGroups
     el.value = 'settings'

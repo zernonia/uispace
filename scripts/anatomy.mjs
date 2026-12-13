@@ -73,13 +73,13 @@ const browser = await puppeteer.launch({ executablePath: process.env.CHROME_PATH
 const page = await browser.newPage()
 await page.setViewport({ width: 1280, height: 900, deviceScaleFactor: 1 })
 await page.emulateMediaFeatures([{ name: 'prefers-reduced-motion', value: 'reduce' }])
-await page.evaluateOnNewDocument(() => { document.cookie = 'uv-theme=light; Path=/' })
+await page.evaluateOnNewDocument(() => { document.cookie = 'us-theme=light; Path=/' })
 await page.goto(`${base}installation/`, { waitUntil: 'networkidle0' })
 
 /** Everything the drawing needs, measured in the page. */
 const measure = (slug, slots, top) => page.evaluate(async (slug, slots, top) => {
   await window.__uvShot(slug)
-  const frame = document.querySelector('#uv-shot .frame')
+  const frame = document.querySelector('#us-shot .frame')
   // A frame about as wide as the docs' demo stage, so a fluid component isn't stretched thin.
   frame.style.width = '480px'
   frame.style.maxWidth = 'none'

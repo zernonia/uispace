@@ -5,11 +5,11 @@ import { log } from '../../components/web/log'
 export function mount(root: HTMLElement) {
   defineHeroTerminal()
 
-  const el = document.createElement('uv-hero-terminal') as HeroTerminalElement
+  const el = document.createElement('us-hero-terminal') as HeroTerminalElement
   const apply = () => {
     el.title = 'Motion-first components for every framework'
     el.subtitle = 'One install, six frameworks. Springs, gestures and physics that feel the same everywhere.'
-    el.command = 'npx uiverse add pricing-toggle'
+    el.command = 'npx uispace add pricing-toggle'
   }
   apply()
   el.addEventListener('copy', (event) => {

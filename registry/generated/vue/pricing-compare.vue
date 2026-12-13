@@ -2,7 +2,7 @@
 // Generated from registry/pricing-compare/pricing-compare.spec.mjs: edit the spec, then run `pnpm generate`.
 // A plan comparison table: plans across the top, features down the side, ticks and values in the cells; the column under the pointer lights up.
 import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
-import { createPricingCompare, type CompareRow } from '@uiverse/core/blocks/pricing-compare'
+import { createPricingCompare, type CompareRow } from '@uispace/core/blocks/pricing-compare'
 
 const props = defineProps<{ title: string; plans: string[]; rows: CompareRow[] }>()
 

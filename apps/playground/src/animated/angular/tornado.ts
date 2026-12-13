@@ -6,7 +6,7 @@ import { Tornado } from '@registry-pro/angular/tornado'
   selector: 'demo-tornado',
   imports: [Tornado],
   template: `
-    <uv-tornado><strong class="pro-label">Steer the storm</strong></uv-tornado>
+    <us-tornado><strong class="pro-label">Steer the storm</strong></us-tornado>
   `,
 })
 export class Example {

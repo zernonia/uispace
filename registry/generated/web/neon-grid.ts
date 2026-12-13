@@ -1,8 +1,8 @@
 // Generated from registry/neon-grid/neon-grid.spec.mjs: edit the spec, then run `pnpm generate`.
 // A glowing floor grid to the horizon; it lights up near the pointer and a click sends a ring across it.
-// <uv-neon-grid>: set `colors`, `speed` as properties, listen for  (the event's detail); children fill the content.
-import { createNeonGrid } from '@uiverse/scenes/neon-grid'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-neon-grid>: set `colors`, `speed` as properties, listen for  (the event's detail); children fill the content.
+import { createNeonGrid } from '@uispace/scenes/neon-grid'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 
 export class NeonGridElement extends HTMLElement {
 
@@ -73,6 +73,6 @@ export class NeonGridElement extends HTMLElement {
   }
 }
 
-export function defineNeonGrid(tag = 'uv-neon-grid') {
+export function defineNeonGrid(tag = 'us-neon-grid') {
   if (!customElements.get(tag)) customElements.define(tag, NeonGridElement)
 }

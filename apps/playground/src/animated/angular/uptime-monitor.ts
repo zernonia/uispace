@@ -8,7 +8,7 @@ import { edgeRegions } from '../items'
   selector: 'demo-uptime-monitor',
   imports: [UptimeMonitor],
   template: `
-    <uv-uptime-monitor [heading]="'Edge network status'" [subheading]="'Every location, its health and how fast it answers.'" [regions]="edgeRegions" (select)="onSelect($event)"></uv-uptime-monitor>
+    <us-uptime-monitor [heading]="'Edge network status'" [subheading]="'Every location, its health and how fast it answers.'" [regions]="edgeRegions" (select)="onSelect($event)"></us-uptime-monitor>
   `,
 })
 export class Example {

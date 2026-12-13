@@ -6,7 +6,7 @@ import { agendaEvents, agendaFriday } from '../items'
 export function mount(root: HTMLElement) {
   defineAgenda()
 
-  const el = document.createElement('uv-agenda') as AgendaElement
+  const el = document.createElement('us-agenda') as AgendaElement
   const apply = () => {
     el.events = agendaFriday
     el.day = 'Friday, 13 March'

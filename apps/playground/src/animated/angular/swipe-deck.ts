@@ -6,9 +6,9 @@ import { trips, describe } from '../items'
 @Component({
   imports: [SwipeDeck],
   template: `
-    <uv-swipe-deck [items]="trips" (swipe)="log(describe($event))" (undo)="log('Brought back ' + $event.item.title)">
+    <us-swipe-deck [items]="trips" (swipe)="log(describe($event))" (undo)="log('Brought back ' + $event.item.title)">
       <span slot="empty">All caught up. Undo brings one back.</span>
-    </uv-swipe-deck>
+    </us-swipe-deck>
   `,
 })
 export class Example {

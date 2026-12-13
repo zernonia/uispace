@@ -3,10 +3,10 @@
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { createApiKey } from '@uiverse/core/api-key'
+import { createApiKey } from '@uispace/core/api-key'
 
 @Component({
-  selector: 'uv-api-key',
+  selector: 'us-api-key',
   imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `

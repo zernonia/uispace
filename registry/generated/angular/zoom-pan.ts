@@ -1,12 +1,12 @@
 // Generated from registry/zoom-pan/zoom-pan.spec.mjs: edit the spec, then run `pnpm generate`.
 // Pan and zoom anything, after react-zoom-pan-pinch: wheel, pinch and double-click to zoom, drag and fling to pan with a rubber-band edge, and a small zoom bar.
-// Content: children of <uv-zoom-pan>
+// Content: children of <us-zoom-pan>
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { createZoomPan } from '@uiverse/core/zoom-pan'
+import { createZoomPan } from '@uispace/core/zoom-pan'
 
 @Component({
-  selector: 'uv-zoom-pan',
+  selector: 'us-zoom-pan',
   imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `

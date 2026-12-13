@@ -3,13 +3,13 @@
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { createSettingsDeveloper, type Usage } from '@uiverse/core/blocks/settings-developer'
+import { createSettingsDeveloper, type Usage } from '@uispace/core/blocks/settings-developer'
 import { ApiKey } from './api-key'
 import { CodeBlock } from './code-block'
 import { UsageMeter } from './usage-meter'
 
 @Component({
-  selector: 'uv-settings-developer',
+  selector: 'us-settings-developer',
   imports: [NgTemplateOutlet, ApiKey, CodeBlock, UsageMeter],
   host: { style: 'display: contents' },
   template: `
@@ -22,10 +22,10 @@ import { UsageMeter } from './usage-meter'
       }
       <div data-slot="settings-developer-grid">
         <div data-slot="settings-developer-key">
-          <uv-api-key name="Production" [value]="state().key" (rotate)="controller.rotate($event.value)"></uv-api-key>
-          <uv-code-block filename="request.sh" [code]="state().code"></uv-code-block>
+          <us-api-key name="Production" [value]="state().key" (rotate)="controller.rotate($event.value)"></us-api-key>
+          <us-code-block filename="request.sh" [code]="state().code"></us-code-block>
         </div>
-        <uv-usage-meter [items]="state().usage" [plan]="state().plan"></uv-usage-meter>
+        <us-usage-meter [items]="state().usage" [plan]="state().plan"></us-usage-meter>
       </div>
     </section>
   `,

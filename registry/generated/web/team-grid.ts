@@ -1,8 +1,8 @@
 // Generated from registry/team-grid/team-grid.spec.mjs: edit the spec, then run `pnpm generate`.
 // The people behind the product, as cards that turn over on hover or focus to show a line about each person.
-// <uv-team-grid>: set `title`, `subtitle`, `members` as properties, listen for  (the event's detail).
-import { createTeamGrid, type Member } from '@uiverse/core/blocks/team-grid'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-team-grid>: set `title`, `subtitle`, `members` as properties, listen for  (the event's detail).
+import { createTeamGrid, type Member } from '@uispace/core/blocks/team-grid'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 
 export class TeamGridElement extends HTMLElement {
 
@@ -137,6 +137,6 @@ export class TeamGridElement extends HTMLElement {
   }
 }
 
-export function defineTeamGrid(tag = 'uv-team-grid') {
+export function defineTeamGrid(tag = 'us-team-grid') {
   if (!customElements.get(tag)) customElements.define(tag, TeamGridElement)
 }

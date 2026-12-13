@@ -26,7 +26,7 @@ export function createChoroplethReport(options: Options) {
         tabs: metrics.map((x) => ({ id: x.id, label: x.label })),
         metricId: m?.id ?? '',
         label: m?.label ?? '',
-        geo: p.geo, data: values, format: m?.format, tint: m?.tint ?? 'var(--uv-chart-1)',
+        geo: p.geo, data: values, format: m?.format, tint: m?.tint ?? 'var(--us-chart-1)',
         top: ranked([m, p.top], () => [...values].sort((a, b) => b.value - a.value).slice(0, p.top ?? 6).map((v) => ({ label: v.id, value: v.value }))),
         topCount: p.top ?? 6,
         rankTitle: `Top ${p.top ?? 6} by ${(m?.label ?? '').toLowerCase()}`,

@@ -4,7 +4,7 @@ export default defineComponent({
   name: 'CandlestickChart',
   slug: 'candlestick-chart',
   description: 'Open, high, low and close per period with volume underneath: candles grow out of their opening price in turn, and a crosshair tags the close on the axis with all four prices and the change.',
-  controller: { create: 'createCandlestickChart', from: '@uiverse/core/candlestick-chart', types: ['Candle'] },
+  controller: { create: 'createCandlestickChart', from: '@uispace/core/candlestick-chart', types: ['Candle'] },
   props: [
     // Candles: label, open, high, low, close and an optional volume.
     { name: 'data', type: 'Candle[]', sync: 'setData' },

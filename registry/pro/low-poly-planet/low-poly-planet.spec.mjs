@@ -4,7 +4,7 @@ export default defineComponent({
   name: 'LowPolyPlanet',
   slug: 'low-poly-planet',
   description: 'A faceted little world with seas, peaks, clouds and an atmosphere; the pointer turns it, holding spins it.',
-  controller: { create: 'createLowPolyPlanet', from: '@uiverse/pro/low-poly-planet', types: [] },
+  controller: { create: 'createLowPolyPlanet', from: '@uispace/pro/low-poly-planet', types: [] },
   props: [
     // Up to three CSS colours; default the theme's primary and two partners.
     { name: 'colors', type: 'string[]', sync: 'setColors', optional: true },

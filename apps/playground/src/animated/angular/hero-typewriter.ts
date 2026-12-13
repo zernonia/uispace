@@ -8,7 +8,7 @@ import { heroWords, logoNames } from '../items'
   selector: 'demo-hero-typewriter',
   imports: [HeroTypewriter],
   template: `
-    <uv-hero-typewriter [subheading]="'Motion-first components for React, Vue, Svelte, Solid, Angular and the web.'" [lead]="'Interfaces that'" [words]="heroWords" [logos]="logoNames" (action)="onAction($event)"></uv-hero-typewriter>
+    <us-hero-typewriter [subheading]="'Motion-first components for React, Vue, Svelte, Solid, Angular and the web.'" [lead]="'Interfaces that'" [words]="heroWords" [logos]="logoNames" (action)="onAction($event)"></us-hero-typewriter>
   `,
 })
 export class Example {

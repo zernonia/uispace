@@ -5,7 +5,7 @@ export default defineComponent({
   slug: 'banner-announcement',
   block: 'Banner',
   description: 'An announcement bar for the top of a page: a tag with a sheen, a line and a link; closing it folds the bar away.',
-  controller: { create: 'createBannerAnnouncement', from: '@uiverse/core/blocks/banner-announcement', types: [] },
+  controller: { create: 'createBannerAnnouncement', from: '@uispace/core/blocks/banner-announcement', types: [] },
   props: [
     { name: 'tag', type: 'string', sync: 'setTag', optional: true },
     { name: 'text', type: 'string', sync: 'setText' },

@@ -1,7 +1,7 @@
 // Svelte 5 adapter: an attachment plus an out: transition. No behaviour.
 import { untrack } from 'svelte'
 import type { Attachment } from 'svelte/attachments'
-import { createMotion, controllers, type MotionProps } from '@uiverse/core/motion'
+import { createMotion, controllers, type MotionProps } from '@uispace/core/motion'
 
 // Pass a getter so prop changes update the controller instead of re-creating it.
 export function motion(getProps: () => MotionProps): Attachment<HTMLElement> {

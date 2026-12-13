@@ -4,7 +4,7 @@ export default defineComponent({
   name: 'NativeSelect',
   slug: 'native-select',
   description: "The platform's own select, styled to match: best for forms and phones.",
-  controller: { create: 'createNativeSelect', from: '@uiverse/core/native-select', types: ['SelectOption'] },
+  controller: { create: 'createNativeSelect', from: '@uispace/core/native-select', types: ['SelectOption'] },
   props: [
     { name: 'options', type: 'SelectOption[]', sync: 'setItems' },
     { name: 'value', type: 'string', sync: 'setValue', optional: true },

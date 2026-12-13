@@ -1,8 +1,8 @@
 // Generated from registry/avatar-stack/avatar-stack.spec.mjs: edit the spec, then run `pnpm generate`.
 // Overlapping avatars that fan out on hover, with a count for the rest.
-// <uv-avatar-stack>: set `items`, `max` as properties, listen for  (the event's detail).
-import { createAvatarStack, type Avatar } from '@uiverse/core/avatar-stack'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-avatar-stack>: set `items`, `max` as properties, listen for  (the event's detail).
+import { createAvatarStack, type Avatar } from '@uispace/core/avatar-stack'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 
 export class AvatarStackElement extends HTMLElement {
 
@@ -98,6 +98,6 @@ export class AvatarStackElement extends HTMLElement {
   }
 }
 
-export function defineAvatarStack(tag = 'uv-avatar-stack') {
+export function defineAvatarStack(tag = 'us-avatar-stack') {
   if (!customElements.get(tag)) customElements.define(tag, AvatarStackElement)
 }

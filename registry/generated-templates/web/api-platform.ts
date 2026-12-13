@@ -1,12 +1,12 @@
-import { defineNavbarMega } from './components/uiverse/navbar-mega'
-import { defineHeroSearch } from './components/uiverse/hero-search'
-import { defineFeaturesList } from './components/uiverse/features-list'
-import { defineIntegrationsGrid } from './components/uiverse/integrations-grid'
-import { defineStatusPage } from './components/uiverse/status-page'
-import { definePricingSlider } from './components/uiverse/pricing-slider'
-import { defineFooterColumns } from './components/uiverse/footer-columns'
-import { defineFlowLines } from './components/uiverse/flow-lines'
-import { defineConstellation } from './components/uiverse/constellation'
+import { defineNavbarMega } from './components/uispace/navbar-mega'
+import { defineHeroSearch } from './components/uispace/hero-search'
+import { defineFeaturesList } from './components/uispace/features-list'
+import { defineIntegrationsGrid } from './components/uispace/integrations-grid'
+import { defineStatusPage } from './components/uispace/status-page'
+import { definePricingSlider } from './components/uispace/pricing-slider'
+import { defineFooterColumns } from './components/uispace/footer-columns'
+import { defineFlowLines } from './components/uispace/flow-lines'
+import { defineConstellation } from './components/uispace/constellation'
 import { examples, footer, incidents, included, integrations, menus, popular, reasons, services, volume, themeStyle } from './content'
 
 // API platform: Relay, one API for SMS, WhatsApp, email and push: a search-first developer hero over flowing lines, a mega menu, reasons that open on hover, integrations, the live status page and volume pricing over a constellation.
@@ -24,7 +24,7 @@ const section = (el: HTMLElement, scene?: HTMLElement, name?: string) => {
 export function mountApiPlatformPage(root: HTMLElement) {
   const main = document.createElement('main')
   main.dataset.template = 'api-platform'
-  main.dataset.uvScheme = 'dark'
+  main.dataset.usScheme = 'dark'
   main.dataset.templateLook = 'guides'
   main.setAttribute('style', themeStyle)
   defineNavbarMega()
@@ -36,43 +36,43 @@ export function mountApiPlatformPage(root: HTMLElement) {
   defineFooterColumns()
   defineFlowLines()
   defineConstellation()
-  const b0 = document.createElement('uv-navbar-mega')
+  const b0 = document.createElement('us-navbar-mega')
   Object.assign(b0, { brand: 'relay' })
   Object.assign(b0, { menus: menus })
   Object.assign(b0, { links: ['Pricing', 'Status'] })
   Object.assign(b0, { cta: 'Get API keys' })
-  const b1 = document.createElement('uv-hero-search')
+  const b1 = document.createElement('us-hero-search')
   Object.assign(b1, { heading: 'Every channel, one API' })
   Object.assign(b1, { subheading: 'Send SMS, WhatsApp, email and push from one endpoint, with fallbacks, retries and webhooks you can trust. Search the docs to start.' })
   Object.assign(b1, { examples: examples })
   Object.assign(b1, { popular: popular })
   Object.assign(b1, { button: 'Search docs' })
-  const s1 = document.createElement('uv-flow-lines')
+  const s1 = document.createElement('us-flow-lines')
 
-  const b2 = document.createElement('uv-features-list')
+  const b2 = document.createElement('us-features-list')
   Object.assign(b2, { heading: 'Boring in the best way' })
   Object.assign(b2, { subheading: 'The parts of messaging you should not have to build.' })
   Object.assign(b2, { eyebrow: 'Why Relay' })
   Object.assign(b2, { items: reasons })
   Object.assign(b2, { button: 'Read the quickstart' })
-  const b3 = document.createElement('uv-integrations-grid')
+  const b3 = document.createElement('us-integrations-grid')
   Object.assign(b3, { title: 'Connects to your stack' })
   Object.assign(b3, { subtitle: 'Or call us from anywhere with HTTP.' })
   Object.assign(b3, { items: integrations })
-  const b4 = document.createElement('uv-status-page')
+  const b4 = document.createElement('us-status-page')
   Object.assign(b4, { brand: 'Relay' })
   Object.assign(b4, { components: services })
   Object.assign(b4, { incidents: incidents })
-  const b5 = document.createElement('uv-pricing-slider')
+  const b5 = document.createElement('us-pricing-slider')
   Object.assign(b5, { title: 'Pay per message, on the page' })
   Object.assign(b5, { subtitle: 'Volume pricing for every channel. No contracts.' })
   Object.assign(b5, { unit: 'messages a month' })
   Object.assign(b5, { stops: volume })
   Object.assign(b5, { index: 2 })
   Object.assign(b5, { features: included })
-  const s5 = document.createElement('uv-constellation')
+  const s5 = document.createElement('us-constellation')
   Object.assign(s5, { speed: 0.5 })
-  const b6 = document.createElement('uv-footer-columns')
+  const b6 = document.createElement('us-footer-columns')
   Object.assign(b6, { brand: 'relay' })
   Object.assign(b6, { tagline: 'Every channel, one API.' })
   Object.assign(b6, { columns: footer })

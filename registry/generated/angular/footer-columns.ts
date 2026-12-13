@@ -3,10 +3,10 @@
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { createFooterColumns, type FooterColumn } from '@uiverse/core/blocks/footer-columns'
+import { createFooterColumns, type FooterColumn } from '@uispace/core/blocks/footer-columns'
 
 @Component({
-  selector: 'uv-footer-columns',
+  selector: 'us-footer-columns',
   imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `

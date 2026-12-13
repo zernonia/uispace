@@ -6,7 +6,7 @@ import { GearTrain } from '@registry-pro/angular/gear-train'
   selector: 'demo-gear-train',
   imports: [GearTrain],
   template: `
-    <uv-gear-train><strong class="pro-label">Drive the gears</strong></uv-gear-train>
+    <us-gear-train><strong class="pro-label">Drive the gears</strong></us-gear-train>
   `,
 })
 export class Example {

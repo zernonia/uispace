@@ -6,7 +6,7 @@ import { promptModels } from '../items'
 export function mount(root: HTMLElement) {
   definePromptInput()
   let loading = false
-  const el = document.createElement('uv-prompt-input') as PromptInputElement
+  const el = document.createElement('us-prompt-input') as PromptInputElement
   const apply = () => {
     el.models = promptModels
     el.loading = loading

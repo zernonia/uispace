@@ -6,7 +6,7 @@ import { profile } from '../items'
 export function mount(root: HTMLElement) {
   defineSettingsProfile()
 
-  const el = document.createElement('uv-settings-profile') as SettingsProfileElement
+  const el = document.createElement('us-settings-profile') as SettingsProfileElement
   const apply = () => {
     el.profile = profile
   }

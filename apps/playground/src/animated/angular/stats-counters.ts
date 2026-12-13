@@ -7,7 +7,7 @@ import { statList } from '../items'
   selector: 'demo-stats-counters',
   imports: [StatsCounters],
   template: `
-    <uv-stats-counters [heading]="'Numbers that matter'" [subtitle]="'What teams see in their first quarter.'" [items]="statList"></uv-stats-counters>
+    <us-stats-counters [heading]="'Numbers that matter'" [subtitle]="'What teams see in their first quarter.'" [items]="statList"></us-stats-counters>
   `,
 })
 export class Example {

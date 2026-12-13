@@ -2,7 +2,7 @@
 // Generated from registry/features-grid/features-grid.spec.mjs: edit the spec, then run `pnpm generate`.
 // A grid of feature cards with icons; a soft light follows the pointer across them, lighting each border as it passes.
 import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
-import { createFeaturesGrid, type Feature } from '@uiverse/core/blocks/features-grid'
+import { createFeaturesGrid, type Feature } from '@uispace/core/blocks/features-grid'
 
 const props = defineProps<{ title: string; subtitle?: string; items: Feature[] }>()
 

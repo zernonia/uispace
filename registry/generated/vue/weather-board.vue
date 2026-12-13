@@ -2,7 +2,7 @@
 // Generated from registry/weather-board/weather-board.spec.mjs: edit the spec, then run `pnpm generate`.
 // Weather for a few cities: pick one for its weather card and a chart of the hours ahead.
 import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
-import { createWeatherBoard, type CityWeather } from '@uiverse/core/blocks/weather-board'
+import { createWeatherBoard, type CityWeather } from '@uispace/core/blocks/weather-board'
 import PillTabs from './pill-tabs.vue'
 import WeatherCard from './weather-card.vue'
 import LineChart from './line-chart.vue'

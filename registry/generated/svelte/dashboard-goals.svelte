@@ -2,7 +2,7 @@
   // Generated from registry/dashboard-goals/dashboard-goals.spec.mjs: edit the spec, then run `pnpm generate`.
   // Goals as rings that fill to how far along each is, and an overall score on a gauge.
   import { onMount, untrack } from 'svelte'
-  import { createDashboardGoals, type GoalItem, type GaugeZone } from '@uiverse/core/blocks/dashboard-goals'
+  import { createDashboardGoals, type GoalItem, type GaugeZone } from '@uispace/core/blocks/dashboard-goals'
   import GaugeChart from './gauge-chart.svelte'
   import ProgressRing from './progress-ring.svelte'
 

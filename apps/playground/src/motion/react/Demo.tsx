@@ -1,8 +1,8 @@
 /** @jsxImportSource react */
 import { useEffect, useRef, useState } from 'react'
 import { flushSync } from 'react-dom'
-import { Motion, Presence } from '@uiverse/react'
-import { createLayoutGroup, type LayoutGroup } from '@uiverse/core/layout'
+import { Motion, Presence } from '@uispace/react'
+import { createLayoutGroup, type LayoutGroup } from '@uispace/core/layout'
 import { cards, notesFactory, basics, noteMotion } from '../../shared/data'
 const { make: makeNote, initial: initialNotes } = notesFactory()
 

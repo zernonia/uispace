@@ -4,7 +4,7 @@ export default defineComponent({
   name: 'ShatterSphere',
   slug: 'shatter-sphere',
   description: 'A faceted sphere that cracks into turning shards on a click and pulls itself back together; shards lift toward the pointer.',
-  controller: { create: 'createShatterSphere', from: '@uiverse/pro/shatter-sphere', types: [] },
+  controller: { create: 'createShatterSphere', from: '@uispace/pro/shatter-sphere', types: [] },
   props: [
     // Up to three CSS colours; default the theme's primary and two partners.
     { name: 'colors', type: 'string[]', sync: 'setColors', optional: true },

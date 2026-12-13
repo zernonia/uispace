@@ -1,12 +1,12 @@
 // Generated from registry/magnetic/magnetic.spec.mjs: edit the spec, then run `pnpm generate`.
 // Whatever you put inside leans toward a nearby pointer and springs back when it leaves.
-// Content: children of <uv-magnetic>
+// Content: children of <us-magnetic>
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { createMagnetic } from '@uiverse/core/magnetic'
+import { createMagnetic } from '@uispace/core/magnetic'
 
 @Component({
-  selector: 'uv-magnetic',
+  selector: 'us-magnetic',
   imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `

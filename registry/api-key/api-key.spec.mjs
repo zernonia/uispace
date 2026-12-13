@@ -4,7 +4,7 @@ export default defineComponent({
   name: 'ApiKey',
   slug: 'api-key',
   description: 'An API key field: masked until revealed, copied with a tick, and rolled into a new key whose characters scramble into place.',
-  controller: { create: 'createApiKey', from: '@uiverse/core/api-key', types: [] },
+  controller: { create: 'createApiKey', from: '@uispace/core/api-key', types: [] },
   props: [
     { name: 'value', type: 'string', sync: 'setValue' },
     { name: 'name', type: 'string', sync: 'setName', optional: true },

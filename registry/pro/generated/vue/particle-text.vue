@@ -2,7 +2,7 @@
 // Generated from registry/pro/particle-text/particle-text.spec.mjs: edit the spec, then run `pnpm generate`.
 // A word drawn in WebGL particles that spring into place, scatter from the pointer, and fly into the next word when the text changes.
 import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
-import { createParticleText } from '@uiverse/pro/particle-text'
+import { createParticleText } from '@uispace/pro/particle-text'
 
 const props = defineProps<{ text: string; color?: string }>()
 

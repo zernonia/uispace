@@ -7,7 +7,7 @@ import { projects } from '../items'
   selector: 'demo-hover-preview--two',
   imports: [HoverPreview],
   template: `
-    <uv-hover-preview [items]="projects.slice(0, 2)"></uv-hover-preview>
+    <us-hover-preview [items]="projects.slice(0, 2)"></us-hover-preview>
   `,
 })
 export class Example {

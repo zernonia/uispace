@@ -4,7 +4,7 @@ export default defineComponent({
   name: 'TodoCheck',
   slug: 'todo-check',
   description: 'A checklist: ticks draw themselves and a line sweeps through finished items.',
-  controller: { create: 'createTodoCheck', from: '@uiverse/core/todo-check', types: ['Todo'] },
+  controller: { create: 'createTodoCheck', from: '@uispace/core/todo-check', types: ['Todo'] },
   props: [{ name: 'items', type: 'Todo[]', sync: 'setItems' }],
   events: [{ name: 'toggle', type: '{ item: Todo; done: boolean }', option: 'onToggle' }],
   slots: [],

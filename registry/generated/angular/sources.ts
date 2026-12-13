@@ -3,10 +3,10 @@
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { createSources, type Source } from '@uiverse/core/sources'
+import { createSources, type Source } from '@uispace/core/sources'
 
 @Component({
-  selector: 'uv-sources',
+  selector: 'us-sources',
   imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `

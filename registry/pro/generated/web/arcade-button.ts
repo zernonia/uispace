@@ -1,8 +1,8 @@
 // Generated from registry/pro/arcade-button/arcade-button.spec.mjs: edit the spec, then run `pnpm generate`.
 // A big glossy arcade button in a metal bezel that lifts toward the pointer, sinks on a click and sends a ring of light across the floor.
-// <uv-arcade-button>: set `colors`, `speed` as properties, listen for  (the event's detail); children fill the content.
-import { createArcadeButton } from '@uiverse/pro/arcade-button'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-arcade-button>: set `colors`, `speed` as properties, listen for  (the event's detail); children fill the content.
+import { createArcadeButton } from '@uispace/pro/arcade-button'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 
 export class ArcadeButtonElement extends HTMLElement {
 
@@ -73,6 +73,6 @@ export class ArcadeButtonElement extends HTMLElement {
   }
 }
 
-export function defineArcadeButton(tag = 'uv-arcade-button') {
+export function defineArcadeButton(tag = 'us-arcade-button') {
   if (!customElements.get(tag)) customElements.define(tag, ArcadeButtonElement)
 }

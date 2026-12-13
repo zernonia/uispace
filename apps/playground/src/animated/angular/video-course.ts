@@ -8,7 +8,7 @@ import { lessons, coursePoster } from '../items'
   selector: 'demo-video-course',
   imports: [VideoCourse],
   template: `
-    <uv-video-course [heading]="'Learn motion'" [subheading]="'Six short lessons.'" [course]="'Motion for the web'" [lessons]="lessons" [poster]="coursePoster" (complete)="onComplete($event)"></uv-video-course>
+    <us-video-course [heading]="'Learn motion'" [subheading]="'Six short lessons.'" [course]="'Motion for the web'" [lessons]="lessons" [poster]="coursePoster" (complete)="onComplete($event)"></us-video-course>
   `,
 })
 export class Example {

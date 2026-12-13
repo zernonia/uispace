@@ -1,14 +1,14 @@
 <script lang="ts">
   // Blog and changelog: Sidequest, a level editor for indie games: a dark violet content hub with the blog and its category filters, a changelog that fills as you scroll and a newsletter sign-up.
-  import Navbar from './components/uiverse/navbar.svelte'
-  import BlogGrid from './components/uiverse/blog-grid.svelte'
-  import ChangelogTimeline from './components/uiverse/changelog-timeline.svelte'
-  import CtaEmail from './components/uiverse/cta-email.svelte'
-  import FooterColumns from './components/uiverse/footer-columns.svelte'
+  import Navbar from './components/uispace/navbar.svelte'
+  import BlogGrid from './components/uispace/blog-grid.svelte'
+  import ChangelogTimeline from './components/uispace/changelog-timeline.svelte'
+  import CtaEmail from './components/uispace/cta-email.svelte'
+  import FooterColumns from './components/uispace/footer-columns.svelte'
   import { footer, nav, posts, releases, themeStyle } from './content'
 </script>
 
-<main data-template="blog-and-changelog" data-uv-scheme="dark" data-template-look="guides" style={themeStyle}>
+<main data-template="blog-and-changelog" data-us-scheme="dark" data-template-look="guides" style={themeStyle}>
   <div data-slot="template-section"><Navbar brand={'Sidequest'} links={nav} value={'blog'} cta={'Open the editor'} /></div>
   <div data-slot="template-section"><BlogGrid title={'Notes from the editor'} subtitle={'How we build Sidequest, and what our community builds with it.'} posts={posts} /></div>
   <div data-slot="template-section"><ChangelogTimeline title={'Changelog'} subtitle={'Every release since the rewrite. Subscribe below to get them by email.'} items={releases} /></div>

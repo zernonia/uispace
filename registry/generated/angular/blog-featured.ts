@@ -3,10 +3,10 @@
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { createBlogFeatured, type FeaturedPost } from '@uiverse/core/blocks/blog-featured'
+import { createBlogFeatured, type FeaturedPost } from '@uispace/core/blocks/blog-featured'
 
 @Component({
-  selector: 'uv-blog-featured',
+  selector: 'us-blog-featured',
   imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `

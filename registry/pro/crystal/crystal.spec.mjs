@@ -4,7 +4,7 @@ export default defineComponent({
   name: 'Crystal',
   slug: 'crystal',
   description: 'A faceted gem splitting light into the theme colours inside a cage of glowing edges.',
-  controller: { create: 'createCrystal', from: '@uiverse/pro/crystal', types: [] },
+  controller: { create: 'createCrystal', from: '@uispace/pro/crystal', types: [] },
   props: [
     // Up to three CSS colours; default the theme's primary and two partners.
     { name: 'colors', type: 'string[]', sync: 'setColors', optional: true },

@@ -1,8 +1,8 @@
 // Generated from registry/pro/plasma/plasma.spec.mjs: edit the spec, then run `pnpm generate`.
 // Interfering sine fields in the theme colours; the pointer adds its own wave source.
-// <uv-plasma>: set `colors`, `speed` as properties, listen for  (the event's detail); children fill the content.
-import { createPlasma } from '@uiverse/pro/plasma'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-plasma>: set `colors`, `speed` as properties, listen for  (the event's detail); children fill the content.
+import { createPlasma } from '@uispace/pro/plasma'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 
 export class PlasmaElement extends HTMLElement {
 
@@ -73,6 +73,6 @@ export class PlasmaElement extends HTMLElement {
   }
 }
 
-export function definePlasma(tag = 'uv-plasma') {
+export function definePlasma(tag = 'us-plasma') {
   if (!customElements.get(tag)) customElements.define(tag, PlasmaElement)
 }

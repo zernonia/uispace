@@ -8,7 +8,7 @@ import { statusComponents, incidents } from '../items'
   selector: 'demo-status-page',
   imports: [StatusPage],
   template: `
-    <uv-status-page [brand]="'uiverse'" [components]="statusComponents" [incidents]="incidents" (subscribe)="onSubscribe($event)"></uv-status-page>
+    <us-status-page [brand]="'uispace'" [components]="statusComponents" [incidents]="incidents" (subscribe)="onSubscribe($event)"></us-status-page>
   `,
 })
 export class Example {

@@ -1,8 +1,8 @@
 // Generated from registry/pro/desk-lamp/desk-lamp.spec.mjs: edit the spec, then run `pnpm generate`.
 // An articulated desk lamp that turns its head to watch the pointer, casting a warm pool of light on the desk; a click switches it off and on.
-// <uv-desk-lamp>: set `colors`, `speed` as properties, listen for  (the event's detail); children fill the content.
-import { createDeskLamp } from '@uiverse/pro/desk-lamp'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-desk-lamp>: set `colors`, `speed` as properties, listen for  (the event's detail); children fill the content.
+import { createDeskLamp } from '@uispace/pro/desk-lamp'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 
 export class DeskLampElement extends HTMLElement {
 
@@ -73,6 +73,6 @@ export class DeskLampElement extends HTMLElement {
   }
 }
 
-export function defineDeskLamp(tag = 'uv-desk-lamp') {
+export function defineDeskLamp(tag = 'us-desk-lamp') {
   if (!customElements.get(tag)) customElements.define(tag, DeskLampElement)
 }

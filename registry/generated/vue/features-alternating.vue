@@ -2,7 +2,7 @@
 // Generated from registry/features-alternating/features-alternating.spec.mjs: edit the spec, then run `pnpm generate`.
 // Features in rows that swap sides, words on one side and a chart on the other, each row sliding in from its own side.
 import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
-import { createFeaturesAlternating, type FeatureRow } from '@uiverse/core/blocks/features-alternating'
+import { createFeaturesAlternating, type FeatureRow } from '@uispace/core/blocks/features-alternating'
 
 const props = defineProps<{ heading?: string; items: FeatureRow[] }>()
 

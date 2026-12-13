@@ -2,7 +2,7 @@
 // Support chat: who is online, the conversation, and quick replies that send themselves.
 import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
 import type { JSX } from '@solidjs/web'
-import { createSupportChat, type ChatMessage, type Avatar } from '@uiverse/core/blocks/support-chat'
+import { createSupportChat, type ChatMessage, type Avatar } from '@uispace/core/blocks/support-chat'
 import { AvatarStack } from './avatar-stack'
 import { Status } from './status'
 import { Chat } from './chat'

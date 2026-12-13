@@ -1,5 +1,5 @@
 /* Site chrome: a docs-style shell (sidebar, browse shelves, detail pages) in a quiet mono
-   type. Component previews keep the uiverse theme. */
+   type. Component previews keep the uispace theme. */
 :root {
   color-scheme: light;
   --bg: #fafaf9;
@@ -63,7 +63,7 @@
   --ui-muted-foreground: #a8a29e;
   --ui-border: #36312d;
   --ui-input: #4a4541;
-  --uv-raised: #2a2624;
+  --us-raised: #2a2624;
   --sh-class: #b9a3ff;
   --sh-identifier: #ececef;
   --sh-sign: #7c7c86;
@@ -95,7 +95,7 @@
   --ui-primary-foreground: var(--accent-text);
   --ui-ring: color-mix(in oklab, var(--accent) 28%, transparent);
   --ui-ring-border: color-mix(in oklab, var(--accent) 75%, transparent);
-  --uv-focus: var(--accent);
+  --us-focus: var(--accent);
   /* So does the code: keywords and JSX/HTML tags take the framework's colour. */
   --sh-keyword: var(--accent-ink);
   --sh-entity: var(--accent-ink);
@@ -2338,7 +2338,7 @@ kbd {
 }
 
 /* FAQ */
-/* The FAQ is uiverse's own accordion (@uiverse/theme draws and animates it). */
+/* The FAQ is uispace's own accordion (@uispace/theme draws and animates it). */
 .faq {
   & h3 {
     margin: 0;
@@ -3694,7 +3694,7 @@ kbd {
     grid-area: 1 / 1;
     width: min(calc(var(--pw) * 100cqw / 352), 100cqw, calc(var(--room-h) * var(--ar)));
     height: auto;
-    transition: translate 200ms ease, scale 260ms var(--uv-spring-snappy, ease);
+    transition: translate 200ms ease, scale 260ms var(--us-spring-snappy, ease);
   }
 }
 
@@ -3729,7 +3729,7 @@ kbd {
   }
 }
 
-/* The site's segmented controls are uiverse's own (render.ts `seg`): the theme draws them and
+/* The site's segmented controls are uispace's own (render.ts `seg`): the theme draws them and
    slides their indicator. The site only sizes them for its chrome. */
 .seg {
   font-size: 12px;
@@ -5092,7 +5092,7 @@ kbd {
   }
 }
 
-/* Themes: the same card in both schemes, drawn with the uiverse tokens. */
+/* Themes: the same card in both schemes, drawn with the uispace tokens. */
 .dp-schemes {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
@@ -5134,8 +5134,8 @@ kbd {
   gap: 10px;
   padding: 14px;
   border-radius: var(--ui-radius);
-  background: var(--uv-raised);
-  box-shadow: var(--uv-inset), var(--uv-shadow-md);
+  background: var(--us-raised);
+  box-shadow: var(--us-inset), var(--us-shadow-md);
 
   & p {
     margin: 0;
@@ -5162,7 +5162,7 @@ kbd {
 .dp-sample-chip {
   padding: 2px 8px;
   border-radius: 999px;
-  background: var(--uv-selected-bg);
+  background: var(--us-selected-bg);
   color: var(--ui-primary);
   font-size: 11.5px;
   font-weight: 600;
@@ -5172,7 +5172,7 @@ kbd {
   height: 6px;
   overflow: hidden;
   border-radius: 3px;
-  background: var(--uv-track);
+  background: var(--us-track);
 
   & i {
     display: block;
@@ -5574,7 +5574,7 @@ kbd {
   }
 
   & .spring {
-    animation: dp-spring 2.6s var(--uv-spring-bouncy) infinite alternate;
+    animation: dp-spring 2.6s var(--us-spring-bouncy) infinite alternate;
   }
 
   & .instant {

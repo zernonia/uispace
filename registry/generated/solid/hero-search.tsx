@@ -2,7 +2,7 @@
 // A search-first hero whose placeholder types out example searches until you focus it, with popular searches below that fill it in.
 import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
 import type { JSX } from '@solidjs/web'
-import { createHeroSearch } from '@uiverse/core/blocks/hero-search'
+import { createHeroSearch } from '@uispace/core/blocks/hero-search'
 
 export interface HeroSearchProps {
   heading: string

@@ -1,8 +1,8 @@
 // Generated from registry/deals-pipeline/deals-pipeline.spec.mjs: edit the spec, then run `pnpm generate`.
 // Deals by size and days open on a scatter, the biggest in a table, and an owner filter that narrows both.
-// <uv-deals-pipeline>: set `heading`, `subheading`, `deals`, `currency` as properties, listen for "filter" (the event's detail).
-import { createDealsPipeline, type Deal } from '@uiverse/core/blocks/deals-pipeline'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-deals-pipeline>: set `heading`, `subheading`, `deals`, `currency` as properties, listen for "filter" (the event's detail).
+import { createDealsPipeline, type Deal } from '@uispace/core/blocks/deals-pipeline'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 import { defineNativeSelect } from './native-select'
 import { defineScatterChart } from './scatter-chart'
 import { defineDataTable } from './data-table'
@@ -104,7 +104,7 @@ export class DealsPipelineElement extends HTMLElement {
     })
     n8.append(n9)
     n7.append(n8)
-    const n15 = document.createElement('uv-native-select') as any
+    const n15 = document.createElement('us-native-select') as any
     n15.addEventListener('valuechange', (ev: Event) => { const $event = (ev as CustomEvent).detail; controller.filter($event.value) })
     n7.append(n15)
     n0.append(n7)
@@ -120,7 +120,7 @@ export class DealsPipelineElement extends HTMLElement {
     n19.append(n20)
     n18.append(n19)
     n17.append(n18)
-    const n21 = document.createElement('uv-scatter-chart') as any
+    const n21 = document.createElement('us-scatter-chart') as any
     n21.xLabel = "Days open"
     n21.yLabel = "Value"
     n17.append(n21)
@@ -135,7 +135,7 @@ export class DealsPipelineElement extends HTMLElement {
     n24.append(n25)
     n23.append(n24)
     n22.append(n23)
-    const n26 = document.createElement('uv-data-table') as any
+    const n26 = document.createElement('us-data-table') as any
     n22.append(n26)
     n16.append(n22)
     n0.append(n16)
@@ -164,6 +164,6 @@ export class DealsPipelineElement extends HTMLElement {
   }
 }
 
-export function defineDealsPipeline(tag = 'uv-deals-pipeline') {
+export function defineDealsPipeline(tag = 'us-deals-pipeline') {
   if (!customElements.get(tag)) customElements.define(tag, DealsPipelineElement)
 }

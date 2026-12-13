@@ -6,7 +6,7 @@ import { PointWave } from '@registry-pro/angular/point-wave'
   selector: 'demo-point-wave--colors',
   imports: [PointWave],
   template: `
-    <uv-point-wave [colors]="['#22d3ee', '#a78bfa', '#f472b6']"><strong class="pro-label">Drop a ripple</strong></uv-point-wave>
+    <us-point-wave [colors]="['#22d3ee', '#a78bfa', '#f472b6']"><strong class="pro-label">Drop a ripple</strong></us-point-wave>
   `,
 })
 export class Example {

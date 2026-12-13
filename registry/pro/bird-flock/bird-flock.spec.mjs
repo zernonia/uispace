@@ -4,7 +4,7 @@ export default defineComponent({
   name: 'BirdFlock',
   slug: 'bird-flock',
   description: 'A murmuration of paper birds wheeling across a dusk sky; the flock chases the pointer and startles on a click.',
-  controller: { create: 'createBirdFlock', from: '@uiverse/pro/bird-flock', types: [] },
+  controller: { create: 'createBirdFlock', from: '@uispace/pro/bird-flock', types: [] },
   props: [
     // Up to three CSS colours; default the theme's primary and two partners.
     { name: 'colors', type: 'string[]', sync: 'setColors', optional: true },

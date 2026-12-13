@@ -9,7 +9,7 @@ export default defineComponent({
   slug: 'settings-developer',
   block: 'Settings',
   description: 'Developer settings: the API key (rotating it updates the example request), usage on the plan and a first request to copy.',
-  controller: { create: 'createSettingsDeveloper', from: '@uiverse/core/blocks/settings-developer', types: ['Usage'] },
+  controller: { create: 'createSettingsDeveloper', from: '@uispace/core/blocks/settings-developer', types: ['Usage'] },
   props: [
     { name: 'heading', type: 'string', sync: 'setHeading', optional: true },
     { name: 'subheading', type: 'string', sync: 'setSubheading', optional: true },

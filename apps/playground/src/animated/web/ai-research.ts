@@ -6,7 +6,7 @@ import { thought, researchAnswer, sourceLinks, promptModels } from '../items'
 export function mount(root: HTMLElement) {
   defineAiResearch()
 
-  const el = document.createElement('uv-ai-research') as AiResearchElement
+  const el = document.createElement('us-ai-research') as AiResearchElement
   const apply = () => {
     el.heading = 'Research'
     el.subheading = 'Ask anything about building components.'

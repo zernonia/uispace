@@ -3,10 +3,10 @@
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { createCtaDownload, type Platform } from '@uiverse/core/blocks/cta-download'
+import { createCtaDownload, type Platform } from '@uispace/core/blocks/cta-download'
 
 @Component({
-  selector: 'uv-cta-download',
+  selector: 'us-cta-download',
   imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `

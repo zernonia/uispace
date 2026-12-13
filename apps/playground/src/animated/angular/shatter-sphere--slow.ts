@@ -6,7 +6,7 @@ import { ShatterSphere } from '@registry-pro/angular/shatter-sphere'
   selector: 'demo-shatter-sphere--slow',
   imports: [ShatterSphere],
   template: `
-    <uv-shatter-sphere [speed]="0.3"><strong class="pro-label">Break it</strong></uv-shatter-sphere>
+    <us-shatter-sphere [speed]="0.3"><strong class="pro-label">Break it</strong></us-shatter-sphere>
   `,
 })
 export class Example {

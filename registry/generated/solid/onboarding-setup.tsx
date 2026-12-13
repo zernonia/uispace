@@ -2,7 +2,7 @@
 // Onboarding: a ring of how far setup has got and what comes next, beside the checklist.
 import { createEffect, createSignal, onSettled, Show } from 'solid-js'
 import type { JSX } from '@solidjs/web'
-import { createOnboardingSetup, type OnboardingTask } from '@uiverse/core/blocks/onboarding-setup'
+import { createOnboardingSetup, type OnboardingTask } from '@uispace/core/blocks/onboarding-setup'
 import { ProgressRing } from './progress-ring'
 import { OnboardingChecklist } from './onboarding-checklist'
 

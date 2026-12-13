@@ -3,10 +3,10 @@
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { createCtaBanner } from '@uiverse/core/blocks/cta-banner'
+import { createCtaBanner } from '@uispace/core/blocks/cta-banner'
 
 @Component({
-  selector: 'uv-cta-banner',
+  selector: 'us-cta-banner',
   imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `

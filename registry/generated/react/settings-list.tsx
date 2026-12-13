@@ -2,7 +2,7 @@
 // Generated from registry/settings-list/settings-list.spec.mjs: edit the spec, then run `pnpm generate`.
 // A settings list of switches and choices in groups, each change confirmed with a small “Saved” that fades in beside it.
 import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties } from 'react'
-import { createSettingsList, type SettingsGroup } from '@uiverse/core/settings-list'
+import { createSettingsList, type SettingsGroup } from '@uispace/core/settings-list'
 
 export interface SettingsListProps {
   groups: SettingsGroup[]

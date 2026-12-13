@@ -8,7 +8,7 @@ import { codeSample } from '../items'
   selector: 'demo-code-block',
   imports: [CodeBlock],
   template: `
-    <uv-code-block [code]="codeSample" [filename]="'Trips.tsx'" [highlight]="'6-9'" (copied)="onCopied($event)"></uv-code-block>
+    <us-code-block [code]="codeSample" [filename]="'Trips.tsx'" [highlight]="'6-9'" (copied)="onCopied($event)"></us-code-block>
   `,
 })
 export class Example {

@@ -4,7 +4,7 @@ import { defineJellyfish, type JellyfishElement } from '@registry-pro/web/jellyf
 export function mount(root: HTMLElement) {
   defineJellyfish()
 
-  const el = document.createElement('uv-jellyfish') as JellyfishElement
+  const el = document.createElement('us-jellyfish') as JellyfishElement
   el.innerHTML = "<strong class=\"pro-label\">Follow the glow</strong>"
   const apply = () => {
     el.speed = 0.3

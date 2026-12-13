@@ -4,7 +4,7 @@ export default defineComponent({
   name: 'NotificationBell',
   slug: 'notification-bell',
   description: 'A notification bell that swings and bumps its badge when something new arrives; it opens to the latest, and the count clears once they are seen.',
-  controller: { create: 'createNotificationBell', from: '@uiverse/core/notification-bell', types: ['Notice'] },
+  controller: { create: 'createNotificationBell', from: '@uispace/core/notification-bell', types: ['Notice'] },
   props: [{ name: 'items', type: 'Notice[]', sync: 'setItems' }],
   events: [{ name: 'open', type: '{ id: string }', option: 'onOpen' }],
   slots: [],

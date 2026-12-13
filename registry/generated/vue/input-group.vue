@@ -2,7 +2,7 @@
 // Generated from registry/input-group/input-group.spec.mjs: edit the spec, then run `pnpm generate`.
 // A text field with addons inside its border: an icon, a prefix like https://, a unit or a button.
 import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
-import { createInputGroup } from '@uiverse/core/input-group'
+import { createInputGroup } from '@uispace/core/input-group'
 
 const props = defineProps<{ value?: string; placeholder?: string; type?: string }>()
 const emit = defineEmits<{ valueChange: [event: { value: string }] }>()

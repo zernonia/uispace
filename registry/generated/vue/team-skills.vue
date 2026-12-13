@@ -2,7 +2,7 @@
 // Generated from registry/team-skills/team-skills.spec.mjs: edit the spec, then run `pnpm generate`.
 // Team skills: pick a person and the radar compares them with the team average.
 import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
-import { createTeamSkills, type SkillPerson } from '@uiverse/core/blocks/team-skills'
+import { createTeamSkills, type SkillPerson } from '@uispace/core/blocks/team-skills'
 import RadarChart from './radar-chart.vue'
 
 const props = defineProps<{ heading?: string; subheading?: string; people: SkillPerson[]; skills: string[]; person?: string }>()

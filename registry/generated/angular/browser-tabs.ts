@@ -3,10 +3,10 @@
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { createBrowserTabs, type BrowserTab } from '@uiverse/core/browser-tabs'
+import { createBrowserTabs, type BrowserTab } from '@uispace/core/browser-tabs'
 
 @Component({
-  selector: 'uv-browser-tabs',
+  selector: 'us-browser-tabs',
   imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `

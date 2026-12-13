@@ -2,7 +2,7 @@
 // Generated from registry/pro/god-rays/god-rays.spec.mjs: edit the spec, then run `pnpm generate`.
 // Shafts of light breaking through a drifting canopy with dust in the beams; the pointer moves the light.
 import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
-import { createGodRays } from '@uiverse/pro/god-rays'
+import { createGodRays } from '@uispace/pro/god-rays'
 
 const props = defineProps<{ colors?: string[]; speed?: number }>()
 defineSlots<{ default?(props: {  }): unknown }>()

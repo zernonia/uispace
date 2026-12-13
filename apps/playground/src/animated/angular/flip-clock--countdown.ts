@@ -6,7 +6,7 @@ import { FlipClock } from '@registry/angular/flip-clock'
   selector: 'demo-flip-clock--countdown',
   imports: [FlipClock],
   template: `
-    <uv-flip-clock [to]="Date.now() + 3600000"></uv-flip-clock>
+    <us-flip-clock [to]="Date.now() + 3600000"></us-flip-clock>
   `,
 })
 export class Example {

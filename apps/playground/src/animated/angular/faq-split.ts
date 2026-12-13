@@ -7,7 +7,7 @@ import { faqs } from '../items'
   selector: 'demo-faq-split',
   imports: [FaqSplit],
   template: `
-    <uv-faq-split [title]="'Questions, answered'" [subtitle]="'Can’t find what you need? Write to us and a person will reply.'" [items]="faqs"></uv-faq-split>
+    <us-faq-split [title]="'Questions, answered'" [subtitle]="'Can’t find what you need? Write to us and a person will reply.'" [items]="faqs"></us-faq-split>
   `,
 })
 export class Example {

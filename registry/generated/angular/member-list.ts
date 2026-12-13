@@ -3,10 +3,10 @@
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { createMemberList, type Member } from '@uiverse/core/member-list'
+import { createMemberList, type Member } from '@uispace/core/member-list'
 
 @Component({
-  selector: 'uv-member-list',
+  selector: 'us-member-list',
   imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `

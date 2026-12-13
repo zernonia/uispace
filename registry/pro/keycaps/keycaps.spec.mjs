@@ -4,7 +4,7 @@ export default defineComponent({
   name: 'Keycaps',
   slug: 'keycaps',
   description: 'A slice of a mechanical keyboard whose keys sink under the pointer and spring back with glowing legends; a click ripples keypresses across it.',
-  controller: { create: 'createKeycaps', from: '@uiverse/pro/keycaps', types: [] },
+  controller: { create: 'createKeycaps', from: '@uispace/pro/keycaps', types: [] },
   props: [
     // Up to three CSS colours; default the theme's primary and two partners.
     { name: 'colors', type: 'string[]', sync: 'setColors', optional: true },

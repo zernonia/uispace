@@ -1,8 +1,8 @@
 // Generated from registry/pro/jellyfish/jellyfish.spec.mjs: edit the spec, then run `pnpm generate`.
 // Translucent jellyfish pulsing through deep water with long tentacles trailing; they drift toward the pointer and all pulse at once on a click.
-// <uv-jellyfish>: set `colors`, `speed` as properties, listen for  (the event's detail); children fill the content.
-import { createJellyfish } from '@uiverse/pro/jellyfish'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-jellyfish>: set `colors`, `speed` as properties, listen for  (the event's detail); children fill the content.
+import { createJellyfish } from '@uispace/pro/jellyfish'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 
 export class JellyfishElement extends HTMLElement {
 
@@ -73,6 +73,6 @@ export class JellyfishElement extends HTMLElement {
   }
 }
 
-export function defineJellyfish(tag = 'uv-jellyfish') {
+export function defineJellyfish(tag = 'us-jellyfish') {
   if (!customElements.get(tag)) customElements.define(tag, JellyfishElement)
 }

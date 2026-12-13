@@ -1,8 +1,8 @@
 // Generated from registry/onboarding-welcome/onboarding-welcome.spec.mjs: edit the spec, then run `pnpm generate`.
 // A three-step welcome: what you do, what you are here for, then a ready screen; steps slide sideways under a progress bar and the end bursts into dots.
-// <uv-onboarding-welcome>: set `product`, `roles`, `interests` as properties, listen for "finish" (the event's detail).
-import { createOnboardingWelcome, type Choice } from '@uiverse/core/blocks/onboarding-welcome'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-onboarding-welcome>: set `product`, `roles`, `interests` as properties, listen for "finish" (the event's detail).
+import { createOnboardingWelcome, type Choice } from '@uispace/core/blocks/onboarding-welcome'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 
 export class OnboardingWelcomeElement extends HTMLElement {
 
@@ -271,6 +271,6 @@ export class OnboardingWelcomeElement extends HTMLElement {
   }
 }
 
-export function defineOnboardingWelcome(tag = 'uv-onboarding-welcome') {
+export function defineOnboardingWelcome(tag = 'us-onboarding-welcome') {
   if (!customElements.get(tag)) customElements.define(tag, OnboardingWelcomeElement)
 }

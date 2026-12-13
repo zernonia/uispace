@@ -4,7 +4,7 @@ export default defineComponent({
   name: 'UptimeBars',
   slug: 'uptime-bars',
   description: 'A status page’s uptime: a bar per day per service that rises in one after another and tells its day and state on hover or focus.',
-  controller: { create: 'createUptimeBars', from: '@uiverse/core/uptime-bars', types: ['Service', 'Day'] },
+  controller: { create: 'createUptimeBars', from: '@uispace/core/uptime-bars', types: ['Service', 'Day'] },
   props: [
     { name: 'services', type: 'Service[]', sync: 'setServices' },
     { name: 'label', type: 'string', sync: 'setLabel', optional: true },

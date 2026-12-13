@@ -1,8 +1,8 @@
 // Generated from registry/pro/ink-smoke/ink-smoke.spec.mjs: edit the spec, then run `pnpm generate`.
 // Coloured ink curling through water from folded noise; the pointer stirs it, holding pours more.
-// <uv-ink-smoke>: set `colors`, `speed` as properties, listen for  (the event's detail); children fill the content.
-import { createInkSmoke } from '@uiverse/pro/ink-smoke'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-ink-smoke>: set `colors`, `speed` as properties, listen for  (the event's detail); children fill the content.
+import { createInkSmoke } from '@uispace/pro/ink-smoke'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 
 export class InkSmokeElement extends HTMLElement {
 
@@ -73,6 +73,6 @@ export class InkSmokeElement extends HTMLElement {
   }
 }
 
-export function defineInkSmoke(tag = 'uv-ink-smoke') {
+export function defineInkSmoke(tag = 'us-ink-smoke') {
   if (!customElements.get(tag)) customElements.define(tag, InkSmokeElement)
 }

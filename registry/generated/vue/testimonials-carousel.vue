@@ -2,7 +2,7 @@
 // Generated from registry/testimonials-carousel/testimonials-carousel.spec.mjs: edit the spec, then run `pnpm generate`.
 // One big quote at a time, sliding in from the side you are heading; it moves on by itself and pauses while you read.
 import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
-import { createTestimonialsCarousel, type Quote } from '@uiverse/core/blocks/testimonials-carousel'
+import { createTestimonialsCarousel, type Quote } from '@uispace/core/blocks/testimonials-carousel'
 
 const props = defineProps<{ heading?: string; items: Quote[]; interval?: number }>()
 

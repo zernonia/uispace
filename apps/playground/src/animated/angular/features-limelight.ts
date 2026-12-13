@@ -8,7 +8,7 @@ import { limelightFeatures } from '../items'
   selector: 'demo-features-limelight',
   imports: [FeaturesLimelight],
   template: `
-    <uv-features-limelight [heading]="'Everything in one place'" [subheading]="'Pick a part of the app.'" [features]="limelightFeatures" (change)="onChange($event)"></uv-features-limelight>
+    <us-features-limelight [heading]="'Everything in one place'" [subheading]="'Pick a part of the app.'" [features]="limelightFeatures" (change)="onChange($event)"></us-features-limelight>
   `,
 })
 export class Example {

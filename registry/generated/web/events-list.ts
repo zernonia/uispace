@@ -1,8 +1,8 @@
 // Generated from registry/events-list/events-list.spec.mjs: edit the spec, then run `pnpm generate`.
 // Upcoming events by month with date tiles; chips filter online from in person, and RSVP turns to Going while the seats left count down.
-// <uv-events-list>: set `heading`, `subheading`, `events` as properties, listen for "rsvp" (the event's detail).
-import { createEventsList, type EventItem } from '@uiverse/core/blocks/events-list'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-events-list>: set `heading`, `subheading`, `events` as properties, listen for "rsvp" (the event's detail).
+import { createEventsList, type EventItem } from '@uispace/core/blocks/events-list'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 
 export class EventsListElement extends HTMLElement {
 
@@ -216,6 +216,6 @@ export class EventsListElement extends HTMLElement {
   }
 }
 
-export function defineEventsList(tag = 'uv-events-list') {
+export function defineEventsList(tag = 'us-events-list') {
   if (!customElements.get(tag)) customElements.define(tag, EventsListElement)
 }

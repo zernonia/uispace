@@ -112,7 +112,7 @@ for (const fw of FRAMEWORKS) {
     // Particle text: draws the word, the pointer scatters it, a new word re-forms.
     const word = await sampleCanvas('#particle-text canvas')
     assert.ok(word.lit > 60, `word drawn (${word.lit})`)
-    assert.equal(await b.page.$eval('#particle-text [data-slot=particle-text]', (e) => e.getAttribute('aria-label')), 'uiverse')
+    assert.equal(await b.page.$eval('#particle-text [data-slot=particle-text]', (e) => e.getAttribute('aria-label')), 'uispace')
     const [px, py] = await b.page.$eval('#particle-text canvas', (c) => { const r = c.getBoundingClientRect(); return [r.x + r.width * 0.3, r.y + r.height / 2] })
     await b.page.mouse.move(px - 60, py)
     await b.page.mouse.move(px, py, { steps: 6 })

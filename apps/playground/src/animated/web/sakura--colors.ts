@@ -4,7 +4,7 @@ import { defineSakura, type SakuraElement } from '@registry/web/sakura'
 export function mount(root: HTMLElement) {
   defineSakura()
 
-  const el = document.createElement('uv-sakura') as SakuraElement
+  const el = document.createElement('us-sakura') as SakuraElement
   el.innerHTML = "<strong class=\"scene-label\">Make a breeze</strong>"
   const apply = () => {
     el.colors = ['#22d3ee', '#a78bfa', '#f472b6']

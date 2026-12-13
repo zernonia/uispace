@@ -3,13 +3,13 @@
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { createSupportChat, type ChatMessage, type Avatar } from '@uiverse/core/blocks/support-chat'
+import { createSupportChat, type ChatMessage, type Avatar } from '@uispace/core/blocks/support-chat'
 import { AvatarStack } from './avatar-stack'
 import { Status } from './status'
 import { Chat } from './chat'
 
 @Component({
-  selector: 'uv-support-chat',
+  selector: 'us-support-chat',
   imports: [NgTemplateOutlet, AvatarStack, Status, Chat],
   host: { style: 'display: contents' },
   template: `
@@ -22,11 +22,11 @@ import { Chat } from './chat'
       }
       <div data-slot="support-chat-card">
         <header>
-          <uv-avatar-stack [items]="state().agents" [max]="3"></uv-avatar-stack>
+          <us-avatar-stack [items]="state().agents" [max]="3"></us-avatar-stack>
           <div><b>Support</b><small>{{ state().reply }}</small></div>
-          <uv-status status="online" label="Online"></uv-status>
+          <us-status status="online" label="Online"></us-status>
         </header>
-        <uv-chat [messages]="state().messages" [typing]="state().typing" (send)="controller.send($event.text)"></uv-chat>
+        <us-chat [messages]="state().messages" [typing]="state().typing" (send)="controller.send($event.text)"></us-chat>
         <div data-slot="support-chat-quick">
           @for (x of state().quick; track x.id) {
             <button type="button" (click)="controller.send(x.q)">{{ x.q }}</button>

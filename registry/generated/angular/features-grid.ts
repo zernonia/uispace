@@ -3,10 +3,10 @@
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { createFeaturesGrid, type Feature } from '@uiverse/core/blocks/features-grid'
+import { createFeaturesGrid, type Feature } from '@uispace/core/blocks/features-grid'
 
 @Component({
-  selector: 'uv-features-grid',
+  selector: 'us-features-grid',
   imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `

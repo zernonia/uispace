@@ -1,8 +1,8 @@
 // Generated from registry/scatter-chart/scatter-chart.spec.mjs: edit the spec, then run `pnpm generate`.
 // Points on two value axes, sized by a third: they pop in one by one, glide to new positions, fade when their series is hidden, and the nearest one shows its values.
-// <uv-scatter-chart>: set `series`, `points`, `xLabel`, `yLabel`, `format` as properties, listen for  (the event's detail).
-import { createScatterChart, type ChartSeries, type ScatterPoint } from '@uiverse/core/scatter-chart'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-scatter-chart>: set `series`, `points`, `xLabel`, `yLabel`, `format` as properties, listen for  (the event's detail).
+import { createScatterChart, type ChartSeries, type ScatterPoint } from '@uispace/core/scatter-chart'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 
 export class ScatterChartElement extends HTMLElement {
 
@@ -223,6 +223,6 @@ export class ScatterChartElement extends HTMLElement {
   }
 }
 
-export function defineScatterChart(tag = 'uv-scatter-chart') {
+export function defineScatterChart(tag = 'us-scatter-chart') {
   if (!customElements.get(tag)) customElements.define(tag, ScatterChartElement)
 }

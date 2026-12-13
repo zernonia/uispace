@@ -2,7 +2,7 @@
 // Generated from registry/pro/code-rain/code-rain.spec.mjs: edit the spec, then run `pnpm generate`.
 // Columns of flickering glyphs falling, each led by a bright head; columns near the pointer glow, holding floods it.
 import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
-import { createCodeRain } from '@uiverse/pro/code-rain'
+import { createCodeRain } from '@uispace/pro/code-rain'
 
 const props = defineProps<{ colors?: string[]; speed?: number }>()
 defineSlots<{ default?(props: {  }): unknown }>()

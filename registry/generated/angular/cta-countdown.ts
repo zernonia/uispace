@@ -3,10 +3,10 @@
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { createCtaCountdown } from '@uiverse/core/blocks/cta-countdown'
+import { createCtaCountdown } from '@uispace/core/blocks/cta-countdown'
 
 @Component({
-  selector: 'uv-cta-countdown',
+  selector: 'us-cta-countdown',
   imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `

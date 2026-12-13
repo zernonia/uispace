@@ -1,8 +1,8 @@
 // Generated from registry/hero-typewriter/hero-typewriter.spec.mjs: edit the spec, then run `pnpm generate`.
 // A hero whose headline types its last word, with a scrambled badge and logos scrolling underneath.
-// <uv-hero-typewriter>: set `heading`, `subheading`, `lead`, `words`, `badge`, `logos`, `primary`, `secondary` as properties, listen for "action" (the event's detail).
-import { createHeroTypewriter } from '@uiverse/core/blocks/hero-typewriter'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-hero-typewriter>: set `heading`, `subheading`, `lead`, `words`, `badge`, `logos`, `primary`, `secondary` as properties, listen for "action" (the event's detail).
+import { createHeroTypewriter } from '@uispace/core/blocks/hero-typewriter'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 import { defineScrambleText } from './scramble-text'
 import { defineTypewriter } from './typewriter'
 import { defineMarquee } from './marquee'
@@ -95,7 +95,7 @@ export class HeroTypewriterElement extends HTMLElement {
     root = n0
     const n1 = document.createElement('p')
     n1.setAttribute('data-slot', "hero-typewriter-badge")
-    const n2 = document.createElement('uv-scramble-text') as any
+    const n2 = document.createElement('us-scramble-text') as any
     n1.append(n2)
     n0.append(n1)
     const n3 = document.createElement('h1')
@@ -103,7 +103,7 @@ export class HeroTypewriterElement extends HTMLElement {
     n3.append(n4)
     const n5 = document.createTextNode(" ")
     n3.append(n5)
-    const n6 = document.createElement('uv-typewriter') as any
+    const n6 = document.createElement('us-typewriter') as any
     n3.append(n6)
     n0.append(n3)
     const n7 = document.createComment('if')
@@ -137,7 +137,7 @@ export class HeroTypewriterElement extends HTMLElement {
     n0.append(n10)
     const n15 = document.createComment('if')
     const n15show = toggle(n15, () => {
-      const n16 = document.createElement('uv-marquee') as any
+      const n16 = document.createElement('us-marquee') as any
       return { nodes: [n16], update: () => {
         if (n16.items !== (state.logos)) n16.items = state.logos
       } }
@@ -167,6 +167,6 @@ export class HeroTypewriterElement extends HTMLElement {
   }
 }
 
-export function defineHeroTypewriter(tag = 'uv-hero-typewriter') {
+export function defineHeroTypewriter(tag = 'us-hero-typewriter') {
   if (!customElements.get(tag)) customElements.define(tag, HeroTypewriterElement)
 }

@@ -2,7 +2,7 @@
   // Generated from registry/features-limelight/features-limelight.spec.mjs: edit the spec, then run `pnpm generate`.
   // Features under a limelight nav: pick one and its card swaps in, its line revealed word by word.
   import { onMount, untrack } from 'svelte'
-  import { createFeaturesLimelight, type LimelightFeature } from '@uiverse/core/blocks/features-limelight'
+  import { createFeaturesLimelight, type LimelightFeature } from '@uispace/core/blocks/features-limelight'
   import LimelightNav from './limelight-nav.svelte'
   import TextReveal from './text-reveal.svelte'
 

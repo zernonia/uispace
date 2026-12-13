@@ -3,10 +3,10 @@
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { createNotFound, type PageLink } from '@uiverse/core/blocks/not-found'
+import { createNotFound, type PageLink } from '@uispace/core/blocks/not-found'
 
 @Component({
-  selector: 'uv-not-found',
+  selector: 'us-not-found',
   imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `

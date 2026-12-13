@@ -2,7 +2,7 @@
 // An AI model’s thinking, folded away: a shimmering “Thinking…” while it streams, then “Thought for 4 seconds” and it folds itself closed.
 import { createEffect, createSignal, onSettled } from 'solid-js'
 import type { JSX } from '@solidjs/web'
-import { createReasoning } from '@uiverse/core/reasoning'
+import { createReasoning } from '@uispace/core/reasoning'
 
 export interface ReasoningProps {
   text: string

@@ -4,7 +4,7 @@ export default defineComponent({
   name: 'NeonSign',
   slug: 'neon-sign',
   description: 'Your words in glowing glass tubes on a brick wall, humming and flickering with light washing the bricks; a click switches it off and it stutters back on.',
-  controller: { create: 'createNeonSign', from: '@uiverse/pro/neon-sign', types: [] },
+  controller: { create: 'createNeonSign', from: '@uispace/pro/neon-sign', types: [] },
   props: [
     // Up to three CSS colours; default the theme's primary and two partners.
     { name: 'colors', type: 'string[]', sync: 'setColors', optional: true },

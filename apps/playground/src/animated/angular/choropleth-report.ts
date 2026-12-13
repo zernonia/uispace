@@ -8,7 +8,7 @@ import { worldAtlas, countryMetrics } from '../items'
   selector: 'demo-choropleth-report',
   imports: [ChoroplethReport],
   template: `
-    <uv-choropleth-report [heading]="'Where the sales come from'" [subheading]="'Switch the metric: the map and the ranking follow.'" [geo]="worldAtlas" [metrics]="countryMetrics" (metricChange)="onMetricChange($event)"></uv-choropleth-report>
+    <us-choropleth-report [heading]="'Where the sales come from'" [subheading]="'Switch the metric: the map and the ranking follow.'" [geo]="worldAtlas" [metrics]="countryMetrics" (metricChange)="onMetricChange($event)"></us-choropleth-report>
   `,
 })
 export class Example {

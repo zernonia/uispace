@@ -8,7 +8,7 @@ export default defineComponent({
   slug: 'ticket-checkout',
   block: 'Commerce',
   description: 'Ticket checkout: the card fills in as you type and turns over for the security code; paying swaps it for your ticket.',
-  controller: { create: 'createTicketCheckout', from: '@uiverse/core/blocks/ticket-checkout', types: [] },
+  controller: { create: 'createTicketCheckout', from: '@uispace/core/blocks/ticket-checkout', types: [] },
   props: [
     { name: 'heading', type: 'string', sync: 'setHeading', optional: true },
     { name: 'subheading', type: 'string', sync: 'setSubheading', optional: true },

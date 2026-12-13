@@ -2,7 +2,7 @@
 // Generated from registry/galaxy/galaxy.spec.mjs: edit the spec, then run `pnpm generate`.
 // A spiral galaxy of glowing stars, inner ones orbiting faster; the pointer tilts the disc.
 import { useEffect, useRef, useState, type ReactNode } from 'react'
-import { createGalaxy } from '@uiverse/scenes/galaxy'
+import { createGalaxy } from '@uispace/scenes/galaxy'
 
 export interface GalaxyProps {
   colors?: string[]

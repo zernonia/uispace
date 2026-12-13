@@ -1,8 +1,8 @@
 // Generated from registry/support-chat/support-chat.spec.mjs: edit the spec, then run `pnpm generate`.
 // Support chat: who is online, the conversation, and quick replies that send themselves.
-// <uv-support-chat>: set `heading`, `subheading`, `messages`, `agents`, `quick`, `answers` as properties, listen for "send" (the event's detail).
-import { createSupportChat, type ChatMessage, type Avatar } from '@uiverse/core/blocks/support-chat'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-support-chat>: set `heading`, `subheading`, `messages`, `agents`, `quick`, `answers` as properties, listen for "send" (the event's detail).
+import { createSupportChat, type ChatMessage, type Avatar } from '@uispace/core/blocks/support-chat'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 import { defineAvatarStack } from './avatar-stack'
 import { defineStatus } from './status'
 import { defineChat } from './chat'
@@ -98,7 +98,7 @@ export class SupportChatElement extends HTMLElement {
     const n7 = document.createElement('div')
     n7.setAttribute('data-slot', "support-chat-card")
     const n8 = document.createElement('header')
-    const n9 = document.createElement('uv-avatar-stack') as any
+    const n9 = document.createElement('us-avatar-stack') as any
     n8.append(n9)
     const n10 = document.createElement('div')
     const n11 = document.createElement('b')
@@ -110,12 +110,12 @@ export class SupportChatElement extends HTMLElement {
     n13.append(n14)
     n10.append(n13)
     n8.append(n10)
-    const n15 = document.createElement('uv-status') as any
+    const n15 = document.createElement('us-status') as any
     n15.status = "online"
     n15.label = "Online"
     n8.append(n15)
     n7.append(n8)
-    const n16 = document.createElement('uv-chat') as any
+    const n16 = document.createElement('us-chat') as any
     n16.addEventListener('send', (ev: Event) => { const $event = (ev as CustomEvent).detail; controller.send($event.text) })
     n7.append(n16)
     const n17 = document.createElement('div')
@@ -161,6 +161,6 @@ export class SupportChatElement extends HTMLElement {
   }
 }
 
-export function defineSupportChat(tag = 'uv-support-chat') {
+export function defineSupportChat(tag = 'us-support-chat') {
   if (!customElements.get(tag)) customElements.define(tag, SupportChatElement)
 }

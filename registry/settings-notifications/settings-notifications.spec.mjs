@@ -5,7 +5,7 @@ export default defineComponent({
   slug: 'settings-notifications',
   block: 'Settings',
   description: 'Notification preferences as a grid of events by channel: a channel’s heading toggles its column, and Pause all dims the grid without losing the choices.',
-  controller: { create: 'createSettingsNotifications', from: '@uiverse/core/blocks/settings-notifications', types: ['NotifyEvent'] },
+  controller: { create: 'createSettingsNotifications', from: '@uispace/core/blocks/settings-notifications', types: ['NotifyEvent'] },
   props: [
     { name: 'events', type: 'NotifyEvent[]', sync: 'setEvents' },
     { name: 'channels', type: 'string[]', sync: 'setChannels', optional: true },

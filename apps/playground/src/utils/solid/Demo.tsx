@@ -1,5 +1,5 @@
 import { createSignal } from 'solid-js'
-import { useMagicKeys, useHotkey, useElementSize, useLocalStorage, useSpring, useMediaQuery, useDark } from '@uiverse/solid'
+import { useMagicKeys, useHotkey, useElementSize, useLocalStorage, useSpring, useMediaQuery, useDark } from '@uispace/solid'
 
 export default function Demo() {
   const keys = useMagicKeys()

@@ -1,12 +1,12 @@
 // Generated from registry/pro/neon-sign/neon-sign.spec.mjs: edit the spec, then run `pnpm generate`.
 // Your words in glowing glass tubes on a brick wall, humming and flickering with light washing the bricks; a click switches it off and it stutters back on.
-// Content: children of <uv-neon-sign>
+// Content: children of <us-neon-sign>
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { createNeonSign } from '@uiverse/pro/neon-sign'
+import { createNeonSign } from '@uispace/pro/neon-sign'
 
 @Component({
-  selector: 'uv-neon-sign',
+  selector: 'us-neon-sign',
   imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `

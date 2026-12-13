@@ -1,18 +1,18 @@
 <script lang="ts">
   // Indie game studio: Pixel Forge, a four-person game studio: a synthwave terrain hero with a rotating word, games in tabs, flip-card team, open roles, the devlog and a newsletter over a wave of voxels.
-  import Navbar from './components/uiverse/navbar.svelte'
-  import HeroRotating from './components/uiverse/hero-rotating.svelte'
-  import FeaturesTabs from './components/uiverse/features-tabs.svelte'
-  import TeamMembers from './components/uiverse/team-members.svelte'
-  import CareersList from './components/uiverse/careers-list.svelte'
-  import BlogFeatured from './components/uiverse/blog-featured.svelte'
-  import FooterNewsletter from './components/uiverse/footer-newsletter.svelte'
-  import SynthTerrain from './components/uiverse-pro/synth-terrain.svelte'
-  import VoxelWave from './components/uiverse/voxel-wave.svelte'
+  import Navbar from './components/uispace/navbar.svelte'
+  import HeroRotating from './components/uispace/hero-rotating.svelte'
+  import FeaturesTabs from './components/uispace/features-tabs.svelte'
+  import TeamMembers from './components/uispace/team-members.svelte'
+  import CareersList from './components/uispace/careers-list.svelte'
+  import BlogFeatured from './components/uispace/blog-featured.svelte'
+  import FooterNewsletter from './components/uispace/footer-newsletter.svelte'
+  import SynthTerrain from './components/uispace-pro/synth-terrain.svelte'
+  import VoxelWave from './components/uispace/voxel-wave.svelte'
   import { crew, devlog, footer, games, roles, words, themeStyle } from './content'
 </script>
 
-<main data-template="game-studio" data-uv-scheme="dark" style={themeStyle}>
+<main data-template="game-studio" data-us-scheme="dark" style={themeStyle}>
   <div data-slot="template-section"><Navbar brand={'PIXEL FORGE'} links={[{ id: 'games', label: 'Games' }, { id: 'devlog', label: 'Devlog' }, { id: 'jobs', label: 'Jobs' }]} value={'games'} cta={'Wishlist Neon Drift'} /></div>
   <div data-slot="template-section" data-backdrop="synth-terrain">
     <SynthTerrain />

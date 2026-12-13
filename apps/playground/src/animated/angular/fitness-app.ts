@@ -18,21 +18,21 @@ import { coach, feed, footer, incoming, numbers, plans, platforms, screens, them
   imports: [Navbar, HeroApp, StatsCounters, FeaturesScroll, DashboardActivity, PricingToggle, CtaDownload, FooterNewsletter, Plasma, RippleRings],
   template: `
     <div data-slot="template-page">
-      <main data-template="fitness-app" data-uv-scheme="dark" [attr.style]="themeStyle">
-        <div data-slot="template-section"><uv-navbar [brand]="'PULSE'" [links]="[{ id: 'train', label: 'Train' }, { id: 'science', label: 'Science' }, { id: 'pricing', label: 'Pricing' }]" [value]="'train'" [cta]="'Start training'"></uv-navbar></div>
+      <main data-template="fitness-app" data-us-scheme="dark" [attr.style]="themeStyle">
+        <div data-slot="template-section"><us-navbar [brand]="'PULSE'" [links]="[{ id: 'train', label: 'Train' }, { id: 'science', label: 'Science' }, { id: 'pricing', label: 'Pricing' }]" [value]="'train'" [cta]="'Start training'"></us-navbar></div>
         <div data-slot="template-section" data-backdrop="plasma">
-          <uv-plasma [speed]="0.5"></uv-plasma>
-          <uv-hero-app [heading]="'Get stronger without guessing'" [subheading]="'Pulse writes your programme, checks your form with the camera and tells you when to push and when to rest.'" [screens]="screens" [rating]="'4.9 from 58,000 lifters'"></uv-hero-app>
+          <us-plasma [speed]="0.5"></us-plasma>
+          <us-hero-app [heading]="'Get stronger without guessing'" [subheading]="'Pulse writes your programme, checks your form with the camera and tells you when to push and when to rest.'" [screens]="screens" [rating]="'4.9 from 58,000 lifters'"></us-hero-app>
         </div>
-        <div data-slot="template-section"><uv-stats-counters [heading]="'Lifted with Pulse'" [subtitle]="'Since launch in 2024.'" [items]="numbers"></uv-stats-counters></div>
-        <div data-slot="template-section"><uv-features-scroll [heading]="'A coach in your pocket'" [subheading]="'Scroll through a training week.'" [items]="coach"></uv-features-scroll></div>
-        <div data-slot="template-section"><uv-dashboard-activity [items]="feed" [incoming]="incoming" [heading]="'Happening now in Pulse'"></uv-dashboard-activity></div>
-        <div data-slot="template-section"><uv-pricing-toggle [title]="'Train free, or with a coach'" [subtitle]="'Pulse Coach is free for 14 days.'" [plans]="plans"></uv-pricing-toggle></div>
+        <div data-slot="template-section"><us-stats-counters [heading]="'Lifted with Pulse'" [subtitle]="'Since launch in 2024.'" [items]="numbers"></us-stats-counters></div>
+        <div data-slot="template-section"><us-features-scroll [heading]="'A coach in your pocket'" [subheading]="'Scroll through a training week.'" [items]="coach"></us-features-scroll></div>
+        <div data-slot="template-section"><us-dashboard-activity [items]="feed" [incoming]="incoming" [heading]="'Happening now in Pulse'"></us-dashboard-activity></div>
+        <div data-slot="template-section"><us-pricing-toggle [title]="'Train free, or with a coach'" [subtitle]="'Pulse Coach is free for 14 days.'" [plans]="plans"></us-pricing-toggle></div>
         <div data-slot="template-section" data-backdrop="ripple-rings">
-          <uv-ripple-rings></uv-ripple-rings>
-          <uv-cta-download [heading]="'Your first programme is ready'" [subheading]="'Answer four questions; Pulse does the rest.'" [app]="'Pulse'" [version]="'4.0'" [platforms]="platforms"></uv-cta-download>
+          <us-ripple-rings></us-ripple-rings>
+          <us-cta-download [heading]="'Your first programme is ready'" [subheading]="'Answer four questions; Pulse does the rest.'" [app]="'Pulse'" [version]="'4.0'" [platforms]="platforms"></us-cta-download>
         </div>
-        <div data-slot="template-section"><uv-footer-newsletter [brand]="'Pulse'" [tagline]="'Get stronger without guessing.'" [columns]="footer" [note]="'Built in Stockholm'"></uv-footer-newsletter></div>
+        <div data-slot="template-section"><us-footer-newsletter [brand]="'Pulse'" [tagline]="'Get stronger without guessing.'" [columns]="footer" [note]="'Built in Stockholm'"></us-footer-newsletter></div>
       </main>
     </div>
   `,

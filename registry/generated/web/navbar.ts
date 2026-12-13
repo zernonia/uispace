@@ -1,8 +1,8 @@
 // Generated from registry/navbar/navbar.spec.mjs: edit the spec, then run `pnpm generate`.
 // Brand, links and a call to action; a soft pill follows the pointer across the links, and on narrow screens a menu button opens them.
-// <uv-navbar>: set `brand`, `links`, `cta`, `value` as properties, listen for "navigate" (the event's detail).
-import { createNavbar, type NavLink } from '@uiverse/core/blocks/navbar'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-navbar>: set `brand`, `links`, `cta`, `value` as properties, listen for "navigate" (the event's detail).
+import { createNavbar, type NavLink } from '@uispace/core/blocks/navbar'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 
 export class NavbarElement extends HTMLElement {
 
@@ -139,6 +139,6 @@ export class NavbarElement extends HTMLElement {
   }
 }
 
-export function defineNavbar(tag = 'uv-navbar') {
+export function defineNavbar(tag = 'us-navbar') {
   if (!customElements.get(tag)) customElements.define(tag, NavbarElement)
 }

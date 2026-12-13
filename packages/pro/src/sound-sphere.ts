@@ -1,7 +1,7 @@
 // Sound sphere: a sphere that pulses to an unheard beat, its surface rippling in rings like a
 // speaker cone. It leans toward the pointer and kicks on every click.
 import { IcosahedronGeometry, Mesh, Vector3 } from 'three'
-import { threeEffect, material, type ThreeEffectOptions } from '@uiverse/scenes/three/effect'
+import { threeEffect, material, type ThreeEffectOptions } from '@uispace/scenes/three/effect'
 
 const VERTEX = /* glsl */ `
 uniform float uBeat;

@@ -1,8 +1,23 @@
 {
-  "name": "@uiverse/angular",
-  "version": "0.0.0",
-  "description": "uiverse adapter for Angular.",
+  "name": "@uispace/angular",
+  "version": "0.1.0",
+  "description": "uispace for Angular: Motion helpers and reactive utilities (injectDark, injectMagicKeys, injectSpring…).",
   "license": "MIT",
+  "author": "zernonia",
+  "homepage": "https://uispace.dev",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/zernonia/uispace.git",
+    "directory": "packages/angular"
+  },
+  "bugs": "https://github.com/zernonia/uispace/issues",
+  "keywords": [
+    "uispace",
+    "angular",
+    "components",
+    "motion",
+    "utilities"
+  ],
   "type": "module",
   "sideEffects": false,
   "scripts": {
@@ -10,7 +25,7 @@
     "typecheck": "ngc -p tsconfig.json --noEmit"
   },
   "dependencies": {
-    "@uiverse/core": "workspace:*",
+    "@uispace/core": "workspace:*",
     "tslib": "^2.8.0"
   },
   "peerDependencies": {
@@ -28,11 +43,15 @@
   },
   "exports": {
     ".": {
-      "types": "./dist/types/uiverse-angular.d.ts",
-      "default": "./dist/fesm2022/uiverse-angular.mjs"
+      "types": "./dist/types/uispace-angular.d.ts",
+      "default": "./dist/fesm2022/uispace-angular.mjs"
     }
   },
   "files": [
-    "dist"
-  ]
+    "dist",
+    "README.md"
+  ],
+  "publishConfig": {
+    "access": "public"
+  }
 }

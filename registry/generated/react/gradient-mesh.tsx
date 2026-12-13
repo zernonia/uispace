@@ -2,7 +2,7 @@
 // Generated from registry/gradient-mesh/gradient-mesh.spec.mjs: edit the spec, then run `pnpm generate`.
 // Soft blobs of the theme colours drifting and folding together with fine grain; one follows the pointer.
 import { useEffect, useRef, useState, type ReactNode } from 'react'
-import { createGradientMesh } from '@uiverse/scenes/gradient-mesh'
+import { createGradientMesh } from '@uispace/scenes/gradient-mesh'
 
 export interface GradientMeshProps {
   colors?: string[]

@@ -1,12 +1,12 @@
 // Generated from registry/sand-dunes/sand-dunes.spec.mjs: edit the spec, then run `pnpm generate`.
 // Rolling dunes at golden hour with sand streaming off the crests as the camera glides over them; the pointer steers and holding lifts the wind.
-// Content: children of <uv-sand-dunes>
+// Content: children of <us-sand-dunes>
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { createSandDunes } from '@uiverse/scenes/sand-dunes'
+import { createSandDunes } from '@uispace/scenes/sand-dunes'
 
 @Component({
-  selector: 'uv-sand-dunes',
+  selector: 'us-sand-dunes',
   imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `

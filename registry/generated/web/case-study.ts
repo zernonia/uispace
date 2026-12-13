@@ -1,8 +1,8 @@
 // Generated from registry/case-study/case-study.spec.mjs: edit the spec, then run `pnpm generate`.
 // A customer story: the quote and who said it beside the results, as figures that count up when the section scrolls in.
-// <uv-case-study>: set `company`, `quote`, `author`, `byline`, `metrics`, `hue`, `link` as properties, listen for "read" (the event's detail).
-import { createCaseStudy, type CaseMetric } from '@uiverse/core/blocks/case-study'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-case-study>: set `company`, `quote`, `author`, `byline`, `metrics`, `hue`, `link` as properties, listen for "read" (the event's detail).
+import { createCaseStudy, type CaseMetric } from '@uispace/core/blocks/case-study'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 
 export class CaseStudyElement extends HTMLElement {
 
@@ -196,6 +196,6 @@ export class CaseStudyElement extends HTMLElement {
   }
 }
 
-export function defineCaseStudy(tag = 'uv-case-study') {
+export function defineCaseStudy(tag = 'us-case-study') {
   if (!customElements.get(tag)) customElements.define(tag, CaseStudyElement)
 }

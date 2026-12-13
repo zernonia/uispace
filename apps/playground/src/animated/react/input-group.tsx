@@ -8,7 +8,7 @@ export function Example() {
   return (
     <div className="demo-scene scene-field">
       <small className="scene-eyebrow">Your site address</small>
-      <InputGroup placeholder={'my-site'} onValueChange={(e) => log(`Address: ${e.value}`)} prefix={<span>https://</span>} suffix={<span>.uiverse.dev</span>} />
+      <InputGroup placeholder={'my-site'} onValueChange={(e) => log(`Address: ${e.value}`)} prefix={<span>https://</span>} suffix={<span>.uispace.dev</span>} />
       <p className="scene-hint">Lowercase letters, numbers and dashes. You can add your own domain later.</p>
     </div>
   )

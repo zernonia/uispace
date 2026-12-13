@@ -1,13 +1,13 @@
 import { Component } from '@angular/core'
-import { BannerAnnouncement } from './components/uiverse/banner-announcement'
-import { Navbar } from './components/uiverse/navbar'
-import { HeroCentered } from './components/uiverse/hero-centered'
-import { CtaCountdown } from './components/uiverse/cta-countdown'
-import { FeaturesShowcase } from './components/uiverse/features-showcase'
-import { FeaturesAlternating } from './components/uiverse/features-alternating'
-import { TestimonialsMarquee } from './components/uiverse/testimonials-marquee'
-import { FaqSearch } from './components/uiverse/faq-search'
-import { FooterColumns } from './components/uiverse/footer-columns'
+import { BannerAnnouncement } from './components/uispace/banner-announcement'
+import { Navbar } from './components/uispace/navbar'
+import { HeroCentered } from './components/uispace/hero-centered'
+import { CtaCountdown } from './components/uispace/cta-countdown'
+import { FeaturesShowcase } from './components/uispace/features-showcase'
+import { FeaturesAlternating } from './components/uispace/features-alternating'
+import { TestimonialsMarquee } from './components/uispace/testimonials-marquee'
+import { FaqSearch } from './components/uispace/faq-search'
+import { FooterColumns } from './components/uispace/footer-columns'
 import { details, faqs, footer, nav, screens, testimonials, themeStyle } from './content'
 
 // Product launch: Halo 2.0, a calendar app’s launch: warm and rounded, with a countdown, screens of the new app sliding in, the details in alternating rows, voices from the beta and searchable FAQs.
@@ -15,16 +15,16 @@ import { details, faqs, footer, nav, screens, testimonials, themeStyle } from '.
   selector: 'app-product-launch',
   imports: [BannerAnnouncement, Navbar, HeroCentered, CtaCountdown, FeaturesShowcase, FeaturesAlternating, TestimonialsMarquee, FaqSearch, FooterColumns],
   template: `
-    <main data-template="product-launch" data-uv-scheme="light" [attr.style]="themeStyle">
-      <div data-slot="template-section"><uv-banner-announcement [tag]="'Beta'" [text]="'12,000 people have tried Halo 2.0 early. Join the last beta cohort this week.'" [link]="'Join the beta'"></uv-banner-announcement></div>
-      <div data-slot="template-section"><uv-navbar [brand]="'Halo'" [links]="nav" [value]="'whats-new'" [cta]="'Get notified'"></uv-navbar></div>
-      <div data-slot="template-section"><uv-hero-centered [badge]="'Halo 2.0 · rebuilt from scratch'" [title]="'A calendar that protects your time'" [subtitle]="'Halo 2.0 moves meetings around your focus, finds times across time zones and hands you a three-line brief every morning.'" [primary]="'Get notified at launch'" [secondary]="'Watch the film'"></uv-hero-centered></div>
-      <div data-slot="template-section"><uv-cta-countdown [title]="'Halo 2.0 is almost here'" [subtitle]="'Free for everyone on Halo 1. We’ll email you the minute it’s live, and never again unless you ask.'" [until]="Date.now() + 3 * 864e5 + 5 * 36e5 + 17 * 6e4"></uv-cta-countdown></div>
-      <div data-slot="template-section"><uv-features-showcase [eyebrow]="'What’s new'" [title]="'Three things your calendar never did'" [subtitle]="'Pick one, or let it play.'" [items]="screens" [interval]="5000"></uv-features-showcase></div>
-      <div data-slot="template-section"><uv-features-alternating [heading]="'And it gets out of the way'" [items]="details"></uv-features-alternating></div>
-      <div data-slot="template-section"><uv-testimonials-marquee [title]="'From the beta'" [items]="testimonials"></uv-testimonials-marquee></div>
-      <div data-slot="template-section"><uv-faq-search [title]="'Questions about 2.0'" [subtitle]="'Search, or ask us on launch day.'" [items]="faqs"></uv-faq-search></div>
-      <div data-slot="template-section"><uv-footer-columns [brand]="'Halo'" [tagline]="'The calendar that protects your time.'" [columns]="footer" [legal]="'© 2026 Halo Calendar Co.'"></uv-footer-columns></div>
+    <main data-template="product-launch" data-us-scheme="light" [attr.style]="themeStyle">
+      <div data-slot="template-section"><us-banner-announcement [tag]="'Beta'" [text]="'12,000 people have tried Halo 2.0 early. Join the last beta cohort this week.'" [link]="'Join the beta'"></us-banner-announcement></div>
+      <div data-slot="template-section"><us-navbar [brand]="'Halo'" [links]="nav" [value]="'whats-new'" [cta]="'Get notified'"></us-navbar></div>
+      <div data-slot="template-section"><us-hero-centered [badge]="'Halo 2.0 · rebuilt from scratch'" [title]="'A calendar that protects your time'" [subtitle]="'Halo 2.0 moves meetings around your focus, finds times across time zones and hands you a three-line brief every morning.'" [primary]="'Get notified at launch'" [secondary]="'Watch the film'"></us-hero-centered></div>
+      <div data-slot="template-section"><us-cta-countdown [title]="'Halo 2.0 is almost here'" [subtitle]="'Free for everyone on Halo 1. We’ll email you the minute it’s live, and never again unless you ask.'" [until]="Date.now() + 3 * 864e5 + 5 * 36e5 + 17 * 6e4"></us-cta-countdown></div>
+      <div data-slot="template-section"><us-features-showcase [eyebrow]="'What’s new'" [title]="'Three things your calendar never did'" [subtitle]="'Pick one, or let it play.'" [items]="screens" [interval]="5000"></us-features-showcase></div>
+      <div data-slot="template-section"><us-features-alternating [heading]="'And it gets out of the way'" [items]="details"></us-features-alternating></div>
+      <div data-slot="template-section"><us-testimonials-marquee [title]="'From the beta'" [items]="testimonials"></us-testimonials-marquee></div>
+      <div data-slot="template-section"><us-faq-search [title]="'Questions about 2.0'" [subtitle]="'Search, or ask us on launch day.'" [items]="faqs"></us-faq-search></div>
+      <div data-slot="template-section"><us-footer-columns [brand]="'Halo'" [tagline]="'The calendar that protects your time.'" [columns]="footer" [legal]="'© 2026 Halo Calendar Co.'"></us-footer-columns></div>
     </main>
   `,
 })

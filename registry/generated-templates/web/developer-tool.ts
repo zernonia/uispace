@@ -1,13 +1,13 @@
-import { defineNavbar } from './components/uiverse/navbar'
-import { defineHeroTerminal } from './components/uiverse/hero-terminal'
-import { defineLogosMarquee } from './components/uiverse/logos-marquee'
-import { defineFeaturesSteps } from './components/uiverse/features-steps'
-import { defineBentoProduct } from './components/uiverse/bento-product'
-import { defineIntegrationsGrid } from './components/uiverse/integrations-grid'
-import { definePricingSlider } from './components/uiverse/pricing-slider'
-import { defineTestimonialsMarquee } from './components/uiverse/testimonials-marquee'
-import { defineCtaEmail } from './components/uiverse/cta-email'
-import { defineFooterColumns } from './components/uiverse/footer-columns'
+import { defineNavbar } from './components/uispace/navbar'
+import { defineHeroTerminal } from './components/uispace/hero-terminal'
+import { defineLogosMarquee } from './components/uispace/logos-marquee'
+import { defineFeaturesSteps } from './components/uispace/features-steps'
+import { defineBentoProduct } from './components/uispace/bento-product'
+import { defineIntegrationsGrid } from './components/uispace/integrations-grid'
+import { definePricingSlider } from './components/uispace/pricing-slider'
+import { defineTestimonialsMarquee } from './components/uispace/testimonials-marquee'
+import { defineCtaEmail } from './components/uispace/cta-email'
+import { defineFooterColumns } from './components/uispace/footer-columns'
 import { bento, footer, included, integrations, minutes, nav, steps, teams, testimonials, themeStyle } from './content'
 
 // Developer tool: Kiln, preview deployments for every pull request: a dark, lime-accented page with a terminal hero, three steps, a bento of build stats and a live CLI, integrations and usage pricing.
@@ -25,7 +25,7 @@ const section = (el: HTMLElement, scene?: HTMLElement, name?: string) => {
 export function mountDeveloperToolPage(root: HTMLElement) {
   const main = document.createElement('main')
   main.dataset.template = 'developer-tool'
-  main.dataset.uvScheme = 'dark'
+  main.dataset.usScheme = 'dark'
   main.dataset.templateLook = 'guides'
   main.setAttribute('style', themeStyle)
   defineNavbar()
@@ -38,49 +38,49 @@ export function mountDeveloperToolPage(root: HTMLElement) {
   defineTestimonialsMarquee()
   defineCtaEmail()
   defineFooterColumns()
-  const b0 = document.createElement('uv-navbar')
+  const b0 = document.createElement('us-navbar')
   Object.assign(b0, { brand: 'kiln' })
   Object.assign(b0, { links: nav })
   Object.assign(b0, { value: 'docs' })
   Object.assign(b0, { cta: 'Deploy a preview' })
-  const b1 = document.createElement('uv-hero-terminal')
+  const b1 = document.createElement('us-hero-terminal')
   Object.assign(b1, { badge: 'v2 · database branching is here' })
   Object.assign(b1, { title: 'A preview for every pull request, in 400ms' })
   Object.assign(b1, { subtitle: 'Kiln boots your branch with its own URL, its own database and real seed data, then tears it down when you merge.' })
   Object.assign(b1, { command: 'npx kiln init' })
   Object.assign(b1, { primary: 'Read the quickstart' })
-  const b2 = document.createElement('uv-logos-marquee')
+  const b2 = document.createElement('us-logos-marquee')
   Object.assign(b2, { heading: 'Shipping previews at' })
   Object.assign(b2, { logos: teams })
-  const b3 = document.createElement('uv-features-steps')
+  const b3 = document.createElement('us-features-steps')
   Object.assign(b3, { title: 'Three commands. Then you forget it exists.' })
   Object.assign(b3, { subtitle: 'No YAML, no dashboards to babysit.' })
   Object.assign(b3, { items: steps })
-  const b4 = document.createElement('uv-bento-product')
+  const b4 = document.createElement('us-bento-product')
   Object.assign(b4, { eyebrow: 'Under the hood' })
   Object.assign(b4, { title: 'Fast because it remembers' })
   Object.assign(b4, { cards: bento })
   Object.assign(b4, { subtitle: 'Every build warms the cache for the next one.' })
-  const b5 = document.createElement('uv-integrations-grid')
+  const b5 = document.createElement('us-integrations-grid')
   Object.assign(b5, { title: 'Plugs into the stack you have' })
   Object.assign(b5, { subtitle: 'Git hosts, databases, issue trackers and the tools that test it all.' })
   Object.assign(b5, { items: integrations })
-  const b6 = document.createElement('uv-pricing-slider')
+  const b6 = document.createElement('us-pricing-slider')
   Object.assign(b6, { title: 'Pay for build minutes, nothing else' })
   Object.assign(b6, { subtitle: 'Previews, seats and database branches are unlimited on every plan.' })
   Object.assign(b6, { unit: 'build minutes a month' })
   Object.assign(b6, { stops: minutes })
   Object.assign(b6, { index: 2 })
   Object.assign(b6, { features: included })
-  const b7 = document.createElement('uv-testimonials-marquee')
+  const b7 = document.createElement('us-testimonials-marquee')
   Object.assign(b7, { title: 'Reviewers click links now' })
   Object.assign(b7, { items: testimonials })
-  const b8 = document.createElement('uv-cta-email')
+  const b8 = document.createElement('us-cta-email')
   Object.assign(b8, { title: 'Get the changelog, monthly' })
   Object.assign(b8, { subtitle: 'What shipped, what broke and what we learned. No marketing.' })
   Object.assign(b8, { placeholder: 'you@company.dev' })
   Object.assign(b8, { button: 'Subscribe' })
-  const b9 = document.createElement('uv-footer-columns')
+  const b9 = document.createElement('us-footer-columns')
   Object.assign(b9, { brand: 'kiln' })
   Object.assign(b9, { tagline: 'Preview deployments for every pull request.' })
   Object.assign(b9, { columns: footer })

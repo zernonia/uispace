@@ -1,8 +1,8 @@
 // Generated from registry/sales-leaderboard/sales-leaderboard.spec.mjs: edit the spec, then run `pnpm generate`.
 // A sales leaderboard: reps ranked, a bar chart and the total; switch the period to re-rank.
-// <uv-sales-leaderboard>: set `heading`, `subheading`, `reps`, `periods`, `period`, `currency` as properties, listen for "periodchange" (the event's detail).
-import { createSalesLeaderboard, type Rep } from '@uiverse/core/blocks/sales-leaderboard'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-sales-leaderboard>: set `heading`, `subheading`, `reps`, `periods`, `period`, `currency` as properties, listen for "periodchange" (the event's detail).
+import { createSalesLeaderboard, type Rep } from '@uispace/core/blocks/sales-leaderboard'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 import { defineNumberTicker } from './number-ticker'
 import { definePillTabs } from './pill-tabs'
 import { defineBarChart } from './bar-chart'
@@ -103,11 +103,11 @@ export class SalesLeaderboardElement extends HTMLElement {
     n9.append(n10)
     n8.append(n9)
     const n11 = document.createElement('b')
-    const n12 = document.createElement('uv-number-ticker') as any
+    const n12 = document.createElement('us-number-ticker') as any
     n11.append(n12)
     n8.append(n11)
     n7.append(n8)
-    const n13 = document.createElement('uv-pill-tabs') as any
+    const n13 = document.createElement('us-pill-tabs') as any
     n13.addEventListener('change', (ev: Event) => { const $event = (ev as CustomEvent).detail; controller.pick($event.item.id) })
     n7.append(n13)
     n0.append(n7)
@@ -171,7 +171,7 @@ export class SalesLeaderboardElement extends HTMLElement {
     n30.append(n31)
     n29.append(n30)
     n28.append(n29)
-    const n32 = document.createElement('uv-bar-chart') as any
+    const n32 = document.createElement('us-bar-chart') as any
     n28.append(n32)
     n14.append(n28)
     n0.append(n14)
@@ -199,6 +199,6 @@ export class SalesLeaderboardElement extends HTMLElement {
   }
 }
 
-export function defineSalesLeaderboard(tag = 'uv-sales-leaderboard') {
+export function defineSalesLeaderboard(tag = 'us-sales-leaderboard') {
   if (!customElements.get(tag)) customElements.define(tag, SalesLeaderboardElement)
 }

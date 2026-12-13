@@ -1,8 +1,8 @@
 // Generated from registry/quake-watch/quake-watch.spec.mjs: edit the spec, then run `pnpm generate`.
 // A heatmap of where earthquakes cluster, on a globe, with a magnitude filter that thins the heat and the strongest of them listed beside it.
-// <uv-quake-watch>: set `heading`, `subheading`, `points`, `label`, `thresholds`, `minimum` as properties, listen for "filter" (the event's detail).
-import { createQuakeWatch, type MapPoint } from '@uiverse/core/blocks/quake-watch'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-quake-watch>: set `heading`, `subheading`, `points`, `label`, `thresholds`, `minimum` as properties, listen for "filter" (the event's detail).
+import { createQuakeWatch, type MapPoint } from '@uispace/core/blocks/quake-watch'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 import { defineToggleGroup } from './toggle-group'
 import { defineHeatmapMap } from './heatmap-map'
 import { defineBarList } from './bar-list'
@@ -97,7 +97,7 @@ export class QuakeWatchElement extends HTMLElement {
     n0.append(n1)
     const n7 = document.createElement('div')
     n7.setAttribute('data-slot', "quake-watch-bar")
-    const n8 = document.createElement('uv-toggle-group') as any
+    const n8 = document.createElement('us-toggle-group') as any
     n8.addEventListener('valuechange', (ev: Event) => { const $event = (ev as CustomEvent).detail; controller.filter($event.value) })
     n7.append(n8)
     const n9 = document.createElement('small')
@@ -117,7 +117,7 @@ export class QuakeWatchElement extends HTMLElement {
     n14.append(n15)
     n13.append(n14)
     n12.append(n13)
-    const n16 = document.createElement('uv-heatmap-map') as any
+    const n16 = document.createElement('us-heatmap-map') as any
     n12.append(n16)
     n11.append(n12)
     const n17 = document.createElement('article')
@@ -141,7 +141,7 @@ export class QuakeWatchElement extends HTMLElement {
       } }
     }, undefined)
     n17.append(n21)
-    const n24 = document.createElement('uv-bar-list') as any
+    const n24 = document.createElement('us-bar-list') as any
     n24.valueLabel = "Magnitude"
     n17.append(n24)
     n11.append(n17)
@@ -175,6 +175,6 @@ export class QuakeWatchElement extends HTMLElement {
   }
 }
 
-export function defineQuakeWatch(tag = 'uv-quake-watch') {
+export function defineQuakeWatch(tag = 'us-quake-watch') {
   if (!customElements.get(tag)) customElements.define(tag, QuakeWatchElement)
 }

@@ -2,7 +2,7 @@
 // An event ticket with a perforated stub that tears off and swings away, a scannable-looking pattern from its code and a gentle tilt under the pointer.
 import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
 import type { JSX } from '@solidjs/web'
-import { createEventTicket } from '@uiverse/core/event-ticket'
+import { createEventTicket } from '@uispace/core/event-ticket'
 
 export interface EventTicketProps {
   event: string

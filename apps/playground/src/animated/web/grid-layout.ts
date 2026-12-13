@@ -5,7 +5,7 @@ import { gridTiles } from '../items'
 export function mount(root: HTMLElement) {
   defineGridLayout()
 
-  const el = document.createElement('uv-grid-layout') as GridLayoutElement
+  const el = document.createElement('us-grid-layout') as GridLayoutElement
   const apply = () => {
     el.items = gridTiles
     el.cols = 6

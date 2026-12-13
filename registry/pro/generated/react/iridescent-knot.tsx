@@ -2,7 +2,7 @@
 // Generated from registry/pro/iridescent-knot/iridescent-knot.spec.mjs: edit the spec, then run `pnpm generate`.
 // A torus knot in thin-film colours, like oil on chrome; the pointer tilts it and holding winds it up.
 import { useEffect, useRef, useState, type ReactNode } from 'react'
-import { createIridescentKnot } from '@uiverse/pro/iridescent-knot'
+import { createIridescentKnot } from '@uispace/pro/iridescent-knot'
 
 export interface IridescentKnotProps {
   colors?: string[]

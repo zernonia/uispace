@@ -1,8 +1,8 @@
 // Generated from registry/pill-tabs/pill-tabs.spec.mjs: edit the spec, then run `pnpm generate`.
 // Tabs with a raised pill that springs to the chosen one, and a faint pill that follows the pointer.
-// <uv-pill-tabs>: set `items`, `value` as properties, listen for "change" (the event's detail).
-import { createPillTabs, type PillTab } from '@uiverse/core/pill-tabs'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-pill-tabs>: set `items`, `value` as properties, listen for "change" (the event's detail).
+import { createPillTabs, type PillTab } from '@uispace/core/pill-tabs'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 
 export class PillTabsElement extends HTMLElement {
 
@@ -84,6 +84,6 @@ export class PillTabsElement extends HTMLElement {
   }
 }
 
-export function definePillTabs(tag = 'uv-pill-tabs') {
+export function definePillTabs(tag = 'us-pill-tabs') {
   if (!customElements.get(tag)) customElements.define(tag, PillTabsElement)
 }

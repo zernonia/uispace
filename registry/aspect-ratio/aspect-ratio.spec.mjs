@@ -4,7 +4,7 @@ export default defineComponent({
   name: 'AspectRatio',
   slug: 'aspect-ratio',
   description: 'Keeps its content at a ratio (16 / 9 by default) at any width.',
-  controller: { create: 'createAspectRatio', from: '@uiverse/core/aspect-ratio', types: [] },
+  controller: { create: 'createAspectRatio', from: '@uispace/core/aspect-ratio', types: [] },
   props: [{ name: 'ratio', type: 'number', sync: 'setRatio', optional: true }],
   events: [],
   slots: [{ name: 'default' }],

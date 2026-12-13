@@ -1,8 +1,8 @@
 // Generated from registry/event-ticket/event-ticket.spec.mjs: edit the spec, then run `pnpm generate`.
 // An event ticket with a perforated stub that tears off and swings away, a scannable-looking pattern from its code and a gentle tilt under the pointer.
-// <uv-event-ticket>: set `event`, `date`, `venue`, `seat`, `holder`, `code`, `hue` as properties, listen for "tear" (the event's detail).
-import { createEventTicket } from '@uiverse/core/event-ticket'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-event-ticket>: set `event`, `date`, `venue`, `seat`, `holder`, `code`, `hue` as properties, listen for "tear" (the event's detail).
+import { createEventTicket } from '@uispace/core/event-ticket'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 
 export class EventTicketElement extends HTMLElement {
 
@@ -205,6 +205,6 @@ export class EventTicketElement extends HTMLElement {
   }
 }
 
-export function defineEventTicket(tag = 'uv-event-ticket') {
+export function defineEventTicket(tag = 'us-event-ticket') {
   if (!customElements.get(tag)) customElements.define(tag, EventTicketElement)
 }

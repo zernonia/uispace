@@ -6,7 +6,7 @@ import { revenueStreams, revenueRanges } from '../items'
 export function mount(root: HTMLElement) {
   defineDashboardRevenue()
 
-  const el = document.createElement('uv-dashboard-revenue') as DashboardRevenueElement
+  const el = document.createElement('us-dashboard-revenue') as DashboardRevenueElement
   const apply = () => {
     el.heading = 'Revenue'
     el.series = revenueStreams

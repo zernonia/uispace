@@ -134,7 +134,7 @@ export default {
     v('destructive', 'Destructive', '`variant="destructive"`.', { state: { variant: "'destructive'" }, controls: [], content: '<span>Overdue</span>' }),
   ],
   breadcrumb: [v('two', 'Two levels', 'Short trails need no collapsing.', { props: { items: 'crumbs.slice(3)' } })],
-  clipboard: [v('url', 'A link', 'Any text: here, a URL to share.', { props: { value: "'https://uiverse.zernonia.workers.dev'" } })],
+  clipboard: [v('url', 'A link', 'Any text: here, a URL to share.', { props: { value: "'https://uispace.dev'" } })],
   'data-table': [
     v('two-columns', 'Fewer columns', 'Columns are whatever you pass.', { props: { columns: 'tableColumns.slice(0, 2)' } }),
     v('three-rows', 'Fewer rows', 'Three rows.', { props: { rows: 'tableRows.slice(0, 3)' } }),
@@ -243,7 +243,7 @@ export default {
   // ---------------------------------------------------------------- Maps
   'choropleth-map': [
     v('natural', 'Natural Earth, three steps', '`projection` and `steps`: rounder edges and coarser bands.', { scene: head('Life expectancy at birth', '73.4 years', 'Three bands', 'scene-map'), props: { projection: "'natural-earth'", steps: '3' } }),
-    v('tint', 'Another colour', '`tint` takes any CSS colour; the shades are made from it.', { scene: head('Life expectancy at birth', '73.4 years', 'Tinted', 'scene-map'), props: { tint: "'var(--uv-chart-5)'" } }),
+    v('tint', 'Another colour', '`tint` takes any CSS colour; the shades are made from it.', { scene: head('Life expectancy at birth', '73.4 years', 'Tinted', 'scene-map'), props: { tint: "'var(--us-chart-5)'" } }),
   ],
   'flow-map': [v('mercator', 'Mercator', 'The same flows on a Mercator projection.', { props: { projection: "'mercator'" } })],
   'globe-map': [

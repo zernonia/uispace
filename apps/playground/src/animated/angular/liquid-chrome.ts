@@ -6,7 +6,7 @@ import { LiquidChrome } from '@registry-pro/angular/liquid-chrome'
   selector: 'demo-liquid-chrome',
   imports: [LiquidChrome],
   template: `
-    <uv-liquid-chrome><strong class="pro-label">Press the metal</strong></uv-liquid-chrome>
+    <us-liquid-chrome><strong class="pro-label">Press the metal</strong></us-liquid-chrome>
   `,
 })
 export class Example {

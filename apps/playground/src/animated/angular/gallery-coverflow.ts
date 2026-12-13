@@ -8,7 +8,7 @@ import { galleryItems } from '../items'
   selector: 'demo-gallery-coverflow',
   imports: [GalleryCoverflow],
   template: `
-    <uv-gallery-coverflow [heading]="'Field notes'" [subheading]="'A year of photographs, one place at a time.'" [items]="galleryItems" (change)="onChange($event)"></uv-gallery-coverflow>
+    <us-gallery-coverflow [heading]="'Field notes'" [subheading]="'A year of photographs, one place at a time.'" [items]="galleryItems" (change)="onChange($event)"></us-gallery-coverflow>
   `,
 })
 export class Example {

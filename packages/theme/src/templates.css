@@ -1,6 +1,6 @@
 /* Whole pages (the templates): the page carries its brand's look on <main data-template>, with
    optional hairline layout guides between sections and an app layout with a sidebar. */
-@layer uiverse {
+@layer uispace {
   [data-template] {
     display: block;
     min-height: 100%;
@@ -152,7 +152,7 @@
 /* A section on a Pro scene: the scene fills the section behind the block, the block goes
    see-through over it, and the scene still gets the pointer everywhere the block has nothing to
    press. The section's foot fades into the page. */
-@layer uiverse {
+@layer uispace {
   [data-template] [data-slot="template-section"][data-backdrop] {
     position: relative;
     isolation: isolate;

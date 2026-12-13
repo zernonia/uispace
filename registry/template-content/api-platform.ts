@@ -1,7 +1,7 @@
 // Relay: one API for every messaging channel. Replace the brand, the copy and the numbers.
-import type { MegaMenu } from '@uiverse/core/blocks/navbar-mega'
-import type { ListFeature } from '@uiverse/core/blocks/features-list'
-import type { StatusComponent, Incident, DayState } from '@uiverse/core/blocks/status-page'
+import type { MegaMenu } from '@uispace/core/blocks/navbar-mega'
+import type { ListFeature } from '@uispace/core/blocks/features-list'
+import type { StatusComponent, Incident, DayState } from '@uispace/core/blocks/status-page'
 
 export const menus: MegaMenu[] = [
   { id: 'products', label: 'Products', items: [

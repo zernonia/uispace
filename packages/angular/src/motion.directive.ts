@@ -1,7 +1,7 @@
 // Angular adapter: a standalone [uiMotion] directive. Exit uses Angular's native
 // (animate.leave), which keeps the node until animationComplete() is called. No behaviour.
 import { Directive, ElementRef, effect, inject, input, type AnimationCallbackEvent, type OnDestroy } from '@angular/core'
-import { createMotion, type MotionController, type MotionProps } from '@uiverse/core/motion'
+import { createMotion, type MotionController, type MotionProps } from '@uispace/core/motion'
 
 @Directive({
   selector: '[uiMotion]',

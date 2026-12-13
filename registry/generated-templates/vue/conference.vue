@@ -1,21 +1,21 @@
 <script setup lang="ts">
 // Conference: ShaderConf, two days about graphics on the web: a tunnel of neon rings, a countdown, the schedule, flip-card speakers, tickets, searchable FAQs and a sign-off over ribbons of light.
-import NavbarMega from './components/uiverse/navbar-mega.vue'
-import HeroCentered from './components/uiverse/hero-centered.vue'
-import CtaCountdown from './components/uiverse/cta-countdown.vue'
-import EventsList from './components/uiverse/events-list.vue'
-import TeamMembers from './components/uiverse/team-members.vue'
-import PricingToggle from './components/uiverse/pricing-toggle.vue'
-import FaqSearch from './components/uiverse/faq-search.vue'
-import CtaBanner from './components/uiverse/cta-banner.vue'
-import FooterColumns from './components/uiverse/footer-columns.vue'
-import NeonRings from './components/uiverse-pro/neon-rings.vue'
-import LightRibbons from './components/uiverse-pro/light-ribbons.vue'
+import NavbarMega from './components/uispace/navbar-mega.vue'
+import HeroCentered from './components/uispace/hero-centered.vue'
+import CtaCountdown from './components/uispace/cta-countdown.vue'
+import EventsList from './components/uispace/events-list.vue'
+import TeamMembers from './components/uispace/team-members.vue'
+import PricingToggle from './components/uispace/pricing-toggle.vue'
+import FaqSearch from './components/uispace/faq-search.vue'
+import CtaBanner from './components/uispace/cta-banner.vue'
+import FooterColumns from './components/uispace/footer-columns.vue'
+import NeonRings from './components/uispace-pro/neon-rings.vue'
+import LightRibbons from './components/uispace-pro/light-ribbons.vue'
 import { faqs, footer, menus, schedule, speakers, tickets, theme } from './content'
 </script>
 
 <template>
-  <main data-template="conference" data-uv-scheme="dark" :style="theme">
+  <main data-template="conference" data-us-scheme="dark" :style="theme">
     <div data-slot="template-section"><NavbarMega :brand="'ShaderConf'" :menus="menus" :links="['Sponsors', '2026']" :cta="'Get a ticket'" /></div>
     <div data-slot="template-section" data-backdrop="neon-rings">
       <NeonRings />

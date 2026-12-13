@@ -3,10 +3,10 @@
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { createFooterNewsletter, type FooterColumn } from '@uiverse/core/blocks/footer-newsletter'
+import { createFooterNewsletter, type FooterColumn } from '@uispace/core/blocks/footer-newsletter'
 
 @Component({
-  selector: 'uv-footer-newsletter',
+  selector: 'us-footer-newsletter',
   imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `

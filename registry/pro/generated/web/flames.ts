@@ -1,8 +1,8 @@
 // Generated from registry/pro/flames/flames.spec.mjs: edit the spec, then run `pnpm generate`.
 // A fire licking up from the bottom edge to a white-hot core; it leans toward the pointer, holding stokes it.
-// <uv-flames>: set `colors`, `speed` as properties, listen for  (the event's detail); children fill the content.
-import { createFlames } from '@uiverse/pro/flames'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-flames>: set `colors`, `speed` as properties, listen for  (the event's detail); children fill the content.
+import { createFlames } from '@uispace/pro/flames'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 
 export class FlamesElement extends HTMLElement {
 
@@ -73,6 +73,6 @@ export class FlamesElement extends HTMLElement {
   }
 }
 
-export function defineFlames(tag = 'uv-flames') {
+export function defineFlames(tag = 'us-flames') {
   if (!customElements.get(tag)) customElements.define(tag, FlamesElement)
 }

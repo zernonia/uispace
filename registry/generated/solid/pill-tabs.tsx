@@ -2,7 +2,7 @@
 // Tabs with a raised pill that springs to the chosen one, and a faint pill that follows the pointer.
 import { createEffect, createSignal, For, onSettled } from 'solid-js'
 import type { JSX } from '@solidjs/web'
-import { createPillTabs, type PillTab } from '@uiverse/core/pill-tabs'
+import { createPillTabs, type PillTab } from '@uispace/core/pill-tabs'
 
 export interface PillTabsProps {
   items: PillTab[]

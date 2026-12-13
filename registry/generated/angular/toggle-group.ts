@@ -3,10 +3,10 @@
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { createToggleGroup, type ToggleOption } from '@uiverse/core/toggle-group'
+import { createToggleGroup, type ToggleOption } from '@uispace/core/toggle-group'
 
 @Component({
-  selector: 'uv-toggle-group',
+  selector: 'us-toggle-group',
   imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `

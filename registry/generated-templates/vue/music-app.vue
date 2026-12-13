@@ -1,20 +1,20 @@
 <script setup lang="ts">
 // Music app: Wavelength, music that adapts to what you are doing: a hot-pink night page whose app hero sits on a pulsing sound sphere, with live sessions, reviews, one plan and a download over a rolling sea of points.
-import Navbar from './components/uiverse/navbar.vue'
-import HeroApp from './components/uiverse/hero-app.vue'
-import FeaturesList from './components/uiverse/features-list.vue'
-import PodcastEpisodes from './components/uiverse/podcast-episodes.vue'
-import ReviewsSummary from './components/uiverse/reviews-summary.vue'
-import PricingSingle from './components/uiverse/pricing-single.vue'
-import CtaDownload from './components/uiverse/cta-download.vue'
-import FooterNewsletter from './components/uiverse/footer-newsletter.vue'
-import SoundSphere from './components/uiverse-pro/sound-sphere.vue'
-import PointWave from './components/uiverse-pro/point-wave.vue'
+import Navbar from './components/uispace/navbar.vue'
+import HeroApp from './components/uispace/hero-app.vue'
+import FeaturesList from './components/uispace/features-list.vue'
+import PodcastEpisodes from './components/uispace/podcast-episodes.vue'
+import ReviewsSummary from './components/uispace/reviews-summary.vue'
+import PricingSingle from './components/uispace/pricing-single.vue'
+import CtaDownload from './components/uispace/cta-download.vue'
+import FooterNewsletter from './components/uispace/footer-newsletter.vue'
+import SoundSphere from './components/uispace-pro/sound-sphere.vue'
+import PointWave from './components/uispace-pro/point-wave.vue'
 import { features, footer, platforms, reviews, screens, sessions, theme } from './content'
 </script>
 
 <template>
-  <main data-template="music-app" data-uv-scheme="dark" :style="theme">
+  <main data-template="music-app" data-us-scheme="dark" :style="theme">
     <div data-slot="template-section"><Navbar :brand="'Wavelength'" :links="[{ id: 'listen', label: 'Listen' }, { id: 'sessions', label: 'Sessions' }, { id: 'pricing', label: 'Pricing' }]" :value="'listen'" :cta="'Get the app'" /></div>
     <div data-slot="template-section" data-backdrop="sound-sphere">
       <SoundSphere :speed="0.8" />

@@ -2,7 +2,7 @@
 // Generated from registry/features-bento/features-bento.spec.mjs: edit the spec, then run `pnpm generate`.
 // A bento grid of feature tiles in different sizes that rise in one after another as the section comes into view.
 import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties } from 'react'
-import { createFeaturesBento, type BentoTile } from '@uiverse/core/blocks/features-bento'
+import { createFeaturesBento, type BentoTile } from '@uispace/core/blocks/features-bento'
 
 export interface FeaturesBentoProps {
   title: string

@@ -20,7 +20,7 @@ import { bento, faqs, footer, labs, menus, plans, platforms, steps, versus, voic
 export function Example() {
   return (
     <div data-slot="template-page">
-      <main data-template="ai-agent" data-uv-scheme="dark" style={theme as CSSProperties}>
+      <main data-template="ai-agent" data-us-scheme="dark" style={theme as CSSProperties}>
         <div data-slot="template-section"><NavbarMega brand={'Lumen'} menus={menus} links={['Pricing', 'Research']} cta={'Try Lumen'} /></div>
         <div data-slot="template-section" data-backdrop="galaxy">
           <Galaxy speed={0.5} />

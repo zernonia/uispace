@@ -7,7 +7,7 @@ import { statCards } from '../items'
   selector: 'demo-stats-cards',
   imports: [StatsCards],
   template: `
-    <uv-stats-cards [items]="statCards"></uv-stats-cards>
+    <us-stats-cards [items]="statCards"></us-stats-cards>
   `,
 })
 export class Example {

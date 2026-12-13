@@ -6,7 +6,7 @@ import { RainGlass } from '@registry-pro/angular/rain-glass'
   selector: 'demo-rain-glass',
   imports: [RainGlass],
   template: `
-    <uv-rain-glass><strong class="pro-label">Wipe the glass</strong></uv-rain-glass>
+    <us-rain-glass><strong class="pro-label">Wipe the glass</strong></us-rain-glass>
   `,
 })
 export class Example {

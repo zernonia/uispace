@@ -4,7 +4,7 @@ export default defineComponent({
   name: 'Badge',
   slug: 'badge',
   description: 'A small label for status, counts and tags.',
-  controller: { create: 'createBadge', from: '@uiverse/core/badge', types: ['BadgeVariant'] },
+  controller: { create: 'createBadge', from: '@uispace/core/badge', types: ['BadgeVariant'] },
   props: [{ name: 'variant', type: 'BadgeVariant', sync: 'setVariant', optional: true }],
   events: [],
   slots: [{ name: 'default' }],

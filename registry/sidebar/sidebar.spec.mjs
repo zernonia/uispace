@@ -4,7 +4,7 @@ export default defineComponent({
   name: 'Sidebar',
   slug: 'sidebar',
   description: 'App navigation in labelled groups, with nested items that unfold, an active pill that glides to the current page, and a collapse to icons.',
-  controller: { create: 'createSidebar', from: '@uiverse/core/sidebar', types: ['SidebarGroup'] },
+  controller: { create: 'createSidebar', from: '@uispace/core/sidebar', types: ['SidebarGroup'] },
   props: [
     { name: 'groups', type: 'SidebarGroup[]', sync: 'setGroups' },
     // The current page's id.

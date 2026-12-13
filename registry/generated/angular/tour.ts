@@ -1,12 +1,12 @@
 // Generated from registry/tour/tour.spec.mjs: edit the spec, then run `pnpm generate`.
 // A guided walk through an interface: a spotlight glides from target to target with a card explaining each.
-// Content: children of <uv-tour>
+// Content: children of <us-tour>
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { createTour, type TourStep } from '@uiverse/core/tour'
+import { createTour, type TourStep } from '@uispace/core/tour'
 
 @Component({
-  selector: 'uv-tour',
+  selector: 'us-tour',
   imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `

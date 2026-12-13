@@ -14,7 +14,7 @@
 </script>
 
 <div data-slot="template-page">
-  <main data-template="coastal-hotel" data-uv-scheme="dark" style={themeStyle}>
+  <main data-template="coastal-hotel" data-us-scheme="dark" style={themeStyle}>
     <div data-slot="template-section"><Navbar brand={'Beacon House'} links={nav} value={'rooms'} cta={'Book a stay'} /></div>
     <div data-slot="template-section" data-backdrop="lighthouse">
       <Lighthouse speed={0.5} />

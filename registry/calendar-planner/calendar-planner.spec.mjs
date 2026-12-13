@@ -8,7 +8,7 @@ export default defineComponent({
   slug: 'calendar-planner',
   block: 'Productivity',
   description: 'A planner: a week calendar beside the day’s agenda; picking a day shows its events.',
-  controller: { create: 'createCalendarPlanner', from: '@uiverse/core/blocks/calendar-planner', types: ['AgendaEvent'] },
+  controller: { create: 'createCalendarPlanner', from: '@uispace/core/blocks/calendar-planner', types: ['AgendaEvent'] },
   props: [
     { name: 'heading', type: 'string', sync: 'setHeading', optional: true },
     { name: 'subheading', type: 'string', sync: 'setSubheading', optional: true },

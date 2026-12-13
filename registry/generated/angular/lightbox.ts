@@ -3,10 +3,10 @@
 
 import { afterNextRender, ChangeDetectorRef, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { createLightbox, type LightboxItem } from '@uiverse/core/lightbox'
+import { createLightbox, type LightboxItem } from '@uispace/core/lightbox'
 
 @Component({
-  selector: 'uv-lightbox',
+  selector: 'us-lightbox',
   imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `

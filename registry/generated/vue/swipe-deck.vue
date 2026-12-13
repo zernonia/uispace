@@ -2,7 +2,7 @@
 // Generated from registry/swipe-deck/swipe-deck.spec.mjs: edit the spec, then run `pnpm generate`.
 // A stack of cards you throw left or right; the stack behind follows your drag and undo flies a card back in.
 import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
-import { createSwipeDeck, type SwipeDeckItem, type SwipeDeckSwipe } from '@uiverse/core/swipe-deck'
+import { createSwipeDeck, type SwipeDeckItem, type SwipeDeckSwipe } from '@uispace/core/swipe-deck'
 
 const props = defineProps<{ items: SwipeDeckItem[] }>()
 const emit = defineEmits<{ swipe: [event: SwipeDeckSwipe]; undo: [event: SwipeDeckSwipe] }>()

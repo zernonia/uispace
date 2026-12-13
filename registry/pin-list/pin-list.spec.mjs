@@ -4,7 +4,7 @@ export default defineComponent({
   name: 'PinList',
   slug: 'pin-list',
   description: 'Pin an item and it flies up into the pinned group (unpin sends it back), with the rest making room.',
-  controller: { create: 'createPinList', from: '@uiverse/core/pin-list', types: ['PinItem'] },
+  controller: { create: 'createPinList', from: '@uispace/core/pin-list', types: ['PinItem'] },
   props: [{ name: 'items', type: 'PinItem[]', sync: 'setItems' }],
   events: [{ name: 'pinChange', type: '{ item: PinItem; pinned: boolean }', option: 'onPinChange' }],
   slots: [],

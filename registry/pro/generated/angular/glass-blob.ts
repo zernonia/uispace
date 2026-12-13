@@ -1,12 +1,12 @@
 // Generated from registry/pro/glass-blob/glass-blob.spec.mjs: edit the spec, then run `pnpm generate`.
 // A liquid glass blob in iridescent colours; it swells toward the pointer and churns while held.
-// Content: children of <uv-glass-blob>
+// Content: children of <us-glass-blob>
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { createGlassBlob } from '@uiverse/pro/glass-blob'
+import { createGlassBlob } from '@uispace/pro/glass-blob'
 
 @Component({
-  selector: 'uv-glass-blob',
+  selector: 'us-glass-blob',
   imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `

@@ -7,7 +7,7 @@ import { useLog } from '../../components/angular/log'
   selector: 'demo-pricing-dial',
   imports: [PricingDial],
   template: `
-    <uv-pricing-dial [heading]="'Pay for the seats you use'" [subheading]="'Turn the dial.'" [perSeat]="12" (change)="onChange($event)"></uv-pricing-dial>
+    <us-pricing-dial [heading]="'Pay for the seats you use'" [subheading]="'Turn the dial.'" [perSeat]="12" (change)="onChange($event)"></us-pricing-dial>
   `,
 })
 export class Example {

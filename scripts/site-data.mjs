@@ -2,7 +2,7 @@
 // - changelog.json, from Git: one entry per day, with that day's commits as notes (sorted into
 //   New, Improved and Fixed) and the components whose specs first appeared that day;
 // - springs.json, the theme's spring curves and durations, for the Themes page;
-// - skill.json, the agent skill's text (skills/uiverse/SKILL.md), for the Agent skill page.
+// - skill.json, the agent skill's text (skills/uispace/SKILL.md), for the Agent skill page.
 // Run `pnpm site-data` after committing.
 import { execFileSync } from 'node:child_process'
 import { writeFileSync, existsSync, readFileSync } from 'node:fs'
@@ -12,7 +12,7 @@ import { fileURLToPath } from 'node:url'
 const root = join(dirname(fileURLToPath(import.meta.url)), '..')
 const git = (...args) => execFileSync('git', args, { cwd: root, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 })
 
-// Commits that say nothing to someone using uiverse.
+// Commits that say nothing to someone using uispace.
 const SKIP = [/^test:/i, /^remove scratch/i, /github actions|\bCI\b/i, /^wip\b/i, /^merge /i, /^chore/i]
 // Commits only about the site's own plumbing or Pro stay, marked, so the page can leave Pro out.
 const kindOf = (s) => (/^(fix|fixes)\b|\bfix(es|ed)?\b/i.test(s) && !/^add\b/i.test(s) ? 'fixed' : /^(add|open|launch|new)\b|\b\d+ (new|more)\b/i.test(s) ? 'new' : 'improved')
@@ -55,11 +55,11 @@ console.log(`changelog: ${out.length} days, ${out.reduce((n, d) => n + d.notes.l
 const tokens = readFileSync(join(root, 'packages/theme/src/tokens.css'), 'utf8')
 const springs = ['snappy', 'bouncy', 'gentle'].map((name) => ({
   name,
-  stops: tokens.match(new RegExp(`--uv-spring-${name}: linear\\(([^)]*)\\)`))[1].split(',').map(Number),
-  ms: Number(tokens.match(new RegExp(`--uv-spring-${name}-duration: (\\d+)ms`))[1]),
+  stops: tokens.match(new RegExp(`--us-spring-${name}: linear\\(([^)]*)\\)`))[1].split(',').map(Number),
+  ms: Number(tokens.match(new RegExp(`--us-spring-${name}-duration: (\\d+)ms`))[1]),
 }))
 writeFileSync(join(root, 'apps/site/data/springs.json'), JSON.stringify(springs) + '\n')
 console.log(`springs: ${springs.map((s) => `${s.name} ${s.ms}ms`).join(', ')}`)
 
-writeFileSync(join(root, 'apps/site/data/skill.json'), JSON.stringify({ text: readFileSync(join(root, 'skills/uiverse/SKILL.md'), 'utf8') }) + '\n')
-console.log('skill: skills/uiverse/SKILL.md')
+writeFileSync(join(root, 'apps/site/data/skill.json'), JSON.stringify({ text: readFileSync(join(root, 'skills/uispace/SKILL.md'), 'utf8') }) + '\n')
+console.log('skill: skills/uispace/SKILL.md')

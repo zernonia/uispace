@@ -4,7 +4,7 @@ export default defineComponent({
   name: 'NeonRings',
   slug: 'neon-rings',
   description: 'Glowing rings receding like a tunnel of light; the tunnel bends toward the pointer and a click sends a pulse down it.',
-  controller: { create: 'createNeonRings', from: '@uiverse/pro/neon-rings', types: [] },
+  controller: { create: 'createNeonRings', from: '@uispace/pro/neon-rings', types: [] },
   props: [
     // Up to three CSS colours; default the theme's primary and two partners.
     { name: 'colors', type: 'string[]', sync: 'setColors', optional: true },

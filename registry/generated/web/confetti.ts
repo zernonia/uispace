@@ -1,8 +1,8 @@
 // Generated from registry/confetti/confetti.spec.mjs: edit the spec, then run `pnpm generate`.
 // Wrap a button: clicking it bursts confetti from the click, tumbling and falling around it.
-// <uv-confetti>: set `colors` as properties, listen for  (the event's detail); children fill the content.
-import { createConfetti } from '@uiverse/core/confetti'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-confetti>: set `colors` as properties, listen for  (the event's detail); children fill the content.
+import { createConfetti } from '@uispace/core/confetti'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 
 export class ConfettiElement extends HTMLElement {
 
@@ -62,6 +62,6 @@ export class ConfettiElement extends HTMLElement {
   }
 }
 
-export function defineConfetti(tag = 'uv-confetti') {
+export function defineConfetti(tag = 'us-confetti') {
   if (!customElements.get(tag)) customElements.define(tag, ConfettiElement)
 }

@@ -1,8 +1,8 @@
 // Generated from registry/breadcrumb/breadcrumb.spec.mjs: edit the spec, then run `pnpm generate`.
 // A trail of links to the current page; long trails fold their middle into an ellipsis.
-// <uv-breadcrumb>: set `items`, `max` as properties, listen for  (the event's detail).
-import { createBreadcrumb, type Crumb } from '@uiverse/core/breadcrumb'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-breadcrumb>: set `items`, `max` as properties, listen for  (the event's detail).
+import { createBreadcrumb, type Crumb } from '@uispace/core/breadcrumb'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 
 export class BreadcrumbElement extends HTMLElement {
 
@@ -108,6 +108,6 @@ export class BreadcrumbElement extends HTMLElement {
   }
 }
 
-export function defineBreadcrumb(tag = 'uv-breadcrumb') {
+export function defineBreadcrumb(tag = 'us-breadcrumb') {
   if (!customElements.get(tag)) customElements.define(tag, BreadcrumbElement)
 }

@@ -1,8 +1,8 @@
 // Generated from registry/transform-box/transform-box.spec.mjs: edit the spec, then run `pnpm generate`.
 // Select, move, resize and rotate items on a board, after react-moveable: eight resize handles and a rotate handle, snapping guides to the other items and the board, and a live size and angle badge.
-// <uv-transform-box>: set `items`, `disableSnap` as properties, listen for "change", "select" (the event's detail).
-import { createTransformBox, type BoardItem } from '@uiverse/core/transform-box'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-transform-box>: set `items`, `disableSnap` as properties, listen for "change", "select" (the event's detail).
+import { createTransformBox, type BoardItem } from '@uispace/core/transform-box'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 
 export class TransformBoxElement extends HTMLElement {
 
@@ -243,6 +243,6 @@ export class TransformBoxElement extends HTMLElement {
   }
 }
 
-export function defineTransformBox(tag = 'uv-transform-box') {
+export function defineTransformBox(tag = 'us-transform-box') {
   if (!customElements.get(tag)) customElements.define(tag, TransformBoxElement)
 }

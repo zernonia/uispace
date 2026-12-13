@@ -1,7 +1,7 @@
 <script lang="ts">
   import { onMount, tick } from 'svelte'
-  import { motion, motionExit } from '@uiverse/svelte'
-  import { createLayoutGroup, type LayoutGroup } from '@uiverse/core/layout'
+  import { motion, motionExit } from '@uispace/svelte'
+  import { createLayoutGroup, type LayoutGroup } from '@uispace/core/layout'
   import { cards, notesFactory, basics, noteMotion } from '../../shared/data'
   const { make: makeNote, initial: initialNotes } = notesFactory()
 

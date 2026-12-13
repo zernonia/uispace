@@ -6,7 +6,7 @@ import { words, nextWord } from '../items'
   imports: [ParticleText],
   template: `
     <div data-slot="stack">
-      <uv-particle-text [text]="word()" />
+      <us-particle-text [text]="word()" />
       <div data-slot="controls"><button type="button" (click)="word.set(nextWord(word()))">Next word</button></div>
     </div>
   `,

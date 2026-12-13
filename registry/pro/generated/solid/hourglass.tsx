@@ -2,7 +2,7 @@
 // Sand pouring in a thin stream from one bulb to the other as a pile grows below; a click flips the glass with a spin.
 import { createEffect, createSignal, onSettled } from 'solid-js'
 import type { JSX } from '@solidjs/web'
-import { createHourglass } from '@uiverse/pro/hourglass'
+import { createHourglass } from '@uispace/pro/hourglass'
 
 export interface HourglassProps {
   colors?: string[]

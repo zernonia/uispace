@@ -1,8 +1,8 @@
 // Generated from registry/kanban-board/kanban-board.spec.mjs: edit the spec, then run `pnpm generate`.
 // A project board: the people on it, a count per column and how much is done, and the kanban itself.
-// <uv-kanban-board>: set `heading`, `subheading`, `columns`, `people` as properties, listen for "move" (the event's detail).
-import { createKanbanBoard, type KanbanColumn, type Avatar } from '@uiverse/core/blocks/kanban-board'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-kanban-board>: set `heading`, `subheading`, `columns`, `people` as properties, listen for "move" (the event's detail).
+import { createKanbanBoard, type KanbanColumn, type Avatar } from '@uispace/core/blocks/kanban-board'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 import { defineAvatarStack } from './avatar-stack'
 import { defineKanban } from './kanban'
 
@@ -79,7 +79,7 @@ export class KanbanBoardElement extends HTMLElement {
     n0.append(n1)
     const n7 = document.createElement('div')
     n7.setAttribute('data-slot', "kanban-board-bar")
-    const n8 = document.createElement('uv-avatar-stack') as any
+    const n8 = document.createElement('us-avatar-stack') as any
     n7.append(n8)
     const n9 = document.createElement('ul')
     const n10 = document.createComment('each')
@@ -115,7 +115,7 @@ export class KanbanBoardElement extends HTMLElement {
     n15.append(n18)
     n7.append(n15)
     n0.append(n7)
-    const n20 = document.createElement('uv-kanban') as any
+    const n20 = document.createElement('us-kanban') as any
     n20.addEventListener('move', (ev: Event) => { const $event = (ev as CustomEvent).detail; controller.move($event.card.title, $event.from, $event.to) })
     n0.append(n20)
     const n21 = document.createElement('p')
@@ -149,6 +149,6 @@ export class KanbanBoardElement extends HTMLElement {
   }
 }
 
-export function defineKanbanBoard(tag = 'uv-kanban-board') {
+export function defineKanbanBoard(tag = 'us-kanban-board') {
   if (!customElements.get(tag)) customElements.define(tag, KanbanBoardElement)
 }

@@ -44,7 +44,7 @@ async function specs(dir, pro) {
     if (!existsSync(file)) continue
     const spec = (await import(pathToFileURL(file).href + `?t=${Date.now()}`)).default
     // Scenes: Pro ones in packages/pro, open ones in packages/scenes. Three.js if built on threeEffect.
-    const scene = pro || spec.controller?.from?.startsWith('@uiverse/scenes/')
+    const scene = pro || spec.controller?.from?.startsWith('@uispace/scenes/')
     const src = join(root, pro ? 'packages/pro/src' : 'packages/scenes/src', `${slug}.ts`)
     const kind = scene ? (existsSync(src) && /three\/effect'/.test(readFileSync(src, 'utf8')) ? 'three' : 'webgl') : spec.block ? 'block' : CHARTS.has(slug) ? 'chart' : MAPS.has(slug) ? 'map' : UI.has(slug) ? 'ui' : 'animated'
     out.push({

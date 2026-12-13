@@ -2,7 +2,7 @@
 // Find a store: search the list, pick one in the list or on the map and both follow, and see which are open now.
 import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
 import type { JSX } from '@solidjs/web'
-import { createStoreLocator, type StoreLocation } from '@uiverse/core/blocks/store-locator'
+import { createStoreLocator, type StoreLocation } from '@uispace/core/blocks/store-locator'
 import { InputGroup } from './input-group'
 import { TileMap } from './tile-map'
 

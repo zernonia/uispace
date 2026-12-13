@@ -9,7 +9,7 @@ export default defineComponent({
   slug: 'release-checklist',
   block: 'Developer',
   description: 'A release checklist: tick the steps, and Release opens up once every one is done.',
-  controller: { create: 'createReleaseChecklist', from: '@uiverse/core/blocks/release-checklist', types: ['Todo'] },
+  controller: { create: 'createReleaseChecklist', from: '@uispace/core/blocks/release-checklist', types: ['Todo'] },
   props: [
     { name: 'heading', type: 'string', sync: 'setHeading', optional: true },
     { name: 'subheading', type: 'string', sync: 'setSubheading', optional: true },

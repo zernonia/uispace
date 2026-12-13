@@ -1,8 +1,8 @@
 // Generated from registry/aurora/aurora.spec.mjs: edit the spec, then run `pnpm generate`.
 // A WebGL background of slow, folded colour curtains that lean toward the pointer. Content sits on top.
-// <uv-aurora>: set `colors`, `speed` as properties, listen for  (the event's detail); children fill the content.
-import { createAurora } from '@uiverse/scenes/aurora'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-aurora>: set `colors`, `speed` as properties, listen for  (the event's detail); children fill the content.
+import { createAurora } from '@uispace/scenes/aurora'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 
 export class AuroraElement extends HTMLElement {
 
@@ -73,6 +73,6 @@ export class AuroraElement extends HTMLElement {
   }
 }
 
-export function defineAurora(tag = 'uv-aurora') {
+export function defineAurora(tag = 'us-aurora') {
   if (!customElements.get(tag)) customElements.define(tag, AuroraElement)
 }

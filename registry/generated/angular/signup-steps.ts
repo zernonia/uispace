@@ -3,10 +3,10 @@
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { createSignupSteps, type SignupPlan, type SignupDone } from '@uiverse/core/blocks/signup-steps'
+import { createSignupSteps, type SignupPlan, type SignupDone } from '@uispace/core/blocks/signup-steps'
 
 @Component({
-  selector: 'uv-signup-steps',
+  selector: 'us-signup-steps',
   imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `

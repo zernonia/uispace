@@ -1,12 +1,12 @@
 // Generated from registry/pro/jelly-cube/jelly-cube.spec.mjs: edit the spec, then run `pnpm generate`.
 // A translucent gummy cube that dents where pressed and jiggles back into shape when let go.
-// Content: children of <uv-jelly-cube>
+// Content: children of <us-jelly-cube>
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { createJellyCube } from '@uiverse/pro/jelly-cube'
+import { createJellyCube } from '@uispace/pro/jelly-cube'
 
 @Component({
-  selector: 'uv-jelly-cube',
+  selector: 'us-jelly-cube',
   imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `

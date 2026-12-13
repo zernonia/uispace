@@ -3,11 +3,11 @@
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { createFeedbackForm, type ToggleOption } from '@uiverse/core/blocks/feedback-form'
+import { createFeedbackForm, type ToggleOption } from '@uispace/core/blocks/feedback-form'
 import { ToggleGroup } from './toggle-group'
 
 @Component({
-  selector: 'uv-feedback-form',
+  selector: 'us-feedback-form',
   imports: [NgTemplateOutlet, ToggleGroup],
   host: { style: 'display: contents' },
   template: `
@@ -34,7 +34,7 @@ import { ToggleGroup } from './toggle-group'
               }
             </div>
             <p data-slot="feedback-form-label">What about?</p>
-            <uv-toggle-group [items]="state().topics" [value]="state().picked" [multiple]="true" (valueChange)="controller.topics($event.value)"></uv-toggle-group>
+            <us-toggle-group [items]="state().topics" [value]="state().picked" [multiple]="true" (valueChange)="controller.topics($event.value)"></us-toggle-group>
             <textarea data-slot="textarea" name="note" placeholder="Anything else? (optional)" aria-label="Note"></textarea>
             <button type="submit" data-slot="button" [disabled]="!state().canSend">Send feedback</button>
           </form>

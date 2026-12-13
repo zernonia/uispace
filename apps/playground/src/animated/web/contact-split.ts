@@ -6,7 +6,7 @@ import { contactWays } from '../items'
 export function mount(root: HTMLElement) {
   defineContactSplit()
 
-  const el = document.createElement('uv-contact-split') as ContactSplitElement
+  const el = document.createElement('us-contact-split') as ContactSplitElement
   const apply = () => {
     el.heading = 'Talk to a human'
     el.subheading = 'Questions about licences, a bug in a block, or a talk invitation: we read everything.'

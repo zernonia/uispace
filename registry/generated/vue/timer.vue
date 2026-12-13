@@ -2,7 +2,7 @@
 // Generated from registry/timer/timer.spec.mjs: edit the spec, then run `pnpm generate`.
 // A countdown with a draining ring, start, pause and reset, and a pulse when time is up.
 import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
-import { createTimer } from '@uiverse/core/timer'
+import { createTimer } from '@uispace/core/timer'
 
 const props = defineProps<{ duration: number }>()
 const emit = defineEmits<{ complete: [event: { duration: number }] }>()

@@ -2,7 +2,7 @@
 // Generated from registry/deals-pipeline/deals-pipeline.spec.mjs: edit the spec, then run `pnpm generate`.
 // Deals by size and days open on a scatter, the biggest in a table, and an owner filter that narrows both.
 import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
-import { createDealsPipeline, type Deal } from '@uiverse/core/blocks/deals-pipeline'
+import { createDealsPipeline, type Deal } from '@uispace/core/blocks/deals-pipeline'
 import NativeSelect from './native-select.vue'
 import ScatterChart from './scatter-chart.vue'
 import DataTable from './data-table.vue'

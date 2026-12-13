@@ -3,10 +3,10 @@
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { createJsonViewer } from '@uiverse/core/json-viewer'
+import { createJsonViewer } from '@uispace/core/json-viewer'
 
 @Component({
-  selector: 'uv-json-viewer',
+  selector: 'us-json-viewer',
   imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `

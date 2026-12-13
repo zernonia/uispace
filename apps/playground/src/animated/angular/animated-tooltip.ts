@@ -7,7 +7,7 @@ import { tooltipPeople } from '../items'
   selector: 'demo-animated-tooltip',
   imports: [AnimatedTooltip],
   template: `
-    <uv-animated-tooltip [items]="tooltipPeople"></uv-animated-tooltip>
+    <us-animated-tooltip [items]="tooltipPeople"></us-animated-tooltip>
   `,
 })
 export class Example {

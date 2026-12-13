@@ -1,8 +1,8 @@
 // Generated from registry/pro/orb/orb.spec.mjs: edit the spec, then run `pnpm generate`.
 // A glossy, slowly churning sphere that turns to face the pointer.
-// <uv-orb>: set `color` as properties, listen for  (the event's detail); children fill the content.
-import { createOrb } from '@uiverse/pro/orb'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-orb>: set `color` as properties, listen for  (the event's detail); children fill the content.
+import { createOrb } from '@uispace/pro/orb'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 
 export class OrbElement extends HTMLElement {
 
@@ -65,6 +65,6 @@ export class OrbElement extends HTMLElement {
   }
 }
 
-export function defineOrb(tag = 'uv-orb') {
+export function defineOrb(tag = 'us-orb') {
   if (!customElements.get(tag)) customElements.define(tag, OrbElement)
 }

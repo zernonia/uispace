@@ -2,7 +2,7 @@
 // Generated from registry/checkout-summary/checkout-summary.spec.mjs: edit the spec, then run `pnpm generate`.
 // Checkout on one screen: delivery choices beside the order, a total that includes the chosen delivery, and Place order turning into a drawn tick.
 import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
-import { createCheckoutSummary, type CheckoutLine, type Delivery } from '@uiverse/core/blocks/checkout-summary'
+import { createCheckoutSummary, type CheckoutLine, type Delivery } from '@uispace/core/blocks/checkout-summary'
 
 const props = defineProps<{ lines: CheckoutLine[]; deliveries: Delivery[]; currency?: string; tax?: number }>()
 const emit = defineEmits<{ place: [event: { total: number; delivery: string }] }>()

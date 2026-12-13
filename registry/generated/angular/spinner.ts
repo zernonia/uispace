@@ -3,10 +3,10 @@
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { createSpinner } from '@uiverse/core/spinner'
+import { createSpinner } from '@uispace/core/spinner'
 
 @Component({
-  selector: 'uv-spinner',
+  selector: 'us-spinner',
   imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `

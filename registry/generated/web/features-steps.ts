@@ -1,8 +1,8 @@
 // Generated from registry/features-steps/features-steps.spec.mjs: edit the spec, then run `pnpm generate`.
 // How it works, in numbered steps joined by a line that draws from one to the next as the section comes into view.
-// <uv-features-steps>: set `title`, `subtitle`, `items` as properties, listen for  (the event's detail).
-import { createFeaturesSteps, type Step } from '@uiverse/core/blocks/features-steps'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-features-steps>: set `title`, `subtitle`, `items` as properties, listen for  (the event's detail).
+import { createFeaturesSteps, type Step } from '@uispace/core/blocks/features-steps'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 
 export class FeaturesStepsElement extends HTMLElement {
 
@@ -111,6 +111,6 @@ export class FeaturesStepsElement extends HTMLElement {
   }
 }
 
-export function defineFeaturesSteps(tag = 'uv-features-steps') {
+export function defineFeaturesSteps(tag = 'us-features-steps') {
   if (!customElements.get(tag)) customElements.define(tag, FeaturesStepsElement)
 }

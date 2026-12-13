@@ -4,7 +4,7 @@ import { defineKaleidoscope, type KaleidoscopeElement } from '@registry-pro/web/
 export function mount(root: HTMLElement) {
   defineKaleidoscope()
 
-  const el = document.createElement('uv-kaleidoscope') as KaleidoscopeElement
+  const el = document.createElement('us-kaleidoscope') as KaleidoscopeElement
   el.innerHTML = "<strong class=\"pro-label\">Hold for more</strong>"
   const apply = () => {
     // no props

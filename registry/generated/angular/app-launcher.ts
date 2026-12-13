@@ -3,12 +3,12 @@
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { createAppLauncher, type DockItem, type RadialItem } from '@uiverse/core/blocks/app-launcher'
+import { createAppLauncher, type DockItem, type RadialItem } from '@uispace/core/blocks/app-launcher'
 import { RadialMenu } from './radial-menu'
 import { Dock } from './dock'
 
 @Component({
-  selector: 'uv-app-launcher',
+  selector: 'us-app-launcher',
   imports: [NgTemplateOutlet, RadialMenu, Dock],
   host: { style: 'display: contents' },
   template: `
@@ -35,10 +35,10 @@ import { Dock } from './dock'
           </div>
         }
         <div data-slot="app-launcher-menu">
-          <uv-radial-menu [items]="state().actions" (select)="controller.action($event.item.label)"></uv-radial-menu>
+          <us-radial-menu [items]="state().actions" (select)="controller.action($event.item.label)"></us-radial-menu>
           <small aria-live="polite">{{ state().last }}</small>
         </div>
-        <uv-dock [items]="state().apps" (select)="controller.open($event.item.id)"></uv-dock>
+        <us-dock [items]="state().apps" (select)="controller.open($event.item.id)"></us-dock>
       </div>
     </section>
   `,

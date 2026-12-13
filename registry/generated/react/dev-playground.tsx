@@ -2,7 +2,7 @@
 // Generated from registry/dev-playground/dev-playground.spec.mjs: edit the spec, then run `pnpm generate`.
 // A code playground: the file beside a terminal; Run plays the output into the terminal.
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
-import { createDevPlayground, type TerminalLine } from '@uiverse/core/blocks/dev-playground'
+import { createDevPlayground, type TerminalLine } from '@uispace/core/blocks/dev-playground'
 import { CodeBlock } from './code-block'
 import { Terminal } from './terminal'
 

@@ -4,7 +4,7 @@ import { defineGlassBlob, type GlassBlobElement } from '@registry-pro/web/glass-
 export function mount(root: HTMLElement) {
   defineGlassBlob()
 
-  const el = document.createElement('uv-glass-blob') as GlassBlobElement
+  const el = document.createElement('us-glass-blob') as GlassBlobElement
   el.innerHTML = "<strong class=\"pro-label\">Hover, then hold</strong>"
   const apply = () => {
     el.speed = 0.3

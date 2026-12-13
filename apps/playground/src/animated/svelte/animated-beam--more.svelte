@@ -6,4 +6,4 @@
 
 </script>
 
-<AnimatedBeam from={beamFromMore} to={beamTo} hub={'uiverse'} />
+<AnimatedBeam from={beamFromMore} to={beamTo} hub={'uispace'} />

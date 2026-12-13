@@ -11,7 +11,7 @@ const data = ref(lifeExpectancy)
   <div class="demo-scene scene-map">
     <div class="scene-chart-head"><span><small>Life expectancy at birth</small><b>73.4 years</b></span><span class="scene-range">Tinted</span></div>
     <div data-slot="stack">
-      <ChoroplethMap :geo="worldAtlas" :data="data" :label="'Years'" :format="wholeNumber" :tint="'var(--uv-chart-5)'" />
+      <ChoroplethMap :geo="worldAtlas" :data="data" :label="'Years'" :format="wholeNumber" :tint="'var(--us-chart-5)'" />
       <div data-slot="controls"><button type="button" @click="data = data[0].value === lifeExpectancy[0].value ? lifeExpectancyLater : lifeExpectancy">New data</button></div>
     </div>
   </div>

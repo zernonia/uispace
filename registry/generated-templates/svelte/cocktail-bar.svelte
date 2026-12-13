@@ -1,18 +1,18 @@
 <script lang="ts">
   // Cocktail bar: Lava Lounge, a 1970s cocktail bar: lava lamps glowing behind the hero, drinks and the room, nights to book, reviews and a contact half under a buzzing neon sign.
-  import Navbar from './components/uiverse/navbar.svelte'
-  import HeroCentered from './components/uiverse/hero-centered.svelte'
-  import FeaturesAlternating from './components/uiverse/features-alternating.svelte'
-  import EventsList from './components/uiverse/events-list.svelte'
-  import ReviewsSummary from './components/uiverse/reviews-summary.svelte'
-  import ContactSplit from './components/uiverse/contact-split.svelte'
-  import FooterColumns from './components/uiverse/footer-columns.svelte'
-  import LavaLamp from './components/uiverse-pro/lava-lamp.svelte'
-  import NeonSign from './components/uiverse-pro/neon-sign.svelte'
+  import Navbar from './components/uispace/navbar.svelte'
+  import HeroCentered from './components/uispace/hero-centered.svelte'
+  import FeaturesAlternating from './components/uispace/features-alternating.svelte'
+  import EventsList from './components/uispace/events-list.svelte'
+  import ReviewsSummary from './components/uispace/reviews-summary.svelte'
+  import ContactSplit from './components/uispace/contact-split.svelte'
+  import FooterColumns from './components/uispace/footer-columns.svelte'
+  import LavaLamp from './components/uispace-pro/lava-lamp.svelte'
+  import NeonSign from './components/uispace-pro/neon-sign.svelte'
   import { footer, menu, nav, nights, reviews, ways, themeStyle } from './content'
 </script>
 
-<main data-template="cocktail-bar" data-uv-scheme="dark" style={themeStyle}>
+<main data-template="cocktail-bar" data-us-scheme="dark" style={themeStyle}>
   <div data-slot="template-section"><Navbar brand={'Lava Lounge'} links={nav} value={'drinks'} cta={'Book a booth'} /></div>
   <div data-slot="template-section" data-backdrop="lava-lamp">
     <LavaLamp speed={0.6} />

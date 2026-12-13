@@ -8,7 +8,7 @@ import { worldAtlas, communityMembers } from '../items'
   selector: 'demo-community-globe',
   imports: [CommunityGlobe],
   template: `
-    <uv-community-globe [heading]="'Our community'" [subheading]="'Members everywhere, and who is up right now.'" [geo]="worldAtlas" [members]="communityMembers" (select)="onSelect($event)"></uv-community-globe>
+    <us-community-globe [heading]="'Our community'" [subheading]="'Members everywhere, and who is up right now.'" [geo]="worldAtlas" [members]="communityMembers" (select)="onSelect($event)"></us-community-globe>
   `,
 })
 export class Example {

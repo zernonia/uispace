@@ -6,7 +6,7 @@ import { contractTerms } from '../items'
 export function mount(root: HTMLElement) {
   defineSignContract()
 
-  const el = document.createElement('uv-sign-contract') as SignContractElement
+  const el = document.createElement('us-sign-contract') as SignContractElement
   const apply = () => {
     el.heading = 'One signature away'
     el.subheading = ''

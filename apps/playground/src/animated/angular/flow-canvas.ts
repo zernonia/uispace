@@ -8,7 +8,7 @@ import { flowNodes, flowEdges } from '../items'
   imports: [FlowCanvas],
   template: `
     <div class="demo-scene scene-flow">
-      <uv-flow-canvas [nodes]="flowNodes" [edges]="flowEdges" [fitView]="true" [minimap]="true" [controls]="true"></uv-flow-canvas>
+      <us-flow-canvas [nodes]="flowNodes" [edges]="flowEdges" [fitView]="true" [minimap]="true" [controls]="true"></us-flow-canvas>
     </div>
   `,
 })

@@ -9,7 +9,7 @@ export default defineComponent({
   slug: 'shortcuts-panel',
   block: 'Application',
   description: 'Keyboard shortcuts, searchable, with a macOS / Windows switch that rewrites the keys.',
-  controller: { create: 'createShortcutsPanel', from: '@uiverse/core/blocks/shortcuts-panel', types: ['ShortcutGroup'] },
+  controller: { create: 'createShortcutsPanel', from: '@uispace/core/blocks/shortcuts-panel', types: ['ShortcutGroup'] },
   props: [
     { name: 'heading', type: 'string', sync: 'setHeading', optional: true },
     { name: 'subheading', type: 'string', sync: 'setSubheading', optional: true },

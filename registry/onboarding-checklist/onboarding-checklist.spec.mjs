@@ -4,7 +4,7 @@ export default defineComponent({
   name: 'OnboardingChecklist',
   slug: 'onboarding-checklist',
   description: 'An onboarding checklist: a ring fills as steps are done, the open step shows its detail and action, and finishing everything swaps in a well-done note.',
-  controller: { create: 'createOnboardingChecklist', from: '@uiverse/core/onboarding-checklist', types: ['OnboardingTask'] },
+  controller: { create: 'createOnboardingChecklist', from: '@uispace/core/onboarding-checklist', types: ['OnboardingTask'] },
   props: [
     { name: 'tasks', type: 'OnboardingTask[]', sync: 'setTasks' },
     { name: 'heading', type: 'string', sync: 'setHeading', optional: true },

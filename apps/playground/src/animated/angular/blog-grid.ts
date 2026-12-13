@@ -8,7 +8,7 @@ import { posts } from '../items'
   selector: 'demo-blog-grid',
   imports: [BlogGrid],
   template: `
-    <uv-blog-grid [title]="'From the blog'" [subtitle]="'Notes on motion, physics and shipping components to six frameworks.'" [posts]="posts" (open)="onOpen($event)"></uv-blog-grid>
+    <us-blog-grid [title]="'From the blog'" [subtitle]="'Notes on motion, physics and shipping components to six frameworks.'" [posts]="posts" (open)="onOpen($event)"></us-blog-grid>
   `,
 })
 export class Example {

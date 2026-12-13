@@ -3,13 +3,13 @@
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { createSettingsSecurity, type SettingsGroup } from '@uiverse/core/blocks/settings-security'
+import { createSettingsSecurity, type SettingsGroup } from '@uispace/core/blocks/settings-security'
 import { PasswordStrength } from './password-strength'
 import { QrCode } from './qr-code'
 import { SettingsList } from './settings-list'
 
 @Component({
-  selector: 'uv-settings-security',
+  selector: 'us-settings-security',
   imports: [NgTemplateOutlet, PasswordStrength, QrCode, SettingsList],
   host: { style: 'display: contents' },
   template: `
@@ -22,7 +22,7 @@ import { SettingsList } from './settings-list'
       }
       <div data-slot="settings-security-grid">
         <div data-slot="settings-security-password">
-          <uv-password-strength label="New password" (score)="controller.score($event.score, $event.strong)"></uv-password-strength>
+          <us-password-strength label="New password" (score)="controller.score($event.score, $event.strong)"></us-password-strength>
           <div data-slot="block-actions">
             <small>{{ state().hint }}</small>
             <button type="button" data-slot="button" [disabled]="!state().strong" [attr.data-saved]="state().saved ? '' : undefined" (click)="controller.save()">{{ state().saveLabel }}</button>
@@ -30,10 +30,10 @@ import { SettingsList } from './settings-list'
         </div>
         <article data-slot="block-panel" data-panel="twofactor">
           <header data-slot="block-panel-head"><h3>Authenticator app</h3></header>
-          <uv-qr-code label="Scan to add the account" [value]="state().otp"></uv-qr-code>
+          <us-qr-code label="Scan to add the account" [value]="state().otp"></us-qr-code>
           <p data-slot="block-note">{{ state().account }}</p>
         </article>
-        <uv-settings-list [groups]="state().groups"></uv-settings-list>
+        <us-settings-list [groups]="state().groups"></us-settings-list>
       </div>
     </section>
   `,

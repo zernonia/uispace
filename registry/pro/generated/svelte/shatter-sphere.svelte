@@ -2,7 +2,7 @@
   // Generated from registry/pro/shatter-sphere/shatter-sphere.spec.mjs: edit the spec, then run `pnpm generate`.
   // A faceted sphere that cracks into turning shards on a click and pulls itself back together; shards lift toward the pointer.
   import { onMount, untrack, type Snippet } from 'svelte'
-  import { createShatterSphere } from '@uiverse/pro/shatter-sphere'
+  import { createShatterSphere } from '@uispace/pro/shatter-sphere'
 
   let { colors, speed, children }: {
     colors?: string[]

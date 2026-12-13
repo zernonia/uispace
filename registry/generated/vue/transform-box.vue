@@ -2,7 +2,7 @@
 // Generated from registry/transform-box/transform-box.spec.mjs: edit the spec, then run `pnpm generate`.
 // Select, move, resize and rotate items on a board, after react-moveable: eight resize handles and a rotate handle, snapping guides to the other items and the board, and a live size and angle badge.
 import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
-import { createTransformBox, type BoardItem } from '@uiverse/core/transform-box'
+import { createTransformBox, type BoardItem } from '@uispace/core/transform-box'
 
 // Vue turns a missing boolean into false; undefined keeps the controller's default.
 const props = withDefaults(defineProps<{ items: BoardItem[]; disableSnap?: boolean }>(), { disableSnap: undefined })

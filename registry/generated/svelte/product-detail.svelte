@@ -2,7 +2,7 @@
   // Generated from registry/product-detail/product-detail.spec.mjs: edit the spec, then run `pnpm generate`.
   // A product page: thumbnails slide the gallery, colours retint it, sizes are required, and Add to bag sends a dot flying to the bag count.
   import { onMount, untrack } from 'svelte'
-  import { createProductDetail, type ProductInfo, type ProductShade } from '@uiverse/core/blocks/product-detail'
+  import { createProductDetail, type ProductInfo, type ProductShade } from '@uispace/core/blocks/product-detail'
 
   let { name, price, compareAt, currency, description, colors, sizes, details, rating, reviews, onadd }: {
     name: string

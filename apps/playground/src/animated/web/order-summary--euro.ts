@@ -6,7 +6,7 @@ import { cart } from '../items'
 export function mount(root: HTMLElement) {
   defineOrderSummary()
 
-  const el = document.createElement('uv-order-summary') as OrderSummaryElement
+  const el = document.createElement('us-order-summary') as OrderSummaryElement
   const apply = () => {
     el.lines = cart
     el.currency = 'EUR'

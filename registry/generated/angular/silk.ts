@@ -1,12 +1,12 @@
 // Generated from registry/silk/silk.spec.mjs: edit the spec, then run `pnpm generate`.
 // A sheet of silk rippling in slow folds with a sliding sheen; the pointer dents it, holding sends a wave.
-// Content: children of <uv-silk>
+// Content: children of <us-silk>
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { createSilk } from '@uiverse/scenes/silk'
+import { createSilk } from '@uispace/scenes/silk'
 
 @Component({
-  selector: 'uv-silk',
+  selector: 'us-silk',
   imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `

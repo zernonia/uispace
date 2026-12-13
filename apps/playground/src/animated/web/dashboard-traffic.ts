@@ -5,7 +5,7 @@ import { deviceSeries, weekDays, trafficLists } from '../items'
 export function mount(root: HTMLElement) {
   defineDashboardTraffic()
 
-  const el = document.createElement('uv-dashboard-traffic') as DashboardTrafficElement
+  const el = document.createElement('us-dashboard-traffic') as DashboardTrafficElement
   const apply = () => {
     el.heading = 'Visitors'
     el.subtitle = 'last 7 days'

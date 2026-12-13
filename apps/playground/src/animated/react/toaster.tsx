@@ -1,6 +1,6 @@
 /** @jsxImportSource react */
 import { useState } from 'react'
-import { createToastStore } from '@uiverse/core/toaster'
+import { createToastStore } from '@uispace/core/toaster'
 import { Toaster } from '@registry/react/toaster'
 import { nextToast } from '../items'
 

@@ -6,7 +6,7 @@ import { quakes } from '../items'
 export function mount(root: HTMLElement) {
   defineQuakeWatch()
 
-  const el = document.createElement('uv-quake-watch') as QuakeWatchElement
+  const el = document.createElement('us-quake-watch') as QuakeWatchElement
   const apply = () => {
     el.heading = 'Earthquakes this month'
     el.subheading = 'Magnitude 4.5 and up, along the plate edges.'

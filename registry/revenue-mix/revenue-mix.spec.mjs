@@ -10,7 +10,7 @@ export default defineComponent({
   slug: 'revenue-mix',
   block: 'Dashboard',
   description: 'Revenue mix: switch the view and the pie, the monthly columns and the total all redraw.',
-  controller: { create: 'createRevenueMix', from: '@uiverse/core/blocks/revenue-mix', types: ['MixView'] },
+  controller: { create: 'createRevenueMix', from: '@uispace/core/blocks/revenue-mix', types: ['MixView'] },
   props: [
     { name: 'heading', type: 'string', sync: 'setHeading', optional: true },
     { name: 'subheading', type: 'string', sync: 'setSubheading', optional: true },

@@ -9,7 +9,7 @@ import { topPages, plansRevenue, money } from '../items'
   template: `
     <div class="demo-scene scene-chart scene-chart-narrow">
       <div class="scene-chart-head"><span><small>Top pages</small><b>45,890</b></span><em class="scene-delta">↑ 6.3%</em><span class="scene-range">Last 30 days</span></div>
-      <uv-bar-list [data]="plansRevenue" [valueLabel]="'revenue'" [format]="money"></uv-bar-list>
+      <us-bar-list [data]="plansRevenue" [valueLabel]="'revenue'" [format]="money"></us-bar-list>
     </div>
   `,
 })

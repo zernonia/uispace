@@ -3,10 +3,10 @@
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { createImageZoom } from '@uiverse/core/image-zoom'
+import { createImageZoom } from '@uispace/core/image-zoom'
 
 @Component({
-  selector: 'uv-image-zoom',
+  selector: 'us-image-zoom',
   imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `

@@ -7,7 +7,7 @@ import { features } from '../items'
   selector: 'demo-spotlight',
   imports: [Spotlight],
   template: `
-    <uv-spotlight [items]="features"></uv-spotlight>
+    <us-spotlight [items]="features"></us-spotlight>
   `,
 })
 export class Example {

@@ -4,7 +4,7 @@ import { defineStatCard, type StatCardElement } from '@registry/web/stat-card'
 export function mount(root: HTMLElement) {
   defineStatCard()
 
-  const el = document.createElement('uv-stat-card') as StatCardElement
+  const el = document.createElement('us-stat-card') as StatCardElement
   const apply = () => {
     el.label = 'Active users'
     el.value = 12840

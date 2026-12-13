@@ -29,7 +29,7 @@ export function buildRegistry(catalog, docs, out, site) {
     docs: `${site}/c/${c.slug}/`,
     markdown: `${site}/c/${c.slug}/index.md`,
   }))
-  writeFileSync(join(dir, 'index.json'), JSON.stringify({ name: 'uiverse', homepage: site, frameworks: FWS, items: index }, null, 2))
+  writeFileSync(join(dir, 'index.json'), JSON.stringify({ name: 'uispace', homepage: site, frameworks: FWS, items: index }, null, 2))
 
   for (const c of catalog) {
     const d = docs[c.slug]
@@ -42,14 +42,14 @@ export function buildRegistry(catalog, docs, out, site) {
           { path: PAGE[f], content: read(join(root, 'registry/generated-templates', f, `${c.slug}.${EXT[f]}`)) },
           { path: 'content.ts', content: read(join(root, 'registry/generated-templates/content', `${c.slug}.ts`)) },
         ]
-        note = `Also add these blocks to components/uiverse/: ${c.blocks.join(', ')} (each is its own registry item).`
+        note = `Also add these blocks to components/uispace/: ${c.blocks.join(', ')} (each is its own registry item).`
       } else if (c.kind === 'primitive') {
-        note = 'A UI SDK primitive: install the packages and use the parts as in usage; @uiverse/theme styles them.'
+        note = 'A UI SDK primitive: install the packages and use the parts as in usage; @uispace/theme styles them.'
       } else if (c.pro) {
-        note = 'A uiverse Pro component: the source comes with a licence (see /pricing/). Usage is shown here.'
+        note = 'A uispace Pro component: the source comes with a licence (see /pricing/). Usage is shown here.'
       } else {
         const content = read(join(root, 'registry/generated', f, `${c.slug}.${EXT[f]}`))
-        if (content) files = [{ path: `components/uiverse/${c.slug}.${EXT[f]}`, content }]
+        if (content) files = [{ path: `components/uispace/${c.slug}.${EXT[f]}`, content }]
       }
       const item = {
         slug: c.slug,
@@ -59,7 +59,7 @@ export function buildRegistry(catalog, docs, out, site) {
         framework: f,
         pro: c.pro,
         dependencies: d.install?.[f] ?? [],
-        setup: c.kind === 'primitive' ? [] : ["import '@uiverse/theme' once, in your app's entry file"],
+        setup: c.kind === 'primitive' ? [] : ["import '@uispace/theme' once, in your app's entry file"],
         files,
         usage: d.usage?.[f] ?? '',
         ...(note ? { note } : {}),

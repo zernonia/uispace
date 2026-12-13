@@ -3,11 +3,11 @@
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { createDashboardKpis, type Kpi } from '@uiverse/core/blocks/dashboard-kpis'
+import { createDashboardKpis, type Kpi } from '@uispace/core/blocks/dashboard-kpis'
 import { Sparkline } from './sparkline'
 
 @Component({
-  selector: 'uv-dashboard-kpis',
+  selector: 'us-dashboard-kpis',
   imports: [NgTemplateOutlet, Sparkline],
   host: { style: 'display: contents' },
   template: `
@@ -28,7 +28,7 @@ import { Sparkline } from './sparkline'
                 <span aria-hidden="true">{{ k.delta }}</span>
                 <span data-slot="sr-only">{{ k.deltaLabel }}</span>
               </p>
-              <uv-sparkline [data]="k.trend" [label]="k.label" [tone]="k.tone"></uv-sparkline>
+              <us-sparkline [data]="k.trend" [label]="k.label" [tone]="k.tone"></us-sparkline>
             </div>
             @if (k.hint) {
               <p data-slot="dashboard-kpis-hint">{{ k.hint }}</p>

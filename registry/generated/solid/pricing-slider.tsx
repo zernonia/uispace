@@ -2,7 +2,7 @@
 // Usage-based pricing: drag the slider to your volume and the price counts to match.
 import { createEffect, createSignal, For, onSettled } from 'solid-js'
 import type { JSX } from '@solidjs/web'
-import { createPricingSlider, type PriceStop } from '@uiverse/core/blocks/pricing-slider'
+import { createPricingSlider, type PriceStop } from '@uispace/core/blocks/pricing-slider'
 
 export interface PricingSliderProps {
   title: string

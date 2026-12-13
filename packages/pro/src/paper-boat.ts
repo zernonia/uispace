@@ -1,8 +1,8 @@
 // Paper boat: a folded paper boat bobbing on a puddle in the rain, rings spreading wherever
 // drops land. The pointer drops rain where it is; a click sends a wave that rocks the boat.
 import { Mesh, PlaneGeometry, BufferGeometry, BufferAttribute, Vector4, Vector3, Raycaster, Plane, Vector2, Group } from 'three'
-import { threeEffect, material, type ThreeEffectOptions } from '@uiverse/scenes/three/effect'
-import { shade, backdrop } from '@uiverse/scenes/three/shade'
+import { threeEffect, material, type ThreeEffectOptions } from '@uispace/scenes/three/effect'
+import { shade, backdrop } from '@uispace/scenes/three/shade'
 
 const DROPS = 24
 

@@ -1,15 +1,15 @@
 import { Component } from '@angular/core'
-import { Navbar } from './components/uiverse/navbar'
-import { HeroCentered } from './components/uiverse/hero-centered'
-import { FeaturesSteps } from './components/uiverse/features-steps'
-import { EventsList } from './components/uiverse/events-list'
-import { TeamGrid } from './components/uiverse/team-grid'
-import { TestimonialsGrid } from './components/uiverse/testimonials-grid'
-import { PricingToggle } from './components/uiverse/pricing-toggle'
-import { CtaBanner } from './components/uiverse/cta-banner'
-import { FooterNewsletter } from './components/uiverse/footer-newsletter'
-import { WaveLines } from './components/uiverse/wave-lines'
-import { SandDunes } from './components/uiverse/sand-dunes'
+import { Navbar } from './components/uispace/navbar'
+import { HeroCentered } from './components/uispace/hero-centered'
+import { FeaturesSteps } from './components/uispace/features-steps'
+import { EventsList } from './components/uispace/events-list'
+import { TeamGrid } from './components/uispace/team-grid'
+import { TestimonialsGrid } from './components/uispace/testimonials-grid'
+import { PricingToggle } from './components/uispace/pricing-toggle'
+import { CtaBanner } from './components/uispace/cta-banner'
+import { FooterNewsletter } from './components/uispace/footer-newsletter'
+import { WaveLines } from './components/uispace/wave-lines'
+import { SandDunes } from './components/uispace/sand-dunes'
 import { coaches, footer, how, lessons, nav, plans, reviews, themeStyle } from './content'
 
 // Surf school: Swell, a surf school in Portugal: a bright sea-blue page with drawn wave lines behind the hero, three steps to standing up, lessons with places left, coaches, reviews, prices and a sign-off over moving dunes.
@@ -17,22 +17,22 @@ import { coaches, footer, how, lessons, nav, plans, reviews, themeStyle } from '
   selector: 'app-surf-school',
   imports: [Navbar, HeroCentered, FeaturesSteps, EventsList, TeamGrid, TestimonialsGrid, PricingToggle, CtaBanner, FooterNewsletter, WaveLines, SandDunes],
   template: `
-    <main data-template="surf-school" data-uv-scheme="light" [attr.style]="themeStyle">
-      <div data-slot="template-section"><uv-navbar [brand]="'Swell'" [links]="nav" [value]="'lessons'" [cta]="'Book a lesson'"></uv-navbar></div>
+    <main data-template="surf-school" data-us-scheme="light" [attr.style]="themeStyle">
+      <div data-slot="template-section"><us-navbar [brand]="'Swell'" [links]="nav" [value]="'lessons'" [cta]="'Book a lesson'"></us-navbar></div>
       <div data-slot="template-section" data-backdrop="wave-lines">
-        <uv-wave-lines></uv-wave-lines>
-        <uv-hero-centered [badge]="'Winter swell, warm wetsuits'" [title]="'Stand up on your first morning'" [subtitle]="'Small groups, patient coaches and the friendliest beach break in Ericeira. Most people catch a wave in their first two hours.'" [primary]="'Book a lesson'" [secondary]="'See the forecast'"></uv-hero-centered>
+        <us-wave-lines></us-wave-lines>
+        <us-hero-centered [badge]="'Winter swell, warm wetsuits'" [title]="'Stand up on your first morning'" [subtitle]="'Small groups, patient coaches and the friendliest beach break in Ericeira. Most people catch a wave in their first two hours.'" [primary]="'Book a lesson'" [secondary]="'See the forecast'"></us-hero-centered>
       </div>
-      <div data-slot="template-section"><uv-features-steps [title]="'From sand to green wave'" [subtitle]="'Three steps, usually three days.'" [items]="how"></uv-features-steps></div>
-      <div data-slot="template-section"><uv-events-list [heading]="'Lessons and camps'" [subheading]="'Six people per coach, never more.'" [events]="lessons"></uv-events-list></div>
-      <div data-slot="template-section"><uv-team-grid [title]="'Your coaches'" [subtitle]="'Locals, lifeguards and very good at pushing.'" [members]="coaches"></uv-team-grid></div>
-      <div data-slot="template-section"><uv-testimonials-grid [title]="'Wet, happy people'" [subtitle]="'From first-timers to members.'" [items]="reviews"></uv-testimonials-grid></div>
-      <div data-slot="template-section"><uv-pricing-toggle [title]="'Prices'" [subtitle]="'Board, wetsuit and photos included.'" [plans]="plans" [yearly]="false"></uv-pricing-toggle></div>
+      <div data-slot="template-section"><us-features-steps [title]="'From sand to green wave'" [subtitle]="'Three steps, usually three days.'" [items]="how"></us-features-steps></div>
+      <div data-slot="template-section"><us-events-list [heading]="'Lessons and camps'" [subheading]="'Six people per coach, never more.'" [events]="lessons"></us-events-list></div>
+      <div data-slot="template-section"><us-team-grid [title]="'Your coaches'" [subtitle]="'Locals, lifeguards and very good at pushing.'" [members]="coaches"></us-team-grid></div>
+      <div data-slot="template-section"><us-testimonials-grid [title]="'Wet, happy people'" [subtitle]="'From first-timers to members.'" [items]="reviews"></us-testimonials-grid></div>
+      <div data-slot="template-section"><us-pricing-toggle [title]="'Prices'" [subtitle]="'Board, wetsuit and photos included.'" [plans]="plans" [yearly]="false"></us-pricing-toggle></div>
       <div data-slot="template-section" data-backdrop="sand-dunes">
-        <uv-sand-dunes [speed]="0.6"></uv-sand-dunes>
-        <uv-cta-banner [title]="'The waves are good this week'" [subtitle]="'Book by Thursday and we hold a board in your size.'" [primary]="'Book a lesson'" [secondary]="'Ask a coach'"></uv-cta-banner>
+        <us-sand-dunes [speed]="0.6"></us-sand-dunes>
+        <us-cta-banner [title]="'The waves are good this week'" [subtitle]="'Book by Thursday and we hold a board in your size.'" [primary]="'Book a lesson'" [secondary]="'Ask a coach'"></us-cta-banner>
       </div>
-      <div data-slot="template-section"><uv-footer-newsletter [brand]="'Swell'" [tagline]="'Surf lessons in Ericeira.'" [columns]="footer" [note]="'Ericeira, Portugal'"></uv-footer-newsletter></div>
+      <div data-slot="template-section"><us-footer-newsletter [brand]="'Swell'" [tagline]="'Surf lessons in Ericeira.'" [columns]="footer" [note]="'Ericeira, Portugal'"></us-footer-newsletter></div>
     </main>
   `,
 })

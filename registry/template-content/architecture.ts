@@ -1,9 +1,9 @@
 // Form & Field: an architecture practice. Replace the projects and the people.
-import type { CaseMetric } from '@uiverse/core/blocks/case-study'
-import type { ListFeature } from '@uiverse/core/blocks/features-list'
-import type { Person } from '@uiverse/core/blocks/team-members'
-import type { Job } from '@uiverse/core/blocks/careers-list'
-import type { ContactWay } from '@uiverse/core/blocks/contact-split'
+import type { CaseMetric } from '@uispace/core/blocks/case-study'
+import type { ListFeature } from '@uispace/core/blocks/features-list'
+import type { Person } from '@uispace/core/blocks/team-members'
+import type { Job } from '@uispace/core/blocks/careers-list'
+import type { ContactWay } from '@uispace/core/blocks/contact-split'
 // Portraits are from Unsplash (images.unsplash.com); swap in your own.
 const face = (id: string) => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=320&h=320&q=75&crop=faces`
 

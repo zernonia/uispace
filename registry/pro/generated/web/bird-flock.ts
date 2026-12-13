@@ -1,8 +1,8 @@
 // Generated from registry/pro/bird-flock/bird-flock.spec.mjs: edit the spec, then run `pnpm generate`.
 // A murmuration of paper birds wheeling across a dusk sky; the flock chases the pointer and startles on a click.
-// <uv-bird-flock>: set `colors`, `speed` as properties, listen for  (the event's detail); children fill the content.
-import { createBirdFlock } from '@uiverse/pro/bird-flock'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-bird-flock>: set `colors`, `speed` as properties, listen for  (the event's detail); children fill the content.
+import { createBirdFlock } from '@uispace/pro/bird-flock'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 
 export class BirdFlockElement extends HTMLElement {
 
@@ -73,6 +73,6 @@ export class BirdFlockElement extends HTMLElement {
   }
 }
 
-export function defineBirdFlock(tag = 'uv-bird-flock') {
+export function defineBirdFlock(tag = 'us-bird-flock') {
   if (!customElements.get(tag)) customElements.define(tag, BirdFlockElement)
 }

@@ -2,7 +2,7 @@
   // Generated from registry/ripple-rings/ripple-rings.spec.mjs: edit the spec, then run `pnpm generate`.
   // A dark pool where every click drops a stone; rings spread, cross and catch the light.
   import { onMount, untrack, type Snippet } from 'svelte'
-  import { createRippleRings } from '@uiverse/scenes/ripple-rings'
+  import { createRippleRings } from '@uispace/scenes/ripple-rings'
 
   let { colors, speed, children }: {
     colors?: string[]

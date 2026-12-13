@@ -3,10 +3,10 @@
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { createRatingSummary } from '@uiverse/core/rating-summary'
+import { createRatingSummary } from '@uispace/core/rating-summary'
 
 @Component({
-  selector: 'uv-rating-summary',
+  selector: 'us-rating-summary',
   imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `

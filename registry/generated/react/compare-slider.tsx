@@ -2,7 +2,7 @@
 // Generated from registry/compare-slider/compare-slider.spec.mjs: edit the spec, then run `pnpm generate`.
 // Two layers, before and after: drag anywhere (or use the arrow keys) to wipe between them.
 import { useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from 'react'
-import { createCompareSlider } from '@uiverse/core/compare-slider'
+import { createCompareSlider } from '@uispace/core/compare-slider'
 
 export interface CompareSliderProps {
   position?: number

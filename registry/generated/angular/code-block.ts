@@ -3,10 +3,10 @@
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { createCodeBlock } from '@uiverse/core/code-block'
+import { createCodeBlock } from '@uispace/core/code-block'
 
 @Component({
-  selector: 'uv-code-block',
+  selector: 'us-code-block',
   imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `

@@ -11,7 +11,7 @@ export default defineComponent({
   name: 'FlowCanvas',
   slug: 'flow-canvas',
   description: 'A node editor like React Flow: pan and zoom an infinite canvas, drag and box-select nodes, drag from a handle to connect them, with bezier, step and straight edges, a minimap and controls.',
-  controller: { create: 'createFlowCanvas', from: '@uiverse/core/flow-canvas', types: ['FlowNode', 'FlowEdge'] },
+  controller: { create: 'createFlowCanvas', from: '@uispace/core/flow-canvas', types: ['FlowNode', 'FlowEdge'] },
   props: [
     // Nodes: id, position { x, y }, label, and optional type ('default', 'input', 'output'), description, icon, color, sourcePosition, targetPosition, width, draggable.
     { name: 'nodes', type: 'FlowNode[]', sync: 'setNodes' },

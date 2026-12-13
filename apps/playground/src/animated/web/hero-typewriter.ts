@@ -6,7 +6,7 @@ import { heroWords, logoNames } from '../items'
 export function mount(root: HTMLElement) {
   defineHeroTypewriter()
 
-  const el = document.createElement('uv-hero-typewriter') as HeroTypewriterElement
+  const el = document.createElement('us-hero-typewriter') as HeroTypewriterElement
   const apply = () => {
     el.subheading = 'Motion-first components for React, Vue, Svelte, Solid, Angular and the web.'
     el.lead = 'Interfaces that'

@@ -7,7 +7,7 @@ export default defineComponent({
   slug: 'dashboard-revenue',
   block: 'Dashboard',
   description: 'A revenue panel: switch the range and the total counts to its new value while the stacked area chart and the breakdown pie morph with it.',
-  controller: { create: 'createDashboardRevenue', from: '@uiverse/core/blocks/dashboard-revenue', types: ['RevenueRange', 'ChartSeries'] },
+  controller: { create: 'createDashboardRevenue', from: '@uispace/core/blocks/dashboard-revenue', types: ['RevenueRange', 'ChartSeries'] },
   props: [
     { name: 'heading', type: 'string', sync: 'setHeading' },
     // The revenue streams drawn in the area chart.

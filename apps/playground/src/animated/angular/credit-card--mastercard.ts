@@ -6,7 +6,7 @@ import { CreditCard } from '@registry/angular/credit-card'
   selector: 'demo-credit-card--mastercard',
   imports: [CreditCard],
   template: `
-    <uv-credit-card [number]="'5555 5555 5555 4444'" [name]="'Ada Lovelace'" [expiry]="'03/28'" [cvc]="'314'"></uv-credit-card>
+    <us-credit-card [number]="'5555 5555 5555 4444'" [name]="'Ada Lovelace'" [expiry]="'03/28'" [cvc]="'314'"></us-credit-card>
   `,
 })
 export class Example {

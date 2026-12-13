@@ -2,7 +2,7 @@
 // Generated from registry/weather-board/weather-board.spec.mjs: edit the spec, then run `pnpm generate`.
 // Weather for a few cities: pick one for its weather card and a chart of the hours ahead.
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
-import { createWeatherBoard, type CityWeather } from '@uiverse/core/blocks/weather-board'
+import { createWeatherBoard, type CityWeather } from '@uispace/core/blocks/weather-board'
 import { PillTabs } from './pill-tabs'
 import { WeatherCard } from './weather-card'
 import { LineChart } from './line-chart'

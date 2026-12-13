@@ -2,7 +2,7 @@
 // Generated from registry/dashboard-kpis/dashboard-kpis.spec.mjs: edit the spec, then run `pnpm generate`.
 // A row of metric cards for a dashboard: numbers count up as it appears, each with its change and a sparkline of the trend.
 import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties } from 'react'
-import { createDashboardKpis, type Kpi } from '@uiverse/core/blocks/dashboard-kpis'
+import { createDashboardKpis, type Kpi } from '@uispace/core/blocks/dashboard-kpis'
 import { Sparkline } from './sparkline'
 
 export interface DashboardKpisProps {

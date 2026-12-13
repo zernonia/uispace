@@ -4,7 +4,7 @@ export default defineComponent({
   name: 'SunburstChart',
   slug: 'sunburst-chart',
   description: 'A hierarchy as rings that sweep open: pointing at a segment lights its path to the centre and shows its share, and a segment with children opens to fill the circle while the rest morph away.',
-  controller: { create: 'createSunburstChart', from: '@uiverse/core/sunburst-chart', types: ['SunburstNode'] },
+  controller: { create: 'createSunburstChart', from: '@uispace/core/sunburst-chart', types: ['SunburstNode'] },
   props: [
     // Nodes: label and value, or label and children; three levels show at a time.
     { name: 'data', type: 'SunburstNode[]', sync: 'setData' },

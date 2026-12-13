@@ -2,7 +2,7 @@
   // Generated from registry/calendar-planner/calendar-planner.spec.mjs: edit the spec, then run `pnpm generate`.
   // A planner: a week calendar beside the day’s agenda; picking a day shows its events.
   import { onMount, untrack } from 'svelte'
-  import { createCalendarPlanner, type AgendaEvent } from '@uiverse/core/blocks/calendar-planner'
+  import { createCalendarPlanner, type AgendaEvent } from '@uispace/core/blocks/calendar-planner'
   import MiniCalendar from './mini-calendar.svelte'
   import Agenda from './agenda.svelte'
 

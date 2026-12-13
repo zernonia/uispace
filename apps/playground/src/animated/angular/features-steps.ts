@@ -7,7 +7,7 @@ import { howSteps } from '../items'
   selector: 'demo-features-steps',
   imports: [FeaturesSteps],
   template: `
-    <uv-features-steps [title]="'From install to shipped in three steps'" [subtitle]="'No config files, no build plugins.'" [items]="howSteps"></uv-features-steps>
+    <us-features-steps [title]="'From install to shipped in three steps'" [subtitle]="'No config files, no build plugins.'" [items]="howSteps"></us-features-steps>
   `,
 })
 export class Example {

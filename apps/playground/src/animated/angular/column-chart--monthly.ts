@@ -10,7 +10,7 @@ import { revenueSeries, revenueRows, shuffleRows, trafficSeries, trafficRows } f
     <div class="demo-scene scene-chart">
       <div class="scene-chart-head"><span><small>Visitors by channel</small><b>184,920</b></span><span class="scene-range">Jan – Dec</span></div>
       <div data-slot="stack">
-        <uv-column-chart [series]="trafficSeries" [data]="data()" [stacked]="stacked()"></uv-column-chart>
+        <us-column-chart [series]="trafficSeries" [data]="data()" [stacked]="stacked()"></us-column-chart>
         <div data-slot="controls"><button type="button" (click)="data.set(shuffleRows(data()))">New data</button><button type="button" (click)="stacked.set(!stacked())">Stack or group</button></div>
       </div>
     </div>

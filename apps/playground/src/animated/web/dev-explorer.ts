@@ -6,7 +6,7 @@ import { fileNodes, fileContents } from '../items'
 export function mount(root: HTMLElement) {
   defineDevExplorer()
 
-  const el = document.createElement('uv-dev-explorer') as DevExplorerElement
+  const el = document.createElement('us-dev-explorer') as DevExplorerElement
   const apply = () => {
     el.heading = 'Browse the source'
     el.subheading = 'Pick a file to read it.'

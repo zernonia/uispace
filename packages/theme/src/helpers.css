@@ -1,7 +1,7 @@
 /* Layout helpers UI SDK's examples wrap parts in (row, stack, controls, hint, files, tile).
    They sit in a layer *below* UI SDK, so a component's own rules for a row inside it
    (the command search row, the calendar header) always win over the generic helper. */
-@layer uiverse-helpers {
+@layer uispace-helpers {
   [data-slot="stack"] {
     display: grid;
     gap: calc(var(--ui-spacing) * 1.5);
@@ -35,8 +35,8 @@
     list-style: none;
     border: 1px solid var(--ui-border);
     border-radius: calc(var(--ui-radius) + 2px);
-    background: var(--uv-raised);
-    box-shadow: var(--uv-inset), var(--uv-shadow-sm);
+    background: var(--us-raised);
+    box-shadow: var(--us-inset), var(--us-shadow-sm);
 
     & > li {
       display: flex;
@@ -66,8 +66,8 @@
     place-items: center;
     aspect-ratio: 4 / 3;
     border-radius: calc(var(--ui-radius) + 2px);
-    background: var(--uv-raised);
-    box-shadow: var(--uv-inset), var(--uv-shadow-sm);
+    background: var(--us-raised);
+    box-shadow: var(--us-inset), var(--us-shadow-sm);
     border: 1px solid var(--ui-border);
     font-size: 1.5rem;
     font-weight: 600;

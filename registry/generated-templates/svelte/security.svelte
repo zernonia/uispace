@@ -1,20 +1,20 @@
 <script lang="ts">
   // Security platform: Bastion, runtime security: green on black, code raining behind a terminal hero, a comparison, a live product bento, the public status page and plans, signed off over a glowing hex grid.
-  import Navbar from './components/uiverse/navbar.svelte'
-  import HeroTerminal from './components/uiverse/hero-terminal.svelte'
-  import LogosMarquee from './components/uiverse/logos-marquee.svelte'
-  import FeaturesCompare from './components/uiverse/features-compare.svelte'
-  import BentoProduct from './components/uiverse/bento-product.svelte'
-  import StatusPage from './components/uiverse/status-page.svelte'
-  import PricingToggle from './components/uiverse/pricing-toggle.svelte'
-  import CtaEmail from './components/uiverse/cta-email.svelte'
-  import FooterColumns from './components/uiverse/footer-columns.svelte'
-  import CodeRain from './components/uiverse-pro/code-rain.svelte'
-  import HexGrid from './components/uiverse-pro/hex-grid.svelte'
+  import Navbar from './components/uispace/navbar.svelte'
+  import HeroTerminal from './components/uispace/hero-terminal.svelte'
+  import LogosMarquee from './components/uispace/logos-marquee.svelte'
+  import FeaturesCompare from './components/uispace/features-compare.svelte'
+  import BentoProduct from './components/uispace/bento-product.svelte'
+  import StatusPage from './components/uispace/status-page.svelte'
+  import PricingToggle from './components/uispace/pricing-toggle.svelte'
+  import CtaEmail from './components/uispace/cta-email.svelte'
+  import FooterColumns from './components/uispace/footer-columns.svelte'
+  import CodeRain from './components/uispace-pro/code-rain.svelte'
+  import HexGrid from './components/uispace-pro/hex-grid.svelte'
   import { bento, footer, incidents, nav, plans, services, teams, versus, themeStyle } from './content'
 </script>
 
-<main data-template="security" data-uv-scheme="dark" data-template-look="guides" style={themeStyle}>
+<main data-template="security" data-us-scheme="dark" data-template-look="guides" style={themeStyle}>
   <div data-slot="template-section"><Navbar brand={'bastion'} links={nav} value={'platform'} cta={'Protect an app'} /></div>
   <div data-slot="template-section" data-backdrop="code-rain">
     <CodeRain speed={0.6} />

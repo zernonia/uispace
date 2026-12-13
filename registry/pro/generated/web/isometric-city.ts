@@ -1,8 +1,8 @@
 // Generated from registry/pro/isometric-city/isometric-city.spec.mjs: edit the spec, then run `pnpm generate`.
 // A block of towers whose windows light up at dusk, turning slowly; the pointer turns it and a click sends a wave of lights.
-// <uv-isometric-city>: set `colors`, `speed` as properties, listen for  (the event's detail); children fill the content.
-import { createIsometricCity } from '@uiverse/pro/isometric-city'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-isometric-city>: set `colors`, `speed` as properties, listen for  (the event's detail); children fill the content.
+import { createIsometricCity } from '@uispace/pro/isometric-city'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 
 export class IsometricCityElement extends HTMLElement {
 
@@ -73,6 +73,6 @@ export class IsometricCityElement extends HTMLElement {
   }
 }
 
-export function defineIsometricCity(tag = 'uv-isometric-city') {
+export function defineIsometricCity(tag = 'us-isometric-city') {
   if (!customElements.get(tag)) customElements.define(tag, IsometricCityElement)
 }

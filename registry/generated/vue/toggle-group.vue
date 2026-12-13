@@ -2,7 +2,7 @@
 // Generated from registry/toggle-group/toggle-group.spec.mjs: edit the spec, then run `pnpm generate`.
 // Options where one (or several) can be on; a pill springs to the chosen one. Arrow keys move between them.
 import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
-import { createToggleGroup, type ToggleOption } from '@uiverse/core/toggle-group'
+import { createToggleGroup, type ToggleOption } from '@uispace/core/toggle-group'
 
 // Vue turns a missing boolean into false; undefined keeps the controller's default.
 const props = withDefaults(defineProps<{ items: ToggleOption[]; value?: string[]; multiple?: boolean }>(), { multiple: undefined })

@@ -5,7 +5,7 @@ export default defineComponent({
   name: 'RouteMap',
   slug: 'route-map',
   description: 'A trip on a street map with its alternatives: choose a route on the map or in the list, then play to send a vehicle along it while the part behind it fades and the time and distance left count down.',
-  controller: { create: 'createRouteMap', from: '@uiverse/core/route-map', types: ['MapRoute', 'MapMarker', 'LngLat', 'MapInstance'] },
+  controller: { create: 'createRouteMap', from: '@uispace/core/route-map', types: ['MapRoute', 'MapMarker', 'LngLat', 'MapInstance'] },
   props: [
     // Each route's [longitude, latitude] points; distance in metres and duration in seconds if known.
     { name: 'routes', type: 'MapRoute[]', sync: 'setRoutes' },

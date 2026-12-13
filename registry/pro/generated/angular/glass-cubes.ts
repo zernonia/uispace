@@ -1,12 +1,12 @@
 // Generated from registry/pro/glass-cubes/glass-cubes.spec.mjs: edit the spec, then run `pnpm generate`.
 // Rounded glass cubes tumbling in studio light; they drift away from the pointer and scatter on a click.
-// Content: children of <uv-glass-cubes>
+// Content: children of <us-glass-cubes>
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { createGlassCubes } from '@uiverse/pro/glass-cubes'
+import { createGlassCubes } from '@uispace/pro/glass-cubes'
 
 @Component({
-  selector: 'uv-glass-cubes',
+  selector: 'us-glass-cubes',
   imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `

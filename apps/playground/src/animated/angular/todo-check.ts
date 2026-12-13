@@ -8,7 +8,7 @@ import { todos } from '../items'
   selector: 'demo-todo-check',
   imports: [TodoCheck],
   template: `
-    <uv-todo-check [items]="todos" (toggle)="onToggle($event)"></uv-todo-check>
+    <us-todo-check [items]="todos" (toggle)="onToggle($event)"></us-todo-check>
   `,
 })
 export class Example {

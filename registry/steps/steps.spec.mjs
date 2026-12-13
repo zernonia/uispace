@@ -4,7 +4,7 @@ export default defineComponent({
   name: 'Steps',
   slug: 'steps',
   description: 'Numbered steps; the line fills toward the current one and finished steps pop a check.',
-  controller: { create: 'createSteps', from: '@uiverse/core/steps', types: ['Step'] },
+  controller: { create: 'createSteps', from: '@uispace/core/steps', types: ['Step'] },
   props: [
     { name: 'items', type: 'Step[]', sync: 'setItems' },
     { name: 'current', type: 'number', sync: 'setCurrent', optional: true },

@@ -6,7 +6,7 @@ import { upcomingEvents } from '../items'
 export function mount(root: HTMLElement) {
   defineEventsList()
 
-  const el = document.createElement('uv-events-list') as EventsListElement
+  const el = document.createElement('us-events-list') as EventsListElement
   const apply = () => {
     el.heading = 'Meet the team'
     el.subheading = 'Workshops, office hours and meetups, online and in a city near you.'

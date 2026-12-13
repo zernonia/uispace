@@ -2,7 +2,7 @@
 // Generated from registry/prompt-input/prompt-input.spec.mjs: edit the spec, then run `pnpm generate`.
 // The message box of an AI chat: it grows as you write, Enter sends, files show as chips, a model picker, and Stop while a reply streams.
 import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
-import { createPromptInput, type PromptModel } from '@uiverse/core/prompt-input'
+import { createPromptInput, type PromptModel } from '@uispace/core/prompt-input'
 
 // Vue turns a missing boolean into false; undefined keeps the controller's default.
 const props = withDefaults(defineProps<{ value?: string; placeholder?: string; loading?: boolean; models?: PromptModel[]; model?: string }>(), { loading: undefined })

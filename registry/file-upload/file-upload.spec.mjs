@@ -4,7 +4,7 @@ export default defineComponent({
   name: 'FileUpload',
   slug: 'file-upload',
   description: 'A drop zone that lifts and glows as files are dragged over it; each dropped or chosen file uploads with its own progress bar and ends in a tick.',
-  controller: { create: 'createFileUpload', from: '@uiverse/core/file-upload', types: [] },
+  controller: { create: 'createFileUpload', from: '@uispace/core/file-upload', types: [] },
   props: [
     { name: 'accept', type: 'string', sync: 'setAccept', optional: true },
     // Files larger than this are refused.

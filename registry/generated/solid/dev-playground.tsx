@@ -2,7 +2,7 @@
 // A code playground: the file beside a terminal; Run plays the output into the terminal.
 import { createEffect, createSignal, onSettled, Show } from 'solid-js'
 import type { JSX } from '@solidjs/web'
-import { createDevPlayground, type TerminalLine } from '@uiverse/core/blocks/dev-playground'
+import { createDevPlayground, type TerminalLine } from '@uispace/core/blocks/dev-playground'
 import { CodeBlock } from './code-block'
 import { Terminal } from './terminal'
 

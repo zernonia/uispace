@@ -1,9 +1,9 @@
 // Volta: fast EV charging along the motorways. Replace the screens, the numbers and the prices.
-import type { PhoneScreen } from '@uiverse/core/blocks/hero-app'
-import type { ScrollFeature } from '@uiverse/core/blocks/features-scroll'
-import type { CompareRow } from '@uiverse/core/blocks/features-compare'
-import type { Platform } from '@uiverse/core/blocks/cta-download'
-import type { FooterColumn } from '@uiverse/core/blocks/footer-newsletter'
+import type { PhoneScreen } from '@uispace/core/blocks/hero-app'
+import type { ScrollFeature } from '@uispace/core/blocks/features-scroll'
+import type { CompareRow } from '@uispace/core/blocks/features-compare'
+import type { Platform } from '@uispace/core/blocks/cta-download'
+import type { FooterColumn } from '@uispace/core/blocks/footer-newsletter'
 
 export const screens: PhoneScreen[] = [
   { id: 'charge', title: 'Charging · Bay 4', stat: '18 min', label: '10% → 80% · 350 kW', hue: 95, bars: [30, 55, 78, 92, 96, 90, 80] },

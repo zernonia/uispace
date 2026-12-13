@@ -9,7 +9,7 @@ import { deliveryZones, zoneKinds } from '../items'
   imports: [GeojsonMap],
   template: `
     <div class="demo-scene scene-map scene-tiles">
-      <uv-geojson-map [data]="deliveryZones" [kinds]="zoneKinds" (select)="onSelect($event)"></uv-geojson-map>
+      <us-geojson-map [data]="deliveryZones" [kinds]="zoneKinds" (select)="onSelect($event)"></us-geojson-map>
     </div>
   `,
 })

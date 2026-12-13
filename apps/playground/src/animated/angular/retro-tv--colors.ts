@@ -6,7 +6,7 @@ import { RetroTv } from '@registry-pro/angular/retro-tv'
   selector: 'demo-retro-tv--colors',
   imports: [RetroTv],
   template: `
-    <uv-retro-tv [colors]="['#22d3ee', '#a78bfa', '#f472b6']"><strong class="pro-label">Change the channel</strong></uv-retro-tv>
+    <us-retro-tv [colors]="['#22d3ee', '#a78bfa', '#f472b6']"><strong class="pro-label">Change the channel</strong></us-retro-tv>
   `,
 })
 export class Example {

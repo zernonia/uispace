@@ -1,21 +1,21 @@
 <script setup lang="ts">
 // Surf school: Swell, a surf school in Portugal: a bright sea-blue page with drawn wave lines behind the hero, three steps to standing up, lessons with places left, coaches, reviews, prices and a sign-off over moving dunes.
-import Navbar from './components/uiverse/navbar.vue'
-import HeroCentered from './components/uiverse/hero-centered.vue'
-import FeaturesSteps from './components/uiverse/features-steps.vue'
-import EventsList from './components/uiverse/events-list.vue'
-import TeamGrid from './components/uiverse/team-grid.vue'
-import TestimonialsGrid from './components/uiverse/testimonials-grid.vue'
-import PricingToggle from './components/uiverse/pricing-toggle.vue'
-import CtaBanner from './components/uiverse/cta-banner.vue'
-import FooterNewsletter from './components/uiverse/footer-newsletter.vue'
-import WaveLines from './components/uiverse/wave-lines.vue'
-import SandDunes from './components/uiverse/sand-dunes.vue'
+import Navbar from './components/uispace/navbar.vue'
+import HeroCentered from './components/uispace/hero-centered.vue'
+import FeaturesSteps from './components/uispace/features-steps.vue'
+import EventsList from './components/uispace/events-list.vue'
+import TeamGrid from './components/uispace/team-grid.vue'
+import TestimonialsGrid from './components/uispace/testimonials-grid.vue'
+import PricingToggle from './components/uispace/pricing-toggle.vue'
+import CtaBanner from './components/uispace/cta-banner.vue'
+import FooterNewsletter from './components/uispace/footer-newsletter.vue'
+import WaveLines from './components/uispace/wave-lines.vue'
+import SandDunes from './components/uispace/sand-dunes.vue'
 import { coaches, footer, how, lessons, nav, plans, reviews, theme } from './content'
 </script>
 
 <template>
-  <main data-template="surf-school" data-uv-scheme="light" :style="theme">
+  <main data-template="surf-school" data-us-scheme="light" :style="theme">
     <div data-slot="template-section"><Navbar :brand="'Swell'" :links="nav" :value="'lessons'" :cta="'Book a lesson'" /></div>
     <div data-slot="template-section" data-backdrop="wave-lines">
       <WaveLines />

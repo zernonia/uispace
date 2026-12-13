@@ -16,17 +16,17 @@ import { examples, footer, nav, perks, popular, reviews, versus, ways, themeStyl
   imports: [Navbar, HeroSearch, FeaturesCompare, FeaturesGrid, TestimonialsGrid, ContactSplit, FooterColumns, IsometricCity],
   template: `
     <div data-slot="template-page">
-      <main data-template="city-rentals" data-uv-scheme="dark" [attr.style]="themeStyle">
-        <div data-slot="template-section"><uv-navbar [brand]="'Skyline'" [links]="nav" [value]="'rent'" [cta]="'List a home'"></uv-navbar></div>
+      <main data-template="city-rentals" data-us-scheme="dark" [attr.style]="themeStyle">
+        <div data-slot="template-section"><us-navbar [brand]="'Skyline'" [links]="nav" [value]="'rent'" [cta]="'List a home'"></us-navbar></div>
         <div data-slot="template-section" data-backdrop="isometric-city">
-          <uv-isometric-city [speed]="0.6"></uv-isometric-city>
-          <uv-hero-search [heading]="'Find a home in a city you just moved to'" [subheading]="'Every home visited by us, a live video tour, no agency fee and keys in a week, in twelve cities.'" [examples]="examples" [popular]="popular" [button]="'Search homes'"></uv-hero-search>
+          <us-isometric-city [speed]="0.6"></us-isometric-city>
+          <us-hero-search [heading]="'Find a home in a city you just moved to'" [subheading]="'Every home visited by us, a live video tour, no agency fee and keys in a week, in twelve cities.'" [examples]="examples" [popular]="popular" [button]="'Search homes'"></us-hero-search>
         </div>
-        <div data-slot="template-section"><uv-features-compare [heading]="'Renting, without the agency'" [subheading]="'What changes when the landlord pays the fee.'" [us]="'Skyline'" [them]="'Agencies'" [rows]="versus"></uv-features-compare></div>
-        <div data-slot="template-section"><uv-features-grid [title]="'What you get'" [subtitle]="'From the first search to the broken boiler.'" [items]="perks"></uv-features-grid></div>
-        <div data-slot="template-section"><uv-testimonials-grid [title]="'People who moved with us'" [subtitle]="'From 38 countries to 12 cities.'" [items]="reviews"></uv-testimonials-grid></div>
-        <div data-slot="template-section"><uv-contact-split [heading]="'Talk to a local'" [subheading]="'Our teams live in the cities they rent in.'" [ways]="ways" [city]="'Lisbon'" [topics]="['Renting', 'Landlords', 'Press', 'Other']"></uv-contact-split></div>
-        <div data-slot="template-section"><uv-footer-columns [brand]="'Skyline'" [tagline]="'Homes to rent in cities that move fast.'" [columns]="footer" [legal]="'© 2026 Skyline Homes BV'"></uv-footer-columns></div>
+        <div data-slot="template-section"><us-features-compare [heading]="'Renting, without the agency'" [subheading]="'What changes when the landlord pays the fee.'" [us]="'Skyline'" [them]="'Agencies'" [rows]="versus"></us-features-compare></div>
+        <div data-slot="template-section"><us-features-grid [title]="'What you get'" [subtitle]="'From the first search to the broken boiler.'" [items]="perks"></us-features-grid></div>
+        <div data-slot="template-section"><us-testimonials-grid [title]="'People who moved with us'" [subtitle]="'From 38 countries to 12 cities.'" [items]="reviews"></us-testimonials-grid></div>
+        <div data-slot="template-section"><us-contact-split [heading]="'Talk to a local'" [subheading]="'Our teams live in the cities they rent in.'" [ways]="ways" [city]="'Lisbon'" [topics]="['Renting', 'Landlords', 'Press', 'Other']"></us-contact-split></div>
+        <div data-slot="template-section"><us-footer-columns [brand]="'Skyline'" [tagline]="'Homes to rent in cities that move fast.'" [columns]="footer" [legal]="'© 2026 Skyline Homes BV'"></us-footer-columns></div>
       </main>
     </div>
   `,

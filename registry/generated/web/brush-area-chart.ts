@@ -1,8 +1,8 @@
 // Generated from registry/brush-area-chart/brush-area-chart.spec.mjs: edit the spec, then run `pnpm generate`.
 // A long series with a brush: an overview underneath holds a window you drag, resize or draw to choose the range above, the y axis rescales to what is in view, and bands shade a forecast’s bounds.
-// <uv-brush-area-chart>: set `series`, `data`, `range`, `format` as properties, listen for "rangechange" (the event's detail).
-import { createBrushAreaChart, type BrushSeries, type ChartRow } from '@uiverse/core/brush-area-chart'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-brush-area-chart>: set `series`, `data`, `range`, `format` as properties, listen for "rangechange" (the event's detail).
+import { createBrushAreaChart, type BrushSeries, type ChartRow } from '@uispace/core/brush-area-chart'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 
 export class BrushAreaChartElement extends HTMLElement {
 
@@ -371,6 +371,6 @@ export class BrushAreaChartElement extends HTMLElement {
   }
 }
 
-export function defineBrushAreaChart(tag = 'uv-brush-area-chart') {
+export function defineBrushAreaChart(tag = 'us-brush-area-chart') {
   if (!customElements.get(tag)) customElements.define(tag, BrushAreaChartElement)
 }

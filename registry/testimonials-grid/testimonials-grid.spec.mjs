@@ -5,7 +5,7 @@ export default defineComponent({
   slug: 'testimonials-grid',
   block: 'Testimonials',
   description: 'A wall of reviews in staggered columns, each with its stars; a button brings in the rest, rising into place one by one.',
-  controller: { create: 'createTestimonialsGrid', from: '@uiverse/core/blocks/testimonials-grid', types: ['Review'] },
+  controller: { create: 'createTestimonialsGrid', from: '@uispace/core/blocks/testimonials-grid', types: ['Review'] },
   props: [
     { name: 'title', type: 'string', sync: 'setTitle' },
     { name: 'subtitle', type: 'string', sync: 'setSubtitle', optional: true },
@@ -30,5 +30,5 @@ export default defineComponent({
     ]),
     when('state.more', el('div', { 'data-slot': 'testimonials-grid-more' }, [el('button', { type: 'button', 'data-slot': 'button', 'data-variant': 'outline', '@click': 'controller.showAll()' }, [text('state.rest')])])),
   ]),
-  demo: { imports: ['reviews'], props: { title: "'What people say'", subtitle: "'Reviews from teams using uiverse in production.'", items: 'reviews' } },
+  demo: { imports: ['reviews'], props: { title: "'What people say'", subtitle: "'Reviews from teams using uispace in production.'", items: 'reviews' } },
 })

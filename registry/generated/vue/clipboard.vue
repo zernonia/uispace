@@ -2,7 +2,7 @@
 // Generated from registry/clipboard/clipboard.spec.mjs: edit the spec, then run `pnpm generate`.
 // A value (a command, a key, a link) with a copy button whose icon morphs into a check.
 import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
-import { createClipboard } from '@uiverse/core/clipboard'
+import { createClipboard } from '@uispace/core/clipboard'
 
 const props = defineProps<{ value: string }>()
 const emit = defineEmits<{ copied: [event: { value: string }] }>()

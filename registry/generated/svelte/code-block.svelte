@@ -2,7 +2,7 @@
   // Generated from registry/code-block/code-block.spec.mjs: edit the spec, then run `pnpm generate`.
   // Code with a file name, line numbers, highlighted lines and a copy button; long blocks fold with Show more.
   import { onMount, untrack } from 'svelte'
-  import { createCodeBlock } from '@uiverse/core/code-block'
+  import { createCodeBlock } from '@uispace/core/code-block'
 
   let { code, filename, highlight, oncopied }: {
     code: string

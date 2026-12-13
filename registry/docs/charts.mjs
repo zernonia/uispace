@@ -3,7 +3,7 @@
 // same keys move through every plot.
 const NAV = [['← / →', 'Move between points'], ['Home / End', 'First or last point'], ['Escape', 'Hide the tooltip']]
 const FORMAT = ['', '`Intl.NumberFormat` options for values and the scale, e.g. `{ notation: "compact" }`.']
-const SERIES = ['', 'The series, in order: `id`, `label` and an optional `color` (any CSS colour; defaults to `--uv-chart-1` … `--uv-chart-6`).']
+const SERIES = ['', 'The series, in order: `id`, `label` and an optional `color` (any CSS colour; defaults to `--us-chart-1` … `--us-chart-6`).']
 const ROWS = ['', 'One row per point: a `label` and `values`, an object with a number for each series `id`.']
 
 export default {
@@ -13,7 +13,7 @@ export default {
     keys: NAV,
     props: { series: SERIES, data: ROWS, stacked: ['false', 'Stack the areas so the top edge is the total.'], curve: ["'smooth'", '`smooth` curves or `linear` segments.'], format: FORMAT },
     demos: [{ id: 'overlap', name: 'Overlapping', text: 'Series drawn over each other to compare them directly.', props: { stacked: 'false' } }, { id: 'linear', name: 'Straight lines', text: '`curve="linear"` joins the points with straight segments.', props: { curve: "'linear'" } }],
-    faq: [['How do I change the colours?', 'Give a series a `color`, or set `--uv-chart-1` … `--uv-chart-6` in your theme to change the palette everywhere.'], ['What happens when I pass new data?', 'Every point tweens from its old value to the new one, and the axis moves to the new scale at once so it never jitters.']],
+    faq: [['How do I change the colours?', 'Give a series a `color`, or set `--us-chart-1` … `--us-chart-6` in your theme to change the palette everywhere.'], ['What happens when I pass new data?', 'Every point tweens from its old value to the new one, and the axis moves to the new scale at once so it never jitters.']],
     pairs: ['stats-cards', 'card', 'segmented-control'],
     related: ['line-chart', 'column-chart', 'sparkline', 'bar-chart'],
   },

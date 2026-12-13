@@ -2,7 +2,7 @@
 // A glowing gradient through an 8x8 ordered dither in retro pixels; the pointer is a spotlight.
 import { createEffect, createSignal, onSettled } from 'solid-js'
 import type { JSX } from '@solidjs/web'
-import { createDitherGradient } from '@uiverse/pro/dither-gradient'
+import { createDitherGradient } from '@uispace/pro/dither-gradient'
 
 export interface DitherGradientProps {
   colors?: string[]

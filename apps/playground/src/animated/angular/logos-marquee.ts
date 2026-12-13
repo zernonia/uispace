@@ -7,7 +7,7 @@ import { logoNames } from '../items'
   selector: 'demo-logos-marquee',
   imports: [LogosMarquee],
   template: `
-    <uv-logos-marquee [heading]="'Trusted by teams shipping every day'" [logos]="logoNames"></uv-logos-marquee>
+    <us-logos-marquee [heading]="'Trusted by teams shipping every day'" [logos]="logoNames"></us-logos-marquee>
   `,
 })
 export class Example {

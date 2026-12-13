@@ -7,7 +7,7 @@ import { testimonials } from '../items'
   selector: 'demo-testimonials-carousel',
   imports: [TestimonialsCarousel],
   template: `
-    <uv-testimonials-carousel [heading]="'Loved by people who ship'" [items]="testimonials"></uv-testimonials-carousel>
+    <us-testimonials-carousel [heading]="'Loved by people who ship'" [items]="testimonials"></us-testimonials-carousel>
   `,
 })
 export class Example {

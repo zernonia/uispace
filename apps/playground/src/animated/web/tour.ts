@@ -6,7 +6,7 @@ import { tourSteps } from '../items'
 export function mount(root: HTMLElement) {
   defineTour()
 
-  const el = document.createElement('uv-tour') as TourElement
+  const el = document.createElement('us-tour') as TourElement
   el.innerHTML = "<div class=\"tour-demo\"><span class=\"tour-demo-logo\">◆</span><span class=\"tour-demo-search\">Search…</span><button class=\"tour-demo-new\" type=\"button\">+ New</button><span class=\"tour-demo-avatar\">ZN</span></div>"
   const apply = () => {
     el.steps = tourSteps

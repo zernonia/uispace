@@ -1,8 +1,8 @@
 // Generated from registry/pricing-single/pricing-single.spec.mjs: edit the spec, then run `pnpm generate`.
 // One plan priced per seat: a monthly or yearly switch, a seat stepper and a total that follows, with what is included ticking in.
-// <uv-pricing-single>: set `plan`, `text`, `monthly`, `yearly`, `currency`, `features`, `minSeats` as properties, listen for "choose" (the event's detail).
-import { createPricingSingle } from '@uiverse/core/blocks/pricing-single'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-pricing-single>: set `plan`, `text`, `monthly`, `yearly`, `currency`, `features`, `minSeats` as properties, listen for "choose" (the event's detail).
+import { createPricingSingle } from '@uispace/core/blocks/pricing-single'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 
 export class PricingSingleElement extends HTMLElement {
 
@@ -239,6 +239,6 @@ export class PricingSingleElement extends HTMLElement {
   }
 }
 
-export function definePricingSingle(tag = 'uv-pricing-single') {
+export function definePricingSingle(tag = 'us-pricing-single') {
   if (!customElements.get(tag)) customElements.define(tag, PricingSingleElement)
 }

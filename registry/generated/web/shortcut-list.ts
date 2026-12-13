@@ -1,8 +1,8 @@
 // Generated from registry/shortcut-list/shortcut-list.spec.mjs: edit the spec, then run `pnpm generate`.
 // A keyboard shortcut sheet in groups, filtered as you type with the matching words marked.
-// <uv-shortcut-list>: set `groups`, `placeholder` as properties, listen for  (the event's detail).
-import { createShortcutList, type ShortcutGroup } from '@uiverse/core/shortcut-list'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-shortcut-list>: set `groups`, `placeholder` as properties, listen for  (the event's detail).
+import { createShortcutList, type ShortcutGroup } from '@uispace/core/shortcut-list'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 
 export class ShortcutListElement extends HTMLElement {
 
@@ -139,6 +139,6 @@ export class ShortcutListElement extends HTMLElement {
   }
 }
 
-export function defineShortcutList(tag = 'uv-shortcut-list') {
+export function defineShortcutList(tag = 'us-shortcut-list') {
   if (!customElements.get(tag)) customElements.define(tag, ShortcutListElement)
 }

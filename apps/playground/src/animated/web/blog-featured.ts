@@ -6,9 +6,9 @@ import { featuredPosts } from '../items'
 export function mount(root: HTMLElement) {
   defineBlogFeatured()
 
-  const el = document.createElement('uv-blog-featured') as BlogFeaturedElement
+  const el = document.createElement('us-blog-featured') as BlogFeaturedElement
   const apply = () => {
-    el.heading = 'The uiverse journal'
+    el.heading = 'The uispace journal'
     el.subheading = 'Field notes on motion design, physics and shipping one library to six frameworks.'
     el.posts = featuredPosts
   }

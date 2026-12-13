@@ -1,8 +1,8 @@
 // Generated from registry/features-bento/features-bento.spec.mjs: edit the spec, then run `pnpm generate`.
 // A bento grid of feature tiles in different sizes that rise in one after another as the section comes into view.
-// <uv-features-bento>: set `title`, `subtitle`, `items` as properties, listen for  (the event's detail).
-import { createFeaturesBento, type BentoTile } from '@uiverse/core/blocks/features-bento'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-features-bento>: set `title`, `subtitle`, `items` as properties, listen for  (the event's detail).
+import { createFeaturesBento, type BentoTile } from '@uispace/core/blocks/features-bento'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 
 export class FeaturesBentoElement extends HTMLElement {
 
@@ -116,6 +116,6 @@ export class FeaturesBentoElement extends HTMLElement {
   }
 }
 
-export function defineFeaturesBento(tag = 'uv-features-bento') {
+export function defineFeaturesBento(tag = 'us-features-bento') {
   if (!customElements.get(tag)) customElements.define(tag, FeaturesBentoElement)
 }

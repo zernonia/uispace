@@ -4,7 +4,7 @@ export default defineComponent({
   name: 'Sparkline',
   slug: 'sparkline',
   description: 'A word-sized trend line for tables and stat cards: it draws itself in, ends on a dot that breathes, and colours itself by direction.',
-  controller: { create: 'createSparkline', from: '@uiverse/core/sparkline', types: [] },
+  controller: { create: 'createSparkline', from: '@uispace/core/sparkline', types: [] },
   props: [
     { name: 'data', type: 'number[]', sync: 'setData' },
     // Read out with the trend, e.g. "Revenue: up from 12 to 18".

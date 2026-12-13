@@ -1,8 +1,8 @@
 // Generated from registry/silk/silk.spec.mjs: edit the spec, then run `pnpm generate`.
 // A sheet of silk rippling in slow folds with a sliding sheen; the pointer dents it, holding sends a wave.
-// <uv-silk>: set `colors`, `speed` as properties, listen for  (the event's detail); children fill the content.
-import { createSilk } from '@uiverse/scenes/silk'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-silk>: set `colors`, `speed` as properties, listen for  (the event's detail); children fill the content.
+import { createSilk } from '@uispace/scenes/silk'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 
 export class SilkElement extends HTMLElement {
 
@@ -73,6 +73,6 @@ export class SilkElement extends HTMLElement {
   }
 }
 
-export function defineSilk(tag = 'uv-silk') {
+export function defineSilk(tag = 'us-silk') {
   if (!customElements.get(tag)) customElements.define(tag, SilkElement)
 }

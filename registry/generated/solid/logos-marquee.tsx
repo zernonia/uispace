@@ -2,7 +2,7 @@
 // Customer names in a strip that scrolls on its own, fading at both edges and pausing under the pointer.
 import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
 import type { JSX } from '@solidjs/web'
-import { createLogosMarquee } from '@uiverse/core/blocks/logos-marquee'
+import { createLogosMarquee } from '@uispace/core/blocks/logos-marquee'
 
 export interface LogosMarqueeProps {
   heading?: string

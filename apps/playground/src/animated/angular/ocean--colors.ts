@@ -6,7 +6,7 @@ import { Ocean } from '@registry-pro/angular/ocean'
   selector: 'demo-ocean--colors',
   imports: [Ocean],
   template: `
-    <uv-ocean [colors]="['#22d3ee', '#a78bfa', '#f472b6']"><strong class="pro-label">Hold for a storm</strong></uv-ocean>
+    <us-ocean [colors]="['#22d3ee', '#a78bfa', '#f472b6']"><strong class="pro-label">Hold for a storm</strong></us-ocean>
   `,
 })
 export class Example {

@@ -2,7 +2,7 @@
 // Generated from registry/toc/toc.spec.mjs: edit the spec, then run `pnpm generate`.
 // A table of contents that follows your scroll: the current section lights up and a pill slides behind it.
 import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
-import { createToc, type TocEntry } from '@uiverse/core/toc'
+import { createToc, type TocEntry } from '@uispace/core/toc'
 
 const props = defineProps<{ items: TocEntry[] }>()
 const emit = defineEmits<{ navigate: [event: { id: string }] }>()

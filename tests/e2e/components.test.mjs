@@ -1,4 +1,4 @@
-// Every UI SDK component example, in all six frameworks, under @uiverse/theme:
+// Every UI SDK component example, in all six frameworks, under @uispace/theme:
 // it mounts, renders its parts, logs no errors, and the interactive ones respond to a real mouse.
 import { test, beforeAll, afterAll } from 'vitest'
 import assert from 'node:assert/strict'

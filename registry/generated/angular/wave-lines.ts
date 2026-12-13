@@ -1,12 +1,12 @@
 // Generated from registry/wave-lines/wave-lines.spec.mjs: edit the spec, then run `pnpm generate`.
 // Rows of fine lines that undulate and bunch up around the pointer.
-// Content: children of <uv-wave-lines>
+// Content: children of <us-wave-lines>
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { createWaveLines } from '@uiverse/scenes/wave-lines'
+import { createWaveLines } from '@uispace/scenes/wave-lines'
 
 @Component({
-  selector: 'uv-wave-lines',
+  selector: 'us-wave-lines',
   imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `

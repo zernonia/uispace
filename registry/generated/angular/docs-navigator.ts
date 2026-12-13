@@ -3,13 +3,13 @@
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { createDocsNavigator, type DocPage, type SidebarGroup } from '@uiverse/core/blocks/docs-navigator'
+import { createDocsNavigator, type DocPage, type SidebarGroup } from '@uispace/core/blocks/docs-navigator'
 import { Sidebar } from './sidebar'
 import { Breadcrumb } from './breadcrumb'
 import { RelativeTime } from './relative-time'
 
 @Component({
-  selector: 'uv-docs-navigator',
+  selector: 'us-docs-navigator',
   imports: [NgTemplateOutlet, Sidebar, Breadcrumb, RelativeTime],
   host: { style: 'display: contents' },
   template: `
@@ -21,16 +21,16 @@ import { RelativeTime } from './relative-time'
         </header>
       }
       <div data-slot="docs-navigator-grid">
-        <uv-sidebar [groups]="state().groups" [value]="state().value" (valueChange)="controller.go($event.value)"></uv-sidebar>
+        <us-sidebar [groups]="state().groups" [value]="state().value" (valueChange)="controller.go($event.value)"></us-sidebar>
         <article data-slot="docs-navigator-page" aria-live="polite">
-          <uv-breadcrumb [items]="state().crumbs"></uv-breadcrumb>
+          <us-breadcrumb [items]="state().crumbs"></us-breadcrumb>
           <h3>{{ state().title }}</h3>
           @for (t of state().text; track t.id) {
             <p>{{ t.t }}</p>
           }
           <small>
             Updated 
-            <uv-relative-time [date]="state().updated"></uv-relative-time>
+            <us-relative-time [date]="state().updated"></us-relative-time>
           </small>
         </article>
       </div>

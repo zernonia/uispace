@@ -4,7 +4,7 @@ import { defineCodeRain, type CodeRainElement } from '@registry-pro/web/code-rai
 export function mount(root: HTMLElement) {
   defineCodeRain()
 
-  const el = document.createElement('uv-code-rain') as CodeRainElement
+  const el = document.createElement('us-code-rain') as CodeRainElement
   el.innerHTML = "<strong class=\"pro-label\">Hold to flood</strong>"
   const apply = () => {
     // no props

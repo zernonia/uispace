@@ -8,7 +8,7 @@ import { salesReps, salesPeriods } from '../items'
   selector: 'demo-sales-leaderboard',
   imports: [SalesLeaderboard],
   template: `
-    <uv-sales-leaderboard [heading]="'Leaderboard'" [subheading]="'Who closed the most.'" [reps]="salesReps" [periods]="salesPeriods" (periodChange)="onPeriodChange($event)"></uv-sales-leaderboard>
+    <us-sales-leaderboard [heading]="'Leaderboard'" [subheading]="'Who closed the most.'" [reps]="salesReps" [periods]="salesPeriods" (periodChange)="onPeriodChange($event)"></us-sales-leaderboard>
   `,
 })
 export class Example {

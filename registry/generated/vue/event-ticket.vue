@@ -2,7 +2,7 @@
 // Generated from registry/event-ticket/event-ticket.spec.mjs: edit the spec, then run `pnpm generate`.
 // An event ticket with a perforated stub that tears off and swings away, a scannable-looking pattern from its code and a gentle tilt under the pointer.
 import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
-import { createEventTicket } from '@uiverse/core/event-ticket'
+import { createEventTicket } from '@uispace/core/event-ticket'
 
 const props = defineProps<{ event: string; date: string; venue: string; seat?: string; holder?: string; code: string; hue?: number }>()
 const emit = defineEmits<{ tear: [event: { code: string }] }>()

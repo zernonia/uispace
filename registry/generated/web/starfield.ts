@@ -1,8 +1,8 @@
 // Generated from registry/starfield/starfield.spec.mjs: edit the spec, then run `pnpm generate`.
 // Stars rushing past; the pointer steers, and holding it down engages warp.
-// <uv-starfield>: set `color` as properties, listen for  (the event's detail); children fill the content.
-import { createStarfield } from '@uiverse/scenes/starfield'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-starfield>: set `color` as properties, listen for  (the event's detail); children fill the content.
+import { createStarfield } from '@uispace/scenes/starfield'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 
 export class StarfieldElement extends HTMLElement {
 
@@ -65,6 +65,6 @@ export class StarfieldElement extends HTMLElement {
   }
 }
 
-export function defineStarfield(tag = 'uv-starfield') {
+export function defineStarfield(tag = 'us-starfield') {
   if (!customElements.get(tag)) customElements.define(tag, StarfieldElement)
 }

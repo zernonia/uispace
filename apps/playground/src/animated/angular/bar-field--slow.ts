@@ -6,7 +6,7 @@ import { BarField } from '@registry-pro/angular/bar-field'
   selector: 'demo-bar-field--slow',
   imports: [BarField],
   template: `
-    <uv-bar-field [speed]="0.3"><strong class="pro-label">Hold to jump</strong></uv-bar-field>
+    <us-bar-field [speed]="0.3"><strong class="pro-label">Hold to jump</strong></us-bar-field>
   `,
 })
 export class Example {

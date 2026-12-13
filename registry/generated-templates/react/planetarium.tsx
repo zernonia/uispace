@@ -1,20 +1,20 @@
 import type { CSSProperties } from 'react'
-import { Navbar } from './components/uiverse/navbar'
-import { HeroCentered } from './components/uiverse/hero-centered'
-import { EventsList } from './components/uiverse/events-list'
-import { FeaturesAlternating } from './components/uiverse/features-alternating'
-import { TeamGrid } from './components/uiverse/team-grid'
-import { PricingCompare } from './components/uiverse/pricing-compare'
-import { CtaCountdown } from './components/uiverse/cta-countdown'
-import { FooterColumns } from './components/uiverse/footer-columns'
-import { Orrery } from './components/uiverse-pro/orrery'
-import { RingedPlanet } from './components/uiverse-pro/ringed-planet'
+import { Navbar } from './components/uispace/navbar'
+import { HeroCentered } from './components/uispace/hero-centered'
+import { EventsList } from './components/uispace/events-list'
+import { FeaturesAlternating } from './components/uispace/features-alternating'
+import { TeamGrid } from './components/uispace/team-grid'
+import { PricingCompare } from './components/uispace/pricing-compare'
+import { CtaCountdown } from './components/uispace/cta-countdown'
+import { FooterColumns } from './components/uispace/footer-columns'
+import { Orrery } from './components/uispace-pro/orrery'
+import { RingedPlanet } from './components/uispace-pro/ringed-planet'
 import { compare, exhibits, footer, nav, shows, team, tiers, theme } from './content'
 
 // Planetarium: Orrery, a city planetarium: a brass orrery turning behind the hero, tonight’s shows, the exhibits, the people under the dome, memberships compared and a countdown beside a ringed planet.
 export function PlanetariumPage() {
   return (
-    <main data-template="planetarium" data-uv-scheme="dark" style={theme as CSSProperties}>
+    <main data-template="planetarium" data-us-scheme="dark" style={theme as CSSProperties}>
       <div data-slot="template-section"><Navbar brand={'Orrery'} links={nav} value={'shows'} cta={'Book tickets'} /></div>
       <div data-slot="template-section" data-backdrop="orrery">
         <Orrery speed={0.5} />

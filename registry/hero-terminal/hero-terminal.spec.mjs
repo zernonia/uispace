@@ -7,7 +7,7 @@ export default defineComponent({
   slug: 'hero-terminal',
   block: 'Hero',
   description: 'A hero with a terminal: the install command types itself out as the section comes into view, and a button copies it.',
-  controller: { create: 'createHeroTerminal', from: '@uiverse/core/blocks/hero-terminal', types: [] },
+  controller: { create: 'createHeroTerminal', from: '@uispace/core/blocks/hero-terminal', types: [] },
   props: [
     { name: 'badge', type: 'string', sync: 'setBadge', optional: true },
     { name: 'title', type: 'string', sync: 'setTitle' },
@@ -49,5 +49,5 @@ export default defineComponent({
       ]),
     ]),
   ]),
-  demo: { props: { badge: "'v1.0 is out'", title: "'Motion-first components for every framework'", subtitle: "'One install, six frameworks. Springs, gestures and physics that feel the same everywhere.'", command: "'npx uiverse add pricing-toggle'" }, events: { copy: '`Copied ${e.command}`', start: "'Get started'" } },
+  demo: { props: { badge: "'v1.0 is out'", title: "'Motion-first components for every framework'", subtitle: "'One install, six frameworks. Springs, gestures and physics that feel the same everywhere.'", command: "'npx uispace add pricing-toggle'" }, events: { copy: '`Copied ${e.command}`', start: "'Get started'" } },
 })

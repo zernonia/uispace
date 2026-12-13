@@ -2,7 +2,7 @@
   // Generated from registry/social-post/social-post.spec.mjs: edit the spec, then run `pnpm generate`.
   // A social post: author, text and image, reactions, a link to copy, Follow, and the comments under it.
   import { onMount, untrack } from 'svelte'
-  import { createSocialPost, type Reaction, type ThreadComment } from '@uiverse/core/blocks/social-post'
+  import { createSocialPost, type Reaction, type ThreadComment } from '@uispace/core/blocks/social-post'
   import ReactionBar from './reaction-bar.svelte'
   import Clipboard from './clipboard.svelte'
   import CommentThread from './comment-thread.svelte'

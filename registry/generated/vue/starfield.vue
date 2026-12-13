@@ -2,7 +2,7 @@
 // Generated from registry/starfield/starfield.spec.mjs: edit the spec, then run `pnpm generate`.
 // Stars rushing past; the pointer steers, and holding it down engages warp.
 import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
-import { createStarfield } from '@uiverse/scenes/starfield'
+import { createStarfield } from '@uispace/scenes/starfield'
 
 const props = defineProps<{ color?: string }>()
 defineSlots<{ default?(props: {  }): unknown }>()

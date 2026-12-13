@@ -1,7 +1,7 @@
 // Neon rings: glowing rings receding into the dark like a tunnel of light, each turning at its
 // own pace. The tunnel bends toward the pointer; a click sends a pulse of light down it.
 import { Mesh, TorusGeometry, Group, AdditiveBlending } from 'three'
-import { threeEffect, material, type ThreeEffectOptions } from '@uiverse/scenes/three/effect'
+import { threeEffect, material, type ThreeEffectOptions } from '@uispace/scenes/three/effect'
 
 const RINGS = 22
 

@@ -5,7 +5,7 @@ import { define } from '../define'
 export interface BrowserTab { id: string; title: string; url: string; hue?: number }
 type Options = { tabs: BrowserTab[]; onSelect?: (e: { id: string }) => void }
 let n = 0
-const NEW = [{ title: 'New tab', url: 'about:newtab' }, { title: 'uiverse · Blocks', url: 'uiverse.dev/blocks' }, { title: 'anime.js', url: 'animejs.com' }]
+const NEW = [{ title: 'New tab', url: 'about:newtab' }, { title: 'uispace · Blocks', url: 'uispace.dev/blocks' }, { title: 'anime.js', url: 'animejs.com' }]
 
 export function createBrowserTabs(options: Options) {
   return define(options, {

@@ -5,7 +5,7 @@ export default defineComponent({
   name: 'ColumnChart',
   slug: 'column-chart',
   description: 'Columns for several series, grouped or stacked: they grow in turn, spring to new values, re-flow when a series is hidden, and show every value for the group under the pointer.',
-  controller: { create: 'createColumnChart', from: '@uiverse/core/column-chart', types: ['ChartSeries', 'ChartRow'] },
+  controller: { create: 'createColumnChart', from: '@uispace/core/column-chart', types: ['ChartSeries', 'ChartRow'] },
   props: [
     { name: 'series', type: 'ChartSeries[]', sync: 'setSeries' },
     { name: 'data', type: 'ChartRow[]', sync: 'setData' },

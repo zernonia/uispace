@@ -9,7 +9,7 @@ import { promptModels } from '../items'
   imports: [PromptInput],
   template: `
     <div data-slot="stack">
-      <uv-prompt-input [loading]="loading()" (send)="onSend($event)" (stop)="onStop($event)"></uv-prompt-input>
+      <us-prompt-input [loading]="loading()" (send)="onSend($event)" (stop)="onStop($event)"></us-prompt-input>
       <div data-slot="controls"><button type="button" (click)="loading.set(!loading())">Toggle streaming</button></div>
     </div>
   `,

@@ -1,12 +1,12 @@
 // Generated from registry/pro/dither-gradient/dither-gradient.spec.mjs: edit the spec, then run `pnpm generate`.
 // A glowing gradient through an 8x8 ordered dither in retro pixels; the pointer is a spotlight.
-// Content: children of <uv-dither-gradient>
+// Content: children of <us-dither-gradient>
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { createDitherGradient } from '@uiverse/pro/dither-gradient'
+import { createDitherGradient } from '@uispace/pro/dither-gradient'
 
 @Component({
-  selector: 'uv-dither-gradient',
+  selector: 'us-dither-gradient',
   imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `

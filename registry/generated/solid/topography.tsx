@@ -2,7 +2,7 @@
 // An animated contour map with heavier index lines; the pointer raises a hill, holding raises it higher.
 import { createEffect, createSignal, onSettled } from 'solid-js'
 import type { JSX } from '@solidjs/web'
-import { createTopography } from '@uiverse/scenes/topography'
+import { createTopography } from '@uispace/scenes/topography'
 
 export interface TopographyProps {
   colors?: string[]

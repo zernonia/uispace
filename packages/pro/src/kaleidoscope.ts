@@ -1,6 +1,6 @@
 // Kaleidoscope: a pattern folded into mirrored wedges, endlessly turning. The pointer sets
 // the zoom and turn; a press adds wedges.
-import { threeEffect, fullscreenShader, type ThreeEffectOptions } from '@uiverse/scenes/three/effect'
+import { threeEffect, fullscreenShader, type ThreeEffectOptions } from '@uispace/scenes/three/effect'
 
 const FRAGMENT = /* glsl */ `
 varying vec2 vUv;

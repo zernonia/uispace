@@ -6,7 +6,7 @@ import { cookieKinds } from '../items'
 export function mount(root: HTMLElement) {
   defineCookieConsent()
 
-  const el = document.createElement('uv-cookie-consent') as CookieConsentElement
+  const el = document.createElement('us-cookie-consent') as CookieConsentElement
   const apply = () => {
     el.title = 'We use cookies'
     el.text = 'Some keep the site working; others help us understand what people use. You choose which.'

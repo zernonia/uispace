@@ -2,7 +2,7 @@
 // Generated from registry/theme-toggle/theme-toggle.spec.mjs: edit the spec, then run `pnpm generate`.
 // A sun that turns into a moon: rays tuck in and a bite slides across.
 import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
-import { createThemeToggle } from '@uiverse/core/theme-toggle'
+import { createThemeToggle } from '@uispace/core/theme-toggle'
 
 // Vue turns a missing boolean into false; undefined keeps the controller's default.
 const props = withDefaults(defineProps<{ dark?: boolean }>(), { dark: undefined })

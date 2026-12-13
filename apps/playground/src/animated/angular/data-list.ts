@@ -7,7 +7,7 @@ import { dataEntries } from '../items'
   selector: 'demo-data-list',
   imports: [DataList],
   template: `
-    <uv-data-list [items]="dataEntries"></uv-data-list>
+    <us-data-list [items]="dataEntries"></us-data-list>
   `,
 })
 export class Example {

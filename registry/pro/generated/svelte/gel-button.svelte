@@ -2,7 +2,7 @@
   // Generated from registry/pro/gel-button/gel-button.spec.mjs: edit the spec, then run `pnpm generate`.
   // A glossy pill of coloured gel with light swirling inside, swelling toward the pointer and squashing when pressed.
   import { onMount, untrack, type Snippet } from 'svelte'
-  import { createGelButton } from '@uiverse/pro/gel-button'
+  import { createGelButton } from '@uispace/pro/gel-button'
 
   let { colors, speed, children }: {
     colors?: string[]

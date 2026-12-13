@@ -1,8 +1,8 @@
 // Generated from registry/analytics-map/analytics-map.spec.mjs: edit the spec, then run `pnpm generate`.
 // Live visitors on a dot map of the world, with headline figures, the top countries and the split by device; while live, a visitor arrives every few seconds and lights up where they are.
-// <uv-analytics-map>: set `heading`, `subheading`, `geo`, `visitors`, `countries`, `devices`, `figures`, `live` as properties, listen for "visit" (the event's detail).
-import { createAnalyticsMap, type MapPoint, type GeoInput, type BarListItem, type DonutDatum, type VisitorFigure } from '@uiverse/core/blocks/analytics-map'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-analytics-map>: set `heading`, `subheading`, `geo`, `visitors`, `countries`, `devices`, `figures`, `live` as properties, listen for "visit" (the event's detail).
+import { createAnalyticsMap, type MapPoint, type GeoInput, type BarListItem, type DonutDatum, type VisitorFigure } from '@uispace/core/blocks/analytics-map'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 import { defineStatCard } from './stat-card'
 import { defineDotMap } from './dot-map'
 import { defineBarList } from './bar-list'
@@ -118,7 +118,7 @@ export class AnalyticsMapElement extends HTMLElement {
     const n8 = document.createComment('each')
     const n8list = keyed(n8, (f: any) => f.id, (f: any) => {
       const n9 = document.createElement('li')
-      const n10 = document.createElement('uv-stat-card') as any
+      const n10 = document.createElement('us-stat-card') as any
       n10.period = "yesterday"
       n9.append(n10)
       const update = (next: any) => {
@@ -153,7 +153,7 @@ export class AnalyticsMapElement extends HTMLElement {
     n16.append(n18)
     n13.append(n16)
     n12.append(n13)
-    const n19 = document.createElement('uv-dot-map') as any
+    const n19 = document.createElement('us-dot-map') as any
     n19.label = "Online"
     n12.append(n19)
     n11.append(n12)
@@ -169,7 +169,7 @@ export class AnalyticsMapElement extends HTMLElement {
     n23.append(n24)
     n22.append(n23)
     n21.append(n22)
-    const n25 = document.createElement('uv-bar-list') as any
+    const n25 = document.createElement('us-bar-list') as any
     n25.valueLabel = "Visitors"
     n21.append(n25)
     n20.append(n21)
@@ -183,7 +183,7 @@ export class AnalyticsMapElement extends HTMLElement {
     n28.append(n29)
     n27.append(n28)
     n26.append(n27)
-    const n30 = document.createElement('uv-donut-chart') as any
+    const n30 = document.createElement('us-donut-chart') as any
     n30.label = "Sessions"
     n26.append(n30)
     n20.append(n26)
@@ -215,6 +215,6 @@ export class AnalyticsMapElement extends HTMLElement {
   }
 }
 
-export function defineAnalyticsMap(tag = 'uv-analytics-map') {
+export function defineAnalyticsMap(tag = 'us-analytics-map') {
   if (!customElements.get(tag)) customElements.define(tag, AnalyticsMapElement)
 }

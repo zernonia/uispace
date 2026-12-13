@@ -6,7 +6,7 @@ import { Truchet } from '@registry-pro/angular/truchet'
   selector: 'demo-truchet--slow',
   imports: [Truchet],
   template: `
-    <uv-truchet [speed]="0.3"><strong class="pro-label">Rewire the maze</strong></uv-truchet>
+    <us-truchet [speed]="0.3"><strong class="pro-label">Rewire the maze</strong></us-truchet>
   `,
 })
 export class Example {

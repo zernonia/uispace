@@ -2,7 +2,7 @@
 // Generated from registry/item/item.spec.mjs: edit the spec, then run `pnpm generate`.
 // A row with media, a title and description, and actions, for lists, settings and results.
 import { useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from 'react'
-import { createItem } from '@uiverse/core/item'
+import { createItem } from '@uispace/core/item'
 
 export interface ItemProps {
   variant?: 'default' | 'outline' | 'muted'

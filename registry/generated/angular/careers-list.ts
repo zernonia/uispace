@@ -3,10 +3,10 @@
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { createCareersList, type Job } from '@uiverse/core/blocks/careers-list'
+import { createCareersList, type Job } from '@uispace/core/blocks/careers-list'
 
 @Component({
-  selector: 'uv-careers-list',
+  selector: 'us-careers-list',
   imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `

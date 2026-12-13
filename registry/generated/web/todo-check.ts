@@ -1,8 +1,8 @@
 // Generated from registry/todo-check/todo-check.spec.mjs: edit the spec, then run `pnpm generate`.
 // A checklist: ticks draw themselves and a line sweeps through finished items.
-// <uv-todo-check>: set `items` as properties, listen for "toggle" (the event's detail).
-import { createTodoCheck, type Todo } from '@uiverse/core/todo-check'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-todo-check>: set `items` as properties, listen for "toggle" (the event's detail).
+import { createTodoCheck, type Todo } from '@uispace/core/todo-check'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 
 export class TodoCheckElement extends HTMLElement {
 
@@ -84,6 +84,6 @@ export class TodoCheckElement extends HTMLElement {
   }
 }
 
-export function defineTodoCheck(tag = 'uv-todo-check') {
+export function defineTodoCheck(tag = 'us-todo-check') {
   if (!customElements.get(tag)) customElements.define(tag, TodoCheckElement)
 }

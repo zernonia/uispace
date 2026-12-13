@@ -1,7 +1,7 @@
 // Synth terrain: an endless wireframe landscape rolling toward a striped sun, valley in the
 // middle. The pointer steers the camera; holding down speeds the ride.
 import { PlaneGeometry, Mesh, CircleGeometry } from 'three'
-import { threeEffect, material, type ThreeEffectOptions } from '@uiverse/scenes/three/effect'
+import { threeEffect, material, type ThreeEffectOptions } from '@uispace/scenes/three/effect'
 
 const VERTEX = /* glsl */ `
 uniform float uTravel;

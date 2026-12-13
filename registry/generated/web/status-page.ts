@@ -1,8 +1,8 @@
 // Generated from registry/status-page/status-page.spec.mjs: edit the spec, then run `pnpm generate`.
 // A public status page: the overall state, each component with uptime bars that rise in, and incidents whose earlier updates unfold as a timeline.
-// <uv-status-page>: set `brand`, `components`, `incidents` as properties, listen for "subscribe" (the event's detail).
-import { createStatusPage, type StatusComponent, type Incident } from '@uiverse/core/blocks/status-page'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-status-page>: set `brand`, `components`, `incidents` as properties, listen for "subscribe" (the event's detail).
+import { createStatusPage, type StatusComponent, type Incident } from '@uispace/core/blocks/status-page'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 
 export class StatusPageElement extends HTMLElement {
 
@@ -278,6 +278,6 @@ export class StatusPageElement extends HTMLElement {
   }
 }
 
-export function defineStatusPage(tag = 'uv-status-page') {
+export function defineStatusPage(tag = 'us-status-page') {
   if (!customElements.get(tag)) customElements.define(tag, StatusPageElement)
 }

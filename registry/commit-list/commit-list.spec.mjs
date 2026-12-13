@@ -4,7 +4,7 @@ export default defineComponent({
   name: 'CommitList',
   slug: 'commit-list',
   description: 'Commits grouped by day on a branch line, each with its check status, a copyable short hash and a body that unfolds.',
-  controller: { create: 'createCommitList', from: '@uiverse/core/commit-list', types: ['Commit'] },
+  controller: { create: 'createCommitList', from: '@uispace/core/commit-list', types: ['Commit'] },
   props: [
     { name: 'commits', type: 'Commit[]', sync: 'setCommits' },
     { name: 'branch', type: 'string', sync: 'setBranch', optional: true },

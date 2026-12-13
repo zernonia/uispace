@@ -4,7 +4,7 @@ export default defineComponent({
   name: 'JsonViewer',
   slug: 'json-viewer',
   description: 'A JSON tree whose objects and arrays fold and unfold with a turning caret, values coloured by type and folded nodes previewing their size.',
-  controller: { create: 'createJsonViewer', from: '@uiverse/core/json-viewer', types: [] },
+  controller: { create: 'createJsonViewer', from: '@uispace/core/json-viewer', types: [] },
   props: [
     { name: 'data', type: 'unknown', sync: 'setData' },
     // How many levels start open.

@@ -4,7 +4,7 @@ export default defineComponent({
   name: 'PaperBoat',
   slug: 'paper-boat',
   description: 'A folded paper boat bobbing on a rainy puddle with rings spreading where drops land; rain falls under the pointer and a click rocks the boat.',
-  controller: { create: 'createPaperBoat', from: '@uiverse/pro/paper-boat', types: [] },
+  controller: { create: 'createPaperBoat', from: '@uispace/pro/paper-boat', types: [] },
   props: [
     // Up to three CSS colours; default the theme's primary and two partners.
     { name: 'colors', type: 'string[]', sync: 'setColors', optional: true },

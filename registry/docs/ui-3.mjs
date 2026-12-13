@@ -3,7 +3,7 @@ export default {
   'device-frame': {
     intro: ['Puts a screenshot or a live piece of interface inside an iPhone, an Android phone or a browser window, for landing pages, app-store style shots and demos.', 'The screen is ordinary HTML, so whatever you put in it stays interactive.'],
     a11y: ['The frame is decoration around your content; the notch and window dots are hidden from screen readers, and the browser address is plain text.'],
-    props: { device: ["'iphone'", '`iphone`, `android` or `browser`.'], url: ["'uiverse.dev'", 'The address shown in the browser bar.'] },
+    props: { device: ["'iphone'", '`iphone`, `android` or `browser`.'], url: ["'uispace.dev'", 'The address shown in the browser bar.'] },
     slots: { default: 'What the screen shows: an image, a video or live markup.' },
     demos: [{ id: 'browser', name: 'Browser window', text: 'A desktop screenshot with an address bar.', state: { device: "'browser'" }, props: { url: "'acme.app/dashboard'" } }],
     faq: [['How do I show a screenshot?', 'Put an `<img>` in the slot with `width: 100%` and `object-fit: cover`; the screen clips it to its rounded corners.']],
@@ -52,7 +52,7 @@ export default {
   'animated-beam': {
     intro: ['A diagram of how things connect: sources on the left, a hub in the middle, targets on the right, and pulses of light running along the curved paths between them.', 'The paths are measured from where the nodes really are, so it keeps working as the layout or text changes.'],
     a11y: ['The paths are decorative and hidden; the nodes and the hub are plain text in reading order.', 'Under reduced motion the pulses stop and the paths stay.'],
-    props: { from: ['', 'Nodes on the left: `id`, `label`, optional `icon`.'], to: ['', 'Nodes on the right.'], hub: ["'uiverse'", 'The hub’s label.'] },
+    props: { from: ['', 'Nodes on the left: `id`, `label`, optional `icon`.'], to: ['', 'Nodes on the right.'], hub: ["'uispace'", 'The hub’s label.'] },
     vars: { '--delay': 'When each path’s pulse starts, so they run one after another.' },
     pairs: ['card', 'badge'],
     related: ['spotlight', 'shine-border', 'steps', 'dock'],

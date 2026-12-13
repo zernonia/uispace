@@ -1,8 +1,8 @@
 /* Charts: area, column, radar, radial bar, gauge, pie, scatter, heatmap, funnel, bar list and
-   sparkline. Series colours come from --uv-chart-1 … --uv-chart-6 (each part gets its own as
-   --c); gridlines from --uv-chart-grid. Values tween in the controllers; positions and sizes
+   sparkline. Series colours come from --us-chart-1 … --us-chart-6 (each part gets its own as
+   --c); gridlines from --us-chart-grid. Values tween in the controllers; positions and sizes
    set here as variables move with the spring tokens. */
-@layer uiverse {
+@layer uispace {
   :where([data-slot="area-chart"], [data-slot="column-chart"], [data-slot="radar-chart"], [data-slot="radial-bar-chart"], [data-slot="gauge-chart"], [data-slot="pie-chart"], [data-slot="scatter-chart"], [data-slot="heatmap-chart"], [data-slot="funnel-chart"], [data-slot="bar-list"]) {
     box-sizing: border-box;
     width: min(100%, 34rem);
@@ -57,7 +57,7 @@
     height: 10px;
     border-radius: 3px;
     background: var(--c);
-    transition: scale 300ms var(--uv-spring-bouncy), opacity 200ms ease;
+    transition: scale 300ms var(--us-spring-bouncy), opacity 200ms ease;
 
     [aria-pressed="false"] > & {
       opacity: 0.35;
@@ -71,7 +71,7 @@
 
     &:focus-visible {
       border-radius: 8px;
-      outline: 2px solid var(--uv-focus, var(--ui-primary));
+      outline: 2px solid var(--us-focus, var(--ui-primary));
       outline-offset: 4px;
     }
   }
@@ -90,12 +90,12 @@
     font-size: 0.6875rem;
     font-variant-numeric: tabular-nums;
     pointer-events: none;
-    transition: top 500ms var(--uv-spring-snappy);
+    transition: top 500ms var(--us-spring-snappy);
 
     &::after {
       content: "";
       flex: 1;
-      border-top: 1px dashed var(--uv-chart-grid);
+      border-top: 1px dashed var(--us-chart-grid);
     }
   }
 
@@ -110,11 +110,11 @@
     border-radius: 10px;
     background: var(--ui-foreground);
     color: var(--ui-background);
-    box-shadow: var(--uv-shadow-md);
+    box-shadow: var(--us-shadow-md);
     font-size: 0.75rem;
     white-space: nowrap;
     pointer-events: none;
-    animation: uv-chart-tip-in 160ms ease-out;
+    animation: us-chart-tip-in 160ms ease-out;
 
     & small {
       opacity: 0.72;
@@ -122,7 +122,7 @@
     }
   }
 
-  @keyframes uv-chart-tip-in {
+  @keyframes us-chart-tip-in {
     from {
       opacity: 0;
       scale: 0.96;
@@ -208,7 +208,7 @@
       bottom: 0;
       left: var(--x);
       border-left: 1px solid color-mix(in oklab, var(--ui-foreground) 30%, transparent);
-      transition: left 220ms var(--uv-spring-snappy);
+      transition: left 220ms var(--us-spring-snappy);
     }
   }
 
@@ -222,14 +222,14 @@
     border: 2px solid var(--ui-background);
     border-radius: 50%;
     background: var(--c);
-    transition: left 220ms var(--uv-spring-snappy), top 220ms var(--uv-spring-snappy);
+    transition: left 220ms var(--us-spring-snappy), top 220ms var(--us-spring-snappy);
   }
 
   [data-slot="area-chart-tip"] {
     top: 0;
     left: var(--x);
     translate: 14px 0;
-    transition: left 220ms var(--uv-spring-snappy), translate 220ms var(--uv-spring-snappy);
+    transition: left 220ms var(--us-spring-snappy), translate 220ms var(--us-spring-snappy);
 
     [data-side="left"] > & {
       translate: calc(-100% - 14px) 0;
@@ -321,7 +321,7 @@
     min-width: 0;
     border-radius: 5px 5px 2px 2px;
     background: var(--c);
-    transition: height 700ms var(--uv-spring-bouncy), flex-grow 500ms var(--uv-spring-snappy), bottom 700ms var(--uv-spring-bouncy), opacity 300ms ease;
+    transition: height 700ms var(--us-spring-bouncy), flex-grow 500ms var(--us-spring-snappy), bottom 700ms var(--us-spring-bouncy), opacity 300ms ease;
     transition-delay: calc(var(--i) * 45ms + var(--j) * 25ms);
 
     &[data-off] {
@@ -352,7 +352,7 @@
     top: 8px;
     left: var(--x);
     translate: 20px 0;
-    transition: left 220ms var(--uv-spring-snappy);
+    transition: left 220ms var(--us-spring-snappy);
 
     &[data-side="left"] {
       translate: calc(-100% - 20px) 0;
@@ -377,12 +377,12 @@
 
   [data-slot="radar-chart-ring"] {
     fill: none;
-    stroke: var(--uv-chart-grid);
+    stroke: var(--us-chart-grid);
     stroke-width: 1;
   }
 
   [data-slot="radar-chart-spoke"] {
-    stroke: var(--uv-chart-grid);
+    stroke: var(--us-chart-grid);
   }
 
   [data-slot="radar-chart-shape"] {
@@ -404,7 +404,7 @@
     fill: var(--c);
     stroke: var(--ui-background);
     stroke-width: 1.5;
-    transition: r 200ms var(--uv-spring-bouncy);
+    transition: r 200ms var(--us-spring-bouncy);
 
     &[data-active] {
       r: 5px;
@@ -470,7 +470,7 @@
 
   [data-slot="radial-bar-chart-track"] {
     fill: none;
-    stroke: var(--uv-track);
+    stroke: var(--us-track);
     stroke-linecap: round;
   }
 
@@ -478,7 +478,7 @@
     fill: none;
     stroke: var(--c);
     stroke-linecap: round;
-    transition: stroke-width 300ms var(--uv-spring-bouncy);
+    transition: stroke-width 300ms var(--us-spring-bouncy);
 
     [data-active] > & {
       filter: drop-shadow(0 0 6px color-mix(in oklab, var(--c) 50%, transparent));
@@ -572,32 +572,32 @@
   }
 
   [data-slot="gauge-chart-track"] {
-    stroke: var(--uv-track);
+    stroke: var(--us-track);
     stroke-linecap: round;
   }
 
   [data-slot="gauge-chart-zone"] {
     stroke-width: 4 !important;
 
-    &[data-tone="good"] { stroke: var(--uv-chart-5); }
-    &[data-tone="warn"] { stroke: var(--uv-chart-2); }
-    &[data-tone="bad"] { stroke: var(--uv-chart-3); }
-    &[data-tone="neutral"] { stroke: var(--uv-chart-6); }
+    &[data-tone="good"] { stroke: var(--us-chart-5); }
+    &[data-tone="warn"] { stroke: var(--us-chart-2); }
+    &[data-tone="bad"] { stroke: var(--us-chart-3); }
+    &[data-tone="neutral"] { stroke: var(--us-chart-6); }
   }
 
   [data-slot="gauge-chart-fill"] {
     stroke: var(--ui-primary);
     stroke-linecap: round;
 
-    [data-tone="good"] & { stroke: var(--uv-chart-5); }
-    [data-tone="warn"] & { stroke: var(--uv-chart-2); }
-    [data-tone="bad"] & { stroke: var(--uv-chart-3); }
+    [data-tone="good"] & { stroke: var(--us-chart-5); }
+    [data-tone="warn"] & { stroke: var(--us-chart-2); }
+    [data-tone="bad"] & { stroke: var(--us-chart-3); }
   }
 
   [data-slot="gauge-chart-needle"] {
     transform-origin: 100px 100px;
     rotate: var(--a);
-    transition: rotate var(--uv-spring-bouncy-duration) var(--uv-spring-bouncy);
+    transition: rotate var(--us-spring-bouncy-duration) var(--us-spring-bouncy);
 
     & line {
       stroke: var(--ui-foreground);
@@ -663,7 +663,7 @@
     stroke: var(--ui-background);
     stroke-width: 2;
     stroke-linejoin: round;
-    transition: translate 400ms var(--uv-spring-bouncy), opacity 200ms ease;
+    transition: translate 400ms var(--us-spring-bouncy), opacity 200ms ease;
 
     &[data-active] {
       translate: var(--dx) var(--dy);
@@ -705,8 +705,8 @@
     flex: 1;
     height: 15rem;
     margin-bottom: 22px;
-    border-bottom: 1px solid var(--uv-chart-grid);
-    border-left: 1px solid var(--uv-chart-grid);
+    border-bottom: 1px solid var(--us-chart-grid);
+    border-left: 1px solid var(--us-chart-grid);
     cursor: crosshair;
   }
 
@@ -725,7 +725,7 @@
     &::after {
       content: "";
       flex: 1;
-      border-top: 1px dashed var(--uv-chart-grid);
+      border-top: 1px dashed var(--us-chart-grid);
     }
   }
 
@@ -750,7 +750,7 @@
     background: color-mix(in oklab, var(--c) 45%, transparent);
     opacity: 0;
     scale: 0;
-    transition: left 700ms var(--uv-spring-bouncy), top 700ms var(--uv-spring-bouncy), scale 500ms var(--uv-spring-bouncy), opacity 300ms ease, background 200ms ease;
+    transition: left 700ms var(--us-spring-bouncy), top 700ms var(--us-spring-bouncy), scale 500ms var(--us-spring-bouncy), opacity 300ms ease, background 200ms ease;
 
     &[data-on] {
       opacity: 1;
@@ -839,7 +839,7 @@
     box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--ui-foreground) 6%, transparent);
     opacity: 0;
     scale: 0.4;
-    transition: opacity 300ms ease var(--delay), scale 450ms var(--uv-spring-bouncy) var(--delay), background 300ms ease;
+    transition: opacity 300ms ease var(--delay), scale 450ms var(--us-spring-bouncy) var(--delay), background 300ms ease;
 
     [data-shown] & {
       opacity: 1;
@@ -942,7 +942,7 @@
     height: 100%;
     border-radius: 7px;
     background: var(--ui-primary);
-    transition: width 800ms var(--uv-spring-bouncy);
+    transition: width 800ms var(--us-spring-bouncy);
     transition-delay: calc(var(--i) * 110ms);
 
     [data-slot="funnel-chart-stage"]:hover & {
@@ -990,11 +990,11 @@
     min-height: 34px;
     padding: 0 10px;
     border-radius: 8px;
-    animation: uv-chart-row-in 400ms ease both;
+    animation: us-chart-row-in 400ms ease both;
     animation-delay: calc(var(--i) * 40ms);
   }
 
-  @keyframes uv-chart-row-in {
+  @keyframes us-chart-row-in {
     from {
       opacity: 0;
       translate: 0 6px;
@@ -1007,7 +1007,7 @@
     width: var(--w);
     border-radius: 8px;
     background: color-mix(in oklab, var(--ui-primary) 16%, transparent);
-    transition: width 800ms var(--uv-spring-bouncy), background 200ms ease;
+    transition: width 800ms var(--us-spring-bouncy), background 200ms ease;
     transition-delay: calc(var(--i) * 60ms), 0ms;
 
     [data-slot="bar-list-row"]:hover & {
@@ -1060,7 +1060,7 @@
 
   /* ---------------------------------------------------------------- sparkline */
   [data-slot="sparkline"] {
-    --c: var(--uv-chart-6);
+    --c: var(--us-chart-6);
     position: relative;
     display: inline-block;
     width: 7rem;
@@ -1068,11 +1068,11 @@
     vertical-align: middle;
 
     &[data-tone="up"] {
-      --c: var(--uv-chart-5);
+      --c: var(--us-chart-5);
     }
 
     &[data-tone="down"] {
-      --c: var(--uv-chart-3);
+      --c: var(--us-chart-3);
     }
   }
 
@@ -1113,11 +1113,11 @@
       border-radius: 50%;
       background: var(--c);
       opacity: 0.35;
-      animation: uv-spark-breathe 2.4s ease-in-out infinite;
+      animation: us-spark-breathe 2.4s ease-in-out infinite;
     }
   }
 
-  @keyframes uv-spark-breathe {
+  @keyframes us-spark-breathe {
     50% {
       opacity: 0;
       scale: 1.6;
@@ -1138,7 +1138,7 @@
   /* ---------------------------------------------------------------- surfaces and sizes */
   /* Every chart sits on its own soft card with a definite width, so it never collapses in a
      shrink-to-fit parent. Inside a card of your own, turn the surface off:
-     --uv-chart-surface: transparent; --uv-chart-shadow: none; --uv-chart-pad: 0px. */
+     --us-chart-surface: transparent; --us-chart-shadow: none; --us-chart-pad: 0px. */
   [data-slot="bar-chart"],
   [data-slot="line-chart"],
   [data-slot="donut-chart"],
@@ -1152,19 +1152,19 @@
   [data-slot="heatmap-chart"],
   [data-slot="funnel-chart"],
   [data-slot="bar-list"] {
-    --uv-chart-pad: 22px;
+    --us-chart-pad: 22px;
     box-sizing: border-box;
     max-width: 100%;
     border-radius: calc(var(--ui-radius) + 10px);
-    background: var(--uv-chart-surface, var(--uv-raised));
-    box-shadow: var(--uv-chart-shadow, var(--uv-inset), var(--uv-shadow-md));
+    background: var(--us-chart-surface, var(--us-raised));
+    box-shadow: var(--us-chart-shadow, var(--us-inset), var(--us-shadow-md));
   }
 
   [data-slot="area-chart"],
   [data-slot="column-chart"],
   [data-slot="line-chart"] {
     width: 40rem;
-    padding: var(--uv-chart-pad) var(--uv-chart-pad) calc(var(--uv-chart-pad) - 6px) calc(44px + var(--uv-chart-pad));
+    padding: var(--us-chart-pad) var(--us-chart-pad) calc(var(--us-chart-pad) - 6px) calc(44px + var(--us-chart-pad));
   }
 
   [data-slot="area-chart-plot"],
@@ -1175,12 +1175,12 @@
 
   [data-slot="bar-chart"] {
     width: 36rem;
-    height: calc(17rem + var(--uv-chart-pad) * 2);
-    padding: calc(14px + var(--uv-chart-pad)) var(--uv-chart-pad) calc(26px + var(--uv-chart-pad)) calc(40px + var(--uv-chart-pad));
+    height: calc(17rem + var(--us-chart-pad) * 2);
+    padding: calc(14px + var(--us-chart-pad)) var(--us-chart-pad) calc(26px + var(--us-chart-pad)) calc(40px + var(--us-chart-pad));
   }
 
   [data-slot="bar-chart-grid"] {
-    inset: calc(14px + var(--uv-chart-pad)) var(--uv-chart-pad) calc(26px + var(--uv-chart-pad)) var(--uv-chart-pad);
+    inset: calc(14px + var(--us-chart-pad)) var(--us-chart-pad) calc(26px + var(--us-chart-pad)) var(--us-chart-pad);
   }
 
   [data-slot="bar-chart-bars"] {
@@ -1195,41 +1195,41 @@
 
   [data-slot="scatter-chart"] {
     width: 40rem;
-    padding: var(--uv-chart-pad);
+    padding: var(--us-chart-pad);
   }
 
   [data-slot="radar-chart"] {
     width: 28rem;
-    padding: var(--uv-chart-pad);
+    padding: var(--us-chart-pad);
   }
 
   [data-slot="radial-bar-chart"],
   [data-slot="pie-chart"],
   [data-slot="donut-chart"] {
     width: 32rem;
-    padding: calc(var(--uv-chart-pad) + 4px);
+    padding: calc(var(--us-chart-pad) + 4px);
   }
 
   [data-slot="gauge-chart"] {
     width: 20rem;
-    padding: var(--uv-chart-pad) var(--uv-chart-pad) calc(var(--uv-chart-pad) - 4px);
+    padding: var(--us-chart-pad) var(--us-chart-pad) calc(var(--us-chart-pad) - 4px);
   }
 
   [data-slot="gauge-chart-range"] {
-    top: calc(56cqi + var(--uv-chart-pad) + 10px);
-    left: var(--uv-chart-pad);
-    right: var(--uv-chart-pad);
+    top: calc(56cqi + var(--us-chart-pad) + 10px);
+    left: var(--us-chart-pad);
+    right: var(--us-chart-pad);
   }
 
   [data-slot="heatmap-chart"] {
     width: 52rem;
-    padding: var(--uv-chart-pad);
+    padding: var(--us-chart-pad);
   }
 
   [data-slot="funnel-chart"],
   [data-slot="bar-list"] {
     width: 36rem;
-    padding: var(--uv-chart-pad);
+    padding: var(--us-chart-pad);
   }
 
   /* Richer marks */
@@ -1243,7 +1243,7 @@
   }
 
   [data-slot="column-chart-group"][data-active] {
-    background: var(--uv-selected-bg);
+    background: var(--us-selected-bg);
   }
 
   [data-slot="area-chart-dot"],
@@ -1251,7 +1251,7 @@
     width: 12px;
     height: 12px;
     border-width: 2.5px;
-    box-shadow: 0 0 0 5px color-mix(in oklab, var(--c, var(--ui-primary)) 22%, transparent), var(--uv-shadow-sm);
+    box-shadow: 0 0 0 5px color-mix(in oklab, var(--c, var(--ui-primary)) 22%, transparent), var(--us-shadow-sm);
   }
 
   [data-slot="line-chart-line"] {
@@ -1269,7 +1269,7 @@
   }
 
   [data-slot="pie-chart-slice"] {
-    stroke: var(--uv-chart-surface, var(--uv-raised));
+    stroke: var(--us-chart-surface, var(--us-raised));
     stroke-width: 3;
   }
 

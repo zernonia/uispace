@@ -2,7 +2,7 @@
 // Generated from registry/notification-center/notification-center.spec.mjs: edit the spec, then run `pnpm generate`.
 // A notification centre: All and Unread tabs with counts, the list (open marks read, dismiss removes), Mark all read, and preferences.
 import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
-import { createNotificationCenter, type Notice, type SettingsGroup } from '@uiverse/core/blocks/notification-center'
+import { createNotificationCenter, type Notice, type SettingsGroup } from '@uispace/core/blocks/notification-center'
 import PillTabs from './pill-tabs.vue'
 import NotificationList from './notification-list.vue'
 import SettingsList from './settings-list.vue'

@@ -2,7 +2,7 @@
 // Generated from registry/cta-email/cta-email.spec.mjs: edit the spec, then run `pnpm generate`.
 // A call to action with an email field that checks the address, shakes when it is wrong and turns into a thank-you with a drawn check.
 import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
-import { createCtaEmail } from '@uiverse/core/blocks/cta-email'
+import { createCtaEmail } from '@uispace/core/blocks/cta-email'
 
 const props = defineProps<{ title: string; subtitle?: string; placeholder?: string; button?: string }>()
 const emit = defineEmits<{ subscribe: [event: { email: string }] }>()

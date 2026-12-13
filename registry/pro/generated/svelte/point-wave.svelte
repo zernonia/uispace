@@ -2,7 +2,7 @@
   // Generated from registry/pro/point-wave/point-wave.spec.mjs: edit the spec, then run `pnpm generate`.
   // A sea of glowing points rolling in waves; a swell rises under the pointer and each click drops a spreading ring.
   import { onMount, untrack, type Snippet } from 'svelte'
-  import { createPointWave } from '@uiverse/pro/point-wave'
+  import { createPointWave } from '@uispace/pro/point-wave'
 
   let { colors, speed, children }: {
     colors?: string[]

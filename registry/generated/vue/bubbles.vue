@@ -2,7 +2,7 @@
 // Generated from registry/bubbles/bubbles.spec.mjs: edit the spec, then run `pnpm generate`.
 // Soap bubbles rising and swaying, their films swirling with colour; click one to pop it.
 import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
-import { createBubbles } from '@uiverse/scenes/bubbles'
+import { createBubbles } from '@uispace/scenes/bubbles'
 
 const props = defineProps<{ colors?: string[]; speed?: number }>()
 defineSlots<{ default?(props: {  }): unknown }>()

@@ -2,7 +2,7 @@
   // Generated from registry/pro/plasma-ball/plasma-ball.spec.mjs: edit the spec, then run `pnpm generate`.
   // A glass globe of lightning tendrils; one reaches for the pointer and holding makes them crackle.
   import { onMount, untrack, type Snippet } from 'svelte'
-  import { createPlasmaBall } from '@uiverse/pro/plasma-ball'
+  import { createPlasmaBall } from '@uispace/pro/plasma-ball'
 
   let { colors, speed, children }: {
     colors?: string[]

@@ -16,7 +16,7 @@ import { coach, feed, footer, incoming, numbers, plans, platforms, screens, them
 
 <template>
   <div data-slot="template-page">
-    <main data-template="fitness-app" data-uv-scheme="dark" :style="theme">
+    <main data-template="fitness-app" data-us-scheme="dark" :style="theme">
       <div data-slot="template-section"><Navbar :brand="'PULSE'" :links="[{ id: 'train', label: 'Train' }, { id: 'science', label: 'Science' }, { id: 'pricing', label: 'Pricing' }]" :value="'train'" :cta="'Start training'" /></div>
       <div data-slot="template-section" data-backdrop="plasma">
         <Plasma :speed="0.5" />

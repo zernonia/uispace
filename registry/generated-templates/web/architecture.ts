@@ -1,12 +1,12 @@
-import { defineNavbar } from './components/uiverse/navbar'
-import { defineHeroCentered } from './components/uiverse/hero-centered'
-import { defineCaseStudy } from './components/uiverse/case-study'
-import { defineFeaturesList } from './components/uiverse/features-list'
-import { defineTeamMembers } from './components/uiverse/team-members'
-import { defineCareersList } from './components/uiverse/careers-list'
-import { defineContactSplit } from './components/uiverse/contact-split'
-import { defineFooterColumns } from './components/uiverse/footer-columns'
-import { defineTopography } from './components/uiverse/topography'
+import { defineNavbar } from './components/uispace/navbar'
+import { defineHeroCentered } from './components/uispace/hero-centered'
+import { defineCaseStudy } from './components/uispace/case-study'
+import { defineFeaturesList } from './components/uispace/features-list'
+import { defineTeamMembers } from './components/uispace/team-members'
+import { defineCareersList } from './components/uispace/careers-list'
+import { defineContactSplit } from './components/uispace/contact-split'
+import { defineFooterColumns } from './components/uispace/footer-columns'
+import { defineTopography } from './components/uispace/topography'
 import { footer, nav, people, principles, results, roles, ways, themeStyle } from './content'
 
 // Architecture practice: Form & Field, architects in timber: a quiet grey serif page over moving contour lines, a project whose numbers count up, principles that open on hover, the people, open roles and a contact half.
@@ -24,7 +24,7 @@ const section = (el: HTMLElement, scene?: HTMLElement, name?: string) => {
 export function mountArchitecturePage(root: HTMLElement) {
   const main = document.createElement('main')
   main.dataset.template = 'architecture'
-  main.dataset.uvScheme = 'light'
+  main.dataset.usScheme = 'light'
   main.dataset.templateLook = 'guides'
   main.setAttribute('style', themeStyle)
   defineNavbar()
@@ -36,47 +36,47 @@ export function mountArchitecturePage(root: HTMLElement) {
   defineContactSplit()
   defineFooterColumns()
   defineTopography()
-  const b0 = document.createElement('uv-navbar')
+  const b0 = document.createElement('us-navbar')
   Object.assign(b0, { brand: 'Form & Field' })
   Object.assign(b0, { links: nav })
   Object.assign(b0, { value: 'projects' })
   Object.assign(b0, { cta: 'Start a project' })
-  const b1 = document.createElement('uv-hero-centered')
+  const b1 = document.createElement('us-hero-centered')
   Object.assign(b1, { badge: 'RIBA Stirling Prize shortlist 2026' })
   Object.assign(b1, { title: 'Buildings that start with the ground' })
   Object.assign(b1, { subtitle: 'We design homes, schools and workplaces in timber, after a year of walking the site. Then we come back to see how they are lived in.' })
   Object.assign(b1, { primary: 'See projects' })
   Object.assign(b1, { secondary: 'Our approach' })
-  const s1 = document.createElement('uv-topography')
+  const s1 = document.createElement('us-topography')
   Object.assign(s1, { speed: 0.4 })
-  const b2 = document.createElement('uv-case-study')
+  const b2 = document.createElement('us-case-study')
   Object.assign(b2, { company: 'Larkhall Yard' })
   Object.assign(b2, { quote: 'A hundred and forty timber homes around a shared garden, built on a former bus depot without a single gas connection.' })
   Object.assign(b2, { author: 'Elsa Lind' })
   Object.assign(b2, { byline: 'Founding partner' })
   Object.assign(b2, { metrics: results })
   Object.assign(b2, { hue: 95 })
-  const b3 = document.createElement('uv-features-list')
+  const b3 = document.createElement('us-features-list')
   Object.assign(b3, { heading: 'How we work' })
   Object.assign(b3, { subheading: 'Four habits we will not give up.' })
   Object.assign(b3, { eyebrow: 'Practice' })
   Object.assign(b3, { items: principles })
   Object.assign(b3, { button: 'Read the architecture' })
-  const b4 = document.createElement('uv-team-members')
+  const b4 = document.createElement('us-team-members')
   Object.assign(b4, { heading: 'Partners and associates' })
   Object.assign(b4, { subheading: 'Tap a card.' })
   Object.assign(b4, { people: people })
-  const b5 = document.createElement('uv-careers-list')
+  const b5 = document.createElement('us-careers-list')
   Object.assign(b5, { heading: 'Join the practice' })
   Object.assign(b5, { subheading: 'Four-day weeks and a studio with a garden.' })
   Object.assign(b5, { jobs: roles })
-  const b6 = document.createElement('uv-contact-split')
+  const b6 = document.createElement('us-contact-split')
   Object.assign(b6, { heading: 'Start with a walk' })
   Object.assign(b6, { subheading: 'Tell us about the site. The first visit is on us.' })
   Object.assign(b6, { ways: ways })
   Object.assign(b6, { city: 'London' })
   Object.assign(b6, { topics: ['Housing', 'Schools', 'Workplace', 'Press'] })
-  const b7 = document.createElement('uv-footer-columns')
+  const b7 = document.createElement('us-footer-columns')
   Object.assign(b7, { brand: 'Form & Field' })
   Object.assign(b7, { tagline: 'Architecture in timber.' })
   Object.assign(b7, { columns: footer })

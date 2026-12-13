@@ -2,7 +2,7 @@
 // Generated from registry/pro/julia-fractal/julia-fractal.spec.mjs: edit the spec, then run `pnpm generate`.
 // An endlessly shifting Julia set; the pointer sets its constant and holding zooms in.
 import { useEffect, useRef, useState, type ReactNode } from 'react'
-import { createJuliaFractal } from '@uiverse/pro/julia-fractal'
+import { createJuliaFractal } from '@uispace/pro/julia-fractal'
 
 export interface JuliaFractalProps {
   colors?: string[]

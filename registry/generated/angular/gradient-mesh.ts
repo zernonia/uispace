@@ -1,12 +1,12 @@
 // Generated from registry/gradient-mesh/gradient-mesh.spec.mjs: edit the spec, then run `pnpm generate`.
 // Soft blobs of the theme colours drifting and folding together with fine grain; one follows the pointer.
-// Content: children of <uv-gradient-mesh>
+// Content: children of <us-gradient-mesh>
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { createGradientMesh } from '@uiverse/scenes/gradient-mesh'
+import { createGradientMesh } from '@uispace/scenes/gradient-mesh'
 
 @Component({
-  selector: 'uv-gradient-mesh',
+  selector: 'us-gradient-mesh',
   imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `

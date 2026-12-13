@@ -4,7 +4,7 @@ export default defineComponent({
   name: 'DataTable',
   slug: 'data-table',
   description: 'A table sortable by any column (again to reverse, again to clear); rows glide to their new places.',
-  controller: { create: 'createDataTable', from: '@uiverse/core/data-table', types: ['TableColumn', 'TableRow'] },
+  controller: { create: 'createDataTable', from: '@uispace/core/data-table', types: ['TableColumn', 'TableRow'] },
   props: [
     { name: 'columns', type: 'TableColumn[]', sync: 'setColumns' },
     { name: 'rows', type: 'TableRow[]', sync: 'setRows' },

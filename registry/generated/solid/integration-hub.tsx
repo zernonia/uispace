@@ -2,7 +2,7 @@
 // An integration hub: switch integrations on and beams draw from them into your app.
 import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
 import type { JSX } from '@solidjs/web'
-import { createIntegrationHub, type Integration, type BeamNode } from '@uiverse/core/blocks/integration-hub'
+import { createIntegrationHub, type Integration, type BeamNode } from '@uispace/core/blocks/integration-hub'
 import { AnimatedBeam } from './animated-beam'
 
 export interface IntegrationHubProps {

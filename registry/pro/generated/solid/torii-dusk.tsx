@@ -2,7 +2,7 @@
 // A vermilion shrine gate standing in still water at dusk, mist on the surface and lanterns drifting past; the pointer swings the view and a click brightens the lanterns.
 import { createEffect, createSignal, onSettled } from 'solid-js'
 import type { JSX } from '@solidjs/web'
-import { createToriiDusk } from '@uiverse/pro/torii-dusk'
+import { createToriiDusk } from '@uispace/pro/torii-dusk'
 
 export interface ToriiDuskProps {
   colors?: string[]

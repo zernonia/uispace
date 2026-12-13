@@ -4,7 +4,7 @@ export default defineComponent({
   name: 'WaveLines',
   slug: 'wave-lines',
   description: 'Rows of fine lines that undulate and bunch up around the pointer.',
-  controller: { create: 'createWaveLines', from: '@uiverse/scenes/wave-lines', types: [] },
+  controller: { create: 'createWaveLines', from: '@uispace/scenes/wave-lines', types: [] },
   // CSS colour; default the theme's primary.
   props: [{ name: 'color', type: 'string', sync: 'setColor', optional: true }],
   events: [],

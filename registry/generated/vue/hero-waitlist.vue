@@ -2,7 +2,7 @@
 // Generated from registry/hero-waitlist/hero-waitlist.spec.mjs: edit the spec, then run `pnpm generate`.
 // A waitlist hero: the email field shakes on a bad address and turns into your place in the queue, counted up, beside the people who joined before you.
 import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
-import { createHeroWaitlist } from '@uiverse/core/blocks/hero-waitlist'
+import { createHeroWaitlist } from '@uispace/core/blocks/hero-waitlist'
 
 const props = defineProps<{ heading: string; subheading?: string; badge?: string; count?: number; avatars?: string[]; button?: string }>()
 const emit = defineEmits<{ join: [event: { email: string; position: number }] }>()

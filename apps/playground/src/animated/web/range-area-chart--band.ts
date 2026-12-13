@@ -5,7 +5,7 @@ import { temperatures, celsius, shuffleRanges, bandOnly } from '../items'
 export function mount(root: HTMLElement) {
   defineRangeAreaChart()
   let data = bandOnly
-  const el = document.createElement('uv-range-area-chart') as RangeAreaChartElement
+  const el = document.createElement('us-range-area-chart') as RangeAreaChartElement
   const apply = () => {
     el.data = data
     el.label = 'Average'

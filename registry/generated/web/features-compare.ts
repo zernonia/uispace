@@ -1,8 +1,8 @@
 // Generated from registry/features-compare/features-compare.spec.mjs: edit the spec, then run `pnpm generate`.
 // You against the usual way: a two-column comparison whose ticks and crosses land row by row, with a switch for only the rows that differ.
-// <uv-features-compare>: set `heading`, `subheading`, `us`, `them`, `rows` as properties, listen for  (the event's detail).
-import { createFeaturesCompare, type CompareRow } from '@uiverse/core/blocks/features-compare'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-features-compare>: set `heading`, `subheading`, `us`, `them`, `rows` as properties, listen for  (the event's detail).
+import { createFeaturesCompare, type CompareRow } from '@uispace/core/blocks/features-compare'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 
 export class FeaturesCompareElement extends HTMLElement {
 
@@ -185,6 +185,6 @@ export class FeaturesCompareElement extends HTMLElement {
   }
 }
 
-export function defineFeaturesCompare(tag = 'uv-features-compare') {
+export function defineFeaturesCompare(tag = 'us-features-compare') {
   if (!customElements.get(tag)) customElements.define(tag, FeaturesCompareElement)
 }

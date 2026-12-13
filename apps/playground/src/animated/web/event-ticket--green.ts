@@ -5,7 +5,7 @@ import { log } from '../../components/web/log'
 export function mount(root: HTMLElement) {
   defineEventTicket()
 
-  const el = document.createElement('uv-event-ticket') as EventTicketElement
+  const el = document.createElement('us-event-ticket') as EventTicketElement
   const apply = () => {
     el.event = 'Motion Summit 2026'
     el.date = 'Sat 14 Nov · 18:30'

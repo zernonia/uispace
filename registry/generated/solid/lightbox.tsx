@@ -2,7 +2,7 @@
 // A grid of photos; one opens by growing out of its tile, and drags away to shrink back into it.
 import { createEffect, createSignal, flush, For, onSettled, Show } from 'solid-js'
 import type { JSX } from '@solidjs/web'
-import { createLightbox, type LightboxItem } from '@uiverse/core/lightbox'
+import { createLightbox, type LightboxItem } from '@uispace/core/lightbox'
 
 export interface LightboxProps {
   items: LightboxItem[]

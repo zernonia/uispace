@@ -1,18 +1,18 @@
 <script lang="ts">
   // Product launch: Halo 2.0, a calendar app’s launch: warm and rounded, with a countdown, screens of the new app sliding in, the details in alternating rows, voices from the beta and searchable FAQs.
-  import BannerAnnouncement from './components/uiverse/banner-announcement.svelte'
-  import Navbar from './components/uiverse/navbar.svelte'
-  import HeroCentered from './components/uiverse/hero-centered.svelte'
-  import CtaCountdown from './components/uiverse/cta-countdown.svelte'
-  import FeaturesShowcase from './components/uiverse/features-showcase.svelte'
-  import FeaturesAlternating from './components/uiverse/features-alternating.svelte'
-  import TestimonialsMarquee from './components/uiverse/testimonials-marquee.svelte'
-  import FaqSearch from './components/uiverse/faq-search.svelte'
-  import FooterColumns from './components/uiverse/footer-columns.svelte'
+  import BannerAnnouncement from './components/uispace/banner-announcement.svelte'
+  import Navbar from './components/uispace/navbar.svelte'
+  import HeroCentered from './components/uispace/hero-centered.svelte'
+  import CtaCountdown from './components/uispace/cta-countdown.svelte'
+  import FeaturesShowcase from './components/uispace/features-showcase.svelte'
+  import FeaturesAlternating from './components/uispace/features-alternating.svelte'
+  import TestimonialsMarquee from './components/uispace/testimonials-marquee.svelte'
+  import FaqSearch from './components/uispace/faq-search.svelte'
+  import FooterColumns from './components/uispace/footer-columns.svelte'
   import { details, faqs, footer, nav, screens, testimonials, themeStyle } from './content'
 </script>
 
-<main data-template="product-launch" data-uv-scheme="light" style={themeStyle}>
+<main data-template="product-launch" data-us-scheme="light" style={themeStyle}>
   <div data-slot="template-section"><BannerAnnouncement tag={'Beta'} text={'12,000 people have tried Halo 2.0 early. Join the last beta cohort this week.'} link={'Join the beta'} /></div>
   <div data-slot="template-section"><Navbar brand={'Halo'} links={nav} value={'whats-new'} cta={'Get notified'} /></div>
   <div data-slot="template-section"><HeroCentered badge={'Halo 2.0 · rebuilt from scratch'} title={'A calendar that protects your time'} subtitle={'Halo 2.0 moves meetings around your focus, finds times across time zones and hands you a three-line brief every morning.'} primary={'Get notified at launch'} secondary={'Watch the film'} /></div>

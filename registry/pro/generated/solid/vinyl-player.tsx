@@ -2,7 +2,7 @@
 // A turntable with grooves catching a moving sheen as the record spins; a click lifts or drops the tonearm and the platter spins up or winds down.
 import { createEffect, createSignal, onSettled } from 'solid-js'
 import type { JSX } from '@solidjs/web'
-import { createVinylPlayer } from '@uiverse/pro/vinyl-player'
+import { createVinylPlayer } from '@uispace/pro/vinyl-player'
 
 export interface VinylPlayerProps {
   colors?: string[]

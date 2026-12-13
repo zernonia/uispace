@@ -2,7 +2,7 @@
 // Generated from registry/pro/glass-cubes/glass-cubes.spec.mjs: edit the spec, then run `pnpm generate`.
 // Rounded glass cubes tumbling in studio light; they drift away from the pointer and scatter on a click.
 import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
-import { createGlassCubes } from '@uiverse/pro/glass-cubes'
+import { createGlassCubes } from '@uispace/pro/glass-cubes'
 
 const props = defineProps<{ colors?: string[]; speed?: number }>()
 defineSlots<{ default?(props: {  }): unknown }>()

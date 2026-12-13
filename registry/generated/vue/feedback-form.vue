@@ -2,7 +2,7 @@
 // Generated from registry/feedback-form/feedback-form.spec.mjs: edit the spec, then run `pnpm generate`.
 // A feedback form: five faces for how it felt, topics, a note and Send; it thanks you once sent.
 import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
-import { createFeedbackForm, type ToggleOption } from '@uiverse/core/blocks/feedback-form'
+import { createFeedbackForm, type ToggleOption } from '@uispace/core/blocks/feedback-form'
 import ToggleGroup from './toggle-group.vue'
 
 const props = defineProps<{ heading?: string; subheading?: string; topics: ToggleOption[] }>()

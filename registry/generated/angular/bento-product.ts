@@ -3,10 +3,10 @@
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { createBentoProduct, type BentoCard } from '@uiverse/core/blocks/bento-product'
+import { createBentoProduct, type BentoCard } from '@uispace/core/blocks/bento-product'
 
 @Component({
-  selector: 'uv-bento-product',
+  selector: 'us-bento-product',
   imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `

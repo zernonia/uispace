@@ -8,7 +8,7 @@ import { agendaEvents, agendaFriday } from '../items'
   selector: 'demo-agenda--other-day',
   imports: [Agenda],
   template: `
-    <uv-agenda [events]="agendaFriday" [day]="'Friday, 13 March'" [from]="8" [to]="17" (select)="onSelect($event)"></uv-agenda>
+    <us-agenda [events]="agendaFriday" [day]="'Friday, 13 March'" [from]="8" [to]="17" (select)="onSelect($event)"></us-agenda>
   `,
 })
 export class Example {

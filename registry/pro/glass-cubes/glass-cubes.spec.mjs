@@ -4,7 +4,7 @@ export default defineComponent({
   name: 'GlassCubes',
   slug: 'glass-cubes',
   description: 'Rounded glass cubes tumbling in studio light; they drift away from the pointer and scatter on a click.',
-  controller: { create: 'createGlassCubes', from: '@uiverse/pro/glass-cubes', types: [] },
+  controller: { create: 'createGlassCubes', from: '@uispace/pro/glass-cubes', types: [] },
   props: [
     // Up to three CSS colours; default the theme's primary and two partners.
     { name: 'colors', type: 'string[]', sync: 'setColors', optional: true },

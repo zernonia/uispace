@@ -1,20 +1,20 @@
-import { BannerAnnouncement } from './components/uiverse/banner-announcement'
-import { Navbar } from './components/uiverse/navbar'
-import { HeroProduct } from './components/uiverse/hero-product'
-import { LogosMarquee } from './components/uiverse/logos-marquee'
-import { FeaturesShowcase } from './components/uiverse/features-showcase'
-import { BentoProduct } from './components/uiverse/bento-product'
-import { TestimonialsGrid } from './components/uiverse/testimonials-grid'
-import { PricingToggle } from './components/uiverse/pricing-toggle'
-import { FaqSplit } from './components/uiverse/faq-split'
-import { CtaBanner } from './components/uiverse/cta-banner'
-import { FooterColumns } from './components/uiverse/footer-columns'
+import { BannerAnnouncement } from './components/uispace/banner-announcement'
+import { Navbar } from './components/uispace/navbar'
+import { HeroProduct } from './components/uispace/hero-product'
+import { LogosMarquee } from './components/uispace/logos-marquee'
+import { FeaturesShowcase } from './components/uispace/features-showcase'
+import { BentoProduct } from './components/uispace/bento-product'
+import { TestimonialsGrid } from './components/uispace/testimonials-grid'
+import { PricingToggle } from './components/uispace/pricing-toggle'
+import { FaqSplit } from './components/uispace/faq-split'
+import { CtaBanner } from './components/uispace/cta-banner'
+import { FooterColumns } from './components/uispace/footer-columns'
 import { app, bento, faqs, footer, nav, plans, reviews, showcase, studios, theme } from './content'
 
 // SaaS landing page: Tally, invoicing for small studios: a hero with the real app in it, features whose screens slide in, a bento of live product moments, reviews, pricing and FAQ, framed by hairline layout guides.
 export function SaasLandingPage() {
   return (
-    <main data-template="saas-landing" data-uv-scheme="light" data-template-look="guides" style={theme}>
+    <main data-template="saas-landing" data-us-scheme="light" data-template-look="guides" style={theme}>
       <div data-slot="template-section"><BannerAnnouncement tag={'New'} text={'Bank matching now handles split payments.'} link={'Read how'} /></div>
       <div data-slot="template-section"><Navbar brand={'Tally'} links={nav} value={'product'} cta={'Start free'} /></div>
       <div data-slot="template-section"><HeroProduct badge={'Invoices now chase themselves'} title={'Get paid before the coffee gets cold'} highlight={'coffee gets cold'} subtitle={'Tally sends the invoice, nudges the client on day three and matches the payment when it lands, so the studio can get back to the work.'} primary={'Start a free month'} secondary={'See it in 90 seconds'} note={'No card needed. Leave by deleting your account.'} app={app} /></div>

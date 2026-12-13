@@ -9,5 +9,5 @@ const log = useLog()
 </script>
 
 <template>
-  <LaunchCountdown :heading="'uiverse 1.0 lands soon'" :subheading="'Be first to know.'" :days="3" :people="boardPeople" :count="1280" @join="(e) => log(`Joined: ${e.email}`)" />
+  <LaunchCountdown :heading="'uispace 1.0 lands soon'" :subheading="'Be first to know.'" :days="3" :people="boardPeople" :count="1280" @join="(e) => log(`Joined: ${e.email}`)" />
 </template>

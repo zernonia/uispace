@@ -2,7 +2,7 @@
 // Generated from registry/pro/gel-button/gel-button.spec.mjs: edit the spec, then run `pnpm generate`.
 // A glossy pill of coloured gel with light swirling inside, swelling toward the pointer and squashing when pressed.
 import { useEffect, useRef, useState, type ReactNode } from 'react'
-import { createGelButton } from '@uiverse/pro/gel-button'
+import { createGelButton } from '@uispace/pro/gel-button'
 
 export interface GelButtonProps {
   colors?: string[]

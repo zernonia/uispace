@@ -2,7 +2,7 @@
 // A table of contents that follows your scroll: the current section lights up and a pill slides behind it.
 import { createEffect, createSignal, For, onSettled } from 'solid-js'
 import type { JSX } from '@solidjs/web'
-import { createToc, type TocEntry } from '@uiverse/core/toc'
+import { createToc, type TocEntry } from '@uispace/core/toc'
 
 export interface TocProps {
   items: TocEntry[]

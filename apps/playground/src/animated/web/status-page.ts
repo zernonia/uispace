@@ -6,9 +6,9 @@ import { statusComponents, incidents } from '../items'
 export function mount(root: HTMLElement) {
   defineStatusPage()
 
-  const el = document.createElement('uv-status-page') as StatusPageElement
+  const el = document.createElement('us-status-page') as StatusPageElement
   const apply = () => {
-    el.brand = 'uiverse'
+    el.brand = 'uispace'
     el.components = statusComponents
     el.incidents = incidents
   }

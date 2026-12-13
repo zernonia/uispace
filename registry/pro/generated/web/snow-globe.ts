@@ -1,8 +1,8 @@
 // Generated from registry/pro/snow-globe/snow-globe.spec.mjs: edit the spec, then run `pnpm generate`.
 // A glass globe around a tiny winter forest with snow drifting down; click to shake it and watch the snow settle.
-// <uv-snow-globe>: set `colors`, `speed` as properties, listen for  (the event's detail); children fill the content.
-import { createSnowGlobe } from '@uiverse/pro/snow-globe'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-snow-globe>: set `colors`, `speed` as properties, listen for  (the event's detail); children fill the content.
+import { createSnowGlobe } from '@uispace/pro/snow-globe'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 
 export class SnowGlobeElement extends HTMLElement {
 
@@ -73,6 +73,6 @@ export class SnowGlobeElement extends HTMLElement {
   }
 }
 
-export function defineSnowGlobe(tag = 'uv-snow-globe') {
+export function defineSnowGlobe(tag = 'us-snow-globe') {
   if (!customElements.get(tag)) customElements.define(tag, SnowGlobeElement)
 }

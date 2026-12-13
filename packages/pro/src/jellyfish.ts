@@ -2,7 +2,7 @@
 // them along while long tentacles trail behind. They drift toward the pointer; a click makes
 // them all pulse at once.
 import { Mesh, SphereGeometry, Group, BufferGeometry, BufferAttribute, LineSegments, AdditiveBlending, PlaneGeometry, Vector3 } from 'three'
-import { threeEffect, material, type ThreeEffectOptions } from '@uiverse/scenes/three/effect'
+import { threeEffect, material, type ThreeEffectOptions } from '@uispace/scenes/three/effect'
 
 const JELLIES = 5
 const TENTACLES = 10

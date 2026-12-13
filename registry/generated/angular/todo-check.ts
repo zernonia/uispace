@@ -3,10 +3,10 @@
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { createTodoCheck, type Todo } from '@uiverse/core/todo-check'
+import { createTodoCheck, type Todo } from '@uispace/core/todo-check'
 
 @Component({
-  selector: 'uv-todo-check',
+  selector: 'us-todo-check',
   imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `

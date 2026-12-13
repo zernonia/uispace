@@ -2,7 +2,7 @@
   // Generated from registry/aspect-ratio/aspect-ratio.spec.mjs: edit the spec, then run `pnpm generate`.
   // Keeps its content at a ratio (16 / 9 by default) at any width.
   import { onMount, untrack, type Snippet } from 'svelte'
-  import { createAspectRatio } from '@uiverse/core/aspect-ratio'
+  import { createAspectRatio } from '@uispace/core/aspect-ratio'
 
   let { ratio, children }: {
     ratio?: number

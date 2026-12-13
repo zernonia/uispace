@@ -3,10 +3,10 @@
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { createEventTicket } from '@uiverse/core/event-ticket'
+import { createEventTicket } from '@uispace/core/event-ticket'
 
 @Component({
-  selector: 'uv-event-ticket',
+  selector: 'us-event-ticket',
   imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `

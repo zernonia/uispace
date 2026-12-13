@@ -6,11 +6,11 @@ import { platforms } from '../items'
 export function mount(root: HTMLElement) {
   defineCtaDownload()
 
-  const el = document.createElement('uv-cta-download') as CtaDownloadElement
+  const el = document.createElement('us-cta-download') as CtaDownloadElement
   const apply = () => {
-    el.heading = 'Take uiverse offline'
+    el.heading = 'Take uispace offline'
     el.subheading = 'The desktop app keeps every component, block and template on your machine, with copy-paste code for all six frameworks.'
-    el.app = 'uiverse for desktop'
+    el.app = 'uispace for desktop'
     el.version = '2.4'
     el.platforms = platforms
   }

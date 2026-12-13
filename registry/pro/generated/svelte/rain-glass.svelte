@@ -2,7 +2,7 @@
   // Generated from registry/pro/rain-glass/rain-glass.spec.mjs: edit the spec, then run `pnpm generate`.
   // Raindrops sliding down a misted window over blurred city lights; the pointer wipes the mist away.
   import { onMount, untrack, type Snippet } from 'svelte'
-  import { createRainGlass } from '@uiverse/pro/rain-glass'
+  import { createRainGlass } from '@uispace/pro/rain-glass'
 
   let { colors, speed, children }: {
     colors?: string[]

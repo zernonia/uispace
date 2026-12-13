@@ -2,7 +2,7 @@
   // Generated from registry/donut-chart/donut-chart.spec.mjs: edit the spec, then run `pnpm generate`.
   // Segments that sweep in around a ring; point at one, or its legend entry, to lift it and see its share in the middle.
   import { onMount, untrack } from 'svelte'
-  import { createDonutChart, type DonutDatum } from '@uiverse/core/donut-chart'
+  import { createDonutChart, type DonutDatum } from '@uispace/core/donut-chart'
 
   let { data, label, format }: {
     data: DonutDatum[]

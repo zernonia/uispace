@@ -1,8 +1,8 @@
 // Generated from registry/login-card/login-card.spec.mjs: edit the spec, then run `pnpm generate`.
 // Sign in with email and password (with a show / hide toggle) or another provider; it shakes when the details are wrong.
-// <uv-login-card>: set `heading`, `subtitle`, `providers`, `error`, `loading` as properties, listen for "login", "provider", "link" (the event's detail).
-import { createLoginCard } from '@uiverse/core/blocks/login-card'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-login-card>: set `heading`, `subtitle`, `providers`, `error`, `loading` as properties, listen for "login", "provider", "link" (the event's detail).
+import { createLoginCard } from '@uispace/core/blocks/login-card'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 
 export class LoginCardElement extends HTMLElement {
 
@@ -216,6 +216,6 @@ export class LoginCardElement extends HTMLElement {
   }
 }
 
-export function defineLoginCard(tag = 'uv-login-card') {
+export function defineLoginCard(tag = 'us-login-card') {
   if (!customElements.get(tag)) customElements.define(tag, LoginCardElement)
 }

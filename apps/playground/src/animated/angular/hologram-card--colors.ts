@@ -6,7 +6,7 @@ import { HologramCard } from '@registry-pro/angular/hologram-card'
   selector: 'demo-hologram-card--colors',
   imports: [HologramCard],
   template: `
-    <uv-hologram-card [colors]="['#22d3ee', '#a78bfa', '#f472b6']"><strong class="pro-label">Tilt the card</strong></uv-hologram-card>
+    <us-hologram-card [colors]="['#22d3ee', '#a78bfa', '#f472b6']"><strong class="pro-label">Tilt the card</strong></us-hologram-card>
   `,
 })
 export class Example {

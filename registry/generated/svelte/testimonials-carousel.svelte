@@ -2,7 +2,7 @@
   // Generated from registry/testimonials-carousel/testimonials-carousel.spec.mjs: edit the spec, then run `pnpm generate`.
   // One big quote at a time, sliding in from the side you are heading; it moves on by itself and pauses while you read.
   import { onMount, untrack } from 'svelte'
-  import { createTestimonialsCarousel, type Quote } from '@uiverse/core/blocks/testimonials-carousel'
+  import { createTestimonialsCarousel, type Quote } from '@uispace/core/blocks/testimonials-carousel'
 
   let { heading, items, interval }: {
     heading?: string

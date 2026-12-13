@@ -2,7 +2,7 @@
 // Generated from registry/password-strength/password-strength.spec.mjs: edit the spec, then run `pnpm generate`.
 // A new-password field scored as it is typed: a four-part meter fills and changes colour, and each rule ticks off once met.
 import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
-import { createPasswordStrength } from '@uiverse/core/password-strength'
+import { createPasswordStrength } from '@uispace/core/password-strength'
 
 const props = defineProps<{ label?: string; minLength?: number }>()
 const emit = defineEmits<{ score: [event: { score: number; strong: boolean }] }>()

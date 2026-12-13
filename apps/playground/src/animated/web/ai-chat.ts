@@ -6,7 +6,7 @@ import { chatMessages, assistantReplies, sourceLinks } from '../items'
 export function mount(root: HTMLElement) {
   defineAiChat()
 
-  const el = document.createElement('uv-ai-chat') as AiChatElement
+  const el = document.createElement('us-ai-chat') as AiChatElement
   const apply = () => {
     el.heading = 'Ask the assistant'
     el.subheading = 'It answers from your docs and cites them.'

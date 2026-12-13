@@ -2,7 +2,7 @@
 // Generated from registry/pro/hologram-card/hologram-card.spec.mjs: edit the spec, then run `pnpm generate`.
 // A floating holographic card with foil, scanlines and glitches; it tilts toward the pointer.
 import { useEffect, useRef, useState, type ReactNode } from 'react'
-import { createHologramCard } from '@uiverse/pro/hologram-card'
+import { createHologramCard } from '@uispace/pro/hologram-card'
 
 export interface HologramCardProps {
   colors?: string[]

@@ -8,7 +8,7 @@ export default defineComponent({
   slug: 'app-launcher',
   block: 'Application',
   description: 'A desktop: apps in a dock open their window, and a radial menu holds quick actions.',
-  controller: { create: 'createAppLauncher', from: '@uiverse/core/blocks/app-launcher', types: ['DockItem', 'RadialItem'] },
+  controller: { create: 'createAppLauncher', from: '@uispace/core/blocks/app-launcher', types: ['DockItem', 'RadialItem'] },
   props: [
     { name: 'heading', type: 'string', sync: 'setHeading', optional: true },
     { name: 'subheading', type: 'string', sync: 'setSubheading', optional: true },

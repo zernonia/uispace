@@ -6,7 +6,7 @@ import { jobs } from '../items'
 export function mount(root: HTMLElement) {
   defineCareersList()
 
-  const el = document.createElement('uv-careers-list') as CareersListElement
+  const el = document.createElement('us-careers-list') as CareersListElement
   const apply = () => {
     el.heading = 'Build the motion layer of the web'
     el.subheading = 'We are a small, remote-first team. Every role ships to production in the first week.'

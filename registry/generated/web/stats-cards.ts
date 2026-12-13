@@ -1,8 +1,8 @@
 // Generated from registry/stats-cards/stats-cards.spec.mjs: edit the spec, then run `pnpm generate`.
 // Stat cards whose numbers count up as they come into view, with a sparkline that draws itself and the change in a coloured pill.
-// <uv-stats-cards>: set `heading`, `items` as properties, listen for  (the event's detail).
-import { createStatsCards, type StatCard } from '@uiverse/core/blocks/stats-cards'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-stats-cards>: set `heading`, `items` as properties, listen for  (the event's detail).
+import { createStatsCards, type StatCard } from '@uispace/core/blocks/stats-cards'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 
 export class StatsCardsElement extends HTMLElement {
 
@@ -137,6 +137,6 @@ export class StatsCardsElement extends HTMLElement {
   }
 }
 
-export function defineStatsCards(tag = 'uv-stats-cards') {
+export function defineStatsCards(tag = 'us-stats-cards') {
   if (!customElements.get(tag)) customElements.define(tag, StatsCardsElement)
 }

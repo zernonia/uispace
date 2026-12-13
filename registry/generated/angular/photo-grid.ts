@@ -3,12 +3,12 @@
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { createPhotoGrid, type LightboxItem } from '@uiverse/core/blocks/photo-grid'
+import { createPhotoGrid, type LightboxItem } from '@uispace/core/blocks/photo-grid'
 import { ImageZoom } from './image-zoom'
 import { Lightbox } from './lightbox'
 
 @Component({
-  selector: 'uv-photo-grid',
+  selector: 'us-photo-grid',
   imports: [NgTemplateOutlet, ImageZoom, Lightbox],
   host: { style: 'display: contents' },
   template: `
@@ -21,11 +21,11 @@ import { Lightbox } from './lightbox'
       }
       <div data-slot="photo-grid-grid">
         <figure data-slot="photo-grid-cover">
-          <uv-image-zoom [src]="state().cover" [alt]="state().coverAlt"></uv-image-zoom>
+          <us-image-zoom [src]="state().cover" [alt]="state().coverAlt"></us-image-zoom>
           <figcaption>{{ state().story }}</figcaption>
         </figure>
         <div data-slot="photo-grid-rest">
-          <uv-lightbox [items]="state().photos" (openChange)="controller.open($event.item, $event.open)"></uv-lightbox>
+          <us-lightbox [items]="state().photos" (openChange)="controller.open($event.item, $event.open)"></us-lightbox>
           <p data-slot="block-note" aria-live="polite">{{ state().viewing }}</p>
         </div>
       </div>

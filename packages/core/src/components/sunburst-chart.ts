@@ -36,7 +36,7 @@ export function createSunburstChart(options: Options) {
   let focus: string[] = []
   let hover = ''
   let stops: (() => void)[] = []
-  const uid = chartId('uv-sunburst')
+  const uid = chartId('us-sunburst')
 
   // Every segment under the focused node, with its target angles.
   const layout = () => {
@@ -59,7 +59,7 @@ export function createSunburstChart(options: Options) {
         const span = ((a1 - a0) * v) / sum
         const id = [...path, n.label].join('/')
         const base = inherited ?? seriesColor(top >= 0 ? top : i, n.color ?? color)
-        const c = depth === 0 ? base : `color-mix(in oklab, ${n.color ?? base} ${Math.max(40, 92 - depth * 18 - (i % 3) * 9)}%, var(--uv-raised))`
+        const c = depth === 0 ? base : `color-mix(in oklab, ${n.color ?? base} ${Math.max(40, 92 - depth * 18 - (i % 3) * 9)}%, var(--us-raised))`
         segs.push({ id, label: n.label, depth, a0: a, a1: a + span, value: v, color: c, parent, open: !!n.children?.length, path: [...path, n.label] })
         if (n.children?.length && depth < 2) walk(n.children, a, a + span, depth + 1, id, [...path, n.label], base)
         a += span

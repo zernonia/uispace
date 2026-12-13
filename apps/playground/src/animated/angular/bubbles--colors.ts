@@ -6,7 +6,7 @@ import { Bubbles } from '@registry/angular/bubbles'
   selector: 'demo-bubbles--colors',
   imports: [Bubbles],
   template: `
-    <uv-bubbles [colors]="['#22d3ee', '#a78bfa', '#f472b6']"><strong class="scene-label">Pop a bubble</strong></uv-bubbles>
+    <us-bubbles [colors]="['#22d3ee', '#a78bfa', '#f472b6']"><strong class="scene-label">Pop a bubble</strong></us-bubbles>
   `,
 })
 export class Example {

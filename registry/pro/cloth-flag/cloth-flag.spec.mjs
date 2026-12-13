@@ -4,7 +4,7 @@ export default defineComponent({
   name: 'ClothFlag',
   slug: 'cloth-flag',
   description: 'A silk banner pinned to its pole, rippling in a wind the pointer sets; holding down gusts.',
-  controller: { create: 'createClothFlag', from: '@uiverse/pro/cloth-flag', types: [] },
+  controller: { create: 'createClothFlag', from: '@uispace/pro/cloth-flag', types: [] },
   props: [
     // Up to three CSS colours; default the theme's primary and two partners.
     { name: 'colors', type: 'string[]', sync: 'setColors', optional: true },

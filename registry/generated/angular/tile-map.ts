@@ -3,10 +3,10 @@
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { createTileMap, type MapMarker, type LngLat, type MapInstance } from '@uiverse/core/tile-map'
+import { createTileMap, type MapMarker, type LngLat, type MapInstance } from '@uispace/core/tile-map'
 
 @Component({
-  selector: 'uv-tile-map',
+  selector: 'us-tile-map',
   imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `

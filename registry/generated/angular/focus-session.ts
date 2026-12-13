@@ -3,13 +3,13 @@
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { createFocusSession, type Todo } from '@uiverse/core/blocks/focus-session'
+import { createFocusSession, type Todo } from '@uispace/core/blocks/focus-session'
 import { Timer } from './timer'
 import { ProgressRing } from './progress-ring'
 import { TodoCheck } from './todo-check'
 
 @Component({
-  selector: 'uv-focus-session',
+  selector: 'us-focus-session',
   imports: [NgTemplateOutlet, Timer, ProgressRing, TodoCheck],
   host: { style: 'display: contents' },
   template: `
@@ -23,7 +23,7 @@ import { TodoCheck } from './todo-check'
       <div data-slot="focus-session-grid">
         <article data-slot="block-panel" data-panel="timer">
           <header data-slot="block-panel-head"><h3>Focus</h3></header>
-          <uv-timer [duration]="state().duration" (complete)="controller.complete()"></uv-timer>
+          <us-timer [duration]="state().duration" (complete)="controller.complete()"></us-timer>
           <div data-slot="focus-session-dots" aria-hidden="true">
             @for (d of state().dots; track d.id) {
               <i [attr.data-on]="d.on ? '' : undefined"></i>
@@ -34,10 +34,10 @@ import { TodoCheck } from './todo-check'
         <article data-slot="block-panel" data-panel="tasks">
           <header data-slot="block-panel-head"><h3>Today</h3></header>
           <div data-slot="focus-session-progress">
-            <uv-progress-ring [value]="state().percent"></uv-progress-ring>
+            <us-progress-ring [value]="state().percent"></us-progress-ring>
             <b>{{ state().doneText }}</b>
           </div>
-          <uv-todo-check [items]="state().tasks" (toggle)="controller.toggle($event.item.id, $event.done)"></uv-todo-check>
+          <us-todo-check [items]="state().tasks" (toggle)="controller.toggle($event.item.id, $event.done)"></us-todo-check>
         </article>
       </div>
     </section>

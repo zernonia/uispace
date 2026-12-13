@@ -2,7 +2,7 @@
   // Generated from registry/settings-billing/settings-billing.spec.mjs: edit the spec, then run `pnpm generate`.
   // Billing settings: the current plan with a switcher whose highlight slides across the plans, the card on file, and invoices to download.
   import { onMount, untrack } from 'svelte'
-  import { createSettingsBilling, type BillingPlan, type Invoice } from '@uiverse/core/blocks/settings-billing'
+  import { createSettingsBilling, type BillingPlan, type Invoice } from '@uispace/core/blocks/settings-billing'
 
   let { plans, plan, card, invoices, renews, currency, onchangeplan, ondownload }: {
     plans: BillingPlan[]

@@ -1,7 +1,7 @@
 // Tally: invoicing for small creative studios. Replace the brand, the copy and the numbers.
-import type { AppScreen } from '@uiverse/core/blocks/hero-product'
-import type { ShowcaseItem } from '@uiverse/core/blocks/features-showcase'
-import type { BentoCard } from '@uiverse/core/blocks/bento-product'
+import type { AppScreen } from '@uispace/core/blocks/hero-product'
+import type { ShowcaseItem } from '@uispace/core/blocks/features-showcase'
+import type { BentoCard } from '@uispace/core/blocks/bento-product'
 
 export const nav = [{ id: 'product', label: 'Product' }, { id: 'pricing', label: 'Pricing' }, { id: 'stories', label: 'Studio stories' }, { id: 'changelog', label: 'Changelog' }]
 

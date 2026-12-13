@@ -3,10 +3,10 @@
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { createStatusPage, type StatusComponent, type Incident } from '@uiverse/core/blocks/status-page'
+import { createStatusPage, type StatusComponent, type Incident } from '@uispace/core/blocks/status-page'
 
 @Component({
-  selector: 'uv-status-page',
+  selector: 'us-status-page',
   imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `

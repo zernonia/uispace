@@ -2,7 +2,7 @@
 // Generated from registry/gauge-chart/gauge-chart.spec.mjs: edit the spec, then run `pnpm generate`.
 // A half dial with coloured zones: the needle springs to the value, overshooting a touch like a real one, and the number counts to match.
 import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
-import { createGaugeChart, type GaugeZone } from '@uiverse/core/gauge-chart'
+import { createGaugeChart, type GaugeZone } from '@uispace/core/gauge-chart'
 
 const props = defineProps<{ value: number; min?: number; max?: number; label?: string; zones?: GaugeZone[]; format?: Intl.NumberFormatOptions }>()
 

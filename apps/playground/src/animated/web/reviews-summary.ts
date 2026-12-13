@@ -6,7 +6,7 @@ import { productReviews } from '../items'
 export function mount(root: HTMLElement) {
   defineReviewsSummary()
 
-  const el = document.createElement('uv-reviews-summary') as ReviewsSummaryElement
+  const el = document.createElement('us-reviews-summary') as ReviewsSummaryElement
   const apply = () => {
     el.reviews = productReviews
   }

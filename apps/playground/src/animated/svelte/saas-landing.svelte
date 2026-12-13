@@ -16,7 +16,7 @@
 </script>
 
 <div data-slot="template-page">
-  <main data-template="saas-landing" data-uv-scheme="light" data-template-look="guides" style={themeStyle}>
+  <main data-template="saas-landing" data-us-scheme="light" data-template-look="guides" style={themeStyle}>
     <div data-slot="template-section"><BannerAnnouncement tag={'New'} text={'Bank matching now handles split payments.'} link={'Read how'} /></div>
     <div data-slot="template-section"><Navbar brand={'Tally'} links={nav} value={'product'} cta={'Start free'} /></div>
     <div data-slot="template-section"><HeroProduct badge={'Invoices now chase themselves'} title={'Get paid before the coffee gets cold'} highlight={'coffee gets cold'} subtitle={'Tally sends the invoice, nudges the client on day three and matches the payment when it lands, so the studio can get back to the work.'} primary={'Start a free month'} secondary={'See it in 90 seconds'} note={'No card needed. Leave by deleting your account.'} app={app} /></div>

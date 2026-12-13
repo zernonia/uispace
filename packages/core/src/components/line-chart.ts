@@ -17,7 +17,7 @@ export function createLineChart(options: { data: ChartDatum[]; format?: Intl.Num
   let fmt = formatter(options.format)
   let root: HTMLElement | undefined
   let active = -1
-  const gid = chartId('uv-line')
+  const gid = chartId('us-line')
   const points = () => {
     const top = niceMax(Math.max(0, ...data.map((d) => d.value)))
     return { top, pts: data.map((d, i) => ({ x: data.length > 1 ? (i / (data.length - 1)) * W : W / 2, y: H - (Math.max(0, d.value) / top) * H })) }

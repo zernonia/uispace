@@ -2,7 +2,7 @@
 // Security settings: a new password (Save waits for a strong one), an authenticator QR code and sign-in preferences.
 import { createEffect, createSignal, onSettled, Show } from 'solid-js'
 import type { JSX } from '@solidjs/web'
-import { createSettingsSecurity, type SettingsGroup } from '@uiverse/core/blocks/settings-security'
+import { createSettingsSecurity, type SettingsGroup } from '@uispace/core/blocks/settings-security'
 import { PasswordStrength } from './password-strength'
 import { QrCode } from './qr-code'
 import { SettingsList } from './settings-list'

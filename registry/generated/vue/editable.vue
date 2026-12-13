@@ -2,7 +2,7 @@
 // Generated from registry/editable/editable.spec.mjs: edit the spec, then run `pnpm generate`.
 // Text that becomes a field when clicked: Enter or leaving saves, Escape cancels.
 import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
-import { createEditable } from '@uiverse/core/editable'
+import { createEditable } from '@uispace/core/editable'
 
 const props = defineProps<{ value: string; placeholder?: string }>()
 const emit = defineEmits<{ valueChange: [event: { value: string }] }>()

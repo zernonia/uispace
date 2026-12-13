@@ -5,7 +5,7 @@ export default defineComponent({
   slug: 'hero-split',
   block: 'Hero',
   description: 'A split hero: copy, a checklist and a call to action on one side; a stack of interface cards on the other that leans toward the pointer.',
-  controller: { create: 'createHeroSplit', from: '@uiverse/core/blocks/hero-split', types: [] },
+  controller: { create: 'createHeroSplit', from: '@uispace/core/blocks/hero-split', types: [] },
   props: [
     { name: 'title', type: 'string', sync: 'setTitle' },
     { name: 'subtitle', type: 'string', sync: 'setSubtitle', optional: true },

@@ -1,6 +1,6 @@
 // Still: a meditation app. Replace the brand, the copy and the numbers.
-import type { ListFeature } from '@uiverse/core/blocks/features-list'
-import type { Choice } from '@uiverse/core/blocks/onboarding-welcome'
+import type { ListFeature } from '@uispace/core/blocks/features-list'
+import type { Choice } from '@uispace/core/blocks/onboarding-welcome'
 
 export const nav = [{ id: 'practice', label: 'Practice' }, { id: 'science', label: 'Science' }, { id: 'pricing', label: 'Pricing' }]
 

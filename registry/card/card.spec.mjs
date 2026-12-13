@@ -4,7 +4,7 @@ export default defineComponent({
   name: 'Card',
   slug: 'card',
   description: 'A surface with a header (title, description, action), content and a footer.',
-  controller: { create: 'createCard', from: '@uiverse/core/card', types: [] },
+  controller: { create: 'createCard', from: '@uispace/core/card', types: [] },
   props: [],
   events: [],
   slots: [{ name: 'title' }, { name: 'description' }, { name: 'action' }, { name: 'default' }, { name: 'footer' }],

@@ -2,7 +2,7 @@
 // Generated from registry/pro/retro-tv/retro-tv.spec.mjs: edit the spec, then run `pnpm generate`.
 // A chunky old television on a side table, its curved screen flickering with colour bars and scanlines; a click changes the channel through static.
 import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
-import { createRetroTv } from '@uiverse/pro/retro-tv'
+import { createRetroTv } from '@uispace/pro/retro-tv'
 
 const props = defineProps<{ colors?: string[]; speed?: number }>()
 defineSlots<{ default?(props: {  }): unknown }>()

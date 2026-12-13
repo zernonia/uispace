@@ -3,13 +3,13 @@
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { createActivityFeed, type FeedItem } from '@uiverse/core/blocks/activity-feed'
+import { createActivityFeed, type FeedItem } from '@uispace/core/blocks/activity-feed'
 import { RelativeTime } from './relative-time'
 import { ReactionBar } from './reaction-bar'
 import { Loader } from './loader'
 
 @Component({
-  selector: 'uv-activity-feed',
+  selector: 'us-activity-feed',
   imports: [NgTemplateOutlet, RelativeTime, ReactionBar, Loader],
   host: { style: 'display: contents' },
   template: `
@@ -32,14 +32,14 @@ import { Loader } from './loader'
               </span>
               <div>
                 <p><b>{{ x.who }}</b> {{ x.action }} <b>{{ x.target }}</b></p>
-                <small><uv-relative-time [date]="x.at"></uv-relative-time></small>
-                <uv-reaction-bar [reactions]="x.reactions"></uv-reaction-bar>
+                <small><us-relative-time [date]="x.at"></us-relative-time></small>
+                <us-reaction-bar [reactions]="x.reactions"></us-reaction-bar>
               </div>
             </li>
           }
         </ul>
         @if (state().loading) {
-          <div data-slot="activity-feed-loading"><uv-loader label="Loading activity" size="sm"></uv-loader></div>
+          <div data-slot="activity-feed-loading"><us-loader label="Loading activity" size="sm"></us-loader></div>
         }
         @if (state().more) {
           <button type="button" data-slot="button" data-variant="outline" [disabled]="state().loading" (click)="controller.more()">{{ state().moreLabel }}</button>

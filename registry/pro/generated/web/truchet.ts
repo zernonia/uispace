@@ -1,8 +1,8 @@
 // Generated from registry/pro/truchet/truchet.spec.mjs: edit the spec, then run `pnpm generate`.
 // A woven maze of arcs whose tiles keep turning to rewire the paths; tiles turn as the pointer passes.
-// <uv-truchet>: set `colors`, `speed` as properties, listen for  (the event's detail); children fill the content.
-import { createTruchet } from '@uiverse/pro/truchet'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-truchet>: set `colors`, `speed` as properties, listen for  (the event's detail); children fill the content.
+import { createTruchet } from '@uispace/pro/truchet'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 
 export class TruchetElement extends HTMLElement {
 
@@ -73,6 +73,6 @@ export class TruchetElement extends HTMLElement {
   }
 }
 
-export function defineTruchet(tag = 'uv-truchet') {
+export function defineTruchet(tag = 'us-truchet') {
   if (!customElements.get(tag)) customElements.define(tag, TruchetElement)
 }

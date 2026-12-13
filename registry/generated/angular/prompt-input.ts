@@ -3,10 +3,10 @@
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { createPromptInput, type PromptModel } from '@uiverse/core/prompt-input'
+import { createPromptInput, type PromptModel } from '@uispace/core/prompt-input'
 
 @Component({
-  selector: 'uv-prompt-input',
+  selector: 'us-prompt-input',
   imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `

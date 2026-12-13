@@ -1,8 +1,8 @@
 // Generated from registry/docs-navigator/docs-navigator.spec.mjs: edit the spec, then run `pnpm generate`.
 // Docs: the sidebar picks a page; the breadcrumb, title, text and last updated follow.
-// <uv-docs-navigator>: set `heading`, `subheading`, `groups`, `pages`, `page` as properties, listen for "navigate" (the event's detail).
-import { createDocsNavigator, type DocPage, type SidebarGroup } from '@uiverse/core/blocks/docs-navigator'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-docs-navigator>: set `heading`, `subheading`, `groups`, `pages`, `page` as properties, listen for "navigate" (the event's detail).
+import { createDocsNavigator, type DocPage, type SidebarGroup } from '@uispace/core/blocks/docs-navigator'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 import { defineSidebar } from './sidebar'
 import { defineBreadcrumb } from './breadcrumb'
 import { defineRelativeTime } from './relative-time'
@@ -89,13 +89,13 @@ export class DocsNavigatorElement extends HTMLElement {
     n0.append(n1)
     const n7 = document.createElement('div')
     n7.setAttribute('data-slot', "docs-navigator-grid")
-    const n8 = document.createElement('uv-sidebar') as any
+    const n8 = document.createElement('us-sidebar') as any
     n8.addEventListener('valuechange', (ev: Event) => { const $event = (ev as CustomEvent).detail; controller.go($event.value) })
     n7.append(n8)
     const n9 = document.createElement('article')
     n9.setAttribute('data-slot', "docs-navigator-page")
     n9.setAttribute('aria-live', "polite")
-    const n10 = document.createElement('uv-breadcrumb') as any
+    const n10 = document.createElement('us-breadcrumb') as any
     n9.append(n10)
     const n11 = document.createElement('h3')
     const n12 = document.createTextNode('')
@@ -117,7 +117,7 @@ export class DocsNavigatorElement extends HTMLElement {
     const n16 = document.createElement('small')
     const n17 = document.createTextNode("Updated ")
     n16.append(n17)
-    const n18 = document.createElement('uv-relative-time') as any
+    const n18 = document.createElement('us-relative-time') as any
     n16.append(n18)
     n9.append(n16)
     n7.append(n9)
@@ -146,6 +146,6 @@ export class DocsNavigatorElement extends HTMLElement {
   }
 }
 
-export function defineDocsNavigator(tag = 'uv-docs-navigator') {
+export function defineDocsNavigator(tag = 'us-docs-navigator') {
   if (!customElements.get(tag)) customElements.define(tag, DocsNavigatorElement)
 }

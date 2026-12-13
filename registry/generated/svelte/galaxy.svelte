@@ -2,7 +2,7 @@
   // Generated from registry/galaxy/galaxy.spec.mjs: edit the spec, then run `pnpm generate`.
   // A spiral galaxy of glowing stars, inner ones orbiting faster; the pointer tilts the disc.
   import { onMount, untrack, type Snippet } from 'svelte'
-  import { createGalaxy } from '@uiverse/scenes/galaxy'
+  import { createGalaxy } from '@uispace/scenes/galaxy'
 
   let { colors, speed, children }: {
     colors?: string[]

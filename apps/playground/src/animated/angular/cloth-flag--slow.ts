@@ -6,7 +6,7 @@ import { ClothFlag } from '@registry-pro/angular/cloth-flag'
   selector: 'demo-cloth-flag--slow',
   imports: [ClothFlag],
   template: `
-    <uv-cloth-flag [speed]="0.3"><strong class="pro-label">Raise the wind</strong></uv-cloth-flag>
+    <us-cloth-flag [speed]="0.3"><strong class="pro-label">Raise the wind</strong></us-cloth-flag>
   `,
 })
 export class Example {

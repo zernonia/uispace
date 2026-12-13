@@ -5,7 +5,7 @@ export default defineComponent({
   slug: 'cookie-consent',
   block: 'Banner',
   description: 'A cookie notice: accept, reject, or open the choices and switch each kind on or off; once decided the card drops away.',
-  controller: { create: 'createCookieConsent', from: '@uiverse/core/blocks/cookie-consent', types: ['CookieKind'] },
+  controller: { create: 'createCookieConsent', from: '@uispace/core/blocks/cookie-consent', types: ['CookieKind'] },
   props: [
     { name: 'title', type: 'string', sync: 'setTitle' },
     { name: 'text', type: 'string', sync: 'setText' },

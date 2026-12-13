@@ -9,7 +9,7 @@ import { sparkSets } from '../items'
   template: `
     <div class="demo-scene scene-kpi">
       <span class="scene-who"><small>Signups this week</small><b class="scene-big">1,284</b><em class="scene-delta">↑ 18%</em></span>
-      <uv-sparkline [data]="sparkSets[2]" [label]="'Response time'" [tone]="'neutral'"></uv-sparkline>
+      <us-sparkline [data]="sparkSets[2]" [label]="'Response time'" [tone]="'neutral'"></us-sparkline>
     </div>
   `,
 })

@@ -7,7 +7,7 @@ export default defineComponent({
   name: 'TransformBox',
   slug: 'transform-box',
   description: 'Select, move, resize and rotate items on a board, after react-moveable: eight resize handles and a rotate handle, snapping guides to the other items and the board, and a live size and angle badge.',
-  controller: { create: 'createTransformBox', from: '@uiverse/core/transform-box', types: ['BoardItem'] },
+  controller: { create: 'createTransformBox', from: '@uispace/core/transform-box', types: ['BoardItem'] },
   props: [
     // Items: id, x, y, w, h (px), and optional rotate (degrees), kind ('rect', 'ellipse', 'text', 'image'), label, color, src.
     { name: 'items', type: 'BoardItem[]', sync: 'setItems' },

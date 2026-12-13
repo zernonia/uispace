@@ -10,7 +10,7 @@ import { alignOptions } from '../items'
   template: `
     <div class="demo-scene scene-editor">
       <p class="scene-text">The quick brown fox jumps over the lazy dog, then files a bug about the dog.</p>
-      <uv-toggle-group [items]="alignOptions" [value]="['center']" (valueChange)="onValueChange($event)"></uv-toggle-group>
+      <us-toggle-group [items]="alignOptions" [value]="['center']" (valueChange)="onValueChange($event)"></us-toggle-group>
     </div>
   `,
 })

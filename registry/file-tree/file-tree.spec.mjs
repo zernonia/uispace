@@ -4,7 +4,7 @@ export default defineComponent({
   name: 'FileTree',
   slug: 'file-tree',
   description: 'Folders and files; folders open with a smooth reveal, arrow keys move and open, Enter picks a file.',
-  controller: { create: 'createFileTree', from: '@uiverse/core/file-tree', types: ['FileNode'] },
+  controller: { create: 'createFileTree', from: '@uispace/core/file-tree', types: ['FileNode'] },
   props: [{ name: 'items', type: 'FileNode[]', sync: 'setItems' }],
   events: [{ name: 'select', type: '{ id: string; path: string }', option: 'onSelect' }],
   slots: [],

@@ -10,7 +10,7 @@ import { editableLong } from '../items'
   template: `
     <div class="demo-scene scene-field">
       <small class="scene-eyebrow">Project name</small>
-      <uv-editable [value]="editableLong" (valueChange)="onValueChange($event)"></uv-editable>
+      <us-editable [value]="editableLong" (valueChange)="onValueChange($event)"></us-editable>
       <p class="scene-hint">Click to rename · Enter saves · Esc cancels</p>
     </div>
   `,

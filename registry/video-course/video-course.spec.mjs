@@ -8,7 +8,7 @@ export default defineComponent({
   slug: 'video-course',
   block: 'Education',
   description: 'A video course: the lesson playing, the lesson list with progress, Mark complete and a course ring.',
-  controller: { create: 'createVideoCourse', from: '@uiverse/core/blocks/video-course', types: ['Lesson'] },
+  controller: { create: 'createVideoCourse', from: '@uispace/core/blocks/video-course', types: ['Lesson'] },
   props: [
     { name: 'heading', type: 'string', sync: 'setHeading', optional: true },
     { name: 'subheading', type: 'string', sync: 'setSubheading', optional: true },

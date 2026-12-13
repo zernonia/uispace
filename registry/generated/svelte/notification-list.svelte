@@ -2,7 +2,7 @@
   // Generated from registry/notification-list/notification-list.spec.mjs: edit the spec, then run `pnpm generate`.
   // Notifications with unread dots that shrink away as they are read, one at a time or all at once, and items that fold out when dismissed.
   import { onMount, untrack } from 'svelte'
-  import { createNotificationList, type Notice } from '@uiverse/core/notification-list'
+  import { createNotificationList, type Notice } from '@uispace/core/notification-list'
 
   let { items, heading, onopen, ondismiss }: {
     items: Notice[]

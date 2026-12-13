@@ -5,7 +5,7 @@ import { log } from '../../components/web/log'
 export function mount(root: HTMLElement) {
   defineBannerAnnouncement()
 
-  const el = document.createElement('uv-banner-announcement') as BannerAnnouncementElement
+  const el = document.createElement('us-banner-announcement') as BannerAnnouncementElement
   const apply = () => {
     el.tag = 'New'
     el.text = 'Twenty new blocks just landed, from pricing sliders to cookie notices.'

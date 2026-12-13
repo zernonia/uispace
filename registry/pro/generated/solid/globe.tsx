@@ -2,7 +2,7 @@
 // A WebGL globe of dots that turns on its own; drag to spin it and it keeps your spin before easing back.
 import { createEffect, createSignal, onSettled } from 'solid-js'
 import type { JSX } from '@solidjs/web'
-import { createGlobe } from '@uiverse/pro/globe'
+import { createGlobe } from '@uispace/pro/globe'
 
 export interface GlobeProps {
   color?: string

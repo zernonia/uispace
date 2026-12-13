@@ -2,7 +2,7 @@
 // Generated from registry/invite-form/invite-form.spec.mjs: edit the spec, then run `pnpm generate`.
 // Invite teammates: addresses become chips as you type (bad ones turn red and shake), pick a role, send, and the invites slide into the pending list.
 import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties } from 'react'
-import { createInviteForm } from '@uiverse/core/invite-form'
+import { createInviteForm } from '@uispace/core/invite-form'
 
 export interface InviteFormProps {
   roles?: ('admin' | 'member' | 'viewer')[]

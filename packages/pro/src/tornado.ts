@@ -1,7 +1,7 @@
 // Tornado: thousands of specks spiralling up a twisting funnel. The funnel's foot follows the
 // pointer across the ground; holding down spins it up into a storm.
 import { BufferGeometry, BufferAttribute, Points, AdditiveBlending, Mesh, PlaneGeometry } from 'three'
-import { threeEffect, material, type ThreeEffectOptions } from '@uiverse/scenes/three/effect'
+import { threeEffect, material, type ThreeEffectOptions } from '@uispace/scenes/three/effect'
 
 const COUNT = 9000
 

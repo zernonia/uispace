@@ -6,9 +6,9 @@ import { onboardRoles, onboardInterests } from '../items'
 export function mount(root: HTMLElement) {
   defineOnboardingWelcome()
 
-  const el = document.createElement('uv-onboarding-welcome') as OnboardingWelcomeElement
+  const el = document.createElement('us-onboarding-welcome') as OnboardingWelcomeElement
   const apply = () => {
-    el.product = 'uiverse'
+    el.product = 'uispace'
     el.roles = onboardRoles
     el.interests = onboardInterests
   }

@@ -4,7 +4,7 @@ export default defineComponent({
   name: 'DataList',
   slug: 'data-list',
   description: 'Label and value pairs for details panels, with a copy button on values marked copyable.',
-  controller: { create: 'createDataList', from: '@uiverse/core/data-list', types: ['DataEntry'] },
+  controller: { create: 'createDataList', from: '@uispace/core/data-list', types: ['DataEntry'] },
   props: [
     { name: 'items', type: 'DataEntry[]', sync: 'setItems' },
     { name: 'orientation', type: "'horizontal' | 'vertical'", sync: 'setOrientation', optional: true },

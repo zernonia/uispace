@@ -2,7 +2,7 @@
 // Rounded glass cubes tumbling in studio light; they drift away from the pointer and scatter on a click.
 import { createEffect, createSignal, onSettled } from 'solid-js'
 import type { JSX } from '@solidjs/web'
-import { createGlassCubes } from '@uiverse/pro/glass-cubes'
+import { createGlassCubes } from '@uispace/pro/glass-cubes'
 
 export interface GlassCubesProps {
   colors?: string[]

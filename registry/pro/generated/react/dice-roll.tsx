@@ -2,7 +2,7 @@
 // Generated from registry/pro/dice-roll/dice-roll.spec.mjs: edit the spec, then run `pnpm generate`.
 // Two dice on a felt tray; a click throws them tumbling across the felt to bounce off the rim and settle on a face.
 import { useEffect, useRef, useState, type ReactNode } from 'react'
-import { createDiceRoll } from '@uiverse/pro/dice-roll'
+import { createDiceRoll } from '@uispace/pro/dice-roll'
 
 export interface DiceRollProps {
   colors?: string[]

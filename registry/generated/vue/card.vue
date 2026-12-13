@@ -2,7 +2,7 @@
 // Generated from registry/card/card.spec.mjs: edit the spec, then run `pnpm generate`.
 // A surface with a header (title, description, action), content and a footer.
 import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef } from 'vue'
-import { createCard } from '@uiverse/core/card'
+import { createCard } from '@uispace/core/card'
 
 const props = defineProps<{  }>()
 defineSlots<{ title?(props: {  }): unknown; description?(props: {  }): unknown; action?(props: {  }): unknown; default?(props: {  }): unknown; footer?(props: {  }): unknown }>()

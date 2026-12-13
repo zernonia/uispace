@@ -2,7 +2,7 @@
 // Generated from registry/sidebar/sidebar.spec.mjs: edit the spec, then run `pnpm generate`.
 // App navigation in labelled groups, with nested items that unfold, an active pill that glides to the current page, and a collapse to icons.
 import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
-import { createSidebar, type SidebarGroup } from '@uiverse/core/sidebar'
+import { createSidebar, type SidebarGroup } from '@uispace/core/sidebar'
 
 // Vue turns a missing boolean into false; undefined keeps the controller's default.
 const props = withDefaults(defineProps<{ groups: SidebarGroup[]; value?: string; collapsed?: boolean }>(), { collapsed: undefined })

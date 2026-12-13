@@ -4,7 +4,7 @@ export default defineComponent({
   name: 'RippleRings',
   slug: 'ripple-rings',
   description: 'A dark pool where every click drops a stone; rings spread, cross and catch the light.',
-  controller: { create: 'createRippleRings', from: '@uiverse/scenes/ripple-rings', types: [] },
+  controller: { create: 'createRippleRings', from: '@uispace/scenes/ripple-rings', types: [] },
   props: [
     // Up to three CSS colours; default the theme's primary and two partners.
     { name: 'colors', type: 'string[]', sync: 'setColors', optional: true },

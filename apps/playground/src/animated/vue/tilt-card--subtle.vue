@@ -6,5 +6,5 @@ import TiltCard from '@registry/vue/tilt-card.vue'
 </script>
 
 <template>
-  <TiltCard :max="6"><div class="tilt-demo"><small>Membership</small><strong>uiverse Team</strong><span>•••• 2027</span></div></TiltCard>
+  <TiltCard :max="6"><div class="tilt-demo"><small>Membership</small><strong>uispace Team</strong><span>•••• 2027</span></div></TiltCard>
 </template>

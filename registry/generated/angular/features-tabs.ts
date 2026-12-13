@@ -3,10 +3,10 @@
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { createFeaturesTabs, type FeatureTab } from '@uiverse/core/blocks/features-tabs'
+import { createFeaturesTabs, type FeatureTab } from '@uispace/core/blocks/features-tabs'
 
 @Component({
-  selector: 'uv-features-tabs',
+  selector: 'us-features-tabs',
   imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `

@@ -1,10 +1,10 @@
 // Lumen: an AI research agent. Replace the brand, the copy and the numbers.
-import type { ScrollFeature } from '@uiverse/core/blocks/features-scroll'
-import type { CompareRow } from '@uiverse/core/blocks/features-compare'
-import type { MegaMenu } from '@uiverse/core/blocks/navbar-mega'
-import type { FooterColumn } from '@uiverse/core/blocks/footer-newsletter'
-import type { Platform } from '@uiverse/core/blocks/cta-download'
-import type { BentoTile } from '@uiverse/core/blocks/features-bento'
+import type { ScrollFeature } from '@uispace/core/blocks/features-scroll'
+import type { CompareRow } from '@uispace/core/blocks/features-compare'
+import type { MegaMenu } from '@uispace/core/blocks/navbar-mega'
+import type { FooterColumn } from '@uispace/core/blocks/footer-newsletter'
+import type { Platform } from '@uispace/core/blocks/cta-download'
+import type { BentoTile } from '@uispace/core/blocks/features-bento'
 
 export const menus: MegaMenu[] = [
   { id: 'product', label: 'Product', items: [

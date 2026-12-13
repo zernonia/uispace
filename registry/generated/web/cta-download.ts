@@ -1,8 +1,8 @@
 // Generated from registry/cta-download/cta-download.spec.mjs: edit the spec, then run `pnpm generate`.
 // A download call to action: choose the platform and the button fills like a progress bar before saying the download started, beside a floating app icon.
-// <uv-cta-download>: set `heading`, `subheading`, `app`, `version`, `platforms` as properties, listen for "download" (the event's detail).
-import { createCtaDownload, type Platform } from '@uiverse/core/blocks/cta-download'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-cta-download>: set `heading`, `subheading`, `app`, `version`, `platforms` as properties, listen for "download" (the event's detail).
+import { createCtaDownload, type Platform } from '@uispace/core/blocks/cta-download'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 
 export class CtaDownloadElement extends HTMLElement {
 
@@ -177,6 +177,6 @@ export class CtaDownloadElement extends HTMLElement {
   }
 }
 
-export function defineCtaDownload(tag = 'uv-cta-download') {
+export function defineCtaDownload(tag = 'us-cta-download') {
   if (!customElements.get(tag)) customElements.define(tag, CtaDownloadElement)
 }

@@ -2,7 +2,7 @@
 // Generated from registry/video-course/video-course.spec.mjs: edit the spec, then run `pnpm generate`.
 // A video course: the lesson playing, the lesson list with progress, Mark complete and a course ring.
 import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
-import { createVideoCourse, type Lesson } from '@uiverse/core/blocks/video-course'
+import { createVideoCourse, type Lesson } from '@uispace/core/blocks/video-course'
 import VideoPlayer from './video-player.vue'
 import ProgressRing from './progress-ring.vue'
 

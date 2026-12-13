@@ -1,8 +1,8 @@
 // Generated from registry/podcast-episodes/podcast-episodes.spec.mjs: edit the spec, then run `pnpm generate`.
 // A podcast’s episodes: the latest leads large, and playing one lights an equaliser on its cover while its progress bar runs.
-// <uv-podcast-episodes>: set `show`, `heading`, `episodes` as properties, listen for "play" (the event's detail).
-import { createPodcastEpisodes, type Episode } from '@uiverse/core/blocks/podcast-episodes'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-podcast-episodes>: set `show`, `heading`, `episodes` as properties, listen for "play" (the event's detail).
+import { createPodcastEpisodes, type Episode } from '@uispace/core/blocks/podcast-episodes'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 
 export class PodcastEpisodesElement extends HTMLElement {
 
@@ -253,6 +253,6 @@ export class PodcastEpisodesElement extends HTMLElement {
   }
 }
 
-export function definePodcastEpisodes(tag = 'uv-podcast-episodes') {
+export function definePodcastEpisodes(tag = 'us-podcast-episodes') {
   if (!customElements.get(tag)) customElements.define(tag, PodcastEpisodesElement)
 }

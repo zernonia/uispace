@@ -6,7 +6,7 @@ import { Hourglass } from '@registry-pro/angular/hourglass'
   selector: 'demo-hourglass',
   imports: [Hourglass],
   template: `
-    <uv-hourglass><strong class="pro-label">Flip time</strong></uv-hourglass>
+    <us-hourglass><strong class="pro-label">Flip time</strong></us-hourglass>
   `,
 })
 export class Example {

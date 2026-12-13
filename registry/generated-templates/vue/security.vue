@@ -1,21 +1,21 @@
 <script setup lang="ts">
 // Security platform: Bastion, runtime security: green on black, code raining behind a terminal hero, a comparison, a live product bento, the public status page and plans, signed off over a glowing hex grid.
-import Navbar from './components/uiverse/navbar.vue'
-import HeroTerminal from './components/uiverse/hero-terminal.vue'
-import LogosMarquee from './components/uiverse/logos-marquee.vue'
-import FeaturesCompare from './components/uiverse/features-compare.vue'
-import BentoProduct from './components/uiverse/bento-product.vue'
-import StatusPage from './components/uiverse/status-page.vue'
-import PricingToggle from './components/uiverse/pricing-toggle.vue'
-import CtaEmail from './components/uiverse/cta-email.vue'
-import FooterColumns from './components/uiverse/footer-columns.vue'
-import CodeRain from './components/uiverse-pro/code-rain.vue'
-import HexGrid from './components/uiverse-pro/hex-grid.vue'
+import Navbar from './components/uispace/navbar.vue'
+import HeroTerminal from './components/uispace/hero-terminal.vue'
+import LogosMarquee from './components/uispace/logos-marquee.vue'
+import FeaturesCompare from './components/uispace/features-compare.vue'
+import BentoProduct from './components/uispace/bento-product.vue'
+import StatusPage from './components/uispace/status-page.vue'
+import PricingToggle from './components/uispace/pricing-toggle.vue'
+import CtaEmail from './components/uispace/cta-email.vue'
+import FooterColumns from './components/uispace/footer-columns.vue'
+import CodeRain from './components/uispace-pro/code-rain.vue'
+import HexGrid from './components/uispace-pro/hex-grid.vue'
 import { bento, footer, incidents, nav, plans, services, teams, versus, theme } from './content'
 </script>
 
 <template>
-  <main data-template="security" data-uv-scheme="dark" data-template-look="guides" :style="theme">
+  <main data-template="security" data-us-scheme="dark" data-template-look="guides" :style="theme">
     <div data-slot="template-section"><Navbar :brand="'bastion'" :links="nav" :value="'platform'" :cta="'Protect an app'" /></div>
     <div data-slot="template-section" data-backdrop="code-rain">
       <CodeRain :speed="0.6" />

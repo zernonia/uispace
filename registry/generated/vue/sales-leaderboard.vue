@@ -2,7 +2,7 @@
 // Generated from registry/sales-leaderboard/sales-leaderboard.spec.mjs: edit the spec, then run `pnpm generate`.
 // A sales leaderboard: reps ranked, a bar chart and the total; switch the period to re-rank.
 import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
-import { createSalesLeaderboard, type Rep } from '@uiverse/core/blocks/sales-leaderboard'
+import { createSalesLeaderboard, type Rep } from '@uispace/core/blocks/sales-leaderboard'
 import NumberTicker from './number-ticker.vue'
 import PillTabs from './pill-tabs.vue'
 import BarChart from './bar-chart.vue'

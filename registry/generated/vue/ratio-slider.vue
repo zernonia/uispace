@@ -2,7 +2,7 @@
 // Generated from registry/ratio-slider/ratio-slider.spec.mjs: edit the spec, then run `pnpm generate`.
 // One bar split in two: drag the divider, press the bar or use the arrow keys to set the ratio; labels step off the bar when their side gets narrow.
 import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
-import { createRatioSlider } from '@uiverse/core/ratio-slider'
+import { createRatioSlider } from '@uispace/core/ratio-slider'
 
 // Vue turns a missing boolean into false; undefined keeps the controller's default.
 const props = withDefaults(defineProps<{ value?: number; leftLabel?: string; rightLabel?: string; step?: number; disabled?: boolean; sound?: boolean }>(), { disabled: undefined, sound: undefined })

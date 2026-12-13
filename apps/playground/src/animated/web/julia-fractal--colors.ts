@@ -4,7 +4,7 @@ import { defineJuliaFractal, type JuliaFractalElement } from '@registry-pro/web/
 export function mount(root: HTMLElement) {
   defineJuliaFractal()
 
-  const el = document.createElement('uv-julia-fractal') as JuliaFractalElement
+  const el = document.createElement('us-julia-fractal') as JuliaFractalElement
   el.innerHTML = "<strong class=\"pro-label\">Reshape the set</strong>"
   const apply = () => {
     el.colors = ['#22d3ee', '#a78bfa', '#f472b6']

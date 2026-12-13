@@ -2,7 +2,7 @@
 // Generated from registry/onboarding-checklist/onboarding-checklist.spec.mjs: edit the spec, then run `pnpm generate`.
 // An onboarding checklist: a ring fills as steps are done, the open step shows its detail and action, and finishing everything swaps in a well-done note.
 import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
-import { createOnboardingChecklist, type OnboardingTask } from '@uiverse/core/onboarding-checklist'
+import { createOnboardingChecklist, type OnboardingTask } from '@uispace/core/onboarding-checklist'
 
 const props = defineProps<{ tasks: OnboardingTask[]; heading?: string }>()
 const emit = defineEmits<{ complete: [event: { id: string }] }>()

@@ -4,7 +4,7 @@ export default defineComponent({
   name: 'Kanban',
   slug: 'kanban',
   description: 'Columns of cards you drag within and between columns; the others make room with a spring. Space and arrows work too.',
-  controller: { create: 'createKanban', from: '@uiverse/core/kanban', types: ['KanbanColumn', 'KanbanCard'] },
+  controller: { create: 'createKanban', from: '@uispace/core/kanban', types: ['KanbanColumn', 'KanbanCard'] },
   props: [{ name: 'columns', type: 'KanbanColumn[]', sync: 'setColumns' }],
   events: [{ name: 'move', type: '{ card: KanbanCard; from: string; to: string; index: number }', option: 'onMove' }],
   slots: [],

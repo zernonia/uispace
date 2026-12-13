@@ -5,7 +5,7 @@ import { sketchDoodle } from '../items'
 export function mount(root: HTMLElement) {
   defineSketchCanvas()
 
-  const el = document.createElement('uv-sketch-canvas') as SketchCanvasElement
+  const el = document.createElement('us-sketch-canvas') as SketchCanvasElement
   const apply = () => {
     el.strokes = sketchDoodle
   }

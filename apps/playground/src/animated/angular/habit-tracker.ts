@@ -8,7 +8,7 @@ import { habits } from '../items'
   selector: 'demo-habit-tracker',
   imports: [HabitTracker],
   template: `
-    <uv-habit-tracker [heading]="'This week'" [subheading]="'Small things, every day.'" [habits]="habits" (toggle)="onToggle($event)"></uv-habit-tracker>
+    <us-habit-tracker [heading]="'This week'" [subheading]="'Small things, every day.'" [habits]="habits" (toggle)="onToggle($event)"></us-habit-tracker>
   `,
 })
 export class Example {

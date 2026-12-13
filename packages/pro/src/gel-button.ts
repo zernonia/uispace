@@ -1,6 +1,6 @@
 // Gel button: a glossy pill of coloured gel behind your label, with light swirling inside it.
 // It swells toward the pointer and squashes when pressed, springing back on release.
-import { threeEffect, fullscreenShader, type ThreeEffectOptions } from '@uiverse/scenes/three/effect'
+import { threeEffect, fullscreenShader, type ThreeEffectOptions } from '@uispace/scenes/three/effect'
 
 const FRAGMENT = /* glsl */ `
 varying vec2 vUv;

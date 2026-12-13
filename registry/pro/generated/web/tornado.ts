@@ -1,8 +1,8 @@
 // Generated from registry/pro/tornado/tornado.spec.mjs: edit the spec, then run `pnpm generate`.
 // Thousands of specks spiralling up a twisting funnel whose foot follows the pointer; holding spins it into a storm.
-// <uv-tornado>: set `colors`, `speed` as properties, listen for  (the event's detail); children fill the content.
-import { createTornado } from '@uiverse/pro/tornado'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-tornado>: set `colors`, `speed` as properties, listen for  (the event's detail); children fill the content.
+import { createTornado } from '@uispace/pro/tornado'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 
 export class TornadoElement extends HTMLElement {
 
@@ -73,6 +73,6 @@ export class TornadoElement extends HTMLElement {
   }
 }
 
-export function defineTornado(tag = 'uv-tornado') {
+export function defineTornado(tag = 'us-tornado') {
   if (!customElements.get(tag)) customElements.define(tag, TornadoElement)
 }

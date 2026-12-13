@@ -1,9 +1,9 @@
 // Pulse: a strength-training app. Replace the copy and the numbers.
-import type { PhoneScreen } from '@uiverse/core/blocks/hero-app'
-import type { ScrollFeature } from '@uiverse/core/blocks/features-scroll'
-import type { Activity } from '@uiverse/core/blocks/dashboard-activity'
-import type { Platform } from '@uiverse/core/blocks/cta-download'
-import type { FooterColumn } from '@uiverse/core/blocks/footer-newsletter'
+import type { PhoneScreen } from '@uispace/core/blocks/hero-app'
+import type { ScrollFeature } from '@uispace/core/blocks/features-scroll'
+import type { Activity } from '@uispace/core/blocks/dashboard-activity'
+import type { Platform } from '@uispace/core/blocks/cta-download'
+import type { FooterColumn } from '@uispace/core/blocks/footer-newsletter'
 
 export const screens: PhoneScreen[] = [
   { id: 'today', title: 'Today · Push day', stat: '42 min', label: '5 exercises, 18 sets', hue: 15, bars: [60, 75, 70, 90, 85, 95, 80] },

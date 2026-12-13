@@ -6,7 +6,7 @@ import { Lanterns } from '@registry/angular/lanterns'
   selector: 'demo-lanterns',
   imports: [Lanterns],
   template: `
-    <uv-lanterns><strong class="scene-label">Release a lantern</strong></uv-lanterns>
+    <us-lanterns><strong class="scene-label">Release a lantern</strong></us-lanterns>
   `,
 })
 export class Example {

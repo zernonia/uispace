@@ -1,7 +1,7 @@
 // Bastion: runtime security for cloud apps. Replace the brand, the copy and the numbers.
-import type { CompareRow } from '@uiverse/core/blocks/features-compare'
-import type { BentoCard } from '@uiverse/core/blocks/bento-product'
-import type { StatusComponent, Incident, DayState } from '@uiverse/core/blocks/status-page'
+import type { CompareRow } from '@uispace/core/blocks/features-compare'
+import type { BentoCard } from '@uispace/core/blocks/bento-product'
+import type { StatusComponent, Incident, DayState } from '@uispace/core/blocks/status-page'
 
 export const nav = [{ id: 'platform', label: 'Platform' }, { id: 'docs', label: 'Docs' }, { id: 'pricing', label: 'Pricing' }, { id: 'trust', label: 'Trust' }]
 export const teams = ['Rentwise', 'Kiln', 'Quillstone', 'Arclight', 'Northwind', 'Oakwell', 'Sundial', 'Tidepool']

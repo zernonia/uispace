@@ -1,8 +1,8 @@
 // Generated from registry/pro/lighthouse/lighthouse.spec.mjs: edit the spec, then run `pnpm generate`.
 // A striped lighthouse on a rock at night, its beam sweeping through sea spray over a rolling sea; the pointer turns the view and a click flashes the lamp.
-// <uv-lighthouse>: set `colors`, `speed` as properties, listen for  (the event's detail); children fill the content.
-import { createLighthouse } from '@uiverse/pro/lighthouse'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-lighthouse>: set `colors`, `speed` as properties, listen for  (the event's detail); children fill the content.
+import { createLighthouse } from '@uispace/pro/lighthouse'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 
 export class LighthouseElement extends HTMLElement {
 
@@ -73,6 +73,6 @@ export class LighthouseElement extends HTMLElement {
   }
 }
 
-export function defineLighthouse(tag = 'uv-lighthouse') {
+export function defineLighthouse(tag = 'us-lighthouse') {
   if (!customElements.get(tag)) customElements.define(tag, LighthouseElement)
 }

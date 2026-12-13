@@ -1,8 +1,8 @@
 // Generated from registry/hero-search/hero-search.spec.mjs: edit the spec, then run `pnpm generate`.
 // A search-first hero whose placeholder types out example searches until you focus it, with popular searches below that fill it in.
-// <uv-hero-search>: set `heading`, `subheading`, `examples`, `popular`, `button` as properties, listen for "search" (the event's detail).
-import { createHeroSearch } from '@uiverse/core/blocks/hero-search'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-hero-search>: set `heading`, `subheading`, `examples`, `popular`, `button` as properties, listen for "search" (the event's detail).
+import { createHeroSearch } from '@uispace/core/blocks/hero-search'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 
 export class HeroSearchElement extends HTMLElement {
 
@@ -158,6 +158,6 @@ export class HeroSearchElement extends HTMLElement {
   }
 }
 
-export function defineHeroSearch(tag = 'uv-hero-search') {
+export function defineHeroSearch(tag = 'us-hero-search') {
   if (!customElements.get(tag)) customElements.define(tag, HeroSearchElement)
 }

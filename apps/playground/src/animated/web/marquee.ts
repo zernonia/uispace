@@ -5,7 +5,7 @@ import { frameworks } from '../items'
 export function mount(root: HTMLElement) {
   defineMarquee()
 
-  const el = document.createElement('uv-marquee') as MarqueeElement
+  const el = document.createElement('us-marquee') as MarqueeElement
   const apply = () => {
     el.items = frameworks
   }

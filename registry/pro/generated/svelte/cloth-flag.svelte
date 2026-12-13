@@ -2,7 +2,7 @@
   // Generated from registry/pro/cloth-flag/cloth-flag.spec.mjs: edit the spec, then run `pnpm generate`.
   // A silk banner pinned to its pole, rippling in a wind the pointer sets; holding down gusts.
   import { onMount, untrack, type Snippet } from 'svelte'
-  import { createClothFlag } from '@uiverse/pro/cloth-flag'
+  import { createClothFlag } from '@uispace/pro/cloth-flag'
 
   let { colors, speed, children }: {
     colors?: string[]

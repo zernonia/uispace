@@ -2,7 +2,7 @@
 // Generated from registry/badge/badge.spec.mjs: edit the spec, then run `pnpm generate`.
 // A small label for status, counts and tags.
 import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
-import { createBadge, type BadgeVariant } from '@uiverse/core/badge'
+import { createBadge, type BadgeVariant } from '@uispace/core/badge'
 
 const props = defineProps<{ variant?: BadgeVariant }>()
 defineSlots<{ default?(props: {  }): unknown }>()

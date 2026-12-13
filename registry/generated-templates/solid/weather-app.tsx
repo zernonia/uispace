@@ -1,18 +1,18 @@
-import { Navbar } from './components/uiverse/navbar'
-import { HeroApp } from './components/uiverse/hero-app'
-import { FeaturesScroll } from './components/uiverse/features-scroll'
-import { ReviewsSummary } from './components/uiverse/reviews-summary'
-import { PricingSingle } from './components/uiverse/pricing-single'
-import { CtaDownload } from './components/uiverse/cta-download'
-import { FooterNewsletter } from './components/uiverse/footer-newsletter'
-import { RainGlass } from './components/uiverse-pro/rain-glass'
-import { BirdFlock } from './components/uiverse-pro/bird-flock'
+import { Navbar } from './components/uispace/navbar'
+import { HeroApp } from './components/uispace/hero-app'
+import { FeaturesScroll } from './components/uispace/features-scroll'
+import { ReviewsSummary } from './components/uispace/reviews-summary'
+import { PricingSingle } from './components/uispace/pricing-single'
+import { CtaDownload } from './components/uispace/cta-download'
+import { FooterNewsletter } from './components/uispace/footer-newsletter'
+import { RainGlass } from './components/uispace-pro/rain-glass'
+import { BirdFlock } from './components/uispace-pro/bird-flock'
 import { footer, platforms, reviews, screens, story, theme } from './content'
 
 // Weather app: Nimbus, weather that tells you what to wear: a rain-on-glass hero with the app sliding through screens, the features told as you scroll, reviews, one plan and a download with birds wheeling behind it.
 export function WeatherAppPage() {
   return (
-    <main data-template="weather-app" data-uv-scheme="dark" style={theme}>
+    <main data-template="weather-app" data-us-scheme="dark" style={theme}>
       <div data-slot="template-section"><Navbar brand={'Nimbus'} links={[{ id: 'app', label: 'App' }, { id: 'plus', label: 'Nimbus+' }, { id: 'data', label: 'Our data' }]} value={'app'} cta={'Get Nimbus'} /></div>
       <div data-slot="template-section" data-backdrop="rain-glass">
         <RainGlass />

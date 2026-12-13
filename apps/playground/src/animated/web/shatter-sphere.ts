@@ -4,7 +4,7 @@ import { defineShatterSphere, type ShatterSphereElement } from '@registry-pro/we
 export function mount(root: HTMLElement) {
   defineShatterSphere()
 
-  const el = document.createElement('uv-shatter-sphere') as ShatterSphereElement
+  const el = document.createElement('us-shatter-sphere') as ShatterSphereElement
   el.innerHTML = "<strong class=\"pro-label\">Break it</strong>"
   const apply = () => {
     // no props

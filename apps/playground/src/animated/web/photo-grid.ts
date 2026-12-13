@@ -6,7 +6,7 @@ import { zoomImage, photos } from '../items'
 export function mount(root: HTMLElement) {
   definePhotoGrid()
 
-  const el = document.createElement('uv-photo-grid') as PhotoGridElement
+  const el = document.createElement('us-photo-grid') as PhotoGridElement
   const apply = () => {
     el.heading = 'Seven days in Morocco'
     el.subheading = 'A photo story.'

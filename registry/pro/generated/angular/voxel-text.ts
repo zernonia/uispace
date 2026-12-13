@@ -1,12 +1,12 @@
 // Generated from registry/pro/voxel-text/voxel-text.spec.mjs: edit the spec, then run `pnpm generate`.
 // Your word built from glossy blocks that tumble in and lock into place; the pointer pushes blocks aside and a click blows the word apart.
-// Content: children of <uv-voxel-text>
+// Content: children of <us-voxel-text>
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { createVoxelText } from '@uiverse/pro/voxel-text'
+import { createVoxelText } from '@uispace/pro/voxel-text'
 
 @Component({
-  selector: 'uv-voxel-text',
+  selector: 'us-voxel-text',
   imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `

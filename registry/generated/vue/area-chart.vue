@@ -2,7 +2,7 @@
 // Generated from registry/area-chart/area-chart.spec.mjs: edit the spec, then run `pnpm generate`.
 // Series as soft areas, stacked or overlapping: they grow from the baseline, morph to new data, hide from the legend, and a crosshair glides between points.
 import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
-import { createAreaChart, type ChartSeries, type ChartRow } from '@uiverse/core/area-chart'
+import { createAreaChart, type ChartSeries, type ChartRow } from '@uispace/core/area-chart'
 
 // Vue turns a missing boolean into false; undefined keeps the controller's default.
 const props = withDefaults(defineProps<{ series: ChartSeries[]; data: ChartRow[]; stacked?: boolean; curve?: 'smooth' | 'linear'; format?: Intl.NumberFormatOptions }>(), { stacked: undefined })

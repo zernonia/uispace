@@ -4,10 +4,10 @@
 // Slot "after": an element with slot="after"
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { createCompareSlider } from '@uiverse/core/compare-slider'
+import { createCompareSlider } from '@uispace/core/compare-slider'
 
 @Component({
-  selector: 'uv-compare-slider',
+  selector: 'us-compare-slider',
   imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `

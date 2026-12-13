@@ -1,8 +1,8 @@
 // Generated from registry/shine-border/shine-border.spec.mjs: edit the spec, then run `pnpm generate`.
 // A light that runs around the border of whatever is inside.
-// <uv-shine-border>: set  as properties, listen for  (the event's detail); children fill the content.
-import { createShineBorder } from '@uiverse/core/shine-border'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-shine-border>: set  as properties, listen for  (the event's detail); children fill the content.
+import { createShineBorder } from '@uispace/core/shine-border'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 
 export class ShineBorderElement extends HTMLElement {
 
@@ -53,6 +53,6 @@ export class ShineBorderElement extends HTMLElement {
   }
 }
 
-export function defineShineBorder(tag = 'uv-shine-border') {
+export function defineShineBorder(tag = 'us-shine-border') {
   if (!customElements.get(tag)) customElements.define(tag, ShineBorderElement)
 }

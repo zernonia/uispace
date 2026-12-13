@@ -4,7 +4,7 @@ import { defineOrb, type OrbElement } from '@registry-pro/web/orb'
 export function mount(root: HTMLElement) {
   defineOrb()
 
-  const el = document.createElement('uv-orb') as OrbElement
+  const el = document.createElement('us-orb') as OrbElement
   const apply = () => {
     el.color = '#f472b6'
   }

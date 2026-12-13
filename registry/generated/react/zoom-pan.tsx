@@ -2,7 +2,7 @@
 // Generated from registry/zoom-pan/zoom-pan.spec.mjs: edit the spec, then run `pnpm generate`.
 // Pan and zoom anything, after react-zoom-pan-pinch: wheel, pinch and double-click to zoom, drag and fling to pan with a rubber-band edge, and a small zoom bar.
 import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from 'react'
-import { createZoomPan } from '@uiverse/core/zoom-pan'
+import { createZoomPan } from '@uispace/core/zoom-pan'
 
 export interface ZoomPanProps {
   minScale?: number

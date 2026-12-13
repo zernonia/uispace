@@ -5,7 +5,7 @@ import { log } from '../../components/web/log'
 export function mount(root: HTMLElement) {
   defineVideoPlayer()
 
-  const el = document.createElement('uv-video-player') as VideoPlayerElement
+  const el = document.createElement('us-video-player') as VideoPlayerElement
   const apply = () => {
     el.caption = 'Dock magnify, 30 seconds'
     el.duration = 30

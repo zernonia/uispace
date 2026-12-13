@@ -4,7 +4,7 @@ export default defineComponent({
   name: 'ArcadeButton',
   slug: 'arcade-button',
   description: 'A big glossy arcade button in a metal bezel that lifts toward the pointer, sinks on a click and sends a ring of light across the floor.',
-  controller: { create: 'createArcadeButton', from: '@uiverse/pro/arcade-button', types: [] },
+  controller: { create: 'createArcadeButton', from: '@uispace/pro/arcade-button', types: [] },
   props: [
     // Up to three CSS colours; default the theme's primary and two partners.
     { name: 'colors', type: 'string[]', sync: 'setColors', optional: true },

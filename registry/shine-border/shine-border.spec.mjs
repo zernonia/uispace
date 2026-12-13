@@ -4,7 +4,7 @@ export default defineComponent({
   name: 'ShineBorder',
   slug: 'shine-border',
   description: 'A light that runs around the border of whatever is inside.',
-  controller: { create: 'createShineBorder', from: '@uiverse/core/shine-border', types: [] },
+  controller: { create: 'createShineBorder', from: '@uispace/core/shine-border', types: [] },
   props: [],
   events: [],
   slots: [{ name: 'default' }],

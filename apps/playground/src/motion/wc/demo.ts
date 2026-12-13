@@ -1,6 +1,6 @@
 // Plain-DOM demo: no framework, just <ui-motion> and the shared layout group.
-import { defineUiMotion, type UiMotion } from '@uiverse/web'
-import { createLayoutGroup } from '@uiverse/core/layout'
+import { defineUiMotion, type UiMotion } from '@uispace/web'
+import { createLayoutGroup } from '@uispace/core/layout'
 import { cards, notesFactory, basics, noteMotion } from '../../shared/data'
 
 defineUiMotion()

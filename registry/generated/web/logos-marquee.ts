@@ -1,8 +1,8 @@
 // Generated from registry/logos-marquee/logos-marquee.spec.mjs: edit the spec, then run `pnpm generate`.
 // Customer names in a strip that scrolls on its own, fading at both edges and pausing under the pointer.
-// <uv-logos-marquee>: set `heading`, `logos`, `duration` as properties, listen for  (the event's detail).
-import { createLogosMarquee } from '@uiverse/core/blocks/logos-marquee'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-logos-marquee>: set `heading`, `logos`, `duration` as properties, listen for  (the event's detail).
+import { createLogosMarquee } from '@uispace/core/blocks/logos-marquee'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 
 export class LogosMarqueeElement extends HTMLElement {
 
@@ -98,6 +98,6 @@ export class LogosMarqueeElement extends HTMLElement {
   }
 }
 
-export function defineLogosMarquee(tag = 'uv-logos-marquee') {
+export function defineLogosMarquee(tag = 'us-logos-marquee') {
   if (!customElements.get(tag)) customElements.define(tag, LogosMarqueeElement)
 }

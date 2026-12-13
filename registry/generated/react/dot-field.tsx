@@ -2,7 +2,7 @@
 // Generated from registry/dot-field/dot-field.spec.mjs: edit the spec, then run `pnpm generate`.
 // A WebGL grid of dots that swells around the pointer; a click sends a ripple rolling across it.
 import { useEffect, useRef, useState, type ReactNode } from 'react'
-import { createDotField } from '@uiverse/scenes/dot-field'
+import { createDotField } from '@uispace/scenes/dot-field'
 
 export interface DotFieldProps {
   color?: string

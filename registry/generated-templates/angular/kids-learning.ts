@@ -1,15 +1,15 @@
 import { Component } from '@angular/core'
-import { Navbar } from './components/uiverse/navbar'
-import { HeroCentered } from './components/uiverse/hero-centered'
-import { FeaturesSteps } from './components/uiverse/features-steps'
-import { OnboardingWelcome } from './components/uiverse/onboarding-welcome'
-import { ResourceLibrary } from './components/uiverse/resource-library'
-import { TestimonialsMarquee } from './components/uiverse/testimonials-marquee'
-import { PricingToggle } from './components/uiverse/pricing-toggle'
-import { CtaBanner } from './components/uiverse/cta-banner'
-import { FooterNewsletter } from './components/uiverse/footer-newsletter'
-import { Bubbles } from './components/uiverse/bubbles'
-import { VoxelWave } from './components/uiverse/voxel-wave'
+import { Navbar } from './components/uispace/navbar'
+import { HeroCentered } from './components/uispace/hero-centered'
+import { FeaturesSteps } from './components/uispace/features-steps'
+import { OnboardingWelcome } from './components/uispace/onboarding-welcome'
+import { ResourceLibrary } from './components/uispace/resource-library'
+import { TestimonialsMarquee } from './components/uispace/testimonials-marquee'
+import { PricingToggle } from './components/uispace/pricing-toggle'
+import { CtaBanner } from './components/uispace/cta-banner'
+import { FooterNewsletter } from './components/uispace/footer-newsletter'
+import { Bubbles } from './components/uispace/bubbles'
+import { VoxelWave } from './components/uispace/voxel-wave'
 import { ages, footer, how, library, loves, nav, parents, plans, themeStyle } from './content'
 
 // Kids learning app: Pebble, maths games for curious kids: a bright, rounded page with bubbles rising behind the hero, three steps, a welcome flow for parents, a resource library, parents’ voices, plans and a banner over bouncing voxels.
@@ -17,22 +17,22 @@ import { ages, footer, how, library, loves, nav, parents, plans, themeStyle } fr
   selector: 'app-kids-learning',
   imports: [Navbar, HeroCentered, FeaturesSteps, OnboardingWelcome, ResourceLibrary, TestimonialsMarquee, PricingToggle, CtaBanner, FooterNewsletter, Bubbles, VoxelWave],
   template: `
-    <main data-template="kids-learning" data-uv-scheme="light" [attr.style]="themeStyle">
-      <div data-slot="template-section"><uv-navbar [brand]="'Pebble'" [links]="nav" [value]="'games'" [cta]="'Play free'"></uv-navbar></div>
+    <main data-template="kids-learning" data-us-scheme="light" [attr.style]="themeStyle">
+      <div data-slot="template-section"><us-navbar [brand]="'Pebble'" [links]="nav" [value]="'games'" [cta]="'Play free'"></us-navbar></div>
       <div data-slot="template-section" data-backdrop="bubbles">
-        <uv-bubbles></uv-bubbles>
-        <uv-hero-centered [badge]="'No ads. No streaks. No shouting.'" [title]="'Maths that feels like playing'" [subtitle]="'Ten-minute games about numbers, shapes and patterns for ages 4 to 11, that adjust to your child as they play.'" [primary]="'Play free'" [secondary]="'For schools'"></uv-hero-centered>
+        <us-bubbles></us-bubbles>
+        <us-hero-centered [badge]="'No ads. No streaks. No shouting.'" [title]="'Maths that feels like playing'" [subtitle]="'Ten-minute games about numbers, shapes and patterns for ages 4 to 11, that adjust to your child as they play.'" [primary]="'Play free'" [secondary]="'For schools'"></us-hero-centered>
       </div>
-      <div data-slot="template-section"><uv-features-steps [title]="'How Pebble works'" [subtitle]="'Ten minutes a day is plenty.'" [items]="how"></uv-features-steps></div>
-      <div data-slot="template-section"><uv-onboarding-welcome [product]="'Pebble'" [roles]="ages" [interests]="loves"></uv-onboarding-welcome></div>
-      <div data-slot="template-section"><uv-resource-library [heading]="'For grown-ups'" [subheading]="'Guides, songs and printables to play away from the screen.'" [resources]="library"></uv-resource-library></div>
-      <div data-slot="template-section"><uv-testimonials-marquee [title]="'Parents say'" [items]="parents"></uv-testimonials-marquee></div>
-      <div data-slot="template-section"><uv-pricing-toggle [title]="'Free to play'" [subtitle]="'Five games free forever. Family unlocks the rest.'" [plans]="plans"></uv-pricing-toggle></div>
+      <div data-slot="template-section"><us-features-steps [title]="'How Pebble works'" [subtitle]="'Ten minutes a day is plenty.'" [items]="how"></us-features-steps></div>
+      <div data-slot="template-section"><us-onboarding-welcome [product]="'Pebble'" [roles]="ages" [interests]="loves"></us-onboarding-welcome></div>
+      <div data-slot="template-section"><us-resource-library [heading]="'For grown-ups'" [subheading]="'Guides, songs and printables to play away from the screen.'" [resources]="library"></us-resource-library></div>
+      <div data-slot="template-section"><us-testimonials-marquee [title]="'Parents say'" [items]="parents"></us-testimonials-marquee></div>
+      <div data-slot="template-section"><us-pricing-toggle [title]="'Free to play'" [subtitle]="'Five games free forever. Family unlocks the rest.'" [plans]="plans"></us-pricing-toggle></div>
       <div data-slot="template-section" data-backdrop="voxel-wave">
-        <uv-voxel-wave [speed]="0.7"></uv-voxel-wave>
-        <uv-cta-banner [title]="'Their first game is ready'" [subtitle]="'No sign-up needed to try.'" [primary]="'Play now'" [secondary]="'Get the app'"></uv-cta-banner>
+        <us-voxel-wave [speed]="0.7"></us-voxel-wave>
+        <us-cta-banner [title]="'Their first game is ready'" [subtitle]="'No sign-up needed to try.'" [primary]="'Play now'" [secondary]="'Get the app'"></us-cta-banner>
       </div>
-      <div data-slot="template-section"><uv-footer-newsletter [brand]="'Pebble'" [tagline]="'Maths that feels like playing.'" [columns]="footer" [note]="'Made in Dublin'"></uv-footer-newsletter></div>
+      <div data-slot="template-section"><us-footer-newsletter [brand]="'Pebble'" [tagline]="'Maths that feels like playing.'" [columns]="footer" [note]="'Made in Dublin'"></us-footer-newsletter></div>
     </main>
   `,
 })

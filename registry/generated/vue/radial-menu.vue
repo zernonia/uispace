@@ -2,7 +2,7 @@
 // Generated from registry/radial-menu/radial-menu.spec.mjs: edit the spec, then run `pnpm generate`.
 // A round button that fans its actions out in an arc, one after another.
 import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
-import { createRadialMenu, type RadialItem } from '@uiverse/core/radial-menu'
+import { createRadialMenu, type RadialItem } from '@uispace/core/radial-menu'
 
 const props = defineProps<{ items: RadialItem[] }>()
 const emit = defineEmits<{ select: [event: { item: RadialItem }] }>()

@@ -2,7 +2,7 @@
 // Orders: a sortable table narrowed by a status filter and a search, with counts per status.
 import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
 import type { JSX } from '@solidjs/web'
-import { createOrdersTable, type OrderRow } from '@uiverse/core/blocks/orders-table'
+import { createOrdersTable, type OrderRow } from '@uispace/core/blocks/orders-table'
 import { ExpandingSearch } from './expanding-search'
 import { NativeSelect } from './native-select'
 import { DataTable } from './data-table'

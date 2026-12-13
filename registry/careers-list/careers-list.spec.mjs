@@ -5,7 +5,7 @@ export default defineComponent({
   slug: 'careers-list',
   block: 'Careers',
   description: 'Open roles with team chips and a search that filter as you type, a count that follows, and rows whose arrow slides on hover.',
-  controller: { create: 'createCareersList', from: '@uiverse/core/blocks/careers-list', types: ['Job'] },
+  controller: { create: 'createCareersList', from: '@uispace/core/blocks/careers-list', types: ['Job'] },
   props: [
     { name: 'heading', type: 'string', sync: 'setHeading' },
     { name: 'subheading', type: 'string', sync: 'setSubheading', optional: true },

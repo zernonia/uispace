@@ -14,7 +14,7 @@
 </script>
 
 <div data-slot="template-page">
-  <main data-template="coffee-roaster" data-uv-scheme="light" style={themeStyle}>
+  <main data-template="coffee-roaster" data-us-scheme="light" style={themeStyle}>
     <div data-slot="template-section"><Navbar brand={'Ember & Bean'} links={nav} value={'shop'} cta={'Subscribe'} /></div>
     <div data-slot="template-section" data-backdrop="god-rays">
       <GodRays speed={0.6} />

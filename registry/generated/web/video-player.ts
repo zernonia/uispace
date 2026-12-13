@@ -1,8 +1,8 @@
 // Generated from registry/video-player/video-player.spec.mjs: edit the spec, then run `pnpm generate`.
 // A video player with its own controls: a big play button that shrinks away, a scrubber to click or drag, time, mute and full screen.
-// <uv-video-player>: set `src`, `poster`, `caption`, `captions`, `captionsLang`, `duration` as properties, listen for "playchange" (the event's detail).
-import { createVideoPlayer } from '@uiverse/core/video-player'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-video-player>: set `src`, `poster`, `caption`, `captions`, `captionsLang`, `duration` as properties, listen for "playchange" (the event's detail).
+import { createVideoPlayer } from '@uispace/core/video-player'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 
 export class VideoPlayerElement extends HTMLElement {
 
@@ -191,6 +191,6 @@ export class VideoPlayerElement extends HTMLElement {
   }
 }
 
-export function defineVideoPlayer(tag = 'uv-video-player') {
+export function defineVideoPlayer(tag = 'us-video-player') {
   if (!customElements.get(tag)) customElements.define(tag, VideoPlayerElement)
 }

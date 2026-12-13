@@ -1,19 +1,19 @@
 <script setup lang="ts">
 // Architecture practice: Form & Field, architects in timber: a quiet grey serif page over moving contour lines, a project whose numbers count up, principles that open on hover, the people, open roles and a contact half.
-import Navbar from './components/uiverse/navbar.vue'
-import HeroCentered from './components/uiverse/hero-centered.vue'
-import CaseStudy from './components/uiverse/case-study.vue'
-import FeaturesList from './components/uiverse/features-list.vue'
-import TeamMembers from './components/uiverse/team-members.vue'
-import CareersList from './components/uiverse/careers-list.vue'
-import ContactSplit from './components/uiverse/contact-split.vue'
-import FooterColumns from './components/uiverse/footer-columns.vue'
-import Topography from './components/uiverse/topography.vue'
+import Navbar from './components/uispace/navbar.vue'
+import HeroCentered from './components/uispace/hero-centered.vue'
+import CaseStudy from './components/uispace/case-study.vue'
+import FeaturesList from './components/uispace/features-list.vue'
+import TeamMembers from './components/uispace/team-members.vue'
+import CareersList from './components/uispace/careers-list.vue'
+import ContactSplit from './components/uispace/contact-split.vue'
+import FooterColumns from './components/uispace/footer-columns.vue'
+import Topography from './components/uispace/topography.vue'
 import { footer, nav, people, principles, results, roles, ways, theme } from './content'
 </script>
 
 <template>
-  <main data-template="architecture" data-uv-scheme="light" data-template-look="guides" :style="theme">
+  <main data-template="architecture" data-us-scheme="light" data-template-look="guides" :style="theme">
     <div data-slot="template-section"><Navbar :brand="'Form & Field'" :links="nav" :value="'projects'" :cta="'Start a project'" /></div>
     <div data-slot="template-section" data-backdrop="topography">
       <Topography :speed="0.4" />

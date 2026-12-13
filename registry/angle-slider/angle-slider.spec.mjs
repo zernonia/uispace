@@ -4,7 +4,7 @@ export default defineComponent({
   name: 'AngleSlider',
   slug: 'angle-slider',
   description: 'A dial you turn by dragging around it (or with the arrow keys) to pick an angle; the arc fills as it turns.',
-  controller: { create: 'createAngleSlider', from: '@uiverse/core/angle-slider', types: [] },
+  controller: { create: 'createAngleSlider', from: '@uispace/core/angle-slider', types: [] },
   props: [
     { name: 'value', type: 'number', sync: 'setValue', optional: true },
     { name: 'step', type: 'number', sync: 'setStep', optional: true },

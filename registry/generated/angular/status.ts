@@ -3,10 +3,10 @@
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { createStatus, type StatusKind } from '@uiverse/core/status'
+import { createStatus, type StatusKind } from '@uispace/core/status'
 
 @Component({
-  selector: 'uv-status',
+  selector: 'us-status',
   imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `

@@ -6,7 +6,7 @@ import { SnowGlobe } from '@registry-pro/angular/snow-globe'
   selector: 'demo-snow-globe--slow',
   imports: [SnowGlobe],
   template: `
-    <uv-snow-globe [speed]="0.3"><strong class="pro-label">Shake it</strong></uv-snow-globe>
+    <us-snow-globe [speed]="0.3"><strong class="pro-label">Shake it</strong></us-snow-globe>
   `,
 })
 export class Example {

@@ -4,7 +4,7 @@ export default defineComponent({
   name: 'Orb',
   slug: 'orb',
   description: 'A glossy, slowly churning sphere that turns to face the pointer.',
-  controller: { create: 'createOrb', from: '@uiverse/pro/orb', types: [] },
+  controller: { create: 'createOrb', from: '@uispace/pro/orb', types: [] },
   // CSS colour; default the theme's primary.
   props: [{ name: 'color', type: 'string', sync: 'setColor', optional: true }],
   events: [],

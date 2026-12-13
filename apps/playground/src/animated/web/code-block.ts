@@ -6,7 +6,7 @@ import { codeSample } from '../items'
 export function mount(root: HTMLElement) {
   defineCodeBlock()
 
-  const el = document.createElement('uv-code-block') as CodeBlockElement
+  const el = document.createElement('us-code-block') as CodeBlockElement
   const apply = () => {
     el.code = codeSample
     el.filename = 'Trips.tsx'

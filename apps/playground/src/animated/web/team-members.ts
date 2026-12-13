@@ -5,7 +5,7 @@ import { teamPeople } from '../items'
 export function mount(root: HTMLElement) {
   defineTeamMembers()
 
-  const el = document.createElement('uv-team-members') as TeamMembersElement
+  const el = document.createElement('us-team-members') as TeamMembersElement
   const apply = () => {
     el.heading = 'The people behind the motion'
     el.subheading = 'Tap a card to meet them.'

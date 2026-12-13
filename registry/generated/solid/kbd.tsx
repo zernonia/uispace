@@ -2,7 +2,7 @@
 // A keyboard shortcut as keycaps ("mod+k" shows ⌘ K on a Mac); the keys press down when it is typed.
 import { createEffect, createSignal, For, onSettled } from 'solid-js'
 import type { JSX } from '@solidjs/web'
-import { createKbd } from '@uiverse/core/kbd'
+import { createKbd } from '@uispace/core/kbd'
 
 export interface KbdProps {
   keys: string[] | string

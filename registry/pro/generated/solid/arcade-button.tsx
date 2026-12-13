@@ -2,7 +2,7 @@
 // A big glossy arcade button in a metal bezel that lifts toward the pointer, sinks on a click and sends a ring of light across the floor.
 import { createEffect, createSignal, onSettled } from 'solid-js'
 import type { JSX } from '@solidjs/web'
-import { createArcadeButton } from '@uiverse/pro/arcade-button'
+import { createArcadeButton } from '@uispace/pro/arcade-button'
 
 export interface ArcadeButtonProps {
   colors?: string[]

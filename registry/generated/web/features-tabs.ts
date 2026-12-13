@@ -1,8 +1,8 @@
 // Generated from registry/features-tabs/features-tabs.spec.mjs: edit the spec, then run `pnpm generate`.
 // Features as tabs with a preview beside them; it moves on by itself, a bar filling under the current tab, and pauses while you look.
-// <uv-features-tabs>: set `title`, `subtitle`, `items`, `interval` as properties, listen for  (the event's detail).
-import { createFeaturesTabs, type FeatureTab } from '@uiverse/core/blocks/features-tabs'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-features-tabs>: set `title`, `subtitle`, `items`, `interval` as properties, listen for  (the event's detail).
+import { createFeaturesTabs, type FeatureTab } from '@uispace/core/blocks/features-tabs'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 
 export class FeaturesTabsElement extends HTMLElement {
 
@@ -194,6 +194,6 @@ export class FeaturesTabsElement extends HTMLElement {
   }
 }
 
-export function defineFeaturesTabs(tag = 'uv-features-tabs') {
+export function defineFeaturesTabs(tag = 'us-features-tabs') {
   if (!customElements.get(tag)) customElements.define(tag, FeaturesTabsElement)
 }

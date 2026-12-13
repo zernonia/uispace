@@ -7,7 +7,7 @@ import { teamMembers } from '../items'
   selector: 'demo-team-grid',
   imports: [TeamGrid],
   template: `
-    <uv-team-grid [title]="'Meet the team'" [subtitle]="'A small team that sweats the details.'" [members]="teamMembers"></uv-team-grid>
+    <us-team-grid [title]="'Meet the team'" [subtitle]="'A small team that sweats the details.'" [members]="teamMembers"></us-team-grid>
   `,
 })
 export class Example {

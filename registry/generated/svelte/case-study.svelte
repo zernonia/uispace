@@ -2,7 +2,7 @@
   // Generated from registry/case-study/case-study.spec.mjs: edit the spec, then run `pnpm generate`.
   // A customer story: the quote and who said it beside the results, as figures that count up when the section scrolls in.
   import { onMount, untrack } from 'svelte'
-  import { createCaseStudy, type CaseMetric } from '@uiverse/core/blocks/case-study'
+  import { createCaseStudy, type CaseMetric } from '@uispace/core/blocks/case-study'
 
   let { company, quote, author, byline, metrics, hue, link, onread }: {
     company: string

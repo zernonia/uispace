@@ -8,7 +8,7 @@ import { lines, nextLine } from '../items'
   imports: [ScrambleText],
   template: `
     <div data-slot="stack">
-      <uv-scramble-text [text]="line()"></uv-scramble-text>
+      <us-scramble-text [text]="line()"></us-scramble-text>
       <div data-slot="controls"><button type="button" (click)="line.set(nextLine(line()))">Next line</button></div>
     </div>
   `,

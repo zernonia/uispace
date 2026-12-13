@@ -8,7 +8,7 @@ export default defineComponent({
   slug: 'color-studio',
   block: 'Tools',
   description: 'A colour studio: pick and shade a colour on the blossom, add it to the palette, copy any swatch.',
-  controller: { create: 'createColorStudio', from: '@uiverse/core/blocks/color-studio', types: ['Swatch'] },
+  controller: { create: 'createColorStudio', from: '@uispace/core/blocks/color-studio', types: ['Swatch'] },
   props: [
     { name: 'heading', type: 'string', sync: 'setHeading', optional: true },
     { name: 'subheading', type: 'string', sync: 'setSubheading', optional: true },

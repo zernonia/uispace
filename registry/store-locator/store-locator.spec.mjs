@@ -8,7 +8,7 @@ export default defineComponent({
   slug: 'store-locator',
   block: 'Maps',
   description: 'Find a store: search the list, pick one in the list or on the map and both follow, and see which are open now.',
-  controller: { create: 'createStoreLocator', from: '@uiverse/core/blocks/store-locator', types: ['StoreLocation'] },
+  controller: { create: 'createStoreLocator', from: '@uispace/core/blocks/store-locator', types: ['StoreLocation'] },
   props: [
     { name: 'heading', type: 'string', sync: 'setHeading', optional: true },
     { name: 'subheading', type: 'string', sync: 'setSubheading', optional: true },

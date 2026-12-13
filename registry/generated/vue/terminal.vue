@@ -2,7 +2,7 @@
 // Generated from registry/terminal/terminal.spec.mjs: edit the spec, then run `pnpm generate`.
 // A terminal window that types out commands and prints their output line by line, with a blinking cursor.
 import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
-import { createTerminal, type TerminalLine } from '@uiverse/core/terminal'
+import { createTerminal, type TerminalLine } from '@uispace/core/terminal'
 
 const props = defineProps<{ lines: TerminalLine[]; heading?: string }>()
 

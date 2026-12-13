@@ -6,7 +6,7 @@ import { integrations } from '../items'
 export function mount(root: HTMLElement) {
   defineIntegrationsGrid()
 
-  const el = document.createElement('uv-integrations-grid') as IntegrationsGridElement
+  const el = document.createElement('us-integrations-grid') as IntegrationsGridElement
   const apply = () => {
     el.title = 'Works with your stack'
     el.subtitle = 'Connect the tools your team already uses.'

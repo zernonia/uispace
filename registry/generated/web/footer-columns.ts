@@ -1,8 +1,8 @@
 // Generated from registry/footer-columns/footer-columns.spec.mjs: edit the spec, then run `pnpm generate`.
 // A footer with the brand and a line about it, columns of links, and a bottom row with the legal line and social links.
-// <uv-footer-columns>: set `brand`, `tagline`, `columns`, `legal` as properties, listen for  (the event's detail).
-import { createFooterColumns, type FooterColumn } from '@uiverse/core/blocks/footer-columns'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-footer-columns>: set `brand`, `tagline`, `columns`, `legal` as properties, listen for  (the event's detail).
+import { createFooterColumns, type FooterColumn } from '@uispace/core/blocks/footer-columns'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 
 export class FooterColumnsElement extends HTMLElement {
 
@@ -153,6 +153,6 @@ export class FooterColumnsElement extends HTMLElement {
   }
 }
 
-export function defineFooterColumns(tag = 'uv-footer-columns') {
+export function defineFooterColumns(tag = 'us-footer-columns') {
   if (!customElements.get(tag)) customElements.define(tag, FooterColumnsElement)
 }

@@ -10,7 +10,7 @@ import { profitBridge, shuffleSteps, usdWhole, cashBridge } from '../items'
     <div class="demo-scene scene-chart">
       <div class="scene-chart-head"><span><small>Cash flow</small><b>$133k</b></span><span class="scene-range">March, in thousands</span></div>
       <div data-slot="stack">
-        <uv-waterfall-chart [data]="data()" [format]="usdWhole"></uv-waterfall-chart>
+        <us-waterfall-chart [data]="data()" [format]="usdWhole"></us-waterfall-chart>
         <div data-slot="controls"><button type="button" (click)="data.set(shuffleSteps(data()))">New data</button></div>
       </div>
     </div>

@@ -5,7 +5,7 @@ import { log } from '../../components/web/log'
 export function mount(root: HTMLElement) {
   defineApiKey()
 
-  const el = document.createElement('uv-api-key') as ApiKeyElement
+  const el = document.createElement('us-api-key') as ApiKeyElement
   const apply = () => {
     el.value = 'sk_live_51Hq8Xk2mVZr7TbN4cWp9eLdQ'
     el.name = 'Production key'

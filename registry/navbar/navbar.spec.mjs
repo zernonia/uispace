@@ -5,7 +5,7 @@ export default defineComponent({
   slug: 'navbar',
   block: 'Navbar',
   description: 'Brand, links and a call to action; a soft pill follows the pointer across the links, and on narrow screens a menu button opens them.',
-  controller: { create: 'createNavbar', from: '@uiverse/core/blocks/navbar', types: ['NavLink'] },
+  controller: { create: 'createNavbar', from: '@uispace/core/blocks/navbar', types: ['NavLink'] },
   props: [
     { name: 'brand', type: 'string', sync: 'setBrand' },
     { name: 'links', type: 'NavLink[]', sync: 'setLinks' },

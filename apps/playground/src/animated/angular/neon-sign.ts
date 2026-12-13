@@ -6,7 +6,7 @@ import { NeonSign } from '@registry-pro/angular/neon-sign'
   selector: 'demo-neon-sign',
   imports: [NeonSign],
   template: `
-    <uv-neon-sign [text]="'open late'"></uv-neon-sign>
+    <us-neon-sign [text]="'open late'"></us-neon-sign>
   `,
 })
 export class Example {

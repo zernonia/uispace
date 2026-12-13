@@ -3,10 +3,10 @@
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { createDashboardActivity, type Activity } from '@uiverse/core/blocks/dashboard-activity'
+import { createDashboardActivity, type Activity } from '@uispace/core/blocks/dashboard-activity'
 
 @Component({
-  selector: 'uv-dashboard-activity',
+  selector: 'us-dashboard-activity',
   imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `

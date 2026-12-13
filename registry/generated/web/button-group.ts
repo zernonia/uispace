@@ -1,8 +1,8 @@
 // Generated from registry/button-group/button-group.spec.mjs: edit the spec, then run `pnpm generate`.
 // Buttons joined into one control, horizontal or vertical.
-// <uv-button-group>: set `orientation` as properties, listen for  (the event's detail); children fill the content.
-import { createButtonGroup } from '@uiverse/core/button-group'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-button-group>: set `orientation` as properties, listen for  (the event's detail); children fill the content.
+import { createButtonGroup } from '@uispace/core/button-group'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 
 export class ButtonGroupElement extends HTMLElement {
 
@@ -60,6 +60,6 @@ export class ButtonGroupElement extends HTMLElement {
   }
 }
 
-export function defineButtonGroup(tag = 'uv-button-group') {
+export function defineButtonGroup(tag = 'us-button-group') {
   if (!customElements.get(tag)) customElements.define(tag, ButtonGroupElement)
 }

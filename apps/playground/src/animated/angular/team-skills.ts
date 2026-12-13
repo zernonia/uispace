@@ -8,7 +8,7 @@ import { skillPeople, skillNames } from '../items'
   selector: 'demo-team-skills',
   imports: [TeamSkills],
   template: `
-    <uv-team-skills [heading]="'What the team is good at'" [subheading]="'Pick someone to compare them with the average.'" [people]="skillPeople" [skills]="skillNames" (pick)="onPick($event)"></uv-team-skills>
+    <us-team-skills [heading]="'What the team is good at'" [subheading]="'Pick someone to compare them with the average.'" [people]="skillPeople" [skills]="skillNames" (pick)="onPick($event)"></us-team-skills>
   `,
 })
 export class Example {

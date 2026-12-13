@@ -2,7 +2,7 @@
 // Generated from registry/pro/dna-helix/dna-helix.spec.mjs: edit the spec, then run `pnpm generate`.
 // A double helix of glossy beads and rungs; the pointer tilts it and holding unwinds it.
 import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
-import { createDnaHelix } from '@uiverse/pro/dna-helix'
+import { createDnaHelix } from '@uispace/pro/dna-helix'
 
 const props = defineProps<{ colors?: string[]; speed?: number }>()
 defineSlots<{ default?(props: {  }): unknown }>()

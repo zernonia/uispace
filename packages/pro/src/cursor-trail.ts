@@ -1,5 +1,5 @@
 // Cursor trail: a glowing ribbon of light follows the pointer and fades behind it.
-import { createStage, program, rgb, cssColor, type Stage } from '@uiverse/scenes/gl'
+import { createStage, program, rgb, cssColor, type Stage } from '@uispace/scenes/gl'
 
 const LENGTH = 48
 const VERTEX = `#version 300 es

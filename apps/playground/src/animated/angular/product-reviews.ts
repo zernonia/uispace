@@ -8,7 +8,7 @@ import { reviewItems } from '../items'
   selector: 'demo-product-reviews',
   imports: [ProductReviews],
   template: `
-    <uv-product-reviews [heading]="'What people say'" [subheading]="'Tap a row of stars to read just those.'" [reviews]="reviewItems" (filter)="onFilter($event)"></uv-product-reviews>
+    <us-product-reviews [heading]="'What people say'" [subheading]="'Tap a row of stars to read just those.'" [reviews]="reviewItems" (filter)="onFilter($event)"></us-product-reviews>
   `,
 })
 export class Example {

@@ -4,7 +4,7 @@ import { defineInkSmoke, type InkSmokeElement } from '@registry-pro/web/ink-smok
 export function mount(root: HTMLElement) {
   defineInkSmoke()
 
-  const el = document.createElement('uv-ink-smoke') as InkSmokeElement
+  const el = document.createElement('us-ink-smoke') as InkSmokeElement
   el.innerHTML = "<strong class=\"pro-label\">Stir the ink</strong>"
   const apply = () => {
     el.speed = 0.3

@@ -1,20 +1,20 @@
 <script setup lang="ts">
 // Fitness app: Pulse, strength training that adapts: red on black, the app hero on a plasma storm, numbers that count up, coaching told as you scroll, a live feed of PRs, plans and a download over spreading rings.
-import Navbar from './components/uiverse/navbar.vue'
-import HeroApp from './components/uiverse/hero-app.vue'
-import StatsCounters from './components/uiverse/stats-counters.vue'
-import FeaturesScroll from './components/uiverse/features-scroll.vue'
-import DashboardActivity from './components/uiverse/dashboard-activity.vue'
-import PricingToggle from './components/uiverse/pricing-toggle.vue'
-import CtaDownload from './components/uiverse/cta-download.vue'
-import FooterNewsletter from './components/uiverse/footer-newsletter.vue'
-import Plasma from './components/uiverse-pro/plasma.vue'
-import RippleRings from './components/uiverse/ripple-rings.vue'
+import Navbar from './components/uispace/navbar.vue'
+import HeroApp from './components/uispace/hero-app.vue'
+import StatsCounters from './components/uispace/stats-counters.vue'
+import FeaturesScroll from './components/uispace/features-scroll.vue'
+import DashboardActivity from './components/uispace/dashboard-activity.vue'
+import PricingToggle from './components/uispace/pricing-toggle.vue'
+import CtaDownload from './components/uispace/cta-download.vue'
+import FooterNewsletter from './components/uispace/footer-newsletter.vue'
+import Plasma from './components/uispace-pro/plasma.vue'
+import RippleRings from './components/uispace/ripple-rings.vue'
 import { coach, feed, footer, incoming, numbers, plans, platforms, screens, theme } from './content'
 </script>
 
 <template>
-  <main data-template="fitness-app" data-uv-scheme="dark" :style="theme">
+  <main data-template="fitness-app" data-us-scheme="dark" :style="theme">
     <div data-slot="template-section"><Navbar :brand="'PULSE'" :links="[{ id: 'train', label: 'Train' }, { id: 'science', label: 'Science' }, { id: 'pricing', label: 'Pricing' }]" :value="'train'" :cta="'Start training'" /></div>
     <div data-slot="template-section" data-backdrop="plasma">
       <Plasma :speed="0.5" />

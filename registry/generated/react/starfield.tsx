@@ -2,7 +2,7 @@
 // Generated from registry/starfield/starfield.spec.mjs: edit the spec, then run `pnpm generate`.
 // Stars rushing past; the pointer steers, and holding it down engages warp.
 import { useEffect, useRef, useState, type ReactNode } from 'react'
-import { createStarfield } from '@uiverse/scenes/starfield'
+import { createStarfield } from '@uispace/scenes/starfield'
 
 export interface StarfieldProps {
   color?: string

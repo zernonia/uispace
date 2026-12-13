@@ -21,5 +21,5 @@ export function itemText(item: Json, fw: string) {
 export function promptFor(item: Json, fw: string, label: string) {
   const what = item.kind === 'template' ? 'page template' : item.kind === 'block' ? 'page block' : 'component'
   const files = item.files?.length ? `Create ${item.files.length === 1 ? 'the file' : 'the files'} below with exactly this content, ` : ''
-  return `Add the uiverse ${item.title} ${what} to my ${label} project. ${files}install the packages, make sure '@uiverse/theme' is imported once in the app's entry file, then use it where it fits, following the usage example. Keep the data-slot attributes: the theme styles them.${item.kind === 'template' ? ' The page uses these blocks too, so add each one from the uiverse registry (or ask me to copy them): ' + (item.blocks ?? []).join(', ') + '.' : ''}\n\n${itemText(item, fw)}\n`
+  return `Add the uispace ${item.title} ${what} to my ${label} project. ${files}install the packages, make sure '@uispace/theme' is imported once in the app's entry file, then use it where it fits, following the usage example. Keep the data-slot attributes: the theme styles them.${item.kind === 'template' ? ' The page uses these blocks too, so add each one from the uispace registry (or ask me to copy them): ' + (item.blocks ?? []).join(', ') + '.' : ''}\n\n${itemText(item, fw)}\n`
 }

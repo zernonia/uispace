@@ -1,8 +1,8 @@
 // Generated from registry/templates.mjs and registry/template-content: edit those, then run `pnpm generate`.
 // Northstar: a product analytics dashboard. Replace the numbers with your own data.
-import type { Kpi } from '@uiverse/core/blocks/dashboard-kpis'
-import type { RevenueRange } from '@uiverse/core/blocks/dashboard-revenue'
-import type { TrafficList } from '@uiverse/core/blocks/dashboard-traffic'
+import type { Kpi } from '@uispace/core/blocks/dashboard-kpis'
+import type { RevenueRange } from '@uispace/core/blocks/dashboard-revenue'
+import type { TrafficList } from '@uispace/core/blocks/dashboard-traffic'
 
 export const menu = [
   { id: 'main', label: 'Northstar', items: [
@@ -48,8 +48,8 @@ export const theme: Record<string, string> = {
   "--ui-primary-foreground": "light-dark(oklch(0.99 0.01 250), oklch(0.2 0.05 250))",
   "--ui-ring": "light-dark(oklch(0.52 0.162 250 / 0.24), oklch(0.8 0.162 250 / 0.3))",
   "--ui-ring-border": "light-dark(oklch(0.52 0.162 250 / 0.7), oklch(0.8 0.162 250 / 0.8))",
-  "--uv-chart-1": "var(--ui-primary)",
-  "--uv-focus": "var(--ui-primary)",
+  "--us-chart-1": "var(--ui-primary)",
+  "--us-focus": "var(--ui-primary)",
   "--ui-radius": "10px"
 }
-export const themeStyle = "--ui-primary: light-dark(oklch(0.52 0.162 250), oklch(0.8 0.162 250)); --ui-primary-foreground: light-dark(oklch(0.99 0.01 250), oklch(0.2 0.05 250)); --ui-ring: light-dark(oklch(0.52 0.162 250 / 0.24), oklch(0.8 0.162 250 / 0.3)); --ui-ring-border: light-dark(oklch(0.52 0.162 250 / 0.7), oklch(0.8 0.162 250 / 0.8)); --uv-chart-1: var(--ui-primary); --uv-focus: var(--ui-primary); --ui-radius: 10px"
+export const themeStyle = "--ui-primary: light-dark(oklch(0.52 0.162 250), oklch(0.8 0.162 250)); --ui-primary-foreground: light-dark(oklch(0.99 0.01 250), oklch(0.2 0.05 250)); --ui-ring: light-dark(oklch(0.52 0.162 250 / 0.24), oklch(0.8 0.162 250 / 0.3)); --ui-ring-border: light-dark(oklch(0.52 0.162 250 / 0.7), oklch(0.8 0.162 250 / 0.8)); --us-chart-1: var(--ui-primary); --us-focus: var(--ui-primary); --ui-radius: 10px"

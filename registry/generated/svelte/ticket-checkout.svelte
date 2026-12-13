@@ -2,7 +2,7 @@
   // Generated from registry/ticket-checkout/ticket-checkout.spec.mjs: edit the spec, then run `pnpm generate`.
   // Ticket checkout: the card fills in as you type and turns over for the security code; paying swaps it for your ticket.
   import { onMount, untrack } from 'svelte'
-  import { createTicketCheckout } from '@uiverse/core/blocks/ticket-checkout'
+  import { createTicketCheckout } from '@uispace/core/blocks/ticket-checkout'
   import EventTicket from './event-ticket.svelte'
   import CreditCard from './credit-card.svelte'
 

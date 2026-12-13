@@ -2,7 +2,7 @@
 // Text that rises into place word by word (or letter by letter) when it scrolls into view, and again when it changes.
 import { createEffect, createSignal, For, onSettled } from 'solid-js'
 import type { JSX } from '@solidjs/web'
-import { createTextReveal } from '@uiverse/core/text-reveal'
+import { createTextReveal } from '@uispace/core/text-reveal'
 
 export interface TextRevealProps {
   text: string

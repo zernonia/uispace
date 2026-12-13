@@ -4,7 +4,7 @@ import { defineDiceRoll, type DiceRollElement } from '@registry-pro/web/dice-rol
 export function mount(root: HTMLElement) {
   defineDiceRoll()
 
-  const el = document.createElement('uv-dice-roll') as DiceRollElement
+  const el = document.createElement('us-dice-roll') as DiceRollElement
   el.innerHTML = "<strong class=\"pro-label\">Roll the dice</strong>"
   const apply = () => {
     el.colors = ['#22d3ee', '#a78bfa', '#f472b6']

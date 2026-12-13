@@ -1,8 +1,8 @@
 // Generated from registry/pro/rain-glass/rain-glass.spec.mjs: edit the spec, then run `pnpm generate`.
 // Raindrops sliding down a misted window over blurred city lights; the pointer wipes the mist away.
-// <uv-rain-glass>: set `colors`, `speed` as properties, listen for  (the event's detail); children fill the content.
-import { createRainGlass } from '@uiverse/pro/rain-glass'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-rain-glass>: set `colors`, `speed` as properties, listen for  (the event's detail); children fill the content.
+import { createRainGlass } from '@uispace/pro/rain-glass'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 
 export class RainGlassElement extends HTMLElement {
 
@@ -73,6 +73,6 @@ export class RainGlassElement extends HTMLElement {
   }
 }
 
-export function defineRainGlass(tag = 'uv-rain-glass') {
+export function defineRainGlass(tag = 'us-rain-glass') {
   if (!customElements.get(tag)) customElements.define(tag, RainGlassElement)
 }

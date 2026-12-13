@@ -3,10 +3,10 @@
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { createSketchCanvas, type SketchStroke } from '@uiverse/core/sketch-canvas'
+import { createSketchCanvas, type SketchStroke } from '@uispace/core/sketch-canvas'
 
 @Component({
-  selector: 'uv-sketch-canvas',
+  selector: 'us-sketch-canvas',
   imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `

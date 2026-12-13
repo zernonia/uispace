@@ -1,5 +1,5 @@
-// Regenerates the --uv-spring-* tokens from UI SDK's public solveSpring.
-// Usage: pnpm --filter @uiverse/theme springs  (prints CSS custom properties for src/tokens.css)
+// Regenerates the --us-spring-* tokens from UI SDK's public solveSpring.
+// Usage: pnpm --filter @uispace/theme springs  (prints CSS custom properties for src/tokens.css)
 import { solveSpring } from '@ui-sdk/core/gesture'
 
 const springs = { snappy: [0.3, 0.86], bouncy: [0.42, 0.62], gentle: [0.5, 0.92] } // [response s, damping ratio]
@@ -12,6 +12,6 @@ for (const [name, [response, damping]] of Object.entries(springs)) {
   const stops = []
   for (let t = 0; t < duration; t += 1000 / 60) stops.push(round(1 + solver.position(t) / 100))
   stops.push('1')
-  console.log(`--uv-spring-${name}: linear(${stops.join(', ')});`)
-  console.log(`--uv-spring-${name}-duration: ${duration}ms;`)
+  console.log(`--us-spring-${name}: linear(${stops.join(', ')});`)
+  console.log(`--us-spring-${name}-duration: ${duration}ms;`)
 }

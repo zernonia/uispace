@@ -10,7 +10,7 @@ import { skillSeries, skillRows, shuffleRows } from '../items'
     <div class="demo-scene scene-chart scene-chart-narrow">
       <div class="scene-chart-head"><span><small>Team skills</small><b>82 / 100</b></span><em class="scene-delta">↑ 5</em><span class="scene-range">vs industry</span></div>
       <div data-slot="stack">
-        <uv-radar-chart [series]="skillSeries.slice(0, 1)" [data]="data()" [max]="100"></uv-radar-chart>
+        <us-radar-chart [series]="skillSeries.slice(0, 1)" [data]="data()" [max]="100"></us-radar-chart>
         <div data-slot="controls"><button type="button" (click)="data.set(shuffleRows(data()))">New data</button></div>
       </div>
     </div>

@@ -8,7 +8,7 @@ import { stages, commits, logLines } from '../items'
   selector: 'demo-dashboard-deploys',
   imports: [DashboardDeploys],
   template: `
-    <uv-dashboard-deploys [heading]="'Ship it'" [subheading]="'Press Deploy: the result joins the log.'" [stages]="stages" [commits]="commits" [lines]="logLines" (finish)="onFinish($event)"></uv-dashboard-deploys>
+    <us-dashboard-deploys [heading]="'Ship it'" [subheading]="'Press Deploy: the result joins the log.'" [stages]="stages" [commits]="commits" [lines]="logLines" (finish)="onFinish($event)"></us-dashboard-deploys>
   `,
 })
 export class Example {

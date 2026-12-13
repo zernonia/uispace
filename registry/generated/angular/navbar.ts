@@ -3,10 +3,10 @@
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { createNavbar, type NavLink } from '@uiverse/core/blocks/navbar'
+import { createNavbar, type NavLink } from '@uispace/core/blocks/navbar'
 
 @Component({
-  selector: 'uv-navbar',
+  selector: 'us-navbar',
   imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `

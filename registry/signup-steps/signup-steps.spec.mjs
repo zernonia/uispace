@@ -7,7 +7,7 @@ export default defineComponent({
   slug: 'signup-steps',
   block: 'Login',
   description: 'Sign-up in three steps (account, profile, plan): each checks its fields, the panels slide the way you are going and the bar fills to match.',
-  controller: { create: 'createSignupSteps', from: '@uiverse/core/blocks/signup-steps', types: ['SignupPlan', 'SignupDone'] },
+  controller: { create: 'createSignupSteps', from: '@uispace/core/blocks/signup-steps', types: ['SignupPlan', 'SignupDone'] },
   props: [
     { name: 'title', type: 'string', sync: 'setTitle' },
     // The choices for "What do you do?".

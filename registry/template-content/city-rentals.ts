@@ -1,6 +1,6 @@
 // Skyline: homes to rent in cities that move fast. Replace the cities and the copy.
-import type { CompareRow } from '@uiverse/core/blocks/features-compare'
-import type { ContactWay } from '@uiverse/core/blocks/contact-split'
+import type { CompareRow } from '@uispace/core/blocks/features-compare'
+import type { ContactWay } from '@uispace/core/blocks/contact-split'
 
 export const nav = [{ id: 'rent', label: 'Rent' }, { id: 'landlords', label: 'Landlords' }, { id: 'cities', label: 'Cities' }]
 export const examples = ['two-bed near a park in Lisbon', 'studio with a balcony, Berlin', 'pet-friendly loft in Kuala Lumpur', 'flat share under €900']

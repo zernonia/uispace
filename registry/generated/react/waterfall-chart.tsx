@@ -2,7 +2,7 @@
 // Generated from registry/waterfall-chart/waterfall-chart.spec.mjs: edit the spec, then run `pnpm generate`.
 // How a starting figure becomes the final one: each change floats from the running total, rising or falling in turn, connectors carry the level across, and totals stand on the baseline.
 import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties } from 'react'
-import { createWaterfallChart, type WaterfallStep } from '@uiverse/core/waterfall-chart'
+import { createWaterfallChart, type WaterfallStep } from '@uispace/core/waterfall-chart'
 
 export interface WaterfallChartProps {
   data: WaterfallStep[]

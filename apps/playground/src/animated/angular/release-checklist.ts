@@ -8,7 +8,7 @@ import { releaseItems } from '../items'
   selector: 'demo-release-checklist',
   imports: [ReleaseChecklist],
   template: `
-    <uv-release-checklist [heading]="'Ready to ship?'" [subheading]="'Every box, then the button.'" [version]="'v1.0.0'" [items]="releaseItems" (release)="onRelease($event)"></uv-release-checklist>
+    <us-release-checklist [heading]="'Ready to ship?'" [subheading]="'Every box, then the button.'" [version]="'v1.0.0'" [items]="releaseItems" (release)="onRelease($event)"></us-release-checklist>
   `,
 })
 export class Example {

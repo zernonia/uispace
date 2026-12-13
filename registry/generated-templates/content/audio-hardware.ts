@@ -1,9 +1,9 @@
 // Ferro: a speaker company. Replace the product, the reviews and the answers.
-import type { MegaMenu } from '@uiverse/core/blocks/navbar-mega'
-import type { BentoTile } from '@uiverse/core/blocks/features-bento'
-import type { ProductShade, ProductInfo } from '@uiverse/core/blocks/product-detail'
-import type { Review } from '@uiverse/core/blocks/reviews-summary'
-import type { FooterColumn } from '@uiverse/core/blocks/footer-newsletter'
+import type { MegaMenu } from '@uispace/core/blocks/navbar-mega'
+import type { BentoTile } from '@uispace/core/blocks/features-bento'
+import type { ProductShade, ProductInfo } from '@uispace/core/blocks/product-detail'
+import type { Review } from '@uispace/core/blocks/reviews-summary'
+import type { FooterColumn } from '@uispace/core/blocks/footer-newsletter'
 
 export const menus: MegaMenu[] = [
   { id: 'speakers', label: 'Speakers', items: [
@@ -60,8 +60,8 @@ export const theme: Record<string, string> = {
   "--ui-primary-foreground": "light-dark(oklch(0.99 0.01 265), oklch(0.2 0.05 265))",
   "--ui-ring": "light-dark(oklch(0.52 0.136 265 / 0.24), oklch(0.8 0.136 265 / 0.3))",
   "--ui-ring-border": "light-dark(oklch(0.52 0.136 265 / 0.7), oklch(0.8 0.136 265 / 0.8))",
-  "--uv-chart-1": "var(--ui-primary)",
-  "--uv-focus": "var(--ui-primary)",
+  "--us-chart-1": "var(--ui-primary)",
+  "--us-focus": "var(--ui-primary)",
   "--ui-radius": "8px"
 }
-export const themeStyle = "--ui-primary: light-dark(oklch(0.52 0.136 265), oklch(0.8 0.136 265)); --ui-primary-foreground: light-dark(oklch(0.99 0.01 265), oklch(0.2 0.05 265)); --ui-ring: light-dark(oklch(0.52 0.136 265 / 0.24), oklch(0.8 0.136 265 / 0.3)); --ui-ring-border: light-dark(oklch(0.52 0.136 265 / 0.7), oklch(0.8 0.136 265 / 0.8)); --uv-chart-1: var(--ui-primary); --uv-focus: var(--ui-primary); --ui-radius: 8px"
+export const themeStyle = "--ui-primary: light-dark(oklch(0.52 0.136 265), oklch(0.8 0.136 265)); --ui-primary-foreground: light-dark(oklch(0.99 0.01 265), oklch(0.2 0.05 265)); --ui-ring: light-dark(oklch(0.52 0.136 265 / 0.24), oklch(0.8 0.136 265 / 0.3)); --ui-ring-border: light-dark(oklch(0.52 0.136 265 / 0.7), oklch(0.8 0.136 265 / 0.8)); --us-chart-1: var(--ui-primary); --us-focus: var(--ui-primary); --ui-radius: 8px"

@@ -3,11 +3,11 @@
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { createGalleryCoverflow, type GalleryItem } from '@uiverse/core/blocks/gallery-coverflow'
+import { createGalleryCoverflow, type GalleryItem } from '@uispace/core/blocks/gallery-coverflow'
 import { Coverflow } from './coverflow'
 
 @Component({
-  selector: 'uv-gallery-coverflow',
+  selector: 'us-gallery-coverflow',
   imports: [NgTemplateOutlet, Coverflow],
   host: { style: 'display: contents' },
   template: `
@@ -18,7 +18,7 @@ import { Coverflow } from './coverflow'
           <p>{{ state().subheading }}</p>
         </header>
       }
-      <uv-coverflow [items]="state().items" (change)="controller.at($event.index)"></uv-coverflow>
+      <us-coverflow [items]="state().items" (change)="controller.at($event.index)"></us-coverflow>
       <div data-slot="gallery-coverflow-caption" aria-live="polite">
         <small>{{ state().counter }} · {{ state().meta }}</small>
         <h3>{{ state().title }}</h3>

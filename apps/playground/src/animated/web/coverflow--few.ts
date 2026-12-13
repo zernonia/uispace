@@ -6,7 +6,7 @@ import { covers } from '../items'
 export function mount(root: HTMLElement) {
   defineCoverflow()
 
-  const el = document.createElement('uv-coverflow') as CoverflowElement
+  const el = document.createElement('us-coverflow') as CoverflowElement
   const apply = () => {
     el.items = covers.slice(0, 3)
   }

@@ -2,7 +2,7 @@
 // Silky ribbons of light weaving and twisting; they bend toward the pointer and dance while held.
 import { createEffect, createSignal, onSettled } from 'solid-js'
 import type { JSX } from '@solidjs/web'
-import { createLightRibbons } from '@uiverse/pro/light-ribbons'
+import { createLightRibbons } from '@uispace/pro/light-ribbons'
 
 export interface LightRibbonsProps {
   colors?: string[]

@@ -2,7 +2,7 @@
 // Generated from registry/shortcuts-panel/shortcuts-panel.spec.mjs: edit the spec, then run `pnpm generate`.
 // Keyboard shortcuts, searchable, with a macOS / Windows switch that rewrites the keys.
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
-import { createShortcutsPanel, type ShortcutGroup } from '@uiverse/core/blocks/shortcuts-panel'
+import { createShortcutsPanel, type ShortcutGroup } from '@uispace/core/blocks/shortcuts-panel'
 import { Kbd } from './kbd'
 import { ToggleGroup } from './toggle-group'
 import { ShortcutList } from './shortcut-list'

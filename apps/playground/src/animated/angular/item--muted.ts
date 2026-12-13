@@ -6,7 +6,7 @@ import { Item } from '@registry/angular/item'
   selector: 'demo-item--muted',
   imports: [Item],
   template: `
-    <uv-item [variant]="'muted'"><span>WebGL · updated 2 hours ago</span><span slot="media" class="item-demo-avatar">AU</span><span slot="title">Aurora</span><button slot="actions" data-slot="button" data-variant="outline" type="button">Open</button></uv-item>
+    <us-item [variant]="'muted'"><span>WebGL · updated 2 hours ago</span><span slot="media" class="item-demo-avatar">AU</span><span slot="title">Aurora</span><button slot="actions" data-slot="button" data-variant="outline" type="button">Open</button></us-item>
   `,
 })
 export class Example {

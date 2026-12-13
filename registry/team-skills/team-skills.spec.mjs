@@ -7,7 +7,7 @@ export default defineComponent({
   slug: 'team-skills',
   block: 'Team',
   description: 'Team skills: pick a person and the radar compares them with the team average.',
-  controller: { create: 'createTeamSkills', from: '@uiverse/core/blocks/team-skills', types: ['SkillPerson'] },
+  controller: { create: 'createTeamSkills', from: '@uispace/core/blocks/team-skills', types: ['SkillPerson'] },
   props: [
     { name: 'heading', type: 'string', sync: 'setHeading', optional: true },
     { name: 'subheading', type: 'string', sync: 'setSubheading', optional: true },

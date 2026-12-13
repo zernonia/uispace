@@ -4,7 +4,7 @@ import { defineConstellation, type ConstellationElement } from '@registry/web/co
 export function mount(root: HTMLElement) {
   defineConstellation()
 
-  const el = document.createElement('uv-constellation') as ConstellationElement
+  const el = document.createElement('us-constellation') as ConstellationElement
   el.innerHTML = "<strong class=\"scene-label\">Connect the stars</strong>"
   const apply = () => {
     // no props

@@ -3,13 +3,13 @@
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { createNotificationCenter, type Notice, type SettingsGroup } from '@uiverse/core/blocks/notification-center'
+import { createNotificationCenter, type Notice, type SettingsGroup } from '@uispace/core/blocks/notification-center'
 import { PillTabs } from './pill-tabs'
 import { NotificationList } from './notification-list'
 import { SettingsList } from './settings-list'
 
 @Component({
-  selector: 'uv-notification-center',
+  selector: 'us-notification-center',
   imports: [NgTemplateOutlet, PillTabs, NotificationList, SettingsList],
   host: { style: 'display: contents' },
   template: `
@@ -22,13 +22,13 @@ import { SettingsList } from './settings-list'
       }
       <div data-slot="notification-center-grid">
         <div data-slot="notification-center-inbox">
-          <uv-pill-tabs [items]="state().tabs" [value]="state().tab" (change)="controller.tab($event.item.id)"></uv-pill-tabs>
-          <uv-notification-list [items]="state().shown" (open)="controller.open($event.id)" (dismiss)="controller.dismiss($event.id)"></uv-notification-list>
+          <us-pill-tabs [items]="state().tabs" [value]="state().tab" (change)="controller.tab($event.item.id)"></us-pill-tabs>
+          <us-notification-list [items]="state().shown" (open)="controller.open($event.id)" (dismiss)="controller.dismiss($event.id)"></us-notification-list>
           @if (state().empty) {
             <p data-slot="block-note">You are all caught up.</p>
           }
         </div>
-        <uv-settings-list [groups]="state().groups"></uv-settings-list>
+        <us-settings-list [groups]="state().groups"></us-settings-list>
       </div>
     </section>
   `,

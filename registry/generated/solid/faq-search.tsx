@@ -2,7 +2,7 @@
 // Questions with a search field: typing filters them and marks the words that matched; answers ease open and shut.
 import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
 import type { JSX } from '@solidjs/web'
-import { createFaqSearch, type FaqEntry } from '@uiverse/core/blocks/faq-search'
+import { createFaqSearch, type FaqEntry } from '@uispace/core/blocks/faq-search'
 
 export interface FaqSearchProps {
   title: string

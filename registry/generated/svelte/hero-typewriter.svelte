@@ -2,7 +2,7 @@
   // Generated from registry/hero-typewriter/hero-typewriter.spec.mjs: edit the spec, then run `pnpm generate`.
   // A hero whose headline types its last word, with a scrambled badge and logos scrolling underneath.
   import { onMount, untrack } from 'svelte'
-  import { createHeroTypewriter } from '@uiverse/core/blocks/hero-typewriter'
+  import { createHeroTypewriter } from '@uispace/core/blocks/hero-typewriter'
   import ScrambleText from './scramble-text.svelte'
   import Typewriter from './typewriter.svelte'
   import Marquee from './marquee.svelte'

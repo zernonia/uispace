@@ -4,7 +4,7 @@ export default defineComponent({
   name: 'BarChart',
   slug: 'bar-chart',
   description: 'Bars that grow in one after another on a rounded scale, with the value over the bar you point at.',
-  controller: { create: 'createBarChart', from: '@uiverse/core/bar-chart', types: ['ChartDatum'] },
+  controller: { create: 'createBarChart', from: '@uispace/core/bar-chart', types: ['ChartDatum'] },
   props: [
     { name: 'data', type: 'ChartDatum[]', sync: 'setData' },
     // Intl.NumberFormat options for values and the scale.

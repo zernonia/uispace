@@ -2,7 +2,7 @@
 // Generated from registry/podcast-player/podcast-player.spec.mjs: edit the spec, then run `pnpm generate`.
 // A podcast player: the episode playing with its art and player, and the episodes to pick from.
 import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
-import { createPodcastPlayer, type PlayerEpisode } from '@uiverse/core/blocks/podcast-player'
+import { createPodcastPlayer, type PlayerEpisode } from '@uispace/core/blocks/podcast-player'
 import AudioPlayer from './audio-player.vue'
 
 const props = defineProps<{ heading?: string; subheading?: string; show: string; src: string; episodes: PlayerEpisode[]; current?: string }>()

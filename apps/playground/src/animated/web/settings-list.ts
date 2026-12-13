@@ -6,7 +6,7 @@ import { settings } from '../items'
 export function mount(root: HTMLElement) {
   defineSettingsList()
 
-  const el = document.createElement('uv-settings-list') as SettingsListElement
+  const el = document.createElement('us-settings-list') as SettingsListElement
   const apply = () => {
     el.groups = settings
   }

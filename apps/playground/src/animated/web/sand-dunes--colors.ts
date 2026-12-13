@@ -4,7 +4,7 @@ import { defineSandDunes, type SandDunesElement } from '@registry/web/sand-dunes
 export function mount(root: HTMLElement) {
   defineSandDunes()
 
-  const el = document.createElement('uv-sand-dunes') as SandDunesElement
+  const el = document.createElement('us-sand-dunes') as SandDunesElement
   el.innerHTML = "<strong class=\"scene-label\">Cross the dunes</strong>"
   const apply = () => {
     el.colors = ['#22d3ee', '#a78bfa', '#f472b6']

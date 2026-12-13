@@ -6,7 +6,7 @@ import { demoTone, playerEpisodes } from '../items'
 export function mount(root: HTMLElement) {
   definePodcastPlayer()
 
-  const el = document.createElement('uv-podcast-player') as PodcastPlayerElement
+  const el = document.createElement('us-podcast-player') as PodcastPlayerElement
   const apply = () => {
     el.heading = 'Listen'
     el.subheading = 'New episodes every Thursday.'

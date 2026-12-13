@@ -2,7 +2,7 @@
 // Generated from registry/candlestick-chart/candlestick-chart.spec.mjs: edit the spec, then run `pnpm generate`.
 // Open, high, low and close per period with volume underneath: candles grow out of their opening price in turn, and a crosshair tags the close on the axis with all four prices and the change.
 import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties } from 'react'
-import { createCandlestickChart, type Candle } from '@uiverse/core/candlestick-chart'
+import { createCandlestickChart, type Candle } from '@uispace/core/candlestick-chart'
 
 export interface CandlestickChartProps {
   data: Candle[]

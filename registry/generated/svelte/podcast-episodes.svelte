@@ -2,7 +2,7 @@
   // Generated from registry/podcast-episodes/podcast-episodes.spec.mjs: edit the spec, then run `pnpm generate`.
   // A podcast’s episodes: the latest leads large, and playing one lights an equaliser on its cover while its progress bar runs.
   import { onMount, untrack } from 'svelte'
-  import { createPodcastEpisodes, type Episode } from '@uiverse/core/blocks/podcast-episodes'
+  import { createPodcastEpisodes, type Episode } from '@uispace/core/blocks/podcast-episodes'
 
   let { show, heading, episodes, onplay }: {
     show: string

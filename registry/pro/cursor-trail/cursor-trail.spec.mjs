@@ -4,7 +4,7 @@ export default defineComponent({
   name: 'CursorTrail',
   slug: 'cursor-trail',
   description: 'A glowing ribbon of light that follows the pointer and fades behind it.',
-  controller: { create: 'createCursorTrail', from: '@uiverse/pro/cursor-trail', types: [] },
+  controller: { create: 'createCursorTrail', from: '@uispace/pro/cursor-trail', types: [] },
   // CSS colour; default the theme's primary.
   props: [{ name: 'color', type: 'string', sync: 'setColor', optional: true }],
   events: [],

@@ -3,13 +3,13 @@
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { createFileManager, type FileNode } from '@uiverse/core/blocks/file-manager'
+import { createFileManager, type FileNode } from '@uispace/core/blocks/file-manager'
 import { FileTree } from './file-tree'
 import { DataList } from './data-list'
 import { FileUpload } from './file-upload'
 
 @Component({
-  selector: 'uv-file-manager',
+  selector: 'us-file-manager',
   imports: [NgTemplateOutlet, FileTree, DataList, FileUpload],
   host: { style: 'display: contents' },
   template: `
@@ -26,20 +26,20 @@ import { FileUpload } from './file-upload'
             <h3>Files</h3>
             <span data-slot="block-note">{{ state().count }}</span>
           </header>
-          <uv-file-tree [items]="state().files" (select)="controller.select($event.id, $event.path)"></uv-file-tree>
+          <us-file-tree [items]="state().files" (select)="controller.select($event.id, $event.path)"></us-file-tree>
         </article>
         <div data-slot="file-manager-side">
           <article data-slot="block-panel" data-panel="details">
             <header data-slot="block-panel-head"><h3>Details</h3></header>
             @if (state().picked) {
-              <uv-data-list [items]="state().details"></uv-data-list>
+              <us-data-list [items]="state().details"></us-data-list>
             } @else {
               <p data-slot="block-note">Pick a file to see its details.</p>
             }
           </article>
           <article data-slot="block-panel" data-panel="upload">
             <header data-slot="block-panel-head"><h3>Upload</h3></header>
-            <uv-file-upload hint="Anything up to 10 MB" (upload)="controller.upload($event.name)"></uv-file-upload>
+            <us-file-upload hint="Anything up to 10 MB" (upload)="controller.upload($event.name)"></us-file-upload>
           </article>
         </div>
       </div>

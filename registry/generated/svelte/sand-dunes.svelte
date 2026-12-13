@@ -2,7 +2,7 @@
   // Generated from registry/sand-dunes/sand-dunes.spec.mjs: edit the spec, then run `pnpm generate`.
   // Rolling dunes at golden hour with sand streaming off the crests as the camera glides over them; the pointer steers and holding lifts the wind.
   import { onMount, untrack, type Snippet } from 'svelte'
-  import { createSandDunes } from '@uiverse/scenes/sand-dunes'
+  import { createSandDunes } from '@uispace/scenes/sand-dunes'
 
   let { colors, speed, children }: {
     colors?: string[]

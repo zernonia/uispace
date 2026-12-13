@@ -4,7 +4,7 @@ export default defineComponent({
   name: 'Coverflow',
   slug: 'coverflow',
   description: 'Covers in 3D: drag or flick to browse and it lands on the cover the throw carries it to; click one or use the arrow keys.',
-  controller: { create: 'createCoverflow', from: '@uiverse/core/coverflow', types: ['CoverflowItem'] },
+  controller: { create: 'createCoverflow', from: '@uispace/core/coverflow', types: ['CoverflowItem'] },
   props: [{ name: 'items', type: 'CoverflowItem[]', sync: 'setItems' }],
   events: [{ name: 'change', type: '{ item: CoverflowItem; index: number }', option: 'onChange' }],
   slots: [],

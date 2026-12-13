@@ -2,7 +2,7 @@
 // Generated from registry/invoice-card/invoice-card.spec.mjs: edit the spec, then run `pnpm generate`.
 // An invoice: the lines and totals, a link and QR code to pay, and Mark paid.
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
-import { createInvoiceCard, type InvoiceLine } from '@uiverse/core/blocks/invoice-card'
+import { createInvoiceCard, type InvoiceLine } from '@uispace/core/blocks/invoice-card'
 import { Status } from './status'
 import { DataTable } from './data-table'
 import { QrCode } from './qr-code'

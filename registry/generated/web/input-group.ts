@@ -1,8 +1,8 @@
 // Generated from registry/input-group/input-group.spec.mjs: edit the spec, then run `pnpm generate`.
 // A text field with addons inside its border: an icon, a prefix like https://, a unit or a button.
-// <uv-input-group>: set `value`, `placeholder`, `type` as properties, listen for "valuechange" (the event's detail); children fill slot="prefix", slot="suffix".
-import { createInputGroup } from '@uiverse/core/input-group'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-input-group>: set `value`, `placeholder`, `type` as properties, listen for "valuechange" (the event's detail); children fill slot="prefix", slot="suffix".
+import { createInputGroup } from '@uispace/core/input-group'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 
 export class InputGroupElement extends HTMLElement {
 
@@ -100,6 +100,6 @@ export class InputGroupElement extends HTMLElement {
   }
 }
 
-export function defineInputGroup(tag = 'uv-input-group') {
+export function defineInputGroup(tag = 'us-input-group') {
   if (!customElements.get(tag)) customElements.define(tag, InputGroupElement)
 }

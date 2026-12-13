@@ -2,7 +2,7 @@
 // A plan comparison table: plans across the top, features down the side, ticks and values in the cells; the column under the pointer lights up.
 import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
 import type { JSX } from '@solidjs/web'
-import { createPricingCompare, type CompareRow } from '@uiverse/core/blocks/pricing-compare'
+import { createPricingCompare, type CompareRow } from '@uispace/core/blocks/pricing-compare'
 
 export interface PricingCompareProps {
   title: string

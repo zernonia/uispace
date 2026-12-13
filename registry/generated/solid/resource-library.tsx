@@ -2,7 +2,7 @@
 // Guides, videos and templates under tabs with a sliding indicator; switching tabs lets the cards go and the new ones rise in.
 import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
 import type { JSX } from '@solidjs/web'
-import { createResourceLibrary, type Resource } from '@uiverse/core/blocks/resource-library'
+import { createResourceLibrary, type Resource } from '@uispace/core/blocks/resource-library'
 
 export interface ResourceLibraryProps {
   heading: string

@@ -2,7 +2,7 @@
   // Generated from registry/fireflies/fireflies.spec.mjs: edit the spec, then run `pnpm generate`.
   // Soft lights drifting and blinking in the dark; they swarm around the pointer and flare while held.
   import { onMount, untrack, type Snippet } from 'svelte'
-  import { createFireflies } from '@uiverse/scenes/fireflies'
+  import { createFireflies } from '@uispace/scenes/fireflies'
 
   let { colors, speed, children }: {
     colors?: string[]

@@ -3,11 +3,11 @@
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { createProductReviews, type ReviewItem } from '@uiverse/core/blocks/product-reviews'
+import { createProductReviews, type ReviewItem } from '@uispace/core/blocks/product-reviews'
 import { RatingSummary } from './rating-summary'
 
 @Component({
-  selector: 'uv-product-reviews',
+  selector: 'us-product-reviews',
   imports: [NgTemplateOutlet, RatingSummary],
   host: { style: 'display: contents' },
   template: `
@@ -19,7 +19,7 @@ import { RatingSummary } from './rating-summary'
         </header>
       }
       <div data-slot="product-reviews-grid">
-        <uv-rating-summary [counts]="state().counts" (filter)="controller.filter($event.stars)"></uv-rating-summary>
+        <us-rating-summary [counts]="state().counts" (filter)="controller.filter($event.stars)"></us-rating-summary>
         <div data-slot="product-reviews-list">
           <p data-slot="block-note" aria-live="polite">{{ state().filterText }}</p>
           <ul>

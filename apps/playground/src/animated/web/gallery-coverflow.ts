@@ -6,7 +6,7 @@ import { galleryItems } from '../items'
 export function mount(root: HTMLElement) {
   defineGalleryCoverflow()
 
-  const el = document.createElement('uv-gallery-coverflow') as GalleryCoverflowElement
+  const el = document.createElement('us-gallery-coverflow') as GalleryCoverflowElement
   const apply = () => {
     el.heading = 'Field notes'
     el.subheading = 'A year of photographs, one place at a time.'

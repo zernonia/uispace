@@ -2,7 +2,7 @@
 // Generated from registry/events-list/events-list.spec.mjs: edit the spec, then run `pnpm generate`.
 // Upcoming events by month with date tiles; chips filter online from in person, and RSVP turns to Going while the seats left count down.
 import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
-import { createEventsList, type EventItem } from '@uiverse/core/blocks/events-list'
+import { createEventsList, type EventItem } from '@uispace/core/blocks/events-list'
 
 const props = defineProps<{ heading: string; subheading?: string; events: EventItem[] }>()
 const emit = defineEmits<{ rsvp: [event: { id: string; going: boolean }] }>()

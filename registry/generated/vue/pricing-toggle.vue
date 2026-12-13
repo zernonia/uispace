@@ -2,7 +2,7 @@
 // Generated from registry/pricing-toggle/pricing-toggle.spec.mjs: edit the spec, then run `pnpm generate`.
 // Pricing plans with a monthly / yearly switch: the pill slides, prices count to their new amounts and the featured plan stands forward.
 import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
-import { createPricingToggle, type Plan } from '@uiverse/core/blocks/pricing-toggle'
+import { createPricingToggle, type Plan } from '@uispace/core/blocks/pricing-toggle'
 
 // Vue turns a missing boolean into false; undefined keeps the controller's default.
 const props = withDefaults(defineProps<{ title: string; subtitle?: string; plans: Plan[]; yearly?: boolean; currency?: string }>(), { yearly: undefined })

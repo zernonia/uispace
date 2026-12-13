@@ -3,10 +3,10 @@
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { createPricingToggle, type Plan } from '@uiverse/core/blocks/pricing-toggle'
+import { createPricingToggle, type Plan } from '@uispace/core/blocks/pricing-toggle'
 
 @Component({
-  selector: 'uv-pricing-toggle',
+  selector: 'us-pricing-toggle',
   imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `

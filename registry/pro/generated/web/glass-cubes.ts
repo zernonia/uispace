@@ -1,8 +1,8 @@
 // Generated from registry/pro/glass-cubes/glass-cubes.spec.mjs: edit the spec, then run `pnpm generate`.
 // Rounded glass cubes tumbling in studio light; they drift away from the pointer and scatter on a click.
-// <uv-glass-cubes>: set `colors`, `speed` as properties, listen for  (the event's detail); children fill the content.
-import { createGlassCubes } from '@uiverse/pro/glass-cubes'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-glass-cubes>: set `colors`, `speed` as properties, listen for  (the event's detail); children fill the content.
+import { createGlassCubes } from '@uispace/pro/glass-cubes'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 
 export class GlassCubesElement extends HTMLElement {
 
@@ -73,6 +73,6 @@ export class GlassCubesElement extends HTMLElement {
   }
 }
 
-export function defineGlassCubes(tag = 'uv-glass-cubes') {
+export function defineGlassCubes(tag = 'us-glass-cubes') {
   if (!customElements.get(tag)) customElements.define(tag, GlassCubesElement)
 }

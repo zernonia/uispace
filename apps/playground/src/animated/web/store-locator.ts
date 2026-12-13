@@ -6,7 +6,7 @@ import { coffeeStores } from '../items'
 export function mount(root: HTMLElement) {
   defineStoreLocator()
 
-  const el = document.createElement('uv-store-locator') as StoreLocatorElement
+  const el = document.createElement('us-store-locator') as StoreLocatorElement
   const apply = () => {
     el.heading = 'Find a café'
     el.subheading = 'Seven roasters across the city: search, or pick one on the map.'

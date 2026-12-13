@@ -1,8 +1,8 @@
 // Generated from registry/pro/jelly-cube/jelly-cube.spec.mjs: edit the spec, then run `pnpm generate`.
 // A translucent gummy cube that dents where pressed and jiggles back into shape when let go.
-// <uv-jelly-cube>: set `colors`, `speed` as properties, listen for  (the event's detail); children fill the content.
-import { createJellyCube } from '@uiverse/pro/jelly-cube'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-jelly-cube>: set `colors`, `speed` as properties, listen for  (the event's detail); children fill the content.
+import { createJellyCube } from '@uispace/pro/jelly-cube'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 
 export class JellyCubeElement extends HTMLElement {
 
@@ -73,6 +73,6 @@ export class JellyCubeElement extends HTMLElement {
   }
 }
 
-export function defineJellyCube(tag = 'uv-jelly-cube') {
+export function defineJellyCube(tag = 'us-jelly-cube') {
   if (!customElements.get(tag)) customElements.define(tag, JellyCubeElement)
 }

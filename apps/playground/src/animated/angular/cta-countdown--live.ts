@@ -7,7 +7,7 @@ import { useLog } from '../../components/angular/log'
   selector: 'demo-cta-countdown--live',
   imports: [CtaCountdown],
   template: `
-    <uv-cta-countdown [title]="'uiverse 2.0 launches soon'" [subtitle]="'Forty new blocks and a page builder. Get a reminder when it’s out.'" [until]="'2026-01-01'" [button]="'See what’s new'" (action)="onAction($event)"></uv-cta-countdown>
+    <us-cta-countdown [title]="'uispace 2.0 launches soon'" [subtitle]="'Forty new blocks and a page builder. Get a reminder when it’s out.'" [until]="'2026-01-01'" [button]="'See what’s new'" (action)="onAction($event)"></us-cta-countdown>
   `,
 })
 export class Example {

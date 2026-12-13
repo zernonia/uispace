@@ -1,6 +1,6 @@
 // Stormfront: storm-chasing tours on the Great Plains. Replace the tours, the numbers and the answers.
-import type { EventItem } from '@uiverse/core/blocks/events-list'
-import type { FooterColumn } from '@uiverse/core/blocks/footer-newsletter'
+import type { EventItem } from '@uispace/core/blocks/events-list'
+import type { FooterColumn } from '@uispace/core/blocks/footer-newsletter'
 
 export const nav = [{ id: 'tours', label: 'Tours' }, { id: 'safety', label: 'Safety' }, { id: 'gallery', label: 'Gallery' }]
 

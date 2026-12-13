@@ -6,7 +6,7 @@ import { deliveryRoutes, deliveryStops } from '../items'
 export function mount(root: HTMLElement) {
   defineRouteMap()
 
-  const el = document.createElement('uv-route-map') as RouteMapElement
+  const el = document.createElement('us-route-map') as RouteMapElement
   const apply = () => {
     el.routes = deliveryRoutes
     el.stops = deliveryStops

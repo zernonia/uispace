@@ -8,7 +8,7 @@ import { lostLinks } from '../items'
   selector: 'demo-not-found',
   imports: [NotFound],
   template: `
-    <uv-not-found [title]="'This page drifted off'" [subtitle]="'The link may be old, or the page moved. Try a search, or start from one of these.'" [links]="lostLinks" (find)="onFind($event)" (navigate)="onNavigate($event)"></uv-not-found>
+    <us-not-found [title]="'This page drifted off'" [subtitle]="'The link may be old, or the page moved. Try a search, or start from one of these.'" [links]="lostLinks" (find)="onFind($event)" (navigate)="onNavigate($event)"></us-not-found>
   `,
 })
 export class Example {

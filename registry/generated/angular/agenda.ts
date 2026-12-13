@@ -3,10 +3,10 @@
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { createAgenda, type AgendaEvent } from '@uiverse/core/agenda'
+import { createAgenda, type AgendaEvent } from '@uispace/core/agenda'
 
 @Component({
-  selector: 'uv-agenda',
+  selector: 'us-agenda',
   imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `

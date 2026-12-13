@@ -1,20 +1,20 @@
 <script setup lang="ts">
 // Biotech company: Helixa, one-time gene therapies: a clean light page with a turning double helix behind the hero, numbers, the pipeline, the people, open roles and news, over a cell pattern at the foot.
-import Navbar from './components/uiverse/navbar.vue'
-import HeroCentered from './components/uiverse/hero-centered.vue'
-import StatsCounters from './components/uiverse/stats-counters.vue'
-import FeaturesList from './components/uiverse/features-list.vue'
-import TeamMembers from './components/uiverse/team-members.vue'
-import CareersList from './components/uiverse/careers-list.vue'
-import BlogFeatured from './components/uiverse/blog-featured.vue'
-import FooterColumns from './components/uiverse/footer-columns.vue'
-import DnaHelix from './components/uiverse-pro/dna-helix.vue'
-import Voronoi from './components/uiverse-pro/voronoi.vue'
+import Navbar from './components/uispace/navbar.vue'
+import HeroCentered from './components/uispace/hero-centered.vue'
+import StatsCounters from './components/uispace/stats-counters.vue'
+import FeaturesList from './components/uispace/features-list.vue'
+import TeamMembers from './components/uispace/team-members.vue'
+import CareersList from './components/uispace/careers-list.vue'
+import BlogFeatured from './components/uispace/blog-featured.vue'
+import FooterColumns from './components/uispace/footer-columns.vue'
+import DnaHelix from './components/uispace-pro/dna-helix.vue'
+import Voronoi from './components/uispace-pro/voronoi.vue'
 import { footer, nav, news, numbers, people, programmes, roles, theme } from './content'
 </script>
 
 <template>
-  <main data-template="biotech" data-uv-scheme="light" :style="theme">
+  <main data-template="biotech" data-us-scheme="light" :style="theme">
     <div data-slot="template-section"><Navbar :brand="'Helixa'" :links="nav" :value="'science'" :cta="'For patients'" /></div>
     <div data-slot="template-section" data-backdrop="dna-helix">
       <DnaHelix :speed="0.5" />

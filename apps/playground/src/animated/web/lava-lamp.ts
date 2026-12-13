@@ -4,7 +4,7 @@ import { defineLavaLamp, type LavaLampElement } from '@registry-pro/web/lava-lam
 export function mount(root: HTMLElement) {
   defineLavaLamp()
 
-  const el = document.createElement('uv-lava-lamp') as LavaLampElement
+  const el = document.createElement('us-lava-lamp') as LavaLampElement
   el.innerHTML = "<strong class=\"pro-label\">Warm it up</strong>"
   const apply = () => {
     // no props

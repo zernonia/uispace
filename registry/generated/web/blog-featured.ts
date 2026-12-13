@@ -1,8 +1,8 @@
 // Generated from registry/blog-featured/blog-featured.spec.mjs: edit the spec, then run `pnpm generate`.
 // A blog front page: one post featured large beside the next few; choosing a side post brings it to the front with a cross-fade.
-// <uv-blog-featured>: set `heading`, `subheading`, `posts` as properties, listen for "open" (the event's detail).
-import { createBlogFeatured, type FeaturedPost } from '@uiverse/core/blocks/blog-featured'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-blog-featured>: set `heading`, `subheading`, `posts` as properties, listen for "open" (the event's detail).
+import { createBlogFeatured, type FeaturedPost } from '@uispace/core/blocks/blog-featured'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 
 export class BlogFeaturedElement extends HTMLElement {
 
@@ -231,6 +231,6 @@ export class BlogFeaturedElement extends HTMLElement {
   }
 }
 
-export function defineBlogFeatured(tag = 'uv-blog-featured') {
+export function defineBlogFeatured(tag = 'us-blog-featured') {
   if (!customElements.get(tag)) customElements.define(tag, BlogFeaturedElement)
 }

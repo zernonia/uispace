@@ -2,7 +2,7 @@
 // Generated from registry/pro/ink-smoke/ink-smoke.spec.mjs: edit the spec, then run `pnpm generate`.
 // Coloured ink curling through water from folded noise; the pointer stirs it, holding pours more.
 import { useEffect, useRef, useState, type ReactNode } from 'react'
-import { createInkSmoke } from '@uiverse/pro/ink-smoke'
+import { createInkSmoke } from '@uispace/pro/ink-smoke'
 
 export interface InkSmokeProps {
   colors?: string[]

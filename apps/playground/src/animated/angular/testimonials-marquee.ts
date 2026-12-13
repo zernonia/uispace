@@ -7,7 +7,7 @@ import { testimonials } from '../items'
   selector: 'demo-testimonials-marquee',
   imports: [TestimonialsMarquee],
   template: `
-    <uv-testimonials-marquee [title]="'Loved by people who ship'" [items]="testimonials"></uv-testimonials-marquee>
+    <us-testimonials-marquee [title]="'Loved by people who ship'" [items]="testimonials"></us-testimonials-marquee>
   `,
 })
 export class Example {

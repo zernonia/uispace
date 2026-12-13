@@ -1,8 +1,8 @@
 // Generated from registry/code-block/code-block.spec.mjs: edit the spec, then run `pnpm generate`.
 // Code with a file name, line numbers, highlighted lines and a copy button; long blocks fold with Show more.
-// <uv-code-block>: set `code`, `filename`, `highlight` as properties, listen for "copied" (the event's detail).
-import { createCodeBlock } from '@uiverse/core/code-block'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-code-block>: set `code`, `filename`, `highlight` as properties, listen for "copied" (the event's detail).
+import { createCodeBlock } from '@uispace/core/code-block'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 
 export class CodeBlockElement extends HTMLElement {
 
@@ -130,6 +130,6 @@ export class CodeBlockElement extends HTMLElement {
   }
 }
 
-export function defineCodeBlock(tag = 'uv-code-block') {
+export function defineCodeBlock(tag = 'us-code-block') {
   if (!customElements.get(tag)) customElements.define(tag, CodeBlockElement)
 }

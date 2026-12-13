@@ -1,8 +1,8 @@
 // Generated from registry/settings-list/settings-list.spec.mjs: edit the spec, then run `pnpm generate`.
 // A settings list of switches and choices in groups, each change confirmed with a small “Saved” that fades in beside it.
-// <uv-settings-list>: set `groups` as properties, listen for "change" (the event's detail).
-import { createSettingsList, type SettingsGroup } from '@uiverse/core/settings-list'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-settings-list>: set `groups` as properties, listen for "change" (the event's detail).
+import { createSettingsList, type SettingsGroup } from '@uispace/core/settings-list'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 
 export class SettingsListElement extends HTMLElement {
 
@@ -147,6 +147,6 @@ export class SettingsListElement extends HTMLElement {
   }
 }
 
-export function defineSettingsList(tag = 'uv-settings-list') {
+export function defineSettingsList(tag = 'us-settings-list') {
   if (!customElements.get(tag)) customElements.define(tag, SettingsListElement)
 }

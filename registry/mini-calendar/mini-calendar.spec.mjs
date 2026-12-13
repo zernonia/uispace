@@ -4,7 +4,7 @@ export default defineComponent({
   name: 'MiniCalendar',
   slug: 'mini-calendar',
   description: 'A week strip: step a week at a time with the days sliding across, pick a day; today is marked.',
-  controller: { create: 'createMiniCalendar', from: '@uiverse/core/mini-calendar', types: [] },
+  controller: { create: 'createMiniCalendar', from: '@uispace/core/mini-calendar', types: [] },
   props: [
     { name: 'value', type: 'string', sync: 'setValue', optional: true },
     { name: 'locale', type: 'string', sync: 'setLocale', optional: true },

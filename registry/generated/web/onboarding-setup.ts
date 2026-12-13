@@ -1,8 +1,8 @@
 // Generated from registry/onboarding-setup/onboarding-setup.spec.mjs: edit the spec, then run `pnpm generate`.
 // Onboarding: a ring of how far setup has got and what comes next, beside the checklist.
-// <uv-onboarding-setup>: set `heading`, `subheading`, `tasks`, `listHeading` as properties, listen for "complete" (the event's detail).
-import { createOnboardingSetup, type OnboardingTask } from '@uiverse/core/blocks/onboarding-setup'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-onboarding-setup>: set `heading`, `subheading`, `tasks`, `listHeading` as properties, listen for "complete" (the event's detail).
+import { createOnboardingSetup, type OnboardingTask } from '@uispace/core/blocks/onboarding-setup'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 import { defineProgressRing } from './progress-ring'
 import { defineOnboardingChecklist } from './onboarding-checklist'
 
@@ -81,7 +81,7 @@ export class OnboardingSetupElement extends HTMLElement {
     n7.setAttribute('data-slot', "onboarding-setup-grid")
     const n8 = document.createElement('div')
     n8.setAttribute('data-slot', "onboarding-setup-progress")
-    const n9 = document.createElement('uv-progress-ring') as any
+    const n9 = document.createElement('us-progress-ring') as any
     n8.append(n9)
     const n10 = document.createElement('b')
     n10.setAttribute('aria-live', "polite")
@@ -93,7 +93,7 @@ export class OnboardingSetupElement extends HTMLElement {
     n12.append(n13)
     n8.append(n12)
     n7.append(n8)
-    const n14 = document.createElement('uv-onboarding-checklist') as any
+    const n14 = document.createElement('us-onboarding-checklist') as any
     n14.addEventListener('complete', (ev: Event) => { const $event = (ev as CustomEvent).detail; controller.complete($event.id) })
     n7.append(n14)
     n0.append(n7)
@@ -121,6 +121,6 @@ export class OnboardingSetupElement extends HTMLElement {
   }
 }
 
-export function defineOnboardingSetup(tag = 'uv-onboarding-setup') {
+export function defineOnboardingSetup(tag = 'us-onboarding-setup') {
   if (!customElements.get(tag)) customElements.define(tag, OnboardingSetupElement)
 }

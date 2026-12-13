@@ -7,7 +7,7 @@ import { useLog } from '../../components/angular/log'
   selector: 'demo-emoji-picker--recent',
   imports: [EmojiPicker],
   template: `
-    <uv-emoji-picker [recent]="['🎉', '🚀', '👍', '❤️', '😂']" (pick)="onPick($event)"></uv-emoji-picker>
+    <us-emoji-picker [recent]="['🎉', '🚀', '👍', '❤️', '😂']" (pick)="onPick($event)"></us-emoji-picker>
   `,
 })
 export class Example {

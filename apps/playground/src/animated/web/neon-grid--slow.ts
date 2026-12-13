@@ -4,7 +4,7 @@ import { defineNeonGrid, type NeonGridElement } from '@registry/web/neon-grid'
 export function mount(root: HTMLElement) {
   defineNeonGrid()
 
-  const el = document.createElement('uv-neon-grid') as NeonGridElement
+  const el = document.createElement('us-neon-grid') as NeonGridElement
   el.innerHTML = "<strong class=\"scene-label\">Click the floor</strong>"
   const apply = () => {
     el.speed = 0.3

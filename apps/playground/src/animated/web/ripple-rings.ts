@@ -4,7 +4,7 @@ import { defineRippleRings, type RippleRingsElement } from '@registry/web/ripple
 export function mount(root: HTMLElement) {
   defineRippleRings()
 
-  const el = document.createElement('uv-ripple-rings') as RippleRingsElement
+  const el = document.createElement('us-ripple-rings') as RippleRingsElement
   el.innerHTML = "<strong class=\"scene-label\">Click the water</strong>"
   const apply = () => {
     // no props

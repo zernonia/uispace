@@ -4,7 +4,7 @@ import { defineDnaHelix, type DnaHelixElement } from '@registry-pro/web/dna-heli
 export function mount(root: HTMLElement) {
   defineDnaHelix()
 
-  const el = document.createElement('uv-dna-helix') as DnaHelixElement
+  const el = document.createElement('us-dna-helix') as DnaHelixElement
   el.innerHTML = "<strong class=\"pro-label\">Hold to unwind</strong>"
   const apply = () => {
     el.speed = 0.3

@@ -1,9 +1,9 @@
 // Ferro: a speaker company. Replace the product, the reviews and the answers.
-import type { MegaMenu } from '@uiverse/core/blocks/navbar-mega'
-import type { BentoTile } from '@uiverse/core/blocks/features-bento'
-import type { ProductShade, ProductInfo } from '@uiverse/core/blocks/product-detail'
-import type { Review } from '@uiverse/core/blocks/reviews-summary'
-import type { FooterColumn } from '@uiverse/core/blocks/footer-newsletter'
+import type { MegaMenu } from '@uispace/core/blocks/navbar-mega'
+import type { BentoTile } from '@uispace/core/blocks/features-bento'
+import type { ProductShade, ProductInfo } from '@uispace/core/blocks/product-detail'
+import type { Review } from '@uispace/core/blocks/reviews-summary'
+import type { FooterColumn } from '@uispace/core/blocks/footer-newsletter'
 
 export const menus: MegaMenu[] = [
   { id: 'speakers', label: 'Speakers', items: [

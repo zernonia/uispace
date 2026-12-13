@@ -1,14 +1,14 @@
-import { defineNavbarMega } from './components/uiverse/navbar-mega'
-import { defineHeroCentered } from './components/uiverse/hero-centered'
-import { defineCtaCountdown } from './components/uiverse/cta-countdown'
-import { defineEventsList } from './components/uiverse/events-list'
-import { defineTeamMembers } from './components/uiverse/team-members'
-import { definePricingToggle } from './components/uiverse/pricing-toggle'
-import { defineFaqSearch } from './components/uiverse/faq-search'
-import { defineCtaBanner } from './components/uiverse/cta-banner'
-import { defineFooterColumns } from './components/uiverse/footer-columns'
-import { defineNeonRings } from './components/uiverse-pro/neon-rings'
-import { defineLightRibbons } from './components/uiverse-pro/light-ribbons'
+import { defineNavbarMega } from './components/uispace/navbar-mega'
+import { defineHeroCentered } from './components/uispace/hero-centered'
+import { defineCtaCountdown } from './components/uispace/cta-countdown'
+import { defineEventsList } from './components/uispace/events-list'
+import { defineTeamMembers } from './components/uispace/team-members'
+import { definePricingToggle } from './components/uispace/pricing-toggle'
+import { defineFaqSearch } from './components/uispace/faq-search'
+import { defineCtaBanner } from './components/uispace/cta-banner'
+import { defineFooterColumns } from './components/uispace/footer-columns'
+import { defineNeonRings } from './components/uispace-pro/neon-rings'
+import { defineLightRibbons } from './components/uispace-pro/light-ribbons'
 import { faqs, footer, menus, schedule, speakers, tickets, themeStyle } from './content'
 
 // Conference: ShaderConf, two days about graphics on the web: a tunnel of neon rings, a countdown, the schedule, flip-card speakers, tickets, searchable FAQs and a sign-off over ribbons of light.
@@ -26,7 +26,7 @@ const section = (el: HTMLElement, scene?: HTMLElement, name?: string) => {
 export function mountConferencePage(root: HTMLElement) {
   const main = document.createElement('main')
   main.dataset.template = 'conference'
-  main.dataset.uvScheme = 'dark'
+  main.dataset.usScheme = 'dark'
   main.setAttribute('style', themeStyle)
   defineNavbarMega()
   defineHeroCentered()
@@ -39,49 +39,49 @@ export function mountConferencePage(root: HTMLElement) {
   defineFooterColumns()
   defineNeonRings()
   defineLightRibbons()
-  const b0 = document.createElement('uv-navbar-mega')
+  const b0 = document.createElement('us-navbar-mega')
   Object.assign(b0, { brand: 'ShaderConf' })
   Object.assign(b0, { menus: menus })
   Object.assign(b0, { links: ['Sponsors', '2026'] })
   Object.assign(b0, { cta: 'Get a ticket' })
-  const b1 = document.createElement('uv-hero-centered')
+  const b1 = document.createElement('us-hero-centered')
   Object.assign(b1, { badge: 'Lisbon · April 22–23, 2027' })
   Object.assign(b1, { title: 'Two days about pixels that move' })
   Object.assign(b1, { subtitle: 'Talks, workshops and an overnight shader jam in a former power station by the river. Every talk streamed free.' })
   Object.assign(b1, { primary: 'Get a ticket' })
   Object.assign(b1, { secondary: 'See the programme' })
-  const s1 = document.createElement('uv-neon-rings')
+  const s1 = document.createElement('us-neon-rings')
 
-  const b2 = document.createElement('uv-cta-countdown')
+  const b2 = document.createElement('us-cta-countdown')
   Object.assign(b2, { title: 'Early-bird tickets end in' })
   Object.assign(b2, { subtitle: '€90 off until Friday at midnight, Lisbon time.' })
   Object.assign(b2, { until: Date.now() + 3 * 864e5 + 5 * 36e5 + 17 * 6e4 })
   Object.assign(b2, { button: 'Get early bird' })
-  const b3 = document.createElement('uv-events-list')
+  const b3 = document.createElement('us-events-list')
   Object.assign(b3, { heading: 'Highlights from the programme' })
   Object.assign(b3, { subheading: 'Full schedule with 24 talks and six workshops on the programme page.' })
   Object.assign(b3, { events: schedule })
-  const b4 = document.createElement('uv-team-members')
+  const b4 = document.createElement('us-team-members')
   Object.assign(b4, { heading: 'Speakers' })
   Object.assign(b4, { subheading: 'Tap a card to see what they are talking about.' })
   Object.assign(b4, { people: speakers })
-  const b5 = document.createElement('uv-pricing-toggle')
+  const b5 = document.createElement('us-pricing-toggle')
   Object.assign(b5, { title: 'Tickets' })
   Object.assign(b5, { subtitle: 'Prices include VAT. Sixty free tickets for underrepresented people in graphics.' })
   Object.assign(b5, { plans: tickets })
   Object.assign(b5, { yearly: false })
-  const b6 = document.createElement('uv-faq-search')
+  const b6 = document.createElement('us-faq-search')
   Object.assign(b6, { title: 'Questions' })
   Object.assign(b6, { subtitle: 'Or ask us on Discord.' })
   Object.assign(b6, { items: faqs })
-  const b7 = document.createElement('uv-cta-banner')
+  const b7 = document.createElement('us-cta-banner')
   Object.assign(b7, { title: 'See you by the river' })
   Object.assign(b7, { subtitle: 'Bring a laptop. Leave with a shader.' })
   Object.assign(b7, { primary: 'Get a ticket' })
   Object.assign(b7, { secondary: 'Sponsor' })
-  const s7 = document.createElement('uv-light-ribbons')
+  const s7 = document.createElement('us-light-ribbons')
 
-  const b8 = document.createElement('uv-footer-columns')
+  const b8 = document.createElement('us-footer-columns')
   Object.assign(b8, { brand: 'ShaderConf' })
   Object.assign(b8, { tagline: 'Graphics on the web, in Lisbon, every spring.' })
   Object.assign(b8, { columns: footer })

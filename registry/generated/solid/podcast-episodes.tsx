@@ -2,7 +2,7 @@
 // A podcast’s episodes: the latest leads large, and playing one lights an equaliser on its cover while its progress bar runs.
 import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
 import type { JSX } from '@solidjs/web'
-import { createPodcastEpisodes, type Episode } from '@uiverse/core/blocks/podcast-episodes'
+import { createPodcastEpisodes, type Episode } from '@uispace/core/blocks/podcast-episodes'
 
 export interface PodcastEpisodesProps {
   show: string

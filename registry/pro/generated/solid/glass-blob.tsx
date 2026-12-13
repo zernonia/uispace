@@ -2,7 +2,7 @@
 // A liquid glass blob in iridescent colours; it swells toward the pointer and churns while held.
 import { createEffect, createSignal, onSettled } from 'solid-js'
 import type { JSX } from '@solidjs/web'
-import { createGlassBlob } from '@uiverse/pro/glass-blob'
+import { createGlassBlob } from '@uispace/pro/glass-blob'
 
 export interface GlassBlobProps {
   colors?: string[]

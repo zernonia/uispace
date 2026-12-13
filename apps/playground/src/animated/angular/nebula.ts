@@ -6,7 +6,7 @@ import { Nebula } from '@registry/angular/nebula'
   selector: 'demo-nebula',
   imports: [Nebula],
   template: `
-    <uv-nebula><strong class="scene-label">Hold for a star</strong></uv-nebula>
+    <us-nebula><strong class="scene-label">Hold for a star</strong></us-nebula>
   `,
 })
 export class Example {

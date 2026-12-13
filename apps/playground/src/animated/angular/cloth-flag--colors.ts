@@ -6,7 +6,7 @@ import { ClothFlag } from '@registry-pro/angular/cloth-flag'
   selector: 'demo-cloth-flag--colors',
   imports: [ClothFlag],
   template: `
-    <uv-cloth-flag [colors]="['#22d3ee', '#a78bfa', '#f472b6']"><strong class="pro-label">Raise the wind</strong></uv-cloth-flag>
+    <us-cloth-flag [colors]="['#22d3ee', '#a78bfa', '#f472b6']"><strong class="pro-label">Raise the wind</strong></us-cloth-flag>
   `,
 })
 export class Example {

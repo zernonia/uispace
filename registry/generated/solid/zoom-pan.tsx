@@ -2,7 +2,7 @@
 // Pan and zoom anything, after react-zoom-pan-pinch: wheel, pinch and double-click to zoom, drag and fling to pan with a rubber-band edge, and a small zoom bar.
 import { createEffect, createSignal, onSettled, Show } from 'solid-js'
 import type { JSX } from '@solidjs/web'
-import { createZoomPan } from '@uiverse/core/zoom-pan'
+import { createZoomPan } from '@uispace/core/zoom-pan'
 
 export interface ZoomPanProps {
   minScale?: number

@@ -4,7 +4,7 @@ export default defineComponent({
   name: 'PromptInput',
   slug: 'prompt-input',
   description: 'The message box of an AI chat: it grows as you write, Enter sends, files show as chips, a model picker, and Stop while a reply streams.',
-  controller: { create: 'createPromptInput', from: '@uiverse/core/prompt-input', types: ['PromptModel'] },
+  controller: { create: 'createPromptInput', from: '@uispace/core/prompt-input', types: ['PromptModel'] },
   props: [
     { name: 'value', type: 'string', sync: 'setValue', optional: true },
     { name: 'placeholder', type: 'string', sync: 'setPlaceholder', optional: true },

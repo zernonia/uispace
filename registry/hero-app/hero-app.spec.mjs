@@ -5,7 +5,7 @@ export default defineComponent({
   slug: 'hero-app',
   block: 'Hero',
   description: 'A hero for a phone app: store buttons beside a phone whose screens slide by on their own, pausing under the pointer, with dots to choose one.',
-  controller: { create: 'createHeroApp', from: '@uiverse/core/blocks/hero-app', types: ['PhoneScreen'] },
+  controller: { create: 'createHeroApp', from: '@uispace/core/blocks/hero-app', types: ['PhoneScreen'] },
   props: [
     { name: 'heading', type: 'string', sync: 'setHeading' },
     { name: 'subheading', type: 'string', sync: 'setSubheading', optional: true },

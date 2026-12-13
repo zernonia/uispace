@@ -6,7 +6,7 @@ import { Silk } from '@registry/angular/silk'
   selector: 'demo-silk--slow',
   imports: [Silk],
   template: `
-    <uv-silk [speed]="0.3"><strong class="scene-label">Touch the fabric</strong></uv-silk>
+    <us-silk [speed]="0.3"><strong class="scene-label">Touch the fabric</strong></us-silk>
   `,
 })
 export class Example {

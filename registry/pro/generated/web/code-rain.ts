@@ -1,8 +1,8 @@
 // Generated from registry/pro/code-rain/code-rain.spec.mjs: edit the spec, then run `pnpm generate`.
 // Columns of flickering glyphs falling, each led by a bright head; columns near the pointer glow, holding floods it.
-// <uv-code-rain>: set `colors`, `speed` as properties, listen for  (the event's detail); children fill the content.
-import { createCodeRain } from '@uiverse/pro/code-rain'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-code-rain>: set `colors`, `speed` as properties, listen for  (the event's detail); children fill the content.
+import { createCodeRain } from '@uispace/pro/code-rain'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 
 export class CodeRainElement extends HTMLElement {
 
@@ -73,6 +73,6 @@ export class CodeRainElement extends HTMLElement {
   }
 }
 
-export function defineCodeRain(tag = 'uv-code-rain') {
+export function defineCodeRain(tag = 'us-code-rain') {
   if (!customElements.get(tag)) customElements.define(tag, CodeRainElement)
 }

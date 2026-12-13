@@ -1,8 +1,8 @@
 // Generated from registry/navbar-mega/navbar-mega.spec.mjs: edit the spec, then run `pnpm generate`.
 // A navigation bar whose menus share one panel: moving between them slides the content and resizes the panel; on narrow screens it folds into a menu button.
-// <uv-navbar-mega>: set `brand`, `menus`, `links`, `cta` as properties, listen for "navigate" (the event's detail).
-import { createNavbarMega, type MegaMenu } from '@uiverse/core/blocks/navbar-mega'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-navbar-mega>: set `brand`, `menus`, `links`, `cta` as properties, listen for "navigate" (the event's detail).
+import { createNavbarMega, type MegaMenu } from '@uispace/core/blocks/navbar-mega'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 
 export class NavbarMegaElement extends HTMLElement {
 
@@ -293,6 +293,6 @@ export class NavbarMegaElement extends HTMLElement {
   }
 }
 
-export function defineNavbarMega(tag = 'uv-navbar-mega') {
+export function defineNavbarMega(tag = 'us-navbar-mega') {
   if (!customElements.get(tag)) customElements.define(tag, NavbarMegaElement)
 }

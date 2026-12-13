@@ -3,10 +3,10 @@
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { createHeroSplit } from '@uiverse/core/blocks/hero-split'
+import { createHeroSplit } from '@uispace/core/blocks/hero-split'
 
 @Component({
-  selector: 'uv-hero-split',
+  selector: 'us-hero-split',
   imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `

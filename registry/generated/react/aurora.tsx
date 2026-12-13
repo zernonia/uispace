@@ -2,7 +2,7 @@
 // Generated from registry/aurora/aurora.spec.mjs: edit the spec, then run `pnpm generate`.
 // A WebGL background of slow, folded colour curtains that lean toward the pointer. Content sits on top.
 import { useEffect, useRef, useState, type ReactNode } from 'react'
-import { createAurora } from '@uiverse/scenes/aurora'
+import { createAurora } from '@uispace/scenes/aurora'
 
 export interface AuroraProps {
   colors?: string[]

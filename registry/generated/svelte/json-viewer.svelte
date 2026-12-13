@@ -2,7 +2,7 @@
   // Generated from registry/json-viewer/json-viewer.spec.mjs: edit the spec, then run `pnpm generate`.
   // A JSON tree whose objects and arrays fold and unfold with a turning caret, values coloured by type and folded nodes previewing their size.
   import { onMount, untrack } from 'svelte'
-  import { createJsonViewer } from '@uiverse/core/json-viewer'
+  import { createJsonViewer } from '@uispace/core/json-viewer'
 
   let { data, expand, label }: {
     data: unknown

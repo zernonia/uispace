@@ -4,7 +4,7 @@ export default defineComponent({
   name: 'Agenda',
   slug: 'agenda',
   description: 'A day agenda: events placed on an hour grid by their times, a line for now, and the chosen event lifted with its details.',
-  controller: { create: 'createAgenda', from: '@uiverse/core/agenda', types: ['AgendaEvent'] },
+  controller: { create: 'createAgenda', from: '@uispace/core/agenda', types: ['AgendaEvent'] },
   props: [
     { name: 'events', type: 'AgendaEvent[]', sync: 'setEvents' },
     { name: 'day', type: 'string', sync: 'setDay', optional: true },

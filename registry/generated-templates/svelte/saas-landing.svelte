@@ -1,20 +1,20 @@
 <script lang="ts">
   // SaaS landing page: Tally, invoicing for small studios: a hero with the real app in it, features whose screens slide in, a bento of live product moments, reviews, pricing and FAQ, framed by hairline layout guides.
-  import BannerAnnouncement from './components/uiverse/banner-announcement.svelte'
-  import Navbar from './components/uiverse/navbar.svelte'
-  import HeroProduct from './components/uiverse/hero-product.svelte'
-  import LogosMarquee from './components/uiverse/logos-marquee.svelte'
-  import FeaturesShowcase from './components/uiverse/features-showcase.svelte'
-  import BentoProduct from './components/uiverse/bento-product.svelte'
-  import TestimonialsGrid from './components/uiverse/testimonials-grid.svelte'
-  import PricingToggle from './components/uiverse/pricing-toggle.svelte'
-  import FaqSplit from './components/uiverse/faq-split.svelte'
-  import CtaBanner from './components/uiverse/cta-banner.svelte'
-  import FooterColumns from './components/uiverse/footer-columns.svelte'
+  import BannerAnnouncement from './components/uispace/banner-announcement.svelte'
+  import Navbar from './components/uispace/navbar.svelte'
+  import HeroProduct from './components/uispace/hero-product.svelte'
+  import LogosMarquee from './components/uispace/logos-marquee.svelte'
+  import FeaturesShowcase from './components/uispace/features-showcase.svelte'
+  import BentoProduct from './components/uispace/bento-product.svelte'
+  import TestimonialsGrid from './components/uispace/testimonials-grid.svelte'
+  import PricingToggle from './components/uispace/pricing-toggle.svelte'
+  import FaqSplit from './components/uispace/faq-split.svelte'
+  import CtaBanner from './components/uispace/cta-banner.svelte'
+  import FooterColumns from './components/uispace/footer-columns.svelte'
   import { app, bento, faqs, footer, nav, plans, reviews, showcase, studios, themeStyle } from './content'
 </script>
 
-<main data-template="saas-landing" data-uv-scheme="light" data-template-look="guides" style={themeStyle}>
+<main data-template="saas-landing" data-us-scheme="light" data-template-look="guides" style={themeStyle}>
   <div data-slot="template-section"><BannerAnnouncement tag={'New'} text={'Bank matching now handles split payments.'} link={'Read how'} /></div>
   <div data-slot="template-section"><Navbar brand={'Tally'} links={nav} value={'product'} cta={'Start free'} /></div>
   <div data-slot="template-section"><HeroProduct badge={'Invoices now chase themselves'} title={'Get paid before the coffee gets cold'} highlight={'coffee gets cold'} subtitle={'Tally sends the invoice, nudges the client on day three and matches the payment when it lands, so the studio can get back to the work.'} primary={'Start a free month'} secondary={'See it in 90 seconds'} note={'No card needed. Leave by deleting your account.'} app={app} /></div>

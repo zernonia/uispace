@@ -8,7 +8,7 @@ export default defineComponent({
   slug: 'ai-chat',
   block: 'AI',
   description: 'An assistant chat: send a message and it answers after a moment of typing, with its sources listed beside the conversation.',
-  controller: { create: 'createAiChat', from: '@uiverse/core/blocks/ai-chat', types: ['ChatMessage', 'Source'] },
+  controller: { create: 'createAiChat', from: '@uispace/core/blocks/ai-chat', types: ['ChatMessage', 'Source'] },
   props: [
     { name: 'heading', type: 'string', sync: 'setHeading', optional: true },
     { name: 'subheading', type: 'string', sync: 'setSubheading', optional: true },

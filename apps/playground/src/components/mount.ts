@@ -10,7 +10,7 @@ export type Mounter = (el: HTMLElement, mod: Record<string, any>) => () => void
 export const FRAMEWORKS = ['react', 'vue', 'svelte', 'solid', 'angular', 'web'] as const
 export type Framework = (typeof FRAMEWORKS)[number]
 
-// uiverse's own components (demos written by scripts/generate-demos.mjs); Pro ones are marked.
+// uispace's own components (demos written by scripts/generate-demos.mjs); Pro ones are marked.
 export const PRO: string[] = registry.pro
 export const ANIMATED: string[] = [...registry.pro, ...registry.open, ...((registry as { templates?: string[] }).templates ?? [])]
 export const PRIMITIVES: string[] = names
@@ -90,7 +90,7 @@ export async function mounter(fw: Framework): Promise<Mounter> {
 
 export const EXT: Record<Framework, string> = { react: 'tsx', vue: 'vue', svelte: 'svelte', solid: 'tsx', angular: 'ts', web: 'ts' }
 
-/** The loader for one example (a uiverse component's demo, or a UI SDK primitive's example). */
+/** The loader for one example (a uispace component's demo, or a UI SDK primitive's example). */
 export function loader(fw: Framework, name: string) {
   return ANIMATED.includes(name.split("--")[0]) ? animated[fw][`../animated/${fw}/${name}.${EXT[fw]}`] : modules[fw][`./${fw}/${name}.${EXT[fw]}`]
 }

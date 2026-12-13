@@ -3,10 +3,10 @@
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { createHoverPreview, type PreviewItem } from '@uiverse/core/hover-preview'
+import { createHoverPreview, type PreviewItem } from '@uispace/core/hover-preview'
 
 @Component({
-  selector: 'uv-hover-preview',
+  selector: 'us-hover-preview',
   imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `

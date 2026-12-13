@@ -2,7 +2,7 @@
 // Generated from registry/api-key/api-key.spec.mjs: edit the spec, then run `pnpm generate`.
 // An API key field: masked until revealed, copied with a tick, and rolled into a new key whose characters scramble into place.
 import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
-import { createApiKey } from '@uiverse/core/api-key'
+import { createApiKey } from '@uispace/core/api-key'
 
 const props = defineProps<{ value: string; name?: string; created?: string; keyPrefix?: string }>()
 const emit = defineEmits<{ rotate: [event: { value: string }]; copy: [event: { value: string }] }>()

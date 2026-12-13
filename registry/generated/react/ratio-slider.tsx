@@ -2,7 +2,7 @@
 // Generated from registry/ratio-slider/ratio-slider.spec.mjs: edit the spec, then run `pnpm generate`.
 // One bar split in two: drag the divider, press the bar or use the arrow keys to set the ratio; labels step off the bar when their side gets narrow.
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
-import { createRatioSlider } from '@uiverse/core/ratio-slider'
+import { createRatioSlider } from '@uispace/core/ratio-slider'
 
 export interface RatioSliderProps {
   value?: number

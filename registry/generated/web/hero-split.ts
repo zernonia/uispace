@@ -1,8 +1,8 @@
 // Generated from registry/hero-split/hero-split.spec.mjs: edit the spec, then run `pnpm generate`.
 // A split hero: copy, a checklist and a call to action on one side; a stack of interface cards on the other that leans toward the pointer.
-// <uv-hero-split>: set `title`, `subtitle`, `points`, `cta` as properties, listen for "action" (the event's detail).
-import { createHeroSplit } from '@uiverse/core/blocks/hero-split'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-hero-split>: set `title`, `subtitle`, `points`, `cta` as properties, listen for "action" (the event's detail).
+import { createHeroSplit } from '@uispace/core/blocks/hero-split'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 
 export class HeroSplitElement extends HTMLElement {
 
@@ -155,6 +155,6 @@ export class HeroSplitElement extends HTMLElement {
   }
 }
 
-export function defineHeroSplit(tag = 'uv-hero-split') {
+export function defineHeroSplit(tag = 'us-hero-split') {
   if (!customElements.get(tag)) customElements.define(tag, HeroSplitElement)
 }

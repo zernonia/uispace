@@ -2,7 +2,7 @@
 // Generated from registry/shine-border/shine-border.spec.mjs: edit the spec, then run `pnpm generate`.
 // A light that runs around the border of whatever is inside.
 import { useEffect, useRef, useState, type ReactNode } from 'react'
-import { createShineBorder } from '@uiverse/core/shine-border'
+import { createShineBorder } from '@uispace/core/shine-border'
 
 export interface ShineBorderProps {
 

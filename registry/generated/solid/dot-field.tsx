@@ -2,7 +2,7 @@
 // A WebGL grid of dots that swells around the pointer; a click sends a ripple rolling across it.
 import { createEffect, createSignal, onSettled } from 'solid-js'
 import type { JSX } from '@solidjs/web'
-import { createDotField } from '@uiverse/scenes/dot-field'
+import { createDotField } from '@uispace/scenes/dot-field'
 
 export interface DotFieldProps {
   color?: string

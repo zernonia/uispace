@@ -4,7 +4,7 @@ export default defineComponent({
   name: 'SandDunes',
   slug: 'sand-dunes',
   description: 'Rolling dunes at golden hour with sand streaming off the crests as the camera glides over them; the pointer steers and holding lifts the wind.',
-  controller: { create: 'createSandDunes', from: '@uiverse/scenes/sand-dunes', types: [] },
+  controller: { create: 'createSandDunes', from: '@uispace/scenes/sand-dunes', types: [] },
   props: [
     // Up to three CSS colours; default the theme's primary and two partners.
     { name: 'colors', type: 'string[]', sync: 'setColors', optional: true },

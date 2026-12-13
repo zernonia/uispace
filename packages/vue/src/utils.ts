@@ -1,7 +1,7 @@
-// Vue composables for @uiverse/core/utils: a shallowRef that starts at the source's
+// Vue composables for @uispace/core/utils: a shallowRef that starts at the source's
 // `initialState`, follows it from mount, and lets go when the scope is disposed. No behaviour here.
 import { getCurrentInstance, getCurrentScope, onMounted, onScopeDispose, shallowRef, toValue, watch, type MaybeRefOrGetter, type Ref } from 'vue'
-import * as u from '@uiverse/core/utils'
+import * as u from '@uispace/core/utils'
 
 /** An element, a template ref holding one, or a getter. A component ref is read through its `$el`. */
 export type ElementTarget<E extends Element = Element> = MaybeRefOrGetter<E | { $el: E } | null | undefined>
@@ -109,4 +109,4 @@ export function useFocusTrap(target: ElementTarget<HTMLElement>, options: Omit<u
   return { state: useSource(src), activate: src.activate, deactivate: src.deactivate }
 }
 
-export { formatCombo, formatTimeAgo, BREAKPOINTS } from '@uiverse/core/utils'
+export { formatCombo, formatTimeAgo, BREAKPOINTS } from '@uispace/core/utils'

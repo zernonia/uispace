@@ -4,7 +4,7 @@ export default defineComponent({
   name: 'TiltCard',
   slug: 'tilt-card',
   description: 'A card that turns toward the pointer in 3D, with glare where the light catches it.',
-  controller: { create: 'createTiltCard', from: '@uiverse/core/tilt-card', types: [] },
+  controller: { create: 'createTiltCard', from: '@uispace/core/tilt-card', types: [] },
   // Largest tilt in degrees. Default 10.
   props: [{ name: 'max', type: 'number', sync: 'setMax', optional: true }],
   events: [],
@@ -16,5 +16,5 @@ export default defineComponent({
       el('span', { 'data-slot': 'tilt-card-glare', 'aria-hidden': 'true' }),
     ]),
   ]),
-  demo: { content: '<div class="tilt-demo"><small>Membership</small><strong>uiverse Team</strong><span>•••• 2027</span></div>' },
+  demo: { content: '<div class="tilt-demo"><small>Membership</small><strong>uispace Team</strong><span>•••• 2027</span></div>' },
 })

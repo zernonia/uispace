@@ -4,7 +4,7 @@ export default defineComponent({
   name: 'PillTabs',
   slug: 'pill-tabs',
   description: 'Tabs with a raised pill that springs to the chosen one, and a faint pill that follows the pointer.',
-  controller: { create: 'createPillTabs', from: '@uiverse/core/pill-tabs', types: ['PillTab'] },
+  controller: { create: 'createPillTabs', from: '@uispace/core/pill-tabs', types: ['PillTab'] },
   props: [
     { name: 'items', type: 'PillTab[]', sync: 'setItems' },
     { name: 'value', type: 'string', sync: 'setValue', optional: true },

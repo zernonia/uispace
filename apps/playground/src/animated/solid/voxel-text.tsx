@@ -3,6 +3,6 @@ import { VoxelText } from '@registry-pro/solid/voxel-text'
 
 export function Example() {
   return (
-    <VoxelText text={'uiverse'} />
+    <VoxelText text={'uispace'} />
   )
 }

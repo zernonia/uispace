@@ -6,7 +6,7 @@ import { selectOptions } from '../items'
 export function mount(root: HTMLElement) {
   defineNativeSelect()
 
-  const el = document.createElement('uv-native-select') as NativeSelectElement
+  const el = document.createElement('us-native-select') as NativeSelectElement
   const apply = () => {
     el.options = selectOptions
     el.value = 'vue'

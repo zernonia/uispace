@@ -6,7 +6,7 @@ import { RingedPlanet } from '@registry-pro/angular/ringed-planet'
   selector: 'demo-ringed-planet--slow',
   imports: [RingedPlanet],
   template: `
-    <uv-ringed-planet [speed]="0.3"><strong class="pro-label">Tilt the rings</strong></uv-ringed-planet>
+    <us-ringed-planet [speed]="0.3"><strong class="pro-label">Tilt the rings</strong></us-ringed-planet>
   `,
 })
 export class Example {

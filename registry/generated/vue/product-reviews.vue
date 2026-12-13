@@ -2,7 +2,7 @@
 // Generated from registry/product-reviews/product-reviews.spec.mjs: edit the spec, then run `pnpm generate`.
 // Product reviews: the rating summary (pick a row of stars to filter) beside the reviews.
 import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
-import { createProductReviews, type ReviewItem } from '@uiverse/core/blocks/product-reviews'
+import { createProductReviews, type ReviewItem } from '@uispace/core/blocks/product-reviews'
 import RatingSummary from './rating-summary.vue'
 
 const props = defineProps<{ heading?: string; subheading?: string; reviews: ReviewItem[] }>()

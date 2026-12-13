@@ -1,8 +1,8 @@
 // Generated from registry/pro/gel-button/gel-button.spec.mjs: edit the spec, then run `pnpm generate`.
 // A glossy pill of coloured gel with light swirling inside, swelling toward the pointer and squashing when pressed.
-// <uv-gel-button>: set `colors`, `speed` as properties, listen for  (the event's detail); children fill the content.
-import { createGelButton } from '@uiverse/pro/gel-button'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-gel-button>: set `colors`, `speed` as properties, listen for  (the event's detail); children fill the content.
+import { createGelButton } from '@uispace/pro/gel-button'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 
 export class GelButtonElement extends HTMLElement {
 
@@ -73,6 +73,6 @@ export class GelButtonElement extends HTMLElement {
   }
 }
 
-export function defineGelButton(tag = 'uv-gel-button') {
+export function defineGelButton(tag = 'us-gel-button') {
   if (!customElements.get(tag)) customElements.define(tag, GelButtonElement)
 }

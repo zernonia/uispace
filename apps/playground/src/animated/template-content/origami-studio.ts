@@ -1,8 +1,8 @@
 // Generated from registry/templates.mjs and registry/template-content: edit those, then run `pnpm generate`.
 // Fold: paper, kits and lessons for origami. Replace the kits, the tutorials and the prices.
-import type { ShopItem } from '@uiverse/core/blocks/product-grid'
-import type { Resource } from '@uiverse/core/blocks/resource-library'
-import type { FooterColumn } from '@uiverse/core/blocks/footer-newsletter'
+import type { ShopItem } from '@uispace/core/blocks/product-grid'
+import type { Resource } from '@uispace/core/blocks/resource-library'
+import type { FooterColumn } from '@uispace/core/blocks/footer-newsletter'
 // Photos are from Unsplash (images.unsplash.com); swap in your own.
 const photo = (id: string, w: number, h: number) => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}&h=${h}&q=75`
 
@@ -52,9 +52,9 @@ export const theme: Record<string, string> = {
   "--ui-primary-foreground": "light-dark(oklch(0.99 0.01 10), oklch(0.2 0.05 10))",
   "--ui-ring": "light-dark(oklch(0.52 0.153 10 / 0.24), oklch(0.8 0.153 10 / 0.3))",
   "--ui-ring-border": "light-dark(oklch(0.52 0.153 10 / 0.7), oklch(0.8 0.153 10 / 0.8))",
-  "--uv-chart-1": "var(--ui-primary)",
-  "--uv-focus": "var(--ui-primary)",
+  "--us-chart-1": "var(--ui-primary)",
+  "--us-focus": "var(--ui-primary)",
   "--ui-radius": "4px",
   "--ui-font-sans": "\"Newsreader\", \"Iowan Old Style\", \"Palatino Linotype\", Charter, Georgia, serif"
 }
-export const themeStyle = "--ui-primary: light-dark(oklch(0.52 0.153 10), oklch(0.8 0.153 10)); --ui-primary-foreground: light-dark(oklch(0.99 0.01 10), oklch(0.2 0.05 10)); --ui-ring: light-dark(oklch(0.52 0.153 10 / 0.24), oklch(0.8 0.153 10 / 0.3)); --ui-ring-border: light-dark(oklch(0.52 0.153 10 / 0.7), oklch(0.8 0.153 10 / 0.8)); --uv-chart-1: var(--ui-primary); --uv-focus: var(--ui-primary); --ui-radius: 4px; --ui-font-sans: \"Newsreader\", \"Iowan Old Style\", \"Palatino Linotype\", Charter, Georgia, serif"
+export const themeStyle = "--ui-primary: light-dark(oklch(0.52 0.153 10), oklch(0.8 0.153 10)); --ui-primary-foreground: light-dark(oklch(0.99 0.01 10), oklch(0.2 0.05 10)); --ui-ring: light-dark(oklch(0.52 0.153 10 / 0.24), oklch(0.8 0.153 10 / 0.3)); --ui-ring-border: light-dark(oklch(0.52 0.153 10 / 0.7), oklch(0.8 0.153 10 / 0.8)); --us-chart-1: var(--ui-primary); --us-focus: var(--ui-primary); --ui-radius: 4px; --ui-font-sans: \"Newsreader\", \"Iowan Old Style\", \"Palatino Linotype\", Charter, Georgia, serif"

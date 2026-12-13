@@ -5,7 +5,7 @@ export default defineComponent({
   slug: 'features-bento',
   block: 'Features',
   description: 'A bento grid of feature tiles in different sizes that rise in one after another as the section comes into view.',
-  controller: { create: 'createFeaturesBento', from: '@uiverse/core/blocks/features-bento', types: ['BentoTile'] },
+  controller: { create: 'createFeaturesBento', from: '@uispace/core/blocks/features-bento', types: ['BentoTile'] },
   props: [
     { name: 'title', type: 'string', sync: 'setTitle' },
     { name: 'subtitle', type: 'string', sync: 'setSubtitle', optional: true },

@@ -5,7 +5,7 @@ import { log } from '../../components/web/log'
 export function mount(root: HTMLElement) {
   defineMiniCalendar()
 
-  const el = document.createElement('uv-mini-calendar') as MiniCalendarElement
+  const el = document.createElement('us-mini-calendar') as MiniCalendarElement
   const apply = () => {
     // no props
   }

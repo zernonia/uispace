@@ -2,7 +2,7 @@
 // Generated from registry/product-card/product-card.spec.mjs: edit the spec, then run `pnpm generate`.
 // A product card: choosing a colour slides the picture to it, sizes are chips, the heart pops when saved, and Add to cart turns into a tick.
 import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
-import { createProductCard, type ProductColor } from '@uiverse/core/product-card'
+import { createProductCard, type ProductColor } from '@uispace/core/product-card'
 
 const props = defineProps<{ name: string; price: number; compareAt?: number; currency?: string; colors: ProductColor[]; sizes?: string[]; rating?: number; reviews?: number; badge?: string }>()
 const emit = defineEmits<{ add: [event: { color: string; size: string }] }>()

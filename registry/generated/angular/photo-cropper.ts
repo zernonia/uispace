@@ -3,10 +3,10 @@
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { createPhotoCropper, type CropArea, type CropAspect } from '@uiverse/core/photo-cropper'
+import { createPhotoCropper, type CropArea, type CropAspect } from '@uispace/core/photo-cropper'
 
 @Component({
-  selector: 'uv-photo-cropper',
+  selector: 'us-photo-cropper',
   imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `

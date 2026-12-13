@@ -1,8 +1,8 @@
 // Generated from registry/dashboard-traffic/dashboard-traffic.spec.mjs: edit the spec, then run `pnpm generate`.
 // A traffic panel: visitors by day as stacked columns, beside a ranked list with tabs for pages, sources and countries whose bars ease to each list.
-// <uv-dashboard-traffic>: set `heading`, `subtitle`, `series`, `days`, `lists` as properties, listen for  (the event's detail).
-import { createDashboardTraffic, type TrafficList, type ChartSeries, type ChartRow } from '@uiverse/core/blocks/dashboard-traffic'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-dashboard-traffic>: set `heading`, `subtitle`, `series`, `days`, `lists` as properties, listen for  (the event's detail).
+import { createDashboardTraffic, type TrafficList, type ChartSeries, type ChartRow } from '@uispace/core/blocks/dashboard-traffic'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 import { defineColumnChart } from './column-chart'
 import { defineBarList } from './bar-list'
 
@@ -92,7 +92,7 @@ export class DashboardTrafficElement extends HTMLElement {
     n4.append(n7)
     n3.append(n4)
     n2.append(n3)
-    const n12 = document.createElement('uv-column-chart') as any
+    const n12 = document.createElement('us-column-chart') as any
     n2.append(n12)
     n1.append(n2)
     const n13 = document.createElement('div')
@@ -125,7 +125,7 @@ export class DashboardTrafficElement extends HTMLElement {
     const n18 = document.createElement('div')
     n18.setAttribute('data-slot', "dashboard-tab-panel")
     n18.setAttribute('role', "tabpanel")
-    const n19 = document.createElement('uv-bar-list') as any
+    const n19 = document.createElement('us-bar-list') as any
     n18.append(n19)
     n13.append(n18)
     n1.append(n13)
@@ -158,6 +158,6 @@ export class DashboardTrafficElement extends HTMLElement {
   }
 }
 
-export function defineDashboardTraffic(tag = 'uv-dashboard-traffic') {
+export function defineDashboardTraffic(tag = 'us-dashboard-traffic') {
   if (!customElements.get(tag)) customElements.define(tag, DashboardTrafficElement)
 }

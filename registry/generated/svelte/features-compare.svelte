@@ -2,7 +2,7 @@
   // Generated from registry/features-compare/features-compare.spec.mjs: edit the spec, then run `pnpm generate`.
   // You against the usual way: a two-column comparison whose ticks and crosses land row by row, with a switch for only the rows that differ.
   import { onMount, untrack } from 'svelte'
-  import { createFeaturesCompare, type CompareRow } from '@uiverse/core/blocks/features-compare'
+  import { createFeaturesCompare, type CompareRow } from '@uispace/core/blocks/features-compare'
 
   let { heading, subheading, us, them, rows }: {
     heading: string

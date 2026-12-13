@@ -2,7 +2,7 @@
   // Generated from registry/clipboard/clipboard.spec.mjs: edit the spec, then run `pnpm generate`.
   // A value (a command, a key, a link) with a copy button whose icon morphs into a check.
   import { onMount, untrack } from 'svelte'
-  import { createClipboard } from '@uiverse/core/clipboard'
+  import { createClipboard } from '@uispace/core/clipboard'
 
   let { value, oncopied }: {
     value: string

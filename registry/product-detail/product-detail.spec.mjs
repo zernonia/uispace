@@ -5,7 +5,7 @@ export default defineComponent({
   slug: 'product-detail',
   block: 'Commerce',
   description: 'A product page: thumbnails slide the gallery, colours retint it, sizes are required, and Add to bag sends a dot flying to the bag count.',
-  controller: { create: 'createProductDetail', from: '@uiverse/core/blocks/product-detail', types: ['ProductInfo', 'ProductShade'] },
+  controller: { create: 'createProductDetail', from: '@uispace/core/blocks/product-detail', types: ['ProductInfo', 'ProductShade'] },
   props: [
     { name: 'name', type: 'string', sync: 'setName' },
     { name: 'price', type: 'number', sync: 'setPrice' },

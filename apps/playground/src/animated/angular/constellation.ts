@@ -6,7 +6,7 @@ import { Constellation } from '@registry/angular/constellation'
   selector: 'demo-constellation',
   imports: [Constellation],
   template: `
-    <uv-constellation><strong class="scene-label">Connect the stars</strong></uv-constellation>
+    <us-constellation><strong class="scene-label">Connect the stars</strong></us-constellation>
   `,
 })
 export class Example {

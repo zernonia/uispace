@@ -2,7 +2,7 @@
 // Generated from registry/podcast-player/podcast-player.spec.mjs: edit the spec, then run `pnpm generate`.
 // A podcast player: the episode playing with its art and player, and the episodes to pick from.
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
-import { createPodcastPlayer, type PlayerEpisode } from '@uiverse/core/blocks/podcast-player'
+import { createPodcastPlayer, type PlayerEpisode } from '@uispace/core/blocks/podcast-player'
 import { AudioPlayer } from './audio-player'
 
 export interface PodcastPlayerProps {

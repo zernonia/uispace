@@ -21,24 +21,24 @@ import { bento, faqs, footer, labs, menus, plans, platforms, steps, versus, voic
   imports: [NavbarMega, HeroWaitlist, LogosMarquee, FeaturesScroll, FeaturesBento, FeaturesCompare, TestimonialsMarquee, PricingToggle, FaqSearch, CtaDownload, FooterNewsletter, Galaxy, Nebula],
   template: `
     <div data-slot="template-page">
-      <main data-template="ai-agent" data-uv-scheme="dark" [attr.style]="themeStyle">
-        <div data-slot="template-section"><uv-navbar-mega [brand]="'Lumen'" [menus]="menus" [links]="['Pricing', 'Research']" [cta]="'Try Lumen'"></uv-navbar-mega></div>
+      <main data-template="ai-agent" data-us-scheme="dark" [attr.style]="themeStyle">
+        <div data-slot="template-section"><us-navbar-mega [brand]="'Lumen'" [menus]="menus" [links]="['Pricing', 'Research']" [cta]="'Try Lumen'"></us-navbar-mega></div>
         <div data-slot="template-section" data-backdrop="galaxy">
-          <uv-galaxy [speed]="0.5"></uv-galaxy>
-          <uv-hero-waitlist [heading]="'Research that cites its sources'" [subheading]="'Ask a real question. Lumen reads four hundred papers, filings and pages, argues with itself, and hands you two pages where every sentence links to its source.'" [badge]="'Lumen 2 is in private beta'" [count]="18412" [avatars]="['HI', 'AO', 'JH', 'LF', 'MC']" [button]="'Join the beta'"></uv-hero-waitlist>
+          <us-galaxy [speed]="0.5"></us-galaxy>
+          <us-hero-waitlist [heading]="'Research that cites its sources'" [subheading]="'Ask a real question. Lumen reads four hundred papers, filings and pages, argues with itself, and hands you two pages where every sentence links to its source.'" [badge]="'Lumen 2 is in private beta'" [count]="18412" [avatars]="['HI', 'AO', 'JH', 'LF', 'MC']" [button]="'Join the beta'"></us-hero-waitlist>
         </div>
-        <div data-slot="template-section"><uv-logos-marquee [heading]="'Used by research teams at'" [logos]="labs"></uv-logos-marquee></div>
-        <div data-slot="template-section"><uv-features-scroll [heading]="'From question to cited brief'" [subheading]="'Scroll through what happens in the nine minutes after you hit enter.'" [items]="steps"></uv-features-scroll></div>
-        <div data-slot="template-section"><uv-features-bento [title]="'Built for people who check'" [subtitle]="'The numbers our users quote back to us.'" [items]="bento"></uv-features-bento></div>
-        <div data-slot="template-section"><uv-features-compare [heading]="'Not another chatbot'" [subheading]="'What changes when an AI has to show its work.'" [us]="'Lumen'" [them]="'Chat assistants'" [rows]="versus"></uv-features-compare></div>
-        <div data-slot="template-section"><uv-testimonials-marquee [title]="'People who click the citations'" [items]="voices"></uv-testimonials-marquee></div>
-        <div data-slot="template-section"><uv-pricing-toggle [title]="'Start free, research forever'" [subtitle]="'Five reports a month on us. Upgrade when Lumen becomes part of the job.'" [plans]="plans"></uv-pricing-toggle></div>
-        <div data-slot="template-section"><uv-faq-search [title]="'Before you ask Lumen'" [subtitle]="'Ask us these first.'" [items]="faqs"></uv-faq-search></div>
+        <div data-slot="template-section"><us-logos-marquee [heading]="'Used by research teams at'" [logos]="labs"></us-logos-marquee></div>
+        <div data-slot="template-section"><us-features-scroll [heading]="'From question to cited brief'" [subheading]="'Scroll through what happens in the nine minutes after you hit enter.'" [items]="steps"></us-features-scroll></div>
+        <div data-slot="template-section"><us-features-bento [title]="'Built for people who check'" [subtitle]="'The numbers our users quote back to us.'" [items]="bento"></us-features-bento></div>
+        <div data-slot="template-section"><us-features-compare [heading]="'Not another chatbot'" [subheading]="'What changes when an AI has to show its work.'" [us]="'Lumen'" [them]="'Chat assistants'" [rows]="versus"></us-features-compare></div>
+        <div data-slot="template-section"><us-testimonials-marquee [title]="'People who click the citations'" [items]="voices"></us-testimonials-marquee></div>
+        <div data-slot="template-section"><us-pricing-toggle [title]="'Start free, research forever'" [subtitle]="'Five reports a month on us. Upgrade when Lumen becomes part of the job.'" [plans]="plans"></us-pricing-toggle></div>
+        <div data-slot="template-section"><us-faq-search [title]="'Before you ask Lumen'" [subtitle]="'Ask us these first.'" [items]="faqs"></us-faq-search></div>
         <div data-slot="template-section" data-backdrop="nebula">
-          <uv-nebula></uv-nebula>
-          <uv-cta-download [heading]="'Lumen on your desktop'" [subheading]="'Run it on files that never leave your laptop: contracts, lab notebooks, board packs.'" [app]="'Lumen'" [version]="'2.0 beta'" [platforms]="platforms"></uv-cta-download>
+          <us-nebula></us-nebula>
+          <us-cta-download [heading]="'Lumen on your desktop'" [subheading]="'Run it on files that never leave your laptop: contracts, lab notebooks, board packs.'" [app]="'Lumen'" [version]="'2.0 beta'" [platforms]="platforms"></us-cta-download>
         </div>
-        <div data-slot="template-section"><uv-footer-newsletter [brand]="'Lumen'" [tagline]="'Research that cites its sources.'" [columns]="footer" [note]="'Made in Edinburgh'"></uv-footer-newsletter></div>
+        <div data-slot="template-section"><us-footer-newsletter [brand]="'Lumen'" [tagline]="'Research that cites its sources.'" [columns]="footer" [note]="'Made in Edinburgh'"></us-footer-newsletter></div>
       </main>
     </div>
   `,

@@ -3,10 +3,10 @@
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { createOnboardingChecklist, type OnboardingTask } from '@uiverse/core/onboarding-checklist'
+import { createOnboardingChecklist, type OnboardingTask } from '@uispace/core/onboarding-checklist'
 
 @Component({
-  selector: 'uv-onboarding-checklist',
+  selector: 'us-onboarding-checklist',
   imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `

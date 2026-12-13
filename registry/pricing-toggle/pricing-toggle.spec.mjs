@@ -5,7 +5,7 @@ export default defineComponent({
   slug: 'pricing-toggle',
   block: 'Pricing',
   description: 'Pricing plans with a monthly / yearly switch: the pill slides, prices count to their new amounts and the featured plan stands forward.',
-  controller: { create: 'createPricingToggle', from: '@uiverse/core/blocks/pricing-toggle', types: ['Plan'] },
+  controller: { create: 'createPricingToggle', from: '@uispace/core/blocks/pricing-toggle', types: ['Plan'] },
   props: [
     { name: 'title', type: 'string', sync: 'setTitle' },
     { name: 'subtitle', type: 'string', sync: 'setSubtitle', optional: true },

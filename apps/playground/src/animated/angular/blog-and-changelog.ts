@@ -13,12 +13,12 @@ import { footer, nav, posts, releases, themeStyle } from '../template-content/bl
   imports: [Navbar, BlogGrid, ChangelogTimeline, CtaEmail, FooterColumns],
   template: `
     <div data-slot="template-page">
-      <main data-template="blog-and-changelog" data-uv-scheme="dark" data-template-look="guides" [attr.style]="themeStyle">
-        <div data-slot="template-section"><uv-navbar [brand]="'Sidequest'" [links]="nav" [value]="'blog'" [cta]="'Open the editor'"></uv-navbar></div>
-        <div data-slot="template-section"><uv-blog-grid [title]="'Notes from the editor'" [subtitle]="'How we build Sidequest, and what our community builds with it.'" [posts]="posts"></uv-blog-grid></div>
-        <div data-slot="template-section"><uv-changelog-timeline [title]="'Changelog'" [subtitle]="'Every release since the rewrite. Subscribe below to get them by email.'" [items]="releases"></uv-changelog-timeline></div>
-        <div data-slot="template-section"><uv-cta-email [title]="'One email per release'" [subtitle]="'Patch notes and the best levels of the month. Nothing else.'" [placeholder]="'player@one.com'" [button]="'Subscribe'"></uv-cta-email></div>
-        <div data-slot="template-section"><uv-footer-columns [brand]="'Sidequest'" [tagline]="'A level editor for people who finish games.'" [columns]="footer" [legal]="'© 2026 Sidequest Games AB'"></uv-footer-columns></div>
+      <main data-template="blog-and-changelog" data-us-scheme="dark" data-template-look="guides" [attr.style]="themeStyle">
+        <div data-slot="template-section"><us-navbar [brand]="'Sidequest'" [links]="nav" [value]="'blog'" [cta]="'Open the editor'"></us-navbar></div>
+        <div data-slot="template-section"><us-blog-grid [title]="'Notes from the editor'" [subtitle]="'How we build Sidequest, and what our community builds with it.'" [posts]="posts"></us-blog-grid></div>
+        <div data-slot="template-section"><us-changelog-timeline [title]="'Changelog'" [subtitle]="'Every release since the rewrite. Subscribe below to get them by email.'" [items]="releases"></us-changelog-timeline></div>
+        <div data-slot="template-section"><us-cta-email [title]="'One email per release'" [subtitle]="'Patch notes and the best levels of the month. Nothing else.'" [placeholder]="'player@one.com'" [button]="'Subscribe'"></us-cta-email></div>
+        <div data-slot="template-section"><us-footer-columns [brand]="'Sidequest'" [tagline]="'A level editor for people who finish games.'" [columns]="footer" [legal]="'© 2026 Sidequest Games AB'"></us-footer-columns></div>
       </main>
     </div>
   `,

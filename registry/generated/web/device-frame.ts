@@ -1,8 +1,8 @@
 // Generated from registry/device-frame/device-frame.spec.mjs: edit the spec, then run `pnpm generate`.
 // An iPhone, an Android phone or a browser window around whatever you put inside, for screenshots and live demos.
-// <uv-device-frame>: set `device`, `url` as properties, listen for  (the event's detail); children fill the content.
-import { createDeviceFrame, type Device } from '@uiverse/core/device-frame'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-device-frame>: set `device`, `url` as properties, listen for  (the event's detail); children fill the content.
+import { createDeviceFrame, type Device } from '@uispace/core/device-frame'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 
 export class DeviceFrameElement extends HTMLElement {
 
@@ -95,6 +95,6 @@ export class DeviceFrameElement extends HTMLElement {
   }
 }
 
-export function defineDeviceFrame(tag = 'uv-device-frame') {
+export function defineDeviceFrame(tag = 'us-device-frame') {
   if (!customElements.get(tag)) customElements.define(tag, DeviceFrameElement)
 }

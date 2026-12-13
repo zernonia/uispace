@@ -6,7 +6,7 @@ import { limelightItems } from '../items'
 export function mount(root: HTMLElement) {
   defineLimelightNav()
 
-  const el = document.createElement('uv-limelight-nav') as LimelightNavElement
+  const el = document.createElement('us-limelight-nav') as LimelightNavElement
   const apply = () => {
     el.items = limelightItems
     el.value = 'likes'

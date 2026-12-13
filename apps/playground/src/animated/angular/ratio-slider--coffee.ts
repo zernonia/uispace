@@ -7,7 +7,7 @@ import { useLog } from '../../components/angular/log'
   selector: 'demo-ratio-slider--coffee',
   imports: [RatioSlider],
   template: `
-    <uv-ratio-slider [value]="30" [leftLabel]="'Espresso'" [rightLabel]="'Milk'" [step]="5" [sound]="true" (change)="onChange($event)"></uv-ratio-slider>
+    <us-ratio-slider [value]="30" [leftLabel]="'Espresso'" [rightLabel]="'Milk'" [step]="5" [sound]="true" (change)="onChange($event)"></us-ratio-slider>
   `,
 })
 export class Example {

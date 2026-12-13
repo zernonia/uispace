@@ -1,5 +1,5 @@
 import { Component, ElementRef, inject, signal } from '@angular/core'
-import { injectMagicKeys, injectHotkey, injectElementSize, injectLocalStorage, injectSpring, injectMediaQuery, injectDark } from '@uiverse/angular'
+import { injectMagicKeys, injectHotkey, injectElementSize, injectLocalStorage, injectSpring, injectMediaQuery, injectDark } from '@uispace/angular'
 
 class Demo {
   round = Math.round

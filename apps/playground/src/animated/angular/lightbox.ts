@@ -5,7 +5,7 @@ import { photos } from '../items'
 
 @Component({
   imports: [Lightbox],
-  template: `<uv-lightbox [items]="photos" (openChange)="log(($event.open ? 'Opened ' : 'Closed ') + $event.item.title)" />`,
+  template: `<us-lightbox [items]="photos" (openChange)="log(($event.open ? 'Opened ' : 'Closed ') + $event.item.title)" />`,
 })
 export class Example {
   protected readonly photos = photos

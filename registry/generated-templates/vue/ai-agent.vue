@@ -1,23 +1,23 @@
 <script setup lang="ts">
 // AI research agent: Lumen, an AI that reads 400 sources and cites every sentence: a deep violet page on a drifting galaxy, a mega menu, a waitlist hero, the method told as you scroll, a bento, a comparison and a download on a nebula.
-import NavbarMega from './components/uiverse/navbar-mega.vue'
-import HeroWaitlist from './components/uiverse/hero-waitlist.vue'
-import LogosMarquee from './components/uiverse/logos-marquee.vue'
-import FeaturesScroll from './components/uiverse/features-scroll.vue'
-import FeaturesBento from './components/uiverse/features-bento.vue'
-import FeaturesCompare from './components/uiverse/features-compare.vue'
-import TestimonialsMarquee from './components/uiverse/testimonials-marquee.vue'
-import PricingToggle from './components/uiverse/pricing-toggle.vue'
-import FaqSearch from './components/uiverse/faq-search.vue'
-import CtaDownload from './components/uiverse/cta-download.vue'
-import FooterNewsletter from './components/uiverse/footer-newsletter.vue'
-import Galaxy from './components/uiverse/galaxy.vue'
-import Nebula from './components/uiverse/nebula.vue'
+import NavbarMega from './components/uispace/navbar-mega.vue'
+import HeroWaitlist from './components/uispace/hero-waitlist.vue'
+import LogosMarquee from './components/uispace/logos-marquee.vue'
+import FeaturesScroll from './components/uispace/features-scroll.vue'
+import FeaturesBento from './components/uispace/features-bento.vue'
+import FeaturesCompare from './components/uispace/features-compare.vue'
+import TestimonialsMarquee from './components/uispace/testimonials-marquee.vue'
+import PricingToggle from './components/uispace/pricing-toggle.vue'
+import FaqSearch from './components/uispace/faq-search.vue'
+import CtaDownload from './components/uispace/cta-download.vue'
+import FooterNewsletter from './components/uispace/footer-newsletter.vue'
+import Galaxy from './components/uispace/galaxy.vue'
+import Nebula from './components/uispace/nebula.vue'
 import { bento, faqs, footer, labs, menus, plans, platforms, steps, versus, voices, theme } from './content'
 </script>
 
 <template>
-  <main data-template="ai-agent" data-uv-scheme="dark" :style="theme">
+  <main data-template="ai-agent" data-us-scheme="dark" :style="theme">
     <div data-slot="template-section"><NavbarMega :brand="'Lumen'" :menus="menus" :links="['Pricing', 'Research']" :cta="'Try Lumen'" /></div>
     <div data-slot="template-section" data-backdrop="galaxy">
       <Galaxy :speed="0.5" />

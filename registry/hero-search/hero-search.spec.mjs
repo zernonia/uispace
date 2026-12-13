@@ -5,7 +5,7 @@ export default defineComponent({
   slug: 'hero-search',
   block: 'Hero',
   description: 'A search-first hero whose placeholder types out example searches until you focus it, with popular searches below that fill it in.',
-  controller: { create: 'createHeroSearch', from: '@uiverse/core/blocks/hero-search', types: [] },
+  controller: { create: 'createHeroSearch', from: '@uispace/core/blocks/hero-search', types: [] },
   props: [
     { name: 'heading', type: 'string', sync: 'setHeading' },
     { name: 'subheading', type: 'string', sync: 'setSubheading', optional: true },

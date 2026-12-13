@@ -2,7 +2,7 @@
 // Generated from registry/stat-card/stat-card.spec.mjs: edit the spec, then run `pnpm generate`.
 // A stat card: a figure, its change against the last period coloured by whether up is good, and a sparkline that draws itself in.
 import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
-import { createStatCard } from '@uiverse/core/stat-card'
+import { createStatCard } from '@uispace/core/stat-card'
 
 const props = defineProps<{ label: string; value: number; previous?: number; format?: 'number' | 'currency' | 'percent'; currency?: string; points?: number[]; better?: 'up' | 'down'; period?: string }>()
 

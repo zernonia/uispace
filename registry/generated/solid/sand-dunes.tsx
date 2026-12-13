@@ -2,7 +2,7 @@
 // Rolling dunes at golden hour with sand streaming off the crests as the camera glides over them; the pointer steers and holding lifts the wind.
 import { createEffect, createSignal, onSettled } from 'solid-js'
 import type { JSX } from '@solidjs/web'
-import { createSandDunes } from '@uiverse/scenes/sand-dunes'
+import { createSandDunes } from '@uispace/scenes/sand-dunes'
 
 export interface SandDunesProps {
   colors?: string[]

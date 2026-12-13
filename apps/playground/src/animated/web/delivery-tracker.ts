@@ -6,7 +6,7 @@ import { courierRoute, deliveryStops, deliveryOrder } from '../items'
 export function mount(root: HTMLElement) {
   defineDeliveryTracker()
 
-  const el = document.createElement('uv-delivery-tracker') as DeliveryTrackerElement
+  const el = document.createElement('us-delivery-tracker') as DeliveryTrackerElement
   const apply = () => {
     el.heading = 'Your order is on its way'
     el.subheading = 'Press play to follow the courier.'

@@ -2,7 +2,7 @@
   // Generated from registry/status/status.spec.mjs: edit the spec, then run `pnpm generate`.
   // A live dot and label for operational, degraded, down and maintenance states.
   import { onMount, untrack } from 'svelte'
-  import { createStatus, type StatusKind } from '@uiverse/core/status'
+  import { createStatus, type StatusKind } from '@uispace/core/status'
 
   let { status, label }: {
     status?: StatusKind

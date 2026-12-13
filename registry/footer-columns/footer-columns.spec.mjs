@@ -5,7 +5,7 @@ export default defineComponent({
   slug: 'footer-columns',
   block: 'Footer',
   description: 'A footer with the brand and a line about it, columns of links, and a bottom row with the legal line and social links.',
-  controller: { create: 'createFooterColumns', from: '@uiverse/core/blocks/footer-columns', types: ['FooterColumn'] },
+  controller: { create: 'createFooterColumns', from: '@uispace/core/blocks/footer-columns', types: ['FooterColumn'] },
   props: [
     { name: 'brand', type: 'string', sync: 'setBrand' },
     { name: 'tagline', type: 'string', sync: 'setTagline', optional: true },

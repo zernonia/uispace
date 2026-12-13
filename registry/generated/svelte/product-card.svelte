@@ -2,7 +2,7 @@
   // Generated from registry/product-card/product-card.spec.mjs: edit the spec, then run `pnpm generate`.
   // A product card: choosing a colour slides the picture to it, sizes are chips, the heart pops when saved, and Add to cart turns into a tick.
   import { onMount, untrack } from 'svelte'
-  import { createProductCard, type ProductColor } from '@uiverse/core/product-card'
+  import { createProductCard, type ProductColor } from '@uispace/core/product-card'
 
   let { name, price, compareAt, currency, colors, sizes, rating, reviews, badge, onadd }: {
     name: string

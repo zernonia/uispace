@@ -3,13 +3,13 @@
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { createDevExplorer, type FileNode } from '@uiverse/core/blocks/dev-explorer'
+import { createDevExplorer, type FileNode } from '@uispace/core/blocks/dev-explorer'
 import { FileTree } from './file-tree'
 import { Breadcrumb } from './breadcrumb'
 import { CodeBlock } from './code-block'
 
 @Component({
-  selector: 'uv-dev-explorer',
+  selector: 'us-dev-explorer',
   imports: [NgTemplateOutlet, FileTree, Breadcrumb, CodeBlock],
   host: { style: 'display: contents' },
   template: `
@@ -23,12 +23,12 @@ import { CodeBlock } from './code-block'
       <div data-slot="dev-explorer-grid">
         <article data-slot="block-panel" data-panel="files">
           <header data-slot="block-panel-head"><h3>Files</h3></header>
-          <uv-file-tree [items]="state().files" (select)="controller.select($event.id, $event.path)"></uv-file-tree>
+          <us-file-tree [items]="state().files" (select)="controller.select($event.id, $event.path)"></us-file-tree>
         </article>
         <article data-slot="block-panel" data-panel="code">
           <header data-slot="block-panel-head"><h3>{{ state().filename }}</h3></header>
-          <uv-breadcrumb [items]="state().crumbs"></uv-breadcrumb>
-          <uv-code-block [code]="state().code" [filename]="state().filename"></uv-code-block>
+          <us-breadcrumb [items]="state().crumbs"></us-breadcrumb>
+          <us-code-block [code]="state().code" [filename]="state().filename"></us-code-block>
         </article>
       </div>
     </section>

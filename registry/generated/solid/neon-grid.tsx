@@ -2,7 +2,7 @@
 // A glowing floor grid to the horizon; it lights up near the pointer and a click sends a ring across it.
 import { createEffect, createSignal, onSettled } from 'solid-js'
 import type { JSX } from '@solidjs/web'
-import { createNeonGrid } from '@uiverse/scenes/neon-grid'
+import { createNeonGrid } from '@uispace/scenes/neon-grid'
 
 export interface NeonGridProps {
   colors?: string[]

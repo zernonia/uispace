@@ -2,7 +2,7 @@
 // Generated from registry/brush-area-chart/brush-area-chart.spec.mjs: edit the spec, then run `pnpm generate`.
 // A long series with a brush: an overview underneath holds a window you drag, resize or draw to choose the range above, the y axis rescales to what is in view, and bands shade a forecast’s bounds.
 import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties } from 'react'
-import { createBrushAreaChart, type BrushSeries, type ChartRow } from '@uiverse/core/brush-area-chart'
+import { createBrushAreaChart, type BrushSeries, type ChartRow } from '@uispace/core/brush-area-chart'
 
 export interface BrushAreaChartProps {
   series: BrushSeries[]

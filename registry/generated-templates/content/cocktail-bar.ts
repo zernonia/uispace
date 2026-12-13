@@ -1,7 +1,7 @@
 // Lava Lounge: a 1970s cocktail bar. Replace the drinks, the nights and the reviews.
-import type { EventItem } from '@uiverse/core/blocks/events-list'
-import type { Review } from '@uiverse/core/blocks/reviews-summary'
-import type { ContactWay } from '@uiverse/core/blocks/contact-split'
+import type { EventItem } from '@uispace/core/blocks/events-list'
+import type { Review } from '@uispace/core/blocks/reviews-summary'
+import type { ContactWay } from '@uispace/core/blocks/contact-split'
 
 export const nav = [{ id: 'drinks', label: 'Drinks' }, { id: 'nights', label: 'Nights' }, { id: 'book', label: 'Book' }]
 
@@ -41,9 +41,9 @@ export const theme: Record<string, string> = {
   "--ui-primary-foreground": "light-dark(oklch(0.99 0.01 335), oklch(0.2 0.05 335))",
   "--ui-ring": "light-dark(oklch(0.52 0.187 335 / 0.24), oklch(0.8 0.187 335 / 0.3))",
   "--ui-ring-border": "light-dark(oklch(0.52 0.187 335 / 0.7), oklch(0.8 0.187 335 / 0.8))",
-  "--uv-chart-1": "var(--ui-primary)",
-  "--uv-focus": "var(--ui-primary)",
+  "--us-chart-1": "var(--ui-primary)",
+  "--us-focus": "var(--ui-primary)",
   "--ui-radius": "18px",
   "--ui-font-sans": "ui-rounded, \"SF Pro Rounded\", \"Nunito\", ui-sans-serif, system-ui, sans-serif"
 }
-export const themeStyle = "--ui-primary: light-dark(oklch(0.52 0.187 335), oklch(0.8 0.187 335)); --ui-primary-foreground: light-dark(oklch(0.99 0.01 335), oklch(0.2 0.05 335)); --ui-ring: light-dark(oklch(0.52 0.187 335 / 0.24), oklch(0.8 0.187 335 / 0.3)); --ui-ring-border: light-dark(oklch(0.52 0.187 335 / 0.7), oklch(0.8 0.187 335 / 0.8)); --uv-chart-1: var(--ui-primary); --uv-focus: var(--ui-primary); --ui-radius: 18px; --ui-font-sans: ui-rounded, \"SF Pro Rounded\", \"Nunito\", ui-sans-serif, system-ui, sans-serif"
+export const themeStyle = "--ui-primary: light-dark(oklch(0.52 0.187 335), oklch(0.8 0.187 335)); --ui-primary-foreground: light-dark(oklch(0.99 0.01 335), oklch(0.2 0.05 335)); --ui-ring: light-dark(oklch(0.52 0.187 335 / 0.24), oklch(0.8 0.187 335 / 0.3)); --ui-ring-border: light-dark(oklch(0.52 0.187 335 / 0.7), oklch(0.8 0.187 335 / 0.8)); --us-chart-1: var(--ui-primary); --us-focus: var(--ui-primary); --ui-radius: 18px; --ui-font-sans: ui-rounded, \"SF Pro Rounded\", \"Nunito\", ui-sans-serif, system-ui, sans-serif"

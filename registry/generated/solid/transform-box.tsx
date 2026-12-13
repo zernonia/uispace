@@ -2,7 +2,7 @@
 // Select, move, resize and rotate items on a board, after react-moveable: eight resize handles and a rotate handle, snapping guides to the other items and the board, and a live size and angle badge.
 import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
 import type { JSX } from '@solidjs/web'
-import { createTransformBox, type BoardItem } from '@uiverse/core/transform-box'
+import { createTransformBox, type BoardItem } from '@uispace/core/transform-box'
 
 export interface TransformBoxProps {
   items: BoardItem[]

@@ -3,10 +3,10 @@
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { createBarChart, type ChartDatum } from '@uiverse/core/bar-chart'
+import { createBarChart, type ChartDatum } from '@uispace/core/bar-chart'
 
 @Component({
-  selector: 'uv-bar-chart',
+  selector: 'us-bar-chart',
   imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `

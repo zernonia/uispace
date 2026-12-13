@@ -9,7 +9,7 @@ import { people } from '../items'
   template: `
     <div class="demo-scene scene-meeting">
       <span class="scene-who"><b>Design review</b><small>Today, 14:00 · Room 3</small></span>
-      <uv-avatar-stack [items]="people"></uv-avatar-stack>
+      <us-avatar-stack [items]="people"></us-avatar-stack>
       <p class="scene-hint">6 going · 2 maybe</p>
     </div>
   `,

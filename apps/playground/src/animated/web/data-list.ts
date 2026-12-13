@@ -5,7 +5,7 @@ import { dataEntries } from '../items'
 export function mount(root: HTMLElement) {
   defineDataList()
 
-  const el = document.createElement('uv-data-list') as DataListElement
+  const el = document.createElement('us-data-list') as DataListElement
   const apply = () => {
     el.items = dataEntries
   }

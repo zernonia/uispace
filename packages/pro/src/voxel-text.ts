@@ -2,9 +2,9 @@
 // lock into place. The pointer pushes blocks out of the word like a magnet; a click blows the
 // word apart and it rebuilds itself.
 import { InstancedMesh, BoxGeometry, Object3D, Vector3 } from 'three'
-import { threeEffect, type ThreeEffectOptions, type ThreeController } from '@uiverse/scenes/three/effect'
-import { shade } from '@uiverse/scenes/three/shade'
-import { textCells } from '@uiverse/scenes/three/text'
+import { threeEffect, type ThreeEffectOptions, type ThreeController } from '@uispace/scenes/three/effect'
+import { shade } from '@uispace/scenes/three/shade'
+import { textCells } from '@uispace/scenes/three/text'
 
 export interface VoxelTextOptions extends ThreeEffectOptions {
   /** The word to build; short words read best. */
@@ -14,7 +14,7 @@ export interface VoxelTextOptions extends ThreeEffectOptions {
 const MAX = 1400
 
 export function createVoxelText(options: VoxelTextOptions = {}): ThreeController & { setText(text: string | undefined): void } {
-  let text = options.text ?? 'uiverse'
+  let text = options.text ?? 'uispace'
   let rebuild: (() => void) | undefined
   const controller = threeEffect(
     'voxel-text',
@@ -84,7 +84,7 @@ export function createVoxelText(options: VoxelTextOptions = {}): ThreeController
   return {
     ...controller,
     setText(next) {
-      text = next || 'uiverse'
+      text = next || 'uispace'
       rebuild?.()
     },
   }

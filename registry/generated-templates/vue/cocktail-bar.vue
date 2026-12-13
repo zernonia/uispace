@@ -1,19 +1,19 @@
 <script setup lang="ts">
 // Cocktail bar: Lava Lounge, a 1970s cocktail bar: lava lamps glowing behind the hero, drinks and the room, nights to book, reviews and a contact half under a buzzing neon sign.
-import Navbar from './components/uiverse/navbar.vue'
-import HeroCentered from './components/uiverse/hero-centered.vue'
-import FeaturesAlternating from './components/uiverse/features-alternating.vue'
-import EventsList from './components/uiverse/events-list.vue'
-import ReviewsSummary from './components/uiverse/reviews-summary.vue'
-import ContactSplit from './components/uiverse/contact-split.vue'
-import FooterColumns from './components/uiverse/footer-columns.vue'
-import LavaLamp from './components/uiverse-pro/lava-lamp.vue'
-import NeonSign from './components/uiverse-pro/neon-sign.vue'
+import Navbar from './components/uispace/navbar.vue'
+import HeroCentered from './components/uispace/hero-centered.vue'
+import FeaturesAlternating from './components/uispace/features-alternating.vue'
+import EventsList from './components/uispace/events-list.vue'
+import ReviewsSummary from './components/uispace/reviews-summary.vue'
+import ContactSplit from './components/uispace/contact-split.vue'
+import FooterColumns from './components/uispace/footer-columns.vue'
+import LavaLamp from './components/uispace-pro/lava-lamp.vue'
+import NeonSign from './components/uispace-pro/neon-sign.vue'
 import { footer, menu, nav, nights, reviews, ways, theme } from './content'
 </script>
 
 <template>
-  <main data-template="cocktail-bar" data-uv-scheme="dark" :style="theme">
+  <main data-template="cocktail-bar" data-us-scheme="dark" :style="theme">
     <div data-slot="template-section"><Navbar :brand="'Lava Lounge'" :links="nav" :value="'drinks'" :cta="'Book a booth'" /></div>
     <div data-slot="template-section" data-backdrop="lava-lamp">
       <LavaLamp :speed="0.6" />

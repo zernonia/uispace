@@ -4,7 +4,7 @@ import { defineRainGlass, type RainGlassElement } from '@registry-pro/web/rain-g
 export function mount(root: HTMLElement) {
   defineRainGlass()
 
-  const el = document.createElement('uv-rain-glass') as RainGlassElement
+  const el = document.createElement('us-rain-glass') as RainGlassElement
   el.innerHTML = "<strong class=\"pro-label\">Wipe the glass</strong>"
   const apply = () => {
     el.speed = 0.3

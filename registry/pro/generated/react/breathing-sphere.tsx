@@ -2,7 +2,7 @@
 // Generated from registry/pro/breathing-sphere/breathing-sphere.spec.mjs: edit the spec, then run `pnpm generate`.
 // A sphere of dots that slowly breathes; dots rise toward the pointer, holding makes it hold its breath.
 import { useEffect, useRef, useState, type ReactNode } from 'react'
-import { createBreathingSphere } from '@uiverse/pro/breathing-sphere'
+import { createBreathingSphere } from '@uispace/pro/breathing-sphere'
 
 export interface BreathingSphereProps {
   colors?: string[]

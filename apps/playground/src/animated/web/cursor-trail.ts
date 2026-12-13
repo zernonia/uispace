@@ -4,7 +4,7 @@ import { defineCursorTrail, type CursorTrailElement } from '@registry-pro/web/cu
 export function mount(root: HTMLElement) {
   defineCursorTrail()
 
-  const el = document.createElement('uv-cursor-trail') as CursorTrailElement
+  const el = document.createElement('us-cursor-trail') as CursorTrailElement
   el.innerHTML = "<strong class=\"pro-label\">Draw with the pointer</strong>"
   const apply = () => {
     // no props

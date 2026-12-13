@@ -5,7 +5,7 @@ import { log } from '../../components/web/log'
 export function mount(root: HTMLElement) {
   defineBudgetPlanner()
 
-  const el = document.createElement('uv-budget-planner') as BudgetPlannerElement
+  const el = document.createElement('us-budget-planner') as BudgetPlannerElement
   const apply = () => {
     el.heading = 'Plan your month'
     el.subheading = 'Slide the splits; the money follows.'

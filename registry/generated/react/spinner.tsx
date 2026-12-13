@@ -2,7 +2,7 @@
 // Generated from registry/spinner/spinner.spec.mjs: edit the spec, then run `pnpm generate`.
 // A loading indicator, announced to screen readers by its label.
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
-import { createSpinner } from '@uiverse/core/spinner'
+import { createSpinner } from '@uispace/core/spinner'
 
 export interface SpinnerProps {
   size?: 'sm' | 'md' | 'lg'

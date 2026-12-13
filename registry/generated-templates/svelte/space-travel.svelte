@@ -1,20 +1,20 @@
 <script lang="ts">
   // Space travel: Orbital, seats to space: a black-hole hero with lensed light, launch numbers that count up, the journey in three acts, launch dates with seats running out, tickets compared and a countdown under the stars.
-  import NavbarMega from './components/uiverse/navbar-mega.svelte'
-  import HeroCentered from './components/uiverse/hero-centered.svelte'
-  import StatsCounters from './components/uiverse/stats-counters.svelte'
-  import FeaturesAlternating from './components/uiverse/features-alternating.svelte'
-  import EventsList from './components/uiverse/events-list.svelte'
-  import TestimonialsCarousel from './components/uiverse/testimonials-carousel.svelte'
-  import PricingCompare from './components/uiverse/pricing-compare.svelte'
-  import CtaCountdown from './components/uiverse/cta-countdown.svelte'
-  import FooterColumns from './components/uiverse/footer-columns.svelte'
-  import BlackHole from './components/uiverse-pro/black-hole.svelte'
-  import Starfield from './components/uiverse/starfield.svelte'
+  import NavbarMega from './components/uispace/navbar-mega.svelte'
+  import HeroCentered from './components/uispace/hero-centered.svelte'
+  import StatsCounters from './components/uispace/stats-counters.svelte'
+  import FeaturesAlternating from './components/uispace/features-alternating.svelte'
+  import EventsList from './components/uispace/events-list.svelte'
+  import TestimonialsCarousel from './components/uispace/testimonials-carousel.svelte'
+  import PricingCompare from './components/uispace/pricing-compare.svelte'
+  import CtaCountdown from './components/uispace/cta-countdown.svelte'
+  import FooterColumns from './components/uispace/footer-columns.svelte'
+  import BlackHole from './components/uispace-pro/black-hole.svelte'
+  import Starfield from './components/uispace/starfield.svelte'
   import { compare, footer, journey, launches, menus, numbers, tiers, voices, themeStyle } from './content'
 </script>
 
-<main data-template="space-travel" data-uv-scheme="dark" style={themeStyle}>
+<main data-template="space-travel" data-us-scheme="dark" style={themeStyle}>
   <div data-slot="template-section"><NavbarMega brand={'ORBITAL'} menus={menus} links={['Safety', 'Crew']} cta={'Reserve a seat'} /></div>
   <div data-slot="template-section" data-backdrop="black-hole">
     <BlackHole speed={0.6} />

@@ -8,7 +8,7 @@ import { fileNodes } from '../items'
   selector: 'demo-file-manager',
   imports: [FileManager],
   template: `
-    <uv-file-manager [heading]="'Files'" [subheading]="'Your project, and anything you drop in.'" [files]="fileNodes" (upload)="onUpload($event)" (open)="onOpen($event)"></uv-file-manager>
+    <us-file-manager [heading]="'Files'" [subheading]="'Your project, and anything you drop in.'" [files]="fileNodes" (upload)="onUpload($event)" (open)="onOpen($event)"></us-file-manager>
   `,
 })
 export class Example {

@@ -1,8 +1,8 @@
 // Generated from registry/sunburst-chart/sunburst-chart.spec.mjs: edit the spec, then run `pnpm generate`.
 // A hierarchy as rings that sweep open: pointing at a segment lights its path to the centre and shows its share, and a segment with children opens to fill the circle while the rest morph away.
-// <uv-sunburst-chart>: set `data`, `label`, `format` as properties, listen for  (the event's detail).
-import { createSunburstChart, type SunburstNode } from '@uiverse/core/sunburst-chart'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-sunburst-chart>: set `data`, `label`, `format` as properties, listen for  (the event's detail).
+import { createSunburstChart, type SunburstNode } from '@uispace/core/sunburst-chart'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 
 export class SunburstChartElement extends HTMLElement {
 
@@ -187,6 +187,6 @@ export class SunburstChartElement extends HTMLElement {
   }
 }
 
-export function defineSunburstChart(tag = 'uv-sunburst-chart') {
+export function defineSunburstChart(tag = 'us-sunburst-chart') {
   if (!customElements.get(tag)) customElements.define(tag, SunburstChartElement)
 }

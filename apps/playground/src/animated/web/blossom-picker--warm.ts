@@ -5,7 +5,7 @@ import { log } from '../../components/web/log'
 export function mount(root: HTMLElement) {
   defineBlossomPicker()
 
-  const el = document.createElement('uv-blossom-picker') as BlossomPickerElement
+  const el = document.createElement('us-blossom-picker') as BlossomPickerElement
   const apply = () => {
     el.hues = [0, 12, 24, 36, 48, 60, 72, 84, 340, 320, 300, 350]
     el.pastels = [20, 50, 80, 10]

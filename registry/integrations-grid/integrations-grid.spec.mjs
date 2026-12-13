@@ -5,7 +5,7 @@ export default defineComponent({
   slug: 'integrations-grid',
   block: 'Integrations',
   description: 'A searchable grid of integrations filtered by category; each Connect button turns into a ticked "Connected".',
-  controller: { create: 'createIntegrationsGrid', from: '@uiverse/core/blocks/integrations-grid', types: ['Integration'] },
+  controller: { create: 'createIntegrationsGrid', from: '@uispace/core/blocks/integrations-grid', types: ['Integration'] },
   props: [
     { name: 'title', type: 'string', sync: 'setTitle' },
     { name: 'subtitle', type: 'string', sync: 'setSubtitle', optional: true },

@@ -4,7 +4,7 @@ export default defineComponent({
   name: 'ContextMenu',
   slug: 'context-menu',
   description: 'Right-click, long-press or Shift+F10 on an area for a menu at the pointer; arrows, Enter and Escape work.',
-  controller: { create: 'createContextMenu', from: '@uiverse/core/context-menu', types: ['MenuEntry'] },
+  controller: { create: 'createContextMenu', from: '@uispace/core/context-menu', types: ['MenuEntry'] },
   props: [{ name: 'items', type: 'MenuEntry[]', sync: 'setItems' }],
   events: [{ name: 'select', type: '{ item: MenuEntry }', option: 'onSelect' }],
   slots: [{ name: 'default' }],

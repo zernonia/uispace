@@ -8,7 +8,7 @@ import { apps, actions } from '../items'
   selector: 'demo-app-launcher',
   imports: [AppLauncher],
   template: `
-    <uv-app-launcher [heading]="'Your desktop'" [subheading]="'Open an app from the dock.'" [apps]="apps" [actions]="actions" (open)="onOpen($event)"></uv-app-launcher>
+    <us-app-launcher [heading]="'Your desktop'" [subheading]="'Open an app from the dock.'" [apps]="apps" [actions]="actions" (open)="onOpen($event)"></us-app-launcher>
   `,
 })
 export class Example {

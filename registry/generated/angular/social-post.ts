@@ -3,13 +3,13 @@
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { createSocialPost, type Reaction, type ThreadComment } from '@uiverse/core/blocks/social-post'
+import { createSocialPost, type Reaction, type ThreadComment } from '@uispace/core/blocks/social-post'
 import { ReactionBar } from './reaction-bar'
 import { Clipboard } from './clipboard'
 import { CommentThread } from './comment-thread'
 
 @Component({
-  selector: 'uv-social-post',
+  selector: 'us-social-post',
   imports: [NgTemplateOutlet, ReactionBar, Clipboard, CommentThread],
   host: { style: 'display: contents' },
   template: `
@@ -39,11 +39,11 @@ import { CommentThread } from './comment-thread'
           <img data-slot="social-post-image" alt decoding="async" [attr.src]="state().image" />
         }
         <footer>
-          <uv-reaction-bar [reactions]="state().reactions"></uv-reaction-bar>
-          <uv-clipboard [value]="state().link"></uv-clipboard>
+          <us-reaction-bar [reactions]="state().reactions"></us-reaction-bar>
+          <us-clipboard [value]="state().link"></us-clipboard>
         </footer>
         <p data-slot="block-note">{{ state().commentsText }}</p>
-        <uv-comment-thread [comments]="state().comments"></uv-comment-thread>
+        <us-comment-thread [comments]="state().comments"></us-comment-thread>
       </article>
     </section>
   `,

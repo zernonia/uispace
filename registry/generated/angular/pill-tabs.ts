@@ -3,10 +3,10 @@
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { createPillTabs, type PillTab } from '@uiverse/core/pill-tabs'
+import { createPillTabs, type PillTab } from '@uispace/core/pill-tabs'
 
 @Component({
-  selector: 'uv-pill-tabs',
+  selector: 'us-pill-tabs',
   imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `

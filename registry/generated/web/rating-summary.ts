@@ -1,8 +1,8 @@
 // Generated from registry/rating-summary/rating-summary.spec.mjs: edit the spec, then run `pnpm generate`.
 // A ratings summary: the average with partly filled stars and a bar per star that grows in; choosing a bar filters the reviews by it.
-// <uv-rating-summary>: set `counts`, `label` as properties, listen for "filter" (the event's detail).
-import { createRatingSummary } from '@uiverse/core/rating-summary'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-rating-summary>: set `counts`, `label` as properties, listen for "filter" (the event's detail).
+import { createRatingSummary } from '@uispace/core/rating-summary'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 
 export class RatingSummaryElement extends HTMLElement {
 
@@ -126,6 +126,6 @@ export class RatingSummaryElement extends HTMLElement {
   }
 }
 
-export function defineRatingSummary(tag = 'uv-rating-summary') {
+export function defineRatingSummary(tag = 'us-rating-summary') {
   if (!customElements.get(tag)) customElements.define(tag, RatingSummaryElement)
 }

@@ -4,7 +4,7 @@ import { defineKbd, type KbdElement } from '@registry/web/kbd'
 export function mount(root: HTMLElement) {
   defineKbd()
 
-  const el = document.createElement('uv-kbd') as KbdElement
+  const el = document.createElement('us-kbd') as KbdElement
   const apply = () => {
     el.keys = ['ctrl', 'alt', 'delete']
   }

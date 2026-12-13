@@ -2,7 +2,7 @@
 // A folded paper boat bobbing on a rainy puddle with rings spreading where drops land; rain falls under the pointer and a click rocks the boat.
 import { createEffect, createSignal, onSettled } from 'solid-js'
 import type { JSX } from '@solidjs/web'
-import { createPaperBoat } from '@uiverse/pro/paper-boat'
+import { createPaperBoat } from '@uispace/pro/paper-boat'
 
 export interface PaperBoatProps {
   colors?: string[]

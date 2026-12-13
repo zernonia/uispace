@@ -2,7 +2,7 @@
 // Generated from registry/dev-review/dev-review.spec.mjs: edit the spec, then run `pnpm generate`.
 // A code review: the diff, the commits in the change, and Approve or Request changes.
 import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
-import { createDevReview, type Commit } from '@uiverse/core/blocks/dev-review'
+import { createDevReview, type Commit } from '@uispace/core/blocks/dev-review'
 import DiffViewer from './diff-viewer.vue'
 import CommitList from './commit-list.vue'
 

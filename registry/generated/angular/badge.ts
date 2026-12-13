@@ -1,12 +1,12 @@
 // Generated from registry/badge/badge.spec.mjs: edit the spec, then run `pnpm generate`.
 // A small label for status, counts and tags.
-// Content: children of <uv-badge>
+// Content: children of <us-badge>
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { createBadge, type BadgeVariant } from '@uiverse/core/badge'
+import { createBadge, type BadgeVariant } from '@uispace/core/badge'
 
 @Component({
-  selector: 'uv-badge',
+  selector: 'us-badge',
   imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `

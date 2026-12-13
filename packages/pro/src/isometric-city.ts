@@ -2,7 +2,7 @@
 // at an angle and turning slowly. The pointer turns the city; a click sends a wave of lights
 // out across it.
 import { InstancedMesh, BoxGeometry, Object3D, InstancedBufferAttribute, Mesh, PlaneGeometry } from 'three'
-import { threeEffect, material, type ThreeEffectOptions } from '@uiverse/scenes/three/effect'
+import { threeEffect, material, type ThreeEffectOptions } from '@uispace/scenes/three/effect'
 
 const N = 14
 

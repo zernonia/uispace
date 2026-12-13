@@ -2,7 +2,7 @@
 // A code explorer: a file tree beside the open file, with its path as a breadcrumb.
 import { createEffect, createSignal, onSettled, Show } from 'solid-js'
 import type { JSX } from '@solidjs/web'
-import { createDevExplorer, type FileNode } from '@uiverse/core/blocks/dev-explorer'
+import { createDevExplorer, type FileNode } from '@uispace/core/blocks/dev-explorer'
 import { FileTree } from './file-tree'
 import { Breadcrumb } from './breadcrumb'
 import { CodeBlock } from './code-block'

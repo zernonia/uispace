@@ -5,7 +5,7 @@ import { activity } from '../items'
 export function mount(root: HTMLElement) {
   defineHeatmapChart()
 
-  const el = document.createElement('uv-heatmap-chart') as HeatmapChartElement
+  const el = document.createElement('us-heatmap-chart') as HeatmapChartElement
   const apply = () => {
     el.data = activity
     el.unit = 'commits'

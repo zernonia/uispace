@@ -1,20 +1,20 @@
-import { Navbar } from './components/uiverse/navbar'
-import { HeroCentered } from './components/uiverse/hero-centered'
-import { FeaturesSteps } from './components/uiverse/features-steps'
-import { EventsList } from './components/uiverse/events-list'
-import { TeamGrid } from './components/uiverse/team-grid'
-import { TestimonialsGrid } from './components/uiverse/testimonials-grid'
-import { PricingToggle } from './components/uiverse/pricing-toggle'
-import { CtaBanner } from './components/uiverse/cta-banner'
-import { FooterNewsletter } from './components/uiverse/footer-newsletter'
-import { WaveLines } from './components/uiverse/wave-lines'
-import { SandDunes } from './components/uiverse/sand-dunes'
+import { Navbar } from './components/uispace/navbar'
+import { HeroCentered } from './components/uispace/hero-centered'
+import { FeaturesSteps } from './components/uispace/features-steps'
+import { EventsList } from './components/uispace/events-list'
+import { TeamGrid } from './components/uispace/team-grid'
+import { TestimonialsGrid } from './components/uispace/testimonials-grid'
+import { PricingToggle } from './components/uispace/pricing-toggle'
+import { CtaBanner } from './components/uispace/cta-banner'
+import { FooterNewsletter } from './components/uispace/footer-newsletter'
+import { WaveLines } from './components/uispace/wave-lines'
+import { SandDunes } from './components/uispace/sand-dunes'
 import { coaches, footer, how, lessons, nav, plans, reviews, theme } from './content'
 
 // Surf school: Swell, a surf school in Portugal: a bright sea-blue page with drawn wave lines behind the hero, three steps to standing up, lessons with places left, coaches, reviews, prices and a sign-off over moving dunes.
 export function SurfSchoolPage() {
   return (
-    <main data-template="surf-school" data-uv-scheme="light" style={theme}>
+    <main data-template="surf-school" data-us-scheme="light" style={theme}>
       <div data-slot="template-section"><Navbar brand={'Swell'} links={nav} value={'lessons'} cta={'Book a lesson'} /></div>
       <div data-slot="template-section" data-backdrop="wave-lines">
         <WaveLines />

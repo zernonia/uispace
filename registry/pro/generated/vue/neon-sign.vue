@@ -2,7 +2,7 @@
 // Generated from registry/pro/neon-sign/neon-sign.spec.mjs: edit the spec, then run `pnpm generate`.
 // Your words in glowing glass tubes on a brick wall, humming and flickering with light washing the bricks; a click switches it off and it stutters back on.
 import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
-import { createNeonSign } from '@uiverse/pro/neon-sign'
+import { createNeonSign } from '@uispace/pro/neon-sign'
 
 const props = defineProps<{ colors?: string[]; speed?: number; text?: string }>()
 defineSlots<{ default?(props: {  }): unknown }>()

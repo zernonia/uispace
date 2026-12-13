@@ -2,7 +2,7 @@
   // Generated from registry/sources/sources.spec.mjs: edit the spec, then run `pnpm generate`.
   // The links an AI answer drew on, folded into “Used 4 sources” with a stack of site badges; they slide in when opened.
   import { onMount, untrack } from 'svelte'
-  import { createSources, type Source } from '@uiverse/core/sources'
+  import { createSources, type Source } from '@uispace/core/sources'
 
   let { items, open }: {
     items: Source[]

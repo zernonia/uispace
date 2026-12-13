@@ -4,7 +4,7 @@ export default defineComponent({
   name: 'PlasmaBall',
   slug: 'plasma-ball',
   description: 'A glass globe of lightning tendrils; one reaches for the pointer and holding makes them crackle.',
-  controller: { create: 'createPlasmaBall', from: '@uiverse/pro/plasma-ball', types: [] },
+  controller: { create: 'createPlasmaBall', from: '@uispace/pro/plasma-ball', types: [] },
   props: [
     // Up to three CSS colours; default the theme's primary and two partners.
     { name: 'colors', type: 'string[]', sync: 'setColors', optional: true },

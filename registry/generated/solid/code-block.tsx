@@ -2,7 +2,7 @@
 // Code with a file name, line numbers, highlighted lines and a copy button; long blocks fold with Show more.
 import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
 import type { JSX } from '@solidjs/web'
-import { createCodeBlock } from '@uiverse/core/code-block'
+import { createCodeBlock } from '@uispace/core/code-block'
 
 export interface CodeBlockProps {
   code: string

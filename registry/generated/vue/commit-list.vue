@@ -2,7 +2,7 @@
 // Generated from registry/commit-list/commit-list.spec.mjs: edit the spec, then run `pnpm generate`.
 // Commits grouped by day on a branch line, each with its check status, a copyable short hash and a body that unfolds.
 import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
-import { createCommitList, type Commit } from '@uiverse/core/commit-list'
+import { createCommitList, type Commit } from '@uispace/core/commit-list'
 
 const props = defineProps<{ commits: Commit[]; branch?: string }>()
 const emit = defineEmits<{ copy: [event: { sha: string }] }>()

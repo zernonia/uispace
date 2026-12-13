@@ -3,10 +3,10 @@
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { createPieChart, type PieDatum } from '@uiverse/core/pie-chart'
+import { createPieChart, type PieDatum } from '@uispace/core/pie-chart'
 
 @Component({
-  selector: 'uv-pie-chart',
+  selector: 'us-pie-chart',
   imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `

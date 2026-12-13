@@ -6,7 +6,7 @@ import { AspectRatio } from '@registry/angular/aspect-ratio'
   selector: 'demo-aspect-ratio--portrait',
   imports: [AspectRatio],
   template: `
-    <uv-aspect-ratio [ratio]="ratio()"><div class="ratio-demo"></div></uv-aspect-ratio>
+    <us-aspect-ratio [ratio]="ratio()"><div class="ratio-demo"></div></us-aspect-ratio>
   `,
 })
 export class Example {

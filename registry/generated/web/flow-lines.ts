@@ -1,8 +1,8 @@
 // Generated from registry/flow-lines/flow-lines.spec.mjs: edit the spec, then run `pnpm generate`.
 // Fine streaks combed along a slowly turning current; the pointer stirs a vortex into the flow.
-// <uv-flow-lines>: set `colors`, `speed` as properties, listen for  (the event's detail); children fill the content.
-import { createFlowLines } from '@uiverse/scenes/flow-lines'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-flow-lines>: set `colors`, `speed` as properties, listen for  (the event's detail); children fill the content.
+import { createFlowLines } from '@uispace/scenes/flow-lines'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 
 export class FlowLinesElement extends HTMLElement {
 
@@ -73,6 +73,6 @@ export class FlowLinesElement extends HTMLElement {
   }
 }
 
-export function defineFlowLines(tag = 'uv-flow-lines') {
+export function defineFlowLines(tag = 'us-flow-lines') {
   if (!customElements.get(tag)) customElements.define(tag, FlowLinesElement)
 }

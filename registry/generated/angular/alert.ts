@@ -2,13 +2,13 @@
 // A callout with an optional icon, a title and a description, in five tones.
 // Slot "icon": an element with slot="icon"
 // Slot "title": an element with slot="title"
-// Content: children of <uv-alert>
+// Content: children of <us-alert>
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { createAlert, type AlertVariant } from '@uiverse/core/alert'
+import { createAlert, type AlertVariant } from '@uispace/core/alert'
 
 @Component({
-  selector: 'uv-alert',
+  selector: 'us-alert',
   imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `

@@ -2,7 +2,7 @@
 // Generated from registry/pro/neon-rings/neon-rings.spec.mjs: edit the spec, then run `pnpm generate`.
 // Glowing rings receding like a tunnel of light; the tunnel bends toward the pointer and a click sends a pulse down it.
 import { useEffect, useRef, useState, type ReactNode } from 'react'
-import { createNeonRings } from '@uiverse/pro/neon-rings'
+import { createNeonRings } from '@uispace/pro/neon-rings'
 
 export interface NeonRingsProps {
   colors?: string[]

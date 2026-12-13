@@ -4,7 +4,7 @@ export default defineComponent({
   name: 'Magnetic',
   slug: 'magnetic',
   description: 'Whatever you put inside leans toward a nearby pointer and springs back when it leaves.',
-  controller: { create: 'createMagnetic', from: '@uiverse/core/magnetic', types: [] },
+  controller: { create: 'createMagnetic', from: '@uispace/core/magnetic', types: [] },
   // 0–1: how far it leans toward the pointer. Default 0.35.
   props: [{ name: 'strength', type: 'number', sync: 'setStrength', optional: true }],
   events: [],

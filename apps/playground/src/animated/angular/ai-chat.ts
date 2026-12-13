@@ -8,7 +8,7 @@ import { chatMessages, assistantReplies, sourceLinks } from '../items'
   selector: 'demo-ai-chat',
   imports: [AiChat],
   template: `
-    <uv-ai-chat [heading]="'Ask the assistant'" [subheading]="'It answers from your docs and cites them.'" [messages]="chatMessages" [replies]="assistantReplies" [sources]="sourceLinks" (send)="onSend($event)"></uv-ai-chat>
+    <us-ai-chat [heading]="'Ask the assistant'" [subheading]="'It answers from your docs and cites them.'" [messages]="chatMessages" [replies]="assistantReplies" [sources]="sourceLinks" (send)="onSend($event)"></us-ai-chat>
   `,
 })
 export class Example {

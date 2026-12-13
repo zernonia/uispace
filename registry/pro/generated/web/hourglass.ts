@@ -1,8 +1,8 @@
 // Generated from registry/pro/hourglass/hourglass.spec.mjs: edit the spec, then run `pnpm generate`.
 // Sand pouring in a thin stream from one bulb to the other as a pile grows below; a click flips the glass with a spin.
-// <uv-hourglass>: set `colors`, `speed` as properties, listen for  (the event's detail); children fill the content.
-import { createHourglass } from '@uiverse/pro/hourglass'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-hourglass>: set `colors`, `speed` as properties, listen for  (the event's detail); children fill the content.
+import { createHourglass } from '@uispace/pro/hourglass'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 
 export class HourglassElement extends HTMLElement {
 
@@ -73,6 +73,6 @@ export class HourglassElement extends HTMLElement {
   }
 }
 
-export function defineHourglass(tag = 'uv-hourglass') {
+export function defineHourglass(tag = 'us-hourglass') {
   if (!customElements.get(tag)) customElements.define(tag, HourglassElement)
 }

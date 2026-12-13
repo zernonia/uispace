@@ -3,13 +3,13 @@
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { createQuakeWatch, type MapPoint } from '@uiverse/core/blocks/quake-watch'
+import { createQuakeWatch, type MapPoint } from '@uispace/core/blocks/quake-watch'
 import { ToggleGroup } from './toggle-group'
 import { HeatmapMap } from './heatmap-map'
 import { BarList } from './bar-list'
 
 @Component({
-  selector: 'uv-quake-watch',
+  selector: 'us-quake-watch',
   imports: [NgTemplateOutlet, ToggleGroup, HeatmapMap, BarList],
   host: { style: 'display: contents' },
   template: `
@@ -21,20 +21,20 @@ import { BarList } from './bar-list'
         </header>
       }
       <div data-slot="quake-watch-bar">
-        <uv-toggle-group [items]="state().filters" [value]="state().filter" (valueChange)="controller.filter($event.value)"></uv-toggle-group>
+        <us-toggle-group [items]="state().filters" [value]="state().filter" (valueChange)="controller.filter($event.value)"></us-toggle-group>
         <small>{{ state().count }}</small>
       </div>
       <div data-slot="quake-watch-grid">
         <article data-slot="block-panel" data-panel="map">
           <header data-slot="block-panel-head"><h3>Where the ground shook</h3></header>
-          <uv-heatmap-map [points]="state().points" [label]="state().label" [globe]="true" [format]="state().format"></uv-heatmap-map>
+          <us-heatmap-map [points]="state().points" [label]="state().label" [globe]="true" [format]="state().format"></us-heatmap-map>
         </article>
         <article data-slot="block-panel" data-panel="strongest">
           <header data-slot="block-panel-head"><h3>Strongest</h3></header>
           @if (state().strongestTitle) {
             <p data-slot="block-note">{{ state().strongestTitle }}</p>
           }
-          <uv-bar-list valueLabel="Magnitude" [data]="state().strongest" [limit]="6" [format]="state().format"></uv-bar-list>
+          <us-bar-list valueLabel="Magnitude" [data]="state().strongest" [limit]="6" [format]="state().format"></us-bar-list>
         </article>
       </div>
     </section>

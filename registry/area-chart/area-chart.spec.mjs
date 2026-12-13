@@ -5,7 +5,7 @@ export default defineComponent({
   name: 'AreaChart',
   slug: 'area-chart',
   description: 'Series as soft areas, stacked or overlapping: they grow from the baseline, morph to new data, hide from the legend, and a crosshair glides between points.',
-  controller: { create: 'createAreaChart', from: '@uiverse/core/area-chart', types: ['ChartSeries', 'ChartRow'] },
+  controller: { create: 'createAreaChart', from: '@uispace/core/area-chart', types: ['ChartSeries', 'ChartRow'] },
   props: [
     // The series to draw, in order: id, label and an optional colour.
     { name: 'series', type: 'ChartSeries[]', sync: 'setSeries' },

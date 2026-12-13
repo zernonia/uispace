@@ -2,7 +2,7 @@
 // Generated from registry/pro/voxel-text/voxel-text.spec.mjs: edit the spec, then run `pnpm generate`.
 // Your word built from glossy blocks that tumble in and lock into place; the pointer pushes blocks aside and a click blows the word apart.
 import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
-import { createVoxelText } from '@uiverse/pro/voxel-text'
+import { createVoxelText } from '@uispace/pro/voxel-text'
 
 const props = defineProps<{ colors?: string[]; speed?: number; text?: string }>()
 defineSlots<{ default?(props: {  }): unknown }>()

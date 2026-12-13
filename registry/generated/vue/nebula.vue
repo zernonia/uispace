@@ -2,7 +2,7 @@
 // Generated from registry/nebula/nebula.spec.mjs: edit the spec, then run `pnpm generate`.
 // Layered clouds of glowing gas over a star field with pointer parallax; holding lights a new star.
 import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
-import { createNebula } from '@uiverse/scenes/nebula'
+import { createNebula } from '@uispace/scenes/nebula'
 
 const props = defineProps<{ colors?: string[]; speed?: number }>()
 defineSlots<{ default?(props: {  }): unknown }>()

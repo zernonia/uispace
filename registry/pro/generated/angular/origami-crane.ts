@@ -1,12 +1,12 @@
 // Generated from registry/pro/origami-crane/origami-crane.spec.mjs: edit the spec, then run `pnpm generate`.
 // A folded paper crane gliding in slow circles against a paper sky; the pointer tilts its flight and holding makes it climb.
-// Content: children of <uv-origami-crane>
+// Content: children of <us-origami-crane>
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { createOrigamiCrane } from '@uiverse/pro/origami-crane'
+import { createOrigamiCrane } from '@uispace/pro/origami-crane'
 
 @Component({
-  selector: 'uv-origami-crane',
+  selector: 'us-origami-crane',
   imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `

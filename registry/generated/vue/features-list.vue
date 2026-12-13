@@ -2,7 +2,7 @@
 // Generated from registry/features-list/features-list.spec.mjs: edit the spec, then run `pnpm generate`.
 // A heading beside a numbered list of features; the row under the pointer or focus opens to its detail while the rest close.
 import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
-import { createFeaturesList, type ListFeature } from '@uiverse/core/blocks/features-list'
+import { createFeaturesList, type ListFeature } from '@uispace/core/blocks/features-list'
 
 const props = defineProps<{ heading: string; subheading?: string; eyebrow?: string; items: ListFeature[]; button?: string }>()
 const emit = defineEmits<{ action: [event: Record<string, never>] }>()

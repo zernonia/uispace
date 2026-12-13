@@ -1,8 +1,8 @@
 // Generated from registry/not-found/not-found.spec.mjs: edit the spec, then run `pnpm generate`.
 // A 404 page with big digits that lean toward the pointer, a search field and a few places to go instead.
-// <uv-not-found>: set `code`, `title`, `subtitle`, `links`, `placeholder` as properties, listen for "find", "navigate" (the event's detail).
-import { createNotFound, type PageLink } from '@uiverse/core/blocks/not-found'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-not-found>: set `code`, `title`, `subtitle`, `links`, `placeholder` as properties, listen for "find", "navigate" (the event's detail).
+import { createNotFound, type PageLink } from '@uispace/core/blocks/not-found'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 
 export class NotFoundElement extends HTMLElement {
 
@@ -173,6 +173,6 @@ export class NotFoundElement extends HTMLElement {
   }
 }
 
-export function defineNotFound(tag = 'uv-not-found') {
+export function defineNotFound(tag = 'us-not-found') {
   if (!customElements.get(tag)) customElements.define(tag, NotFoundElement)
 }

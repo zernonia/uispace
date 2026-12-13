@@ -2,7 +2,7 @@
 // A murmuration of paper birds wheeling across a dusk sky; the flock chases the pointer and startles on a click.
 import { createEffect, createSignal, onSettled } from 'solid-js'
 import type { JSX } from '@solidjs/web'
-import { createBirdFlock } from '@uiverse/pro/bird-flock'
+import { createBirdFlock } from '@uispace/pro/bird-flock'
 
 export interface BirdFlockProps {
   colors?: string[]

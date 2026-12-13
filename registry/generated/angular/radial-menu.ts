@@ -3,10 +3,10 @@
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { createRadialMenu, type RadialItem } from '@uiverse/core/radial-menu'
+import { createRadialMenu, type RadialItem } from '@uispace/core/radial-menu'
 
 @Component({
-  selector: 'uv-radial-menu',
+  selector: 'us-radial-menu',
   imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `

@@ -5,7 +5,7 @@ import { candles, usd, shuffleCandles } from '../items'
 export function mount(root: HTMLElement) {
   defineCandlestickChart()
   let data = candles.slice(0, 10)
-  const el = document.createElement('uv-candlestick-chart') as CandlestickChartElement
+  const el = document.createElement('us-candlestick-chart') as CandlestickChartElement
   const apply = () => {
     el.data = data
     el.format = usd

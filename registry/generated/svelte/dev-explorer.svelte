@@ -2,7 +2,7 @@
   // Generated from registry/dev-explorer/dev-explorer.spec.mjs: edit the spec, then run `pnpm generate`.
   // A code explorer: a file tree beside the open file, with its path as a breadcrumb.
   import { onMount, untrack } from 'svelte'
-  import { createDevExplorer, type FileNode } from '@uiverse/core/blocks/dev-explorer'
+  import { createDevExplorer, type FileNode } from '@uispace/core/blocks/dev-explorer'
   import FileTree from './file-tree.svelte'
   import Breadcrumb from './breadcrumb.svelte'
   import CodeBlock from './code-block.svelte'

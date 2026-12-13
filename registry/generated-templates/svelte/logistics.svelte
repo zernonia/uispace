@@ -1,20 +1,20 @@
 <script lang="ts">
   // Freight forwarder: Meridian Freight, shipping with live tracking: a globe turning behind the hero, carriers, numbers that count up, the journey told as you scroll, a customer story, volume pricing and a field of dots.
-  import NavbarMega from './components/uiverse/navbar-mega.svelte'
-  import HeroCentered from './components/uiverse/hero-centered.svelte'
-  import LogosCycle from './components/uiverse/logos-cycle.svelte'
-  import StatsCounters from './components/uiverse/stats-counters.svelte'
-  import FeaturesScroll from './components/uiverse/features-scroll.svelte'
-  import CaseStudy from './components/uiverse/case-study.svelte'
-  import PricingSlider from './components/uiverse/pricing-slider.svelte'
-  import CtaEmail from './components/uiverse/cta-email.svelte'
-  import FooterColumns from './components/uiverse/footer-columns.svelte'
-  import Globe from './components/uiverse-pro/globe.svelte'
-  import DotField from './components/uiverse/dot-field.svelte'
+  import NavbarMega from './components/uispace/navbar-mega.svelte'
+  import HeroCentered from './components/uispace/hero-centered.svelte'
+  import LogosCycle from './components/uispace/logos-cycle.svelte'
+  import StatsCounters from './components/uispace/stats-counters.svelte'
+  import FeaturesScroll from './components/uispace/features-scroll.svelte'
+  import CaseStudy from './components/uispace/case-study.svelte'
+  import PricingSlider from './components/uispace/pricing-slider.svelte'
+  import CtaEmail from './components/uispace/cta-email.svelte'
+  import FooterColumns from './components/uispace/footer-columns.svelte'
+  import Globe from './components/uispace-pro/globe.svelte'
+  import DotField from './components/uispace/dot-field.svelte'
   import { carriers, footer, included, menus, numbers, results, steps, volume, themeStyle } from './content'
 </script>
 
-<main data-template="logistics" data-uv-scheme="dark" data-template-look="guides" style={themeStyle}>
+<main data-template="logistics" data-us-scheme="dark" data-template-look="guides" style={themeStyle}>
   <div data-slot="template-section"><NavbarMega brand={'Meridian'} menus={menus} links={['Pricing', 'Track']} cta={'Get a quote'} /></div>
   <div data-slot="template-section" data-backdrop="globe">
     <Globe speed={0.5} />

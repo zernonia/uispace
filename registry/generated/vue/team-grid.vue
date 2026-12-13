@@ -2,7 +2,7 @@
 // Generated from registry/team-grid/team-grid.spec.mjs: edit the spec, then run `pnpm generate`.
 // The people behind the product, as cards that turn over on hover or focus to show a line about each person.
 import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
-import { createTeamGrid, type Member } from '@uiverse/core/blocks/team-grid'
+import { createTeamGrid, type Member } from '@uispace/core/blocks/team-grid'
 
 const props = defineProps<{ title: string; subtitle?: string; members: Member[] }>()
 

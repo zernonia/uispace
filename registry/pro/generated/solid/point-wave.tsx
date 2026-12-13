@@ -2,7 +2,7 @@
 // A sea of glowing points rolling in waves; a swell rises under the pointer and each click drops a spreading ring.
 import { createEffect, createSignal, onSettled } from 'solid-js'
 import type { JSX } from '@solidjs/web'
-import { createPointWave } from '@uiverse/pro/point-wave'
+import { createPointWave } from '@uispace/pro/point-wave'
 
 export interface PointWaveProps {
   colors?: string[]

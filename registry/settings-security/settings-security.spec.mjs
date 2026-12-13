@@ -9,7 +9,7 @@ export default defineComponent({
   slug: 'settings-security',
   block: 'Settings',
   description: 'Security settings: a new password (Save waits for a strong one), an authenticator QR code and sign-in preferences.',
-  controller: { create: 'createSettingsSecurity', from: '@uiverse/core/blocks/settings-security', types: ['SettingsGroup'] },
+  controller: { create: 'createSettingsSecurity', from: '@uispace/core/blocks/settings-security', types: ['SettingsGroup'] },
   props: [
     { name: 'heading', type: 'string', sync: 'setHeading', optional: true },
     { name: 'subheading', type: 'string', sync: 'setSubheading', optional: true },

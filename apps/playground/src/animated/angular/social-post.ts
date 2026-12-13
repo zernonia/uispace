@@ -8,7 +8,7 @@ import { postImage, reactions, thread, postAvatar } from '../items'
   selector: 'demo-social-post',
   imports: [SocialPost],
   template: `
-    <uv-social-post [heading]="'From the community'" [subheading]="''" [author]="'Maya Chen'" [avatar]="postAvatar" [byline]="'Design engineer'" [time]="'2h'" [text]="'Shipped the blossom picker today: a colour picker that opens like a flower. Petals fold into the centre when you are done.'" [image]="postImage" [reactions]="reactions" [comments]="thread" (follow)="onFollow($event)"></uv-social-post>
+    <us-social-post [heading]="'From the community'" [subheading]="''" [author]="'Maya Chen'" [avatar]="postAvatar" [byline]="'Design engineer'" [time]="'2h'" [text]="'Shipped the blossom picker today: a colour picker that opens like a flower. Petals fold into the centre when you are done.'" [image]="postImage" [reactions]="reactions" [comments]="thread" (follow)="onFollow($event)"></us-social-post>
   `,
 })
 export class Example {

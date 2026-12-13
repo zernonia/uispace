@@ -6,12 +6,12 @@ import { hubIntegrations, beamTo } from '../items'
 export function mount(root: HTMLElement) {
   defineIntegrationHub()
 
-  const el = document.createElement('uv-integration-hub') as IntegrationHubElement
+  const el = document.createElement('us-integration-hub') as IntegrationHubElement
   const apply = () => {
     el.heading = 'Connect your stack'
     el.subheading = 'Switch one on to see it flow.'
     el.integrations = hubIntegrations
-    el.hub = 'uiverse'
+    el.hub = 'uispace'
     el.outputs = beamTo
   }
   apply()

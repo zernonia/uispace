@@ -2,7 +2,7 @@
   // Generated from registry/pricing-toggle/pricing-toggle.spec.mjs: edit the spec, then run `pnpm generate`.
   // Pricing plans with a monthly / yearly switch: the pill slides, prices count to their new amounts and the featured plan stands forward.
   import { onMount, untrack } from 'svelte'
-  import { createPricingToggle, type Plan } from '@uiverse/core/blocks/pricing-toggle'
+  import { createPricingToggle, type Plan } from '@uispace/core/blocks/pricing-toggle'
 
   let { title, subtitle, plans, yearly, currency, onselect }: {
     title: string

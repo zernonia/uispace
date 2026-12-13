@@ -2,7 +2,7 @@
 // Generated from registry/shine-border/shine-border.spec.mjs: edit the spec, then run `pnpm generate`.
 // A light that runs around the border of whatever is inside.
 import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef } from 'vue'
-import { createShineBorder } from '@uiverse/core/shine-border'
+import { createShineBorder } from '@uispace/core/shine-border'
 
 const props = defineProps<{  }>()
 defineSlots<{ default?(props: {  }): unknown }>()

@@ -2,7 +2,7 @@
 // A heatmap of where earthquakes cluster, on a globe, with a magnitude filter that thins the heat and the strongest of them listed beside it.
 import { createEffect, createSignal, onSettled, Show } from 'solid-js'
 import type { JSX } from '@solidjs/web'
-import { createQuakeWatch, type MapPoint } from '@uiverse/core/blocks/quake-watch'
+import { createQuakeWatch, type MapPoint } from '@uispace/core/blocks/quake-watch'
 import { ToggleGroup } from './toggle-group'
 import { HeatmapMap } from './heatmap-map'
 import { BarList } from './bar-list'

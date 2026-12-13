@@ -2,7 +2,7 @@
 // Generated from registry/pro/particle-morph/particle-morph.spec.mjs: edit the spec, then run `pnpm generate`.
 // Thousands of particles flowing between a sphere, torus, helix and cube; click for the next shape.
 import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
-import { createParticleMorph } from '@uiverse/pro/particle-morph'
+import { createParticleMorph } from '@uispace/pro/particle-morph'
 
 const props = defineProps<{ colors?: string[]; speed?: number }>()
 defineSlots<{ default?(props: {  }): unknown }>()

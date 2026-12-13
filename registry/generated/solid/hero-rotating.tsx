@@ -2,7 +2,7 @@
 // A hero whose headline ends in a word that keeps changing, each word rolling up and out as the next rolls in.
 import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
 import type { JSX } from '@solidjs/web'
-import { createHeroRotating } from '@uiverse/core/blocks/hero-rotating'
+import { createHeroRotating } from '@uispace/core/blocks/hero-rotating'
 
 export interface HeroRotatingProps {
   title: string

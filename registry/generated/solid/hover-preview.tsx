@@ -2,7 +2,7 @@
 // A list whose rows show a preview card that trails the pointer and leans with its speed.
 import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
 import type { JSX } from '@solidjs/web'
-import { createHoverPreview, type PreviewItem } from '@uiverse/core/hover-preview'
+import { createHoverPreview, type PreviewItem } from '@uispace/core/hover-preview'
 
 export interface HoverPreviewProps {
   items: PreviewItem[]

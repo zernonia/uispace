@@ -2,7 +2,7 @@
 // Living cells with glowing seams; the cell under the pointer lights up, holding makes them shiver.
 import { createEffect, createSignal, onSettled } from 'solid-js'
 import type { JSX } from '@solidjs/web'
-import { createVoronoi } from '@uiverse/pro/voronoi'
+import { createVoronoi } from '@uispace/pro/voronoi'
 
 export interface VoronoiProps {
   colors?: string[]

@@ -5,7 +5,7 @@ import { statList } from '../items'
 export function mount(root: HTMLElement) {
   defineStatsCounters()
 
-  const el = document.createElement('uv-stats-counters') as StatsCountersElement
+  const el = document.createElement('us-stats-counters') as StatsCountersElement
   const apply = () => {
     el.heading = 'Numbers that matter'
     el.subtitle = 'What teams see in their first quarter.'

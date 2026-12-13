@@ -1,8 +1,8 @@
 // Generated from registry/pro/breathing-sphere/breathing-sphere.spec.mjs: edit the spec, then run `pnpm generate`.
 // A sphere of dots that slowly breathes; dots rise toward the pointer, holding makes it hold its breath.
-// <uv-breathing-sphere>: set `colors`, `speed` as properties, listen for  (the event's detail); children fill the content.
-import { createBreathingSphere } from '@uiverse/pro/breathing-sphere'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-breathing-sphere>: set `colors`, `speed` as properties, listen for  (the event's detail); children fill the content.
+import { createBreathingSphere } from '@uispace/pro/breathing-sphere'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 
 export class BreathingSphereElement extends HTMLElement {
 
@@ -73,6 +73,6 @@ export class BreathingSphereElement extends HTMLElement {
   }
 }
 
-export function defineBreathingSphere(tag = 'uv-breathing-sphere') {
+export function defineBreathingSphere(tag = 'us-breathing-sphere') {
   if (!customElements.get(tag)) customElements.define(tag, BreathingSphereElement)
 }

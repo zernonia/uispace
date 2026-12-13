@@ -2,7 +2,7 @@
 // A notification bell that swings and bumps its badge when something new arrives; it opens to the latest, and the count clears once they are seen.
 import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
 import type { JSX } from '@solidjs/web'
-import { createNotificationBell, type Notice } from '@uiverse/core/notification-bell'
+import { createNotificationBell, type Notice } from '@uispace/core/notification-bell'
 
 export interface NotificationBellProps {
   items: Notice[]

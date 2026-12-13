@@ -6,7 +6,7 @@ import { salesReps, salesPeriods } from '../items'
 export function mount(root: HTMLElement) {
   defineSalesLeaderboard()
 
-  const el = document.createElement('uv-sales-leaderboard') as SalesLeaderboardElement
+  const el = document.createElement('us-sales-leaderboard') as SalesLeaderboardElement
   const apply = () => {
     el.heading = 'Leaderboard'
     el.subheading = 'Who closed the most.'

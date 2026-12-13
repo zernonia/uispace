@@ -2,7 +2,7 @@
 // A podcast player: the episode playing with its art and player, and the episodes to pick from.
 import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
 import type { JSX } from '@solidjs/web'
-import { createPodcastPlayer, type PlayerEpisode } from '@uiverse/core/blocks/podcast-player'
+import { createPodcastPlayer, type PlayerEpisode } from '@uispace/core/blocks/podcast-player'
 import { AudioPlayer } from './audio-player'
 
 export interface PodcastPlayerProps {

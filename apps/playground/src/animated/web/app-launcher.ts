@@ -6,7 +6,7 @@ import { apps, actions } from '../items'
 export function mount(root: HTMLElement) {
   defineAppLauncher()
 
-  const el = document.createElement('uv-app-launcher') as AppLauncherElement
+  const el = document.createElement('us-app-launcher') as AppLauncherElement
   const apply = () => {
     el.heading = 'Your desktop'
     el.subheading = 'Open an app from the dock.'

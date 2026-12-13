@@ -6,7 +6,7 @@ import { limelightFeatures } from '../items'
 export function mount(root: HTMLElement) {
   defineFeaturesLimelight()
 
-  const el = document.createElement('uv-features-limelight') as FeaturesLimelightElement
+  const el = document.createElement('us-features-limelight') as FeaturesLimelightElement
   const apply = () => {
     el.heading = 'Everything in one place'
     el.subheading = 'Pick a part of the app.'

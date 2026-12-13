@@ -2,7 +2,7 @@
 // Features as tabs with a preview beside them; it moves on by itself, a bar filling under the current tab, and pauses while you look.
 import { createEffect, createSignal, For, onSettled } from 'solid-js'
 import type { JSX } from '@solidjs/web'
-import { createFeaturesTabs, type FeatureTab } from '@uiverse/core/blocks/features-tabs'
+import { createFeaturesTabs, type FeatureTab } from '@uispace/core/blocks/features-tabs'
 
 export interface FeaturesTabsProps {
   title: string

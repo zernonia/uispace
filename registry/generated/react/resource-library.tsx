@@ -2,7 +2,7 @@
 // Generated from registry/resource-library/resource-library.spec.mjs: edit the spec, then run `pnpm generate`.
 // Guides, videos and templates under tabs with a sliding indicator; switching tabs lets the cards go and the new ones rise in.
 import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties } from 'react'
-import { createResourceLibrary, type Resource } from '@uiverse/core/blocks/resource-library'
+import { createResourceLibrary, type Resource } from '@uispace/core/blocks/resource-library'
 
 export interface ResourceLibraryProps {
   heading: string

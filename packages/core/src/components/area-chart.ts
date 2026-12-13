@@ -19,7 +19,7 @@ export function createAreaChart(options: Options) {
   let root: HTMLElement | undefined
   let stops: (() => void)[] = []
   let started = false
-  const gid = chartId('uv-area')
+  const gid = chartId('us-area')
   // The values being drawn, flattened row by row (series inner), hidden series at zero.
   const target = () => data.flatMap((r) => series.map((s) => (hidden.has(s.id) ? 0 : r.values[s.id] ?? 0)))
   const build = (flat: number[]) => {

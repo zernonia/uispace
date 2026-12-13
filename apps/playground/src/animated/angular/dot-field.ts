@@ -6,7 +6,7 @@ import { DotField } from '@registry/angular/dot-field'
   selector: 'demo-dot-field',
   imports: [DotField],
   template: `
-    <uv-dot-field><strong class="scene-label">Click anywhere</strong></uv-dot-field>
+    <us-dot-field><strong class="scene-label">Click anywhere</strong></us-dot-field>
   `,
 })
 export class Example {

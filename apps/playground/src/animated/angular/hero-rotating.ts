@@ -8,7 +8,7 @@ import { heroWords } from '../items'
   selector: 'demo-hero-rotating',
   imports: [HeroRotating],
   template: `
-    <uv-hero-rotating [title]="'Build interfaces that'" [words]="heroWords" [subtitle]="'Components with real springs and gestures, for React, Vue, Svelte, Solid, Angular and the web.'" [secondary]="'Read the docs'" (action)="onAction($event)"></uv-hero-rotating>
+    <us-hero-rotating [title]="'Build interfaces that'" [words]="heroWords" [subtitle]="'Components with real springs and gestures, for React, Vue, Svelte, Solid, Angular and the web.'" [secondary]="'Read the docs'" (action)="onAction($event)"></us-hero-rotating>
   `,
 })
 export class Example {

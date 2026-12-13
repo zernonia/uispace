@@ -5,7 +5,7 @@ import { people } from '../items'
 export function mount(root: HTMLElement) {
   defineAvatarStack()
 
-  const el = document.createElement('uv-avatar-stack') as AvatarStackElement
+  const el = document.createElement('us-avatar-stack') as AvatarStackElement
   const apply = () => {
     el.items = people
     el.max = 3

@@ -3,10 +3,10 @@
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { createFunnelChart, type ChartDatum } from '@uiverse/core/funnel-chart'
+import { createFunnelChart, type ChartDatum } from '@uispace/core/funnel-chart'
 
 @Component({
-  selector: 'uv-funnel-chart',
+  selector: 'us-funnel-chart',
   imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `

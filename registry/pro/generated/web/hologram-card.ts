@@ -1,8 +1,8 @@
 // Generated from registry/pro/hologram-card/hologram-card.spec.mjs: edit the spec, then run `pnpm generate`.
 // A floating holographic card with foil, scanlines and glitches; it tilts toward the pointer.
-// <uv-hologram-card>: set `colors`, `speed` as properties, listen for  (the event's detail); children fill the content.
-import { createHologramCard } from '@uiverse/pro/hologram-card'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-hologram-card>: set `colors`, `speed` as properties, listen for  (the event's detail); children fill the content.
+import { createHologramCard } from '@uispace/pro/hologram-card'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 
 export class HologramCardElement extends HTMLElement {
 
@@ -73,6 +73,6 @@ export class HologramCardElement extends HTMLElement {
   }
 }
 
-export function defineHologramCard(tag = 'uv-hologram-card') {
+export function defineHologramCard(tag = 'us-hologram-card') {
   if (!customElements.get(tag)) customElements.define(tag, HologramCardElement)
 }

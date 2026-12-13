@@ -1,8 +1,8 @@
 // Generated from registry/photo-grid/photo-grid.spec.mjs: edit the spec, then run `pnpm generate`.
 // A photo story: a cover to zoom into and the rest as a grid that opens in a lightbox.
-// <uv-photo-grid>: set `heading`, `subheading`, `cover`, `coverAlt`, `photos`, `story` as properties, listen for "open" (the event's detail).
-import { createPhotoGrid, type LightboxItem } from '@uiverse/core/blocks/photo-grid'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-photo-grid>: set `heading`, `subheading`, `cover`, `coverAlt`, `photos`, `story` as properties, listen for "open" (the event's detail).
+import { createPhotoGrid, type LightboxItem } from '@uispace/core/blocks/photo-grid'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 import { defineImageZoom } from './image-zoom'
 import { defineLightbox } from './lightbox'
 
@@ -97,7 +97,7 @@ export class PhotoGridElement extends HTMLElement {
     n7.setAttribute('data-slot', "photo-grid-grid")
     const n8 = document.createElement('figure')
     n8.setAttribute('data-slot', "photo-grid-cover")
-    const n9 = document.createElement('uv-image-zoom') as any
+    const n9 = document.createElement('us-image-zoom') as any
     n8.append(n9)
     const n10 = document.createElement('figcaption')
     const n11 = document.createTextNode('')
@@ -106,7 +106,7 @@ export class PhotoGridElement extends HTMLElement {
     n7.append(n8)
     const n12 = document.createElement('div')
     n12.setAttribute('data-slot', "photo-grid-rest")
-    const n13 = document.createElement('uv-lightbox') as any
+    const n13 = document.createElement('us-lightbox') as any
     n13.addEventListener('openchange', (ev: Event) => { const $event = (ev as CustomEvent).detail; controller.open($event.item, $event.open) })
     n12.append(n13)
     const n14 = document.createElement('p')
@@ -140,6 +140,6 @@ export class PhotoGridElement extends HTMLElement {
   }
 }
 
-export function definePhotoGrid(tag = 'uv-photo-grid') {
+export function definePhotoGrid(tag = 'us-photo-grid') {
   if (!customElements.get(tag)) customElements.define(tag, PhotoGridElement)
 }

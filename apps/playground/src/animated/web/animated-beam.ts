@@ -5,11 +5,11 @@ import { beamFrom, beamTo } from '../items'
 export function mount(root: HTMLElement) {
   defineAnimatedBeam()
 
-  const el = document.createElement('uv-animated-beam') as AnimatedBeamElement
+  const el = document.createElement('us-animated-beam') as AnimatedBeamElement
   const apply = () => {
     el.from = beamFrom
     el.to = beamTo
-    el.hub = 'uiverse'
+    el.hub = 'uispace'
   }
   apply()
 

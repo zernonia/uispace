@@ -2,14 +2,14 @@
 // The state shown when there is nothing yet: an icon, a title, a line and actions.
 // Slot "icon": an element with slot="icon"
 // Slot "title": an element with slot="title"
-// Content: children of <uv-empty>
+// Content: children of <us-empty>
 // Slot "actions": an element with slot="actions"
 import { afterNextRender, Component, DestroyRef, ElementRef, inject, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { createEmpty } from '@uiverse/core/empty'
+import { createEmpty } from '@uispace/core/empty'
 
 @Component({
-  selector: 'uv-empty',
+  selector: 'us-empty',
   imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `

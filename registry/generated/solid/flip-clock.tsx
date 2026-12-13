@@ -2,7 +2,7 @@
 // Split-flap digits for the time (or a countdown); each digit flips down when it changes.
 import { createEffect, createSignal, For, onSettled } from 'solid-js'
 import type { JSX } from '@solidjs/web'
-import { createFlipClock } from '@uiverse/core/flip-clock'
+import { createFlipClock } from '@uispace/core/flip-clock'
 
 export interface FlipClockProps {
   to?: number

@@ -2,7 +2,7 @@
 // A small label for status, counts and tags.
 import { createEffect, createSignal, onSettled } from 'solid-js'
 import type { JSX } from '@solidjs/web'
-import { createBadge, type BadgeVariant } from '@uiverse/core/badge'
+import { createBadge, type BadgeVariant } from '@uispace/core/badge'
 
 export interface BadgeProps {
   variant?: BadgeVariant

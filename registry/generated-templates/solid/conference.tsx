@@ -1,20 +1,20 @@
-import { NavbarMega } from './components/uiverse/navbar-mega'
-import { HeroCentered } from './components/uiverse/hero-centered'
-import { CtaCountdown } from './components/uiverse/cta-countdown'
-import { EventsList } from './components/uiverse/events-list'
-import { TeamMembers } from './components/uiverse/team-members'
-import { PricingToggle } from './components/uiverse/pricing-toggle'
-import { FaqSearch } from './components/uiverse/faq-search'
-import { CtaBanner } from './components/uiverse/cta-banner'
-import { FooterColumns } from './components/uiverse/footer-columns'
-import { NeonRings } from './components/uiverse-pro/neon-rings'
-import { LightRibbons } from './components/uiverse-pro/light-ribbons'
+import { NavbarMega } from './components/uispace/navbar-mega'
+import { HeroCentered } from './components/uispace/hero-centered'
+import { CtaCountdown } from './components/uispace/cta-countdown'
+import { EventsList } from './components/uispace/events-list'
+import { TeamMembers } from './components/uispace/team-members'
+import { PricingToggle } from './components/uispace/pricing-toggle'
+import { FaqSearch } from './components/uispace/faq-search'
+import { CtaBanner } from './components/uispace/cta-banner'
+import { FooterColumns } from './components/uispace/footer-columns'
+import { NeonRings } from './components/uispace-pro/neon-rings'
+import { LightRibbons } from './components/uispace-pro/light-ribbons'
 import { faqs, footer, menus, schedule, speakers, tickets, theme } from './content'
 
 // Conference: ShaderConf, two days about graphics on the web: a tunnel of neon rings, a countdown, the schedule, flip-card speakers, tickets, searchable FAQs and a sign-off over ribbons of light.
 export function ConferencePage() {
   return (
-    <main data-template="conference" data-uv-scheme="dark" style={theme}>
+    <main data-template="conference" data-us-scheme="dark" style={theme}>
       <div data-slot="template-section"><NavbarMega brand={'ShaderConf'} menus={menus} links={['Sponsors', '2026']} cta={'Get a ticket'} /></div>
       <div data-slot="template-section" data-backdrop="neon-rings">
         <NeonRings />

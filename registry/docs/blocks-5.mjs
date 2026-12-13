@@ -1,7 +1,7 @@
-// Docs for the composed blocks: sections built from uiverse components (see blocks.mjs for the shape).
+// Docs for the composed blocks: sections built from uispace components (see blocks.mjs for the shape).
 const RESPONSIVE = ['How does it adapt to small screens?', 'The block is a CSS container and its panels use container queries, so it follows the space it is given rather than the window. Use the Desktop, Tablet and Mobile buttons above the preview to see each layout.']
 const CONTENT = ['How do I change the content?', 'Pass your own props. Every word and number comes from props, so the copied file stays a template you fill.']
-const PARTS = ['Can I use the parts on their own?', 'Yes. Every panel is a uiverse component you can install by itself; the block only wires them together and keeps the state they share.']
+const PARTS = ['Can I use the parts on their own?', 'Yes. Every panel is a uispace component you can install by itself; the block only wires them together and keeps the state they share.']
 const b = (doc) => ({ ...doc, faq: [...(doc.faq ?? []), PARTS, CONTENT, RESPONSIVE] })
 const HEAD = { heading: ["''", 'The section heading; the header is hidden when it is empty.'], subheading: ["''", 'A line under the heading.'] }
 const RM = 'Under reduced motion the panels appear at once.'
@@ -82,7 +82,7 @@ export default {
   'settings-security': b({
     intro: ['Security settings: a new password with a strength meter (Save opens up once it is strong), a QR code for an authenticator app, and sign-in preferences.'],
     a11y: ['Save is disabled, not hidden, until the password is strong, and the hint beside it says why.'],
-    props: { ...HEAD, groups: ['', 'Settings groups for the sign-in list.'], issuer: ["'uiverse'", 'The name shown in the authenticator.'], account: ["'ada@northwind.io'", 'The account in the authenticator.'] },
+    props: { ...HEAD, groups: ['', 'Settings groups for the sign-in list.'], issuer: ["'uispace'", 'The name shown in the authenticator.'], account: ["'ada@northwind.io'", 'The account in the authenticator.'] },
     events: { save: 'When the password is saved, with its `score`.' },
     pairs: ['settings-developer', 'settings-profile'],
     related: ['password-strength', 'qr-code', 'settings-list'],

@@ -3,10 +3,10 @@
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { createRadialBarChart, type RadialDatum } from '@uiverse/core/radial-bar-chart'
+import { createRadialBarChart, type RadialDatum } from '@uispace/core/radial-bar-chart'
 
 @Component({
-  selector: 'uv-radial-bar-chart',
+  selector: 'us-radial-bar-chart',
   imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `

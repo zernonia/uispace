@@ -1,8 +1,8 @@
 // Generated from registry/pro/horizon-sun/horizon-sun.spec.mjs: edit the spec, then run `pnpm generate`.
 // A low sun over still water at dusk, its reflection broken into ripples; the sun follows the pointer along the horizon and flares when held.
-// <uv-horizon-sun>: set `colors`, `speed` as properties, listen for  (the event's detail); children fill the content.
-import { createHorizonSun } from '@uiverse/pro/horizon-sun'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-horizon-sun>: set `colors`, `speed` as properties, listen for  (the event's detail); children fill the content.
+import { createHorizonSun } from '@uispace/pro/horizon-sun'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 
 export class HorizonSunElement extends HTMLElement {
 
@@ -73,6 +73,6 @@ export class HorizonSunElement extends HTMLElement {
   }
 }
 
-export function defineHorizonSun(tag = 'uv-horizon-sun') {
+export function defineHorizonSun(tag = 'us-horizon-sun') {
   if (!customElements.get(tag)) customElements.define(tag, HorizonSunElement)
 }

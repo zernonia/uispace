@@ -8,7 +8,7 @@ import { productShades, productInfo } from '../items'
   selector: 'demo-product-detail',
   imports: [ProductDetail],
   template: `
-    <uv-product-detail [name]="'Trail Runner 2'" [price]="128" [compareAt]="160" [description]="'A light, springy trail shoe with a grippy sole and a knit upper that breathes on long climbs.'" [colors]="productShades" [sizes]="['7', '8', '9', '10', '11', '12']" [details]="productInfo" [rating]="4.7" [reviews]="312" (add)="onAdd($event)"></uv-product-detail>
+    <us-product-detail [name]="'Trail Runner 2'" [price]="128" [compareAt]="160" [description]="'A light, springy trail shoe with a grippy sole and a knit upper that breathes on long climbs.'" [colors]="productShades" [sizes]="['7', '8', '9', '10', '11', '12']" [details]="productInfo" [rating]="4.7" [reviews]="312" (add)="onAdd($event)"></us-product-detail>
   `,
 })
 export class Example {

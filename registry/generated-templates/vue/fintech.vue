@@ -1,22 +1,22 @@
 <script setup lang="ts">
 // Fintech platform: Ledgerline, payouts for marketplaces: a teal page with a split hero on drifting silk, live volume cards, a bento, a customer story that counts its results, usage pricing and a sign-up over flowing lines.
-import Navbar from './components/uiverse/navbar.vue'
-import HeroSplit from './components/uiverse/hero-split.vue'
-import LogosCycle from './components/uiverse/logos-cycle.vue'
-import StatsCards from './components/uiverse/stats-cards.vue'
-import FeaturesBento from './components/uiverse/features-bento.vue'
-import CaseStudy from './components/uiverse/case-study.vue'
-import PricingSlider from './components/uiverse/pricing-slider.vue'
-import FaqSplit from './components/uiverse/faq-split.vue'
-import CtaEmail from './components/uiverse/cta-email.vue'
-import FooterColumns from './components/uiverse/footer-columns.vue'
-import Silk from './components/uiverse/silk.vue'
-import FlowLines from './components/uiverse/flow-lines.vue'
+import Navbar from './components/uispace/navbar.vue'
+import HeroSplit from './components/uispace/hero-split.vue'
+import LogosCycle from './components/uispace/logos-cycle.vue'
+import StatsCards from './components/uispace/stats-cards.vue'
+import FeaturesBento from './components/uispace/features-bento.vue'
+import CaseStudy from './components/uispace/case-study.vue'
+import PricingSlider from './components/uispace/pricing-slider.vue'
+import FaqSplit from './components/uispace/faq-split.vue'
+import CtaEmail from './components/uispace/cta-email.vue'
+import FooterColumns from './components/uispace/footer-columns.vue'
+import Silk from './components/uispace/silk.vue'
+import FlowLines from './components/uispace/flow-lines.vue'
 import { cards, clients, faqs, footer, included, nav, points, results, tiles, volume, theme } from './content'
 </script>
 
 <template>
-  <main data-template="fintech" data-uv-scheme="dark" data-template-look="guides" :style="theme">
+  <main data-template="fintech" data-us-scheme="dark" data-template-look="guides" :style="theme">
     <div data-slot="template-section"><Navbar :brand="'Ledgerline'" :links="nav" :value="'product'" :cta="'Get API keys'" /></div>
     <div data-slot="template-section" data-backdrop="silk">
       <Silk :speed="0.5" />

@@ -3,10 +3,10 @@
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { createChat, type ChatMessage } from '@uiverse/core/chat'
+import { createChat, type ChatMessage } from '@uispace/core/chat'
 
 @Component({
-  selector: 'uv-chat',
+  selector: 'us-chat',
   imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `

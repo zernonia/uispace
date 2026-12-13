@@ -4,7 +4,7 @@ import { defineAspectRatio, type AspectRatioElement } from '@registry/web/aspect
 export function mount(root: HTMLElement) {
   defineAspectRatio()
   let ratio = 1
-  const el = document.createElement('uv-aspect-ratio') as AspectRatioElement
+  const el = document.createElement('us-aspect-ratio') as AspectRatioElement
   el.innerHTML = "<div class=\"ratio-demo\"></div>"
   const apply = () => {
     el.ratio = ratio

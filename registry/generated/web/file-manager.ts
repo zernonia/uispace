@@ -1,8 +1,8 @@
 // Generated from registry/file-manager/file-manager.spec.mjs: edit the spec, then run `pnpm generate`.
 // A file manager: the tree, details of the file picked, and an upload area whose files join an Uploads folder.
-// <uv-file-manager>: set `heading`, `subheading`, `files` as properties, listen for "upload", "open" (the event's detail).
-import { createFileManager, type FileNode } from '@uiverse/core/blocks/file-manager'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-file-manager>: set `heading`, `subheading`, `files` as properties, listen for "upload", "open" (the event's detail).
+import { createFileManager, type FileNode } from '@uispace/core/blocks/file-manager'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 import { defineFileTree } from './file-tree'
 import { defineDataList } from './data-list'
 import { defineFileUpload } from './file-upload'
@@ -89,7 +89,7 @@ export class FileManagerElement extends HTMLElement {
     n12.append(n13)
     n9.append(n12)
     n8.append(n9)
-    const n14 = document.createElement('uv-file-tree') as any
+    const n14 = document.createElement('us-file-tree') as any
     n14.addEventListener('select', (ev: Event) => { const $event = (ev as CustomEvent).detail; controller.select($event.id, $event.path) })
     n8.append(n14)
     n7.append(n8)
@@ -107,7 +107,7 @@ export class FileManagerElement extends HTMLElement {
     n16.append(n17)
     const n20 = document.createComment('if')
     const n20show = toggle(n20, () => {
-      const n21 = document.createElement('uv-data-list') as any
+      const n21 = document.createElement('us-data-list') as any
       return { nodes: [n21], update: () => {
         if (n21.items !== (state.details)) n21.items = state.details
       } }
@@ -131,7 +131,7 @@ export class FileManagerElement extends HTMLElement {
     n26.append(n27)
     n25.append(n26)
     n24.append(n25)
-    const n28 = document.createElement('uv-file-upload') as any
+    const n28 = document.createElement('us-file-upload') as any
     n28.hint = "Anything up to 10 MB"
     n28.addEventListener('upload', (ev: Event) => { const $event = (ev as CustomEvent).detail; controller.upload($event.name) })
     n24.append(n28)
@@ -159,6 +159,6 @@ export class FileManagerElement extends HTMLElement {
   }
 }
 
-export function defineFileManager(tag = 'uv-file-manager') {
+export function defineFileManager(tag = 'us-file-manager') {
   if (!customElements.get(tag)) customElements.define(tag, FileManagerElement)
 }

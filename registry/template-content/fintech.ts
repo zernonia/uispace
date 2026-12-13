@@ -1,6 +1,6 @@
 // Ledgerline: money infrastructure for marketplaces. Replace the brand, the copy and the numbers.
-import type { BentoTile } from '@uiverse/core/blocks/features-bento'
-import type { CaseMetric } from '@uiverse/core/blocks/case-study'
+import type { BentoTile } from '@uispace/core/blocks/features-bento'
+import type { CaseMetric } from '@uispace/core/blocks/case-study'
 
 export const nav = [{ id: 'product', label: 'Product' }, { id: 'developers', label: 'Developers' }, { id: 'pricing', label: 'Pricing' }, { id: 'customers', label: 'Customers' }]
 

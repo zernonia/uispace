@@ -1,8 +1,8 @@
 // Generated from registry/expanding-search/expanding-search.spec.mjs: edit the spec, then run `pnpm generate`.
 // A search button that springs open into a field; Escape or leaving it empty closes it, Enter searches.
-// <uv-expanding-search>: set  as properties, listen for "query" (the event's detail).
-import { createExpandingSearch } from '@uiverse/core/expanding-search'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-expanding-search>: set  as properties, listen for "query" (the event's detail).
+import { createExpandingSearch } from '@uispace/core/expanding-search'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 
 export class ExpandingSearchElement extends HTMLElement {
 
@@ -56,6 +56,6 @@ export class ExpandingSearchElement extends HTMLElement {
   }
 }
 
-export function defineExpandingSearch(tag = 'uv-expanding-search') {
+export function defineExpandingSearch(tag = 'us-expanding-search') {
   if (!customElements.get(tag)) customElements.define(tag, ExpandingSearchElement)
 }

@@ -1,8 +1,8 @@
 // Generated from registry/composed-chart/composed-chart.spec.mjs: edit the spec, then run `pnpm generate`.
 // Bars, lines and areas on one axis: everything grows from the baseline and morphs to new data, hiding a series re-flows the rest, and the column under the pointer lists every value.
-// <uv-composed-chart>: set `series`, `data`, `curve`, `format` as properties, listen for  (the event's detail).
-import { createComposedChart, type ComposedSeries, type ChartRow } from '@uiverse/core/composed-chart'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-composed-chart>: set `series`, `data`, `curve`, `format` as properties, listen for  (the event's detail).
+import { createComposedChart, type ComposedSeries, type ChartRow } from '@uispace/core/composed-chart'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 
 export class ComposedChartElement extends HTMLElement {
 
@@ -306,6 +306,6 @@ export class ComposedChartElement extends HTMLElement {
   }
 }
 
-export function defineComposedChart(tag = 'uv-composed-chart') {
+export function defineComposedChart(tag = 'us-composed-chart') {
   if (!customElements.get(tag)) customElements.define(tag, ComposedChartElement)
 }

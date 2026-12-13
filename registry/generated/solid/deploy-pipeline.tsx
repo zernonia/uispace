@@ -2,7 +2,7 @@
 // A deploy pipeline whose stages run one after another, each with a spinner and a clock and the connector filling as it finishes; a failed stage can be retried.
 import { createEffect, createSignal, For, onSettled } from 'solid-js'
 import type { JSX } from '@solidjs/web'
-import { createDeployPipeline, type Stage } from '@uiverse/core/deploy-pipeline'
+import { createDeployPipeline, type Stage } from '@uispace/core/deploy-pipeline'
 
 export interface DeployPipelineProps {
   stages: Stage[]

@@ -2,7 +2,7 @@
 // A woven maze of arcs whose tiles keep turning to rewire the paths; tiles turn as the pointer passes.
 import { createEffect, createSignal, onSettled } from 'solid-js'
 import type { JSX } from '@solidjs/web'
-import { createTruchet } from '@uiverse/pro/truchet'
+import { createTruchet } from '@uispace/pro/truchet'
 
 export interface TruchetProps {
   colors?: string[]

@@ -9,7 +9,7 @@ export default defineComponent({
   slug: 'quake-watch',
   block: 'Maps',
   description: 'A heatmap of where earthquakes cluster, on a globe, with a magnitude filter that thins the heat and the strongest of them listed beside it.',
-  controller: { create: 'createQuakeWatch', from: '@uiverse/core/blocks/quake-watch', types: ['MapPoint'] },
+  controller: { create: 'createQuakeWatch', from: '@uispace/core/blocks/quake-watch', types: ['MapPoint'] },
   props: [
     { name: 'heading', type: 'string', sync: 'setHeading', optional: true },
     { name: 'subheading', type: 'string', sync: 'setSubheading', optional: true },

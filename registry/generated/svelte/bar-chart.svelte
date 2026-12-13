@@ -2,7 +2,7 @@
   // Generated from registry/bar-chart/bar-chart.spec.mjs: edit the spec, then run `pnpm generate`.
   // Bars that grow in one after another on a rounded scale, with the value over the bar you point at.
   import { onMount, untrack } from 'svelte'
-  import { createBarChart, type ChartDatum } from '@uiverse/core/bar-chart'
+  import { createBarChart, type ChartDatum } from '@uispace/core/bar-chart'
 
   let { data, format }: {
     data: ChartDatum[]

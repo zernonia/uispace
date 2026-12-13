@@ -1,17 +1,17 @@
 <script setup lang="ts">
 // Company and team: Fieldnote, a small research studio: an editorial about page in serif type and forest green, with the numbers that count up, the four people, the clients and a way to write to them.
-import Navbar from './components/uiverse/navbar.vue'
-import HeroCentered from './components/uiverse/hero-centered.vue'
-import StatsCounters from './components/uiverse/stats-counters.vue'
-import TeamGrid from './components/uiverse/team-grid.vue'
-import LogosCycle from './components/uiverse/logos-cycle.vue'
-import ContactForm from './components/uiverse/contact-form.vue'
-import FooterColumns from './components/uiverse/footer-columns.vue'
+import Navbar from './components/uispace/navbar.vue'
+import HeroCentered from './components/uispace/hero-centered.vue'
+import StatsCounters from './components/uispace/stats-counters.vue'
+import TeamGrid from './components/uispace/team-grid.vue'
+import LogosCycle from './components/uispace/logos-cycle.vue'
+import ContactForm from './components/uispace/contact-form.vue'
+import FooterColumns from './components/uispace/footer-columns.vue'
 import { clients, contact, footer, nav, numbers, team, theme } from './content'
 </script>
 
 <template>
-  <main data-template="company" data-uv-scheme="light" :style="theme">
+  <main data-template="company" data-us-scheme="light" :style="theme">
     <div data-slot="template-section"><Navbar :brand="'Fieldnote'" :links="nav" :value="'about'" :cta="'Start a project'" /></div>
     <div data-slot="template-section"><HeroCentered :badge="'Taking two projects for spring'" :title="'We go and ask the people you are building for'" :subtitle="'Fieldnote is a four-person research studio. We sit with your users, in their kitchens and clinics and depots, and come back with what to build next.'" :primary="'Start a project'" :secondary="'Read our method'" /></div>
     <div data-slot="template-section"><StatsCounters :heading="'Twelve years of fieldwork'" :subtitle="'Small numbers on purpose: we take six projects a year.'" :items="numbers" /></div>

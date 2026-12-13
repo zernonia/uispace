@@ -1,8 +1,8 @@
 // Generated from registry/radial-menu/radial-menu.spec.mjs: edit the spec, then run `pnpm generate`.
 // A round button that fans its actions out in an arc, one after another.
-// <uv-radial-menu>: set `items` as properties, listen for "select" (the event's detail).
-import { createRadialMenu, type RadialItem } from '@uiverse/core/radial-menu'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-radial-menu>: set `items` as properties, listen for "select" (the event's detail).
+import { createRadialMenu, type RadialItem } from '@uispace/core/radial-menu'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 
 export class RadialMenuElement extends HTMLElement {
 
@@ -77,6 +77,6 @@ export class RadialMenuElement extends HTMLElement {
   }
 }
 
-export function defineRadialMenu(tag = 'uv-radial-menu') {
+export function defineRadialMenu(tag = 'us-radial-menu') {
   if (!customElements.get(tag)) customElements.define(tag, RadialMenuElement)
 }

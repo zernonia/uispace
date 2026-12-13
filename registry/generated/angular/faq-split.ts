@@ -3,10 +3,10 @@
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { createFaqSplit, type Faq } from '@uiverse/core/blocks/faq-split'
+import { createFaqSplit, type Faq } from '@uispace/core/blocks/faq-split'
 
 @Component({
-  selector: 'uv-faq-split',
+  selector: 'us-faq-split',
   imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `

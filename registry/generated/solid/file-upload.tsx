@@ -2,7 +2,7 @@
 // A drop zone that lifts and glows as files are dragged over it; each dropped or chosen file uploads with its own progress bar and ends in a tick.
 import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
 import type { JSX } from '@solidjs/web'
-import { createFileUpload } from '@uiverse/core/file-upload'
+import { createFileUpload } from '@uispace/core/file-upload'
 
 export interface FileUploadProps {
   accept?: string

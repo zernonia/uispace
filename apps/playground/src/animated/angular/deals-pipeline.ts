@@ -8,7 +8,7 @@ import { deals } from '../items'
   selector: 'demo-deals-pipeline',
   imports: [DealsPipeline],
   template: `
-    <uv-deals-pipeline [heading]="'Pipeline'" [subheading]="'Every open and won deal this quarter.'" [deals]="deals" (filter)="onFilter($event)"></uv-deals-pipeline>
+    <us-deals-pipeline [heading]="'Pipeline'" [subheading]="'Every open and won deal this quarter.'" [deals]="deals" (filter)="onFilter($event)"></us-deals-pipeline>
   `,
 })
 export class Example {

@@ -2,7 +2,7 @@
   // Generated from registry/flow-canvas/flow-canvas.spec.mjs: edit the spec, then run `pnpm generate`.
   // A node editor like React Flow: pan and zoom an infinite canvas, drag and box-select nodes, drag from a handle to connect them, with bezier, step and straight edges, a minimap and controls.
   import { onMount, untrack } from 'svelte'
-  import { createFlowCanvas, type FlowNode, type FlowEdge } from '@uiverse/core/flow-canvas'
+  import { createFlowCanvas, type FlowNode, type FlowEdge } from '@uispace/core/flow-canvas'
 
   let { nodes, edges, fitView, background, gap, snapToGrid, minimap, controls, connectionType, panOnScroll, minZoom, maxZoom, onnodeschange, onedgeschange, onconnect, onselectionchange }: {
     nodes: FlowNode[]

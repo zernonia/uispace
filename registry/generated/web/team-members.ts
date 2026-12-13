@@ -1,8 +1,8 @@
 // Generated from registry/team-members/team-members.spec.mjs: edit the spec, then run `pnpm generate`.
 // The team as cards dealt in one after another; each flips over to say what the person does and where they are.
-// <uv-team-members>: set `heading`, `subheading`, `people` as properties, listen for  (the event's detail).
-import { createTeamMembers, type Person } from '@uiverse/core/blocks/team-members'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-team-members>: set `heading`, `subheading`, `people` as properties, listen for  (the event's detail).
+import { createTeamMembers, type Person } from '@uispace/core/blocks/team-members'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 
 export class TeamMembersElement extends HTMLElement {
 
@@ -163,6 +163,6 @@ export class TeamMembersElement extends HTMLElement {
   }
 }
 
-export function defineTeamMembers(tag = 'uv-team-members') {
+export function defineTeamMembers(tag = 'us-team-members') {
   if (!customElements.get(tag)) customElements.define(tag, TeamMembersElement)
 }

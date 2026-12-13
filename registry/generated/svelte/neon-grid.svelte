@@ -2,7 +2,7 @@
   // Generated from registry/neon-grid/neon-grid.spec.mjs: edit the spec, then run `pnpm generate`.
   // A glowing floor grid to the horizon; it lights up near the pointer and a click sends a ring across it.
   import { onMount, untrack, type Snippet } from 'svelte'
-  import { createNeonGrid } from '@uiverse/scenes/neon-grid'
+  import { createNeonGrid } from '@uispace/scenes/neon-grid'
 
   let { colors, speed, children }: {
     colors?: string[]

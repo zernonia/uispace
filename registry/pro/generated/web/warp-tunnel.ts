@@ -1,8 +1,8 @@
 // Generated from registry/pro/warp-tunnel/warp-tunnel.spec.mjs: edit the spec, then run `pnpm generate`.
 // A ribbed tunnel of light rushing toward the viewer; the pointer bends it, holding goes to warp.
-// <uv-warp-tunnel>: set `colors`, `speed` as properties, listen for  (the event's detail); children fill the content.
-import { createWarpTunnel } from '@uiverse/pro/warp-tunnel'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-warp-tunnel>: set `colors`, `speed` as properties, listen for  (the event's detail); children fill the content.
+import { createWarpTunnel } from '@uispace/pro/warp-tunnel'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 
 export class WarpTunnelElement extends HTMLElement {
 
@@ -73,6 +73,6 @@ export class WarpTunnelElement extends HTMLElement {
   }
 }
 
-export function defineWarpTunnel(tag = 'uv-warp-tunnel') {
+export function defineWarpTunnel(tag = 'us-warp-tunnel') {
   if (!customElements.get(tag)) customElements.define(tag, WarpTunnelElement)
 }

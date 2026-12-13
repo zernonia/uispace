@@ -1,8 +1,8 @@
 // Generated from registry/qr-code/qr-code.spec.mjs: edit the spec, then run `pnpm generate`.
 // Any text or link as a scannable QR code, crisp at any size and in the theme colour; it ripples in on change.
-// <uv-qr-code>: set `value`, `level`, `label` as properties, listen for  (the event's detail).
-import { createQrCode, type QrLevel } from '@uiverse/core/qr-code'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-qr-code>: set `value`, `level`, `label` as properties, listen for  (the event's detail).
+import { createQrCode, type QrLevel } from '@uispace/core/qr-code'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 
 export class QrCodeElement extends HTMLElement {
 
@@ -68,6 +68,6 @@ export class QrCodeElement extends HTMLElement {
   }
 }
 
-export function defineQrCode(tag = 'uv-qr-code') {
+export function defineQrCode(tag = 'us-qr-code') {
   if (!customElements.get(tag)) customElements.define(tag, QrCodeElement)
 }

@@ -2,7 +2,7 @@
 // Generated from registry/pro/globe/globe.spec.mjs: edit the spec, then run `pnpm generate`.
 // A WebGL globe of dots that turns on its own; drag to spin it and it keeps your spin before easing back.
 import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
-import { createGlobe } from '@uiverse/pro/globe'
+import { createGlobe } from '@uispace/pro/globe'
 
 const props = defineProps<{ color?: string; speed?: number }>()
 

@@ -2,7 +2,7 @@
 // Generated from registry/support-chat/support-chat.spec.mjs: edit the spec, then run `pnpm generate`.
 // Support chat: who is online, the conversation, and quick replies that send themselves.
 import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
-import { createSupportChat, type ChatMessage, type Avatar } from '@uiverse/core/blocks/support-chat'
+import { createSupportChat, type ChatMessage, type Avatar } from '@uispace/core/blocks/support-chat'
 import AvatarStack from './avatar-stack.vue'
 import Status from './status.vue'
 import Chat from './chat.vue'

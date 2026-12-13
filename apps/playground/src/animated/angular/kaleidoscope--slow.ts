@@ -6,7 +6,7 @@ import { Kaleidoscope } from '@registry-pro/angular/kaleidoscope'
   selector: 'demo-kaleidoscope--slow',
   imports: [Kaleidoscope],
   template: `
-    <uv-kaleidoscope [speed]="0.3"><strong class="pro-label">Hold for more</strong></uv-kaleidoscope>
+    <us-kaleidoscope [speed]="0.3"><strong class="pro-label">Hold for more</strong></us-kaleidoscope>
   `,
 })
 export class Example {

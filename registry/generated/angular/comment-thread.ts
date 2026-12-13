@@ -3,10 +3,10 @@
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { createCommentThread, type ThreadComment } from '@uiverse/core/comment-thread'
+import { createCommentThread, type ThreadComment } from '@uispace/core/comment-thread'
 
 @Component({
-  selector: 'uv-comment-thread',
+  selector: 'us-comment-thread',
   imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `

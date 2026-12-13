@@ -1,8 +1,8 @@
 // Generated from registry/pin-list/pin-list.spec.mjs: edit the spec, then run `pnpm generate`.
 // Pin an item and it flies up into the pinned group (unpin sends it back), with the rest making room.
-// <uv-pin-list>: set `items` as properties, listen for "pinchange" (the event's detail).
-import { createPinList, type PinItem } from '@uiverse/core/pin-list'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-pin-list>: set `items` as properties, listen for "pinchange" (the event's detail).
+import { createPinList, type PinItem } from '@uispace/core/pin-list'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 
 export class PinListElement extends HTMLElement {
 
@@ -138,6 +138,6 @@ export class PinListElement extends HTMLElement {
   }
 }
 
-export function definePinList(tag = 'uv-pin-list') {
+export function definePinList(tag = 'us-pin-list') {
   if (!customElements.get(tag)) customElements.define(tag, PinListElement)
 }

@@ -4,7 +4,7 @@ export default defineComponent({
   name: 'Sheet',
   slug: 'sheet',
   description: 'A bottom sheet with snap points: drag or flick it between them, it rubber-bands past the ends, and its content scrolls only once it is fully open.',
-  controller: { create: 'createSheet', from: '@uiverse/core/sheet', types: [] },
+  controller: { create: 'createSheet', from: '@uispace/core/sheet', types: [] },
   props: [
     // Heights as fractions of the container, lowest first; a 0 snap hides the sheet.
     { name: 'snaps', type: 'number[]', sync: 'setSnaps', optional: true },

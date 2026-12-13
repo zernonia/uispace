@@ -8,7 +8,7 @@ import { demoTone, playerEpisodes } from '../items'
   selector: 'demo-podcast-player',
   imports: [PodcastPlayer],
   template: `
-    <uv-podcast-player [heading]="'Listen'" [subheading]="'New episodes every Thursday.'" [show]="'Spring Loaded'" [src]="demoTone" [episodes]="playerEpisodes" (pick)="onPick($event)"></uv-podcast-player>
+    <us-podcast-player [heading]="'Listen'" [subheading]="'New episodes every Thursday.'" [show]="'Spring Loaded'" [src]="demoTone" [episodes]="playerEpisodes" (pick)="onPick($event)"></us-podcast-player>
   `,
 })
 export class Example {

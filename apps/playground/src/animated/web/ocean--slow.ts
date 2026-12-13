@@ -4,7 +4,7 @@ import { defineOcean, type OceanElement } from '@registry-pro/web/ocean'
 export function mount(root: HTMLElement) {
   defineOcean()
 
-  const el = document.createElement('uv-ocean') as OceanElement
+  const el = document.createElement('us-ocean') as OceanElement
   el.innerHTML = "<strong class=\"pro-label\">Hold for a storm</strong>"
   const apply = () => {
     el.speed = 0.3

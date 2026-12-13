@@ -4,7 +4,7 @@ import { definePaperBoat, type PaperBoatElement } from '@registry-pro/web/paper-
 export function mount(root: HTMLElement) {
   definePaperBoat()
 
-  const el = document.createElement('uv-paper-boat') as PaperBoatElement
+  const el = document.createElement('us-paper-boat') as PaperBoatElement
   el.innerHTML = "<strong class=\"pro-label\">Make it rain</strong>"
   const apply = () => {
     el.colors = ['#22d3ee', '#a78bfa', '#f472b6']

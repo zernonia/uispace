@@ -1,8 +1,8 @@
 // Generated from registry/credit-card/credit-card.spec.mjs: edit the spec, then run `pnpm generate`.
 // A card preview that tilts toward the pointer with a sheen, shows the brand, and flips to show the security code.
-// <uv-credit-card>: set `number`, `name`, `expiry`, `cvc`, `flipped` as properties, listen for  (the event's detail).
-import { createCreditCard } from '@uiverse/core/credit-card'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-credit-card>: set `number`, `name`, `expiry`, `cvc`, `flipped` as properties, listen for  (the event's detail).
+import { createCreditCard } from '@uispace/core/credit-card'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 
 export class CreditCardElement extends HTMLElement {
 
@@ -147,6 +147,6 @@ export class CreditCardElement extends HTMLElement {
   }
 }
 
-export function defineCreditCard(tag = 'uv-credit-card') {
+export function defineCreditCard(tag = 'us-credit-card') {
   if (!customElements.get(tag)) customElements.define(tag, CreditCardElement)
 }

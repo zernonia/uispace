@@ -1,8 +1,8 @@
 // Generated from registry/store-locator/store-locator.spec.mjs: edit the spec, then run `pnpm generate`.
 // Find a store: search the list, pick one in the list or on the map and both follow, and see which are open now.
-// <uv-store-locator>: set `heading`, `subheading`, `stores`, `query`, `selected` as properties, listen for "select" (the event's detail).
-import { createStoreLocator, type StoreLocation } from '@uiverse/core/blocks/store-locator'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-store-locator>: set `heading`, `subheading`, `stores`, `query`, `selected` as properties, listen for "select" (the event's detail).
+import { createStoreLocator, type StoreLocation } from '@uispace/core/blocks/store-locator'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 import { defineInputGroup } from './input-group'
 import { defineTileMap } from './tile-map'
 
@@ -89,7 +89,7 @@ export class StoreLocatorElement extends HTMLElement {
     n7.setAttribute('data-slot', "store-locator-grid")
     const n8 = document.createElement('div')
     n8.setAttribute('data-slot', "store-locator-side")
-    const n9 = document.createElement('uv-input-group') as any
+    const n9 = document.createElement('us-input-group') as any
     n9.placeholder = "Search by name or street"
     n9.type = "search"
     n9.addEventListener('valuechange', (ev: Event) => { const $event = (ev as CustomEvent).detail; controller.search($event.value) })
@@ -166,7 +166,7 @@ export class StoreLocatorElement extends HTMLElement {
     }, undefined)
     n8.append(n29)
     n7.append(n8)
-    const n32 = document.createElement('uv-tile-map') as any
+    const n32 = document.createElement('us-tile-map') as any
     n32.addEventListener('select', (ev: Event) => { const $event = (ev as CustomEvent).detail; controller.select($event.id) })
     n7.append(n32)
     n0.append(n7)
@@ -194,6 +194,6 @@ export class StoreLocatorElement extends HTMLElement {
   }
 }
 
-export function defineStoreLocator(tag = 'uv-store-locator') {
+export function defineStoreLocator(tag = 'us-store-locator') {
   if (!customElements.get(tag)) customElements.define(tag, StoreLocatorElement)
 }

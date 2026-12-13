@@ -3,11 +3,11 @@
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { createCommunityGlobe, type GeoInput, type CommunityMember } from '@uiverse/core/blocks/community-globe'
+import { createCommunityGlobe, type GeoInput, type CommunityMember } from '@uispace/core/blocks/community-globe'
 import { GlobeMap } from './globe-map'
 
 @Component({
-  selector: 'uv-community-globe',
+  selector: 'us-community-globe',
   imports: [NgTemplateOutlet, GlobeMap],
   host: { style: 'display: contents' },
   template: `
@@ -20,7 +20,7 @@ import { GlobeMap } from './globe-map'
       }
       <div data-slot="community-globe-grid">
         <div data-slot="community-globe-stage">
-          <uv-globe-map [geo]="state().geo" [markers]="state().markers" [selected]="state().selected" [still]="state().still" [list]="false" (select)="controller.select($event.id)"></uv-globe-map>
+          <us-globe-map [geo]="state().geo" [markers]="state().markers" [selected]="state().selected" [still]="state().still" [list]="false" (select)="controller.select($event.id)"></us-globe-map>
         </div>
         <article data-slot="block-panel" data-panel="members">
           <header data-slot="block-panel-head">

@@ -2,7 +2,7 @@
 // Generated from registry/pro/crystal/crystal.spec.mjs: edit the spec, then run `pnpm generate`.
 // A faceted gem splitting light into the theme colours inside a cage of glowing edges.
 import { useEffect, useRef, useState, type ReactNode } from 'react'
-import { createCrystal } from '@uiverse/pro/crystal'
+import { createCrystal } from '@uispace/pro/crystal'
 
 export interface CrystalProps {
   colors?: string[]

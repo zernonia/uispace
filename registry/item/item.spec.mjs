@@ -4,7 +4,7 @@ export default defineComponent({
   name: 'Item',
   slug: 'item',
   description: 'A row with media, a title and description, and actions, for lists, settings and results.',
-  controller: { create: 'createItem', from: '@uiverse/core/item', types: [] },
+  controller: { create: 'createItem', from: '@uispace/core/item', types: [] },
   props: [{ name: 'variant', type: "'default' | 'outline' | 'muted'", sync: 'setVariant', optional: true }],
   events: [],
   slots: [{ name: 'media' }, { name: 'title' }, { name: 'default' }, { name: 'actions' }],

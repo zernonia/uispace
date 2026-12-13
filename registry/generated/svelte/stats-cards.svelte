@@ -2,7 +2,7 @@
   // Generated from registry/stats-cards/stats-cards.spec.mjs: edit the spec, then run `pnpm generate`.
   // Stat cards whose numbers count up as they come into view, with a sparkline that draws itself and the change in a coloured pill.
   import { onMount, untrack } from 'svelte'
-  import { createStatsCards, type StatCard } from '@uiverse/core/blocks/stats-cards'
+  import { createStatsCards, type StatCard } from '@uispace/core/blocks/stats-cards'
 
   let { heading, items }: {
     heading?: string

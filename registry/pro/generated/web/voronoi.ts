@@ -1,8 +1,8 @@
 // Generated from registry/pro/voronoi/voronoi.spec.mjs: edit the spec, then run `pnpm generate`.
 // Living cells with glowing seams; the cell under the pointer lights up, holding makes them shiver.
-// <uv-voronoi>: set `colors`, `speed` as properties, listen for  (the event's detail); children fill the content.
-import { createVoronoi } from '@uiverse/pro/voronoi'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-voronoi>: set `colors`, `speed` as properties, listen for  (the event's detail); children fill the content.
+import { createVoronoi } from '@uispace/pro/voronoi'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 
 export class VoronoiElement extends HTMLElement {
 
@@ -73,6 +73,6 @@ export class VoronoiElement extends HTMLElement {
   }
 }
 
-export function defineVoronoi(tag = 'uv-voronoi') {
+export function defineVoronoi(tag = 'us-voronoi') {
   if (!customElements.get(tag)) customElements.define(tag, VoronoiElement)
 }

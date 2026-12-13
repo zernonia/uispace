@@ -4,7 +4,7 @@ export default defineComponent({
   name: 'BoxPlotChart',
   slug: 'box-plot-chart',
   description: 'The spread of each group: quartile boxes open out from the median, whiskers reach the furthest points within range, outliers sit as dots, and the group under the pointer lists its five numbers.',
-  controller: { create: 'createBoxPlotChart', from: '@uiverse/core/box-plot-chart', types: ['BoxGroup'] },
+  controller: { create: 'createBoxPlotChart', from: '@uispace/core/box-plot-chart', types: ['BoxGroup'] },
   props: [
     // Groups: label and raw values; or label, min, q1, median, q3 and max.
     { name: 'data', type: 'BoxGroup[]', sync: 'setData' },

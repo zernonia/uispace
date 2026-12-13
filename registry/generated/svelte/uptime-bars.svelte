@@ -2,7 +2,7 @@
   // Generated from registry/uptime-bars/uptime-bars.spec.mjs: edit the spec, then run `pnpm generate`.
   // A status page’s uptime: a bar per day per service that rises in one after another and tells its day and state on hover or focus.
   import { onMount, untrack } from 'svelte'
-  import { createUptimeBars, type Service } from '@uiverse/core/uptime-bars'
+  import { createUptimeBars, type Service } from '@uispace/core/uptime-bars'
 
   let { services, label }: {
     services: Service[]

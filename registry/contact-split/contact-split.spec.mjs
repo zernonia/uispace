@@ -5,7 +5,7 @@ export default defineComponent({
   slug: 'contact-split',
   block: 'Contact',
   description: 'Contact in two halves: ways to reach the team over a map with a bouncing pin, and a form with topic chips that turns into a thank-you once sent.',
-  controller: { create: 'createContactSplit', from: '@uiverse/core/blocks/contact-split', types: ['ContactWay'] },
+  controller: { create: 'createContactSplit', from: '@uispace/core/blocks/contact-split', types: ['ContactWay'] },
   props: [
     { name: 'heading', type: 'string', sync: 'setHeading' },
     { name: 'subheading', type: 'string', sync: 'setSubheading', optional: true },

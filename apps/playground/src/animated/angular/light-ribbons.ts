@@ -6,7 +6,7 @@ import { LightRibbons } from '@registry-pro/angular/light-ribbons'
   selector: 'demo-light-ribbons',
   imports: [LightRibbons],
   template: `
-    <uv-light-ribbons><strong class="pro-label">Bend the light</strong></uv-light-ribbons>
+    <us-light-ribbons><strong class="pro-label">Bend the light</strong></us-light-ribbons>
   `,
 })
 export class Example {

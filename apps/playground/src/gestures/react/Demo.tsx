@@ -1,10 +1,10 @@
 /** @jsxImportSource react */
 import { useEffect, useRef, useState } from 'react'
 import { flushSync } from 'react-dom'
-import { bindSwipeDeck, type DeckController } from '@uiverse/core/gestures'
-import { bindSheet, type SheetController } from '@uiverse/core/gestures'
-import { bindDragDismiss } from '@uiverse/core/gestures'
-import { createLayoutGroup, type LayoutGroup } from '@uiverse/core/layout'
+import { bindSwipeDeck, type DeckController } from '@uispace/core/gestures'
+import { bindSheet, type SheetController } from '@uispace/core/gestures'
+import { bindDragDismiss } from '@uispace/core/gestures'
+import { createLayoutGroup, type LayoutGroup } from '@uispace/core/layout'
 import { deckCards, sheetRows, photos, snapLabels, SNAPS } from '../data'
 
 export default function Demo() {

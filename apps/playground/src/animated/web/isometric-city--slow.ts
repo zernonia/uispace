@@ -4,7 +4,7 @@ import { defineIsometricCity, type IsometricCityElement } from '@registry-pro/we
 export function mount(root: HTMLElement) {
   defineIsometricCity()
 
-  const el = document.createElement('uv-isometric-city') as IsometricCityElement
+  const el = document.createElement('us-isometric-city') as IsometricCityElement
   el.innerHTML = "<strong class=\"pro-label\">Light up the city</strong>"
   const apply = () => {
     el.speed = 0.3

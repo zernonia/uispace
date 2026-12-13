@@ -3,10 +3,10 @@
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { createPinList, type PinItem } from '@uiverse/core/pin-list'
+import { createPinList, type PinItem } from '@uispace/core/pin-list'
 
 @Component({
-  selector: 'uv-pin-list',
+  selector: 'us-pin-list',
   imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `

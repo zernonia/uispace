@@ -8,7 +8,7 @@ import { forecast, forecastSnow } from '../items'
   imports: [WeatherCard],
   template: `
     <div data-slot="stack">
-      <uv-weather-card [city]="'Reykjavík'" [temp]="-2" [sky]="sky()" [high]="0" [low]="-5" [hours]="forecastSnow" [unit]="'f'"></uv-weather-card>
+      <us-weather-card [city]="'Reykjavík'" [temp]="-2" [sky]="sky()" [high]="0" [low]="-5" [hours]="forecastSnow" [unit]="'f'"></us-weather-card>
       <div data-slot="controls"><button type="button" (click)="sky.set(({ rain: 'sun', sun: 'snow', snow: 'storm', storm: 'cloud', cloud: 'rain' })[sky()])">Change the sky</button></div>
     </div>
   `,

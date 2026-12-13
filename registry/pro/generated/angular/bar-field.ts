@@ -1,12 +1,12 @@
 // Generated from registry/pro/bar-field/bar-field.spec.mjs: edit the spec, then run `pnpm generate`.
 // A city of glowing bars rising and falling in waves; bars swell under the pointer, holding makes them jump.
-// Content: children of <uv-bar-field>
+// Content: children of <us-bar-field>
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { createBarField } from '@uiverse/pro/bar-field'
+import { createBarField } from '@uispace/pro/bar-field'
 
 @Component({
-  selector: 'uv-bar-field',
+  selector: 'us-bar-field',
   imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `

@@ -4,7 +4,7 @@ export default defineComponent({
   name: 'VoxelText',
   slug: 'voxel-text',
   description: 'Your word built from glossy blocks that tumble in and lock into place; the pointer pushes blocks aside and a click blows the word apart.',
-  controller: { create: 'createVoxelText', from: '@uiverse/pro/voxel-text', types: [] },
+  controller: { create: 'createVoxelText', from: '@uispace/pro/voxel-text', types: [] },
   props: [
     // Up to three CSS colours; default the theme's primary and two partners.
     { name: 'colors', type: 'string[]', sync: 'setColors', optional: true },
@@ -20,5 +20,5 @@ export default defineComponent({
     el('canvas', { 'data-slot': 'voxel-text-canvas', 'aria-hidden': 'true' }),
     el('div', { 'data-slot': 'voxel-text-content' }, [slot('default', null)]),
   ]),
-  demo: { props: { text: "'uiverse'" } },
+  demo: { props: { text: "'uispace'" } },
 })

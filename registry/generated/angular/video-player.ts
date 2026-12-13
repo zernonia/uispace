@@ -3,10 +3,10 @@
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { createVideoPlayer } from '@uiverse/core/video-player'
+import { createVideoPlayer } from '@uispace/core/video-player'
 
 @Component({
-  selector: 'uv-video-player',
+  selector: 'us-video-player',
   imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `

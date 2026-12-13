@@ -2,7 +2,7 @@
   // Generated from registry/pro/orb/orb.spec.mjs: edit the spec, then run `pnpm generate`.
   // A glossy, slowly churning sphere that turns to face the pointer.
   import { onMount, untrack, type Snippet } from 'svelte'
-  import { createOrb } from '@uiverse/pro/orb'
+  import { createOrb } from '@uispace/pro/orb'
 
   let { color, children }: {
     color?: string

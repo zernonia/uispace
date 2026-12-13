@@ -2,7 +2,7 @@
 // An articulated desk lamp that turns its head to watch the pointer, casting a warm pool of light on the desk; a click switches it off and on.
 import { createEffect, createSignal, onSettled } from 'solid-js'
 import type { JSX } from '@solidjs/web'
-import { createDeskLamp } from '@uiverse/pro/desk-lamp'
+import { createDeskLamp } from '@uispace/pro/desk-lamp'
 
 export interface DeskLampProps {
   colors?: string[]

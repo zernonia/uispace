@@ -1,8 +1,8 @@
 // Generated from registry/sakura/sakura.spec.mjs: edit the spec, then run `pnpm generate`.
 // Cherry blossom petals tumbling down through soft light; the pointer’s breeze blows them aside and a click sends a gust.
-// <uv-sakura>: set `colors`, `speed` as properties, listen for  (the event's detail); children fill the content.
-import { createSakura } from '@uiverse/scenes/sakura'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-sakura>: set `colors`, `speed` as properties, listen for  (the event's detail); children fill the content.
+import { createSakura } from '@uispace/scenes/sakura'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 
 export class SakuraElement extends HTMLElement {
 
@@ -73,6 +73,6 @@ export class SakuraElement extends HTMLElement {
   }
 }
 
-export function defineSakura(tag = 'uv-sakura') {
+export function defineSakura(tag = 'us-sakura') {
   if (!customElements.get(tag)) customElements.define(tag, SakuraElement)
 }

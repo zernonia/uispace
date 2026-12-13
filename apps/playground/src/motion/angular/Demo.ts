@@ -1,6 +1,6 @@
 import { Component, ApplicationRef, ElementRef, inject, signal } from '@angular/core'
-import { MotionDirective } from '@uiverse/angular'
-import { createLayoutGroup, type LayoutGroup } from '@uiverse/core/layout'
+import { MotionDirective } from '@uispace/angular'
+import { createLayoutGroup, type LayoutGroup } from '@uispace/core/layout'
 import { cards, notesFactory, basics, noteMotion } from '../../shared/data'
 const { make: makeNote, initial: initialNotes } = notesFactory()
 

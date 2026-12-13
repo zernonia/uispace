@@ -1,7 +1,7 @@
 // Particle morph: thousands of points that flow between shapes (sphere, torus, helix, cube).
 // A click moves on to the next shape; the pointer pushes particles aside.
 import { BufferGeometry, BufferAttribute, Points, AdditiveBlending, Vector3 } from 'three'
-import { threeEffect, material, type ThreeEffectOptions } from '@uiverse/scenes/three/effect'
+import { threeEffect, material, type ThreeEffectOptions } from '@uispace/scenes/three/effect'
 
 const COUNT = 7000
 

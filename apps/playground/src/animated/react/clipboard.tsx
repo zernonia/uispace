@@ -7,8 +7,8 @@ export function Example() {
   const log = useLog()
   return (
     <div className="demo-scene scene-field">
-      <small className="scene-eyebrow">Install</small><b>Add uiverse to a React app</b>
-      <Clipboard value={'pnpm add @uiverse/react'} onCopied={(e) => log(`Copied “${e.value}”`)} />
+      <small className="scene-eyebrow">Install</small><b>Add uispace to a React app</b>
+      <Clipboard value={'pnpm add @uispace/react'} onCopied={(e) => log(`Copied “${e.value}”`)} />
       <p className="scene-hint">Then import the theme once in your entry file.</p>
     </div>
   )

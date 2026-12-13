@@ -3,12 +3,12 @@
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { createAiChat, type ChatMessage, type Source } from '@uiverse/core/blocks/ai-chat'
+import { createAiChat, type ChatMessage, type Source } from '@uispace/core/blocks/ai-chat'
 import { Chat } from './chat'
 import { Sources } from './sources'
 
 @Component({
-  selector: 'uv-ai-chat',
+  selector: 'us-ai-chat',
   imports: [NgTemplateOutlet, Chat, Sources],
   host: { style: 'display: contents' },
   template: `
@@ -20,13 +20,13 @@ import { Sources } from './sources'
         </header>
       }
       <div data-slot="ai-chat-grid">
-        <uv-chat [messages]="state().messages" [typing]="state().typing" (send)="controller.send($event.text)"></uv-chat>
+        <us-chat [messages]="state().messages" [typing]="state().typing" (send)="controller.send($event.text)"></us-chat>
         <article data-slot="block-panel" data-panel="sources">
           <header data-slot="block-panel-head">
             <h3>Sources</h3>
             <span data-slot="block-note">{{ state().count }}</span>
           </header>
-          <uv-sources [items]="state().sources" [open]="true"></uv-sources>
+          <us-sources [items]="state().sources" [open]="true"></us-sources>
         </article>
       </div>
     </section>

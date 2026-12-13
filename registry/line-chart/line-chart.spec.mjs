@@ -4,7 +4,7 @@ export default defineComponent({
   name: 'LineChart',
   slug: 'line-chart',
   description: 'A line that draws itself in over a soft area, with a crosshair and value that follow the pointer or the arrow keys.',
-  controller: { create: 'createLineChart', from: '@uiverse/core/line-chart', types: ['ChartDatum'] },
+  controller: { create: 'createLineChart', from: '@uispace/core/line-chart', types: ['ChartDatum'] },
   props: [
     { name: 'data', type: 'ChartDatum[]', sync: 'setData' },
     // Intl.NumberFormat options for values and the scale.

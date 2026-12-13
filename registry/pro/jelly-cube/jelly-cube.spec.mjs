@@ -4,7 +4,7 @@ export default defineComponent({
   name: 'JellyCube',
   slug: 'jelly-cube',
   description: 'A translucent gummy cube that dents where pressed and jiggles back into shape when let go.',
-  controller: { create: 'createJellyCube', from: '@uiverse/pro/jelly-cube', types: [] },
+  controller: { create: 'createJellyCube', from: '@uispace/pro/jelly-cube', types: [] },
   props: [
     // Up to three CSS colours; default the theme's primary and two partners.
     { name: 'colors', type: 'string[]', sync: 'setColors', optional: true },

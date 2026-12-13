@@ -9,7 +9,7 @@ export default defineComponent({
   slug: 'ai-research',
   block: 'AI',
   description: 'Research with an assistant: ask, watch the reasoning stream, then read the answer and its sources.',
-  controller: { create: 'createAiResearch', from: '@uiverse/core/blocks/ai-research', types: ['Source', 'PromptModel'] },
+  controller: { create: 'createAiResearch', from: '@uispace/core/blocks/ai-research', types: ['Source', 'PromptModel'] },
   props: [
     { name: 'heading', type: 'string', sync: 'setHeading', optional: true },
     { name: 'subheading', type: 'string', sync: 'setSubheading', optional: true },

@@ -2,7 +2,7 @@
 // A bold call-to-action panel with a glow that follows the pointer, a line of copy and two buttons.
 import { createEffect, createSignal, onSettled, Show } from 'solid-js'
 import type { JSX } from '@solidjs/web'
-import { createCtaBanner } from '@uiverse/core/blocks/cta-banner'
+import { createCtaBanner } from '@uispace/core/blocks/cta-banner'
 
 export interface CtaBannerProps {
   title: string

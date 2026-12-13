@@ -1,6 +1,6 @@
 // Generated from registry/templates.mjs and registry/template-content: edit those, then run `pnpm generate`.
 // Kiln: preview deployments for every pull request. Replace the brand, the copy and the numbers.
-import type { BentoCard } from '@uiverse/core/blocks/bento-product'
+import type { BentoCard } from '@uispace/core/blocks/bento-product'
 
 export const nav = [{ id: 'docs', label: 'Docs' }, { id: 'pricing', label: 'Pricing' }, { id: 'changelog', label: 'Changelog' }, { id: 'github', label: 'GitHub' }]
 
@@ -57,9 +57,9 @@ export const theme: Record<string, string> = {
   "--ui-primary-foreground": "light-dark(oklch(0.99 0.01 128), oklch(0.2 0.05 128))",
   "--ui-ring": "light-dark(oklch(0.52 0.179 128 / 0.24), oklch(0.8 0.179 128 / 0.3))",
   "--ui-ring-border": "light-dark(oklch(0.52 0.179 128 / 0.7), oklch(0.8 0.179 128 / 0.8))",
-  "--uv-chart-1": "var(--ui-primary)",
-  "--uv-focus": "var(--ui-primary)",
+  "--us-chart-1": "var(--ui-primary)",
+  "--us-focus": "var(--ui-primary)",
   "--ui-radius": "8px",
   "--ui-font-sans": "ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif"
 }
-export const themeStyle = "--ui-primary: light-dark(oklch(0.52 0.179 128), oklch(0.8 0.179 128)); --ui-primary-foreground: light-dark(oklch(0.99 0.01 128), oklch(0.2 0.05 128)); --ui-ring: light-dark(oklch(0.52 0.179 128 / 0.24), oklch(0.8 0.179 128 / 0.3)); --ui-ring-border: light-dark(oklch(0.52 0.179 128 / 0.7), oklch(0.8 0.179 128 / 0.8)); --uv-chart-1: var(--ui-primary); --uv-focus: var(--ui-primary); --ui-radius: 8px; --ui-font-sans: ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif"
+export const themeStyle = "--ui-primary: light-dark(oklch(0.52 0.179 128), oklch(0.8 0.179 128)); --ui-primary-foreground: light-dark(oklch(0.99 0.01 128), oklch(0.2 0.05 128)); --ui-ring: light-dark(oklch(0.52 0.179 128 / 0.24), oklch(0.8 0.179 128 / 0.3)); --ui-ring-border: light-dark(oklch(0.52 0.179 128 / 0.7), oklch(0.8 0.179 128 / 0.8)); --us-chart-1: var(--ui-primary); --us-focus: var(--ui-primary); --ui-radius: 8px; --ui-font-sans: ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif"

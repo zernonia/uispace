@@ -8,7 +8,7 @@ import { heroPoints } from '../items'
   selector: 'demo-hero-split',
   imports: [HeroSplit],
   template: `
-    <uv-hero-split [title]="'Ship the interface your product deserves'" [subtitle]="'Copy a block, keep the motion. Every piece works in six frameworks.'" [points]="heroPoints" [cta]="'Start building'" (action)="onAction($event)"></uv-hero-split>
+    <us-hero-split [title]="'Ship the interface your product deserves'" [subtitle]="'Copy a block, keep the motion. Every piece works in six frameworks.'" [points]="heroPoints" [cta]="'Start building'" (action)="onAction($event)"></us-hero-split>
   `,
 })
 export class Example {

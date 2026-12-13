@@ -4,7 +4,7 @@ export default defineComponent({
   name: 'Confetti',
   slug: 'confetti',
   description: 'Wrap a button: clicking it bursts confetti from the click, tumbling and falling around it.',
-  controller: { create: 'createConfetti', from: '@uiverse/core/confetti', types: [] },
+  controller: { create: 'createConfetti', from: '@uispace/core/confetti', types: [] },
   props: [{ name: 'colors', type: 'string[]', sync: 'setColors', optional: true }],
   events: [],
   slots: [{ name: 'default' }],

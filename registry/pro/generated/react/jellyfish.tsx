@@ -2,7 +2,7 @@
 // Generated from registry/pro/jellyfish/jellyfish.spec.mjs: edit the spec, then run `pnpm generate`.
 // Translucent jellyfish pulsing through deep water with long tentacles trailing; they drift toward the pointer and all pulse at once on a click.
 import { useEffect, useRef, useState, type ReactNode } from 'react'
-import { createJellyfish } from '@uiverse/pro/jellyfish'
+import { createJellyfish } from '@uispace/pro/jellyfish'
 
 export interface JellyfishProps {
   colors?: string[]

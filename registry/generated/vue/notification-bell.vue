@@ -2,7 +2,7 @@
 // Generated from registry/notification-bell/notification-bell.spec.mjs: edit the spec, then run `pnpm generate`.
 // A notification bell that swings and bumps its badge when something new arrives; it opens to the latest, and the count clears once they are seen.
 import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
-import { createNotificationBell, type Notice } from '@uiverse/core/notification-bell'
+import { createNotificationBell, type Notice } from '@uispace/core/notification-bell'
 
 const props = defineProps<{ items: Notice[] }>()
 const emit = defineEmits<{ open: [event: { id: string }] }>()

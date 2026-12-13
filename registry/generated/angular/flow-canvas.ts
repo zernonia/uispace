@@ -3,10 +3,10 @@
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { createFlowCanvas, type FlowNode, type FlowEdge } from '@uiverse/core/flow-canvas'
+import { createFlowCanvas, type FlowNode, type FlowEdge } from '@uispace/core/flow-canvas'
 
 @Component({
-  selector: 'uv-flow-canvas',
+  selector: 'us-flow-canvas',
   imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `

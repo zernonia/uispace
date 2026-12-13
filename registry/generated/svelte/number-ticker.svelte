@@ -2,7 +2,7 @@
   // Generated from registry/number-ticker/number-ticker.spec.mjs: edit the spec, then run `pnpm generate`.
   // A number whose digits roll to their new value on a spring, place by place.
   import { onMount, untrack } from 'svelte'
-  import { createNumberTicker } from '@uiverse/core/number-ticker'
+  import { createNumberTicker } from '@uispace/core/number-ticker'
 
   let { value, format }: {
     value: number

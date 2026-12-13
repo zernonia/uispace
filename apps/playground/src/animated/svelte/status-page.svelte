@@ -8,4 +8,4 @@
 
 </script>
 
-<StatusPage brand={'uiverse'} components={statusComponents} incidents={incidents} onsubscribe={(e) => log('Subscribed')} />
+<StatusPage brand={'uispace'} components={statusComponents} incidents={incidents} onsubscribe={(e) => log('Subscribed')} />

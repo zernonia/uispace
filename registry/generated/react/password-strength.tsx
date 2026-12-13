@@ -2,7 +2,7 @@
 // Generated from registry/password-strength/password-strength.spec.mjs: edit the spec, then run `pnpm generate`.
 // A new-password field scored as it is typed: a four-part meter fills and changes colour, and each rule ticks off once met.
 import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties } from 'react'
-import { createPasswordStrength } from '@uiverse/core/password-strength'
+import { createPasswordStrength } from '@uispace/core/password-strength'
 
 export interface PasswordStrengthProps {
   label?: string

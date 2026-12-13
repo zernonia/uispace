@@ -4,7 +4,7 @@ import { defineLightRibbons, type LightRibbonsElement } from '@registry-pro/web/
 export function mount(root: HTMLElement) {
   defineLightRibbons()
 
-  const el = document.createElement('uv-light-ribbons') as LightRibbonsElement
+  const el = document.createElement('us-light-ribbons') as LightRibbonsElement
   el.innerHTML = "<strong class=\"pro-label\">Bend the light</strong>"
   const apply = () => {
     // no props

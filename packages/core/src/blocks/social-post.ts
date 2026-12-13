@@ -10,7 +10,7 @@ type Options = { heading?: string; subheading?: string; author: string; avatar?:
 export function createSocialPost(options: Options) {
   return define(options, {
     props: ['heading', 'subheading', 'author', 'avatar', 'byline', 'time', 'text', 'image', 'reactions', 'comments', 'link'],
-    defaults: { link: 'https://uiverse.dev/p/42' },
+    defaults: { link: 'https://uispace.dev/p/42' },
     local: { following: false },
     reveal: 0.15,
     view: (p, l) => {

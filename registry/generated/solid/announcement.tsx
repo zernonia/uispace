@@ -2,7 +2,7 @@
 // A pill that links to news ("New · Page templates are here →"), with a light running across it.
 import { createEffect, createSignal, onSettled } from 'solid-js'
 import type { JSX } from '@solidjs/web'
-import { createAnnouncement } from '@uiverse/core/announcement'
+import { createAnnouncement } from '@uispace/core/announcement'
 
 export interface AnnouncementProps {
   href?: string

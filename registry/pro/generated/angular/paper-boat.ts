@@ -1,12 +1,12 @@
 // Generated from registry/pro/paper-boat/paper-boat.spec.mjs: edit the spec, then run `pnpm generate`.
 // A folded paper boat bobbing on a rainy puddle with rings spreading where drops land; rain falls under the pointer and a click rocks the boat.
-// Content: children of <uv-paper-boat>
+// Content: children of <us-paper-boat>
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { createPaperBoat } from '@uiverse/pro/paper-boat'
+import { createPaperBoat } from '@uispace/pro/paper-boat'
 
 @Component({
-  selector: 'uv-paper-boat',
+  selector: 'us-paper-boat',
   imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `

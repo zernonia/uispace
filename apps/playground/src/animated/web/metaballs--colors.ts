@@ -4,7 +4,7 @@ import { defineMetaballs, type MetaballsElement } from '@registry-pro/web/metaba
 export function mount(root: HTMLElement) {
   defineMetaballs()
 
-  const el = document.createElement('uv-metaballs') as MetaballsElement
+  const el = document.createElement('us-metaballs') as MetaballsElement
   el.innerHTML = "<strong class=\"pro-label\">Move through me</strong>"
   const apply = () => {
     el.colors = ['#22d3ee', '#a78bfa', '#f472b6']

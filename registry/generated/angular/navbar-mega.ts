@@ -3,10 +3,10 @@
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { createNavbarMega, type MegaMenu } from '@uiverse/core/blocks/navbar-mega'
+import { createNavbarMega, type MegaMenu } from '@uispace/core/blocks/navbar-mega'
 
 @Component({
-  selector: 'uv-navbar-mega',
+  selector: 'us-navbar-mega',
   imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `

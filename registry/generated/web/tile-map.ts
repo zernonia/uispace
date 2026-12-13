@@ -1,8 +1,8 @@
 // Generated from registry/tile-map/tile-map.spec.mjs: edit the spec, then run `pnpm generate`.
 // A real street map you can drag, pinch and turn (MapLibre on CARTO basemaps, light or dark with the page) with markers on it: choosing one flies to it and opens its card, and the buttons zoom, point north again and fit every marker in view.
-// <uv-tile-map>: set `markers`, `center`, `zoom`, `selected`, `mapStyle` as properties, listen for "select", "viewportchange", "mapload" (the event's detail).
-import { createTileMap, type MapMarker, type LngLat } from '@uiverse/core/tile-map'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-tile-map>: set `markers`, `center`, `zoom`, `selected`, `mapStyle` as properties, listen for "select", "viewportchange", "mapload" (the event's detail).
+import { createTileMap, type MapMarker, type LngLat } from '@uispace/core/tile-map'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 
 export class TileMapElement extends HTMLElement {
 
@@ -221,6 +221,6 @@ export class TileMapElement extends HTMLElement {
   }
 }
 
-export function defineTileMap(tag = 'uv-tile-map') {
+export function defineTileMap(tag = 'us-tile-map') {
   if (!customElements.get(tag)) customElements.define(tag, TileMapElement)
 }

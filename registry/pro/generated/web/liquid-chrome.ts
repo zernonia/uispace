@@ -1,8 +1,8 @@
 // Generated from registry/pro/liquid-chrome/liquid-chrome.spec.mjs: edit the spec, then run `pnpm generate`.
 // A molten chrome surface reflecting the theme colours; the pointer dents it, holding ripples it.
-// <uv-liquid-chrome>: set `colors`, `speed` as properties, listen for  (the event's detail); children fill the content.
-import { createLiquidChrome } from '@uiverse/pro/liquid-chrome'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-liquid-chrome>: set `colors`, `speed` as properties, listen for  (the event's detail); children fill the content.
+import { createLiquidChrome } from '@uispace/pro/liquid-chrome'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 
 export class LiquidChromeElement extends HTMLElement {
 
@@ -73,6 +73,6 @@ export class LiquidChromeElement extends HTMLElement {
   }
 }
 
-export function defineLiquidChrome(tag = 'uv-liquid-chrome') {
+export function defineLiquidChrome(tag = 'us-liquid-chrome') {
   if (!customElements.get(tag)) customElements.define(tag, LiquidChromeElement)
 }

@@ -5,7 +5,7 @@ export default defineComponent({
   slug: 'cta-banner',
   block: 'CTA',
   description: 'A bold call-to-action panel with a glow that follows the pointer, a line of copy and two buttons.',
-  controller: { create: 'createCtaBanner', from: '@uiverse/core/blocks/cta-banner', types: [] },
+  controller: { create: 'createCtaBanner', from: '@uispace/core/blocks/cta-banner', types: [] },
   props: [
     { name: 'title', type: 'string', sync: 'setTitle' },
     { name: 'subtitle', type: 'string', sync: 'setSubtitle', optional: true },

@@ -72,15 +72,15 @@ export function createGlobeMap(options: Options) {
       const readColors = () => {
         const v = (name: string, fallback: string) => resolveColor(plot, `var(${name}, ${fallback})`)
         colors = {
-          water: v('--uv-map-water', '#eef'),
-          land: v('--uv-map-land', '#ccc'),
-          border: v('--uv-map-border', '#fff'),
-          grid: v('--uv-map-grid', 'rgba(0,0,0,.08)'),
-          arc: v('--uv-map-tint', '#39f'),
-          light: v('--uv-map-light', '#fff'),
-          dot: v('--uv-map-tint', '#39f'),
-          ring: v('--uv-map-tint', '#39f'),
-          rim: v('--uv-map-rim', 'rgba(0,0,0,.12)'),
+          water: v('--us-map-water', '#eef'),
+          land: v('--us-map-land', '#ccc'),
+          border: v('--us-map-border', '#fff'),
+          grid: v('--us-map-grid', 'rgba(0,0,0,.08)'),
+          arc: v('--us-map-tint', '#39f'),
+          light: v('--us-map-light', '#fff'),
+          dot: v('--us-map-tint', '#39f'),
+          ring: v('--us-map-tint', '#39f'),
+          rim: v('--us-map-rim', 'rgba(0,0,0,.12)'),
         }
       }
       const proj = geoOrthographic().precision(0.6)

@@ -2,7 +2,7 @@
 // A light that runs around the border of whatever is inside.
 import { createSignal, onSettled } from 'solid-js'
 import type { JSX } from '@solidjs/web'
-import { createShineBorder } from '@uiverse/core/shine-border'
+import { createShineBorder } from '@uispace/core/shine-border'
 
 export interface ShineBorderProps {
 

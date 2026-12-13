@@ -2,7 +2,7 @@
   // Generated from registry/tilt-card/tilt-card.spec.mjs: edit the spec, then run `pnpm generate`.
   // A card that turns toward the pointer in 3D, with glare where the light catches it.
   import { onMount, untrack, type Snippet } from 'svelte'
-  import { createTiltCard } from '@uiverse/core/tilt-card'
+  import { createTiltCard } from '@uispace/core/tilt-card'
 
   let { max, children }: {
     max?: number

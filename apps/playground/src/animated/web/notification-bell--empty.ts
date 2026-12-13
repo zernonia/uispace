@@ -6,7 +6,7 @@ import { notices, pushNotice } from '../items'
 export function mount(root: HTMLElement) {
   defineNotificationBell()
   let items = []
-  const el = document.createElement('uv-notification-bell') as NotificationBellElement
+  const el = document.createElement('us-notification-bell') as NotificationBellElement
   const apply = () => {
     el.items = items
   }

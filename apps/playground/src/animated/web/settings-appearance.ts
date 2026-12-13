@@ -5,7 +5,7 @@ import { log } from '../../components/web/log'
 export function mount(root: HTMLElement) {
   defineSettingsAppearance()
 
-  const el = document.createElement('uv-settings-appearance') as SettingsAppearanceElement
+  const el = document.createElement('us-settings-appearance') as SettingsAppearanceElement
   const apply = () => {
     el.heading = 'Appearance'
     el.subheading = 'Pick a mode and an accent; the preview follows.'

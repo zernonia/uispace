@@ -5,7 +5,7 @@ export default defineComponent({
   slug: 'cta-email',
   block: 'CTA',
   description: 'A call to action with an email field that checks the address, shakes when it is wrong and turns into a thank-you with a drawn check.',
-  controller: { create: 'createCtaEmail', from: '@uiverse/core/blocks/cta-email', types: [] },
+  controller: { create: 'createCtaEmail', from: '@uispace/core/blocks/cta-email', types: [] },
   props: [
     { name: 'title', type: 'string', sync: 'setTitle' },
     { name: 'subtitle', type: 'string', sync: 'setSubtitle', optional: true },

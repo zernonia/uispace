@@ -2,7 +2,7 @@
 // A black hole whose accretion disk bends over and under its shadow; the pointer tilts the view, holding feeds it.
 import { createEffect, createSignal, onSettled } from 'solid-js'
 import type { JSX } from '@solidjs/web'
-import { createBlackHole } from '@uiverse/pro/black-hole'
+import { createBlackHole } from '@uispace/pro/black-hole'
 
 export interface BlackHoleProps {
   colors?: string[]

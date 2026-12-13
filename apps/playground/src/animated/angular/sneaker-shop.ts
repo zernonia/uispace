@@ -16,17 +16,17 @@ import { bag, details, footer, menus, points, reviews, shades, shipping, shoes, 
   imports: [NavbarMega, HeroSplit, ProductGrid, ProductDetail, ReviewsSummary, CheckoutSummary, FooterNewsletter, GlassCubes],
   template: `
     <div data-slot="template-page">
-      <main data-template="sneaker-shop" data-uv-scheme="light" [attr.style]="themeStyle">
-        <div data-slot="template-section"><uv-navbar-mega [brand]="'Stride'" [menus]="menus" [links]="['Run club', 'Stories']" [cta]="'Find your shoe'"></uv-navbar-mega></div>
+      <main data-template="sneaker-shop" data-us-scheme="light" [attr.style]="themeStyle">
+        <div data-slot="template-section"><us-navbar-mega [brand]="'Stride'" [menus]="menus" [links]="['Run club', 'Stories']" [cta]="'Find your shoe'"></us-navbar-mega></div>
         <div data-slot="template-section" data-backdrop="glass-cubes">
-          <uv-glass-cubes [speed]="0.6"></uv-glass-cubes>
-          <uv-hero-split [title]="'Run further, feel less of it'" [subtitle]="'The Glide 4 is lighter, softer and made from recycled bottles. Try it for 60 days; send it back if it is not right.'" [points]="points" [cta]="'Shop the Glide 4'"></uv-hero-split>
+          <us-glass-cubes [speed]="0.6"></us-glass-cubes>
+          <us-hero-split [title]="'Run further, feel less of it'" [subtitle]="'The Glide 4 is lighter, softer and made from recycled bottles. Try it for 60 days; send it back if it is not right.'" [points]="points" [cta]="'Shop the Glide 4'"></us-hero-split>
         </div>
-        <div data-slot="template-section"><uv-product-grid [heading]="'New this season'" [subheading]="'Road, trail, race and recovery.'" [items]="shoes"></uv-product-grid></div>
-        <div data-slot="template-section"><uv-product-detail [name]="'Stride Glide 4'" [price]="140" [description]="'A light daily trainer with a springy foam that lasts 800 km, and an upper knitted from 12 recycled bottles.'" [colors]="shades" [sizes]="['6', '7', '8', '9', '10', '11', '12']" [details]="details" [rating]="4.8" [reviews]="1284"></uv-product-detail></div>
-        <div data-slot="template-section"><uv-reviews-summary [reviews]="reviews" [heading]="'Runner reviews'"></uv-reviews-summary></div>
-        <div data-slot="template-section"><uv-checkout-summary [lines]="bag" [deliveries]="shipping" [currency]="'GBP'" [tax]="0"></uv-checkout-summary></div>
-        <div data-slot="template-section"><uv-footer-newsletter [brand]="'Stride'" [tagline]="'Shoes for the long way round.'" [columns]="footer" [note]="'Made in Manchester'"></uv-footer-newsletter></div>
+        <div data-slot="template-section"><us-product-grid [heading]="'New this season'" [subheading]="'Road, trail, race and recovery.'" [items]="shoes"></us-product-grid></div>
+        <div data-slot="template-section"><us-product-detail [name]="'Stride Glide 4'" [price]="140" [description]="'A light daily trainer with a springy foam that lasts 800 km, and an upper knitted from 12 recycled bottles.'" [colors]="shades" [sizes]="['6', '7', '8', '9', '10', '11', '12']" [details]="details" [rating]="4.8" [reviews]="1284"></us-product-detail></div>
+        <div data-slot="template-section"><us-reviews-summary [reviews]="reviews" [heading]="'Runner reviews'"></us-reviews-summary></div>
+        <div data-slot="template-section"><us-checkout-summary [lines]="bag" [deliveries]="shipping" [currency]="'GBP'" [tax]="0"></us-checkout-summary></div>
+        <div data-slot="template-section"><us-footer-newsletter [brand]="'Stride'" [tagline]="'Shoes for the long way round.'" [columns]="footer" [note]="'Made in Manchester'"></us-footer-newsletter></div>
       </main>
     </div>
   `,

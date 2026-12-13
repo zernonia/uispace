@@ -3,10 +3,10 @@
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { createDotMap, type MapPoint, type GeoInput, type MapProjection } from '@uiverse/core/dot-map'
+import { createDotMap, type MapPoint, type GeoInput, type MapProjection } from '@uispace/core/dot-map'
 
 @Component({
-  selector: 'uv-dot-map',
+  selector: 'us-dot-map',
   imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `

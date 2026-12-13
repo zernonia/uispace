@@ -1,8 +1,8 @@
 // Generated from registry/uptime-bars/uptime-bars.spec.mjs: edit the spec, then run `pnpm generate`.
 // A status page’s uptime: a bar per day per service that rises in one after another and tells its day and state on hover or focus.
-// <uv-uptime-bars>: set `services`, `label` as properties, listen for  (the event's detail).
-import { createUptimeBars, type Service } from '@uiverse/core/uptime-bars'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-uptime-bars>: set `services`, `label` as properties, listen for  (the event's detail).
+import { createUptimeBars, type Service } from '@uispace/core/uptime-bars'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 
 export class UptimeBarsElement extends HTMLElement {
 
@@ -147,6 +147,6 @@ export class UptimeBarsElement extends HTMLElement {
   }
 }
 
-export function defineUptimeBars(tag = 'uv-uptime-bars') {
+export function defineUptimeBars(tag = 'us-uptime-bars') {
   if (!customElements.get(tag)) customElements.define(tag, UptimeBarsElement)
 }

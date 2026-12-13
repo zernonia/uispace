@@ -1,21 +1,21 @@
 <script lang="ts">
   // Fintech platform: Ledgerline, payouts for marketplaces: a teal page with a split hero on drifting silk, live volume cards, a bento, a customer story that counts its results, usage pricing and a sign-up over flowing lines.
-  import Navbar from './components/uiverse/navbar.svelte'
-  import HeroSplit from './components/uiverse/hero-split.svelte'
-  import LogosCycle from './components/uiverse/logos-cycle.svelte'
-  import StatsCards from './components/uiverse/stats-cards.svelte'
-  import FeaturesBento from './components/uiverse/features-bento.svelte'
-  import CaseStudy from './components/uiverse/case-study.svelte'
-  import PricingSlider from './components/uiverse/pricing-slider.svelte'
-  import FaqSplit from './components/uiverse/faq-split.svelte'
-  import CtaEmail from './components/uiverse/cta-email.svelte'
-  import FooterColumns from './components/uiverse/footer-columns.svelte'
-  import Silk from './components/uiverse/silk.svelte'
-  import FlowLines from './components/uiverse/flow-lines.svelte'
+  import Navbar from './components/uispace/navbar.svelte'
+  import HeroSplit from './components/uispace/hero-split.svelte'
+  import LogosCycle from './components/uispace/logos-cycle.svelte'
+  import StatsCards from './components/uispace/stats-cards.svelte'
+  import FeaturesBento from './components/uispace/features-bento.svelte'
+  import CaseStudy from './components/uispace/case-study.svelte'
+  import PricingSlider from './components/uispace/pricing-slider.svelte'
+  import FaqSplit from './components/uispace/faq-split.svelte'
+  import CtaEmail from './components/uispace/cta-email.svelte'
+  import FooterColumns from './components/uispace/footer-columns.svelte'
+  import Silk from './components/uispace/silk.svelte'
+  import FlowLines from './components/uispace/flow-lines.svelte'
   import { cards, clients, faqs, footer, included, nav, points, results, tiles, volume, themeStyle } from './content'
 </script>
 
-<main data-template="fintech" data-uv-scheme="dark" data-template-look="guides" style={themeStyle}>
+<main data-template="fintech" data-us-scheme="dark" data-template-look="guides" style={themeStyle}>
   <div data-slot="template-section"><Navbar brand={'Ledgerline'} links={nav} value={'product'} cta={'Get API keys'} /></div>
   <div data-slot="template-section" data-backdrop="silk">
     <Silk speed={0.5} />

@@ -28,8 +28,8 @@ export const theme: Record<string, string> = {
   "--ui-primary-foreground": "light-dark(oklch(0.99 0.01 162), oklch(0.2 0.05 162))",
   "--ui-ring": "light-dark(oklch(0.52 0.153 162 / 0.24), oklch(0.8 0.153 162 / 0.3))",
   "--ui-ring-border": "light-dark(oklch(0.52 0.153 162 / 0.7), oklch(0.8 0.153 162 / 0.8))",
-  "--uv-chart-1": "var(--ui-primary)",
-  "--uv-focus": "var(--ui-primary)",
+  "--us-chart-1": "var(--ui-primary)",
+  "--us-focus": "var(--ui-primary)",
   "--ui-radius": "12px"
 }
-export const themeStyle = "--ui-primary: light-dark(oklch(0.52 0.153 162), oklch(0.8 0.153 162)); --ui-primary-foreground: light-dark(oklch(0.99 0.01 162), oklch(0.2 0.05 162)); --ui-ring: light-dark(oklch(0.52 0.153 162 / 0.24), oklch(0.8 0.153 162 / 0.3)); --ui-ring-border: light-dark(oklch(0.52 0.153 162 / 0.7), oklch(0.8 0.153 162 / 0.8)); --uv-chart-1: var(--ui-primary); --uv-focus: var(--ui-primary); --ui-radius: 12px"
+export const themeStyle = "--ui-primary: light-dark(oklch(0.52 0.153 162), oklch(0.8 0.153 162)); --ui-primary-foreground: light-dark(oklch(0.99 0.01 162), oklch(0.2 0.05 162)); --ui-ring: light-dark(oklch(0.52 0.153 162 / 0.24), oklch(0.8 0.153 162 / 0.3)); --ui-ring-border: light-dark(oklch(0.52 0.153 162 / 0.7), oklch(0.8 0.153 162 / 0.8)); --us-chart-1: var(--ui-primary); --us-focus: var(--ui-primary); --ui-radius: 12px"

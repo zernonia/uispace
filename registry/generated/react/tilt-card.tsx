@@ -2,7 +2,7 @@
 // Generated from registry/tilt-card/tilt-card.spec.mjs: edit the spec, then run `pnpm generate`.
 // A card that turns toward the pointer in 3D, with glare where the light catches it.
 import { useEffect, useRef, useState, type ReactNode } from 'react'
-import { createTiltCard } from '@uiverse/core/tilt-card'
+import { createTiltCard } from '@uispace/core/tilt-card'
 
 export interface TiltCardProps {
   max?: number

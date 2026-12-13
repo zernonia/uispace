@@ -1,13 +1,13 @@
 import { Component } from '@angular/core'
-import { Navbar } from './components/uiverse/navbar'
-import { HeroCentered } from './components/uiverse/hero-centered'
-import { CaseStudy } from './components/uiverse/case-study'
-import { FeaturesList } from './components/uiverse/features-list'
-import { TeamMembers } from './components/uiverse/team-members'
-import { CareersList } from './components/uiverse/careers-list'
-import { ContactSplit } from './components/uiverse/contact-split'
-import { FooterColumns } from './components/uiverse/footer-columns'
-import { Topography } from './components/uiverse/topography'
+import { Navbar } from './components/uispace/navbar'
+import { HeroCentered } from './components/uispace/hero-centered'
+import { CaseStudy } from './components/uispace/case-study'
+import { FeaturesList } from './components/uispace/features-list'
+import { TeamMembers } from './components/uispace/team-members'
+import { CareersList } from './components/uispace/careers-list'
+import { ContactSplit } from './components/uispace/contact-split'
+import { FooterColumns } from './components/uispace/footer-columns'
+import { Topography } from './components/uispace/topography'
 import { footer, nav, people, principles, results, roles, ways, themeStyle } from './content'
 
 // Architecture practice: Form & Field, architects in timber: a quiet grey serif page over moving contour lines, a project whose numbers count up, principles that open on hover, the people, open roles and a contact half.
@@ -15,18 +15,18 @@ import { footer, nav, people, principles, results, roles, ways, themeStyle } fro
   selector: 'app-architecture',
   imports: [Navbar, HeroCentered, CaseStudy, FeaturesList, TeamMembers, CareersList, ContactSplit, FooterColumns, Topography],
   template: `
-    <main data-template="architecture" data-uv-scheme="light" data-template-look="guides" [attr.style]="themeStyle">
-      <div data-slot="template-section"><uv-navbar [brand]="'Form & Field'" [links]="nav" [value]="'projects'" [cta]="'Start a project'"></uv-navbar></div>
+    <main data-template="architecture" data-us-scheme="light" data-template-look="guides" [attr.style]="themeStyle">
+      <div data-slot="template-section"><us-navbar [brand]="'Form & Field'" [links]="nav" [value]="'projects'" [cta]="'Start a project'"></us-navbar></div>
       <div data-slot="template-section" data-backdrop="topography">
-        <uv-topography [speed]="0.4"></uv-topography>
-        <uv-hero-centered [badge]="'RIBA Stirling Prize shortlist 2026'" [title]="'Buildings that start with the ground'" [subtitle]="'We design homes, schools and workplaces in timber, after a year of walking the site. Then we come back to see how they are lived in.'" [primary]="'See projects'" [secondary]="'Our approach'"></uv-hero-centered>
+        <us-topography [speed]="0.4"></us-topography>
+        <us-hero-centered [badge]="'RIBA Stirling Prize shortlist 2026'" [title]="'Buildings that start with the ground'" [subtitle]="'We design homes, schools and workplaces in timber, after a year of walking the site. Then we come back to see how they are lived in.'" [primary]="'See projects'" [secondary]="'Our approach'"></us-hero-centered>
       </div>
-      <div data-slot="template-section"><uv-case-study [company]="'Larkhall Yard'" [quote]="'A hundred and forty timber homes around a shared garden, built on a former bus depot without a single gas connection.'" [author]="'Elsa Lind'" [byline]="'Founding partner'" [metrics]="results" [hue]="95"></uv-case-study></div>
-      <div data-slot="template-section"><uv-features-list [heading]="'How we work'" [subheading]="'Four habits we will not give up.'" [eyebrow]="'Practice'" [items]="principles" [button]="'Read the architecture'"></uv-features-list></div>
-      <div data-slot="template-section"><uv-team-members [heading]="'Partners and associates'" [subheading]="'Tap a card.'" [people]="people"></uv-team-members></div>
-      <div data-slot="template-section"><uv-careers-list [heading]="'Join the practice'" [subheading]="'Four-day weeks and a studio with a garden.'" [jobs]="roles"></uv-careers-list></div>
-      <div data-slot="template-section"><uv-contact-split [heading]="'Start with a walk'" [subheading]="'Tell us about the site. The first visit is on us.'" [ways]="ways" [city]="'London'" [topics]="['Housing', 'Schools', 'Workplace', 'Press']"></uv-contact-split></div>
-      <div data-slot="template-section"><uv-footer-columns [brand]="'Form & Field'" [tagline]="'Architecture in timber.'" [columns]="footer" [legal]="'© 2026 Form & Field Architects LLP'"></uv-footer-columns></div>
+      <div data-slot="template-section"><us-case-study [company]="'Larkhall Yard'" [quote]="'A hundred and forty timber homes around a shared garden, built on a former bus depot without a single gas connection.'" [author]="'Elsa Lind'" [byline]="'Founding partner'" [metrics]="results" [hue]="95"></us-case-study></div>
+      <div data-slot="template-section"><us-features-list [heading]="'How we work'" [subheading]="'Four habits we will not give up.'" [eyebrow]="'Practice'" [items]="principles" [button]="'Read the architecture'"></us-features-list></div>
+      <div data-slot="template-section"><us-team-members [heading]="'Partners and associates'" [subheading]="'Tap a card.'" [people]="people"></us-team-members></div>
+      <div data-slot="template-section"><us-careers-list [heading]="'Join the practice'" [subheading]="'Four-day weeks and a studio with a garden.'" [jobs]="roles"></us-careers-list></div>
+      <div data-slot="template-section"><us-contact-split [heading]="'Start with a walk'" [subheading]="'Tell us about the site. The first visit is on us.'" [ways]="ways" [city]="'London'" [topics]="['Housing', 'Schools', 'Workplace', 'Press']"></us-contact-split></div>
+      <div data-slot="template-section"><us-footer-columns [brand]="'Form & Field'" [tagline]="'Architecture in timber.'" [columns]="footer" [legal]="'© 2026 Form & Field Architects LLP'"></us-footer-columns></div>
     </main>
   `,
 })

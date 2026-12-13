@@ -2,7 +2,7 @@
 // Generated from registry/pro/hex-grid/hex-grid.spec.mjs: edit the spec, then run `pnpm generate`.
 // A honeycomb lighting up in slow waves; cells glow near the pointer and a click sends a shockwave.
 import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
-import { createHexGrid } from '@uiverse/pro/hex-grid'
+import { createHexGrid } from '@uispace/pro/hex-grid'
 
 const props = defineProps<{ colors?: string[]; speed?: number }>()
 defineSlots<{ default?(props: {  }): unknown }>()

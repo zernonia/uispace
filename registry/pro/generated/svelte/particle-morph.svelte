@@ -2,7 +2,7 @@
   // Generated from registry/pro/particle-morph/particle-morph.spec.mjs: edit the spec, then run `pnpm generate`.
   // Thousands of particles flowing between a sphere, torus, helix and cube; click for the next shape.
   import { onMount, untrack, type Snippet } from 'svelte'
-  import { createParticleMorph } from '@uiverse/pro/particle-morph'
+  import { createParticleMorph } from '@uispace/pro/particle-morph'
 
   let { colors, speed, children }: {
     colors?: string[]

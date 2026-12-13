@@ -4,7 +4,7 @@ export default defineComponent({
   name: 'HexGrid',
   slug: 'hex-grid',
   description: 'A honeycomb lighting up in slow waves; cells glow near the pointer and a click sends a shockwave.',
-  controller: { create: 'createHexGrid', from: '@uiverse/pro/hex-grid', types: [] },
+  controller: { create: 'createHexGrid', from: '@uispace/pro/hex-grid', types: [] },
   props: [
     // Up to three CSS colours; default the theme's primary and two partners.
     { name: 'colors', type: 'string[]', sync: 'setColors', optional: true },

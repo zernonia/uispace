@@ -4,7 +4,7 @@ import { defineJellyCube, type JellyCubeElement } from '@registry-pro/web/jelly-
 export function mount(root: HTMLElement) {
   defineJellyCube()
 
-  const el = document.createElement('uv-jelly-cube') as JellyCubeElement
+  const el = document.createElement('us-jelly-cube') as JellyCubeElement
   el.innerHTML = "<strong class=\"pro-label\">Poke the jelly</strong>"
   const apply = () => {
     el.colors = ['#22d3ee', '#a78bfa', '#f472b6']

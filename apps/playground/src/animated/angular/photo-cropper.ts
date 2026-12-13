@@ -9,7 +9,7 @@ import { cropAspects } from '../items'
   imports: [PhotoCropper],
   template: `
     <div class="demo-scene scene-board">
-      <uv-photo-cropper [image]="'https://images.unsplash.com/photo-1528164344705-47542687000d?auto=format&fit=crop&w=1600&q=75'" [alt]="'Mount Fuji behind the Chureito pagoda'" [aspect]="4 / 3" [aspects]="cropAspects" (cropChange)="onCropChange($event)"></uv-photo-cropper>
+      <us-photo-cropper [image]="'https://images.unsplash.com/photo-1528164344705-47542687000d?auto=format&fit=crop&w=1600&q=75'" [alt]="'Mount Fuji behind the Chureito pagoda'" [aspect]="4 / 3" [aspects]="cropAspects" (cropChange)="onCropChange($event)"></us-photo-cropper>
     </div>
   `,
 })

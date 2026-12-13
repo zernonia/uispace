@@ -6,7 +6,7 @@ import { onboarding, onboardingFresh } from '../items'
 export function mount(root: HTMLElement) {
   defineOnboardingChecklist()
 
-  const el = document.createElement('uv-onboarding-checklist') as OnboardingChecklistElement
+  const el = document.createElement('us-onboarding-checklist') as OnboardingChecklistElement
   const apply = () => {
     el.tasks = onboardingFresh
     el.heading = 'Welcome aboard'

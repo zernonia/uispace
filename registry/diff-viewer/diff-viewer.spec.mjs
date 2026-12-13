@@ -4,7 +4,7 @@ export default defineComponent({
   name: 'DiffViewer',
   slug: 'diff-viewer',
   description: 'A code diff in one column or side by side: removed and added lines in red and green, long unchanged runs folded into a bar that opens in place.',
-  controller: { create: 'createDiffViewer', from: '@uiverse/core/diff-viewer', types: [] },
+  controller: { create: 'createDiffViewer', from: '@uispace/core/diff-viewer', types: [] },
   props: [
     { name: 'original', type: 'string', sync: 'setOriginal' },
     { name: 'changed', type: 'string', sync: 'setChanged' },

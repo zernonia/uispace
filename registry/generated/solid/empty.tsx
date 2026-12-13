@@ -2,7 +2,7 @@
 // The state shown when there is nothing yet: an icon, a title, a line and actions.
 import { createSignal, onSettled } from 'solid-js'
 import type { JSX } from '@solidjs/web'
-import { createEmpty } from '@uiverse/core/empty'
+import { createEmpty } from '@uispace/core/empty'
 
 export interface EmptyProps {
 

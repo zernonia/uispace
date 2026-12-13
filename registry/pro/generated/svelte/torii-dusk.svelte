@@ -2,7 +2,7 @@
   // Generated from registry/pro/torii-dusk/torii-dusk.spec.mjs: edit the spec, then run `pnpm generate`.
   // A vermilion shrine gate standing in still water at dusk, mist on the surface and lanterns drifting past; the pointer swings the view and a click brightens the lanterns.
   import { onMount, untrack, type Snippet } from 'svelte'
-  import { createToriiDusk } from '@uiverse/pro/torii-dusk'
+  import { createToriiDusk } from '@uispace/pro/torii-dusk'
 
   let { colors, speed, children }: {
     colors?: string[]

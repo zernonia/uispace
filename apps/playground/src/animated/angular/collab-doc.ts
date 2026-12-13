@@ -8,7 +8,7 @@ import { boardPeople, reactions, thread, docBody } from '../items'
   selector: 'demo-collab-doc',
   imports: [CollabDoc],
   template: `
-    <uv-collab-doc [heading]="'Write together'" [subheading]="'Click the title to rename it.'" [title]="'Launch plan: uiverse 1.0'" [editors]="boardPeople" [reactions]="reactions" [comments]="thread" [body]="docBody" (rename)="onRename($event)"></uv-collab-doc>
+    <us-collab-doc [heading]="'Write together'" [subheading]="'Click the title to rename it.'" [title]="'Launch plan: uispace 1.0'" [editors]="boardPeople" [reactions]="reactions" [comments]="thread" [body]="docBody" (rename)="onRename($event)"></us-collab-doc>
   `,
 })
 export class Example {

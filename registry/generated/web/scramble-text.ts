@@ -1,8 +1,8 @@
 // Generated from registry/scramble-text/scramble-text.spec.mjs: edit the spec, then run `pnpm generate`.
 // Letters churn through random glyphs and settle into the text, on show, on change and on hover.
-// <uv-scramble-text>: set `text` as properties, listen for  (the event's detail).
-import { createScrambleText } from '@uiverse/core/scramble-text'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-scramble-text>: set `text` as properties, listen for  (the event's detail).
+import { createScrambleText } from '@uispace/core/scramble-text'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 
 export class ScrambleTextElement extends HTMLElement {
 
@@ -69,6 +69,6 @@ export class ScrambleTextElement extends HTMLElement {
   }
 }
 
-export function defineScrambleText(tag = 'uv-scramble-text') {
+export function defineScrambleText(tag = 'us-scramble-text') {
   if (!customElements.get(tag)) customElements.define(tag, ScrambleTextElement)
 }

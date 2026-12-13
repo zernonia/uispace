@@ -5,7 +5,7 @@ export default defineComponent({
   slug: 'inbox-split',
   block: 'Application',
   description: 'A mail client in two panes: stars pop, archiving folds a message away, and on a narrow screen the message slides over the list.',
-  controller: { create: 'createInboxSplit', from: '@uiverse/core/blocks/inbox-split', types: ['Mail'] },
+  controller: { create: 'createInboxSplit', from: '@uispace/core/blocks/inbox-split', types: ['Mail'] },
   props: [{ name: 'mails', type: 'Mail[]', sync: 'setMails' }],
   events: [
     { name: 'archive', type: '{ id: string }', option: 'onArchive' },

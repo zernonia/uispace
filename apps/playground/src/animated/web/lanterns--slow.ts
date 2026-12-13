@@ -4,7 +4,7 @@ import { defineLanterns, type LanternsElement } from '@registry/web/lanterns'
 export function mount(root: HTMLElement) {
   defineLanterns()
 
-  const el = document.createElement('uv-lanterns') as LanternsElement
+  const el = document.createElement('us-lanterns') as LanternsElement
   el.innerHTML = "<strong class=\"scene-label\">Release a lantern</strong>"
   const apply = () => {
     el.speed = 0.3

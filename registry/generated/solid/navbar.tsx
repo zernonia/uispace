@@ -2,7 +2,7 @@
 // Brand, links and a call to action; a soft pill follows the pointer across the links, and on narrow screens a menu button opens them.
 import { createEffect, createSignal, For, onSettled } from 'solid-js'
 import type { JSX } from '@solidjs/web'
-import { createNavbar, type NavLink } from '@uiverse/core/blocks/navbar'
+import { createNavbar, type NavLink } from '@uispace/core/blocks/navbar'
 
 export interface NavbarProps {
   brand: string

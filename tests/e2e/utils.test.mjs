@@ -29,7 +29,7 @@ const until = async (fn, ms = 2000) => {
 for (const fw of FRAMEWORKS.map((f) => (f === 'web' ? 'wc' : f))) {
   describe(fw, () => {
     beforeAll(async () => {
-      await b.page.evaluate(() => { localStorage.clear(); document.documentElement.removeAttribute('data-uv-scheme') })
+      await b.page.evaluate(() => { localStorage.clear(); document.documentElement.removeAttribute('data-us-scheme') })
       await b.page.evaluate((f) => window.__show(f), fw)
       await wait(500)
       b.errors.length = 0
@@ -72,11 +72,11 @@ for (const fw of FRAMEWORKS.map((f) => (f === 'web' ? 'wc' : f))) {
       assert.ok(await until(async () => (await out('spring')) === '100'), 'arrives')
     })
 
-    test('dark toggles data-uv-scheme on <html>', async () => {
+    test('dark toggles data-us-scheme on <html>', async () => {
       const before = await out('dark')
       await act('dark')
       assert.ok(await until(async () => (await out('dark')) !== before))
-      const attr = await b.page.evaluate(() => document.documentElement.getAttribute('data-uv-scheme'))
+      const attr = await b.page.evaluate(() => document.documentElement.getAttribute('data-us-scheme'))
       assert.equal(attr, before === 'true' ? 'light' : 'dark')
       assert.equal(await b.page.evaluate(() => localStorage.getItem('ud-scheme')), attr)
       assert.deepEqual(b.errors, [])

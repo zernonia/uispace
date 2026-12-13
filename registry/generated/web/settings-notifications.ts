@@ -1,8 +1,8 @@
 // Generated from registry/settings-notifications/settings-notifications.spec.mjs: edit the spec, then run `pnpm generate`.
 // Notification preferences as a grid of events by channel: a channel’s heading toggles its column, and Pause all dims the grid without losing the choices.
-// <uv-settings-notifications>: set `events`, `channels`, `value` as properties, listen for "change" (the event's detail).
-import { createSettingsNotifications, type NotifyEvent } from '@uiverse/core/blocks/settings-notifications'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-settings-notifications>: set `events`, `channels`, `value` as properties, listen for "change" (the event's detail).
+import { createSettingsNotifications, type NotifyEvent } from '@uispace/core/blocks/settings-notifications'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 
 export class SettingsNotificationsElement extends HTMLElement {
 
@@ -179,6 +179,6 @@ export class SettingsNotificationsElement extends HTMLElement {
   }
 }
 
-export function defineSettingsNotifications(tag = 'uv-settings-notifications') {
+export function defineSettingsNotifications(tag = 'us-settings-notifications') {
   if (!customElements.get(tag)) customElements.define(tag, SettingsNotificationsElement)
 }

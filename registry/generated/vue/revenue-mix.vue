@@ -2,7 +2,7 @@
 // Generated from registry/revenue-mix/revenue-mix.spec.mjs: edit the spec, then run `pnpm generate`.
 // Revenue mix: switch the view and the pie, the monthly columns and the total all redraw.
 import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
-import { createRevenueMix, type MixView } from '@uiverse/core/blocks/revenue-mix'
+import { createRevenueMix, type MixView } from '@uispace/core/blocks/revenue-mix'
 import NumberTicker from './number-ticker.vue'
 import PillTabs from './pill-tabs.vue'
 import PieChart from './pie-chart.vue'

@@ -2,7 +2,7 @@
 // Generated from registry/sand-dunes/sand-dunes.spec.mjs: edit the spec, then run `pnpm generate`.
 // Rolling dunes at golden hour with sand streaming off the crests as the camera glides over them; the pointer steers and holding lifts the wind.
 import { useEffect, useRef, useState, type ReactNode } from 'react'
-import { createSandDunes } from '@uiverse/scenes/sand-dunes'
+import { createSandDunes } from '@uispace/scenes/sand-dunes'
 
 export interface SandDunesProps {
   colors?: string[]

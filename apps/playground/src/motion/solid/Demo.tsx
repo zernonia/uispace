@@ -1,6 +1,6 @@
 import { createSignal, For, Show, onSettled, flush } from 'solid-js'
-import { Motion, Presence } from '@uiverse/solid'
-import { createLayoutGroup, type LayoutGroup } from '@uiverse/core/layout'
+import { Motion, Presence } from '@uispace/solid'
+import { createLayoutGroup, type LayoutGroup } from '@uispace/core/layout'
 import { cards, notesFactory, basics, noteMotion } from '../../shared/data'
 const { make: makeNote, initial: initialNotes } = notesFactory()
 

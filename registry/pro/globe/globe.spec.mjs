@@ -4,7 +4,7 @@ export default defineComponent({
   name: 'Globe',
   slug: 'globe',
   description: 'A WebGL globe of dots that turns on its own; drag to spin it and it keeps your spin before easing back.',
-  controller: { create: 'createGlobe', from: '@uiverse/pro/globe', types: [] },
+  controller: { create: 'createGlobe', from: '@uispace/pro/globe', types: [] },
   props: [
     // CSS colour; default the theme's primary.
     { name: 'color', type: 'string', sync: 'setColor', optional: true },

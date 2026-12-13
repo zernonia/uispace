@@ -9,7 +9,7 @@ export default defineComponent({
   slug: 'social-post',
   block: 'Social',
   description: 'A social post: author, text and image, reactions, a link to copy, Follow, and the comments under it.',
-  controller: { create: 'createSocialPost', from: '@uiverse/core/blocks/social-post', types: ['Reaction', 'ThreadComment'] },
+  controller: { create: 'createSocialPost', from: '@uispace/core/blocks/social-post', types: ['Reaction', 'ThreadComment'] },
   props: [
     { name: 'heading', type: 'string', sync: 'setHeading', optional: true },
     { name: 'subheading', type: 'string', sync: 'setSubheading', optional: true },

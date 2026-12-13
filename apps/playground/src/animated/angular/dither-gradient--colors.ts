@@ -6,7 +6,7 @@ import { DitherGradient } from '@registry-pro/angular/dither-gradient'
   selector: 'demo-dither-gradient--colors',
   imports: [DitherGradient],
   template: `
-    <uv-dither-gradient [colors]="['#22d3ee', '#a78bfa', '#f472b6']"><strong class="pro-label">Shine a light</strong></uv-dither-gradient>
+    <us-dither-gradient [colors]="['#22d3ee', '#a78bfa', '#f472b6']"><strong class="pro-label">Shine a light</strong></us-dither-gradient>
   `,
 })
 export class Example {

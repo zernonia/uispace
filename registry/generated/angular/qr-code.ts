@@ -3,10 +3,10 @@
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { createQrCode, type QrLevel } from '@uiverse/core/qr-code'
+import { createQrCode, type QrLevel } from '@uispace/core/qr-code'
 
 @Component({
-  selector: 'uv-qr-code',
+  selector: 'us-qr-code',
   imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `

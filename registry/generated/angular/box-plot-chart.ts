@@ -3,10 +3,10 @@
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { createBoxPlotChart, type BoxGroup } from '@uiverse/core/box-plot-chart'
+import { createBoxPlotChart, type BoxGroup } from '@uispace/core/box-plot-chart'
 
 @Component({
-  selector: 'uv-box-plot-chart',
+  selector: 'us-box-plot-chart',
   imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `

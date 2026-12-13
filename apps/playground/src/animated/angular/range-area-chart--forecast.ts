@@ -10,7 +10,7 @@ import { temperatures, celsius, shuffleRanges, salesForecast } from '../items'
     <div class="demo-scene scene-chart">
       <div class="scene-chart-head"><span><small>Sales forecast</small><b>$2.1k</b></span><span class="scene-range">Next ten weeks</span></div>
       <div data-slot="stack">
-        <uv-range-area-chart [data]="data()" [label]="'Forecast'"></uv-range-area-chart>
+        <us-range-area-chart [data]="data()" [label]="'Forecast'"></us-range-area-chart>
         <div data-slot="controls"><button type="button" (click)="data.set(shuffleRanges(data()))">New data</button></div>
       </div>
     </div>

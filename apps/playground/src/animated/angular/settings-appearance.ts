@@ -7,7 +7,7 @@ import { useLog } from '../../components/angular/log'
   selector: 'demo-settings-appearance',
   imports: [SettingsAppearance],
   template: `
-    <uv-settings-appearance [heading]="'Appearance'" [subheading]="'Pick a mode and an accent; the preview follows.'" (change)="onChange($event)"></uv-settings-appearance>
+    <us-settings-appearance [heading]="'Appearance'" [subheading]="'Pick a mode and an accent; the preview follows.'" (change)="onChange($event)"></us-settings-appearance>
   `,
 })
 export class Example {

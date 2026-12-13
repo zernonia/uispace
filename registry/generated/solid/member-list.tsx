@@ -2,7 +2,7 @@
 // Team members with roles: press a role to cycle it and the badge flips to the new one; remove someone and undo it for a few seconds.
 import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
 import type { JSX } from '@solidjs/web'
-import { createMemberList, type Member } from '@uiverse/core/member-list'
+import { createMemberList, type Member } from '@uispace/core/member-list'
 
 export interface MemberListProps {
   members: Member[]

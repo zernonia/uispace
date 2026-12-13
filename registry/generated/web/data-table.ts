@@ -1,8 +1,8 @@
 // Generated from registry/data-table/data-table.spec.mjs: edit the spec, then run `pnpm generate`.
 // A table sortable by any column (again to reverse, again to clear); rows glide to their new places.
-// <uv-data-table>: set `columns`, `rows` as properties, listen for "sort" (the event's detail).
-import { createDataTable, type TableColumn, type TableRow } from '@uiverse/core/data-table'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-data-table>: set `columns`, `rows` as properties, listen for "sort" (the event's detail).
+import { createDataTable, type TableColumn, type TableRow } from '@uispace/core/data-table'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 
 export class DataTableElement extends HTMLElement {
 
@@ -131,6 +131,6 @@ export class DataTableElement extends HTMLElement {
   }
 }
 
-export function defineDataTable(tag = 'uv-data-table') {
+export function defineDataTable(tag = 'us-data-table') {
   if (!customElements.get(tag)) customElements.define(tag, DataTableElement)
 }

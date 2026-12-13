@@ -7,7 +7,7 @@ import { activityFeed, incomingActivity } from '../items'
   selector: 'demo-dashboard-activity',
   imports: [DashboardActivity],
   template: `
-    <uv-dashboard-activity [items]="activityFeed" [incoming]="incomingActivity"></uv-dashboard-activity>
+    <us-dashboard-activity [items]="activityFeed" [incoming]="incomingActivity"></us-dashboard-activity>
   `,
 })
 export class Example {

@@ -2,7 +2,7 @@
 // Generated from registry/blog-featured/blog-featured.spec.mjs: edit the spec, then run `pnpm generate`.
 // A blog front page: one post featured large beside the next few; choosing a side post brings it to the front with a cross-fade.
 import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
-import { createBlogFeatured, type FeaturedPost } from '@uiverse/core/blocks/blog-featured'
+import { createBlogFeatured, type FeaturedPost } from '@uispace/core/blocks/blog-featured'
 
 const props = defineProps<{ heading: string; subheading?: string; posts: FeaturedPost[] }>()
 const emit = defineEmits<{ open: [event: { id: string }] }>()

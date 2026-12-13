@@ -3,10 +3,10 @@
 
 import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { createAngleSlider } from '@uiverse/core/angle-slider'
+import { createAngleSlider } from '@uispace/core/angle-slider'
 
 @Component({
-  selector: 'uv-angle-slider',
+  selector: 'us-angle-slider',
   imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `

@@ -1,19 +1,19 @@
 <script setup lang="ts">
 // Coffee roaster: Ember & Bean, a small roaster: warm cream and espresso brown, light pouring through the hero, the story in two rows, a coffee shop grid, reviews, cuppings to book and a footer with caustics like light through a glass.
-import Navbar from './components/uiverse/navbar.vue'
-import HeroCentered from './components/uiverse/hero-centered.vue'
-import FeaturesAlternating from './components/uiverse/features-alternating.vue'
-import ProductGrid from './components/uiverse/product-grid.vue'
-import ReviewsSummary from './components/uiverse/reviews-summary.vue'
-import EventsList from './components/uiverse/events-list.vue'
-import FooterNewsletter from './components/uiverse/footer-newsletter.vue'
-import GodRays from './components/uiverse-pro/god-rays.vue'
-import Caustics from './components/uiverse-pro/caustics.vue'
+import Navbar from './components/uispace/navbar.vue'
+import HeroCentered from './components/uispace/hero-centered.vue'
+import FeaturesAlternating from './components/uispace/features-alternating.vue'
+import ProductGrid from './components/uispace/product-grid.vue'
+import ReviewsSummary from './components/uispace/reviews-summary.vue'
+import EventsList from './components/uispace/events-list.vue'
+import FooterNewsletter from './components/uispace/footer-newsletter.vue'
+import GodRays from './components/uispace-pro/god-rays.vue'
+import Caustics from './components/uispace-pro/caustics.vue'
 import { coffees, cuppings, footer, nav, reviews, story, theme } from './content'
 </script>
 
 <template>
-  <main data-template="coffee-roaster" data-uv-scheme="light" :style="theme">
+  <main data-template="coffee-roaster" data-us-scheme="light" :style="theme">
     <div data-slot="template-section"><Navbar :brand="'Ember & Bean'" :links="nav" :value="'shop'" :cta="'Subscribe'" /></div>
     <div data-slot="template-section" data-backdrop="god-rays">
       <GodRays :speed="0.6" />

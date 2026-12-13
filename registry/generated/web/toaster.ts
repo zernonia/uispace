@@ -1,8 +1,8 @@
 // Generated from registry/toaster/toaster.spec.mjs: edit the spec, then run `pnpm generate`.
 // Stacked toasts: older ones tuck behind the newest, hovering fans them out and pauses their timers, and each swipes away sideways. Call toast({ title }) from anywhere.
-// <uv-toaster>: set `store` as properties, listen for  (the event's detail).
-import { createToaster, type ToastStore } from '@uiverse/core/toaster'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-toaster>: set `store` as properties, listen for  (the event's detail).
+import { createToaster, type ToastStore } from '@uispace/core/toaster'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 
 export class ToasterElement extends HTMLElement {
 
@@ -90,6 +90,6 @@ export class ToasterElement extends HTMLElement {
   }
 }
 
-export function defineToaster(tag = 'uv-toaster') {
+export function defineToaster(tag = 'us-toaster') {
   if (!customElements.get(tag)) customElements.define(tag, ToasterElement)
 }

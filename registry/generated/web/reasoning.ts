@@ -1,8 +1,8 @@
 // Generated from registry/reasoning/reasoning.spec.mjs: edit the spec, then run `pnpm generate`.
 // An AI model’s thinking, folded away: a shimmering “Thinking…” while it streams, then “Thought for 4 seconds” and it folds itself closed.
-// <uv-reasoning>: set `text`, `streaming`, `duration` as properties, listen for  (the event's detail).
-import { createReasoning } from '@uiverse/core/reasoning'
-import { attr, keyed, slotted, text, toggle } from '@uiverse/web/render'
+// <us-reasoning>: set `text`, `streaming`, `duration` as properties, listen for  (the event's detail).
+import { createReasoning } from '@uispace/core/reasoning'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 
 export class ReasoningElement extends HTMLElement {
 
@@ -95,6 +95,6 @@ export class ReasoningElement extends HTMLElement {
   }
 }
 
-export function defineReasoning(tag = 'uv-reasoning') {
+export function defineReasoning(tag = 'us-reasoning') {
   if (!customElements.get(tag)) customElements.define(tag, ReasoningElement)
 }
