@@ -3,6 +3,18 @@
   "date": "2026-12-14",
   "notes": [
    {
+    "text": "Prove every package tree-shakes, and document it",
+    "kind": "improved",
+    "pro": false,
+    "commit": "b934ee3"
+   },
+   {
+    "text": "Refresh site data",
+    "kind": "improved",
+    "pro": false,
+    "commit": "8466714"
+   },
+   {
     "text": "Add the Philosophy docs page",
     "kind": "new",
     "pro": false,
