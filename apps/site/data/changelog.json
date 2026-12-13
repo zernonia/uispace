@@ -3,6 +3,18 @@
   "date": "2026-12-14",
   "notes": [
    {
+    "text": "Publish with npm trusted publishing",
+    "kind": "improved",
+    "pro": false,
+    "commit": "e5515d6"
+   },
+   {
+    "text": "Refresh site data",
+    "kind": "improved",
+    "pro": false,
+    "commit": "c3a985a"
+   },
+   {
     "text": "Rename uiverse to uispace",
     "kind": "improved",
     "pro": false,
