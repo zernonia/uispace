@@ -1,7 +1,25 @@
 [
  {
+  "date": "2026-12-13",
+  "notes": [
+   {
+    "text": "Fix accessibility warnings, keep map tests patient, re-shoot cards",
+    "kind": "fixed",
+    "pro": false,
+    "commit": "41a828f"
+   }
+  ],
+  "added": []
+ },
+ {
   "date": "2026-12-12",
   "notes": [
+   {
+    "text": "Refresh site data",
+    "kind": "improved",
+    "pro": false,
+    "commit": "8e299e8"
+   },
    {
     "text": "Map blocks: analytics map and card, uptime monitor, choropleth report, quake watch, delivery tracker, logistics network, community globe and store locator",
     "kind": "new",
