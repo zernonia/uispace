@@ -1,0 +1,67 @@
+# Publishes @uispace/* to npm with trusted publishing (OIDC): no npm token is stored anywhere.
+# Starts only from a version tag pushed by `pnpm release <version>` (or by hand from the Actions tab).
+# This is the release job only; there is no CI on pushes or pull requests.
+#
+# One-time setup (see RELEASING.md): publish 0.1.0 locally, then `pnpm trust` links each package
+# to this file, the zernonia/uispace repo and the `npm` environment.
+
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+    inputs:
+      dry-run:
+        description: Pack and check every package, publish nothing
+        type: boolean
+        default: true
+
+permissions: {}
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    name: Publish to npm
+    runs-on: ubuntu-latest
+    # npm only trusts this job inside the `npm` environment. Add required reviewers to it in
+    # Settings → Environments to approve every release by hand.
+    environment: npm
+    permissions:
+      contents: read
+      id-token: write # lets npm exchange the GitHub OIDC token for a short-lived publish token
+    steps:
+      # Actions are pinned to commits so a moved tag can't change what runs here.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1 (version from packageManager)
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+          package-manager-cache: false # no shared cache in a release build
+
+      - name: npm with trusted publishing
+        run: npm install -g npm@latest && npm --version
+
+      - name: Tag matches the package versions
+        if: github.event_name == 'push'
+        run: |
+          tag="${GITHUB_REF_NAME#v}"
+          for f in packages/{core,theme,scenes,web,react,vue,svelte,solid,angular}/package.json; do
+            v=$(node -p "require('./$f').version")
+            if [ "$v" != "$tag" ]; then echo "::error file=$f::version $v does not match tag v$tag"; exit 1; fi
+          done
+
+      - run: pnpm install --frozen-lockfile
+
+      - run: pnpm build
+
+      - name: Publish
+        run: node scripts/publish.mjs ${{ (github.event_name == 'workflow_dispatch' && inputs.dry-run) && '--dry-run' || '' }}

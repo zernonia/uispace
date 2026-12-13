@@ -42,7 +42,7 @@ The registries are built with the site (`apps/site/shadcn.mjs`): `/r/registry.js
 
 ### Publishing the packages
 
-The registry items depend on `@uispace/core`, `@uispace/theme` and (for scenes) `@uispace/scenes` from npm. `pnpm release:check` builds and packs them into `.release/` to inspect; `pnpm release` builds and publishes them (pnpm turns `workspace:*` into real versions). Bump `version` in `packages/{core,theme,scenes,web}/package.json` first.
+Nine packages go to npm under `@uispace` (core, theme, scenes, web and the five framework packages; Pro stays private). Releases are published from GitHub with npm trusted publishing, so no npm token exists anywhere: `pnpm release <version | patch | minor | major>` bumps every package, tags `v<version>` and pushes, and `.github/workflows/release.yml` publishes. `pnpm release:check` packs and checks everything without publishing. First-time setup and details: [RELEASING.md](RELEASING.md).
 
 ## Packages
 
