@@ -1,7 +1,25 @@
 [
  {
+  "date": "2026-12-14",
+  "notes": [
+   {
+    "text": "Rename uiverse to uispace",
+    "kind": "improved",
+    "pro": false,
+    "commit": "3dc5390"
+   }
+  ],
+  "added": []
+ },
+ {
   "date": "2026-12-13",
   "notes": [
+   {
+    "text": "Refresh site data",
+    "kind": "improved",
+    "pro": false,
+    "commit": "da8a562"
+   },
    {
     "text": "Fix accessibility warnings, keep map tests patient, re-shoot cards",
     "kind": "fixed",
