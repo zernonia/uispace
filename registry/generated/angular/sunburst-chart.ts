@@ -14,7 +14,7 @@ import { createSunburstChart, type SunburstNode } from '@uiverse/core/sunburst-c
       <div data-slot="sunburst-chart-plot" role="group" [attr.aria-label]="state().summary">
         <svg data-slot="sunburst-chart-svg" viewBox="0 0 200 200" aria-hidden="true" (pointerleave)="controller.highlight('')">
           @for (g of state().segments; track g.id) {
-            <path data-slot="sunburst-chart-segment" [attr.d]="g.d" [attr.data-depth]="g.depth" [attr.data-open]="g.open ? '' : undefined" [attr.data-lit]="g.lit ? '' : undefined" [attr.data-dim]="g.dim ? '' : undefined" (pointerenter)="controller.highlight(g.id)" (click)="controller.open(g.id)" [style.--c]="g.color"></path>
+            <path data-slot="sunburst-chart-segment" aria-hidden="true" [attr.d]="g.d" [attr.data-depth]="g.depth" [attr.data-open]="g.open ? '' : undefined" [attr.data-lit]="g.lit ? '' : undefined" [attr.data-dim]="g.dim ? '' : undefined" (pointerenter)="controller.highlight(g.id)" (click)="controller.open(g.id)" [style.--c]="g.color"></path>
           }
         </svg>
         <button type="button" data-slot="sunburst-chart-center" [disabled]="!state().focused" (click)="controller.back()">

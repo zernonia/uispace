@@ -46,7 +46,7 @@ onBeforeUnmount(() => {
         <button type="button" data-slot="button" data-variant="solid" data-size="sm" @click="controller.navigate('start')">{{ state.cta }}</button>
         <button type="button" data-slot="navbar-mega-burger" aria-label="Menu" :aria-expanded="state.mobile ? 'true' : 'false'" @click="controller.menu()"><i></i><i></i></button>
       </div>
-      <div data-slot="navbar-mega-panel" @pointerenter="controller.stay()">
+      <div data-slot="navbar-mega-panel" role="presentation" @pointerenter="controller.stay()">
         <div v-for="p in state.panel" :key="p.id" data-slot="navbar-mega-content" role="region" :data-dir="state.dir" :aria-label="p.label">
           <button v-for="x in p.items" :key="x.id" type="button" data-slot="navbar-mega-item" @click="controller.navigate(x.id)" :style="{ '--hue': x.hue, '--j': x.j }">
             <i aria-hidden="true"></i>

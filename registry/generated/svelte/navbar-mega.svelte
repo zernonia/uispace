@@ -56,7 +56,7 @@
       <button type="button" data-slot="button" data-variant="solid" data-size="sm" onclick={() => controller.navigate('start')}>{view.cta}</button>
       <button type="button" data-slot="navbar-mega-burger" aria-label="Menu" aria-expanded={view.mobile ? 'true' : 'false'} onclick={() => controller.menu()}><i></i><i></i></button>
     </div>
-    <div data-slot="navbar-mega-panel" onpointerenter={() => controller.stay()}>
+    <div data-slot="navbar-mega-panel" role="presentation" onpointerenter={() => controller.stay()}>
       {#each view.panel as p (p.id)}
         <div data-slot="navbar-mega-content" role="region" data-dir={view.dir} aria-label={p.label}>
           {#each p.items as x (x.id)}

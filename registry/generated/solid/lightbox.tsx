@@ -46,7 +46,7 @@ export function Lightbox(props: LightboxProps) {
       </div>
       <Show when={state().isOpen}>
         <div data-slot="lightbox-overlay">
-          <div data-slot="lightbox-backdrop" onClick={() => controller.close()}></div>
+          <div data-slot="lightbox-backdrop" aria-hidden="true" onClick={() => controller.close()}></div>
           <figure data-slot="lightbox-photo" style={{ '--lightbox-color': state().current.color }}>
             <Show when={state().current.src}>
               <img draggable="false" src={state().current.src} alt={state().current.title} />

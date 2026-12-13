@@ -43,7 +43,7 @@
   </div>
   {#if view.isOpen}
     <div data-slot="lightbox-overlay">
-      <div data-slot="lightbox-backdrop" onclick={() => controller.close()}></div>
+      <div data-slot="lightbox-backdrop" aria-hidden="true" onclick={() => controller.close()}></div>
       <figure data-slot="lightbox-photo" style:--lightbox-color={view.current.color}>
         {#if view.current.src}
           <img draggable="false" src={view.current.src} alt={view.current.title} />

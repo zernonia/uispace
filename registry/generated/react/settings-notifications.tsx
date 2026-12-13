@@ -38,7 +38,7 @@ export function SettingsNotifications(props: SettingsNotificationsProps) {
           </div>
           <label data-slot="settings-notifications-pause">
             Pause all
-            <button type="button" role="switch" aria-checked={state.paused ? 'true' : 'false'} onClick={() => controller.pause()}><i></i></button>
+            <button type="button" role="switch" aria-label="Pause all" aria-checked={state.paused ? 'true' : 'false'} onClick={() => controller.pause()}><i></i></button>
           </label>
         </header>
         <div data-slot="settings-notifications-grid" role="table" aria-label="Notification channels">

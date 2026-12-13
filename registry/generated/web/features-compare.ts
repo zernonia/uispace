@@ -83,6 +83,7 @@ export class FeaturesCompareElement extends HTMLElement {
     const n9 = document.createElement('button')
     n9.setAttribute('type', "button")
     n9.setAttribute('role', "switch")
+    n9.setAttribute('aria-label', "Only differences")
     n9.addEventListener('click', () => controller.toggle())
     const n10 = document.createElement('i')
     n9.append(n10)

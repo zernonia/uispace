@@ -76,9 +76,9 @@ import { createBrushAreaChart, type BrushSeries, type ChartRow } from '@uiverse/
             <path data-slot="brush-area-chart-mini-line" [attr.d]="m.line" [attr.data-off]="m.on ? undefined : ''" [style.--c]="m.color"></path>
           }
         </svg>
-        <div data-slot="brush-area-chart-window" tabindex="0" role="slider" aria-label="Pan the range" [attr.aria-valuetext]="state().window.from + ' to ' + state().window.to" [attr.data-full]="state().window.full ? '' : undefined"></div>
-        <span data-slot="brush-area-chart-handle" data-edge="start" tabindex="0" role="slider" aria-label="Start of the range" [attr.aria-valuetext]="state().window.from"></span>
-        <span data-slot="brush-area-chart-handle" data-edge="end" tabindex="0" role="slider" aria-label="End of the range" [attr.aria-valuetext]="state().window.to"></span>
+        <div data-slot="brush-area-chart-window" tabindex="0" role="slider" aria-label="Pan the range" aria-valuemin="0" [attr.aria-valuenow]="state().window.start" [attr.aria-valuemax]="state().window.max" [attr.aria-valuetext]="state().window.from + ' to ' + state().window.to" [attr.data-full]="state().window.full ? '' : undefined"></div>
+        <span data-slot="brush-area-chart-handle" data-edge="start" tabindex="0" role="slider" aria-label="Start of the range" aria-valuemin="0" [attr.aria-valuenow]="state().window.start" [attr.aria-valuemax]="state().window.max" [attr.aria-valuetext]="state().window.from"></span>
+        <span data-slot="brush-area-chart-handle" data-edge="end" tabindex="0" role="slider" aria-label="End of the range" aria-valuemin="0" [attr.aria-valuenow]="state().window.end" [attr.aria-valuemax]="state().window.max" [attr.aria-valuetext]="state().window.to"></span>
       </div>
       <p data-slot="brush-area-chart-range" aria-live="polite">
         <span>{{ state().window.from + ' – ' + state().window.to }}</span>

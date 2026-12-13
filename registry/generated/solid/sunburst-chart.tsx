@@ -37,7 +37,7 @@ export function SunburstChart(props: SunburstChartProps) {
         <svg data-slot="sunburst-chart-svg" viewBox="0 0 200 200" aria-hidden="true" onPointerLeave={() => controller.highlight('')}>
           <For each={state().segments} keyed={(g: any) => g.id}>
             {(g$: () => any) => (
-              <path data-slot="sunburst-chart-segment" d={g$().d} data-depth={g$().depth} data-open={g$().open ? '' : undefined} data-lit={g$().lit ? '' : undefined} data-dim={g$().dim ? '' : undefined} onPointerEnter={() => controller.highlight(g$().id)} onClick={() => controller.open(g$().id)} style={{ '--c': g$().color }}></path>
+              <path data-slot="sunburst-chart-segment" aria-hidden="true" d={g$().d} data-depth={g$().depth} data-open={g$().open ? '' : undefined} data-lit={g$().lit ? '' : undefined} data-dim={g$().dim ? '' : undefined} onPointerEnter={() => controller.highlight(g$().id)} onClick={() => controller.open(g$().id)} style={{ '--c': g$().color }}></path>
             )}
           </For>
         </svg>

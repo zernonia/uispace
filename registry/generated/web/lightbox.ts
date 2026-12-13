@@ -76,6 +76,7 @@ export class LightboxElement extends HTMLElement {
       n9.setAttribute('data-slot', "lightbox-overlay")
       const n10 = document.createElement('div')
       n10.setAttribute('data-slot', "lightbox-backdrop")
+      n10.setAttribute('aria-hidden', "true")
       n10.addEventListener('click', () => controller.close())
       n9.append(n10)
       const n11 = document.createElement('figure')

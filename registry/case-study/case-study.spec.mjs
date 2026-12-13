@@ -20,10 +20,10 @@ export default defineComponent({
   mount: 'root',
   template: el('section', { 'data-slot': 'case-study', 'data-block': '', ref: 'root', ':data-visible': "state.visible ? '' : undefined", '--hue': 'state.hue' }, [
     el('div', { 'data-slot': 'case-study-card' }, [
-      el('figure', { 'data-slot': 'case-study-quote' }, [
+      el('div', { 'data-slot': 'case-study-quote' }, [
         el('p', { 'data-slot': 'case-study-company' }, [el('i', { 'aria-hidden': 'true' }, [text('state.mark')]), text('state.company')]),
         el('blockquote', {}, [el('p', {}, [text('state.quote')])]),
-        el('figcaption', {}, [el('span', { 'aria-hidden': 'true' }, [text('state.initials')]), el('b', {}, [text('state.author')]), el('small', {}, [text('state.byline')])]),
+        el('div', { 'data-slot': 'case-study-author' }, [el('span', { 'aria-hidden': 'true' }, [text('state.initials')]), el('b', {}, [text('state.author')]), el('small', {}, [text('state.byline')])]),
         el('button', { type: 'button', 'data-slot': 'case-study-link', '@click': 'controller.read()' }, [text('state.link'), el('i', { 'aria-hidden': 'true' }, ['→'])]),
       ]),
       el('dl', { 'data-slot': 'case-study-metrics' }, [

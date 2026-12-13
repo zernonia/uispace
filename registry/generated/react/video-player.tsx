@@ -8,12 +8,14 @@ export interface VideoPlayerProps {
   src?: string
   poster?: string
   caption?: string
+  captions?: string
+  captionsLang?: string
   duration?: number
   onPlayChange?: (event: { playing: boolean }) => void
 }
 
 export function VideoPlayer(props: VideoPlayerProps) {
-  const [controller] = useState(() => createVideoPlayer({ src: props.src, poster: props.poster, caption: props.caption, duration: props.duration }))
+  const [controller] = useState(() => createVideoPlayer({ src: props.src, poster: props.poster, caption: props.caption, captions: props.captions, captionsLang: props.captionsLang, duration: props.duration }))
   const state = useSyncExternalStore(controller.subscribe, controller.getState, controller.getState)
   const root = useRef<HTMLElementTagNameMap['figure']>(null)
 
@@ -24,6 +26,8 @@ export function VideoPlayer(props: VideoPlayerProps) {
   useEffect(() => controller.setSrc(props.src), [controller, props.src])
   useEffect(() => controller.setPoster(props.poster), [controller, props.poster])
   useEffect(() => controller.setCaption(props.caption), [controller, props.caption])
+  useEffect(() => controller.setCaptions(props.captions), [controller, props.captions])
+  useEffect(() => controller.setCaptionsLang(props.captionsLang), [controller, props.captionsLang])
   useEffect(() => controller.setDuration(props.duration), [controller, props.duration])
   useEffect(() => {
     controller.mount(root.current!)
@@ -33,7 +37,11 @@ export function VideoPlayer(props: VideoPlayerProps) {
   return (
     <figure data-slot="video-player" ref={root} data-playing={state.playing ? '' : undefined} data-started={state.started ? '' : undefined}>
       {state.hasSrc ? (
-        <video data-slot="video-player-video" preload="metadata" src={state.src} poster={state.poster}></video>
+        <video data-slot="video-player-video" preload="metadata" src={state.src} poster={state.poster}>
+          {state.captions ? (
+            <track kind="captions" label="Captions" src={state.captions} srcLang={state.captionsLang} default={true} />
+          ) : null}
+        </video>
       ) : (
         <div data-slot="video-player-stand-in" aria-hidden="true"><i></i><i></i><i></i></div>
       )}

@@ -42,7 +42,7 @@
       </div>
       <label data-slot="settings-notifications-pause">
         Pause all
-        <button type="button" role="switch" aria-checked={view.paused ? 'true' : 'false'} onclick={() => controller.pause()}><i></i></button>
+        <button type="button" role="switch" aria-label="Pause all" aria-checked={view.paused ? 'true' : 'false'} onclick={() => controller.pause()}><i></i></button>
       </label>
     </header>
     <div data-slot="settings-notifications-grid" role="table" aria-label="Notification channels">

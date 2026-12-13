@@ -23,7 +23,7 @@ export default defineComponent({
     el('div', { 'data-slot': 'features-compare-card' }, [
       el('div', { 'data-slot': 'features-compare-bar' }, [
         el('label', { 'data-slot': 'features-compare-switch' }, [
-          el('button', { type: 'button', role: 'switch', ':aria-checked': "state.diff ? 'true' : 'false'", '@click': 'controller.toggle()' }, [el('i')]),
+          el('button', { type: 'button', role: 'switch', 'aria-label': 'Only differences', ':aria-checked': "state.diff ? 'true' : 'false'", '@click': 'controller.toggle()' }, [el('i')]),
           'Only differences',
         ]),
       ]),

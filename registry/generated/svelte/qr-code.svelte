@@ -31,6 +31,6 @@
   })
 </script>
 
-<div data-slot="qr-code" bind:this={root}>
-  <canvas data-slot="qr-code-canvas" role="img" aria-label={view.label}></canvas>
+<div data-slot="qr-code" role="img" bind:this={root} aria-label={view.label}>
+  <canvas data-slot="qr-code-canvas" aria-hidden="true"></canvas>
 </div>

@@ -23,7 +23,7 @@ export default defineComponent({
     ]),
     when('state.isOpen',
       el('div', { 'data-slot': 'lightbox-overlay' }, [
-        el('div', { 'data-slot': 'lightbox-backdrop', '@click': 'controller.close()' }),
+        el('div', { 'data-slot': 'lightbox-backdrop', 'aria-hidden': 'true', '@click': 'controller.close()' }),
         el('figure', { 'data-slot': 'lightbox-photo', '--lightbox-color': 'state.current.color' }, [
           when('state.current.src', el('img', { ':src': 'state.current.src', ':alt': 'state.current.title', draggable: 'false' })),
           el('figcaption', { 'data-slot': 'lightbox-caption' }, [text('state.current.title')]),

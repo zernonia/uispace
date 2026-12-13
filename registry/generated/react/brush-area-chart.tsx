@@ -97,9 +97,9 @@ export function BrushAreaChart(props: BrushAreaChartProps) {
             <path key={m.id} data-slot="brush-area-chart-mini-line" d={m.line} data-off={m.on ? undefined : ''} style={{ '--c': m.color } as CSSProperties}></path>
           ))}
         </svg>
-        <div data-slot="brush-area-chart-window" tabIndex={0} role="slider" aria-label="Pan the range" aria-valuetext={state.window.from + ' to ' + state.window.to} data-full={state.window.full ? '' : undefined}></div>
-        <span data-slot="brush-area-chart-handle" data-edge="start" tabIndex={0} role="slider" aria-label="Start of the range" aria-valuetext={state.window.from}></span>
-        <span data-slot="brush-area-chart-handle" data-edge="end" tabIndex={0} role="slider" aria-label="End of the range" aria-valuetext={state.window.to}></span>
+        <div data-slot="brush-area-chart-window" tabIndex={0} role="slider" aria-label="Pan the range" aria-valuemin={0} aria-valuenow={state.window.start} aria-valuemax={state.window.max} aria-valuetext={state.window.from + ' to ' + state.window.to} data-full={state.window.full ? '' : undefined}></div>
+        <span data-slot="brush-area-chart-handle" data-edge="start" tabIndex={0} role="slider" aria-label="Start of the range" aria-valuemin={0} aria-valuenow={state.window.start} aria-valuemax={state.window.max} aria-valuetext={state.window.from}></span>
+        <span data-slot="brush-area-chart-handle" data-edge="end" tabIndex={0} role="slider" aria-label="End of the range" aria-valuemin={0} aria-valuenow={state.window.end} aria-valuemax={state.window.max} aria-valuetext={state.window.to}></span>
       </div>
       <p data-slot="brush-area-chart-range" aria-live="polite">
         <span>{state.window.from + ' – ' + state.window.to}</span>

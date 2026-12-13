@@ -17,7 +17,7 @@ export default defineComponent({
   template: el('figure', { 'data-slot': 'sunburst-chart', ref: 'root', ':data-focused': "state.focused ? '' : undefined" }, [
     el('div', { 'data-slot': 'sunburst-chart-plot', role: 'group', ':aria-label': 'state.summary' }, [
       el('svg', { 'data-slot': 'sunburst-chart-svg', viewBox: '0 0 200 200', 'aria-hidden': 'true', '@pointerleave': "controller.highlight('')" }, [
-        each('g', 'state.segments', 'g.id', el('path', { 'data-slot': 'sunburst-chart-segment', ':d': 'g.d', '--c': 'g.color', ':data-depth': 'g.depth', ':data-open': "g.open ? '' : undefined", ':data-lit': "g.lit ? '' : undefined", ':data-dim': "g.dim ? '' : undefined", '@pointerenter': 'controller.highlight(g.id)', '@click': 'controller.open(g.id)' })),
+        each('g', 'state.segments', 'g.id', el('path', { 'data-slot': 'sunburst-chart-segment', 'aria-hidden': 'true', ':d': 'g.d', '--c': 'g.color', ':data-depth': 'g.depth', ':data-open': "g.open ? '' : undefined", ':data-lit': "g.lit ? '' : undefined", ':data-dim': "g.dim ? '' : undefined", '@pointerenter': 'controller.highlight(g.id)', '@click': 'controller.open(g.id)' })),
       ]),
       el('button', { type: 'button', 'data-slot': 'sunburst-chart-center', ':disabled': '!state.focused', '@click': 'controller.back()' }, [
         when('state.focused', el('span', { 'data-slot': 'sr-only' }, ['Back out of ', text('state.crumbs'), ': '])),

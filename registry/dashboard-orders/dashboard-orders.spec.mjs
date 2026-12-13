@@ -31,8 +31,8 @@ export default defineComponent({
           el('span', { role: 'columnheader', ':aria-sort': 'state.sortTotal' }, [el('button', { type: 'button', 'data-slot': 'dashboard-orders-sort', '@click': "controller.sort('total')" }, ['Total'])]),
         ]),
         each('o', 'state.rows', 'o.id', el('div', { 'data-slot': 'dashboard-orders-group', role: 'rowgroup', '--i': 'o.i', ':data-open': "o.open ? '' : undefined" }, [
-          el('div', { 'data-slot': 'dashboard-orders-row', role: 'row', '@click': 'controller.toggle(o.id)' }, [
-            el('span', { role: 'cell' }, [el('button', { type: 'button', 'data-slot': 'dashboard-orders-id', ':aria-expanded': "o.open ? 'true' : 'false'" }, ['#', text('o.id')])]),
+          el('div', { 'data-slot': 'dashboard-orders-row', role: 'row' }, [
+            el('span', { role: 'cell' }, [el('button', { type: 'button', 'data-slot': 'dashboard-orders-id', ':aria-expanded': "o.open ? 'true' : 'false'", '@click': 'controller.toggle(o.id)' }, ['#', text('o.id')])]),
             el('span', { role: 'cell', 'data-slot': 'dashboard-orders-who' }, [el('i', { 'aria-hidden': 'true' }, [text('o.initials')]), el('span', {}, [el('b', {}, [text('o.customer')]), el('small', {}, [text('o.email')])])]),
             el('span', { role: 'cell' }, [el('span', { 'data-slot': 'dashboard-orders-status', ':data-status': 'o.status' }, [text('o.word')])]),
             el('span', { role: 'cell', 'data-slot': 'dashboard-orders-date' }, [text('o.date')]),

@@ -898,7 +898,7 @@
       &::after { content: "”"; }
     }
 
-    & figcaption {
+    & [data-slot="case-study-author"] {
       display: grid;
       grid-template-columns: auto 1fr;
       column-gap: 12px;
@@ -2192,6 +2192,7 @@
   }
 
   [data-slot="dashboard-orders-row"] {
+    position: relative;
     display: grid;
     grid-template-columns: 5rem minmax(0, 2fr) 6.5rem 6rem 5.5rem;
     align-items: center;
@@ -2217,10 +2218,21 @@
     @container (width < 640px) {
       grid-template-columns: minmax(0, 1fr) auto auto;
 
-      & > :nth-child(1), & > :nth-child(4) { display: none; }
+      &[data-head] > :nth-child(1), & > :nth-child(4) { display: none; }
       & [data-slot="dashboard-orders-who"] i { display: none; }
+      /* The order number leaves the layout but its button stays: it spans the row, text hidden. */
+      &:not([data-head]) > :nth-child(1) { position: absolute; inset: 0; }
+      & [data-slot="dashboard-orders-id"] { width: 100%; height: 100%; color: transparent; }
     }
   }
+  /* The order number is the row's button; its hit area stretches over the whole row. */
+  [data-slot="dashboard-orders-id"]::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+  }
+
 
   [data-slot="dashboard-orders-group"] {
     border-bottom: 1px solid color-mix(in oklab, var(--ui-border) 70%, transparent);

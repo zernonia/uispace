@@ -61,9 +61,9 @@ export function DashboardOrders(props: DashboardOrdersProps) {
           <For each={state().rows} keyed={(o: any) => o.id}>
             {(o$: () => any) => (
               <div data-slot="dashboard-orders-group" role="rowgroup" data-open={o$().open ? '' : undefined} style={{ '--i': o$().i }}>
-                <div data-slot="dashboard-orders-row" role="row" onClick={() => controller.toggle(o$().id)}>
+                <div data-slot="dashboard-orders-row" role="row">
                   <span role="cell">
-                    <button type="button" data-slot="dashboard-orders-id" aria-expanded={o$().open ? 'true' : 'false'}>#{o$().id}</button>
+                    <button type="button" data-slot="dashboard-orders-id" aria-expanded={o$().open ? 'true' : 'false'} onClick={() => controller.toggle(o$().id)}>#{o$().id}</button>
                   </span>
                   <span role="cell" data-slot="dashboard-orders-who">
                     <i aria-hidden="true">{o$().initials}</i>

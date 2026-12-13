@@ -26,7 +26,9 @@ export function SignaturePad(props: SignaturePadProps) {
 
   return (
     <div data-slot="signature-pad" ref={root} data-empty-pad={state.empty ? '' : undefined}>
-      <canvas data-slot="signature-pad-canvas" role="img" aria-label="Signature"></canvas>
+      <div data-slot="signature-pad-surface" role="img" aria-label={state.empty ? 'Signature, empty' : 'Signature'}>
+        <canvas data-slot="signature-pad-canvas" aria-hidden="true"></canvas>
+      </div>
       {state.empty ? (
         <span data-slot="signature-pad-hint" aria-hidden="true">Sign here</span>
       ) : null}

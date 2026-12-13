@@ -48,16 +48,16 @@ export function CaseStudy(props: CaseStudyProps) {
   return (
     <section data-slot="case-study" data-block="" ref={root} data-visible={state().visible ? '' : undefined} style={{ '--hue': state().hue }}>
       <div data-slot="case-study-card">
-        <figure data-slot="case-study-quote">
+        <div data-slot="case-study-quote">
           <p data-slot="case-study-company"><i aria-hidden="true">{state().mark}</i>{state().company}</p>
           <blockquote><p>{state().quote}</p></blockquote>
-          <figcaption>
+          <div data-slot="case-study-author">
             <span aria-hidden="true">{state().initials}</span>
             <b>{state().author}</b>
             <small>{state().byline}</small>
-          </figcaption>
+          </div>
           <button type="button" data-slot="case-study-link" onClick={() => controller.read()}>{state().link}<i aria-hidden="true">→</i></button>
-        </figure>
+        </div>
         <dl data-slot="case-study-metrics">
           <For each={state().metrics} keyed={(m: any) => m.id}>
             {(m$: () => any) => (

@@ -51,7 +51,7 @@ export function NavbarMega(props: NavbarMegaProps) {
           <button type="button" data-slot="button" data-variant="solid" data-size="sm" onClick={() => controller.navigate('start')}>{state.cta}</button>
           <button type="button" data-slot="navbar-mega-burger" aria-label="Menu" aria-expanded={state.mobile ? 'true' : 'false'} onClick={() => controller.menu()}><i></i><i></i></button>
         </div>
-        <div data-slot="navbar-mega-panel" onPointerEnter={() => controller.stay()}>
+        <div data-slot="navbar-mega-panel" role="presentation" onPointerEnter={() => controller.stay()}>
           {state.panel.map((p) => (
             <div key={p.id} data-slot="navbar-mega-content" role="region" data-dir={state.dir} aria-label={p.label}>
               {p.items.map((x) => (

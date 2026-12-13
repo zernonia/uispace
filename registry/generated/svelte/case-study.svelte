@@ -47,16 +47,16 @@
 
 <section data-slot="case-study" data-block="" bind:this={root} data-visible={view.visible ? '' : undefined} style:--hue={view.hue}>
   <div data-slot="case-study-card">
-    <figure data-slot="case-study-quote">
+    <div data-slot="case-study-quote">
       <p data-slot="case-study-company"><i aria-hidden="true">{view.mark}</i>{view.company}</p>
       <blockquote><p>{view.quote}</p></blockquote>
-      <figcaption>
+      <div data-slot="case-study-author">
         <span aria-hidden="true">{view.initials}</span>
         <b>{view.author}</b>
         <small>{view.byline}</small>
-      </figcaption>
+      </div>
       <button type="button" data-slot="case-study-link" onclick={() => controller.read()}>{view.link}<i aria-hidden="true">→</i></button>
-    </figure>
+    </div>
     <dl data-slot="case-study-metrics">
       {#each view.metrics as m (m.id)}
         <div data-slot="case-study-metric" style:--i={m.i} style:--n={m.n}>

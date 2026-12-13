@@ -10,8 +10,8 @@ import { createQrCode, type QrLevel } from '@uiverse/core/qr-code'
   imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `
-    <div data-slot="qr-code">
-      <canvas data-slot="qr-code-canvas" role="img" [attr.aria-label]="state().label"></canvas>
+    <div data-slot="qr-code" role="img" [attr.aria-label]="state().label">
+      <canvas data-slot="qr-code-canvas" aria-hidden="true"></canvas>
     </div>
   `,
 })

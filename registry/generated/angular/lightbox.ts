@@ -26,7 +26,7 @@ import { createLightbox, type LightboxItem } from '@uiverse/core/lightbox'
       </div>
       @if (state().isOpen) {
         <div data-slot="lightbox-overlay">
-          <div data-slot="lightbox-backdrop" (click)="controller.close()"></div>
+          <div data-slot="lightbox-backdrop" aria-hidden="true" (click)="controller.close()"></div>
           <figure data-slot="lightbox-photo" [style.--lightbox-color]="state().current.color">
             @if (state().current.src) {
               <img draggable="false" [attr.src]="state().current.src" [attr.alt]="state().current.title" />

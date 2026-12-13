@@ -19,7 +19,7 @@ import { createSettingsNotifications, type NotifyEvent } from '@uiverse/core/blo
           </div>
           <label data-slot="settings-notifications-pause">
             Pause all
-            <button type="button" role="switch" [attr.aria-checked]="state().paused ? 'true' : 'false'" (click)="controller.pause()"><i></i></button>
+            <button type="button" role="switch" aria-label="Pause all" [attr.aria-checked]="state().paused ? 'true' : 'false'" (click)="controller.pause()"><i></i></button>
           </label>
         </header>
         <div data-slot="settings-notifications-grid" role="table" aria-label="Notification channels">

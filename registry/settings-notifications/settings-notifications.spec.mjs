@@ -20,7 +20,7 @@ export default defineComponent({
         el('div', {}, [el('h2', {}, ['Notifications']), el('p', {}, ['Choose what reaches you, and where.'])]),
         el('label', { 'data-slot': 'settings-notifications-pause' }, [
           'Pause all',
-          el('button', { type: 'button', role: 'switch', ':aria-checked': "state.paused ? 'true' : 'false'", '@click': 'controller.pause()' }, [el('i')]),
+          el('button', { type: 'button', role: 'switch', 'aria-label': 'Pause all', ':aria-checked': "state.paused ? 'true' : 'false'", '@click': 'controller.pause()' }, [el('i')]),
         ]),
       ]),
       el('div', { 'data-slot': 'settings-notifications-grid', role: 'table', 'aria-label': 'Notification channels' }, [

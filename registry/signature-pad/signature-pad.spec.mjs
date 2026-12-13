@@ -10,7 +10,7 @@ export default defineComponent({
   slots: [],
   mount: 'root',
   template: el('div', { 'data-slot': 'signature-pad', ref: 'root', ':data-empty-pad': "state.empty ? '' : undefined" }, [
-    el('canvas', { 'data-slot': 'signature-pad-canvas', role: 'img', 'aria-label': 'Signature' }),
+    el('div', { 'data-slot': 'signature-pad-surface', role: 'img', ':aria-label': "state.empty ? 'Signature, empty' : 'Signature'" }, [el('canvas', { 'data-slot': 'signature-pad-canvas', 'aria-hidden': 'true' })]),
     when('state.empty', el('span', { 'data-slot': 'signature-pad-hint', 'aria-hidden': 'true' }, ['Sign here'])),
     el('span', { 'data-slot': 'signature-pad-line', 'aria-hidden': 'true' }),
     el('div', { 'data-slot': 'signature-pad-actions' }, [

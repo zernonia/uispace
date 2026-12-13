@@ -33,7 +33,7 @@ onBeforeUnmount(() => {
       </div>
     </div>
     <div v-if="state.isOpen" data-slot="lightbox-overlay">
-      <div data-slot="lightbox-backdrop" @click="controller.close()"></div>
+      <div data-slot="lightbox-backdrop" aria-hidden="true" @click="controller.close()"></div>
       <figure data-slot="lightbox-photo" :style="{ '--lightbox-color': state.current.color }">
         <img v-if="state.current.src" draggable="false" :src="state.current.src" :alt="state.current.title" />
         <figcaption data-slot="lightbox-caption">{{ state.current.title }}</figcaption>

@@ -58,6 +58,7 @@ export class SunburstChartElement extends HTMLElement {
     const n3list = keyed(n3, (g: any) => g.id, (g: any) => {
       const n4 = document.createElementNS('http://www.w3.org/2000/svg', 'path')
       n4.setAttribute('data-slot', "sunburst-chart-segment")
+      n4.setAttribute('aria-hidden', "true")
       n4.addEventListener('pointerenter', () => controller.highlight(g.id))
       n4.addEventListener('click', () => controller.open(g.id))
       const update = (next: any) => {

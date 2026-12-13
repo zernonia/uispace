@@ -39,7 +39,8 @@ const kit = (fw) => {
   const p = b.page
   const visit = async (c) => {
     await p.goto(b.url(`components.html?fw=${fw}&c=${c}`))
-    await p.waitForSelector('body[data-ready]')
+    // The tile maps pull in MapLibre and fetch tiles: under a full parallel run that can be slow.
+    await p.waitForSelector('body[data-ready]', { timeout: 90000 })
     await p.$eval(`#${c}`, (e) => e.scrollIntoView({ block: 'start' }))
     await p.mouse.move(2, 2)
     await wait(900)
@@ -71,7 +72,7 @@ const kit = (fw) => {
   const count = async (sel) => (await p.$$(sel)).length
   const attr = (sel, a, i = 0) => p.$$eval(sel, (l, a, i) => l[i]?.getAttribute(a) ?? null, a, i)
   const textOf = (sel) => p.$eval(sel, (e) => e.textContent.replace(/\s+/g, ' ').trim())
-  const ready = (c) => p.waitForSelector(`#${c} [data-slot=${c}][data-ready]`, { timeout: 20000 })
+  const ready = (c) => p.waitForSelector(`#${c} [data-slot=${c}][data-ready]`, { timeout: 60000 })
   return { p, visit, tap, hover, tapText, count, attr, textOf, ready }
 }
 

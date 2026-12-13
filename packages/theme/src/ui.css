@@ -1517,6 +1517,10 @@
     color: var(--ui-foreground);
   }
 
+  [data-slot="signature-pad-surface"] {
+    display: grid;
+  }
+
   [data-slot="signature-pad-canvas"] {
     width: 100%;
     height: 10rem;

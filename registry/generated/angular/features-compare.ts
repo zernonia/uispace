@@ -18,7 +18,7 @@ import { createFeaturesCompare, type CompareRow } from '@uiverse/core/blocks/fea
       <div data-slot="features-compare-card">
         <div data-slot="features-compare-bar">
           <label data-slot="features-compare-switch">
-            <button type="button" role="switch" [attr.aria-checked]="state().diff ? 'true' : 'false'" (click)="controller.toggle()"><i></i></button>
+            <button type="button" role="switch" aria-label="Only differences" [attr.aria-checked]="state().diff ? 'true' : 'false'" (click)="controller.toggle()"><i></i></button>
             Only differences
           </label>
         </div>

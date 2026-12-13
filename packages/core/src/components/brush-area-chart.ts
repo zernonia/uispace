@@ -95,7 +95,7 @@ export function createBrushAreaChart(options: Options) {
       ticks: sc.ticks.map((t) => ({ id: String(t), label: fmt(t), y: sc.y(t) })),
       labels,
       zero,
-      window: { left: `${nx(a)}%`, width: `${nx(b) - nx(a)}%`, from: data[Math.round(a)]?.label ?? '', to: data[Math.round(b)]?.label ?? '', full: a <= 0 && b >= last() },
+      window: { left: `${nx(a)}%`, width: `${nx(b) - nx(a)}%`, from: data[Math.round(a)]?.label ?? '', to: data[Math.round(b)]?.label ?? '', start: Math.round(a), end: Math.round(b), max: last(), full: a <= 0 && b >= last() },
       dragging,
       tip: row
         ? {

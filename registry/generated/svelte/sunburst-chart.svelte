@@ -35,7 +35,7 @@
   <div data-slot="sunburst-chart-plot" role="group" aria-label={view.summary}>
     <svg data-slot="sunburst-chart-svg" viewBox="0 0 200 200" aria-hidden="true" onpointerleave={() => controller.highlight('')}>
       {#each view.segments as g (g.id)}
-        <path data-slot="sunburst-chart-segment" d={g.d} data-depth={g.depth} data-open={g.open ? '' : undefined} data-lit={g.lit ? '' : undefined} data-dim={g.dim ? '' : undefined} onpointerenter={() => controller.highlight(g.id)} onclick={() => controller.open(g.id)} style:--c={g.color}></path>
+        <path data-slot="sunburst-chart-segment" aria-hidden="true" d={g.d} data-depth={g.depth} data-open={g.open ? '' : undefined} data-lit={g.lit ? '' : undefined} data-dim={g.dim ? '' : undefined} onpointerenter={() => controller.highlight(g.id)} onclick={() => controller.open(g.id)} style:--c={g.color}></path>
       {/each}
     </svg>
     <button type="button" data-slot="sunburst-chart-center" disabled={!view.focused} onclick={() => controller.back()}>

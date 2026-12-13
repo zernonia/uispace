@@ -4,13 +4,15 @@
 import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
 import { createVideoPlayer } from '@uiverse/core/video-player'
 
-const props = defineProps<{ src?: string; poster?: string; caption?: string; duration?: number }>()
+const props = defineProps<{ src?: string; poster?: string; caption?: string; captions?: string; captionsLang?: string; duration?: number }>()
 const emit = defineEmits<{ playChange: [event: { playing: boolean }] }>()
 
 const controller = createVideoPlayer({
   src: props.src,
   poster: props.poster,
   caption: props.caption,
+  captions: props.captions,
+  captionsLang: props.captionsLang,
   duration: props.duration,
   onPlayChange: (event) => emit('playChange', event),
 })
@@ -21,6 +23,8 @@ const root = useTemplateRef<HTMLElement>('root')
 watch(() => props.src, (value) => controller.setSrc(value))
 watch(() => props.poster, (value) => controller.setPoster(value))
 watch(() => props.caption, (value) => controller.setCaption(value))
+watch(() => props.captions, (value) => controller.setCaptions(value))
+watch(() => props.captionsLang, (value) => controller.setCaptionsLang(value))
 watch(() => props.duration, (value) => controller.setDuration(value))
 onMounted(() => controller.mount(root.value!))
 onBeforeUnmount(() => {
@@ -32,7 +36,9 @@ onBeforeUnmount(() => {
 <template>
   <figure data-slot="video-player" ref="root" :data-playing="state.playing ? '' : undefined" :data-started="state.started ? '' : undefined">
     <template v-if="state.hasSrc">
-      <video data-slot="video-player-video" preload="metadata" :src="state.src" :poster="state.poster"></video>
+      <video data-slot="video-player-video" preload="metadata" :src="state.src" :poster="state.poster">
+        <track v-if="state.captions" kind="captions" label="Captions" :src="state.captions" :srclang="state.captionsLang" :default="true" />
+      </video>
     </template>
     <template v-else>
       <div data-slot="video-player-stand-in" aria-hidden="true"><i></i><i></i><i></i></div>

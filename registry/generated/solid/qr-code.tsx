@@ -32,8 +32,8 @@ export function QrCode(props: QrCodeProps) {
   })
 
   return (
-    <div data-slot="qr-code" ref={root}>
-      <canvas data-slot="qr-code-canvas" role="img" aria-label={state().label}></canvas>
+    <div data-slot="qr-code" role="img" ref={root} aria-label={state().label}>
+      <canvas data-slot="qr-code-canvas" aria-hidden="true"></canvas>
     </div>
   )
 }

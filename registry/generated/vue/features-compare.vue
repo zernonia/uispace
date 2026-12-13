@@ -35,7 +35,7 @@ onBeforeUnmount(() => {
     <div data-slot="features-compare-card">
       <div data-slot="features-compare-bar">
         <label data-slot="features-compare-switch">
-          <button type="button" role="switch" :aria-checked="state.diff ? 'true' : 'false'" @click="controller.toggle()"><i></i></button>
+          <button type="button" role="switch" aria-label="Only differences" :aria-checked="state.diff ? 'true' : 'false'" @click="controller.toggle()"><i></i></button>
           Only differences
         </label>
       </div>

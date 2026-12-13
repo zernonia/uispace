@@ -39,7 +39,7 @@
     {#each view.items as q (q.id)}
       <div data-slot="testimonials-carousel-slide" role="group" aria-roledescription="slide" aria-label={q.label} data-active={q.active ? '' : undefined}>
         <blockquote><p>{q.quote}</p></blockquote>
-        <figcaption>
+        <div data-slot="testimonials-carousel-author">
           <span data-slot="testimonials-carousel-avatar" aria-hidden="true">
             {#if q.avatar}
               <img data-slot="testimonials-carousel-image" alt="" draggable="false" decoding="async" src={q.avatar} />
@@ -47,7 +47,7 @@
             {q.initials}
           </span>
           <span><strong>{q.name}</strong><span>{q.role}</span></span>
-        </figcaption>
+        </div>
       </div>
     {/each}
   </div>

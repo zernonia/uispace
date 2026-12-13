@@ -70,7 +70,7 @@ for (const fw of FRAMEWORKS) {
 
     // Uptime monitor: a location chosen in the list opens on the map too.
     await visit('uptime-monitor')
-    await p.waitForSelector('#uptime-monitor [data-slot=tile-map][data-ready]', { timeout: 20000 })
+    await p.waitForSelector('#uptime-monitor [data-slot=tile-map][data-ready]', { timeout: 60000 })
     assert.match(await textOf('#uptime-monitor [data-slot=uptime-monitor-bar]'), /3 of 10 locations need attention/)
     await tapText('#uptime-monitor [data-slot=uptime-monitor-list]', 'Johannesburg')
     await wait(900)
@@ -118,7 +118,7 @@ for (const fw of FRAMEWORKS) {
 
     // Store locator: a search narrows the list and the map.
     await visit('store-locator')
-    await p.waitForSelector('#store-locator [data-slot=tile-map][data-ready]', { timeout: 20000 })
+    await p.waitForSelector('#store-locator [data-slot=tile-map][data-ready]', { timeout: 60000 })
     assert.equal(await count('#store-locator [data-slot=tile-map-marker]'), 7)
     await tap('#store-locator [data-slot=store-locator-side] input')
     await p.keyboard.type('valencia', { delay: 30 })

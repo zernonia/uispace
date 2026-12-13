@@ -109,7 +109,7 @@ export default {
   'video-player': {
     intro: ['A video with controls that fade out while it plays and come back when the pointer moves. The scrubber shows what is buffered and grows under the pointer; volume and full screen sit at the end.', 'Without a `src` it plays a stand-in clock so the controls can be tried.'],
     a11y: ['Play and mute are toggle buttons; the scrubber and volume are sliders with spoken times.', 'Space plays and pauses, and the arrow keys seek by 5 seconds.', 'Under reduced motion the controls stay shown.'],
-    props: { src: ['', 'The video file.'], poster: ['', 'The image shown before play.'], caption: ["''", 'A caption under the video.'], duration: ['94', 'The stand-in length in seconds when there is no `src`.'] },
+    props: { src: ['', 'The video file.'], poster: ['', 'The image shown before play.'], caption: ["''", 'A caption under the video.'], captions: ['', 'A WebVTT file of captions, for people who can’t hear the sound; it becomes the video’s captions track.'], captionsLang: ["'en'", 'The captions’ language.'], duration: ['94', 'The stand-in length in seconds when there is no `src`.'] },
     events: { playChange: 'When playback starts or stops.' },
     pairs: ['slider', 'tooltip'],
     related: ['audio-player', 'media-gallery', 'compare-slider'],

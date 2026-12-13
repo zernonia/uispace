@@ -45,14 +45,15 @@ export class QrCodeElement extends HTMLElement {
     let root!: HTMLElement
     const n0 = document.createElement('div')
     n0.setAttribute('data-slot', "qr-code")
+    n0.setAttribute('role', "img")
     root = n0
     const n1 = document.createElement('canvas')
     n1.setAttribute('data-slot', "qr-code-canvas")
-    n1.setAttribute('role', "img")
+    n1.setAttribute('aria-hidden', "true")
     n0.append(n1)
     const update = () => {
       state = controller.getState()
-      attr(n1, 'aria-label', state.label)
+      attr(n0, 'aria-label', state.label)
     }
     update()
     this.replaceChildren(n0)

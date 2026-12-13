@@ -97,7 +97,7 @@
  "brush-area-chart": {
   "w": 850,
   "h": 382,
-  "hash": "df5ba9958a97bc44"
+  "hash": "1a4f26b5371a1d56"
  },
  "calendar": {
   "w": 602,
@@ -129,10 +129,20 @@
   "h": 328,
   "hash": "fcb6a13739ba7522"
  },
+ "choropleth-map": {
+  "w": 775,
+  "h": 370,
+  "hash": "2846119be2b57ebb"
+ },
  "clipboard": {
   "w": 735,
   "h": 164,
   "hash": "fd0af86c73fda09e"
+ },
+ "cluster-map": {
+  "w": 630,
+  "h": 400,
+  "hash": "23f002b558b18da3"
  },
  "code-block": {
   "w": 824,
@@ -259,6 +269,11 @@
   "h": 385,
   "hash": "52d195c1370a756e"
  },
+ "dot-map": {
+  "w": 517,
+  "h": 400,
+  "hash": "3bcca5d7180f2523"
+ },
  "drawer": {
   "w": 549,
   "h": 400,
@@ -319,6 +334,11 @@
   "h": 400,
   "hash": "f7345cae8830ed1c"
  },
+ "flow-map": {
+  "w": 768,
+  "h": 317,
+  "hash": "f789eeb80bfd19c4"
+ },
  "funnel-chart": {
   "w": 651,
   "h": 400,
@@ -329,6 +349,16 @@
   "h": 400,
   "hash": "73fecd0c414fce55"
  },
+ "geojson-map": {
+  "w": 630,
+  "h": 400,
+  "hash": "7ae365e548c4dac5"
+ },
+ "globe-map": {
+  "w": 429,
+  "h": 400,
+  "hash": "9886adcefc300fad"
+ },
  "grid-layout": {
   "w": 703,
   "h": 400,
@@ -338,6 +368,11 @@
   "w": 790,
   "h": 259,
   "hash": "64d3079e871d9cd3"
+ },
+ "heatmap-map": {
+  "w": 630,
+  "h": 400,
+  "hash": "70f758bc21158226"
  },
  "hover-preview": {
   "w": 643,
@@ -577,7 +612,7 @@
  "qr-code": {
   "w": 523,
   "h": 368,
-  "hash": "06fd34e36419dd03"
+  "hash": "bad4cbf6ccc5c27a"
  },
  "radar-chart": {
   "w": 589,
@@ -639,6 +674,11 @@
   "h": 152,
   "hash": "4031e8e3fd9bc569"
  },
+ "route-map": {
+  "w": 645,
+  "h": 400,
+  "hash": "c3e04ad76d0b8707"
+ },
  "scatter-chart": {
   "w": 702,
   "h": 400,
@@ -690,9 +730,9 @@
   "hash": "47d8816ab854f500"
  },
  "signature-pad": {
-  "w": 780,
+  "w": 788,
   "h": 400,
-  "hash": "f48ea81bf7176852"
+  "hash": "64c1a32afe32535f"
  },
  "skeleton": {
   "w": 820,
@@ -788,6 +828,11 @@
   "w": 308,
   "h": 168,
   "hash": "e7b05f579ff5cbba"
+ },
+ "tile-map": {
+  "w": 630,
+  "h": 400,
+  "hash": "2c535db812e55c86"
  },
  "tilt-card": {
   "w": 740,
@@ -887,7 +932,7 @@
  "video-player": {
   "w": 820,
   "h": 384,
-  "hash": "5cb3fd9ad175fda7"
+  "hash": "6ee3522e5711c48c"
  },
  "waterfall": {
   "w": 873,
@@ -908,50 +953,5 @@
   "w": 642,
   "h": 400,
   "hash": "4a65dbd598c40892"
- },
- "choropleth-map": {
-  "w": 775,
-  "h": 370,
-  "hash": "2846119be2b57ebb"
- },
- "cluster-map": {
-  "w": 630,
-  "h": 400,
-  "hash": "23f002b558b18da3"
- },
- "dot-map": {
-  "w": 517,
-  "h": 400,
-  "hash": "3bcca5d7180f2523"
- },
- "flow-map": {
-  "w": 768,
-  "h": 317,
-  "hash": "f789eeb80bfd19c4"
- },
- "globe-map": {
-  "w": 429,
-  "h": 400,
-  "hash": "9886adcefc300fad"
- },
- "route-map": {
-  "w": 645,
-  "h": 400,
-  "hash": "c3e04ad76d0b8707"
- },
- "tile-map": {
-  "w": 630,
-  "h": 400,
-  "hash": "2c535db812e55c86"
- },
- "geojson-map": {
-  "w": 630,
-  "h": 400,
-  "hash": "7ae365e548c4dac5"
- },
- "heatmap-map": {
-  "w": 630,
-  "h": 400,
-  "hash": "70f758bc21158226"
  }
 }

@@ -8,6 +8,8 @@ export interface VideoPlayerProps {
   src?: string
   poster?: string
   caption?: string
+  captions?: string
+  captionsLang?: string
   duration?: number
   onPlayChange?: (event: { playing: boolean }) => void
 }
@@ -17,6 +19,8 @@ export function VideoPlayer(props: VideoPlayerProps) {
     src: props.src,
     poster: props.poster,
     caption: props.caption,
+    captions: props.captions,
+    captionsLang: props.captionsLang,
     duration: props.duration,
     onPlayChange: (event) => props.onPlayChange?.(event),
   })
@@ -27,6 +31,8 @@ export function VideoPlayer(props: VideoPlayerProps) {
   createEffect(() => props.src, (value) => controller.setSrc(value))
   createEffect(() => props.poster, (value) => controller.setPoster(value))
   createEffect(() => props.caption, (value) => controller.setCaption(value))
+  createEffect(() => props.captions, (value) => controller.setCaptions(value))
+  createEffect(() => props.captionsLang, (value) => controller.setCaptionsLang(value))
   createEffect(() => props.duration, (value) => controller.setDuration(value))
   onSettled(() => {
     controller.mount(root)
@@ -39,7 +45,11 @@ export function VideoPlayer(props: VideoPlayerProps) {
   return (
     <figure data-slot="video-player" ref={root} data-playing={state().playing ? '' : undefined} data-started={state().started ? '' : undefined}>
       <Show when={state().hasSrc} fallback={<div data-slot="video-player-stand-in" aria-hidden="true"><i></i><i></i><i></i></div>}>
-        <video data-slot="video-player-video" preload="metadata" src={state().src} poster={state().poster}></video>
+        <video data-slot="video-player-video" preload="metadata" src={state().src} poster={state().poster}>
+          <Show when={state().captions}>
+            <track kind="captions" label="Captions" src={state().captions} srclang={state().captionsLang} default={true} />
+          </Show>
+        </video>
       </Show>
       <Show when={state().caption}>
         <figcaption data-slot="video-player-caption">{state().caption}</figcaption>

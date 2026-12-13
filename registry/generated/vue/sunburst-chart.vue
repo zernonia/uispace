@@ -29,7 +29,7 @@ onBeforeUnmount(() => {
   <figure data-slot="sunburst-chart" ref="root" :data-focused="state.focused ? '' : undefined">
     <div data-slot="sunburst-chart-plot" role="group" :aria-label="state.summary">
       <svg data-slot="sunburst-chart-svg" viewBox="0 0 200 200" aria-hidden="true" @pointerleave="controller.highlight('')">
-        <path v-for="g in state.segments" :key="g.id" data-slot="sunburst-chart-segment" :d="g.d" :data-depth="g.depth" :data-open="g.open ? '' : undefined" :data-lit="g.lit ? '' : undefined" :data-dim="g.dim ? '' : undefined" @pointerenter="controller.highlight(g.id)" @click="controller.open(g.id)" :style="{ '--c': g.color }"></path>
+        <path v-for="g in state.segments" :key="g.id" data-slot="sunburst-chart-segment" aria-hidden="true" :d="g.d" :data-depth="g.depth" :data-open="g.open ? '' : undefined" :data-lit="g.lit ? '' : undefined" :data-dim="g.dim ? '' : undefined" @pointerenter="controller.highlight(g.id)" @click="controller.open(g.id)" :style="{ '--c': g.color }"></path>
       </svg>
       <button type="button" data-slot="sunburst-chart-center" :disabled="!state.focused" @click="controller.back()">
         <span v-if="state.focused" data-slot="sr-only">Back out of {{ state.crumbs }}: </span>

@@ -68,6 +68,7 @@ export class SettingsNotificationsElement extends HTMLElement {
     const n10 = document.createElement('button')
     n10.setAttribute('type', "button")
     n10.setAttribute('role', "switch")
+    n10.setAttribute('aria-label', "Pause all")
     n10.addEventListener('click', () => controller.pause())
     const n11 = document.createElement('i')
     n10.append(n11)

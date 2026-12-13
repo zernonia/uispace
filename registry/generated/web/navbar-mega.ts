@@ -150,6 +150,7 @@ export class NavbarMegaElement extends HTMLElement {
     n1.append(n16)
     const n24 = document.createElement('div')
     n24.setAttribute('data-slot', "navbar-mega-panel")
+    n24.setAttribute('role', "presentation")
     n24.addEventListener('pointerenter', () => controller.stay())
     const n25 = document.createComment('each')
     const n25list = keyed(n25, (p: any) => p.id, (p: any) => {

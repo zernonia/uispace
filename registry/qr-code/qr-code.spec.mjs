@@ -13,8 +13,9 @@ export default defineComponent({
   events: [],
   slots: [],
   mount: 'root',
-  template: el('div', { 'data-slot': 'qr-code', ref: 'root' }, [
-    el('canvas', { 'data-slot': 'qr-code-canvas', role: 'img', ':aria-label': 'state.label' }),
+  // The wrapper is the image; the canvas inside draws it.
+  template: el('div', { 'data-slot': 'qr-code', ref: 'root', role: 'img', ':aria-label': 'state.label' }, [
+    el('canvas', { 'data-slot': 'qr-code-canvas', 'aria-hidden': 'true' }),
   ]),
   demo: {
     state: { value: "'https://uiverse.zernonia.workers.dev'" },

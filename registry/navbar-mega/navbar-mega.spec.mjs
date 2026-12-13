@@ -29,7 +29,7 @@ export default defineComponent({
         el('button', { type: 'button', 'data-slot': 'button', 'data-variant': 'solid', 'data-size': 'sm', "@click": "controller.navigate('start')" }, [text('state.cta')]),
         el('button', { type: 'button', 'data-slot': 'navbar-mega-burger', 'aria-label': 'Menu', ':aria-expanded': "state.mobile ? 'true' : 'false'", '@click': 'controller.menu()' }, [el('i'), el('i')]),
       ]),
-      el('div', { 'data-slot': 'navbar-mega-panel', '@pointerenter': 'controller.stay()' }, [
+      el('div', { 'data-slot': 'navbar-mega-panel', role: 'presentation', '@pointerenter': 'controller.stay()' }, [
         each('p', 'state.panel', 'p.id', el('div', { 'data-slot': 'navbar-mega-content', ':data-dir': 'state.dir', role: 'region', ':aria-label': 'p.label' }, [
           each('x', 'p.items', 'x.id', el('button', { type: 'button', 'data-slot': 'navbar-mega-item', '--hue': 'x.hue', '--j': 'x.j', '@click': 'controller.navigate(x.id)' }, [
             el('i', { 'aria-hidden': 'true' }), el('span', {}, [el('b', {}, [text('x.title')]), el('small', {}, [text('x.text')])]),

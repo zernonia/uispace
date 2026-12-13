@@ -82,7 +82,7 @@ export class CaseStudyElement extends HTMLElement {
     root = n0
     const n1 = document.createElement('div')
     n1.setAttribute('data-slot', "case-study-card")
-    const n2 = document.createElement('figure')
+    const n2 = document.createElement('div')
     n2.setAttribute('data-slot', "case-study-quote")
     const n3 = document.createElement('p')
     n3.setAttribute('data-slot', "case-study-company")
@@ -100,7 +100,8 @@ export class CaseStudyElement extends HTMLElement {
     n8.append(n9)
     n7.append(n8)
     n2.append(n7)
-    const n10 = document.createElement('figcaption')
+    const n10 = document.createElement('div')
+    n10.setAttribute('data-slot', "case-study-author")
     const n11 = document.createElement('span')
     n11.setAttribute('aria-hidden', "true")
     const n12 = document.createTextNode('')

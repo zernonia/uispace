@@ -33,7 +33,7 @@ import { createNavbarMega, type MegaMenu } from '@uiverse/core/blocks/navbar-meg
           <button type="button" data-slot="button" data-variant="solid" data-size="sm" (click)="controller.navigate('start')">{{ state().cta }}</button>
           <button type="button" data-slot="navbar-mega-burger" aria-label="Menu" [attr.aria-expanded]="state().mobile ? 'true' : 'false'" (click)="controller.menu()"><i></i><i></i></button>
         </div>
-        <div data-slot="navbar-mega-panel" (pointerenter)="controller.stay()">
+        <div data-slot="navbar-mega-panel" role="presentation" (pointerenter)="controller.stay()">
           @for (p of state().panel; track p.id) {
             <div data-slot="navbar-mega-content" role="region" [attr.data-dir]="state().dir" [attr.aria-label]="p.label">
               @for (x of p.items; track x.id) {

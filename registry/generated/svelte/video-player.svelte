@@ -4,10 +4,12 @@
   import { onMount, untrack } from 'svelte'
   import { createVideoPlayer } from '@uiverse/core/video-player'
 
-  let { src, poster, caption, duration, onplaychange }: {
+  let { src, poster, caption, captions, captionsLang, duration, onplaychange }: {
     src?: string
     poster?: string
     caption?: string
+    captions?: string
+    captionsLang?: string
     duration?: number
     onplaychange?: (event: { playing: boolean }) => void
   } = $props()
@@ -16,6 +18,8 @@
     src: untrack(() => src),
     poster: untrack(() => poster),
     caption: untrack(() => caption),
+    captions: untrack(() => captions),
+    captionsLang: untrack(() => captionsLang),
     duration: untrack(() => duration),
     onPlayChange: (event) => onplaychange?.(event),
   })
@@ -26,6 +30,8 @@
   $effect(() => controller.setSrc(src))
   $effect(() => controller.setPoster(poster))
   $effect(() => controller.setCaption(caption))
+  $effect(() => controller.setCaptions(captions))
+  $effect(() => controller.setCaptionsLang(captionsLang))
   $effect(() => controller.setDuration(duration))
   onMount(() => {
     controller.mount(root)
@@ -38,7 +44,11 @@
 
 <figure data-slot="video-player" bind:this={root} data-playing={view.playing ? '' : undefined} data-started={view.started ? '' : undefined}>
   {#if view.hasSrc}
-    <video data-slot="video-player-video" preload="metadata" src={view.src} poster={view.poster}></video>
+    <video data-slot="video-player-video" preload="metadata" src={view.src} poster={view.poster}>
+      {#if view.captions}
+        <track kind="captions" label="Captions" src={view.captions} srclang={view.captionsLang} default={true} />
+      {/if}
+    </video>
   {:else}
     <div data-slot="video-player-stand-in" aria-hidden="true"><i></i><i></i><i></i></div>
   {/if}

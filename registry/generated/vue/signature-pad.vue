@@ -24,7 +24,9 @@ onBeforeUnmount(() => {
 
 <template>
   <div data-slot="signature-pad" ref="root" :data-empty-pad="state.empty ? '' : undefined">
-    <canvas data-slot="signature-pad-canvas" role="img" aria-label="Signature"></canvas>
+    <div data-slot="signature-pad-surface" role="img" :aria-label="state.empty ? 'Signature, empty' : 'Signature'">
+      <canvas data-slot="signature-pad-canvas" aria-hidden="true"></canvas>
+    </div>
     <span v-if="state.empty" data-slot="signature-pad-hint" aria-hidden="true">Sign here</span>
     <span data-slot="signature-pad-line" aria-hidden="true"></span>
     <div data-slot="signature-pad-actions">

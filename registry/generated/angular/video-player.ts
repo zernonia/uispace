@@ -12,7 +12,11 @@ import { createVideoPlayer } from '@uiverse/core/video-player'
   template: `
     <figure data-slot="video-player" [attr.data-playing]="state().playing ? '' : undefined" [attr.data-started]="state().started ? '' : undefined">
       @if (state().hasSrc) {
-        <video data-slot="video-player-video" preload="metadata" [attr.src]="state().src" [attr.poster]="state().poster"></video>
+        <video data-slot="video-player-video" preload="metadata" [attr.src]="state().src" [attr.poster]="state().poster">
+          @if (state().captions) {
+            <track kind="captions" label="Captions" [attr.src]="state().captions" [attr.srclang]="state().captionsLang" [attr.default]="true" />
+          }
+        </video>
       } @else {
         <div data-slot="video-player-stand-in" aria-hidden="true"><i></i><i></i><i></i></div>
       }
@@ -34,6 +38,8 @@ export class VideoPlayer {
   readonly src = input<string>()
   readonly poster = input<string>()
   readonly caption = input<string>()
+  readonly captions = input<string>()
+  readonly captionsLang = input<string>()
   readonly duration = input<number>()
   readonly playChange = output<{ playing: boolean }>()
 
@@ -41,6 +47,8 @@ export class VideoPlayer {
     src: undefined,
     poster: undefined,
     caption: undefined,
+    captions: undefined,
+    captionsLang: undefined,
     duration: undefined,
     onPlayChange: (event) => this.playChange.emit(event),
   })
@@ -52,6 +60,8 @@ export class VideoPlayer {
     effect(() => this.controller.setSrc(this.src()))
     effect(() => this.controller.setPoster(this.poster()))
     effect(() => this.controller.setCaption(this.caption()))
+    effect(() => this.controller.setCaptions(this.captions()))
+    effect(() => this.controller.setCaptionsLang(this.captionsLang()))
     effect(() => this.controller.setDuration(this.duration()))
     afterNextRender(() => this.controller.mount(host.querySelector<HTMLElement>('[data-slot="video-player"]')!))
     inject(DestroyRef).onDestroy(() => {

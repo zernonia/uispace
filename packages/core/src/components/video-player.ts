@@ -3,20 +3,20 @@
 // controls can be tried.
 import { define } from '../define'
 
-type Options = { src?: string; poster?: string; caption?: string; duration?: number; onPlayChange?: (e: { playing: boolean }) => void }
+type Options = { src?: string; poster?: string; caption?: string; captions?: string; captionsLang?: string; duration?: number; onPlayChange?: (e: { playing: boolean }) => void }
 const clock = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`
 
 export function createVideoPlayer(options: Options) {
   let video: HTMLVideoElement | null = null
   let fake: ReturnType<typeof setInterval> | undefined
   return define(options, {
-    props: ['src', 'poster', 'caption', 'duration'],
+    props: ['src', 'poster', 'caption', 'captions', 'captionsLang', 'duration'],
     defaults: { duration: 94, caption: '' },
     local: { playing: false, time: 0, length: 0, muted: false, started: false },
     view: (p, l) => {
       const length = l.length || p.duration || 0
       return {
-        src: p.src ?? '', poster: p.poster ?? '', caption: p.caption ?? '', hasSrc: !!p.src,
+        src: p.src ?? '', poster: p.poster ?? '', caption: p.caption ?? '', hasSrc: !!p.src, captions: p.captions ?? '', captionsLang: p.captionsLang ?? 'en',
         playing: l.playing, started: l.started, muted: l.muted,
         label: l.playing ? 'Pause' : 'Play', muteLabel: l.muted ? 'Unmute' : 'Mute',
         progress: `${length ? Math.min(100, (l.time / length) * 100) : 0}%`,

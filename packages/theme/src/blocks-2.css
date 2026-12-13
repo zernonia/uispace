@@ -98,7 +98,7 @@
     font-weight: 600;
   }
 
-  :where([data-slot="testimonials-carousel"], [data-slot="testimonials-grid"]) figcaption {
+  :where([data-slot="testimonials-carousel"], [data-slot="testimonials-grid"]) :is(figcaption, [data-slot="testimonials-carousel-author"]) {
     display: flex;
     align-items: center;
     gap: 12px;
