@@ -4,6 +4,7 @@ import { KINDS, FRAMEWORK_LABELS, kindOf, type Entry, type Kind, type Doc, type 
 import { icon, fwMark, FW_DEFS, type IconName } from './icons'
 import { PRO } from '../flags.mjs'
 import { introduction, themes, skill, accessibility, changelog } from './docs-pages'
+import { philosophy } from './docs-philosophy'
 import { cli, darkMode, utilities, forms, registry, llmsTxt } from './docs-guides'
 import skillData from '../data/skill.json'
 
@@ -19,6 +20,7 @@ export type Route =
   | { page: 'pricing' }
   | { page: 'ai' }
   | { page: 'introduction' }
+  | { page: 'philosophy' }
   | { page: 'themes' }
   | { page: 'skill' }
   | { page: 'accessibility' }
@@ -58,7 +60,7 @@ export function parse(path: string, search = ''): Route {
 }
 
 /** The Docs pages with no data of their own in the route, by their path segment. */
-export const DOC_PAGES = ['introduction', 'themes', 'skill', 'accessibility', 'changelog', 'cli', 'dark-mode', 'utilities', 'forms', 'registry', 'llms-txt'] as const
+export const DOC_PAGES = ['introduction', 'philosophy', 'themes', 'skill', 'accessibility', 'changelog', 'cli', 'dark-mode', 'utilities', 'forms', 'registry', 'llms-txt'] as const
 
 export const href = {
   browse: (kind?: Kind) => (kind ? `/browse/${kind}/` : '/'),
@@ -82,6 +84,8 @@ export function meta(catalog: Entry[], route: Route) {
       return { title: 'Installation | uispace', description: 'Add uispace components to a React, Vue, Svelte, Solid, Angular or Web Components project.' }
     case 'introduction':
       return { title: 'Introduction | uispace', description: `What uispace is: ${count} components, blocks and page templates written once and generated for React, Vue, Svelte, Solid, Angular and Web Components.` }
+    case 'philosophy':
+      return { title: 'Philosophy | uispace', description: 'How uispace works: one spec and a framework-free controller per component, generated adapters for six frameworks, springs on anime.js, one layered stylesheet, and what every package holds.' }
     case 'themes':
       return { title: 'Themes and modes | uispace', description: 'Light and dark with no script, colour and radius tokens, spring motion tokens, and restyling any part with data-slot and cascade layers.' }
     case 'skill':
@@ -177,6 +181,7 @@ export function sidebar(catalog: Entry[], route: Route) {
       <ui-collapsible-trigger><button type="button" class="side-docs-head" aria-expanded="true"><span>Docs</span>${icon('chevron')}</button></ui-collapsible-trigger>
       <ui-collapsible-panel><div class="side-docs-items">
         ${doc('Introduction', '/introduction/', route.page === 'introduction', 'info')}
+        ${doc('Philosophy', '/philosophy/', route.page === 'philosophy', 'compass')}
         ${doc('Installation', '/installation/', route.page === 'installation', 'install')}
         ${doc('CLI', '/cli/', route.page === 'cli', 'terminal')}
         ${doc('Themes and modes', '/themes/', route.page === 'themes', 'palette')}
@@ -661,6 +666,7 @@ export function page(catalog: Entry[], route: Route, doc?: Doc) {
     case 'pricing': return pricing(catalog)
     case 'ai': return ai()
     case 'introduction': return introduction(catalog)
+    case 'philosophy': return philosophy(catalog)
     case 'themes': return themes()
     case 'skill': return skill(skillData.text)
     case 'accessibility': return accessibility(catalog)

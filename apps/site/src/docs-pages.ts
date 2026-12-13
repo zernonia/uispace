@@ -73,6 +73,7 @@ export function introduction(catalog: Entry[]) {
     <div class="dp-ideas">${ideas.map(([i, t, d]) => `<div class="dp-idea"><span class="dp-idea-icon">${icon(i)}</span><b>${t}</b><p>${d}</p></div>`).join('')}</div>
     <h2 class="doc-h2">${icon('docs')}Start here</h2>
     ${next([
+      ['Philosophy', '/philosophy/', 'compass', 'How it works inside, and what each package does'],
       ['Installation', '/installation/', 'install', 'Add uispace with the shadcn CLI or by hand'],
       ['Themes and modes', '/themes/', 'palette', 'Light, dark and your own colours and motion'],
       ['Using with AI', '/ai/', 'sparkles', 'Let your agent find and add components'],
