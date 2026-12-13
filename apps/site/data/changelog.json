@@ -3,6 +3,18 @@
   "date": "2026-12-14",
   "notes": [
    {
+    "text": "Add the Philosophy docs page",
+    "kind": "new",
+    "pro": false,
+    "commit": "df90fb7"
+   },
+   {
+    "text": "Refresh site data",
+    "kind": "improved",
+    "pro": false,
+    "commit": "f66ba35"
+   },
+   {
     "text": "Publish with npm trusted publishing",
     "kind": "improved",
     "pro": false,
