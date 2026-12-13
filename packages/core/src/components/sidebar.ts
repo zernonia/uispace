@@ -8,7 +8,7 @@ export interface SidebarItem { id: string; label: string; icon?: string; badge?:
 export interface SidebarGroup { id: string; label: string; items: SidebarItem[] }
 export interface SidebarRow { id: string; label: string; icon: string; badge: string; active: boolean; open: boolean; hasChildren: boolean; children: { id: string; label: string; active: boolean }[] }
 
-const SPRING = timing({ type: 'spring', stiffness: 420, damping: 34 })
+const SPRING = /* @__PURE__ */ timing({ type: 'spring', stiffness: 420, damping: 34 })
 
 export function createSidebar(options: { groups: SidebarGroup[]; value?: string; collapsed?: boolean; onValueChange?: (e: { value: string }) => void; onCollapsedChange?: (e: { collapsed: boolean }) => void }) {
   let opts = options

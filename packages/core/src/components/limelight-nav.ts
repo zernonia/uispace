@@ -7,7 +7,7 @@ import { timing } from '../motion'
 export interface LimelightItem { id: string; label: string; icon: string }
 export interface LimelightTab extends LimelightItem { active: boolean }
 
-const SPRING = timing({ type: 'spring', stiffness: 380, damping: 30 })
+const SPRING = /* @__PURE__ */ timing({ type: 'spring', stiffness: 380, damping: 30 })
 
 export function createLimelightNav(options: { items: LimelightItem[]; value?: string; onValueChange?: (e: { value: string }) => void }) {
   let opts = options

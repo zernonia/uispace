@@ -6,7 +6,7 @@ import { timing } from '../motion'
 
 export interface TourStep { id: string; target: string; title: string; body: string }
 
-const SPRING = timing({ type: 'spring', stiffness: 260, damping: 28 })
+const SPRING = /* @__PURE__ */ timing({ type: 'spring', stiffness: 260, damping: 28 })
 
 export function createTour(options: { steps: TourStep[]; open?: boolean; onFinish?: (e: { completed: boolean }) => void }) {
   let opts = options

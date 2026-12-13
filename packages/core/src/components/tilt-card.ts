@@ -15,7 +15,7 @@ export interface TiltCard {
   destroy(): void
 }
 
-const NONE: Readonly<Record<string, never>> = Object.freeze({})
+const NONE: Readonly<Record<string, never>> = /* @__PURE__ */ Object.freeze({})
 
 export function createTiltCard(options: TiltCardOptions = {}): TiltCard {
   let max = options.max ?? 10

@@ -6,7 +6,7 @@ import { timing } from '../motion'
 
 export interface NavLink { id: string; label: string }
 type Options = { brand: string; links: NavLink[]; cta?: string; value?: string; onNavigate?: (e: { id: string }) => void }
-const SPRING = timing({ type: 'spring', stiffness: 400, damping: 32 })
+const SPRING = /* @__PURE__ */ timing({ type: 'spring', stiffness: 400, damping: 32 })
 
 export function createNavbar(options: Options) {
   let opts = options

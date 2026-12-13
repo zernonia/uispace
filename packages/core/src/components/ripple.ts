@@ -33,4 +33,4 @@ export function createRipple(_options: Record<string, never> = {}) {
     destroy: () => root?.removeEventListener('pointerdown', onDown),
   }
 }
-const NONE: Readonly<Record<string, never>> = Object.freeze({})
+const NONE: Readonly<Record<string, never>> = /* @__PURE__ */ Object.freeze({})

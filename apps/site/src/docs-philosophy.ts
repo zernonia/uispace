@@ -4,6 +4,7 @@
 import type { Entry } from './catalog'
 import { icon, fwMark, type IconName } from './icons'
 import { snippet, head, next, FW } from './docs-pages'
+import bundle from '../data/bundle.json'
 
 const h2 = (i: IconName, t: string, id: string) => `<h2 class="doc-h2" id="${id}">${icon(i)}${t}</h2>`
 const p = (t: string) => `<p class="dp-p">${t}</p>`
@@ -212,6 +213,29 @@ const pkgCard = (k: Pkg) => `<section class="ph-pkg${k.core ? ' core' : ''}" ari
   <ul>${k.inside.map((i) => `<li>${i}</li>`).join('')}</ul>
 </section>`
 
+// ---------------------------------------------------------------- tree-shaking
+
+const kb = (n: number) => (n < 1024 ? `${(n / 1024).toFixed(1)}` : (n / 1024).toFixed(n < 10240 ? 1 : 0))
+
+/** Measured by scripts/check-shake.mjs (pnpm check:shake): what one import adds to an app. */
+const sizes = () => {
+  const rows = bundle.js
+  const max = Math.max(...rows.map((r) => r.gzip))
+  // A square-root scale, so 0.4 kB and 68 kB both stay readable on one axis.
+  const w = (n: number) => Math.max(1.5, Math.sqrt(n / max) * 100)
+  return `<figure class="doc-figure ph-sizes" aria-label="What one import adds to an app, gzipped">
+    <table class="ph-bars">
+      <caption data-slot="sr-only">Bundle size of single imports, minified and gzipped</caption>
+      <thead data-slot="sr-only"><tr><th>Import</th><th>Package</th><th>Gzipped</th><th>Minified</th></tr></thead>
+      <tbody>${rows.map((r) => `<tr${r.whole ? ' class="is-whole"' : ''}>
+        <th scope="row"><code>${r.code.replace(/console\.log.*$/, '').replace(/</g, '&lt;')}</code></th>
+        <td class="ph-bar-cell"><span class="ph-bar" style="--w:${w(r.gzip).toFixed(1)}%"></span><b>${kb(r.gzip)} kB</b><small>${kb(r.bytes)} kB min</small></td>
+      </tr>`).join('')}</tbody>
+    </table>
+    <figcaption>What each import adds to an app, gzipped (bundled with ${bundle.bundler}; React, Vue, anime.js and the other engines left out, since your app has them already). Importing one controller from the package root costs exactly what its subpath costs. The bars use a square-root scale.</figcaption>
+  </figure>`
+}
+
 // ---------------------------------------------------------------- code
 
 const SPEC = `export default defineComponent({
@@ -310,6 +334,18 @@ export function philosophy(catalog: Entry[]) {
     ${p('uispace is a handful of packages with clear jobs. You always need two: <code>@uispace/core</code> and <code>@uispace/theme</code>. The CLI installs them for you; the rest are opt-in.')}
     ${pkgMap()}
     <div class="ph-pkgs">${PACKAGES.map(pkgCard).join('')}</div>
+
+    ${h2('flask', 'Tree-shaking', 'tree-shaking')}
+    ${p('You pay only for what you import. Every JavaScript package is built for it, and a check proves it before each release:')}
+    <ul class="ph-list">
+      <li><b>ES modules only</b>, built one file per source module, so a bundler sees each controller, utility and scene on its own.</li>
+      <li><b><code>"sideEffects": false</code></b> on every JavaScript package (the CSS files of the theme and scenes are listed as the only side effects), so unused modules are dropped without being read.</li>
+      <li><b>No work at import time.</b> Nothing registers a custom element, adds a listener or touches the DOM when a module loads. The few top-level calls (a shared spring, a React context, Vue's <code>defineComponent</code>) are marked <code>/* @__PURE__ */</code>, so an unused one is removed.</li>
+      <li><b>Subpaths and the root are equal.</b> <code>@uispace/core/number-ticker</code> and <code>import { createNumberTicker } from '@uispace/core'</code> produce the same bundle. Subpaths are still the habit of the generated files, because they keep dev servers and type checks fast.</li>
+    </ul>
+    ${sizes()}
+    ${p('<code>pnpm check:shake</code> bundles these imports with esbuild, fails if one pulls in something it shouldn\'t (a utility bringing <code>Motion</code>, one controller bringing another), and rejects any top-level call in a package without a pure annotation. It runs in <code>pnpm release:check</code>, and the numbers on this page come from its last run. Rolldown, the bundler inside Vite, gives the same sizes.')}
+    <div class="ph-note">${icon('palette')}<div><b>The stylesheet is the exception.</b><p>Bundlers can\'t tree-shake CSS, so <code>@uispace/theme</code> is one stylesheet for everything: ${kb(bundle.theme.bytes)} kB minified, ${kb(bundle.theme.gzip)} kB gzipped, downloaded once and cached. Its files are importable one by one (<code>@uispace/theme/tokens.css</code>…), but they are cut by area rather than by component, so the whole theme is the supported way to load it.</p></div></div>
 
     ${h2('scale', 'Choices we made on purpose', 'choices')}
     <div class="dp-ideas">${choices.map(([i, t, d]) => `<div class="dp-idea"><span class="dp-idea-icon">${icon(i)}</span><b>${t}</b><p>${d}</p></div>`).join('')}</div>

@@ -10,7 +10,7 @@ export interface TableCell { key: string; text: string; align: 'start' | 'end' }
 export interface TableHead { key: string; label: string; sortable: boolean; align: 'start' | 'end'; sort: 'ascending' | 'descending' | 'none' }
 export interface TableLine { id: string; cells: TableCell[] }
 
-const SPRING = timing({ type: 'spring', stiffness: 340, damping: 32 })
+const SPRING = /* @__PURE__ */ timing({ type: 'spring', stiffness: 340, damping: 32 })
 
 export function createDataTable(options: { columns: TableColumn[]; rows: TableRow[]; onSort?: (e: { key: string | null; direction: 'ascending' | 'descending' | null }) => void }) {
   let opts = options

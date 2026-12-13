@@ -46,7 +46,7 @@ export function createToastStore(): ToastStore {
 }
 
 /** The store a Toaster uses when it is not given one. */
-export const toasts = createToastStore()
+export const toasts = /* @__PURE__ */ createToastStore()
 export const toast = (input: ToastInput | string) => toasts.toast(input)
 
 export interface ToastView extends Toast {

@@ -206,4 +206,4 @@ export function createGlobe(options: GlobeOptions = {}): Globe {
   }
 }
 
-const NO_STATE: Readonly<Record<string, never>> = Object.freeze({})
+const NO_STATE: Readonly<Record<string, never>> = /* @__PURE__ */ Object.freeze({})

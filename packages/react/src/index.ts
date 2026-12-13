@@ -4,7 +4,7 @@ import { createElement, createContext, useContext, useEffect, useLayoutEffect, u
 import { createMotion, type MotionController, type MotionProps } from '@uispace/core/motion'
 
 type Ctx = { present: boolean; done: () => void } | null
-const PresenceCtx = createContext<Ctx>(null)
+const PresenceCtx = /* @__PURE__ */ createContext<Ctx>(null)
 
 export function Motion({ as = 'div', initial, animate, exit, variants, transition, whileHover, whilePress, layoutSiblings, children, ...rest }: MotionProps & { as?: string; children?: ReactNode; [k: string]: any }) {
   const ref = useRef<HTMLElement>(null)

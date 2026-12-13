@@ -38,7 +38,7 @@ void main() {
   color = vec4(col * edge, edge);
 }`
 
-const NONE: Readonly<Record<string, never>> = Object.freeze({})
+const NONE: Readonly<Record<string, never>> = /* @__PURE__ */ Object.freeze({})
 
 export function createMetaballs(options: MetaballsOptions = {}): Metaballs {
   let colors = options.colors

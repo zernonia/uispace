@@ -7,7 +7,7 @@ import { timing } from '../motion'
 export interface ToggleOption { value: string; label: string; disabled?: boolean }
 export interface ToggleItem extends ToggleOption { on: boolean; tabindex: number }
 
-const SPRING = timing({ type: 'spring', stiffness: 420, damping: 34 })
+const SPRING = /* @__PURE__ */ timing({ type: 'spring', stiffness: 420, damping: 34 })
 
 export function createToggleGroup(options: { items: ToggleOption[]; value?: string[]; multiple?: boolean; onValueChange?: (e: { value: string[] }) => void }) {
   let opts = options

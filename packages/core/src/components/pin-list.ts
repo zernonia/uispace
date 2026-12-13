@@ -6,7 +6,7 @@ import { timing } from '../motion'
 
 export interface PinItem { id: string; title: string; meta?: string; pinned?: boolean }
 
-const SPRING = timing({ type: 'spring', stiffness: 320, damping: 30 })
+const SPRING = /* @__PURE__ */ timing({ type: 'spring', stiffness: 320, damping: 30 })
 
 export function createPinList(options: { items: PinItem[]; onPinChange?: (e: { item: PinItem; pinned: boolean }) => void }) {
   let opts = options

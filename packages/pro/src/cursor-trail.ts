@@ -23,7 +23,7 @@ void main() {
   vec3 c = mix(vec3(1.0), color, smoothstep(0.0, 0.35, vAge));
   outColor = vec4(c * a, a);
 }`
-const NONE: Readonly<Record<string, never>> = Object.freeze({})
+const NONE: Readonly<Record<string, never>> = /* @__PURE__ */ Object.freeze({})
 
 export function createCursorTrail(options: { color?: string } = {}) {
   let color = options.color

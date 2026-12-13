@@ -7,7 +7,7 @@ const pick = (p: any): MotionProps => ({
   transition: p.transition, whileHover: p.whileHover, whilePress: p.whilePress, layoutSiblings: p.layoutSiblings,
 })
 
-export const Motion = defineComponent({
+export const Motion = /* @__PURE__ */ defineComponent({
   name: 'Motion',
   props: {
     as: { type: String, default: 'div' },
@@ -32,7 +32,7 @@ export const Motion = defineComponent({
 })
 
 // Exit animations: Vue keeps the node until done() is called.
-export const Presence = defineComponent({
+export const Presence = /* @__PURE__ */ defineComponent({
   name: 'Presence',
   props: { tag: { type: String, default: 'div' } },
   setup(props, { slots }) {

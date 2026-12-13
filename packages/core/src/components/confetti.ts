@@ -21,7 +21,7 @@ export interface Confetti {
 
 interface Piece { x: number; y: number; vx: number; vy: number; r: number; vr: number; w: number; h: number; color: string; life: number }
 
-const NONE: Readonly<Record<string, never>> = Object.freeze({})
+const NONE: Readonly<Record<string, never>> = /* @__PURE__ */ Object.freeze({})
 
 export function createConfetti(options: ConfettiOptions = {}): Confetti {
   let colors = options.colors

@@ -7,7 +7,7 @@ import { timing } from '../motion'
 export interface TocEntry { id: string; label: string; depth?: number }
 export interface TocRow { id: string; label: string; depth: number; active: boolean }
 
-const SPRING = timing({ type: 'spring', stiffness: 360, damping: 32 })
+const SPRING = /* @__PURE__ */ timing({ type: 'spring', stiffness: 360, damping: 32 })
 
 export function createToc(options: { items: TocEntry[]; container?: string; onNavigate?: (e: { id: string }) => void }) {
   let opts = options

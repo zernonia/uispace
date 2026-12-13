@@ -42,7 +42,7 @@ pnpm release patch           # or minor, major, or an exact version like 0.2.0
 That bumps all nine `package.json` files to the same version, commits `Release v0.1.1`, tags `v0.1.1` and pushes. The tag starts the **Release** workflow; follow it in the Actions tab. It checks the tag matches every package version, builds, and publishes only versions that aren't on npm yet, so re-running a failed release is safe.
 
 - **Dry run on GitHub:** Actions → Release → Run workflow (dry run is on by default).
-- **Dry run locally:** `pnpm release:check`.
+- **Dry run locally:** `pnpm release:check` (also runs `pnpm check:shake`, which fails if a package stops tree-shaking).
 - **Pre-release:** `pnpm release 0.2.0-beta.1` publishes under the `next` tag, so `npm install @uispace/core` keeps getting the stable version.
 - **`--no-push`:** `pnpm release patch --no-push` commits and tags without pushing.
 

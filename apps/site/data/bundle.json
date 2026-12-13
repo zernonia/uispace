@@ -1,0 +1,248 @@
+{
+  "bundler": "esbuild, minified",
+  "js": [
+    {
+      "label": "One component controller",
+      "pkg": "@uispace/core",
+      "code": "import { createNumberTicker } from '@uispace/core/number-ticker'",
+      "bytes": 601,
+      "gzip": 392,
+      "whole": false
+    },
+    {
+      "label": "The same, from the package root",
+      "pkg": "@uispace/core",
+      "code": "import { createNumberTicker } from '@uispace/core'",
+      "bytes": 601,
+      "gzip": 394,
+      "whole": false
+    },
+    {
+      "label": "A chart controller",
+      "pkg": "@uispace/core",
+      "code": "import { createBarChart } from '@uispace/core/bar-chart'",
+      "bytes": 914,
+      "gzip": 558,
+      "whole": false
+    },
+    {
+      "label": "A block controller",
+      "pkg": "@uispace/core",
+      "code": "import { createPricingToggle } from '@uispace/core/blocks/pricing-toggle'",
+      "bytes": 1308,
+      "gzip": 722,
+      "whole": false
+    },
+    {
+      "label": "One utility",
+      "pkg": "@uispace/core",
+      "code": "import { createMagicKeys } from '@uispace/core/utils'",
+      "bytes": 1572,
+      "gzip": 814,
+      "whole": false
+    },
+    {
+      "label": "Everything in the root",
+      "pkg": "@uispace/core",
+      "code": "import * as all from '@uispace/core'",
+      "bytes": 200908,
+      "gzip": 69659,
+      "whole": true
+    },
+    {
+      "label": "useDark",
+      "pkg": "@uispace/react",
+      "code": "import { useDark } from '@uispace/react'",
+      "bytes": 2420,
+      "gzip": 1127,
+      "whole": false
+    },
+    {
+      "label": "useDark",
+      "pkg": "@uispace/vue",
+      "code": "import { useDark } from '@uispace/vue'",
+      "bytes": 2505,
+      "gzip": 1186,
+      "whole": false
+    },
+    {
+      "label": "useDark",
+      "pkg": "@uispace/svelte",
+      "code": "import { useDark } from '@uispace/svelte'",
+      "bytes": 2173,
+      "gzip": 999,
+      "whole": false
+    },
+    {
+      "label": "useDark",
+      "pkg": "@uispace/solid",
+      "code": "import { useDark } from '@uispace/solid'",
+      "bytes": 2327,
+      "gzip": 1098,
+      "whole": false
+    },
+    {
+      "label": "Motion",
+      "pkg": "@uispace/react",
+      "code": "import { Motion } from '@uispace/react'",
+      "bytes": 3695,
+      "gzip": 1670,
+      "whole": false
+    },
+    {
+      "label": "Render helpers",
+      "pkg": "@uispace/web",
+      "code": "import { attr } from '@uispace/web/render'",
+      "bytes": 109,
+      "gzip": 115,
+      "whole": false
+    },
+    {
+      "label": "One scene",
+      "pkg": "@uispace/scenes",
+      "code": "import { createAurora } from '@uispace/scenes/aurora'",
+      "bytes": 7175,
+      "gzip": 3367,
+      "whole": false
+    },
+    {
+      "label": "The same, from the package root",
+      "pkg": "@uispace/scenes",
+      "code": "import { createAurora } from '@uispace/scenes'",
+      "bytes": 7175,
+      "gzip": 3366,
+      "whole": false
+    }
+  ],
+  "theme": {
+    "bytes": 668763,
+    "gzip": 109689,
+    "files": [
+      {
+        "file": "blocks-4.css",
+        "bytes": 102993,
+        "gzip": 17945
+      },
+      {
+        "file": "ui-4.css",
+        "bytes": 83473,
+        "gzip": 15488
+      },
+      {
+        "file": "ui.css",
+        "bytes": 43017,
+        "gzip": 8839
+      },
+      {
+        "file": "blocks-2.css",
+        "bytes": 42701,
+        "gzip": 8406
+      },
+      {
+        "file": "loaders.css",
+        "bytes": 46454,
+        "gzip": 8312
+      },
+      {
+        "file": "blocks-5.css",
+        "bytes": 41059,
+        "gzip": 7239
+      },
+      {
+        "file": "blocks.css",
+        "bytes": 27883,
+        "gzip": 6175
+      },
+      {
+        "file": "animated.css",
+        "bytes": 29615,
+        "gzip": 6168
+      },
+      {
+        "file": "charts-2.css",
+        "bytes": 28988,
+        "gzip": 5192
+      },
+      {
+        "file": "data.css",
+        "bytes": 21674,
+        "gzip": 4659
+      },
+      {
+        "file": "charts.css",
+        "bytes": 21666,
+        "gzip": 4446
+      },
+      {
+        "file": "maps.css",
+        "bytes": 20806,
+        "gzip": 4358
+      },
+      {
+        "file": "blocks-3.css",
+        "bytes": 14215,
+        "gzip": 3467
+      },
+      {
+        "file": "canvas.css",
+        "bytes": 14929,
+        "gzip": 3429
+      },
+      {
+        "file": "extras.css",
+        "bytes": 12107,
+        "gzip": 2755
+      },
+      {
+        "file": "flow.css",
+        "bytes": 8194,
+        "gzip": 2206
+      },
+      {
+        "file": "blocks-maps.css",
+        "bytes": 8153,
+        "gzip": 1942
+      },
+      {
+        "file": "controls.css",
+        "bytes": 8098,
+        "gzip": 1830
+      },
+      {
+        "file": "motion.css",
+        "bytes": 6133,
+        "gzip": 1483
+      },
+      {
+        "file": "tokens.css",
+        "bytes": 3891,
+        "gzip": 1295
+      },
+      {
+        "file": "templates.css",
+        "bytes": 4286,
+        "gzip": 1263
+      },
+      {
+        "file": "dashboard.css",
+        "bytes": 4137,
+        "gzip": 1248
+      },
+      {
+        "file": "surfaces.css",
+        "bytes": 5055,
+        "gzip": 1163
+      },
+      {
+        "file": "focus.css",
+        "bytes": 3267,
+        "gzip": 928
+      },
+      {
+        "file": "helpers.css",
+        "bytes": 1246,
+        "gzip": 472
+      }
+    ]
+  }
+}

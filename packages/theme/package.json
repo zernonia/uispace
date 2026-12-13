@@ -34,27 +34,8 @@
   "style": "./src/index.css",
   "exports": {
     ".": "./src/index.css",
-    "./tokens.css": "./src/tokens.css",
-    "./controls.css": "./src/controls.css",
-    "./surfaces.css": "./src/surfaces.css",
-    "./extras.css": "./src/extras.css",
-    "./animated.css": "./src/animated.css",
-    "./ui.css": "./src/ui.css",
-    "./data.css": "./src/data.css",
-    "./charts.css": "./src/charts.css",
-    "./charts-2.css": "./src/charts-2.css",
-    "./flow.css": "./src/flow.css",
-    "./canvas.css": "./src/canvas.css",
-    "./maps.css": "./src/maps.css",
-    "./blocks.css": "./src/blocks.css",
-    "./blocks-2.css": "./src/blocks-2.css",
-    "./focus.css": "./src/focus.css",
-    "./motion.css": "./src/motion.css",
-    "./ui-4.css": "./src/ui-4.css",
-    "./blocks-4.css": "./src/blocks-4.css",
-    "./blocks-5.css": "./src/blocks-5.css",
-    "./blocks-maps.css": "./src/blocks-maps.css",
-    "./loaders.css": "./src/loaders.css"
+    "./*.css": "./src/*.css",
+    "./package.json": "./package.json"
   },
   "scripts": {
     "springs": "node scripts/springs.mjs"

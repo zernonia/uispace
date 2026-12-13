@@ -7376,3 +7376,73 @@ kbd {
 
 .ph .snippet { margin-bottom: 18px; }
 .ph-q { color: var(--faint); font: 500 11px/1.6 var(--mono); text-transform: uppercase; letter-spacing: 0.04em; }
+
+/* Philosophy: tree-shaking */
+.ph-list {
+  display: grid;
+  gap: 8px;
+  margin: 0 0 24px;
+  padding-left: 20px;
+  font-size: 14.5px;
+  line-height: 1.65;
+
+  & li::marker { color: var(--faint); }
+}
+
+.ph-bars {
+  width: 100%;
+  border-collapse: collapse;
+
+  & th {
+    padding: 7px 14px 7px 0;
+    font-weight: 400;
+    text-align: start;
+    white-space: nowrap;
+    width: 1%;
+
+    & code { padding: 0; border: 0; background: none; font-size: 12px; color: var(--text); }
+  }
+
+  & tr.is-whole th code { color: var(--dim); }
+}
+
+.ph-bar-cell {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 0;
+
+  & b { font: 600 12.5px var(--mono); white-space: nowrap; }
+  & small { color: var(--faint); font: 11.5px var(--mono); white-space: nowrap; }
+}
+
+.ph-bar {
+  flex: none;
+  width: calc(var(--w) * 0.55);
+  height: 12px;
+  border-radius: 4px;
+  background: var(--accent);
+
+  .is-whole & { background: var(--faint); opacity: 0.5; }
+}
+
+.ph-sizes .dp-table-wrap, .ph-sizes { overflow-x: auto; }
+
+.ph-note {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 12px;
+  margin: 0 0 36px;
+  padding: 16px 18px;
+  border-radius: 12px;
+  background: var(--sunk);
+
+  & > .i { width: 18px; height: 18px; margin-top: 2px; color: var(--dim); }
+  & p { margin: 4px 0 0; color: var(--dim); font-size: 13.5px; line-height: 1.6; }
+}
+
+@media (width < 700px) {
+  .ph-bars th { white-space: normal; width: auto; }
+  .ph-bars tr { display: grid; }
+  .ph-bars th { padding-bottom: 0; }
+}

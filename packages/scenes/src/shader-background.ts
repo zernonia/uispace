@@ -10,7 +10,7 @@ export interface ShaderBackground {
   destroy(): void
 }
 
-const NONE: Readonly<Record<string, never>> = Object.freeze({})
+const NONE: Readonly<Record<string, never>> = /* @__PURE__ */ Object.freeze({})
 
 /** `fragment` gets: size, time, pointer (0–1, y up), hover (0–1 while hovered), color, bg. */
 export function shaderBackground(slot: string, fragment: string, options: { color?: string; animate?: boolean } = {}): ShaderBackground {

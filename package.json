@@ -19,10 +19,11 @@
     "test:changed": "pnpm build && pnpm build:playground && vitest run --changed",
     "test:since": "pnpm build && pnpm build:playground && vitest run --since-last-run",
     "site-data": "node scripts/site-data.mjs",
-    "release:check": "pnpm build && node scripts/publish.mjs --dry-run",
+    "release:check": "pnpm build && node scripts/check-shake.mjs && node scripts/publish.mjs --dry-run",
     "publish:first": "pnpm build && node scripts/publish.mjs",
     "trust": "node scripts/trust.mjs",
-    "release": "node scripts/release.mjs"
+    "release": "node scripts/release.mjs",
+    "check:shake": "node scripts/check-shake.mjs"
   },
   "devDependencies": {
     "axe-core": "^4.14.1",

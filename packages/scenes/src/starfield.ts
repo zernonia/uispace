@@ -32,7 +32,7 @@ void main() {
   vec3 col = mix(vec3(1.0), color, 0.35);
   outColor = vec4(col * a, a);
 }`
-const NONE: Readonly<Record<string, never>> = Object.freeze({})
+const NONE: Readonly<Record<string, never>> = /* @__PURE__ */ Object.freeze({})
 
 export function createStarfield(options: { color?: string } = {}) {
   let color = options.color

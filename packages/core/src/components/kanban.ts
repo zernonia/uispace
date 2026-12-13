@@ -8,7 +8,7 @@ import { timing } from '../motion'
 export interface KanbanCard { id: string; title: string; tag?: string }
 export interface KanbanColumn { id: string; title: string; cards: KanbanCard[] }
 
-const SPRING = timing({ type: 'spring', stiffness: 380, damping: 32 })
+const SPRING = /* @__PURE__ */ timing({ type: 'spring', stiffness: 380, damping: 32 })
 
 export function createKanban(options: { columns: KanbanColumn[]; onMove?: (e: { card: KanbanCard; from: string; to: string; index: number }) => void }) {
   let opts = options

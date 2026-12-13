@@ -61,7 +61,7 @@ void main() {
   outColor = vec4(color * a, a);
 }`
 
-const NONE: Readonly<Record<string, never>> = Object.freeze({})
+const NONE: Readonly<Record<string, never>> = /* @__PURE__ */ Object.freeze({})
 
 export function createDotField(options: DotFieldOptions = {}): DotField {
   let color = options.color

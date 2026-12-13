@@ -69,7 +69,7 @@ export interface ThreeController {
   destroy(): void
 }
 
-const NONE: Readonly<Record<string, never>> = Object.freeze({})
+const NONE: Readonly<Record<string, never>> = /* @__PURE__ */ Object.freeze({})
 
 export function threeEffect(slug: string, build: (ctx: EffectContext) => Effect | void, options: ThreeEffectOptions = {}): ThreeController {
   let colors = options.colors

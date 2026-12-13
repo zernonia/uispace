@@ -15,7 +15,7 @@ export interface Magnetic {
   destroy(): void
 }
 
-const NONE: Readonly<Record<string, never>> = Object.freeze({})
+const NONE: Readonly<Record<string, never>> = /* @__PURE__ */ Object.freeze({})
 
 export function createMagnetic(options: MagneticOptions = {}): Magnetic {
   let strength = options.strength ?? 0.35
