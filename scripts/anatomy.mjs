@@ -15,6 +15,7 @@ import { extname, join, normalize } from 'node:path'
 import puppeteer from 'puppeteer-core'
 import { buildCatalog } from '../apps/site/catalog.mjs'
 import { buildDocs } from '../apps/site/docs.mjs'
+import * as K from '../tools/anatomy/kit/iso-kit.mjs'
 
 const ROOT = new URL('..', import.meta.url).pathname
 const DIST = join(ROOT, 'apps/site/dist')
@@ -228,29 +229,69 @@ const measure = (slug, slots, top) => page.evaluate(async (slug, slots, top) => 
 }, slug, slots, top)
 
 // ---------------------------------------------------------------- drawing
+// (Versioned with the drawing code: a change here redraws them all.)
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;')
-const n = (v) => Math.round(v * 10) / 10
+const n = (v, d = 1) => Math.round(v * 10 ** d) / 10 ** d
 // Short names: the component's own name goes (`slider-thumb` → `thumb`); its top part is `root`.
 const short = (slot, root, slug) => (slot === root ? 'root' : slot.startsWith(`${slug}-`) ? slot.slice(slug.length + 1) : slot.startsWith(`${root}-`) ? slot.slice(root.length + 1) : slot).replace(/-/g, ' ')
 
+// The component lies flat and is drawn in isometric line (geometry from the Anatomy kit): every
+// box that paints is a slab sitting on the box it lies in, text and drawings lie on the top
+// face under them. Each slab carries the part it belongs to (`data-part`, the smallest labelled
+// part around it, for hovering the drawing) and every part it is in (`data-in`): hovering a part
+// or its label lifts it, and what's on it, off the rest.
+const AZ = 56, EL = 42, T = 7 // camera; one layer's thickness, in px of the component
+const MAX_IH = 360
+
 function draw(slug, m, labelSlots, rootSlot) {
-  const k = Math.min(MAX_K, MAX_W / m.w, MAX_H / m.h)
-  const sw = m.w * k, sh = m.h * k
-  // Every part that shows, each labelled once. A part that shows exactly what another shows (a
-  // wrapper around one child) shares its spot, so its dot moves along a little.
+  const has = (o, s, e = 0.75) => o.x <= s.x + e && o.y <= s.y + e && o.x + o.w >= s.x + s.w - e && o.y + o.h >= s.y + s.h - e
+  // Slabs: bigger first; a box lies on the boxes around it (equal boxes: the earlier is under).
+  const same = (a, b) => Math.abs(a.x - b.x) < 1.5 && Math.abs(a.y - b.y) < 1.5 && Math.abs(a.w - b.w) < 1.5 && Math.abs(a.h - b.h) < 1.5
+  const painted = m.shapes.filter((q) => q.filled || q.media)
+    .filter((q) => !(q.media && m.vectors.some((v) => Math.abs(v.x - q.x) < 1 && Math.abs(v.y - q.y) < 1 && Math.abs(v.w - q.w) < 1)))
+  // Every labelled part is a slab too, painted or not: the anatomy is its parts.
+  const partBoxes = labelSlots.map((s) => m.parts.find((p) => p.slot === s)).filter(Boolean).flatMap((p) => (p.all?.length ? p.all : [p.layout ?? p]))
+  const shapes = [...painted]
+  // (Not a part drawn inside a chart's vectors: the drawing shows it.)
+  const inVectors = (b) => m.vectors.some((v) => v.x <= b.x + 1.5 && v.y <= b.y + 1.5 && v.x + v.w >= b.x + b.w - 1.5 && v.y + v.h >= b.y + b.h - 1.5 && !(Math.abs(v.w - b.w) < 1.5 && Math.abs(v.h - b.h) < 1.5 && false))
+  for (const b of partBoxes) if (b.w > 3 && b.h > 3 && !inVectors(b) && !shapes.some((q) => same(q, b))) shapes.push({ ...b, rad: Math.min(6, b.w / 2, b.h / 2), part: true })
+  shapes.sort((a, b) => b.w * b.h - a.w * a.h)
+  // A box rests on the highest larger box it lies in or overlaps (a thumb that overhangs its
+  // track sits on it, not under it).
+  const meets = (o, q) => o.x < q.x + q.w - 1 && q.x < o.x + o.w - 1 && o.y < q.y + q.h - 1 && q.y < o.y + o.h - 1
+  shapes.forEach((q, i) => { q.level = Math.max(0, ...shapes.slice(0, i).filter((o) => has(o, q) || meets(o, q)).map((o) => o.level + 1)); q.z = q.level * T; q.top = q.z + (q.media ? T * 0.6 : T) })
+  const support = (box) => shapes.filter((q) => has(q, box, 1.5) || (meets(q, box) && q.w * q.h > box.w * box.h)).sort((a, b) => b.level - a.level)[0] ?? null
+  const topAt = (box) => support(box)?.top ?? 0
+
+  // Fit: project the whole thing once at scale 1, then scale it to the figure's size.
+  const unit = { origin: [0, 0], scale: 1, azimuth: AZ, elevation: EL }
+  const corners = (q, z) => [[q.x, q.y, z], [q.x + q.w, q.y, z], [q.x + q.w, q.y + q.h, z], [q.x, q.y + q.h, z]]
+  const pts = [...corners({ x: 0, y: 0, w: m.w, h: m.h }, 0), ...shapes.flatMap((q) => [...corners(q, q.z), ...corners(q, q.top)])].map((p) => K.iso(p, unit))
+  const lo = [Math.min(...pts.map((p) => p[0])), Math.min(...pts.map((p) => p[1]))]
+  const hi = [Math.max(...pts.map((p) => p[0])), Math.max(...pts.map((p) => p[1]))]
+  const k = Math.min(MAX_K, MAX_W / (hi[0] - lo[0]), MAX_IH / (hi[1] - lo[1]))
+  const P = { origin: [-lo[0] * k, -lo[1] * k], scale: k, azimuth: AZ, elevation: EL }
+  const sw = (hi[0] - lo[0]) * k, sh = (hi[1] - lo[1]) * k
+  const at = (p) => K.iso(p, P)
+  const box2 = (list) => { const xs = list.map((p) => p[0]), ys = list.map((p) => p[1]); return { x: Math.min(...xs), y: Math.min(...ys), w: Math.max(...xs) - Math.min(...xs), h: Math.max(...ys) - Math.min(...ys) } }
+  // A flat face at height z: the component's own coordinates, mapped onto it.
+  const plane = (z) => {
+    const o = at([0, 0, z]), u = at([1, 0, z]), v = at([0, 1, z])
+    return `matrix(${n(u[0] - o[0], 4)} ${n(u[1] - o[1], 4)} ${n(v[0] - o[0], 4)} ${n(v[1] - o[1], 4)} ${n(o[0])} ${n(o[1])})`
+  }
+
+  // Each labelled part: its box on the face it shows on, as drawn.
   const parts = labelSlots.map((s) => m.parts.find((p) => p.slot === s)).filter(Boolean)
-  const scaled = (q) => ({ x: q.x * k, y: q.y * k, w: q.w * k, h: q.h * k })
+  const face = (q) => { const z = Math.max(topAt(q), shapes.find((o) => Math.abs(o.x - q.x) < 1 && Math.abs(o.y - q.y) < 1 && Math.abs(o.w - q.w) < 1 && Math.abs(o.h - q.h) < 1)?.top ?? 0); return corners(q, z).map(at) }
   const placed = parts.map((p) => {
-    const b = scaled(p)
-    const all = (p.all?.length ? p.all : [p]).map(scaled)
-    const leftmost = all.reduce((a, c) => (c.x < a.x ? c : a))
-    const rightmost = all.reduce((a, c) => (c.x + c.w > a.x + a.w ? c : a))
-    return { slot: p.slot, b, leftmost, rightmost, name: short(p.slot, rootSlot, slug), dl: leftmost.x, dr: sw - (rightmost.x + rightmost.w) }
+    const all = (p.all?.length ? p.all : [p]).map((q) => ({ q, c: face(q) }))
+    const leftmost = all.reduce((a, c) => (Math.min(...c.c.map((v) => v[0])) < Math.min(...a.c.map((v) => v[0])) ? c : a))
+    const rightmost = all.reduce((a, c) => (Math.max(...c.c.map((v) => v[0])) > Math.max(...a.c.map((v) => v[0])) ? c : a))
+    const lx = Math.min(...leftmost.c.map((v) => v[0])), rx = Math.max(...rightmost.c.map((v) => v[0]))
+    return { slot: p.slot, layout: p.layout ?? p, leftmost, rightmost, name: short(p.slot, rootSlot, slug), dl: lx, dr: sw - rx }
   })
   const rootLabel = placed.find((p) => p.slot === rootSlot)
   const rest = placed.filter((p) => p !== rootLabel)
-  // The side: the gutter its nearest instance is closer to; then evened out, moving the parts
-  // that lose least by it first.
   for (const p of rest) p.side = p.dl <= p.dr ? 'left' : 'right'
   const side = (s) => rest.filter((p) => p.side === s)
   while (Math.abs(side('left').length - side('right').length) > 1) {
@@ -258,39 +299,38 @@ function draw(slug, m, labelSlots, rootSlot) {
     const cost = (p) => (from === 'left' ? p.dr - p.dl : p.dl - p.dr)
     side(from).sort((a, b) => cost(a) - cost(b))[0].side = from === 'left' ? 'right' : 'left'
   }
-  // Where each line meets its part: the edge of its nearest instance facing its labels, at that
-  // instance's middle; parts with the same spot there take turns along the edge.
+  // Where each line meets its part: the corner of its face nearest the labels' side, a little in.
   for (const p of rest) {
-    p.b = p.side === 'left' ? p.leftmost : p.rightmost
-    p.ax = p.side === 'left' ? p.b.x : p.b.x + p.b.w
-    p.ay = p.b.y + p.b.h / 2
+    const c = (p.side === 'left' ? p.leftmost : p.rightmost).c
+    const v = c.reduce((a, b) => (p.side === 'left' ? (b[0] < a[0] ? b : a) : (b[0] > a[0] ? b : a)))
+    const mid = [c.reduce((s, q) => s + q[0], 0) / 4, c.reduce((s, q) => s + q[1], 0) / 4]
+    const t = Math.min(0.35, 10 / Math.max(1, Math.hypot(mid[0] - v[0], mid[1] - v[1])))
+    p.b = box2(c)
+    p.ax = v[0] + (mid[0] - v[0]) * t
+    p.ay = v[1] + (mid[1] - v[1]) * t
   }
-  // Two dots never sit on each other: a later one moves along its edge (or inward, on a short
-  // part) until it is clear.
   const dots = []
   for (const p of [...rest].sort((a, b) => a.b.w * a.b.h - b.b.w * b.b.h)) {
     const x0 = p.ax, y0 = p.ay
-    for (let i = 1; i < 12 && dots.some(([x, y]) => Math.hypot(x - p.ax, y - p.ay) < 8); i++) {
-      const dy = (i % 2 ? 1 : -1) * Math.ceil(i / 2) * 9
-      if (Math.abs(dy) < p.b.h / 2 - 2) { p.ax = x0; p.ay = y0 + dy }
-      else { p.ay = y0; p.ax = x0 + (p.side === 'left' ? 1 : -1) * Math.ceil(i / 2) * 9 }
-    }
+    for (let i = 1; i < 12 && dots.some(([x, y]) => Math.hypot(x - p.ax, y - p.ay) < 8); i++) { p.ax = x0 + (p.side === 'left' ? 1 : -1) * i * 4; p.ay = y0 + (i % 2 ? 1 : -1) * Math.ceil(i / 2) * 3 }
     dots.push([p.ax, p.ay])
   }
-  if (rootLabel) { rootLabel.side = 'left'; rootLabel.ax = -8; rootLabel.ay = -8 }
+  if (rootLabel) {
+    const c = corners({ x: 0, y: 0, w: m.w, h: m.h }, 0).map(at)
+    const v = c.reduce((a, b) => (b[0] < a[0] ? b : a))
+    rootLabel.side = 'left'; rootLabel.ax = v[0]; rootLabel.ay = v[1]; rootLabel.b = box2(c)
+  }
   const all = rootLabel ? [rootLabel, ...rest] : rest
   const widest = (s) => Math.max(0, ...all.filter((p) => p.side === s).map((p) => p.name.length * CHAR))
   const gl = Math.max(widest('left'), 30) + RUN + 12
   const gr = Math.max(widest('right'), 30) + RUN + 12
   const most = Math.max(all.filter((p) => p.side === 'left').length, all.filter((p) => p.side === 'right').length)
   const gap = most > 9 ? 24 : GAP
-  const H = Math.max(sh + PAD * 2 + 24, most * gap + PAD * 2)
+  const LIFT = 12
+  const H = Math.max(sh + PAD * 2 + 24 + LIFT, most * gap + PAD * 2)
   const W = PAD + gl + sw + gr + PAD
-  const ox = PAD + gl, oy = (H - sh) / 2
-  // Labels in each column, in the order of their parts from top to bottom, as level with them
-  // as the column allows.
+  const ox = PAD + gl, oy = (H - sh) / 2 + LIFT / 2
   for (const p of all) p.y = oy + p.ay
-  if (rootLabel) rootLabel.y = oy - 8
   for (const s of ['left', 'right']) {
     const list = all.filter((p) => p.side === s).sort((a, b) => a.y - b.y || (s === 'left' ? a.ax - b.ax : b.ax - a.ax))
     for (let i = 0; i < list.length; i++) list[i].y = Math.max(list[i].y, i ? list[i - 1].y + gap : PAD)
@@ -298,43 +338,40 @@ function draw(slug, m, labelSlots, rootSlot) {
     for (let i = 0; i < list.length; i++) list[i].y = Math.max(list[i].y, i ? list[i - 1].y + gap : PAD)
   }
 
+  // Which parts a box is in, and the smallest of them (the one hovering it names).
+  const boxOf = (p) => p.slot === rootSlot ? { x: -1, y: -1, w: m.w + 2, h: m.h + 2 } : p.layout
+  const partsAround = (q) => all.filter((p) => has(boxOf(p), q, 1.5)).sort((a, b) => boxOf(a).w * boxOf(a).h - boxOf(b).w * boxOf(b).h)
+  const attrs = (q, minus = []) => {
+    const around = partsAround(q), own = around[0]
+    const lift = around.filter((p) => !minus.includes(p)).map((p) => p.slot)
+    return `${own ? ` data-part="${esc(own.slot)}"` : ''}${lift.length ? ` data-in="${esc(lift.join(' '))}"` : ''}`
+  }
+
+  // Flat things (text as rounded bars, drawings as vectors) go on the slab under them.
+  const onTop = new Map(), floor = []
+  const put = (q, markup) => { const s = support(q); (s ? (onTop.get(s) ?? onTop.set(s, []).get(s)) : floor).push({ q, markup }) }
+  for (const t of m.texts) { const h = Math.max(1.6, t.h * 0.26); put(t, `<rect class="ai-text" x="${n(t.x)}" y="${n(t.y + (t.h - h) / 2)}" width="${n(Math.max(3, t.w))}" height="${n(h)}" rx="${n(h / 2)}"/>`) }
+  for (const v of m.vectors) put(v, `<svg class="a-vecs" x="${n(v.x)}" y="${n(v.y)}" width="${n(v.w)}" height="${n(v.h)}" viewBox="${v.view}" preserveAspectRatio="${v.aspect}" overflow="visible">${v.markup}</svg>`)
+  const flat = (list, z, under) => list.map(({ q, markup }) => {
+    const around = partsAround(q), skip = under ? partsAround(under) : []
+    return `<g class="ai-flat"${attrs(q, skip)} transform="${plane(z + 0.05)}">${markup}</g>`
+  }).join('')
+
   const out = []
-  out.push(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${n(W)} ${n(H)}" class="anatomy-svg" data-narrow="${n(ox - 22)} ${n(oy - 22)} ${n(sw + 44)} ${n(sh + 44)}" role="img" aria-label="${esc(`Anatomy of the ${slug.replace(/-/g, ' ')}: ${all.map((p) => p.name).join(', ')}`)}">`)
-  // The wireframe: bigger shapes first, deeper ones lighter on top.
-  const shapes = [...m.shapes].sort((a, b) => b.w * b.h - a.w * a.h)
-  const depth = (s) => shapes.filter((o) => o !== s && o.x <= s.x + 0.5 && o.y <= s.y + 0.5 && o.x + o.w >= s.x + s.w - 0.5 && o.y + o.h >= s.y + s.h - 0.5).length
+  out.push(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${n(W)} ${n(H)}" class="anatomy-svg anatomy-iso" data-narrow="${n(ox - 22)} ${n(oy - 22 - LIFT)} ${n(sw + 44)} ${n(sh + 44 + LIFT)}" role="img" aria-label="${esc(`Anatomy of the ${slug.replace(/-/g, ' ')}: ${all.map((p) => p.name).join(', ')}`)}">`)
   out.push(`<g class="a-frame" transform="translate(${n(ox)} ${n(oy)})">`)
-  out.push(`<rect class="a-outline" x="-8" y="-8" width="${n(sw + 16)}" height="${n(sh + 16)}" rx="10"/>`)
-  for (const s of shapes) {
-    if (!s.filled && !s.media) continue
-    // An svg drawn as vectors needs no box behind it.
-    if (s.media && m.vectors.some((v) => Math.abs(v.x - s.x) < 1 && Math.abs(v.y - s.y) < 1 && Math.abs(v.w - s.w) < 1)) continue
-    const cls = s.media ? 'a-media' : `a-shape a-d${Math.min(depth(s), 3)}`
-    out.push(`<rect class="${cls}" x="${n(s.x * k)}" y="${n(s.y * k)}" width="${n(s.w * k)}" height="${n(s.h * k)}" rx="${n(s.rad * k)}"/>`)
-  }
-  for (const v of m.vectors) {
-    out.push(`<svg class="a-vecs" x="${n(v.x * k)}" y="${n(v.y * k)}" width="${n(v.w * k)}" height="${n(v.h * k)}" viewBox="${v.view}" preserveAspectRatio="${v.aspect}" overflow="visible">${v.markup}</svg>`)
-  }
-  for (const t of m.texts) {
-    const h = Math.max(2.5, t.h * k * 0.42)
-    out.push(`<rect class="a-text" x="${n(t.x * k)}" y="${n(t.y * k + (t.h * k - h) / 2)}" width="${n(Math.max(3, t.w * k))}" height="${n(h)}" rx="${n(h / 2)}"/>`)
-  }
-  // Each part's outline, shown while its label is hovered.
-  // Bigger first, so hovering the drawing finds the smallest part under the pointer; the root's
-  // is the whole outline.
-  const hits = all.map((p) => (p === rootLabel ? { slot: p.slot, x: -6, y: -6, w: sw + 12, h: sh + 12, r: 9 } : { slot: p.slot, x: p.b.x - 2, y: p.b.y - 2, w: p.b.w + 4, h: p.b.h + 4, r: 5 }))
-  for (const h of hits.sort((a, b) => b.w * b.h - a.w * a.h)) {
-    out.push(`<rect class="a-hit" data-part="${esc(h.slot)}" x="${n(h.x)}" y="${n(h.y)}" width="${n(h.w)}" height="${n(h.h)}" rx="${h.r}"/>`)
+  out.push(flat(floor, 0))
+  // Back to front within a layer, layer by layer: what lies on a box is drawn after it.
+  const order = [...shapes].sort((a, b) => a.level - b.level || K.depthOf([a.x + a.w / 2, a.y + a.h / 2, a.z], P) - K.depthOf([b.x + b.w / 2, b.y + b.h / 2, b.z], P))
+  for (const q of order) {
+    const plan = { x: q.x, y: q.y, w: q.w, d: q.h, r: Math.max(0, Math.min(q.rad, q.w / 2 - 0.01, q.h / 2 - 0.01)) }
+    const paths = K.slabOf(plan, q.z, q.top - q.z, P, q.rad > 2 ? 6 : 2)
+    out.push(`<g class="ai-slab${q.media ? ' ai-media' : ''}"${attrs(q)}><path class="ai-fill" d="${paths.fill}"/>${paths.crease ? `<path class="ai-crease" d="${paths.crease}"/>` : ''}<path class="ai-edge" d="${paths.outline}"/>${flat(onTop.get(q) ?? [], q.top, q)}</g>`)
   }
   out.push('</g>')
-  // Leader lines and labels, in the gutters.
   out.push('<g class="a-lines">')
-  // On a side, each line bends at its own x: the one reaching furthest in bends nearest the
-  // drawing, so no two vertical runs share a column.
   const bend = new Map()
-  for (const s of ['left', 'right']) {
-    all.filter((p) => p.side === s && p !== rootLabel).sort((a, b) => (s === 'left' ? b.ax - a.ax : a.ax - b.ax)).forEach((p, i) => bend.set(p, i))
-  }
+  for (const s of ['left', 'right']) all.filter((p) => p.side === s && p !== rootLabel).sort((a, b) => (s === 'left' ? b.ax - a.ax : a.ax - b.ax)).forEach((p, i) => bend.set(p, i))
   all.forEach((p, i) => {
     const tx = ox + p.ax, ty = oy + p.ay
     const lx = p.side === 'left' ? ox - RUN : ox + sw + RUN
@@ -346,16 +383,12 @@ function draw(slug, m, labelSlots, rootSlot) {
     out.push(`<text class="a-label" data-part="${esc(p.slot)}" data-n="${i + 1}" style="--i:${i}" x="${n(p.side === 'left' ? lx - 8 : lx + 8)}" y="${n(p.y + 4.5)}" text-anchor="${p.side === 'left' ? 'end' : 'start'}">${esc(p.name)}</text>`)
   })
   out.push('</g>')
-  // Narrow figures: numbered markers on the parts instead (the page lists the names below).
   out.push('<g class="a-markers">')
   const taken = []
   all.forEach((p, i) => {
-    const x0 = ox + (p === rootLabel ? -8 : p.b.x + 4), y0 = oy + (p === rootLabel ? -8 : p.b.y + 4)
+    const x0 = ox + p.ax, y0 = oy + p.ay
     let x = x0, y = y0
-    for (let t = 0; t < 40 && taken.some(([a, c]) => Math.hypot(a - x, c - y) < 21); t++) {
-      x += 21
-      if (x > ox + sw) { x = x0; y += 21 }
-    }
+    for (let t = 0; t < 40 && taken.some(([a, c]) => Math.hypot(a - x, c - y) < 21); t++) { x += 21; if (x > ox + sw) { x = x0; y += 21 } }
     taken.push([x, y])
     out.push(`<g class="a-marker" data-part="${esc(p.slot)}" style="--i:${i}"><circle cx="${n(x)}" cy="${n(y)}" r="10"/><text x="${n(x)}" y="${n(y)}" text-anchor="middle" dominant-baseline="central">${i + 1}</text></g>`)
   })

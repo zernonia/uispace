@@ -4560,6 +4560,47 @@ kbd:not([data-slot]) {
   }
 }
 
+/* The isometric anatomy: hairline slabs, one per box that paints, each on the box it lies in;
+   text and drawings on their tops. A hovered part lifts (with what's on it) and lights in the
+   accent; the rest stays where it is. */
+.anatomy-iso {
+  --ai-edge: color-mix(in oklab, var(--text) 34%, var(--panel));
+  --ai-crease: color-mix(in oklab, var(--text) 16%, var(--panel));
+  --ai-lit: var(--accent-ink, var(--accent));
+
+  & .ai-slab, & .ai-flat {
+    transition: translate 420ms cubic-bezier(0.32, 0.72, 0, 1);
+  }
+
+  & .ai-fill { fill: var(--panel); }
+  & .ai-media > .ai-fill { fill: color-mix(in oklab, var(--text) 5%, var(--panel)); }
+  & :is(.ai-edge, .ai-crease) {
+    fill: none;
+    stroke: var(--ai-edge);
+    stroke-width: 1;
+    stroke-linejoin: round;
+    vector-effect: non-scaling-stroke;
+    transition: stroke 200ms ease;
+  }
+  & .ai-crease { stroke: var(--ai-crease); }
+  & .ai-text { fill: color-mix(in oklab, var(--text) 20%, var(--panel)); transition: fill 200ms ease; }
+
+  & .lift { translate: 0 -12px; }
+  & .lift > :is(.ai-edge, .ai-crease) { stroke: var(--ai-lit); }
+  & .lift :is(.ai-text) { fill: color-mix(in oklab, var(--accent) 55%, var(--panel)); }
+  & .lift .a-vec-line { stroke: var(--ai-lit); }
+  & .lift :is(.a-vec-fill, .a-vec-soft) { fill: color-mix(in oklab, var(--accent) 16%, transparent); }
+  & .lift > .ai-fill { fill: color-mix(in oklab, var(--accent) 7%, var(--panel)); }
+  /* Something inside a lifted part is lifted with it already. */
+  & .lift .lift { translate: none; }
+
+  & .a-frame [data-part] { cursor: default; }
+
+  @media (prefers-reduced-motion: reduce) {
+    & .ai-slab, & .ai-flat { transition: none; }
+  }
+}
+
 /* Vector drawings in the wireframe (a chart's lines, areas and bars). */
 .anatomy-svg .a-vecs {
   & .a-vec {

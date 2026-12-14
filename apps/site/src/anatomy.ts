@@ -1,7 +1,7 @@
-// The anatomy drawing: an SVG wireframe of the component with a label and leader line to each
+// The anatomy drawing: the component in isometric line with a label and leader line to each
 // part, drawn ahead of time by scripts/anatomy.mjs (public/anatomy/<slug>.svg). Loaded as it
-// nears the screen, it draws in once; hovering a label (or its number in the list below, on
-// narrow screens) lights its part. Its colours come from the site's theme and accent.
+// nears the screen, it draws in once; hovering a part, its label (or its number in the list below,
+// on narrow screens) lifts the part off the rest and lights it. Its colours come from the site's theme and accent.
 
 export function setupAnatomy(root: ParentNode) {
   for (const fig of root.querySelectorAll<HTMLElement>('.anatomy-map[data-anatomy-src]')) {
@@ -9,9 +9,13 @@ export function setupAnatomy(root: ParentNode) {
     const art = fig.querySelector<HTMLElement>('.anatomy-art')!
     const legend = wrap.querySelector<HTMLOListElement>('.anatomy-legend')!
 
+    // A part: its label, line and number light, and its slabs (with what's on them) lift.
     const light = (part: string | null) => {
-      for (const e of wrap.querySelectorAll('.on')) e.classList.remove('on')
-      if (part) for (const e of wrap.querySelectorAll(`[data-part="${CSS.escape(part)}"]`)) e.classList.add('on')
+      for (const e of wrap.querySelectorAll('.on, .lift')) e.classList.remove('on', 'lift')
+      if (!part) return
+      const p = CSS.escape(part)
+      for (const e of wrap.querySelectorAll(`.a-lines [data-part="${p}"], .a-markers [data-part="${p}"], .anatomy-legend [data-part="${p}"]`)) e.classList.add('on')
+      for (const e of wrap.querySelectorAll(`.a-frame [data-in~="${p}"]`)) e.classList.add('lift')
     }
     const hover = (e: Event) => light((e.target as Element).closest<HTMLElement | SVGElement>('[data-part]')?.dataset.part ?? null)
     art.addEventListener('pointerover', hover)
