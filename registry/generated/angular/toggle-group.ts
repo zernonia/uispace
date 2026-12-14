@@ -10,7 +10,7 @@ import { createToggleGroup, type ToggleOption } from '@uispace/core/toggle-group
   imports: [NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `
-    <div role="group" data-slot="toggle-group" data-uv [attr.data-multiple]="state().multiple ? '' : undefined">
+    <div role="group" data-slot="toggle-group" data-us [attr.data-multiple]="state().multiple ? '' : undefined">
       <span data-slot="toggle-group-pill" aria-hidden="true"></span>
       @for (item of state().items; track item.value) {
         <button type="button" data-slot="toggle-group-item" [attr.data-value]="item.value" [attr.aria-pressed]="item.on ? 'true' : 'false'" [attr.tabindex]="item.tabindex" [disabled]="item.disabled" (click)="controller.toggle(item.value)">{{ item.label }}</button>

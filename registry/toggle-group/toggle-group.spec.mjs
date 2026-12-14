@@ -13,7 +13,7 @@ export default defineComponent({
   events: [{ name: 'valueChange', type: '{ value: string[] }', option: 'onValueChange' }],
   slots: [],
   mount: 'root',
-  template: el('div', { role: 'group', 'data-slot': 'toggle-group', 'data-uv': '', ref: 'root', ':data-multiple': "state.multiple ? '' : undefined" }, [
+  template: el('div', { role: 'group', 'data-slot': 'toggle-group', 'data-us': '', ref: 'root', ':data-multiple': "state.multiple ? '' : undefined" }, [
     el('span', { 'data-slot': 'toggle-group-pill', 'aria-hidden': 'true' }),
     each('item', 'state.items', 'item.value',
       el('button', { type: 'button', 'data-slot': 'toggle-group-item', ':data-value': 'item.value', ':aria-pressed': "item.on ? 'true' : 'false'", ':tabindex': 'item.tabindex', ':disabled': 'item.disabled', '@click': 'controller.toggle(item.value)' }, [text('item.label')])),

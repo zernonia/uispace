@@ -29,7 +29,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div role="group" data-slot="toggle-group" data-uv="" ref="root" :data-multiple="state.multiple ? '' : undefined">
+  <div role="group" data-slot="toggle-group" data-us="" ref="root" :data-multiple="state.multiple ? '' : undefined">
     <span data-slot="toggle-group-pill" aria-hidden="true"></span>
     <button v-for="item in state.items" :key="item.value" type="button" data-slot="toggle-group-item" :data-value="item.value" :aria-pressed="item.on ? 'true' : 'false'" :tabindex="item.tabindex" :disabled="item.disabled" @click="controller.toggle(item.value)">{{ item.label }}</button>
   </div>

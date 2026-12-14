@@ -95,7 +95,11 @@ const REST: Values = { x: 0, y: 0, scale: 1, scaleX: 1, scaleY: 1, rotate: 0, op
 const resolve = (v: MotionProps['animate'] | false | undefined, variants?: Record<string, Values>): Values =>
   !v ? {} : typeof v === 'string' ? (variants?.[v] ?? {}) : v
 
+// Read at call time: under reduced motion every Motion animation and shared spring lands at once.
+const reducedMotion = () => typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches
+
 export function timing(t: Transition = {}) {
+  if (reducedMotion()) return { delay: 0, duration: 0, ease: 'linear' }
   const delay = t.delay ?? 0
   if (t.type === 'spring') {
     const ease = spring({ stiffness: t.stiffness ?? 180, damping: t.damping ?? 18, mass: t.mass ?? 1 })

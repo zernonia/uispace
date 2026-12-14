@@ -34,7 +34,7 @@ export function ToggleGroup(props: ToggleGroupProps) {
   })
 
   return (
-    <div role="group" data-slot="toggle-group" data-uv="" ref={root} data-multiple={state().multiple ? '' : undefined}>
+    <div role="group" data-slot="toggle-group" data-us="" ref={root} data-multiple={state().multiple ? '' : undefined}>
       <span data-slot="toggle-group-pill" aria-hidden="true"></span>
       <For each={state().items} keyed={(item: any) => item.value}>
         {(item$: () => any) => (

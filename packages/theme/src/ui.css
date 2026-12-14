@@ -883,7 +883,7 @@
   }
 
   /* Toggle group (the well comes from controls.css) */
-  [data-slot="toggle-group"][data-uv] {
+  [data-slot="toggle-group"][data-us] {
     position: relative;
     display: inline-flex;
     isolation: isolate;

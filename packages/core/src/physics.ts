@@ -32,7 +32,9 @@ export function spring(
   let finish!: () => void
   const done = new Promise<void>((r) => (finish = r))
   const distance = to - from
-  if (Math.abs(distance) < 0.0001) {
+  // Nothing to travel, or the user asked for less motion: land on the target now.
+  const reduced = typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches
+  if (Math.abs(distance) < 0.0001 || reduced) {
     onUpdate(to)
     finish()
     return { stop() {}, done }

@@ -5,6 +5,7 @@ import { icon, fwMark, FW_DEFS, type IconName } from './icons'
 import { PRO } from '../flags.mjs'
 import { introduction, themes, skill, accessibility, changelog } from './docs-pages'
 import { philosophy } from './docs-philosophy'
+import { styling, animation, composition, customization, typescript, datesAndTimes, serverRendering } from './docs-handbook'
 import { cli, darkMode, utilities, forms, registry, llmsTxt } from './docs-guides'
 import skillData from '../data/skill.json'
 
@@ -21,6 +22,13 @@ export type Route =
   | { page: 'ai' }
   | { page: 'introduction' }
   | { page: 'philosophy' }
+  | { page: 'styling' }
+  | { page: 'animation' }
+  | { page: 'composition' }
+  | { page: 'customization' }
+  | { page: 'typescript' }
+  | { page: 'dates-and-times' }
+  | { page: 'server-rendering' }
   | { page: 'themes' }
   | { page: 'skill' }
   | { page: 'accessibility' }
@@ -60,7 +68,7 @@ export function parse(path: string, search = ''): Route {
 }
 
 /** The Docs pages with no data of their own in the route, by their path segment. */
-export const DOC_PAGES = ['introduction', 'philosophy', 'themes', 'skill', 'accessibility', 'changelog', 'cli', 'dark-mode', 'utilities', 'forms', 'registry', 'llms-txt'] as const
+export const DOC_PAGES = ['introduction', 'philosophy', 'styling', 'animation', 'composition', 'customization', 'typescript', 'dates-and-times', 'server-rendering', 'themes', 'skill', 'accessibility', 'changelog', 'cli', 'dark-mode', 'utilities', 'forms', 'registry', 'llms-txt'] as const
 
 export const href = {
   browse: (kind?: Kind) => (kind ? `/browse/${kind}/` : '/'),
@@ -86,6 +94,20 @@ export function meta(catalog: Entry[], route: Route) {
       return { title: 'Introduction | uispace', description: `What uispace is: ${count} components, blocks and page templates written once and generated for React, Vue, Svelte, Solid, Angular and Web Components.` }
     case 'philosophy':
       return { title: 'Philosophy | uispace', description: 'How uispace works: one spec and a framework-free controller per component, generated adapters for six frameworks, springs on anime.js, one layered stylesheet, and what every package holds.' }
+    case 'styling':
+      return { title: 'Styling | uispace', description: 'Style uispace components with data-slot selectors, state attributes and CSS variables, alongside Tailwind, with no !important.' }
+    case 'animation':
+      return { title: 'Animation | uispace', description: 'The three theme springs, Motion and Presence in every framework, velocity-keeping springs and reduced motion.' }
+    case 'composition':
+      return { title: 'Composition | uispace', description: 'Fill slots, wire components together with props and events, and learn composition from the blocks, in six frameworks.' }
+    case 'customization':
+      return { title: 'Customization | uispace', description: "Add a variant, change a component's markup, take updates with your edits kept, or build your own markup on a uispace controller." }
+    case 'typescript':
+      return { title: 'TypeScript | uispace', description: 'Typed component files for every framework: props, slots, event payloads and controller types, checked in strict mode.' }
+    case 'dates-and-times':
+      return { title: 'Dates and times | uispace', description: 'Calendars, date pickers, time inputs, relative time and clocks: ISO values, locales, unavailable dates and time zones.' }
+    case 'server-rendering':
+      return { title: 'Server rendering | uispace', description: 'uispace in Next.js, Nuxt, SvelteKit, SolidStart and Angular SSR: what renders on the server and what waits for the browser.' }
     case 'themes':
       return { title: 'Themes and modes | uispace', description: 'Light and dark with no script, colour and radius tokens, spring motion tokens, and restyling any part with data-slot and cascade layers.' }
     case 'skill':
@@ -177,28 +199,45 @@ export function sidebar(catalog: Entry[], route: Route) {
   </label>
   <div class="side-fw"><span>Framework</span>${fwSwitch()}</div>
   <nav class="side-nav" aria-label="Site">
-    <ui-collapsible class="side-docs" default-open data-open>
-      <ui-collapsible-trigger><button type="button" class="side-docs-head" aria-expanded="true"><span>Docs</span>${icon('chevron')}</button></ui-collapsible-trigger>
-      <ui-collapsible-panel><div class="side-docs-items">
+    <div class="side-section">
+      <p class="side-heading">Get started</p>
+      <div class="side-docs-items">
         ${doc('Introduction', '/introduction/', route.page === 'introduction', 'info')}
-        ${doc('Philosophy', '/philosophy/', route.page === 'philosophy', 'compass')}
         ${doc('Installation', '/installation/', route.page === 'installation', 'install')}
+        ${doc('Philosophy', '/philosophy/', route.page === 'philosophy', 'compass')}
         ${doc('CLI', '/cli/', route.page === 'cli', 'terminal')}
-        ${doc('Themes and modes', '/themes/', route.page === 'themes', 'palette')}
-        ${doc('Dark mode', '/dark-mode/', route.page === 'dark-mode', 'scheme')}
-        ${doc('Utilities', '/utilities/', route.page === 'utilities', 'utils')}
-        ${doc('Forms', '/forms/', route.page === 'forms', 'form')}
         ${doc('Using with AI', '/ai/', route.page === 'ai', 'sparkles')}
+        ${doc('Changelog', '/changelog/', route.page === 'changelog', 'history')}
+        ${PRO ? doc('Pricing', '/pricing/', route.page === 'pricing', 'pricing') : ''}
+      </div>
+    </div>
+    <p class="side-heading">Components</p>
+    ${groups}
+    <div class="side-section">
+      <p class="side-heading">Handbook</p>
+      <div class="side-docs-items">
+        ${doc('Styling', '/styling/', route.page === 'styling', 'palette')}
+        ${doc('Themes and modes', '/themes/', route.page === 'themes', 'sun')}
+        ${doc('Dark mode', '/dark-mode/', route.page === 'dark-mode', 'scheme')}
+        ${doc('Animation', '/animation/', route.page === 'animation', 'animated')}
+        ${doc('Composition', '/composition/', route.page === 'composition', 'puzzle')}
+        ${doc('Customization', '/customization/', route.page === 'customization', 'wrench')}
+        ${doc('Forms', '/forms/', route.page === 'forms', 'form')}
+        ${doc('TypeScript', '/typescript/', route.page === 'typescript', 'braces')}
+        ${doc('Dates and times', '/dates-and-times/', route.page === 'dates-and-times', 'calendar')}
+        ${doc('Server rendering', '/server-rendering/', route.page === 'server-rendering', 'server')}
+        ${doc('Utilities', '/utilities/', route.page === 'utilities', 'utils')}
+        ${doc('Accessibility', '/accessibility/', route.page === 'accessibility', 'a11y')}
+      </div>
+    </div>
+    <div class="side-section">
+      <p class="side-heading">For tools</p>
+      <div class="side-docs-items">
         ${doc('Registry', '/registry/', route.page === 'registry', 'registry')}
         ${doc('llms.txt', '/llms-txt/', route.page === 'llms-txt', 'markdown')}
         ${doc('Agent skill', '/skill/', route.page === 'skill', 'browse')}
-        ${doc('Accessibility', '/accessibility/', route.page === 'accessibility', 'a11y')}
-        ${doc('Changelog', '/changelog/', route.page === 'changelog', 'history')}
-        ${PRO ? doc('Pricing', '/pricing/', route.page === 'pricing', 'pricing') : ''}
-      </div></ui-collapsible-panel>
-    </ui-collapsible>
-    <p class="side-heading">Components</p>
-    ${groups}
+      </div>
+    </div>
   </nav>
   <div class="side-bottom">
     ${PRO ? `<a class="side-pro" href="/pricing/">${icon('gem')} Get Pro <b>$99 lifetime</b></a>` : ''}
@@ -696,6 +735,13 @@ function pageBody(catalog: Entry[], route: Route, doc?: Doc) {
     case 'ai': return ai()
     case 'introduction': return introduction(catalog)
     case 'philosophy': return philosophy(catalog)
+    case 'styling': return styling()
+    case 'animation': return animation()
+    case 'composition': return composition()
+    case 'customization': return customization()
+    case 'typescript': return typescript()
+    case 'dates-and-times': return datesAndTimes()
+    case 'server-rendering': return serverRendering()
     case 'themes': return themes()
     case 'skill': return skill(skillData.text)
     case 'accessibility': return accessibility(catalog)

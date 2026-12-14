@@ -78,3 +78,20 @@ for (const c of FRAMEWORKS) {
 test('no console errors or warnings', () => {
   assert.deepEqual(b.errors, [])
 })
+
+// Reduced motion: Motion's springs and tweens land at once instead of animating.
+test('reduced motion: Motion lands at once in every framework', async () => {
+  await b.page.emulateMediaFeatures([{ name: 'prefers-reduced-motion', value: 'reduce' }])
+  try {
+    for (const c of FRAMEWORKS) {
+      const before = await rotation(c)
+      await b.page.$$eval(`#${c} .panel:nth-child(1) .row button`, (l) => l[0].click())
+      await wait(120)
+      const after = await rotation(c)
+      assert.ok(Math.abs(Math.abs(after - before) - 180) < 0.5, `${c}: turned the full 180deg within 120ms (${before} → ${after})`)
+    }
+  } finally {
+    await b.page.emulateMediaFeatures([{ name: 'prefers-reduced-motion', value: 'no-preference' }])
+  }
+})
+

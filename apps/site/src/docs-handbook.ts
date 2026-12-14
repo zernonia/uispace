@@ -1,0 +1,725 @@
+// The Handbook pages of the Docs: Styling, Animation, Composition, Customization, TypeScript,
+// Dates and times, and Server rendering. Like the other docs, every page leads with a picture of
+// what it explains, drawn in HTML and SVG so it pre-renders and follows the theme; code that
+// differs by framework is one snippet per framework, switched by the sidebar's framework picker.
+import { icon, type IconName } from './icons'
+import { snippet, head, next } from './docs-pages'
+import springs from '../data/springs.json'
+
+type Fw = 'react' | 'vue' | 'svelte' | 'solid' | 'angular' | 'web'
+const FWS: Fw[] = ['react', 'vue', 'svelte', 'solid', 'angular', 'web']
+const FW_NAME: Record<Fw, string> = { react: 'React', vue: 'Vue', svelte: 'Svelte', solid: 'Solid', angular: 'Angular', web: 'Web Components' }
+
+const fwSnippet = (code: Partial<Record<Fw, string>>, file: Partial<Record<Fw, string>>) =>
+  FWS.filter((f) => code[f]).map((f) => snippet(code[f]!, file[f] ?? '').replace('<div class="snippet"', `<div class="snippet" data-fw-code="${f}"`)).join('')
+const h2 = (i: IconName, t: string, id: string) => `<h2 class="doc-h2" id="${id}">${icon(i)}${t}</h2>`
+const p = (t: string) => `<p class="dp-p">${t}</p>`
+const table = (cols: string[], rows: string[][]) =>
+  `<div class="dp-table-wrap"><table class="dp-table"><thead><tr>${cols.map((c) => `<th>${c}</th>`).join('')}</tr></thead><tbody>${rows.map((r) => `<tr>${r.map((c) => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`
+const page = (cls: string, body: string) => `<div class="page doc dp hb ${cls}">${body}</div>`
+const callout = (i: IconName, title: string, body: string) => `<div class="ph-note">${icon(i)}<div><b>${title}</b><p>${body}</p></div></div>`
+
+// ================================================================ Styling
+
+export function styling() {
+  // A toggle group drawn as it renders, with its parts and state called out.
+  const figure = `<figure class="doc-figure hb-anatomy" aria-label="The parts and state of a toggle group">
+    <div class="hb-anat-stage">
+      <span class="hb-tag t1"><code>[data-slot="toggle-group"]</code></span>
+      <div class="hb-tg" aria-hidden="true">
+        <span class="hb-tg-pill"></span>
+        <span class="hb-tg-item on">Grid</span><span class="hb-tg-item">List</span><span class="hb-tg-item">Board</span>
+      </div>
+      <span class="hb-tag t2"><code>[data-slot="toggle-group-pill"]</code></span>
+      <span class="hb-tag t3"><code>…-item[aria-pressed="true"]</code></span>
+      <span class="hb-tag t4"><code>[data-slot="toggle-group-item"]</code></span>
+    </div>
+    <figcaption>Every part carries a <code>data-slot</code> name, and its state is an attribute on it. Those two are the whole styling surface: select them in your CSS and nothing in the component file has to change.</figcaption>
+  </figure>`
+  const css = `/* Your stylesheet, loaded after the theme. Unlayered, so it wins. */
+[data-slot="toggle-group"] {
+  border-radius: 999px;
+}
+
+[data-slot="toggle-group-item"][aria-pressed="true"] {
+  font-weight: 600;
+}
+
+/* One place only: scope it under something of yours. */
+.settings [data-slot="toggle-group-pill"] {
+  background: var(--us-selected-bg);
+}`
+  const tailwind = `/* app.css: put the theme's layers between Tailwind's, so utilities still win. */
+@layer theme, base, uispace-helpers, ui-sdk, uispace, components, utilities;
+@import "tailwindcss";
+@import "@uispace/theme";`
+  const tailwindUse = `<!-- Style parts from the outside with arbitrary variants -->
+<div class="**:data-[slot=card-title]:text-lg **:data-[slot=card-footer]:justify-end">
+  <Card title="Usage">…</Card>
+</div>`
+  return page('hb-styling', `
+    ${head('Styling', 'uispace components have no class names to remember and no styling props. Each part has a name, each state is an attribute, and your CSS selects them.')}
+    ${figure}
+    ${h2('target', 'Target a part by its name', 'parts')}
+    ${p('Every element a component renders that you might want to style has a <code>data-slot</code>: the component\'s name for its root (<code>toggle-group</code>) and <code>name-part</code> for the rest (<code>toggle-group-item</code>). The same names are used in all six frameworks, so one stylesheet styles React, Vue, Svelte, Solid, Angular and Web Components alike. Each component page lists its parts in <b>Anatomy</b>.')}
+    ${snippet(css, 'app.css')}
+    ${h2('flag', 'State lives in attributes', 'state')}
+    ${p('When a part changes state the component sets an attribute rather than a class, using the ARIA attribute where one exists. The ones you will meet most:')}
+    ${table(['Attribute', 'Means', 'Seen on'], [
+      ['<code>aria-pressed</code>, <code>aria-selected</code>, <code>aria-current</code>', 'the chosen item', 'toggle groups, tabs, steps, navigation'],
+      ['<code>data-open</code>, <code>data-closed</code>', 'shown or hidden', 'menus, popovers, collapsibles, sheets'],
+      ['<code>data-starting-style</code>, <code>data-ending-style</code>', 'entering or leaving, for one frame', 'anything that animates in and out'],
+      ['<code>data-active</code>, <code>data-visible</code>', 'the current one, or on screen', 'carousels, tables of contents, reveals'],
+      ['<code>data-dragging</code>', 'under the pointer', 'decks, sheets, sliders, sortable lists'],
+      ['<code>data-disabled</code>, <code>data-checked</code>', 'as named', 'controls'],
+      ['<code>data-variant</code>', 'which look a prop picked', 'alert, badge, button and others'],
+    ])}
+    ${p('The exact attributes of every component are in the <b>Data attributes</b> table of its API reference.')}
+    ${h2('vars', 'Tune it with variables', 'variables')}
+    ${p('Many components read CSS variables you can set from outside instead of overriding rules: the alert\'s tone is <code>--alert-tone</code>, a chart\'s series colours are <code>--us-chart-1</code> to <code>--us-chart-6</code>, the theme\'s radius is <code>--ui-radius</code>. Each component page lists its own under <b>CSS variables</b>; the global ones are on <a href="/themes/">Themes and modes</a>.')}
+    ${snippet(`[data-slot="alert"][data-variant="info"] {\n  --alert-tone: oklch(0.6 0.16 280);\n}`, 'app.css')}
+    ${h2('layers', 'Why your CSS wins', 'cascade')}
+    ${p('The theme keeps all of its rules in cascade layers (<code>uispace-helpers</code>, <code>ui-sdk</code>, <code>uispace</code>). Rules outside any layer beat every layer, whatever their specificity, so a plain selector in your own stylesheet overrides the theme without <code>!important</code>. <a href="/philosophy/#styling">Philosophy</a> draws the layers.')}
+    ${h2('wind', 'With Tailwind', 'tailwind')}
+    ${p('Tailwind v4 also puts its styles in layers, and a later layer wins. Name the order once, before the imports, so Tailwind\'s utilities sit above uispace:')}
+    ${snippet(tailwind, 'app.css')}
+    ${p('Then style parts from a wrapper with Tailwind\'s data and descendant variants, or add classes to the elements in your component file, which is yours to edit.')}
+    ${snippet(tailwindUse, 'Usage.html')}
+    ${next([
+      ['Themes and modes', '/themes/', 'palette', 'Colours, radius and springs for everything'],
+      ['Customization', '/customization/', 'wrench', 'Add a variant, change the markup'],
+      ['Dark mode', '/dark-mode/', 'scheme', 'Follow the system, or let people choose'],
+      ['Animation', '/animation/', 'animated', 'The springs behind every transition'],
+    ])}
+  `)
+}
+
+// ================================================================ Animation
+
+/** The three theme springs, drawn from the stops the theme ships (apps/site/data/springs.json). */
+const springChart = () => {
+  const W = 260, H = 120, top = 18, base = 104
+  const y = (v: number) => base - (base - top) * v
+  const card = (s: { name: string; stops: number[]; ms: number }) => {
+    const pts = s.stops.map((v, i) => `${((i / (s.stops.length - 1)) * W).toFixed(1)},${y(v).toFixed(1)}`).join(' ')
+    return `<div class="hb-spring">
+      <svg viewBox="0 0 ${W} ${H}" role="img" aria-label="The ${s.name} spring: ${s.ms} milliseconds"><line x1="0" x2="${W}" y1="${y(1)}" y2="${y(1)}" class="hb-target"/><line x1="0" x2="${W}" y1="${base}" y2="${base}" class="hb-base"/><polyline points="${pts}" class="hb-curve"/></svg>
+      <b><code>--us-spring-${s.name}</code></b><small>${s.ms} ms · ${s.name === 'snappy' ? 'presses, toggles, small moves' : s.name === 'bouncy' ? 'things that arrive: pills, badges, toasts' : 'large surfaces: sheets, panels, pages'}</small>
+    </div>`
+  }
+  return `<figure class="doc-figure hb-springs" aria-label="The theme's three springs">
+    <div class="hb-spring-row">${(springs as { name: string; stops: number[]; ms: number }[]).map(card).join('')}</div>
+    <figcaption>The dashed line is where the value is going. Snappy barely overshoots, bouncy lands with a little bounce, gentle takes its time. Under <code>prefers-reduced-motion</code> all three take 0 ms.</figcaption>
+  </figure>`
+}
+
+export function animation() {
+  const cssUse = `[data-slot="badge"] {
+  transition: scale var(--us-spring-bouncy-duration) var(--us-spring-bouncy);
+}
+[data-slot="badge"]:hover {
+  scale: 1.06;
+}`
+  const motion: Partial<Record<Fw, string>> = {
+    react: `import { Motion, Presence } from '@uispace/react'
+
+<Presence>
+  {open && (
+    <Motion key="panel"
+      initial={{ opacity: 0, y: 8 }}
+      animate={{ opacity: 1, y: 0 }}
+      exit={{ opacity: 0, y: -8 }}
+      transition={{ type: 'spring', stiffness: 380, damping: 30 }}
+    >
+      Saved
+    </Motion>
+  )}
+</Presence>`,
+    vue: `<script setup lang="ts">
+import { Motion, Presence } from '@uispace/vue'
+</script>
+
+<template>
+  <Presence>
+    <Motion v-if="open" key="panel"
+      :initial="{ opacity: 0, y: 8 }"
+      :animate="{ opacity: 1, y: 0 }"
+      :exit="{ opacity: 0, y: -8 }"
+      :transition="{ type: 'spring', stiffness: 380, damping: 30 }"
+    >Saved</Motion>
+  </Presence>
+</template>`,
+    svelte: `<script lang="ts">
+  import { motion, motionExit } from '@uispace/svelte'
+</script>
+
+{#if open}
+  <div
+    {@attach motion(() => ({
+      initial: { opacity: 0, y: 8 },
+      animate: { opacity: 1, y: 0 },
+      exit: { opacity: 0, y: -8 },
+      transition: { type: 'spring', stiffness: 380, damping: 30 },
+    }))}
+    out:motionExit
+  >Saved</div>
+{/if}`,
+    solid: `import { Show } from 'solid-js'
+import { Motion, Presence } from '@uispace/solid'
+
+<Presence>
+  <Show when={open()}>
+    <Motion
+      initial={{ opacity: 0, y: 8 }}
+      animate={{ opacity: 1, y: 0 }}
+      exit={{ opacity: 0, y: -8 }}
+      transition={{ type: 'spring', stiffness: 380, damping: 30 }}
+    >Saved</Motion>
+  </Show>
+</Presence>`,
+    angular: `import { MotionDirective } from '@uispace/angular'
+
+@Component({
+  imports: [MotionDirective],
+  template: \`
+    @if (open()) {
+      <!-- exit runs through Angular's own (animate.leave) -->
+      <div
+        [uiMotion]="{ initial: { opacity: 0, y: 8 }, animate: { opacity: 1, y: 0 },
+                      exit: { opacity: 0, y: -8 },
+                      transition: { type: 'spring', stiffness: 380, damping: 30 } }"
+      >Saved</div>
+    }
+  \`,
+})`,
+    web: `import { defineUiMotion } from '@uispace/web'
+defineUiMotion() // registers <ui-motion>, which drives its one child
+
+const m = document.createElement('ui-motion')
+m.props = {
+  initial: { opacity: 0, y: 8 },
+  animate: { opacity: 1, y: 0 },
+  exit: { opacity: 0, y: -8 },
+  transition: { type: 'spring', stiffness: 380, damping: 30 },
+}
+m.innerHTML = '<div>Saved</div>'
+document.body.append(m)
+// later: await m.exit() animates out, then removes it`,
+  }
+  const spring: Partial<Record<Fw, string>> = {
+    react: `import { useSpring } from '@uispace/react'
+
+const width = useSpring(0, { response: 0.4, damping: 0.8 })
+width.set(240) // springs there, keeping any speed it already had
+// width.state.value: the number now`,
+    vue: `import { useSpring } from '@uispace/vue'
+
+const width = useSpring(0, { response: 0.4, damping: 0.8 })
+width.set(240)
+// width.state.value`,
+  }
+  return page('hb-animation', `
+    ${head('Animation', 'Motion in uispace comes from one place: three springs in the theme for state changes, anime.js for anything driven by a gesture or by you, and reduced motion respected by all of it.')}
+    ${springChart()}
+    ${h2('palette', 'Springs in CSS', 'css-springs')}
+    ${p('The theme ships its springs as CSS <code>linear()</code> curves with a matching duration, generated from real spring physics. Use them in your own transitions and your parts will move like the components do:')}
+    ${snippet(cssUse, 'app.css')}
+    ${p('To retune everything at once, override the curve and duration tokens on <code>:root</code>; <a href="/themes/">Themes and modes</a> lists them.')}
+    ${h2('animated', 'Motion and Presence', 'motion')}
+    ${p('For your own elements, <code>Motion</code> animates to whatever <code>animate</code> says whenever it changes, and <code>Presence</code> keeps a removed element on the page until its <code>exit</code> animation has finished. It is the same engine the components use, in each framework\'s idiom:')}
+    ${fwSnippet(motion, { react: 'Saved.tsx', vue: 'Saved.vue', svelte: 'Saved.svelte', solid: 'Saved.tsx', angular: 'saved.ts', web: 'main.ts' })}
+    ${table(['Prop', 'Does'], [
+      ['<code>initial</code>', 'where it starts; <code>false</code> to start at <code>animate</code>'],
+      ['<code>animate</code>', 'where it goes; values like <code>x</code>, <code>y</code>, <code>scale</code>, <code>rotate</code>, <code>opacity</code>, or a variant name'],
+      ['<code>exit</code>', 'where it goes when removed inside <code>Presence</code>'],
+      ['<code>variants</code>', 'named targets, so <code>animate="open"</code> works'],
+      ['<code>transition</code>', '<code>{ type: \'spring\', stiffness, damping, mass }</code>, or a tween with <code>duration</code>, <code>ease</code>, <code>delay</code>'],
+      ['<code>whileHover</code>, <code>whilePress</code>', 'targets while the pointer is over it, or pressing it'],
+      ['<code>layoutSiblings</code>', 'siblings slide out of the way when it enters, and close the gap when it leaves'],
+    ])}
+    ${h2('hand', 'Springs that keep their speed', 'use-spring')}
+    ${p('When a value follows a hand (a drag, a scroll, a slider) a tween that starts from zero speed feels wrong. <code>useSpring</code> is a number that springs to each new target and carries the velocity it already had, the way a thrown card in a deck does. It uses the same <code>response</code> and <code>damping</code> as UI SDK.')}
+    ${fwSnippet(spring, { react: 'Panel.tsx', vue: 'Panel.vue' })}
+    ${p('It is on the <a href="/utilities/">Utilities</a> page with the rest: <code>useInertia</code> for things that glide after a fling, <code>useParallax</code>, and <code>useReducedMotion</code>.')}
+    ${h2('a11y', 'Reduced motion', 'reduced-motion')}
+    ${p('When someone has asked their system for less motion, the three spring durations become 0 ms, <code>Motion</code> and every spring land on their target at once, loops stop and canvases draw one still frame. The interface still changes state; it just doesn\'t travel there. If you animate something yourself, check <code>useReducedMotion</code> or use the spring tokens, and you get the same behaviour for free.')}
+    ${next([
+      ['Philosophy', '/philosophy/#motion', 'compass', 'How gestures and springs fit together'],
+      ['Utilities', '/utilities/', 'utils', 'useSpring, useInertia, useReducedMotion'],
+      ['Styling', '/styling/', 'palette', 'Transitions on parts and states'],
+      ['Accessibility', '/accessibility/', 'a11y', 'Reduced motion, component by component'],
+    ])}
+  `)
+}
+
+// ================================================================ Composition
+
+export function composition() {
+  const figure = `<figure class="doc-figure hb-slots" aria-label="The slots of a card">
+    <div class="hb-card" aria-hidden="true">
+      <div class="hb-card-head">
+        <div><span class="hb-slot s-title">title</span><span class="hb-slot s-desc">description</span></div>
+        <span class="hb-slot s-action">action</span>
+      </div>
+      <span class="hb-slot s-default">default (children)</span>
+      <span class="hb-slot s-footer">footer</span>
+    </div>
+    <ul class="hb-slot-legend">
+      <li><b>Slots</b> are places a component leaves open for your content: text, your own markup, or other components.</li>
+      <li>A card has five. Each component page lists its slots in the <b>API reference</b>.</li>
+      <li>You fill them the way your framework fills any component.</li>
+    </ul>
+  </figure>`
+  const fill: Partial<Record<Fw, string>> = {
+    react: `<Card
+  title="Upgrade to Team"
+  description="Shared libraries for everyone."
+  action={<Badge>$24</Badge>}
+  footer={<button data-slot="button">Upgrade</button>}
+>
+  Ten seats and a private Figma kit.
+</Card>`,
+    vue: `<Card>
+  <template #title>Upgrade to Team</template>
+  <template #description>Shared libraries for everyone.</template>
+  <template #action><Badge>$24</Badge></template>
+  Ten seats and a private Figma kit.
+  <template #footer><button data-slot="button">Upgrade</button></template>
+</Card>`,
+    svelte: `<Card>
+  {#snippet title()}Upgrade to Team{/snippet}
+  {#snippet description()}Shared libraries for everyone.{/snippet}
+  {#snippet action()}<Badge>$24</Badge>{/snippet}
+  Ten seats and a private Figma kit.
+  {#snippet footer()}<button data-slot="button">Upgrade</button>{/snippet}
+</Card>`,
+    solid: `<Card
+  title="Upgrade to Team"
+  description="Shared libraries for everyone."
+  action={<Badge>$24</Badge>}
+  footer={<button data-slot="button">Upgrade</button>}
+>
+  Ten seats and a private Figma kit.
+</Card>`,
+    angular: `<us-card>
+  <span slot="title">Upgrade to Team</span>
+  <span slot="description">Shared libraries for everyone.</span>
+  <us-badge slot="action">$24</us-badge>
+  Ten seats and a private Figma kit.
+  <button slot="footer" data-slot="button">Upgrade</button>
+</us-card>`,
+    web: `<us-card>
+  <span slot="title">Upgrade to Team</span>
+  <span slot="description">Shared libraries for everyone.</span>
+  <us-badge slot="action">$24</us-badge>
+  Ten seats and a private Figma kit.
+  <button slot="footer" data-slot="button">Upgrade</button>
+</us-card>`,
+  }
+  const wire: Partial<Record<Fw, string>> = {
+    react: `const [range, setRange] = useState(['7d'])
+
+<Card title="Revenue" action={
+  <ToggleGroup items={ranges} value={range} onValueChange={(e) => setRange(e.value)} />
+}>
+  <AreaChart series={series} data={rows[range[0]]} />
+</Card>`,
+    vue: `<script setup lang="ts">
+const range = ref(['7d'])
+</script>
+
+<template>
+  <Card>
+    <template #title>Revenue</template>
+    <template #action>
+      <ToggleGroup :items="ranges" :value="range" @value-change="range = $event.value" />
+    </template>
+    <AreaChart :series="series" :data="rows[range[0]]" />
+  </Card>
+</template>`,
+    svelte: `<script lang="ts">
+  let range = $state(['7d'])
+</script>
+
+<Card>
+  {#snippet title()}Revenue{/snippet}
+  {#snippet action()}
+    <ToggleGroup items={ranges} value={range} onvaluechange={(e) => (range = e.value)} />
+  {/snippet}
+  <AreaChart series={series} data={rows[range[0]]} />
+</Card>`,
+    solid: `const [range, setRange] = createSignal(['7d'])
+
+<Card title="Revenue" action={
+  <ToggleGroup items={ranges} value={range()} onValueChange={(e) => setRange(e.value)} />
+}>
+  <AreaChart series={series} data={rows[range()[0]]} />
+</Card>`,
+    angular: `<us-card>
+  <span slot="title">Revenue</span>
+  <us-toggle-group slot="action" [items]="ranges" [value]="range()"
+    (valueChange)="range.set($event.value)" />
+  <us-area-chart [series]="series" [data]="rows[range()[0]]" />
+</us-card>`,
+    web: `const toggle = document.querySelector('us-toggle-group')
+const chart = document.querySelector('us-area-chart')
+toggle.addEventListener('valuechange', (e) => {
+  chart.data = rows[e.detail.value[0]]
+})`,
+  }
+  return page('hb-composition', `
+    ${head('Composition', 'Components are made to go inside each other. Slots take your content, props and events connect one component to the next, and the blocks show how far that goes.')}
+    ${figure}
+    ${h2('slots', 'Fill the slots', 'slots')}
+    ${p('Slots are filled with your framework\'s own syntax: props and children in React and Solid, named templates in Vue, snippets in Svelte, and elements with a <code>slot</code> attribute in Angular and Web Components. An empty slot renders nothing extra.')}
+    ${fwSnippet(fill, { react: 'Plan.tsx', vue: 'Plan.vue', svelte: 'Plan.svelte', solid: 'Plan.tsx', angular: 'plan.html', web: 'index.html' })}
+    ${h2('events', 'Wire one component to another', 'wiring')}
+    ${p('Components hold state but don\'t share it on their own. Pass a value in, listen for the change, and hand it to the next one. Events always carry their payload as an object (<code>{ value }</code>, <code>{ id }</code>…), named the same in every framework:')}
+    ${fwSnippet(wire, { react: 'Revenue.tsx', vue: 'Revenue.vue', svelte: 'Revenue.svelte', solid: 'Revenue.tsx', angular: 'revenue.html', web: 'main.ts' })}
+    ${table(['Framework', 'An event called <code>valueChange</code> is…'], [
+      ['React, Solid', '<code>onValueChange</code> prop'],
+      ['Vue', '<code>@value-change</code> (<code>emit(\'valueChange\')</code>)'],
+      ['Svelte', '<code>onvaluechange</code> prop'],
+      ['Angular', '<code>(valueChange)</code> output'],
+      ['Web Components', '<code>valuechange</code> DOM event, payload in <code>event.detail</code>'],
+    ])}
+    ${h2('blocks', 'Learn from the blocks', 'blocks')}
+    ${p('The composed blocks (dashboards, settings pages, checkout, file managers) are built exactly this way: uispace components placed in a layout and wired with props and events, with no private hooks between them. Open any block\'s code to see a worked example, then take it apart. Two rules they follow are worth copying: a component that is already a card (a stat card, a calendar) goes straight into the grid, while charts and lists go inside a panel and drop their own card, so you never get a card inside a card.')}
+    ${callout('palette', 'Plain buttons inside your markup', 'A <code>&lt;button&gt;</code> you put into a slot is unstyled until you give it <code>data-slot="button"</code> (with <code>data-variant</code> for other looks), or mark a container <code>data-us-plain</code> so every plain button inside it looks like the theme\'s button.')}
+    ${next([
+      ['Customization', '/customization/', 'wrench', 'Change the markup, add variants'],
+      ['Forms', '/forms/', 'form', 'Value in, change out, with any form library'],
+      ['TypeScript', '/typescript/', 'braces', 'Types for props, slots and events'],
+      ['Blocks', '/browse/block/', 'blocks', 'Worked examples of composition'],
+    ])}
+  `)
+}
+
+// ================================================================ Customization
+
+export function customization() {
+  const ladder: [IconName, string, string, string][] = [
+    ['palette', 'The look', 'Your CSS, selecting <code>data-slot</code> and state', 'Nothing to merge on update'],
+    ['vars', 'A tone, a size, a colour', 'CSS variables and theme tokens', 'Nothing to merge on update'],
+    ['props', 'Which variant, which items', 'Props the component already has', 'Nothing to merge on update'],
+    ['file', 'The markup and its parts', 'Edit your copied component file', 'Merge your edits when you update it'],
+    ['command', 'The behaviour itself', 'Write your own markup on the same controller, or a new one', 'You own it'],
+  ]
+  const figure = `<figure class="doc-figure hb-ladder" aria-label="Where each kind of change goes">
+    <ol>${ladder.map(([i, what, where, cost], n) => `<li style="--n:${n}"><span class="hb-ladder-icon">${icon(i)}</span><span><b>${what}</b><small>${where}</small></span><em>${cost}</em></li>`).join('')}</ol>
+    <figcaption>Start at the top and go down only when you need to. Each step down gives you more control and asks a little more of you when uispace updates.</figcaption>
+  </figure>`
+  const variantCss = `/* A "brand" tone for the alert, in your stylesheet */
+[data-slot="alert"][data-variant="brand"] {
+  --alert-tone: oklch(0.62 0.19 300);
+}`
+  const variantTs: Partial<Record<Fw, string>> = {
+    react: `// components/uispace/alert.tsx: widen the prop, keep the rest
+export interface AlertProps {
+  variant?: AlertVariant | 'brand'
+  // …
+}`,
+    vue: `<!-- components/uispace/alert.vue -->
+<script setup lang="ts">
+const props = defineProps<{ variant?: AlertVariant | 'brand' }>()
+</script>`,
+    svelte: `<!-- components/uispace/alert.svelte -->
+<script lang="ts">
+  let { variant }: { variant?: AlertVariant | 'brand' } = $props()
+</script>`,
+    solid: `// components/uispace/alert.tsx
+export interface AlertProps {
+  variant?: AlertVariant | 'brand'
+  // …
+}`,
+    angular: `// components/uispace/alert.ts
+readonly variant = input<AlertVariant | 'brand'>()`,
+    web: `// components/uispace/alert.ts: the element reads any string from the attribute
+document.querySelector('us-alert')!.setAttribute('variant', 'brand')`,
+  }
+  const markup = `<div role="alert" data-slot="alert" data-variant={state.variant ?? 'default'}>
+  <span data-slot="alert-icon" aria-hidden="true">{props.icon}</span>
+  <div data-slot="alert-title">{props.title}</div>
++ <small data-slot="alert-meta">{props.meta}</small>   {/* a part of your own */}
+  <div data-slot="alert-description">{props.children}</div>
+</div>`
+  const own = `import { createToggleGroup } from '@uispace/core/toggle-group'
+
+// Same behaviour (roving focus, arrow keys, the springing pill), your markup.
+const group = createToggleGroup({ items, value: ['grid'], onValueChange: (e) => save(e.value) })
+group.mount(document.querySelector('#view-switch')!)
+group.subscribe(() => render(group.getState()))`
+  return page('hb-customization', `
+    ${head('Customization', 'Everything in uispace can be changed, and most changes need no fork: the look is CSS, the details are props, and the markup is a file in your project.')}
+    ${figure}
+    ${h2('sparkles', 'Add a variant', 'variant')}
+    ${p('Variants are a prop that becomes a <code>data-variant</code> attribute, so a new one is mostly CSS. Give it a look:')}
+    ${snippet(variantCss, 'app.css')}
+    ${p('Then let the prop accept it in your copy of the component. The controller passes the value through to <code>data-variant</code>, so nothing else changes:')}
+    ${fwSnippet(variantTs, { react: 'alert.tsx', vue: 'alert.vue', svelte: 'alert.svelte', solid: 'alert.tsx', angular: 'alert.ts', web: 'main.ts' })}
+    ${h2('file', 'Change the markup', 'markup')}
+    ${p('The component file is yours: wrap parts, reorder them, add elements of your own, add classes or ARIA attributes. Keep the <code>data-slot</code> names on the parts you keep, so the theme still styles them, and keep the <code>ref</code> on the root, so the controller can mount.')}
+    ${snippet(markup, 'alert.tsx')}
+    ${h2('history', 'Take updates', 'updates')}
+    ${p('Fixes to behaviour arrive with <code>pnpm update @uispace/core</code> and need nothing from you. A change to a component\'s markup arrives when you add it again with the CLI\'s <code>--overwrite</code> flag. Commit your edits first, overwrite, and let your diff show what changed, so you keep what you added.')}
+    ${snippet('git commit -am "My alert changes"\nnpx shadcn@latest add @uispace/alert --overwrite\ngit diff   # keep your lines, take the new ones', 'terminal')}
+    ${h2('command', 'Same behaviour, different markup', 'own-markup')}
+    ${p('When the markup you need is nothing like the component\'s, keep the controller and write your own markup on it. Controllers don\'t know about any framework: create one, mount it on your root element, render from its state.')}
+    ${snippet(own, 'view-switch.ts')}
+    ${callout('a11y', 'Keep what makes it accessible', 'Roles, <code>aria-*</code> attributes, <code>tabindex</code> and the labels in the markup are part of how a component works for keyboard and screen-reader users. Move them with the element when you restructure, and run axe on the result.')}
+    ${next([
+      ['Styling', '/styling/', 'palette', 'Parts, states and variables'],
+      ['Philosophy', '/philosophy/', 'compass', 'Why markup is copied and behaviour installed'],
+      ['CLI', '/cli/', 'terminal', 'Adding and updating components'],
+      ['TypeScript', '/typescript/', 'braces', 'Where the types come from'],
+    ])}
+  `)
+}
+
+// ================================================================ TypeScript
+
+export function typescript() {
+  const figure = `<figure class="doc-figure hb-types" aria-label="Where a component's types come from">
+    <div class="hb-type-col">
+      <span class="hb-type-head">${icon('command')}<code>@uispace/core/toggle-group</code></span>
+      <code class="hb-type">type ToggleOption</code>
+      <code class="hb-type">interface ToggleGroupState</code>
+      <code class="hb-type">function createToggleGroup(options)</code>
+    </div>
+    <span class="hb-type-arrow" aria-hidden="true">${icon('next')}</span>
+    <div class="hb-type-col yours">
+      <span class="hb-type-head">${icon('file')}<code>components/uispace/toggle-group.tsx</code></span>
+      <code class="hb-type">interface ToggleGroupProps {</code>
+      <code class="hb-type in">items: ToggleOption[]</code>
+      <code class="hb-type in">value?: string[]</code>
+      <code class="hb-type in">onValueChange?: (e: { value: string[] }) =&gt; void</code>
+      <code class="hb-type">}</code>
+    </div>
+    <span class="hb-type-arrow" aria-hidden="true">${icon('next')}</span>
+    <div class="hb-type-col">
+      <span class="hb-type-head">${icon('browse')}<code>your app</code></span>
+      <code class="hb-type">&lt;ToggleGroup items={…} /&gt;</code>
+      <code class="hb-type ok">${icon('check')}checked as you type</code>
+    </div>
+    <figcaption>The data types live in core, next to the behaviour that uses them. Your component file imports them and declares its props in your framework's own way, so your editor knows every prop, slot and event payload.</figcaption>
+  </figure>`
+  const props: Partial<Record<Fw, string>> = {
+    react: `import type { ComponentProps } from 'react'
+import { ToggleGroup, type ToggleGroupProps } from './components/uispace/toggle-group'
+import type { ToggleOption } from '@uispace/core/toggle-group'
+
+const ranges: ToggleOption[] = [{ value: '7d', label: '7 days' }, { value: '30d', label: '30 days' }]
+
+// Build on a component's props
+type RangePickerProps = Omit<ToggleGroupProps, 'items'> & { compact?: boolean }
+// …or read them off the component
+type Same = ComponentProps<typeof ToggleGroup>`,
+    vue: `<script setup lang="ts">
+import type { ToggleOption } from '@uispace/core/toggle-group'
+import ToggleGroup from './components/uispace/toggle-group.vue'
+
+const ranges: ToggleOption[] = [{ value: '7d', label: '7 days' }]
+// Props come from defineProps<{ items: ToggleOption[]; value?: string[] }> in the file,
+// and the event from defineEmits<{ valueChange: [event: { value: string[] }] }>
+</script>`,
+    svelte: `<script lang="ts">
+  import type { ComponentProps } from 'svelte'
+  import ToggleGroup from './components/uispace/toggle-group.svelte'
+  import type { ToggleOption } from '@uispace/core/toggle-group'
+
+  const ranges: ToggleOption[] = [{ value: '7d', label: '7 days' }]
+  type Props = ComponentProps<typeof ToggleGroup>
+</script>`,
+    solid: `import type { ComponentProps } from 'solid-js'
+import { ToggleGroup, type ToggleGroupProps } from './components/uispace/toggle-group'
+import type { ToggleOption } from '@uispace/core/toggle-group'
+
+const ranges: ToggleOption[] = [{ value: '7d', label: '7 days' }]
+type RangePickerProps = Omit<ToggleGroupProps, 'items'>`,
+    angular: `// Inputs and outputs are signals: input.required<ToggleOption[]>(), input<string[]>(),
+// output<{ value: string[] }>(), so templates are checked against them.
+import type { ToggleOption } from '@uispace/core/toggle-group'
+
+readonly ranges: ToggleOption[] = [{ value: '7d', label: '7 days' }]`,
+    web: `import { ToggleGroupElement, defineToggleGroup } from './components/uispace/toggle-group'
+import type { ToggleOption } from '@uispace/core/toggle-group'
+
+defineToggleGroup()
+const group = document.querySelector<ToggleGroupElement>('us-toggle-group')!
+group.items = [{ value: '7d', label: '7 days' }] satisfies ToggleOption[]
+group.addEventListener('valuechange', (e) => console.log((e as CustomEvent<{ value: string[] }>).detail.value))`,
+  }
+  const ctrl = `import { createNumberTicker, type NumberTickerState } from '@uispace/core/number-ticker'
+
+const ticker = createNumberTicker({ value: 0 })
+const state: NumberTickerState = ticker.getState()   // { chars, label, … }
+ticker.setValue(1280)                                // one typed setter per prop`
+  return page('hb-typescript', `
+    ${head('TypeScript', 'uispace is written in TypeScript, and every component file it gives you is typed for your framework: props, slots and event payloads, checked in strict mode.')}
+    ${figure}
+    ${h2('file', 'Your component file is typed', 'files')}
+    ${p('Each framework gets its own kind of file: <code>.tsx</code> for React and Solid, a Vue single-file component with <code>lang="ts"</code>, a Svelte component with <code>lang="ts"</code>, an Angular standalone component and a custom element class in <code>.ts</code>. Before a release every generated file is type-checked with <code>strict: true</code>, the way your app would see it.')}
+    ${h2('braces', 'Using the types', 'using')}
+    ${fwSnippet(props, { react: 'RangePicker.tsx', vue: 'RangePicker.vue', svelte: 'RangePicker.svelte', solid: 'RangePicker.tsx', angular: 'range-picker.ts', web: 'main.ts' })}
+    ${h2('events', 'Event payloads', 'events')}
+    ${p('An event\'s payload is always an object, never a bare value, so it can grow without breaking you: <code>{ value }</code> for changes, <code>{ id }</code> for selections, <code>{ duration }</code> for a finished timer. Each component page lists its events and their payload types in the API reference.')}
+    ${h2('command', 'Controller types', 'controllers')}
+    ${p('Each <code>@uispace/core/&lt;slug&gt;</code> module exports its controller and the types around it: the options it takes, the state it renders and the shapes of its data (<code>ToggleOption</code>, <code>AlertVariant</code>, <code>AgendaEvent</code>…). You need them when you build on a controller directly:')}
+    ${snippet(ctrl, 'ticker.ts')}
+    ${callout('info', 'No TypeScript?', 'The components work the same from JavaScript. Vue and Svelte files can drop <code>lang="ts"</code>, and the React, Solid and Web files can be renamed to <code>.jsx</code> or <code>.js</code> once the type annotations are removed. Nothing at runtime depends on them.')}
+    ${next([
+      ['Composition', '/composition/', 'puzzle', 'Slots, props and events together'],
+      ['Customization', '/customization/', 'wrench', 'Widening a prop, adding a part'],
+      ['Philosophy', '/philosophy/#controller', 'compass', 'The controller shape every component shares'],
+      ['Utilities', '/utilities/', 'utils', 'Typed reactive helpers'],
+    ])}
+  `)
+}
+
+// ================================================================ Dates and times
+
+export function datesAndTimes() {
+  const DATE = '2026-11-02'
+  const at = new Date(`${DATE}T14:30:00`)
+  const locales: [string, string][] = [['en-US', 'English (US)'], ['en-GB', 'English (UK)'], ['de-DE', 'German'], ['ja-JP', 'Japanese'], ['ms-MY', 'Malay']]
+  const figure = `<figure class="doc-figure hb-dates" aria-label="One value, shown in five locales">
+    <div class="hb-date-value">
+      <span class="hb-date-label">The value</span>
+      <code>"${DATE}"</code><small>a date</small>
+      <code>"${DATE}T14:30"</code><small>a date and a time</small>
+      <code>["2026-10-12", "2026-10-16"]</code><small>a range</small>
+    </div>
+    <span class="ph-marrow" aria-hidden="true">${icon('next')}</span>
+    <div class="hb-date-shown">
+      <span class="hb-date-label">What people see</span>
+      ${locales.map(([l, n]) => `<div class="hb-date-row"><span>${n}</span><b>${new Intl.DateTimeFormat(l, { dateStyle: 'medium' }).format(at)}</b><b>${new Intl.DateTimeFormat(l, { timeStyle: 'short' }).format(at)}</b></div>`).join('')}
+    </div>
+    <figcaption>Values are plain ISO strings in the local calendar, so they mean the same date everywhere and go straight into a form or a database. What people see follows their locale, or the <code>locale</code> you pass.</figcaption>
+  </figure>`
+  const picker = `import { DatePicker, DatePickerInput, DatePickerTrigger, DatePickerContent } from '@ui-sdk/react/date-picker'
+
+<DatePicker
+  mode="range"
+  defaultValue={['2026-10-12', '2026-10-16']}
+  min="2026-10-01"
+  unavailable={[{ weekday: [0, 6] }, '2026-10-20']}
+  locale="en-GB"
+  name="stay"
+>
+  <DatePickerInput aria-label="Check in" />
+  <DatePickerInput end aria-label="Check out" />
+  <DatePickerTrigger data-variant="ghost">…</DatePickerTrigger>
+  <DatePickerContent>{/* the calendar parts */}</DatePickerContent>
+</DatePicker>`
+  const ago: Partial<Record<Fw, string>> = {
+    react: `import { useTimeAgo, useNow } from '@uispace/react'
+
+const label = useTimeAgo(comment.createdAt)            // "3 minutes ago", kept true
+const now = useNow({ interval: 60_000, initial: serverNow })`,
+    vue: `import { useTimeAgo, useNow } from '@uispace/vue'
+
+const label = useTimeAgo(() => comment.createdAt)
+const now = useNow({ interval: 60_000, initial: serverNow })`,
+    svelte: `import { useTimeAgo, useNow } from '@uispace/svelte'
+
+const label = useTimeAgo(() => comment.createdAt)
+const now = useNow({ interval: 60_000, initial: serverNow })`,
+    solid: `import { useTimeAgo, useNow } from '@uispace/solid'
+
+const label = useTimeAgo(() => comment.createdAt)
+const now = useNow({ interval: 60_000, initial: serverNow })`,
+    angular: `import { injectTimeAgo, injectNow } from '@uispace/angular'
+
+readonly label = injectTimeAgo(() => this.comment().createdAt)
+readonly now = injectNow({ interval: 60_000 })`,
+    web: `import { createTimeAgo } from '@uispace/web'
+
+const label = createTimeAgo(comment.createdAt)
+label.subscribe((text) => (el.textContent = text))`,
+  }
+  return page('hb-dates-page', `
+    ${head('Dates and times', 'Calendars, pickers, clocks and relative times, all speaking one format: ISO strings in, ISO strings out, and the reader\'s own locale on screen.')}
+    ${figure}
+    ${h2('form', 'Pickers and inputs', 'pickers')}
+    ${p('<a href="/c/calendar/">Calendar</a>, <a href="/c/date-picker/">Date picker</a>, <a href="/c/date-input/">Date input</a> and <a href="/c/time-input/">Time input</a> are UI SDK primitives, styled by the theme. They share one set of rules:')}
+    ${table(['Prop', 'Takes'], [
+      ['<code>value</code> / <code>defaultValue</code>', '<code>"2026-11-02"</code>; with <code>granularity="minute"</code>, <code>"2026-11-02T14:30"</code>; in <code>mode="range"</code> a pair; in <code>mode="multiple"</code> a sorted list'],
+      ['<code>min</code>, <code>max</code>', 'ISO dates; anything outside can\'t be picked or focused, and typed dates outside are invalid'],
+      ['<code>unavailable</code>', 'a date, <code>{ from, to }</code>, <code>{ weekday: [0, 6] }</code> (0 is Sunday), <code>{ before }</code>, <code>{ after }</code>, a function, or a list of these'],
+      ['<code>locale</code>', 'the order, separators, month names and clock; the page\'s language when left out'],
+      ['<code>hourCycle</code>', '<code>12</code> or <code>24</code> on time inputs, to override the locale\'s clock'],
+      ['<code>name</code>', 'joins a <code>&lt;form&gt;</code>: the ISO value is what submits'],
+    ])}
+    ${snippet(picker, 'Booking.tsx')}
+    ${p('Digits are always 0 to 9 and the calendar is always the Gregorian one, so a value typed in Tokyo means the same day in Berlin.')}
+    ${h2('history', 'Showing time', 'showing')}
+    ${table(['Component', 'For', 'Takes'], [
+      ['<a href="/c/relative-time/">Relative time</a>', '"3 minutes ago" that stays true, re-rendering only when the words change', '<code>date</code> (a <code>Date</code>, timestamp or ISO string), <code>locale</code>'],
+      ['<a href="/c/mini-calendar/">Mini calendar</a>', 'a week strip for picking a day', '<code>value</code> (ISO date), <code>locale</code>, <code>valueChange</code>'],
+      ['<a href="/c/agenda/">Agenda</a>', 'a day of events on an hour grid, with a line for now', '<code>events</code>, <code>day</code>, <code>from</code>, <code>to</code>, <code>now</code>'],
+      ['<a href="/c/flip-clock/">Flip clock</a>', 'split-flap digits for the time or a countdown', '<code>to</code>: a timestamp to count down to, or nothing for the time now'],
+      ['<a href="/c/timer/">Timer</a>', 'a countdown with a ring', '<code>duration</code>, <code>complete</code>'],
+    ])}
+    ${h2('utils', 'In your own code', 'utilities')}
+    ${p('The same clock is available as utilities. <code>useTimeAgo</code> ticks every second near now and less often as the date gets older; <code>useNow</code> ticks at the interval you choose and takes an <code>initial</code> time, so the server and the browser render the same thing.')}
+    ${fwSnippet(ago, { react: 'Comment.tsx', vue: 'Comment.vue', svelte: 'Comment.svelte', solid: 'Comment.tsx', angular: 'comment.ts', web: 'main.ts' })}
+    ${callout('globe', 'Time zones', 'Picker values have no time zone: <code>"2026-11-02T14:30"</code> is half past two wherever the reader is. Store it with the zone it was meant in (or convert it to UTC on your server) when the difference matters, as it does for meetings, and keep plain dates (birthdays, check-in days) as they are.')}
+    ${next([
+      ['Forms', '/forms/', 'form', 'Pickers in a form, with validation'],
+      ['Server rendering', '/server-rendering/', 'server', 'Rendering times on the server'],
+      ['Utilities', '/utilities/', 'utils', 'useNow, useTimeAgo and the rest'],
+      ['Date picker', '/c/date-picker/', 'calendar', 'Every example, in your framework'],
+    ])}
+  `)
+}
+
+// ================================================================ Server rendering
+
+export function serverRendering() {
+  const steps: [IconName, string, string, string][] = [
+    ['server', 'On the server', 'The controller is created from your props and the template renders from its first state. No DOM, no window: just HTML.', 'server'],
+    ['browse', 'In the browser', 'The page shows that HTML at once. Your framework hydrates it and the same controller state renders again, so nothing jumps.', 'client'],
+    ['plug', 'After hydration', 'The adapter calls mount: listeners are bound, sizes measured, timers and observers started.', 'client'],
+    ['animated', 'From then on', 'State changes animate on springs. Maps, charts and canvases draw their first frame here.', 'client'],
+  ]
+  const figure = `<figure class="doc-figure hb-ssr" aria-label="What happens on the server and in the browser">
+    <ol class="hb-ssr-steps">${steps.map(([i, t, d, where]) => `<li class="${where}"><span class="hb-ssr-where">${where === 'server' ? 'Server' : 'Browser'}</span><span class="ph-step-icon">${icon(i)}</span><b>${t}</b><small>${d}</small></li>`).join('')}</ol>
+    <figcaption>Everything that needs a real page (pointer events, measuring, animation) waits for <code>mount</code>, which every adapter calls only in the browser. That is why the same component file works in Next.js, Nuxt, SvelteKit, SolidStart and Angular SSR.</figcaption>
+  </figure>`
+  const rows: string[][] = [
+    ['React', '<code>useEffect</code>; files start with <code>\'use client\'</code>', 'Next.js App Router, Remix, TanStack Start'],
+    ['Vue', '<code>onMounted</code>', 'Nuxt'],
+    ['Svelte', '<code>onMount</code>', 'SvelteKit'],
+    ['Solid', 'after the first render settles (<code>onSettled</code>)', 'SolidStart'],
+    ['Angular', '<code>afterNextRender</code>', 'Angular SSR, Analog'],
+    ['Web Components', 'when the element connects', 'client only: call <code>defineX()</code> in the browser'],
+  ]
+  const next_ = `// app/page.tsx: a server component can render uispace components directly.
+// Each component file carries 'use client', so Next.js sends its JavaScript to the browser.
+import { NumberTicker } from '@/components/uispace/number-ticker'
+
+export default async function Page() {
+  const { total } = await getStats()
+  return <NumberTicker value={total} />
+}`
+  return page('hb-ssr-page', `
+    ${head('Server rendering', 'uispace components render on the server like any other component in your framework, and come alive once the page reaches the browser.')}
+    ${figure}
+    ${h2('plug', 'Where each framework mounts', 'frameworks')}
+    ${table(['Framework', 'Mounts in', 'Works with'], rows.map((r, i) => [`${i < 5 ? '' : ''}${r[0]}`, r[1], r[2]]))}
+    ${p('React\'s files are marked <code>\'use client\'</code> because they use state and effects. A server component can still render them and pass them props, as here:')}
+    ${snippet(next_, 'app/page.tsx')}
+    ${h2('check', 'What renders on the server', 'what-renders')}
+    ${p('The full markup does: text, lists, labels, ARIA attributes and the parts the theme styles, so the first paint looks right and is readable before any JavaScript runs. What waits for the browser is what needs one: the position of a sliding pill (measured from the items), chart tooltips, map tiles and canvases, and anything animated.')}
+    ${h2('utils', 'Utilities are safe on the server', 'utilities')}
+    ${p('Every utility has an <code>initialState</code> it returns on the server and during hydration, and starts listening only when something subscribes in the browser: <code>useMediaQuery</code> reports <code>false</code>, <code>useElementSize</code> reports zero (or the <code>initial</code> size you pass), <code>useNow</code> reports the <code>initial</code> time you give it. Pass the values you know (the request\'s time, a cookie with the colour scheme) to keep server and browser in step.')}
+    ${callout('history', 'Times and the server\'s clock', '<a href="/c/relative-time/">Relative time</a> renders "3 minutes ago" from the server\'s clock, then corrects itself in the browser if they disagree. Give <code>useNow</code> an <code>initial</code> time from the request when you render times yourself, so the two agree from the start.')}
+    ${callout('scheme', 'Dark mode without a flash', 'The theme follows the system with CSS alone, so nothing flashes on load. If people pick a scheme, read it from a cookie on the server and set <code>data-us-scheme</code> on <code>&lt;html&gt;</code> there; <a href="/dark-mode/">Dark mode</a> has the snippet for each framework.')}
+    ${next([
+      ['Dark mode', '/dark-mode/', 'scheme', 'Schemes without a flash on load'],
+      ['Dates and times', '/dates-and-times/', 'calendar', 'Times that agree on server and browser'],
+      ['Installation', '/installation/', 'install', 'Set up uispace in your app'],
+      ['Philosophy', '/philosophy/#controller', 'compass', 'Why mount waits for the browser'],
+    ])}
+  `)
+}

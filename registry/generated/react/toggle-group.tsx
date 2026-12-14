@@ -29,7 +29,7 @@ export function ToggleGroup(props: ToggleGroupProps) {
   }, [controller])
 
   return (
-    <div role="group" data-slot="toggle-group" data-uv="" ref={root} data-multiple={state.multiple ? '' : undefined}>
+    <div role="group" data-slot="toggle-group" data-us="" ref={root} data-multiple={state.multiple ? '' : undefined}>
       <span data-slot="toggle-group-pill" aria-hidden="true"></span>
       {state.items.map((item) => (
         <button key={item.value} type="button" data-slot="toggle-group-item" data-value={item.value} aria-pressed={item.on ? 'true' : 'false'} tabIndex={item.tabindex} disabled={item.disabled} onClick={() => controller.toggle(item.value)}>{item.label}</button>
