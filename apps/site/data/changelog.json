@@ -3,6 +3,24 @@
   "date": "2026-12-15",
   "notes": [
    {
+    "text": "Lighter card pictures for the photo-heavy ones",
+    "kind": "improved",
+    "pro": false,
+    "commit": "15d84e6"
+   },
+   {
+    "text": "Site script: 4.0 MB down to 0.8 MB on first load",
+    "kind": "improved",
+    "pro": false,
+    "commit": "eebda29"
+   },
+   {
+    "text": "Refresh site data",
+    "kind": "improved",
+    "pro": false,
+    "commit": "198a2f1"
+   },
+   {
     "text": "Share pictures for the pages whose line changed",
     "kind": "improved",
     "pro": false,
