@@ -1,0 +1,110 @@
+// Generated from registry/prompt-input/prompt-input.spec.mjs: edit the spec, then run `pnpm generate`.
+// The prompt input as parts: a form that holds the text, files and model, and reports `send`, `stop` and the changes. Put a Textarea and a Submit inside, and the rest where you like.
+// <us-prompt-input-root>: set `value`, `placeholder`, `loading`, `models`, `model` as properties, listen for "send", "stop", "valuechange", "modelchange" (the event's detail); children fill the content.
+import { createPromptInput, type PromptModel } from '@uispace/core/prompt-input'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
+
+export class PromptInputRootElement extends HTMLElement {
+
+  #given?: Node[]
+  #controller = createPromptInput({
+    value: undefined,
+    placeholder: undefined,
+    loading: undefined,
+    models: undefined,
+    model: undefined,
+    onSend: (detail) => this.dispatchEvent(new CustomEvent('send', { detail })),
+    onStop: (detail) => this.dispatchEvent(new CustomEvent('stop', { detail })),
+    onValueChange: (detail) => this.dispatchEvent(new CustomEvent('valuechange', { detail })),
+    onModelChange: (detail) => this.dispatchEvent(new CustomEvent('modelchange', { detail })),
+  })
+  #unsubscribe?: () => void
+
+  /** Shared with the parts inside. */
+  get controller() { return this.#controller }
+
+  #value?: string
+  get value(): string | undefined { return this.#value }
+  set value(value: string | undefined) {
+    this.#value = value
+    this.#controller.setValue(value)
+  }
+
+  #placeholder?: string
+  get placeholder(): string | undefined { return this.#placeholder }
+  set placeholder(value: string | undefined) {
+    this.#placeholder = value
+    this.#controller.setPlaceholder(value)
+  }
+
+  #loading?: boolean
+  get loading(): boolean | undefined { return this.#loading }
+  set loading(value: boolean | undefined) {
+    this.#loading = value
+    this.#controller.setLoading(value)
+  }
+
+  #models?: PromptModel[]
+  get models(): PromptModel[] | undefined { return this.#models }
+  set models(value: PromptModel[] | undefined) {
+    this.#models = value
+    this.#controller.setModels(value)
+  }
+
+  #model?: string
+  get model(): string | undefined { return this.#model }
+  set model(value: string | undefined) {
+    this.#model = value
+    this.#controller.setModel(value)
+  }
+
+  connectedCallback() {
+    if (this.#unsubscribe) return
+
+    const controller = this.#controller
+    // Children the page put inside the element fill its slots.
+    const given = (this.#given ??= [...this.childNodes])
+    let state = controller.getState()
+    let root!: HTMLElement
+    const n0 = document.createElement('form')
+    n0.setAttribute('data-slot', "prompt-input")
+    root = n0
+    const n1 = document.createElement('span')
+    n1.style.display = 'contents'
+    const n1given = slotted(given, 'default')
+    const n1render = n1given.length ? () => n1given : undefined
+    const n1fallback = n1render ? undefined : (() => {
+
+      n1.append()
+      return () => {
+      }
+    })()
+    if (n1render) n1.append(...[n1render()].flat())
+    n0.append(n1)
+    const n2 = document.createElement('input')
+    n2.setAttribute('type', "file")
+    n2.setAttribute('multiple', "")
+    n2.setAttribute('data-slot', "prompt-input-file")
+    n2.setAttribute('tabindex', "-1")
+    n0.append(n2)
+    const update = () => {
+      state = controller.getState()
+      attr(n0, 'data-loading', state.loading ? '' : undefined)
+    }
+    update()
+    this.replaceChildren(n0)
+    this.#unsubscribe = controller.subscribe(update)
+    // Once the parts inside have connected and drawn themselves.
+    queueMicrotask(() => controller.mount(root))
+  }
+
+  disconnectedCallback() {
+    this.#unsubscribe?.()
+    this.#unsubscribe = undefined
+    this.#controller.destroy()
+  }
+}
+
+export function definePromptInputRoot(tag = 'us-prompt-input-root') {
+  if (!customElements.get(tag)) customElements.define(tag, PromptInputRootElement)
+}

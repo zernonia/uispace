@@ -5,7 +5,7 @@ import type { JSX } from '@solidjs/web'
 import { createSidebar, type SidebarGroup } from '@uispace/core/sidebar'
 
 export interface SidebarProps {
-  groups: SidebarGroup[]
+  groups?: SidebarGroup[]
   value?: string
   collapsed?: boolean
   onValueChange?: (event: { value: string }) => void

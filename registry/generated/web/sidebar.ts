@@ -8,7 +8,7 @@ export class SidebarElement extends HTMLElement {
 
   #given?: Node[]
   #controller = createSidebar({
-    groups: [] as SidebarGroup[],
+    groups: undefined,
     value: undefined,
     collapsed: undefined,
     onValueChange: (detail) => this.dispatchEvent(new CustomEvent('valuechange', { detail })),
@@ -16,9 +16,9 @@ export class SidebarElement extends HTMLElement {
   })
   #unsubscribe?: () => void
 
-  #groups: SidebarGroup[] = [] as SidebarGroup[]
-  get groups(): SidebarGroup[] { return this.#groups }
-  set groups(value: SidebarGroup[]) {
+  #groups?: SidebarGroup[]
+  get groups(): SidebarGroup[] | undefined { return this.#groups }
+  set groups(value: SidebarGroup[] | undefined) {
     this.#groups = value
     this.#controller.setGroups(value)
   }

@@ -1,0 +1,39 @@
+'use client'
+// Generated from registry/sidebar/sidebar.spec.mjs: edit the spec, then run `pnpm generate`.
+// The sidebar as parts: holds the current page, the open sub-menus and the collapse, and reports `valueChange` and `collapsedChange`. Write the groups and items out inside a Nav.
+import { useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from 'react'
+import { createSidebar, type SidebarGroup } from '@uispace/core/sidebar'
+import { SidebarContext } from './sidebar-context'
+
+export interface SidebarRootProps {
+  groups?: SidebarGroup[]
+  value?: string
+  collapsed?: boolean
+  onValueChange?: (event: { value: string }) => void
+  onCollapsedChange?: (event: { collapsed: boolean }) => void
+  children?: ReactNode
+}
+
+export function SidebarRoot(props: SidebarRootProps) {
+  const [controller] = useState(() => createSidebar({ groups: props.groups, value: props.value, collapsed: props.collapsed }))
+  const state = useSyncExternalStore(controller.subscribe, controller.getState, controller.getState)
+  const root = useRef<HTMLElementTagNameMap['aside']>(null)
+
+  // Latest handlers on every render, so callers can pass inline functions.
+  useEffect(() => {
+    controller.setOptions({ onValueChange: props.onValueChange, onCollapsedChange: props.onCollapsedChange })
+  })
+  useEffect(() => controller.setGroups(props.groups), [controller, props.groups])
+  useEffect(() => controller.setValue(props.value), [controller, props.value])
+  useEffect(() => controller.setCollapsed(props.collapsed), [controller, props.collapsed])
+  useEffect(() => {
+    controller.mount(root.current!)
+    return () => controller.destroy()
+  }, [controller])
+
+  return (
+    <SidebarContext.Provider value={{ controller, state }}>
+      <aside data-slot="sidebar" ref={root} data-collapsed={state.collapsed ? '' : undefined}>{props.children}</aside>
+    </SidebarContext.Provider>
+  )
+}

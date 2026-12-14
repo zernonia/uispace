@@ -1,0 +1,41 @@
+<script lang="ts">
+  // Generated from registry/sidebar/sidebar.spec.mjs: edit the spec, then run `pnpm generate`.
+  // The sidebar as parts: holds the current page, the open sub-menus and the collapse, and reports `valueChange` and `collapsedChange`. Write the groups and items out inside a Nav.
+  import { onMount, untrack, type Snippet } from 'svelte'
+  import { createSidebar, type SidebarGroup } from '@uispace/core/sidebar'
+  import { setSidebarContext } from './sidebar-context'
+
+  let { groups, value, collapsed, onvaluechange, oncollapsedchange, children }: {
+    groups?: SidebarGroup[]
+    value?: string
+    collapsed?: boolean
+    onvaluechange?: (event: { value: string }) => void
+    oncollapsedchange?: (event: { collapsed: boolean }) => void
+    children?: Snippet
+  } = $props()
+
+  const controller = createSidebar({
+    groups: untrack(() => groups),
+    value: untrack(() => value),
+    collapsed: untrack(() => collapsed),
+    onValueChange: (event) => onvaluechange?.(event),
+    onCollapsedChange: (event) => oncollapsedchange?.(event),
+  })
+  let view = $state.raw(controller.getState())
+  const unsubscribe = controller.subscribe(() => (view = controller.getState()))
+  let root: HTMLElement
+  setSidebarContext({ controller, get state() { return (view) } })
+
+  $effect(() => controller.setGroups(groups))
+  $effect(() => controller.setValue(value))
+  $effect(() => controller.setCollapsed(collapsed))
+  onMount(() => {
+    controller.mount(root)
+    return () => {
+      unsubscribe()
+      controller.destroy()
+    }
+  })
+</script>
+
+<aside data-slot="sidebar" bind:this={root} data-collapsed={view.collapsed ? '' : undefined}>{@render children?.()}</aside>

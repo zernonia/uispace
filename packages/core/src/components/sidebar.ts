@@ -1,5 +1,7 @@
 // Sidebar: an app's navigation in labelled groups, with nested items that unfold, an active
 // pill that glides to the current page, and a collapse button that shrinks it to icons.
+// Items come from `groups`, or (as parts) are written out: then `value` and `openIds` in the
+// state say which page is current and which sub-menus are open.
 import { animate } from 'animejs'
 import { store } from '../store'
 import { timing } from '../motion'
@@ -10,7 +12,7 @@ export interface SidebarRow { id: string; label: string; icon: string; badge: st
 
 const SPRING = /* @__PURE__ */ timing({ type: 'spring', stiffness: 420, damping: 34 })
 
-export function createSidebar(options: { groups: SidebarGroup[]; value?: string; collapsed?: boolean; onValueChange?: (e: { value: string }) => void; onCollapsedChange?: (e: { collapsed: boolean }) => void }) {
+export function createSidebar(options: { groups?: SidebarGroup[]; value?: string; collapsed?: boolean; onValueChange?: (e: { value: string }) => void; onCollapsedChange?: (e: { collapsed: boolean }) => void }) {
   let opts = options
   let groups = options.groups ?? []
   let value = options.value ?? groups[0]?.items[0]?.id ?? ''
@@ -24,6 +26,8 @@ export function createSidebar(options: { groups: SidebarGroup[]; value?: string;
   if (p) open.add(p)
   const build = () => ({
     collapsed,
+    value,
+    openIds: collapsed ? [] : [...open],
     toggleLabel: collapsed ? 'Expand sidebar' : 'Collapse sidebar',
     groups: groups.map((g) => ({
       id: g.id,
@@ -70,7 +74,7 @@ export function createSidebar(options: { groups: SidebarGroup[]; value?: string;
     setOptions(next: { onValueChange?: (e: { value: string }) => void; onCollapsedChange?: (e: { collapsed: boolean }) => void }) {
       opts = { ...opts, ...next }
     },
-    setGroups(next: SidebarGroup[]) {
+    setGroups(next: SidebarGroup[] | undefined) {
       groups = next ?? []
       update()
     },
@@ -99,6 +103,16 @@ export function createSidebar(options: { groups: SidebarGroup[]; value?: string;
       value = id
       update()
       opts.onValueChange?.({ value })
+    },
+    /** Opens or closes a sub-menu written as parts (expanding a collapsed sidebar first). */
+    expand(id: string) {
+      if (collapsed) {
+        collapsed = false
+        opts.onCollapsedChange?.({ collapsed })
+        open.add(id)
+      } else if (open.has(id)) open.delete(id)
+      else open.add(id)
+      update()
     },
     toggle() {
       collapsed = !collapsed

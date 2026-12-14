@@ -1,0 +1,49 @@
+// Generated from registry/sidebar/sidebar.spec.mjs: edit the spec, then run `pnpm generate`.
+// The sidebar as parts: holds the current page, the open sub-menus and the collapse, and reports `valueChange` and `collapsedChange`. Write the groups and items out inside a Nav.
+// Content: children of <us-sidebar-root>
+import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
+import { NgTemplateOutlet } from '@angular/common'
+import { createSidebar, type SidebarGroup } from '@uispace/core/sidebar'
+
+@Component({
+  selector: 'us-sidebar-root',
+  imports: [NgTemplateOutlet],
+  host: { style: 'display: contents' },
+  template: `
+    <aside data-slot="sidebar" [attr.data-collapsed]="state().collapsed ? '' : undefined">
+      <ng-content>
+
+      </ng-content>
+    </aside>
+  `,
+})
+export class SidebarRoot {
+  readonly groups = input<SidebarGroup[]>()
+  readonly value = input<string>()
+  readonly collapsed = input<boolean>()
+  readonly valueChange = output<{ value: string }>()
+  readonly collapsedChange = output<{ collapsed: boolean }>()
+
+  /** Shared with the parts inside. */
+  readonly controller = createSidebar({
+    groups: undefined,
+    value: undefined,
+    collapsed: undefined,
+    onValueChange: (event) => this.valueChange.emit(event),
+    onCollapsedChange: (event) => this.collapsedChange.emit(event),
+  })
+  readonly state = signal(this.controller.getState())
+
+  constructor() {
+    const unsubscribe = this.controller.subscribe(() => this.state.set(this.controller.getState()))
+    const host: HTMLElement = inject(ElementRef).nativeElement
+    effect(() => this.controller.setGroups(this.groups()))
+    effect(() => this.controller.setValue(this.value()))
+    effect(() => this.controller.setCollapsed(this.collapsed()))
+    afterNextRender(() => this.controller.mount(host.querySelector<HTMLElement>('[data-slot="sidebar"]')!))
+    inject(DestroyRef).onDestroy(() => {
+      unsubscribe()
+      this.controller.destroy()
+    })
+  }
+}

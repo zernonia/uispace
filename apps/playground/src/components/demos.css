@@ -138,3 +138,12 @@
 .scene-tiles{display:block;width:56rem;max-width:100%;padding:0;border:0;background:none;box-shadow:none}
 .scene-tiles :is([data-slot="tile-map"],[data-slot="route-map"],[data-slot="cluster-map"],[data-slot="geojson-map"],[data-slot="heatmap-map"]){width:100%}
 .scene-keys .scene-label{color:var(--ui-foreground);text-shadow:none;font-size:inherit}
+
+/* The sidebar parts demo's brand, written by hand in its Header. */
+.sidebar-parts-brand {
+  flex: 1;
+  padding-inline: 6px;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+  [data-collapsed] & { display: none; }
+}

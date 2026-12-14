@@ -1,0 +1,41 @@
+<script setup lang="ts">
+// Generated from registry/sidebar/sidebar.spec.mjs: edit the spec, then run `pnpm generate`.
+// The sidebar as parts: holds the current page, the open sub-menus and the collapse, and reports `valueChange` and `collapsedChange`. Write the groups and items out inside a Nav.
+import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
+import { createSidebar, type SidebarGroup } from '@uispace/core/sidebar'
+import { provideSidebarContext } from './sidebar-context'
+
+// Vue turns a missing boolean into false; undefined keeps the controller's default.
+const props = withDefaults(defineProps<{ groups?: SidebarGroup[]; value?: string; collapsed?: boolean }>(), { collapsed: undefined })
+const emit = defineEmits<{ valueChange: [event: { value: string }]; collapsedChange: [event: { collapsed: boolean }] }>()
+defineSlots<{ default?(props: {  }): unknown }>()
+
+const controller = createSidebar({
+  groups: props.groups,
+  value: props.value,
+  collapsed: props.collapsed,
+  onValueChange: (event) => emit('valueChange', event),
+  onCollapsedChange: (event) => emit('collapsedChange', event),
+})
+const state = shallowRef(controller.getState())
+const unsubscribe = controller.subscribe(() => (state.value = controller.getState()))
+const root = useTemplateRef<HTMLElement>('root')
+provideSidebarContext({ controller, state })
+
+watch(() => props.groups, (value) => controller.setGroups(value))
+watch(() => props.value, (value) => controller.setValue(value))
+watch(() => props.collapsed, (value) => controller.setCollapsed(value))
+onMounted(() => controller.mount(root.value!))
+onBeforeUnmount(() => {
+  unsubscribe()
+  controller.destroy()
+})
+</script>
+
+<template>
+  <aside data-slot="sidebar" ref="root" :data-collapsed="state.collapsed ? '' : undefined">
+    <slot>
+
+    </slot>
+  </aside>
+</template>

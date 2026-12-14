@@ -170,8 +170,7 @@ function react(spec) {
 // ${header(spec)}
 // ${spec.description}
 import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from 'react'
-${spec.controller.flush && !part ? "import { flushSync } from 'react-dom'\n" : ''}import { ${[...(part ? [] : [spec.controller.create]), ...types.map((t) => `type ${t}`)].join(', ')} } from '${spec.controller.from}'
-${spec.role ? `import { ${part ? `use${B}Context` : `${B}Context`} } from './${spec.base.slug}-context'\n` : ''}${usesOf(spec.template).map((c) => `import { ${c.name} } from './${c.slug}'`).join('\n')}
+${spec.controller.flush && !part ? "import { flushSync } from 'react-dom'\n" : ''}${part ? '' : `import { ${[spec.controller.create, ...types.map((t) => `type ${t}`)].join(', ')} } from '${spec.controller.from}'\n`}${spec.role ? `import { ${part ? `use${B}Context` : `${B}Context`} } from './${spec.base.slug}-context'\n` : ''}${usesOf(spec.template).map((c) => `import { ${c.name} } from './${c.slug}'`).join('\n')}
 
 export interface ${N}Props {
 ${[...spec.props, ...(spec.partProps ?? [])].map((p) => `  ${p.name}${opt(p)}: ${p.type}`).join('\n')}
@@ -396,8 +395,7 @@ function solid(spec) {
 // ${spec.description}
 import { createEffect, createSignal, ${spec.controller.flush ? 'flush, ' : ''}For, onSettled, Show } from 'solid-js'
 import type { JSX } from '@solidjs/web'
-import { ${[...(part ? [] : [spec.controller.create]), ...types.map((t) => `type ${t}`)].join(', ')} } from '${spec.controller.from}'
-${spec.role ? `import { ${part ? `use${B}Context` : `${B}Context`} } from './${spec.base.slug}-context'\n` : ''}${usesOf(spec.template).map((c) => `import { ${c.name} } from './${c.slug}'`).join('\n')}
+${part ? '' : `import { ${[spec.controller.create, ...types.map((t) => `type ${t}`)].join(', ')} } from '${spec.controller.from}'\n`}${spec.role ? `import { ${part ? `use${B}Context` : `${B}Context`} } from './${spec.base.slug}-context'\n` : ''}${usesOf(spec.template).map((c) => `import { ${c.name} } from './${c.slug}'`).join('\n')}
 
 export interface ${N}Props {
 ${[...spec.props, ...(spec.partProps ?? [])].map((p) => `  ${p.name}${opt(p)}: ${p.type}`).join('\n')}

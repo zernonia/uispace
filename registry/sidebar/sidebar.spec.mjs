@@ -1,4 +1,10 @@
-import { defineComponent, el, text, each, when } from '../spec.mjs'
+import { defineComponent, el, text, each, when, slot } from '../spec.mjs'
+
+// The pieces, shared by the ready-made template (items from `groups`) and the parts
+// (SidebarRoot, SidebarNav, SidebarGroup, SidebarItem, SidebarSub…) for writing them out.
+const ROOT = (children) => el('aside', { 'data-slot': 'sidebar', ref: 'root', ':data-collapsed': "state.collapsed ? '' : undefined" }, children)
+const TOGGLE = el('button', { type: 'button', 'data-slot': 'sidebar-toggle', ':aria-label': 'state.toggleLabel', ':aria-expanded': "state.collapsed ? 'false' : 'true'", '@click': 'controller.toggle()' })
+const NAV = (children) => el('nav', { 'data-slot': 'sidebar-nav', 'aria-label': 'Main' }, [el('span', { 'data-slot': 'sidebar-pill', 'aria-hidden': 'true' }), ...children])
 
 export default defineComponent({
   name: 'Sidebar',
@@ -6,7 +12,7 @@ export default defineComponent({
   description: 'App navigation in labelled groups, with nested items that unfold, an active pill that glides to the current page, and a collapse to icons.',
   controller: { create: 'createSidebar', from: '@uispace/core/sidebar', types: ['SidebarGroup'] },
   props: [
-    { name: 'groups', type: 'SidebarGroup[]', sync: 'setGroups' },
+    { name: 'groups', type: 'SidebarGroup[]', sync: 'setGroups', optional: true },
     // The current page's id.
     { name: 'value', type: 'string', sync: 'setValue', optional: true },
     // Icons only.
@@ -18,13 +24,12 @@ export default defineComponent({
   ],
   slots: [],
   mount: 'root',
-  template: el('aside', { 'data-slot': 'sidebar', ref: 'root', ':data-collapsed': "state.collapsed ? '' : undefined" }, [
+  template: ROOT([
     el('div', { 'data-slot': 'sidebar-head' }, [
       el('span', { 'data-slot': 'sidebar-brand' }, [el('i', { 'aria-hidden': 'true' }), el('b', {}, ['Northwind'])]),
-      el('button', { type: 'button', 'data-slot': 'sidebar-toggle', ':aria-label': 'state.toggleLabel', ':aria-expanded': "state.collapsed ? 'false' : 'true'", '@click': 'controller.toggle()' }),
+      TOGGLE,
     ]),
-    el('nav', { 'data-slot': 'sidebar-nav', 'aria-label': 'Main' }, [
-      el('span', { 'data-slot': 'sidebar-pill', 'aria-hidden': 'true' }),
+    NAV([
       each('group', 'state.groups', 'group.id', el('div', { 'data-slot': 'sidebar-group' }, [
         el('p', { 'data-slot': 'sidebar-label' }, [text('group.label')]),
         el('ul', {}, [
@@ -47,5 +52,61 @@ export default defineComponent({
       ])),
     ]),
   ]),
+  parts: {
+    description: 'The sidebar as parts: holds the current page, the open sub-menus and the collapse, and reports `valueChange` and `collapsedChange`. Write the groups and items out inside a Nav.',
+    example: [
+      { part: 'Header', children: [{ tag: 'b', children: ['Acme'] }, 'Trigger'] },
+      { part: 'Nav', children: [
+        { part: 'Group', attrs: { label: 'Workspace' }, children: [
+          { part: 'Item', attrs: { value: 'inbox', icon: '✉', badge: '4' }, text: 'Inbox' },
+          { part: 'Sub', attrs: { value: 'projects', label: 'Projects', icon: '▦' }, children: [
+            { part: 'SubItem', attrs: { value: 'roadmap' }, text: 'Roadmap' },
+            { part: 'SubItem', attrs: { value: 'launch' }, text: 'Launch' },
+          ] },
+        ] },
+      ] },
+    ],
+    root: ROOT([slot('default')]),
+    list: [
+      { name: 'Header', description: 'The top row: your brand, and usually the Trigger.', template: el('div', { 'data-slot': 'sidebar-head' }, [slot('default')]), slots: [{ name: 'default' }] },
+      { name: 'Trigger', description: 'Collapses the sidebar to icons, and back.', template: TOGGLE },
+      { name: 'Nav', description: 'The navigation; the pill glides to the current page inside it.', template: NAV([slot('default')]), slots: [{ name: 'default' }] },
+      {
+        name: 'Group', description: 'A labelled group of items.', props: [{ name: 'label', type: 'string' }],
+        template: el('div', { 'data-slot': 'sidebar-group' }, [el('p', { 'data-slot': 'sidebar-label' }, [text('props.label')]), el('ul', {}, [slot('default')])]),
+        slots: [{ name: 'default' }],
+      },
+      {
+        name: 'Item', description: 'A page: `value` names it, `icon` shows when collapsed, `badge` counts. Its children are the label.',
+        props: [{ name: 'value', type: 'string' }, { name: 'icon', type: 'string', optional: true }, { name: 'badge', type: 'string', optional: true }],
+        template: el('li', { 'data-slot': 'sidebar-item' }, [
+          el('button', { type: 'button', 'data-slot': 'sidebar-link', ':aria-current': "state.value === props.value ? 'page' : undefined", ':data-active': "state.value === props.value ? '' : undefined", '@click': 'controller.select(props.value)' }, [
+            el('span', { 'data-slot': 'sidebar-icon', 'aria-hidden': 'true' }, [text("props.icon ?? ''")]),
+            el('span', { 'data-slot': 'sidebar-text' }, [slot('default')]),
+            when('props.badge', el('span', { 'data-slot': 'sidebar-badge' }, [text("props.badge ?? ''")])),
+          ]),
+        ]),
+        slots: [{ name: 'default' }],
+      },
+      {
+        name: 'Sub', description: 'An item that unfolds to SubItems: `value` names it, `label` and `icon` show on its row.',
+        props: [{ name: 'value', type: 'string' }, { name: 'label', type: 'string' }, { name: 'icon', type: 'string', optional: true }],
+        template: el('li', { 'data-slot': 'sidebar-item', ':data-open': "state.openIds.includes(props.value) ? '' : undefined" }, [
+          el('button', { type: 'button', 'data-slot': 'sidebar-link', ':title': 'props.label', ':aria-expanded': "state.openIds.includes(props.value) ? 'true' : 'false'", '@click': 'controller.expand(props.value)' }, [
+            el('span', { 'data-slot': 'sidebar-icon', 'aria-hidden': 'true' }, [text("props.icon ?? ''")]),
+            el('span', { 'data-slot': 'sidebar-text' }, [text('props.label')]),
+            el('span', { 'data-slot': 'sidebar-caret', 'aria-hidden': 'true' }),
+          ]),
+          el('div', { 'data-slot': 'sidebar-sub', ':inert': '!state.openIds.includes(props.value)' }, [el('ul', {}, [slot('default')])]),
+        ]),
+        slots: [{ name: 'default' }],
+      },
+      {
+        name: 'SubItem', description: 'A page inside a Sub. Its children are the label.', props: [{ name: 'value', type: 'string' }],
+        template: el('li', {}, [el('button', { type: 'button', 'data-slot': 'sidebar-sublink', ':aria-current': "state.value === props.value ? 'page' : undefined", '@click': 'controller.select(props.value)' }, [slot('default')])]),
+        slots: [{ name: 'default' }],
+      },
+    ],
+  },
   demo: { imports: ['sidebarGroups'], props: { groups: 'sidebarGroups', value: "'inbox'" }, events: { valueChange: '`Opened ${e.value}`' } },
 })

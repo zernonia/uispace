@@ -1,0 +1,45 @@
+// Generated from registry/sidebar/sidebar.spec.mjs: edit the spec, then run `pnpm generate`.
+// The sidebar as parts: holds the current page, the open sub-menus and the collapse, and reports `valueChange` and `collapsedChange`. Write the groups and items out inside a Nav.
+import { createEffect, createSignal, onSettled } from 'solid-js'
+import type { JSX } from '@solidjs/web'
+import { createSidebar, type SidebarGroup } from '@uispace/core/sidebar'
+import { SidebarContext } from './sidebar-context'
+
+export interface SidebarRootProps {
+  groups?: SidebarGroup[]
+  value?: string
+  collapsed?: boolean
+  onValueChange?: (event: { value: string }) => void
+  onCollapsedChange?: (event: { collapsed: boolean }) => void
+  children?: JSX.Element
+}
+
+export function SidebarRoot(props: SidebarRootProps) {
+  const controller = createSidebar({
+    groups: props.groups,
+    value: props.value,
+    collapsed: props.collapsed,
+    onValueChange: (event) => props.onValueChange?.(event),
+    onCollapsedChange: (event) => props.onCollapsedChange?.(event),
+  })
+  const [state, setState] = createSignal(controller.getState())
+  const unsubscribe = controller.subscribe(() => setState(controller.getState()))
+  let root!: HTMLElementTagNameMap['aside']
+
+  createEffect(() => props.groups, (value) => controller.setGroups(value))
+  createEffect(() => props.value, (value) => controller.setValue(value))
+  createEffect(() => props.collapsed, (value) => controller.setCollapsed(value))
+  onSettled(() => {
+    controller.mount(root)
+    return () => {
+      unsubscribe()
+      controller.destroy()
+    }
+  })
+
+  return (
+    <SidebarContext value={{ controller, state }}>
+      <aside data-slot="sidebar" ref={root} data-collapsed={state().collapsed ? '' : undefined}>{props.children}</aside>
+    </SidebarContext>
+  )
+}

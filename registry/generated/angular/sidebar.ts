@@ -54,14 +54,14 @@ import { createSidebar, type SidebarGroup } from '@uispace/core/sidebar'
   `,
 })
 export class Sidebar {
-  readonly groups = input.required<SidebarGroup[]>()
+  readonly groups = input<SidebarGroup[]>()
   readonly value = input<string>()
   readonly collapsed = input<boolean>()
   readonly valueChange = output<{ value: string }>()
   readonly collapsedChange = output<{ collapsed: boolean }>()
 
   protected readonly controller = createSidebar({
-    groups: [] as SidebarGroup[],
+    groups: undefined,
     value: undefined,
     collapsed: undefined,
     onValueChange: (event) => this.valueChange.emit(event),

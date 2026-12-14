@@ -226,5 +226,143 @@
       "file-upload-list.ts",
       "file-upload-parts.ts"
     ]
+  },
+  "prompt-input": {
+    "react": [
+      "prompt-input-context.ts",
+      "prompt-input-root.tsx",
+      "prompt-input-attachments.tsx",
+      "prompt-input-textarea.tsx",
+      "prompt-input-toolbar.tsx",
+      "prompt-input-attach.tsx",
+      "prompt-input-model-select.tsx",
+      "prompt-input-submit.tsx",
+      "prompt-input-parts.ts"
+    ],
+    "vue": [
+      "prompt-input-context.ts",
+      "prompt-input-root.vue",
+      "prompt-input-attachments.vue",
+      "prompt-input-textarea.vue",
+      "prompt-input-toolbar.vue",
+      "prompt-input-attach.vue",
+      "prompt-input-model-select.vue",
+      "prompt-input-submit.vue",
+      "prompt-input-parts.ts"
+    ],
+    "svelte": [
+      "prompt-input-context.ts",
+      "prompt-input-root.svelte",
+      "prompt-input-attachments.svelte",
+      "prompt-input-textarea.svelte",
+      "prompt-input-toolbar.svelte",
+      "prompt-input-attach.svelte",
+      "prompt-input-model-select.svelte",
+      "prompt-input-submit.svelte",
+      "prompt-input-parts.ts"
+    ],
+    "solid": [
+      "prompt-input-context.ts",
+      "prompt-input-root.tsx",
+      "prompt-input-attachments.tsx",
+      "prompt-input-textarea.tsx",
+      "prompt-input-toolbar.tsx",
+      "prompt-input-attach.tsx",
+      "prompt-input-model-select.tsx",
+      "prompt-input-submit.tsx",
+      "prompt-input-parts.ts"
+    ],
+    "angular": [
+      "prompt-input-root.ts",
+      "prompt-input-attachments.ts",
+      "prompt-input-textarea.ts",
+      "prompt-input-toolbar.ts",
+      "prompt-input-attach.ts",
+      "prompt-input-model-select.ts",
+      "prompt-input-submit.ts",
+      "prompt-input-parts.ts"
+    ],
+    "web": [
+      "prompt-input-root.ts",
+      "prompt-input-attachments.ts",
+      "prompt-input-textarea.ts",
+      "prompt-input-toolbar.ts",
+      "prompt-input-attach.ts",
+      "prompt-input-model-select.ts",
+      "prompt-input-submit.ts",
+      "prompt-input-parts.ts"
+    ]
+  },
+  "sidebar": {
+    "react": [
+      "sidebar-context.ts",
+      "sidebar-root.tsx",
+      "sidebar-header.tsx",
+      "sidebar-trigger.tsx",
+      "sidebar-nav.tsx",
+      "sidebar-group.tsx",
+      "sidebar-item.tsx",
+      "sidebar-sub.tsx",
+      "sidebar-sub-item.tsx",
+      "sidebar-parts.ts"
+    ],
+    "vue": [
+      "sidebar-context.ts",
+      "sidebar-root.vue",
+      "sidebar-header.vue",
+      "sidebar-trigger.vue",
+      "sidebar-nav.vue",
+      "sidebar-group.vue",
+      "sidebar-item.vue",
+      "sidebar-sub.vue",
+      "sidebar-sub-item.vue",
+      "sidebar-parts.ts"
+    ],
+    "svelte": [
+      "sidebar-context.ts",
+      "sidebar-root.svelte",
+      "sidebar-header.svelte",
+      "sidebar-trigger.svelte",
+      "sidebar-nav.svelte",
+      "sidebar-group.svelte",
+      "sidebar-item.svelte",
+      "sidebar-sub.svelte",
+      "sidebar-sub-item.svelte",
+      "sidebar-parts.ts"
+    ],
+    "solid": [
+      "sidebar-context.ts",
+      "sidebar-root.tsx",
+      "sidebar-header.tsx",
+      "sidebar-trigger.tsx",
+      "sidebar-nav.tsx",
+      "sidebar-group.tsx",
+      "sidebar-item.tsx",
+      "sidebar-sub.tsx",
+      "sidebar-sub-item.tsx",
+      "sidebar-parts.ts"
+    ],
+    "angular": [
+      "sidebar-root.ts",
+      "sidebar-header.ts",
+      "sidebar-trigger.ts",
+      "sidebar-nav.ts",
+      "sidebar-group.ts",
+      "sidebar-item.ts",
+      "sidebar-sub.ts",
+      "sidebar-sub-item.ts",
+      "sidebar-parts.ts"
+    ],
+    "web": [
+      "sidebar-root.ts",
+      "sidebar-header.ts",
+      "sidebar-trigger.ts",
+      "sidebar-nav.ts",
+      "sidebar-group.ts",
+      "sidebar-item.ts",
+      "sidebar-sub.ts",
+      "sidebar-sub-item.ts",
+      "sidebar-parts.ts"
+    ]
   }
 }

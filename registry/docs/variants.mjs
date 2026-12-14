@@ -192,6 +192,34 @@ export default {
       parts: [{ part: 'Dropzone', children: [{ part: 'Trigger', text: 'Choose files' }] }, 'List'],
     }),
   ],
+  'prompt-input': [
+    v('parts', 'Your own layout', 'Built from parts: the model picker sits above the message, and attach and send share the row below it.', {
+      parts: [{ part: 'Toolbar', children: ['ModelSelect'] }, 'Attachments', 'Textarea', { part: 'Toolbar', children: ['Attach', 'Submit'] }],
+      state: { loading: null },
+      props: { loading: null },
+    }),
+  ],
+  sidebar: [
+    v('parts', 'Your own layout', 'Built from parts: the groups and pages are written out, with a badge and a Projects item that unfolds; the current page is `value`.', {
+      parts: [
+        { part: 'Header', children: [{ tag: 'span', class: 'sidebar-parts-brand', children: ['Acme'] }, 'Trigger'] },
+        { part: 'Nav', children: [
+          { part: 'Group', attrs: { label: 'Workspace' }, children: [
+            { part: 'Item', attrs: { value: 'inbox', icon: '✉', badge: '4' }, text: 'Inbox' },
+            { part: 'Item', attrs: { value: 'calendar', icon: '◷' }, text: 'Calendar' },
+            { part: 'Sub', attrs: { value: 'projects', label: 'Projects', icon: '▦' }, children: [
+              { part: 'SubItem', attrs: { value: 'roadmap' }, text: 'Roadmap' },
+              { part: 'SubItem', attrs: { value: 'launch' }, text: 'Launch' },
+            ] },
+          ] },
+          { part: 'Group', attrs: { label: 'Account' }, children: [
+            { part: 'Item', attrs: { value: 'settings', icon: '⚙' }, text: 'Settings' },
+          ] },
+        ] },
+      ],
+      props: { groups: null, value: "'inbox'" },
+    }),
+  ],
   'emoji-picker': [
     v('recent', 'With recent picks', '`recent` puts emoji first; each pick joins them.', { props: { recent: "['🎉', '🚀', '👍', '❤️', '😂']" } }),
     v('wide', 'Ten per row', '`columns` of 10, with its own `placeholder`.', { props: { columns: '10', placeholder: "'Find a reaction…'" } }),

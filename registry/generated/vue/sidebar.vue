@@ -5,7 +5,7 @@ import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'v
 import { createSidebar, type SidebarGroup } from '@uispace/core/sidebar'
 
 // Vue turns a missing boolean into false; undefined keeps the controller's default.
-const props = withDefaults(defineProps<{ groups: SidebarGroup[]; value?: string; collapsed?: boolean }>(), { collapsed: undefined })
+const props = withDefaults(defineProps<{ groups?: SidebarGroup[]; value?: string; collapsed?: boolean }>(), { collapsed: undefined })
 const emit = defineEmits<{ valueChange: [event: { value: string }]; collapsedChange: [event: { collapsed: boolean }] }>()
 
 const controller = createSidebar({

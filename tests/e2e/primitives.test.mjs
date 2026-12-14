@@ -23,6 +23,10 @@ import.meta.glob([
   '../../packages/theme/src/controls.css',
   '../../packages/core/src/components/file-upload.ts',
   '../../registry/file-upload/file-upload.spec.mjs',
+  '../../packages/core/src/components/prompt-input.ts',
+  '../../registry/prompt-input/prompt-input.spec.mjs',
+  '../../packages/core/src/components/sidebar.ts',
+  '../../registry/sidebar/sidebar.spec.mjs',
 ])
 
 let b
@@ -196,6 +200,64 @@ for (const fw of FRAMEWORKS) {
     await tap(`${C}-remove]`)
     await wait(300)
     assert.equal(await count(`${C}-file]`), 0, 'remove takes it off')
+    assert.deepEqual(b.errors, [])
+  })
+}
+
+for (const fw of FRAMEWORKS) {
+  test(`${fw}: prompt input as parts`, async () => {
+    b.errors.length = 0
+    await b.page.setViewport({ width: 1200, height: 900 })
+    const { p, visit, tap, attr } = kit(fw)
+    await visit('prompt-input--parts')
+    const C = '[id="prompt-input--parts"] [data-slot=prompt-input'
+    const tops = await p.$eval(`${C}]`, (f) => ['model', 'field', 'send'].map((s) => f.querySelector(`[data-slot=prompt-input-${s}]`).getBoundingClientRect().top))
+    assert.ok(tops[0] < tops[1] && tops[1] < tops[2], `model above the message, send below (${tops})`)
+    assert.equal(await attr(`${C}-send]`, 'disabled'), '', 'nothing to send yet')
+    // Pick another model, then write and press Enter.
+    const second = await p.$eval(`${C}-model] option:nth-child(2)`, (o) => o.value)
+    await p.select(`${C}-model]`, second)
+    await tap(`${C}-field]`)
+    await p.keyboard.type('Plan a launch')
+    await wait(150)
+    assert.equal(await attr(`${C}-send]`, 'disabled'), null, 'text enables Send')
+    await p.keyboard.press('Enter')
+    await wait(300)
+    assert.match(await p.$eval('#log', (e) => e.textContent), new RegExp(`Sent “Plan a launch” to ${second}`), 'Enter sends with the chosen model')
+    assert.equal(await p.$eval(`${C}-field]`, (e) => e.value), '', 'the field clears')
+    assert.deepEqual(b.errors, [])
+  })
+}
+
+for (const fw of FRAMEWORKS) {
+  test(`${fw}: sidebar as parts`, async () => {
+    b.errors.length = 0
+    await b.page.setViewport({ width: 1200, height: 900 })
+    const { p, visit, tap, count, attr } = kit(fw)
+    await visit('sidebar--parts')
+    const C = '[id="sidebar--parts"] [data-slot=sidebar'
+    const current = () => p.$$eval(`${C}-link][aria-current], ${C}-sublink][aria-current]`, (l) => l.map((e) => (e.querySelector('[data-slot=sidebar-text]') ?? e).textContent.trim()))
+    assert.deepEqual(await current(), ['Inbox'], '`value` marks Inbox')
+    assert.equal(await count(`${C}-label]`), 2, 'two written groups')
+    // A click moves the current page and reports it.
+    await tap(`${C}-link]`, 1)
+    assert.deepEqual(await current(), ['Calendar'])
+    assert.match(await p.$eval('#log', (e) => e.textContent), /Opened calendar/)
+    // Projects unfolds to its SubItems, which are reachable only while open.
+    assert.equal(await p.$eval(`${C}-sub]`, (e) => e.inert), true, 'closed sub-menus are inert')
+    await tap(`${C}-link][aria-expanded]`)
+    await wait(350)
+    assert.equal(await attr(`${C}-link][aria-expanded]`, 'aria-expanded'), 'true')
+    assert.equal(await p.$eval(`${C}-sub]`, (e) => e.inert), false)
+    await tap(`${C}-sublink]`, 1)
+    assert.deepEqual(await current(), ['Launch'])
+    // The pill sits on the current page.
+    await wait(500)
+    const [pill, link] = await p.$eval(`${C}]`, (root) => [root.querySelector('[data-slot=sidebar-pill]'), root.querySelector('[data-slot=sidebar-sublink][aria-current]')].map((e) => Math.round(e.getBoundingClientRect().top)))
+    assert.ok(Math.abs(pill - link) <= 1, `the pill follows (${pill} vs ${link})`)
+    // The Trigger collapses it to icons.
+    await tap(`${C}-toggle]`)
+    assert.equal(await attr(`${C}]`, 'data-collapsed'), '', 'collapsed')
     assert.deepEqual(b.errors, [])
   })
 }

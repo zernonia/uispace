@@ -5,7 +5,7 @@
   import { createSidebar, type SidebarGroup } from '@uispace/core/sidebar'
 
   let { groups, value, collapsed, onvaluechange, oncollapsedchange }: {
-    groups: SidebarGroup[]
+    groups?: SidebarGroup[]
     value?: string
     collapsed?: boolean
     onvaluechange?: (event: { value: string }) => void

@@ -5,7 +5,7 @@ import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
 import { createSidebar, type SidebarGroup } from '@uispace/core/sidebar'
 
 export interface SidebarProps {
-  groups: SidebarGroup[]
+  groups?: SidebarGroup[]
   value?: string
   collapsed?: boolean
   onValueChange?: (event: { value: string }) => void

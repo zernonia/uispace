@@ -285,12 +285,13 @@ function partsDocs(spec) {
   const ev = spec.events[0]
   const kebabPart = (p) => `${slug}-${kebab(p)}`
   const layout = spec.parts.example ?? spec.parts.list.map((p) => p.name)
-  const walk = (n) => (typeof n === 'string' ? (spec.parts.list.some((p) => p.name === n) ? [n] : []) : [n.part, ...(n.children ?? []).flatMap(walk)])
+  const walk = (n) => (typeof n === 'string' ? (spec.parts.list.some((p) => p.name === n) ? [n] : []) : [...(n.part ? [n.part] : []), ...(n.children ?? []).flatMap(walk)])
   const names = ['Root', ...new Set(layout.flatMap(walk))]
   const tagOf = (fw, p) => (fw === 'angular' || fw === 'web' ? `us-${kebabPart(p)}` : `${N}${p}`)
   const node = (fw, n) => {
     const close = fw === 'angular' || fw === 'web'
     if (typeof n === 'string' && !spec.parts.list.some((p) => p.name === n)) return n
+    if (n.tag) return `<${n.tag}${n.class ? ` ${fw === 'react' ? 'className' : 'class'}="${n.class}"` : ''}>${n.children.map((c) => node(fw, c)).join('')}</${n.tag}>`
     if (typeof n === 'string') return close ? `<${tagOf(fw, n)}></${tagOf(fw, n)}>` : `<${tagOf(fw, n)} />`
     const t = tagOf(fw, n.part)
     if (!n.children && !n.text) return close ? `<${t}${partAttrs(fw, n.attrs)}></${t}>` : `<${t}${partAttrs(fw, n.attrs)} />`
