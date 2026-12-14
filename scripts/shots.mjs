@@ -121,6 +121,18 @@ const page = await browser.newPage()
 await page.setViewport({ width: W, height: H, deviceScaleFactor: 1 })
 await mkdir(OUT, { recursive: true })
 
+// A card's picture is a thumbnail: one heavy with photographs is taken again at a lower quality
+// until it is a reasonable weight (photos hide it; flat interface colours never get this far).
+const HEAVY = 90_000
+async function save(path, quality, options) {
+  let shot
+  for (const q of [quality, 62, 46, 34]) {
+    shot = await page.screenshot({ type: 'webp', quality: q, ...options })
+    if (shot.length <= HEAVY) break
+  }
+  await writeFile(path, shot)
+}
+
 /** A component's picture: its demo at its own size, cropped round what it draws. */
 async function picture(e, scheme) {
   const open = OPEN[e.slug]
@@ -222,7 +234,7 @@ async function picture(e, scheme) {
   // Room for shadows and focus rings.
   const pad = 20
   const clip = { x: Math.max(0, Math.floor(box.x - pad)), y: Math.max(0, Math.floor(box.y - pad)), width: Math.ceil(Math.min(W, box.w + pad * 2)), height: Math.ceil(box.h + pad * 2) }
-  await page.screenshot({ path: join(OUT, `${e.slug}-${scheme}.webp`), type: 'webp', quality: 86, clip, omitBackground: true, captureBeyondViewport: true })
+  await save(join(OUT, `${e.slug}-${scheme}.webp`), 86, { clip, omitBackground: true, captureBeyondViewport: true })
   sizes[e.slug] = [clip.width, clip.height]
   if (open) {
     // What opened may have been put outside the shot: start the next one on a clean page.
@@ -339,7 +351,7 @@ for (const scheme of heightsOnly ? ['light'] : SCHEMES) {
       const y = Math.min(H - h, box.h + pad * 2 > h ? Math.max(0, box.y - pad) : Math.max(0, box.y + box.h / 2 - h / 2))
       clip = { x, y, width: w, height: h, scale: W / w }
     }
-    await page.screenshot({ path: join(OUT, `${e.slug}-${scheme}.webp`), type: 'webp', quality: 82, clip })
+    await save(join(OUT, `${e.slug}-${scheme}.webp`), 82, { clip })
     process.stdout.write(`${e.slug}-${scheme} `)
   }
 }
