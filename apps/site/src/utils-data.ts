@@ -39,7 +39,7 @@ export interface Util {
   notes?: string[]
 }
 
-export const GROUPS = ['Input and keys', 'Layout and viewport', 'Motion', 'Browser and state'] as const
+export const GROUPS = ['Input and keys', 'Layout', 'Motion', 'Browser and state'] as const
 
 export const UTILS: Util[] = [
   // ---------------------------------------------------------------- Input and keys
@@ -121,7 +121,7 @@ export const UTILS: Util[] = [
 
   // ---------------------------------------------------------------- Layout and viewport
   {
-    group: 'Layout and viewport', name: 'ElementSize', slug: 'element-size', demo: 'size',
+    group: 'Layout', name: 'ElementSize', slug: 'element-size', demo: 'size',
     what: 'An element\'s width and height, from a ResizeObserver', returns: '<code>{ width, height }</code>',
     lede: 'An element\'s width and height, kept current with a ResizeObserver. Use it for container-sized layouts, charts that redraw to fit, or anything CSS container queries cannot reach.',
     sig: "createElementSize(target: Element, options?: { box?: 'content-box' | 'border-box'; initial?: ElementSize }): Source<ElementSize>",
@@ -136,7 +136,7 @@ export const UTILS: Util[] = [
     use: { v: 'size', target: 'box', args: 'TARGET', lines: ['{Math.round($.width)} × {Math.round($.height)}', '{$.width < 480 ? \'Compact\' : \'Full\'}'] },
   },
   {
-    group: 'Layout and viewport', name: 'Intersection', slug: 'intersection', demo: 'intersection',
+    group: 'Layout', name: 'Intersection', slug: 'intersection', demo: 'intersection',
     what: 'Whether an element is on screen, and how much', returns: '<code>{ visible, ratio }</code>',
     lede: 'Whether an element is on screen, and how much of it shows, from an IntersectionObserver. With <code>once</code> it stops watching after the first sighting, for reveal-on-scroll.',
     sig: 'createIntersection(target: Element, options?: IntersectionOptions): Source<IntersectionState>',
@@ -156,7 +156,7 @@ export const UTILS: Util[] = [
     use: { v: 'seen', target: 'card', args: "TARGET, { threshold: [0, 0.5, 1] }", lines: ["{$.visible ? 'On screen' : 'Off screen'} · {Math.round($.ratio * 100)}%"] },
   },
   {
-    group: 'Layout and viewport', name: 'Scroll', slug: 'scroll', demo: 'scroll',
+    group: 'Layout', name: 'Scroll', slug: 'scroll', demo: 'scroll',
     what: 'Position, direction, edges and progress of a scroll', returns: '<code>{ x, y, directionY, arrived, scrolling, progress }</code>',
     lede: 'Where a scroll is: position, which way it last moved, whether it has reached an edge, whether it is still moving, and how far down it is. Of the window, or of any scrolling element.',
     sig: 'createScroll(target?: Element | Window, options?: { offset?: number; idle?: number }): Source<ScrollState>',
@@ -177,7 +177,7 @@ export const UTILS: Util[] = [
     use: { v: 'scroll', target: 'list', args: 'TARGET', lines: ['{Math.round($.progress * 100)}% · {$.directionY ?? \'still\'}', "{$.arrived.bottom ? 'You reached the end' : ''}"] },
   },
   {
-    group: 'Layout and viewport', name: 'MediaQuery', slug: 'media-query', demo: 'mediaquery',
+    group: 'Layout', name: 'MediaQuery', slug: 'media-query', demo: 'mediaquery',
     what: 'Whether a media query matches', returns: '<code>boolean</code>',
     lede: 'Whether a media query matches, and kept current as it changes: a width, <code>(hover: hover)</code>, <code>(prefers-color-scheme: dark)</code>, anything <code>matchMedia</code> takes.',
     sig: 'createMediaQuery(query: string, options?: { initial?: boolean }): Source<boolean>',
@@ -191,7 +191,7 @@ export const UTILS: Util[] = [
     use: { v: 'canHover', args: "'(hover: hover)'", lines: ["{$ ? 'Hover for a preview' : 'Tap for a preview'}"] },
   },
   {
-    group: 'Layout and viewport', name: 'Breakpoints', slug: 'breakpoints', demo: 'breakpoints',
+    group: 'Layout', name: 'Breakpoints', slug: 'breakpoints', demo: 'breakpoints',
     what: 'Which breakpoints the viewport has reached', returns: '<code>{ current, up }</code>',
     lede: 'Which breakpoints the viewport has reached. Tailwind\'s by default (sm 640, md 768, lg 1024, xl 1280, 2xl 1536), or your own names and widths.',
     sig: 'createBreakpoints<K>(points?: Record<K, number>): Source<BreakpointsState<K>>',

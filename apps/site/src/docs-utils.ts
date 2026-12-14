@@ -205,7 +205,7 @@ export function utilPage(slug: string) {
   </div>`
 }
 
-const GROUP_ICON: Record<string, IconName> = { 'Input and keys': 'keyboard', 'Layout and viewport': 'ruler', Motion: 'animated', 'Browser and state': 'attrs' }
+const GROUP_ICON: Record<string, IconName> = { 'Input and keys': 'keyboard', 'Layout': 'ruler', Motion: 'animated', 'Browser and state': 'attrs' }
 
 /** The sidebar's utilities: a collapsible per group (open on the current one's group). */
 export const sidebarUtils = (current: string) => GROUPS.map((g) => {
