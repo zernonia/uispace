@@ -1,0 +1,133 @@
+// What search engines and answer engines read in a page's head, written at build time
+// (vite.config.ts): the address and share picture (Open Graph, X), a Markdown twin where the page
+// has one, and JSON-LD that says what the page is: the site and its source on the home page, a
+// breadcrumb everywhere else, an article per component and docs page, its FAQ as question and
+// answer pairs, and a list of its components on a browse page.
+import { kindOf, type Doc, type Entry } from './catalog'
+import type { Route } from './render'
+
+export interface SeoPage {
+  /** The share picture's file name in /og (scripts/og.mjs draws one per page). */
+  id: string
+  path: string
+  title: string
+  description: string
+  /** The page's own name, without the site's. */
+  label: string
+  /** What kind of page it is, for the share picture's chip. */
+  kind: string
+  /** A component page's slug. */
+  slug?: string
+}
+
+const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;')
+/** Markdown to plain text, for an answer a machine reads. */
+const plain = (s: string) => s.replace(/`([^`]+)`/g, '$1').replace(/\[([^\]]+)\]\([^)]+\)/g, '$1').replace(/\*\*([^*]+)\*\*/g, '$1').replace(/\s+/g, ' ').trim()
+
+/** The page as the share picture and the head need it; nothing for pages that stay out of search. */
+export function seoPage(catalog: Entry[], route: Route, path: string, m: { title: string; description: string }): SeoPage | null {
+  const label = m.title.replace(/ \| uispace$/, '')
+  const base = { path, title: m.title, description: m.description }
+  if (route.page === 'preview' || route.page === 'missing') return null
+  if (route.page === 'detail') {
+    const e = catalog.find((c) => c.slug === route.slug)
+    return e ? { ...base, id: e.slug, label: e.title, kind: kindOf(e.kind).label, slug: e.slug } : null
+  }
+  if (route.page === 'browse') return route.kind ? { ...base, id: `browse-${route.kind}`, label: kindOf(route.kind).label, kind: `${catalog.filter((c) => c.kind === route.kind).length} to copy` } : { ...base, id: 'home', label: 'Every component, every framework', kind: 'Open source, MIT' }
+  if (route.page === 'util') return { ...base, id: `util-${route.slug}`, label: label.replace(/ ·.*$/, ''), kind: 'Utility' }
+  return { ...base, id: `page-${route.page}`, label, kind: 'Docs' }
+}
+
+const AUTHOR = { '@type': 'Person', name: 'zernonia', url: 'https://github.com/zernonia' }
+
+export function seoHead(opts: { site: string; repo: string; page: SeoPage; route: Route; catalog: Entry[]; doc?: Doc; image: string | null; modified?: string; markdown?: boolean }): string {
+  const { site, repo, page, route, catalog, doc, image, modified } = opts
+  const url = `${site}${page.path}`
+  const id = (hash: string) => `${site}/#${hash}`
+  const img = image ? `${site}${image}` : null
+  const tags = [
+    `<meta property="og:url" content="${url}">`,
+    '<meta property="og:site_name" content="uispace">',
+    `<meta name="twitter:title" content="${esc(page.title)}">`,
+    `<meta name="twitter:description" content="${esc(page.description)}">`,
+    ...(img ? [`<meta property="og:image" content="${img}">`, '<meta property="og:image:width" content="1200">', '<meta property="og:image:height" content="630">', `<meta property="og:image:alt" content="${esc(`${page.label}: ${page.description}`)}">`, `<meta name="twitter:image" content="${img}">`] : []),
+    ...(opts.markdown ? [`<link rel="alternate" type="text/markdown" href="${url}index.md" title="${esc(page.label)} as Markdown">`] : []),
+    `<link rel="alternate" type="text/plain" href="${site}/llms.txt" title="uispace for language models (llms.txt)">`,
+  ]
+
+  const website = { '@type': 'WebSite', '@id': id('site'), url: `${site}/`, name: 'uispace', description: 'Components, blocks, charts and page templates for React, Vue, Svelte, Solid, Angular and Web Components.', inLanguage: 'en' }
+  const graph: Record<string, unknown>[] = []
+  const crumbs: [string, string][] = [['uispace', '/']]
+  const article = (extra: Record<string, unknown> = {}) => ({
+    '@type': 'TechArticle',
+    '@id': `${url}#article`,
+    headline: page.label,
+    description: page.description,
+    url,
+    inLanguage: 'en',
+    isPartOf: { '@id': id('site') },
+    author: AUTHOR,
+    publisher: AUTHOR,
+    ...(img ? { image: img } : {}),
+    ...(modified ? { dateModified: modified } : {}),
+    ...extra,
+  })
+
+  if (route.page === 'browse' && !route.kind) {
+    graph.push(website, {
+      '@type': 'SoftwareSourceCode',
+      '@id': id('source'),
+      name: 'uispace',
+      description: page.description,
+      url: `${site}/`,
+      codeRepository: repo,
+      license: 'https://opensource.org/licenses/MIT',
+      programmingLanguage: ['TypeScript', 'CSS'],
+      runtimePlatform: ['React', 'Vue', 'Svelte', 'Solid', 'Angular', 'Web Components'],
+      author: AUTHOR,
+    })
+  } else if (route.page === 'browse' && route.kind) {
+    const kind = route.kind
+    crumbs.push([kindOf(kind).label, page.path])
+    const items = catalog.filter((c) => c.kind === kind)
+    graph.push({
+      '@type': 'CollectionPage',
+      '@id': `${url}#page`,
+      name: page.label,
+      description: page.description,
+      url,
+      isPartOf: { '@id': id('site') },
+      mainEntity: { '@type': 'ItemList', numberOfItems: items.length, itemListElement: items.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.title, url: `${site}/c/${c.slug}/` })) },
+    })
+  } else if (route.page === 'detail') {
+    const e = catalog.find((c) => c.slug === route.slug)!
+    crumbs.push([kindOf(e.kind).label, `/browse/${e.kind}/`], [e.title, page.path])
+    graph.push(article({ about: { '@type': 'SoftwareSourceCode', name: 'uispace', codeRepository: repo, license: 'https://opensource.org/licenses/MIT' }, articleSection: kindOf(e.kind).label, ...(e.added ? { datePublished: e.added } : {}), keywords: [e.title, kindOf(e.kind).label, 'React', 'Vue', 'Svelte', 'Solid', 'Angular', 'Web Components'].join(', ') }))
+    if (doc?.faq?.length) graph.push({ '@type': 'FAQPage', '@id': `${url}#faq`, mainEntity: doc.faq.map(([q, a]) => ({ '@type': 'Question', name: plain(q), acceptedAnswer: { '@type': 'Answer', text: plain(a) } })) })
+  } else {
+    if (route.page === 'util') crumbs.push(['Utilities', '/utilities/'])
+    crumbs.push([page.label, page.path])
+    graph.push(article())
+    const faq = PAGE_FAQ[route.page]
+    if (faq) graph.push({ '@type': 'FAQPage', '@id': `${url}#faq`, mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: plain(a) } })) })
+  }
+  if (crumbs.length > 1) graph.push({ '@type': 'BreadcrumbList', '@id': `${url}#crumbs`, itemListElement: crumbs.map(([name, p], i) => ({ '@type': 'ListItem', position: i + 1, name, item: `${site}${p}` })) })
+
+  // `<` can't end the script early, whatever a description holds.
+  tags.push(`<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replace(/</g, '\\u003c')}</script>`)
+  return tags.join('\n')
+}
+
+/** Questions a docs page answers on the page itself (its FAQ section prints these same pairs). */
+export const PAGE_FAQ: Record<string, [string, string][]> = {
+  introduction: [
+    ['What is uispace?', 'uispace is an open-source library of components, blocks, charts, maps and page templates that look and move the same in React, Vue, Svelte, Solid, Angular and Web Components. Each one is written once, as a spec and a framework-free controller, and the file for every framework is generated from it.'],
+    ['Is uispace free?', 'Yes. The components on this site are free and MIT licensed, for personal and commercial projects.'],
+    ['Which frameworks does uispace support?', 'Six: React, Vue, Svelte, Solid, Angular and Web Components. A component behaves the same in all of them, because its behaviour lives in one controller in `@uispace/core` and the framework file only renders it.'],
+    ['How do I install a uispace component?', 'uispace is a shadcn registry. Add the `@uispace` registry to `components.json`, then run `npx shadcn@latest add @uispace/<slug>` (or the shadcn CLI of your framework). The component is copied into your project as a file you own. You can also copy the file by hand from its page.'],
+    ['Do I need Tailwind CSS?', 'No. The look comes from one stylesheet, `@uispace/theme`, built on CSS variables, `data-slot` selectors and cascade layers. It works alongside Tailwind v4 when you use it: name the layer order once and Tailwind utilities win over the theme.'],
+    ['What is uispace built on?', 'The primitives (dialog, tabs, select and the like) come from UI SDK, which handles focus, keyboard and ARIA. Every animation runs through anime.js, on three springs set in the theme. uispace adds the theme, the motion, and the UI components, blocks, charts and templates on top.'],
+    ['How is uispace different from shadcn/ui?', 'It uses the same idea, and the same CLI and registry format: you copy a component into your project and own it. The difference is reach and motion. shadcn/ui’s own components are written for React; a uispace component is generated for six frameworks from one spec, and its behaviour stays in a shared package so fixes still reach you. Motion (springs, gestures, layout animation) is built in.'],
+    ['Can AI coding agents use uispace?', 'Yes. Every component page has a Markdown twin at `/c/<slug>/index.md`, the site has an `llms.txt`, there is an MCP server and an agent skill, and the npm packages ship their docs. An app built with uispace can also be read and operated by an agent through `@uispace/core/agent`, with WebMCP support.'],
+  ],
+}

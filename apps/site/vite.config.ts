@@ -10,7 +10,8 @@ import playground from '../playground/vite.config.ts'
 import { buildCatalog } from './catalog.mjs'
 import { buildDocs } from './docs.mjs'
 import { buildRegistry } from './registry.mjs'
-import { page, sidebar, meta, parse, SITE, DOC_PAGES } from './src/render.ts'
+import { page, sidebar, meta, parse, SITE, REPO, DOC_PAGES } from './src/render.ts'
+import { seoHead, seoPage, type SeoPage } from './src/seo.ts'
 import { UTILS } from './src/utils-data.ts'
 import { KINDS } from './src/catalog.ts'
 import { PRO } from './flags.mjs'
@@ -81,10 +82,22 @@ function site(): Plugin {
       // centres it the same way later (revealCurrent), which lands on the same spot.
       const REVEAL = `<script>(()=>{const n=document.querySelector('#side .side-nav'),c=n&&n.querySelector('a[aria-current="page"]');if(!c)return;const b=n.getBoundingClientRect(),r=c.getBoundingClientRect();n.scrollTop+=r.top-b.top-n.clientHeight/2+r.height/2})()</script>`
       const routes = ['/', ...KINDS.map((k) => `/browse/${k.id}/`), ...catalog.map((c) => `/c/${c.slug}/`), ...[...catalog.map((c) => c.slug), ...variants].map((s) => `/preview/${s}/`), '/installation/', '/ai/', ...DOC_PAGES.map((p) => `/${p}/`), ...UTILS.map((u) => `/utilities/${u.slug}/`), ...(PRO ? ['/pricing/'] : [])]
+      // Last changed, where Git knows (pnpm site-data): the components.
+      const lastmod: Record<string, string> = existsSync(here('data/lastmod.json')) ? JSON.parse(readFileSync(here('data/lastmod.json'), 'utf8')) : {}
+      const shared: SeoPage[] = []
+      const modifiedOf = (path: string) => (path.startsWith('/c/') ? (lastmod[path.slice(3, -1)] as string | undefined) : undefined)
       const write = (path: string, file: string) => {
         const route = parse(path)
         const m = meta(catalog as never, route)
+        const seo = file === '404.html' ? null : seoPage(catalog as never, route, path, m)
+        if (seo) shared.push(seo)
+        // The share picture scripts/og.mjs drew for this page, or the site's own.
+        const image = seo ? (existsSync(here(`public/og/${seo.id}.jpg`)) ? `/og/${seo.id}.jpg` : existsSync(here('public/og/home.jpg')) ? '/og/home.jpg' : null) : null
+        const head = seo
+          ? seoHead({ site: SITE, repo: REPO, page: seo, route, catalog: catalog as never, doc: route.page === 'detail' ? docs[route.slug] : undefined, image, modified: modifiedOf(path), markdown: route.page === 'detail' && !!docs[route.slug] })
+          : '<meta name="robots" content="noindex">'
         const html = shell
+          .replace('<meta name="twitter:card" content="summary_large_image">', () => `<meta name="twitter:card" content="summary_large_image">\n${head}`)
           .replace('<title>uispace</title>', () => `<title>${esc(m.title)}</title>`)
           .replace('<meta name="description" content="">', () => `<meta name="description" content="${esc(m.description)}">`)
           .replace('<link rel="canonical" href="">', () => `<link rel="canonical" href="${SITE}${path}">`)
@@ -101,10 +114,15 @@ function site(): Plugin {
       write('/404/', '404.html')
       // Markdown for every component (Copy Markdown, and for AI tools), plus an llms.txt index.
       for (const c of catalog) if (docs[c.slug]) writeFileSync(join(out, 'c', c.slug, 'index.md'), docs[c.slug].markdown)
-      writeFileSync(join(out, 'llms.txt'), `# uispace\n\n> Every component, every framework: ${PRO ? 'primitives, UI components, blocks, charts, page templates, Three.js shaders and WebGL' : 'primitives, UI components, blocks, charts and page templates'} for React, Vue, Svelte, Solid, Angular and Web Components.\n\n## Install\n\nuispace is a shadcn registry. React: add \`"registries": { "@uispace": "${SITE}/r/{name}.json" }\` to components.json, then \`npx shadcn@latest add @uispace/<slug>\`. Vue: the same with \`${SITE}/r/shadcn-vue/{name}.json\` and \`npx shadcn-vue@latest add @uispace/<slug>\`. Svelte: \`npx shadcn-svelte@latest add ${SITE}/r/shadcn-svelte/<slug>.json\`. Each item installs its packages and the theme (\`@import "@uispace/theme"\`).\n\n## Agent skill\n\nA skill that teaches coding agents to find, add and restyle uispace components: ${SITE}/skill/SKILL.md\n\n## Agents\n\nAn interface built with uispace can be read and operated by an AI agent: \`createAgent\` from \`@uispace/<framework>/agent\` lists UI SDK primitives and uispace components in one snapshot, with \`act\` and \`query\`, the marks \`data-agent-confirm\`, \`data-agent-secret\` and \`data-agent-hidden\`, and \`registerTools\` for WebMCP. Docs: ${SITE}/agents/ and ${SITE}/skill/references/agent-ready.md. Every \`@uispace/*\` package also ships these docs for its own version in \`docs/\` (\`llms.txt\`, \`components.md\`, \`agents.md\`).\n\n## Utilities\n\nReactive helpers in every framework's package (\`useX\` in React, Vue, Svelte and Solid, \`injectX\` in Angular, \`createX\` from \`@uispace/core/utils\`): MagicKeys, Hotkey, Pointer, Idle, ElementSize, Intersection, Scroll, MediaQuery, Breakpoints, Spring, ReducedMotion, Inertia, Parallax, Clipboard, LocalStorage, SessionStorage, Dark, Now, TimeAgo, FocusTrap. Docs: ${SITE}/utilities/\n\n## Components\n\n${catalog.map((c) => `- [${c.title}](${SITE}/c/${c.slug}/index.md): ${c.description}`).join('\n')}\n`)
+      writeFileSync(join(out, 'llms.txt'), `# uispace\n\n> Every component, every framework: ${PRO ? 'primitives, UI components, blocks, charts, page templates, Three.js shaders and WebGL' : 'primitives, UI components, blocks, charts and page templates'} for React, Vue, Svelte, Solid, Angular and Web Components.\n\nEvery component's page in one file: ${SITE}/llms-full.txt\n\n## Install\n\nuispace is a shadcn registry. React: add \`"registries": { "@uispace": "${SITE}/r/{name}.json" }\` to components.json, then \`npx shadcn@latest add @uispace/<slug>\`. Vue: the same with \`${SITE}/r/shadcn-vue/{name}.json\` and \`npx shadcn-vue@latest add @uispace/<slug>\`. Svelte: \`npx shadcn-svelte@latest add ${SITE}/r/shadcn-svelte/<slug>.json\`. Each item installs its packages and the theme (\`@import "@uispace/theme"\`).\n\n## Agent skill\n\nA skill that teaches coding agents to find, add and restyle uispace components: ${SITE}/skill/SKILL.md\n\n## Agents\n\nAn interface built with uispace can be read and operated by an AI agent: \`createAgent\` from \`@uispace/<framework>/agent\` lists UI SDK primitives and uispace components in one snapshot, with \`act\` and \`query\`, the marks \`data-agent-confirm\`, \`data-agent-secret\` and \`data-agent-hidden\`, and \`registerTools\` for WebMCP. Docs: ${SITE}/agents/ and ${SITE}/skill/references/agent-ready.md. Every \`@uispace/*\` package also ships these docs for its own version in \`docs/\` (\`llms.txt\`, \`components.md\`, \`agents.md\`).\n\n## Utilities\n\nReactive helpers in every framework's package (\`useX\` in React, Vue, Svelte and Solid, \`injectX\` in Angular, \`createX\` from \`@uispace/core/utils\`): MagicKeys, Hotkey, Pointer, Idle, ElementSize, Intersection, Scroll, MediaQuery, Breakpoints, Spring, ReducedMotion, Inertia, Parallax, Clipboard, LocalStorage, SessionStorage, Dark, Now, TimeAgo, FocusTrap. Docs: ${SITE}/utilities/\n\n## Components\n\n${catalog.map((c) => `- [${c.title}](${SITE}/c/${c.slug}/index.md): ${c.description}`).join('\n')}\n`)
       buildRegistry(catalog, docs, out, SITE)
       const urls = routes.filter((r) => !r.startsWith('/preview/'))
-      writeFileSync(join(out, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `  <url><loc>${SITE}${u}</loc></url>`).join('\n')}\n</urlset>\n`)
+      writeFileSync(join(out, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `  <url><loc>${SITE}${u}</loc>${modifiedOf(u) ? `<lastmod>${modifiedOf(u)}</lastmod>` : ''}</url>`).join('\n')}\n</urlset>\n`)
+      // The pages scripts/og.mjs draws a share picture for.
+      writeFileSync(join(out, 'og-pages.json'), JSON.stringify(shared))
+      // Every component's Markdown in one file, for a model that wants the whole library at once.
+      const full = catalog.filter((c) => docs[c.slug]?.markdown)
+      writeFileSync(join(out, 'llms-full.txt'), `# uispace\n\n> Every component's page as Markdown, in one file: ${full.length} components for React, Vue, Svelte, Solid, Angular and Web Components. The index is ${SITE}/llms.txt; one page is ${SITE}/c/<slug>/index.md.\n\n${full.map((c) => `${docs[c.slug].markdown.trim()}\n\nSource: ${SITE}/c/${c.slug}/\n`).join('\n---\n\n')}`)
       // The agent skill: its SKILL.md, and the same file zipped as uispace.skill for the Claude apps.
       const skillMd = readFileSync(here('../../skills/uispace/SKILL.md'))
       mkdirSync(join(out, 'skill'), { recursive: true })
@@ -114,7 +132,10 @@ function site(): Plugin {
       mkdirSync(join(out, 'skill', 'references'), { recursive: true })
       for (const [f, data] of refs) writeFileSync(join(out, 'skill', 'references', f), data)
       writeFileSync(join(out, 'skill', 'uispace.skill'), zip([['uispace/SKILL.md', skillMd], ...refs.map(([f, data]) => [`uispace/references/${f}`, data] as [string, Buffer])]))
-      writeFileSync(join(out, 'robots.txt'), `User-agent: *\nAllow: /\nDisallow: /preview/\nSitemap: ${SITE}/sitemap.xml\n`)
+      // Search and answer engines are welcome, by name, so a crawler that looks for its own rule
+      // finds one. /preview/ holds the bare demos the pages frame, which aren't pages to land on.
+      const AI = ['GPTBot', 'OAI-SearchBot', 'ChatGPT-User', 'ClaudeBot', 'Claude-User', 'Claude-SearchBot', 'PerplexityBot', 'Perplexity-User', 'Google-Extended', 'Applebot-Extended', 'CCBot', 'meta-externalagent', 'Bytespider', 'Amazonbot', 'DuckAssistBot', 'MistralAI-User']
+      writeFileSync(join(out, 'robots.txt'), `User-agent: *\nAllow: /\nDisallow: /preview/\n\n${AI.map((a) => `User-agent: ${a}`).join('\n')}\nAllow: /\nDisallow: /preview/\n\nSitemap: ${SITE}/sitemap.xml\n\n# For language models: ${SITE}/llms.txt (index) and ${SITE}/llms-full.txt (every component)\n`)
     },
   }
 }

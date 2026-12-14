@@ -82,6 +82,9 @@ export const href = {
   preview: (slug: string, fw = 'react') => `/preview/${slug}/?fw=${fw}`,
 }
 
+/** A kind's name for one of its entries, as it reads in a page title. */
+const KIND_NOUN: Partial<Record<Kind, string>> = { primitive: 'component', ui: 'component', animated: 'component', chart: 'chart', map: 'map', block: 'block', template: 'page template', three: 'Three.js scene', webgl: 'WebGL scene' }
+
 export function meta(catalog: Entry[], route: Route) {
   const count = catalog.length
   switch (route.page) {
@@ -89,10 +92,21 @@ export function meta(catalog: Entry[], route: Route) {
     case 'preview': {
       const e = catalog.find((c) => c.slug === route.slug.split('--')[0])
       if (!e) break
-      return { title: `${e.title} · ${kindOf(e.kind).label} for React, Vue, Svelte, Solid, Angular | uispace`, description: e.description }
+      // What it is, in the words people search with ("tabs component for vue"), then what it does.
+      const noun = KIND_NOUN[e.kind] ?? 'component'
+      // "Area chart" is already a chart, and a "… landing page" only needs "template".
+      const words = noun.split(' ')
+      const lower = e.title.toLowerCase()
+      const named = lower.endsWith(words.at(-1)!) ? e.title : `${e.title} ${words.length > 1 && lower.endsWith(words[0]) ? words.slice(1).join(' ') : noun}`
+      const reach = e.kind === 'template' ? '' : ` ${e.pro ? 'For' : 'Free and MIT, for'} React, Vue, Svelte, Solid, Angular and Web Components.`
+      return { title: `${named} for React, Vue, Svelte, Solid, Angular | uispace`, description: e.description.length < 110 ? `${e.description}${reach}` : e.description }
     }
     case 'browse':
-      if (route.kind) return { title: `${kindOf(route.kind).label} components | uispace`, description: kindOf(route.kind).blurb }
+      if (route.kind) {
+        const k = kindOf(route.kind)
+        const n = catalog.filter((c) => c.kind === route.kind).length
+        return { title: `${k.label} for React, Vue, Svelte, Solid, Angular | uispace`, description: `${n} ${k.label.toLowerCase() === 'ui components' ? 'UI components' : k.label === 'Three.js' || k.label === 'WebGL' ? `${k.label} scenes` : k.label === 'Motion' ? 'motion components' : k.label.toLowerCase()} to copy into your project. ${k.blurb}` }
+      }
       break
     case 'installation':
       return { title: 'Installation | uispace', description: 'Add uispace components to a React, Vue, Svelte, Solid, Angular or Web Components project.' }

@@ -5,6 +5,7 @@ import { KINDS, type Entry, type Kind } from './catalog'
 import { icon, fwMark, type IconName } from './icons'
 import { kindIcon } from './render'
 import { PRO } from '../flags.mjs'
+import { PAGE_FAQ } from './seo'
 import changelogData from '../data/changelog.json'
 import springs from '../data/springs.json'
 
@@ -15,6 +16,14 @@ export const FW: [string, string, string][] = [
   ['react', 'React', '#58c4dc'], ['vue', 'Vue', '#42b883'], ['svelte', 'Svelte', '#ff3e00'],
   ['solid', 'Solid', '#4f88c6'], ['angular', 'Angular', '#e23237'], ['web', 'Web Components', '#e0b63e'],
 ]
+
+/** Questions and answers as the accordion the component pages use; the same pairs go in the page's JSON-LD (seo.ts). */
+const mark = (t: string) => esc(t).replace(/`([^`]+)`/g, '<code>$1</code>')
+export const faqList = (pairs: [string, string][]) =>
+  `<ui-accordion class="faq" data-slot="accordion" default-value="q0">${pairs.map(([q, a], i) => {
+    const st = i === 0 ? 'data-open=""' : 'data-closed=""'
+    return `<ui-accordion-item value="q${i}" data-slot="accordion-item" ${st}><ui-accordion-header><h3 data-slot="accordion-header" ${st}><ui-accordion-trigger><button type="button" data-slot="accordion-trigger" ${st} aria-expanded="${i === 0}">${mark(q)}${icon('chevron', 'faq-chevron')}</button></ui-accordion-trigger></h3></ui-accordion-header><ui-accordion-panel data-slot="accordion-panel"${i === 0 ? ' data-open=""' : ' hidden'}><p>${mark(a)}</p></ui-accordion-panel></ui-accordion-item>`
+  }).join('')}</ui-accordion>`
 
 export const snippet = (code: string, label: string, plain = false, raw = false) =>
   `<div class="snippet"${plain || raw ? ' data-plain' : ''}><div class="snippet-head"><span>${icon(plain ? 'terminal' : 'file')}${esc(label)}</span><button type="button" class="snippet-copy" data-slot="button" data-variant="ghost" data-size="sm" data-copy-text="${esc(code)}">${icon('copy')}<span>Copy</span></button></div><pre class="code" tabindex="0"><code>${esc(code)}</code></pre></div>`
@@ -71,6 +80,8 @@ export function introduction(catalog: Entry[]) {
     <div class="dp-kinds">${kinds}</div>
     <h2 class="doc-h2">${icon('sparkles')}Principles</h2>
     <div class="dp-ideas">${ideas.map(([i, t, d]) => `<div class="dp-idea"><span class="dp-idea-icon">${icon(i)}</span><b>${t}</b><p>${d}</p></div>`).join('')}</div>
+    <h2 class="doc-h2">${icon('faq')}Questions</h2>
+    ${faqList(PAGE_FAQ.introduction)}
     <h2 class="doc-h2">${icon('docs')}Start here</h2>
     ${next([
       ['Philosophy', '/philosophy/', 'compass', 'How it works inside, and what each package does'],

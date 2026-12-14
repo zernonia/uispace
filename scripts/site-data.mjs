@@ -3,6 +3,8 @@
 //   New, Improved and Fixed) and the components whose specs first appeared that day;
 // - springs.json, the theme's spring curves and durations, for the Themes page;
 // - skill.json, the agent skill's text (skills/uispace/SKILL.md), for the Agent skill page.
+// - lastmod.json, from Git: the day each component last changed, for the sitemap and
+//   the pages' structured data.
 // Run `pnpm site-data` after committing.
 import { execFileSync } from 'node:child_process'
 import { writeFileSync, existsSync, readFileSync } from 'node:fs'
@@ -63,3 +65,21 @@ console.log(`springs: ${springs.map((s) => `${s.name} ${s.ms}ms`).join(', ')}`)
 
 writeFileSync(join(root, 'apps/site/data/skill.json'), JSON.stringify({ text: readFileSync(join(root, 'skills/uispace/SKILL.md'), 'utf8') }) + '\n')
 console.log('skill: skills/uispace/SKILL.md')
+
+// ---------------------------------------------------------------- last changed
+// The day each component (its spec, or its file in core) last changed.
+// Generated files, pictures and the site's own data don't count: they change with everything.
+{
+  const out = {}
+  const note = (slug, date) => { if (!out[slug] || date > out[slug]) out[slug] = date }
+  let date = ''
+  for (const line of git('log', `--format=${SEP}%ad`, '--date=short', '--name-only').split('\n')) {
+    if (line.startsWith(SEP)) { date = line.slice(1); continue }
+    let m
+    if ((m = line.match(/^registry\/(?:pro\/)?([a-z0-9-]+)\/[^/]+\.spec\.mjs$/))) note(m[1], date)
+    else if ((m = line.match(/^packages\/(?:core|pro|scenes)\/src\/(?:components\/|blocks\/)?([a-z0-9-]+)\.ts$/))) note(m[1], date)
+  }
+  const sorted = Object.fromEntries(Object.entries(out).sort(([a], [b]) => a.localeCompare(b)))
+  writeFileSync(join(root, 'apps/site/data/lastmod.json'), `${JSON.stringify(sorted, null, 1)}\n`)
+  console.log(`lastmod: ${Object.keys(sorted).length} entries`)
+}
