@@ -658,7 +658,36 @@ export function missing() {
   return `<div class="page doc"><header class="page-head"><h1>Nothing here</h1><p class="lede">That page doesn't exist. <a href="/">Browse components →</a></p></header></div>`
 }
 
+// Docs pages get the same "On this page" outline as component pages, built from their
+// section headings (every h2). A heading without an id gets one from its text.
+const TOC_PAGES = new Set<string>(['installation', 'ai', ...DOC_PAGES])
+const slugify = (t: string) => t.toLowerCase().replace(/&[a-z#0-9]+;/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
+
+export function withToc(html: string) {
+  const items: { id: string; label: string }[] = []
+  const used = new Set<string>()
+  const out = html.replace(/<h2((?:\s[^>]*)?)>([\s\S]*?)<\/h2>/g, (_m, attrs: string, inner: string) => {
+    const label = inner.replace(/<svg[\s\S]*?<\/svg>|<small[\s\S]*?<\/small>/g, '').replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim()
+    const given = /\sid="([^"]*)"/.exec(attrs)?.[1]
+    let id = given || slugify(label) || 'section'
+    while (!given && used.has(id)) id += '-2'
+    used.add(id)
+    items.push({ id, label })
+    return `<h2${given ? attrs : `${attrs} id="${id}"`}>${inner}</h2>`
+  })
+  const open = out.indexOf('>') + 1
+  const close = out.lastIndexOf('</div>')
+  if (items.length < 2 || !out.startsWith('<div class="page doc') || close < open) return out
+  const toc = `<aside class="toc" aria-label="On this page"><p class="toc-title">${icon('steps')}On this page</p><nav><span class="toc-marker" aria-hidden="true"></span>${items.map((t) => `<a href="#${t.id}" data-toc="${t.id}">${t.label}</a>`).join('')}</nav></aside>`
+  return `${out.slice(0, open - 1).replace('class="page doc', 'class="page doc has-toc')}><div class="doc-body">${out.slice(open, close)}</div>${toc}</div>${out.slice(close + 6)}`
+}
+
 export function page(catalog: Entry[], route: Route, doc?: Doc) {
+  const html = pageBody(catalog, route, doc)
+  return TOC_PAGES.has(route.page) ? withToc(html) : html
+}
+
+function pageBody(catalog: Entry[], route: Route, doc?: Doc) {
   switch (route.page) {
     case 'browse': return browse(catalog, route)
     case 'detail': return detail(catalog, route.slug, doc)

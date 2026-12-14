@@ -680,7 +680,10 @@ function enhance(route: Route) {
   lazyPreviews(view)
   if (route.page === 'detail') enhanceDetail($('.detail', view)!)
   if (route.page === 'browse') enhanceBrowse($('.browse', view)!)
-  if (['installation', 'ai', 'introduction', 'philosophy', 'themes', 'skill', 'accessibility', 'changelog', 'cli', 'dark-mode', 'utilities', 'forms', 'registry', 'llms-txt'].includes(route.page)) enhanceSnippets(view)
+  if (['installation', 'ai', 'introduction', 'philosophy', 'themes', 'skill', 'accessibility', 'changelog', 'cli', 'dark-mode', 'utilities', 'forms', 'registry', 'llms-txt'].includes(route.page)) {
+    enhanceSnippets(view)
+    wireToc(view)
+  }
   if (route.page === 'utilities') void import('./utilities').then((m) => (stopUtilities = m.mountUtilities(view)))
   if (route.page === 'preview') {
     const root = $('.preview-page', view)!
