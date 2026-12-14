@@ -3,6 +3,24 @@
   "date": "2026-12-14",
   "notes": [
    {
+    "text": "Give utility demos the whole box, and make useNow tick",
+    "kind": "improved",
+    "pro": false,
+    "commit": "ad54f95"
+   },
+   {
+    "text": "Re-shoot the cards after the parts work",
+    "kind": "improved",
+    "pro": false,
+    "commit": "20932d6"
+   },
+   {
+    "text": "Refresh site data",
+    "kind": "improved",
+    "pro": false,
+    "commit": "0aa1649"
+   },
+   {
     "text": "Tour as parts, kanban card slots, and Arrange the parts in the handbook",
     "kind": "improved",
     "pro": false,
