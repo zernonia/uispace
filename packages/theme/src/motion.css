@@ -53,12 +53,12 @@
   /* Chevrons turn with what they open: only the trigger's own trailing icon (a direct child), never
      an icon nested in its content (a logo, an avatar). The date picker's calendar icon stays put. */
   :is([data-slot="accordion-trigger"], [data-slot="collapsible-trigger"], [data-slot="navigation-menu-trigger"], [data-slot="select-trigger"],
-    [data-slot="combobox-trigger"], [data-slot="menu-trigger"]) > svg:last-child {
+    [data-slot="combobox-trigger"], [data-slot="menu-trigger"]:not([role="menuitem"])) > svg:last-child {
     transition: rotate var(--us-spring-snappy-duration) var(--us-spring-snappy);
   }
 
   :is([data-slot="accordion-trigger"], [data-slot="collapsible-trigger"], [data-slot="navigation-menu-trigger"], [data-slot="select-trigger"],
-    [data-slot="combobox-trigger"], [data-slot="menu-trigger"])[aria-expanded="true"] > svg:last-child {
+    [data-slot="combobox-trigger"], [data-slot="menu-trigger"]:not([role="menuitem"]))[aria-expanded="true"] > svg:last-child {
     rotate: 180deg;
   }
 

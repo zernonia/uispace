@@ -41,6 +41,7 @@
   /* Items inside menus and lists: a soft pill follows the highlight. */
   :is(
     [data-slot="menu-item"],
+    [data-slot="menu-trigger"][role="menuitem"],
     [data-slot="menu-checkbox-item"],
     [data-slot="menu-radio-item"],
     [data-slot="select-item"],
@@ -57,6 +58,12 @@
       background: color-mix(in oklab, var(--ui-primary) 10%, var(--us-raised));
       color: var(--ui-foreground);
     }
+  }
+
+  /* A submenu's trigger: its chevron sits at the far edge, like a shortcut, and stays quiet. */
+  [data-slot="menu-trigger"][role="menuitem"] > svg:last-child {
+    margin-inline-start: auto;
+    color: var(--ui-muted-foreground);
   }
 
   [data-slot="tooltip-content"] {

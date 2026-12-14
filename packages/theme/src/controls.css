@@ -53,7 +53,8 @@
     [data-slot="tooltip-trigger"],
     [data-slot="popover-trigger"],
     [data-slot="popover-close"],
-    [data-slot="menu-trigger"],
+    /* A submenu's trigger carries the same slot, but it is an item of its menu, not a button. */
+    [data-slot="menu-trigger"]:not([role="menuitem"]),
     [data-slot="toast-action"],
     [data-slot="file-input-trigger"],
     [data-slot="carousel-previous"],
