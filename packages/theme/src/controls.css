@@ -94,11 +94,10 @@
       margin-inline: calc(var(--btn-icon) * -0.1);
     }
 
-    /* Centre the letters, not the line box: fonts sit a little high in their line box, so the
-       label is nudged down by about a pixel (and the icon is held where it was). */
-    padding-block: 0.16em 0;
-
-    & > svg { position: relative; top: -0.08em; }
+    /* The label sits in the middle of its line box with no nudge: how high letters sit in
+       their line box depends on the font (Geist, SF, Segoe…), so any fixed offset is wrong
+       for some of them. */
+    padding-block: 0;
 
     &:hover:not([data-disabled]) {
       background: var(--us-raised);
@@ -198,7 +197,6 @@
       --btn-icon: 18px;
       --btn-pad: calc(var(--ui-spacing) * 5);
       gap: calc(var(--ui-spacing) * 2.5);
-      padding-block: 0.1em 0;
       height: calc(var(--ui-spacing) * 11);
       border-radius: calc(var(--ui-radius) + 2px);
       font-size: calc(var(--ui-font-size) + 1px);
@@ -209,7 +207,7 @@
       width: calc(var(--ui-spacing) * 9);
       padding: 0;
 
-      & > svg { top: 0; margin: 0; }
+      & > svg { margin: 0; }
     }
     &[data-size="icon-sm"] { --btn-icon: 14px; width: calc(var(--ui-spacing) * 7.5); height: calc(var(--ui-spacing) * 7.5); border-radius: calc(var(--ui-radius) - 2px); }
     &[data-size="icon-lg"] { --btn-icon: 18px; width: calc(var(--ui-spacing) * 11); height: calc(var(--ui-spacing) * 11); border-radius: calc(var(--ui-radius) + 2px); }
