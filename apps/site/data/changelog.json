@@ -3,6 +3,18 @@
   "date": "2026-12-14",
   "notes": [
    {
+    "text": "Let components come as parts, starting with the emoji picker",
+    "kind": "improved",
+    "pro": false,
+    "commit": "73c74b4"
+   },
+   {
+    "text": "Refresh site data",
+    "kind": "improved",
+    "pro": false,
+    "commit": "d3fca15"
+   },
+   {
     "text": "Draw the logo as a ring around a square",
     "kind": "improved",
     "pro": false,
