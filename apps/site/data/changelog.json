@@ -3,6 +3,24 @@
   "date": "2026-12-14",
   "notes": [
    {
+    "text": "Re-shoot cards after the button pending transition",
+    "kind": "improved",
+    "pro": false,
+    "commit": "781d2b6"
+   },
+   {
+    "text": "Agent-ready: a bridge for every component, WebMCP, docs and skills in the packages",
+    "kind": "improved",
+    "pro": false,
+    "commit": "2d7f21b"
+   },
+   {
+    "text": "Refresh site data",
+    "kind": "improved",
+    "pro": false,
+    "commit": "04c1e8b"
+   },
+   {
     "text": "Anatomy for every component, every part interactive; page heroes removed",
     "kind": "improved",
     "pro": false,
