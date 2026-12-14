@@ -2,956 +2,1011 @@
  "accordion": {
   "w": 798,
   "h": 426,
-  "hash": "680fabf81b644d89"
+  "hash": "7e64d862427be4d9"
  },
  "agenda": {
   "w": 756,
   "h": 452,
-  "hash": "bcf31dbadaad6ca0"
+  "hash": "804793bc0a408d0d"
  },
  "alert": {
   "w": 820,
   "h": 407,
-  "hash": "858825723bd0160c"
+  "hash": "53f3c3c3f857cd15"
  },
  "alert-dialog": {
   "w": 835,
-  "h": 439,
-  "hash": "680fabf81b644d89"
+  "h": 400,
+  "hash": "7e64d862427be4d9"
  },
  "angle-slider": {
   "w": 727,
   "h": 452,
-  "hash": "51b5b8de1943088e"
+  "hash": "9e447829da17c010"
  },
  "animated-beam": {
   "w": 775,
-  "h": 393,
-  "hash": "e95865fb8fcf655a"
+  "h": 401,
+  "hash": "779ff6a6774818ad"
  },
  "animated-tooltip": {
-  "w": 596,
-  "h": 332,
-  "hash": "4f1ee1364a8d5a1c"
+  "w": 723,
+  "h": 411,
+  "hash": "055a3de4c955faad"
  },
  "announcement": {
   "w": 768,
   "h": 376,
-  "hash": "9aa7231c614751b3"
+  "hash": "b7f6bf252e135647"
  },
  "api-key": {
   "w": 790,
   "h": 398,
-  "hash": "9d3aa6adb101ed90"
+  "hash": "410b7818bc058e72"
  },
  "area-chart": {
-  "w": 828,
+  "w": 835,
   "h": 447,
-  "hash": "d726e8efb99ac27d"
+  "hash": "2c86ca7e2cecf43b"
+ },
+ "aspect-ratio": {
+  "w": 760,
+  "h": 423,
+  "hash": "f71906285086b0b0"
  },
  "audio-player": {
   "w": 775,
   "h": 397,
-  "hash": "bf8e4c923a8193ff"
+  "hash": "183263ff045c63ea"
+ },
+ "autocomplete": {
+  "w": 790,
+  "h": 449,
+  "hash": "7e64d862427be4d9"
  },
  "avatar": {
   "w": 340,
   "h": 188,
-  "hash": "680fabf81b644d89"
+  "hash": "7e64d862427be4d9"
  },
  "avatar-stack": {
   "w": 662,
   "h": 361,
-  "hash": "4866ff6620061c7c"
+  "hash": "118c947cf3699d3d"
+ },
+ "badge": {
+  "w": 350,
+  "h": 181,
+  "hash": "60538b45e84cc6b2"
  },
  "bar-chart": {
   "w": 768,
   "h": 424,
-  "hash": "3fa46e409ac19aa3"
+  "hash": "761331c2f34e3b59"
  },
  "bar-list": {
   "w": 775,
   "h": 429,
-  "hash": "0f67006dce7e7bd9"
+  "hash": "cfa189876ccfb1ac"
  },
  "blossom-picker": {
   "w": 717,
   "h": 452,
-  "hash": "52c87c9e799d598e"
+  "hash": "3740ae4e225095a9"
  },
  "box-plot-chart": {
   "w": 805,
   "h": 429,
-  "hash": "f179ce001acf9abf"
+  "hash": "3e0b75d884b1bda7"
  },
  "breadcrumb": {
   "w": 835,
   "h": 374,
-  "hash": "db6c01280705b192"
+  "hash": "6160c9414148e983"
  },
  "browser-tabs": {
   "w": 783,
   "h": 418,
-  "hash": "c9a1a15b1dfffca8"
+  "hash": "7053eaab7ccf206f"
  },
  "brush-area-chart": {
-  "w": 850,
-  "h": 416,
-  "hash": "46c538c2425a2e3a"
+  "w": 832,
+  "h": 452,
+  "hash": "8573573373bafe8b"
+ },
+ "button": {
+  "w": 402,
+  "h": 215,
+  "hash": "7e64d862427be4d9"
+ },
+ "button-group": {
+  "w": 754,
+  "h": 374,
+  "hash": "de224cca8a9a177b"
  },
  "calendar": {
   "w": 807,
   "h": 452,
-  "hash": "680fabf81b644d89"
+  "hash": "7e64d862427be4d9"
  },
  "candlestick-chart": {
   "w": 798,
-  "h": 424,
-  "hash": "c8251f84aea74d50"
+  "h": 433,
+  "hash": "1496639c143162ca"
  },
  "card": {
   "w": 835,
   "h": 402,
-  "hash": "f119ac7f939a50ab"
+  "hash": "f24e6a4e1895ae16"
  },
  "carousel": {
   "w": 813,
-  "h": 363,
-  "hash": "680fabf81b644d89"
+  "h": 447,
+  "hash": "7e64d862427be4d9"
  },
  "chat": {
   "w": 798,
   "h": 446,
-  "hash": "f80ddccd2ce46c37"
+  "hash": "371d031849a20495"
  },
  "checkbox": {
   "w": 683,
   "h": 410,
-  "hash": "680fabf81b644d89"
+  "hash": "7e64d862427be4d9"
  },
  "choropleth-map": {
   "w": 775,
   "h": 422,
-  "hash": "8021e477c11dfec4"
+  "hash": "73d472d6e920126a"
  },
  "clipboard": {
   "w": 783,
   "h": 378,
-  "hash": "f87a521a30d6acc3"
+  "hash": "fda4a44a9d526ed8"
  },
  "cluster-map": {
   "w": 837,
   "h": 452,
-  "hash": "7166e77329a9631b"
+  "hash": "c5e6ef26dcdd515a"
  },
  "code-block": {
   "w": 850,
   "h": 431,
-  "hash": "9effb8513fb357ed"
+  "hash": "cdd159507d5d5848"
  },
  "collapsible": {
-  "w": 564,
-  "h": 288,
-  "hash": "680fabf81b644d89"
+  "w": 676,
+  "h": 395,
+  "hash": "7e64d862427be4d9"
  },
  "color-palette": {
   "w": 805,
   "h": 412,
-  "hash": "af02f2f3b82948e6"
+  "hash": "c5702ca72a6a6275"
  },
  "color-picker": {
   "w": 795,
   "h": 452,
-  "hash": "680fabf81b644d89"
+  "hash": "7e64d862427be4d9"
  },
  "column-chart": {
   "w": 828,
   "h": 450,
-  "hash": "8b9e9fde6303996e"
+  "hash": "3939d2183cfa20c3"
  },
  "combobox": {
-  "w": 835,
-  "h": 387,
-  "hash": "680fabf81b644d89"
+  "w": 888,
+  "h": 424,
+  "hash": "7e64d862427be4d9"
  },
  "command": {
-  "w": 843,
+  "w": 850,
   "h": 448,
-  "hash": "680fabf81b644d89"
+  "hash": "7e64d862427be4d9"
  },
  "comment-thread": {
   "w": 805,
   "h": 424,
-  "hash": "534bc8dbe98580b0"
+  "hash": "876addd3107d8fc1"
  },
  "commit-list": {
   "w": 790,
   "h": 452,
-  "hash": "a003fd2f4b929561"
+  "hash": "533c7af25d0b7f1a"
  },
  "compare-slider": {
   "w": 790,
   "h": 437,
-  "hash": "51e8353e4bb372ba"
+  "hash": "28b83ffa5739d8be"
  },
  "composed-chart": {
-  "w": 828,
+  "w": 835,
   "h": 445,
-  "hash": "e28b68ef4fc81e51"
+  "hash": "3a6e636ad47488bd"
  },
  "confetti": {
   "w": 775,
   "h": 442,
-  "hash": "057efc30379a485f"
+  "hash": "2ac2771c353c2d69"
  },
  "context-menu": {
-  "w": 775,
-  "h": 412,
-  "hash": "eab50fff0c871d2f"
+  "w": 828,
+  "h": 435,
+  "hash": "6f000a989abc3ae3"
  },
  "coverflow": {
   "w": 790,
-  "h": 410,
-  "hash": "a59cf229802054b4"
+  "h": 428,
+  "hash": "4d57e906ba0b7cc3"
  },
  "credit-card": {
   "w": 804,
   "h": 452,
-  "hash": "aa5bc6380825cf13"
+  "hash": "887e988cdd7806c8"
  },
  "data-list": {
   "w": 843,
   "h": 417,
-  "hash": "3d012c1a91a2abb9"
+  "hash": "211f79a53262ab3e"
  },
  "data-table": {
   "w": 805,
   "h": 424,
-  "hash": "d4142636d2c8b8f6"
+  "hash": "753e7733b1a8d704"
  },
  "date-input": {
   "w": 766,
   "h": 383,
-  "hash": "680fabf81b644d89"
+  "hash": "7e64d862427be4d9"
  },
  "date-picker": {
   "w": 921,
   "h": 452,
-  "hash": "680fabf81b644d89"
+  "hash": "7e64d862427be4d9"
  },
  "deploy-pipeline": {
   "w": 790,
   "h": 392,
-  "hash": "d164c9d9eb7b34be"
+  "hash": "5a172f407465da0c"
  },
  "device-frame": {
   "w": 705,
   "h": 452,
-  "hash": "62ca492abb1736b3"
+  "hash": "2d0461f3567ff644"
  },
  "dialog": {
   "w": 865,
-  "h": 428,
-  "hash": "680fabf81b644d89"
+  "h": 416,
+  "hash": "7e64d862427be4d9"
  },
  "diff-viewer": {
   "w": 763,
   "h": 452,
-  "hash": "4cb81eb456b9672d"
+  "hash": "92ec3e8207b20a2f"
  },
  "dock": {
-  "w": 760,
-  "h": 386,
-  "hash": "03edd378ba5cb2a6"
+  "w": 768,
+  "h": 383,
+  "hash": "e4623b1dbd157eca"
  },
  "donut-chart": {
   "w": 798,
-  "h": 425,
-  "hash": "f0aa8c28d30fc128"
+  "h": 432,
+  "hash": "83ddf84432a99259"
  },
  "dot-map": {
-  "w": 749,
+  "w": 743,
   "h": 452,
-  "hash": "9f22b68bb4c44b8b"
+  "hash": "7ae1326470c6f286"
  },
  "drawer": {
-  "w": 806,
-  "h": 452,
-  "hash": "680fabf81b644d89"
+  "w": 835,
+  "h": 413,
+  "hash": "7e64d862427be4d9"
  },
  "editable": {
-  "w": 759,
-  "h": 366,
-  "hash": "9044b21b6ea4b92a"
+  "w": 768,
+  "h": 375,
+  "hash": "fbb83be82644909b"
  },
  "emoji-picker": {
-  "w": 709,
+  "w": 816,
   "h": 452,
-  "hash": "c116637eb7ead72a"
+  "hash": "0d2ef7006177288b"
  },
  "empty": {
   "w": 820,
   "h": 414,
-  "hash": "a4e2ca5e4b374e81"
+  "hash": "1f8cd6599022e847"
  },
  "event-ticket": {
   "w": 775,
   "h": 434,
-  "hash": "eefad6844ec0b5d3"
+  "hash": "91a27e962cccbab1"
  },
  "expanding-search": {
-  "w": 378,
-  "h": 200,
-  "hash": "e1549efcb9909169"
+  "w": 783,
+  "h": 402,
+  "hash": "92c1bd8c02dd02b0"
  },
  "field": {
   "w": 820,
   "h": 417,
-  "hash": "680fabf81b644d89"
+  "hash": "7e64d862427be4d9"
  },
  "file-input": {
   "w": 813,
   "h": 406,
-  "hash": "680fabf81b644d89"
+  "hash": "7e64d862427be4d9"
  },
  "file-tree": {
   "w": 760,
   "h": 422,
-  "hash": "80e97bae76ffa791"
+  "hash": "bd6bf1e2c5abf173"
  },
  "file-upload": {
   "w": 790,
   "h": 406,
-  "hash": "b063c7e7a59f733a"
+  "hash": "62537cb54d8a6c8f"
  },
  "flip-clock": {
   "w": 820,
   "h": 423,
-  "hash": "abe8dbbba25d13f4"
+  "hash": "20aa120b6158cf7c"
  },
  "flow-canvas": {
-  "w": 862,
+  "w": 858,
   "h": 452,
-  "hash": "9b5e4c1cb37adb6d"
+  "hash": "378cd2fb1f452aff"
  },
  "flow-map": {
   "w": 768,
   "h": 406,
-  "hash": "34ea90171796aa1c"
+  "hash": "23e82fb7e79c5d5f"
  },
  "funnel-chart": {
   "w": 790,
   "h": 452,
-  "hash": "9b8a3bd6798414c3"
+  "hash": "9d9256ce7b7dbfb2"
  },
  "gauge-chart": {
   "w": 798,
-  "h": 443,
-  "hash": "474cce12422d2dbd"
+  "h": 450,
+  "hash": "14344e57331e354f"
  },
  "geojson-map": {
   "w": 837,
   "h": 452,
-  "hash": "7f0c5bbafbb7f935"
+  "hash": "a406b21759a8c9d0"
  },
  "globe-map": {
   "w": 728,
   "h": 452,
-  "hash": "601fbbc5d118b319"
+  "hash": "55ce77d704bab2b2"
  },
  "grid-layout": {
   "w": 828,
   "h": 440,
-  "hash": "9972cef009f21f26"
+  "hash": "f504d7688d8ac185"
  },
  "heatmap-chart": {
   "w": 790,
-  "h": 400,
-  "hash": "fd61f696efa9c326"
+  "h": 401,
+  "hash": "4f6260da3fd64c83"
  },
  "heatmap-map": {
   "w": 822,
   "h": 452,
-  "hash": "06087671ad4a0444"
+  "hash": "51d6fcf5448339fa"
+ },
+ "hover-card": {
+  "w": 805,
+  "h": 399,
+  "hash": "7e64d862427be4d9"
  },
  "hover-preview": {
   "w": 775,
-  "h": 436,
-  "hash": "2171589294e914fe"
+  "h": 440,
+  "hash": "9adfa0c6ea7da52c"
  },
  "image-cropper": {
   "w": 813,
   "h": 448,
-  "hash": "680fabf81b644d89"
+  "hash": "7e64d862427be4d9"
  },
  "image-zoom": {
-  "w": 768,
+  "w": 775,
   "h": 432,
-  "hash": "3c93c8e44491d134"
+  "hash": "de163f6a714fa98f"
  },
  "input": {
   "w": 820,
   "h": 408,
-  "hash": "680fabf81b644d89"
+  "hash": "7e64d862427be4d9"
  },
  "input-group": {
   "w": 746,
   "h": 360,
-  "hash": "f1b0d0b5b2c840a6"
+  "hash": "58bde805df3fa40b"
  },
  "invite-form": {
   "w": 783,
   "h": 398,
-  "hash": "595b5f7e5f49f0a2"
+  "hash": "d6d4481a1ab25a10"
  },
  "item": {
   "w": 835,
   "h": 402,
-  "hash": "2becefe97f2a7370"
+  "hash": "ee1e869b4b6ab87d"
  },
  "json-viewer": {
   "w": 778,
   "h": 452,
-  "hash": "99c6988d3edbfc35"
+  "hash": "cb675beba67ddfba"
  },
  "kanban": {
   "w": 858,
   "h": 409,
-  "hash": "9d7fa158c3b8ce05"
+  "hash": "3910cff9def2d23e"
  },
  "kbd": {
   "w": 357,
   "h": 197,
-  "hash": "2d8daa6848b3e478"
+  "hash": "b25454da909b5bff"
  },
  "label": {
   "w": 713,
   "h": 344,
-  "hash": "680fabf81b644d89"
+  "hash": "7e64d862427be4d9"
  },
  "lightbox": {
-  "w": 760,
-  "h": 411,
-  "hash": "f0d3e5a5c11e7b26"
+  "w": 790,
+  "h": 435,
+  "hash": "61d14e1794869b19"
  },
  "limelight-nav": {
   "w": 768,
   "h": 397,
-  "hash": "1a48c69e79b0cc57"
+  "hash": "459e24f647b9ee69"
  },
  "line-chart": {
-  "w": 775,
-  "h": 432,
-  "hash": "674b711a45d7a87e"
+  "w": 790,
+  "h": 433,
+  "hash": "5190c4ba72709527"
  },
  "listbox": {
   "w": 798,
   "h": 432,
-  "hash": "680fabf81b644d89"
+  "hash": "7e64d862427be4d9"
  },
  "live-cursors": {
   "w": 760,
   "h": 416,
-  "hash": "1b6f9f82943cde43"
+  "hash": "636e0f8196c81c38"
  },
  "loader": {
-  "w": 331,
-  "h": 181,
-  "hash": "e4e2e1fd7369346b"
+  "w": 327,
+  "h": 177,
+  "hash": "57fda518d80220a5"
  },
  "log-viewer": {
   "w": 790,
   "h": 437,
-  "hash": "bbf900cc905b99c0"
+  "hash": "85a20c1a91c66cc0"
  },
  "magnetic": {
   "w": 556,
   "h": 274,
-  "hash": "3682e2f73991f489"
+  "hash": "fd669c2f17335885"
  },
  "marquee": {
   "w": 768,
-  "h": 348,
-  "hash": "15bdcf62b341b512"
+  "h": 365,
+  "hash": "9c5070043e197ade"
  },
  "member-list": {
   "w": 790,
   "h": 427,
-  "hash": "c7dfdb397b3fc629"
+  "hash": "9dd58ef6291cb54e"
  },
  "menu": {
-  "w": 747,
+  "w": 784,
   "h": 452,
-  "hash": "680fabf81b644d89"
+  "hash": "7e64d862427be4d9"
  },
  "menubar": {
-  "w": 836,
+  "w": 851,
   "h": 452,
-  "hash": "680fabf81b644d89"
+  "hash": "7e64d862427be4d9"
  },
  "meter": {
   "w": 805,
   "h": 383,
-  "hash": "680fabf81b644d89"
+  "hash": "7e64d862427be4d9"
  },
  "mini-calendar": {
   "w": 790,
   "h": 400,
-  "hash": "ffd56c71be939be7"
+  "hash": "7edc9f1a4643e874"
  },
  "native-select": {
   "w": 768,
   "h": 373,
-  "hash": "a0b0da7510bd5276"
+  "hash": "bf4182ba6bc6ec58"
  },
  "navigation-menu": {
   "w": 805,
   "h": 452,
-  "hash": "680fabf81b644d89"
+  "hash": "7e64d862427be4d9"
  },
  "notification-bell": {
-  "w": 408,
-  "h": 219,
-  "hash": "86df92321d0a2334"
+  "w": 783,
+  "h": 440,
+  "hash": "e90a1a938e39bf65"
  },
  "notification-list": {
   "w": 780,
   "h": 452,
-  "hash": "fc3892d4d3429d9a"
+  "hash": "e3401bfcf8d0b57f"
  },
  "number-input": {
   "w": 865,
   "h": 396,
-  "hash": "680fabf81b644d89"
+  "hash": "7e64d862427be4d9"
  },
  "number-ticker": {
-  "w": 651,
-  "h": 452,
-  "hash": "053225b284ba04bc"
+  "w": 721,
+  "h": 380,
+  "hash": "a472c08b79f877fc"
  },
  "onboarding-checklist": {
   "w": 787,
   "h": 452,
-  "hash": "8bc5517c04a3da2b"
+  "hash": "74fdd378b19b044d"
  },
  "order-summary": {
   "w": 775,
   "h": 452,
-  "hash": "0df7f6a7e5b77ff4"
+  "hash": "bb70efdb397ea0e0"
  },
  "otp-input": {
   "w": 768,
   "h": 396,
-  "hash": "680fabf81b644d89"
+  "hash": "7e64d862427be4d9"
  },
  "pagination": {
   "w": 820,
   "h": 410,
-  "hash": "680fabf81b644d89"
+  "hash": "7e64d862427be4d9"
  },
  "password-input": {
   "w": 858,
   "h": 399,
-  "hash": "680fabf81b644d89"
+  "hash": "7e64d862427be4d9"
  },
  "password-strength": {
   "w": 783,
   "h": 445,
-  "hash": "f91c853702d58de6"
+  "hash": "cdf3b494a1b98a50"
  },
  "photo-cropper": {
   "w": 828,
   "h": 450,
-  "hash": "a6a9bdafe231e676"
+  "hash": "ddffd70ac15e49c7"
  },
  "pie-chart": {
-  "w": 783,
-  "h": 413,
-  "hash": "ebaadb34da40ecb5"
+  "w": 775,
+  "h": 419,
+  "hash": "f5aac8495b4e0564"
  },
  "pill-tabs": {
   "w": 760,
   "h": 380,
-  "hash": "740133111dd7a506"
+  "hash": "2566ef0bb1f22713"
  },
  "pin-list": {
   "w": 783,
   "h": 452,
-  "hash": "980ef372b76d2ff2"
+  "hash": "77739a340db61fbe"
  },
  "popover": {
   "w": 865,
-  "h": 432,
-  "hash": "680fabf81b644d89"
+  "h": 449,
+  "hash": "7e64d862427be4d9"
  },
  "product-card": {
-  "w": 783,
-  "h": 422,
-  "hash": "7b11f84b7694f716"
+  "w": 717,
+  "h": 452,
+  "hash": "07c0f9c875d0bdaf"
  },
  "progress": {
   "w": 805,
   "h": 383,
-  "hash": "680fabf81b644d89"
+  "hash": "7e64d862427be4d9"
  },
  "progress-ring": {
   "w": 364,
   "h": 188,
-  "hash": "1c14c0540321831e"
+  "hash": "7442dfe224becbfc"
  },
  "prompt-input": {
   "w": 783,
   "h": 394,
-  "hash": "41160685c9e0e66d"
+  "hash": "5e773e76d7475a53"
+ },
+ "prose": {
+  "w": 760,
+  "h": 411,
+  "hash": "e5f73ae51bd34f06"
  },
  "pyramid-chart": {
   "w": 768,
   "h": 435,
-  "hash": "e30a943016d7cd1a"
+  "hash": "6678f0b62374f96d"
  },
  "qr-code": {
   "w": 741,
   "h": 444,
-  "hash": "1c5c2d1b4913d5aa"
+  "hash": "6d97588e24d62d10"
  },
  "radar-chart": {
-  "w": 801,
+  "w": 802,
   "h": 452,
-  "hash": "2e00aef857594d07"
+  "hash": "f4818f09dd6359c5"
  },
  "radial-bar-chart": {
   "w": 790,
-  "h": 426,
-  "hash": "a2bbf80c0113fe1f"
+  "h": 431,
+  "hash": "4345c7e67959c82d"
  },
  "radial-menu": {
-  "w": 425,
-  "h": 227,
-  "hash": "31e6cbc3980b8e49"
+  "w": 783,
+  "h": 437,
+  "hash": "7bd669c102d03d64"
  },
  "radio": {
   "w": 805,
   "h": 427,
-  "hash": "680fabf81b644d89"
+  "hash": "7e64d862427be4d9"
  },
  "range-area-chart": {
-  "w": 775,
-  "h": 434,
-  "hash": "6e6a402569403419"
+  "w": 790,
+  "h": 440,
+  "hash": "7659c9d575f0daae"
  },
  "rating": {
   "w": 475,
   "h": 249,
-  "hash": "680fabf81b644d89"
+  "hash": "7e64d862427be4d9"
  },
  "rating-summary": {
   "w": 775,
   "h": 412,
-  "hash": "0f874711707f7b2c"
+  "hash": "46e8cd00a7c168ce"
  },
  "ratio-slider": {
   "w": 775,
   "h": 396,
-  "hash": "fef64957329b3a7e"
+  "hash": "c67eed774e0a98f1"
  },
  "reaction-bar": {
-  "w": 720,
-  "h": 367,
-  "hash": "2eeca29b7c7e5007"
+  "w": 775,
+  "h": 381,
+  "hash": "cf6f8c96a9f3d63f"
  },
  "reasoning": {
   "w": 805,
-  "h": 406,
-  "hash": "8f2557264dae8f7d"
+  "h": 401,
+  "hash": "b3e7c0cdc9bf098c"
+ },
+ "relative-time": {
+  "w": 297,
+  "h": 153,
+  "hash": "ba3f0d4278cd4e4e"
  },
  "resizable": {
-  "w": 768,
+  "w": 783,
   "h": 403,
-  "hash": "680fabf81b644d89"
+  "hash": "7e64d862427be4d9"
  },
  "ripple": {
   "w": 544,
   "h": 276,
-  "hash": "d43d575963992813"
+  "hash": "86562b596532f824"
  },
  "route-map": {
   "w": 822,
   "h": 452,
-  "hash": "65d2d29038bcb25a"
+  "hash": "4b94da011eb38eb3"
  },
  "scatter-chart": {
   "w": 826,
   "h": 452,
-  "hash": "b5109146f3fa2f6b"
+  "hash": "59bf8a8adb0abf62"
  },
  "scramble-text": {
   "w": 760,
   "h": 391,
-  "hash": "d9cf1b33ce522d47"
+  "hash": "1982cb6011776456"
  },
  "scroll-area": {
-  "w": 776,
-  "h": 452,
-  "hash": "680fabf81b644d89"
+  "w": 813,
+  "h": 411,
+  "hash": "7e64d862427be4d9"
  },
  "segmented-control": {
   "w": 895,
   "h": 399,
-  "hash": "680fabf81b644d89"
+  "hash": "7e64d862427be4d9"
  },
  "select": {
   "w": 888,
   "h": 420,
-  "hash": "680fabf81b644d89"
+  "hash": "7e64d862427be4d9"
+ },
+ "separator": {
+  "w": 348,
+  "h": 201,
+  "hash": "7e64d862427be4d9"
  },
  "settings-list": {
   "w": 783,
   "h": 447,
-  "hash": "716cd717f8599715"
+  "hash": "e11d3cb31c4d2294"
  },
  "sheet": {
-  "w": 732,
-  "h": 452,
-  "hash": "01d0c2d06b2292da"
+  "w": 813,
+  "h": 447,
+  "hash": "3c81cb06e3569b9c"
  },
  "shine-border": {
   "w": 783,
   "h": 412,
-  "hash": "3cf64cd4fb8aa4b9"
+  "hash": "5fa79726856c07c4"
  },
  "shortcut-list": {
   "w": 773,
   "h": 452,
-  "hash": "0fc8e00df19a9db0"
+  "hash": "ba06a1208898a362"
  },
  "sidebar": {
-  "w": 745,
+  "w": 730,
   "h": 452,
-  "hash": "0bbe656dfaddcd58"
+  "hash": "6ab1e8359124f7e0"
  },
  "signature-pad": {
-  "w": 790,
+  "w": 798,
   "h": 431,
-  "hash": "f4bee0b58c814fb3"
+  "hash": "4b268f6ed0d45b17"
  },
  "skeleton": {
   "w": 843,
   "h": 386,
-  "hash": "2efe469c400ec21a"
+  "hash": "0828da588a025c49"
  },
  "sketch-canvas": {
   "w": 798,
   "h": 452,
-  "hash": "63db19aed4fdedbf"
+  "hash": "026b4110baf83113"
  },
  "slider": {
   "w": 820,
   "h": 391,
-  "hash": "680fabf81b644d89"
+  "hash": "7e64d862427be4d9"
  },
  "sortable-list": {
   "w": 899,
   "h": 452,
-  "hash": "72fa4e9f6c1b9c02"
+  "hash": "9516c2ddddaf3c6b"
  },
  "sources": {
-  "w": 790,
-  "h": 409,
-  "hash": "ddca91ab57b3051b"
+  "w": 781,
+  "h": 452,
+  "hash": "a0eff36cccb1dbf9"
  },
  "sparkline": {
   "w": 563,
-  "h": 297,
-  "hash": "f4f899c76a9fa9d9"
+  "h": 310,
+  "hash": "0168faff110ba2e2"
  },
  "spinner": {
   "w": 338,
   "h": 184,
-  "hash": "1002c7552f33a193"
+  "hash": "418d1a339b8b2a95"
  },
  "spotlight": {
   "w": 768,
   "h": 418,
-  "hash": "2768cbe8005004dc"
+  "hash": "82bedefa324bc7ee"
  },
  "stat-card": {
   "w": 775,
   "h": 435,
-  "hash": "cb3b337565ff6f23"
+  "hash": "05eb2d0530e21cb1"
  },
  "status": {
   "w": 494,
   "h": 249,
-  "hash": "233c331a6b68c40b"
+  "hash": "88170e78e6c659f7"
  },
  "steps": {
   "w": 768,
   "h": 384,
-  "hash": "631f8ef5b97d96d2"
+  "hash": "678be0d6e15ab287"
  },
  "sunburst-chart": {
   "w": 798,
-  "h": 424,
-  "hash": "0d1d96ef94be3a49"
+  "h": 430,
+  "hash": "6e5129517d13c33e"
  },
  "swipe-deck": {
   "w": 797,
   "h": 452,
-  "hash": "c57a7e85c7500640"
+  "hash": "6f5b419711d3a5c3"
  },
  "switch": {
   "w": 828,
   "h": 393,
-  "hash": "680fabf81b644d89"
+  "hash": "7e64d862427be4d9"
  },
  "tabs": {
   "w": 790,
   "h": 417,
-  "hash": "680fabf81b644d89"
+  "hash": "7e64d862427be4d9"
  },
  "terminal": {
   "w": 775,
   "h": 407,
-  "hash": "ff18ba264e90f4ab"
+  "hash": "502b28283991dcf4"
  },
  "text-reveal": {
   "w": 740,
   "h": 428,
-  "hash": "6123337b948571a6"
+  "hash": "f7e58581a7dc9de2"
  },
  "textarea": {
   "w": 798,
   "h": 403,
-  "hash": "680fabf81b644d89"
+  "hash": "7e64d862427be4d9"
  },
  "theme-toggle": {
   "w": 375,
   "h": 209,
-  "hash": "f7ac9031bf4119c8"
+  "hash": "9e81a46937ac4daa"
  },
  "tile-map": {
   "w": 837,
   "h": 452,
-  "hash": "ca95c6905760f37f"
+  "hash": "3d414734bf6bbe85"
  },
  "tilt-card": {
   "w": 768,
   "h": 441,
-  "hash": "a69c4d0282ba3d0e"
+  "hash": "f2d5e358358519c4"
  },
  "time-input": {
   "w": 579,
   "h": 301,
-  "hash": "680fabf81b644d89"
+  "hash": "7e64d862427be4d9"
  },
  "timeline": {
   "w": 806,
   "h": 452,
-  "hash": "680fabf81b644d89"
+  "hash": "7e64d862427be4d9"
  },
  "timer": {
   "w": 747,
   "h": 452,
-  "hash": "3efb71ad2a2264cb"
+  "hash": "c53d17429a38de41"
  },
  "toast": {
   "w": 828,
   "h": 384,
-  "hash": "680fabf81b644d89"
+  "hash": "7e64d862427be4d9"
+ },
+ "toaster": {
+  "w": 910,
+  "h": 410,
+  "hash": "e809d9e4128a9a68"
  },
  "toc": {
-  "w": 786,
-  "h": 452,
-  "hash": "8b3bbffab0d0717a"
+  "w": 805,
+  "h": 418,
+  "hash": "9d0b7d276f05a064"
  },
  "todo-check": {
   "w": 743,
   "h": 452,
-  "hash": "9acf1e879486cee8"
+  "hash": "f0ab89485b24c044"
  },
  "toggle": {
   "w": 502,
   "h": 265,
-  "hash": "680fabf81b644d89"
+  "hash": "7e64d862427be4d9"
  },
  "toggle-group": {
   "w": 760,
   "h": 380,
-  "hash": "2bd56f4cd3ee6851"
+  "hash": "ed826b22570f2e8c"
  },
  "token-input": {
   "w": 783,
   "h": 406,
-  "hash": "680fabf81b644d89"
+  "hash": "7e64d862427be4d9"
  },
  "toolbar": {
-  "w": 643,
+  "w": 665,
   "h": 304,
-  "hash": "680fabf81b644d89"
+  "hash": "7e64d862427be4d9"
+ },
+ "tooltip": {
+  "w": 546,
+  "h": 269,
+  "hash": "7e64d862427be4d9"
  },
  "tour": {
-  "w": 775,
-  "h": 410,
-  "hash": "4ed593207000fbb8"
+  "w": 820,
+  "h": 423,
+  "hash": "591fbfec835fdb83"
  },
  "transform-box": {
   "w": 775,
-  "h": 433,
-  "hash": "f27d7e5a0817e109"
+  "h": 437,
+  "hash": "3afe9aa3f4fa5e8e"
  },
  "tree": {
   "w": 768,
   "h": 419,
-  "hash": "680fabf81b644d89"
+  "hash": "7e64d862427be4d9"
  },
  "treemap-chart": {
   "w": 783,
   "h": 427,
-  "hash": "19648beb5b804cb8"
+  "hash": "48c45adcbadbdda7"
  },
  "trigger-menu": {
   "w": 820,
   "h": 403,
-  "hash": "680fabf81b644d89"
+  "hash": "7e64d862427be4d9"
  },
  "typewriter": {
   "w": 467,
   "h": 236,
-  "hash": "dd3a3a00099bf315"
+  "hash": "2397b58f92d627dd"
  },
  "uptime-bars": {
   "w": 783,
   "h": 440,
-  "hash": "36ab0c0d86ea80ac"
+  "hash": "6c4b866b1011085b"
  },
  "usage-meter": {
   "w": 783,
   "h": 452,
-  "hash": "00e7d8d8e68c5405"
+  "hash": "5f19f5505ae0af2a"
  },
  "video-player": {
   "w": 820,
   "h": 426,
-  "hash": "dbccc6f38f77f8c5"
+  "hash": "be4ccf1f98dd04fb"
  },
  "waterfall": {
   "w": 873,
   "h": 417,
-  "hash": "680fabf81b644d89"
+  "hash": "7e64d862427be4d9"
  },
  "waterfall-chart": {
   "w": 775,
   "h": 442,
-  "hash": "a7c8eadb60db4998"
+  "hash": "92c01fc6416d238a"
  },
  "weather-card": {
   "w": 775,
   "h": 444,
-  "hash": "438c27f72f0afd6a"
+  "hash": "29b5adde4f1cc28d"
  },
  "zoom-pan": {
   "w": 813,
   "h": 433,
-  "hash": "4d5d3a8a6e5740cb"
+  "hash": "d24e06120e657d55"
  }
 }

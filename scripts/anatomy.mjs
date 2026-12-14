@@ -78,19 +78,55 @@ await page.evaluateOnNewDocument(() => { document.cookie = 'us-theme=light; Path
 await page.goto(`${base}installation/`, { waitUntil: 'networkidle0' })
 
 /** Everything the drawing needs, measured in the page. */
-const measure = (slug, slots, top) => page.evaluate(async (slug, slots, top) => {
+/** Mounts the demo; says where its trigger, input and first button are, for a real pointer. */
+const mount = (slug, sel) => page.evaluate(async (slug, sel) => {
   await window.__uvShot(slug)
   const frame = document.querySelector('#us-shot .frame')
   // A frame about as wide as the docs' demo stage, so a fluid component isn't stretched thin.
   frame.style.width = '480px'
   frame.style.maxWidth = 'none'
-  for (const c of frame.querySelectorAll('[data-slot="controls"]')) c.style.display = 'none'
   await document.fonts.ready
   await new Promise((r) => setTimeout(r, 900))
+  const seen = (el) => { const r = el.getBoundingClientRect(); return r.width > 1 && r.height > 1 }
+  const pick = sel ? [...frame.querySelectorAll(sel)].filter(seen) : []
+  // A chart's plot: its biggest drawing.
+  const el = sel === 'svg' ? pick.sort((a, b) => b.getBoundingClientRect().width - a.getBoundingClientRect().width)[0] : pick[0]
+  if (!el) return null
+  const r = el.getBoundingClientRect()
+  return [r.left + r.width * (sel === 'svg' ? 0.55 : 0.5), r.top + r.height / 2]
+}, slug, sel)
+
+const measure = (slug, slots, top, opened) => page.evaluate(async (slug, slots, top, opened) => {
+  const frame = document.querySelector('#us-shot .frame')
+  for (const c of frame.querySelectorAll('[data-slot="controls"]')) c.style.display = 'none'
+  await new Promise((r) => setTimeout(r, 150))
+  // What an element's children can show: the overlap of every scrolling or clipping box
+  // around them, so the off-screen slides of a carousel or rows of a scroll area aren't drawn.
+  const wins = new WeakMap()
+  const inner = (p) => {
+    if (!p || p === frame || p === document.body || p === document.documentElement) return null
+    if (wins.has(p)) return wins.get(p)
+    let w = inner(p.parentElement)
+    const cs = getComputedStyle(p)
+    const cx = cs.overflowX !== 'visible', cy = cs.overflowY !== 'visible'
+    if (cx || cy) {
+      const r = p.getBoundingClientRect()
+      w = { left: Math.max(w?.left ?? -1e9, cx ? r.left : -1e9), right: Math.min(w?.right ?? 1e9, cx ? r.right : 1e9), top: Math.max(w?.top ?? -1e9, cy ? r.top : -1e9), bottom: Math.min(w?.bottom ?? 1e9, cy ? r.bottom : 1e9) }
+    }
+    wins.set(p, w)
+    return w
+  }
+  const cut = (r, parent) => {
+    const w = inner(parent)
+    const left = w ? Math.max(r.left, w.left) : r.left, top = w ? Math.max(r.top, w.top) : r.top
+    const right = w ? Math.min(r.right, w.right) : r.right, bottom = w ? Math.min(r.bottom, w.bottom) : r.bottom
+    return { left, top, right, bottom, width: Math.max(0, right - left), height: Math.max(0, bottom - top) }
+  }
+  const rect = (el) => cut(el.getBoundingClientRect(), el.parentElement)
   const visible = (el) => {
-    const r = el.getBoundingClientRect()
+    const r = rect(el)
     const cs = getComputedStyle(el)
-    return r.width >= 2 && r.height >= 2 && cs.visibility !== 'hidden' && cs.display !== 'none' && Number(cs.opacity) > 0.05
+    return r.width >= 0.5 && r.height >= 0.5 && Math.max(r.width, r.height) >= 2 && cs.visibility !== 'hidden' && cs.display !== 'none' && Number(cs.opacity) > 0.05
   }
   const found = (scope) => slots.filter((s) => [...scope.querySelectorAll(`[data-slot="${s}"]`)].some(visible))
   let scope = frame
@@ -98,7 +134,8 @@ const measure = (slug, slots, top) => page.evaluate(async (slug, slots, top) => 
   // a layer outside the frame).
   // A part that pops up (a select's list, a menu) is drawn open, as is an overlay.
   const popup = slots.some((s) => /-(content|popup|popover|positioner|listbox|menu|dropdown|options)$/.test(s) && ![...frame.querySelectorAll(`[data-slot="${s}"]`)].some(visible))
-  if (found(frame).length < 2 || popup) {
+  if (opened) scope = document
+  else if ((found(frame).length < 2 && slots.length > 1) || popup) {
     const trigger = [...frame.querySelectorAll('[data-slot$="trigger"], button')].find(visible)
     if (trigger) {
       trigger.click()
@@ -107,8 +144,10 @@ const measure = (slug, slots, top) => page.evaluate(async (slug, slots, top) => 
     }
   }
   // A layer over the whole page (an overlay's backdrop) is not part of the drawing.
-  const huge = (el) => { const r = el.getBoundingClientRect(); return r.width * r.height > innerWidth * innerHeight * 0.6 }
-  const els = (s) => [...scope.querySelectorAll(`[data-slot="${s}"]`)].filter((e) => visible(e) && !huge(e))
+  const huge = (el) => { const r = rect(el); return r.width * r.height > innerWidth * innerHeight * 0.6 }
+  // (The page under the demo has buttons and inputs of its own: never those.)
+  const ours = (e) => scope !== document || !e.closest('.app, .mobile-bar, .skip-link')
+  const els = (s) => [...scope.querySelectorAll(`[data-slot="${s}"]`)].filter((e) => ours(e) && visible(e) && !huge(e))
   const alpha = (c) => { const m = c.match(/rgba?\(([^)]+)\)/); if (!m) return c === 'transparent' ? 0 : 1; const p = m[1].split(/[ ,/]+/).filter(Boolean); return p.length > 3 ? Number(p[3]) : 1 }
   const painted = (el) => {
     if (/^(svg|img|canvas|video|picture|input|textarea|select|button|hr)$/i.test(el.tagName)) return true
@@ -118,7 +157,7 @@ const measure = (slug, slots, top) => page.evaluate(async (slug, slots, top) => 
   // What a part shows: its own box if it paints one; otherwise the text, boxes and pictures
   // inside it (a label's text, not the whole row it spans), so a line points at something seen.
   const shown = (el) => {
-    const r = el.getBoundingClientRect()
+    const r = rect(el)
     if (painted(el)) return r
     const rs = []
     const walk = (node) => {
@@ -126,9 +165,9 @@ const measure = (slug, slots, top) => page.evaluate(async (slug, slots, top) => 
         if (c.nodeType === 3) {
           if (!c.textContent.trim()) continue
           const range = document.createRange(); range.selectNodeContents(c)
-          for (const t of range.getClientRects()) if (t.width > 1 && t.height > 1) rs.push(t)
+          for (const q of range.getClientRects()) { const t = cut(q, c.parentElement); if (t.width > 1 && t.height > 1) rs.push(t) }
         } else if (c.nodeType === 1 && visible(c)) {
-          if (painted(c)) rs.push(c.getBoundingClientRect())
+          if (painted(c)) rs.push(rect(c))
           else walk(c)
         }
       }
@@ -157,19 +196,19 @@ const measure = (slug, slots, top) => page.evaluate(async (slug, slots, top) => 
   }
   const clip = (r) => {
     const x = Math.max(r.left, R.x), y = Math.max(r.top, R.y), x1 = Math.min(r.right, R.r), y1 = Math.min(r.bottom, R.b)
-    return x1 - x >= 1.5 && y1 - y >= 1.5 ? { x: x - R.x, y: y - R.y, w: x1 - x, h: y1 - y } : null
+    return x1 - x >= 0.5 && y1 - y >= 0.5 && Math.max(x1 - x, y1 - y) >= 1.5 ? { x: x - R.x, y: y - R.y, w: x1 - x, h: y1 - y } : null
   }
   const shapes = []
   const seen = new Set()
   const add = (el, slot) => {
     if (seen.has(el) || shapes.length > 260) return
     seen.add(el)
-    const box = clip(el.getBoundingClientRect())
+    const box = clip(rect(el))
     if (!box) return
     const cs = getComputedStyle(el)
     const filled = alpha(cs.backgroundColor) > 0.04 || cs.backgroundImage !== 'none' || parseFloat(cs.borderTopWidth) > 0 || parseFloat(cs.borderBottomWidth) > 0 || cs.boxShadow !== 'none'
     const media = /^(svg|img|canvas|video|picture)$/i.test(el.tagName)
-    shapes.push({ slot, ...box, rad: Math.min(parseFloat(cs.borderTopLeftRadius) || 0, box.w / 2, box.h / 2), filled, media })
+    shapes.push({ slot, ...box, rad: Math.min(parseFloat(cs.borderTopLeftRadius) || 0, box.w / 2, box.h / 2), filled, media, pic: /^(img|video|canvas|picture)$/i.test(el.tagName) })
   }
   for (const s of slots) for (const el of els(s)) add(el, s)
   // Inner boxes and media without a slot still shape the drawing (an icon, a card's surface).
@@ -181,26 +220,44 @@ const measure = (slug, slots, top) => page.evaluate(async (slug, slots, top) => 
     if (media || alpha(cs.backgroundColor) > 0.04 || parseFloat(cs.borderTopWidth) > 0) add(el, null)
   }
   // Drawings (a chart's lines and areas): their shapes, as vectors, in the drawing's place.
-  const GEOM = ['d', 'points', 'x', 'y', 'width', 'height', 'cx', 'cy', 'r', 'rx', 'ry', 'x1', 'y1', 'x2', 'y2', 'transform']
+  const GEOM = ['d', 'points', 'x', 'y', 'width', 'height', 'cx', 'cy', 'r', 'rx', 'ry', 'x1', 'y1', 'x2', 'y2']
   const vectors = []
   for (const root of roots) for (const svg of root.querySelectorAll('svg')) {
     const r = svg.getBoundingClientRect()
-    const box = clip(r)
+    // Its window: what the boxes around it let through.
+    const box = clip(cut(r, svg.parentElement))
     if (!box || r.width < 48 || r.height < 32 || !visible(svg)) continue
     const vb = svg.viewBox?.baseVal
     const view = vb && vb.width ? `${vb.x} ${vb.y} ${vb.width} ${vb.height}` : `0 0 ${r.width} ${r.height}`
-    const items = []
+    const inv = svg.getScreenCTM()?.inverse()
+    const items = [], inside = new Set()
     for (const g of svg.querySelectorAll('path, line, polyline, polygon, rect, circle, ellipse')) {
       if (!visible(g) && g.tagName !== 'path') continue
+      if (g.closest('defs, clipPath, mask, pattern, marker')) continue
       const cs = getComputedStyle(g)
       const fill = cs.fill !== 'none' && alpha(cs.fill) > 0.04 && !/url\(/.test(cs.fill) ? 1 : /url\(/.test(cs.fill) ? 0.5 : 0
       const stroke = cs.stroke !== 'none' && parseFloat(cs.strokeWidth) > 0 ? 1 : 0
       if (!fill && !stroke) continue
-      const attrs = GEOM.filter((a) => g.hasAttribute(a)).map((a) => `${a}="${g.getAttribute(a).replace(/"/g, '')}"`).join(' ')
-      items.push(`<${g.tagName.toLowerCase()} class="a-vec${fill === 1 ? ' a-vec-fill' : fill ? ' a-vec-soft' : ''}${stroke ? ' a-vec-line' : ''}" ${attrs}/>`)
+      let attrs = GEOM.filter((a) => g.hasAttribute(a)).map((a) => `${a}="${g.getAttribute(a).replace(/"/g, '')}"`).join(' ')
+      // Where it is drawn in the svg's own coordinates, whatever groups move it.
+      const m = inv && g.getScreenCTM ? inv.multiply(g.getScreenCTM()) : null
+      if (m && (Math.abs(m.a - 1) > 1e-3 || Math.abs(m.d - 1) > 1e-3 || Math.abs(m.b) > 1e-3 || Math.abs(m.c) > 1e-3 || Math.abs(m.e) > 0.05 || Math.abs(m.f) > 0.05)) {
+        attrs += ` transform="matrix(${+m.a.toFixed(4)} ${+m.b.toFixed(4)} ${+m.c.toFixed(4)} ${+m.d.toFixed(4)} ${+m.e.toFixed(2)} ${+m.f.toFixed(2)})"`
+      }
+      // A shape that is (or is in) a part carries its name, to light with it.
+      const own = []
+      for (let o = g.closest('[data-slot]'); o && o !== svg && svg.contains(o); o = o.parentElement?.closest('[data-slot]')) if (slots.includes(o.dataset.slot)) own.push(o.dataset.slot)
+      for (const o of own) inside.add(o)
+      const part = own.length ? ` data-part="${own[0]}" data-in="${own.join(' ')}"` : ''
+      items.push(`<${g.tagName.toLowerCase()}${part} class="a-vec${fill === 1 ? ' a-vec-fill' : fill ? ' a-vec-soft' : ''}${stroke ? ' a-vec-line' : ''}" ${attrs}/>`)
     }
     const markup = items.join('')
-    if (items.length && markup.length < 40000) vectors.push({ ...box, view, markup, aspect: svg.getAttribute('preserveAspectRatio') ?? 'xMidYMid meet' })
+    if (!items.length || markup.length > 40000) continue
+    // The whole drawing's place (the window may show only some of it), and whether it spills.
+    const full = { fx: r.left - R.x - box.x, fy: r.top - R.y - box.y, fw: r.width, fh: r.height }
+    let spills = Math.abs(full.fw - box.w) > 1 || Math.abs(full.fh - box.h) > 1
+    try { const bb = svg.getBBox(), w = vb && vb.width ? vb : { x: 0, y: 0, width: r.width, height: r.height }; if (bb.x < w.x - w.width * 0.08 || bb.y < w.y - w.height * 0.08 || bb.x + bb.width > w.x + w.width * 1.08 || bb.y + bb.height > w.y + w.height * 1.08) spills = true } catch {}
+    vectors.push({ ...box, ...full, spills, view, markup, slots: [...inside], aspect: svg.getAttribute('preserveAspectRatio') ?? 'xMidYMid meet' })
   }
   // Text, as bars: one per line box of each text node.
   const texts = []
@@ -210,23 +267,24 @@ const measure = (slug, slots, top) => page.evaluate(async (slug, slots, top) => 
       if (!n.textContent.trim() || !n.parentElement || !visible(n.parentElement) || n.parentElement.closest('svg')) continue
       const range = document.createRange()
       range.selectNodeContents(n)
-      for (const r of range.getClientRects()) { const b = clip(r); if (b && b.w > 2) texts.push(b) }
+      for (const r of range.getClientRects()) { const b = clip(cut(r, n.parentElement)); if (b && b.w > 2) texts.push(b) }
     }
   }
   // Each part to label: its first visible instance.
   const parts = []
   for (const s of slots) {
     const el = els(s)[0]
-    const box = el && clip(el.getBoundingClientRect())
+    const box = el && clip(rect(el))
     const seen = el && clip(shown(el))
+    const vec = !!el && el.tagName.toLowerCase() !== 'svg' && !!el.closest('svg')
     // Every instance, so a line can reach the one nearest its label (the last of a row of items).
     const all = els(s).slice(0, 24).map((e) => clip(shown(e))).filter(Boolean)
-    if (box && seen) parts.push({ slot: s, ...seen, layout: box, all })
+    if (box && seen) parts.push({ slot: s, ...seen, layout: box, all, vec })
   }
   // Close what was opened.
   document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }))
   return { w: R.r - R.x, h: R.b - R.y, shapes, texts, parts, vectors, opened: scope === document }
-}, slug, slots, top)
+}, slug, slots, top, opened)
 
 // ---------------------------------------------------------------- drawing
 // (Versioned with the drawing code: a change here redraws them all.)
@@ -243,18 +301,36 @@ const short = (slot, root, slug) => (slot === root ? 'root' : slot.startsWith(`$
 const AZ = 56, EL = 42, T = 7 // camera; one layer's thickness, in px of the component
 const MAX_IH = 360
 
+/** Empty bands (an overlay drawn far from its trigger) close up to a small gap. */
+function compact(m) {
+  const GAP = 26
+  const boxes = [...m.shapes, ...m.texts, ...m.vectors, ...m.parts, ...m.parts.map((p) => p.layout).filter(Boolean), ...m.parts.flatMap((p) => p.all ?? [])]
+  const squeeze = (at, size, total) => {
+    const spans = boxes.map((b) => [b[at], b[at] + b[size]]).sort((a, b) => a[0] - b[0])
+    const cuts = [] // [from, by]: beyond `from`, everything moves back by `by`
+    let end = 0
+    for (const [a, b] of spans) { if (a - end > GAP) cuts.push([a, a - end - GAP]); end = Math.max(end, b) }
+    if (!cuts.length) return total
+    const f = (v) => v - cuts.filter(([from]) => v >= from - 0.01).reduce((t, [, by]) => t + by, 0)
+    for (const b of new Set(boxes)) b[at] = f(b[at])
+    return f(total)
+  }
+  m.w = squeeze('x', 'w', m.w)
+  m.h = squeeze('y', 'h', m.h)
+}
+
 function draw(slug, m, labelSlots, rootSlot) {
+  compact(m)
   const has = (o, s, e = 0.75) => o.x <= s.x + e && o.y <= s.y + e && o.x + o.w >= s.x + s.w - e && o.y + o.h >= s.y + s.h - e
   // Slabs: bigger first; a box lies on the boxes around it (equal boxes: the earlier is under).
   const same = (a, b) => Math.abs(a.x - b.x) < 1.5 && Math.abs(a.y - b.y) < 1.5 && Math.abs(a.w - b.w) < 1.5 && Math.abs(a.h - b.h) < 1.5
   const painted = m.shapes.filter((q) => q.filled || q.media)
     .filter((q) => !(q.media && m.vectors.some((v) => Math.abs(v.x - q.x) < 1 && Math.abs(v.y - q.y) < 1 && Math.abs(v.w - q.w) < 1)))
   // Every labelled part is a slab too, painted or not: the anatomy is its parts.
-  const partBoxes = labelSlots.map((s) => m.parts.find((p) => p.slot === s)).filter(Boolean).flatMap((p) => (p.all?.length ? p.all : [p.layout ?? p]))
+  // (Not a part drawn inside a chart's vectors: the drawing shows it, and lights it.)
+  const partBoxes = labelSlots.map((s) => m.parts.find((p) => p.slot === s)).filter((p) => p && !(p.vec && m.vectors.some((v) => v.slots?.includes(p.slot)))).flatMap((p) => (p.all?.length ? p.all : [p.layout ?? p]))
   const shapes = [...painted]
-  // (Not a part drawn inside a chart's vectors: the drawing shows it.)
-  const inVectors = (b) => m.vectors.some((v) => v.x <= b.x + 1.5 && v.y <= b.y + 1.5 && v.x + v.w >= b.x + b.w - 1.5 && v.y + v.h >= b.y + b.h - 1.5 && !(Math.abs(v.w - b.w) < 1.5 && Math.abs(v.h - b.h) < 1.5 && false))
-  for (const b of partBoxes) if (b.w > 3 && b.h > 3 && !inVectors(b) && !shapes.some((q) => same(q, b))) shapes.push({ ...b, rad: Math.min(6, b.w / 2, b.h / 2), part: true })
+  for (const b of partBoxes) if (b.w > 0.4 && b.h > 0.4 && !shapes.some((q) => same(q, b))) shapes.push({ ...b, rad: Math.min(6, b.w / 2, b.h / 2), part: true })
   shapes.sort((a, b) => b.w * b.h - a.w * a.h)
   // A box rests on the highest larger box it lies in or overlaps (a thumb that overhangs its
   // track sits on it, not under it).
@@ -339,7 +415,9 @@ function draw(slug, m, labelSlots, rootSlot) {
   }
 
   // Which parts a box is in, and the smallest of them (the one hovering it names).
-  const boxOf = (p) => p.slot === rootSlot ? { x: -1, y: -1, w: m.w + 2, h: m.h + 2 } : p.layout
+  // A part's reach: its box, and what it shows if that spills out of it (a glyph taller than its line).
+  const reach = (q) => { const p = m.parts.find((o) => o.slot === q.slot), l = q.layout, x = Math.min(l.x, p.x), y = Math.min(l.y, p.y); return { x, y, w: Math.max(l.x + l.w, p.x + p.w) - x, h: Math.max(l.y + l.h, p.y + p.h) - y } }
+  const boxOf = (p) => p.slot === rootSlot ? { x: -1, y: -1, w: m.w + 2, h: m.h + 2 } : reach(p)
   const partsAround = (q) => all.filter((p) => has(boxOf(p), q, 1.5)).sort((a, b) => boxOf(a).w * boxOf(a).h - boxOf(b).w * boxOf(b).h)
   const attrs = (q, minus = []) => {
     const around = partsAround(q), own = around[0]
@@ -351,12 +429,18 @@ function draw(slug, m, labelSlots, rootSlot) {
   const onTop = new Map(), floor = []
   const put = (q, markup) => { const s = support(q); (s ? (onTop.get(s) ?? onTop.set(s, []).get(s)) : floor).push({ q, markup }) }
   for (const t of m.texts) { const h = Math.max(1.6, t.h * 0.26); put(t, `<rect class="ai-text" x="${n(t.x)}" y="${n(t.y + (t.h - h) / 2)}" width="${n(Math.max(3, t.w))}" height="${n(h)}" rx="${n(h / 2)}"/>`) }
-  for (const v of m.vectors) put(v, `<svg class="a-vecs" x="${n(v.x)}" y="${n(v.y)}" width="${n(v.w)}" height="${n(v.h)}" viewBox="${v.view}" preserveAspectRatio="${v.aspect}" overflow="visible">${v.markup}</svg>`)
+  for (const v of m.vectors) put(v, `<svg x="${n(v.x)}" y="${n(v.y)}" width="${n(v.w)}" height="${n(v.h)}" overflow="${v.spills ? 'hidden' : 'visible'}"><svg class="a-vecs" x="${n(v.fx)}" y="${n(v.fy)}" width="${n(v.fw)}" height="${n(v.fh)}" viewBox="${v.view}" preserveAspectRatio="${v.aspect}" overflow="visible">${v.markup}</svg></svg>`)
   const flat = (list, z, under) => list.map(({ q, markup }) => {
     const around = partsAround(q), skip = under ? partsAround(under) : []
     return `<g class="ai-flat"${attrs(q, skip)} transform="${plane(z + 0.05)}">${markup}</g>`
   }).join('')
 
+  // A picture (an image, a video, a canvas): crossed corner to corner, as wireframes do.
+  const picture = (q) => {
+    if (!q.media || !q.pic || Math.min(q.w, q.h) < 30) return ''
+    const [a, b, c, d] = corners({ x: q.x + 0.5, y: q.y + 0.5, w: q.w - 1, h: q.h - 1 }, q.top).map(at)
+    return `<path class="ai-crease ai-cross" d="M${n(a[0])} ${n(a[1])}L${n(c[0])} ${n(c[1])}M${n(b[0])} ${n(b[1])}L${n(d[0])} ${n(d[1])}"/>`
+  }
   const out = []
   out.push(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${n(W)} ${n(H)}" class="anatomy-svg anatomy-iso" data-narrow="${n(ox - 22)} ${n(oy - 22 - LIFT)} ${n(sw + 44)} ${n(sh + 44 + LIFT)}" role="img" aria-label="${esc(`Anatomy of the ${slug.replace(/-/g, ' ')}: ${all.map((p) => p.name).join(', ')}`)}">`)
   out.push(`<g class="a-frame" transform="translate(${n(ox)} ${n(oy)})">`)
@@ -366,7 +450,7 @@ function draw(slug, m, labelSlots, rootSlot) {
   for (const q of order) {
     const plan = { x: q.x, y: q.y, w: q.w, d: q.h, r: Math.max(0, Math.min(q.rad, q.w / 2 - 0.01, q.h / 2 - 0.01)) }
     const paths = K.slabOf(plan, q.z, q.top - q.z, P, q.rad > 2 ? 6 : 2)
-    out.push(`<g class="ai-slab${q.media ? ' ai-media' : ''}"${attrs(q)}><path class="ai-fill" d="${paths.fill}"/>${paths.crease ? `<path class="ai-crease" d="${paths.crease}"/>` : ''}<path class="ai-edge" d="${paths.outline}"/>${flat(onTop.get(q) ?? [], q.top, q)}</g>`)
+    out.push(`<g class="ai-slab${q.media ? ' ai-media' : ''}"${attrs(q)}><path class="ai-fill" d="${paths.fill}"/>${paths.crease ? `<path class="ai-crease" d="${paths.crease}"/>` : ''}<path class="ai-edge" d="${paths.outline}"/>${picture(q)}${flat(onTop.get(q) ?? [], q.top, q)}</g>`)
   }
   out.push('</g>')
   out.push('<g class="a-lines">')
@@ -397,6 +481,15 @@ function draw(slug, m, labelSlots, rootSlot) {
 }
 
 // ---------------------------------------------------------------- run
+const TRIG = '[data-slot$="trigger"], button'
+const OPEN = {
+  tooltip: ['hover', TRIG], 'hover-card': ['hover', TRIG], 'animated-tooltip': ['hover', '[data-slot="animated-tooltip-item"], [data-slot$="item"]'],
+  'hover-preview': ['hover', '[data-slot="hover-preview-item"]'], dock: ['hover', '[data-slot="dock-item"]'], 'image-zoom': ['hover', '[data-slot="image-zoom-image"], img'],
+  autocomplete: ['type', 'input'], toaster: ['click', 'button'], sheet: ['click', TRIG], tour: ['click', '[data-slot="tour-start"]'],
+  'context-menu': ['context', '[data-slot="context-menu-target"]'], 'radial-menu': ['click', TRIG], lightbox: ['click', '[data-slot="lightbox-tile"]'],
+  combobox: ['click', '[data-slot="combobox-trigger"], input'], collapsible: ['click', TRIG], sources: ['click', TRIG], 'notification-bell': ['click', 'button'],
+  'expanding-search': ['click', 'button'], 'reaction-bar': ['click', '[data-slot="reaction-bar-add"]'], editable: ['click', '[data-slot="editable-preview"]'],
+}
 const every = (nodes) => nodes.flatMap((x) => [x.slot, ...every(x.children)]).filter(Boolean)
 
 await mkdir(OUT, { recursive: true })
@@ -410,10 +503,23 @@ for (const e of todo) {
   const top = [...new Set(tree.map((x) => x.slot).filter(Boolean))]
   const label = slots
   let m = null
-  try { m = await measure(e.slug, slots, top) } catch (err) { console.warn(`  ${e.slug}: ${err.message}`) }
+  try {
+    // What only shows on a real pointer or key: a tooltip on hover, suggestions on typing, a
+    // menu on a right click, a chart's tooltip over its plot.
+    const [how, sel] = OPEN[e.slug] ?? (e.kind === 'chart' && slots.some((x) => /-tip$/.test(x)) ? ['plot', 'svg'] : [])
+    const to = await mount(e.slug, sel ?? null)
+    if (to) {
+      if (how === 'hover' || how === 'plot') { await page.mouse.move(to[0] - 30, to[1] - 8); await page.mouse.move(to[0], to[1], { steps: 6 }) }
+      else await page.mouse.click(to[0], to[1], { button: how === 'context' ? 'right' : 'left' })
+      if (how === 'type') await page.keyboard.type('a')
+      await new Promise((r) => setTimeout(r, 1100))
+    }
+    m = await measure(e.slug, slots, top, !!to && how !== 'plot')
+    if (to) { await page.mouse.move(2, 2); await page.keyboard.press('Escape') }
+  } catch (err) { console.warn(`  ${e.slug}: ${err.message}`) }
   if (!m || m.opened) { await reload(); fresh = 0 }
   const file = join(OUT, `${e.slug}.svg`)
-  if (!m || m.parts.length < 2) {
+  if (!m || m.parts.length < 1) {
     delete index[e.slug]
     if (existsSync(file)) await rm(file)
     skipped++

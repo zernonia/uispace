@@ -22,6 +22,9 @@ export function setupAnatomy(root: ParentNode) {
     art.addEventListener('pointerleave', () => light(null))
     legend.addEventListener('pointerover', hover)
     legend.addEventListener('pointerleave', () => light(null))
+    // The labels take the keyboard too: Tab through the parts.
+    art.addEventListener('focusin', hover)
+    art.addEventListener('focusout', () => light(null))
 
     const load = async () => {
       const res = await fetch(fig.dataset.anatomySrc!).catch(() => null)
@@ -38,6 +41,7 @@ export function setupAnatomy(root: ParentNode) {
         li.append(t.textContent ?? '')
         return li
       }))
+      for (const t of art.querySelectorAll('.a-label')) t.setAttribute('tabindex', '0')
       // Narrow screens show only the component (numbered), so the svg crops off the label gutters.
       const svg = art.querySelector('svg')!
       const wide = svg.getAttribute('viewBox')!, narrow = svg.dataset.narrow

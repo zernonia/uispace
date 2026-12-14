@@ -8,7 +8,6 @@ import { philosophy } from './docs-philosophy'
 import { styling, animation, composition, customization, typescript, datesAndTimes, serverRendering } from './docs-handbook'
 import { cli, darkMode, utilities, forms, registry, llmsTxt } from './docs-guides'
 import skillData from '../data/skill.json'
-import heroList from '../data/heroes.json'
 import { utilPage, utilMeta, sidebarUtils } from './docs-utils'
 import { UTILS } from './utils-data'
 
@@ -434,11 +433,6 @@ function installWays(slug: string, manual: string, cli: boolean) {
   </div>`
 }
 
-/** The page hero: a hairline isometric drawing of the component (tools/anatomy/heroes.mjs →
-    public/hero/<slug>.svg) that plays its interaction on hover; hero.ts inlines it. */
-const HEROES = new Set(heroList as string[])
-const heroBand = (slug: string) => HEROES.has(slug) ? `<figure class="hero-band" data-hero-src="/hero/${slug}.svg" aria-hidden="true"><div class="hero-art"></div></figure>` : ''
-
 /** The anatomy drawing (scripts/anatomy.mjs draws it; anatomy.ts loads it): a wireframe of the
  *  component with each part labelled beside it. Its shape is reserved from the start. */
 const anatomyMap = (slug: string, [w, h]: [number, number]) => `<div class="drafted anatomy-wrap">
@@ -556,7 +550,6 @@ export function detail(catalog: Entry[], slug: string, d?: Doc) {
     : ''
   return `<div class="page detail" data-slug="${e.slug}" data-pro="${e.pro}" data-kind="${e.kind}">
     <div class="detail-main" id="top">
-    ${heroBand(e.slug)}
     <header class="detail-head">
       <div class="detail-copy">
         <div class="eyebrow"><a class="kind-link" href="${href.browse(e.kind)}">${kindIcon(e.kind)}${k.label}</a>${e.category ? `<span class="based">${esc(e.category)}</span>` : ''}${e.pro ? `<span class="tag-pro" data-slot="badge" data-variant="warning">${icon('gem')}PRO</span>` : `<span class="tag-free" data-slot="badge" data-variant="success">${PRO ? 'FREE · MIT' : 'MIT'}</span>`}${d ? `<span class="based">Built on ${esc(d.based)}</span>` : ''}</div>
