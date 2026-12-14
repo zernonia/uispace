@@ -13,6 +13,8 @@ export interface Entry {
   blocks?: string[]
   /** Blocks only: height at 1280px (pnpm shots), so the stage is reserved before the block mounts. */
   h?: number
+  /** Blocks only: height at a phone's 390px (pnpm shots), reserved where a phone shows the block at its own width. */
+  hm?: number
   /** Components: the card picture's size in CSS px (public/shots/<slug>-<scheme>.webp at 2x). */
   pic?: [number, number]
   /** How many keyboard bindings its docs list. */

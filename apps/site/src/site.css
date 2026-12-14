@@ -1,3 +1,21 @@
+/* Geist and Geist Mono, self-hosted as variable fonts (public/fonts, SIL OFL). `swap` shows text
+   at once in the fallback; the sans is preloaded in index.html. */
+@font-face {
+  font-family: 'Geist';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('/fonts/geist.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Geist Mono';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('/fonts/geist-mono.woff2') format('woff2');
+}
+
 /* Site chrome: a docs-style shell (sidebar, browse shelves, detail pages) in a quiet mono
    type. Component previews keep the uispace theme. */
 :root {
@@ -121,7 +139,9 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-a {
+/* Links take the text colour around them, except a link dressed as a button: the theme colours
+   that (white on the primary fill), and an unlayered rule here would win over it. */
+:where(a:not([data-slot="button"])) {
   color: inherit;
 }
 
@@ -3470,6 +3490,12 @@ kbd:not([data-slot]) {
   .demo:is([data-kind="block"], [data-kind="template"]) .demo-preview {
     height: auto !important;
     aspect-ratio: auto !important;
+  }
+
+  /* The block's height at a phone's width (--hm, pnpm shots) is kept free before it mounts, so
+     the page below doesn't jump when it does. */
+  .detail[data-kind="block"] .stage-preview[data-stage]:not([data-viewport="tablet"]):not(:has(> .frame)) {
+    min-height: var(--hm, min(52vh, 400px));
   }
 
   .detail:is([data-kind="block"], [data-kind="template"]) .stage-preview:not([data-viewport="tablet"]) > .frame,

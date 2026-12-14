@@ -25,6 +25,9 @@ const MANIFEST = join(OUT, 'manifest.json')
 // Each block's height at 1280px, so its page can reserve the stage before the live block mounts.
 const HEIGHTS = join(OUT, 'heights.json')
 // Component pictures' sizes in CSS px (the files are twice that).
+// Each block's height at a phone's width (390px): a phone shows a block at its own width, so its
+// page reserves this instead.
+const PHONE = join(OUT, 'heights-phone.json')
 const SIZES = join(OUT, 'sizes.json')
 const PICTURED = new Set(['ui', 'animated', 'chart', 'map', 'primitive'])
 // Components whose point is what opens: the picture shows them open. `alone` crops to what
@@ -57,7 +60,7 @@ if (!existsSync(join(DIST, 'index.html'))) {
 
 const args = process.argv.slice(2)
 const all = args.includes('--all')
-// --heights: only measure every block's height (no screenshots), e.g. after adding this file.
+// --heights: only measure every block's height, at 1280px and at a phone's 390px (no screenshots).
 const heightsOnly = args.includes('--heights')
 const only = args.filter((a) => !a.startsWith('--'))
 
@@ -87,6 +90,7 @@ const manifest = existsSync(MANIFEST) ? JSON.parse(readFileSync(MANIFEST, 'utf8'
 const entries = catalog.filter((e) => e.kind === 'block' || e.kind === 'template' || PICTURED.has(e.kind))
 const sizes = existsSync(SIZES) ? JSON.parse(readFileSync(SIZES, 'utf8')) : {}
 const heights = existsSync(HEIGHTS) ? JSON.parse(readFileSync(HEIGHTS, 'utf8')) : {}
+const phone = existsSync(PHONE) ? JSON.parse(readFileSync(PHONE, 'utf8')) : {}
 const todo = entries.filter((e) => {
   if (heightsOnly) return e.kind === 'block'
   if (only.length) return only.includes(e.slug)
@@ -339,7 +343,17 @@ for (const scheme of heightsOnly ? ['light'] : SCHEMES) {
     process.stdout.write(`${e.slug}-${scheme} `)
   }
 }
+// Each block again on its own page at a phone's size, where the site shows it at the phone's width.
+await page.setViewport({ width: 390, height: 844, deviceScaleFactor: 1, isMobile: true })
+for (const e of todo.filter((x) => x.kind === 'block')) {
+  await page.goto(`${base}c/${e.slug}/`, { waitUntil: 'networkidle0' })
+  await page.waitForSelector('.stage-preview[data-stage] > .frame', { timeout: 15000 }).catch(() => {})
+  await new Promise((r) => setTimeout(r, 900))
+  const h = await page.evaluate(() => Math.round(document.querySelector('.stage-preview[data-stage]')?.getBoundingClientRect().height ?? 0))
+  if (h) phone[e.slug] = h
+}
 await writeFile(HEIGHTS, `${JSON.stringify(Object.fromEntries(Object.entries(heights).sort()), null, 2)}\n`)
+await writeFile(PHONE, `${JSON.stringify(Object.fromEntries(Object.entries(phone).sort()), null, 2)}\n`)
 await writeFile(SIZES, `${JSON.stringify(Object.fromEntries(Object.entries(sizes).sort()))}\n`)
 if (!heightsOnly) for (const e of todo) manifest[e.slug] = hashOf(e.slug)
 await writeFile(`${MANIFEST}.tmp`, `${JSON.stringify(Object.fromEntries(Object.entries(manifest).sort()), null, 2)}\n`)

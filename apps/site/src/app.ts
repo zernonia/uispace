@@ -72,7 +72,8 @@ const syncFwButtons = () => {
   for (const s of document.querySelectorAll<HTMLElement & { value: string | null }>('ui-select[data-fw-select]')) if (s.value !== fw) s.value = fw
   const chosen = document.querySelector<HTMLElement>(`ui-select-item[data-fw="${fw}"]`)
   for (const l of document.querySelectorAll<HTMLElement>('[data-fw-label]')) l.textContent = FRAMEWORK_LABELS[fw]
-  for (const b of document.querySelectorAll<HTMLElement>('[data-fw-pick]')) b.setAttribute('aria-pressed', String(b.dataset.fwPick === fw))
+  // Only the toggles say which is pressed; a link that also picks a framework is still a link.
+  for (const b of document.querySelectorAll<HTMLElement>('button[data-fw-pick]')) b.setAttribute('aria-pressed', String(b.dataset.fwPick === fw))
   for (const d of document.querySelectorAll<HTMLElement>('[data-fw-logo]')) {
     d.style.setProperty('--fw', chosen?.dataset.color ?? '')
     d.innerHTML = chosen?.querySelector('.fw-logo')?.innerHTML ?? ''

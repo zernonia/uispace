@@ -79,6 +79,8 @@ export async function buildCatalog() {
   list.sort((a, b) => (b.added || '').localeCompare(a.added || '') || RANK[a.kind] - RANK[b.kind] || a.slug.localeCompare(b.slug))
   const heights = existsSync(join(here, 'public/shots/heights.json')) ? JSON.parse(readFileSync(join(here, 'public/shots/heights.json'), 'utf8')) : {}
   for (const e of list) if (e.kind === 'block' && heights[e.slug]) e.h = heights[e.slug]
+  const phone = existsSync(join(here, 'public/shots/heights-phone.json')) ? JSON.parse(readFileSync(join(here, 'public/shots/heights-phone.json'), 'utf8')) : {}
+  for (const e of list) if (e.kind === 'block' && phone[e.slug]) e.hm = phone[e.slug]
   // Component pictures (pnpm shots): each one's size, for the card.
   const pics = existsSync(join(here, 'public/shots/sizes.json')) ? JSON.parse(readFileSync(join(here, 'public/shots/sizes.json'), 'utf8')) : {}
   for (const e of list) if (pics[e.slug]) e.pic = pics[e.slug]

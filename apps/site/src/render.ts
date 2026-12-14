@@ -103,14 +103,14 @@ export function meta(catalog: Entry[], route: Route) {
       const words = noun.split(' ')
       const lower = e.title.toLowerCase()
       const named = lower.endsWith(words.at(-1)!) ? e.title : `${e.title} ${words.length > 1 && lower.endsWith(words[0]) ? words.slice(1).join(' ') : noun}`
-      const reach = e.kind === 'template' ? '' : ` ${e.pro ? 'For' : 'Free and MIT, for'} React, Vue, Svelte, Solid, Angular and Web Components.`
-      return { title: `${named} for React, Vue, Svelte, Solid, Angular | uispace`, description: e.description.length < 110 ? `${e.description}${reach}` : e.description }
+      // Every framework is named first, where a search result still shows it, then what it does.
+      return { title: `${named} for React, Vue, Svelte, Solid, Angular | uispace`, description: `${named} for React, Vue, Svelte, Solid, Angular and Web Components${e.pro ? '' : ', free and MIT'}. ${e.description}` }
     }
     case 'browse':
       if (route.kind) {
         const k = kindOf(route.kind)
         const n = catalog.filter((c) => c.kind === route.kind).length
-        return { title: `${k.label} for React, Vue, Svelte, Solid, Angular | uispace`, description: `${n} ${k.label.toLowerCase() === 'ui components' ? 'UI components' : k.label === 'Three.js' || k.label === 'WebGL' ? `${k.label} scenes` : k.label === 'Motion' ? 'motion components' : k.label.toLowerCase()} to copy into your project. ${k.blurb}` }
+        return { title: `${k.label} for React, Vue, Svelte, Solid, Angular | uispace`, description: `${n} ${k.label.toLowerCase() === 'ui components' ? 'UI components' : k.label === 'Three.js' || k.label === 'WebGL' ? `${k.label} scenes` : k.label === 'Motion' ? 'motion components' : k.label.toLowerCase()} for React, Vue, Svelte, Solid, Angular and Web Components, free to copy into your project. ${k.blurb}` }
       }
       break
     case 'for':
@@ -484,7 +484,7 @@ function anatomyDiagram(nodes: AnatomyNode[]): string {
 
 // A block's stage keeps the block's shape (its height at 1280px, scaled with the width) until the
 // live block mounts and fitDesktop sets the real height, so nothing below it jumps.
-const reserve = (e: Entry) => (e.kind === 'block' && e.h ? ` style="--ar: 1280 / ${e.h}"` : '')
+const reserve = (e: Entry) => (e.kind === 'block' && e.h ? ` style="--ar: 1280 / ${e.h}${e.hm ? `; --hm: ${e.hm}px` : ''}"` : '')
 
 const demoBlock = (id: string, kind: Kind, h?: number) =>
   `<div class="drafted"><div class="demo" data-demo="${id}" data-kind="${kind}">

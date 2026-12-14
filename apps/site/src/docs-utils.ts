@@ -220,5 +220,5 @@ export const sidebarUtils = (current: string) => GROUPS.map((g) => {
 
 export const utilMeta = (slug: string) => {
   const u = UTILS.find((x) => x.slug === slug)
-  return u && { title: `use${u.name} · Utilities for React, Vue, Svelte, Solid, Angular | uispace`, description: u.lede.replace(/<[^>]+>/g, '') }
+  return u && { title: `use${u.name} · Utilities for React, Vue, Svelte, Solid, Angular | uispace`, description: `use${u.name} for React, Vue, Svelte, Solid, Angular and Web Components. ${u.lede.replace(/<[^>]+>/g, '')}` }
 }
