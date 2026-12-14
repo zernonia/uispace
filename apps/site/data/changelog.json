@@ -3,6 +3,24 @@
   "date": "2026-12-14",
   "notes": [
    {
+    "text": "Give every utility its own page, and keep the sidebar still on load",
+    "kind": "improved",
+    "pro": false,
+    "commit": "1020da0"
+   },
+   {
+    "text": "Redesign the button and add variants and sizes",
+    "kind": "improved",
+    "pro": false,
+    "commit": "1df8e9a"
+   },
+   {
+    "text": "Refresh site data",
+    "kind": "improved",
+    "pro": false,
+    "commit": "ae4f52d"
+   },
+   {
     "text": "Make code easier to read on the docs",
     "kind": "improved",
     "pro": false,
