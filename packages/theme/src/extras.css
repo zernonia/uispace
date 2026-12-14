@@ -120,7 +120,7 @@
     &[data-variant="destructive"] {
       border-color: color-mix(in oklab, var(--ui-destructive) 30%, var(--ui-background));
       background: color-mix(in oklab, var(--ui-destructive) 10%, var(--ui-background));
-      color: var(--ui-destructive);
+      color: var(--us-ink-danger);
     }
   }
 

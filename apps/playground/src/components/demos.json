@@ -137,6 +137,11 @@
    "name": "With an icon"
   },
   {
+   "id": "in-use",
+   "text": "One filled button for the main action, quieter ones around it: a confirmation, a toolbar of icon buttons, and an invite row.",
+   "name": "In use"
+  },
+  {
    "id": "pending-content",
    "text": "To change what the button shows while it waits, mark content with `data-show=\"idle\"` or `data-show=\"pending\"` and hide it in the other state with one CSS rule each, or use Tailwind's `in-data-pending` variant.",
    "name": "Pending content"

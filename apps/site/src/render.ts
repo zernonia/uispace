@@ -197,7 +197,7 @@ export function sidebar(catalog: Entry[], route: Route) {
     return `<ui-collapsible class="side-group" data-slot="collapsible" data-kind="${k.id}"${open ? ' default-open data-open' : ''}>
       <ui-collapsible-trigger><button type="button" class="side-summary" data-slot="collapsible-trigger" aria-expanded="${open}"${open ? ' data-open' : ''}>${kindIcon(k.id)}<span>${k.label}</span><small>${items.length}</small></button></ui-collapsible-trigger>
       <ui-collapsible-panel data-slot="collapsible-panel"${open ? ' data-open' : ' hidden'}><div class="side-items"><a class="side-item side-all" href="${href.browse(k.id)}"${route.page === 'browse' && route.kind === k.id ? ' aria-current="page"' : ''}>${icon('browse')}<span>All ${esc(k.label.toLowerCase())}</span><small>${items.length}</small></a>${items
-        .map((i) => `${also.includes(i) ? `<a class="side-item" href="${href.detail(i.slug)}#parts" data-alias data-search="${esc(`${i.title} ${i.slug} ${k.label} parts`.toLowerCase())}">` : `<a class="side-item" href="${href.detail(i.slug)}" data-search="${esc(`${i.title} ${i.slug} ${k.label}`.toLowerCase())}"${i.slug === active ? ' aria-current="page"' : ''}>`}<span>${esc(i.title)}</span>${i.pro ? '<i class="tag-pro">PRO</i>' : ''}${i.parts ? '<i class="tag-parts" title="Also comes as parts">PARTS</i>' : ''}</a>`)
+        .map((i) => `${also.includes(i) ? `<a class="side-item" href="${href.detail(i.slug)}#parts" data-alias data-search="${esc(`${i.title} ${i.slug} ${k.label} parts`.toLowerCase())}">` : `<a class="side-item" href="${href.detail(i.slug)}" data-search="${esc(`${i.title} ${i.slug} ${k.label}`.toLowerCase())}"${i.slug === active ? ' aria-current="page"' : ''}>`}<span>${esc(i.title)}</span>${i.pro ? '<i class="tag-pro" data-slot="badge" data-variant="warning">PRO</i>' : ''}${i.parts ? '<i class="tag-parts" data-slot="badge" title="Also comes as parts">PARTS</i>' : ''}</a>`)
         .join('')}</div></ui-collapsible-panel>
     </ui-collapsible>`
   }).join('')
@@ -205,12 +205,12 @@ export function sidebar(catalog: Entry[], route: Route) {
   const utilGroup = `<div class="side-docs-items">${doc('Overview', '/utilities/', route.page === 'utilities', 'utils')}</div>${sidebarUtils(route.page === 'util' ? route.slug : '')}`
   return `${FW_DEFS}<div class="side-top">
     <a class="brand" href="/"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect x="1.5" y="1.5" width="29" height="29" rx="8.5" fill="none" stroke="currentColor" stroke-width="3"/><rect x="8" y="8" width="16" height="16" rx="4" fill="currentColor"/></svg>uispace</a>
-    <a class="gh" href="${REPO}" aria-label="GitHub repository"><span class="gh-icon" aria-hidden="true"></span>GitHub</a>
+    <a class="gh" data-slot="button" data-variant="outline" data-size="sm" href="${REPO}" aria-label="GitHub repository"><span class="gh-icon" aria-hidden="true"></span>GitHub</a>
   </div>
-  <label class="side-search">
-    ${icon('search', 'search-icon')}
-    <input id="side-search" type="search" placeholder="Search..." autocomplete="off" aria-label="Search components">
-    <kbd>⌘ K</kbd>
+  <label class="side-search" data-slot="input-group">
+    <span data-slot="input-group-addon" data-side="start">${icon('search', 'search-icon')}</span>
+    <input data-slot="input" id="side-search" type="search" placeholder="Search..." autocomplete="off" aria-label="Search components">
+    <span data-slot="input-group-addon" data-side="end"><kbd data-slot="kbd">⌘K</kbd></span>
   </label>
   <div class="side-fw"><span>Framework</span>${fwSwitch()}</div>
   <nav class="side-nav" aria-label="Site">
@@ -279,7 +279,7 @@ export function card(e: Entry) {
     <div class="card-frame">${e.kind === 'block' || e.kind === 'template' ? shot(e) : e.pic ? pic(e) : `<div class="card-preview" data-preview="${e.slug}" inert><span class="card-loading" aria-hidden="true"></span></div>`}</div>
     <div class="card-meta">
       <span class="card-title">${esc(e.title)}</span>
-      ${PRO ? `<i class="${e.pro ? 'tag-pro' : 'tag-free'}">${e.pro ? 'PRO' : 'FREE'}</i>` : ''}
+      ${PRO ? `<i class="${e.pro ? 'tag-pro' : 'tag-free'}" data-slot="badge" data-variant="${e.pro ? 'warning' : 'success'}">${e.pro ? 'PRO' : 'FREE'}</i>` : ''}
     </div>
     <div class="card-tags"><span class="tag-kind">${kindIcon(e.kind)}${e.category ?? kindOf(e.kind).label}</span></div>
   </a>`
@@ -291,11 +291,11 @@ const grid = (list: Entry[]) => `<div class="grid">${list.map(card).join('')}</d
 
 export function browse(catalog: Entry[], route: Extract<Route, { page: 'browse' }>) {
   const chips = `<nav class="chips" aria-label="Categories">
-    <a class="chip" href="/"${!route.kind ? ' aria-current="page"' : ''}>${icon('browse')}All</a>
-    ${KINDS.map((k) => `<a class="chip" href="${href.browse(k.id)}"${route.kind === k.id ? ' aria-current="page"' : ''}>${kindIcon(k.id)}${k.label}</a>`).join('')}
+    <a class="chip" data-slot="button" data-variant="ghost" data-size="sm" href="/"${!route.kind ? ' aria-current="page"' : ''}>${icon('browse')}All</a>
+    ${KINDS.map((k) => `<a class="chip" data-slot="button" data-variant="ghost" data-size="sm" href="${href.browse(k.id)}"${route.kind === k.id ? ' aria-current="page"' : ''}>${kindIcon(k.id)}${k.label}</a>`).join('')}
   </nav>`
   const search = `<div class="browse-tools">
-    <label class="field-search">${icon('search', 'search-icon')}<input id="browse-search" type="search" placeholder="Search ${catalog.length} components" value="${esc(route.q ?? '')}" autocomplete="off"></label>
+    <label class="field-search" data-slot="input-group"><span data-slot="input-group-addon" data-side="start">${icon('search', 'search-icon')}</span><input data-slot="input" id="browse-search" type="search" placeholder="Search ${catalog.length} components" value="${esc(route.q ?? '')}" autocomplete="off"></label>
     ${seg('Sort', 'sort', [['recent', 'Recent', 'clock'], ['az', 'A–Z', 'az']])}
   </div>`
   const head = route.kind
@@ -308,7 +308,7 @@ export function browse(catalog: Entry[], route: Extract<Route, { page: 'browse' 
     const ORDER = [...READS, ...new Set(list.map((e) => e.category ?? '').filter((c) => c && !READS.includes(c)))]
     const sorted = [...list].sort((a, b) => ORDER.indexOf(a.category ?? '') - ORDER.indexOf(b.category ?? '') || a.title.localeCompare(b.title))
     const cats = ORDER.filter((c) => list.some((e) => e.category === c))
-    return `<nav class="chips block-cats" aria-label="Block categories"><button type="button" class="chip" data-block-cat="" aria-current="page">All ${list.length}</button>${cats.map((c) => `<button type="button" class="chip" data-block-cat="${esc(c)}">${esc(c)} <small>${list.filter((e) => e.category === c).length}</small></button>`).join('')}</nav><div class="grid blocks">${sorted.map(card).join('')}</div>`
+    return `<nav class="chips block-cats" aria-label="Block categories"><button type="button" class="chip" data-slot="button" data-variant="ghost" data-size="sm" data-block-cat="" aria-current="page">All ${list.length}</button>${cats.map((c) => `<button type="button" class="chip" data-slot="button" data-variant="ghost" data-size="sm" data-block-cat="${esc(c)}">${esc(c)} <small>${list.filter((e) => e.category === c).length}</small></button>`).join('')}</nav><div class="grid blocks">${sorted.map(card).join('')}</div>`
   }
   const body = route.kind === 'block'
     ? byCategory(catalog.filter((c) => c.kind === 'block'))
@@ -356,7 +356,7 @@ const hero = (count: number) => `<div class="hero-wrap"><section class="hero" ar
       <p class="hero-badge"><b>${count}</b> components · 6 frameworks · MIT</p>
       <h1 id="hero-title">${PRO ? 'Every component, every framework, now with WebGL' : 'Every component, every framework'}</h1>
       <p class="hero-lede">Primitives, UI components, blocks, charts and page templates, ready for React, Vue, Svelte, Solid, Angular and Web Components, with motion built in.</p>
-      <p class="hero-actions"><a class="btn primary" href="/installation/">${icon('install')}Get started</a><a class="btn" href="#browse-body">${icon('browse')}Browse components</a></p>
+      <p class="hero-actions"><a data-slot="button" data-variant="solid" data-size="lg" href="/installation/">${icon('install')}Get started</a><a data-slot="button" data-size="lg" href="#browse-body">${icon('browse')}Browse components</a></p>
       <p class="hero-fw">Previews and code in <b class="hero-fw-name"></b>. Pick a tile to switch.</p>
     </div>
   </section></div>`
@@ -383,7 +383,7 @@ const LANG: Record<string, string> = { react: 'tsx', vue: 'vue', svelte: 'svelte
 /** One code block per framework; CSS shows the chosen one (no script needed). */
 const fwCode = (code: Record<string, string>, label: (f: string) => string) =>
   FWS.filter((f) => code[f])
-    .map((f) => `<div class="snippet" data-fw-code="${f}"><div class="snippet-head"><span>${icon('file')}${esc(label(f))}</span><button type="button" class="snippet-copy" data-copy-text="${esc(code[f])}">${icon('copy')}<span>Copy</span></button></div><pre class="code" tabindex="0"><code>${esc(code[f])}</code></pre></div>`)
+    .map((f) => `<div class="snippet" data-fw-code="${f}"><div class="snippet-head"><span>${icon('file')}${esc(label(f))}</span><button type="button" class="snippet-copy" data-slot="button" data-variant="ghost" data-size="sm" data-copy-text="${esc(code[f])}">${icon('copy')}<span>Copy</span></button></div><pre class="code" tabindex="0"><code>${esc(code[f])}</code></pre></div>`)
     .join('')
 
 const PMS: [string, string][] = [['pnpm', 'pnpm add'], ['npm', 'npm install'], ['yarn', 'yarn add'], ['bun', 'bun add']]
@@ -392,7 +392,7 @@ function installBlock(d: Doc) {
     FWS.map((f) => `<pre class="code" data-pm-code="${pm}" data-fw-code="${f}"${pm === 'pnpm' ? '' : ' hidden'}><code>${esc(`${cmd} ${d.install[f].join(' ')}`)}</code></pre>`).join(''),
   ).join('')
   return `<div class="snippet install">
-    <div class="snippet-head">${seg('Package manager', 'pm', PMS.map(([pm]) => [pm, pm] as [string, string]), PMS[0][0], 'pm-tabs')}<button type="button" class="snippet-copy" data-copy-install>${icon('copy')}<span>Copy</span></button></div>
+    <div class="snippet-head">${seg('Package manager', 'pm', PMS.map(([pm]) => [pm, pm] as [string, string]), PMS[0][0], 'pm-tabs')}<button type="button" class="snippet-copy" data-slot="button" data-variant="ghost" data-size="sm" data-copy-install>${icon('copy')}<span>Copy</span></button></div>
     ${cmds}
   </div>`
 }
@@ -417,7 +417,7 @@ function cliBlock(slug: string) {
     ? `<p class="install-note" data-fw-code="svelte">Installs with the shadcn-svelte CLI from uispace’s registry, with the theme and packages. It asks before adding the theme’s import to your CSS.</p>`
     : `<p class="install-note" data-fw-code="${f}">Adds the component to <code>components/uispace/</code>, with the theme and packages. First time? Add uispace to <code>components.json</code> once: <button type="button" class="link-btn" data-copy-text="${esc(registriesJson(f))}">copy the registries entry</button>, or see <a href="/installation/#cli">Installation</a>.</p>`).join('')
   return `<div class="snippet install">
-    <div class="snippet-head">${seg('Package manager', 'pm', RUNNERS.map(([pm]) => [pm, pm] as [string, string]), RUNNERS[0][0], 'pm-tabs')}<button type="button" class="snippet-copy" data-copy-install>${icon('copy')}<span>Copy</span></button></div>
+    <div class="snippet-head">${seg('Package manager', 'pm', RUNNERS.map(([pm]) => [pm, pm] as [string, string]), RUNNERS[0][0], 'pm-tabs')}<button type="button" class="snippet-copy" data-slot="button" data-variant="ghost" data-size="sm" data-copy-install>${icon('copy')}<span>Copy</span></button></div>
     ${cmds}
   </div>${setup}`
 }
@@ -519,7 +519,7 @@ export function detail(catalog: Entry[], slug: string, d?: Doc) {
       ${table(['Part', 'Content', 'What it does'], d.parts.list.map((p) => [`<code data-fw-name>${FWS.map((f) => `<span data-fw-code="${f}">${f === 'angular' || f === 'web' ? `&lt;${p.tag}&gt;` : p.name}</span>`).join('')}</code>`, p.content ? 'yes' : '<span class="muted">no</span>', inline(p.desc, catalog)]), 'props')}
       ${fwCode(d.parts.usage, (f) => `${FRAMEWORK_LABELS[f]} · ${f === 'vue' ? 'App.vue' : f === 'svelte' ? 'App.svelte' : f === 'angular' ? 'app.component.ts' : f === 'web' ? 'main.ts' : 'App.tsx'}`)}
       ${d.demos.some((v) => v.id.endsWith('--parts')) ? `<p class="section-lede">See <a href="#demo-your-own-layout">Your own layout</a> below for one running.</p>` : ''}`)
-    section('accessibility', 'Accessibility', 'a11y', `<ul class="notes">${d.a11y.map((a) => `<li>${inline(a, catalog)}</li>`).join('')}</ul>${d.keys.length ? `<h3>${icon('keyboard')}Keyboard</h3>${table(['Key', 'Action'], d.keys.map(([key, act]) => [key.split(' / ').map((alt) => alt.split(' + ').map((x) => `<kbd>${esc(x)}</kbd>`).join(' + ')).join(' <span class="muted">/</span> '), inline(act, catalog)]), 'keys')}` : ''}`)
+    section('accessibility', 'Accessibility', 'a11y', `<ul class="notes">${d.a11y.map((a) => `<li>${inline(a, catalog)}</li>`).join('')}</ul>${d.keys.length ? `<h3>${icon('keyboard')}Keyboard</h3>${table(['Key', 'Action'], d.keys.map(([key, act]) => [key.split(' / ').map((alt) => alt.split(' + ').map((x) => `<kbd data-slot="kbd">${esc(x)}</kbd>`).join(' + ')).join(' <span class="muted">/</span> '), inline(act, catalog)]), 'keys')}` : ''}`)
     if (d.demos.length) section('demos', 'Demos', 'play', d.demos.map((v) => `<div class="demo-item" id="demo-${slugId(v.name)}"><h3>${esc(v.name)}</h3>${v.text ? `<p>${inline(v.text, catalog)}</p>` : ''}${demoBlock(v.id, e.kind, e.h)}</div>`).join(''), d.demos.map((v) => ({ id: `demo-${slugId(v.name)}`, label: v.name })))
     if (d.faq.length) section('faq', 'FAQ', 'faq', `<ui-accordion class="faq" data-slot="accordion" default-value="q0">${d.faq.map(([q, a], i) => {
       // The parts' data-slot and state are written up front, so the theme styles them before
@@ -533,7 +533,7 @@ export function detail(catalog: Entry[], slug: string, d?: Doc) {
       apiKids.push({ id, label })
       api.push(`<h3 id="${id}">${icon(ic)}${label}</h3>${body}`)
     }
-    if (e.kind === 'primitive') sub('api-ui-sdk', 'UI SDK parts', 'blocks', `<p class="section-lede">Props, events and data attributes are UI SDK’s; see its reference for each part. uispace adds only the theme.</p><p><a class="btn" href="https://ui-sdk.dev" rel="noopener">${icon('docs')}UI SDK reference</a></p>`)
+    if (e.kind === 'primitive') sub('api-ui-sdk', 'UI SDK parts', 'blocks', `<p class="section-lede">Props, events and data attributes are UI SDK’s; see its reference for each part. uispace adds only the theme.</p><p><a data-slot="button" href="https://ui-sdk.dev" rel="noopener">${icon('docs')}UI SDK reference</a></p>`)
     if (d.props.length) sub('api-props', 'Props', 'props', table(['Prop', 'Type', 'Default', 'What it does'], d.props.map((p) => [`<code>${p.name}</code>${p.required ? '<i class="req">required</i>' : ''}`, `<code>${esc(p.type)}</code>`, p.default ? `<code class="dflt">${esc(p.default)}</code>` : '<span class="muted">—</span>', inline(p.desc, catalog)]), 'props'))
     if (d.events.length) sub('api-events', 'Events', 'events', table(['Event', 'Payload', 'When'], d.events.map((v) => [`<code>${v.name}</code>`, `<code>${esc(v.type)}</code>`, inline(v.desc, catalog)]), 'props'))
     if (d.slots.length) sub('api-slots', 'Slots', 'slots', table(['Slot', 'Receives', 'What goes there'], d.slots.map((s) => [`<code>${s.name}</code>`, s.receives ? `<code>${esc(s.receives)}</code>` : '<span class="muted">content</span>', inline(s.desc, catalog)]), 'props'))
@@ -552,24 +552,24 @@ export function detail(catalog: Entry[], slug: string, d?: Doc) {
     <div class="detail-main" id="top">
     <header class="detail-head">
       <div class="detail-copy">
-        <div class="eyebrow"><a class="kind-link" href="${href.browse(e.kind)}">${kindIcon(e.kind)}${k.label}</a>${e.category ? `<span class="based">${esc(e.category)}</span>` : ''}${e.pro ? `<span class="tag-pro">${icon('gem')}PRO</span>` : `<span class="tag-free">${PRO ? 'FREE · MIT' : 'MIT'}</span>`}${d ? `<span class="based">Built on ${esc(d.based)}</span>` : ''}</div>
+        <div class="eyebrow"><a class="kind-link" href="${href.browse(e.kind)}">${kindIcon(e.kind)}${k.label}</a>${e.category ? `<span class="based">${esc(e.category)}</span>` : ''}${e.pro ? `<span class="tag-pro" data-slot="badge" data-variant="warning">${icon('gem')}PRO</span>` : `<span class="tag-free" data-slot="badge" data-variant="success">${PRO ? 'FREE · MIT' : 'MIT'}</span>`}${d ? `<span class="based">Built on ${esc(d.based)}</span>` : ''}</div>
         <h1>${esc(e.title)}</h1>
         <p class="lede">${esc(e.description)}</p>
-        <nav class="neighbours" aria-label="Neighbouring components"><a href="${href.detail(prev.slug)}">${icon('prev')}${esc(prev.title)}</a><a href="${href.detail(next.slug)}">${esc(next.title)}${icon('next')}</a></nav>
+        <nav class="neighbours" aria-label="Neighbouring components"><a data-slot="button" data-variant="outline" data-size="sm" href="${href.detail(prev.slug)}">${icon('prev')}${esc(prev.title)}</a><a data-slot="button" data-variant="outline" data-size="sm" href="${href.detail(next.slug)}">${esc(next.title)}${icon('next')}</a></nav>
       </div>
       <div class="detail-actions">
-        <button type="button" class="btn primary" data-copy-code><span data-copy-icon>${icon('copy')}</span><span data-copy-label>Copy code</span></button>
-        ${d ? `<button type="button" class="btn" data-copy-ai title="A prompt for your AI coding agent: the files, install and usage">${icon('bot')}<span>Copy for AI</span></button>` : ''}
-        ${d ? `<button type="button" class="btn" data-copy-markdown>${icon('markdown')}<span>Copy Markdown</span></button>` : ''}
-        <a class="btn" href="${href.preview(e.slug)}" target="_blank" rel="noopener" data-open-preview>${icon('expand')}Open preview</a>
-        ${e.pro ? `<a class="btn pro" href="/pricing/">${icon('gem')} GET PRO <b>| $99 lifetime</b></a>` : ''}
+        <button type="button" data-slot="button" data-variant="solid" data-copy-code><span data-copy-icon>${icon('copy')}</span><span data-copy-label>Copy code</span></button>
+        ${d ? `<button type="button" data-slot="button" data-copy-ai title="A prompt for your AI coding agent: the files, install and usage">${icon('bot')}<span>Copy for AI</span></button>` : ''}
+        ${d ? `<button type="button" data-slot="button" data-copy-markdown>${icon('markdown')}<span>Copy Markdown</span></button>` : ''}
+        <a data-slot="button" href="${href.preview(e.slug)}" target="_blank" rel="noopener" data-open-preview>${icon('expand')}Open preview</a>
+        ${e.pro ? `<a class="btn-pro" data-slot="button" data-variant="outline" href="/pricing/">${icon('gem')} GET PRO <b>| $99 lifetime</b></a>` : ''}
       </div>
     </header>
     ${d && fresh(d.intro, e.description).length ? `<div class="intro">${fresh(d.intro, e.description).map((p) => `<p>${inline(p, catalog)}</p>`).join('')}</div>` : ''}
     <div class="stage-bar">
       ${e.kind === 'block' || e.kind === 'template' ? `${seg('Preview width', 'viewport', [['desktop', 'Desktop', 'monitor'], ['tablet', 'Tablet', 'tablet'], ['mobile', 'Mobile', 'phone']], 'desktop', 'viewport viewport-seg')}` : ''}
       ${seg('View', 'view', [['preview', 'Preview', 'eye'], ['code', 'Code', 'code']])}
-      ${d?.live ? `<button type="button" class="btn customize-toggle" data-customize aria-pressed="false" aria-controls="customize-panel">${icon('props')}Edit props</button>` : ''}
+      ${d?.live ? `<button type="button" class="customize-toggle" data-slot="button" data-size="sm" data-customize aria-pressed="false" aria-controls="customize-panel">${icon('props')}Edit props</button>` : ''}
     </div>
     <div class="drafted"><section class="stage" data-view="preview">
       <div class="stage-preview" data-stage${reserve(e)}></div>
@@ -595,7 +595,7 @@ export function detail(catalog: Entry[], slug: string, d?: Doc) {
 
 // ---------------------------------------------------------------- docs pages
 
-const codeBlock = (code: string, label = '') => `<div class="snippet"${label === 'terminal' ? ' data-plain' : ''}>${label ? `<div class="snippet-head"><span>${icon(label === 'terminal' ? 'terminal' : 'file')}${label}</span><button type="button" class="snippet-copy" data-copy-text="${esc(code)}">${icon('copy')}<span>Copy</span></button></div>` : ''}<pre class="code" tabindex="0"><code>${esc(code)}</code></pre></div>`
+const codeBlock = (code: string, label = '') => `<div class="snippet"${label === 'terminal' ? ' data-plain' : ''}>${label ? `<div class="snippet-head"><span>${icon(label === 'terminal' ? 'terminal' : 'file')}${label}</span><button type="button" class="snippet-copy" data-slot="button" data-variant="ghost" data-size="sm" data-copy-text="${esc(code)}">${icon('copy')}<span>Copy</span></button></div>` : ''}<pre class="code" tabindex="0"><code>${esc(code)}</code></pre></div>`
 
 export function installation() {
   const steps = [
@@ -694,13 +694,13 @@ export function pricing(catalog: Entry[]) {
         <h2>${icon('blocks')}Open source</h2>
         <p class="price">Free <small>MIT</small></p>
         <ul class="checks">${[`${free} components, blocks and templates`, 'All six frameworks', 'Theme with spring tokens', 'Use in commercial projects'].map((t) => `<li>${icon('check')}${t}</li>`).join('')}</ul>
-        <a class="btn" href="/">${icon('browse')}Browse components</a>
+        <a data-slot="button" href="/">${icon('browse')}Browse components</a>
       </article>
       <article class="plan featured">
-        <h2>${icon('gem')}Pro <i class="tag-pro">PRO</i></h2>
+        <h2>${icon('gem')}Pro <i class="tag-pro" data-slot="badge" data-variant="warning">PRO</i></h2>
         <p class="price">$99 <small>once · lifetime updates</small></p>
         <ul class="checks">${[`${pro} WebGL and Three.js scenes`, `${proPages} page templates on live scenes`, 'One shared WebGL context: any number per page', 'All six frameworks, full source', 'New scenes as they ship'].map((t) => `<li>${icon('check')}${t}</li>`).join('')}</ul>
-        <a class="btn primary" href="https://x.com/zernonia" data-checkout>${icon('gem')}Get Pro</a>
+        <a data-slot="button" data-variant="solid" href="https://x.com/zernonia" data-checkout>${icon('gem')}Get Pro</a>
       </article>
     </div>
   </div>`

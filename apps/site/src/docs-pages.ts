@@ -17,7 +17,7 @@ export const FW: [string, string, string][] = [
 ]
 
 export const snippet = (code: string, label: string, plain = false, raw = false) =>
-  `<div class="snippet"${plain || raw ? ' data-plain' : ''}><div class="snippet-head"><span>${icon(plain ? 'terminal' : 'file')}${esc(label)}</span><button type="button" class="snippet-copy" data-copy-text="${esc(code)}">${icon('copy')}<span>Copy</span></button></div><pre class="code" tabindex="0"><code>${esc(code)}</code></pre></div>`
+  `<div class="snippet"${plain || raw ? ' data-plain' : ''}><div class="snippet-head"><span>${icon(plain ? 'terminal' : 'file')}${esc(label)}</span><button type="button" class="snippet-copy" data-slot="button" data-variant="ghost" data-size="sm" data-copy-text="${esc(code)}">${icon('copy')}<span>Copy</span></button></div><pre class="code" tabindex="0"><code>${esc(code)}</code></pre></div>`
 
 export const head = (title: string, lede: string) => `<header class="page-head"><h1>${title}</h1><p class="lede">${lede}</p></header>`
 export const next = (links: [string, string, IconName, string][]) =>
@@ -163,12 +163,12 @@ export function skill(text: string) {
     <div class="dp-install">
       <div class="ai-card"><b>${icon('terminal')}Claude Code, for every project</b>${snippet(claudeCode, 'terminal', true)}</div>
       <div class="ai-card"><b>${icon('terminal')}Claude Code, this project only</b>${snippet(project, 'terminal', true)}</div>
-      <div class="ai-card"><b>${icon('bot')}Claude apps</b><p>Download the skill and upload it as a skill in Claude's settings.</p><a class="btn" href="/skill/uispace.skill" download>${icon('install')}Download uispace.skill</a></div>
+      <div class="ai-card"><b>${icon('bot')}Claude apps</b><p>Download the skill and upload it as a skill in Claude's settings.</p><a data-slot="button" href="/skill/uispace.skill" download>${icon('install')}Download uispace.skill</a></div>
       <div class="ai-card"><b>${icon('sparkles')}Cursor, Codex and others</b><p>Point the agent at it from your instructions file.</p>${snippet(agents, 'AGENTS.md')}</div>
     </div>
     <p class="dp-p">The skill works on its own, and works best with the <a href="/ai/">uispace MCP server</a> connected: then the agent gets each component's files, packages and usage straight from the registry.</p>
     <h2 class="doc-h2">${icon('markdown')}What it says</h2>
-    <div class="dp-skill-text">${snippet(text, 'SKILL.md', false, true)}<a class="btn" href="/skill/SKILL.md">${icon('arrow')}Open SKILL.md</a></div>
+    <div class="dp-skill-text">${snippet(text, 'SKILL.md', false, true)}<a data-slot="button" href="/skill/SKILL.md">${icon('arrow')}Open SKILL.md</a></div>
     ${next([['Using with AI', '/ai/', 'sparkles', 'The MCP server, Copy for AI and llms.txt']])}
   </div>`
 }
@@ -192,7 +192,7 @@ export function accessibility(catalog: Entry[]) {
   return `<div class="page doc dp">
     ${head('Accessibility', 'Motion should never cost anyone the page. Every uispace component can be used with a keyboard, read by a screen reader and calmed by reduced motion, in all six frameworks.')}
     <figure class="doc-figure dp-keys" aria-label="The keys every component answers to">
-      <div class="dp-keycaps">${keys.map(([k, a]) => `<div class="dp-key"><span>${k.split(' ').map((x) => `<kbd>${x}</kbd>`).join('')}</span><small>${a}</small></div>`).join('')}</div>
+      <div class="dp-keycaps">${keys.map(([k, a]) => `<div class="dp-key"><span>${k.split(' ').map((x) => `<kbd data-slot="kbd">${x}</kbd>`).join('')}</span><small>${a}</small></div>`).join('')}</div>
       <div class="dp-stats"><div><b>${withKeys.length}</b><small>components with a keyboard map</small></div><div><b>${bindings}</b><small>documented key bindings</small></div><div><b>6</b><small>frameworks, tested with real input</small></div></div>
     </figure>
     <h2 class="doc-h2">${icon('check')}What every component does</h2>

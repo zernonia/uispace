@@ -3,15 +3,42 @@ import { Button } from "@ui-sdk/vue/button"
 </script>
 
 <template>
-  <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:12px">
-    <Button>Default</Button>
-    <Button data-variant="solid">Solid</Button>
-    <Button data-variant="secondary">Secondary</Button>
-    <Button data-variant="soft">Soft</Button>
-    <Button data-variant="outline">Outline</Button>
-    <Button data-variant="ghost">Ghost</Button>
-    <Button data-variant="link">Link</Button>
-    <Button data-variant="destructive">Delete</Button>
-    <Button data-variant="destructive-soft">Remove</Button>
+  <div class="bd-grid">
+    <div class="bd-cell">
+      <Button>Default</Button>
+      <code class="bd-caption">default</code>
+    </div>
+    <div class="bd-cell">
+      <Button data-variant="solid">Solid</Button>
+      <code class="bd-caption">solid</code>
+    </div>
+    <div class="bd-cell">
+      <Button data-variant="secondary">Secondary</Button>
+      <code class="bd-caption">secondary</code>
+    </div>
+    <div class="bd-cell">
+      <Button data-variant="soft">Soft</Button>
+      <code class="bd-caption">soft</code>
+    </div>
+    <div class="bd-cell">
+      <Button data-variant="outline">Outline</Button>
+      <code class="bd-caption">outline</code>
+    </div>
+    <div class="bd-cell">
+      <Button data-variant="ghost">Ghost</Button>
+      <code class="bd-caption">ghost</code>
+    </div>
+    <div class="bd-cell">
+      <Button data-variant="link">Link</Button>
+      <code class="bd-caption">link</code>
+    </div>
+    <div class="bd-cell">
+      <Button data-variant="destructive">Delete</Button>
+      <code class="bd-caption">destructive</code>
+    </div>
+    <div class="bd-cell">
+      <Button data-variant="destructive-soft">Remove</Button>
+      <code class="bd-caption">destructive-soft</code>
+    </div>
   </div>
 </template>

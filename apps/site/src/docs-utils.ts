@@ -21,7 +21,7 @@ export const utilHref = (u: Util) => `/utilities/${u.slug}/`
 
 export const DEMOS: Record<string, [IconName, string]> = {
   keys: ['keyboard', `<div class="ut-keys" data-ut-out><span class="ut-hint">Hold a few keys…</span></div>`],
-  hotkey: ['command', `<div class="ut-hotkey"><kbd data-ut-combo>⌘K</kbd><b data-ut-out>0</b><small>presses</small></div>`],
+  hotkey: ['command', `<div class="ut-hotkey"><kbd data-slot="kbd" data-ut-combo>⌘K</kbd><b data-ut-out>0</b><small>presses</small></div>`],
   pointer: ['pointer', `<div class="ut-pad" data-ut-target><i class="ut-dot"></i><code data-ut-out>0, 0</code></div>`],
   idle: ['timer', `<div class="ut-idle"><span class="ut-status" data-ut-out>Active</span><small>Idle after 5 s without a move or key</small></div>`],
   size: ['ruler', `<div class="ut-resize" data-ut-target><code data-ut-out>0 × 0</code><small>Drag the corner</small></div>`],
@@ -33,12 +33,12 @@ export const DEMOS: Record<string, [IconName, string]> = {
   reducedmotion: ['animated', `<div class="ut-rm"><div class="ut-rm-lane"><i data-ut-target></i></div><span class="ut-status" data-ut-out>Full motion</span><small>Turn on Reduce motion in your system settings to see it change</small></div>`],
   inertia: ['hand', `<div class="ut-arena"><div class="ut-puck" data-ut-target>Throw me</div></div>`],
   parallax: ['eye', `<div class="ut-parallax" data-ut-target><i class="l1"></i><i class="l2"></i><i class="l3"></i></div>`],
-  clipboard: ['copy', `<div class="ut-copy"><code>npx shadcn add @uispace/dock</code><button type="button" class="btn" data-ut-btn>Copy</button></div>`],
-  storage: ['attrs', `<div class="ut-store"><button type="button" class="btn" data-ut-btn>Liked <b data-ut-out>0</b> times</button><small>Reload the page: it remembers</small></div>`],
-  dark: ['scheme', `<div class="ut-dark"><div class="ut-dark-preview" data-ut-target><b>Inbox</b><span>3 new messages</span><i></i></div><div class="ut-dark-pick" role="group" aria-label="Scheme of the preview">${['light', 'dark', 'system'].map((s) => `<button type="button" class="btn" data-scheme="${s}" aria-pressed="false">${s[0].toUpperCase() + s.slice(1)}</button>`).join('')}</div></div>`],
+  clipboard: ['copy', `<div class="ut-copy"><code>npx shadcn add @uispace/dock</code><button type="button" data-slot="button" data-size="sm" data-ut-btn>Copy</button></div>`],
+  storage: ['attrs', `<div class="ut-store"><button type="button" data-slot="button" data-size="sm" data-ut-btn>Liked <b data-ut-out>0</b> times</button><small>Reload the page: it remembers</small></div>`],
+  dark: ['scheme', `<div class="ut-dark"><div class="ut-dark-preview" data-ut-target><b>Inbox</b><span>3 new messages</span><i></i></div><div class="ut-dark-pick" role="group" aria-label="Scheme of the preview">${['light', 'dark', 'system'].map((s) => `<button type="button" data-slot="button" data-variant="ghost" data-size="sm" data-scheme="${s}" aria-pressed="false">${s[0].toUpperCase() + s.slice(1)}</button>`).join('')}</div></div>`],
   now: ['clock', `<div class="ut-ago"><b data-ut-out>--:--:--</b><small>ticking once a second</small></div>`],
   timeago: ['clock', `<div class="ut-ago"><b data-ut-out>just now</b><small>since you opened this page</small></div>`],
-  focustrap: ['a11y', `<div class="ut-trap"><div class="ut-trap-box" data-ut-target><input class="ut-trap-input" aria-label="Name" placeholder="Name"><button type="button" class="btn">Save</button><button type="button" class="btn" data-ut-off>Release</button></div><button type="button" class="btn" data-ut-on>Trap focus here</button><small data-ut-out>Tab moves freely</small></div>`],
+  focustrap: ['a11y', `<div class="ut-trap"><div class="ut-trap-box" data-ut-target><input class="ut-trap-input" aria-label="Name" placeholder="Name"><button type="button" data-slot="button" data-size="sm">Save</button><button type="button" data-slot="button" data-size="sm" data-ut-off>Release</button></div><button type="button" data-slot="button" data-ut-on>Trap focus here</button><small data-ut-out>Tab moves freely</small></div>`],
 }
 
 /** A live card: the utility running for real, with its name and what it gives. */

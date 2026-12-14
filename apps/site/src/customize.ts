@@ -244,7 +244,7 @@ export function setupCustomize(o: CustomizeOptions) {
       <header class="cz-head"><strong>${icon('props')}Props</strong>${o.live ? `<button type="button" class="cz-reset" data-cz-reset>${icon('reset')}Reset</button>` : ''}</header>
       ${controls.length ? `<p class="cz-lede">Change any prop and the preview updates. The code view shows the code for what you see.</p><section class="cz-section">${controls.map(field).join('')}</section>` : `<section class="cz-section"><p class="cz-hint">${o.live ? 'This component takes no props.' : 'This component wraps content of yours, so its props are set in code: see Usage and the API reference below.'}</p></section>`}
       ${o.events.length && o.live ? `<section class="cz-section"><h3>${icon('events')}Events</h3><ul class="cz-log" data-cz-log aria-live="polite"></ul></section>` : ''}
-      ${o.live ? `<footer class="cz-foot"><button type="button" class="btn primary" data-copy-live>${icon('copy')}Copy this code</button></footer>` : ''}`
+      ${o.live ? `<footer class="cz-foot"><button type="button" data-slot="button" data-variant="solid" data-copy-live>${icon('copy')}Copy this code</button></footer>` : ''}`
     renderLog()
   }
 

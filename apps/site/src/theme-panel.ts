@@ -94,7 +94,7 @@ export function setupThemePanel(root: HTMLElement, opts: { toast: (s: string) =>
     </div>
     <div class="tp-field"><label class="tp-label" for="tp-radius">Radius <output data-radius-out></output></label><input id="tp-radius" type="range" min="0" max="22" step="1" value="${theme.radius ?? 10}" data-radius></div>
     <div class="tp-field"><span class="tp-label">Font</span><div class="tp-fonts" role="group" aria-label="Font">${FONTS.map(([n, f]) => `<button type="button" data-font="${f ? f.replace(/"/g, '&quot;') : ''}" style="font-family:${f ? f.replace(/"/g, "'") : 'Inter, sans-serif'}">${n}</button>`).join('')}</div></div>
-    <button type="button" class="btn primary tp-copy" data-tp-copy>${icon('copy')}Copy theme CSS</button>`
+    <button type="button" class="tp-copy" data-slot="button" data-variant="solid" data-tp-copy>${icon('copy')}Copy theme CSS</button>`
   sync()
   panel.addEventListener('input', (e) => {
     const t = e.target as HTMLInputElement

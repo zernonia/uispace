@@ -14,7 +14,7 @@ export function mountUtilities(root: HTMLElement): () => void {
   if (keys) {
     const out = q(keys, '[data-ut-out]')
     stops.push(createMagicKeys().subscribe((s) => {
-      out.innerHTML = s.pressed.length ? s.pressed.map((k) => `<kbd>${formatCombo(k)}</kbd>`).join('<i>+</i>') : '<span class="ut-hint">Hold a few keys…</span>'
+      out.innerHTML = s.pressed.length ? s.pressed.map((k) => `<kbd data-slot="kbd">${formatCombo(k)}</kbd>`).join('<i>+</i>') : '<span class="ut-hint">Hold a few keys…</span>'
     }))
   }
 

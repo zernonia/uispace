@@ -73,11 +73,12 @@
       --badge-tone: oklch(0.62 0.15 155);
       border-color: color-mix(in oklab, var(--badge-tone) 32%, var(--ui-background));
       background: color-mix(in oklab, var(--badge-tone) 12%, var(--ui-background));
-      color: color-mix(in oklab, var(--badge-tone) 80%, var(--ui-foreground));
+      color: var(--us-ink-ok);
     }
 
     &[data-variant="warning"] {
       --badge-tone: oklch(0.72 0.15 75);
+      color: var(--us-ink-warn);
     }
   }
 

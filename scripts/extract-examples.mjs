@@ -126,24 +126,57 @@ for (const list of Object.values(demos)) {
 
 // uispace's own demos for a primitive: what the theme adds (variants, sizes), written once as a
 // small tree and printed in each framework's syntax. They come first on the component's page.
+// A node is a button (btn), an element ({ tag, cls, kids }) or text. Layout classes live in
+// apps/playground/src/components/demos.css (.bd-*), on the theme's tokens.
 const ICONS = {
   download: ['M12 15V3', 'M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4', 'm7 10 5 5 5-5'],
   trash: ['M3 6h18', 'M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6', 'M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2'],
   arrow: ['M5 12h14', 'm12 5 7 7-7 7'],
   plus: ['M5 12h14', 'M12 5v14'],
+  bold: ['M6 12h9a4 4 0 0 1 0 8H7a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h7a4 4 0 0 1 0 8'],
+  italic: ['M19 4h-9', 'M14 20H5', 'M15 4 9 20'],
+  link: ['M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71', 'M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71'],
+  copy: ['M8 8h12v12H8z', 'M4 16V4h12'],
+  share: ['M4 12v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7', 'm16 6-4-4-4 4', 'M12 2v13'],
 }
-const btn = (label, attrs = {}, { icon, after, only } = {}) => ({ label, attrs, icon, after, only })
+const btn = (label, attrs = {}, { icon, after, only } = {}) => ({ b: true, label, attrs, icon, after, only })
+const div = (cls, kids, tag = 'div') => ({ tag, cls, kids })
+const cell = (b, caption) => div('bd-cell', [b, div('bd-caption', [caption], 'code')])
 const THEME = {
   button: [
     { id: 'variants', name: 'Variants', text: 'Set `data-variant` to `solid`, `secondary`, `soft`, `outline`, `ghost`, `link`, `destructive` or `destructive-soft`. Leave it off for the raised default.',
-      items: [btn('Default'), btn('Solid', { 'data-variant': 'solid' }), btn('Secondary', { 'data-variant': 'secondary' }), btn('Soft', { 'data-variant': 'soft' }), btn('Outline', { 'data-variant': 'outline' }), btn('Ghost', { 'data-variant': 'ghost' }), btn('Link', { 'data-variant': 'link' }), btn('Delete', { 'data-variant': 'destructive' }), btn('Remove', { 'data-variant': 'destructive-soft' })] },
+      items: [div('bd-grid', [
+        cell(btn('Default'), 'default'), cell(btn('Solid', { 'data-variant': 'solid' }), 'solid'), cell(btn('Secondary', { 'data-variant': 'secondary' }), 'secondary'),
+        cell(btn('Soft', { 'data-variant': 'soft' }), 'soft'), cell(btn('Outline', { 'data-variant': 'outline' }), 'outline'), cell(btn('Ghost', { 'data-variant': 'ghost' }), 'ghost'),
+        cell(btn('Link', { 'data-variant': 'link' }), 'link'), cell(btn('Delete', { 'data-variant': 'destructive' }), 'destructive'), cell(btn('Remove', { 'data-variant': 'destructive-soft' }), 'destructive-soft'),
+      ])] },
     { id: 'sizes', name: 'Sizes', text: '`data-size` takes `sm` or `lg`, or `icon-sm`, `icon` and `icon-lg` for a square button that holds only an icon. Icons and gaps grow with the size.',
-      items: [btn('Small', { 'data-size': 'sm' }, { icon: 'plus' }), btn('Default', {}, { icon: 'plus' }), btn('Large', { 'data-size': 'lg' }, { icon: 'plus' }), btn('Add', { 'data-size': 'icon-sm' }, { icon: 'plus', only: true }), btn('Add', { 'data-size': 'icon' }, { icon: 'plus', only: true }), btn('Add', { 'data-size': 'icon-lg' }, { icon: 'plus', only: true })] },
+      items: [div('bd-rows', [
+        div('bd-row', [cell(btn('Small', { 'data-size': 'sm' }, { icon: 'plus' }), 'sm'), cell(btn('Default', {}, { icon: 'plus' }), 'default'), cell(btn('Large', { 'data-size': 'lg' }, { icon: 'plus' }), 'lg')]),
+        div('bd-row', [cell(btn('Add', { 'data-size': 'icon-sm' }, { icon: 'plus', only: true }), 'icon-sm'), cell(btn('Add', { 'data-size': 'icon' }, { icon: 'plus', only: true }), 'icon'), cell(btn('Add', { 'data-size': 'icon-lg' }, { icon: 'plus', only: true }), 'icon-lg')]),
+      ])] },
     { id: 'with-icon', name: 'With an icon', text: 'Put an `svg` before or after the label. The theme sizes it to the button and balances the space on both sides.',
-      items: [btn('Download', { 'data-variant': 'solid' }, { icon: 'download' }), btn('Continue', {}, { icon: 'arrow', after: true }), btn('Delete', { 'data-variant': 'destructive' }, { icon: 'trash' }), btn('Export', { 'data-variant': 'soft' }, { icon: 'download' })] },
+      items: [div('bd-row', [btn('Download', { 'data-variant': 'solid' }, { icon: 'download' }), btn('Continue', {}, { icon: 'arrow', after: true }), btn('Delete', { 'data-variant': 'destructive' }, { icon: 'trash' }), btn('Export', { 'data-variant': 'soft' }, { icon: 'download' })])] },
+    { id: 'in-use', name: 'In use', text: 'One filled button for the main action, quieter ones around it: a confirmation, a toolbar of icon buttons, and an invite row.',
+      items: [div('bd-scenes', [
+        div('bd-panel', [
+          div('bd-title', ['Delete this project?'], 'b'),
+          div('bd-text', ['Its 12 pages and their history go for good.'], 'p'),
+          div('bd-actions', [btn('Cancel', { 'data-variant': 'ghost' }), btn('Delete project', { 'data-variant': 'destructive' }, { icon: 'trash' })]),
+        ]),
+        div('bd-panel', [
+          div('bd-toolbar', [
+            btn('Bold', { 'data-variant': 'ghost', 'data-size': 'icon-sm' }, { icon: 'bold', only: true }),
+            btn('Italic', { 'data-variant': 'ghost', 'data-size': 'icon-sm' }, { icon: 'italic', only: true }),
+            btn('Link', { 'data-variant': 'ghost', 'data-size': 'icon-sm' }, { icon: 'link', only: true }),
+            div('bd-spacer', []),
+            btn('Publish', { 'data-variant': 'solid', 'data-size': 'sm' }),
+          ]),
+          div('bd-actions', [btn('Copy link', { 'data-variant': 'secondary' }, { icon: 'copy' }), btn('Invite', { 'data-variant': 'solid' }, { icon: 'share' })]),
+        ]),
+      ])] },
   ],
 }
-const ROW = 'display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:12px'
 const svgOf = (name, jsx) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" ${jsx ? 'strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"' : 'stroke-width="2" stroke-linecap="round" stroke-linejoin="round"'} aria-hidden="true">${ICONS[name].map((d) => `<path d="${d}" />`).join('')}</svg>`
 const inner = (b, jsx) => {
   const svg = b.icon ? svgOf(b.icon, jsx) : ''
@@ -151,7 +184,7 @@ const inner = (b, jsx) => {
   return b.after ? `${b.label}${svg}` : `${svg}${b.label}`
 }
 const attrs = (a) => Object.entries(a).map(([k, v]) => ` ${k}="${v}"`).join('')
-const markup = {
+const buttonOf = {
   react: (b) => `<Button${attrs(b.attrs)}>${inner(b, true)}</Button>`,
   solid: (b) => `<Button${attrs(b.attrs)}>${inner(b, false)}</Button>`,
   vue: (b) => `<Button${attrs(b.attrs)}>${inner(b, false)}</Button>`,
@@ -159,16 +192,25 @@ const markup = {
   angular: (b) => `<button uiButton type="button"${attrs(b.attrs)}>${inner(b, false)}</button>`,
   web: (b) => `<ui-button><button type="button"${attrs(b.attrs)}>${inner(b, false)}</button></ui-button>`,
 }
+const print = (fw, n, ind = '') => {
+  if (typeof n === 'string') return ind + n
+  if (n.b) return ind + buttonOf[fw](n)
+  const cls = fw === 'react' ? 'className' : 'class'
+  const inline = n.kids.every((k) => typeof k === 'string')
+  return inline
+    ? `${ind}<${n.tag} ${cls}="${n.cls}">${n.kids.join('')}</${n.tag}>`
+    : `${ind}<${n.tag} ${cls}="${n.cls}">\n${n.kids.map((k) => print(fw, k, ind + '  ')).join('\n')}\n${ind}</${n.tag}>`
+}
 const file = {
-  react: (rows) => `/** @jsxImportSource react */\nimport { Button } from "@ui-sdk/react/button"\n\nfunction Example() {\n  return (\n    <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "center", gap: 12 }}>\n${rows.map((r) => `      ${r}`).join('\n')}\n    </div>\n  )\n}\n\nexport { Example }\n`,
-  solid: (rows) => `import { Button } from "@ui-sdk/solid/button"\n\nfunction Example() {\n  return (\n    <div style="${ROW}">\n${rows.map((r) => `      ${r}`).join('\n')}\n    </div>\n  )\n}\n\nexport { Example }\n`,
-  vue: (rows) => `<script setup lang="ts">\nimport { Button } from "@ui-sdk/vue/button"\n</script>\n\n<template>\n  <div style="${ROW}">\n${rows.map((r) => `    ${r}`).join('\n')}\n  </div>\n</template>\n`,
-  svelte: (rows) => `<script lang="ts">\n  import { Button } from "@ui-sdk/svelte/button"\n</script>\n\n<div style="${ROW}">\n${rows.map((r) => `  ${r}`).join('\n')}\n</div>\n`,
-  angular: (rows) => `import { Component } from "@angular/core"\nimport { Button } from "@ui-sdk/angular/button"\n\n@Component({\n  imports: [Button],\n  template: \`\n    <div style="${ROW}">\n${rows.map((r) => `      ${r}`).join('\n')}\n    </div>\n  \`,\n})\nclass Example {}\n\nexport { Example }\n`,
-  web: (rows) => `import "@ui-sdk/web/button"\n\nfunction mount(root: HTMLElement) {\n  root.innerHTML = \`\n    <div style="${ROW}">\n${rows.map((r) => `      ${r}`).join('\n')}\n    </div>\n  \`\n}\n\nexport { mount }\n`,
+  react: (body) => `/** @jsxImportSource react */\nimport { Button } from "@ui-sdk/react/button"\n\nfunction Example() {\n  return (\n${body('    ')}\n  )\n}\n\nexport { Example }\n`,
+  solid: (body) => `import { Button } from "@ui-sdk/solid/button"\n\nfunction Example() {\n  return (\n${body('    ')}\n  )\n}\n\nexport { Example }\n`,
+  vue: (body) => `<script setup lang="ts">\nimport { Button } from "@ui-sdk/vue/button"\n</script>\n\n<template>\n${body('  ')}\n</template>\n`,
+  svelte: (body) => `<script lang="ts">\n  import { Button } from "@ui-sdk/svelte/button"\n</script>\n\n${body('')}\n`,
+  angular: (body) => `import { Component } from "@angular/core"\nimport { Button } from "@ui-sdk/angular/button"\n\n@Component({\n  imports: [Button],\n  template: \`\n${body('    ')}\n  \`,\n})\nclass Example {}\n\nexport { Example }\n`,
+  web: (body) => `import "@ui-sdk/web/button"\n\nfunction mount(root: HTMLElement) {\n  root.innerHTML = \`\n${body('    ')}\n  \`\n}\n\nexport { mount }\n`,
 }
 for (const [name, list] of Object.entries(THEME)) {
-  for (const d of list) for (const fw of fws) writeFileSync(join(out, fw, `${name}--${d.id}.${ext[fw]}`), file[fw](d.items.map(markup[fw])))
+  for (const d of list) for (const fw of fws) writeFileSync(join(out, fw, `${name}--${d.id}.${ext[fw]}`), file[fw]((ind) => d.items.map((n) => print(fw, n, ind)).join('\n')))
   demos[name] = [...list.map(({ id, name: n, text }) => ({ id, text, name: n })), ...(demos[name] ?? [])]
 }
 writeFileSync(join(out, 'names.json'), JSON.stringify(names, null, 2) + '\n')

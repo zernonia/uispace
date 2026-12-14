@@ -171,3 +171,93 @@
   flex: 1;
   font-weight: 650;
 }
+
+/* Button demos (uispace's own, from scripts/extract-examples.mjs): a grid of variants with their
+   names, rows of sizes, and buttons in a confirmation and a toolbar. Theme tokens only. */
+.bd-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(7.5rem, auto));
+  gap: 22px 28px;
+  justify-content: center;
+}
+
+.bd-rows {
+  display: grid;
+  gap: 22px;
+}
+
+.bd-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 12px 24px;
+}
+
+.bd-cell {
+  display: grid;
+  justify-items: center;
+  align-content: end;
+  gap: 8px;
+}
+
+.bd-caption {
+  color: var(--ui-muted-foreground);
+  font-family: var(--mono, ui-monospace, monospace);
+  font-size: 0.75rem;
+}
+
+.bd-scenes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+  gap: 16px;
+  width: min(100%, 40rem);
+}
+
+.bd-panel {
+  display: grid;
+  align-content: start;
+  gap: 12px;
+  padding: 16px;
+  border: 1px solid var(--ui-border);
+  border-radius: calc(var(--ui-radius) + 4px);
+  background: var(--us-raised);
+  box-shadow: var(--us-inset), var(--us-shadow-sm);
+  color: var(--ui-foreground);
+}
+
+.bd-title {
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+.bd-text {
+  margin: -6px 0 0;
+  color: var(--ui-muted-foreground);
+  font-size: 0.8125rem;
+}
+
+.bd-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.bd-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 4px;
+  border: 1px solid var(--ui-border);
+  border-radius: var(--ui-radius);
+  background: var(--ui-background);
+}
+
+.bd-spacer {
+  flex: 1;
+}
+
+/* Captions under buttons of different heights line up. */
+.bd-row:has(> .bd-cell) {
+  align-items: stretch;
+}
