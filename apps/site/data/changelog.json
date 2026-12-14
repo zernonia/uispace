@@ -3,6 +3,24 @@
   "date": "2026-12-15",
   "notes": [
    {
+    "text": "Share pictures for the new comparison pages",
+    "kind": "improved",
+    "pro": false,
+    "commit": "cfc54e8"
+   },
+   {
+    "text": "shadcn/ui for every framework, and collapsibles that ease open",
+    "kind": "improved",
+    "pro": false,
+    "commit": "2ff7538"
+   },
+   {
+    "text": "Refresh site data",
+    "kind": "improved",
+    "pro": false,
+    "commit": "40eab3e"
+   },
+   {
     "text": "Share pictures for the landing pages",
     "kind": "improved",
     "pro": false,
