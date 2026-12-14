@@ -12,7 +12,7 @@ import './site.css'
 import { highlight } from 'sugar-high'
 import catalog from 'virtual:catalog'
 import docs from 'virtual:docs'
-import { setupCustomize } from './customize'
+import type { setupCustomize } from './customize'
 import { fitDesktop } from './fit'
 import { setupThemePanel, applyUserTheme } from './theme-panel'
 import { remembered, setCookie } from './cookies'
@@ -20,7 +20,8 @@ import { setupAnatomy } from './anatomy'
 
 applyUserTheme()
 import { promptFor } from '../prompt'
-import { FRAMEWORKS, mounter, loader, EXT, type Framework } from '../../playground/src/components/mount'
+import type { Mounter } from '../../playground/src/components/mount'
+import { FRAMEWORKS, EXT, mountLib, type Framework } from './fw'
 import { parse, page, sidebar, meta, card, type Route } from './render'
 import { FRAMEWORK_LABELS, type Doc } from './catalog'
 import { icon } from './icons'
@@ -120,9 +121,9 @@ document.addEventListener('click', (e) => {
 
 // ---------------------------------------------------------------- mounting previews
 
-const mounters = new Map<Framework, Promise<Awaited<ReturnType<typeof mounter>>>>()
+const mounters = new Map<Framework, Promise<Mounter>>()
 const getMounter = (f: Framework) => {
-  if (!mounters.has(f)) mounters.set(f, mounter(f))
+  if (!mounters.has(f)) mounters.set(f, mountLib().then((m) => m.mounter(f)))
   return mounters.get(f)!
 }
 // Live mounts, kept apart so the stage can change framework without touching the cards.
@@ -145,7 +146,7 @@ let observer: IntersectionObserver | undefined
 let onStageFw: ((f: Framework) => void) | undefined
 
 async function mountInto(el: HTMLElement, slug: string, f: Framework, bucket: (() => void)[]) {
-  const load = loader(f, slug)
+  const load = (await mountLib()).loader(f, slug)
   el.replaceChildren()
   const frame = document.createElement('div')
   frame.className = 'frame'
@@ -305,19 +306,14 @@ function lazyPreviews(root: ParentNode) {
 
 // ---------------------------------------------------------------- code
 
-const usage = {
-  ...import.meta.glob('../../playground/src/animated/*/*.{tsx,vue,svelte,ts}', { query: '?raw', import: 'default' }),
-  ...import.meta.glob('../../playground/src/components/{react,vue,svelte,solid,angular,web}/*.{tsx,vue,svelte,ts}', { query: '?raw', import: 'default' }),
-} as Record<string, () => Promise<string>>
-// Open components only: Pro sources are not published on the site.
-const sources = import.meta.glob('../../../registry/generated/*/*.{tsx,vue,svelte,ts}', { query: '?raw', import: 'default' }) as Record<string, () => Promise<string>>
+// The loaders for every file's text live in code-maps.ts, fetched when code is first shown.
+let maps: Promise<typeof import('./code-maps')> | undefined
 
-const templatePages = import.meta.glob('../../../registry/generated-templates/*/*.{tsx,vue,svelte,ts}', { query: '?raw', import: 'default' }) as Record<string, () => Promise<string>>
-
-function codeFor(id: string, f: Framework, file: 'usage' | 'source') {
+async function codeFor(id: string, f: Framework, file: 'usage' | 'source') {
   const slug = id.split('--')[0]
   const entry = catalog.find((c) => c.slug === slug)!
   const ext = EXT[f]
+  const { usage, sources, templatePages } = await (maps ??= import('./code-maps'))
   // Templates: the page file, and the content file it imports.
   if (entry.kind === 'template') {
     if (file === 'source') return { name: 'content.ts', load: templatePages[`../../../registry/generated-templates/content/${slug}.ts`] }
@@ -375,7 +371,7 @@ function enhanceDetail(root: HTMLElement) {
       code.innerHTML = highlight(current)
       return
     }
-    const spec = codeFor(slug, fw, file)
+    const spec = await codeFor(slug, fw, file)
     codeName.textContent = spec ? spec.name : ''
     if (!spec) {
       current = ''
@@ -401,6 +397,8 @@ function enhanceDetail(root: HTMLElement) {
   onStageFw = select
   void (async () => {
     const doc = (await docs[slug]?.())?.default as Doc | null
+    // The Customize panel (its controls, sample data and map shapes) arrives after the page.
+    const { setupCustomize } = await import('./customize')
     if (!doc || !root.isConnected) return
     cz = setupCustomize({
       root,
@@ -528,7 +526,7 @@ function enhanceDocs(root: HTMLElement, slug: string) {
       stage.hidden = v !== 'preview'
       codeBox.hidden = v !== 'code'
       if (v === 'code') {
-        const spec = codeFor(id, fw, 'usage')
+        const spec = await codeFor(id, fw, 'usage')
         code.innerHTML = spec?.load ? highlight((await spec.load()).trim()) : `No ${FRAMEWORK_LABELS[fw]} file yet.`
       }
     })

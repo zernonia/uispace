@@ -173,6 +173,7 @@ export default defineConfig({
     ...playground.build,
     outDir: here('dist'),
     emptyOutDir: true,
+    sourcemap: !!process.env.SM,
     rollupOptions: { input: { index: here('index.html') } },
   },
 })

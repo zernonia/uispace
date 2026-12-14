@@ -4,7 +4,7 @@
 // see theme-panel.ts.
 import type { Framework } from '../../playground/src/components/mount'
 import { knobs } from '../../playground/src/animated/knobs'
-import { mountLive, canLive, type Live } from './live'
+import type { Live } from './live'
 import { icon } from './icons'
 import { fitDesktop } from './fit'
 
@@ -165,6 +165,9 @@ export function setupCustomize(o: CustomizeOptions) {
     frame.dataset.usPlain = ''
     o.stage.append(frame)
     const fw = o.fw()
+    // The live adapters (and every component's loader) arrive when the panel first needs them.
+    const { canLive, mountLive } = await import('./live')
+    if (my !== token) return
     if (!canLive(fw, o.slug)) return o.remountDemo()
     try {
       const l = await mountLive(fw, frame, o.slug, o.name, structuredClone(values), o.events, (event, detail) => {
