@@ -101,6 +101,12 @@
        for some of them. */
     padding-block: 0;
 
+    /* Content for one state only: idle content hides while the press is pending, pending
+       content (a spinner) shows only then, and a spinner turns. */
+    &:not([data-pending]) [data-show="pending"],
+    &[data-pending] [data-show="idle"] { display: none; }
+    & [data-slot="spinner"] { animation: us-btn-spin 0.8s linear infinite; }
+
     &:hover:not([data-disabled]) {
       background: var(--us-raised);
       box-shadow: var(--us-inset), var(--us-shadow-md);
@@ -475,3 +481,5 @@
     font-family: var(--ui-font-sans);
   }
 }
+
+@keyframes us-btn-spin { to { rotate: 1turn; } }
