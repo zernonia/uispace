@@ -11,6 +11,7 @@ import { buildCatalog } from './catalog.mjs'
 import { buildDocs } from './docs.mjs'
 import { buildRegistry } from './registry.mjs'
 import { page, sidebar, meta, parse, SITE, DOC_PAGES } from './src/render.ts'
+import { UTILS } from './src/utils-data.ts'
 import { KINDS } from './src/catalog.ts'
 import { PRO } from './flags.mjs'
 
@@ -75,7 +76,11 @@ function site(): Plugin {
       if (!existsSync(join(out, 'index.html'))) return
       const shell = readFileSync(join(out, 'index.html'), 'utf8')
       const variants = Object.values(docs).flatMap((d: any) => d.demos.map((v: any) => v.id))
-      const routes = ['/', ...KINDS.map((k) => `/browse/${k.id}/`), ...catalog.map((c) => `/c/${c.slug}/`), ...[...catalog.map((c) => c.slug), ...variants].map((s) => `/preview/${s}/`), '/installation/', '/ai/', ...DOC_PAGES.map((p) => `/${p}/`), ...(PRO ? ['/pricing/'] : [])]
+      // Centres the current page's link in the sidebar before the first paint (it runs once the
+      // sidebar and the page are parsed and laid out with the stylesheet), so a reload never shows the list jump. The app
+      // centres it the same way later (revealCurrent), which lands on the same spot.
+      const REVEAL = `<script>(()=>{const n=document.querySelector('#side .side-nav'),c=n&&n.querySelector('a[aria-current="page"]');if(!c)return;const b=n.getBoundingClientRect(),r=c.getBoundingClientRect();n.scrollTop+=r.top-b.top-n.clientHeight/2+r.height/2})()</script>`
+      const routes = ['/', ...KINDS.map((k) => `/browse/${k.id}/`), ...catalog.map((c) => `/c/${c.slug}/`), ...[...catalog.map((c) => c.slug), ...variants].map((s) => `/preview/${s}/`), '/installation/', '/ai/', ...DOC_PAGES.map((p) => `/${p}/`), ...UTILS.map((u) => `/utilities/${u.slug}/`), ...(PRO ? ['/pricing/'] : [])]
       const write = (path: string, file: string) => {
         const route = parse(path)
         const m = meta(catalog as never, route)
@@ -86,7 +91,7 @@ function site(): Plugin {
           .replace('<meta property="og:title" content="">', () => `<meta property="og:title" content="${esc(m.title)}">`)
           .replace('<meta property="og:description" content="">', () => `<meta property="og:description" content="${esc(m.description)}">`)
           .replace('<aside class="side" id="side"></aside>', () => `<aside class="side" id="side">${sidebar(catalog as never, route)}</aside>`)
-          .replace('<main class="main" id="view" data-route=""></main>', () => `<main class="main" id="view" data-route="${path}">${page(catalog as never, route, route.page === 'detail' ? docs[route.slug] : undefined)}</main>`)
+          .replace('<main class="main" id="view" data-route=""></main>', () => `<main class="main" id="view" data-route="${path}">${page(catalog as never, route, route.page === 'detail' ? docs[route.slug] : undefined)}</main>${REVEAL}`)
           .replace('<body>', () => `<body data-page="${route.page}">`)
         const target = join(out, file)
         mkdirSync(dirname(target), { recursive: true })

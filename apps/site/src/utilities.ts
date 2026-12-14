@@ -1,7 +1,8 @@
-// The live cards on the Utilities page: each runs the real source from @uispace/core/utils.
+// The live cards on the Utilities pages (the overview and each utility's own): each runs the real source from @uispace/core/utils.
 import {
   createMagicKeys, bindHotkey, formatCombo, createPointer, createIdle, createElementSize, createScroll, createBreakpoints,
   createSpring, createInertia, createParallax, createClipboard, createStoredValue, createTimeAgo,
+  createIntersection, createMediaQuery, createReducedMotion, createDark, createNow, createFocusTrap,
 } from '@uispace/core/utils'
 
 export function mountUtilities(root: HTMLElement): () => void {
@@ -127,6 +128,62 @@ export function mountUtilities(root: HTMLElement): () => void {
   if (ago) {
     const out = q(ago, '[data-ut-out]')
     stops.push(createTimeAgo(Date.now()).subscribe((t) => (out.textContent = t)))
+  }
+
+  const io = card('intersection')
+  if (io) {
+    const root = q(io, '[data-ut-root]'), target = q(io, '[data-ut-target]'), out = q(io, '[data-ut-out]')
+    stops.push(createIntersection(target, { root, threshold: [0, 0.25, 0.5, 0.75, 1] }).subscribe((s) => {
+      out.textContent = `${s.visible ? 'On screen' : 'Off screen'} · ${Math.round(s.ratio * 100)}%`
+      target.toggleAttribute('data-on', s.visible)
+    }))
+  }
+
+  const mq = card('mediaquery')
+  if (mq) {
+    for (const li of mq.querySelectorAll<HTMLElement>('[data-mq]')) {
+      const b = li.querySelector('b')!
+      stops.push(createMediaQuery(li.dataset.mq!).subscribe((on) => { b.textContent = on ? 'yes' : 'no'; li.toggleAttribute('data-on', on) }))
+    }
+  }
+
+  const rm = card('reducedmotion')
+  if (rm) {
+    const out = q(rm, '[data-ut-out]'), dot = q(rm, '[data-ut-target]')
+    stops.push(createReducedMotion().subscribe((reduced) => {
+      out.textContent = reduced ? 'Reduced motion' : 'Full motion'
+      out.toggleAttribute('data-idle', reduced)
+      dot.toggleAttribute('data-reduced', reduced)
+    }))
+  }
+
+  const dark = card('dark')
+  if (dark) {
+    // Its own little preview, saved nowhere: the page's theme stays as it is.
+    const preview = q(dark, '[data-ut-target]')
+    const src = createDark({ target: preview, storageKey: false })
+    const pick = [...dark.querySelectorAll<HTMLButtonElement>('[data-scheme]')]
+    stops.push(src.subscribe((s) => pick.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.scheme === s.scheme)))))
+    pick.forEach((b) => (b.onclick = () => src.set(b.dataset.scheme as 'light' | 'dark' | 'system')))
+  }
+
+  const now = card('now')
+  if (now) {
+    const out = q(now, '[data-ut-out]')
+    stops.push(createNow().subscribe((d) => (out.textContent = d.getTime() ? d.toLocaleTimeString() : '--:--:--')))
+  }
+
+  const trap = card('focustrap')
+  if (trap) {
+    const box = q(trap, '[data-ut-target]'), out = q(trap, '[data-ut-out]')
+    const src = createFocusTrap(box, { initialFocus: 'input' })
+    stops.push(src.subscribe((s) => {
+      out.textContent = s.active ? 'Tab stays inside the box · Escape lets go' : 'Tab moves freely'
+      box.toggleAttribute('data-on', s.active)
+    }))
+    q(trap, '[data-ut-on]').onclick = () => src.activate()
+    q(trap, '[data-ut-off]').onclick = () => src.deactivate()
+    stops.push(() => src.deactivate())
   }
 
   return () => stops.forEach((s) => s())

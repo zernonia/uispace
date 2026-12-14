@@ -680,11 +680,11 @@ function enhance(route: Route) {
   lazyPreviews(view)
   if (route.page === 'detail') enhanceDetail($('.detail', view)!)
   if (route.page === 'browse') enhanceBrowse($('.browse', view)!)
-  if (['installation', 'ai', 'introduction', 'philosophy', 'styling', 'animation', 'composition', 'customization', 'typescript', 'dates-and-times', 'server-rendering', 'themes', 'skill', 'accessibility', 'changelog', 'cli', 'dark-mode', 'utilities', 'forms', 'registry', 'llms-txt'].includes(route.page)) {
+  if (['installation', 'ai', 'introduction', 'philosophy', 'styling', 'animation', 'composition', 'customization', 'typescript', 'dates-and-times', 'server-rendering', 'themes', 'skill', 'accessibility', 'changelog', 'cli', 'dark-mode', 'utilities', 'util', 'forms', 'registry', 'llms-txt'].includes(route.page)) {
     enhanceSnippets(view)
     wireToc(view)
   }
-  if (route.page === 'utilities') void import('./utilities').then((m) => (stopUtilities = m.mountUtilities(view)))
+  if (route.page === 'utilities' || route.page === 'util') void import('./utilities').then((m) => (stopUtilities = m.mountUtilities(view)))
   if (route.page === 'preview') {
     const root = $('.preview-page', view)!
     void mountInto($('[data-stage]', root)!, root.dataset.slug!, fw, stageMounts)
@@ -786,7 +786,7 @@ function wireSidebar() {
  *  and after that only when it is out of sight. scrollIntoView would also scroll the window
  *  (the sidebar is sticky), opening every page 40-odd pixels down. */
 function revealCurrent(center: boolean) {
-  const current = side.querySelector<HTMLElement>('[aria-current="page"].side-item')
+  const current = side.querySelector<HTMLElement>('.side-nav a[aria-current="page"]')
   let scroller = current?.parentElement
   while (scroller && scroller !== side.parentElement && !/(auto|scroll)/.test(getComputedStyle(scroller).overflowY)) scroller = scroller.parentElement
   if (!current || !scroller || scroller === side.parentElement) return

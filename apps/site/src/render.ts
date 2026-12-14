@@ -8,6 +8,8 @@ import { philosophy } from './docs-philosophy'
 import { styling, animation, composition, customization, typescript, datesAndTimes, serverRendering } from './docs-handbook'
 import { cli, darkMode, utilities, forms, registry, llmsTxt } from './docs-guides'
 import skillData from '../data/skill.json'
+import { utilPage, utilMeta, sidebarUtils } from './docs-utils'
+import { UTILS } from './utils-data'
 
 export const REPO = 'https://github.com/zernonia/uispace'
 export const SITE = 'https://uispace.dev'
@@ -36,6 +38,7 @@ export type Route =
   | { page: 'cli' }
   | { page: 'dark-mode' }
   | { page: 'utilities' }
+  | { page: 'util'; slug: string }
   | { page: 'forms' }
   | { page: 'registry' }
   | { page: 'llms-txt' }
@@ -63,6 +66,7 @@ export function parse(path: string, search = ''): Route {
   if (parts[0] === 'installation') return { page: 'installation' }
   if (parts[0] === 'pricing' && PRO) return { page: 'pricing' }
   if (parts[0] === 'ai') return { page: 'ai' }
+  if (parts[0] === 'utilities' && parts[1]) return UTILS.some((u) => u.slug === parts[1]) ? { page: 'util', slug: parts[1] } : { page: 'missing' }
   if (DOC_PAGES.includes(parts[0] as never)) return { page: parts[0] as (typeof DOC_PAGES)[number] }
   return { page: 'missing' }
 }
@@ -120,6 +124,11 @@ export function meta(catalog: Entry[], route: Route) {
       return { title: 'Dark mode | uispace', description: 'Follow the system, let people choose with useDark and data-us-scheme, and avoid a flash of the wrong colours on load.' }
     case 'utilities':
       return { title: 'Utilities | uispace', description: 'useMagicKeys, useHotkey, useElementSize, useScroll, useSpring, useInertia, useLocalStorage, useDark and more, the same in React, Vue, Svelte, Solid, Angular and Web Components.' }
+    case 'util': {
+      const m = utilMeta(route.slug)
+      if (m) return m
+      break
+    }
     case 'forms':
       return { title: 'Forms | uispace', description: 'Use uispace with native forms, React Hook Form, VeeValidate, Angular reactive forms and more: primitives submit by name, components are controlled.' }
     case 'registry':
@@ -181,13 +190,15 @@ export function sidebar(catalog: Entry[], route: Route) {
     const items = catalog.filter((c) => c.kind === k.id)
     const open = route.page === 'browse' ? route.kind === k.id : items.some((i) => i.slug === active)
     // uispace's own collapsible (UI SDK's, animated by @uispace/theme).
-    return `<ui-collapsible class="side-group" data-kind="${k.id}"${open ? ' default-open data-open' : ''}>
-      <ui-collapsible-trigger><button type="button" class="side-summary" aria-expanded="${open}">${kindIcon(k.id)}<span>${k.label}</span><small>${items.length}</small></button></ui-collapsible-trigger>
-      <ui-collapsible-panel${open ? '' : ' hidden'}><div class="side-items"><a class="side-item side-all" href="${href.browse(k.id)}"${route.page === 'browse' && route.kind === k.id ? ' aria-current="page"' : ''}>${icon('browse')}<span>All ${esc(k.label.toLowerCase())}</span><small>${items.length}</small></a>${items
+    return `<ui-collapsible class="side-group" data-slot="collapsible" data-kind="${k.id}"${open ? ' default-open data-open' : ''}>
+      <ui-collapsible-trigger><button type="button" class="side-summary" data-slot="collapsible-trigger" aria-expanded="${open}"${open ? ' data-open' : ''}>${kindIcon(k.id)}<span>${k.label}</span><small>${items.length}</small></button></ui-collapsible-trigger>
+      <ui-collapsible-panel data-slot="collapsible-panel"${open ? ' data-open' : ' hidden'}><div class="side-items"><a class="side-item side-all" href="${href.browse(k.id)}"${route.page === 'browse' && route.kind === k.id ? ' aria-current="page"' : ''}>${icon('browse')}<span>All ${esc(k.label.toLowerCase())}</span><small>${items.length}</small></a>${items
         .map((i) => `<a class="side-item" href="${href.detail(i.slug)}" data-search="${esc(`${i.title} ${i.slug} ${k.label}`.toLowerCase())}"${i.slug === active ? ' aria-current="page"' : ''}><span>${esc(i.title)}</span>${i.pro ? '<i class="tag-pro">PRO</i>' : ''}</a>`)
         .join('')}</div></ui-collapsible-panel>
     </ui-collapsible>`
   }).join('')
+  // The utilities, one collapsible per group, like the component kinds above them.
+  const utilGroup = `<div class="side-docs-items">${doc('Overview', '/utilities/', route.page === 'utilities', 'utils')}</div>${sidebarUtils(route.page === 'util' ? route.slug : '')}`
   return `${FW_DEFS}<div class="side-top">
     <a class="brand" href="/"><span class="brand-mark" aria-hidden="true"></span>uispace</a>
     <a class="gh" href="${REPO}" aria-label="GitHub repository"><span class="gh-icon" aria-hidden="true"></span>GitHub</a>
@@ -213,6 +224,8 @@ export function sidebar(catalog: Entry[], route: Route) {
     </div>
     <p class="side-heading">Components</p>
     ${groups}
+    <p class="side-heading">Utilities</p>
+    ${utilGroup}
     <div class="side-section">
       <p class="side-heading">Handbook</p>
       <div class="side-docs-items">
@@ -226,7 +239,6 @@ export function sidebar(catalog: Entry[], route: Route) {
         ${doc('TypeScript', '/typescript/', route.page === 'typescript', 'braces')}
         ${doc('Dates and times', '/dates-and-times/', route.page === 'dates-and-times', 'calendar')}
         ${doc('Server rendering', '/server-rendering/', route.page === 'server-rendering', 'server')}
-        ${doc('Utilities', '/utilities/', route.page === 'utilities', 'utils')}
         ${doc('Accessibility', '/accessibility/', route.page === 'accessibility', 'a11y')}
       </div>
     </div>
@@ -699,7 +711,7 @@ export function missing() {
 
 // Docs pages get the same "On this page" outline as component pages, built from their
 // section headings (every h2). A heading without an id gets one from its text.
-const TOC_PAGES = new Set<string>(['installation', 'ai', ...DOC_PAGES])
+const TOC_PAGES = new Set<string>(['installation', 'ai', 'util', ...DOC_PAGES])
 const slugify = (t: string) => t.toLowerCase().replace(/&[a-z#0-9]+;/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
 
 export function withToc(html: string) {
@@ -749,6 +761,7 @@ function pageBody(catalog: Entry[], route: Route, doc?: Doc) {
     case 'cli': return cli()
     case 'dark-mode': return darkMode()
     case 'utilities': return utilities()
+    case 'util': return utilPage(route.slug)
     case 'forms': return forms()
     case 'registry': return registry()
     case 'llms-txt': return llmsTxt(catalog.length)

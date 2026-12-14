@@ -4,6 +4,8 @@
 import { icon, fwMark, type IconName } from './icons'
 import { snippet, head, next, FW } from './docs-pages'
 import { registryUrl, registriesJson } from './render'
+import { UTILS, utilName } from './utils-data'
+import { demoCard, utilHref } from './docs-utils'
 
 const SITE = 'https://uispace.dev'
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
@@ -141,48 +143,6 @@ export function darkMode() {
 
 // ---------------------------------------------------------------- Utilities
 
-type Util = { name: string; group: string; what: string; returns: string; demo?: string }
-const UTILS: Util[] = [
-  { group: 'Input and keys', name: 'MagicKeys', what: 'The keys held now, and whether a chord is held', returns: '<code>{ pressed, has(combo) }</code>', demo: 'keys' },
-  { group: 'Input and keys', name: 'Hotkey', what: 'Runs a function on <code>mod+k</code>, <code>shift+?</code>, <code>escape</code>', returns: 'nothing (stops on unmount)', demo: 'hotkey' },
-  { group: 'Input and keys', name: 'Pointer', what: 'Where the pointer is, in the page and inside an element', returns: '<code>{ x, y, elementX, elementY, inside, pressed, kind }</code>', demo: 'pointer' },
-  { group: 'Input and keys', name: 'Idle', what: 'Whether the user has stepped away', returns: '<code>{ idle, lastActive }</code>', demo: 'idle' },
-  { group: 'Layout and viewport', name: 'ElementSize', what: 'An element\'s width and height, from a ResizeObserver', returns: '<code>{ width, height }</code>', demo: 'size' },
-  { group: 'Layout and viewport', name: 'Intersection', what: 'Whether an element is on screen, and how much', returns: '<code>{ visible, ratio }</code>' },
-  { group: 'Layout and viewport', name: 'Scroll', what: 'Position, direction, edges and progress of a scroll', returns: '<code>{ x, y, directionY, arrived, scrolling, progress }</code>', demo: 'scroll' },
-  { group: 'Layout and viewport', name: 'MediaQuery', what: 'Whether a media query matches', returns: '<code>boolean</code>' },
-  { group: 'Layout and viewport', name: 'Breakpoints', what: 'Which breakpoints the viewport has reached', returns: '<code>{ current, up }</code>', demo: 'breakpoints' },
-  { group: 'Motion', name: 'Spring', what: 'A number that springs to each new target', returns: '<code>{ state: { value, target, moving }, set, jump }</code>', demo: 'spring' },
-  { group: 'Motion', name: 'ReducedMotion', what: 'Whether the user asked for less motion', returns: '<code>boolean</code>' },
-  { group: 'Motion', name: 'Inertia', what: 'Drag and throw an element; it glides and springs back inside its bounds', returns: '<code>{ state: { x, y, dragging, gliding }, to }</code>', demo: 'inertia' },
-  { group: 'Motion', name: 'Parallax', what: 'The pointer over an element, from -1 to 1, on a spring', returns: '<code>{ x, y, active }</code>', demo: 'parallax' },
-  { group: 'Browser and state', name: 'Clipboard', what: 'Copy text, with a <code>copied</code> flag that resets', returns: '<code>{ state: { copied, text, supported }, copy }</code>', demo: 'clipboard' },
-  { group: 'Browser and state', name: 'LocalStorage', what: 'A value kept across visits, in step across tabs (<code>SessionStorage</code> too)', returns: '<code>{ state, set, remove }</code>', demo: 'storage' },
-  { group: 'Browser and state', name: 'Dark', what: 'Light, dark or system, on <code>data-us-scheme</code>', returns: '<code>{ state: { dark, scheme }, set, toggle }</code>' },
-  { group: 'Browser and state', name: 'Now', what: 'The current time, ticking', returns: '<code>Date</code>' },
-  { group: 'Browser and state', name: 'TimeAgo', what: '"3 minutes ago", kept current', returns: '<code>string</code>', demo: 'timeago' },
-  { group: 'Browser and state', name: 'FocusTrap', what: 'Holds Tab inside an element while active', returns: '<code>{ state: { active }, activate, deactivate }</code>' },
-]
-
-/** A utility's name in a framework: useX, injectX in Angular, createX in Web Components. */
-const utilName = (f: Fw, n: string) => (f === 'angular' ? `inject${n}` : f === 'web' ? (n === 'Hotkey' ? 'bindHotkey' : n === 'LocalStorage' ? 'createStoredValue' : `create${n}`) : `use${n}`)
-
-const DEMOS: Record<string, [IconName, string, string]> = {
-  keys: ['keyboard', 'useMagicKeys', `<div class="ut-keys" data-ut-out><span class="ut-hint">Hold a few keys…</span></div>`],
-  hotkey: ['command', 'useHotkey', `<div class="ut-hotkey"><kbd data-ut-combo>⌘K</kbd><b data-ut-out>0</b><small>presses</small></div>`],
-  pointer: ['pointer', 'usePointer', `<div class="ut-pad" data-ut-target><i class="ut-dot"></i><code data-ut-out>0, 0</code></div>`],
-  idle: ['timer', 'useIdle', `<div class="ut-idle"><span class="ut-status" data-ut-out>Active</span><small>Idle after 5 s without a move or key</small></div>`],
-  size: ['ruler', 'useElementSize', `<div class="ut-resize" data-ut-target><code data-ut-out>0 × 0</code><small>Drag the corner</small></div>`],
-  scroll: ['steps', 'useScroll', `<div class="ut-scroll-wrap"><div class="ut-bar"><i data-ut-bar></i></div><div class="ut-scroll" data-ut-target tabindex="0" aria-label="Scrollable list">${Array.from({ length: 14 }, (_, i) => `<p>Row ${i + 1}</p>`).join('')}</div><code data-ut-out>0%</code></div>`],
-  breakpoints: ['monitor', 'useBreakpoints', `<div class="ut-bps" data-ut-out>${['sm', 'md', 'lg', 'xl', '2xl'].map((k) => `<span data-bp="${k}">${k}</span>`).join('')}</div>`],
-  spring: ['animated', 'useSpring', `<div class="ut-track" data-ut-target><i class="ut-ball"></i></div><small class="ut-hint">Click anywhere on the track</small>`],
-  inertia: ['hand', 'useInertia', `<div class="ut-arena"><div class="ut-puck" data-ut-target>Throw me</div></div>`],
-  parallax: ['eye', 'useParallax', `<div class="ut-parallax" data-ut-target><i class="l1"></i><i class="l2"></i><i class="l3"></i></div>`],
-  clipboard: ['copy', 'useClipboard', `<div class="ut-copy"><code>npx shadcn add @uispace/dock</code><button type="button" class="btn" data-ut-btn>Copy</button></div>`],
-  storage: ['attrs', 'useLocalStorage', `<div class="ut-store"><button type="button" class="btn" data-ut-btn>Liked <b data-ut-out>0</b> times</button><small>Reload the page: it remembers</small></div>`],
-  timeago: ['clock', 'useTimeAgo', `<div class="ut-ago"><b data-ut-out>just now</b><small>since you opened this page</small></div>`],
-}
-
 export function utilities() {
   const groups = [...new Set(UTILS.map((u) => u.group))]
   const figure = `<figure class="doc-figure dp-utils-fig">
@@ -191,12 +151,9 @@ export function utilities() {
     <ul class="dp-utils-fws">${FW.map(([id, name, c]) => `<li style="--fw:${c}"><span class="fw-logo" style="--fw:${c}">${fwMark(id)}</span><span><b>${name}</b><code>${utilName(id as Fw, 'Spring')}()</code></span></li>`).join('')}</ul>
     <figcaption>Each utility is one source in <code>@uispace/core/utils</code>, the shape UI SDK uses for its preferences. Every framework wraps it in a few lines, so a hook behaves the same in all six.</figcaption>
   </figure>`
-  const demos = UTILS.filter((u) => u.demo).map((u) => {
-    const [i, name, body] = DEMOS[u.demo!]
-    return `<div class="ut-card" data-ut="${u.demo}"><div class="ut-head"><span class="dp-idea-icon">${icon(i)}</span><code>${name}</code></div><div class="ut-body">${body}</div><p>${u.what}</p></div>`
-  }).join('')
+  const demos = UTILS.filter((u) => u.demo).map((u) => demoCard(u, true)).join('')
   const ref = groups.map((g) => `<h3 class="dp-h3">${g}</h3>${table(['Utility', 'What it gives you', 'Returns'], UTILS.filter((u) => u.group === g).map((u) => [
-    FWS.map((f) => `<code data-fw-code="${f}">${utilName(f, u.name)}</code>`).join(''), u.what, u.returns,
+    `<a href="${utilHref(u)}">${FWS.map((f) => `<code data-fw-code="${f}">${utilName(f, u.name)}</code>`).join('')}</a>`, u.what, u.returns,
   ]))}`).join('')
   const example: Partial<Record<Fw, string>> = {
     react: `import { useRef } from 'react'\nimport { useMagicKeys, useHotkey, useElementSize } from '@uispace/react'\n\nexport function Palette() {\n  const keys = useMagicKeys()\n  useHotkey('mod+k', () => setOpen(true))\n  const box = useRef<HTMLDivElement>(null)\n  const size = useElementSize(box)\n\n  return (\n    <div ref={box}>\n      {keys.has('shift') && <p>Shift opens it in a new tab</p>}\n      {size.width < 480 ? <Compact /> : <Full />}\n    </div>\n  )\n}`,
@@ -219,7 +176,7 @@ export function utilities() {
     ${head('Utilities', 'Small reactive helpers for the things components keep needing: keys and shortcuts, sizes and scroll, springs and throws, storage, the clipboard and the colour scheme. One source each, the same in all six frameworks.')}
     ${figure}
     ${h2('play', 'Try them')}
-    ${p('Every card below runs the real utility, live on this page.')}
+    ${p('Every card below runs the real utility, live on this page. Open one for its own page: usage in your framework, every option, what it returns and what it does on the server.')}
     <div class="ut-grid">${demos}</div>
     ${h2('code', 'Use them')}
     ${p('Import from your framework\'s package. Hooks that watch an element take a ref (React), a template ref (Vue), a getter (Svelte and Solid) or an ElementRef (Angular, which defaults to the host element).')}
