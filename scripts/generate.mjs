@@ -58,6 +58,44 @@ const kebab = (s) => s.replace(/[A-Z]/g, (c) => `-${c.toLowerCase()}`)
 // Angular and Web Components create the controller before inputs arrive.
 const blank = (p) => (p.optional ? 'undefined' : p.type.endsWith('[]') ? `[] as ${p.type}` : `undefined as unknown as ${p.type}`)
 
+// ---------------------------------------------------------------- parts
+// A spec with `parts` also generates a primitive: a Root that creates the controller and shares
+// it, and one component per part that reads it, so people compose their own markup:
+//   parts: { root: el('div', { 'data-slot': 'x', ref: 'root' }, [slot('default')]),
+//            list: [{ name: 'Search', template: el(…) }, { name: 'Empty', template: …, slots: [{ name: 'default' }] }] }
+// The controller finds its parts by data-slot inside the root (delegated listeners), so parts can
+// appear later (in a popover) or not at all.
+const reads = (node, name) => new RegExp(`\\b${name}\\b`).test(JSON.stringify(node))
+/** What a part's template reads from the shared context. */
+const ctxNames = (spec) => ['controller', 'state'].filter((n) => reads(spec.template, n))
+function partSpecs(spec) {
+  const root = { ...spec, role: 'root', base: spec, description: spec.parts.description ?? `${spec.name}'s root: holds the controller its parts share.`, name: `${spec.name}Root`, slug: `${spec.slug}-root`, template: spec.parts.root, slots: [{ name: 'default' }] }
+  const list = spec.parts.list.map((p) => ({ ...spec, role: 'part', base: spec, part: p.name, description: p.description ?? `${spec.name}'s ${p.name.toLowerCase()}.`, name: `${spec.name}${p.name}`, slug: `${spec.slug}${kebab(p.name)}`, template: p.template, props: [], events: [], slots: p.slots ?? [] }))
+  return [root, ...list]
+}
+/** The shared context, per framework (Angular and Web Components find the root instead). */
+function contextFile(fw, spec) {
+  const B = spec.name
+  const head = `// ${header(spec)}\n// The context ${B}Root shares with its parts.\n`
+  const types = `import type { ${spec.controller.create} } from '${spec.controller.from}'\n\ntype Controller = ReturnType<typeof ${spec.controller.create}>\ntype State = ReturnType<Controller['getState']>\n`
+  const miss = 'throw new Error(`<' + B + '${part}> must be inside <' + B + 'Root>`)'
+  const hook = (name, read) => `export function ${name}(part: string): ${B}ContextValue {\n  const value = ${read}\n  if (!value) ${miss}\n  return value\n}\n`
+  const value = (stateType) => `export interface ${B}ContextValue {\n  controller: Controller\n  ${stateType}\n}\n`
+  if (fw === 'react') return `'use client'\n${head}import { createContext, useContext } from 'react'\n${types}\n${value('state: State')}\nexport const ${B}Context = /* @__PURE__ */ createContext<${B}ContextValue | null>(null)\n\n${hook(`use${B}Context`, `useContext(${B}Context)`)}`
+  if (fw === 'solid') return `${head}import { createContext, useContext } from 'solid-js'\n${types}\n${value('state: () => State')}\nexport const ${B}Context = /* @__PURE__ */ createContext<${B}ContextValue | null>(null)\n\n${hook(`use${B}Context`, `useContext(${B}Context)`)}`
+  if (fw === 'vue') return `${head}import { inject, provide, type InjectionKey, type ShallowRef } from 'vue'\n${types}\n${value('state: Readonly<ShallowRef<State>>')}\nconst key: InjectionKey<${B}ContextValue> = Symbol('${B}')\n\nexport const provide${B}Context = (value: ${B}ContextValue) => provide(key, value)\n\n${hook(`use${B}Context`, 'inject(key, null)')}`
+  if (fw === 'svelte') return `${head}import { getContext, setContext } from 'svelte'\n${types}\n${value('readonly state: State')}\nconst key = Symbol('${B}')\n\nexport const set${B}Context = (value: ${B}ContextValue) => setContext(key, value)\n\n${hook(`get${B}Context`, `getContext<${B}ContextValue | undefined>(key)`)}`
+}
+/** One import for the root and every part. */
+function indexFile(fw, spec, specs) {
+  const B = spec.name
+  const head = `// ${header(spec)}\n// ${B} as parts: one import for the root and every part.\n`
+  if (fw === 'vue' || fw === 'svelte') return `${head}${specs.map((s) => `export { default as ${s.name} } from './${s.slug}.${fw}'`).join('\n')}\nexport { ${fw === 'vue' ? 'use' : 'get'}${B}Context } from './${spec.slug}-context'\n`
+  if (fw === 'react' || fw === 'solid') return `${head}${specs.map((s) => `export { ${s.name}, type ${s.name}Props } from './${s.slug}'`).join('\n')}\nexport { use${B}Context } from './${spec.slug}-context'\n`
+  const imports = specs.map((s) => `import { ${fw === 'web' ? `${s.name}Element, define${s.name}` : s.name} } from './${s.slug}'`).join('\n')
+  if (fw === 'angular') return `${head}${imports}\n\nexport { ${specs.map((s) => s.name).join(', ')} }\n/** Every part, for a component's imports. */\nexport const ${B}Parts = [${specs.map((s) => s.name).join(', ')}] as const\n`
+  return `${head}${imports}\n\nexport { ${specs.map((s) => `${s.name}Element, define${s.name}`).join(', ')} }\n/** Registers <us-${spec.slug}-root> and its parts, the root first. */\nexport function define${B}Parts() {\n${specs.map((s) => `  define${s.name}()`).join('\n')}\n}\n`
+}
 // ---------------------------------------------------------------- markup emitters (JSX, Vue, Svelte, Angular)
 
 function markup(node, f) {
@@ -122,12 +160,16 @@ function react(spec) {
   }
   const frag = (list) => (list.length === 1 && typeof list[0] === 'string' ? `'${list[0].replace(/'/g, "\\'")}'` : list.length === 1 && (list[0].t === 'el' || list[0].t === 'use') ? markup(list[0], f) : `<>\n${indent(children(list, f), 2)}\n</>`)
   const types = spec.controller.types
+  const B = spec.base?.name
+  const part = spec.role === 'part'
+  // A part may start with a condition or a list: JSX needs one element at the top.
+  const body = spec.template.t === 'el' ? markup(spec.template, f) : `<>\n${indent(markup(spec.template, f), 2)}\n</>`
   return `'use client'
 // ${header(spec)}
 // ${spec.description}
 import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from 'react'
-${spec.controller.flush ? "import { flushSync } from 'react-dom'\n" : ''}import { ${[spec.controller.create, ...types.map((t) => `type ${t}`)].join(', ')} } from '${spec.controller.from}'
-${usesOf(spec.template).map((c) => `import { ${c.name} } from './${c.slug}'`).join('\n')}
+${spec.controller.flush && !part ? "import { flushSync } from 'react-dom'\n" : ''}import { ${[...(part ? [] : [spec.controller.create]), ...types.map((t) => `type ${t}`)].join(', ')} } from '${spec.controller.from}'
+${spec.role ? `import { ${part ? `use${B}Context` : `${B}Context`} } from './${spec.base.slug}-context'\n` : ''}${usesOf(spec.template).map((c) => `import { ${c.name} } from './${c.slug}'`).join('\n')}
 
 export interface ${N}Props {
 ${spec.props.map((p) => `  ${p.name}${opt(p)}: ${p.type}`).join('\n')}
@@ -135,8 +177,14 @@ ${spec.events.map((e) => `  on${cap(e.name)}?: (event: ${e.type}) => void`).join
 ${spec.slots.map((s) => `  ${jsxSlotType(s, 'ReactNode')}`).join('\n')}
 }
 
-export function ${N}(props: ${N}Props) {
-  const [controller] = useState(() => ${spec.controller.create}({ ${spec.props.map((p) => `${p.name}: props.${p.name}`).join(', ')} }))
+export function ${N}(${part && !spec.slots.length ? '' : `props: ${N}Props`}) {
+${part ? `  const { ${ctxNames(spec).join(', ')} } = use${B}Context('${spec.part}')
+
+  return (
+${indent(body, 4)}
+  )
+}
+` : `  const [controller] = useState(() => ${spec.controller.create}({ ${spec.props.map((p) => `${p.name}: props.${p.name}`).join(', ')} }))
   const state = useSyncExternalStore(controller.subscribe, controller.getState, controller.getState)
   const ${spec.mount} = useRef<HTMLElementTagNameMap['${findTag(spec.template, spec.mount)}']>(null)
 
@@ -151,10 +199,10 @@ ${spec.events.length ? `  // Latest handlers on every render, so callers can pas
   }, [controller])
 
   return (
-${indent(markup(spec.template, f), 4)}
+${indent(spec.role === 'root' ? `<${B}Context.Provider value={{ controller, state }}>\n${indent(body, 2)}\n</${B}Context.Provider>` : body, 4)}
   )
 }
-`
+`}`
 }
 
 // ---------------------------------------------------------------- Vue
@@ -182,12 +230,26 @@ function vue(spec) {
     },
   }
   const types = spec.controller.types
+  const B = spec.base?.name
+  if (spec.role === 'part') return `<script setup lang="ts">
+// ${header(spec)}
+// ${spec.description}
+import { use${B}Context } from './${spec.base.slug}-context'
+${usesOf(spec.template).map((c) => `import ${c.name} from './${c.slug}.vue'`).join('\n')}
+${spec.slots.length ? `defineSlots<{ ${spec.slots.map((s) => `${s.name}?(props: { ${s.arg ? `${s.arg.name}: ${s.arg.type}` : ''} }): unknown`).join('; ')} }>()\n` : ''}
+const { ${ctxNames(spec).join(', ')} } = use${B}Context('${spec.part}')
+</script>
+
+<template>
+${indent(markup(spec.template, f), 2)}
+</template>
+`
   return `<script setup lang="ts">
 // ${header(spec)}
 // ${spec.description}
 import { ${spec.controller.flush ? 'nextTick, ' : ''}onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
 import { ${[spec.controller.create, ...types.map((t) => `type ${t}`)].join(', ')} } from '${spec.controller.from}'
-${usesOf(spec.template).map((c) => `import ${c.name} from './${c.slug}.vue'`).join('\n')}
+${spec.role === 'root' ? `import { provide${B}Context } from './${spec.base.slug}-context'\n` : ''}${usesOf(spec.template).map((c) => `import ${c.name} from './${c.slug}.vue'`).join('\n')}
 
 ${(() => { const flags = spec.props.filter((p) => p.optional && p.type === 'boolean'); const list = `defineProps<{ ${spec.props.map((p) => `${p.name}${opt(p)}: ${p.type}`).join('; ')} }>()`; return flags.length ? `// Vue turns a missing boolean into false; undefined keeps the controller's default.\nconst props = withDefaults(${list}, { ${flags.map((p) => `${p.name}: undefined`).join(', ')} })` : `const props = ${list}` })()}
 ${spec.events.length ? `const emit = defineEmits<{ ${spec.events.map((e) => `${e.name}: [event: ${e.type}]`).join('; ')} }>()\n` : ''}${spec.slots.length ? `defineSlots<{ ${spec.slots.map((s) => `${s.name}?(props: { ${s.arg ? `${s.arg.name}: ${s.arg.type}` : ''} }): unknown`).join('; ')} }>()` : ''}
@@ -199,7 +261,7 @@ const controller = ${spec.controller.create}({
 const state = shallowRef(controller.getState())
 const unsubscribe = controller.subscribe(() => (state.value = controller.getState()))
 const ${spec.mount} = useTemplateRef<HTMLElement>('${spec.mount}')
-
+${spec.role === 'root' ? `provide${B}Context({ controller, state })\n` : ''}
 ${spec.props.map((p) => `watch(() => props.${p.name}, (value) => controller.${p.sync}(value))`).join('\n')}
 onMounted(() => controller.mount(${spec.mount}.value!${spec.controller.flush ? ', () => nextTick()' : ''}))
 onBeforeUnmount(() => {
@@ -242,12 +304,27 @@ function svelte(spec) {
     ...spec.events.map((e) => `on${lower(e.name)}?: (event: ${e.type}) => void`),
     ...spec.slots.map((s) => `${sv(s.name)}?: Snippet${s.arg ? `<[${s.arg.type}]>` : ''}`),
   ]
+  const B = spec.base?.name
+  if (spec.role === 'part') {
+    const used = ctxNames(spec)
+    return `<script lang="ts">
+  // ${header(spec)}
+  // ${spec.description}
+${spec.slots.length ? "  import type { Snippet } from 'svelte'\n" : ''}  import { get${B}Context } from './${spec.base.slug}-context'
+${usesOf(spec.template).map((c) => `  import ${c.name} from './${c.slug}.svelte'`).join('\n')}
+${spec.slots.length ? `  let { ${spec.slots.map((s) => sv(s.name)).join(', ')} }: {\n    ${propsType.join('\n    ')}\n  } = $props()\n` : ''}
+  const context = get${B}Context('${spec.part}')
+${used.includes('controller') ? '  const controller = context.controller\n' : ''}${used.includes('state') ? '  let state = $derived(context.state)\n' : ''}</script>
+
+${markup(spec.template, f)}
+`
+  }
   return `<script lang="ts">
   // ${header(spec)}
   // ${spec.description}
   import { ${spec.controller.flush ? 'flushSync, ' : ''}onMount, untrack, type Snippet } from 'svelte'
   import { ${[spec.controller.create, ...types.map((t) => `type ${t}`)].join(', ')} } from '${spec.controller.from}'
-${usesOf(spec.template).map((c) => `  import ${c.name} from './${c.slug}.svelte'`).join('\n')}
+${spec.role === 'root' ? `  import { set${B}Context } from './${spec.base.slug}-context'\n` : ''}${usesOf(spec.template).map((c) => `  import ${c.name} from './${c.slug}.svelte'`).join('\n')}
 
   let { ${[...spec.props.map((p) => p.name), ...spec.events.map((e) => `on${lower(e.name)}`), ...spec.slots.map((s) => sv(s.name))].join(', ')} }: {
     ${propsType.join('\n    ')}
@@ -260,7 +337,7 @@ ${usesOf(spec.template).map((c) => `  import ${c.name} from './${c.slug}.svelte'
   let state = $state.raw(controller.getState())
   const unsubscribe = controller.subscribe(() => (state = controller.getState()))
   let ${spec.mount}: HTMLElement
-
+${spec.role === 'root' ? `  set${B}Context({ controller, get state() { return (state) } })\n` : ''}
   ${spec.props.map((p) => `$effect(() => controller.${p.sync}(${p.name}))`).join('\n  ')}
   onMount(() => {
     controller.mount(${spec.mount}${spec.controller.flush ? ', () => flushSync()' : ''})
@@ -310,12 +387,15 @@ function solid(spec) {
   }
   const frag = (list) => (list.length === 1 && typeof list[0] === 'string' ? `'${list[0].replace(/'/g, "\\'")}'` : list.length === 1 && (list[0].t === 'el' || list[0].t === 'use') ? markup(list[0], f) : `<>\n${indent(children(list, f), 2)}\n</>`)
   const types = spec.controller.types
+  const B = spec.base?.name
+  const part = spec.role === 'part'
+  const body = markup(spec.template, f)
   return `// ${header(spec)}
 // ${spec.description}
 import { createEffect, createSignal, ${spec.controller.flush ? 'flush, ' : ''}For, onSettled, Show } from 'solid-js'
 import type { JSX } from '@solidjs/web'
-import { ${[spec.controller.create, ...types.map((t) => `type ${t}`)].join(', ')} } from '${spec.controller.from}'
-${usesOf(spec.template).map((c) => `import { ${c.name} } from './${c.slug}'`).join('\n')}
+import { ${[...(part ? [] : [spec.controller.create]), ...types.map((t) => `type ${t}`)].join(', ')} } from '${spec.controller.from}'
+${spec.role ? `import { ${part ? `use${B}Context` : `${B}Context`} } from './${spec.base.slug}-context'\n` : ''}${usesOf(spec.template).map((c) => `import { ${c.name} } from './${c.slug}'`).join('\n')}
 
 export interface ${N}Props {
 ${spec.props.map((p) => `  ${p.name}${opt(p)}: ${p.type}`).join('\n')}
@@ -323,8 +403,14 @@ ${spec.events.map((e) => `  on${cap(e.name)}?: (event: ${e.type}) => void`).join
 ${spec.slots.map((s) => `  ${jsxSlotType(s, 'JSX.Element')}`).join('\n')}
 }
 
-export function ${N}(props: ${N}Props) {
-  const controller = ${spec.controller.create}({
+export function ${N}(${part && !spec.slots.length ? '' : `props: ${N}Props`}) {
+${part ? `  const { ${ctxNames(spec).join(', ')} } = use${B}Context('${spec.part}')
+
+  return (
+${indent(body, 4)}
+  )
+}
+` : `  const controller = ${spec.controller.create}({
     ${spec.props.map((p) => `${p.name}: props.${p.name},`).join('\n    ')}
     ${spec.events.map((e) => `${e.option}: (event) => props.on${cap(e.name)}?.(event),`).join('\n    ')}
   })
@@ -342,10 +428,10 @@ ${spec.props.map((p) => `  createEffect(() => props.${p.name}, (value) => contro
   })
 
   return (
-${indent(markup(spec.template, f), 4)}
+${indent(spec.role === 'root' ? `<${B}Context value={{ controller, state }}>\n${indent(body, 2)}\n</${B}Context>` : body, 4)}
   )
 }
-`
+`}`
 }
 
 // ---------------------------------------------------------------- Angular
@@ -373,13 +459,14 @@ function angular(spec) {
     },
   }
   const types = spec.controller.types
+  const part = spec.role === 'part'
+  const R = spec.base ? `${spec.base.name}Root` : ''
   return `// ${header(spec)}
 // ${spec.description}
 ${spec.slots.map((s) => `// ${s.name === 'default' ? 'Content' : `Slot "${s.name}"`}: ${s.arg ? `<ng-template #${s.name} let-${s.arg.name}>…</ng-template>` : s.name === 'default' ? 'children of <us-' + spec.slug + '>' : `an element with slot="${s.name}"`}`).join('\n')}
-import { afterNextRender, ChangeDetectorRef, Component, contentChild, DestroyRef, ElementRef, effect, inject, input, output, signal, TemplateRef } from '@angular/core'
+${part ? `// Goes inside <us-${spec.base.slug}-root>, which it shares the controller with.\n` : ''}import { afterNextRender, ChangeDetectorRef, Component, contentChild, DestroyRef, ElementRef, effect, inject, input, output, signal, TemplateRef } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
-import { ${[spec.controller.create, ...types.map((t) => `type ${t}`)].join(', ')} } from '${spec.controller.from}'
-${usesOf(spec.template).map((c) => `import { ${c.name} } from './${c.slug}'`).join('\n')}
+${part ? `import { ${R} } from './${spec.base.slug}-root'\n` : `import { ${[spec.controller.create, ...types.map((t) => `type ${t}`)].join(', ')} } from '${spec.controller.from}'\n`}${usesOf(spec.template).map((c) => `import { ${c.name} } from './${c.slug}'`).join('\n')}
 
 @Component({
   selector: 'us-${spec.slug}',
@@ -393,12 +480,14 @@ export class ${N} {
 ${spec.props.map((p) => (p.optional ? `  readonly ${p.name} = input<${p.type}>()` : `  readonly ${p.name} = input.required<${p.type}>()`)).join('\n')}
 ${spec.events.map((e) => `  readonly ${e.name} = output<${e.type}>()`).join('\n')}
 ${spec.slots.filter((s) => s.arg).map((s) => `  readonly ${s.name}Template = contentChild<TemplateRef<${s.arg ? `{ $implicit: ${s.arg.type} }` : 'unknown'}>>('${s.name}')`).join('\n')}
-
-  protected readonly controller = ${spec.controller.create}({
+${part ? `${ctxNames(spec).map((n) => `  protected readonly ${n} = inject(${R}).${n}`).join('\n')}
+}
+` : `
+  ${spec.role === 'root' ? '/** Shared with the parts inside. */\n  readonly' : 'protected readonly'} controller = ${spec.controller.create}({
     ${spec.props.map((p) => `${p.name}: ${blank(p)},`).join('\n    ')}
     ${spec.events.map((e) => `${e.option}: (event) => this.${e.name}.emit(event),`).join('\n    ')}
   })
-  protected readonly state = signal(this.controller.getState())
+  ${spec.role === 'root' ? 'readonly' : 'protected readonly'} state = signal(this.controller.getState())
 
   constructor() {
     const unsubscribe = this.controller.subscribe(() => this.state.set(this.controller.getState()))
@@ -411,7 +500,7 @@ ${spec.controller.flush ? '    const changes = inject(ChangeDetectorRef)\n' : ''
     })
   }
 }
-`
+`}`
 }
 
 /** Tag of the element carrying `ref`. */
@@ -516,6 +605,48 @@ ${indent(bu.join('\n'), 4)}
   const lines = [], u = []
   const rootVar = build(spec.template, lines, u)
   const types = spec.controller.types
+  if (spec.role === 'part') {
+    const R = `${spec.base.name}RootElement`
+    return `// ${header(spec)}
+// ${spec.description}
+// <us-${spec.slug}>: a part of <us-${spec.base.slug}-root>, which it shares the controller with${spec.slots.some((s) => !s.arg) ? '; children fill the content' : ''}.
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
+import type { ${R} } from './${spec.base.slug}-root'
+
+export class ${N}Element extends HTMLElement {
+  #given?: Node[]
+  #unsubscribe?: () => void
+
+  connectedCallback() {
+    if (this.#unsubscribe) return
+    // The controller lives on the root around this part (once the root is defined).
+    const controller = this.closest<${R}>('us-${spec.base.slug}-root')?.controller
+    if (!controller) return
+    // Lays out as if only its content were there, like the other frameworks' parts.
+    this.style.display = 'contents'
+    const given = (this.#given ??= [...this.childNodes])
+    let state = controller.getState()
+${indent(lines.join('\n'), 4)}
+    const update = () => {
+      state = controller.getState()
+${indent(u.join('\n'), 6)}
+    }
+    update()
+    this.replaceChildren(${rootVar})
+    this.#unsubscribe = controller.subscribe(update)
+  }
+
+  disconnectedCallback() {
+    this.#unsubscribe?.()
+    this.#unsubscribe = undefined
+  }
+}
+
+export function define${N}(tag = 'us-${spec.slug}') {
+  if (!customElements.get(tag)) customElements.define(tag, ${N}Element)
+}
+`
+  }
   return `// ${header(spec)}
 // ${spec.description}
 // <us-${spec.slug}>: set ${spec.props.map((p) => `\`${p.name}\``).join(', ')} as properties, listen for ${spec.events.map((e) => `"${lower(e.name)}"`).join(', ')} (the event's detail)${spec.slots.some((s) => !s.arg) ? `; children fill ${spec.slots.filter((s) => !s.arg).map((s) => (s.name === 'default' ? 'the content' : `slot="${s.name}"`)).join(', ')}` : ''}.
@@ -531,7 +662,7 @@ ${spec.slots.filter((s) => s.arg).map((s) => `  render${cap(s.name)}?: (${s.arg.
     ${spec.events.map((e) => `${e.option}: (detail) => this.dispatchEvent(new CustomEvent('${lower(e.name)}', { detail })),`).join('\n    ')}
   })
   #unsubscribe?: () => void
-${spec.props.map((p) => `
+${spec.role === 'root' ? '\n  /** Shared with the parts inside. */\n  get controller() { return this.#controller }\n' : ''}${spec.props.map((p) => `
   #${p.name}${p.optional ? `?: ${p.type}` : `: ${p.type} = ${blank(p)}`}
   get ${p.name}(): ${p.type}${p.optional ? ' | undefined' : ''} { return this.#${p.name} }
   set ${p.name}(value: ${p.type}${p.optional ? ' | undefined' : ''}) {
@@ -555,7 +686,8 @@ ${indent(u.join('\n'), 6)}
     update()
     this.replaceChildren(${rootVar})
     this.#unsubscribe = controller.subscribe(update)
-    controller.mount(${spec.mount}${spec.controller.flush ? ', () => {}' : ''})
+${spec.role === 'root' ? `    // Once the parts inside have connected and drawn themselves.
+    queueMicrotask(() => controller.mount(${spec.mount}${spec.controller.flush ? ', () => {}' : ''}))` : `    controller.mount(${spec.mount}${spec.controller.flush ? ', () => {}' : ''})`}
   }
 
   disconnectedCallback() {
@@ -609,6 +741,8 @@ const EMITTERS = { react: [react, 'tsx'], vue: [vue, 'vue'], svelte: [svelte, 's
 // live in registry/pro/<slug>/ and generate to registry/pro/generated/, so the whole Pro
 // folder can move to the private Pro repo in one piece.
 let total = 0
+// The files each primitive's parts come in, per framework (the registry ships them together).
+const partsIndex = {}
 for (const [base, target] of [[registry, out], [join(registry, 'pro'), join(registry, 'pro', 'generated')]]) {
   if (!existsSync(base)) continue
   const slugs = readdirSync(base, { withFileTypes: true }).filter((d) => d.isDirectory() && existsSync(join(base, d.name, `${d.name}.spec.mjs`))).map((d) => d.name)
@@ -619,7 +753,23 @@ for (const [base, target] of [[registry, out], [join(registry, 'pro'), join(regi
       mkdirSync(join(target, fw), { recursive: true })
       writeFileSync(join(target, fw, `${slug}.${ext}`), tidy(fw === 'svelte' ? renameSvelteState(emit(spec)) : emit(spec)))
     }
+    if (spec.parts) {
+      const specs = partSpecs(spec)
+      for (const [fw, [emit, ext]] of Object.entries(EMITTERS)) {
+        const files = []
+        const put = (name, code) => {
+          writeFileSync(join(target, fw, name), code)
+          files.push(name)
+        }
+        const context = contextFile(fw, spec)
+        if (context) put(`${slug}-context.ts`, context)
+        for (const s of specs) put(`${s.slug}.${ext}`, tidy(fw === 'svelte' ? renameSvelteState(emit(s)) : emit(s)))
+        put(`${slug}-parts.ts`, indexFile(fw, spec, specs))
+        ;(partsIndex[slug] ??= {})[fw] = files
+      }
+    }
     total++
   }
 }
+writeFileSync(join(out, 'parts.json'), JSON.stringify(partsIndex, null, 2) + '\n')
 console.log(`generated ${total} component(s) × ${Object.keys(EMITTERS).length} frameworks`)

@@ -187,13 +187,17 @@ export function sidebar(catalog: Entry[], route: Route) {
   const active = route.page === 'detail' ? route.slug : ''
   const doc = (label: string, to: string, on: boolean, i: IconName) => `<a class="side-link" href="${to}"${on ? ' aria-current="page"' : ''}>${icon(i)}<span>${label}</span></a>`
   const groups = KINDS.map((k) => {
-    const items = catalog.filter((c) => c.kind === k.id)
-    const open = route.page === 'browse' ? route.kind === k.id : items.some((i) => i.slug === active)
+    // The primitives: UI SDK's, then uispace components that also come as parts.
+    const own = catalog.filter((c) => c.kind === k.id)
+    // Listed again under Primitives, linking to their Parts section; their own group stays the current one.
+    const also = k.id === 'primitive' ? catalog.filter((c) => c.parts) : []
+    const items = [...own, ...also]
+    const open = route.page === 'browse' ? route.kind === k.id : own.some((i) => i.slug === active)
     // uispace's own collapsible (UI SDK's, animated by @uispace/theme).
     return `<ui-collapsible class="side-group" data-slot="collapsible" data-kind="${k.id}"${open ? ' default-open data-open' : ''}>
       <ui-collapsible-trigger><button type="button" class="side-summary" data-slot="collapsible-trigger" aria-expanded="${open}"${open ? ' data-open' : ''}>${kindIcon(k.id)}<span>${k.label}</span><small>${items.length}</small></button></ui-collapsible-trigger>
       <ui-collapsible-panel data-slot="collapsible-panel"${open ? ' data-open' : ' hidden'}><div class="side-items"><a class="side-item side-all" href="${href.browse(k.id)}"${route.page === 'browse' && route.kind === k.id ? ' aria-current="page"' : ''}>${icon('browse')}<span>All ${esc(k.label.toLowerCase())}</span><small>${items.length}</small></a>${items
-        .map((i) => `<a class="side-item" href="${href.detail(i.slug)}" data-search="${esc(`${i.title} ${i.slug} ${k.label}`.toLowerCase())}"${i.slug === active ? ' aria-current="page"' : ''}><span>${esc(i.title)}</span>${i.pro ? '<i class="tag-pro">PRO</i>' : ''}</a>`)
+        .map((i) => `${also.includes(i) ? `<a class="side-item" href="${href.detail(i.slug)}#parts" data-alias data-search="${esc(`${i.title} ${i.slug} ${k.label} parts`.toLowerCase())}">` : `<a class="side-item" href="${href.detail(i.slug)}" data-search="${esc(`${i.title} ${i.slug} ${k.label}`.toLowerCase())}"${i.slug === active ? ' aria-current="page"' : ''}>`}<span>${esc(i.title)}</span>${i.pro ? '<i class="tag-pro">PRO</i>' : ''}${i.parts ? '<i class="tag-parts" title="Also comes as parts">PARTS</i>' : ''}</a>`)
         .join('')}</div></ui-collapsible-panel>
     </ui-collapsible>`
   }).join('')
@@ -511,6 +515,10 @@ export function detail(catalog: Entry[], slug: string, d?: Doc) {
       <figure class="anatomy">${anatomyDiagram(d.anatomy.tree)}</figure>
       ${d.anatomy.code.html ? `<div class="snippet"><div class="snippet-head"><span>${icon('file')}Rendered parts</span></div><pre class="code" tabindex="0"><code>${esc(d.anatomy.code.html)}</code></pre></div>` : ''}`)
     section('usage', 'Usage', 'code', fwCode(d.usage, (f) => `${FRAMEWORK_LABELS[f]} · ${f === 'vue' ? 'App.vue' : f === 'svelte' ? 'App.svelte' : f === 'angular' ? 'app.component.ts' : f === 'web' ? 'main.ts' : 'App.tsx'}`))
+    if (d.parts) section('parts', 'Parts', 'puzzle', `<p class="section-lede">The ${esc(e.title.toLowerCase())} also comes as parts, for when the ready-made layout isn’t the one you want. <code>${d.parts.list[0].name}</code> holds the behaviour; put the parts inside it in any order, wrap them in your own markup, put it in a popover, or leave a part out. Installing the component adds the part files beside it.</p>
+      ${table(['Part', 'Content', 'What it does'], d.parts.list.map((p) => [`<code data-fw-name>${FWS.map((f) => `<span data-fw-code="${f}">${f === 'angular' || f === 'web' ? `&lt;${p.tag}&gt;` : p.name}</span>`).join('')}</code>`, p.content ? 'yes' : '<span class="muted">no</span>', inline(p.desc, catalog)]), 'props')}
+      ${fwCode(d.parts.usage, (f) => `${FRAMEWORK_LABELS[f]} · ${f === 'vue' ? 'App.vue' : f === 'svelte' ? 'App.svelte' : f === 'angular' ? 'app.component.ts' : f === 'web' ? 'main.ts' : 'App.tsx'}`)}
+      ${d.demos.some((v) => v.id.endsWith('--parts')) ? `<p class="section-lede">See <a href="#demo-your-own-layout">Your own layout</a> below for one running.</p>` : ''}`)
     section('accessibility', 'Accessibility', 'a11y', `<ul class="notes">${d.a11y.map((a) => `<li>${inline(a, catalog)}</li>`).join('')}</ul>${d.keys.length ? `<h3>${icon('keyboard')}Keyboard</h3>${table(['Key', 'Action'], d.keys.map(([key, act]) => [key.split(' / ').map((alt) => alt.split(' + ').map((x) => `<kbd>${esc(x)}</kbd>`).join(' + ')).join(' <span class="muted">/</span> '), inline(act, catalog)]), 'keys')}` : ''}`)
     if (d.demos.length) section('demos', 'Demos', 'play', d.demos.map((v) => `<div class="demo-item" id="demo-${slugId(v.name)}"><h3>${esc(v.name)}</h3>${v.text ? `<p>${inline(v.text, catalog)}</p>` : ''}${demoBlock(v.id, e.kind, e.h)}</div>`).join(''), d.demos.map((v) => ({ id: `demo-${slugId(v.name)}`, label: v.name })))
     if (d.faq.length) section('faq', 'FAQ', 'faq', `<ui-accordion class="faq" data-slot="accordion" default-value="q0">${d.faq.map(([q, a], i) => {
@@ -526,11 +534,11 @@ export function detail(catalog: Entry[], slug: string, d?: Doc) {
       api.push(`<h3 id="${id}">${icon(ic)}${label}</h3>${body}`)
     }
     if (e.kind === 'primitive') sub('api-ui-sdk', 'UI SDK parts', 'blocks', `<p class="section-lede">Props, events and data attributes are UI SDK’s; see its reference for each part. uispace adds only the theme.</p><p><a class="btn" href="https://ui-sdk.dev" rel="noopener">${icon('docs')}UI SDK reference</a></p>`)
-    if (d.props.length) sub('api-props', 'Props', 'props', table(['Prop', 'Type', 'Default', ''], d.props.map((p) => [`<code>${p.name}</code>${p.required ? '<i class="req">required</i>' : ''}`, `<code>${esc(p.type)}</code>`, p.default ? `<code class="dflt">${esc(p.default)}</code>` : '<span class="muted">—</span>', inline(p.desc, catalog)]), 'props'))
-    if (d.events.length) sub('api-events', 'Events', 'events', table(['Event', 'Payload', ''], d.events.map((v) => [`<code>${v.name}</code>`, `<code>${esc(v.type)}</code>`, inline(v.desc, catalog)]), 'props'))
-    if (d.slots.length) sub('api-slots', 'Slots', 'slots', table(['Slot', 'Receives', ''], d.slots.map((s) => [`<code>${s.name}</code>`, s.receives ? `<code>${esc(s.receives)}</code>` : '<span class="muted">content</span>', inline(s.desc, catalog)]), 'props'))
+    if (d.props.length) sub('api-props', 'Props', 'props', table(['Prop', 'Type', 'Default', 'What it does'], d.props.map((p) => [`<code>${p.name}</code>${p.required ? '<i class="req">required</i>' : ''}`, `<code>${esc(p.type)}</code>`, p.default ? `<code class="dflt">${esc(p.default)}</code>` : '<span class="muted">—</span>', inline(p.desc, catalog)]), 'props'))
+    if (d.events.length) sub('api-events', 'Events', 'events', table(['Event', 'Payload', 'When'], d.events.map((v) => [`<code>${v.name}</code>`, `<code>${esc(v.type)}</code>`, inline(v.desc, catalog)]), 'props'))
+    if (d.slots.length) sub('api-slots', 'Slots', 'slots', table(['Slot', 'Receives', 'What goes there'], d.slots.map((s) => [`<code>${s.name}</code>`, s.receives ? `<code>${esc(s.receives)}</code>` : '<span class="muted">content</span>', inline(s.desc, catalog)]), 'props'))
     if (d.dataAttrs.length) sub('api-data-attributes', 'Data attributes', 'attrs', table(['Attribute', 'On', 'Values'], d.dataAttrs.map((a) => [`<code>${a.attr}</code>`, a.part ? `<code class="part">${a.part}</code>` : '<span class="muted">root</span>', a.values.map((v) => `<code class="dflt">${esc(v)}</code>`).join(' ')])))
-    if (d.cssVars.length) sub('api-css-variables', 'CSS variables', 'vars', table(['Variable', 'On', 'Type', 'Default', ''], d.cssVars.map((v) => [`<code>${v.name}</code>`, v.part ? `<code class="part">${v.part}</code>` : '<span class="muted">—</span>', `<span class="muted">${v.type}</span>`, v.default ? `<code class="dflt">${esc(v.default)}</code>` : '<span class="muted">—</span>', v.desc ? inline(v.desc, catalog) : v.setBy === 'component' ? '<span class="muted">Set by the component</span>' : '<span class="muted">Override in your CSS</span>'])))
+    if (d.cssVars.length) sub('api-css-variables', 'CSS variables', 'vars', table(['Variable', 'On', 'Type', 'Default', 'What it does'], d.cssVars.map((v) => [`<code>${v.name}</code>`, v.part ? `<code class="part">${v.part}</code>` : '<span class="muted">—</span>', `<span class="muted">${v.type}</span>`, v.default ? `<code class="dflt">${esc(v.default)}</code>` : '<span class="muted">—</span>', v.desc ? inline(v.desc, catalog) : v.setBy === 'component' ? '<span class="muted">Set by the component</span>' : '<span class="muted">Override in your CSS</span>'])))
     if (api.length) section('api-reference', 'API Reference', 'braces', api.join(''), apiKids)
     if (pairs.length) section('with-other-components', 'With other components', 'puzzle', `<p class="section-lede">Components that work well alongside ${esc(e.title.toLowerCase())}.</p>${grid(pairs)}`)
     if (relatedList.length) section('related', 'Related', 'blocks', `${grid(relatedList)}<p class="all-link"><a href="${href.browse(e.kind)}">All ${siblings.length} ${k.label}${icon('arrow')}</a></p>`)

@@ -169,6 +169,9 @@ export default {
   'emoji-picker': [
     v('recent', 'With recent picks', '`recent` puts emoji first; each pick joins them.', { props: { recent: "['🎉', '🚀', '👍', '❤️', '😂']" } }),
     v('wide', 'Ten per row', '`columns` of 10, with its own `placeholder`.', { props: { columns: '10', placeholder: "'Find a reaction…'" } }),
+    v('parts', 'Your own layout', 'Built from parts: `EmojiPickerRoot` holds the picker, and the tabs, search, grid and empty state go where you put them. Here the tabs sit at the bottom and the preview is left out.', {
+      parts: ['Search', { part: 'Grid', children: [{ part: 'Empty', text: 'Nothing matches. Try “cat” or “heart”.' }] }, 'Tabs'],
+    }),
   ],
 
   // ---------------------------------------------------------------- motion

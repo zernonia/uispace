@@ -1,0 +1,62 @@
+{
+  "emoji-picker": {
+    "react": [
+      "emoji-picker-context.ts",
+      "emoji-picker-root.tsx",
+      "emoji-picker-search.tsx",
+      "emoji-picker-tabs.tsx",
+      "emoji-picker-grid.tsx",
+      "emoji-picker-empty.tsx",
+      "emoji-picker-preview.tsx",
+      "emoji-picker-parts.ts"
+    ],
+    "vue": [
+      "emoji-picker-context.ts",
+      "emoji-picker-root.vue",
+      "emoji-picker-search.vue",
+      "emoji-picker-tabs.vue",
+      "emoji-picker-grid.vue",
+      "emoji-picker-empty.vue",
+      "emoji-picker-preview.vue",
+      "emoji-picker-parts.ts"
+    ],
+    "svelte": [
+      "emoji-picker-context.ts",
+      "emoji-picker-root.svelte",
+      "emoji-picker-search.svelte",
+      "emoji-picker-tabs.svelte",
+      "emoji-picker-grid.svelte",
+      "emoji-picker-empty.svelte",
+      "emoji-picker-preview.svelte",
+      "emoji-picker-parts.ts"
+    ],
+    "solid": [
+      "emoji-picker-context.ts",
+      "emoji-picker-root.tsx",
+      "emoji-picker-search.tsx",
+      "emoji-picker-tabs.tsx",
+      "emoji-picker-grid.tsx",
+      "emoji-picker-empty.tsx",
+      "emoji-picker-preview.tsx",
+      "emoji-picker-parts.ts"
+    ],
+    "angular": [
+      "emoji-picker-root.ts",
+      "emoji-picker-search.ts",
+      "emoji-picker-tabs.ts",
+      "emoji-picker-grid.ts",
+      "emoji-picker-empty.ts",
+      "emoji-picker-preview.ts",
+      "emoji-picker-parts.ts"
+    ],
+    "web": [
+      "emoji-picker-root.ts",
+      "emoji-picker-search.ts",
+      "emoji-picker-tabs.ts",
+      "emoji-picker-grid.ts",
+      "emoji-picker-empty.ts",
+      "emoji-picker-preview.ts",
+      "emoji-picker-parts.ts"
+    ]
+  }
+}

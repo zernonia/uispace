@@ -39,9 +39,11 @@ addEventListener('us-log', (e) => {
 
 const gallery = document.getElementById('gallery')!
 const only = params.get('c')?.split(',')
-const list = [...ANIMATED, ...(names as string[])].filter((n) => !only || only.includes(n))
+const all = [...ANIMATED, ...(names as string[])]
+// ?c= can also name an extra demo (`emoji-picker--parts`), for tests of one variant.
+const list = only ? only.filter((n) => all.includes(n.split('--')[0])) : all
 gallery.innerHTML = list
-  .map((n) => `<section class="card" id="${n}" data-component="${n}"${ANIMATED.includes(n) ? ' data-uispace' : ''}><h2>${n.replace(/-/g, ' ')}<small>${PRO.includes(n) ? 'uispace pro · ' : ANIMATED.includes(n) ? 'uispace · ' : ''}${n}.${ext}</small></h2><div class="demo"><div class="frame" data-us-plain></div></div></section>`)
+  .map((n) => `<section class="card" id="${n}" data-component="${n}"${ANIMATED.includes(n.split('--')[0]) ? ' data-uispace' : ''}><h2>${n.replace(/-/g, ' ')}<small>${PRO.includes(n) ? 'uispace pro · ' : ANIMATED.includes(n.split('--')[0]) ? 'uispace · ' : ''}${n}.${ext}</small></h2><div class="demo"><div class="frame" data-us-plain></div></div></section>`)
   .join('')
 
 const mount = await mounter(fw)

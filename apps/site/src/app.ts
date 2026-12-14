@@ -800,7 +800,7 @@ function revealCurrent(center: boolean) {
 function syncSidebar() {
   const here = location.pathname
   for (const a of $$<HTMLAnchorElement>('.side-nav a', side)) {
-    const on = new URL(a.href, location.href).pathname === here
+    const on = !a.hasAttribute('data-alias') && new URL(a.href, location.href).pathname === here
     if (on) a.setAttribute('aria-current', 'page')
     else a.removeAttribute('aria-current')
   }

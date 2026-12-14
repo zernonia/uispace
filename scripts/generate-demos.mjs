@@ -180,6 +180,96 @@ function place(root: HTMLElement, node: HTMLElement) {
 ` : ''}`
 }
 
+// A demo of a primitive's parts: `parts` lays them out, each item a part's name ('Search'), a
+// part with content ({ part: 'Empty', text: 'Nothing here' }) or a wrapper element
+// ({ tag: 'div', class: 'row', children: [...] }). Root props and events are the demo's.
+function partsDemo(fw, spec, d, from) {
+  const N = spec.name
+  const names = new Set()
+  const tagOf = (part) => (fw === 'angular' || fw === 'web' ? `us-${spec.slug}${kebab(part)}` : (names.add(`${N}${part}`), `${N}${part}`))
+  const cls = fw === 'react' ? 'className' : 'class'
+  const node = (n) => {
+    if (typeof n === 'string') return `<${tagOf(n)}></${tagOf(n)}>`.replace(/^<(\w+)><\/\1>$/, fw === 'angular' || fw === 'web' ? '$&' : '<$1 />')
+    if (n.part) return `<${tagOf(n.part)}>${n.children ? `\n${indent(n.children.map(node).join('\n'), 2)}\n` : n.text ?? ''}</${tagOf(n.part)}>`
+    return `<${n.tag}${n.class ? ` ${cls}="${n.class}"` : ''}>\n${indent(n.children.map(node).join('\n'), 2)}\n</${n.tag}>`
+  }
+  const inner = d.parts.map(node).join('\n')
+  const rootTag = tagOf('Root')
+  const props = Object.entries(d.props ?? {}), events = Object.entries(d.events ?? {})
+  const open = {
+    react: [...props.map(([k, e]) => `${k}={${e}}`), ...events.map(([k, e]) => `on${cap(k)}={(e) => log(${e})}`)],
+    solid: [...props.map(([k, e]) => `${k}={${call(d, e)}}`), ...events.map(([k, e]) => `on${cap(k)}={(e) => log(${e})}`)],
+    vue: [...props.map(([k, e]) => `:${kebab(k)}="${e.replace(/"/g, "'")}"`), ...events.map(([k, e]) => `@${kebab(k)}="(e) => log(${e.replace(/"/g, "'")})"`)],
+    svelte: [...props.map(([k, e]) => `${k}={${e}}`), ...events.map(([k, e]) => `on${lower(k)}={(e) => log(${e})}`)],
+    angular: [...props.map(([k, e]) => `[${k}]="${call(d, e).replace(/"/g, "'")}"`), ...events.map(([k]) => `(${k})="on${cap(k)}($event)"`)],
+    web: [],
+  }[fw]
+  const tree = `<${rootTag}${open.length ? ' ' + open.join(' ') : ''}>\n${indent(inner, 2)}\n</${rootTag}>`
+  const body = scened(d, tree, (x) => x, fw === 'react' ? 'className' : 'class')
+  const header = `// ${MARK}: edit registry spec, then run \`pnpm generate\`.`
+  const log = usesLog(d)
+  if (fw === 'react' || fw === 'solid') return `${fw === 'react' ? '/** @jsxImportSource react */\n' : ''}${header}
+import { ${[...names].join(', ')} } from '${from}/${fw}/${spec.slug}-parts'
+${log ? `import { useLog } from '../../components/${fw}/log'\n` : ''}${itemsImport(d)}
+export function Example() {
+${log ? '  const log = useLog()\n' : ''}  return (
+${indent(body, 4)}
+  )
+}
+`
+  if (fw === 'vue') return `<script setup lang="ts">
+${header}
+import { ${[...names].join(', ')} } from '${from}/vue/${spec.slug}-parts'
+${log ? "import { useLog } from '../../components/vue/log'\n" : ''}${itemsImport(d)}${log ? '\nconst log = useLog()\n' : ''}</script>
+
+<template>
+${indent(body, 2)}
+</template>
+`
+  if (fw === 'svelte') return `<script lang="ts">
+  ${header}
+  import { ${[...names].join(', ')} } from '${from}/svelte/${spec.slug}-parts'
+${log ? "  import { useLog } from '../../components/svelte/log'\n" : ''}${d.imports?.length ? `  import { ${d.imports.join(', ')} } from '../items'\n` : ''}${log ? '\n  const log = useLog()\n' : ''}</script>
+
+${body}
+`
+  if (fw === 'angular') {
+    const fields = [
+      ...(d.imports ?? []).map((n) => `  protected readonly ${n} = ${n}`),
+      ...(log ? ['  protected readonly log = useLog()'] : []),
+      ...events.map(([k, e]) => `  protected on${cap(k)}(e: any) {\n    this.log(${e})\n  }`),
+    ]
+    return `${header}
+import { Component } from '@angular/core'
+import { ${N}Parts } from '${from}/angular/${spec.slug}-parts'
+${log ? "import { useLog } from '../../components/angular/log'\n" : ''}${itemsImport(d)}
+@Component({
+  selector: 'demo-${d.id ?? spec.slug}',
+  imports: [${N}Parts],
+  template: \`
+${indent(body, 4)}
+  \`,
+})
+export class Example {
+${fields.join('\n')}
+}
+`
+  }
+  return `${header}
+import { define${N}Parts } from '${from}/web/${spec.slug}-parts'
+${log ? "import { log } from '../../components/web/log'\n" : ''}${itemsImport(d)}
+export function mount(root: HTMLElement) {
+  define${N}Parts()
+  const host = document.createElement('div')
+  host.innerHTML = ${JSON.stringify(body)}
+  const el = host.querySelector('us-${spec.slug}-root') as any
+${props.map(([k, e]) => `  el.${k} = ${e}`).join('\n')}
+${events.map(([k, e]) => `  el.addEventListener('${lower(k)}', (event: Event) => {\n    const e = (event as CustomEvent).detail\n    log(root, ${e})\n  })`).join('\n')}
+  root.append(...host.childNodes)
+}
+`
+}
+
 // A docs demo: the main demo with some fields replaced; `props`, `state` and `events` merge
 // key by key (null removes one).
 function variant(base, v, id) {
@@ -195,6 +285,7 @@ function variant(base, v, id) {
     ...(v.slots !== undefined ? { slots: v.slots } : {}),
     ...(v.controls !== undefined ? { controls: v.controls } : {}),
     ...(v.scene !== undefined ? { scene: v.scene } : {}),
+    ...(v.parts ? { parts: v.parts } : {}),
   }
 }
 const docs = (await import(pathToFileURL(join(root, 'registry/docs/index.mjs')).href)).default
@@ -221,7 +312,7 @@ for (const [base, from, kind] of [[join(root, 'registry'), '@registry', 'open'],
       for (const [fw, [emit, ext]] of Object.entries(EMIT)) {
         const file = join(out, fw, `${id}.${ext}`)
         if (existsSync(file) && !readFileSync(file, 'utf8').includes(MARK)) continue
-        writeFileSync(file, emit(spec, d, from))
+        writeFileSync(file, d.parts ? partsDemo(fw, spec, d, from) : emit(spec, d, from))
       }
     }
   }

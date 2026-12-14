@@ -276,6 +276,42 @@ function usage(spec, kind) {
   }
 }
 
+// A component that also comes as parts: each part, and how to compose them in each framework,
+// from the spec's `parts.example` layout (part names, { part, text }, { part, children }).
+function partsDocs(spec) {
+  if (!spec?.parts) return null
+  const N = spec.name, slug = spec.slug
+  const ev = spec.events[0]
+  const kebabPart = (p) => `${slug}-${kebab(p)}`
+  const layout = spec.parts.example ?? spec.parts.list.map((p) => p.name)
+  const walk = (n) => (typeof n === 'string' ? [n] : [n.part, ...(n.children ?? []).flatMap(walk)])
+  const names = ['Root', ...new Set(layout.flatMap(walk))]
+  const tagOf = (fw, p) => (fw === 'angular' || fw === 'web' ? `us-${kebabPart(p)}` : `${N}${p}`)
+  const node = (fw, n) => {
+    const close = fw === 'angular' || fw === 'web'
+    if (typeof n === 'string') return close ? `<${tagOf(fw, n)}></${tagOf(fw, n)}>` : `<${tagOf(fw, n)} />`
+    const t = tagOf(fw, n.part)
+    return `<${t}>${n.children ? `\n${n.children.map((c) => `  ${node(fw, c).replace(/\n/g, '\n  ')}`).join('\n')}\n` : n.text ?? ''}</${t}>`
+  }
+  const tree = (fw, attrs) => `<${tagOf(fw, 'Root')}${attrs ? ' ' + attrs : ''}>\n${layout.map((n) => `  ${node(fw, n).replace(/\n/g, '\n  ')}`).join('\n')}\n</${tagOf(fw, 'Root')}>`
+  const path = `./components/uispace/${slug}-parts`
+  const list = names.length > 3 ? `\n  ${names.map((n) => `${N}${n}`).join(',\n  ')},\n` : ` ${names.map((n) => `${N}${n}`).join(', ')} `
+  const ind = (code, n) => code.replace(/\n/g, `\n${' '.repeat(n)}`)
+  const usage = {
+    react: `import {${list}} from '${path}'\n\n${tree('react', ev ? `on${cap(ev.name)}={(e) => console.log(e)}` : '')}`,
+    solid: `import {${list}} from '${path}'\n\n${tree('solid', ev ? `on${cap(ev.name)}={(e) => console.log(e)}` : '')}`,
+    vue: `<script setup lang="ts">\nimport {${list}} from '${path}'\n</script>\n\n<template>\n  ${ind(tree('vue', ev ? `@${kebab(ev.name)}="(e) => console.log(e)"` : ''), 2)}\n</template>`,
+    svelte: `<script lang="ts">\n  import {${list}} from '${path}'\n</script>\n\n${tree('svelte', ev ? `on${ev.name.toLowerCase()}={(e) => console.log(e)}` : '')}`,
+    angular: `import { ${N}Parts } from '${path}'\n\n@Component({\n  imports: [${N}Parts],\n  template: \`\n    ${ind(tree('angular', ev ? `(${ev.name})="log($event)"` : ''), 4)}\n  \`,\n})`,
+    web: `import { define${N}Parts } from '${path}'\n\ndefine${N}Parts()\ndocument.body.insertAdjacentHTML('beforeend', \`\n${tree('web', '')}\n\`)${ev ? `\ndocument.querySelector('us-${slug}-root')!.addEventListener('${ev.name.toLowerCase()}', (e) => console.log((e as CustomEvent).detail))` : ''}`,
+  }
+  const parts = [
+    { name: `${N}Root`, tag: `us-${slug}-root`, desc: spec.parts.description ?? '' },
+    ...spec.parts.list.map((p) => ({ name: `${N}${p.name}`, tag: `us-${kebabPart(p.name)}`, desc: p.description ?? '', content: !!p.slots?.length })),
+  ]
+  return { list: parts, usage }
+}
+
 // The tile maps run on MapLibre, an optional peer of @uispace/core.
 const TILE_MAPS = new Set(['tile-map', 'route-map', 'cluster-map', 'geojson-map', 'heatmap-map', 'uptime-monitor', 'quake-watch', 'delivery-tracker', 'store-locator'])
 
@@ -411,6 +447,7 @@ export async function buildDocs(catalog) {
       install: install(e.kind, e.pro, e.slug),
       anatomy,
       usage: usageCode,
+      parts: partsDocs(spec),
       a11y: doc.a11y ?? autoA11y(e, spec),
       keys: doc.keys ?? [],
       demos: [...(doc.demos ?? []), ...(e.kind === 'primitive' ? sdkDemos[e.slug] ?? [] : [])].map((v) => ({ id: `${e.slug}--${v.id}`, name: v.name, text: v.text ?? '' })),

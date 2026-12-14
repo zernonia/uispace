@@ -54,6 +54,8 @@ async function specs(dir, pro) {
       description: spec.description,
       kind,
       ...(spec.block ? { category: spec.block } : {}),
+      // Also comes as parts (a Root and parts you arrange): listed with the primitives too.
+      ...(spec.parts ? { parts: true } : {}),
       pro,
       added: added(`registry/${pro ? 'pro/' : ''}${slug}/${slug}.spec.mjs`),
       props: spec.props.map((p) => ({ name: p.name, type: p.type, optional: !!p.optional })),

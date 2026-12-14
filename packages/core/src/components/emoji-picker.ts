@@ -129,43 +129,50 @@ export function createEmojiPicker(options: Options) {
     },
     mount(el, ctx, actions) {
       root = el
-      const input = el?.querySelector<HTMLInputElement>('[data-slot=emoji-picker-search]')
-      const g = grid()
+      // Listeners sit on the root and find the part an event came from, so parts can be
+      // arranged freely, and can appear later (in a popover) or not at all.
+      const search = () => el?.querySelector<HTMLInputElement>('[data-slot=emoji-picker-search]') ?? undefined
+      const isSearch = (t: EventTarget | null) => (t as Element | null)?.matches?.('[data-slot=emoji-picker-search]') ?? false
+      const inGrid = (t: EventTarget | null) => !!(t as Element | null)?.closest?.('[data-slot=emoji-picker-grid]')
       const cols = () => ctx.props().columns ?? 8
-      const onInput = () => actions.search(input!.value)
-      const onSearchKey = (e: KeyboardEvent) => {
-        if (e.key === 'ArrowDown') { e.preventDefault(); actions.move(0) }
-        if (e.key === 'Enter') {
-          e.preventDefault()
-          const first = view(ctx.props(), ctx.local()).sections[0]?.items[0]
-          if (first) actions.pick(first.id)
-        }
+      const onInput = (e: Event) => {
+        if (isSearch(e.target)) actions.search((e.target as HTMLInputElement).value)
       }
-      const onGridKey = (e: KeyboardEvent) => {
+      const onKey = (e: KeyboardEvent) => {
+        if (isSearch(e.target)) {
+          if (e.key === 'ArrowDown') { e.preventDefault(); actions.move(0) }
+          if (e.key === 'Enter') {
+            e.preventDefault()
+            const first = view(ctx.props(), ctx.local()).sections[0]?.items[0]
+            if (first) actions.pick(first.id)
+          }
+          return
+        }
+        if (!inGrid(e.target)) return
         const steps: Record<string, number> = { ArrowRight: 1, ArrowLeft: -1, ArrowDown: cols(), ArrowUp: -cols(), Home: -1e6, End: 1e6 }
         if (e.key in steps) { e.preventDefault(); actions.move(steps[e.key]) }
-        if (e.key === 'ArrowUp' && view(ctx.props(), ctx.local()).sections[0]?.items.slice(0, cols()).some((x) => x.on)) input?.focus()
+        if (e.key === 'ArrowUp' && view(ctx.props(), ctx.local()).sections[0]?.items.slice(0, cols()).some((x) => x.on)) search()?.focus()
       }
       let frame = 0
-      const onScroll = () => {
-        if (frame || ctx.local().q.trim()) return
+      // Scroll doesn't bubble, so this listens in the capture phase.
+      const onScroll = (e: Event) => {
+        const g = grid()
+        if (e.target !== g || frame || ctx.local().q.trim()) return
         frame = requestAnimationFrame(() => {
           frame = 0
-          const secs = [...(g?.querySelectorAll<HTMLElement>('[data-section]') ?? [])]
-          const top = (g?.scrollTop ?? 0) + 24
-          const at = secs.filter((s) => s.offsetTop - (g?.offsetTop ?? 0) <= top).pop() ?? secs[0]
+          const secs = [...g.querySelectorAll<HTMLElement>('[data-section]')]
+          const top = g.scrollTop + 24
+          const at = secs.filter((s) => s.offsetTop - g.offsetTop <= top).pop() ?? secs[0]
           if (at) actions.spy(at.dataset.section!)
         })
       }
-      input?.addEventListener('input', onInput)
-      input?.addEventListener('keydown', onSearchKey)
-      g?.addEventListener('keydown', onGridKey)
-      g?.addEventListener('scroll', onScroll, { passive: true })
+      el?.addEventListener('input', onInput)
+      el?.addEventListener('keydown', onKey)
+      el?.addEventListener('scroll', onScroll, { capture: true, passive: true })
       return () => {
-        input?.removeEventListener('input', onInput)
-        input?.removeEventListener('keydown', onSearchKey)
-        g?.removeEventListener('keydown', onGridKey)
-        g?.removeEventListener('scroll', onScroll)
+        el?.removeEventListener('input', onInput)
+        el?.removeEventListener('keydown', onKey)
+        el?.removeEventListener('scroll', onScroll, { capture: true })
         cancelAnimationFrame(frame)
         root = undefined
       }

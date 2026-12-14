@@ -13,6 +13,9 @@ const root = join(dirname(fileURLToPath(import.meta.url)), '../..')
 const FWS = ['react', 'vue', 'svelte', 'solid', 'angular', 'web']
 const EXT = { react: 'tsx', vue: 'vue', svelte: 'svelte', solid: 'tsx', angular: 'ts', web: 'ts' }
 const read = (p) => (existsSync(p) ? readFileSync(p, 'utf8') : '')
+// Components that also come as parts (a Root and its parts): their files, per framework.
+const PARTS = existsSync(join(root, 'registry/generated/parts.json')) ? JSON.parse(readFileSync(join(root, 'registry/generated/parts.json'), 'utf8')) : {}
+const partFiles = (slug, fw) => (PARTS[slug]?.[fw] ?? []).map((name) => ({ name, content: read(join(root, 'registry/generated', fw, name)) }))
 const PAGE = { react: 'Page.tsx', vue: 'Page.vue', svelte: 'Page.svelte', solid: 'Page.tsx', angular: 'page.component.ts', web: 'page.ts' }
 
 export function buildRegistry(catalog, docs, out, site) {
@@ -49,7 +52,7 @@ export function buildRegistry(catalog, docs, out, site) {
         note = 'A uispace Pro component: the source comes with a licence (see /pricing/). Usage is shown here.'
       } else {
         const content = read(join(root, 'registry/generated', f, `${c.slug}.${EXT[f]}`))
-        if (content) files = [{ path: `components/uispace/${c.slug}.${EXT[f]}`, content }]
+        if (content) files = [{ path: `components/uispace/${c.slug}.${EXT[f]}`, content }, ...partFiles(c.slug, f).map((x) => ({ path: `components/uispace/${x.name}`, content: x.content }))]
       }
       const item = {
         slug: c.slug,
@@ -86,7 +89,7 @@ export function buildRegistry(catalog, docs, out, site) {
       ] }
     }
     const content = read(join(root, 'registry/generated', fw, `${c.slug}.${ext}`))
-    return content ? { files: [{ name: `${c.slug}.${ext}`, content }] } : null
+    return content ? { files: [{ name: `${c.slug}.${ext}`, content }, ...partFiles(c.slug, fw)] } : null
   })
   return index.length
 }

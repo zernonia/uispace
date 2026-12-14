@@ -22,6 +22,8 @@ export interface Entry {
   /** Scenes (open or Pro) a template's sections sit on. */
   scenes?: string[]
   pro: boolean
+  /** Also comes as parts: a Root and parts you arrange (a uispace primitive). */
+  parts?: boolean
   added: string
   props: { name: string; type: string; optional: boolean }[]
   events: { name: string; type: string }[]
@@ -59,6 +61,8 @@ export interface Doc {
   install: Record<string, string[]>
   anatomy: { tree: AnatomyNode[]; code: Record<string, string>; sdk?: boolean }
   usage: Record<string, string>
+  /** Components that also come as parts: each part, and usage composing them, per framework. */
+  parts?: { list: { name: string; tag: string; desc: string; content?: boolean }[]; usage: Record<string, string> } | null
   a11y: string[]
   keys: [string, string][]
   demos: { id: string; name: string; text: string }[]
