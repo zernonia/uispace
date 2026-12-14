@@ -3,6 +3,18 @@
   "date": "2026-12-14",
   "notes": [
    {
+    "text": "Anatomy for every component, every part interactive; page heroes removed",
+    "kind": "improved",
+    "pro": false,
+    "commit": "a8704f1"
+   },
+   {
+    "text": "Refresh site data",
+    "kind": "improved",
+    "pro": false,
+    "commit": "ee8fcd5"
+   },
+   {
     "text": "Anatomy drawings in isometric line, with parts that lift on hover",
     "kind": "improved",
     "pro": false,
