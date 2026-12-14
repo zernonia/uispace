@@ -123,6 +123,54 @@ for (const list of Object.values(demos)) {
     delete d.heading
   })
 }
+
+// uispace's own demos for a primitive: what the theme adds (variants, sizes), written once as a
+// small tree and printed in each framework's syntax. They come first on the component's page.
+const ICONS = {
+  download: ['M12 15V3', 'M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4', 'm7 10 5 5 5-5'],
+  trash: ['M3 6h18', 'M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6', 'M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2'],
+  arrow: ['M5 12h14', 'm12 5 7 7-7 7'],
+  plus: ['M5 12h14', 'M12 5v14'],
+}
+const btn = (label, attrs = {}, { icon, after, only } = {}) => ({ label, attrs, icon, after, only })
+const THEME = {
+  button: [
+    { id: 'variants', name: 'Variants', text: 'Set `data-variant` to `solid`, `secondary`, `soft`, `outline`, `ghost`, `link`, `destructive` or `destructive-soft`. Leave it off for the raised default.',
+      items: [btn('Default'), btn('Solid', { 'data-variant': 'solid' }), btn('Secondary', { 'data-variant': 'secondary' }), btn('Soft', { 'data-variant': 'soft' }), btn('Outline', { 'data-variant': 'outline' }), btn('Ghost', { 'data-variant': 'ghost' }), btn('Link', { 'data-variant': 'link' }), btn('Delete', { 'data-variant': 'destructive' }), btn('Remove', { 'data-variant': 'destructive-soft' })] },
+    { id: 'sizes', name: 'Sizes', text: '`data-size` takes `sm` or `lg`, or `icon-sm`, `icon` and `icon-lg` for a square button that holds only an icon. Icons and gaps grow with the size.',
+      items: [btn('Small', { 'data-size': 'sm' }, { icon: 'plus' }), btn('Default', {}, { icon: 'plus' }), btn('Large', { 'data-size': 'lg' }, { icon: 'plus' }), btn('Add', { 'data-size': 'icon-sm' }, { icon: 'plus', only: true }), btn('Add', { 'data-size': 'icon' }, { icon: 'plus', only: true }), btn('Add', { 'data-size': 'icon-lg' }, { icon: 'plus', only: true })] },
+    { id: 'with-icon', name: 'With an icon', text: 'Put an `svg` before or after the label. The theme sizes it to the button and balances the space on both sides.',
+      items: [btn('Download', { 'data-variant': 'solid' }, { icon: 'download' }), btn('Continue', {}, { icon: 'arrow', after: true }), btn('Delete', { 'data-variant': 'destructive' }, { icon: 'trash' }), btn('Export', { 'data-variant': 'soft' }, { icon: 'download' })] },
+  ],
+}
+const ROW = 'display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:12px'
+const svgOf = (name, jsx) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" ${jsx ? 'strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"' : 'stroke-width="2" stroke-linecap="round" stroke-linejoin="round"'} aria-hidden="true">${ICONS[name].map((d) => `<path d="${d}" />`).join('')}</svg>`
+const inner = (b, jsx) => {
+  const svg = b.icon ? svgOf(b.icon, jsx) : ''
+  if (b.only) return `${svg}<span data-slot="sr-only">${b.label}</span>`
+  return b.after ? `${b.label}${svg}` : `${svg}${b.label}`
+}
+const attrs = (a) => Object.entries(a).map(([k, v]) => ` ${k}="${v}"`).join('')
+const markup = {
+  react: (b) => `<Button${attrs(b.attrs)}>${inner(b, true)}</Button>`,
+  solid: (b) => `<Button${attrs(b.attrs)}>${inner(b, false)}</Button>`,
+  vue: (b) => `<Button${attrs(b.attrs)}>${inner(b, false)}</Button>`,
+  svelte: (b) => `<Button${attrs(b.attrs)}>${inner(b, false)}</Button>`,
+  angular: (b) => `<button uiButton type="button"${attrs(b.attrs)}>${inner(b, false)}</button>`,
+  web: (b) => `<ui-button><button type="button"${attrs(b.attrs)}>${inner(b, false)}</button></ui-button>`,
+}
+const file = {
+  react: (rows) => `/** @jsxImportSource react */\nimport { Button } from "@ui-sdk/react/button"\n\nfunction Example() {\n  return (\n    <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "center", gap: 12 }}>\n${rows.map((r) => `      ${r}`).join('\n')}\n    </div>\n  )\n}\n\nexport { Example }\n`,
+  solid: (rows) => `import { Button } from "@ui-sdk/solid/button"\n\nfunction Example() {\n  return (\n    <div style="${ROW}">\n${rows.map((r) => `      ${r}`).join('\n')}\n    </div>\n  )\n}\n\nexport { Example }\n`,
+  vue: (rows) => `<script setup lang="ts">\nimport { Button } from "@ui-sdk/vue/button"\n</script>\n\n<template>\n  <div style="${ROW}">\n${rows.map((r) => `    ${r}`).join('\n')}\n  </div>\n</template>\n`,
+  svelte: (rows) => `<script lang="ts">\n  import { Button } from "@ui-sdk/svelte/button"\n</script>\n\n<div style="${ROW}">\n${rows.map((r) => `  ${r}`).join('\n')}\n</div>\n`,
+  angular: (rows) => `import { Component } from "@angular/core"\nimport { Button } from "@ui-sdk/angular/button"\n\n@Component({\n  imports: [Button],\n  template: \`\n    <div style="${ROW}">\n${rows.map((r) => `      ${r}`).join('\n')}\n    </div>\n  \`,\n})\nclass Example {}\n\nexport { Example }\n`,
+  web: (rows) => `import "@ui-sdk/web/button"\n\nfunction mount(root: HTMLElement) {\n  root.innerHTML = \`\n    <div style="${ROW}">\n${rows.map((r) => `      ${r}`).join('\n')}\n    </div>\n  \`\n}\n\nexport { mount }\n`,
+}
+for (const [name, list] of Object.entries(THEME)) {
+  for (const d of list) for (const fw of fws) writeFileSync(join(out, fw, `${name}--${d.id}.${ext[fw]}`), file[fw](d.items.map(markup[fw])))
+  demos[name] = [...list.map(({ id, name: n, text }) => ({ id, text, name: n })), ...(demos[name] ?? [])]
+}
 writeFileSync(join(out, 'names.json'), JSON.stringify(names, null, 2) + '\n')
 writeFileSync(join(out, 'demos.json'), JSON.stringify(demos, null, 1) + '\n')
 console.log(`${names.length} components × ${fws.length} frameworks, ${Object.values(demos).flat().length} more demos`)

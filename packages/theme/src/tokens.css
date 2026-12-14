@@ -50,6 +50,8 @@
     --us-ink-ok: light-dark(oklch(0.47 0.13 155), oklch(0.8 0.15 155));
     --us-ink-warn: light-dark(oklch(0.5 0.12 65), oklch(0.83 0.14 75));
     --us-ink-danger: light-dark(oklch(0.5 0.19 25), oklch(0.76 0.16 23));
+    /* Destructive buttons: a red deep enough for white text (4.5:1) in both schemes. */
+    --us-danger-fill: light-dark(oklch(0.56 0.2 25), oklch(0.57 0.19 24));
     /* Every selected, pressed or current item: a tinted fill, no outline or bar. */
     --us-selected-bg: color-mix(in oklab, var(--ui-primary) 12%, transparent);
     --us-well: inset 0 1px 2px light-dark(oklch(0.3 0.03 60 / 0.06), oklch(0 0 0 / 0.3));

@@ -122,6 +122,21 @@
  ],
  "button": [
   {
+   "id": "variants",
+   "text": "Set `data-variant` to `solid`, `secondary`, `soft`, `outline`, `ghost`, `link`, `destructive` or `destructive-soft`. Leave it off for the raised default.",
+   "name": "Variants"
+  },
+  {
+   "id": "sizes",
+   "text": "`data-size` takes `sm` or `lg`, or `icon-sm`, `icon` and `icon-lg` for a square button that holds only an icon. Icons and gaps grow with the size.",
+   "name": "Sizes"
+  },
+  {
+   "id": "with-icon",
+   "text": "Put an `svg` before or after the label. The theme sizes it to the button and balances the space on both sides.",
+   "name": "With an icon"
+  },
+  {
    "id": "pending-content",
    "text": "To change what the button shows while it waits, mark content with `data-show=\"idle\"` or `data-show=\"pending\"` and hide it in the other state with one CSS rule each, or use Tailwind's `in-data-pending` variant.",
    "name": "Pending content"

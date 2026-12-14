@@ -63,15 +63,36 @@
     [data-slot="image-cropper-reset"]
   ) {
     height: calc(var(--ui-spacing) * 9);
-    padding-inline: calc(var(--ui-spacing) * 3.5);
     border-color: var(--ui-border);
     border-radius: var(--ui-radius);
     background: var(--us-raised);
     box-shadow: var(--us-inset), var(--us-shadow-sm);
+    --btn-icon: 16px;
+    --btn-pad: calc(var(--ui-spacing) * 3.5);
+    gap: calc(var(--ui-spacing) * 2.25);
+    padding-inline: var(--btn-pad);
+    line-height: 1;
     transition:
       scale var(--us-spring-snappy-duration) var(--us-spring-snappy),
       box-shadow 160ms ease,
       background-color 160ms ease;
+
+    /* Icons: one size per button size, never squeezed. An icon at either end sits a little
+       closer to the edge than text would, so the gap looks even to the eye. */
+    & > svg {
+      flex: none;
+      width: var(--btn-icon);
+      height: var(--btn-icon);
+      /* Icons are drawn inset in their box: pull the box out a little on both sides, so the
+         icon's ink sits as far from the edge as a letter would. */
+      margin-inline: calc(var(--btn-icon) * -0.1);
+    }
+
+    /* Centre the letters, not the line box: fonts sit a little high in their line box, so the
+       label is nudged down by about a pixel (and the icon is held where it was). */
+    padding-block: 0.16em 0;
+
+    & > svg { position: relative; top: -0.08em; }
 
     &:hover:not([data-disabled]) {
       background: var(--us-raised);
@@ -83,25 +104,52 @@
       box-shadow: var(--us-well);
     }
 
-    &[data-variant="solid"] {
-      border-color: color-mix(in oklab, var(--ui-primary) 80%, black);
-      background: var(--ui-primary);
-      box-shadow:
-        inset 0 1px 0 oklch(1 0 0 / 0.28),
-        0 1px 2px color-mix(in oklab, var(--ui-primary) 30%, transparent),
-        0 4px 12px -4px color-mix(in oklab, var(--ui-primary) 55%, transparent);
+    /* Filled buttons share one recipe: a lit top edge and the same neutral drop as every other
+       button. No coloured glow. */
+    &:is([data-variant="solid"], [data-variant="destructive"], [data-variant="danger"]) {
+      --btn-fill: var(--ui-primary);
+      border-color: color-mix(in oklab, var(--btn-fill) 80%, black);
+      background: var(--btn-fill);
+      box-shadow: inset 0 1px 0 oklch(1 0 0 / 0.24), var(--us-shadow-sm);
 
       &:hover:not([data-disabled]) {
-        background: color-mix(in oklab, var(--ui-primary) 78%, white);
+        background: color-mix(in oklab, var(--btn-fill) 86%, white);
+        box-shadow: inset 0 1px 0 oklch(1 0 0 / 0.24), var(--us-shadow-md);
       }
 
       &:active:not([data-disabled]) {
-        box-shadow: inset 0 2px 4px color-mix(in oklab, var(--ui-primary) 60%, black);
+        box-shadow: inset 0 2px 4px color-mix(in oklab, var(--btn-fill) 60%, black);
       }
     }
 
-    &[data-variant="destructive"] {
-      background: var(--us-raised);
+    &:is([data-variant="destructive"], [data-variant="danger"]) {
+      --btn-fill: var(--us-danger-fill);
+      color: oklch(0.99 0 0);
+    }
+
+    /* Quieter fills: a tint with a matching hairline rim, the lit edge and a lighter drop than
+       the default, so they read as buttons (not disabled ones) on a white page too. */
+    &:is([data-variant="secondary"], [data-variant="soft"], [data-variant="destructive-soft"], [data-variant="danger-soft"]) {
+      --btn-tone: var(--ui-foreground);
+      --btn-tint: 6%;
+      border-color: color-mix(in oklab, var(--btn-tone) calc(var(--btn-tint) * 2.4), transparent);
+      background: color-mix(in oklab, var(--btn-tone) var(--btn-tint), var(--us-raised));
+      box-shadow: var(--us-inset), 0 1px 1px var(--us-shade);
+
+      &:hover:not([data-disabled]) {
+        background: color-mix(in oklab, var(--btn-tone) calc(var(--btn-tint) + 4%), var(--us-raised));
+        box-shadow: var(--us-inset), var(--us-shadow-sm);
+      }
+    }
+
+    &[data-variant="secondary"] { --btn-tone: var(--ui-foreground); --btn-tint: 5%; }
+    &[data-variant="soft"] { --btn-tone: var(--ui-primary); --btn-tint: 10%; color: var(--us-primary-ink); }
+    &:is([data-variant="destructive-soft"], [data-variant="danger-soft"]) { --btn-tone: var(--ui-destructive); --btn-tint: 10%; color: var(--us-ink-danger); }
+
+    &[data-variant="outline"] {
+      background: transparent;
+      box-shadow: none;
+      &:hover:not([data-disabled]) { background: var(--ui-muted); box-shadow: none; }
     }
 
     &[data-variant="ghost"] {
@@ -114,6 +162,47 @@
         box-shadow: none;
       }
     }
+
+    &[data-variant="link"] {
+      --btn-pad: calc(var(--ui-spacing) * 1);
+      border-color: transparent;
+      background: transparent;
+      box-shadow: none;
+      color: var(--us-primary-ink);
+
+      &:hover:not([data-disabled]) { background: transparent; box-shadow: none; text-decoration: underline; text-underline-offset: 3px; }
+      &:active:not([data-disabled]) { box-shadow: none; }
+    }
+
+    /* Sizes */
+    &[data-size="sm"] {
+      --btn-icon: 14px;
+      --btn-pad: calc(var(--ui-spacing) * 2.75);
+      gap: calc(var(--ui-spacing) * 2);
+      height: calc(var(--ui-spacing) * 7.5);
+      border-radius: calc(var(--ui-radius) - 2px);
+      font-size: calc(var(--ui-font-size) - 1px);
+    }
+
+    &[data-size="lg"] {
+      --btn-icon: 18px;
+      --btn-pad: calc(var(--ui-spacing) * 5);
+      gap: calc(var(--ui-spacing) * 2.5);
+      padding-block: 0.1em 0;
+      height: calc(var(--ui-spacing) * 11);
+      border-radius: calc(var(--ui-radius) + 2px);
+      font-size: calc(var(--ui-font-size) + 1px);
+    }
+
+    /* Square, icon only. */
+    &:is([data-size="icon"], [data-size="icon-sm"], [data-size="icon-lg"]) {
+      width: calc(var(--ui-spacing) * 9);
+      padding: 0;
+
+      & > svg { top: 0; margin: 0; }
+    }
+    &[data-size="icon-sm"] { --btn-icon: 14px; width: calc(var(--ui-spacing) * 7.5); height: calc(var(--ui-spacing) * 7.5); border-radius: calc(var(--ui-radius) - 2px); }
+    &[data-size="icon-lg"] { --btn-icon: 18px; width: calc(var(--ui-spacing) * 11); height: calc(var(--ui-spacing) * 11); border-radius: calc(var(--ui-radius) + 2px); }
   }
 
   /* Text fields sit in a shallow well; focus glows instead of outlining. */

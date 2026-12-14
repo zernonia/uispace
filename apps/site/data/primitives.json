@@ -3,7 +3,7 @@
   "alert-dialog": "A modal that interrupts for a decision, with confirm and cancel.",
   "autocomplete": "A text field that suggests matches as you type.",
   "avatar": "A user picture with initials as the fallback.",
-  "button": "Buttons in primary, secondary, outline, ghost and destructive styles.",
+  "button": "Buttons in nine styles (default, solid, secondary, soft, outline, ghost, link, destructive and destructive soft) and three sizes, plus square icon buttons.",
   "calendar": "A month grid for picking a date or a range, fully keyboard-driven.",
   "carousel": "A swipeable row of slides with previous and next controls.",
   "checkbox": "A checkbox with checked, unchecked and indeterminate states.",
