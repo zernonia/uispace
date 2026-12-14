@@ -3,6 +3,18 @@
   "date": "2026-12-14",
   "notes": [
    {
+    "text": "Reorganise the docs sidebar and add seven Handbook pages",
+    "kind": "improved",
+    "pro": false,
+    "commit": "7efc12b"
+   },
+   {
+    "text": "Refresh site data",
+    "kind": "improved",
+    "pro": false,
+    "commit": "8af71f4"
+   },
+   {
     "text": "Add an On this page outline to every docs page",
     "kind": "new",
     "pro": false,
