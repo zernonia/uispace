@@ -22,7 +22,7 @@
   $effect(() => controller.setColumns(columns))
   $effect(() => controller.setRows(rows))
   onMount(() => {
-    Reflect.set(root, Symbol.for('uispace'), { name: 'data-table', controller: controller })
+    Reflect.set(root, Symbol.for('uispace'), { name: 'data-table', controller: controller, agent: {'actions':{'sort':'Sort by a column: pass its key. Again reverses, a third time clears.'}} })
     controller.mount(root)
     return () => {
       unsubscribe()

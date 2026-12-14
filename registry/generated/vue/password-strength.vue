@@ -19,7 +19,7 @@ const root = useTemplateRef<HTMLElement>('root')
 watch(() => props.label, (value) => controller.setLabel(value))
 watch(() => props.minLength, (value) => controller.setMinLength(value))
 onMounted(() => {
-  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'password-strength', controller: controller })
+  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'password-strength', controller: controller, agent: {'actions':{'reveal':'Show or hide the password.'}} })
   controller.mount(root.value!)
 })
 onBeforeUnmount(() => {

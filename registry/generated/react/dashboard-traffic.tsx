@@ -25,7 +25,7 @@ export function DashboardTraffic(props: DashboardTrafficProps) {
   useEffect(() => controller.setDays(props.days), [controller, props.days])
   useEffect(() => controller.setLists(props.lists), [controller, props.lists])
   useEffect(() => {
-    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'dashboard-traffic', controller: controller })
+    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'dashboard-traffic', controller: controller, agent: {'actions':{'select':'Switch the ranked list: pass the tab id (pages, sources or countries).'}} })
     controller.mount(root.current!)
     return () => controller.destroy()
   }, [controller])

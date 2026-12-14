@@ -17,7 +17,7 @@ export function UptimeBars(props: UptimeBarsProps) {
   useEffect(() => controller.setServices(props.services), [controller, props.services])
   useEffect(() => controller.setLabel(props.label), [controller, props.label])
   useEffect(() => {
-    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'uptime-bars', controller: controller })
+    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'uptime-bars', controller: controller, agent: {'actions':[]} })
     controller.mount(root.current!)
     return () => controller.destroy()
   }, [controller])

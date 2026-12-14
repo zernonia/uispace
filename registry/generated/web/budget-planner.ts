@@ -196,7 +196,7 @@ export class BudgetPlannerElement extends HTMLElement {
     update()
     this.replaceChildren(n0)
     this.#unsubscribe = controller.subscribe(update)
-    Reflect.set(root, Symbol.for('uispace'), { name: 'budget-planner', controller: controller })
+    Reflect.set(root, Symbol.for('uispace'), { name: 'budget-planner', controller: controller, agent: {'actions':{'spend':'Set the share of income that is spent, 0 to 100; the rest is saved.','needs':'Set the share of spending that goes on needs, 0 to 100; the rest is wants.'}} })
     controller.mount(root)
   }
 

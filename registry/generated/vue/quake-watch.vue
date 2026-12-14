@@ -30,7 +30,7 @@ watch(() => props.label, (value) => controller.setLabel(value))
 watch(() => props.thresholds, (value) => controller.setThresholds(value))
 watch(() => props.minimum, (value) => controller.setMinimum(value))
 onMounted(() => {
-  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'quake-watch', controller: controller })
+  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'quake-watch', controller: controller, agent: {'actions':{'filter':'Keep earthquakes of at least a magnitude: pass it in a list, like [\'5\'].'}} })
   controller.mount(root.value!)
 })
 onBeforeUnmount(() => {

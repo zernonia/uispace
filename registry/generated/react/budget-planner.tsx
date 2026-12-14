@@ -32,7 +32,7 @@ export function BudgetPlanner(props: BudgetPlannerProps) {
   useEffect(() => controller.setNeeds(props.needs), [controller, props.needs])
   useEffect(() => controller.setCurrency(props.currency), [controller, props.currency])
   useEffect(() => {
-    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'budget-planner', controller: controller })
+    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'budget-planner', controller: controller, agent: {'actions':{'spend':'Set the share of income that is spent, 0 to 100; the rest is saved.','needs':'Set the share of spending that goes on needs, 0 to 100; the rest is wants.'}} })
     controller.mount(root.current!)
     return () => controller.destroy()
   }, [controller])

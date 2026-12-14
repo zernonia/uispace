@@ -26,7 +26,7 @@ export function ProductGrid(props: ProductGridProps) {
   useEffect(() => controller.setItems(props.items), [controller, props.items])
   useEffect(() => controller.setCurrency(props.currency), [controller, props.currency])
   useEffect(() => {
-    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'product-grid', controller: controller })
+    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'product-grid', controller: controller, agent: {'actions':{'cat':'Show one category: pass its id.','sort':'Sort by \'featured\', \'low\' (price, low to high) or \'high\'.','save':'Save a product, or take it off the saved list: pass its id.','add':'Add a product to the cart: pass its id.'}} })
     controller.mount(root.current!)
     return () => controller.destroy()
   }, [controller])

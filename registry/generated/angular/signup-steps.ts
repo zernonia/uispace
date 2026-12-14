@@ -105,7 +105,7 @@ export class SignupSteps {
     effect(() => this.controller.setPlans(this.plans()))
     afterNextRender(() => {
       const el = host.querySelector<HTMLElement>('[data-slot="signup-steps"]')!
-      Reflect.set(el, Symbol.for('uispace'), { name: 'signup-steps', controller: this.controller })
+      Reflect.set(el, Symbol.for('uispace'), { name: 'signup-steps', controller: this.controller, agent: {'actions':{'back':'Go back a step.'}} })
       this.controller.mount(el)
     })
     inject(DestroyRef).onDestroy(() => {

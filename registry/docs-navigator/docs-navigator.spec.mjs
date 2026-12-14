@@ -21,6 +21,12 @@ export default defineComponent({
     { name: 'navigate', type: '{ id: string }', option: 'onNavigate' },
   ],
   slots: [],
+  // What an AI agent may do with it (the agent bridge, @uispace/core/agent).
+  agent: {
+    actions: {
+      go: 'Open a docs page: pass its id.',
+    },
+  },
   mount: 'root',
   template: section('docs-navigator', [
     head(),

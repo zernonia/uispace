@@ -37,7 +37,7 @@ export function DevReview(props: DevReviewProps) {
   createEffect(() => props.file, (value) => controller.setFile(value))
   createEffect(() => props.commits, (value) => controller.setCommits(value))
   onSettled(() => {
-    Reflect.set(root, Symbol.for('uispace'), { name: 'dev-review', controller: controller })
+    Reflect.set(root, Symbol.for('uispace'), { name: 'dev-review', controller: controller, agent: {'actions':{'review':'Give a verdict on the change: pass \'approved\' or \'changes\'.'},'confirm':{'review':'Give a verdict on the change.'}} })
     controller.mount(root)
     return () => {
       unsubscribe()

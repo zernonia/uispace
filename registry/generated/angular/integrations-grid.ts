@@ -70,7 +70,7 @@ export class IntegrationsGrid {
     effect(() => this.controller.setItems(this.items()))
     afterNextRender(() => {
       const el = host.querySelector<HTMLElement>('[data-slot="integrations-grid"]')!
-      Reflect.set(el, Symbol.for('uispace'), { name: 'integrations-grid', controller: this.controller })
+      Reflect.set(el, Symbol.for('uispace'), { name: 'integrations-grid', controller: this.controller, agent: {'actions':{'filter':'Show one category: pass its name as on the chip.','toggle':'Connect or disconnect an integration: pass its id.'}} })
       this.controller.mount(el)
     })
     inject(DestroyRef).onDestroy(() => {

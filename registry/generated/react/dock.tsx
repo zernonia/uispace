@@ -20,7 +20,7 @@ export function Dock(props: DockProps) {
   })
   useEffect(() => controller.setItems(props.items), [controller, props.items])
   useEffect(() => {
-    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'dock', controller: controller })
+    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'dock', controller: controller, agent: {'actions':{'select':'Choose a dock item: pass its id.'}} })
     controller.mount(root.current!)
     return () => controller.destroy()
   }, [controller])

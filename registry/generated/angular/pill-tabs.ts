@@ -38,7 +38,7 @@ export class PillTabs {
     effect(() => this.controller.setValue(this.value()))
     afterNextRender(() => {
       const el = host.querySelector<HTMLElement>('[data-slot="pill-tabs"]')!
-      Reflect.set(el, Symbol.for('uispace'), { name: 'pill-tabs', controller: this.controller })
+      Reflect.set(el, Symbol.for('uispace'), { name: 'pill-tabs', controller: this.controller, agent: {'actions':{'select':'Switch to a tab: pass its id.'}} })
       this.controller.mount(el)
     })
     inject(DestroyRef).onDestroy(() => {

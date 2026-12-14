@@ -13,6 +13,12 @@ export default defineComponent({
   ],
   events: [],
   slots: [],
+  // What an AI agent may do with it (the agent bridge, @uispace/core/agent).
+  agent: {
+    actions: {
+      focus: 'Lift one segment and show its share: pass its id, or null to clear.',
+    },
+  },
   mount: 'root',
   template: el('figure', { 'data-slot': 'donut-chart', ref: 'root' }, [
     el('div', { 'data-slot': 'donut-chart-ring' }, [

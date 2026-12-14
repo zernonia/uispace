@@ -26,7 +26,7 @@ watch(() => props.subheading, (value) => controller.setSubheading(value))
 watch(() => props.deals, (value) => controller.setDeals(value))
 watch(() => props.currency, (value) => controller.setCurrency(value))
 onMounted(() => {
-  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'deals-pipeline', controller: controller })
+  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'deals-pipeline', controller: controller, agent: {'actions':{'filter':'Show one owner’s deals: pass the owner as on the filter.'}} })
   controller.mount(root.value!)
 })
 onBeforeUnmount(() => {

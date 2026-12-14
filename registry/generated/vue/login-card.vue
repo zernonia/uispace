@@ -28,7 +28,7 @@ watch(() => props.providers, (value) => controller.setProviders(value))
 watch(() => props.error, (value) => controller.setError(value))
 watch(() => props.loading, (value) => controller.setLoading(value))
 onMounted(() => {
-  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'login-card', controller: controller })
+  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'login-card', controller: controller, agent: {'actions':{'toggleReveal':'Show or hide the password.','link':'Follow a link: pass \'forgot\' or \'signup\'.','provider':'Sign in with another provider: pass its id.'}} })
   controller.mount(root.value!)
 })
 onBeforeUnmount(() => {

@@ -1,6 +1,6 @@
 // Generated from registry/features-tabs/features-tabs.spec.mjs: edit the spec, then run `pnpm generate`.
 // Features as tabs with a preview beside them; it moves on by itself, a bar filling under the current tab, and pauses while you look.
-import { createEffect, createSignal, For, onSettled } from 'solid-js'
+import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
 import type { JSX } from '@solidjs/web'
 import { createFeaturesTabs, type FeatureTab } from '@uispace/core/blocks/features-tabs'
 
@@ -27,7 +27,7 @@ export function FeaturesTabs(props: FeaturesTabsProps) {
   createEffect(() => props.items, (value) => controller.setItems(value))
   createEffect(() => props.interval, (value) => controller.setInterval(value))
   onSettled(() => {
-    Reflect.set(root, Symbol.for('uispace'), { name: 'features-tabs', controller: controller })
+    Reflect.set(root, Symbol.for('uispace'), { name: 'features-tabs', controller: controller, agent: {'actions':{'select':'Show one tab: pass its id. This stops the rotation.'}} })
     controller.mount(root)
     return () => {
       unsubscribe()

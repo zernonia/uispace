@@ -29,7 +29,7 @@
   $effect(() => controller.setThem(them))
   $effect(() => controller.setRows(rows))
   onMount(() => {
-    Reflect.set(root, Symbol.for('uispace'), { name: 'features-compare', controller: controller })
+    Reflect.set(root, Symbol.for('uispace'), { name: 'features-compare', controller: controller, agent: {'actions':{'toggle':'Show only the rows that differ, or every row again.'}} })
     controller.mount(root)
     return () => {
       unsubscribe()

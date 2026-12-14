@@ -60,7 +60,7 @@ export class DashboardDeploys {
     effect(() => this.controller.setBranch(this.branch()))
     afterNextRender(() => {
       const el = host.querySelector<HTMLElement>('[data-slot="dashboard-deploys"]')!
-      Reflect.set(el, Symbol.for('uispace'), { name: 'dashboard-deploys', controller: this.controller })
+      Reflect.set(el, Symbol.for('uispace'), { name: 'dashboard-deploys', controller: this.controller, agent: {'actions':[]} })
       this.controller.mount(el)
     })
     inject(DestroyRef).onDestroy(() => {

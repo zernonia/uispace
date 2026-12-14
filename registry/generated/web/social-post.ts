@@ -228,7 +228,7 @@ export class SocialPostElement extends HTMLElement {
     update()
     this.replaceChildren(n0)
     this.#unsubscribe = controller.subscribe(update)
-    Reflect.set(root, Symbol.for('uispace'), { name: 'social-post', controller: controller })
+    Reflect.set(root, Symbol.for('uispace'), { name: 'social-post', controller: controller, agent: {'actions':{'follow':'Follow the author, or unfollow.'}} })
     controller.mount(root)
   }
 

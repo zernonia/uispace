@@ -15,6 +15,13 @@ export default defineComponent({
   ],
   events: [{ name: 'navigate', type: '{ id: string }', option: 'onNavigate' }],
   slots: [],
+  // What an AI agent may do with it (the agent bridge, @uispace/core/agent).
+  agent: {
+    actions: {
+      go: 'Follow a link: pass its id.',
+      toggleMenu: 'Open or close the menu (narrow screens).',
+    },
+  },
   mount: 'root',
   template: el('header', { 'data-slot': 'navbar', 'data-block': '', ref: 'root', ':data-open': "state.open ? '' : undefined" }, [
     el('div', { 'data-slot': 'navbar-bar' }, [

@@ -193,7 +193,7 @@ export class PodcastPlayerElement extends HTMLElement {
     update()
     this.replaceChildren(n0)
     this.#unsubscribe = controller.subscribe(update)
-    Reflect.set(root, Symbol.for('uispace'), { name: 'podcast-player', controller: controller })
+    Reflect.set(root, Symbol.for('uispace'), { name: 'podcast-player', controller: controller, agent: {'actions':{'pick':'Play another episode: pass its id.'}} })
     controller.mount(root)
   }
 

@@ -61,7 +61,7 @@ export class SwipeDeck {
     effect(() => this.controller.setItems(this.items()))
     afterNextRender(() => {
       const el = host.querySelector<HTMLElement>('[data-slot="swipe-deck-stack"]')!
-      Reflect.set(el, Symbol.for('uispace'), { name: 'swipe-deck', controller: this.controller })
+      Reflect.set(el, Symbol.for('uispace'), { name: 'swipe-deck', controller: this.controller, agent: {'actions':{'fling':'Swipe the top card away: pass 1 for right, -1 for left.','undo':'Bring the last card back.'}} })
       this.controller.mount(el)
     })
     inject(DestroyRef).onDestroy(() => {

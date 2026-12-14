@@ -21,7 +21,7 @@ export function Toc(props: TocProps) {
   })
   useEffect(() => controller.setItems(props.items), [controller, props.items])
   useEffect(() => {
-    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'toc', controller: controller })
+    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'toc', controller: controller, agent: {'actions':{'go':'Scroll to a section: pass its id.'}} })
     controller.mount(root.current!)
     return () => controller.destroy()
   }, [controller])

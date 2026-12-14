@@ -19,7 +19,7 @@ export function TreemapChart(props: TreemapChartProps) {
   useEffect(() => controller.setLabel(props.label), [controller, props.label])
   useEffect(() => controller.setFormat(props.format), [controller, props.format])
   useEffect(() => {
-    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'treemap-chart', controller: controller })
+    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'treemap-chart', controller: controller, agent: {'actions':{'open':'Open a tile that has children by its index.','up':'Go back up to a depth; 0 is the root.','highlight':'Light one tile by its index; -1 clears it.'}} })
     controller.mount(root.current!)
     return () => controller.destroy()
   }, [controller])

@@ -81,7 +81,7 @@ export class CommunityGlobe {
     effect(() => this.controller.setAwakeOnly(this.awakeOnly()))
     afterNextRender(() => {
       const el = host.querySelector<HTMLElement>('[data-slot="community-globe"]')!
-      Reflect.set(el, Symbol.for('uispace'), { name: 'community-globe', controller: this.controller })
+      Reflect.set(el, Symbol.for('uispace'), { name: 'community-globe', controller: this.controller, agent: {'actions':{'select':'Turn the globe to a member: pass their id.','toggleAwake':'Keep only members in daytime, or show everyone again.'}} })
       this.controller.mount(el)
     })
     inject(DestroyRef).onDestroy(() => {

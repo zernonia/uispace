@@ -213,7 +213,7 @@ export class CommentThreadElement extends HTMLElement {
     update()
     this.replaceChildren(n0)
     this.#unsubscribe = controller.subscribe(update)
-    Reflect.set(root, Symbol.for('uispace'), { name: 'comment-thread', controller: controller })
+    Reflect.set(root, Symbol.for('uispace'), { name: 'comment-thread', controller: controller, agent: {'actions':{'toggle':'Unfold or fold the replies under a comment: pass its id.','like':'Like or unlike a comment: pass its id.'}} })
     controller.mount(root)
   }
 

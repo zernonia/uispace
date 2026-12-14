@@ -46,7 +46,7 @@ export class DeployPipeline {
     effect(() => this.controller.setSpeed(this.speed()))
     afterNextRender(() => {
       const el = host.querySelector<HTMLElement>('[data-slot="deploy-pipeline"]')!
-      Reflect.set(el, Symbol.for('uispace'), { name: 'deploy-pipeline', controller: this.controller })
+      Reflect.set(el, Symbol.for('uispace'), { name: 'deploy-pipeline', controller: this.controller, agent: {'actions':{'deploy':'Run the deploy pipeline.'},'confirm':{'deploy':'Run the deploy pipeline.'}} })
       this.controller.mount(el)
     })
     inject(DestroyRef).onDestroy(() => {

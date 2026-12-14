@@ -23,7 +23,7 @@
   $effect(() => controller.setStreaming(streaming))
   $effect(() => controller.setDuration(duration))
   onMount(() => {
-    Reflect.set(root, Symbol.for('uispace'), { name: 'reasoning', controller: controller })
+    Reflect.set(root, Symbol.for('uispace'), { name: 'reasoning', controller: controller, agent: {'actions':{'toggle':'Unfold the thinking, or fold it away.'}} })
     controller.mount(root)
     return () => {
       unsubscribe()

@@ -32,7 +32,7 @@ export function ContactSplit(props: ContactSplitProps) {
   createEffect(() => props.topics, (value) => controller.setTopics(value))
   createEffect(() => props.city, (value) => controller.setCity(value))
   onSettled(() => {
-    Reflect.set(root, Symbol.for('uispace'), { name: 'contact-split', controller: controller })
+    Reflect.set(root, Symbol.for('uispace'), { name: 'contact-split', controller: controller, agent: {'actions':{'topic':'Choose a topic chip: pass its text.','again':'Clear the form to send another message.'}} })
     controller.mount(root)
     return () => {
       unsubscribe()

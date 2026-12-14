@@ -31,7 +31,7 @@
   $effect(() => controller.setColumns(columns))
   $effect(() => controller.setPlaceholder(placeholder))
   onMount(() => {
-    Reflect.set(root, Symbol.for('uispace'), { name: 'emoji-picker', controller: controller })
+    Reflect.set(root, Symbol.for('uispace'), { name: 'emoji-picker', controller: controller, agent: {'actions':{'search':'Filter the emoji: pass the search text.','go':'Scroll to a category: pass its id.','pick':'Choose an emoji: pass its id.'}} })
     controller.mount(root)
     return () => {
       unsubscribe()

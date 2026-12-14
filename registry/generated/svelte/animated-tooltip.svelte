@@ -17,7 +17,7 @@
 
   $effect(() => controller.setItems(items))
   onMount(() => {
-    Reflect.set(root, Symbol.for('uispace'), { name: 'animated-tooltip', controller: controller })
+    Reflect.set(root, Symbol.for('uispace'), { name: 'animated-tooltip', controller: controller, agent: {'actions':{'focusItem':'Show the name card of one avatar: pass its id, or null to hide it.'}} })
     controller.mount(root)
     return () => {
       unsubscribe()

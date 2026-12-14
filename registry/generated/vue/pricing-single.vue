@@ -29,7 +29,7 @@ watch(() => props.currency, (value) => controller.setCurrency(value))
 watch(() => props.features, (value) => controller.setFeatures(value))
 watch(() => props.minSeats, (value) => controller.setMinSeats(value))
 onMounted(() => {
-  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'pricing-single', controller: controller })
+  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'pricing-single', controller: controller, agent: {'actions':{'period':'Bill yearly (true) or monthly (false).','seats':'Add or take away seats: pass how many, negative to take away.','choose':'Choose the plan as it is set.'}} })
   controller.mount(root.value!)
 })
 onBeforeUnmount(() => {

@@ -52,7 +52,7 @@ export class ShortcutList {
     effect(() => this.controller.setPlaceholder(this.placeholder()))
     afterNextRender(() => {
       const el = host.querySelector<HTMLElement>('[data-slot="shortcut-list"]')!
-      Reflect.set(el, Symbol.for('uispace'), { name: 'shortcut-list', controller: this.controller })
+      Reflect.set(el, Symbol.for('uispace'), { name: 'shortcut-list', controller: this.controller, agent: {'actions':{'search':'Filter the shortcuts: pass the search text.'}} })
       this.controller.mount(el)
     })
     inject(DestroyRef).onDestroy(() => {

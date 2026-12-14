@@ -31,7 +31,7 @@ export function ApiKey(props: ApiKeyProps) {
   createEffect(() => props.created, (value) => controller.setCreated(value))
   createEffect(() => props.keyPrefix, (value) => controller.setKeyPrefix(value))
   onSettled(() => {
-    Reflect.set(root, Symbol.for('uispace'), { name: 'api-key', controller: controller })
+    Reflect.set(root, Symbol.for('uispace'), { name: 'api-key', controller: controller, agent: {'actions':{'reveal':'Show or mask the key.','copy':'Copy the key to the clipboard.','rotate':'Replace the API key with a new one. The old key stops being shown.'},'confirm':{'rotate':'Replace the API key with a new one.'}} })
     controller.mount(root)
     return () => {
       unsubscribe()

@@ -80,7 +80,7 @@ export class DotMap {
     effect(() => this.controller.setFormat(this.format()))
     afterNextRender(() => {
       const el = host.querySelector<HTMLElement>('[data-slot="dot-map"]')!
-      Reflect.set(el, Symbol.for('uispace'), { name: 'dot-map', controller: this.controller })
+      Reflect.set(el, Symbol.for('uispace'), { name: 'dot-map', controller: this.controller, agent: {'actions':{'highlight':'Show one place’s value by its index; -1 clears it.'}} })
       this.controller.mount(el)
     })
     inject(DestroyRef).onDestroy(() => {

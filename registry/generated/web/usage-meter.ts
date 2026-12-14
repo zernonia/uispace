@@ -136,7 +136,7 @@ export class UsageMeterElement extends HTMLElement {
     update()
     this.replaceChildren(n0)
     this.#unsubscribe = controller.subscribe(update)
-    Reflect.set(root, Symbol.for('uispace'), { name: 'usage-meter', controller: controller })
+    Reflect.set(root, Symbol.for('uispace'), { name: 'usage-meter', controller: controller, agent: {'actions':{'upgrade':'Follow the Upgrade button.'}} })
     controller.mount(root)
   }
 

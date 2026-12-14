@@ -24,7 +24,7 @@ export function DonutChart(props: DonutChartProps) {
   createEffect(() => props.label, (value) => controller.setLabel(value))
   createEffect(() => props.format, (value) => controller.setFormat(value))
   onSettled(() => {
-    Reflect.set(root, Symbol.for('uispace'), { name: 'donut-chart', controller: controller })
+    Reflect.set(root, Symbol.for('uispace'), { name: 'donut-chart', controller: controller, agent: {'actions':{'focus':'Lift one segment and show its share: pass its id, or null to clear.'}} })
     controller.mount(root)
     return () => {
       unsubscribe()

@@ -36,7 +36,7 @@ export class Dock {
     effect(() => this.controller.setItems(this.items()))
     afterNextRender(() => {
       const el = host.querySelector<HTMLElement>('[data-slot="dock"]')!
-      Reflect.set(el, Symbol.for('uispace'), { name: 'dock', controller: this.controller })
+      Reflect.set(el, Symbol.for('uispace'), { name: 'dock', controller: this.controller, agent: {'actions':{'select':'Choose a dock item: pass its id.'}} })
       this.controller.mount(el)
     })
     inject(DestroyRef).onDestroy(() => {

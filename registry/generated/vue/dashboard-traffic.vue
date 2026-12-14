@@ -25,7 +25,7 @@ watch(() => props.series, (value) => controller.setSeries(value))
 watch(() => props.days, (value) => controller.setDays(value))
 watch(() => props.lists, (value) => controller.setLists(value))
 onMounted(() => {
-  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'dashboard-traffic', controller: controller })
+  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'dashboard-traffic', controller: controller, agent: {'actions':{'select':'Switch the ranked list: pass the tab id (pages, sources or countries).'}} })
   controller.mount(root.value!)
 })
 onBeforeUnmount(() => {

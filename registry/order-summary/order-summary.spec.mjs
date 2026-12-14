@@ -16,6 +16,20 @@ export default defineComponent({
   ],
   events: [{ name: 'checkout', type: '{ total: number }', option: 'onCheckout' }],
   slots: [],
+  // What an AI agent may do with it (the agent bridge, @uispace/core/agent).
+  agent: {
+    actions: {
+      inc: 'Add one of a line: pass its id.',
+      dec: 'Take one off a line: pass its id.',
+      remove: 'Remove a line from the order: pass its id.',
+      type: 'Write a promo code in the field: pass the code.',
+      apply: 'Apply the promo code in the field.',
+      clearCode: 'Take the promo code off.',
+      checkout: 'Check out with the order as it is.',
+    },
+    // A person approves these first.
+    confirm: { checkout: 'Check out with the order as it is.' },
+  },
   mount: 'root',
   template: el('section', { 'data-slot': 'order-summary', ref: 'root' }, [
     el('header', { 'data-slot': 'order-summary-head' }, [el('h3', {}, ['Your order']), el('small', {}, [text('state.count')])]),

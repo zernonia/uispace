@@ -24,7 +24,7 @@ export function SunburstChart(props: SunburstChartProps) {
   createEffect(() => props.label, (value) => controller.setLabel(value))
   createEffect(() => props.format, (value) => controller.setFormat(value))
   onSettled(() => {
-    Reflect.set(root, Symbol.for('uispace'), { name: 'sunburst-chart', controller: controller })
+    Reflect.set(root, Symbol.for('uispace'), { name: 'sunburst-chart', controller: controller, agent: {'actions':{'highlight':'Light a segment’s path: pass its id, or \'\' to clear.','open':'Open a segment that has children: pass its id.','back':'Go one level back out.'}} })
     controller.mount(root)
     return () => {
       unsubscribe()

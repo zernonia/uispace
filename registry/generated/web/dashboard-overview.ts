@@ -157,7 +157,7 @@ export class DashboardOverviewElement extends HTMLElement {
     update()
     this.replaceChildren(n0)
     this.#unsubscribe = controller.subscribe(update)
-    Reflect.set(root, Symbol.for('uispace'), { name: 'dashboard-overview', controller: controller })
+    Reflect.set(root, Symbol.for('uispace'), { name: 'dashboard-overview', controller: controller, agent: {'actions':{'range':'Switch the time range: pass its id.'}} })
     controller.mount(root)
   }
 

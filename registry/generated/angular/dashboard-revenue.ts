@@ -76,7 +76,7 @@ export class DashboardRevenue {
     effect(() => this.controller.setCurrency(this.currency()))
     afterNextRender(() => {
       const el = host.querySelector<HTMLElement>('[data-slot="dashboard-revenue"]')!
-      Reflect.set(el, Symbol.for('uispace'), { name: 'dashboard-revenue', controller: this.controller })
+      Reflect.set(el, Symbol.for('uispace'), { name: 'dashboard-revenue', controller: this.controller, agent: {'actions':{'select':'Switch the time range: pass its id.'}} })
       this.controller.mount(el)
     })
     inject(DestroyRef).onDestroy(() => {

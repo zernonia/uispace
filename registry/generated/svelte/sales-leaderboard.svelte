@@ -37,7 +37,7 @@
   $effect(() => controller.setPeriod(period))
   $effect(() => controller.setCurrency(currency))
   onMount(() => {
-    Reflect.set(root, Symbol.for('uispace'), { name: 'sales-leaderboard', controller: controller })
+    Reflect.set(root, Symbol.for('uispace'), { name: 'sales-leaderboard', controller: controller, agent: {'actions':{'pick':'Switch the period: pass its id.'}} })
     controller.mount(root)
     return () => {
       unsubscribe()

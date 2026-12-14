@@ -35,6 +35,19 @@ export default defineComponent({
     { name: 'selectionChange', type: '{ nodes: string[]; edges: string[] }', option: 'onSelectionChange' },
   ],
   slots: [],
+  // What an AI agent may do with it (the agent bridge, @uispace/core/agent).
+  agent: {
+    actions: {
+      zoomIn: 'Zoom in.',
+      zoomOut: 'Zoom out.',
+      fitView: 'Fit every node in view.',
+      toggleLock: 'Lock the canvas against edits, or unlock it.',
+      deleteSelected: 'Delete the selected nodes and edges.',
+      getViewport: 'Read the pan and zoom.',
+    },
+    // A person approves these first.
+    confirm: { deleteSelected: 'Delete the selected nodes and edges.' },
+  },
   mount: 'root',
   template: el('div', { 'data-slot': 'flow-canvas', ref: 'root', tabindex: '0', role: 'application', 'aria-roledescription': 'flow editor', ':aria-label': 'state.summary', ':data-dragging': 'state.dragging || undefined', ':data-connecting': "state.connecting ? '' : undefined", ':data-locked': "state.locked ? '' : undefined" }, [
     when("state.background !== 'none'", el('div', { 'data-slot': 'flow-canvas-background', 'aria-hidden': 'true', ':data-variant': 'state.background', '--gap': 'state.bg.size', '--bx': 'state.bg.x', '--by': 'state.bg.y', '--dot': 'state.bg.dot' })),

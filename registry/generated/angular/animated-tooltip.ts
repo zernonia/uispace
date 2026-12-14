@@ -40,7 +40,7 @@ export class AnimatedTooltip {
     effect(() => this.controller.setItems(this.items()))
     afterNextRender(() => {
       const el = host.querySelector<HTMLElement>('[data-slot="animated-tooltip"]')!
-      Reflect.set(el, Symbol.for('uispace'), { name: 'animated-tooltip', controller: this.controller })
+      Reflect.set(el, Symbol.for('uispace'), { name: 'animated-tooltip', controller: this.controller, agent: {'actions':{'focusItem':'Show the name card of one avatar: pass its id, or null to hide it.'}} })
       this.controller.mount(el)
     })
     inject(DestroyRef).onDestroy(() => {

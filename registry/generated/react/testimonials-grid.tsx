@@ -21,7 +21,7 @@ export function TestimonialsGrid(props: TestimonialsGridProps) {
   useEffect(() => controller.setItems(props.items), [controller, props.items])
   useEffect(() => controller.setLimit(props.limit), [controller, props.limit])
   useEffect(() => {
-    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'testimonials-grid', controller: controller })
+    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'testimonials-grid', controller: controller, agent: {'actions':{'showAll':'Show the rest of the reviews.'}} })
     controller.mount(root.current!)
     return () => controller.destroy()
   }, [controller])

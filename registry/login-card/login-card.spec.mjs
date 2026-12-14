@@ -21,6 +21,14 @@ export default defineComponent({
     { name: 'link', type: "{ link: 'forgot' | 'signup' }", option: 'onLink' },
   ],
   slots: [],
+  // What an AI agent may do with it (the agent bridge, @uispace/core/agent).
+  agent: {
+    actions: {
+      toggleReveal: 'Show or hide the password.',
+      link: 'Follow a link: pass "forgot" or "signup".',
+      provider: 'Sign in with another provider: pass its id.',
+    },
+  },
   mount: 'root',
   template: el('form', { 'data-slot': 'login-card', 'data-block': '', ref: 'root', novalidate: '' }, [
     el('span', { 'data-slot': 'login-card-logo', 'aria-hidden': 'true' }),

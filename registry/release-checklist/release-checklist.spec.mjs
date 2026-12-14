@@ -21,6 +21,15 @@ export default defineComponent({
     { name: 'release', type: '{ version: string }', option: 'onRelease' },
   ],
   slots: [],
+  // What an AI agent may do with it (the agent bridge, @uispace/core/agent).
+  agent: {
+    actions: {
+      toggle: 'Tick or untick a step: pass its id and true or false.',
+      release: 'Release. Every step must be ticked first.',
+    },
+    // A person approves these first.
+    confirm: { release: 'Release.' },
+  },
   mount: 'root',
   template: section('release-checklist', [
     head(),

@@ -86,7 +86,7 @@ export class PhotoCropper {
     effect(() => this.controller.setMaxZoom(this.maxZoom()))
     afterNextRender(() => {
       const el = host.querySelector<HTMLElement>('[data-slot="photo-cropper"]')!
-      Reflect.set(el, Symbol.for('uispace'), { name: 'photo-cropper', controller: this.controller })
+      Reflect.set(el, Symbol.for('uispace'), { name: 'photo-cropper', controller: this.controller, agent: {'actions':{'rotate':'Turn the image a quarter turn; pass degrees in multiples of 90 for more, or -90 to turn back.','reset':'Go back to the whole image, unturned.','getCrop':'Read the crop as it is.'}} })
       this.controller.mount(el)
     })
     inject(DestroyRef).onDestroy(() => {

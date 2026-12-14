@@ -8,6 +8,14 @@ export default defineComponent({
   props: [],
   events: [{ name: 'change', type: '{ empty: boolean; dataUrl: string }', option: 'onChange' }],
   slots: [],
+  // What an AI agent may do with it (the agent bridge, @uispace/core/agent).
+  agent: {
+    actions: {
+      undo: 'Take back the last stroke.',
+      clear: 'Clear the signature.',
+      toDataURL: 'Read the signature as a PNG data URL.',
+    },
+  },
   mount: 'root',
   template: el('div', { 'data-slot': 'signature-pad', ref: 'root', ':data-empty-pad': "state.empty ? '' : undefined" }, [
     el('div', { 'data-slot': 'signature-pad-surface', role: 'img', ':aria-label': "state.empty ? 'Signature, empty' : 'Signature'" }, [el('canvas', { 'data-slot': 'signature-pad-canvas', 'aria-hidden': 'true' })]),

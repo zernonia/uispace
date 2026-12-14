@@ -25,7 +25,7 @@
   $effect(() => controller.setComponents(components))
   $effect(() => controller.setIncidents(incidents))
   onMount(() => {
-    Reflect.set(root, Symbol.for('uispace'), { name: 'status-page', controller: controller })
+    Reflect.set(root, Symbol.for('uispace'), { name: 'status-page', controller: controller, agent: {'actions':{'toggle':'Unfold or fold an incident’s earlier updates: pass its id.','follow':'Subscribe to status updates.'}} })
     controller.mount(root)
     return () => {
       unsubscribe()

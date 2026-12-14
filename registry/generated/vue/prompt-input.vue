@@ -29,7 +29,7 @@ watch(() => props.loading, (value) => controller.setLoading(value))
 watch(() => props.models, (value) => controller.setModels(value))
 watch(() => props.model, (value) => controller.setModel(value))
 onMounted(() => {
-  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'prompt-input', controller: controller })
+  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'prompt-input', controller: controller, agent: {'actions':{'detach':'Take an attached file off the message: pass its id.','submit':'Send the message as written.'}} })
   controller.mount(root.value!)
 })
 onBeforeUnmount(() => {

@@ -17,6 +17,16 @@ export default defineComponent({
   ],
   events: [{ name: 'playChange', type: '{ playing: boolean }', option: 'onPlayChange' }],
   slots: [],
+  // What an AI agent may do with it (the agent bridge, @uispace/core/agent).
+  agent: {
+    actions: {
+      toggle: 'Play or pause.',
+      mute: 'Mute, or unmute.',
+      fullscreen: 'Go full screen, or leave it.',
+      seek: 'Jump to a time: pass seconds from the start.',
+      skip: 'Skip forward or back: pass seconds, negative to go back.',
+    },
+  },
   mount: 'root',
   template: el('figure', { 'data-slot': 'video-player', ref: 'root', ':data-playing': "state.playing ? '' : undefined", ':data-started': "state.started ? '' : undefined" }, [
     when('state.hasSrc', el('video', { 'data-slot': 'video-player-video', ':src': 'state.src', ':poster': 'state.poster', preload: 'metadata' }, [when('state.captions', el('track', { kind: 'captions', ':src': 'state.captions', ':srclang': 'state.captionsLang', label: 'Captions', ':default': 'true' }))]), el('div', { 'data-slot': 'video-player-stand-in', 'aria-hidden': 'true' }, [el('i'), el('i'), el('i')])),

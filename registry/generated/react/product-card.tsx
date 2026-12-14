@@ -36,7 +36,7 @@ export function ProductCard(props: ProductCardProps) {
   useEffect(() => controller.setReviews(props.reviews), [controller, props.reviews])
   useEffect(() => controller.setBadge(props.badge), [controller, props.badge])
   useEffect(() => {
-    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'product-card', controller: controller })
+    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'product-card', controller: controller, agent: {'actions':{'pickColor':'Choose a colour by its index.','pickSize':'Choose a size: pass it as on the chip.','save':'Save the product, or take it off the saved list.','add':'Add the product to the cart as chosen.'}} })
     controller.mount(root.current!)
     return () => controller.destroy()
   }, [controller])

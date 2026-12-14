@@ -175,7 +175,7 @@ export class FeaturesCompareElement extends HTMLElement {
     update()
     this.replaceChildren(n0)
     this.#unsubscribe = controller.subscribe(update)
-    Reflect.set(root, Symbol.for('uispace'), { name: 'features-compare', controller: controller })
+    Reflect.set(root, Symbol.for('uispace'), { name: 'features-compare', controller: controller, agent: {'actions':{'toggle':'Show only the rows that differ, or every row again.'}} })
     controller.mount(root)
   }
 

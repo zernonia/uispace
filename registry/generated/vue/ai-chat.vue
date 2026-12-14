@@ -27,7 +27,7 @@ watch(() => props.messages, (value) => controller.setMessages(value))
 watch(() => props.replies, (value) => controller.setReplies(value))
 watch(() => props.sources, (value) => controller.setSources(value))
 onMounted(() => {
-  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'ai-chat', controller: controller })
+  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'ai-chat', controller: controller, agent: {'actions':{'send':'Send a message to the assistant: pass the text.'}} })
   controller.mount(root.value!)
 })
 onBeforeUnmount(() => {

@@ -30,7 +30,7 @@
   $effect(() => controller.setHabits(habits))
   $effect(() => controller.setDays(days))
   onMount(() => {
-    Reflect.set(root, Symbol.for('uispace'), { name: 'habit-tracker', controller: controller })
+    Reflect.set(root, Symbol.for('uispace'), { name: 'habit-tracker', controller: controller, agent: {'actions':{'toggle':'Tick or untick a habit on a day: pass \'habitId:dayIndex\', like \'read:2\' (days count from 0).'}} })
     controller.mount(root)
     return () => {
       unsubscribe()

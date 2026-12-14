@@ -151,7 +151,7 @@ export class SupportChatElement extends HTMLElement {
     update()
     this.replaceChildren(n0)
     this.#unsubscribe = controller.subscribe(update)
-    Reflect.set(root, Symbol.for('uispace'), { name: 'support-chat', controller: controller })
+    Reflect.set(root, Symbol.for('uispace'), { name: 'support-chat', controller: controller, agent: {'actions':{'send':'Send a message to support: pass the text.'}} })
     controller.mount(root)
   }
 

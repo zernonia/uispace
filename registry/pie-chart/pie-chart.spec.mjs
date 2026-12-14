@@ -11,6 +11,12 @@ export default defineComponent({
   ],
   events: [],
   slots: [],
+  // What an AI agent may do with it (the agent bridge, @uispace/core/agent).
+  agent: {
+    actions: {
+      highlight: 'Pull out one slice and show its share by its index; -1 clears it.',
+    },
+  },
   mount: 'root',
   template: el('figure', { 'data-slot': 'pie-chart', ref: 'root' }, [
     el('div', { 'data-slot': 'pie-chart-plot', tabindex: '0', role: 'img', ':aria-label': 'state.summary' }, [

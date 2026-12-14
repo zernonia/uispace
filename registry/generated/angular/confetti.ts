@@ -32,7 +32,7 @@ export class Confetti {
     effect(() => this.controller.setColors(this.colors()))
     afterNextRender(() => {
       const el = host.querySelector<HTMLElement>('[data-slot="confetti"]')!
-      Reflect.set(el, Symbol.for('uispace'), { name: 'confetti', controller: this.controller })
+      Reflect.set(el, Symbol.for('uispace'), { name: 'confetti', controller: this.controller, agent: {'actions':{'burst':'Fire a burst of confetti from the centre.'}} })
       this.controller.mount(el)
     })
     inject(DestroyRef).onDestroy(() => {

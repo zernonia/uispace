@@ -67,7 +67,7 @@ export class NotFound {
     effect(() => this.controller.setPlaceholder(this.placeholder()))
     afterNextRender(() => {
       const el = host.querySelector<HTMLElement>('[data-slot="not-found"]')!
-      Reflect.set(el, Symbol.for('uispace'), { name: 'not-found', controller: this.controller })
+      Reflect.set(el, Symbol.for('uispace'), { name: 'not-found', controller: this.controller, agent: {'actions':{'navigate':'Go to one of the suggested places: pass its id.'}} })
       this.controller.mount(el)
     })
     inject(DestroyRef).onDestroy(() => {

@@ -34,7 +34,7 @@
   $effect(() => controller.setAvatars(avatars))
   $effect(() => controller.setButton(button))
   onMount(() => {
-    Reflect.set(root, Symbol.for('uispace'), { name: 'hero-waitlist', controller: controller })
+    Reflect.set(root, Symbol.for('uispace'), { name: 'hero-waitlist', controller: controller, agent: {'actions':{'reset':'Clear the form to enter another address.'}} })
     controller.mount(root)
     return () => {
       unsubscribe()

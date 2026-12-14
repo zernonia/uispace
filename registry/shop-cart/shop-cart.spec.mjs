@@ -28,6 +28,12 @@ export default defineComponent({
     { name: 'checkout', type: '{ total: number }', option: 'onCheckout' },
   ],
   slots: [],
+  // What an AI agent may do with it (the agent bridge, @uispace/core/agent).
+  agent: {
+    actions: {
+      add: 'Put the product in the cart: pass the colour and the size.',
+    },
+  },
   mount: 'root',
   template: section('shop-cart', [
     head(),

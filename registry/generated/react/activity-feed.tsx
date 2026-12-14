@@ -31,7 +31,7 @@ export function ActivityFeed(props: ActivityFeedProps) {
   useEffect(() => controller.setPageSize(props.pageSize), [controller, props.pageSize])
   useEffect(() => controller.setDelay(props.delay), [controller, props.delay])
   useEffect(() => {
-    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'activity-feed', controller: controller })
+    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'activity-feed', controller: controller, agent: {'actions':{'more':'Load the next page of activity.'}} })
     controller.mount(root.current!)
     return () => controller.destroy()
   }, [controller])

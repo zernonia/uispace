@@ -23,6 +23,14 @@ export default defineComponent({
     { name: 'collapsedChange', type: '{ collapsed: boolean }', option: 'onCollapsedChange' },
   ],
   slots: [],
+  // What an AI agent may do with it (the agent bridge, @uispace/core/agent).
+  agent: {
+    actions: {
+      select: 'Go to a page: pass the item id.',
+      expand: 'Open or close a sub-menu: pass its id.',
+      toggle: 'Collapse the sidebar to icons, or expand it.',
+    },
+  },
   mount: 'root',
   template: ROOT([
     el('div', { 'data-slot': 'sidebar-head' }, [

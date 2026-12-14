@@ -32,7 +32,7 @@
   $effect(() => controller.setMembers(members))
   $effect(() => controller.setAwakeOnly(awakeOnly))
   onMount(() => {
-    Reflect.set(root, Symbol.for('uispace'), { name: 'community-globe', controller: controller })
+    Reflect.set(root, Symbol.for('uispace'), { name: 'community-globe', controller: controller, agent: {'actions':{'select':'Turn the globe to a member: pass their id.','toggleAwake':'Keep only members in daytime, or show everyone again.'}} })
     controller.mount(root)
     return () => {
       unsubscribe()

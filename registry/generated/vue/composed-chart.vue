@@ -21,7 +21,7 @@ watch(() => props.data, (value) => controller.setData(value))
 watch(() => props.curve, (value) => controller.setCurve(value))
 watch(() => props.format, (value) => controller.setFormat(value))
 onMounted(() => {
-  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'composed-chart', controller: controller })
+  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'composed-chart', controller: controller, agent: {'actions':{'toggle':'Hide or show one series: pass its id.'}} })
   controller.mount(root.value!)
 })
 onBeforeUnmount(() => {

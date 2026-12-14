@@ -70,7 +70,7 @@ export class FileManager {
     effect(() => this.controller.setFiles(this.files()))
     afterNextRender(() => {
       const el = host.querySelector<HTMLElement>('[data-slot="file-manager"]')!
-      Reflect.set(el, Symbol.for('uispace'), { name: 'file-manager', controller: this.controller })
+      Reflect.set(el, Symbol.for('uispace'), { name: 'file-manager', controller: this.controller, agent: {'actions':{'select':'Show a file’s details: pass its id and its path.'}} })
       this.controller.mount(el)
     })
     inject(DestroyRef).onDestroy(() => {

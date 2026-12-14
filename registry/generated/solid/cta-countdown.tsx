@@ -32,7 +32,7 @@ export function CtaCountdown(props: CtaCountdownProps) {
   createEffect(() => props.button, (value) => controller.setButton(value))
   createEffect(() => props.live, (value) => controller.setLive(value))
   onSettled(() => {
-    Reflect.set(root, Symbol.for('uispace'), { name: 'cta-countdown', controller: controller })
+    Reflect.set(root, Symbol.for('uispace'), { name: 'cta-countdown', controller: controller, agent: {'actions':{'act':'Follow the button.'}} })
     controller.mount(root)
     return () => {
       unsubscribe()

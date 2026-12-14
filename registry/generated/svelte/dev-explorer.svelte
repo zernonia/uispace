@@ -34,7 +34,7 @@
   $effect(() => controller.setContents(contents))
   $effect(() => controller.setOpen(open))
   onMount(() => {
-    Reflect.set(root, Symbol.for('uispace'), { name: 'dev-explorer', controller: controller })
+    Reflect.set(root, Symbol.for('uispace'), { name: 'dev-explorer', controller: controller, agent: {'actions':{'select':'Open a file: pass its id and its path.'}} })
     controller.mount(root)
     return () => {
       unsubscribe()

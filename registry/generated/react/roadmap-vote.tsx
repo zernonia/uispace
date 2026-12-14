@@ -30,7 +30,7 @@ export function RoadmapVote(props: RoadmapVoteProps) {
   useEffect(() => controller.setStages(props.stages), [controller, props.stages])
   useEffect(() => controller.setStage(props.stage), [controller, props.stage])
   useEffect(() => {
-    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'roadmap-vote', controller: controller })
+    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'roadmap-vote', controller: controller, agent: {'actions':{'save':'Save the vote in its current order.'}} })
     controller.mount(root.current!)
     return () => controller.destroy()
   }, [controller])

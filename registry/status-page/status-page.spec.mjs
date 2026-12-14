@@ -13,6 +13,13 @@ export default defineComponent({
   ],
   events: [{ name: 'subscribe', type: 'Record<string, never>', option: 'onSubscribe' }],
   slots: [],
+  // What an AI agent may do with it (the agent bridge, @uispace/core/agent).
+  agent: {
+    actions: {
+      toggle: 'Unfold or fold an incident’s earlier updates: pass its id.',
+      follow: 'Subscribe to status updates.',
+    },
+  },
   mount: 'root',
   template: el('section', { 'data-slot': 'status-page', 'data-block': '', ref: 'root', ':data-visible': "state.visible ? '' : undefined" }, [
     el('header', { 'data-slot': 'status-page-head' }, [

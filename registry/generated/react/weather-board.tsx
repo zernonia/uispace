@@ -31,7 +31,7 @@ export function WeatherBoard(props: WeatherBoardProps) {
   useEffect(() => controller.setUnit(props.unit), [controller, props.unit])
   useEffect(() => controller.setCity(props.city), [controller, props.city])
   useEffect(() => {
-    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'weather-board', controller: controller })
+    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'weather-board', controller: controller, agent: {'actions':{'city':'Show a city’s weather: pass its id.'}} })
     controller.mount(root.current!)
     return () => controller.destroy()
   }, [controller])

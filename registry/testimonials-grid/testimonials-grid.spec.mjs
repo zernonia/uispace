@@ -15,6 +15,12 @@ export default defineComponent({
   ],
   events: [],
   slots: [],
+  // What an AI agent may do with it (the agent bridge, @uispace/core/agent).
+  agent: {
+    actions: {
+      showAll: 'Show the rest of the reviews.',
+    },
+  },
   mount: 'root',
   template: el('section', { 'data-slot': 'testimonials-grid', 'data-block': '', ref: 'root', ':data-visible': "state.visible ? '' : undefined" }, [
     el('header', { 'data-slot': 'block-head' }, [el('h2', {}, [text('state.title')]), el('p', {}, [text('state.subtitle')])]),

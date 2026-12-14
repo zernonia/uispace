@@ -28,7 +28,7 @@ watch(() => props.invoices, (value) => controller.setInvoices(value))
 watch(() => props.renews, (value) => controller.setRenews(value))
 watch(() => props.currency, (value) => controller.setCurrency(value))
 onMounted(() => {
-  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'settings-billing', controller: controller })
+  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'settings-billing', controller: controller, agent: {'actions':{'change':'Open the plan switcher.','pick':'Choose a plan in the switcher: pass its id.','confirm':'Change the subscription to the chosen plan.','download':'Download an invoice: pass its id.'},'confirm':{'confirm':'Change the subscription to the chosen plan.'}} })
   controller.mount(root.value!)
 })
 onBeforeUnmount(() => {

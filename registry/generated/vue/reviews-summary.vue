@@ -19,7 +19,7 @@ const root = useTemplateRef<HTMLElement>('root')
 watch(() => props.heading, (value) => controller.setHeading(value))
 watch(() => props.reviews, (value) => controller.setReviews(value))
 onMounted(() => {
-  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'reviews-summary', controller: controller })
+  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'reviews-summary', controller: controller, agent: {'actions':{'filter':'Show only reviews with this many stars (1 to 5). The same number again shows every review.','helpful':'Mark a review helpful: pass its id.'}} })
   controller.mount(root.value!)
 })
 onBeforeUnmount(() => {

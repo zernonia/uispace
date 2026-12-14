@@ -11,6 +11,12 @@ export default defineComponent({
   ],
   events: [],
   slots: [],
+  // What an AI agent may do with it (the agent bridge, @uispace/core/agent).
+  agent: {
+    actions: {
+      search: 'Filter the shortcuts: pass the search text.',
+    },
+  },
   mount: 'root',
   template: el('div', { 'data-slot': 'shortcut-list', ref: 'root' }, [
     el('input', { type: 'search', 'data-slot': 'shortcut-list-search', ':placeholder': 'state.placeholder', ':aria-label': 'state.placeholder' }),

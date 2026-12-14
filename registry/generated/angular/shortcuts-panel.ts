@@ -57,7 +57,7 @@ export class ShortcutsPanel {
     effect(() => this.controller.setPlatform(this.platform()))
     afterNextRender(() => {
       const el = host.querySelector<HTMLElement>('[data-slot="shortcuts-panel"]')!
-      Reflect.set(el, Symbol.for('uispace'), { name: 'shortcuts-panel', controller: this.controller })
+      Reflect.set(el, Symbol.for('uispace'), { name: 'shortcuts-panel', controller: this.controller, agent: {'actions':{'platform':'Show the keys for a platform: pass [\'mac\'] or [\'windows\'].'}} })
       this.controller.mount(el)
     })
     inject(DestroyRef).onDestroy(() => {

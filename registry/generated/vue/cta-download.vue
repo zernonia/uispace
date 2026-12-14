@@ -25,7 +25,7 @@ watch(() => props.app, (value) => controller.setApp(value))
 watch(() => props.version, (value) => controller.setVersion(value))
 watch(() => props.platforms, (value) => controller.setPlatforms(value))
 onMounted(() => {
-  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'cta-download', controller: controller })
+  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'cta-download', controller: controller, agent: {'actions':{'choose':'Choose the platform: pass its id.','download':'Start the download for the chosen platform.'}} })
   controller.mount(root.value!)
 })
 onBeforeUnmount(() => {

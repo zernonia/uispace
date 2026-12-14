@@ -23,7 +23,7 @@
   $effect(() => controller.setLabel(label))
   $effect(() => controller.setFormat(format))
   onMount(() => {
-    Reflect.set(root, Symbol.for('uispace'), { name: 'donut-chart', controller: controller })
+    Reflect.set(root, Symbol.for('uispace'), { name: 'donut-chart', controller: controller, agent: {'actions':{'focus':'Lift one segment and show its share: pass its id, or null to clear.'}} })
     controller.mount(root)
     return () => {
       unsubscribe()

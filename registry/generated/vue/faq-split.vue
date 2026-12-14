@@ -21,7 +21,7 @@ watch(() => props.subtitle, (value) => controller.setSubtitle(value))
 watch(() => props.items, (value) => controller.setItems(value))
 watch(() => props.open, (value) => controller.setOpen(value))
 onMounted(() => {
-  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'faq-split', controller: controller })
+  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'faq-split', controller: controller, agent: {'actions':{'toggle':'Open or close an answer: pass the question id.'}} })
   controller.mount(root.value!)
 })
 onBeforeUnmount(() => {

@@ -17,7 +17,7 @@ const root = useTemplateRef<HTMLElement>('root')
 
 watch(() => props.items, (value) => controller.setItems(value))
 onMounted(() => {
-  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'radial-menu', controller: controller })
+  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'radial-menu', controller: controller, agent: {'actions':{'toggle':'Fan the actions out, or fold them back.','select':'Choose an action: pass its id.'}} })
   controller.mount(root.value!)
 })
 onBeforeUnmount(() => {

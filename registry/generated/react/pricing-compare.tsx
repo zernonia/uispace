@@ -19,7 +19,7 @@ export function PricingCompare(props: PricingCompareProps) {
   useEffect(() => controller.setPlans(props.plans), [controller, props.plans])
   useEffect(() => controller.setRows(props.rows), [controller, props.rows])
   useEffect(() => {
-    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'pricing-compare', controller: controller })
+    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'pricing-compare', controller: controller, agent: {'actions':{'point':'Light one plan’s column by its index; -1 clears it.'}} })
     controller.mount(root.current!)
     return () => controller.destroy()
   }, [controller])

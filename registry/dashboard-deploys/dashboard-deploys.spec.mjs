@@ -22,6 +22,8 @@ export default defineComponent({
     { name: 'finish', type: '{ ok: boolean; stage?: string }', option: 'onFinish' },
   ],
   slots: [],
+  // What an AI agent may do with it (the agent bridge, @uispace/core/agent).
+  agent: { actions: [] },
   mount: 'root',
   template: section('dashboard-deploys', [
     head(),

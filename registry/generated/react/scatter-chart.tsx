@@ -23,7 +23,7 @@ export function ScatterChart(props: ScatterChartProps) {
   useEffect(() => controller.setYLabel(props.yLabel), [controller, props.yLabel])
   useEffect(() => controller.setFormat(props.format), [controller, props.format])
   useEffect(() => {
-    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'scatter-chart', controller: controller })
+    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'scatter-chart', controller: controller, agent: {'actions':{'toggle':'Hide or show one series: pass its id.'}} })
     controller.mount(root.current!)
     return () => controller.destroy()
   }, [controller])

@@ -21,6 +21,12 @@ export default defineComponent({
     { name: 'more', type: '{ shown: number }', option: 'onMore' },
   ],
   slots: [],
+  // What an AI agent may do with it (the agent bridge, @uispace/core/agent).
+  agent: {
+    actions: {
+      more: 'Load the next page of activity.',
+    },
+  },
   mount: 'root',
   template: section('activity-feed', [
     head(),

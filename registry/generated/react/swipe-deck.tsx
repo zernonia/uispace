@@ -23,7 +23,7 @@ export function SwipeDeck(props: SwipeDeckProps) {
   })
   useEffect(() => controller.setItems(props.items), [controller, props.items])
   useEffect(() => {
-    Reflect.set(stack.current!, Symbol.for('uispace'), { name: 'swipe-deck', controller: controller })
+    Reflect.set(stack.current!, Symbol.for('uispace'), { name: 'swipe-deck', controller: controller, agent: {'actions':{'fling':'Swipe the top card away: pass 1 for right, -1 for left.','undo':'Bring the last card back.'}} })
     controller.mount(stack.current!)
     return () => controller.destroy()
   }, [controller])

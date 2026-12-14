@@ -19,7 +19,7 @@ const root = useTemplateRef<HTMLElement>('root')
 watch(() => props.stages, (value) => controller.setStages(value))
 watch(() => props.speed, (value) => controller.setSpeed(value))
 onMounted(() => {
-  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'deploy-pipeline', controller: controller })
+  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'deploy-pipeline', controller: controller, agent: {'actions':{'deploy':'Run the deploy pipeline.'},'confirm':{'deploy':'Run the deploy pipeline.'}} })
   controller.mount(root.value!)
 })
 onBeforeUnmount(() => {

@@ -19,7 +19,7 @@
 
   $effect(() => controller.setItems(items))
   onMount(() => {
-    Reflect.set(root, Symbol.for('uispace'), { name: 'todo-check', controller: controller })
+    Reflect.set(root, Symbol.for('uispace'), { name: 'todo-check', controller: controller, agent: {'actions':{'toggle':'Tick or untick an item: pass its id.'}} })
     controller.mount(root)
     return () => {
       unsubscribe()

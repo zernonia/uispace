@@ -27,7 +27,7 @@ watch(() => props.subheading, (value) => controller.setSubheading(value))
 watch(() => props.ranges, (value) => controller.setRanges(value))
 watch(() => props.range, (value) => controller.setRange(value))
 onMounted(() => {
-  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'dashboard-overview', controller: controller })
+  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'dashboard-overview', controller: controller, agent: {'actions':{'range':'Switch the time range: pass its id.'}} })
   controller.mount(root.value!)
 })
 onBeforeUnmount(() => {

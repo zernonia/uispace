@@ -19,7 +19,7 @@ watch(() => props.heading, (value) => controller.setHeading(value))
 watch(() => props.subheading, (value) => controller.setSubheading(value))
 watch(() => props.people, (value) => controller.setPeople(value))
 onMounted(() => {
-  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'team-members', controller: controller })
+  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'team-members', controller: controller, agent: {'actions':{'flip':'Turn a person’s card over: pass their id.'}} })
   controller.mount(root.value!)
 })
 onBeforeUnmount(() => {

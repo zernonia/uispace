@@ -47,7 +47,7 @@ export class AudioPlayer {
     effect(() => this.controller.setTrack(this.track()))
     afterNextRender(() => {
       const el = host.querySelector<HTMLElement>('[data-slot="audio-player"]')!
-      Reflect.set(el, Symbol.for('uispace'), { name: 'audio-player', controller: this.controller })
+      Reflect.set(el, Symbol.for('uispace'), { name: 'audio-player', controller: this.controller, agent: {'actions':{'toggle':'Play or pause.'}} })
       this.controller.mount(el)
     })
     inject(DestroyRef).onDestroy(() => {

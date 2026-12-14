@@ -16,6 +16,13 @@ export default defineComponent({
   props: [{ name: 'items', type: 'MenuEntry[]', sync: 'setItems', optional: true }],
   events: [{ name: 'select', type: '{ item: MenuEntry }', option: 'onSelect' }],
   slots: [{ name: 'default' }],
+  // What an AI agent may do with it (the agent bridge, @uispace/core/agent).
+  agent: {
+    actions: {
+      select: 'Choose a menu item: pass its id.',
+      close: 'Close the menu.',
+    },
+  },
   mount: 'root',
   template: ROOT([
     TARGET([slot('default', null)]),

@@ -19,7 +19,7 @@ watch(() => props.heading, (value) => controller.setHeading(value))
 watch(() => props.subheading, (value) => controller.setSubheading(value))
 watch(() => props.items, (value) => controller.setItems(value))
 onMounted(() => {
-  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'features-scroll', controller: controller })
+  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'features-scroll', controller: controller, agent: {'actions':{'show':'Show one step in the sticky panel by its index.'}} })
   controller.mount(root.value!)
 })
 onBeforeUnmount(() => {

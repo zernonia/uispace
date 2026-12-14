@@ -31,7 +31,7 @@
   $effect(() => controller.setTasks(tasks))
   $effect(() => controller.setMinutes(minutes))
   onMount(() => {
-    Reflect.set(root, Symbol.for('uispace'), { name: 'focus-session', controller: controller })
+    Reflect.set(root, Symbol.for('uispace'), { name: 'focus-session', controller: controller, agent: {'actions':{'complete':'Count one finished focus session.','toggle':'Tick or untick a task: pass its id and true or false.'}} })
     controller.mount(root)
     return () => {
       unsubscribe()

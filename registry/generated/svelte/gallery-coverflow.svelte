@@ -26,7 +26,7 @@
   $effect(() => controller.setSubheading(subheading))
   $effect(() => controller.setItems(items))
   onMount(() => {
-    Reflect.set(root, Symbol.for('uispace'), { name: 'gallery-coverflow', controller: controller })
+    Reflect.set(root, Symbol.for('uispace'), { name: 'gallery-coverflow', controller: controller, agent: {'actions':{'at':'Bring a cover to the front by its index.'}} })
     controller.mount(root)
     return () => {
       unsubscribe()

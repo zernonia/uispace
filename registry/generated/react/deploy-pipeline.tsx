@@ -22,7 +22,7 @@ export function DeployPipeline(props: DeployPipelineProps) {
   useEffect(() => controller.setStages(props.stages), [controller, props.stages])
   useEffect(() => controller.setSpeed(props.speed), [controller, props.speed])
   useEffect(() => {
-    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'deploy-pipeline', controller: controller })
+    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'deploy-pipeline', controller: controller, agent: {'actions':{'deploy':'Run the deploy pipeline.'},'confirm':{'deploy':'Run the deploy pipeline.'}} })
     controller.mount(root.current!)
     return () => controller.destroy()
   }, [controller])

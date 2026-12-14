@@ -20,6 +20,17 @@ export default defineComponent({
   ],
   events: [{ name: 'add', type: '{ color: string; size: string; qty: number }', option: 'onAdd' }],
   slots: [],
+  // What an AI agent may do with it (the agent bridge, @uispace/core/agent).
+  agent: {
+    actions: {
+      shot: 'Show one picture by its index.',
+      color: 'Choose a colour by its index.',
+      size: 'Choose a size: pass it as on the chip.',
+      qty: 'Change the quantity: pass 1 to add one, -1 to take one off.',
+      detail: 'Open or close a details section: pass its id.',
+      add: 'Add to the bag as chosen. A size must be chosen first.',
+    },
+  },
   mount: 'root',
   template: el('section', { 'data-slot': 'product-detail', 'data-block': '', ref: 'root', ':data-visible': "state.visible ? '' : undefined", '--hue': 'state.hue' }, [
     el('div', { 'data-slot': 'product-detail-gallery' }, [

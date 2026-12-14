@@ -36,7 +36,7 @@ watch(() => props.devices, (value) => controller.setDevices(value))
 watch(() => props.figures, (value) => controller.setFigures(value))
 watch(() => props.live, (value) => controller.setLive(value))
 onMounted(() => {
-  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'analytics-map', controller: controller })
+  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'analytics-map', controller: controller, agent: {'actions':{'visit':'Add one more visitor to the map (a demo of live traffic).'}} })
   controller.mount(root.value!)
 })
 onBeforeUnmount(() => {

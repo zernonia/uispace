@@ -21,6 +21,8 @@ export default defineComponent({
     { name: 'open', type: '{ id: string }', option: 'onOpen' },
   ],
   slots: [],
+  // What an AI agent may do with it (the agent bridge, @uispace/core/agent).
+  agent: { actions: [] },
   mount: 'root',
   template: section('photo-grid', [
     head(),

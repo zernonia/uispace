@@ -21,6 +21,13 @@ export default defineComponent({
     { name: 'send', type: '{ id: string }', option: 'onSend' },
   ],
   slots: [],
+  // What an AI agent may do with it (the agent bridge, @uispace/core/agent).
+  agent: {
+    actions: {
+      pick: 'Choose an endpoint: pass its id.',
+      send: 'Send the request for the chosen endpoint and show the response.',
+    },
+  },
   mount: 'root',
   template: section('api-explorer', [
     head(),

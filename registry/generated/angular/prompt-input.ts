@@ -71,7 +71,7 @@ export class PromptInput {
     effect(() => this.controller.setModel(this.model()))
     afterNextRender(() => {
       const el = host.querySelector<HTMLElement>('[data-slot="prompt-input"]')!
-      Reflect.set(el, Symbol.for('uispace'), { name: 'prompt-input', controller: this.controller })
+      Reflect.set(el, Symbol.for('uispace'), { name: 'prompt-input', controller: this.controller, agent: {'actions':{'detach':'Take an attached file off the message: pass its id.','submit':'Send the message as written.'}} })
       this.controller.mount(el)
     })
     inject(DestroyRef).onDestroy(() => {

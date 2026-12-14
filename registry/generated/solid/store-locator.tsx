@@ -34,7 +34,7 @@ export function StoreLocator(props: StoreLocatorProps) {
   createEffect(() => props.query, (value) => controller.setQuery(value))
   createEffect(() => props.selected, (value) => controller.setSelected(value))
   onSettled(() => {
-    Reflect.set(root, Symbol.for('uispace'), { name: 'store-locator', controller: controller })
+    Reflect.set(root, Symbol.for('uispace'), { name: 'store-locator', controller: controller, agent: {'actions':{'search':'Filter the stores: pass the search text.','select':'Choose a store, in the list and on the map: pass its id.'}} })
     controller.mount(root)
     return () => {
       unsubscribe()

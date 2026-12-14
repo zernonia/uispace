@@ -23,7 +23,7 @@ watch(() => props.subtitle, (value) => controller.setSubtitle(value))
 watch(() => props.points, (value) => controller.setPoints(value))
 watch(() => props.cta, (value) => controller.setCta(value))
 onMounted(() => {
-  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'hero-split', controller: controller })
+  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'hero-split', controller: controller, agent: {'actions':{'act':'Follow the call to action.'}} })
   controller.mount(root.value!)
 })
 onBeforeUnmount(() => {

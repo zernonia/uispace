@@ -35,7 +35,7 @@ export function SettingsSecurity(props: SettingsSecurityProps) {
   createEffect(() => props.issuer, (value) => controller.setIssuer(value))
   createEffect(() => props.account, (value) => controller.setAccount(value))
   onSettled(() => {
-    Reflect.set(root, Symbol.for('uispace'), { name: 'settings-security', controller: controller })
+    Reflect.set(root, Symbol.for('uispace'), { name: 'settings-security', controller: controller, agent: {'actions':{'save':'Save the new password. It must be strong first.'}} })
     controller.mount(root)
     return () => {
       unsubscribe()

@@ -21,7 +21,7 @@ watch(() => props.subtitle, (value) => controller.setSubtitle(value))
 watch(() => props.items, (value) => controller.setItems(value))
 watch(() => props.limit, (value) => controller.setLimit(value))
 onMounted(() => {
-  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'testimonials-grid', controller: controller })
+  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'testimonials-grid', controller: controller, agent: {'actions':{'showAll':'Show the rest of the reviews.'}} })
   controller.mount(root.value!)
 })
 onBeforeUnmount(() => {

@@ -16,6 +16,12 @@ export default defineComponent({
   ],
   events: [{ name: 'complete', type: 'SignupDone', option: 'onComplete' }],
   slots: [],
+  // What an AI agent may do with it (the agent bridge, @uispace/core/agent).
+  agent: {
+    actions: {
+      back: 'Go back a step.',
+    },
+  },
   mount: 'root',
   template: el('section', { 'data-slot': 'signup-steps', 'data-block': '', ref: 'root', ':data-direction': 'state.direction' }, [
     el('div', { 'data-slot': 'signup-steps-card' }, [

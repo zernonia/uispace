@@ -25,7 +25,7 @@
   $effect(() => controller.setSubheading(subheading))
   $effect(() => controller.setResources(resources))
   onMount(() => {
-    Reflect.set(root, Symbol.for('uispace'), { name: 'resource-library', controller: controller })
+    Reflect.set(root, Symbol.for('uispace'), { name: 'resource-library', controller: controller, agent: {'actions':{'tab':'Switch the kind of resource: pass the tab id.','open':'Open a resource: pass its id.'}} })
     controller.mount(root)
     return () => {
       unsubscribe()

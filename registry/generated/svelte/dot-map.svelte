@@ -38,7 +38,7 @@
   $effect(() => controller.setLabel(label))
   $effect(() => controller.setFormat(format))
   onMount(() => {
-    Reflect.set(root, Symbol.for('uispace'), { name: 'dot-map', controller: controller })
+    Reflect.set(root, Symbol.for('uispace'), { name: 'dot-map', controller: controller, agent: {'actions':{'highlight':'Show one place’s value by its index; -1 clears it.'}} })
     controller.mount(root)
     return () => {
       unsubscribe()

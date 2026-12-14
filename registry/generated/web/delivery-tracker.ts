@@ -200,7 +200,7 @@ export class DeliveryTrackerElement extends HTMLElement {
     update()
     this.replaceChildren(n0)
     this.#unsubscribe = controller.subscribe(update)
-    Reflect.set(root, Symbol.for('uispace'), { name: 'delivery-tracker', controller: controller })
+    Reflect.set(root, Symbol.for('uispace'), { name: 'delivery-tracker', controller: controller, agent: {'actions':{'arrive':'Mark the order delivered.','reset':'Start the trip again from the beginning.'}} })
     controller.mount(root)
   }
 

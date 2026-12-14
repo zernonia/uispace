@@ -44,7 +44,7 @@ export class Toc {
     effect(() => this.controller.setItems(this.items()))
     afterNextRender(() => {
       const el = host.querySelector<HTMLElement>('[data-slot="toc"]')!
-      Reflect.set(el, Symbol.for('uispace'), { name: 'toc', controller: this.controller })
+      Reflect.set(el, Symbol.for('uispace'), { name: 'toc', controller: this.controller, agent: {'actions':{'go':'Scroll to a section: pass its id.'}} })
       this.controller.mount(el)
     })
     inject(DestroyRef).onDestroy(() => {

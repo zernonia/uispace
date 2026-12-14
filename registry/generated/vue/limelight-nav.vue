@@ -19,7 +19,7 @@ const root = useTemplateRef<HTMLElement>('root')
 watch(() => props.items, (value) => controller.setItems(value))
 watch(() => props.value, (value) => controller.setValue(value))
 onMounted(() => {
-  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'limelight-nav', controller: controller })
+  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'limelight-nav', controller: controller, agent: {'actions':{'select':'Switch to a tab: pass its id.'}} })
   controller.mount(root.value!)
 })
 onBeforeUnmount(() => {

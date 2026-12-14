@@ -27,7 +27,7 @@ export function BarList(props: BarListProps) {
   createEffect(() => props.valueLabel, (value) => controller.setValueLabel(value))
   createEffect(() => props.format, (value) => controller.setFormat(value))
   onSettled(() => {
-    Reflect.set(root, Symbol.for('uispace'), { name: 'bar-list', controller: controller })
+    Reflect.set(root, Symbol.for('uispace'), { name: 'bar-list', controller: controller, agent: {'actions':{'showAll':'Show the rows that are folded away.'}} })
     controller.mount(root)
     return () => {
       unsubscribe()

@@ -27,7 +27,7 @@ watch(() => props.subheading, (value) => controller.setSubheading(value))
 watch(() => props.endpoints, (value) => controller.setEndpoints(value))
 watch(() => props.base, (value) => controller.setBase(value))
 onMounted(() => {
-  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'api-explorer', controller: controller })
+  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'api-explorer', controller: controller, agent: {'actions':{'pick':'Choose an endpoint: pass its id.','send':'Send the request for the chosen endpoint and show the response.'}} })
   controller.mount(root.value!)
 })
 onBeforeUnmount(() => {

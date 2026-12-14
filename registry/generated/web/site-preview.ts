@@ -110,7 +110,7 @@ export class SitePreviewElement extends HTMLElement {
     update()
     this.replaceChildren(n0)
     this.#unsubscribe = controller.subscribe(update)
-    Reflect.set(root, Symbol.for('uispace'), { name: 'site-preview', controller: controller })
+    Reflect.set(root, Symbol.for('uispace'), { name: 'site-preview', controller: controller, agent: {'actions':{'open':'Show a page: pass the tab id.'}} })
     controller.mount(root)
   }
 

@@ -27,7 +27,7 @@ export function ChangelogTimeline(props: ChangelogTimelineProps) {
   createEffect(() => props.items, (value) => controller.setItems(value))
   createEffect(() => props.limit, (value) => controller.setLimit(value))
   onSettled(() => {
-    Reflect.set(root, Symbol.for('uispace'), { name: 'changelog-timeline', controller: controller })
+    Reflect.set(root, Symbol.for('uispace'), { name: 'changelog-timeline', controller: controller, agent: {'actions':{'more':'Load older releases.'}} })
     controller.mount(root)
     return () => {
       unsubscribe()

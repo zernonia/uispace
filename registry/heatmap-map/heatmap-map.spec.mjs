@@ -27,6 +27,16 @@ export default defineComponent({
     { name: 'mapLoad', type: '{ map: MapInstance }', option: 'onMapLoad' },
   ],
   slots: [],
+  // What an AI agent may do with it (the agent bridge, @uispace/core/agent).
+  agent: {
+    actions: {
+      select: 'Open one point: pass its id.',
+      zoomIn: 'Zoom in.',
+      zoomOut: 'Zoom out.',
+      showPoints: 'Zoom in to where single points show, around the densest spot.',
+      fitAll: 'Fit every point in view.',
+    },
+  },
   mount: 'root',
   template: el('div', { 'data-slot': 'heatmap-map', ref: 'root', role: 'group', ':aria-label': 'state.summary', ':data-ready': "state.ready ? '' : undefined", ':data-globe': "state.globe ? '' : undefined" }, [
     el('div', { 'data-slot': 'heatmap-map-canvas' }),

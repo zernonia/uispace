@@ -27,6 +27,12 @@ export default defineComponent({
     { name: 'follow', type: '{ following: boolean }', option: 'onFollow' },
   ],
   slots: [],
+  // What an AI agent may do with it (the agent bridge, @uispace/core/agent).
+  agent: {
+    actions: {
+      follow: 'Follow the author, or unfollow.',
+    },
+  },
   mount: 'root',
   template: section('social-post', [
     head(),

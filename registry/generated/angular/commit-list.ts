@@ -72,7 +72,7 @@ export class CommitList {
     effect(() => this.controller.setBranch(this.branch()))
     afterNextRender(() => {
       const el = host.querySelector<HTMLElement>('[data-slot="commit-list"]')!
-      Reflect.set(el, Symbol.for('uispace'), { name: 'commit-list', controller: this.controller })
+      Reflect.set(el, Symbol.for('uispace'), { name: 'commit-list', controller: this.controller, agent: {'actions':{'toggle':'Unfold or fold a commit’s body: pass its id.','copy':'Copy a commit’s hash: pass the hash.'}} })
       this.controller.mount(el)
     })
     inject(DestroyRef).onDestroy(() => {

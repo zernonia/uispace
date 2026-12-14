@@ -13,6 +13,14 @@ export default defineComponent({
   ],
   events: [],
   slots: [],
+  // What an AI agent may do with it (the agent bridge, @uispace/core/agent).
+  agent: {
+    actions: {
+      highlight: 'Light a segment’s path: pass its id, or "" to clear.',
+      open: 'Open a segment that has children: pass its id.',
+      back: 'Go one level back out.',
+    },
+  },
   mount: 'root',
   template: el('figure', { 'data-slot': 'sunburst-chart', ref: 'root', ':data-focused': "state.focused ? '' : undefined" }, [
     el('div', { 'data-slot': 'sunburst-chart-plot', role: 'group', ':aria-label': 'state.summary' }, [

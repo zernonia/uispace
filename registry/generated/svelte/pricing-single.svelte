@@ -37,7 +37,7 @@
   $effect(() => controller.setFeatures(features))
   $effect(() => controller.setMinSeats(minSeats))
   onMount(() => {
-    Reflect.set(root, Symbol.for('uispace'), { name: 'pricing-single', controller: controller })
+    Reflect.set(root, Symbol.for('uispace'), { name: 'pricing-single', controller: controller, agent: {'actions':{'period':'Bill yearly (true) or monthly (false).','seats':'Add or take away seats: pass how many, negative to take away.','choose':'Choose the plan as it is set.'}} })
     controller.mount(root)
     return () => {
       unsubscribe()

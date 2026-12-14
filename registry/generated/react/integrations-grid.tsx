@@ -24,7 +24,7 @@ export function IntegrationsGrid(props: IntegrationsGridProps) {
   useEffect(() => controller.setSubtitle(props.subtitle), [controller, props.subtitle])
   useEffect(() => controller.setItems(props.items), [controller, props.items])
   useEffect(() => {
-    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'integrations-grid', controller: controller })
+    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'integrations-grid', controller: controller, agent: {'actions':{'filter':'Show one category: pass its name as on the chip.','toggle':'Connect or disconnect an integration: pass its id.'}} })
     controller.mount(root.current!)
     return () => controller.destroy()
   }, [controller])

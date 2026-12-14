@@ -11,14 +11,15 @@
 //   registerTools(agent, { allow })        // WebMCP: hands the three tools to the browser's agent
 //
 // The same three marks as UI SDK apply to uispace components: `data-agent-confirm="what it
-// does"` (a person must approve), `data-agent-secret` (never read) and `data-agent-hidden`.
+// does"` (a person must approve), `data-agent-secret` (never read) and `data-agent-hidden`. A spec
+// can also name actions a person approves (`agent.confirm`): refunds, payments, deletes.
 import { agentTools as sdkTools, createAgent as createSdkAgent, type AgentAction, type AgentComponent, type AgentStep } from '@ui-sdk/core/agent'
 
 export type { AgentAction, AgentComponent, AgentStep }
 export type Allow = (step: AgentAction, context: { signal: AbortSignal }) => boolean | Promise<boolean>
 
 type Controller = Record<string, unknown> & { getState?: () => unknown }
-type Mark = { name: string; controller: Controller; agent?: { label?: string; actions?: Record<string, string> | string[] } }
+type Mark = { name: string; controller: Controller; agent?: { label?: string; actions?: Record<string, string> | string[]; confirm?: Record<string, string> } }
 type Found = { el: HTMLElement; mark: Mark; ref: string }
 type Sdk = ReturnType<typeof createSdkAgent>
 type ActInput = { steps: AgentStep[] }
@@ -115,7 +116,10 @@ export function createAgent(options: { allow?: Allow; timeout?: number } = {}) {
     const confirm = f.el.closest('[data-agent-confirm]')?.getAttribute('data-agent-confirm') || undefined
     const buttons = [...new Set(buttonsOf(f).map(nameOf).filter(Boolean))]
     const fields = fieldsOf(f).map((x) => ({ label: fieldName(x), value: secret || (x as HTMLInputElement).type === 'password' || x.closest('[data-agent-secret]') ? '[redacted]' : x.value })).filter((x) => x.label)
-    const about = f.mark.agent?.actions
+    const given = f.mark.agent?.actions
+    const needs = f.mark.agent?.confirm
+    // An action the spec says a person approves says so, where the model reads what it does.
+    const about = given && !Array.isArray(given) && needs ? Object.fromEntries(Object.entries(given).map(([k, v]) => [k, needs[k] ? `${v} A person must approve it.` : v])) : given
     return {
       ref: f.ref,
       component: f.mark.name,
@@ -178,7 +182,9 @@ export function createAgent(options: { allow?: Allow; timeout?: number } = {}) {
       const fn = f.mark.controller[step.action] as (...a: unknown[]) => unknown
       call = () => fn(...args)
     }
-    const confirm = target.closest('[data-agent-confirm]')?.getAttribute('data-agent-confirm') || undefined
+    // A person approves it when the element is marked, or when the spec says this action needs one
+    // (a refund, a payment, a delete): calling the controller must not be a way round the button.
+    const confirm = target.closest('[data-agent-confirm]')?.getAttribute('data-agent-confirm') || (step.action !== 'press' && step.action !== 'fill' ? f.mark.agent?.confirm?.[step.action] : undefined) || undefined
     const asked: AgentAction = { ref: f.ref, component: f.mark.name, label: labelOf(f), action: step.action, args, ...(confirm ? { confirm } : {}) }
     if (!(await decide(asked, { signal }))) throw new Error(confirm ? `Needs a person: ${confirm}` : 'Refused')
     if (signal.aborted) throw new Error('Cancelled')

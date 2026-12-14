@@ -20,6 +20,12 @@ export default defineComponent({
   ],
   events: [{ name: 'select', type: '{ value: number; price: number }', option: 'onSelect' }],
   slots: [],
+  // What an AI agent may do with it (the agent bridge, @uispace/core/agent).
+  agent: {
+    actions: {
+      choose: 'Choose the plan at the volume on the slider.',
+    },
+  },
   mount: 'root',
   template: el('section', { 'data-slot': 'pricing-slider', 'data-block': '', ref: 'root' }, [
     el('header', { 'data-slot': 'block-head' }, [el('h2', {}, [text('state.title')]), el('p', {}, [text('state.subtitle')])]),

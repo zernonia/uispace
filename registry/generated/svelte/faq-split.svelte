@@ -26,7 +26,7 @@
   $effect(() => controller.setItems(items))
   $effect(() => controller.setOpen(open))
   onMount(() => {
-    Reflect.set(root, Symbol.for('uispace'), { name: 'faq-split', controller: controller })
+    Reflect.set(root, Symbol.for('uispace'), { name: 'faq-split', controller: controller, agent: {'actions':{'toggle':'Open or close an answer: pass the question id.'}} })
     controller.mount(root)
     return () => {
       unsubscribe()

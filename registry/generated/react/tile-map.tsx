@@ -30,7 +30,7 @@ export function TileMap(props: TileMapProps) {
   useEffect(() => controller.setSelected(props.selected), [controller, props.selected])
   useEffect(() => controller.setMapStyle(props.mapStyle), [controller, props.mapStyle])
   useEffect(() => {
-    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'tile-map', controller: controller })
+    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'tile-map', controller: controller, agent: {'actions':{'select':'Open one place: pass its id.','zoomIn':'Zoom in.','zoomOut':'Zoom out.','north':'Point the map north again.','fitAll':'Fit every place in view.'}} })
     controller.mount(root.current!)
     return () => controller.destroy()
   }, [controller])

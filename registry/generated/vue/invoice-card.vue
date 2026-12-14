@@ -37,7 +37,7 @@ watch(() => props.tax, (value) => controller.setTax(value))
 watch(() => props.currency, (value) => controller.setCurrency(value))
 watch(() => props.link, (value) => controller.setLink(value))
 onMounted(() => {
-  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'invoice-card', controller: controller })
+  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'invoice-card', controller: controller, agent: {'actions':{'pay':'Mark the invoice as paid.'},'confirm':{'pay':'Mark the invoice as paid.'}} })
   controller.mount(root.value!)
 })
 onBeforeUnmount(() => {

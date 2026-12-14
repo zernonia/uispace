@@ -21,7 +21,7 @@ export function Lightbox(props: LightboxProps) {
   })
   useEffect(() => controller.setItems(props.items), [controller, props.items])
   useEffect(() => {
-    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'lightbox', controller: controller })
+    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'lightbox', controller: controller, agent: {'actions':{'open':'Open one item large: pass its id.','close':'Close the lightbox.'}} })
     controller.mount(root.current!, () => flushSync(() => {}))
     return () => controller.destroy()
   }, [controller])

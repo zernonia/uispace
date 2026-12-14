@@ -19,6 +19,14 @@ export default defineComponent({
   ],
   events: [{ name: 'cropChange', type: '{ pixels: CropArea; percent: CropArea; zoom: number; rotation: number }', option: 'onCropChange' }],
   slots: [],
+  // What an AI agent may do with it (the agent bridge, @uispace/core/agent).
+  agent: {
+    actions: {
+      rotate: 'Turn the image a quarter turn; pass degrees in multiples of 90 for more, or -90 to turn back.',
+      reset: 'Go back to the whole image, unturned.',
+      getCrop: 'Read the crop as it is.',
+    },
+  },
   mount: 'root',
   template: el('figure', { 'data-slot': 'photo-cropper', ref: 'root', ':data-moving': "state.moving ? '' : undefined", ':data-round': "state.round ? '' : undefined", ':data-ready': "state.ready ? '' : undefined" }, [
     el('div', { 'data-slot': 'photo-cropper-stage', tabindex: '0', role: 'group', 'aria-roledescription': 'image cropper', 'aria-label': 'Drag to move the image, arrow keys to nudge it, + and − to zoom, R to rotate', '--fw': 'state.frame.w', '--fh': 'state.frame.h' }, [

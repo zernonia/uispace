@@ -36,7 +36,7 @@ export class TourRoot {
     effect(() => this.controller.setSteps(this.steps()))
     afterNextRender(() => {
       const el = host.querySelector<HTMLElement>('[data-slot="tour"]')!
-      Reflect.set(el, Symbol.for('uispace'), { name: 'tour', controller: this.controller })
+      Reflect.set(el, Symbol.for('uispace'), { name: 'tour', controller: this.controller, agent: {'actions':{'start':'Start the tour.','next':'Go to the next stop.','back':'Go back a stop.','finish':'Finish the tour.','close':'Close the tour where it is.'}} })
       this.controller.mount(el)
     })
     inject(DestroyRef).onDestroy(() => {

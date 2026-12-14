@@ -18,6 +18,14 @@ export default defineComponent({
     { name: 'dismiss', type: '{ text: string }', option: 'onDismiss' },
   ],
   slots: [],
+  // What an AI agent may do with it (the agent bridge, @uispace/core/agent).
+  agent: {
+    actions: {
+      act: 'Follow the banner’s link.',
+      dismiss: 'Close the banner.',
+      show: 'Bring a closed banner back.',
+    },
+  },
   mount: 'root',
   template: el('section', { 'data-slot': 'banner-announcement', 'data-block': '', ref: 'root', 'aria-label': 'Announcement', ':data-closing': "state.closing ? '' : undefined", ':data-closed': "state.closed ? '' : undefined" }, [
     when('!state.closed', el('div', { 'data-slot': 'banner-announcement-fold' }, [

@@ -20,7 +20,7 @@ watch(() => props.text, (value) => controller.setText(value))
 watch(() => props.streaming, (value) => controller.setStreaming(value))
 watch(() => props.duration, (value) => controller.setDuration(value))
 onMounted(() => {
-  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'reasoning', controller: controller })
+  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'reasoning', controller: controller, agent: {'actions':{'toggle':'Unfold the thinking, or fold it away.'}} })
   controller.mount(root.value!)
 })
 onBeforeUnmount(() => {

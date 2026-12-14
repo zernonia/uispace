@@ -50,7 +50,7 @@ export class JsonViewer {
     effect(() => this.controller.setLabel(this.label()))
     afterNextRender(() => {
       const el = host.querySelector<HTMLElement>('[data-slot="json-viewer"]')!
-      Reflect.set(el, Symbol.for('uispace'), { name: 'json-viewer', controller: this.controller })
+      Reflect.set(el, Symbol.for('uispace'), { name: 'json-viewer', controller: this.controller, agent: {'actions':{'toggle':'Fold or unfold a node: pass its path.'}} })
       this.controller.mount(el)
     })
     inject(DestroyRef).onDestroy(() => {

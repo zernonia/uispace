@@ -132,7 +132,7 @@ export class DevExplorerElement extends HTMLElement {
     update()
     this.replaceChildren(n0)
     this.#unsubscribe = controller.subscribe(update)
-    Reflect.set(root, Symbol.for('uispace'), { name: 'dev-explorer', controller: controller })
+    Reflect.set(root, Symbol.for('uispace'), { name: 'dev-explorer', controller: controller, agent: {'actions':{'select':'Open a file: pass its id and its path.'}} })
     controller.mount(root)
   }
 

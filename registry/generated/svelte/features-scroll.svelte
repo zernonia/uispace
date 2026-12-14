@@ -23,7 +23,7 @@
   $effect(() => controller.setSubheading(subheading))
   $effect(() => controller.setItems(items))
   onMount(() => {
-    Reflect.set(root, Symbol.for('uispace'), { name: 'features-scroll', controller: controller })
+    Reflect.set(root, Symbol.for('uispace'), { name: 'features-scroll', controller: controller, agent: {'actions':{'show':'Show one step in the sticky panel by its index.'}} })
     controller.mount(root)
     return () => {
       unsubscribe()

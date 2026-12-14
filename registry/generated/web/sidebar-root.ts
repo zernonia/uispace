@@ -71,7 +71,7 @@ export class SidebarRootElement extends HTMLElement {
     this.replaceChildren(n0)
     this.#unsubscribe = controller.subscribe(update)
     // Once the parts inside have connected and drawn themselves.
-    Reflect.set(root, Symbol.for('uispace'), { name: 'sidebar', controller: controller })
+    Reflect.set(root, Symbol.for('uispace'), { name: 'sidebar', controller: controller, agent: {'actions':{'select':'Go to a page: pass the item id.','expand':'Open or close a sub-menu: pass its id.','toggle':'Collapse the sidebar to icons, or expand it.'}} })
     queueMicrotask(() => controller.mount(root))
   }
 

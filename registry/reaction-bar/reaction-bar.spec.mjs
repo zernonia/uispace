@@ -11,6 +11,14 @@ export default defineComponent({
   ],
   events: [{ name: 'react', type: '{ emoji: string; on: boolean }', option: 'onReact' }],
   slots: [],
+  // What an AI agent may do with it (the agent bridge, @uispace/core/agent).
+  agent: {
+    actions: {
+      toggle: 'Add your reaction, or take it back: pass the emoji.',
+      pick: 'Add a new reaction: pass the emoji and its name.',
+      picker: 'Open the emoji picker, or close it.',
+    },
+  },
   mount: 'root',
   template: el('div', { 'data-slot': 'reaction-bar', ref: 'root', role: 'group', 'aria-label': 'Reactions' }, [
     each('r', 'state.pills', 'r.emoji', el('button', { type: 'button', 'data-slot': 'reaction-bar-pill', ':aria-pressed': "r.on ? 'true' : 'false'", ':aria-label': 'r.aria', ':data-bump': "r.bump ? '' : undefined", '@click': 'controller.toggle(r.emoji)' }, [

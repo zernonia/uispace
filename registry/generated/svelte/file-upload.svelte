@@ -25,7 +25,7 @@
   $effect(() => controller.setMaxMb(maxMb))
   $effect(() => controller.setHint(hint))
   onMount(() => {
-    Reflect.set(root, Symbol.for('uispace'), { name: 'file-upload', controller: controller })
+    Reflect.set(root, Symbol.for('uispace'), { name: 'file-upload', controller: controller, agent: {'actions':{'remove':'Remove a file from the list: pass its id.'}} })
     controller.mount(root)
     return () => {
       unsubscribe()

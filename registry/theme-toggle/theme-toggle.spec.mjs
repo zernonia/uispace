@@ -8,6 +8,12 @@ export default defineComponent({
   props: [{ name: 'dark', type: 'boolean', sync: 'setDark', optional: true }],
   events: [{ name: 'change', type: '{ dark: boolean }', option: 'onChange' }],
   slots: [],
+  // What an AI agent may do with it (the agent bridge, @uispace/core/agent).
+  agent: {
+    actions: {
+      toggle: 'Switch between light and dark.',
+    },
+  },
   mount: 'root',
   template: el('button', { type: 'button', 'data-slot': 'theme-toggle', ref: 'root', ':aria-label': 'state.label', ':aria-pressed': "state.dark ? 'true' : 'false'", '@click': 'controller.toggle()' }, [
     el('span', { 'data-slot': 'theme-toggle-icon', 'aria-hidden': 'true' }),

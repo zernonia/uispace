@@ -30,7 +30,7 @@ export function RevenueMix(props: RevenueMixProps) {
   useEffect(() => controller.setViews(props.views), [controller, props.views])
   useEffect(() => controller.setCurrent(props.current), [controller, props.current])
   useEffect(() => {
-    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'revenue-mix', controller: controller })
+    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'revenue-mix', controller: controller, agent: {'actions':{'pick':'Switch the view: pass its id.'}} })
     controller.mount(root.current!)
     return () => controller.destroy()
   }, [controller])

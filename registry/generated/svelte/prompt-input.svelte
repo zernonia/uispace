@@ -37,7 +37,7 @@
   $effect(() => controller.setModels(models))
   $effect(() => controller.setModel(model))
   onMount(() => {
-    Reflect.set(root, Symbol.for('uispace'), { name: 'prompt-input', controller: controller })
+    Reflect.set(root, Symbol.for('uispace'), { name: 'prompt-input', controller: controller, agent: {'actions':{'detach':'Take an attached file off the message: pass its id.','submit':'Send the message as written.'}} })
     controller.mount(root)
     return () => {
       unsubscribe()

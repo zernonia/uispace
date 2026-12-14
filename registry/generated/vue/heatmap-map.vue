@@ -34,7 +34,7 @@ watch(() => props.label, (value) => controller.setLabel(value))
 watch(() => props.format, (value) => controller.setFormat(value))
 watch(() => props.mapStyle, (value) => controller.setMapStyle(value))
 onMounted(() => {
-  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'heatmap-map', controller: controller })
+  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'heatmap-map', controller: controller, agent: {'actions':{'select':'Open one point: pass its id.','zoomIn':'Zoom in.','zoomOut':'Zoom out.','showPoints':'Zoom in to where single points show, around the densest spot.','fitAll':'Fit every point in view.'}} })
   controller.mount(root.value!)
 })
 onBeforeUnmount(() => {

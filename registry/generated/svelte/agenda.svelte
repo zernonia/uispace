@@ -31,7 +31,7 @@
   $effect(() => controller.setTo(to))
   $effect(() => controller.setNow(now))
   onMount(() => {
-    Reflect.set(root, Symbol.for('uispace'), { name: 'agenda', controller: controller })
+    Reflect.set(root, Symbol.for('uispace'), { name: 'agenda', controller: controller, agent: {'actions':{'select':'Lift an event to show its details: pass the event id.'}} })
     controller.mount(root)
     return () => {
       unsubscribe()

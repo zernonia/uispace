@@ -28,7 +28,7 @@ export function MusicDiscover(props: MusicDiscoverProps) {
   createEffect(() => props.subheading, (value) => controller.setSubheading(value))
   createEffect(() => props.albums, (value) => controller.setAlbums(value))
   onSettled(() => {
-    Reflect.set(root, Symbol.for('uispace'), { name: 'music-discover', controller: controller })
+    Reflect.set(root, Symbol.for('uispace'), { name: 'music-discover', controller: controller, agent: {'actions':[]} })
     controller.mount(root)
     return () => {
       unsubscribe()

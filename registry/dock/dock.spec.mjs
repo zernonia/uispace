@@ -8,6 +8,12 @@ export default defineComponent({
   props: [{ name: 'items', type: 'DockItem[]', sync: 'setItems' }],
   events: [{ name: 'select', type: '{ item: DockItem }', option: 'onSelect' }],
   slots: [],
+  // What an AI agent may do with it (the agent bridge, @uispace/core/agent).
+  agent: {
+    actions: {
+      select: 'Choose a dock item: pass its id.',
+    },
+  },
   mount: 'root',
   template: el('nav', { 'data-slot': 'dock', ref: 'root' }, [
     each('item', 'state.items', 'item.id',

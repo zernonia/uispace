@@ -64,7 +64,7 @@ export class CtaCountdown {
     effect(() => this.controller.setLive(this.live()))
     afterNextRender(() => {
       const el = host.querySelector<HTMLElement>('[data-slot="cta-countdown"]')!
-      Reflect.set(el, Symbol.for('uispace'), { name: 'cta-countdown', controller: this.controller })
+      Reflect.set(el, Symbol.for('uispace'), { name: 'cta-countdown', controller: this.controller, agent: {'actions':{'act':'Follow the button.'}} })
       this.controller.mount(el)
     })
     inject(DestroyRef).onDestroy(() => {

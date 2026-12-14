@@ -15,6 +15,13 @@ export default defineComponent({
   ],
   events: [{ name: 'store', type: "{ store: 'apple' | 'google' }", option: 'onStore' }],
   slots: [],
+  // What an AI agent may do with it (the agent bridge, @uispace/core/agent).
+  agent: {
+    actions: {
+      show: 'Show one phone screen by its index.',
+      store: 'Follow a store button: pass "apple" or "google".',
+    },
+  },
   mount: 'root',
   template: el('section', { 'data-slot': 'hero-app', 'data-block': '', ref: 'root', ':data-visible': "state.visible ? '' : undefined" }, [
     el('div', { 'data-slot': 'hero-app-copy' }, [

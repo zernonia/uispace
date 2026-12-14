@@ -90,7 +90,7 @@ export class OnboardingWelcome {
     effect(() => this.controller.setInterests(this.interests()))
     afterNextRender(() => {
       const el = host.querySelector<HTMLElement>('[data-slot="onboarding-welcome"]')!
-      Reflect.set(el, Symbol.for('uispace'), { name: 'onboarding-welcome', controller: this.controller })
+      Reflect.set(el, Symbol.for('uispace'), { name: 'onboarding-welcome', controller: this.controller, agent: {'actions':{'role':'Choose what you do: pass the role id.','interest':'Add or remove an interest: pass its id.','next':'Go to the next step.','back':'Go back a step.','restart':'Start the welcome again.'}} })
       this.controller.mount(el)
     })
     inject(DestroyRef).onDestroy(() => {

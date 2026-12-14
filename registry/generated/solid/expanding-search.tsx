@@ -19,7 +19,7 @@ export function ExpandingSearch(props: ExpandingSearchProps) {
   let root!: HTMLElementTagNameMap['div']
 
   onSettled(() => {
-    Reflect.set(root, Symbol.for('uispace'), { name: 'expanding-search', controller: controller })
+    Reflect.set(root, Symbol.for('uispace'), { name: 'expanding-search', controller: controller, agent: {'actions':{'open':'Open the search field.','close':'Close the search field.','toggle':'Open the search field, or close it.'}} })
     controller.mount(root)
     return () => {
       unsubscribe()

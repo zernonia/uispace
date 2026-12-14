@@ -22,7 +22,7 @@
   $effect(() => controller.setValue(value))
   $effect(() => controller.setPlaceholder(placeholder))
   onMount(() => {
-    Reflect.set(root, Symbol.for('uispace'), { name: 'editable', controller: controller })
+    Reflect.set(root, Symbol.for('uispace'), { name: 'editable', controller: controller, agent: {'actions':{'edit':'Turn the text into a field.','submit':'Save what is in the field.','cancel':'Put the text back as it was.'}} })
     controller.mount(root)
     return () => {
       unsubscribe()

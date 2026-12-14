@@ -52,7 +52,7 @@
   $effect(() => controller.setComments(comments))
   $effect(() => controller.setLink(link))
   onMount(() => {
-    Reflect.set(root, Symbol.for('uispace'), { name: 'social-post', controller: controller })
+    Reflect.set(root, Symbol.for('uispace'), { name: 'social-post', controller: controller, agent: {'actions':{'follow':'Follow the author, or unfollow.'}} })
     controller.mount(root)
     return () => {
       unsubscribe()

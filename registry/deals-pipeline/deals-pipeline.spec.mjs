@@ -20,6 +20,12 @@ export default defineComponent({
     { name: 'filter', type: '{ owner: string }', option: 'onFilter' },
   ],
   slots: [],
+  // What an AI agent may do with it (the agent bridge, @uispace/core/agent).
+  agent: {
+    actions: {
+      filter: 'Show one owner’s deals: pass the owner as on the filter.',
+    },
+  },
   mount: 'root',
   template: section('deals-pipeline', [
     head(),

@@ -22,7 +22,7 @@
   $effect(() => controller.setCommits(commits))
   $effect(() => controller.setBranch(branch))
   onMount(() => {
-    Reflect.set(root, Symbol.for('uispace'), { name: 'commit-list', controller: controller })
+    Reflect.set(root, Symbol.for('uispace'), { name: 'commit-list', controller: controller, agent: {'actions':{'toggle':'Unfold or fold a commit’s body: pass its id.','copy':'Copy a commit’s hash: pass the hash.'}} })
     controller.mount(root)
     return () => {
       unsubscribe()

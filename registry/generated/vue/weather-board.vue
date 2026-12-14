@@ -28,7 +28,7 @@ watch(() => props.cities, (value) => controller.setCities(value))
 watch(() => props.unit, (value) => controller.setUnit(value))
 watch(() => props.city, (value) => controller.setCity(value))
 onMounted(() => {
-  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'weather-board', controller: controller })
+  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'weather-board', controller: controller, agent: {'actions':{'city':'Show a city’s weather: pass its id.'}} })
   controller.mount(root.value!)
 })
 onBeforeUnmount(() => {

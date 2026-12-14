@@ -21,7 +21,7 @@ export function RadialBarChart(props: RadialBarChartProps) {
   useEffect(() => controller.setLabel(props.label), [controller, props.label])
   useEffect(() => controller.setFormat(props.format), [controller, props.format])
   useEffect(() => {
-    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'radial-bar-chart', controller: controller })
+    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'radial-bar-chart', controller: controller, agent: {'actions':{'highlight':'Lift one ring and show its value: pass its label, or null to clear.'}} })
     controller.mount(root.current!)
     return () => controller.destroy()
   }, [controller])

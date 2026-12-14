@@ -21,6 +21,13 @@ export default defineComponent({
     { name: 'complete', type: '{ id: string; done: number; total: number }', option: 'onComplete' },
   ],
   slots: [],
+  // What an AI agent may do with it (the agent bridge, @uispace/core/agent).
+  agent: {
+    actions: {
+      pick: 'Play a lesson: pass its id.',
+      complete: 'Mark the lesson playing as complete.',
+    },
+  },
   mount: 'root',
   template: section('video-course', [
     head(),

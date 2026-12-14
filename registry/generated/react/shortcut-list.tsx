@@ -17,7 +17,7 @@ export function ShortcutList(props: ShortcutListProps) {
   useEffect(() => controller.setGroups(props.groups), [controller, props.groups])
   useEffect(() => controller.setPlaceholder(props.placeholder), [controller, props.placeholder])
   useEffect(() => {
-    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'shortcut-list', controller: controller })
+    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'shortcut-list', controller: controller, agent: {'actions':{'search':'Filter the shortcuts: pass the search text.'}} })
     controller.mount(root.current!)
     return () => controller.destroy()
   }, [controller])

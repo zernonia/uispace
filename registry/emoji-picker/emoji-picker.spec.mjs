@@ -35,6 +35,14 @@ export default defineComponent({
   ],
   events: [{ name: 'pick', type: '{ emoji: string; name: string }', option: 'onPick' }],
   slots: [],
+  // What an AI agent may do with it (the agent bridge, @uispace/core/agent).
+  agent: {
+    actions: {
+      search: 'Filter the emoji: pass the search text.',
+      go: 'Scroll to a category: pass its id.',
+      pick: 'Choose an emoji: pass its id.',
+    },
+  },
   mount: 'root',
   template: ROOT([SEARCH, TABS, GRID([EMPTY(NO_MATCH)]), PREVIEW]),
   // As a primitive: <EmojiPickerRoot> holds the controller; the parts go inside in any order,

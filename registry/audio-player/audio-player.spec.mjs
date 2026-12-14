@@ -13,6 +13,12 @@ export default defineComponent({
   ],
   events: [{ name: 'playChange', type: '{ playing: boolean }', option: 'onPlayChange' }],
   slots: [],
+  // What an AI agent may do with it (the agent bridge, @uispace/core/agent).
+  agent: {
+    actions: {
+      toggle: 'Play or pause.',
+    },
+  },
   mount: 'root',
   template: el('div', { 'data-slot': 'audio-player', ref: 'root', ':data-playing': "state.playing ? '' : undefined" }, [
     el('button', { type: 'button', 'data-slot': 'audio-player-toggle', ':aria-label': "state.playing ? 'Pause' : 'Play'", '@click': 'controller.toggle()' }, [

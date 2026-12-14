@@ -21,6 +21,14 @@ export default defineComponent({
     { name: 'review', type: "{ verdict: 'approved' | 'changes' }", option: 'onReview' },
   ],
   slots: [],
+  // What an AI agent may do with it (the agent bridge, @uispace/core/agent).
+  agent: {
+    actions: {
+      review: 'Give a verdict on the change: pass "approved" or "changes".',
+    },
+    // A person approves these first.
+    confirm: { review: 'Give a verdict on the change.' },
+  },
   mount: 'root',
   template: section('dev-review', [
     head(),

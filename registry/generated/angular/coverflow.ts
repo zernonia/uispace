@@ -41,7 +41,7 @@ export class Coverflow {
     effect(() => this.controller.setItems(this.items()))
     afterNextRender(() => {
       const el = host.querySelector<HTMLElement>('[data-slot="coverflow"]')!
-      Reflect.set(el, Symbol.for('uispace'), { name: 'coverflow', controller: this.controller })
+      Reflect.set(el, Symbol.for('uispace'), { name: 'coverflow', controller: this.controller, agent: {'actions':{'go':'Bring a cover to the front by its index.'}} })
       this.controller.mount(el)
     })
     inject(DestroyRef).onDestroy(() => {

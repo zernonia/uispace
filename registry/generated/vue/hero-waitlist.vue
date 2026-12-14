@@ -27,7 +27,7 @@ watch(() => props.count, (value) => controller.setCount(value))
 watch(() => props.avatars, (value) => controller.setAvatars(value))
 watch(() => props.button, (value) => controller.setButton(value))
 onMounted(() => {
-  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'hero-waitlist', controller: controller })
+  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'hero-waitlist', controller: controller, agent: {'actions':{'reset':'Clear the form to enter another address.'}} })
   controller.mount(root.value!)
 })
 onBeforeUnmount(() => {

@@ -72,7 +72,7 @@ export class HeroTypewriter {
     effect(() => this.controller.setSecondary(this.secondary()))
     afterNextRender(() => {
       const el = host.querySelector<HTMLElement>('[data-slot="hero-typewriter"]')!
-      Reflect.set(el, Symbol.for('uispace'), { name: 'hero-typewriter', controller: this.controller })
+      Reflect.set(el, Symbol.for('uispace'), { name: 'hero-typewriter', controller: this.controller, agent: {'actions':{'action':'Follow a button: pass \'primary\' or \'secondary\'.'}} })
       this.controller.mount(el)
     })
     inject(DestroyRef).onDestroy(() => {

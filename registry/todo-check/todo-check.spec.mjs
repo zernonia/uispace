@@ -8,6 +8,12 @@ export default defineComponent({
   props: [{ name: 'items', type: 'Todo[]', sync: 'setItems' }],
   events: [{ name: 'toggle', type: '{ item: Todo; done: boolean }', option: 'onToggle' }],
   slots: [],
+  // What an AI agent may do with it (the agent bridge, @uispace/core/agent).
+  agent: {
+    actions: {
+      toggle: 'Tick or untick an item: pass its id.',
+    },
+  },
   mount: 'root',
   template: el('div', { 'data-slot': 'todo-check', ref: 'root' }, [
     el('ul', { 'data-slot': 'todo-check-list' }, [

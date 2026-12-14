@@ -25,7 +25,7 @@ watch(() => props.subheading, (value) => controller.setSubheading(value))
 watch(() => props.features, (value) => controller.setFeatures(value))
 watch(() => props.value, (value) => controller.setValue(value))
 onMounted(() => {
-  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'features-limelight', controller: controller })
+  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'features-limelight', controller: controller, agent: {'actions':{'pick':'Show one feature: pass its id.'}} })
   controller.mount(root.value!)
 })
 onBeforeUnmount(() => {

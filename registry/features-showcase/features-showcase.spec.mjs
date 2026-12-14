@@ -18,6 +18,12 @@ export default defineComponent({
   ],
   events: [],
   slots: [],
+  // What an AI agent may do with it (the agent bridge, @uispace/core/agent).
+  agent: {
+    actions: {
+      select: 'Show one feature: pass its id. This stops the rotation.',
+    },
+  },
   mount: 'root',
   template: el('section', { 'data-slot': 'features-showcase', 'data-block': '', ref: 'root', ':data-visible': "state.visible ? '' : undefined", ':data-paused': "state.paused ? '' : undefined", ':data-auto': "state.auto ? '' : undefined", '--duration': 'state.duration' }, [
     el('header', { 'data-slot': 'features-showcase-head' }, [

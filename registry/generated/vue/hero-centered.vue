@@ -25,7 +25,7 @@ watch(() => props.subtitle, (value) => controller.setSubtitle(value))
 watch(() => props.primary, (value) => controller.setPrimary(value))
 watch(() => props.secondary, (value) => controller.setSecondary(value))
 onMounted(() => {
-  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'hero-centered', controller: controller })
+  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'hero-centered', controller: controller, agent: {'actions':{'act':'Follow a button: pass \'primary\' or \'secondary\'.'}} })
   controller.mount(root.value!)
 })
 onBeforeUnmount(() => {

@@ -74,7 +74,7 @@ export class TodoCheckElement extends HTMLElement {
     update()
     this.replaceChildren(n0)
     this.#unsubscribe = controller.subscribe(update)
-    Reflect.set(root, Symbol.for('uispace'), { name: 'todo-check', controller: controller })
+    Reflect.set(root, Symbol.for('uispace'), { name: 'todo-check', controller: controller, agent: {'actions':{'toggle':'Tick or untick an item: pass its id.'}} })
     controller.mount(root)
   }
 

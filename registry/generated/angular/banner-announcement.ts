@@ -65,7 +65,7 @@ export class BannerAnnouncement {
     effect(() => this.controller.setPersistent(this.persistent()))
     afterNextRender(() => {
       const el = host.querySelector<HTMLElement>('[data-slot="banner-announcement"]')!
-      Reflect.set(el, Symbol.for('uispace'), { name: 'banner-announcement', controller: this.controller })
+      Reflect.set(el, Symbol.for('uispace'), { name: 'banner-announcement', controller: this.controller, agent: {'actions':{'act':'Follow the banner’s link.','dismiss':'Close the banner.','show':'Bring a closed banner back.'}} })
       this.controller.mount(el)
     })
     inject(DestroyRef).onDestroy(() => {

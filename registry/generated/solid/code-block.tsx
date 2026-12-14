@@ -26,7 +26,7 @@ export function CodeBlock(props: CodeBlockProps) {
   createEffect(() => props.filename, (value) => controller.setFilename(value))
   createEffect(() => props.highlight, (value) => controller.setHighlight(value))
   onSettled(() => {
-    Reflect.set(root, Symbol.for('uispace'), { name: 'code-block', controller: controller })
+    Reflect.set(root, Symbol.for('uispace'), { name: 'code-block', controller: controller, agent: {'actions':{'toggleExpand':'Unfold a long block, or fold it again.','copy':'Copy the code to the clipboard.'}} })
     controller.mount(root)
     return () => {
       unsubscribe()

@@ -24,7 +24,7 @@ export function OrdersTable(props: OrdersTableProps) {
   useEffect(() => controller.setOrders(props.orders), [controller, props.orders])
   useEffect(() => controller.setCurrency(props.currency), [controller, props.currency])
   useEffect(() => {
-    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'orders-table', controller: controller })
+    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'orders-table', controller: controller, agent: {'actions':{'status':'Show one status: pass it as on the filter.','search':'Filter the orders: pass the search text.'}} })
     controller.mount(root.current!)
     return () => controller.destroy()
   }, [controller])

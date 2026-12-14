@@ -30,7 +30,7 @@
   $effect(() => controller.setFeatures(features))
   $effect(() => controller.setValue(value))
   onMount(() => {
-    Reflect.set(root, Symbol.for('uispace'), { name: 'features-limelight', controller: controller })
+    Reflect.set(root, Symbol.for('uispace'), { name: 'features-limelight', controller: controller, agent: {'actions':{'pick':'Show one feature: pass its id.'}} })
     controller.mount(root)
     return () => {
       unsubscribe()

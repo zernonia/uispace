@@ -37,7 +37,7 @@
   $effect(() => controller.setDiscount(discount))
   $effect(() => controller.setCurrency(currency))
   onMount(() => {
-    Reflect.set(root, Symbol.for('uispace'), { name: 'pricing-dial', controller: controller })
+    Reflect.set(root, Symbol.for('uispace'), { name: 'pricing-dial', controller: controller, agent: {'actions':{'billing':'Switch billing: pass [\'monthly\'] or [\'yearly\'].'}} })
     controller.mount(root)
     return () => {
       unsubscribe()

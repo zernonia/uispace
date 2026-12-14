@@ -18,6 +18,13 @@ export default defineComponent({
   ],
   events: [],
   slots: [],
+  // What an AI agent may do with it (the agent bridge, @uispace/core/agent).
+  agent: {
+    actions: {
+      status: 'Show one status: pass it as on the filter.',
+      search: 'Filter the orders: pass the search text.',
+    },
+  },
   mount: 'root',
   template: section('orders-table', [
     head(),

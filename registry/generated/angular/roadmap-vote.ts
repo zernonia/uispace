@@ -64,7 +64,7 @@ export class RoadmapVote {
     effect(() => this.controller.setStage(this.stage()))
     afterNextRender(() => {
       const el = host.querySelector<HTMLElement>('[data-slot="roadmap-vote"]')!
-      Reflect.set(el, Symbol.for('uispace'), { name: 'roadmap-vote', controller: this.controller })
+      Reflect.set(el, Symbol.for('uispace'), { name: 'roadmap-vote', controller: this.controller, agent: {'actions':{'save':'Save the vote in its current order.'}} })
       this.controller.mount(el)
     })
     inject(DestroyRef).onDestroy(() => {

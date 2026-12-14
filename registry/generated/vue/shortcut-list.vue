@@ -17,7 +17,7 @@ const root = useTemplateRef<HTMLElement>('root')
 watch(() => props.groups, (value) => controller.setGroups(value))
 watch(() => props.placeholder, (value) => controller.setPlaceholder(value))
 onMounted(() => {
-  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'shortcut-list', controller: controller })
+  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'shortcut-list', controller: controller, agent: {'actions':{'search':'Filter the shortcuts: pass the search text.'}} })
   controller.mount(root.value!)
 })
 onBeforeUnmount(() => {

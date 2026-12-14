@@ -31,7 +31,7 @@ watch(() => props.label, (value) => controller.setLabel(value))
 watch(() => props.format, (value) => controller.setFormat(value))
 watch(() => props.mapStyle, (value) => controller.setMapStyle(value))
 onMounted(() => {
-  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'cluster-map', controller: controller })
+  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'cluster-map', controller: controller, agent: {'actions':{'select':'Open one place: pass its id.','zoomIn':'Zoom in.','zoomOut':'Zoom out.','fitAll':'Fit every place in view.'}} })
   controller.mount(root.value!)
 })
 onBeforeUnmount(() => {

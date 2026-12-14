@@ -33,7 +33,7 @@ export function SettingsDeveloper(props: SettingsDeveloperProps) {
   useEffect(() => controller.setEndpoint(props.endpoint), [controller, props.endpoint])
   useEffect(() => controller.setPlan(props.plan), [controller, props.plan])
   useEffect(() => {
-    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'settings-developer', controller: controller })
+    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'settings-developer', controller: controller, agent: {'actions':[]} })
     controller.mount(root.current!)
     return () => controller.destroy()
   }, [controller])

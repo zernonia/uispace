@@ -31,7 +31,7 @@ export function KanbanBoard(props: KanbanBoardProps) {
   createEffect(() => props.columns, (value) => controller.setColumns(value))
   createEffect(() => props.people, (value) => controller.setPeople(value))
   onSettled(() => {
-    Reflect.set(root, Symbol.for('uispace'), { name: 'kanban-board', controller: controller })
+    Reflect.set(root, Symbol.for('uispace'), { name: 'kanban-board', controller: controller, agent: {'actions':{'move':'Move a card: pass the card id, the column it is in and the column it goes to.'}} })
     controller.mount(root)
     return () => {
       unsubscribe()

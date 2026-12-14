@@ -27,7 +27,7 @@ export function SidebarRoot(props: SidebarRootProps) {
   useEffect(() => controller.setValue(props.value), [controller, props.value])
   useEffect(() => controller.setCollapsed(props.collapsed), [controller, props.collapsed])
   useEffect(() => {
-    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'sidebar', controller: controller })
+    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'sidebar', controller: controller, agent: {'actions':{'select':'Go to a page: pass the item id.','expand':'Open or close a sub-menu: pass its id.','toggle':'Collapse the sidebar to icons, or expand it.'}} })
     controller.mount(root.current!)
     return () => controller.destroy()
   }, [controller])

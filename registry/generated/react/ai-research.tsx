@@ -35,7 +35,7 @@ export function AiResearch(props: AiResearchProps) {
   useEffect(() => controller.setPlaceholder(props.placeholder), [controller, props.placeholder])
   useEffect(() => controller.setModels(props.models), [controller, props.models])
   useEffect(() => {
-    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'ai-research', controller: controller })
+    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'ai-research', controller: controller, agent: {'actions':{'ask':'Ask a research question: pass the text. The reasoning streams, then the answer and its sources.'}} })
     controller.mount(root.current!)
     return () => controller.destroy()
   }, [controller])

@@ -141,7 +141,7 @@ export class ProductDetail {
     effect(() => this.controller.setReviews(this.reviews()))
     afterNextRender(() => {
       const el = host.querySelector<HTMLElement>('[data-slot="product-detail"]')!
-      Reflect.set(el, Symbol.for('uispace'), { name: 'product-detail', controller: this.controller })
+      Reflect.set(el, Symbol.for('uispace'), { name: 'product-detail', controller: this.controller, agent: {'actions':{'shot':'Show one picture by its index.','color':'Choose a colour by its index.','size':'Choose a size: pass it as on the chip.','qty':'Change the quantity: pass 1 to add one, -1 to take one off.','detail':'Open or close a details section: pass its id.','add':'Add to the bag as chosen. A size must be chosen first.'}} })
       this.controller.mount(el)
     })
     inject(DestroyRef).onDestroy(() => {

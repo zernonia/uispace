@@ -21,7 +21,7 @@ export function ContextMenu(props: ContextMenuProps) {
   })
   useEffect(() => controller.setItems(props.items), [controller, props.items])
   useEffect(() => {
-    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'context-menu', controller: controller })
+    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'context-menu', controller: controller, agent: {'actions':{'select':'Choose a menu item: pass its id.','close':'Close the menu.'}} })
     controller.mount(root.current!)
     return () => controller.destroy()
   }, [controller])

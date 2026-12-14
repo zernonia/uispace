@@ -13,6 +13,12 @@ export default defineComponent({
   ],
   events: [],
   slots: [],
+  // What an AI agent may do with it (the agent bridge, @uispace/core/agent).
+  agent: {
+    actions: {
+      toggle: 'Fold or unfold a node: pass its path.',
+    },
+  },
   mount: 'root',
   template: el('div', { 'data-slot': 'json-viewer', ref: 'root', role: 'tree', 'aria-label': 'JSON' }, [
     each('r', 'state.rows', 'r.id', el('div', { 'data-slot': 'json-viewer-row', ':role': "r.close ? 'none' : 'treeitem'", ':aria-expanded': "r.branch ? (r.open ? 'true' : 'false') : undefined", '--depth': 'r.depth', '--i': 'r.i' }, [

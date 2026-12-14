@@ -31,7 +31,7 @@ watch(() => props.secondary, (value) => controller.setSecondary(value))
 watch(() => props.note, (value) => controller.setNote(value))
 watch(() => props.app, (value) => controller.setApp(value))
 onMounted(() => {
-  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'hero-product', controller: controller })
+  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'hero-product', controller: controller, agent: {'actions':{'act':'Follow a button: pass \'primary\' or \'secondary\'.'}} })
   controller.mount(root.value!)
 })
 onBeforeUnmount(() => {

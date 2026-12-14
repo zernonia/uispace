@@ -175,7 +175,7 @@ export class DashboardRevenueElement extends HTMLElement {
     update()
     this.replaceChildren(n0)
     this.#unsubscribe = controller.subscribe(update)
-    Reflect.set(root, Symbol.for('uispace'), { name: 'dashboard-revenue', controller: controller })
+    Reflect.set(root, Symbol.for('uispace'), { name: 'dashboard-revenue', controller: controller, agent: {'actions':{'select':'Switch the time range: pass its id.'}} })
     controller.mount(root)
   }
 

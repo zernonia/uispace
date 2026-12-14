@@ -8,6 +8,13 @@ export default defineComponent({
   props: [{ name: 'duration', type: 'number', sync: 'setDuration' }],
   events: [{ name: 'complete', type: '{ duration: number }', option: 'onComplete' }],
   slots: [],
+  // What an AI agent may do with it (the agent bridge, @uispace/core/agent).
+  agent: {
+    actions: {
+      toggle: 'Start the countdown, or pause it.',
+      reset: 'Put the countdown back to the start.',
+    },
+  },
   mount: 'root',
   template: el('div', { 'data-slot': 'timer', ref: 'root', ':data-running': "state.running ? '' : undefined", ':data-done': "state.done ? '' : undefined", '--timer-progress': 'state.progress' }, [
     el('div', { 'data-slot': 'timer-face', role: 'timer', ':aria-label': 'state.label' }, [

@@ -24,6 +24,12 @@ export default defineComponent({
     { name: 'action', type: "{ action: 'primary' | 'secondary' }", option: 'onAction' },
   ],
   slots: [],
+  // What an AI agent may do with it (the agent bridge, @uispace/core/agent).
+  agent: {
+    actions: {
+      action: 'Follow a button: pass "primary" or "secondary".',
+    },
+  },
   mount: 'root',
   template: section('hero-typewriter', [
     el('p', { 'data-slot': 'hero-typewriter-badge' }, [use(ScrambleText, { ':text': 'state.badge' })]),

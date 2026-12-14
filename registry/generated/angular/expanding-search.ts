@@ -32,7 +32,7 @@ export class ExpandingSearch {
 
     afterNextRender(() => {
       const el = host.querySelector<HTMLElement>('[data-slot="expanding-search"]')!
-      Reflect.set(el, Symbol.for('uispace'), { name: 'expanding-search', controller: this.controller })
+      Reflect.set(el, Symbol.for('uispace'), { name: 'expanding-search', controller: this.controller, agent: {'actions':{'open':'Open the search field.','close':'Close the search field.','toggle':'Open the search field, or close it.'}} })
       this.controller.mount(el)
     })
     inject(DestroyRef).onDestroy(() => {

@@ -24,7 +24,7 @@ watch(() => props.name, (value) => controller.setName(value))
 watch(() => props.created, (value) => controller.setCreated(value))
 watch(() => props.keyPrefix, (value) => controller.setKeyPrefix(value))
 onMounted(() => {
-  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'api-key', controller: controller })
+  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'api-key', controller: controller, agent: {'actions':{'reveal':'Show or mask the key.','copy':'Copy the key to the clipboard.','rotate':'Replace the API key with a new one. The old key stops being shown.'},'confirm':{'rotate':'Replace the API key with a new one.'}} })
   controller.mount(root.value!)
 })
 onBeforeUnmount(() => {

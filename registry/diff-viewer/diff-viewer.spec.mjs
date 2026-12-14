@@ -15,6 +15,12 @@ export default defineComponent({
   ],
   events: [],
   slots: [],
+  // What an AI agent may do with it (the agent bridge, @uispace/core/agent).
+  agent: {
+    actions: {
+      unfold: 'Open a folded run of unchanged lines: pass its index.',
+    },
+  },
   mount: 'root',
   template: el('section', { 'data-slot': 'diff-viewer', ref: 'root', ':data-mode': "state.split ? 'split' : 'unified'" }, [
     el('header', { 'data-slot': 'diff-viewer-head' }, [

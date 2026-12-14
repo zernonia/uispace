@@ -16,6 +16,12 @@ export default defineComponent({
   ],
   events: [{ name: 'play', type: '{ id: string; playing: boolean }', option: 'onPlay' }],
   slots: [],
+  // What an AI agent may do with it (the agent bridge, @uispace/core/agent).
+  agent: {
+    actions: {
+      toggle: 'Play or pause an episode: pass its id.',
+    },
+  },
   mount: 'root',
   template: el('section', { 'data-slot': 'podcast-episodes', 'data-block': '', ref: 'root', ':data-visible': "state.visible ? '' : undefined" }, [
     el('header', { 'data-slot': 'podcast-episodes-head' }, [el('p', { 'data-slot': 'block-eyebrow' }, [text('state.show')]), el('h2', {}, [text('state.heading')])]),

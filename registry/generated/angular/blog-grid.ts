@@ -65,7 +65,7 @@ export class BlogGrid {
     effect(() => this.controller.setAll(this.all()))
     afterNextRender(() => {
       const el = host.querySelector<HTMLElement>('[data-slot="blog-grid"]')!
-      Reflect.set(el, Symbol.for('uispace'), { name: 'blog-grid', controller: this.controller })
+      Reflect.set(el, Symbol.for('uispace'), { name: 'blog-grid', controller: this.controller, agent: {'actions':{'filter':'Show one category: pass its name as on the chip.','open':'Open a post: pass its id.'}} })
       this.controller.mount(el)
     })
     inject(DestroyRef).onDestroy(() => {

@@ -15,6 +15,13 @@ export default defineComponent({
   ],
   events: [{ name: 'send', type: '{ topic: string; name: string; email: string; message: string }', option: 'onSend' }],
   slots: [],
+  // What an AI agent may do with it (the agent bridge, @uispace/core/agent).
+  agent: {
+    actions: {
+      topic: 'Choose a topic chip: pass its text.',
+      again: 'Clear the form to send another message.',
+    },
+  },
   mount: 'root',
   template: el('section', { 'data-slot': 'contact-split', 'data-block': '', ref: 'root', ':data-visible': "state.visible ? '' : undefined" }, [
     el('div', { 'data-slot': 'contact-split-card' }, [

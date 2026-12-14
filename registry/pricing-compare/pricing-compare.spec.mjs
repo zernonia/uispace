@@ -13,6 +13,12 @@ export default defineComponent({
   ],
   events: [],
   slots: [],
+  // What an AI agent may do with it (the agent bridge, @uispace/core/agent).
+  agent: {
+    actions: {
+      point: 'Light one plan’s column by its index; -1 clears it.',
+    },
+  },
   mount: 'root',
   template: el('section', { 'data-slot': 'pricing-compare', 'data-block': '', ref: 'root'}, [
     el('header', { 'data-slot': 'block-head' }, [el('h2', {}, [text('state.title')])]),

@@ -17,6 +17,12 @@ export default defineComponent({
     { name: 'filter', type: '{ stars: number | null }', option: 'onFilter' },
   ],
   slots: [],
+  // What an AI agent may do with it (the agent bridge, @uispace/core/agent).
+  agent: {
+    actions: {
+      filter: 'Show only reviews with this many stars (1 to 5); null shows every review.',
+    },
+  },
   mount: 'root',
   template: section('product-reviews', [
     head(),

@@ -24,7 +24,7 @@ export function CookieConsent(props: CookieConsentProps) {
   useEffect(() => controller.setText(props.text), [controller, props.text])
   useEffect(() => controller.setKinds(props.kinds), [controller, props.kinds])
   useEffect(() => {
-    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'cookie-consent', controller: controller })
+    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'cookie-consent', controller: controller, agent: {'actions':{'customize':'Open the choices per kind of cookie.','flip':'Switch one kind of cookie on or off: pass its id.','acceptAll':'Accept every cookie.','rejectAll':'Reject every optional cookie.','save':'Save the choices as they are.','reopen':'Show the notice again.'}} })
     controller.mount(root.current!)
     return () => controller.destroy()
   }, [controller])

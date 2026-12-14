@@ -68,7 +68,7 @@ export class AppLauncher {
     effect(() => this.controller.setActions(this.actions()))
     afterNextRender(() => {
       const el = host.querySelector<HTMLElement>('[data-slot="app-launcher"]')!
-      Reflect.set(el, Symbol.for('uispace'), { name: 'app-launcher', controller: this.controller })
+      Reflect.set(el, Symbol.for('uispace'), { name: 'app-launcher', controller: this.controller, agent: {'actions':{'open':'Open an app window: pass the app id.','close':'Close the open window.','action':'Run a quick action from the radial menu: pass its label.'}} })
       this.controller.mount(el)
     })
     inject(DestroyRef).onDestroy(() => {

@@ -32,7 +32,7 @@ export function GeojsonMap(props: GeojsonMapProps) {
   useEffect(() => controller.setSelected(props.selected), [controller, props.selected])
   useEffect(() => controller.setMapStyle(props.mapStyle), [controller, props.mapStyle])
   useEffect(() => {
-    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'geojson-map', controller: controller })
+    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'geojson-map', controller: controller, agent: {'actions':{'select':'Open one feature: pass its id.','toggle':'Hide or show one kind of feature: pass the kind as in the legend.','zoomIn':'Zoom in.','zoomOut':'Zoom out.','fitAll':'Fit every feature in view.'}} })
     controller.mount(root.current!)
     return () => controller.destroy()
   }, [controller])

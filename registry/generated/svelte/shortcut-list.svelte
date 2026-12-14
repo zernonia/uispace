@@ -20,7 +20,7 @@
   $effect(() => controller.setGroups(groups))
   $effect(() => controller.setPlaceholder(placeholder))
   onMount(() => {
-    Reflect.set(root, Symbol.for('uispace'), { name: 'shortcut-list', controller: controller })
+    Reflect.set(root, Symbol.for('uispace'), { name: 'shortcut-list', controller: controller, agent: {'actions':{'search':'Filter the shortcuts: pass the search text.'}} })
     controller.mount(root)
     return () => {
       unsubscribe()

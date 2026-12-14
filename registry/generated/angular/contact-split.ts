@@ -91,7 +91,7 @@ export class ContactSplit {
     effect(() => this.controller.setCity(this.city()))
     afterNextRender(() => {
       const el = host.querySelector<HTMLElement>('[data-slot="contact-split"]')!
-      Reflect.set(el, Symbol.for('uispace'), { name: 'contact-split', controller: this.controller })
+      Reflect.set(el, Symbol.for('uispace'), { name: 'contact-split', controller: this.controller, agent: {'actions':{'topic':'Choose a topic chip: pass its text.','again':'Clear the form to send another message.'}} })
       this.controller.mount(el)
     })
     inject(DestroyRef).onDestroy(() => {

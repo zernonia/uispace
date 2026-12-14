@@ -22,6 +22,8 @@ export default defineComponent({
     { name: 'rotate', type: '{ value: string }', option: 'onRotate' },
   ],
   slots: [],
+  // What an AI agent may do with it (the agent bridge, @uispace/core/agent).
+  agent: { actions: [] },
   mount: 'root',
   template: section('settings-developer', [
     head(),

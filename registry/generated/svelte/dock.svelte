@@ -19,7 +19,7 @@
 
   $effect(() => controller.setItems(items))
   onMount(() => {
-    Reflect.set(root, Symbol.for('uispace'), { name: 'dock', controller: controller })
+    Reflect.set(root, Symbol.for('uispace'), { name: 'dock', controller: controller, agent: {'actions':{'select':'Choose a dock item: pass its id.'}} })
     controller.mount(root)
     return () => {
       unsubscribe()

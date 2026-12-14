@@ -237,7 +237,7 @@ export class ClusterMapElement extends HTMLElement {
     update()
     this.replaceChildren(n0)
     this.#unsubscribe = controller.subscribe(update)
-    Reflect.set(root, Symbol.for('uispace'), { name: 'cluster-map', controller: controller })
+    Reflect.set(root, Symbol.for('uispace'), { name: 'cluster-map', controller: controller, agent: {'actions':{'select':'Open one place: pass its id.','zoomIn':'Zoom in.','zoomOut':'Zoom out.','fitAll':'Fit every place in view.'}} })
     controller.mount(root)
   }
 

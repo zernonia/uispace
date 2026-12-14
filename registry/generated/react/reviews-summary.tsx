@@ -22,7 +22,7 @@ export function ReviewsSummary(props: ReviewsSummaryProps) {
   useEffect(() => controller.setHeading(props.heading), [controller, props.heading])
   useEffect(() => controller.setReviews(props.reviews), [controller, props.reviews])
   useEffect(() => {
-    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'reviews-summary', controller: controller })
+    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'reviews-summary', controller: controller, agent: {'actions':{'filter':'Show only reviews with this many stars (1 to 5). The same number again shows every review.','helpful':'Mark a review helpful: pass its id.'}} })
     controller.mount(root.current!)
     return () => controller.destroy()
   }, [controller])

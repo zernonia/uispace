@@ -100,7 +100,7 @@ export class TicketCheckout {
     effect(() => this.controller.setSeat(this.seat()))
     afterNextRender(() => {
       const el = host.querySelector<HTMLElement>('[data-slot="ticket-checkout"]')!
-      Reflect.set(el, Symbol.for('uispace'), { name: 'ticket-checkout', controller: this.controller })
+      Reflect.set(el, Symbol.for('uispace'), { name: 'ticket-checkout', controller: this.controller, agent: {'actions':{'pay':'Pay for the ticket with the card details in the form.'},'confirm':{'pay':'Pay for the ticket with the card details in the form.'}} })
       this.controller.mount(el)
     })
     inject(DestroyRef).onDestroy(() => {

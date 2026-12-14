@@ -16,6 +16,12 @@ export default defineComponent({
   ],
   events: [],
   slots: [],
+  // What an AI agent may do with it (the agent bridge, @uispace/core/agent).
+  agent: {
+    actions: {
+      highlight: 'Lift one ring and show its value: pass its label, or null to clear.',
+    },
+  },
   mount: 'root',
   template: el('figure', { 'data-slot': 'radial-bar-chart', ref: 'root' }, [
     el('div', { 'data-slot': 'radial-bar-chart-plot', role: 'img', ':aria-label': 'state.summary' }, [

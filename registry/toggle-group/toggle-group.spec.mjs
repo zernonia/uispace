@@ -12,6 +12,12 @@ export default defineComponent({
   ],
   events: [{ name: 'valueChange', type: '{ value: string[] }', option: 'onValueChange' }],
   slots: [],
+  // What an AI agent may do with it (the agent bridge, @uispace/core/agent).
+  agent: {
+    actions: {
+      toggle: 'Switch an option on or off: pass its value.',
+    },
+  },
   mount: 'root',
   template: el('div', { role: 'group', 'data-slot': 'toggle-group', 'data-us': '', ref: 'root', ':data-multiple': "state.multiple ? '' : undefined" }, [
     el('span', { 'data-slot': 'toggle-group-pill', 'aria-hidden': 'true' }),

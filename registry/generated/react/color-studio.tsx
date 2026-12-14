@@ -28,7 +28,7 @@ export function ColorStudio(props: ColorStudioProps) {
   useEffect(() => controller.setColors(props.colors), [controller, props.colors])
   useEffect(() => controller.setMax(props.max), [controller, props.max])
   useEffect(() => {
-    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'color-studio', controller: controller })
+    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'color-studio', controller: controller, agent: {'actions':{'pick':'Set the colour: pass a hex like #3b82f6.','add':'Add the current colour to the palette.'}} })
     controller.mount(root.current!)
     return () => controller.destroy()
   }, [controller])

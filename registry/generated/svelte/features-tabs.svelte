@@ -26,7 +26,7 @@
   $effect(() => controller.setItems(items))
   $effect(() => controller.setInterval(interval))
   onMount(() => {
-    Reflect.set(root, Symbol.for('uispace'), { name: 'features-tabs', controller: controller })
+    Reflect.set(root, Symbol.for('uispace'), { name: 'features-tabs', controller: controller, agent: {'actions':{'select':'Show one tab: pass its id. This stops the rotation.'}} })
     controller.mount(root)
     return () => {
       unsubscribe()

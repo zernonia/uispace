@@ -95,7 +95,7 @@ export class DashboardOrders {
     effect(() => this.controller.setCurrency(this.currency()))
     afterNextRender(() => {
       const el = host.querySelector<HTMLElement>('[data-slot="dashboard-orders"]')!
-      Reflect.set(el, Symbol.for('uispace'), { name: 'dashboard-orders', controller: this.controller })
+      Reflect.set(el, Symbol.for('uispace'), { name: 'dashboard-orders', controller: this.controller, agent: {'actions':{'status':'Show one status: pass \'paid\', \'pending\', \'refunded\' or \'failed\'; \'\' shows all.','sort':'Sort by \'date\' or \'total\'; the same again reverses.','toggle':'Open or close an order’s lines: pass the order id.','refund':'Refund an order: pass the order id.'},'confirm':{'refund':'Refund an order.'}} })
       this.controller.mount(el)
     })
     inject(DestroyRef).onDestroy(() => {

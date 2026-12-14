@@ -26,7 +26,7 @@ watch(() => props.subheading, (value) => controller.setSubheading(value))
 watch(() => props.items, (value) => controller.setItems(value))
 watch(() => props.groups, (value) => controller.setGroups(value))
 onMounted(() => {
-  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'notification-center', controller: controller })
+  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'notification-center', controller: controller, agent: {'actions':{'tab':'Switch between all and unread: pass the tab id.','open':'Open a notification, which marks it read: pass its id.','dismiss':'Remove a notification: pass its id.'}} })
   controller.mount(root.value!)
 })
 onBeforeUnmount(() => {

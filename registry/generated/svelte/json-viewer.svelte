@@ -23,7 +23,7 @@
   $effect(() => controller.setExpand(expand))
   $effect(() => controller.setLabel(label))
   onMount(() => {
-    Reflect.set(root, Symbol.for('uispace'), { name: 'json-viewer', controller: controller })
+    Reflect.set(root, Symbol.for('uispace'), { name: 'json-viewer', controller: controller, agent: {'actions':{'toggle':'Fold or unfold a node: pass its path.'}} })
     controller.mount(root)
     return () => {
       unsubscribe()

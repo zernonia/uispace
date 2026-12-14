@@ -38,7 +38,7 @@ export function DevIncident(props: DevIncidentProps) {
   useEffect(() => controller.setResponders(props.responders), [controller, props.responders])
   useEffect(() => controller.setUpdates(props.updates), [controller, props.updates])
   useEffect(() => {
-    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'dev-incident', controller: controller })
+    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'dev-incident', controller: controller, agent: {'actions':{'next':'Post the next update, moving the incident on a stage.'}} })
     controller.mount(root.current!)
     return () => controller.destroy()
   }, [controller])

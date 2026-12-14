@@ -17,6 +17,16 @@ export default defineComponent({
   ],
   events: [{ name: 'change', type: '{ strokes: SketchStroke[] }', option: 'onChange' }],
   slots: [],
+  // What an AI agent may do with it (the agent bridge, @uispace/core/agent).
+  agent: {
+    actions: {
+      undo: 'Take back the last stroke.',
+      redo: 'Put back a stroke that was taken back.',
+      clear: 'Clear the sketch.',
+      toPng: 'Read the sketch as a PNG data URL.',
+      download: 'Download the sketch as a PNG.',
+    },
+  },
   mount: 'root',
   template: el('figure', { 'data-slot': 'sketch-canvas', ref: 'root', ':data-tool': 'state.tool' }, [
     el('div', { 'data-slot': 'sketch-canvas-toolbar', role: 'toolbar', 'aria-label': 'Drawing tools' }, [

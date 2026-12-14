@@ -15,6 +15,12 @@ export default defineComponent({
   ],
   events: [{ name: 'search', type: '{ query: string }', option: 'onSearch' }],
   slots: [],
+  // What an AI agent may do with it (the agent bridge, @uispace/core/agent).
+  agent: {
+    actions: {
+      pick: 'Search for something: pass the query.',
+    },
+  },
   mount: 'root',
   template: el('section', { 'data-slot': 'hero-search', 'data-block': '', ref: 'root', ':data-visible': "state.visible ? '' : undefined" }, [
     el('h1', {}, [text('state.heading')]),

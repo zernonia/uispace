@@ -24,7 +24,7 @@ export function ToggleGroup(props: ToggleGroupProps) {
   useEffect(() => controller.setValue(props.value), [controller, props.value])
   useEffect(() => controller.setMultiple(props.multiple), [controller, props.multiple])
   useEffect(() => {
-    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'toggle-group', controller: controller })
+    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'toggle-group', controller: controller, agent: {'actions':{'toggle':'Switch an option on or off: pass its value.'}} })
     controller.mount(root.current!)
     return () => controller.destroy()
   }, [controller])

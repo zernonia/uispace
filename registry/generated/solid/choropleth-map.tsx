@@ -39,7 +39,7 @@ export function ChoroplethMap(props: ChoroplethMapProps) {
   createEffect(() => props.format, (value) => controller.setFormat(value))
   createEffect(() => props.tint, (value) => controller.setTint(value))
   onSettled(() => {
-    Reflect.set(root, Symbol.for('uispace'), { name: 'choropleth-map', controller: controller })
+    Reflect.set(root, Symbol.for('uispace'), { name: 'choropleth-map', controller: controller, agent: {'actions':{'zoom':'Zoom in on a region by its index; -1 zooms back out.','reset':'Zoom back out to the whole map.','highlight':'Show one region’s value by its index; -1 clears it.'}} })
     controller.mount(root)
     return () => {
       unsubscribe()

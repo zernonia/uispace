@@ -60,7 +60,7 @@ export class WeatherBoard {
     effect(() => this.controller.setCity(this.city()))
     afterNextRender(() => {
       const el = host.querySelector<HTMLElement>('[data-slot="weather-board"]')!
-      Reflect.set(el, Symbol.for('uispace'), { name: 'weather-board', controller: this.controller })
+      Reflect.set(el, Symbol.for('uispace'), { name: 'weather-board', controller: this.controller, agent: {'actions':{'city':'Show a city’s weather: pass its id.'}} })
       this.controller.mount(el)
     })
     inject(DestroyRef).onDestroy(() => {

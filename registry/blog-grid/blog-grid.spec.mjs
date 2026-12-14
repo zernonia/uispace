@@ -15,6 +15,13 @@ export default defineComponent({
   ],
   events: [{ name: 'open', type: '{ id: string }', option: 'onOpen' }],
   slots: [],
+  // What an AI agent may do with it (the agent bridge, @uispace/core/agent).
+  agent: {
+    actions: {
+      filter: 'Show one category: pass its name as on the chip.',
+      open: 'Open a post: pass its id.',
+    },
+  },
   mount: 'root',
   template: el('section', { 'data-slot': 'blog-grid', 'data-block': '', ref: 'root', ':data-visible': "state.visible ? '' : undefined" }, [
     el('header', { 'data-slot': 'block-head' }, [el('h2', {}, [text('state.title')]), el('p', {}, [text('state.subtitle')])]),

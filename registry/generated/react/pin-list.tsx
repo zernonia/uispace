@@ -20,7 +20,7 @@ export function PinList(props: PinListProps) {
   })
   useEffect(() => controller.setItems(props.items), [controller, props.items])
   useEffect(() => {
-    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'pin-list', controller: controller })
+    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'pin-list', controller: controller, agent: {'actions':{'toggle':'Pin or unpin an item: pass its id.'}} })
     controller.mount(root.current!)
     return () => controller.destroy()
   }, [controller])

@@ -26,7 +26,7 @@
   $effect(() => controller.setValueLabel(valueLabel))
   $effect(() => controller.setFormat(format))
   onMount(() => {
-    Reflect.set(root, Symbol.for('uispace'), { name: 'bar-list', controller: controller })
+    Reflect.set(root, Symbol.for('uispace'), { name: 'bar-list', controller: controller, agent: {'actions':{'showAll':'Show the rows that are folded away.'}} })
     controller.mount(root)
     return () => {
       unsubscribe()

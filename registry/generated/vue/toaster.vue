@@ -15,7 +15,7 @@ const root = useTemplateRef<HTMLElement>('root')
 
 watch(() => props.store, (value) => controller.setStore(value))
 onMounted(() => {
-  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'toaster', controller: controller })
+  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'toaster', controller: controller, agent: {'actions':{'dismiss':'Dismiss a toast: pass its id.'}} })
   controller.mount(root.value!)
 })
 onBeforeUnmount(() => {

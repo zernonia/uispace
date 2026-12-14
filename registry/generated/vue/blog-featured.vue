@@ -21,7 +21,7 @@ watch(() => props.heading, (value) => controller.setHeading(value))
 watch(() => props.subheading, (value) => controller.setSubheading(value))
 watch(() => props.posts, (value) => controller.setPosts(value))
 onMounted(() => {
-  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'blog-featured', controller: controller })
+  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'blog-featured', controller: controller, agent: {'actions':{'feature':'Bring a side post to the front: pass its id.','open':'Open a post: pass its id.'}} })
   controller.mount(root.value!)
 })
 onBeforeUnmount(() => {

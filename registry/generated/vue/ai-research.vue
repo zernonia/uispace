@@ -32,7 +32,7 @@ watch(() => props.sources, (value) => controller.setSources(value))
 watch(() => props.placeholder, (value) => controller.setPlaceholder(value))
 watch(() => props.models, (value) => controller.setModels(value))
 onMounted(() => {
-  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'ai-research', controller: controller })
+  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'ai-research', controller: controller, agent: {'actions':{'ask':'Ask a research question: pass the text. The reasoning streams, then the answer and its sources.'}} })
   controller.mount(root.value!)
 })
 onBeforeUnmount(() => {

@@ -20,6 +20,12 @@ export default defineComponent({
     { name: 'run', type: '{ runs: number }', option: 'onRun' },
   ],
   slots: [],
+  // What an AI agent may do with it (the agent bridge, @uispace/core/agent).
+  agent: {
+    actions: {
+      run: 'Run the code and play its output into the terminal.',
+    },
+  },
   mount: 'root',
   template: section('dev-playground', [
     head(),

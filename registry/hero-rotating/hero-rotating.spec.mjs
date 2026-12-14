@@ -18,6 +18,12 @@ export default defineComponent({
   ],
   events: [{ name: 'action', type: "{ action: 'primary' | 'secondary' }", option: 'onAction' }],
   slots: [],
+  // What an AI agent may do with it (the agent bridge, @uispace/core/agent).
+  agent: {
+    actions: {
+      act: 'Follow a button: pass "primary" or "secondary".',
+    },
+  },
   mount: 'root',
   template: el('section', { 'data-slot': 'hero-rotating', 'data-block': '', ref: 'root', ':data-visible': "state.visible ? '' : undefined" }, [
     el('div', { 'data-slot': 'hero-rotating-layout' }, [

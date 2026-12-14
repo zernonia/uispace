@@ -37,7 +37,7 @@
   $effect(() => controller.setMapStyle(mapStyle))
   $effect(() => controller.setPlayback(playback))
   onMount(() => {
-    Reflect.set(root, Symbol.for('uispace'), { name: 'route-map', controller: controller })
+    Reflect.set(root, Symbol.for('uispace'), { name: 'route-map', controller: controller, agent: {'actions':{'select':'Open one stop: pass its id.','play':'Play the trip along the route.','pause':'Pause the trip.','toggle':'Play the trip, or pause it.','seek':'Jump along the route: pass 0 (start) to 1 (end).','fit':'Fit the whole route in view.'}} })
     controller.mount(root)
     return () => {
       unsubscribe()

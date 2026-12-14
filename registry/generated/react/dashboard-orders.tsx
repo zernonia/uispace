@@ -24,7 +24,7 @@ export function DashboardOrders(props: DashboardOrdersProps) {
   useEffect(() => controller.setOrders(props.orders), [controller, props.orders])
   useEffect(() => controller.setCurrency(props.currency), [controller, props.currency])
   useEffect(() => {
-    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'dashboard-orders', controller: controller })
+    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'dashboard-orders', controller: controller, agent: {'actions':{'status':'Show one status: pass \'paid\', \'pending\', \'refunded\' or \'failed\'; \'\' shows all.','sort':'Sort by \'date\' or \'total\'; the same again reverses.','toggle':'Open or close an order’s lines: pass the order id.','refund':'Refund an order: pass the order id.'},'confirm':{'refund':'Refund an order.'}} })
     controller.mount(root.current!)
     return () => controller.destroy()
   }, [controller])

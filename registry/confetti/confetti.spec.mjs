@@ -8,6 +8,12 @@ export default defineComponent({
   props: [{ name: 'colors', type: 'string[]', sync: 'setColors', optional: true }],
   events: [],
   slots: [{ name: 'default' }],
+  // What an AI agent may do with it (the agent bridge, @uispace/core/agent).
+  agent: {
+    actions: {
+      burst: 'Fire a burst of confetti from the centre.',
+    },
+  },
   mount: 'root',
   template: el('span', { 'data-slot': 'confetti', ref: 'root' }, [
     el('canvas', { 'data-slot': 'confetti-canvas', 'aria-hidden': 'true' }),

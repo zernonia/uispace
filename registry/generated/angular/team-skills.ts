@@ -74,7 +74,7 @@ export class TeamSkills {
     effect(() => this.controller.setPerson(this.person()))
     afterNextRender(() => {
       const el = host.querySelector<HTMLElement>('[data-slot="team-skills"]')!
-      Reflect.set(el, Symbol.for('uispace'), { name: 'team-skills', controller: this.controller })
+      Reflect.set(el, Symbol.for('uispace'), { name: 'team-skills', controller: this.controller, agent: {'actions':{'pick':'Compare one person with the team: pass their id.'}} })
       this.controller.mount(el)
     })
     inject(DestroyRef).onDestroy(() => {

@@ -26,7 +26,7 @@
   $effect(() => controller.setItems(items))
   $effect(() => controller.setLimit(limit))
   onMount(() => {
-    Reflect.set(root, Symbol.for('uispace'), { name: 'testimonials-grid', controller: controller })
+    Reflect.set(root, Symbol.for('uispace'), { name: 'testimonials-grid', controller: controller, agent: {'actions':{'showAll':'Show the rest of the reviews.'}} })
     controller.mount(root)
     return () => {
       unsubscribe()

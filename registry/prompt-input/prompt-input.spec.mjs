@@ -37,6 +37,13 @@ export default defineComponent({
     { name: 'modelChange', type: '{ model: string }', option: 'onModelChange' },
   ],
   slots: [],
+  // What an AI agent may do with it (the agent bridge, @uispace/core/agent).
+  agent: {
+    actions: {
+      detach: 'Take an attached file off the message: pass its id.',
+      submit: 'Send the message as written.',
+    },
+  },
   mount: 'root',
   template: ROOT([FILES, FIELD, el('div', { 'data-slot': 'prompt-input-bar' }, [ATTACH, FILE, MODEL, SEND])]),
   parts: {

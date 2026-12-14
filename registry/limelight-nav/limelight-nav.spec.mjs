@@ -11,6 +11,12 @@ export default defineComponent({
   ],
   events: [{ name: 'valueChange', type: '{ value: string }', option: 'onValueChange' }],
   slots: [],
+  // What an AI agent may do with it (the agent bridge, @uispace/core/agent).
+  agent: {
+    actions: {
+      select: 'Switch to a tab: pass its id.',
+    },
+  },
   mount: 'root',
   template: el('nav', { 'data-slot': 'limelight-nav', ref: 'root' }, [
     el('span', { 'data-slot': 'limelight-nav-light', 'aria-hidden': 'true' }),

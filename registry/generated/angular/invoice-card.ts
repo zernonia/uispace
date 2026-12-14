@@ -88,7 +88,7 @@ export class InvoiceCard {
     effect(() => this.controller.setLink(this.link()))
     afterNextRender(() => {
       const el = host.querySelector<HTMLElement>('[data-slot="invoice-card"]')!
-      Reflect.set(el, Symbol.for('uispace'), { name: 'invoice-card', controller: this.controller })
+      Reflect.set(el, Symbol.for('uispace'), { name: 'invoice-card', controller: this.controller, agent: {'actions':{'pay':'Mark the invoice as paid.'},'confirm':{'pay':'Mark the invoice as paid.'}} })
       this.controller.mount(el)
     })
     inject(DestroyRef).onDestroy(() => {

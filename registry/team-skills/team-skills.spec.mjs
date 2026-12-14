@@ -19,6 +19,12 @@ export default defineComponent({
     { name: 'pick', type: '{ id: string }', option: 'onPick' },
   ],
   slots: [],
+  // What an AI agent may do with it (the agent bridge, @uispace/core/agent).
+  agent: {
+    actions: {
+      pick: 'Compare one person with the team: pass their id.',
+    },
+  },
   mount: 'root',
   template: section('team-skills', [
     head(),

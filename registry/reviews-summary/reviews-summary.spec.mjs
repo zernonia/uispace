@@ -12,6 +12,13 @@ export default defineComponent({
   ],
   events: [{ name: 'helpful', type: '{ id: string }', option: 'onHelpful' }],
   slots: [],
+  // What an AI agent may do with it (the agent bridge, @uispace/core/agent).
+  agent: {
+    actions: {
+      filter: 'Show only reviews with this many stars (1 to 5). The same number again shows every review.',
+      helpful: 'Mark a review helpful: pass its id.',
+    },
+  },
   mount: 'root',
   template: el('section', { 'data-slot': 'reviews-summary', 'data-block': '', ref: 'root', ':data-visible': "state.visible ? '' : undefined" }, [
     el('aside', { 'data-slot': 'reviews-summary-side' }, [

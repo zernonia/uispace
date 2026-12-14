@@ -40,7 +40,7 @@
   $effect(() => controller.setNote(note))
   $effect(() => controller.setApp(app))
   onMount(() => {
-    Reflect.set(root, Symbol.for('uispace'), { name: 'hero-product', controller: controller })
+    Reflect.set(root, Symbol.for('uispace'), { name: 'hero-product', controller: controller, agent: {'actions':{'act':'Follow a button: pass \'primary\' or \'secondary\'.'}} })
     controller.mount(root)
     return () => {
       unsubscribe()

@@ -63,7 +63,7 @@ export class TestimonialsGrid {
     effect(() => this.controller.setLimit(this.limit()))
     afterNextRender(() => {
       const el = host.querySelector<HTMLElement>('[data-slot="testimonials-grid"]')!
-      Reflect.set(el, Symbol.for('uispace'), { name: 'testimonials-grid', controller: this.controller })
+      Reflect.set(el, Symbol.for('uispace'), { name: 'testimonials-grid', controller: this.controller, agent: {'actions':{'showAll':'Show the rest of the reviews.'}} })
       this.controller.mount(el)
     })
     inject(DestroyRef).onDestroy(() => {

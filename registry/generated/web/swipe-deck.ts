@@ -144,7 +144,7 @@ export class SwipeDeckElement extends HTMLElement {
     update()
     this.replaceChildren(n0)
     this.#unsubscribe = controller.subscribe(update)
-    Reflect.set(stack, Symbol.for('uispace'), { name: 'swipe-deck', controller: controller })
+    Reflect.set(stack, Symbol.for('uispace'), { name: 'swipe-deck', controller: controller, agent: {'actions':{'fling':'Swipe the top card away: pass 1 for right, -1 for left.','undo':'Bring the last card back.'}} })
     controller.mount(stack)
   }
 

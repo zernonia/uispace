@@ -19,6 +19,13 @@ export default defineComponent({
   ],
   events: [{ name: 'select', type: '{ id: string }', option: 'onSelect' }],
   slots: [],
+  // What an AI agent may do with it (the agent bridge, @uispace/core/agent).
+  agent: {
+    actions: {
+      select: 'Turn the globe to a member: pass their id.',
+      toggleAwake: 'Keep only members in daytime, or show everyone again.',
+    },
+  },
   mount: 'root',
   template: section('community-globe', [
     head(),

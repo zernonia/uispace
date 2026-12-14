@@ -36,7 +36,7 @@
   $effect(() => controller.setPoster(poster))
   $effect(() => controller.setSrc(src))
   onMount(() => {
-    Reflect.set(root, Symbol.for('uispace'), { name: 'video-course', controller: controller })
+    Reflect.set(root, Symbol.for('uispace'), { name: 'video-course', controller: controller, agent: {'actions':{'pick':'Play a lesson: pass its id.','complete':'Mark the lesson playing as complete.'}} })
     controller.mount(root)
     return () => {
       unsubscribe()

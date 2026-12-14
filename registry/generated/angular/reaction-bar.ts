@@ -49,7 +49,7 @@ export class ReactionBar {
     effect(() => this.controller.setPalette(this.palette()))
     afterNextRender(() => {
       const el = host.querySelector<HTMLElement>('[data-slot="reaction-bar"]')!
-      Reflect.set(el, Symbol.for('uispace'), { name: 'reaction-bar', controller: this.controller })
+      Reflect.set(el, Symbol.for('uispace'), { name: 'reaction-bar', controller: this.controller, agent: {'actions':{'toggle':'Add your reaction, or take it back: pass the emoji.','pick':'Add a new reaction: pass the emoji and its name.','picker':'Open the emoji picker, or close it.'}} })
       this.controller.mount(el)
     })
     inject(DestroyRef).onDestroy(() => {

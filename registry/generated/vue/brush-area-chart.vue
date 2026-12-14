@@ -23,7 +23,7 @@ watch(() => props.data, (value) => controller.setData(value))
 watch(() => props.range, (value) => controller.setRange(value))
 watch(() => props.format, (value) => controller.setFormat(value))
 onMounted(() => {
-  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'brush-area-chart', controller: controller })
+  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'brush-area-chart', controller: controller, agent: {'actions':{'zoom':'Show only rows from a start index to an end index.','reset':'Show the whole series again.','toggle':'Hide or show one series: pass its id.'}} })
   controller.mount(root.value!)
 })
 onBeforeUnmount(() => {

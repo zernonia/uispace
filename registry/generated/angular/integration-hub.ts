@@ -67,7 +67,7 @@ export class IntegrationHub {
     effect(() => this.controller.setOutputs(this.outputs()))
     afterNextRender(() => {
       const el = host.querySelector<HTMLElement>('[data-slot="integration-hub"]')!
-      Reflect.set(el, Symbol.for('uispace'), { name: 'integration-hub', controller: this.controller })
+      Reflect.set(el, Symbol.for('uispace'), { name: 'integration-hub', controller: this.controller, agent: {'actions':{'toggle':'Switch an integration on or off: pass its id.'}} })
       this.controller.mount(el)
     })
     inject(DestroyRef).onDestroy(() => {

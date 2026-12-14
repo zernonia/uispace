@@ -22,7 +22,7 @@ watch(() => props.heading, (value) => controller.setHeading(value))
 watch(() => props.subheading, (value) => controller.setSubheading(value))
 watch(() => props.pages, (value) => controller.setPages(value))
 onMounted(() => {
-  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'site-preview', controller: controller })
+  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'site-preview', controller: controller, agent: {'actions':{'open':'Show a page: pass the tab id.'}} })
   controller.mount(root.value!)
 })
 onBeforeUnmount(() => {

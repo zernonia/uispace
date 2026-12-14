@@ -116,7 +116,7 @@ export class SketchCanvas {
     effect(() => this.controller.setBackground(this.background()))
     afterNextRender(() => {
       const el = host.querySelector<HTMLElement>('[data-slot="sketch-canvas"]')!
-      Reflect.set(el, Symbol.for('uispace'), { name: 'sketch-canvas', controller: this.controller })
+      Reflect.set(el, Symbol.for('uispace'), { name: 'sketch-canvas', controller: this.controller, agent: {'actions':{'undo':'Take back the last stroke.','redo':'Put back a stroke that was taken back.','clear':'Clear the sketch.','toPng':'Read the sketch as a PNG data URL.','download':'Download the sketch as a PNG.'}} })
       this.controller.mount(el)
     })
     inject(DestroyRef).onDestroy(() => {

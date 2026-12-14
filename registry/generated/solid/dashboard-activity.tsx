@@ -27,7 +27,7 @@ export function DashboardActivity(props: DashboardActivityProps) {
   createEffect(() => props.incoming, (value) => controller.setIncoming(value))
   createEffect(() => props.interval, (value) => controller.setInterval(value))
   onSettled(() => {
-    Reflect.set(root, Symbol.for('uispace'), { name: 'dashboard-activity', controller: controller })
+    Reflect.set(root, Symbol.for('uispace'), { name: 'dashboard-activity', controller: controller, agent: {'actions':{'toggle':'Pause the live feed, or start it again.'}} })
     controller.mount(root)
     return () => {
       unsubscribe()

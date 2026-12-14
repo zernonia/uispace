@@ -21,7 +21,7 @@ watch(() => props.left, (value) => controller.setLeft(value))
 watch(() => props.right, (value) => controller.setRight(value))
 watch(() => props.format, (value) => controller.setFormat(value))
 onMounted(() => {
-  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'pyramid-chart', controller: controller })
+  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'pyramid-chart', controller: controller, agent: {'actions':{'toggle':'Hide or show one side: pass \'left\' or \'right\'. One always stays.'}} })
   controller.mount(root.value!)
 })
 onBeforeUnmount(() => {

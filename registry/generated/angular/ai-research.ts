@@ -72,7 +72,7 @@ export class AiResearch {
     effect(() => this.controller.setModels(this.models()))
     afterNextRender(() => {
       const el = host.querySelector<HTMLElement>('[data-slot="ai-research"]')!
-      Reflect.set(el, Symbol.for('uispace'), { name: 'ai-research', controller: this.controller })
+      Reflect.set(el, Symbol.for('uispace'), { name: 'ai-research', controller: this.controller, agent: {'actions':{'ask':'Ask a research question: pass the text. The reasoning streams, then the answer and its sources.'}} })
       this.controller.mount(el)
     })
     inject(DestroyRef).onDestroy(() => {

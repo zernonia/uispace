@@ -11,6 +11,12 @@ export default defineComponent({
   ],
   events: [{ name: 'sort', type: "{ key: string | null; direction: 'ascending' | 'descending' | null }", option: 'onSort' }],
   slots: [],
+  // What an AI agent may do with it (the agent bridge, @uispace/core/agent).
+  agent: {
+    actions: {
+      sort: 'Sort by a column: pass its key. Again reverses, a third time clears.',
+    },
+  },
   mount: 'root',
   template: el('div', { 'data-slot': 'data-table', ref: 'root' }, [
     el('table', { 'data-slot': 'table' }, [

@@ -73,7 +73,7 @@ export class EventTicket {
     effect(() => this.controller.setHue(this.hue()))
     afterNextRender(() => {
       const el = host.querySelector<HTMLElement>('[data-slot="event-ticket"]')!
-      Reflect.set(el, Symbol.for('uispace'), { name: 'event-ticket', controller: this.controller })
+      Reflect.set(el, Symbol.for('uispace'), { name: 'event-ticket', controller: this.controller, agent: {'actions':{'tear':'Tear the stub off the ticket.'}} })
       this.controller.mount(el)
     })
     inject(DestroyRef).onDestroy(() => {

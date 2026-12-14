@@ -12,6 +12,12 @@ export default defineComponent({
   ],
   events: [],
   slots: [],
+  // What an AI agent may do with it (the agent bridge, @uispace/core/agent).
+  agent: {
+    actions: {
+      highlight: 'Light one stage by its index; -1 clears it.',
+    },
+  },
   mount: 'root',
   template: el('figure', { 'data-slot': 'funnel-chart', ref: 'root' }, [
     el('ol', { 'data-slot': 'funnel-chart-stages' }, [

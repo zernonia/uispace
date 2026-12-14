@@ -22,7 +22,7 @@
   $effect(() => controller.setValue(value))
   $effect(() => controller.setLocale(locale))
   onMount(() => {
-    Reflect.set(root, Symbol.for('uispace'), { name: 'mini-calendar', controller: controller })
+    Reflect.set(root, Symbol.for('uispace'), { name: 'mini-calendar', controller: controller, agent: {'actions':{'previous':'Go back a week.','next':'Go forward a week.','today':'Jump to today.','select':'Pick a day: pass the date as YYYY-MM-DD.'}} })
     controller.mount(root)
     return () => {
       unsubscribe()

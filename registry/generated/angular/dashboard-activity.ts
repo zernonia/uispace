@@ -62,7 +62,7 @@ export class DashboardActivity {
     effect(() => this.controller.setInterval(this.interval()))
     afterNextRender(() => {
       const el = host.querySelector<HTMLElement>('[data-slot="dashboard-activity"]')!
-      Reflect.set(el, Symbol.for('uispace'), { name: 'dashboard-activity', controller: this.controller })
+      Reflect.set(el, Symbol.for('uispace'), { name: 'dashboard-activity', controller: this.controller, agent: {'actions':{'toggle':'Pause the live feed, or start it again.'}} })
       this.controller.mount(el)
     })
     inject(DestroyRef).onDestroy(() => {

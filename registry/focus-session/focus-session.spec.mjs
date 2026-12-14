@@ -20,6 +20,13 @@ export default defineComponent({
     { name: 'session', type: '{ sessions: number }', option: 'onSession' },
   ],
   slots: [],
+  // What an AI agent may do with it (the agent bridge, @uispace/core/agent).
+  agent: {
+    actions: {
+      complete: 'Count one finished focus session.',
+      toggle: 'Tick or untick a task: pass its id and true or false.',
+    },
+  },
   mount: 'root',
   template: section('focus-session', [
     head(),

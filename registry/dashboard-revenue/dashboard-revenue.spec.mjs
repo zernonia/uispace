@@ -20,6 +20,12 @@ export default defineComponent({
   ],
   events: [{ name: 'rangeChange', type: '{ id: string }', option: 'onRangeChange' }],
   slots: [],
+  // What an AI agent may do with it (the agent bridge, @uispace/core/agent).
+  agent: {
+    actions: {
+      select: 'Switch the time range: pass its id.',
+    },
+  },
   mount: 'root',
   template: el('section', { 'data-slot': 'dashboard-revenue', 'data-block': '', ref: 'root', ':data-visible': "state.visible ? '' : undefined" }, [
     el('div', { 'data-slot': 'dashboard-revenue-layout' }, [

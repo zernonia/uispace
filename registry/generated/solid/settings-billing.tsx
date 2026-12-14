@@ -37,7 +37,7 @@ export function SettingsBilling(props: SettingsBillingProps) {
   createEffect(() => props.renews, (value) => controller.setRenews(value))
   createEffect(() => props.currency, (value) => controller.setCurrency(value))
   onSettled(() => {
-    Reflect.set(root, Symbol.for('uispace'), { name: 'settings-billing', controller: controller })
+    Reflect.set(root, Symbol.for('uispace'), { name: 'settings-billing', controller: controller, agent: {'actions':{'change':'Open the plan switcher.','pick':'Choose a plan in the switcher: pass its id.','confirm':'Change the subscription to the chosen plan.','download':'Download an invoice: pass its id.'},'confirm':{'confirm':'Change the subscription to the chosen plan.'}} })
     controller.mount(root)
     return () => {
       unsubscribe()

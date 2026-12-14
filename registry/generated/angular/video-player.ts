@@ -65,7 +65,7 @@ export class VideoPlayer {
     effect(() => this.controller.setDuration(this.duration()))
     afterNextRender(() => {
       const el = host.querySelector<HTMLElement>('[data-slot="video-player"]')!
-      Reflect.set(el, Symbol.for('uispace'), { name: 'video-player', controller: this.controller })
+      Reflect.set(el, Symbol.for('uispace'), { name: 'video-player', controller: this.controller, agent: {'actions':{'toggle':'Play or pause.','mute':'Mute, or unmute.','fullscreen':'Go full screen, or leave it.','seek':'Jump to a time: pass seconds from the start.','skip':'Skip forward or back: pass seconds, negative to go back.'}} })
       this.controller.mount(el)
     })
     inject(DestroyRef).onDestroy(() => {

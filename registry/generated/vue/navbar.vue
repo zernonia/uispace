@@ -23,7 +23,7 @@ watch(() => props.links, (value) => controller.setLinks(value))
 watch(() => props.cta, (value) => controller.setCta(value))
 watch(() => props.value, (value) => controller.setValue(value))
 onMounted(() => {
-  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'navbar', controller: controller })
+  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'navbar', controller: controller, agent: {'actions':{'go':'Follow a link: pass its id.','toggleMenu':'Open or close the menu (narrow screens).'}} })
   controller.mount(root.value!)
 })
 onBeforeUnmount(() => {

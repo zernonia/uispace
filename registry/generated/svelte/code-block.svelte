@@ -25,7 +25,7 @@
   $effect(() => controller.setFilename(filename))
   $effect(() => controller.setHighlight(highlight))
   onMount(() => {
-    Reflect.set(root, Symbol.for('uispace'), { name: 'code-block', controller: controller })
+    Reflect.set(root, Symbol.for('uispace'), { name: 'code-block', controller: controller, agent: {'actions':{'toggleExpand':'Unfold a long block, or fold it again.','copy':'Copy the code to the clipboard.'}} })
     controller.mount(root)
     return () => {
       unsubscribe()

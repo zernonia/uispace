@@ -77,7 +77,7 @@ export class ShopCart {
     effect(() => this.controller.setFreeOver(this.freeOver()))
     afterNextRender(() => {
       const el = host.querySelector<HTMLElement>('[data-slot="shop-cart"]')!
-      Reflect.set(el, Symbol.for('uispace'), { name: 'shop-cart', controller: this.controller })
+      Reflect.set(el, Symbol.for('uispace'), { name: 'shop-cart', controller: this.controller, agent: {'actions':{'add':'Put the product in the cart: pass the colour and the size.'}} })
       this.controller.mount(el)
     })
     inject(DestroyRef).onDestroy(() => {

@@ -15,6 +15,12 @@ export default defineComponent({
   ],
   events: [],
   slots: [],
+  // What an AI agent may do with it (the agent bridge, @uispace/core/agent).
+  agent: {
+    actions: {
+      toggle: 'Hide or show one series: pass its id.',
+    },
+  },
   mount: 'root',
   template: el('figure', { 'data-slot': 'composed-chart', ref: 'root' }, [
     el('div', { 'data-slot': 'composed-chart-legend', role: 'group', 'aria-label': 'Series' }, [

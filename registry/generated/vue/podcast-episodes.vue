@@ -21,7 +21,7 @@ watch(() => props.show, (value) => controller.setShow(value))
 watch(() => props.heading, (value) => controller.setHeading(value))
 watch(() => props.episodes, (value) => controller.setEpisodes(value))
 onMounted(() => {
-  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'podcast-episodes', controller: controller })
+  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'podcast-episodes', controller: controller, agent: {'actions':{'toggle':'Play or pause an episode: pass its id.'}} })
   controller.mount(root.value!)
 })
 onBeforeUnmount(() => {

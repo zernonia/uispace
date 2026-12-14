@@ -23,7 +23,7 @@
   $effect(() => controller.setSubheading(subheading))
   $effect(() => controller.setPeople(people))
   onMount(() => {
-    Reflect.set(root, Symbol.for('uispace'), { name: 'team-members', controller: controller })
+    Reflect.set(root, Symbol.for('uispace'), { name: 'team-members', controller: controller, agent: {'actions':{'flip':'Turn a person’s card over: pass their id.'}} })
     controller.mount(root)
     return () => {
       unsubscribe()

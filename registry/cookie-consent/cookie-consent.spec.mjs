@@ -13,6 +13,17 @@ export default defineComponent({
   ],
   events: [{ name: 'decide', type: '{ accepted: string[] }', option: 'onDecide' }],
   slots: [],
+  // What an AI agent may do with it (the agent bridge, @uispace/core/agent).
+  agent: {
+    actions: {
+      customize: 'Open the choices per kind of cookie.',
+      flip: 'Switch one kind of cookie on or off: pass its id.',
+      acceptAll: 'Accept every cookie.',
+      rejectAll: 'Reject every optional cookie.',
+      save: 'Save the choices as they are.',
+      reopen: 'Show the notice again.',
+    },
+  },
   mount: 'root',
   template: el('section', { 'data-slot': 'cookie-consent', 'data-block': '', ref: 'root' }, [
     when('!state.decided',

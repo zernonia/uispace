@@ -26,7 +26,7 @@ export function NavbarMega(props: NavbarMegaProps) {
   useEffect(() => controller.setLinks(props.links), [controller, props.links])
   useEffect(() => controller.setCta(props.cta), [controller, props.cta])
   useEffect(() => {
-    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'navbar-mega', controller: controller })
+    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'navbar-mega', controller: controller, agent: {'actions':{'show':'Open a menu’s panel: pass the menu id.','toggle':'Open a menu’s panel, or close it: pass the menu id.','menu':'Open or close the whole menu (narrow screens).','navigate':'Follow a link: pass its id.'}} })
     controller.mount(root.current!)
     return () => controller.destroy()
   }, [controller])

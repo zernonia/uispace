@@ -26,7 +26,7 @@ watch(() => props.subheading, (value) => controller.setSubheading(value))
 watch(() => props.groups, (value) => controller.setGroups(value))
 watch(() => props.platform, (value) => controller.setPlatform(value))
 onMounted(() => {
-  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'shortcuts-panel', controller: controller })
+  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'shortcuts-panel', controller: controller, agent: {'actions':{'platform':'Show the keys for a platform: pass [\'mac\'] or [\'windows\'].'}} })
   controller.mount(root.value!)
 })
 onBeforeUnmount(() => {

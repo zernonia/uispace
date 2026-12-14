@@ -26,7 +26,7 @@
   $effect(() => controller.setSubheading(subheading))
   $effect(() => controller.setPages(pages))
   onMount(() => {
-    Reflect.set(root, Symbol.for('uispace'), { name: 'site-preview', controller: controller })
+    Reflect.set(root, Symbol.for('uispace'), { name: 'site-preview', controller: controller, agent: {'actions':{'open':'Show a page: pass the tab id.'}} })
     controller.mount(root)
     return () => {
       unsubscribe()

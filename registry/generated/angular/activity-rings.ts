@@ -63,7 +63,7 @@ export class ActivityRings {
     effect(() => this.controller.setDay(this.day()))
     afterNextRender(() => {
       const el = host.querySelector<HTMLElement>('[data-slot="activity-rings"]')!
-      Reflect.set(el, Symbol.for('uispace'), { name: 'activity-rings', controller: this.controller })
+      Reflect.set(el, Symbol.for('uispace'), { name: 'activity-rings', controller: this.controller, agent: {'actions':{'pick':'Look at one day: pass its id from state.'}} })
       this.controller.mount(el)
     })
     inject(DestroyRef).onDestroy(() => {

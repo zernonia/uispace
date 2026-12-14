@@ -87,7 +87,7 @@ export class AnalyticsMap {
     effect(() => this.controller.setLive(this.live()))
     afterNextRender(() => {
       const el = host.querySelector<HTMLElement>('[data-slot="analytics-map"]')!
-      Reflect.set(el, Symbol.for('uispace'), { name: 'analytics-map', controller: this.controller })
+      Reflect.set(el, Symbol.for('uispace'), { name: 'analytics-map', controller: this.controller, agent: {'actions':{'visit':'Add one more visitor to the map (a demo of live traffic).'}} })
       this.controller.mount(el)
     })
     inject(DestroyRef).onDestroy(() => {

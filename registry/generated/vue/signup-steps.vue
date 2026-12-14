@@ -21,7 +21,7 @@ watch(() => props.title, (value) => controller.setTitle(value))
 watch(() => props.roles, (value) => controller.setRoles(value))
 watch(() => props.plans, (value) => controller.setPlans(value))
 onMounted(() => {
-  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'signup-steps', controller: controller })
+  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'signup-steps', controller: controller, agent: {'actions':{'back':'Go back a step.'}} })
   controller.mount(root.value!)
 })
 onBeforeUnmount(() => {

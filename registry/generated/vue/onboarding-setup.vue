@@ -25,7 +25,7 @@ watch(() => props.subheading, (value) => controller.setSubheading(value))
 watch(() => props.tasks, (value) => controller.setTasks(value))
 watch(() => props.listHeading, (value) => controller.setListHeading(value))
 onMounted(() => {
-  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'onboarding-setup', controller: controller })
+  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'onboarding-setup', controller: controller, agent: {'actions':{'complete':'Mark a setup step done: pass its id.'}} })
   controller.mount(root.value!)
 })
 onBeforeUnmount(() => {

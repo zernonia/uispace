@@ -26,7 +26,7 @@
   $effect(() => controller.setRight(right))
   $effect(() => controller.setFormat(format))
   onMount(() => {
-    Reflect.set(root, Symbol.for('uispace'), { name: 'pyramid-chart', controller: controller })
+    Reflect.set(root, Symbol.for('uispace'), { name: 'pyramid-chart', controller: controller, agent: {'actions':{'toggle':'Hide or show one side: pass \'left\' or \'right\'. One always stays.'}} })
     controller.mount(root)
     return () => {
       unsubscribe()

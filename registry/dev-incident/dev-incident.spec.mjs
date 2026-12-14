@@ -25,6 +25,12 @@ export default defineComponent({
     { name: 'resolve', type: '{ title: string }', option: 'onResolve' },
   ],
   slots: [],
+  // What an AI agent may do with it (the agent bridge, @uispace/core/agent).
+  agent: {
+    actions: {
+      next: 'Post the next update, moving the incident on a stage.',
+    },
+  },
   mount: 'root',
   template: section('dev-incident', [
     head(),

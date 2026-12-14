@@ -27,6 +27,12 @@ export default defineComponent({
   ],
   events: [{ name: 'visit', type: '{ id: string }', option: 'onVisit' }],
   slots: [],
+  // What an AI agent may do with it (the agent bridge, @uispace/core/agent).
+  agent: {
+    actions: {
+      visit: 'Add one more visitor to the map (a demo of live traffic).',
+    },
+  },
   mount: 'root',
   template: section('analytics-map', [
     head(),

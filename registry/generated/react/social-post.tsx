@@ -43,7 +43,7 @@ export function SocialPost(props: SocialPostProps) {
   useEffect(() => controller.setComments(props.comments), [controller, props.comments])
   useEffect(() => controller.setLink(props.link), [controller, props.link])
   useEffect(() => {
-    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'social-post', controller: controller })
+    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'social-post', controller: controller, agent: {'actions':{'follow':'Follow the author, or unfollow.'}} })
     controller.mount(root.current!)
     return () => controller.destroy()
   }, [controller])

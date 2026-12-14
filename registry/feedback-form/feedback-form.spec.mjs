@@ -17,6 +17,15 @@ export default defineComponent({
     { name: 'send', type: '{ mood: number; topics: string[]; note: string }', option: 'onSend' },
   ],
   slots: [],
+  // What an AI agent may do with it (the agent bridge, @uispace/core/agent).
+  agent: {
+    actions: {
+      mood: 'Choose how it felt by the face’s index, 0 (worst) to 4 (best).',
+      topics: 'Set the chosen topics: pass a list of their values.',
+      send: 'Send the feedback: pass the note text.',
+      again: 'Clear the form to send more feedback.',
+    },
+  },
   mount: 'root',
   template: section('feedback-form', [
     head(),

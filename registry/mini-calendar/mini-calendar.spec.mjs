@@ -11,6 +11,15 @@ export default defineComponent({
   ],
   events: [{ name: 'valueChange', type: '{ value: string }', option: 'onValueChange' }],
   slots: [],
+  // What an AI agent may do with it (the agent bridge, @uispace/core/agent).
+  agent: {
+    actions: {
+      previous: 'Go back a week.',
+      next: 'Go forward a week.',
+      today: 'Jump to today.',
+      select: 'Pick a day: pass the date as YYYY-MM-DD.',
+    },
+  },
   mount: 'root',
   template: el('div', { 'data-slot': 'mini-calendar', ref: 'root' }, [
     el('div', { 'data-slot': 'mini-calendar-head' }, [

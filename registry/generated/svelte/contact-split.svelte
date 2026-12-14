@@ -31,7 +31,7 @@
   $effect(() => controller.setTopics(topics))
   $effect(() => controller.setCity(city))
   onMount(() => {
-    Reflect.set(root, Symbol.for('uispace'), { name: 'contact-split', controller: controller })
+    Reflect.set(root, Symbol.for('uispace'), { name: 'contact-split', controller: controller, agent: {'actions':{'topic':'Choose a topic chip: pass its text.','again':'Clear the form to send another message.'}} })
     controller.mount(root)
     return () => {
       unsubscribe()

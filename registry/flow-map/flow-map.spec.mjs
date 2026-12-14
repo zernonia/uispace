@@ -18,6 +18,12 @@ export default defineComponent({
   ],
   events: [],
   slots: [],
+  // What an AI agent may do with it (the agent bridge, @uispace/core/agent).
+  agent: {
+    actions: {
+      highlight: 'Light one flow by its index; -1 clears it.',
+    },
+  },
   mount: 'root',
   template: el('figure', { 'data-slot': 'flow-map', ref: 'root', ':data-shown': "state.shown ? '' : undefined" }, [
     el('div', { 'data-slot': 'flow-map-plot', tabindex: '0', role: 'img', ':aria-label': 'state.summary', '--ratio': 'state.ratio' }, [

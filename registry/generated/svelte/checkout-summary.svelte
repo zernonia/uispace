@@ -28,7 +28,7 @@
   $effect(() => controller.setCurrency(currency))
   $effect(() => controller.setTax(tax))
   onMount(() => {
-    Reflect.set(root, Symbol.for('uispace'), { name: 'checkout-summary', controller: controller })
+    Reflect.set(root, Symbol.for('uispace'), { name: 'checkout-summary', controller: controller, agent: {'actions':{'delivery':'Choose a delivery option: pass its id.','place':'Place the order with the chosen delivery.','reset':'Start the checkout again.'},'confirm':{'place':'Place the order with the chosen delivery.'}} })
     controller.mount(root)
     return () => {
       unsubscribe()

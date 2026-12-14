@@ -26,7 +26,7 @@ export function BlogGrid(props: BlogGridProps) {
   useEffect(() => controller.setPosts(props.posts), [controller, props.posts])
   useEffect(() => controller.setAll(props.all), [controller, props.all])
   useEffect(() => {
-    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'blog-grid', controller: controller })
+    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'blog-grid', controller: controller, agent: {'actions':{'filter':'Show one category: pass its name as on the chip.','open':'Open a post: pass its id.'}} })
     controller.mount(root.current!)
     return () => controller.destroy()
   }, [controller])

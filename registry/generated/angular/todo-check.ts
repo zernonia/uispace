@@ -39,7 +39,7 @@ export class TodoCheck {
     effect(() => this.controller.setItems(this.items()))
     afterNextRender(() => {
       const el = host.querySelector<HTMLElement>('[data-slot="todo-check"]')!
-      Reflect.set(el, Symbol.for('uispace'), { name: 'todo-check', controller: this.controller })
+      Reflect.set(el, Symbol.for('uispace'), { name: 'todo-check', controller: this.controller, agent: {'actions':{'toggle':'Tick or untick an item: pass its id.'}} })
       this.controller.mount(el)
     })
     inject(DestroyRef).onDestroy(() => {

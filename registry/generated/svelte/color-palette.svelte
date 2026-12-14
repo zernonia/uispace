@@ -22,7 +22,7 @@
   $effect(() => controller.setColors(colors))
   $effect(() => controller.setHeading(heading))
   onMount(() => {
-    Reflect.set(root, Symbol.for('uispace'), { name: 'color-palette', controller: controller })
+    Reflect.set(root, Symbol.for('uispace'), { name: 'color-palette', controller: controller, agent: {'actions':{'copy':'Copy a swatch’s value: pass the value as shown.'}} })
     controller.mount(root)
     return () => {
       unsubscribe()

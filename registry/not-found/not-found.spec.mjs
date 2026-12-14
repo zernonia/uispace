@@ -18,6 +18,12 @@ export default defineComponent({
     { name: 'navigate', type: '{ id: string }', option: 'onNavigate' },
   ],
   slots: [],
+  // What an AI agent may do with it (the agent bridge, @uispace/core/agent).
+  agent: {
+    actions: {
+      navigate: 'Go to one of the suggested places: pass its id.',
+    },
+  },
   mount: 'root',
   template: el('section', { 'data-slot': 'not-found', 'data-block': '', ref: 'root' }, [
     el('div', { 'data-slot': 'not-found-layout' }, [

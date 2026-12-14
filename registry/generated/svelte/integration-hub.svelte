@@ -32,7 +32,7 @@
   $effect(() => controller.setHub(hub))
   $effect(() => controller.setOutputs(outputs))
   onMount(() => {
-    Reflect.set(root, Symbol.for('uispace'), { name: 'integration-hub', controller: controller })
+    Reflect.set(root, Symbol.for('uispace'), { name: 'integration-hub', controller: controller, agent: {'actions':{'toggle':'Switch an integration on or off: pass its id.'}} })
     controller.mount(root)
     return () => {
       unsubscribe()

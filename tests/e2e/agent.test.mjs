@@ -73,6 +73,16 @@ for (const fw of FRAMEWORKS) {
     assert.equal(r.ok, true, JSON.stringify(r.error))
     assert.match(JSON.stringify((await one('invite-form')).state), /ada@example\.com/)
 
+    // An action the spec says a person approves (`agent.confirm`): calling the controller is no
+    // way round it, and the snapshot says so where it describes the action.
+    assert.match((await one('invite-form')).about.send, /A person must approve it/)
+    await b.page.evaluate(() => { window.__allow = false })
+    r = await act([{ ref: invite.ref, action: 'send' }])
+    assert.equal(r.ok, false)
+    assert.match(r.error.message, /Needs a person: Send the invitations/)
+    assert.match(JSON.stringify((await one('invite-form')).state), /ada@example\.com/)
+    await b.page.evaluate(() => { window.__allow = true })
+
     // Marked for a person: refused until `allow` says yes, and `allow` is told what it does.
     const members = await one('member-list')
     const before = members.state

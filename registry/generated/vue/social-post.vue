@@ -40,7 +40,7 @@ watch(() => props.reactions, (value) => controller.setReactions(value))
 watch(() => props.comments, (value) => controller.setComments(value))
 watch(() => props.link, (value) => controller.setLink(value))
 onMounted(() => {
-  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'social-post', controller: controller })
+  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'social-post', controller: controller, agent: {'actions':{'follow':'Follow the author, or unfollow.'}} })
   controller.mount(root.value!)
 })
 onBeforeUnmount(() => {

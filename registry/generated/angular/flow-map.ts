@@ -76,7 +76,7 @@ export class FlowMap {
     effect(() => this.controller.setFormat(this.format()))
     afterNextRender(() => {
       const el = host.querySelector<HTMLElement>('[data-slot="flow-map"]')!
-      Reflect.set(el, Symbol.for('uispace'), { name: 'flow-map', controller: this.controller })
+      Reflect.set(el, Symbol.for('uispace'), { name: 'flow-map', controller: this.controller, agent: {'actions':{'highlight':'Light one flow by its index; -1 clears it.'}} })
       this.controller.mount(el)
     })
     inject(DestroyRef).onDestroy(() => {

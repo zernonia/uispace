@@ -61,7 +61,7 @@ export class OrdersTable {
     effect(() => this.controller.setCurrency(this.currency()))
     afterNextRender(() => {
       const el = host.querySelector<HTMLElement>('[data-slot="orders-table"]')!
-      Reflect.set(el, Symbol.for('uispace'), { name: 'orders-table', controller: this.controller })
+      Reflect.set(el, Symbol.for('uispace'), { name: 'orders-table', controller: this.controller, agent: {'actions':{'status':'Show one status: pass it as on the filter.','search':'Filter the orders: pass the search text.'}} })
       this.controller.mount(el)
     })
     inject(DestroyRef).onDestroy(() => {

@@ -21,6 +21,12 @@ export default defineComponent({
     { name: 'viewChange', type: '{ view: string }', option: 'onViewChange' },
   ],
   slots: [],
+  // What an AI agent may do with it (the agent bridge, @uispace/core/agent).
+  agent: {
+    actions: {
+      pick: 'Switch the view: pass its id.',
+    },
+  },
   mount: 'root',
   template: section('revenue-mix', [
     head(),

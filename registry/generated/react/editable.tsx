@@ -22,7 +22,7 @@ export function Editable(props: EditableProps) {
   useEffect(() => controller.setValue(props.value), [controller, props.value])
   useEffect(() => controller.setPlaceholder(props.placeholder), [controller, props.placeholder])
   useEffect(() => {
-    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'editable', controller: controller })
+    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'editable', controller: controller, agent: {'actions':{'edit':'Turn the text into a field.','submit':'Save what is in the field.','cancel':'Put the text back as it was.'}} })
     controller.mount(root.current!)
     return () => controller.destroy()
   }, [controller])

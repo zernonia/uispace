@@ -22,7 +22,7 @@ provideEditableContext({ controller, state })
 watch(() => props.value, (value) => controller.setValue(value))
 watch(() => props.placeholder, (value) => controller.setPlaceholder(value))
 onMounted(() => {
-  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'editable', controller: controller })
+  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'editable', controller: controller, agent: {'actions':{'edit':'Turn the text into a field.','submit':'Save what is in the field.','cancel':'Put the text back as it was.'}} })
   controller.mount(root.value!)
 })
 onBeforeUnmount(() => {

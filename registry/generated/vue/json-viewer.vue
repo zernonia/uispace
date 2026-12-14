@@ -19,7 +19,7 @@ watch(() => props.data, (value) => controller.setData(value))
 watch(() => props.expand, (value) => controller.setExpand(value))
 watch(() => props.label, (value) => controller.setLabel(value))
 onMounted(() => {
-  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'json-viewer', controller: controller })
+  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'json-viewer', controller: controller, agent: {'actions':{'toggle':'Fold or unfold a node: pass its path.'}} })
   controller.mount(root.value!)
 })
 onBeforeUnmount(() => {

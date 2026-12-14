@@ -23,7 +23,7 @@
 
   $effect(() => controller.setItems(items))
   onMount(() => {
-    Reflect.set(stack, Symbol.for('uispace'), { name: 'swipe-deck', controller: controller })
+    Reflect.set(stack, Symbol.for('uispace'), { name: 'swipe-deck', controller: controller, agent: {'actions':{'fling':'Swipe the top card away: pass 1 for right, -1 for left.','undo':'Bring the last card back.'}} })
     controller.mount(stack)
     return () => {
       unsubscribe()

@@ -14,6 +14,12 @@ export default defineComponent({
   ],
   events: [],
   slots: [],
+  // What an AI agent may do with it (the agent bridge, @uispace/core/agent).
+  agent: {
+    actions: {
+      flip: 'Turn the card over, to the security code or back.',
+    },
+  },
   mount: 'root',
   template: el('div', { 'data-slot': 'credit-card', ref: 'root', ':data-flipped': "state.flipped ? '' : undefined", ':data-brand': 'state.brand' }, [
     el('div', { 'data-slot': 'credit-card-inner' }, [

@@ -22,7 +22,7 @@
   $effect(() => controller.setItems(items))
   $effect(() => controller.setValue(value))
   onMount(() => {
-    Reflect.set(root, Symbol.for('uispace'), { name: 'limelight-nav', controller: controller })
+    Reflect.set(root, Symbol.for('uispace'), { name: 'limelight-nav', controller: controller, agent: {'actions':{'select':'Switch to a tab: pass its id.'}} })
     controller.mount(root)
     return () => {
       unsubscribe()

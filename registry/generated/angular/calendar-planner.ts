@@ -67,7 +67,7 @@ export class CalendarPlanner {
     effect(() => this.controller.setTo(this.to()))
     afterNextRender(() => {
       const el = host.querySelector<HTMLElement>('[data-slot="calendar-planner"]')!
-      Reflect.set(el, Symbol.for('uispace'), { name: 'calendar-planner', controller: this.controller })
+      Reflect.set(el, Symbol.for('uispace'), { name: 'calendar-planner', controller: this.controller, agent: {'actions':{'pick':'Show a day’s events: pass the date as YYYY-MM-DD.'}} })
       this.controller.mount(el)
     })
     inject(DestroyRef).onDestroy(() => {

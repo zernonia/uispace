@@ -21,7 +21,7 @@ export function Breadcrumb(props: BreadcrumbProps) {
   createEffect(() => props.items, (value) => controller.setItems(value))
   createEffect(() => props.max, (value) => controller.setMax(value))
   onSettled(() => {
-    Reflect.set(root, Symbol.for('uispace'), { name: 'breadcrumb', controller: controller })
+    Reflect.set(root, Symbol.for('uispace'), { name: 'breadcrumb', controller: controller, agent: {'actions':{'expand':'Show the folded middle of the trail.'}} })
     controller.mount(root)
     return () => {
       unsubscribe()

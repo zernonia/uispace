@@ -23,7 +23,7 @@ watch(() => props.menus, (value) => controller.setMenus(value))
 watch(() => props.links, (value) => controller.setLinks(value))
 watch(() => props.cta, (value) => controller.setCta(value))
 onMounted(() => {
-  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'navbar-mega', controller: controller })
+  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'navbar-mega', controller: controller, agent: {'actions':{'show':'Open a menu’s panel: pass the menu id.','toggle':'Open a menu’s panel, or close it: pass the menu id.','menu':'Open or close the whole menu (narrow screens).','navigate':'Follow a link: pass its id.'}} })
   controller.mount(root.value!)
 })
 onBeforeUnmount(() => {

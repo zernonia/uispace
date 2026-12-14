@@ -14,6 +14,15 @@ export default defineComponent({
   ],
   events: [{ name: 'add', type: '{ id: string }', option: 'onAdd' }],
   slots: [],
+  // What an AI agent may do with it (the agent bridge, @uispace/core/agent).
+  agent: {
+    actions: {
+      cat: 'Show one category: pass its id.',
+      sort: 'Sort by "featured", "low" (price, low to high) or "high".',
+      save: 'Save a product, or take it off the saved list: pass its id.',
+      add: 'Add a product to the cart: pass its id.',
+    },
+  },
   mount: 'root',
   template: el('section', { 'data-slot': 'product-grid', 'data-block': '', ref: 'root', ':data-visible': "state.visible ? '' : undefined" }, [
     el('header', { 'data-slot': 'product-grid-head' }, [

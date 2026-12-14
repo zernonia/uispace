@@ -19,6 +19,12 @@ export default defineComponent({
   ],
   events: [{ name: 'select', type: '{ id: string }', option: 'onSelect' }],
   slots: [],
+  // What an AI agent may do with it (the agent bridge, @uispace/core/agent).
+  agent: {
+    actions: {
+      select: 'Choose a location, in the list and on the map: pass its id.',
+    },
+  },
   mount: 'root',
   template: section('uptime-monitor', [
     head(),

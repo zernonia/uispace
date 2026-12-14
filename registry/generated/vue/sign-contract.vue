@@ -28,7 +28,7 @@ watch(() => props.title, (value) => controller.setTitle(value))
 watch(() => props.terms, (value) => controller.setTerms(value))
 watch(() => props.signer, (value) => controller.setSigner(value))
 onMounted(() => {
-  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'sign-contract', controller: controller })
+  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'sign-contract', controller: controller, agent: {'actions':{'sign':'Sign the contract with the signature on the pad.'},'confirm':{'sign':'Sign the contract with the signature on the pad.'}} })
   controller.mount(root.value!)
 })
 onBeforeUnmount(() => {

@@ -17,7 +17,7 @@ const root = useTemplateRef<HTMLElement>('root')
 watch(() => props.items, (value) => controller.setItems(value))
 watch(() => props.max, (value) => controller.setMax(value))
 onMounted(() => {
-  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'breadcrumb', controller: controller })
+  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'breadcrumb', controller: controller, agent: {'actions':{'expand':'Show the folded middle of the trail.'}} })
   controller.mount(root.value!)
 })
 onBeforeUnmount(() => {

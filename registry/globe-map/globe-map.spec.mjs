@@ -24,6 +24,12 @@ export default defineComponent({
   ],
   events: [{ name: 'select', type: '{ id: string }', option: 'onSelect' }],
   slots: [],
+  // What an AI agent may do with it (the agent bridge, @uispace/core/agent).
+  agent: {
+    actions: {
+      focus: 'Turn the globe to face a place and select it: pass its id.',
+    },
+  },
   mount: 'root',
   template: el('figure', { 'data-slot': 'globe-map', ref: 'root', ':data-dragging': "state.dragging ? '' : undefined" }, [
     el('div', { 'data-slot': 'globe-map-plot', tabindex: '0', role: 'img', ':aria-label': 'state.summary' }, [

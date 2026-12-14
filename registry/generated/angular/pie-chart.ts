@@ -56,7 +56,7 @@ export class PieChart {
     effect(() => this.controller.setFormat(this.format()))
     afterNextRender(() => {
       const el = host.querySelector<HTMLElement>('[data-slot="pie-chart"]')!
-      Reflect.set(el, Symbol.for('uispace'), { name: 'pie-chart', controller: this.controller })
+      Reflect.set(el, Symbol.for('uispace'), { name: 'pie-chart', controller: this.controller, agent: {'actions':{'highlight':'Pull out one slice and show its share by its index; -1 clears it.'}} })
       this.controller.mount(el)
     })
     inject(DestroyRef).onDestroy(() => {

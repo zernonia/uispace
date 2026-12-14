@@ -27,7 +27,7 @@ watch(() => props.geo, (value) => controller.setGeo(value))
 watch(() => props.members, (value) => controller.setMembers(value))
 watch(() => props.awakeOnly, (value) => controller.setAwakeOnly(value))
 onMounted(() => {
-  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'community-globe', controller: controller })
+  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'community-globe', controller: controller, agent: {'actions':{'select':'Turn the globe to a member: pass their id.','toggleAwake':'Keep only members in daytime, or show everyone again.'}} })
   controller.mount(root.value!)
 })
 onBeforeUnmount(() => {

@@ -26,7 +26,7 @@ watch(() => props.integrations, (value) => controller.setIntegrations(value))
 watch(() => props.hub, (value) => controller.setHub(value))
 watch(() => props.outputs, (value) => controller.setOutputs(value))
 onMounted(() => {
-  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'integration-hub', controller: controller })
+  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'integration-hub', controller: controller, agent: {'actions':{'toggle':'Switch an integration on or off: pass its id.'}} })
   controller.mount(root.value!)
 })
 onBeforeUnmount(() => {

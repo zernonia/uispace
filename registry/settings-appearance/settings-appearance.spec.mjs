@@ -19,6 +19,13 @@ export default defineComponent({
     { name: 'change', type: '{ dark: boolean; accent: string }', option: 'onChange' },
   ],
   slots: [],
+  // What an AI agent may do with it (the agent bridge, @uispace/core/agent).
+  agent: {
+    actions: {
+      mode: 'Use dark (true) or light (false).',
+      accent: 'Set the accent colour: pass a hex like #3b82f6.',
+    },
+  },
   mount: 'root',
   template: section('settings-appearance', [
     head(),

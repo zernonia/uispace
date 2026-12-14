@@ -82,7 +82,7 @@ export class FaqSearch {
     effect(() => this.controller.setPlaceholder(this.placeholder()))
     afterNextRender(() => {
       const el = host.querySelector<HTMLElement>('[data-slot="faq-search"]')!
-      Reflect.set(el, Symbol.for('uispace'), { name: 'faq-search', controller: this.controller })
+      Reflect.set(el, Symbol.for('uispace'), { name: 'faq-search', controller: this.controller, agent: {'actions':{'toggle':'Open or close an answer: pass the question id.','clear':'Clear the search.'}} })
       this.controller.mount(el)
     })
     inject(DestroyRef).onDestroy(() => {

@@ -30,7 +30,7 @@ export function VideoPlayer(props: VideoPlayerProps) {
   useEffect(() => controller.setCaptionsLang(props.captionsLang), [controller, props.captionsLang])
   useEffect(() => controller.setDuration(props.duration), [controller, props.duration])
   useEffect(() => {
-    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'video-player', controller: controller })
+    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'video-player', controller: controller, agent: {'actions':{'toggle':'Play or pause.','mute':'Mute, or unmute.','fullscreen':'Go full screen, or leave it.','seek':'Jump to a time: pass seconds from the start.','skip':'Skip forward or back: pass seconds, negative to go back.'}} })
     controller.mount(root.current!)
     return () => controller.destroy()
   }, [controller])

@@ -25,7 +25,7 @@
   $effect(() => controller.setSubheading(subheading))
   $effect(() => controller.setPosts(posts))
   onMount(() => {
-    Reflect.set(root, Symbol.for('uispace'), { name: 'blog-featured', controller: controller })
+    Reflect.set(root, Symbol.for('uispace'), { name: 'blog-featured', controller: controller, agent: {'actions':{'feature':'Bring a side post to the front: pass its id.','open':'Open a post: pass its id.'}} })
     controller.mount(root)
     return () => {
       unsubscribe()

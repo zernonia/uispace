@@ -26,7 +26,7 @@ watch(() => props.recent, (value) => controller.setRecent(value))
 watch(() => props.columns, (value) => controller.setColumns(value))
 watch(() => props.placeholder, (value) => controller.setPlaceholder(value))
 onMounted(() => {
-  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'emoji-picker', controller: controller })
+  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'emoji-picker', controller: controller, agent: {'actions':{'search':'Filter the emoji: pass the search text.','go':'Scroll to a category: pass its id.','pick':'Choose an emoji: pass its id.'}} })
   controller.mount(root.value!)
 })
 onBeforeUnmount(() => {

@@ -18,7 +18,7 @@ const root = useTemplateRef<HTMLElement>('root')
 
 watch(() => props.items, (value) => controller.setItems(value))
 onMounted(() => {
-  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'toc', controller: controller })
+  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'toc', controller: controller, agent: {'actions':{'go':'Scroll to a section: pass its id.'}} })
   controller.mount(root.value!)
 })
 onBeforeUnmount(() => {

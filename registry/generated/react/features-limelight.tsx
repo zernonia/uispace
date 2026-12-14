@@ -28,7 +28,7 @@ export function FeaturesLimelight(props: FeaturesLimelightProps) {
   useEffect(() => controller.setFeatures(props.features), [controller, props.features])
   useEffect(() => controller.setValue(props.value), [controller, props.value])
   useEffect(() => {
-    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'features-limelight', controller: controller })
+    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'features-limelight', controller: controller, agent: {'actions':{'pick':'Show one feature: pass its id.'}} })
     controller.mount(root.current!)
     return () => controller.destroy()
   }, [controller])

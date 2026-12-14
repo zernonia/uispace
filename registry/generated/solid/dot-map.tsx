@@ -39,7 +39,7 @@ export function DotMap(props: DotMapProps) {
   createEffect(() => props.label, (value) => controller.setLabel(value))
   createEffect(() => props.format, (value) => controller.setFormat(value))
   onSettled(() => {
-    Reflect.set(root, Symbol.for('uispace'), { name: 'dot-map', controller: controller })
+    Reflect.set(root, Symbol.for('uispace'), { name: 'dot-map', controller: controller, agent: {'actions':{'highlight':'Show one place’s value by its index; -1 clears it.'}} })
     controller.mount(root)
     return () => {
       unsubscribe()

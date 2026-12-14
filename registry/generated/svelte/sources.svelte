@@ -20,7 +20,7 @@
   $effect(() => controller.setItems(items))
   $effect(() => controller.setOpen(open))
   onMount(() => {
-    Reflect.set(root, Symbol.for('uispace'), { name: 'sources', controller: controller })
+    Reflect.set(root, Symbol.for('uispace'), { name: 'sources', controller: controller, agent: {'actions':{'toggle':'Unfold the list of sources, or fold it away.'}} })
     controller.mount(root)
     return () => {
       unsubscribe()

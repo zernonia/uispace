@@ -58,7 +58,7 @@ export class SettingsList {
     effect(() => this.controller.setGroups(this.groups()))
     afterNextRender(() => {
       const el = host.querySelector<HTMLElement>('[data-slot="settings-list"]')!
-      Reflect.set(el, Symbol.for('uispace'), { name: 'settings-list', controller: this.controller })
+      Reflect.set(el, Symbol.for('uispace'), { name: 'settings-list', controller: this.controller, agent: {'actions':{'flip':'Switch a setting on or off: pass its id.','choose':'Set a choice: pass the setting id and the value.'}} })
       this.controller.mount(el)
     })
     inject(DestroyRef).onDestroy(() => {

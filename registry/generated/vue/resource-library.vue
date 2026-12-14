@@ -21,7 +21,7 @@ watch(() => props.heading, (value) => controller.setHeading(value))
 watch(() => props.subheading, (value) => controller.setSubheading(value))
 watch(() => props.resources, (value) => controller.setResources(value))
 onMounted(() => {
-  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'resource-library', controller: controller })
+  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'resource-library', controller: controller, agent: {'actions':{'tab':'Switch the kind of resource: pass the tab id.','open':'Open a resource: pass its id.'}} })
   controller.mount(root.value!)
 })
 onBeforeUnmount(() => {

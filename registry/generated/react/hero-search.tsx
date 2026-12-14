@@ -28,7 +28,7 @@ export function HeroSearch(props: HeroSearchProps) {
   useEffect(() => controller.setPopular(props.popular), [controller, props.popular])
   useEffect(() => controller.setButton(props.button), [controller, props.button])
   useEffect(() => {
-    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'hero-search', controller: controller })
+    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'hero-search', controller: controller, agent: {'actions':{'pick':'Search for something: pass the query.'}} })
     controller.mount(root.current!)
     return () => controller.destroy()
   }, [controller])

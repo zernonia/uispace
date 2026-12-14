@@ -32,7 +32,7 @@ export function PhotoGrid(props: PhotoGridProps) {
   useEffect(() => controller.setPhotos(props.photos), [controller, props.photos])
   useEffect(() => controller.setStory(props.story), [controller, props.story])
   useEffect(() => {
-    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'photo-grid', controller: controller })
+    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'photo-grid', controller: controller, agent: {'actions':[]} })
     controller.mount(root.current!)
     return () => controller.destroy()
   }, [controller])

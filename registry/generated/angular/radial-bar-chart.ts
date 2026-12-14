@@ -63,7 +63,7 @@ export class RadialBarChart {
     effect(() => this.controller.setFormat(this.format()))
     afterNextRender(() => {
       const el = host.querySelector<HTMLElement>('[data-slot="radial-bar-chart"]')!
-      Reflect.set(el, Symbol.for('uispace'), { name: 'radial-bar-chart', controller: this.controller })
+      Reflect.set(el, Symbol.for('uispace'), { name: 'radial-bar-chart', controller: this.controller, agent: {'actions':{'highlight':'Lift one ring and show its value: pass its label, or null to clear.'}} })
       this.controller.mount(el)
     })
     inject(DestroyRef).onDestroy(() => {

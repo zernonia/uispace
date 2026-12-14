@@ -44,7 +44,7 @@
   $effect(() => controller.setResponders(responders))
   $effect(() => controller.setUpdates(updates))
   onMount(() => {
-    Reflect.set(root, Symbol.for('uispace'), { name: 'dev-incident', controller: controller })
+    Reflect.set(root, Symbol.for('uispace'), { name: 'dev-incident', controller: controller, agent: {'actions':{'next':'Post the next update, moving the incident on a stage.'}} })
     controller.mount(root)
     return () => {
       unsubscribe()

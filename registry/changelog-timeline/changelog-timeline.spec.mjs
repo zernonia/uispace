@@ -15,6 +15,12 @@ export default defineComponent({
   ],
   events: [],
   slots: [],
+  // What an AI agent may do with it (the agent bridge, @uispace/core/agent).
+  agent: {
+    actions: {
+      more: 'Load older releases.',
+    },
+  },
   mount: 'root',
   template: el('section', { 'data-slot': 'changelog-timeline', 'data-block': '', ref: 'root', '--progress': 'state.progress' }, [
     el('header', { 'data-slot': 'block-head' }, [el('h2', {}, [text('state.title')]), el('p', {}, [text('state.subtitle')])]),

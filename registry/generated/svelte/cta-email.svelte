@@ -28,7 +28,7 @@
   $effect(() => controller.setPlaceholder(placeholder))
   $effect(() => controller.setButton(button))
   onMount(() => {
-    Reflect.set(root, Symbol.for('uispace'), { name: 'cta-email', controller: controller })
+    Reflect.set(root, Symbol.for('uispace'), { name: 'cta-email', controller: controller, agent: {'actions':{'reset':'Clear the form to enter another address.'}} })
     controller.mount(root)
     return () => {
       unsubscribe()

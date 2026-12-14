@@ -73,7 +73,7 @@ export class PricingSlider {
     effect(() => this.controller.setFeatures(this.features()))
     afterNextRender(() => {
       const el = host.querySelector<HTMLElement>('[data-slot="pricing-slider"]')!
-      Reflect.set(el, Symbol.for('uispace'), { name: 'pricing-slider', controller: this.controller })
+      Reflect.set(el, Symbol.for('uispace'), { name: 'pricing-slider', controller: this.controller, agent: {'actions':{'choose':'Choose the plan at the volume on the slider.'}} })
       this.controller.mount(el)
     })
     inject(DestroyRef).onDestroy(() => {

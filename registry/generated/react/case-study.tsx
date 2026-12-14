@@ -32,7 +32,7 @@ export function CaseStudy(props: CaseStudyProps) {
   useEffect(() => controller.setHue(props.hue), [controller, props.hue])
   useEffect(() => controller.setLink(props.link), [controller, props.link])
   useEffect(() => {
-    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'case-study', controller: controller })
+    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'case-study', controller: controller, agent: {'actions':{'read':'Open the full story.'}} })
     controller.mount(root.current!)
     return () => controller.destroy()
   }, [controller])

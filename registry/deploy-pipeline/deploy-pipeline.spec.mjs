@@ -12,6 +12,14 @@ export default defineComponent({
   ],
   events: [{ name: 'finish', type: '{ ok: boolean; stage?: string }', option: 'onFinish' }],
   slots: [],
+  // What an AI agent may do with it (the agent bridge, @uispace/core/agent).
+  agent: {
+    actions: {
+      deploy: 'Run the deploy pipeline.',
+    },
+    // A person approves these first.
+    confirm: { deploy: 'Run the deploy pipeline.' },
+  },
   mount: 'root',
   template: el('section', { 'data-slot': 'deploy-pipeline', ref: 'root', ':data-running': "state.running ? '' : undefined", ':data-failed': "state.failed ? '' : undefined", ':data-done': "state.done ? '' : undefined" }, [
     el('header', { 'data-slot': 'deploy-pipeline-head' }, [

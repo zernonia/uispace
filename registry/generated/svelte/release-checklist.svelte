@@ -34,7 +34,7 @@
   $effect(() => controller.setItems(items))
   $effect(() => controller.setLast(last))
   onMount(() => {
-    Reflect.set(root, Symbol.for('uispace'), { name: 'release-checklist', controller: controller })
+    Reflect.set(root, Symbol.for('uispace'), { name: 'release-checklist', controller: controller, agent: {'actions':{'toggle':'Tick or untick a step: pass its id and true or false.','release':'Release. Every step must be ticked first.'},'confirm':{'release':'Release.'}} })
     controller.mount(root)
     return () => {
       unsubscribe()

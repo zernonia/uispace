@@ -298,7 +298,7 @@ export class SignupStepsElement extends HTMLElement {
     update()
     this.replaceChildren(n0)
     this.#unsubscribe = controller.subscribe(update)
-    Reflect.set(root, Symbol.for('uispace'), { name: 'signup-steps', controller: controller })
+    Reflect.set(root, Symbol.for('uispace'), { name: 'signup-steps', controller: controller, agent: {'actions':{'back':'Go back a step.'}} })
     controller.mount(root)
   }
 

@@ -54,7 +54,7 @@ export class BarList {
     effect(() => this.controller.setFormat(this.format()))
     afterNextRender(() => {
       const el = host.querySelector<HTMLElement>('[data-slot="bar-list"]')!
-      Reflect.set(el, Symbol.for('uispace'), { name: 'bar-list', controller: this.controller })
+      Reflect.set(el, Symbol.for('uispace'), { name: 'bar-list', controller: this.controller, agent: {'actions':{'showAll':'Show the rows that are folded away.'}} })
       this.controller.mount(el)
     })
     inject(DestroyRef).onDestroy(() => {

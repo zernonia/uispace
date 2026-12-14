@@ -29,7 +29,7 @@ export function BlogGrid(props: BlogGridProps) {
   createEffect(() => props.posts, (value) => controller.setPosts(value))
   createEffect(() => props.all, (value) => controller.setAll(value))
   onSettled(() => {
-    Reflect.set(root, Symbol.for('uispace'), { name: 'blog-grid', controller: controller })
+    Reflect.set(root, Symbol.for('uispace'), { name: 'blog-grid', controller: controller, agent: {'actions':{'filter':'Show one category: pass its name as on the chip.','open':'Open a post: pass its id.'}} })
     controller.mount(root)
     return () => {
       unsubscribe()

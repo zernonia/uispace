@@ -148,7 +148,7 @@ export class DashboardTrafficElement extends HTMLElement {
     update()
     this.replaceChildren(n0)
     this.#unsubscribe = controller.subscribe(update)
-    Reflect.set(root, Symbol.for('uispace'), { name: 'dashboard-traffic', controller: controller })
+    Reflect.set(root, Symbol.for('uispace'), { name: 'dashboard-traffic', controller: controller, agent: {'actions':{'select':'Switch the ranked list: pass the tab id (pages, sources or countries).'}} })
     controller.mount(root)
   }
 

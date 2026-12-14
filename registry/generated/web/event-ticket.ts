@@ -195,7 +195,7 @@ export class EventTicketElement extends HTMLElement {
     update()
     this.replaceChildren(n0)
     this.#unsubscribe = controller.subscribe(update)
-    Reflect.set(root, Symbol.for('uispace'), { name: 'event-ticket', controller: controller })
+    Reflect.set(root, Symbol.for('uispace'), { name: 'event-ticket', controller: controller, agent: {'actions':{'tear':'Tear the stub off the ticket.'}} })
     controller.mount(root)
   }
 

@@ -24,7 +24,7 @@ export function SignupSteps(props: SignupStepsProps) {
   useEffect(() => controller.setRoles(props.roles), [controller, props.roles])
   useEffect(() => controller.setPlans(props.plans), [controller, props.plans])
   useEffect(() => {
-    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'signup-steps', controller: controller })
+    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'signup-steps', controller: controller, agent: {'actions':{'back':'Go back a step.'}} })
     controller.mount(root.current!)
     return () => controller.destroy()
   }, [controller])

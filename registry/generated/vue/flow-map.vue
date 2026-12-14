@@ -27,7 +27,7 @@ watch(() => props.projection, (value) => controller.setProjection(value))
 watch(() => props.label, (value) => controller.setLabel(value))
 watch(() => props.format, (value) => controller.setFormat(value))
 onMounted(() => {
-  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'flow-map', controller: controller })
+  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'flow-map', controller: controller, agent: {'actions':{'highlight':'Light one flow by its index; -1 clears it.'}} })
   controller.mount(root.value!)
 })
 onBeforeUnmount(() => {

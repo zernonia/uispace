@@ -20,7 +20,7 @@ export function Confetti(props: ConfettiProps) {
 
   createEffect(() => props.colors, (value) => controller.setColors(value))
   onSettled(() => {
-    Reflect.set(root, Symbol.for('uispace'), { name: 'confetti', controller: controller })
+    Reflect.set(root, Symbol.for('uispace'), { name: 'confetti', controller: controller, agent: {'actions':{'burst':'Fire a burst of confetti from the centre.'}} })
     controller.mount(root)
     return () => {
       unsubscribe()

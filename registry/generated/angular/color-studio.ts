@@ -55,7 +55,7 @@ export class ColorStudio {
     effect(() => this.controller.setMax(this.max()))
     afterNextRender(() => {
       const el = host.querySelector<HTMLElement>('[data-slot="color-studio"]')!
-      Reflect.set(el, Symbol.for('uispace'), { name: 'color-studio', controller: this.controller })
+      Reflect.set(el, Symbol.for('uispace'), { name: 'color-studio', controller: this.controller, agent: {'actions':{'pick':'Set the colour: pass a hex like #3b82f6.','add':'Add the current colour to the palette.'}} })
       this.controller.mount(el)
     })
     inject(DestroyRef).onDestroy(() => {

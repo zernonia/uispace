@@ -26,7 +26,7 @@ export function MusicDiscover(props: MusicDiscoverProps) {
   useEffect(() => controller.setSubheading(props.subheading), [controller, props.subheading])
   useEffect(() => controller.setAlbums(props.albums), [controller, props.albums])
   useEffect(() => {
-    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'music-discover', controller: controller })
+    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'music-discover', controller: controller, agent: {'actions':[]} })
     controller.mount(root.current!)
     return () => controller.destroy()
   }, [controller])

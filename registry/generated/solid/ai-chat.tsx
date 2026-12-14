@@ -34,7 +34,7 @@ export function AiChat(props: AiChatProps) {
   createEffect(() => props.replies, (value) => controller.setReplies(value))
   createEffect(() => props.sources, (value) => controller.setSources(value))
   onSettled(() => {
-    Reflect.set(root, Symbol.for('uispace'), { name: 'ai-chat', controller: controller })
+    Reflect.set(root, Symbol.for('uispace'), { name: 'ai-chat', controller: controller, agent: {'actions':{'send':'Send a message to the assistant: pass the text.'}} })
     controller.mount(root)
     return () => {
       unsubscribe()

@@ -40,7 +40,7 @@ export class ToggleGroup {
     effect(() => this.controller.setMultiple(this.multiple()))
     afterNextRender(() => {
       const el = host.querySelector<HTMLElement>('[data-slot="toggle-group"]')!
-      Reflect.set(el, Symbol.for('uispace'), { name: 'toggle-group', controller: this.controller })
+      Reflect.set(el, Symbol.for('uispace'), { name: 'toggle-group', controller: this.controller, agent: {'actions':{'toggle':'Switch an option on or off: pass its value.'}} })
       this.controller.mount(el)
     })
     inject(DestroyRef).onDestroy(() => {

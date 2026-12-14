@@ -19,7 +19,7 @@
 
   $effect(() => controller.setItems(items))
   onMount(() => {
-    Reflect.set(root, Symbol.for('uispace'), { name: 'file-tree', controller: controller })
+    Reflect.set(root, Symbol.for('uispace'), { name: 'file-tree', controller: controller, agent: {'actions':{'choose':'Pick a file: pass its id.'}} })
     controller.mount(root)
     return () => {
       unsubscribe()

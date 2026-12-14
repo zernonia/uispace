@@ -30,7 +30,7 @@ watch(() => props.maxSeats, (value) => controller.setMaxSeats(value))
 watch(() => props.discount, (value) => controller.setDiscount(value))
 watch(() => props.currency, (value) => controller.setCurrency(value))
 onMounted(() => {
-  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'pricing-dial', controller: controller })
+  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'pricing-dial', controller: controller, agent: {'actions':{'billing':'Switch billing: pass [\'monthly\'] or [\'yearly\'].'}} })
   controller.mount(root.value!)
 })
 onBeforeUnmount(() => {

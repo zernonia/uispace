@@ -25,6 +25,17 @@ export default defineComponent({
     { name: 'mapLoad', type: '{ map: MapInstance }', option: 'onMapLoad' },
   ],
   slots: [],
+  // What an AI agent may do with it (the agent bridge, @uispace/core/agent).
+  agent: {
+    actions: {
+      select: 'Open one stop: pass its id.',
+      play: 'Play the trip along the route.',
+      pause: 'Pause the trip.',
+      toggle: 'Play the trip, or pause it.',
+      seek: 'Jump along the route: pass 0 (start) to 1 (end).',
+      fit: 'Fit the whole route in view.',
+    },
+  },
   mount: 'root',
   template: el('div', { 'data-slot': 'route-map', ref: 'root', role: 'group', ':aria-label': 'state.summary', ':data-ready': "state.ready ? '' : undefined", ':data-playing': "state.playing ? '' : undefined" }, [
     el('div', { 'data-slot': 'route-map-canvas' }),

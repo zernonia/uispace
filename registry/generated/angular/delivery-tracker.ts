@@ -79,7 +79,7 @@ export class DeliveryTracker {
     effect(() => this.controller.setOrder(this.order()))
     afterNextRender(() => {
       const el = host.querySelector<HTMLElement>('[data-slot="delivery-tracker"]')!
-      Reflect.set(el, Symbol.for('uispace'), { name: 'delivery-tracker', controller: this.controller })
+      Reflect.set(el, Symbol.for('uispace'), { name: 'delivery-tracker', controller: this.controller, agent: {'actions':{'arrive':'Mark the order delivered.','reset':'Start the trip again from the beginning.'}} })
       this.controller.mount(el)
     })
     inject(DestroyRef).onDestroy(() => {

@@ -19,7 +19,7 @@ export function TeamMembers(props: TeamMembersProps) {
   useEffect(() => controller.setSubheading(props.subheading), [controller, props.subheading])
   useEffect(() => controller.setPeople(props.people), [controller, props.people])
   useEffect(() => {
-    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'team-members', controller: controller })
+    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'team-members', controller: controller, agent: {'actions':{'flip':'Turn a person’s card over: pass their id.'}} })
     controller.mount(root.current!)
     return () => controller.destroy()
   }, [controller])

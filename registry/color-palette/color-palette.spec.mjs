@@ -11,6 +11,12 @@ export default defineComponent({
   ],
   events: [{ name: 'copy', type: '{ value: string }', option: 'onCopy' }],
   slots: [],
+  // What an AI agent may do with it (the agent bridge, @uispace/core/agent).
+  agent: {
+    actions: {
+      copy: 'Copy a swatch’s value: pass the value as shown.',
+    },
+  },
   mount: 'root',
   template: el('div', { 'data-slot': 'color-palette', ref: 'root' }, [
     when('state.heading', el('p', { 'data-slot': 'color-palette-title' }, [text('state.heading')])),

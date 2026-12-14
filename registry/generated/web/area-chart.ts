@@ -257,7 +257,7 @@ export class AreaChartElement extends HTMLElement {
     update()
     this.replaceChildren(n0)
     this.#unsubscribe = controller.subscribe(update)
-    Reflect.set(root, Symbol.for('uispace'), { name: 'area-chart', controller: controller })
+    Reflect.set(root, Symbol.for('uispace'), { name: 'area-chart', controller: controller, agent: {'actions':{'toggle':'Hide or show one series: pass its id.'}} })
     controller.mount(root)
   }
 

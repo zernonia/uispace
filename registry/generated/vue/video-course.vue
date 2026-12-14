@@ -29,7 +29,7 @@ watch(() => props.lessons, (value) => controller.setLessons(value))
 watch(() => props.poster, (value) => controller.setPoster(value))
 watch(() => props.src, (value) => controller.setSrc(value))
 onMounted(() => {
-  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'video-course', controller: controller })
+  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'video-course', controller: controller, agent: {'actions':{'pick':'Play a lesson: pass its id.','complete':'Mark the lesson playing as complete.'}} })
   controller.mount(root.value!)
 })
 onBeforeUnmount(() => {

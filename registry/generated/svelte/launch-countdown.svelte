@@ -39,7 +39,7 @@
   $effect(() => controller.setCount(count))
   $effect(() => controller.setButton(button))
   onMount(() => {
-    Reflect.set(root, Symbol.for('uispace'), { name: 'launch-countdown', controller: controller })
+    Reflect.set(root, Symbol.for('uispace'), { name: 'launch-countdown', controller: controller, agent: {'actions':{'join':'Join the waitlist: pass the email address.'}} })
     controller.mount(root)
     return () => {
       unsubscribe()

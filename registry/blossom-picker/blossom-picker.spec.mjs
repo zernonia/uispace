@@ -17,6 +17,14 @@ export default defineComponent({
     { name: 'openChange', type: '{ open: boolean }', option: 'onOpenChange' },
   ],
   slots: [],
+  // What an AI agent may do with it (the agent bridge, @uispace/core/agent).
+  agent: {
+    actions: {
+      pick: 'Pick a colour by its petal index (outer petals first).',
+      shadeTo: 'Set the shade from 0 (lightest) to 100 (darkest).',
+      toggle: 'Fold the petals shut or open them: pass true to open, false to close, nothing to switch.',
+    },
+  },
   mount: 'root',
   template: el('div', { 'data-slot': 'blossom-picker', ref: 'root', '--blossom': 'state.color', '--blossom-base': 'state.base', '--blossom-light': 'state.light', '--blossom-dark': 'state.dark', '--blossom-thumb': 'state.thumb', ':data-closed': "state.open ? undefined : ''" }, [
     el('div', { 'data-slot': 'blossom-picker-flower', role: 'radiogroup', 'aria-label': 'Colour' }, [

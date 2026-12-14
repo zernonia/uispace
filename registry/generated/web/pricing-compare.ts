@@ -166,7 +166,7 @@ export class PricingCompareElement extends HTMLElement {
     update()
     this.replaceChildren(n0)
     this.#unsubscribe = controller.subscribe(update)
-    Reflect.set(root, Symbol.for('uispace'), { name: 'pricing-compare', controller: controller })
+    Reflect.set(root, Symbol.for('uispace'), { name: 'pricing-compare', controller: controller, agent: {'actions':{'point':'Light one plan’s column by its index; -1 clears it.'}} })
     controller.mount(root)
   }
 

@@ -31,7 +31,7 @@ export function AppLauncher(props: AppLauncherProps) {
   createEffect(() => props.apps, (value) => controller.setApps(value))
   createEffect(() => props.actions, (value) => controller.setActions(value))
   onSettled(() => {
-    Reflect.set(root, Symbol.for('uispace'), { name: 'app-launcher', controller: controller })
+    Reflect.set(root, Symbol.for('uispace'), { name: 'app-launcher', controller: controller, agent: {'actions':{'open':'Open an app window: pass the app id.','close':'Close the open window.','action':'Run a quick action from the radial menu: pass its label.'}} })
     controller.mount(root)
     return () => {
       unsubscribe()

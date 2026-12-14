@@ -65,7 +65,7 @@ export class DocsNavigator {
     effect(() => this.controller.setPage(this.page()))
     afterNextRender(() => {
       const el = host.querySelector<HTMLElement>('[data-slot="docs-navigator"]')!
-      Reflect.set(el, Symbol.for('uispace'), { name: 'docs-navigator', controller: this.controller })
+      Reflect.set(el, Symbol.for('uispace'), { name: 'docs-navigator', controller: this.controller, agent: {'actions':{'go':'Open a docs page: pass its id.'}} })
       this.controller.mount(el)
     })
     inject(DestroyRef).onDestroy(() => {

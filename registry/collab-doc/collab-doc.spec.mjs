@@ -25,6 +25,12 @@ export default defineComponent({
     { name: 'rename', type: '{ title: string }', option: 'onRename' },
   ],
   slots: [],
+  // What an AI agent may do with it (the agent bridge, @uispace/core/agent).
+  agent: {
+    actions: {
+      rename: 'Rename the document: pass the new title.',
+    },
+  },
   mount: 'root',
   template: section('collab-doc', [
     head(),

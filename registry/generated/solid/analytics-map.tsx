@@ -45,7 +45,7 @@ export function AnalyticsMap(props: AnalyticsMapProps) {
   createEffect(() => props.figures, (value) => controller.setFigures(value))
   createEffect(() => props.live, (value) => controller.setLive(value))
   onSettled(() => {
-    Reflect.set(root, Symbol.for('uispace'), { name: 'analytics-map', controller: controller })
+    Reflect.set(root, Symbol.for('uispace'), { name: 'analytics-map', controller: controller, agent: {'actions':{'visit':'Add one more visitor to the map (a demo of live traffic).'}} })
     controller.mount(root)
     return () => {
       unsubscribe()

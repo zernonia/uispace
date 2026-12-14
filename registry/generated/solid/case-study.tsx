@@ -38,7 +38,7 @@ export function CaseStudy(props: CaseStudyProps) {
   createEffect(() => props.hue, (value) => controller.setHue(value))
   createEffect(() => props.link, (value) => controller.setLink(value))
   onSettled(() => {
-    Reflect.set(root, Symbol.for('uispace'), { name: 'case-study', controller: controller })
+    Reflect.set(root, Symbol.for('uispace'), { name: 'case-study', controller: controller, agent: {'actions':{'read':'Open the full story.'}} })
     controller.mount(root)
     return () => {
       unsubscribe()

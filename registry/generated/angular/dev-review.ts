@@ -64,7 +64,7 @@ export class DevReview {
     effect(() => this.controller.setCommits(this.commits()))
     afterNextRender(() => {
       const el = host.querySelector<HTMLElement>('[data-slot="dev-review"]')!
-      Reflect.set(el, Symbol.for('uispace'), { name: 'dev-review', controller: this.controller })
+      Reflect.set(el, Symbol.for('uispace'), { name: 'dev-review', controller: this.controller, agent: {'actions':{'review':'Give a verdict on the change: pass \'approved\' or \'changes\'.'},'confirm':{'review':'Give a verdict on the change.'}} })
       this.controller.mount(el)
     })
     inject(DestroyRef).onDestroy(() => {

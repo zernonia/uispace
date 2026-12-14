@@ -19,6 +19,12 @@ export default defineComponent({
     { name: 'change', type: '{ id: string }', option: 'onChange' },
   ],
   slots: [],
+  // What an AI agent may do with it (the agent bridge, @uispace/core/agent).
+  agent: {
+    actions: {
+      pick: 'Show one feature: pass its id.',
+    },
+  },
   mount: 'root',
   template: section('features-limelight', [
     head(),

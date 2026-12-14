@@ -18,6 +18,17 @@ export default defineComponent({
     { name: 'select', type: '{ id: string | null }', option: 'onSelect' },
   ],
   slots: [],
+  // What an AI agent may do with it (the agent bridge, @uispace/core/agent).
+  agent: {
+    actions: {
+      select: 'Select an item: pass its id, or null for none.',
+      remove: 'Delete the selected item.',
+      duplicate: 'Copy the selected item and select the copy.',
+      bringToFront: 'Bring the selected item in front of the others.',
+    },
+    // A person approves these first.
+    confirm: { remove: 'Delete the selected item.' },
+  },
   mount: 'root',
   template: el('div', { 'data-slot': 'transform-box', ref: 'root', ':data-mode': 'state.mode || undefined' }, [
     el('div', { 'data-slot': 'transform-box-board', tabindex: '-1', role: 'group', 'aria-roledescription': 'design board', ':aria-label': 'state.summary' }, [

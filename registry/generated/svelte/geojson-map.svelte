@@ -38,7 +38,7 @@
   $effect(() => controller.setSelected(selected))
   $effect(() => controller.setMapStyle(mapStyle))
   onMount(() => {
-    Reflect.set(root, Symbol.for('uispace'), { name: 'geojson-map', controller: controller })
+    Reflect.set(root, Symbol.for('uispace'), { name: 'geojson-map', controller: controller, agent: {'actions':{'select':'Open one feature: pass its id.','toggle':'Hide or show one kind of feature: pass the kind as in the legend.','zoomIn':'Zoom in.','zoomOut':'Zoom out.','fitAll':'Fit every feature in view.'}} })
     controller.mount(root)
     return () => {
       unsubscribe()

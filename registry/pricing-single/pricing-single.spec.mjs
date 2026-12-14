@@ -17,6 +17,14 @@ export default defineComponent({
   ],
   events: [{ name: 'choose', type: '{ seats: number; yearly: boolean; total: number }', option: 'onChoose' }],
   slots: [],
+  // What an AI agent may do with it (the agent bridge, @uispace/core/agent).
+  agent: {
+    actions: {
+      period: 'Bill yearly (true) or monthly (false).',
+      seats: 'Add or take away seats: pass how many, negative to take away.',
+      choose: 'Choose the plan as it is set.',
+    },
+  },
   mount: 'root',
   template: el('section', { 'data-slot': 'pricing-single', 'data-block': '', ref: 'root', ':data-visible': "state.visible ? '' : undefined" }, [
     el('div', { 'data-slot': 'pricing-single-card' }, [

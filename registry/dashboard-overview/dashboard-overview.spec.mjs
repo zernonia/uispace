@@ -21,6 +21,12 @@ export default defineComponent({
     { name: 'rangeChange', type: '{ range: string }', option: 'onRangeChange' },
   ],
   slots: [],
+  // What an AI agent may do with it (the agent bridge, @uispace/core/agent).
+  agent: {
+    actions: {
+      range: 'Switch the time range: pass its id.',
+    },
+  },
   mount: 'root',
   template: section('dashboard-overview', [
     head(),

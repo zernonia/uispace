@@ -25,7 +25,7 @@
   $effect(() => controller.setPlan(plan))
   $effect(() => controller.setResets(resets))
   onMount(() => {
-    Reflect.set(root, Symbol.for('uispace'), { name: 'usage-meter', controller: controller })
+    Reflect.set(root, Symbol.for('uispace'), { name: 'usage-meter', controller: controller, agent: {'actions':{'upgrade':'Follow the Upgrade button.'}} })
     controller.mount(root)
     return () => {
       unsubscribe()

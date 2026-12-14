@@ -36,7 +36,7 @@
   $effect(() => controller.setPhotos(photos))
   $effect(() => controller.setStory(story))
   onMount(() => {
-    Reflect.set(root, Symbol.for('uispace'), { name: 'photo-grid', controller: controller })
+    Reflect.set(root, Symbol.for('uispace'), { name: 'photo-grid', controller: controller, agent: {'actions':[]} })
     controller.mount(root)
     return () => {
       unsubscribe()

@@ -20,6 +20,12 @@ export default defineComponent({
   ],
   events: [],
   slots: [],
+  // What an AI agent may do with it (the agent bridge, @uispace/core/agent).
+  agent: {
+    actions: {
+      select: 'Switch the ranked list: pass the tab id (pages, sources or countries).',
+    },
+  },
   mount: 'root',
   template: el('section', { 'data-slot': 'dashboard-traffic', 'data-block': '', ref: 'root' }, [
     el('div', { 'data-slot': 'dashboard-traffic-layout' }, [

@@ -21,7 +21,7 @@ export function LogViewer(props: LogViewerProps) {
   createEffect(() => props.lines, (value) => controller.setLines(value))
   createEffect(() => props.heading, (value) => controller.setHeading(value))
   onSettled(() => {
-    Reflect.set(root, Symbol.for('uispace'), { name: 'log-viewer', controller: controller })
+    Reflect.set(root, Symbol.for('uispace'), { name: 'log-viewer', controller: controller, agent: {'actions':{'filter':'Show one level: pass \'all\', \'info\', \'warn\' or \'error\'.','search':'Filter the lines: pass the search text.','resume':'Follow new lines again after scrolling up.'}} })
     controller.mount(root)
     return () => {
       unsubscribe()

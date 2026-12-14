@@ -61,7 +61,7 @@ export class InviteForm {
     effect(() => this.controller.setDomain(this.domain()))
     afterNextRender(() => {
       const el = host.querySelector<HTMLElement>('[data-slot="invite-form"]')!
-      Reflect.set(el, Symbol.for('uispace'), { name: 'invite-form', controller: this.controller, agent: {'actions':{'add':'Add an email address (or several, separated by commas) to the invitations.','remove':'Take an email address off the list.','setRoleTo':'The role the invited people get, by its name.','send':'Send the invitations.'}} })
+      Reflect.set(el, Symbol.for('uispace'), { name: 'invite-form', controller: this.controller, agent: {'actions':{'add':'Add an email address (or several, separated by commas) to the invitations.','remove':'Take an email address off the list.','setRoleTo':'The role the invited people get, by its name.','send':'Send the invitations.'},'confirm':{'send':'Send the invitations.'}} })
       this.controller.mount(el)
     })
     inject(DestroyRef).onDestroy(() => {

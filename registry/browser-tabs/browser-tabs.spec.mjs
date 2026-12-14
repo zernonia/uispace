@@ -8,6 +8,14 @@ export default defineComponent({
   props: [{ name: 'tabs', type: 'BrowserTab[]', sync: 'setTabs' }],
   events: [{ name: 'select', type: '{ id: string }', option: 'onSelect' }],
   slots: [],
+  // What an AI agent may do with it (the agent bridge, @uispace/core/agent).
+  agent: {
+    actions: {
+      select: 'Switch to a tab: pass its id.',
+      close: 'Close a tab: pass its id.',
+      open: 'Open a new tab.',
+    },
+  },
   mount: 'root',
   template: el('div', { 'data-slot': 'browser-tabs', ref: 'root' }, [
     el('div', { 'data-slot': 'browser-tabs-strip' }, [

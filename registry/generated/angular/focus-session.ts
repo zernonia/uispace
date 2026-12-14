@@ -68,7 +68,7 @@ export class FocusSession {
     effect(() => this.controller.setMinutes(this.minutes()))
     afterNextRender(() => {
       const el = host.querySelector<HTMLElement>('[data-slot="focus-session"]')!
-      Reflect.set(el, Symbol.for('uispace'), { name: 'focus-session', controller: this.controller })
+      Reflect.set(el, Symbol.for('uispace'), { name: 'focus-session', controller: this.controller, agent: {'actions':{'complete':'Count one finished focus session.','toggle':'Tick or untick a task: pass its id and true or false.'}} })
       this.controller.mount(el)
     })
     inject(DestroyRef).onDestroy(() => {

@@ -21,7 +21,7 @@ watch(() => props.code, (value) => controller.setCode(value))
 watch(() => props.filename, (value) => controller.setFilename(value))
 watch(() => props.highlight, (value) => controller.setHighlight(value))
 onMounted(() => {
-  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'code-block', controller: controller })
+  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'code-block', controller: controller, agent: {'actions':{'toggleExpand':'Unfold a long block, or fold it again.','copy':'Copy the code to the clipboard.'}} })
   controller.mount(root.value!)
 })
 onBeforeUnmount(() => {

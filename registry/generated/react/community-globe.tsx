@@ -29,7 +29,7 @@ export function CommunityGlobe(props: CommunityGlobeProps) {
   useEffect(() => controller.setMembers(props.members), [controller, props.members])
   useEffect(() => controller.setAwakeOnly(props.awakeOnly), [controller, props.awakeOnly])
   useEffect(() => {
-    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'community-globe', controller: controller })
+    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'community-globe', controller: controller, agent: {'actions':{'select':'Turn the globe to a member: pass their id.','toggleAwake':'Keep only members in daytime, or show everyone again.'}} })
     controller.mount(root.current!)
     return () => controller.destroy()
   }, [controller])

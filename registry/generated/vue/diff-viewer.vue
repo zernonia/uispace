@@ -23,7 +23,7 @@ watch(() => props.file, (value) => controller.setFile(value))
 watch(() => props.mode, (value) => controller.setMode(value))
 watch(() => props.context, (value) => controller.setContext(value))
 onMounted(() => {
-  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'diff-viewer', controller: controller })
+  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'diff-viewer', controller: controller, agent: {'actions':{'unfold':'Open a folded run of unchanged lines: pass its index.'}} })
   controller.mount(root.value!)
 })
 onBeforeUnmount(() => {

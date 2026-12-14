@@ -28,7 +28,7 @@ export function FeaturesList(props: FeaturesListProps) {
   useEffect(() => controller.setItems(props.items), [controller, props.items])
   useEffect(() => controller.setButton(props.button), [controller, props.button])
   useEffect(() => {
-    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'features-list', controller: controller })
+    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'features-list', controller: controller, agent: {'actions':{'open':'Open one feature’s detail: pass its id.','action':'Follow the section’s button.'}} })
     controller.mount(root.current!)
     return () => controller.destroy()
   }, [controller])

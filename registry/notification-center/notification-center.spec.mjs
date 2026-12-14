@@ -20,6 +20,14 @@ export default defineComponent({
     { name: 'open', type: '{ id: string }', option: 'onOpen' },
   ],
   slots: [],
+  // What an AI agent may do with it (the agent bridge, @uispace/core/agent).
+  agent: {
+    actions: {
+      tab: 'Switch between all and unread: pass the tab id.',
+      open: 'Open a notification, which marks it read: pass its id.',
+      dismiss: 'Remove a notification: pass its id.',
+    },
+  },
   mount: 'root',
   template: section('notification-center', [
     head(),

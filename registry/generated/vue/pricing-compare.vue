@@ -19,7 +19,7 @@ watch(() => props.title, (value) => controller.setTitle(value))
 watch(() => props.plans, (value) => controller.setPlans(value))
 watch(() => props.rows, (value) => controller.setRows(value))
 onMounted(() => {
-  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'pricing-compare', controller: controller })
+  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'pricing-compare', controller: controller, agent: {'actions':{'point':'Light one plan’s column by its index; -1 clears it.'}} })
   controller.mount(root.value!)
 })
 onBeforeUnmount(() => {

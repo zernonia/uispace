@@ -28,7 +28,7 @@ export function OrderSummary(props: OrderSummaryProps) {
   useEffect(() => controller.setShipping(props.shipping), [controller, props.shipping])
   useEffect(() => controller.setCodes(props.codes), [controller, props.codes])
   useEffect(() => {
-    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'order-summary', controller: controller })
+    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'order-summary', controller: controller, agent: {'actions':{'inc':'Add one of a line: pass its id.','dec':'Take one off a line: pass its id.','remove':'Remove a line from the order: pass its id.','type':'Write a promo code in the field: pass the code.','apply':'Apply the promo code in the field.','clearCode':'Take the promo code off.','checkout':'Check out with the order as it is.'},'confirm':{'checkout':'Check out with the order as it is.'}} })
     controller.mount(root.current!)
     return () => controller.destroy()
   }, [controller])

@@ -23,7 +23,7 @@ watch(() => props.subtitle, (value) => controller.setSubtitle(value))
 watch(() => props.posts, (value) => controller.setPosts(value))
 watch(() => props.all, (value) => controller.setAll(value))
 onMounted(() => {
-  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'blog-grid', controller: controller })
+  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'blog-grid', controller: controller, agent: {'actions':{'filter':'Show one category: pass its name as on the chip.','open':'Open a post: pass its id.'}} })
   controller.mount(root.value!)
 })
 onBeforeUnmount(() => {

@@ -144,7 +144,7 @@ export class HeroProduct {
     effect(() => this.controller.setApp(this.app()))
     afterNextRender(() => {
       const el = host.querySelector<HTMLElement>('[data-slot="hero-product"]')!
-      Reflect.set(el, Symbol.for('uispace'), { name: 'hero-product', controller: this.controller })
+      Reflect.set(el, Symbol.for('uispace'), { name: 'hero-product', controller: this.controller, agent: {'actions':{'act':'Follow a button: pass \'primary\' or \'secondary\'.'}} })
       this.controller.mount(el)
     })
     inject(DestroyRef).onDestroy(() => {

@@ -28,7 +28,7 @@ export function EmojiPickerRoot(props: EmojiPickerRootProps) {
   useEffect(() => controller.setColumns(props.columns), [controller, props.columns])
   useEffect(() => controller.setPlaceholder(props.placeholder), [controller, props.placeholder])
   useEffect(() => {
-    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'emoji-picker', controller: controller })
+    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'emoji-picker', controller: controller, agent: {'actions':{'search':'Filter the emoji: pass the search text.','go':'Scroll to a category: pass its id.','pick':'Choose an emoji: pass its id.'}} })
     controller.mount(root.current!)
     return () => controller.destroy()
   }, [controller])

@@ -20,7 +20,7 @@ export function TodoCheck(props: TodoCheckProps) {
 
   createEffect(() => props.items, (value) => controller.setItems(value))
   onSettled(() => {
-    Reflect.set(root, Symbol.for('uispace'), { name: 'todo-check', controller: controller })
+    Reflect.set(root, Symbol.for('uispace'), { name: 'todo-check', controller: controller, agent: {'actions':{'toggle':'Tick or untick an item: pass its id.'}} })
     controller.mount(root)
     return () => {
       unsubscribe()

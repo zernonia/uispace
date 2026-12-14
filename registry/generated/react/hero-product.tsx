@@ -34,7 +34,7 @@ export function HeroProduct(props: HeroProductProps) {
   useEffect(() => controller.setNote(props.note), [controller, props.note])
   useEffect(() => controller.setApp(props.app), [controller, props.app])
   useEffect(() => {
-    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'hero-product', controller: controller })
+    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'hero-product', controller: controller, agent: {'actions':{'act':'Follow a button: pass \'primary\' or \'secondary\'.'}} })
     controller.mount(root.current!)
     return () => controller.destroy()
   }, [controller])

@@ -112,7 +112,7 @@ export class SettingsBilling {
     effect(() => this.controller.setCurrency(this.currency()))
     afterNextRender(() => {
       const el = host.querySelector<HTMLElement>('[data-slot="settings-billing"]')!
-      Reflect.set(el, Symbol.for('uispace'), { name: 'settings-billing', controller: this.controller })
+      Reflect.set(el, Symbol.for('uispace'), { name: 'settings-billing', controller: this.controller, agent: {'actions':{'change':'Open the plan switcher.','pick':'Choose a plan in the switcher: pass its id.','confirm':'Change the subscription to the chosen plan.','download':'Download an invoice: pass its id.'},'confirm':{'confirm':'Change the subscription to the chosen plan.'}} })
       this.controller.mount(el)
     })
     inject(DestroyRef).onDestroy(() => {

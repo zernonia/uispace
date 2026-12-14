@@ -28,7 +28,7 @@ watch(() => props.groups, (value) => controller.setGroups(value))
 watch(() => props.pages, (value) => controller.setPages(value))
 watch(() => props.page, (value) => controller.setPage(value))
 onMounted(() => {
-  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'docs-navigator', controller: controller })
+  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'docs-navigator', controller: controller, agent: {'actions':{'go':'Open a docs page: pass its id.'}} })
   controller.mount(root.value!)
 })
 onBeforeUnmount(() => {

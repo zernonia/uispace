@@ -13,6 +13,14 @@ export default defineComponent({
   ],
   events: [],
   slots: [],
+  // What an AI agent may do with it (the agent bridge, @uispace/core/agent).
+  agent: {
+    actions: {
+      open: 'Open a tile that has children by its index.',
+      up: 'Go back up to a depth; 0 is the root.',
+      highlight: 'Light one tile by its index; -1 clears it.',
+    },
+  },
   mount: 'root',
   template: el('figure', { 'data-slot': 'treemap-chart', ref: 'root', ':data-shown': "state.shown ? '' : undefined" }, [
     el('nav', { 'data-slot': 'treemap-chart-crumbs', 'aria-label': 'Level' }, [

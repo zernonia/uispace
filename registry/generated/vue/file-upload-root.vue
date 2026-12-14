@@ -24,7 +24,7 @@ watch(() => props.accept, (value) => controller.setAccept(value))
 watch(() => props.maxMb, (value) => controller.setMaxMb(value))
 watch(() => props.hint, (value) => controller.setHint(value))
 onMounted(() => {
-  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'file-upload', controller: controller })
+  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'file-upload', controller: controller, agent: {'actions':{'remove':'Remove a file from the list: pass its id.'}} })
   controller.mount(root.value!)
 })
 onBeforeUnmount(() => {

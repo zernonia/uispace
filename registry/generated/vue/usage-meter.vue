@@ -21,7 +21,7 @@ watch(() => props.items, (value) => controller.setItems(value))
 watch(() => props.plan, (value) => controller.setPlan(value))
 watch(() => props.resets, (value) => controller.setResets(value))
 onMounted(() => {
-  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'usage-meter', controller: controller })
+  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'usage-meter', controller: controller, agent: {'actions':{'upgrade':'Follow the Upgrade button.'}} })
   controller.mount(root.value!)
 })
 onBeforeUnmount(() => {

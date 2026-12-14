@@ -15,6 +15,12 @@ export default defineComponent({
   ],
   events: [],
   slots: [],
+  // What an AI agent may do with it (the agent bridge, @uispace/core/agent).
+  agent: {
+    actions: {
+      toggle: 'Open or close an answer: pass the question id.',
+    },
+  },
   mount: 'root',
   template: el('section', { 'data-slot': 'faq-split', 'data-block': '', ref: 'root' }, [
     el('div', { 'data-slot': 'faq-split-layout' }, [

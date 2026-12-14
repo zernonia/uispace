@@ -20,6 +20,12 @@ export default defineComponent({
     { name: 'pick', type: '{ id: string }', option: 'onPick' },
   ],
   slots: [],
+  // What an AI agent may do with it (the agent bridge, @uispace/core/agent).
+  agent: {
+    actions: {
+      pick: 'Play another episode: pass its id.',
+    },
+  },
   mount: 'root',
   template: section('podcast-player', [
     head(),

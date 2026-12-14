@@ -19,7 +19,7 @@ watch(() => props.data, (value) => controller.setData(value))
 watch(() => props.label, (value) => controller.setLabel(value))
 watch(() => props.format, (value) => controller.setFormat(value))
 onMounted(() => {
-  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'donut-chart', controller: controller })
+  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'donut-chart', controller: controller, agent: {'actions':{'focus':'Lift one segment and show its share: pass its id, or null to clear.'}} })
   controller.mount(root.value!)
 })
 onBeforeUnmount(() => {

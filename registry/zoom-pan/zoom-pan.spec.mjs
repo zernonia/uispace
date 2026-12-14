@@ -18,6 +18,15 @@ export default defineComponent({
   ],
   events: [{ name: 'transform', type: '{ x: number; y: number; scale: number }', option: 'onTransform' }],
   slots: [{ name: 'default' }],
+  // What an AI agent may do with it (the agent bridge, @uispace/core/agent).
+  agent: {
+    actions: {
+      zoomIn: 'Zoom in.',
+      zoomOut: 'Zoom out.',
+      reset: 'Go back to the starting scale, centred.',
+      zoomTo: 'Zoom to a scale, like 2 for twice the size.',
+    },
+  },
   mount: 'root',
   template: el('div', { 'data-slot': 'zoom-pan', ref: 'root', tabindex: '0', role: 'group', 'aria-roledescription': 'zoomable view', 'aria-label': 'Drag to pan, wheel or pinch to zoom', ':data-dragging': "state.dragging ? '' : undefined" }, [
     el('div', { 'data-slot': 'zoom-pan-content', '--x': 'state.x', '--y': 'state.y', '--scale': 'state.scale' }, [slot('default', null)]),

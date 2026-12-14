@@ -17,7 +17,7 @@ const root = useTemplateRef<HTMLElement>('root')
 
 watch(() => props.tabs, (value) => controller.setTabs(value))
 onMounted(() => {
-  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'browser-tabs', controller: controller })
+  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'browser-tabs', controller: controller, agent: {'actions':{'select':'Switch to a tab: pass its id.','close':'Close a tab: pass its id.','open':'Open a new tab.'}} })
   controller.mount(root.value!)
 })
 onBeforeUnmount(() => {

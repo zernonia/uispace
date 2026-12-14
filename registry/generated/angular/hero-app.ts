@@ -77,7 +77,7 @@ export class HeroApp {
     effect(() => this.controller.setInterval(this.interval()))
     afterNextRender(() => {
       const el = host.querySelector<HTMLElement>('[data-slot="hero-app"]')!
-      Reflect.set(el, Symbol.for('uispace'), { name: 'hero-app', controller: this.controller })
+      Reflect.set(el, Symbol.for('uispace'), { name: 'hero-app', controller: this.controller, agent: {'actions':{'show':'Show one phone screen by its index.','store':'Follow a store button: pass \'apple\' or \'google\'.'}} })
       this.controller.mount(el)
     })
     inject(DestroyRef).onDestroy(() => {

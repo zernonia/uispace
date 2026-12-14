@@ -26,7 +26,7 @@ watch(() => props.people, (value) => controller.setPeople(value))
 watch(() => props.skills, (value) => controller.setSkills(value))
 watch(() => props.person, (value) => controller.setPerson(value))
 onMounted(() => {
-  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'team-skills', controller: controller })
+  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'team-skills', controller: controller, agent: {'actions':{'pick':'Compare one person with the team: pass their id.'}} })
   controller.mount(root.value!)
 })
 onBeforeUnmount(() => {

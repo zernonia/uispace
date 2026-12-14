@@ -34,7 +34,7 @@ watch(() => props.reactions, (value) => controller.setReactions(value))
 watch(() => props.comments, (value) => controller.setComments(value))
 watch(() => props.body, (value) => controller.setBody(value))
 onMounted(() => {
-  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'collab-doc', controller: controller })
+  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'collab-doc', controller: controller, agent: {'actions':{'rename':'Rename the document: pass the new title.'}} })
   controller.mount(root.value!)
 })
 onBeforeUnmount(() => {

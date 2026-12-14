@@ -32,7 +32,7 @@ export function FocusSession(props: FocusSessionProps) {
   createEffect(() => props.tasks, (value) => controller.setTasks(value))
   createEffect(() => props.minutes, (value) => controller.setMinutes(value))
   onSettled(() => {
-    Reflect.set(root, Symbol.for('uispace'), { name: 'focus-session', controller: controller })
+    Reflect.set(root, Symbol.for('uispace'), { name: 'focus-session', controller: controller, agent: {'actions':{'complete':'Count one finished focus session.','toggle':'Tick or untick a task: pass its id and true or false.'}} })
     controller.mount(root)
     return () => {
       unsubscribe()

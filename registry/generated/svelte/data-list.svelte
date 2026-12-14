@@ -20,7 +20,7 @@
   $effect(() => controller.setItems(items))
   $effect(() => controller.setOrientation(orientation))
   onMount(() => {
-    Reflect.set(root, Symbol.for('uispace'), { name: 'data-list', controller: controller })
+    Reflect.set(root, Symbol.for('uispace'), { name: 'data-list', controller: controller, agent: {'actions':{'copy':'Copy a value: pass the row id.'}} })
     controller.mount(root)
     return () => {
       unsubscribe()

@@ -61,7 +61,7 @@ export class KanbanBoard {
     effect(() => this.controller.setPeople(this.people()))
     afterNextRender(() => {
       const el = host.querySelector<HTMLElement>('[data-slot="kanban-board"]')!
-      Reflect.set(el, Symbol.for('uispace'), { name: 'kanban-board', controller: this.controller })
+      Reflect.set(el, Symbol.for('uispace'), { name: 'kanban-board', controller: this.controller, agent: {'actions':{'move':'Move a card: pass the card id, the column it is in and the column it goes to.'}} })
       this.controller.mount(el)
     })
     inject(DestroyRef).onDestroy(() => {

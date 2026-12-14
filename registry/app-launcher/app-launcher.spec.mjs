@@ -19,6 +19,14 @@ export default defineComponent({
     { name: 'open', type: '{ id: string }', option: 'onOpen' },
   ],
   slots: [],
+  // What an AI agent may do with it (the agent bridge, @uispace/core/agent).
+  agent: {
+    actions: {
+      open: 'Open an app window: pass the app id.',
+      close: 'Close the open window.',
+      action: 'Run a quick action from the radial menu: pass its label.',
+    },
+  },
   mount: 'root',
   template: section('app-launcher', [
     head(),

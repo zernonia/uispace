@@ -27,7 +27,7 @@ export function ColumnChart(props: ColumnChartProps) {
   createEffect(() => props.stacked, (value) => controller.setStacked(value))
   createEffect(() => props.format, (value) => controller.setFormat(value))
   onSettled(() => {
-    Reflect.set(root, Symbol.for('uispace'), { name: 'column-chart', controller: controller })
+    Reflect.set(root, Symbol.for('uispace'), { name: 'column-chart', controller: controller, agent: {'actions':{'toggle':'Hide or show one series: pass its id.'}} })
     controller.mount(root)
     return () => {
       unsubscribe()

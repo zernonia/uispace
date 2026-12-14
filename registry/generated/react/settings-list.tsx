@@ -20,7 +20,7 @@ export function SettingsList(props: SettingsListProps) {
   })
   useEffect(() => controller.setGroups(props.groups), [controller, props.groups])
   useEffect(() => {
-    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'settings-list', controller: controller })
+    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'settings-list', controller: controller, agent: {'actions':{'flip':'Switch a setting on or off: pass its id.','choose':'Set a choice: pass the setting id and the value.'}} })
     controller.mount(root.current!)
     return () => controller.destroy()
   }, [controller])

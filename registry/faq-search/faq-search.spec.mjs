@@ -14,6 +14,13 @@ export default defineComponent({
   ],
   events: [],
   slots: [],
+  // What an AI agent may do with it (the agent bridge, @uispace/core/agent).
+  agent: {
+    actions: {
+      toggle: 'Open or close an answer: pass the question id.',
+      clear: 'Clear the search.',
+    },
+  },
   mount: 'root',
   template: el('section', { 'data-slot': 'faq-search', 'data-block': '', ref: 'root' }, [
     el('header', { 'data-slot': 'block-head' }, [el('h2', {}, [text('state.title')]), el('p', {}, [text('state.subtitle')])]),

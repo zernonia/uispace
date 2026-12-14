@@ -21,6 +21,14 @@ export default defineComponent({
     { name: 'sign', type: '{ name: string }', option: 'onSign' },
   ],
   slots: [],
+  // What an AI agent may do with it (the agent bridge, @uispace/core/agent).
+  agent: {
+    actions: {
+      sign: 'Sign the contract with the signature on the pad.',
+    },
+    // A person approves these first.
+    confirm: { sign: 'Sign the contract with the signature on the pad.' },
+  },
   mount: 'root',
   template: section('sign-contract', [
     head(),

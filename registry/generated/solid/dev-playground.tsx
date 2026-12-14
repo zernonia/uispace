@@ -34,7 +34,7 @@ export function DevPlayground(props: DevPlaygroundProps) {
   createEffect(() => props.filename, (value) => controller.setFilename(value))
   createEffect(() => props.output, (value) => controller.setOutput(value))
   onSettled(() => {
-    Reflect.set(root, Symbol.for('uispace'), { name: 'dev-playground', controller: controller })
+    Reflect.set(root, Symbol.for('uispace'), { name: 'dev-playground', controller: controller, agent: {'actions':{'run':'Run the code and play its output into the terminal.'}} })
     controller.mount(root)
     return () => {
       unsubscribe()

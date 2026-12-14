@@ -13,6 +13,17 @@ export default defineComponent({
   ],
   events: [{ name: 'refund', type: '{ id: string }', option: 'onRefund' }],
   slots: [],
+  // What an AI agent may do with it (the agent bridge, @uispace/core/agent).
+  agent: {
+    actions: {
+      status: 'Show one status: pass "paid", "pending", "refunded" or "failed"; "" shows all.',
+      sort: 'Sort by "date" or "total"; the same again reverses.',
+      toggle: 'Open or close an order’s lines: pass the order id.',
+      refund: 'Refund an order: pass the order id.',
+    },
+    // A person approves these first.
+    confirm: { refund: 'Refund an order.' },
+  },
   mount: 'root',
   template: el('section', { 'data-slot': 'dashboard-orders', 'data-block': '', ref: 'root', ':data-visible': "state.visible ? '' : undefined" }, [
     el('div', { 'data-slot': 'dashboard-orders-card' }, [

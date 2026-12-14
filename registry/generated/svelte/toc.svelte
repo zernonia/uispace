@@ -20,7 +20,7 @@
 
   $effect(() => controller.setItems(items))
   onMount(() => {
-    Reflect.set(root, Symbol.for('uispace'), { name: 'toc', controller: controller })
+    Reflect.set(root, Symbol.for('uispace'), { name: 'toc', controller: controller, agent: {'actions':{'go':'Scroll to a section: pass its id.'}} })
     controller.mount(root)
     return () => {
       unsubscribe()

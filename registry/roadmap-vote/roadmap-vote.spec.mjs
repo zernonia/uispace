@@ -20,6 +20,12 @@ export default defineComponent({
     { name: 'reorder', type: '{ ids: string[] }', option: 'onReorder' },
   ],
   slots: [],
+  // What an AI agent may do with it (the agent bridge, @uispace/core/agent).
+  agent: {
+    actions: {
+      save: 'Save the vote in its current order.',
+    },
+  },
   mount: 'root',
   template: section('roadmap-vote', [
     head(),

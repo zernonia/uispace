@@ -26,7 +26,7 @@ export function OnboardingWelcome(props: OnboardingWelcomeProps) {
   createEffect(() => props.roles, (value) => controller.setRoles(value))
   createEffect(() => props.interests, (value) => controller.setInterests(value))
   onSettled(() => {
-    Reflect.set(root, Symbol.for('uispace'), { name: 'onboarding-welcome', controller: controller })
+    Reflect.set(root, Symbol.for('uispace'), { name: 'onboarding-welcome', controller: controller, agent: {'actions':{'role':'Choose what you do: pass the role id.','interest':'Add or remove an interest: pass its id.','next':'Go to the next step.','back':'Go back a step.','restart':'Start the welcome again.'}} })
     controller.mount(root)
     return () => {
       unsubscribe()

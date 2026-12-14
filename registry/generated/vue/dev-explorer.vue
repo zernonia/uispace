@@ -28,7 +28,7 @@ watch(() => props.files, (value) => controller.setFiles(value))
 watch(() => props.contents, (value) => controller.setContents(value))
 watch(() => props.open, (value) => controller.setOpen(value))
 onMounted(() => {
-  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'dev-explorer', controller: controller })
+  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'dev-explorer', controller: controller, agent: {'actions':{'select':'Open a file: pass its id and its path.'}} })
   controller.mount(root.value!)
 })
 onBeforeUnmount(() => {

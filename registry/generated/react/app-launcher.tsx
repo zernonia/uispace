@@ -28,7 +28,7 @@ export function AppLauncher(props: AppLauncherProps) {
   useEffect(() => controller.setApps(props.apps), [controller, props.apps])
   useEffect(() => controller.setActions(props.actions), [controller, props.actions])
   useEffect(() => {
-    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'app-launcher', controller: controller })
+    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'app-launcher', controller: controller, agent: {'actions':{'open':'Open an app window: pass the app id.','close':'Close the open window.','action':'Run a quick action from the radial menu: pass its label.'}} })
     controller.mount(root.current!)
     return () => controller.destroy()
   }, [controller])

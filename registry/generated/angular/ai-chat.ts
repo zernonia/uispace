@@ -60,7 +60,7 @@ export class AiChat {
     effect(() => this.controller.setSources(this.sources()))
     afterNextRender(() => {
       const el = host.querySelector<HTMLElement>('[data-slot="ai-chat"]')!
-      Reflect.set(el, Symbol.for('uispace'), { name: 'ai-chat', controller: this.controller })
+      Reflect.set(el, Symbol.for('uispace'), { name: 'ai-chat', controller: this.controller, agent: {'actions':{'send':'Send a message to the assistant: pass the text.'}} })
       this.controller.mount(el)
     })
     inject(DestroyRef).onDestroy(() => {

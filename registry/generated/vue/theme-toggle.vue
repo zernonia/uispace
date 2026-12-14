@@ -18,7 +18,7 @@ const root = useTemplateRef<HTMLElement>('root')
 
 watch(() => props.dark, (value) => controller.setDark(value))
 onMounted(() => {
-  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'theme-toggle', controller: controller })
+  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'theme-toggle', controller: controller, agent: {'actions':{'toggle':'Switch between light and dark.'}} })
   controller.mount(root.value!)
 })
 onBeforeUnmount(() => {

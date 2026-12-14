@@ -62,7 +62,7 @@ export class FeaturesTabs {
     effect(() => this.controller.setInterval(this.interval()))
     afterNextRender(() => {
       const el = host.querySelector<HTMLElement>('[data-slot="features-tabs"]')!
-      Reflect.set(el, Symbol.for('uispace'), { name: 'features-tabs', controller: this.controller })
+      Reflect.set(el, Symbol.for('uispace'), { name: 'features-tabs', controller: this.controller, agent: {'actions':{'select':'Show one tab: pass its id. This stops the rotation.'}} })
       this.controller.mount(el)
     })
     inject(DestroyRef).onDestroy(() => {

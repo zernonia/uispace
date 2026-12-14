@@ -80,7 +80,7 @@ export class PyramidChart {
     effect(() => this.controller.setFormat(this.format()))
     afterNextRender(() => {
       const el = host.querySelector<HTMLElement>('[data-slot="pyramid-chart"]')!
-      Reflect.set(el, Symbol.for('uispace'), { name: 'pyramid-chart', controller: this.controller })
+      Reflect.set(el, Symbol.for('uispace'), { name: 'pyramid-chart', controller: this.controller, agent: {'actions':{'toggle':'Hide or show one side: pass \'left\' or \'right\'. One always stays.'}} })
       this.controller.mount(el)
     })
     inject(DestroyRef).onDestroy(() => {

@@ -23,7 +23,7 @@ export function TransformBox(props: TransformBoxProps) {
   useEffect(() => controller.setItems(props.items), [controller, props.items])
   useEffect(() => controller.setDisableSnap(props.disableSnap), [controller, props.disableSnap])
   useEffect(() => {
-    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'transform-box', controller: controller })
+    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'transform-box', controller: controller, agent: {'actions':{'select':'Select an item: pass its id, or null for none.','remove':'Delete the selected item.','duplicate':'Copy the selected item and select the copy.','bringToFront':'Bring the selected item in front of the others.'},'confirm':{'remove':'Delete the selected item.'}} })
     controller.mount(root.current!)
     return () => controller.destroy()
   }, [controller])

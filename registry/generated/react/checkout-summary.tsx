@@ -26,7 +26,7 @@ export function CheckoutSummary(props: CheckoutSummaryProps) {
   useEffect(() => controller.setCurrency(props.currency), [controller, props.currency])
   useEffect(() => controller.setTax(props.tax), [controller, props.tax])
   useEffect(() => {
-    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'checkout-summary', controller: controller })
+    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'checkout-summary', controller: controller, agent: {'actions':{'delivery':'Choose a delivery option: pass its id.','place':'Place the order with the chosen delivery.','reset':'Start the checkout again.'},'confirm':{'place':'Place the order with the chosen delivery.'}} })
     controller.mount(root.current!)
     return () => controller.destroy()
   }, [controller])

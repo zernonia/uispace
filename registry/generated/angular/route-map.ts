@@ -83,7 +83,7 @@ export class RouteMap {
     effect(() => this.controller.setPlayback(this.playback()))
     afterNextRender(() => {
       const el = host.querySelector<HTMLElement>('[data-slot="route-map"]')!
-      Reflect.set(el, Symbol.for('uispace'), { name: 'route-map', controller: this.controller })
+      Reflect.set(el, Symbol.for('uispace'), { name: 'route-map', controller: this.controller, agent: {'actions':{'select':'Open one stop: pass its id.','play':'Play the trip along the route.','pause':'Pause the trip.','toggle':'Play the trip, or pause it.','seek':'Jump along the route: pass 0 (start) to 1 (end).','fit':'Fit the whole route in view.'}} })
       this.controller.mount(el)
     })
     inject(DestroyRef).onDestroy(() => {

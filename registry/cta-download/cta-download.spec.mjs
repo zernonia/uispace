@@ -15,6 +15,13 @@ export default defineComponent({
   ],
   events: [{ name: 'download', type: '{ platform: string }', option: 'onDownload' }],
   slots: [],
+  // What an AI agent may do with it (the agent bridge, @uispace/core/agent).
+  agent: {
+    actions: {
+      choose: 'Choose the platform: pass its id.',
+      download: 'Start the download for the chosen platform.',
+    },
+  },
   mount: 'root',
   template: el('section', { 'data-slot': 'cta-download', 'data-block': '', ref: 'root', ':data-visible': "state.visible ? '' : undefined" }, [
     el('div', { 'data-slot': 'cta-download-panel' }, [

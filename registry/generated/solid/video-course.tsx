@@ -37,7 +37,7 @@ export function VideoCourse(props: VideoCourseProps) {
   createEffect(() => props.poster, (value) => controller.setPoster(value))
   createEffect(() => props.src, (value) => controller.setSrc(value))
   onSettled(() => {
-    Reflect.set(root, Symbol.for('uispace'), { name: 'video-course', controller: controller })
+    Reflect.set(root, Symbol.for('uispace'), { name: 'video-course', controller: controller, agent: {'actions':{'pick':'Play a lesson: pass its id.','complete':'Mark the lesson playing as complete.'}} })
     controller.mount(root)
     return () => {
       unsubscribe()

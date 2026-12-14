@@ -17,7 +17,7 @@ const root = useTemplateRef<HTMLElement>('root')
 
 watch(() => props.items, (value) => controller.setItems(value))
 onMounted(() => {
-  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'notification-bell', controller: controller })
+  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'notification-bell', controller: controller, agent: {'actions':{'toggle':'Open the notifications, or close them.','close':'Close the notifications.','choose':'Open a notification: pass its id.'}} })
   controller.mount(root.value!)
 })
 onBeforeUnmount(() => {

@@ -34,7 +34,7 @@ export function DashboardRevenue(props: DashboardRevenueProps) {
   createEffect(() => props.range, (value) => controller.setRange(value))
   createEffect(() => props.currency, (value) => controller.setCurrency(value))
   onSettled(() => {
-    Reflect.set(root, Symbol.for('uispace'), { name: 'dashboard-revenue', controller: controller })
+    Reflect.set(root, Symbol.for('uispace'), { name: 'dashboard-revenue', controller: controller, agent: {'actions':{'select':'Switch the time range: pass its id.'}} })
     controller.mount(root)
     return () => {
       unsubscribe()

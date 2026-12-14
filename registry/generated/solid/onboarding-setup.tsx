@@ -31,7 +31,7 @@ export function OnboardingSetup(props: OnboardingSetupProps) {
   createEffect(() => props.tasks, (value) => controller.setTasks(value))
   createEffect(() => props.listHeading, (value) => controller.setListHeading(value))
   onSettled(() => {
-    Reflect.set(root, Symbol.for('uispace'), { name: 'onboarding-setup', controller: controller })
+    Reflect.set(root, Symbol.for('uispace'), { name: 'onboarding-setup', controller: controller, agent: {'actions':{'complete':'Mark a setup step done: pass its id.'}} })
     controller.mount(root)
     return () => {
       unsubscribe()

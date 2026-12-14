@@ -66,7 +66,7 @@ export class DashboardTraffic {
     effect(() => this.controller.setLists(this.lists()))
     afterNextRender(() => {
       const el = host.querySelector<HTMLElement>('[data-slot="dashboard-traffic"]')!
-      Reflect.set(el, Symbol.for('uispace'), { name: 'dashboard-traffic', controller: this.controller })
+      Reflect.set(el, Symbol.for('uispace'), { name: 'dashboard-traffic', controller: this.controller, agent: {'actions':{'select':'Switch the ranked list: pass the tab id (pages, sources or countries).'}} })
       this.controller.mount(el)
     })
     inject(DestroyRef).onDestroy(() => {

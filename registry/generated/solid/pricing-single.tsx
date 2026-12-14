@@ -38,7 +38,7 @@ export function PricingSingle(props: PricingSingleProps) {
   createEffect(() => props.features, (value) => controller.setFeatures(value))
   createEffect(() => props.minSeats, (value) => controller.setMinSeats(value))
   onSettled(() => {
-    Reflect.set(root, Symbol.for('uispace'), { name: 'pricing-single', controller: controller })
+    Reflect.set(root, Symbol.for('uispace'), { name: 'pricing-single', controller: controller, agent: {'actions':{'period':'Bill yearly (true) or monthly (false).','seats':'Add or take away seats: pass how many, negative to take away.','choose':'Choose the plan as it is set.'}} })
     controller.mount(root)
     return () => {
       unsubscribe()

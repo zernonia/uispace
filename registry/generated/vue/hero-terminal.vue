@@ -26,7 +26,7 @@ watch(() => props.subtitle, (value) => controller.setSubtitle(value))
 watch(() => props.command, (value) => controller.setCommand(value))
 watch(() => props.primary, (value) => controller.setPrimary(value))
 onMounted(() => {
-  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'hero-terminal', controller: controller })
+  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'hero-terminal', controller: controller, agent: {'actions':{'copy':'Copy the install command.','start':'Follow the Get started button.'}} })
   controller.mount(root.value!)
 })
 onBeforeUnmount(() => {

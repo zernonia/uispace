@@ -1,6 +1,6 @@
 // Generated from registry/password-strength/password-strength.spec.mjs: edit the spec, then run `pnpm generate`.
 // A new-password field scored as it is typed: a four-part meter fills and changes colour, and each rule ticks off once met.
-import { createEffect, createSignal, For, onSettled } from 'solid-js'
+import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
 import type { JSX } from '@solidjs/web'
 import { createPasswordStrength } from '@uispace/core/password-strength'
 
@@ -23,7 +23,7 @@ export function PasswordStrength(props: PasswordStrengthProps) {
   createEffect(() => props.label, (value) => controller.setLabel(value))
   createEffect(() => props.minLength, (value) => controller.setMinLength(value))
   onSettled(() => {
-    Reflect.set(root, Symbol.for('uispace'), { name: 'password-strength', controller: controller })
+    Reflect.set(root, Symbol.for('uispace'), { name: 'password-strength', controller: controller, agent: {'actions':{'reveal':'Show or hide the password.'}} })
     controller.mount(root)
     return () => {
       unsubscribe()

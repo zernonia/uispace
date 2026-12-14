@@ -29,7 +29,7 @@ export function HeroTerminal(props: HeroTerminalProps) {
   useEffect(() => controller.setCommand(props.command), [controller, props.command])
   useEffect(() => controller.setPrimary(props.primary), [controller, props.primary])
   useEffect(() => {
-    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'hero-terminal', controller: controller })
+    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'hero-terminal', controller: controller, agent: {'actions':{'copy':'Copy the install command.','start':'Follow the Get started button.'}} })
     controller.mount(root.current!)
     return () => controller.destroy()
   }, [controller])

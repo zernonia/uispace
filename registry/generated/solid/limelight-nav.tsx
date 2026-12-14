@@ -23,7 +23,7 @@ export function LimelightNav(props: LimelightNavProps) {
   createEffect(() => props.items, (value) => controller.setItems(value))
   createEffect(() => props.value, (value) => controller.setValue(value))
   onSettled(() => {
-    Reflect.set(root, Symbol.for('uispace'), { name: 'limelight-nav', controller: controller })
+    Reflect.set(root, Symbol.for('uispace'), { name: 'limelight-nav', controller: controller, agent: {'actions':{'select':'Switch to a tab: pass its id.'}} })
     controller.mount(root)
     return () => {
       unsubscribe()

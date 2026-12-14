@@ -29,7 +29,7 @@ watch(() => props.holder, (value) => controller.setHolder(value))
 watch(() => props.code, (value) => controller.setCode(value))
 watch(() => props.hue, (value) => controller.setHue(value))
 onMounted(() => {
-  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'event-ticket', controller: controller })
+  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'event-ticket', controller: controller, agent: {'actions':{'tear':'Tear the stub off the ticket.'}} })
   controller.mount(root.value!)
 })
 onBeforeUnmount(() => {

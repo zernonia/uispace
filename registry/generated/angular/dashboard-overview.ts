@@ -70,7 +70,7 @@ export class DashboardOverview {
     effect(() => this.controller.setRange(this.range()))
     afterNextRender(() => {
       const el = host.querySelector<HTMLElement>('[data-slot="dashboard-overview"]')!
-      Reflect.set(el, Symbol.for('uispace'), { name: 'dashboard-overview', controller: this.controller })
+      Reflect.set(el, Symbol.for('uispace'), { name: 'dashboard-overview', controller: this.controller, agent: {'actions':{'range':'Switch the time range: pass its id.'}} })
       this.controller.mount(el)
     })
     inject(DestroyRef).onDestroy(() => {

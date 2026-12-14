@@ -26,7 +26,7 @@ export function BrushAreaChart(props: BrushAreaChartProps) {
   useEffect(() => controller.setRange(props.range), [controller, props.range])
   useEffect(() => controller.setFormat(props.format), [controller, props.format])
   useEffect(() => {
-    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'brush-area-chart', controller: controller })
+    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'brush-area-chart', controller: controller, agent: {'actions':{'zoom':'Show only rows from a start index to an end index.','reset':'Show the whole series again.','toggle':'Hide or show one series: pass its id.'}} })
     controller.mount(root.current!)
     return () => controller.destroy()
   }, [controller])

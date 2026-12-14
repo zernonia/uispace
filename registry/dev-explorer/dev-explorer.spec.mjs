@@ -21,6 +21,12 @@ export default defineComponent({
     { name: 'select', type: '{ id: string; path: string }', option: 'onSelect' },
   ],
   slots: [],
+  // What an AI agent may do with it (the agent bridge, @uispace/core/agent).
+  agent: {
+    actions: {
+      select: 'Open a file: pass its id and its path.',
+    },
+  },
   mount: 'root',
   template: section('dev-explorer', [
     head(),

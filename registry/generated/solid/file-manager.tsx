@@ -31,7 +31,7 @@ export function FileManager(props: FileManagerProps) {
   createEffect(() => props.subheading, (value) => controller.setSubheading(value))
   createEffect(() => props.files, (value) => controller.setFiles(value))
   onSettled(() => {
-    Reflect.set(root, Symbol.for('uispace'), { name: 'file-manager', controller: controller })
+    Reflect.set(root, Symbol.for('uispace'), { name: 'file-manager', controller: controller, agent: {'actions':{'select':'Show a file’s details: pass its id and its path.'}} })
     controller.mount(root)
     return () => {
       unsubscribe()

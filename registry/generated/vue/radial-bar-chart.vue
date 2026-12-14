@@ -21,7 +21,7 @@ watch(() => props.max, (value) => controller.setMax(value))
 watch(() => props.label, (value) => controller.setLabel(value))
 watch(() => props.format, (value) => controller.setFormat(value))
 onMounted(() => {
-  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'radial-bar-chart', controller: controller })
+  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'radial-bar-chart', controller: controller, agent: {'actions':{'highlight':'Lift one ring and show its value: pass its label, or null to clear.'}} })
   controller.mount(root.value!)
 })
 onBeforeUnmount(() => {

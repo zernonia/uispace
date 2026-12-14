@@ -64,7 +64,7 @@ export class SettingsTeam {
     effect(() => this.controller.setDomain(this.domain()))
     afterNextRender(() => {
       const el = host.querySelector<HTMLElement>('[data-slot="settings-team"]')!
-      Reflect.set(el, Symbol.for('uispace'), { name: 'settings-team', controller: this.controller })
+      Reflect.set(el, Symbol.for('uispace'), { name: 'settings-team', controller: this.controller, agent: {'actions':{'invite':'Invite people to the team: pass a list of email addresses and a role (\'admin\', \'member\' or \'viewer\').','remove':'Remove a person from the team: pass their id.','role':'Change a person’s role: pass their id and \'admin\', \'member\' or \'viewer\'.'},'confirm':{'invite':'Invite people to the team.','remove':'Remove a person from the team.','role':'Change a person’s role.'}} })
       this.controller.mount(el)
     })
     inject(DestroyRef).onDestroy(() => {

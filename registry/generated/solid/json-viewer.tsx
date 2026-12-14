@@ -24,7 +24,7 @@ export function JsonViewer(props: JsonViewerProps) {
   createEffect(() => props.expand, (value) => controller.setExpand(value))
   createEffect(() => props.label, (value) => controller.setLabel(value))
   onSettled(() => {
-    Reflect.set(root, Symbol.for('uispace'), { name: 'json-viewer', controller: controller })
+    Reflect.set(root, Symbol.for('uispace'), { name: 'json-viewer', controller: controller, agent: {'actions':{'toggle':'Fold or unfold a node: pass its path.'}} })
     controller.mount(root)
     return () => {
       unsubscribe()

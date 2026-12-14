@@ -16,6 +16,12 @@ export default defineComponent({
   ],
   events: [{ name: 'join', type: '{ email: string; position: number }', option: 'onJoin' }],
   slots: [],
+  // What an AI agent may do with it (the agent bridge, @uispace/core/agent).
+  agent: {
+    actions: {
+      reset: 'Clear the form to enter another address.',
+    },
+  },
   mount: 'root',
   template: el('section', { 'data-slot': 'hero-waitlist', 'data-block': '', ref: 'root', ':data-visible': "state.visible ? '' : undefined", ':data-joined': "state.joined ? '' : undefined" }, [
     el('div', { 'data-slot': 'hero-waitlist-inner' }, [

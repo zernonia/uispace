@@ -33,6 +33,12 @@ export default defineComponent({
   ],
   events: [{ name: 'upload', type: '{ name: string }', option: 'onUpload' }],
   slots: [],
+  // What an AI agent may do with it (the agent bridge, @uispace/core/agent).
+  agent: {
+    actions: {
+      remove: 'Remove a file from the list: pass its id.',
+    },
+  },
   mount: 'root',
   template: ROOT([ZONE([...PROMPT, INPUT]), LIST]),
   parts: {

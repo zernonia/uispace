@@ -17,7 +17,7 @@
 
   $effect(() => controller.setStore(store))
   onMount(() => {
-    Reflect.set(root, Symbol.for('uispace'), { name: 'toaster', controller: controller })
+    Reflect.set(root, Symbol.for('uispace'), { name: 'toaster', controller: controller, agent: {'actions':{'dismiss':'Dismiss a toast: pass its id.'}} })
     controller.mount(root)
     return () => {
       unsubscribe()

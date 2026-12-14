@@ -37,7 +37,7 @@ export class Toaster {
     effect(() => this.controller.setStore(this.store()))
     afterNextRender(() => {
       const el = host.querySelector<HTMLElement>('[data-slot="toaster"]')!
-      Reflect.set(el, Symbol.for('uispace'), { name: 'toaster', controller: this.controller })
+      Reflect.set(el, Symbol.for('uispace'), { name: 'toaster', controller: this.controller, agent: {'actions':{'dismiss':'Dismiss a toast: pass its id.'}} })
       this.controller.mount(el)
     })
     inject(DestroyRef).onDestroy(() => {

@@ -22,7 +22,7 @@
   $effect(() => controller.setLabel(label))
   $effect(() => controller.setMinLength(minLength))
   onMount(() => {
-    Reflect.set(root, Symbol.for('uispace'), { name: 'password-strength', controller: controller })
+    Reflect.set(root, Symbol.for('uispace'), { name: 'password-strength', controller: controller, agent: {'actions':{'reveal':'Show or hide the password.'}} })
     controller.mount(root)
     return () => {
       unsubscribe()

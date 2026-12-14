@@ -29,7 +29,7 @@ watch(() => props.value, (value) => controller.setValue(value))
 watch(() => props.from, (value) => controller.setFrom(value))
 watch(() => props.to, (value) => controller.setTo(value))
 onMounted(() => {
-  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'calendar-planner', controller: controller })
+  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'calendar-planner', controller: controller, agent: {'actions':{'pick':'Show a day’s events: pass the date as YYYY-MM-DD.'}} })
   controller.mount(root.value!)
 })
 onBeforeUnmount(() => {

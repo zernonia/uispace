@@ -32,7 +32,7 @@ export function VideoCourse(props: VideoCourseProps) {
   useEffect(() => controller.setPoster(props.poster), [controller, props.poster])
   useEffect(() => controller.setSrc(props.src), [controller, props.src])
   useEffect(() => {
-    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'video-course', controller: controller })
+    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'video-course', controller: controller, agent: {'actions':{'pick':'Play a lesson: pass its id.','complete':'Mark the lesson playing as complete.'}} })
     controller.mount(root.current!)
     return () => controller.destroy()
   }, [controller])

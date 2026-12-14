@@ -19,7 +19,7 @@ const root = useTemplateRef<HTMLElement>('root')
 watch(() => props.commits, (value) => controller.setCommits(value))
 watch(() => props.branch, (value) => controller.setBranch(value))
 onMounted(() => {
-  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'commit-list', controller: controller })
+  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'commit-list', controller: controller, agent: {'actions':{'toggle':'Unfold or fold a commit’s body: pass its id.','copy':'Copy a commit’s hash: pass the hash.'}} })
   controller.mount(root.value!)
 })
 onBeforeUnmount(() => {

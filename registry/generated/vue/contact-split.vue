@@ -25,7 +25,7 @@ watch(() => props.ways, (value) => controller.setWays(value))
 watch(() => props.topics, (value) => controller.setTopics(value))
 watch(() => props.city, (value) => controller.setCity(value))
 onMounted(() => {
-  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'contact-split', controller: controller })
+  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'contact-split', controller: controller, agent: {'actions':{'topic':'Choose a topic chip: pass its text.','again':'Clear the form to send another message.'}} })
   controller.mount(root.value!)
 })
 onBeforeUnmount(() => {

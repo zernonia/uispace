@@ -35,7 +35,7 @@ export function HeroWaitlist(props: HeroWaitlistProps) {
   createEffect(() => props.avatars, (value) => controller.setAvatars(value))
   createEffect(() => props.button, (value) => controller.setButton(value))
   onSettled(() => {
-    Reflect.set(root, Symbol.for('uispace'), { name: 'hero-waitlist', controller: controller })
+    Reflect.set(root, Symbol.for('uispace'), { name: 'hero-waitlist', controller: controller, agent: {'actions':{'reset':'Clear the form to enter another address.'}} })
     controller.mount(root)
     return () => {
       unsubscribe()

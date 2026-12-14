@@ -30,7 +30,7 @@ watch(() => props.agents, (value) => controller.setAgents(value))
 watch(() => props.quick, (value) => controller.setQuick(value))
 watch(() => props.answers, (value) => controller.setAnswers(value))
 onMounted(() => {
-  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'support-chat', controller: controller })
+  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'support-chat', controller: controller, agent: {'actions':{'send':'Send a message to support: pass the text.'}} })
   controller.mount(root.value!)
 })
 onBeforeUnmount(() => {

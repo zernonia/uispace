@@ -32,7 +32,7 @@ export function EventTicket(props: EventTicketProps) {
   useEffect(() => controller.setCode(props.code), [controller, props.code])
   useEffect(() => controller.setHue(props.hue), [controller, props.hue])
   useEffect(() => {
-    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'event-ticket', controller: controller })
+    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'event-ticket', controller: controller, agent: {'actions':{'tear':'Tear the stub off the ticket.'}} })
     controller.mount(root.current!)
     return () => controller.destroy()
   }, [controller])

@@ -50,7 +50,7 @@ export class MiniCalendar {
     effect(() => this.controller.setLocale(this.locale()))
     afterNextRender(() => {
       const el = host.querySelector<HTMLElement>('[data-slot="mini-calendar"]')!
-      Reflect.set(el, Symbol.for('uispace'), { name: 'mini-calendar', controller: this.controller })
+      Reflect.set(el, Symbol.for('uispace'), { name: 'mini-calendar', controller: this.controller, agent: {'actions':{'previous':'Go back a week.','next':'Go forward a week.','today':'Jump to today.','select':'Pick a day: pass the date as YYYY-MM-DD.'}} })
       this.controller.mount(el)
     })
     inject(DestroyRef).onDestroy(() => {

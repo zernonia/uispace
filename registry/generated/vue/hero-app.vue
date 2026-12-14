@@ -25,7 +25,7 @@ watch(() => props.screens, (value) => controller.setScreens(value))
 watch(() => props.rating, (value) => controller.setRating(value))
 watch(() => props.interval, (value) => controller.setInterval(value))
 onMounted(() => {
-  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'hero-app', controller: controller })
+  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'hero-app', controller: controller, agent: {'actions':{'show':'Show one phone screen by its index.','store':'Follow a store button: pass \'apple\' or \'google\'.'}} })
   controller.mount(root.value!)
 })
 onBeforeUnmount(() => {

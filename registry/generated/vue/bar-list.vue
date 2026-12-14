@@ -21,7 +21,7 @@ watch(() => props.limit, (value) => controller.setLimit(value))
 watch(() => props.valueLabel, (value) => controller.setValueLabel(value))
 watch(() => props.format, (value) => controller.setFormat(value))
 onMounted(() => {
-  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'bar-list', controller: controller })
+  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'bar-list', controller: controller, agent: {'actions':{'showAll':'Show the rows that are folded away.'}} })
   controller.mount(root.value!)
 })
 onBeforeUnmount(() => {

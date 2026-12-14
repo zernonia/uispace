@@ -22,7 +22,7 @@ export function DataTable(props: DataTableProps) {
   useEffect(() => controller.setColumns(props.columns), [controller, props.columns])
   useEffect(() => controller.setRows(props.rows), [controller, props.rows])
   useEffect(() => {
-    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'data-table', controller: controller })
+    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'data-table', controller: controller, agent: {'actions':{'sort':'Sort by a column: pass its key. Again reverses, a third time clears.'}} })
     controller.mount(root.current!)
     return () => controller.destroy()
   }, [controller])

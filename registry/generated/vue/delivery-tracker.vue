@@ -28,7 +28,7 @@ watch(() => props.route, (value) => controller.setRoute(value))
 watch(() => props.stops, (value) => controller.setStops(value))
 watch(() => props.order, (value) => controller.setOrder(value))
 onMounted(() => {
-  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'delivery-tracker', controller: controller })
+  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'delivery-tracker', controller: controller, agent: {'actions':{'arrive':'Mark the order delivered.','reset':'Start the trip again from the beginning.'}} })
   controller.mount(root.value!)
 })
 onBeforeUnmount(() => {

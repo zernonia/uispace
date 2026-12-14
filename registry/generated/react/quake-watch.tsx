@@ -33,7 +33,7 @@ export function QuakeWatch(props: QuakeWatchProps) {
   useEffect(() => controller.setThresholds(props.thresholds), [controller, props.thresholds])
   useEffect(() => controller.setMinimum(props.minimum), [controller, props.minimum])
   useEffect(() => {
-    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'quake-watch', controller: controller })
+    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'quake-watch', controller: controller, agent: {'actions':{'filter':'Keep earthquakes of at least a magnitude: pass it in a list, like [\'5\'].'}} })
     controller.mount(root.current!)
     return () => controller.destroy()
   }, [controller])

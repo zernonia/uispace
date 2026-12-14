@@ -173,7 +173,7 @@ export class TeamSkillsElement extends HTMLElement {
     update()
     this.replaceChildren(n0)
     this.#unsubscribe = controller.subscribe(update)
-    Reflect.set(root, Symbol.for('uispace'), { name: 'team-skills', controller: controller })
+    Reflect.set(root, Symbol.for('uispace'), { name: 'team-skills', controller: controller, agent: {'actions':{'pick':'Compare one person with the team: pass their id.'}} })
     controller.mount(root)
   }
 

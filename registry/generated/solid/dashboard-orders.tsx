@@ -26,7 +26,7 @@ export function DashboardOrders(props: DashboardOrdersProps) {
   createEffect(() => props.orders, (value) => controller.setOrders(value))
   createEffect(() => props.currency, (value) => controller.setCurrency(value))
   onSettled(() => {
-    Reflect.set(root, Symbol.for('uispace'), { name: 'dashboard-orders', controller: controller })
+    Reflect.set(root, Symbol.for('uispace'), { name: 'dashboard-orders', controller: controller, agent: {'actions':{'status':'Show one status: pass \'paid\', \'pending\', \'refunded\' or \'failed\'; \'\' shows all.','sort':'Sort by \'date\' or \'total\'; the same again reverses.','toggle':'Open or close an order’s lines: pass the order id.','refund':'Refund an order: pass the order id.'},'confirm':{'refund':'Refund an order.'}} })
     controller.mount(root)
     return () => {
       unsubscribe()

@@ -13,6 +13,13 @@ export default defineComponent({
   ],
   events: [{ name: 'connect', type: '{ id: string; connected: boolean }', option: 'onConnect' }],
   slots: [],
+  // What an AI agent may do with it (the agent bridge, @uispace/core/agent).
+  agent: {
+    actions: {
+      filter: 'Show one category: pass its name as on the chip.',
+      toggle: 'Connect or disconnect an integration: pass its id.',
+    },
+  },
   mount: 'root',
   template: el('section', { 'data-slot': 'integrations-grid', 'data-block': '', ref: 'root', ':data-visible': "state.visible ? '' : undefined" }, [
     el('header', { 'data-slot': 'block-head' }, [el('h2', {}, [text('state.title')]), el('p', {}, [text('state.subtitle')])]),

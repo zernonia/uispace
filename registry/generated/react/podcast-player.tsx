@@ -31,7 +31,7 @@ export function PodcastPlayer(props: PodcastPlayerProps) {
   useEffect(() => controller.setEpisodes(props.episodes), [controller, props.episodes])
   useEffect(() => controller.setCurrent(props.current), [controller, props.current])
   useEffect(() => {
-    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'podcast-player', controller: controller })
+    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'podcast-player', controller: controller, agent: {'actions':{'pick':'Play another episode: pass its id.'}} })
     controller.mount(root.current!)
     return () => controller.destroy()
   }, [controller])

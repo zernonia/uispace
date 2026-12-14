@@ -38,7 +38,7 @@ export class Timer {
     effect(() => this.controller.setDuration(this.duration()))
     afterNextRender(() => {
       const el = host.querySelector<HTMLElement>('[data-slot="timer"]')!
-      Reflect.set(el, Symbol.for('uispace'), { name: 'timer', controller: this.controller })
+      Reflect.set(el, Symbol.for('uispace'), { name: 'timer', controller: this.controller, agent: {'actions':{'toggle':'Start the countdown, or pause it.','reset':'Put the countdown back to the start.'}} })
       this.controller.mount(el)
     })
     inject(DestroyRef).onDestroy(() => {

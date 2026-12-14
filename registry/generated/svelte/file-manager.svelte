@@ -30,7 +30,7 @@
   $effect(() => controller.setSubheading(subheading))
   $effect(() => controller.setFiles(files))
   onMount(() => {
-    Reflect.set(root, Symbol.for('uispace'), { name: 'file-manager', controller: controller })
+    Reflect.set(root, Symbol.for('uispace'), { name: 'file-manager', controller: controller, agent: {'actions':{'select':'Show a file’s details: pass its id and its path.'}} })
     controller.mount(root)
     return () => {
       unsubscribe()

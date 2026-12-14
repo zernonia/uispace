@@ -19,7 +19,7 @@ export function Reasoning(props: ReasoningProps) {
   useEffect(() => controller.setStreaming(props.streaming), [controller, props.streaming])
   useEffect(() => controller.setDuration(props.duration), [controller, props.duration])
   useEffect(() => {
-    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'reasoning', controller: controller })
+    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'reasoning', controller: controller, agent: {'actions':{'toggle':'Unfold the thinking, or fold it away.'}} })
     controller.mount(root.current!)
     return () => controller.destroy()
   }, [controller])

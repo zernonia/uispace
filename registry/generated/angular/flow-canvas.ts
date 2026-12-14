@@ -150,7 +150,7 @@ export class FlowCanvas {
     effect(() => this.controller.setMaxZoom(this.maxZoom()))
     afterNextRender(() => {
       const el = host.querySelector<HTMLElement>('[data-slot="flow-canvas"]')!
-      Reflect.set(el, Symbol.for('uispace'), { name: 'flow-canvas', controller: this.controller })
+      Reflect.set(el, Symbol.for('uispace'), { name: 'flow-canvas', controller: this.controller, agent: {'actions':{'zoomIn':'Zoom in.','zoomOut':'Zoom out.','fitView':'Fit every node in view.','toggleLock':'Lock the canvas against edits, or unlock it.','deleteSelected':'Delete the selected nodes and edges.','getViewport':'Read the pan and zoom.'},'confirm':{'deleteSelected':'Delete the selected nodes and edges.'}} })
       this.controller.mount(el)
     })
     inject(DestroyRef).onDestroy(() => {

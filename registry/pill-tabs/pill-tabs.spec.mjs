@@ -11,6 +11,12 @@ export default defineComponent({
   ],
   events: [{ name: 'change', type: '{ item: PillTab }', option: 'onChange' }],
   slots: [],
+  // What an AI agent may do with it (the agent bridge, @uispace/core/agent).
+  agent: {
+    actions: {
+      select: 'Switch to a tab: pass its id.',
+    },
+  },
   mount: 'root',
   template: el('div', { 'data-slot': 'pill-tabs', ref: 'root', role: 'tablist' }, [
     el('span', { 'data-slot': 'pill-tabs-hover', 'aria-hidden': 'true' }),

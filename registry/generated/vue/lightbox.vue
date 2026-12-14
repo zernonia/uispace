@@ -17,7 +17,7 @@ const root = useTemplateRef<HTMLElement>('root')
 
 watch(() => props.items, (value) => controller.setItems(value))
 onMounted(() => {
-  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'lightbox', controller: controller })
+  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'lightbox', controller: controller, agent: {'actions':{'open':'Open one item large: pass its id.','close':'Close the lightbox.'}} })
   controller.mount(root.value!, () => nextTick())
 })
 onBeforeUnmount(() => {

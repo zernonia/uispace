@@ -81,7 +81,7 @@ export class EmojiPickerRootElement extends HTMLElement {
     this.replaceChildren(n0)
     this.#unsubscribe = controller.subscribe(update)
     // Once the parts inside have connected and drawn themselves.
-    Reflect.set(root, Symbol.for('uispace'), { name: 'emoji-picker', controller: controller })
+    Reflect.set(root, Symbol.for('uispace'), { name: 'emoji-picker', controller: controller, agent: {'actions':{'search':'Filter the emoji: pass the search text.','go':'Scroll to a category: pass its id.','pick':'Choose an emoji: pass its id.'}} })
     queueMicrotask(() => controller.mount(root))
   }
 

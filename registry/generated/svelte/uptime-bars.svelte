@@ -20,7 +20,7 @@
   $effect(() => controller.setServices(services))
   $effect(() => controller.setLabel(label))
   onMount(() => {
-    Reflect.set(root, Symbol.for('uispace'), { name: 'uptime-bars', controller: controller })
+    Reflect.set(root, Symbol.for('uispace'), { name: 'uptime-bars', controller: controller, agent: {'actions':[]} })
     controller.mount(root)
     return () => {
       unsubscribe()

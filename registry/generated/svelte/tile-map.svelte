@@ -35,7 +35,7 @@
   $effect(() => controller.setSelected(selected))
   $effect(() => controller.setMapStyle(mapStyle))
   onMount(() => {
-    Reflect.set(root, Symbol.for('uispace'), { name: 'tile-map', controller: controller })
+    Reflect.set(root, Symbol.for('uispace'), { name: 'tile-map', controller: controller, agent: {'actions':{'select':'Open one place: pass its id.','zoomIn':'Zoom in.','zoomOut':'Zoom out.','north':'Point the map north again.','fitAll':'Fit every place in view.'}} })
     controller.mount(root)
     return () => {
       unsubscribe()

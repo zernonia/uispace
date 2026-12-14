@@ -16,6 +16,14 @@ export default defineComponent({
   ],
   events: [],
   slots: [],
+  // What an AI agent may do with it (the agent bridge, @uispace/core/agent).
+  agent: {
+    actions: {
+      next: 'Show the next quote.',
+      prev: 'Show the quote before.',
+      show: 'Show one quote by its index.',
+    },
+  },
   mount: 'root',
   template: el('section', { 'data-slot': 'testimonials-carousel', 'data-block': '', ref: 'root', 'aria-roledescription': 'carousel', 'aria-label': 'Testimonials', ':data-direction': 'state.direction' }, [
     when('state.heading', el('header', { 'data-slot': 'block-head' }, [el('h2', {}, [text('state.heading')])])),

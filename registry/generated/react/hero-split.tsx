@@ -26,7 +26,7 @@ export function HeroSplit(props: HeroSplitProps) {
   useEffect(() => controller.setPoints(props.points), [controller, props.points])
   useEffect(() => controller.setCta(props.cta), [controller, props.cta])
   useEffect(() => {
-    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'hero-split', controller: controller })
+    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'hero-split', controller: controller, agent: {'actions':{'act':'Follow the call to action.'}} })
     controller.mount(root.current!)
     return () => controller.destroy()
   }, [controller])

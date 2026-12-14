@@ -43,7 +43,7 @@ export class ColorPalette {
     effect(() => this.controller.setHeading(this.heading()))
     afterNextRender(() => {
       const el = host.querySelector<HTMLElement>('[data-slot="color-palette"]')!
-      Reflect.set(el, Symbol.for('uispace'), { name: 'color-palette', controller: this.controller })
+      Reflect.set(el, Symbol.for('uispace'), { name: 'color-palette', controller: this.controller, agent: {'actions':{'copy':'Copy a swatch’s value: pass the value as shown.'}} })
       this.controller.mount(el)
     })
     inject(DestroyRef).onDestroy(() => {

@@ -79,7 +79,7 @@ export class LoginCard {
     effect(() => this.controller.setLoading(this.loading()))
     afterNextRender(() => {
       const el = host.querySelector<HTMLElement>('[data-slot="login-card"]')!
-      Reflect.set(el, Symbol.for('uispace'), { name: 'login-card', controller: this.controller })
+      Reflect.set(el, Symbol.for('uispace'), { name: 'login-card', controller: this.controller, agent: {'actions':{'toggleReveal':'Show or hide the password.','link':'Follow a link: pass \'forgot\' or \'signup\'.','provider':'Sign in with another provider: pass its id.'}} })
       this.controller.mount(el)
     })
     inject(DestroyRef).onDestroy(() => {

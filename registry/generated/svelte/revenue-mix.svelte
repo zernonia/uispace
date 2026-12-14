@@ -32,7 +32,7 @@
   $effect(() => controller.setViews(views))
   $effect(() => controller.setCurrent(current))
   onMount(() => {
-    Reflect.set(root, Symbol.for('uispace'), { name: 'revenue-mix', controller: controller })
+    Reflect.set(root, Symbol.for('uispace'), { name: 'revenue-mix', controller: controller, agent: {'actions':{'pick':'Switch the view: pass its id.'}} })
     controller.mount(root)
     return () => {
       unsubscribe()

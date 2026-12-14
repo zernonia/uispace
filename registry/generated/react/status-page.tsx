@@ -24,7 +24,7 @@ export function StatusPage(props: StatusPageProps) {
   useEffect(() => controller.setComponents(props.components), [controller, props.components])
   useEffect(() => controller.setIncidents(props.incidents), [controller, props.incidents])
   useEffect(() => {
-    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'status-page', controller: controller })
+    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'status-page', controller: controller, agent: {'actions':{'toggle':'Unfold or fold an incident’s earlier updates: pass its id.','follow':'Subscribe to status updates.'}} })
     controller.mount(root.current!)
     return () => controller.destroy()
   }, [controller])

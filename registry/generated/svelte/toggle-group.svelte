@@ -25,7 +25,7 @@
   $effect(() => controller.setValue(value))
   $effect(() => controller.setMultiple(multiple))
   onMount(() => {
-    Reflect.set(root, Symbol.for('uispace'), { name: 'toggle-group', controller: controller })
+    Reflect.set(root, Symbol.for('uispace'), { name: 'toggle-group', controller: controller, agent: {'actions':{'toggle':'Switch an option on or off: pass its value.'}} })
     controller.mount(root)
     return () => {
       unsubscribe()

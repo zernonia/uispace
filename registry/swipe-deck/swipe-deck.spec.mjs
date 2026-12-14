@@ -15,6 +15,13 @@ export default defineComponent({
     { name: 'empty' },
   ],
   // The element whose children are the cards; the gesture binds here.
+  // What an AI agent may do with it (the agent bridge, @uispace/core/agent).
+  agent: {
+    actions: {
+      fling: 'Swipe the top card away: pass 1 for right, -1 for left.',
+      undo: 'Bring the last card back.',
+    },
+  },
   mount: 'stack',
   template: el('div', { 'data-slot': 'swipe-deck' }, [
     el('div', { 'data-slot': 'swipe-deck-stack', ref: 'stack' }, [

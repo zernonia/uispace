@@ -15,6 +15,12 @@ export default defineComponent({
   ],
   events: [{ name: 'action', type: 'HeroAction', option: 'onAction' }],
   slots: [],
+  // What an AI agent may do with it (the agent bridge, @uispace/core/agent).
+  agent: {
+    actions: {
+      act: 'Follow a button: pass "primary" or "secondary".',
+    },
+  },
   mount: 'root',
   template: el('section', { 'data-slot': 'hero-centered', 'data-block': '', ref: 'root', ':data-visible': "state.visible ? '' : undefined" }, [
     el('div', { 'data-slot': 'hero-centered-inner' }, [

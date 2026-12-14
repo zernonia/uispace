@@ -21,7 +21,7 @@ watch(() => props.title, (value) => controller.setTitle(value))
 watch(() => props.subtitle, (value) => controller.setSubtitle(value))
 watch(() => props.items, (value) => controller.setItems(value))
 onMounted(() => {
-  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'integrations-grid', controller: controller })
+  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'integrations-grid', controller: controller, agent: {'actions':{'filter':'Show one category: pass its name as on the chip.','toggle':'Connect or disconnect an integration: pass its id.'}} })
   controller.mount(root.value!)
 })
 onBeforeUnmount(() => {

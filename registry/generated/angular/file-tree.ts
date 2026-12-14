@@ -36,7 +36,7 @@ export class FileTree {
     effect(() => this.controller.setItems(this.items()))
     afterNextRender(() => {
       const el = host.querySelector<HTMLElement>('[data-slot="file-tree"]')!
-      Reflect.set(el, Symbol.for('uispace'), { name: 'file-tree', controller: this.controller })
+      Reflect.set(el, Symbol.for('uispace'), { name: 'file-tree', controller: this.controller, agent: {'actions':{'choose':'Pick a file: pass its id.'}} })
       this.controller.mount(el)
     })
     inject(DestroyRef).onDestroy(() => {

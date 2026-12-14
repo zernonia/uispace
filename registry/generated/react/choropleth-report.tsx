@@ -33,7 +33,7 @@ export function ChoroplethReport(props: ChoroplethReportProps) {
   useEffect(() => controller.setMetric(props.metric), [controller, props.metric])
   useEffect(() => controller.setTop(props.top), [controller, props.top])
   useEffect(() => {
-    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'choropleth-report', controller: controller })
+    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'choropleth-report', controller: controller, agent: {'actions':{'metric':'Switch the metric on the map: pass its id.'}} })
     controller.mount(root.current!)
     return () => controller.destroy()
   }, [controller])

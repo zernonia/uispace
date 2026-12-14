@@ -11,6 +11,12 @@ export default defineComponent({
   ],
   events: [{ name: 'score', type: '{ score: number; strong: boolean }', option: 'onScore' }],
   slots: [],
+  // What an AI agent may do with it (the agent bridge, @uispace/core/agent).
+  agent: {
+    actions: {
+      reveal: 'Show or hide the password.',
+    },
+  },
   mount: 'root',
   template: el('div', { 'data-slot': 'password-strength', ref: 'root', ':data-score': 'state.score' }, [
     el('label', { 'data-slot': 'password-strength-label' }, [

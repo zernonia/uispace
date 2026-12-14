@@ -33,7 +33,7 @@
   $effect(() => controller.setReplies(replies))
   $effect(() => controller.setSources(sources))
   onMount(() => {
-    Reflect.set(root, Symbol.for('uispace'), { name: 'ai-chat', controller: controller })
+    Reflect.set(root, Symbol.for('uispace'), { name: 'ai-chat', controller: controller, agent: {'actions':{'send':'Send a message to the assistant: pass the text.'}} })
     controller.mount(root)
     return () => {
       unsubscribe()

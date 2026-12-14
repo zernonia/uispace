@@ -27,7 +27,7 @@ watch(() => props.subheading, (value) => controller.setSubheading(value))
 watch(() => props.views, (value) => controller.setViews(value))
 watch(() => props.current, (value) => controller.setCurrent(value))
 onMounted(() => {
-  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'revenue-mix', controller: controller })
+  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'revenue-mix', controller: controller, agent: {'actions':{'pick':'Switch the view: pass its id.'}} })
   controller.mount(root.value!)
 })
 onBeforeUnmount(() => {

@@ -69,7 +69,7 @@ export class RevenueMix {
     effect(() => this.controller.setCurrent(this.current()))
     afterNextRender(() => {
       const el = host.querySelector<HTMLElement>('[data-slot="revenue-mix"]')!
-      Reflect.set(el, Symbol.for('uispace'), { name: 'revenue-mix', controller: this.controller })
+      Reflect.set(el, Symbol.for('uispace'), { name: 'revenue-mix', controller: this.controller, agent: {'actions':{'pick':'Switch the view: pass its id.'}} })
       this.controller.mount(el)
     })
     inject(DestroyRef).onDestroy(() => {

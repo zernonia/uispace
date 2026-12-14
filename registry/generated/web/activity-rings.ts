@@ -140,7 +140,7 @@ export class ActivityRingsElement extends HTMLElement {
     update()
     this.replaceChildren(n0)
     this.#unsubscribe = controller.subscribe(update)
-    Reflect.set(root, Symbol.for('uispace'), { name: 'activity-rings', controller: controller })
+    Reflect.set(root, Symbol.for('uispace'), { name: 'activity-rings', controller: controller, agent: {'actions':{'pick':'Look at one day: pass its id from state.'}} })
     controller.mount(root)
   }
 

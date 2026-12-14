@@ -15,6 +15,16 @@ export default defineComponent({
   ],
   events: [{ name: 'finish', type: '{ role: string; interests: string[] }', option: 'onFinish' }],
   slots: [],
+  // What an AI agent may do with it (the agent bridge, @uispace/core/agent).
+  agent: {
+    actions: {
+      role: 'Choose what you do: pass the role id.',
+      interest: 'Add or remove an interest: pass its id.',
+      next: 'Go to the next step.',
+      back: 'Go back a step.',
+      restart: 'Start the welcome again.',
+    },
+  },
   mount: 'root',
   template: el('section', { 'data-slot': 'onboarding-welcome', 'data-block': '', ref: 'root', ':data-visible': "state.visible ? '' : undefined" }, [
     el('div', { 'data-slot': 'onboarding-welcome-card', ':data-last': "state.last ? '' : undefined" }, [

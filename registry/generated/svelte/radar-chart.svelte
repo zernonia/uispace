@@ -26,7 +26,7 @@
   $effect(() => controller.setMax(max))
   $effect(() => controller.setFormat(format))
   onMount(() => {
-    Reflect.set(root, Symbol.for('uispace'), { name: 'radar-chart', controller: controller })
+    Reflect.set(root, Symbol.for('uispace'), { name: 'radar-chart', controller: controller, agent: {'actions':{'toggle':'Hide or show one series: pass its id.'}} })
     controller.mount(root)
     return () => {
       unsubscribe()

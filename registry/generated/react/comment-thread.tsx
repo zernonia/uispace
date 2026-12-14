@@ -20,7 +20,7 @@ export function CommentThread(props: CommentThreadProps) {
   })
   useEffect(() => controller.setComments(props.comments), [controller, props.comments])
   useEffect(() => {
-    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'comment-thread', controller: controller })
+    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'comment-thread', controller: controller, agent: {'actions':{'toggle':'Unfold or fold the replies under a comment: pass its id.','like':'Like or unlike a comment: pass its id.'}} })
     controller.mount(root.current!)
     return () => controller.destroy()
   }, [controller])

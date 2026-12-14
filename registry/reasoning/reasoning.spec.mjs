@@ -14,6 +14,12 @@ export default defineComponent({
   ],
   events: [],
   slots: [],
+  // What an AI agent may do with it (the agent bridge, @uispace/core/agent).
+  agent: {
+    actions: {
+      toggle: 'Unfold the thinking, or fold it away.',
+    },
+  },
   mount: 'root',
   template: el('div', { 'data-slot': 'reasoning', ref: 'root', ':data-open': "state.open ? '' : undefined", ':data-streaming': "state.streaming ? '' : undefined" }, [
     el('button', { type: 'button', 'data-slot': 'reasoning-trigger', ':aria-expanded': "state.open ? 'true' : 'false'", '@click': 'controller.toggle()' }, [

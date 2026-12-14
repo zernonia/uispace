@@ -49,7 +49,7 @@ export class CtaBanner {
     effect(() => this.controller.setSecondary(this.secondary()))
     afterNextRender(() => {
       const el = host.querySelector<HTMLElement>('[data-slot="cta-banner"]')!
-      Reflect.set(el, Symbol.for('uispace'), { name: 'cta-banner', controller: this.controller })
+      Reflect.set(el, Symbol.for('uispace'), { name: 'cta-banner', controller: this.controller, agent: {'actions':{'act':'Follow a button: pass \'primary\' or \'secondary\'.'}} })
       this.controller.mount(el)
     })
     inject(DestroyRef).onDestroy(() => {

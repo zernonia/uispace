@@ -192,7 +192,7 @@ export class ContactFormElement extends HTMLElement {
     update()
     this.replaceChildren(n0)
     this.#unsubscribe = controller.subscribe(update)
-    Reflect.set(root, Symbol.for('uispace'), { name: 'contact-form', controller: controller })
+    Reflect.set(root, Symbol.for('uispace'), { name: 'contact-form', controller: controller, agent: {'actions':{'reset':'Clear the form to send another message.'}} })
     controller.mount(root)
   }
 

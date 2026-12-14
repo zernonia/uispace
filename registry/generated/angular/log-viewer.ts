@@ -55,7 +55,7 @@ export class LogViewer {
     effect(() => this.controller.setHeading(this.heading()))
     afterNextRender(() => {
       const el = host.querySelector<HTMLElement>('[data-slot="log-viewer"]')!
-      Reflect.set(el, Symbol.for('uispace'), { name: 'log-viewer', controller: this.controller })
+      Reflect.set(el, Symbol.for('uispace'), { name: 'log-viewer', controller: this.controller, agent: {'actions':{'filter':'Show one level: pass \'all\', \'info\', \'warn\' or \'error\'.','search':'Filter the lines: pass the search text.','resume':'Follow new lines again after scrolling up.'}} })
       this.controller.mount(el)
     })
     inject(DestroyRef).onDestroy(() => {

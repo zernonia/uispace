@@ -29,7 +29,7 @@ watch(() => props.step, (value) => controller.setStep(value))
 watch(() => props.controls, (value) => controller.setControls(value))
 watch(() => props.free, (value) => controller.setFree(value))
 onMounted(() => {
-  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'zoom-pan', controller: controller })
+  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'zoom-pan', controller: controller, agent: {'actions':{'zoomIn':'Zoom in.','zoomOut':'Zoom out.','reset':'Go back to the starting scale, centred.','zoomTo':'Zoom to a scale, like 2 for twice the size.'}} })
   controller.mount(root.value!)
 })
 onBeforeUnmount(() => {

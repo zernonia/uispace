@@ -25,7 +25,7 @@ watch(() => props.text, (value) => controller.setText(value))
 watch(() => props.link, (value) => controller.setLink(value))
 watch(() => props.persistent, (value) => controller.setPersistent(value))
 onMounted(() => {
-  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'banner-announcement', controller: controller })
+  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'banner-announcement', controller: controller, agent: {'actions':{'act':'Follow the banner’s link.','dismiss':'Close the banner.','show':'Bring a closed banner back.'}} })
   controller.mount(root.value!)
 })
 onBeforeUnmount(() => {

@@ -20,7 +20,7 @@ export function BrowserTabs(props: BrowserTabsProps) {
   })
   useEffect(() => controller.setTabs(props.tabs), [controller, props.tabs])
   useEffect(() => {
-    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'browser-tabs', controller: controller })
+    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'browser-tabs', controller: controller, agent: {'actions':{'select':'Switch to a tab: pass its id.','close':'Close a tab: pass its id.','open':'Open a new tab.'}} })
     controller.mount(root.current!)
     return () => controller.destroy()
   }, [controller])

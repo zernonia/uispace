@@ -24,7 +24,7 @@ export function CareersList(props: CareersListProps) {
   useEffect(() => controller.setSubheading(props.subheading), [controller, props.subheading])
   useEffect(() => controller.setJobs(props.jobs), [controller, props.jobs])
   useEffect(() => {
-    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'careers-list', controller: controller })
+    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'careers-list', controller: controller, agent: {'actions':{'team':'Show one team’s roles: pass the team id from state.','apply':'Start an application for a role: pass the role id.'}} })
     controller.mount(root.current!)
     return () => controller.destroy()
   }, [controller])

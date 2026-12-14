@@ -55,7 +55,7 @@ export class OnboardingSetup {
     effect(() => this.controller.setListHeading(this.listHeading()))
     afterNextRender(() => {
       const el = host.querySelector<HTMLElement>('[data-slot="onboarding-setup"]')!
-      Reflect.set(el, Symbol.for('uispace'), { name: 'onboarding-setup', controller: this.controller })
+      Reflect.set(el, Symbol.for('uispace'), { name: 'onboarding-setup', controller: this.controller, agent: {'actions':{'complete':'Mark a setup step done: pass its id.'}} })
       this.controller.mount(el)
     })
     inject(DestroyRef).onDestroy(() => {

@@ -78,7 +78,7 @@ export class RadarChart {
     effect(() => this.controller.setFormat(this.format()))
     afterNextRender(() => {
       const el = host.querySelector<HTMLElement>('[data-slot="radar-chart"]')!
-      Reflect.set(el, Symbol.for('uispace'), { name: 'radar-chart', controller: this.controller })
+      Reflect.set(el, Symbol.for('uispace'), { name: 'radar-chart', controller: this.controller, agent: {'actions':{'toggle':'Hide or show one series: pass its id.'}} })
       this.controller.mount(el)
     })
     inject(DestroyRef).onDestroy(() => {

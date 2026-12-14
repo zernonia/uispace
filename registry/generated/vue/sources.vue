@@ -18,7 +18,7 @@ const root = useTemplateRef<HTMLElement>('root')
 watch(() => props.items, (value) => controller.setItems(value))
 watch(() => props.open, (value) => controller.setOpen(value))
 onMounted(() => {
-  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'sources', controller: controller })
+  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'sources', controller: controller, agent: {'actions':{'toggle':'Unfold the list of sources, or fold it away.'}} })
   controller.mount(root.value!)
 })
 onBeforeUnmount(() => {

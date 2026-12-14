@@ -19,7 +19,7 @@ const root = useTemplateRef<HTMLElement>('root')
 watch(() => props.src, (value) => controller.setSrc(value))
 watch(() => props.track, (value) => controller.setTrack(value))
 onMounted(() => {
-  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'audio-player', controller: controller })
+  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'audio-player', controller: controller, agent: {'actions':{'toggle':'Play or pause.'}} })
   controller.mount(root.value!)
 })
 onBeforeUnmount(() => {

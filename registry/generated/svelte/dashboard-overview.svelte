@@ -32,7 +32,7 @@
   $effect(() => controller.setRanges(ranges))
   $effect(() => controller.setRange(range))
   onMount(() => {
-    Reflect.set(root, Symbol.for('uispace'), { name: 'dashboard-overview', controller: controller })
+    Reflect.set(root, Symbol.for('uispace'), { name: 'dashboard-overview', controller: controller, agent: {'actions':{'range':'Switch the time range: pass its id.'}} })
     controller.mount(root)
     return () => {
       unsubscribe()

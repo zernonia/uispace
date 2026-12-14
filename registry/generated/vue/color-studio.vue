@@ -25,7 +25,7 @@ watch(() => props.subheading, (value) => controller.setSubheading(value))
 watch(() => props.colors, (value) => controller.setColors(value))
 watch(() => props.max, (value) => controller.setMax(value))
 onMounted(() => {
-  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'color-studio', controller: controller })
+  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'color-studio', controller: controller, agent: {'actions':{'pick':'Set the colour: pass a hex like #3b82f6.','add':'Add the current colour to the palette.'}} })
   controller.mount(root.value!)
 })
 onBeforeUnmount(() => {

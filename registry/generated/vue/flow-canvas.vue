@@ -43,7 +43,7 @@ watch(() => props.panOnScroll, (value) => controller.setPanOnScroll(value))
 watch(() => props.minZoom, (value) => controller.setMinZoom(value))
 watch(() => props.maxZoom, (value) => controller.setMaxZoom(value))
 onMounted(() => {
-  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'flow-canvas', controller: controller })
+  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'flow-canvas', controller: controller, agent: {'actions':{'zoomIn':'Zoom in.','zoomOut':'Zoom out.','fitView':'Fit every node in view.','toggleLock':'Lock the canvas against edits, or unlock it.','deleteSelected':'Delete the selected nodes and edges.','getViewport':'Read the pan and zoom.'},'confirm':{'deleteSelected':'Delete the selected nodes and edges.'}} })
   controller.mount(root.value!)
 })
 onBeforeUnmount(() => {

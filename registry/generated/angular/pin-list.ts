@@ -50,7 +50,7 @@ export class PinList {
     effect(() => this.controller.setItems(this.items()))
     afterNextRender(() => {
       const el = host.querySelector<HTMLElement>('[data-slot="pin-list"]')!
-      Reflect.set(el, Symbol.for('uispace'), { name: 'pin-list', controller: this.controller })
+      Reflect.set(el, Symbol.for('uispace'), { name: 'pin-list', controller: this.controller, agent: {'actions':{'toggle':'Pin or unpin an item: pass its id.'}} })
       this.controller.mount(el)
     })
     inject(DestroyRef).onDestroy(() => {

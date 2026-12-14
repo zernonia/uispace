@@ -27,7 +27,7 @@ watch(() => props.code, (value) => controller.setCode(value))
 watch(() => props.filename, (value) => controller.setFilename(value))
 watch(() => props.output, (value) => controller.setOutput(value))
 onMounted(() => {
-  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'dev-playground', controller: controller })
+  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'dev-playground', controller: controller, agent: {'actions':{'run':'Run the code and play its output into the terminal.'}} })
   controller.mount(root.value!)
 })
 onBeforeUnmount(() => {

@@ -13,6 +13,13 @@ export default defineComponent({
   ],
   events: [{ name: 'apply', type: '{ id: string }', option: 'onApply' }],
   slots: [],
+  // What an AI agent may do with it (the agent bridge, @uispace/core/agent).
+  agent: {
+    actions: {
+      team: 'Show one team’s roles: pass the team id from state.',
+      apply: 'Start an application for a role: pass the role id.',
+    },
+  },
   mount: 'root',
   template: el('section', { 'data-slot': 'careers-list', 'data-block': '', ref: 'root', ':data-visible': "state.visible ? '' : undefined" }, [
     el('header', { 'data-slot': 'block-head' }, [el('h2', {}, [text('state.heading')]), el('p', {}, [text('state.subheading')])]),

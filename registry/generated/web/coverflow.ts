@@ -84,7 +84,7 @@ export class CoverflowElement extends HTMLElement {
     update()
     this.replaceChildren(n0)
     this.#unsubscribe = controller.subscribe(update)
-    Reflect.set(root, Symbol.for('uispace'), { name: 'coverflow', controller: controller })
+    Reflect.set(root, Symbol.for('uispace'), { name: 'coverflow', controller: controller, agent: {'actions':{'go':'Bring a cover to the front by its index.'}} })
     controller.mount(root)
   }
 

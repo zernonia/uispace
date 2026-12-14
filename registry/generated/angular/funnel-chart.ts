@@ -50,7 +50,7 @@ export class FunnelChart {
     effect(() => this.controller.setFormat(this.format()))
     afterNextRender(() => {
       const el = host.querySelector<HTMLElement>('[data-slot="funnel-chart"]')!
-      Reflect.set(el, Symbol.for('uispace'), { name: 'funnel-chart', controller: this.controller })
+      Reflect.set(el, Symbol.for('uispace'), { name: 'funnel-chart', controller: this.controller, agent: {'actions':{'highlight':'Light one stage by its index; -1 clears it.'}} })
       this.controller.mount(el)
     })
     inject(DestroyRef).onDestroy(() => {

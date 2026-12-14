@@ -23,7 +23,7 @@ export function FeaturesCompare(props: FeaturesCompareProps) {
   useEffect(() => controller.setThem(props.them), [controller, props.them])
   useEffect(() => controller.setRows(props.rows), [controller, props.rows])
   useEffect(() => {
-    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'features-compare', controller: controller })
+    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'features-compare', controller: controller, agent: {'actions':{'toggle':'Show only the rows that differ, or every row again.'}} })
     controller.mount(root.current!)
     return () => controller.destroy()
   }, [controller])

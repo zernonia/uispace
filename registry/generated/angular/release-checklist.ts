@@ -67,7 +67,7 @@ export class ReleaseChecklist {
     effect(() => this.controller.setLast(this.last()))
     afterNextRender(() => {
       const el = host.querySelector<HTMLElement>('[data-slot="release-checklist"]')!
-      Reflect.set(el, Symbol.for('uispace'), { name: 'release-checklist', controller: this.controller })
+      Reflect.set(el, Symbol.for('uispace'), { name: 'release-checklist', controller: this.controller, agent: {'actions':{'toggle':'Tick or untick a step: pass its id and true or false.','release':'Release. Every step must be ticked first.'},'confirm':{'release':'Release.'}} })
       this.controller.mount(el)
     })
     inject(DestroyRef).onDestroy(() => {

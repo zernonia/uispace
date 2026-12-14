@@ -21,6 +21,12 @@ export default defineComponent({
     { name: 'save', type: '{ score: number }', option: 'onSave' },
   ],
   slots: [],
+  // What an AI agent may do with it (the agent bridge, @uispace/core/agent).
+  agent: {
+    actions: {
+      save: 'Save the new password. It must be strong first.',
+    },
+  },
   mount: 'root',
   template: section('settings-security', [
     head(),

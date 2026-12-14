@@ -21,7 +21,7 @@ export function Terminal(props: TerminalProps) {
   createEffect(() => props.lines, (value) => controller.setLines(value))
   createEffect(() => props.heading, (value) => controller.setHeading(value))
   onSettled(() => {
-    Reflect.set(root, Symbol.for('uispace'), { name: 'terminal', controller: controller })
+    Reflect.set(root, Symbol.for('uispace'), { name: 'terminal', controller: controller, agent: {'actions':{'replay':'Play the terminal session again from the start.'}} })
     controller.mount(root)
     return () => {
       unsubscribe()

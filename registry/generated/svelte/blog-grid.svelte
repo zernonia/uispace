@@ -28,7 +28,7 @@
   $effect(() => controller.setPosts(posts))
   $effect(() => controller.setAll(all))
   onMount(() => {
-    Reflect.set(root, Symbol.for('uispace'), { name: 'blog-grid', controller: controller })
+    Reflect.set(root, Symbol.for('uispace'), { name: 'blog-grid', controller: controller, agent: {'actions':{'filter':'Show one category: pass its name as on the chip.','open':'Open a post: pass its id.'}} })
     controller.mount(root)
     return () => {
       unsubscribe()

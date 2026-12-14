@@ -20,7 +20,7 @@ export function RadialMenu(props: RadialMenuProps) {
   })
   useEffect(() => controller.setItems(props.items), [controller, props.items])
   useEffect(() => {
-    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'radial-menu', controller: controller })
+    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'radial-menu', controller: controller, agent: {'actions':{'toggle':'Fan the actions out, or fold them back.','select':'Choose an action: pass its id.'}} })
     controller.mount(root.current!)
     return () => controller.destroy()
   }, [controller])

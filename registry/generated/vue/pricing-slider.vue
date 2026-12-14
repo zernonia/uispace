@@ -31,7 +31,7 @@ watch(() => props.currency, (value) => controller.setCurrency(value))
 watch(() => props.cta, (value) => controller.setCta(value))
 watch(() => props.features, (value) => controller.setFeatures(value))
 onMounted(() => {
-  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'pricing-slider', controller: controller })
+  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'pricing-slider', controller: controller, agent: {'actions':{'choose':'Choose the plan at the volume on the slider.'}} })
   controller.mount(root.value!)
 })
 onBeforeUnmount(() => {

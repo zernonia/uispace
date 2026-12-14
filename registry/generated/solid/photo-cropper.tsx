@@ -35,7 +35,7 @@ export function PhotoCropper(props: PhotoCropperProps) {
   createEffect(() => props.shape, (value) => controller.setShape(value))
   createEffect(() => props.maxZoom, (value) => controller.setMaxZoom(value))
   onSettled(() => {
-    Reflect.set(root, Symbol.for('uispace'), { name: 'photo-cropper', controller: controller })
+    Reflect.set(root, Symbol.for('uispace'), { name: 'photo-cropper', controller: controller, agent: {'actions':{'rotate':'Turn the image a quarter turn; pass degrees in multiples of 90 for more, or -90 to turn back.','reset':'Go back to the whole image, unturned.','getCrop':'Read the crop as it is.'}} })
     controller.mount(root)
     return () => {
       unsubscribe()

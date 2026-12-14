@@ -19,6 +19,15 @@ export default defineComponent({
   ],
   events: [{ name: 'add', type: '{ color: string; size: string }', option: 'onAdd' }],
   slots: [],
+  // What an AI agent may do with it (the agent bridge, @uispace/core/agent).
+  agent: {
+    actions: {
+      pickColor: 'Choose a colour by its index.',
+      pickSize: 'Choose a size: pass it as on the chip.',
+      save: 'Save the product, or take it off the saved list.',
+      add: 'Add the product to the cart as chosen.',
+    },
+  },
   mount: 'root',
   template: el('article', { 'data-slot': 'product-card', ref: 'root', '--hue': 'state.hue' }, [
     el('div', { 'data-slot': 'product-card-media' }, [

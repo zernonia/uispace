@@ -17,7 +17,7 @@ const root = useTemplateRef<HTMLElement>('root')
 watch(() => props.services, (value) => controller.setServices(value))
 watch(() => props.label, (value) => controller.setLabel(value))
 onMounted(() => {
-  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'uptime-bars', controller: controller })
+  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'uptime-bars', controller: controller, agent: {'actions':[]} })
   controller.mount(root.value!)
 })
 onBeforeUnmount(() => {

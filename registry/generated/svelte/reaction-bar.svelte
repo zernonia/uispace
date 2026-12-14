@@ -22,7 +22,7 @@
   $effect(() => controller.setReactions(reactions))
   $effect(() => controller.setPalette(palette))
   onMount(() => {
-    Reflect.set(root, Symbol.for('uispace'), { name: 'reaction-bar', controller: controller })
+    Reflect.set(root, Symbol.for('uispace'), { name: 'reaction-bar', controller: controller, agent: {'actions':{'toggle':'Add your reaction, or take it back: pass the emoji.','pick':'Add a new reaction: pass the emoji and its name.','picker':'Open the emoji picker, or close it.'}} })
     controller.mount(root)
     return () => {
       unsubscribe()

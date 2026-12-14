@@ -74,7 +74,7 @@ export class DevIncident {
     effect(() => this.controller.setUpdates(this.updates()))
     afterNextRender(() => {
       const el = host.querySelector<HTMLElement>('[data-slot="dev-incident"]')!
-      Reflect.set(el, Symbol.for('uispace'), { name: 'dev-incident', controller: this.controller })
+      Reflect.set(el, Symbol.for('uispace'), { name: 'dev-incident', controller: this.controller, agent: {'actions':{'next':'Post the next update, moving the incident on a stage.'}} })
       this.controller.mount(el)
     })
     inject(DestroyRef).onDestroy(() => {

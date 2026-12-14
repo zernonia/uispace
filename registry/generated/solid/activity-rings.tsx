@@ -32,7 +32,7 @@ export function ActivityRings(props: ActivityRingsProps) {
   createEffect(() => props.days, (value) => controller.setDays(value))
   createEffect(() => props.day, (value) => controller.setDay(value))
   onSettled(() => {
-    Reflect.set(root, Symbol.for('uispace'), { name: 'activity-rings', controller: controller })
+    Reflect.set(root, Symbol.for('uispace'), { name: 'activity-rings', controller: controller, agent: {'actions':{'pick':'Look at one day: pass its id from state.'}} })
     controller.mount(root)
     return () => {
       unsubscribe()

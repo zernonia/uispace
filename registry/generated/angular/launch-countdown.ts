@@ -72,7 +72,7 @@ export class LaunchCountdown {
     effect(() => this.controller.setButton(this.button()))
     afterNextRender(() => {
       const el = host.querySelector<HTMLElement>('[data-slot="launch-countdown"]')!
-      Reflect.set(el, Symbol.for('uispace'), { name: 'launch-countdown', controller: this.controller })
+      Reflect.set(el, Symbol.for('uispace'), { name: 'launch-countdown', controller: this.controller, agent: {'actions':{'join':'Join the waitlist: pass the email address.'}} })
       this.controller.mount(el)
     })
     inject(DestroyRef).onDestroy(() => {

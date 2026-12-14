@@ -94,7 +94,7 @@ export class FooterNewsletter {
     effect(() => this.controller.setNote(this.note()))
     afterNextRender(() => {
       const el = host.querySelector<HTMLElement>('[data-slot="footer-newsletter"]')!
-      Reflect.set(el, Symbol.for('uispace'), { name: 'footer-newsletter', controller: this.controller })
+      Reflect.set(el, Symbol.for('uispace'), { name: 'footer-newsletter', controller: this.controller, agent: {'actions':{'navigate':'Follow a footer link: pass its label.','top':'Scroll back to the top of the page.'}} })
       this.controller.mount(el)
     })
     inject(DestroyRef).onDestroy(() => {

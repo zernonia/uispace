@@ -43,7 +43,7 @@ export class EmojiPickerRoot {
     effect(() => this.controller.setPlaceholder(this.placeholder()))
     afterNextRender(() => {
       const el = host.querySelector<HTMLElement>('[data-slot="emoji-picker"]')!
-      Reflect.set(el, Symbol.for('uispace'), { name: 'emoji-picker', controller: this.controller })
+      Reflect.set(el, Symbol.for('uispace'), { name: 'emoji-picker', controller: this.controller, agent: {'actions':{'search':'Filter the emoji: pass the search text.','go':'Scroll to a category: pass its id.','pick':'Choose an emoji: pass its id.'}} })
       this.controller.mount(el)
     })
     inject(DestroyRef).onDestroy(() => {

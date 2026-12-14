@@ -44,7 +44,7 @@ export class Terminal {
     effect(() => this.controller.setHeading(this.heading()))
     afterNextRender(() => {
       const el = host.querySelector<HTMLElement>('[data-slot="terminal"]')!
-      Reflect.set(el, Symbol.for('uispace'), { name: 'terminal', controller: this.controller })
+      Reflect.set(el, Symbol.for('uispace'), { name: 'terminal', controller: this.controller, agent: {'actions':{'replay':'Play the terminal session again from the start.'}} })
       this.controller.mount(el)
     })
     inject(DestroyRef).onDestroy(() => {

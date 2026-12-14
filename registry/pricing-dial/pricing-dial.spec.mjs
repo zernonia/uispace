@@ -22,6 +22,12 @@ export default defineComponent({
     { name: 'change', type: '{ seats: number; yearly: boolean; total: number }', option: 'onChange' },
   ],
   slots: [],
+  // What an AI agent may do with it (the agent bridge, @uispace/core/agent).
+  agent: {
+    actions: {
+      billing: 'Switch billing: pass ["monthly"] or ["yearly"].',
+    },
+  },
   mount: 'root',
   template: section('pricing-dial', [
     head(),

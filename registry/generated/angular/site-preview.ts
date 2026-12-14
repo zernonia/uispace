@@ -52,7 +52,7 @@ export class SitePreview {
     effect(() => this.controller.setPages(this.pages()))
     afterNextRender(() => {
       const el = host.querySelector<HTMLElement>('[data-slot="site-preview"]')!
-      Reflect.set(el, Symbol.for('uispace'), { name: 'site-preview', controller: this.controller })
+      Reflect.set(el, Symbol.for('uispace'), { name: 'site-preview', controller: this.controller, agent: {'actions':{'open':'Show a page: pass the tab id.'}} })
       this.controller.mount(el)
     })
     inject(DestroyRef).onDestroy(() => {

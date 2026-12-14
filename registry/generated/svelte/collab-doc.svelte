@@ -42,7 +42,7 @@
   $effect(() => controller.setComments(comments))
   $effect(() => controller.setBody(body))
   onMount(() => {
-    Reflect.set(root, Symbol.for('uispace'), { name: 'collab-doc', controller: controller })
+    Reflect.set(root, Symbol.for('uispace'), { name: 'collab-doc', controller: controller, agent: {'actions':{'rename':'Rename the document: pass the new title.'}} })
     controller.mount(root)
     return () => {
       unsubscribe()

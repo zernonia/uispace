@@ -33,7 +33,7 @@
   $effect(() => controller.setCommand(command))
   $effect(() => controller.setPrimary(primary))
   onMount(() => {
-    Reflect.set(root, Symbol.for('uispace'), { name: 'hero-terminal', controller: controller })
+    Reflect.set(root, Symbol.for('uispace'), { name: 'hero-terminal', controller: controller, agent: {'actions':{'copy':'Copy the install command.','start':'Follow the Get started button.'}} })
     controller.mount(root)
     return () => {
       unsubscribe()

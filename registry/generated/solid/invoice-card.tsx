@@ -48,7 +48,7 @@ export function InvoiceCard(props: InvoiceCardProps) {
   createEffect(() => props.currency, (value) => controller.setCurrency(value))
   createEffect(() => props.link, (value) => controller.setLink(value))
   onSettled(() => {
-    Reflect.set(root, Symbol.for('uispace'), { name: 'invoice-card', controller: controller })
+    Reflect.set(root, Symbol.for('uispace'), { name: 'invoice-card', controller: controller, agent: {'actions':{'pay':'Mark the invoice as paid.'},'confirm':{'pay':'Mark the invoice as paid.'}} })
     controller.mount(root)
     return () => {
       unsubscribe()

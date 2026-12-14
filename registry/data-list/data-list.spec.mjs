@@ -11,6 +11,12 @@ export default defineComponent({
   ],
   events: [],
   slots: [],
+  // What an AI agent may do with it (the agent bridge, @uispace/core/agent).
+  agent: {
+    actions: {
+      copy: 'Copy a value: pass the row id.',
+    },
+  },
   mount: 'root',
   template: el('dl', { 'data-slot': 'data-list', ref: 'root', ':data-orientation': 'state.orientation' }, [
     each('row', 'state.rows', 'row.id',

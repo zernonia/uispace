@@ -27,7 +27,7 @@ export function FooterNewsletter(props: FooterNewsletterProps) {
   useEffect(() => controller.setColumns(props.columns), [controller, props.columns])
   useEffect(() => controller.setNote(props.note), [controller, props.note])
   useEffect(() => {
-    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'footer-newsletter', controller: controller })
+    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'footer-newsletter', controller: controller, agent: {'actions':{'navigate':'Follow a footer link: pass its label.','top':'Scroll back to the top of the page.'}} })
     controller.mount(root.current!)
     return () => controller.destroy()
   }, [controller])

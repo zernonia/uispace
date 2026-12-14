@@ -70,7 +70,7 @@ export class HabitTracker {
     effect(() => this.controller.setDays(this.days()))
     afterNextRender(() => {
       const el = host.querySelector<HTMLElement>('[data-slot="habit-tracker"]')!
-      Reflect.set(el, Symbol.for('uispace'), { name: 'habit-tracker', controller: this.controller })
+      Reflect.set(el, Symbol.for('uispace'), { name: 'habit-tracker', controller: this.controller, agent: {'actions':{'toggle':'Tick or untick a habit on a day: pass \'habitId:dayIndex\', like \'read:2\' (days count from 0).'}} })
       this.controller.mount(el)
     })
     inject(DestroyRef).onDestroy(() => {

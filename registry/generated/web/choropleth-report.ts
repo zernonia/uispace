@@ -166,7 +166,7 @@ export class ChoroplethReportElement extends HTMLElement {
     update()
     this.replaceChildren(n0)
     this.#unsubscribe = controller.subscribe(update)
-    Reflect.set(root, Symbol.for('uispace'), { name: 'choropleth-report', controller: controller })
+    Reflect.set(root, Symbol.for('uispace'), { name: 'choropleth-report', controller: controller, agent: {'actions':{'metric':'Switch the metric on the map: pass its id.'}} })
     controller.mount(root)
   }
 

@@ -25,7 +25,7 @@ watch(() => props.subheading, (value) => controller.setSubheading(value))
 watch(() => props.columns, (value) => controller.setColumns(value))
 watch(() => props.people, (value) => controller.setPeople(value))
 onMounted(() => {
-  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'kanban-board', controller: controller })
+  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'kanban-board', controller: controller, agent: {'actions':{'move':'Move a card: pass the card id, the column it is in and the column it goes to.'}} })
   controller.mount(root.value!)
 })
 onBeforeUnmount(() => {

@@ -13,6 +13,12 @@ export default defineComponent({
   ],
   events: [],
   slots: [],
+  // What an AI agent may do with it (the agent bridge, @uispace/core/agent).
+  agent: {
+    actions: {
+      show: 'Show one step in the sticky panel by its index.',
+    },
+  },
   mount: 'root',
   template: el('section', { 'data-slot': 'features-scroll', 'data-block': '', ref: 'root' }, [
     el('header', { 'data-slot': 'block-head' }, [el('h2', {}, [text('state.heading')]), el('p', {}, [text('state.subheading')])]),

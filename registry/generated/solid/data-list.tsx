@@ -21,7 +21,7 @@ export function DataList(props: DataListProps) {
   createEffect(() => props.items, (value) => controller.setItems(value))
   createEffect(() => props.orientation, (value) => controller.setOrientation(value))
   onSettled(() => {
-    Reflect.set(root, Symbol.for('uispace'), { name: 'data-list', controller: controller })
+    Reflect.set(root, Symbol.for('uispace'), { name: 'data-list', controller: controller, agent: {'actions':{'copy':'Copy a value: pass the row id.'}} })
     controller.mount(root)
     return () => {
       unsubscribe()

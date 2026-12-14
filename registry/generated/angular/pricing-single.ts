@@ -85,7 +85,7 @@ export class PricingSingle {
     effect(() => this.controller.setMinSeats(this.minSeats()))
     afterNextRender(() => {
       const el = host.querySelector<HTMLElement>('[data-slot="pricing-single"]')!
-      Reflect.set(el, Symbol.for('uispace'), { name: 'pricing-single', controller: this.controller })
+      Reflect.set(el, Symbol.for('uispace'), { name: 'pricing-single', controller: this.controller, agent: {'actions':{'period':'Bill yearly (true) or monthly (false).','seats':'Add or take away seats: pass how many, negative to take away.','choose':'Choose the plan as it is set.'}} })
       this.controller.mount(el)
     })
     inject(DestroyRef).onDestroy(() => {

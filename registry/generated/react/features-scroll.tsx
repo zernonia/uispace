@@ -19,7 +19,7 @@ export function FeaturesScroll(props: FeaturesScrollProps) {
   useEffect(() => controller.setSubheading(props.subheading), [controller, props.subheading])
   useEffect(() => controller.setItems(props.items), [controller, props.items])
   useEffect(() => {
-    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'features-scroll', controller: controller })
+    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'features-scroll', controller: controller, agent: {'actions':{'show':'Show one step in the sticky panel by its index.'}} })
     controller.mount(root.current!)
     return () => controller.destroy()
   }, [controller])

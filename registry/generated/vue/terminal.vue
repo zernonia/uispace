@@ -17,7 +17,7 @@ const root = useTemplateRef<HTMLElement>('root')
 watch(() => props.lines, (value) => controller.setLines(value))
 watch(() => props.heading, (value) => controller.setHeading(value))
 onMounted(() => {
-  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'terminal', controller: controller })
+  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'terminal', controller: controller, agent: {'actions':{'replay':'Play the terminal session again from the start.'}} })
   controller.mount(root.value!)
 })
 onBeforeUnmount(() => {

@@ -41,7 +41,7 @@ export function HeroProduct(props: HeroProductProps) {
   createEffect(() => props.note, (value) => controller.setNote(value))
   createEffect(() => props.app, (value) => controller.setApp(value))
   onSettled(() => {
-    Reflect.set(root, Symbol.for('uispace'), { name: 'hero-product', controller: controller })
+    Reflect.set(root, Symbol.for('uispace'), { name: 'hero-product', controller: controller, agent: {'actions':{'act':'Follow a button: pass \'primary\' or \'secondary\'.'}} })
     controller.mount(root)
     return () => {
       unsubscribe()

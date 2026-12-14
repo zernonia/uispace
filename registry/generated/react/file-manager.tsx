@@ -28,7 +28,7 @@ export function FileManager(props: FileManagerProps) {
   useEffect(() => controller.setSubheading(props.subheading), [controller, props.subheading])
   useEffect(() => controller.setFiles(props.files), [controller, props.files])
   useEffect(() => {
-    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'file-manager', controller: controller })
+    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'file-manager', controller: controller, agent: {'actions':{'select':'Show a file’s details: pass its id and its path.'}} })
     controller.mount(root.current!)
     return () => controller.destroy()
   }, [controller])

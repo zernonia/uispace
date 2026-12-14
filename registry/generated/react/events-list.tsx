@@ -24,7 +24,7 @@ export function EventsList(props: EventsListProps) {
   useEffect(() => controller.setSubheading(props.subheading), [controller, props.subheading])
   useEffect(() => controller.setEvents(props.events), [controller, props.events])
   useEffect(() => {
-    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'events-list', controller: controller })
+    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'events-list', controller: controller, agent: {'actions':{'filter':'Show \'all\', \'online\' or \'person\' (in person) events.','rsvp':'RSVP to an event, or take it back: pass the event id.'}} })
     controller.mount(root.current!)
     return () => controller.destroy()
   }, [controller])

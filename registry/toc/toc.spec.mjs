@@ -8,6 +8,12 @@ export default defineComponent({
   props: [{ name: 'items', type: 'TocEntry[]', sync: 'setItems' }],
   events: [{ name: 'navigate', type: '{ id: string }', option: 'onNavigate' }],
   slots: [{ name: 'default' }],
+  // What an AI agent may do with it (the agent bridge, @uispace/core/agent).
+  agent: {
+    actions: {
+      go: 'Scroll to a section: pass its id.',
+    },
+  },
   mount: 'root',
   template: el('div', { 'data-slot': 'toc', ref: 'root' }, [
     el('div', { 'data-slot': 'toc-content', tabindex: '0' }, [slot('default', null)]),

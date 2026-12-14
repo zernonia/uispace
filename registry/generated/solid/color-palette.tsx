@@ -23,7 +23,7 @@ export function ColorPalette(props: ColorPaletteProps) {
   createEffect(() => props.colors, (value) => controller.setColors(value))
   createEffect(() => props.heading, (value) => controller.setHeading(value))
   onSettled(() => {
-    Reflect.set(root, Symbol.for('uispace'), { name: 'color-palette', controller: controller })
+    Reflect.set(root, Symbol.for('uispace'), { name: 'color-palette', controller: controller, agent: {'actions':{'copy':'Copy a swatch’s value: pass the value as shown.'}} })
     controller.mount(root)
     return () => {
       unsubscribe()

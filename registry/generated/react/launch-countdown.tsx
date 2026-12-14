@@ -34,7 +34,7 @@ export function LaunchCountdown(props: LaunchCountdownProps) {
   useEffect(() => controller.setCount(props.count), [controller, props.count])
   useEffect(() => controller.setButton(props.button), [controller, props.button])
   useEffect(() => {
-    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'launch-countdown', controller: controller })
+    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'launch-countdown', controller: controller, agent: {'actions':{'join':'Join the waitlist: pass the email address.'}} })
     controller.mount(root.current!)
     return () => controller.destroy()
   }, [controller])

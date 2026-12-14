@@ -8,6 +8,12 @@ export default defineComponent({
   props: [{ name: 'items', type: 'FileNode[]', sync: 'setItems' }],
   events: [{ name: 'select', type: '{ id: string; path: string }', option: 'onSelect' }],
   slots: [],
+  // What an AI agent may do with it (the agent bridge, @uispace/core/agent).
+  agent: {
+    actions: {
+      choose: 'Pick a file: pass its id.',
+    },
+  },
   mount: 'root',
   template: el('div', { role: 'tree', 'aria-label': 'Files', 'data-slot': 'file-tree', ref: 'root' }, [
     each('row', 'state.rows', 'row.id',

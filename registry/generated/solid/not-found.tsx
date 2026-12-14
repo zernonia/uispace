@@ -34,7 +34,7 @@ export function NotFound(props: NotFoundProps) {
   createEffect(() => props.links, (value) => controller.setLinks(value))
   createEffect(() => props.placeholder, (value) => controller.setPlaceholder(value))
   onSettled(() => {
-    Reflect.set(root, Symbol.for('uispace'), { name: 'not-found', controller: controller })
+    Reflect.set(root, Symbol.for('uispace'), { name: 'not-found', controller: controller, agent: {'actions':{'navigate':'Go to one of the suggested places: pass its id.'}} })
     controller.mount(root)
     return () => {
       unsubscribe()

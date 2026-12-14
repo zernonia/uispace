@@ -24,7 +24,7 @@ export function FileUpload(props: FileUploadProps) {
   useEffect(() => controller.setMaxMb(props.maxMb), [controller, props.maxMb])
   useEffect(() => controller.setHint(props.hint), [controller, props.hint])
   useEffect(() => {
-    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'file-upload', controller: controller })
+    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'file-upload', controller: controller, agent: {'actions':{'remove':'Remove a file from the list: pass its id.'}} })
     controller.mount(root.current!)
     return () => controller.destroy()
   }, [controller])

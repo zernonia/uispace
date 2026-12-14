@@ -25,7 +25,7 @@
   $effect(() => controller.setSubheading(subheading))
   $effect(() => controller.setJobs(jobs))
   onMount(() => {
-    Reflect.set(root, Symbol.for('uispace'), { name: 'careers-list', controller: controller })
+    Reflect.set(root, Symbol.for('uispace'), { name: 'careers-list', controller: controller, agent: {'actions':{'team':'Show one team’s roles: pass the team id from view.','apply':'Start an application for a role: pass the role id.'}} })
     controller.mount(root)
     return () => {
       unsubscribe()

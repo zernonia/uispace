@@ -8,6 +8,12 @@ export default defineComponent({
   props: [{ name: 'items', type: 'CoverflowItem[]', sync: 'setItems' }],
   events: [{ name: 'change', type: '{ item: CoverflowItem; index: number }', option: 'onChange' }],
   slots: [],
+  // What an AI agent may do with it (the agent bridge, @uispace/core/agent).
+  agent: {
+    actions: {
+      go: 'Bring a cover to the front by its index.',
+    },
+  },
   mount: 'root',
   template: el('div', { 'data-slot': 'coverflow', ref: 'root', tabindex: '0', role: 'group', 'aria-roledescription': 'carousel' }, [
     el('div', { 'data-slot': 'coverflow-stage' }, [

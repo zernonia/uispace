@@ -24,7 +24,7 @@ export function ResourceLibrary(props: ResourceLibraryProps) {
   useEffect(() => controller.setSubheading(props.subheading), [controller, props.subheading])
   useEffect(() => controller.setResources(props.resources), [controller, props.resources])
   useEffect(() => {
-    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'resource-library', controller: controller })
+    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'resource-library', controller: controller, agent: {'actions':{'tab':'Switch the kind of resource: pass the tab id.','open':'Open a resource: pass its id.'}} })
     controller.mount(root.current!)
     return () => controller.destroy()
   }, [controller])

@@ -37,7 +37,7 @@ export function CalendarPlanner(props: CalendarPlannerProps) {
   createEffect(() => props.from, (value) => controller.setFrom(value))
   createEffect(() => props.to, (value) => controller.setTo(value))
   onSettled(() => {
-    Reflect.set(root, Symbol.for('uispace'), { name: 'calendar-planner', controller: controller })
+    Reflect.set(root, Symbol.for('uispace'), { name: 'calendar-planner', controller: controller, agent: {'actions':{'pick':'Show a day’s events: pass the date as YYYY-MM-DD.'}} })
     controller.mount(root)
     return () => {
       unsubscribe()

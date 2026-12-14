@@ -31,7 +31,7 @@ export function ReleaseChecklist(props: ReleaseChecklistProps) {
   useEffect(() => controller.setItems(props.items), [controller, props.items])
   useEffect(() => controller.setLast(props.last), [controller, props.last])
   useEffect(() => {
-    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'release-checklist', controller: controller })
+    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'release-checklist', controller: controller, agent: {'actions':{'toggle':'Tick or untick a step: pass its id and true or false.','release':'Release. Every step must be ticked first.'},'confirm':{'release':'Release.'}} })
     controller.mount(root.current!)
     return () => controller.destroy()
   }, [controller])

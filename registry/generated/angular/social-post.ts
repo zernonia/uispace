@@ -94,7 +94,7 @@ export class SocialPost {
     effect(() => this.controller.setLink(this.link()))
     afterNextRender(() => {
       const el = host.querySelector<HTMLElement>('[data-slot="social-post"]')!
-      Reflect.set(el, Symbol.for('uispace'), { name: 'social-post', controller: this.controller })
+      Reflect.set(el, Symbol.for('uispace'), { name: 'social-post', controller: this.controller, agent: {'actions':{'follow':'Follow the author, or unfollow.'}} })
       this.controller.mount(el)
     })
     inject(DestroyRef).onDestroy(() => {

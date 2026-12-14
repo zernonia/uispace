@@ -53,7 +53,7 @@ export class BrowserTabs {
     effect(() => this.controller.setTabs(this.tabs()))
     afterNextRender(() => {
       const el = host.querySelector<HTMLElement>('[data-slot="browser-tabs"]')!
-      Reflect.set(el, Symbol.for('uispace'), { name: 'browser-tabs', controller: this.controller })
+      Reflect.set(el, Symbol.for('uispace'), { name: 'browser-tabs', controller: this.controller, agent: {'actions':{'select':'Switch to a tab: pass its id.','close':'Close a tab: pass its id.','open':'Open a new tab.'}} })
       this.controller.mount(el)
     })
     inject(DestroyRef).onDestroy(() => {

@@ -15,6 +15,14 @@ export default defineComponent({
   ],
   events: [{ name: 'rangeChange', type: '{ start: number; end: number; from: string; to: string }', option: 'onRangeChange' }],
   slots: [],
+  // What an AI agent may do with it (the agent bridge, @uispace/core/agent).
+  agent: {
+    actions: {
+      zoom: 'Show only rows from a start index to an end index.',
+      reset: 'Show the whole series again.',
+      toggle: 'Hide or show one series: pass its id.',
+    },
+  },
   mount: 'root',
   template: el('figure', { 'data-slot': 'brush-area-chart', ref: 'root', ':data-dragging': "state.dragging || undefined" }, [
     legend('brush-area-chart'),

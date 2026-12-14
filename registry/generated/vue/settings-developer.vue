@@ -30,7 +30,7 @@ watch(() => props.usage, (value) => controller.setUsage(value))
 watch(() => props.endpoint, (value) => controller.setEndpoint(value))
 watch(() => props.plan, (value) => controller.setPlan(value))
 onMounted(() => {
-  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'settings-developer', controller: controller })
+  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'settings-developer', controller: controller, agent: {'actions':[]} })
   controller.mount(root.value!)
 })
 onBeforeUnmount(() => {

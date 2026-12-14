@@ -21,7 +21,7 @@ export function Tour(props: TourProps) {
 
   createEffect(() => props.steps, (value) => controller.setSteps(value))
   onSettled(() => {
-    Reflect.set(root, Symbol.for('uispace'), { name: 'tour', controller: controller })
+    Reflect.set(root, Symbol.for('uispace'), { name: 'tour', controller: controller, agent: {'actions':{'start':'Start the tour.','next':'Go to the next stop.','back':'Go back a stop.','finish':'Finish the tour.','close':'Close the tour where it is.'}} })
     controller.mount(root)
     return () => {
       unsubscribe()

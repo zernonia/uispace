@@ -30,7 +30,7 @@ export function AreaChart(props: AreaChartProps) {
   createEffect(() => props.curve, (value) => controller.setCurve(value))
   createEffect(() => props.format, (value) => controller.setFormat(value))
   onSettled(() => {
-    Reflect.set(root, Symbol.for('uispace'), { name: 'area-chart', controller: controller })
+    Reflect.set(root, Symbol.for('uispace'), { name: 'area-chart', controller: controller, agent: {'actions':{'toggle':'Hide or show one series: pass its id.'}} })
     controller.mount(root)
     return () => {
       unsubscribe()

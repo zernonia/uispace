@@ -66,7 +66,7 @@ export class DevPlayground {
     effect(() => this.controller.setOutput(this.output()))
     afterNextRender(() => {
       const el = host.querySelector<HTMLElement>('[data-slot="dev-playground"]')!
-      Reflect.set(el, Symbol.for('uispace'), { name: 'dev-playground', controller: this.controller })
+      Reflect.set(el, Symbol.for('uispace'), { name: 'dev-playground', controller: this.controller, agent: {'actions':{'run':'Run the code and play its output into the terminal.'}} })
       this.controller.mount(el)
     })
     inject(DestroyRef).onDestroy(() => {

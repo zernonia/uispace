@@ -44,7 +44,7 @@ export function HeroTypewriter(props: HeroTypewriterProps) {
   createEffect(() => props.primary, (value) => controller.setPrimary(value))
   createEffect(() => props.secondary, (value) => controller.setSecondary(value))
   onSettled(() => {
-    Reflect.set(root, Symbol.for('uispace'), { name: 'hero-typewriter', controller: controller })
+    Reflect.set(root, Symbol.for('uispace'), { name: 'hero-typewriter', controller: controller, agent: {'actions':{'action':'Follow a button: pass \'primary\' or \'secondary\'.'}} })
     controller.mount(root)
     return () => {
       unsubscribe()

@@ -19,6 +19,12 @@ export default defineComponent({
     { name: 'complete', type: '{ id: string; done: number; total: number }', option: 'onComplete' },
   ],
   slots: [],
+  // What an AI agent may do with it (the agent bridge, @uispace/core/agent).
+  agent: {
+    actions: {
+      complete: 'Mark a setup step done: pass its id.',
+    },
+  },
   mount: 'root',
   template: section('onboarding-setup', [
     head(),

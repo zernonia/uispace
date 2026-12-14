@@ -66,7 +66,7 @@ export class HeroRotating {
     effect(() => this.controller.setInterval(this.interval()))
     afterNextRender(() => {
       const el = host.querySelector<HTMLElement>('[data-slot="hero-rotating"]')!
-      Reflect.set(el, Symbol.for('uispace'), { name: 'hero-rotating', controller: this.controller })
+      Reflect.set(el, Symbol.for('uispace'), { name: 'hero-rotating', controller: this.controller, agent: {'actions':{'act':'Follow a button: pass \'primary\' or \'secondary\'.'}} })
       this.controller.mount(el)
     })
     inject(DestroyRef).onDestroy(() => {

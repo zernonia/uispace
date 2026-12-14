@@ -17,7 +17,7 @@ const root = useTemplateRef<HTMLElement>('root')
 watch(() => props.lines, (value) => controller.setLines(value))
 watch(() => props.heading, (value) => controller.setHeading(value))
 onMounted(() => {
-  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'log-viewer', controller: controller })
+  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'log-viewer', controller: controller, agent: {'actions':{'filter':'Show one level: pass \'all\', \'info\', \'warn\' or \'error\'.','search':'Filter the lines: pass the search text.','resume':'Follow new lines again after scrolling up.'}} })
   controller.mount(root.value!)
 })
 onBeforeUnmount(() => {

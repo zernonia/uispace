@@ -109,7 +109,7 @@ export class CheckoutSummary {
     effect(() => this.controller.setTax(this.tax()))
     afterNextRender(() => {
       const el = host.querySelector<HTMLElement>('[data-slot="checkout-summary"]')!
-      Reflect.set(el, Symbol.for('uispace'), { name: 'checkout-summary', controller: this.controller })
+      Reflect.set(el, Symbol.for('uispace'), { name: 'checkout-summary', controller: this.controller, agent: {'actions':{'delivery':'Choose a delivery option: pass its id.','place':'Place the order with the chosen delivery.','reset':'Start the checkout again.'},'confirm':{'place':'Place the order with the chosen delivery.'}} })
       this.controller.mount(el)
     })
     inject(DestroyRef).onDestroy(() => {

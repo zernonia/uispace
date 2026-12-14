@@ -26,7 +26,7 @@
   $effect(() => controller.setSubheading(subheading))
   $effect(() => controller.setReviews(reviews))
   onMount(() => {
-    Reflect.set(root, Symbol.for('uispace'), { name: 'product-reviews', controller: controller })
+    Reflect.set(root, Symbol.for('uispace'), { name: 'product-reviews', controller: controller, agent: {'actions':{'filter':'Show only reviews with this many stars (1 to 5); null shows every review.'}} })
     controller.mount(root)
     return () => {
       unsubscribe()

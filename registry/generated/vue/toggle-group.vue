@@ -22,7 +22,7 @@ watch(() => props.items, (value) => controller.setItems(value))
 watch(() => props.value, (value) => controller.setValue(value))
 watch(() => props.multiple, (value) => controller.setMultiple(value))
 onMounted(() => {
-  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'toggle-group', controller: controller })
+  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'toggle-group', controller: controller, agent: {'actions':{'toggle':'Switch an option on or off: pass its value.'}} })
   controller.mount(root.value!)
 })
 onBeforeUnmount(() => {

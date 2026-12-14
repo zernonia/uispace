@@ -20,7 +20,7 @@
   $effect(() => controller.setLines(lines))
   $effect(() => controller.setHeading(heading))
   onMount(() => {
-    Reflect.set(root, Symbol.for('uispace'), { name: 'log-viewer', controller: controller })
+    Reflect.set(root, Symbol.for('uispace'), { name: 'log-viewer', controller: controller, agent: {'actions':{'filter':'Show one level: pass \'all\', \'info\', \'warn\' or \'error\'.','search':'Filter the lines: pass the search text.','resume':'Follow new lines again after scrolling up.'}} })
     controller.mount(root)
     return () => {
       unsubscribe()

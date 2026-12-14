@@ -84,7 +84,7 @@ export class TransformBox {
     effect(() => this.controller.setDisableSnap(this.disableSnap()))
     afterNextRender(() => {
       const el = host.querySelector<HTMLElement>('[data-slot="transform-box"]')!
-      Reflect.set(el, Symbol.for('uispace'), { name: 'transform-box', controller: this.controller })
+      Reflect.set(el, Symbol.for('uispace'), { name: 'transform-box', controller: this.controller, agent: {'actions':{'select':'Select an item: pass its id, or null for none.','remove':'Delete the selected item.','duplicate':'Copy the selected item and select the copy.','bringToFront':'Bring the selected item in front of the others.'},'confirm':{'remove':'Delete the selected item.'}} })
       this.controller.mount(el)
     })
     inject(DestroyRef).onDestroy(() => {

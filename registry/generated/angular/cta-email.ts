@@ -57,7 +57,7 @@ export class CtaEmail {
     effect(() => this.controller.setButton(this.button()))
     afterNextRender(() => {
       const el = host.querySelector<HTMLElement>('[data-slot="cta-email"]')!
-      Reflect.set(el, Symbol.for('uispace'), { name: 'cta-email', controller: this.controller })
+      Reflect.set(el, Symbol.for('uispace'), { name: 'cta-email', controller: this.controller, agent: {'actions':{'reset':'Clear the form to enter another address.'}} })
       this.controller.mount(el)
     })
     inject(DestroyRef).onDestroy(() => {

@@ -26,6 +26,14 @@ export default defineComponent({
     { name: 'paid', type: '{ number: string; total: number }', option: 'onPaid' },
   ],
   slots: [],
+  // What an AI agent may do with it (the agent bridge, @uispace/core/agent).
+  agent: {
+    actions: {
+      pay: 'Mark the invoice as paid.',
+    },
+    // A person approves these first.
+    confirm: { pay: 'Mark the invoice as paid.' },
+  },
   mount: 'root',
   template: section('invoice-card', [
     head(),

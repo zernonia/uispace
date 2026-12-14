@@ -30,7 +30,7 @@
   $effect(() => controller.setDark(dark))
   $effect(() => controller.setSelected(selected))
   onMount(() => {
-    Reflect.set(root, Symbol.for('uispace'), { name: 'settings-appearance', controller: controller })
+    Reflect.set(root, Symbol.for('uispace'), { name: 'settings-appearance', controller: controller, agent: {'actions':{'mode':'Use dark (true) or light (false).','accent':'Set the accent colour: pass a hex like #3b82f6.'}} })
     controller.mount(root)
     return () => {
       unsubscribe()

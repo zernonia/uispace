@@ -53,7 +53,7 @@ export function SocialPost(props: SocialPostProps) {
   createEffect(() => props.comments, (value) => controller.setComments(value))
   createEffect(() => props.link, (value) => controller.setLink(value))
   onSettled(() => {
-    Reflect.set(root, Symbol.for('uispace'), { name: 'social-post', controller: controller })
+    Reflect.set(root, Symbol.for('uispace'), { name: 'social-post', controller: controller, agent: {'actions':{'follow':'Follow the author, or unfollow.'}} })
     controller.mount(root)
     return () => {
       unsubscribe()

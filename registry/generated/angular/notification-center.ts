@@ -58,7 +58,7 @@ export class NotificationCenter {
     effect(() => this.controller.setGroups(this.groups()))
     afterNextRender(() => {
       const el = host.querySelector<HTMLElement>('[data-slot="notification-center"]')!
-      Reflect.set(el, Symbol.for('uispace'), { name: 'notification-center', controller: this.controller })
+      Reflect.set(el, Symbol.for('uispace'), { name: 'notification-center', controller: this.controller, agent: {'actions':{'tab':'Switch between all and unread: pass the tab id.','open':'Open a notification, which marks it read: pass its id.','dismiss':'Remove a notification: pass its id.'}} })
       this.controller.mount(el)
     })
     inject(DestroyRef).onDestroy(() => {

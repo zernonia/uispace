@@ -30,7 +30,7 @@ watch(() => props.periods, (value) => controller.setPeriods(value))
 watch(() => props.period, (value) => controller.setPeriod(value))
 watch(() => props.currency, (value) => controller.setCurrency(value))
 onMounted(() => {
-  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'sales-leaderboard', controller: controller })
+  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'sales-leaderboard', controller: controller, agent: {'actions':{'pick':'Switch the period: pass its id.'}} })
   controller.mount(root.value!)
 })
 onBeforeUnmount(() => {

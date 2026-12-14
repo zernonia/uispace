@@ -64,7 +64,7 @@ export class TeamMembers {
     effect(() => this.controller.setPeople(this.people()))
     afterNextRender(() => {
       const el = host.querySelector<HTMLElement>('[data-slot="team-members"]')!
-      Reflect.set(el, Symbol.for('uispace'), { name: 'team-members', controller: this.controller })
+      Reflect.set(el, Symbol.for('uispace'), { name: 'team-members', controller: this.controller, agent: {'actions':{'flip':'Turn a person’s card over: pass their id.'}} })
       this.controller.mount(el)
     })
     inject(DestroyRef).onDestroy(() => {

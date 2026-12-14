@@ -17,7 +17,7 @@ export function DataList(props: DataListProps) {
   useEffect(() => controller.setItems(props.items), [controller, props.items])
   useEffect(() => controller.setOrientation(props.orientation), [controller, props.orientation])
   useEffect(() => {
-    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'data-list', controller: controller })
+    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'data-list', controller: controller, agent: {'actions':{'copy':'Copy a value: pass the row id.'}} })
     controller.mount(root.current!)
     return () => controller.destroy()
   }, [controller])

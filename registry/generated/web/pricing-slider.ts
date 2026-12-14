@@ -194,7 +194,7 @@ export class PricingSliderElement extends HTMLElement {
     update()
     this.replaceChildren(n0)
     this.#unsubscribe = controller.subscribe(update)
-    Reflect.set(root, Symbol.for('uispace'), { name: 'pricing-slider', controller: controller })
+    Reflect.set(root, Symbol.for('uispace'), { name: 'pricing-slider', controller: controller, agent: {'actions':{'choose':'Choose the plan at the volume on the slider.'}} })
     controller.mount(root)
   }
 

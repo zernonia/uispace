@@ -26,7 +26,7 @@
   $effect(() => controller.setItems(items))
   $effect(() => controller.setLimit(limit))
   onMount(() => {
-    Reflect.set(root, Symbol.for('uispace'), { name: 'changelog-timeline', controller: controller })
+    Reflect.set(root, Symbol.for('uispace'), { name: 'changelog-timeline', controller: controller, agent: {'actions':{'more':'Load older releases.'}} })
     controller.mount(root)
     return () => {
       unsubscribe()

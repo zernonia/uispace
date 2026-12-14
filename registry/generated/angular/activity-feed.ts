@@ -79,7 +79,7 @@ export class ActivityFeed {
     effect(() => this.controller.setDelay(this.delay()))
     afterNextRender(() => {
       const el = host.querySelector<HTMLElement>('[data-slot="activity-feed"]')!
-      Reflect.set(el, Symbol.for('uispace'), { name: 'activity-feed', controller: this.controller })
+      Reflect.set(el, Symbol.for('uispace'), { name: 'activity-feed', controller: this.controller, agent: {'actions':{'more':'Load the next page of activity.'}} })
       this.controller.mount(el)
     })
     inject(DestroyRef).onDestroy(() => {

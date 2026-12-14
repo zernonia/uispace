@@ -36,7 +36,7 @@
   $effect(() => controller.setFrom(from))
   $effect(() => controller.setTo(to))
   onMount(() => {
-    Reflect.set(root, Symbol.for('uispace'), { name: 'calendar-planner', controller: controller })
+    Reflect.set(root, Symbol.for('uispace'), { name: 'calendar-planner', controller: controller, agent: {'actions':{'pick':'Show a day’s events: pass the date as YYYY-MM-DD.'}} })
     controller.mount(root)
     return () => {
       unsubscribe()

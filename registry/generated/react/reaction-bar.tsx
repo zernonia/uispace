@@ -22,7 +22,7 @@ export function ReactionBar(props: ReactionBarProps) {
   useEffect(() => controller.setReactions(props.reactions), [controller, props.reactions])
   useEffect(() => controller.setPalette(props.palette), [controller, props.palette])
   useEffect(() => {
-    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'reaction-bar', controller: controller })
+    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'reaction-bar', controller: controller, agent: {'actions':{'toggle':'Add your reaction, or take it back: pass the emoji.','pick':'Add a new reaction: pass the emoji and its name.','picker':'Open the emoji picker, or close it.'}} })
     controller.mount(root.current!)
     return () => controller.destroy()
   }, [controller])

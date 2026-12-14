@@ -46,7 +46,7 @@ export class Breadcrumb {
     effect(() => this.controller.setMax(this.max()))
     afterNextRender(() => {
       const el = host.querySelector<HTMLElement>('[data-slot="breadcrumb-nav"]')!
-      Reflect.set(el, Symbol.for('uispace'), { name: 'breadcrumb', controller: this.controller })
+      Reflect.set(el, Symbol.for('uispace'), { name: 'breadcrumb', controller: this.controller, agent: {'actions':{'expand':'Show the folded middle of the trail.'}} })
       this.controller.mount(el)
     })
     inject(DestroyRef).onDestroy(() => {

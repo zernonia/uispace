@@ -8,6 +8,12 @@ export default defineComponent({
   props: [{ name: 'items', type: 'TooltipPerson[]', sync: 'setItems' }],
   events: [],
   slots: [],
+  // What an AI agent may do with it (the agent bridge, @uispace/core/agent).
+  agent: {
+    actions: {
+      focusItem: 'Show the name card of one avatar: pass its id, or null to hide it.',
+    },
+  },
   mount: 'root',
   template: el('div', { 'data-slot': 'animated-tooltip', ref: 'root' }, [
     each('person', 'state.items', 'person.id',

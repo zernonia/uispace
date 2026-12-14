@@ -34,7 +34,7 @@
   $effect(() => controller.setUnit(unit))
   $effect(() => controller.setCity(city))
   onMount(() => {
-    Reflect.set(root, Symbol.for('uispace'), { name: 'weather-board', controller: controller })
+    Reflect.set(root, Symbol.for('uispace'), { name: 'weather-board', controller: controller, agent: {'actions':{'city':'Show a city’s weather: pass its id.'}} })
     controller.mount(root)
     return () => {
       unsubscribe()

@@ -23,7 +23,7 @@ watch(() => props.heading, (value) => controller.setHeading(value))
 watch(() => props.subheading, (value) => controller.setSubheading(value))
 watch(() => props.albums, (value) => controller.setAlbums(value))
 onMounted(() => {
-  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'music-discover', controller: controller })
+  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'music-discover', controller: controller, agent: {'actions':[]} })
   controller.mount(root.value!)
 })
 onBeforeUnmount(() => {

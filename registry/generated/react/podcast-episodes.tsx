@@ -24,7 +24,7 @@ export function PodcastEpisodes(props: PodcastEpisodesProps) {
   useEffect(() => controller.setHeading(props.heading), [controller, props.heading])
   useEffect(() => controller.setEpisodes(props.episodes), [controller, props.episodes])
   useEffect(() => {
-    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'podcast-episodes', controller: controller })
+    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'podcast-episodes', controller: controller, agent: {'actions':{'toggle':'Play or pause an episode: pass its id.'}} })
     controller.mount(root.current!)
     return () => controller.destroy()
   }, [controller])

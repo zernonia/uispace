@@ -57,7 +57,7 @@ export class DonutChart {
     effect(() => this.controller.setFormat(this.format()))
     afterNextRender(() => {
       const el = host.querySelector<HTMLElement>('[data-slot="donut-chart"]')!
-      Reflect.set(el, Symbol.for('uispace'), { name: 'donut-chart', controller: this.controller })
+      Reflect.set(el, Symbol.for('uispace'), { name: 'donut-chart', controller: this.controller, agent: {'actions':{'focus':'Lift one segment and show its share: pass its id, or null to clear.'}} })
       this.controller.mount(el)
     })
     inject(DestroyRef).onDestroy(() => {

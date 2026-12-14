@@ -25,7 +25,7 @@ watch(() => props.examples, (value) => controller.setExamples(value))
 watch(() => props.popular, (value) => controller.setPopular(value))
 watch(() => props.button, (value) => controller.setButton(value))
 onMounted(() => {
-  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'hero-search', controller: controller })
+  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'hero-search', controller: controller, agent: {'actions':{'pick':'Search for something: pass the query.'}} })
   controller.mount(root.value!)
 })
 onBeforeUnmount(() => {

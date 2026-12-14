@@ -29,7 +29,7 @@ export function EmojiPicker(props: EmojiPickerProps) {
   createEffect(() => props.columns, (value) => controller.setColumns(value))
   createEffect(() => props.placeholder, (value) => controller.setPlaceholder(value))
   onSettled(() => {
-    Reflect.set(root, Symbol.for('uispace'), { name: 'emoji-picker', controller: controller })
+    Reflect.set(root, Symbol.for('uispace'), { name: 'emoji-picker', controller: controller, agent: {'actions':{'search':'Filter the emoji: pass the search text.','go':'Scroll to a category: pass its id.','pick':'Choose an emoji: pass its id.'}} })
     controller.mount(root)
     return () => {
       unsubscribe()

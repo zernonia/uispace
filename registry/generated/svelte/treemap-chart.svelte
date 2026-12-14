@@ -23,7 +23,7 @@
   $effect(() => controller.setLabel(label))
   $effect(() => controller.setFormat(format))
   onMount(() => {
-    Reflect.set(root, Symbol.for('uispace'), { name: 'treemap-chart', controller: controller })
+    Reflect.set(root, Symbol.for('uispace'), { name: 'treemap-chart', controller: controller, agent: {'actions':{'open':'Open a tile that has children by its index.','up':'Go back up to a depth; 0 is the root.','highlight':'Light one tile by its index; -1 clears it.'}} })
     controller.mount(root)
     return () => {
       unsubscribe()

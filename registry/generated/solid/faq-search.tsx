@@ -27,7 +27,7 @@ export function FaqSearch(props: FaqSearchProps) {
   createEffect(() => props.items, (value) => controller.setItems(value))
   createEffect(() => props.placeholder, (value) => controller.setPlaceholder(value))
   onSettled(() => {
-    Reflect.set(root, Symbol.for('uispace'), { name: 'faq-search', controller: controller })
+    Reflect.set(root, Symbol.for('uispace'), { name: 'faq-search', controller: controller, agent: {'actions':{'toggle':'Open or close an answer: pass the question id.','clear':'Clear the search.'}} })
     controller.mount(root)
     return () => {
       unsubscribe()

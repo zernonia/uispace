@@ -27,11 +27,16 @@ registerTools(agent, { allow: (step) => !step.confirm })`
 <aside data-agent-hidden>     <!-- an agent doesn't see it at all -->
   <RecoveryCodes />
 </aside>`
-  const spec = `// registry/rating-summary/rating-summary.spec.mjs
+  const spec = `// registry/dashboard-orders/dashboard-orders.spec.mjs
 agent: {
   actions: {
-    filter: 'Show only reviews with this many stars (1 to 5). The same number again shows every review.',
+    status: 'Show one status: pass "paid", "pending", "refunded" or "failed"; "" shows all.',
+    sort: 'Sort by "date" or "total"; the same again reverses.',
+    toggle: 'Open or close an order’s lines: pass the order id.',
+    refund: 'Refund an order: pass the order id.',
   },
+  // A person approves these first.
+  confirm: { refund: 'Refund an order.' },
 },`
   const test = `const result = await agent.act({
   steps: [
@@ -103,7 +108,7 @@ expect(result.ok, result.error?.message).toBe(true)`
     <p class="dp-p"><a href="https://developer.chrome.com/docs/ai/webmcp" rel="noopener">WebMCP</a> lets a page hand tools to the browser’s own agent. <code>registerTools(agent, { allow })</code> registers the bridge’s three tools with <code>document.modelContext</code> where the browser has it, and does nothing where it doesn’t. <code>act</code> is marked consequential and everything is marked as holding page text, so the browser treats it with care. This site does the same with tools of its own: a browser agent here can <code>search_components</code>, <code>get_component</code>, <code>open_page</code>, <code>set_framework</code> and <code>set_theme</code>.</p>
 
     <h2 class="doc-h2">${icon('puzzle')}Say what your own component does</h2>
-    <p class="dp-p">A uispace component offers its controller’s public methods by name, never its prop setters, which belong to your app. A spec’s <code>agent</code> key narrows that to the actions an agent may call and says what each does; the agent sees it as <code>about</code> in the snapshot.</p>
+    <p class="dp-p">A uispace component offers its controller’s public methods by name, never its prop setters, which belong to your app. A spec’s <code>agent</code> key narrows that to the actions an agent may call and says what each does; the agent sees it as <code>about</code> in the snapshot. Every component with actions of its own has them described this way. <code>confirm</code> names the actions a person approves first (a refund, a payment, a delete, a deploy): they go through <code>allow</code> like a marked element, so calling the action is no way round the button.</p>
     ${snippet(spec, 'spec.mjs')}
 
     <h2 class="doc-h2">${icon('check')}Prove it with a test</h2>

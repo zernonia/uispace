@@ -173,7 +173,7 @@ export class DashboardActivityElement extends HTMLElement {
     update()
     this.replaceChildren(n0)
     this.#unsubscribe = controller.subscribe(update)
-    Reflect.set(root, Symbol.for('uispace'), { name: 'dashboard-activity', controller: controller })
+    Reflect.set(root, Symbol.for('uispace'), { name: 'dashboard-activity', controller: controller, agent: {'actions':{'toggle':'Pause the live feed, or start it again.'}} })
     controller.mount(root)
   }
 

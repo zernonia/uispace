@@ -79,7 +79,7 @@ export class VideoCourse {
     effect(() => this.controller.setSrc(this.src()))
     afterNextRender(() => {
       const el = host.querySelector<HTMLElement>('[data-slot="video-course"]')!
-      Reflect.set(el, Symbol.for('uispace'), { name: 'video-course', controller: this.controller })
+      Reflect.set(el, Symbol.for('uispace'), { name: 'video-course', controller: this.controller, agent: {'actions':{'pick':'Play a lesson: pass its id.','complete':'Mark the lesson playing as complete.'}} })
       this.controller.mount(el)
     })
     inject(DestroyRef).onDestroy(() => {

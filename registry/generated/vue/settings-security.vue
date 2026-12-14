@@ -28,7 +28,7 @@ watch(() => props.groups, (value) => controller.setGroups(value))
 watch(() => props.issuer, (value) => controller.setIssuer(value))
 watch(() => props.account, (value) => controller.setAccount(value))
 onMounted(() => {
-  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'settings-security', controller: controller })
+  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'settings-security', controller: controller, agent: {'actions':{'save':'Save the new password. It must be strong first.'}} })
   controller.mount(root.value!)
 })
 onBeforeUnmount(() => {

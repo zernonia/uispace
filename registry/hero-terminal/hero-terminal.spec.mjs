@@ -21,6 +21,13 @@ export default defineComponent({
     { name: 'start', type: '{ command: string }', option: 'onStart' },
   ],
   slots: [],
+  // What an AI agent may do with it (the agent bridge, @uispace/core/agent).
+  agent: {
+    actions: {
+      copy: 'Copy the install command.',
+      start: 'Follow the Get started button.',
+    },
+  },
   mount: 'root',
   template: el('section', { 'data-slot': 'hero-terminal', 'data-block': '', ref: 'root', ':data-visible': "state.visible ? '' : undefined" }, [
     el('div', { 'data-slot': 'hero-terminal-layout' }, [

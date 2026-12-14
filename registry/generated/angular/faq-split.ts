@@ -50,7 +50,7 @@ export class FaqSplit {
     effect(() => this.controller.setOpen(this.open()))
     afterNextRender(() => {
       const el = host.querySelector<HTMLElement>('[data-slot="faq-split"]')!
-      Reflect.set(el, Symbol.for('uispace'), { name: 'faq-split', controller: this.controller })
+      Reflect.set(el, Symbol.for('uispace'), { name: 'faq-split', controller: this.controller, agent: {'actions':{'toggle':'Open or close an answer: pass the question id.'}} })
       this.controller.mount(el)
     })
     inject(DestroyRef).onDestroy(() => {

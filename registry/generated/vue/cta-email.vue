@@ -23,7 +23,7 @@ watch(() => props.subtitle, (value) => controller.setSubtitle(value))
 watch(() => props.placeholder, (value) => controller.setPlaceholder(value))
 watch(() => props.button, (value) => controller.setButton(value))
 onMounted(() => {
-  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'cta-email', controller: controller })
+  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'cta-email', controller: controller, agent: {'actions':{'reset':'Clear the form to enter another address.'}} })
   controller.mount(root.value!)
 })
 onBeforeUnmount(() => {

@@ -21,6 +21,12 @@ export default defineComponent({
     { name: 'select', type: '{ date: string }', option: 'onSelect' },
   ],
   slots: [],
+  // What an AI agent may do with it (the agent bridge, @uispace/core/agent).
+  agent: {
+    actions: {
+      pick: 'Show a day’s events: pass the date as YYYY-MM-DD.',
+    },
+  },
   mount: 'root',
   template: section('calendar-planner', [
     head(),

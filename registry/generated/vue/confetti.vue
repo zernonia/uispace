@@ -16,7 +16,7 @@ const root = useTemplateRef<HTMLElement>('root')
 
 watch(() => props.colors, (value) => controller.setColors(value))
 onMounted(() => {
-  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'confetti', controller: controller })
+  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'confetti', controller: controller, agent: {'actions':{'burst':'Fire a burst of confetti from the centre.'}} })
   controller.mount(root.value!)
 })
 onBeforeUnmount(() => {

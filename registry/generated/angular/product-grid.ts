@@ -87,7 +87,7 @@ export class ProductGrid {
     effect(() => this.controller.setCurrency(this.currency()))
     afterNextRender(() => {
       const el = host.querySelector<HTMLElement>('[data-slot="product-grid"]')!
-      Reflect.set(el, Symbol.for('uispace'), { name: 'product-grid', controller: this.controller })
+      Reflect.set(el, Symbol.for('uispace'), { name: 'product-grid', controller: this.controller, agent: {'actions':{'cat':'Show one category: pass its id.','sort':'Sort by \'featured\', \'low\' (price, low to high) or \'high\'.','save':'Save a product, or take it off the saved list: pass its id.','add':'Add a product to the cart: pass its id.'}} })
       this.controller.mount(el)
     })
     inject(DestroyRef).onDestroy(() => {

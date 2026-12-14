@@ -35,7 +35,7 @@ export function HeroRotating(props: HeroRotatingProps) {
   createEffect(() => props.secondary, (value) => controller.setSecondary(value))
   createEffect(() => props.interval, (value) => controller.setInterval(value))
   onSettled(() => {
-    Reflect.set(root, Symbol.for('uispace'), { name: 'hero-rotating', controller: controller })
+    Reflect.set(root, Symbol.for('uispace'), { name: 'hero-rotating', controller: controller, agent: {'actions':{'act':'Follow a button: pass \'primary\' or \'secondary\'.'}} })
     controller.mount(root)
     return () => {
       unsubscribe()

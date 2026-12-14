@@ -22,7 +22,7 @@
   $effect(() => controller.setProfile(profile))
   $effect(() => controller.setHues(hues))
   onMount(() => {
-    Reflect.set(root, Symbol.for('uispace'), { name: 'settings-profile', controller: controller })
+    Reflect.set(root, Symbol.for('uispace'), { name: 'settings-profile', controller: controller, agent: {'actions':{'hue':'Set the avatar colour: pass a hue, 0 to 360.','reset':'Put the form back as it was.','save':'Save the profile.'}} })
     controller.mount(root)
     return () => {
       unsubscribe()

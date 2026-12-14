@@ -85,7 +85,7 @@ export class BlogFeatured {
     effect(() => this.controller.setPosts(this.posts()))
     afterNextRender(() => {
       const el = host.querySelector<HTMLElement>('[data-slot="blog-featured"]')!
-      Reflect.set(el, Symbol.for('uispace'), { name: 'blog-featured', controller: this.controller })
+      Reflect.set(el, Symbol.for('uispace'), { name: 'blog-featured', controller: this.controller, agent: {'actions':{'feature':'Bring a side post to the front: pass its id.','open':'Open a post: pass its id.'}} })
       this.controller.mount(el)
     })
     inject(DestroyRef).onDestroy(() => {

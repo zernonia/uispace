@@ -36,7 +36,7 @@ export function GlobeMap(props: GlobeMapProps) {
   useEffect(() => controller.setSelected(props.selected), [controller, props.selected])
   useEffect(() => controller.setList(props.list), [controller, props.list])
   useEffect(() => {
-    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'globe-map', controller: controller })
+    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'globe-map', controller: controller, agent: {'actions':{'focus':'Turn the globe to face a place and select it: pass its id.'}} })
     controller.mount(root.current!)
     return () => controller.destroy()
   }, [controller])

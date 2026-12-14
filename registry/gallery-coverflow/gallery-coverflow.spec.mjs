@@ -17,6 +17,12 @@ export default defineComponent({
     { name: 'change', type: '{ id: string; index: number }', option: 'onChange' },
   ],
   slots: [],
+  // What an AI agent may do with it (the agent bridge, @uispace/core/agent).
+  agent: {
+    actions: {
+      at: 'Bring a cover to the front by its index.',
+    },
+  },
   mount: 'root',
   template: section('gallery-coverflow', [
     head(),

@@ -31,7 +31,7 @@ export function DocsNavigator(props: DocsNavigatorProps) {
   useEffect(() => controller.setPages(props.pages), [controller, props.pages])
   useEffect(() => controller.setPage(props.page), [controller, props.page])
   useEffect(() => {
-    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'docs-navigator', controller: controller })
+    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'docs-navigator', controller: controller, agent: {'actions':{'go':'Open a docs page: pass its id.'}} })
     controller.mount(root.current!)
     return () => controller.destroy()
   }, [controller])

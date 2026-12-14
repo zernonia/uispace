@@ -18,6 +18,8 @@ export default defineComponent({
     { name: 'keep', type: '{ id: string }', option: 'onKeep' },
   ],
   slots: [],
+  // What an AI agent may do with it (the agent bridge, @uispace/core/agent).
+  agent: { actions: [] },
   mount: 'root',
   template: section('music-discover', [
     head(),

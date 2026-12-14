@@ -22,6 +22,12 @@ export default defineComponent({
   ],
   events: [{ name: 'metricChange', type: '{ id: string }', option: 'onMetricChange' }],
   slots: [],
+  // What an AI agent may do with it (the agent bridge, @uispace/core/agent).
+  agent: {
+    actions: {
+      metric: 'Switch the metric on the map: pass its id.',
+    },
+  },
   mount: 'root',
   template: section('choropleth-report', [
     head(),

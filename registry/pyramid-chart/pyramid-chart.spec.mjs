@@ -14,6 +14,12 @@ export default defineComponent({
   ],
   events: [],
   slots: [],
+  // What an AI agent may do with it (the agent bridge, @uispace/core/agent).
+  agent: {
+    actions: {
+      toggle: 'Hide or show one side: pass "left" or "right". One always stays.',
+    },
+  },
   mount: 'root',
   template: el('figure', { 'data-slot': 'pyramid-chart', ref: 'root' }, [
     el('div', { 'data-slot': 'pyramid-chart-sides', role: 'group', 'aria-label': 'Sides' }, [

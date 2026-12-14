@@ -74,7 +74,7 @@ export class ContactForm {
     effect(() => this.controller.setDetails(this.details()))
     afterNextRender(() => {
       const el = host.querySelector<HTMLElement>('[data-slot="contact-form"]')!
-      Reflect.set(el, Symbol.for('uispace'), { name: 'contact-form', controller: this.controller })
+      Reflect.set(el, Symbol.for('uispace'), { name: 'contact-form', controller: this.controller, agent: {'actions':{'reset':'Clear the form to send another message.'}} })
       this.controller.mount(el)
     })
     inject(DestroyRef).onDestroy(() => {

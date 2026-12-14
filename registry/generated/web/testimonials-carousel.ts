@@ -186,7 +186,7 @@ export class TestimonialsCarouselElement extends HTMLElement {
     update()
     this.replaceChildren(n0)
     this.#unsubscribe = controller.subscribe(update)
-    Reflect.set(root, Symbol.for('uispace'), { name: 'testimonials-carousel', controller: controller })
+    Reflect.set(root, Symbol.for('uispace'), { name: 'testimonials-carousel', controller: controller, agent: {'actions':{'next':'Show the next quote.','prev':'Show the quote before.','show':'Show one quote by its index.'}} })
     controller.mount(root)
   }
 

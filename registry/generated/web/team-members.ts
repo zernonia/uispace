@@ -153,7 +153,7 @@ export class TeamMembersElement extends HTMLElement {
     update()
     this.replaceChildren(n0)
     this.#unsubscribe = controller.subscribe(update)
-    Reflect.set(root, Symbol.for('uispace'), { name: 'team-members', controller: controller })
+    Reflect.set(root, Symbol.for('uispace'), { name: 'team-members', controller: controller, agent: {'actions':{'flip':'Turn a person’s card over: pass their id.'}} })
     controller.mount(root)
   }
 

@@ -27,7 +27,7 @@
   $effect(() => controller.setSubheading(subheading))
   $effect(() => controller.setAlbums(albums))
   onMount(() => {
-    Reflect.set(root, Symbol.for('uispace'), { name: 'music-discover', controller: controller })
+    Reflect.set(root, Symbol.for('uispace'), { name: 'music-discover', controller: controller, agent: {'actions':[]} })
     controller.mount(root)
     return () => {
       unsubscribe()

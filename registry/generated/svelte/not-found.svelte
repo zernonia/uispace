@@ -33,7 +33,7 @@
   $effect(() => controller.setLinks(links))
   $effect(() => controller.setPlaceholder(placeholder))
   onMount(() => {
-    Reflect.set(root, Symbol.for('uispace'), { name: 'not-found', controller: controller })
+    Reflect.set(root, Symbol.for('uispace'), { name: 'not-found', controller: controller, agent: {'actions':{'navigate':'Go to one of the suggested places: pass its id.'}} })
     controller.mount(root)
     return () => {
       unsubscribe()

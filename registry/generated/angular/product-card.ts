@@ -99,7 +99,7 @@ export class ProductCard {
     effect(() => this.controller.setBadge(this.badge()))
     afterNextRender(() => {
       const el = host.querySelector<HTMLElement>('[data-slot="product-card"]')!
-      Reflect.set(el, Symbol.for('uispace'), { name: 'product-card', controller: this.controller })
+      Reflect.set(el, Symbol.for('uispace'), { name: 'product-card', controller: this.controller, agent: {'actions':{'pickColor':'Choose a colour by its index.','pickSize':'Choose a size: pass it as on the chip.','save':'Save the product, or take it off the saved list.','add':'Add the product to the cart as chosen.'}} })
       this.controller.mount(el)
     })
     inject(DestroyRef).onDestroy(() => {

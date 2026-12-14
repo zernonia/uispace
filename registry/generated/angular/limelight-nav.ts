@@ -39,7 +39,7 @@ export class LimelightNav {
     effect(() => this.controller.setValue(this.value()))
     afterNextRender(() => {
       const el = host.querySelector<HTMLElement>('[data-slot="limelight-nav"]')!
-      Reflect.set(el, Symbol.for('uispace'), { name: 'limelight-nav', controller: this.controller })
+      Reflect.set(el, Symbol.for('uispace'), { name: 'limelight-nav', controller: this.controller, agent: {'actions':{'select':'Switch to a tab: pass its id.'}} })
       this.controller.mount(el)
     })
     inject(DestroyRef).onDestroy(() => {

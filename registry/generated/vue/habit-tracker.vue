@@ -25,7 +25,7 @@ watch(() => props.subheading, (value) => controller.setSubheading(value))
 watch(() => props.habits, (value) => controller.setHabits(value))
 watch(() => props.days, (value) => controller.setDays(value))
 onMounted(() => {
-  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'habit-tracker', controller: controller })
+  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'habit-tracker', controller: controller, agent: {'actions':{'toggle':'Tick or untick a habit on a day: pass \'habitId:dayIndex\', like \'read:2\' (days count from 0).'}} })
   controller.mount(root.value!)
 })
 onBeforeUnmount(() => {

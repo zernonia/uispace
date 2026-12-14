@@ -56,7 +56,7 @@ export class Lightbox {
     const changes = inject(ChangeDetectorRef)
     afterNextRender(() => {
       const el = host.querySelector<HTMLElement>('[data-slot="lightbox"]')!
-      Reflect.set(el, Symbol.for('uispace'), { name: 'lightbox', controller: this.controller })
+      Reflect.set(el, Symbol.for('uispace'), { name: 'lightbox', controller: this.controller, agent: {'actions':{'open':'Open one item large: pass its id.','close':'Close the lightbox.'}} })
       this.controller.mount(el, () => changes.detectChanges())
     })
     inject(DestroyRef).onDestroy(() => {

@@ -33,7 +33,7 @@ export function SupportChat(props: SupportChatProps) {
   useEffect(() => controller.setQuick(props.quick), [controller, props.quick])
   useEffect(() => controller.setAnswers(props.answers), [controller, props.answers])
   useEffect(() => {
-    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'support-chat', controller: controller })
+    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'support-chat', controller: controller, agent: {'actions':{'send':'Send a message to support: pass the text.'}} })
     controller.mount(root.current!)
     return () => controller.destroy()
   }, [controller])

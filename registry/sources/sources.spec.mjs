@@ -11,6 +11,12 @@ export default defineComponent({
   ],
   events: [],
   slots: [],
+  // What an AI agent may do with it (the agent bridge, @uispace/core/agent).
+  agent: {
+    actions: {
+      toggle: 'Unfold the list of sources, or fold it away.',
+    },
+  },
   mount: 'root',
   template: el('div', { 'data-slot': 'sources', ref: 'root', ':data-open': "state.open ? '' : undefined" }, [
     el('button', { type: 'button', 'data-slot': 'sources-trigger', ':aria-expanded': "state.open ? 'true' : 'false'", '@click': 'controller.toggle()' }, [

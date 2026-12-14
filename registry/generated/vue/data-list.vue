@@ -17,7 +17,7 @@ const root = useTemplateRef<HTMLElement>('root')
 watch(() => props.items, (value) => controller.setItems(value))
 watch(() => props.orientation, (value) => controller.setOrientation(value))
 onMounted(() => {
-  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'data-list', controller: controller })
+  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'data-list', controller: controller, agent: {'actions':{'copy':'Copy a value: pass the row id.'}} })
   controller.mount(root.value!)
 })
 onBeforeUnmount(() => {

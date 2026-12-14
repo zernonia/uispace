@@ -65,7 +65,7 @@ export class ResourceLibrary {
     effect(() => this.controller.setResources(this.resources()))
     afterNextRender(() => {
       const el = host.querySelector<HTMLElement>('[data-slot="resource-library"]')!
-      Reflect.set(el, Symbol.for('uispace'), { name: 'resource-library', controller: this.controller })
+      Reflect.set(el, Symbol.for('uispace'), { name: 'resource-library', controller: this.controller, agent: {'actions':{'tab':'Switch the kind of resource: pass the tab id.','open':'Open a resource: pass its id.'}} })
       this.controller.mount(el)
     })
     inject(DestroyRef).onDestroy(() => {

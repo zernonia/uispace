@@ -20,6 +20,12 @@ export default defineComponent({
     { name: 'platformChange', type: '{ platform: string }', option: 'onPlatformChange' },
   ],
   slots: [],
+  // What an AI agent may do with it (the agent bridge, @uispace/core/agent).
+  agent: {
+    actions: {
+      platform: 'Show the keys for a platform: pass ["mac"] or ["windows"].',
+    },
+  },
   mount: 'root',
   template: section('shortcuts-panel', [
     head(),

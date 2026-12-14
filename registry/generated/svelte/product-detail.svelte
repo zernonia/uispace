@@ -46,7 +46,7 @@
   $effect(() => controller.setRating(rating))
   $effect(() => controller.setReviews(reviews))
   onMount(() => {
-    Reflect.set(root, Symbol.for('uispace'), { name: 'product-detail', controller: controller })
+    Reflect.set(root, Symbol.for('uispace'), { name: 'product-detail', controller: controller, agent: {'actions':{'shot':'Show one picture by its index.','color':'Choose a colour by its index.','size':'Choose a size: pass it as on the chip.','qty':'Change the quantity: pass 1 to add one, -1 to take one off.','detail':'Open or close a details section: pass its id.','add':'Add to the bag as chosen. A size must be chosen first.'}} })
     controller.mount(root)
     return () => {
       unsubscribe()

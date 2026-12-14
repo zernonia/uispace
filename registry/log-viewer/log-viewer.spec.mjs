@@ -11,6 +11,14 @@ export default defineComponent({
   ],
   events: [],
   slots: [],
+  // What an AI agent may do with it (the agent bridge, @uispace/core/agent).
+  agent: {
+    actions: {
+      filter: 'Show one level: pass "all", "info", "warn" or "error".',
+      search: 'Filter the lines: pass the search text.',
+      resume: 'Follow new lines again after scrolling up.',
+    },
+  },
   mount: 'root',
   template: el('section', { 'data-slot': 'log-viewer', ref: 'root' }, [
     el('header', { 'data-slot': 'log-viewer-head' }, [

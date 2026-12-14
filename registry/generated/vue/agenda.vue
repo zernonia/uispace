@@ -25,7 +25,7 @@ watch(() => props.from, (value) => controller.setFrom(value))
 watch(() => props.to, (value) => controller.setTo(value))
 watch(() => props.now, (value) => controller.setNow(value))
 onMounted(() => {
-  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'agenda', controller: controller })
+  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'agenda', controller: controller, agent: {'actions':{'select':'Lift an event to show its details: pass the event id.'}} })
   controller.mount(root.value!)
 })
 onBeforeUnmount(() => {

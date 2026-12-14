@@ -64,7 +64,7 @@ export class FeaturesScroll {
     effect(() => this.controller.setItems(this.items()))
     afterNextRender(() => {
       const el = host.querySelector<HTMLElement>('[data-slot="features-scroll"]')!
-      Reflect.set(el, Symbol.for('uispace'), { name: 'features-scroll', controller: this.controller })
+      Reflect.set(el, Symbol.for('uispace'), { name: 'features-scroll', controller: this.controller, agent: {'actions':{'show':'Show one step in the sticky panel by its index.'}} })
       this.controller.mount(el)
     })
     inject(DestroyRef).onDestroy(() => {

@@ -24,7 +24,7 @@ export function TestimonialsCarousel(props: TestimonialsCarouselProps) {
   createEffect(() => props.items, (value) => controller.setItems(value))
   createEffect(() => props.interval, (value) => controller.setInterval(value))
   onSettled(() => {
-    Reflect.set(root, Symbol.for('uispace'), { name: 'testimonials-carousel', controller: controller })
+    Reflect.set(root, Symbol.for('uispace'), { name: 'testimonials-carousel', controller: controller, agent: {'actions':{'next':'Show the next quote.','prev':'Show the quote before.','show':'Show one quote by its index.'}} })
     controller.mount(root)
     return () => {
       unsubscribe()

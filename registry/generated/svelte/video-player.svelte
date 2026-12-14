@@ -34,7 +34,7 @@
   $effect(() => controller.setCaptionsLang(captionsLang))
   $effect(() => controller.setDuration(duration))
   onMount(() => {
-    Reflect.set(root, Symbol.for('uispace'), { name: 'video-player', controller: controller })
+    Reflect.set(root, Symbol.for('uispace'), { name: 'video-player', controller: controller, agent: {'actions':{'toggle':'Play or pause.','mute':'Mute, or unmute.','fullscreen':'Go full screen, or leave it.','seek':'Jump to a time: pass seconds from the start.','skip':'Skip forward or back: pass seconds, negative to go back.'}} })
     controller.mount(root)
     return () => {
       unsubscribe()

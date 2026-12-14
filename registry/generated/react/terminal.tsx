@@ -17,7 +17,7 @@ export function Terminal(props: TerminalProps) {
   useEffect(() => controller.setLines(props.lines), [controller, props.lines])
   useEffect(() => controller.setHeading(props.heading), [controller, props.heading])
   useEffect(() => {
-    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'terminal', controller: controller })
+    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'terminal', controller: controller, agent: {'actions':{'replay':'Play the terminal session again from the start.'}} })
     controller.mount(root.current!)
     return () => controller.destroy()
   }, [controller])

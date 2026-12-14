@@ -19,6 +19,12 @@ export default defineComponent({
     { name: 'toggle', type: '{ id: string; on: boolean }', option: 'onToggle' },
   ],
   slots: [],
+  // What an AI agent may do with it (the agent bridge, @uispace/core/agent).
+  agent: {
+    actions: {
+      toggle: 'Switch an integration on or off: pass its id.',
+    },
+  },
   mount: 'root',
   template: section('integration-hub', [
     head(),

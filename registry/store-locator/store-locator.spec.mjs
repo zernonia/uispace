@@ -19,6 +19,13 @@ export default defineComponent({
   ],
   events: [{ name: 'select', type: '{ id: string }', option: 'onSelect' }],
   slots: [],
+  // What an AI agent may do with it (the agent bridge, @uispace/core/agent).
+  agent: {
+    actions: {
+      search: 'Filter the stores: pass the search text.',
+      select: 'Choose a store, in the list and on the map: pass its id.',
+    },
+  },
   mount: 'root',
   template: section('store-locator', [
     head(),

@@ -33,7 +33,7 @@ export function PromptInputRoot(props: PromptInputRootProps) {
   useEffect(() => controller.setModels(props.models), [controller, props.models])
   useEffect(() => controller.setModel(props.model), [controller, props.model])
   useEffect(() => {
-    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'prompt-input', controller: controller })
+    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'prompt-input', controller: controller, agent: {'actions':{'detach':'Take an attached file off the message: pass its id.','submit':'Send the message as written.'}} })
     controller.mount(root.current!)
     return () => controller.destroy()
   }, [controller])

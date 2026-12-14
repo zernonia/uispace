@@ -28,7 +28,7 @@ export function Agenda(props: AgendaProps) {
   useEffect(() => controller.setTo(props.to), [controller, props.to])
   useEffect(() => controller.setNow(props.now), [controller, props.now])
   useEffect(() => {
-    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'agenda', controller: controller })
+    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'agenda', controller: controller, agent: {'actions':{'select':'Lift an event to show its details: pass the event id.'}} })
     controller.mount(root.current!)
     return () => controller.destroy()
   }, [controller])

@@ -66,7 +66,7 @@ export class DealsPipeline {
     effect(() => this.controller.setCurrency(this.currency()))
     afterNextRender(() => {
       const el = host.querySelector<HTMLElement>('[data-slot="deals-pipeline"]')!
-      Reflect.set(el, Symbol.for('uispace'), { name: 'deals-pipeline', controller: this.controller })
+      Reflect.set(el, Symbol.for('uispace'), { name: 'deals-pipeline', controller: this.controller, agent: {'actions':{'filter':'Show one owner’s deals: pass the owner as on the filter.'}} })
       this.controller.mount(el)
     })
     inject(DestroyRef).onDestroy(() => {

@@ -16,6 +16,12 @@ export default defineComponent({
   ],
   events: [{ name: 'select', type: '{ id: string }', option: 'onSelect' }],
   slots: [],
+  // What an AI agent may do with it (the agent bridge, @uispace/core/agent).
+  agent: {
+    actions: {
+      select: 'Lift an event to show its details: pass the event id.',
+    },
+  },
   mount: 'root',
   template: el('section', { 'data-slot': 'agenda', ref: 'root' }, [
     el('header', { 'data-slot': 'agenda-head' }, [el('h3', {}, [text('state.day')]), el('small', {}, [text('state.count')])]),

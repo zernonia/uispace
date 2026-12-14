@@ -23,7 +23,7 @@ export function MiniCalendar(props: MiniCalendarProps) {
   createEffect(() => props.value, (value) => controller.setValue(value))
   createEffect(() => props.locale, (value) => controller.setLocale(value))
   onSettled(() => {
-    Reflect.set(root, Symbol.for('uispace'), { name: 'mini-calendar', controller: controller })
+    Reflect.set(root, Symbol.for('uispace'), { name: 'mini-calendar', controller: controller, agent: {'actions':{'previous':'Go back a week.','next':'Go forward a week.','today':'Jump to today.','select':'Pick a day: pass the date as YYYY-MM-DD.'}} })
     controller.mount(root)
     return () => {
       unsubscribe()

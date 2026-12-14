@@ -22,7 +22,7 @@ export function TourRoot(props: TourRootProps) {
   })
   useEffect(() => controller.setSteps(props.steps), [controller, props.steps])
   useEffect(() => {
-    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'tour', controller: controller })
+    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'tour', controller: controller, agent: {'actions':{'start':'Start the tour.','next':'Go to the next stop.','back':'Go back a stop.','finish':'Finish the tour.','close':'Close the tour where it is.'}} })
     controller.mount(root.current!)
     return () => controller.destroy()
   }, [controller])

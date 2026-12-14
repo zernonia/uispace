@@ -8,6 +8,14 @@ export default defineComponent({
   props: [{ name: 'items', type: 'Notice[]', sync: 'setItems' }],
   events: [{ name: 'open', type: '{ id: string }', option: 'onOpen' }],
   slots: [],
+  // What an AI agent may do with it (the agent bridge, @uispace/core/agent).
+  agent: {
+    actions: {
+      toggle: 'Open the notifications, or close them.',
+      close: 'Close the notifications.',
+      choose: 'Open a notification: pass its id.',
+    },
+  },
   mount: 'root',
   template: el('div', { 'data-slot': 'notification-bell', ref: 'root', ':data-open': "state.open ? '' : undefined" }, [
     el('button', { type: 'button', 'data-slot': 'notification-bell-button', ':aria-label': 'state.label', ':aria-expanded': "state.open ? 'true' : 'false'", ':data-ringing': "state.ringing ? '' : undefined", '@click': 'controller.toggle()' }, [

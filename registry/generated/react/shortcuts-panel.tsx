@@ -29,7 +29,7 @@ export function ShortcutsPanel(props: ShortcutsPanelProps) {
   useEffect(() => controller.setGroups(props.groups), [controller, props.groups])
   useEffect(() => controller.setPlatform(props.platform), [controller, props.platform])
   useEffect(() => {
-    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'shortcuts-panel', controller: controller })
+    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'shortcuts-panel', controller: controller, agent: {'actions':{'platform':'Show the keys for a platform: pass [\'mac\'] or [\'windows\'].'}} })
     controller.mount(root.current!)
     return () => controller.destroy()
   }, [controller])

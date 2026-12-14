@@ -19,7 +19,7 @@ const root = useTemplateRef<HTMLElement>('root')
 watch(() => props.colors, (value) => controller.setColors(value))
 watch(() => props.heading, (value) => controller.setHeading(value))
 onMounted(() => {
-  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'color-palette', controller: controller })
+  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'color-palette', controller: controller, agent: {'actions':{'copy':'Copy a swatch’s value: pass the value as shown.'}} })
   controller.mount(root.value!)
 })
 onBeforeUnmount(() => {

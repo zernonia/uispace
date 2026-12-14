@@ -61,7 +61,7 @@ export class FileUpload {
     effect(() => this.controller.setHint(this.hint()))
     afterNextRender(() => {
       const el = host.querySelector<HTMLElement>('[data-slot="file-upload"]')!
-      Reflect.set(el, Symbol.for('uispace'), { name: 'file-upload', controller: this.controller })
+      Reflect.set(el, Symbol.for('uispace'), { name: 'file-upload', controller: this.controller, agent: {'actions':{'remove':'Remove a file from the list: pass its id.'}} })
       this.controller.mount(el)
     })
     inject(DestroyRef).onDestroy(() => {

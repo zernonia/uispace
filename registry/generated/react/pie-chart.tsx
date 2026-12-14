@@ -17,7 +17,7 @@ export function PieChart(props: PieChartProps) {
   useEffect(() => controller.setData(props.data), [controller, props.data])
   useEffect(() => controller.setFormat(props.format), [controller, props.format])
   useEffect(() => {
-    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'pie-chart', controller: controller })
+    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'pie-chart', controller: controller, agent: {'actions':{'highlight':'Pull out one slice and show its share by its index; -1 clears it.'}} })
     controller.mount(root.current!)
     return () => controller.destroy()
   }, [controller])

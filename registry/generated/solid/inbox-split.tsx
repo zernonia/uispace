@@ -22,7 +22,7 @@ export function InboxSplit(props: InboxSplitProps) {
 
   createEffect(() => props.mails, (value) => controller.setMails(value))
   onSettled(() => {
-    Reflect.set(root, Symbol.for('uispace'), { name: 'inbox-split', controller: controller })
+    Reflect.set(root, Symbol.for('uispace'), { name: 'inbox-split', controller: controller, agent: {'actions':{'open':'Open a message: pass its id.','back':'Go back to the list (narrow screens).','star':'Star or unstar a message: pass its id.','archive':'Archive a message: pass its id.','reply':'Start a reply to a message: pass its id.'}} })
     controller.mount(root)
     return () => {
       unsubscribe()

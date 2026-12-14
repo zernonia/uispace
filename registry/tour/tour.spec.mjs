@@ -24,6 +24,16 @@ export default defineComponent({
   props: [{ name: 'steps', type: 'TourStep[]', sync: 'setSteps' }],
   events: [{ name: 'finish', type: '{ completed: boolean }', option: 'onFinish' }],
   slots: [{ name: 'default' }],
+  // What an AI agent may do with it (the agent bridge, @uispace/core/agent).
+  agent: {
+    actions: {
+      start: 'Start the tour.',
+      next: 'Go to the next stop.',
+      back: 'Go back a stop.',
+      finish: 'Finish the tour.',
+      close: 'Close the tour where it is.',
+    },
+  },
   mount: 'root',
   template: ROOT([
     slot('default', null),

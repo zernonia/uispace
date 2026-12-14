@@ -8,6 +8,12 @@ export default defineComponent({
   props: [{ name: 'value', type: 'string', sync: 'setValue' }],
   events: [{ name: 'copied', type: '{ value: string }', option: 'onCopy' }],
   slots: [],
+  // What an AI agent may do with it (the agent bridge, @uispace/core/agent).
+  agent: {
+    actions: {
+      copy: 'Copy the value to the clipboard.',
+    },
+  },
   mount: 'root',
   template: el('div', { 'data-slot': 'clipboard', ref: 'root', ':data-copied': "state.copied ? '' : undefined" }, [
     el('code', { 'data-slot': 'clipboard-value' }, [text('state.value')]),

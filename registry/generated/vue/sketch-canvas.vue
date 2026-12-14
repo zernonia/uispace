@@ -23,7 +23,7 @@ watch(() => props.colors, (value) => controller.setColors(value))
 watch(() => props.sizes, (value) => controller.setSizes(value))
 watch(() => props.background, (value) => controller.setBackground(value))
 onMounted(() => {
-  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'sketch-canvas', controller: controller })
+  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'sketch-canvas', controller: controller, agent: {'actions':{'undo':'Take back the last stroke.','redo':'Put back a stroke that was taken back.','clear':'Clear the sketch.','toPng':'Read the sketch as a PNG data URL.','download':'Download the sketch as a PNG.'}} })
   controller.mount(root.value!)
 })
 onBeforeUnmount(() => {

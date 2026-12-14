@@ -92,7 +92,7 @@ export class InboxSplit {
     effect(() => this.controller.setMails(this.mails()))
     afterNextRender(() => {
       const el = host.querySelector<HTMLElement>('[data-slot="inbox-split"]')!
-      Reflect.set(el, Symbol.for('uispace'), { name: 'inbox-split', controller: this.controller })
+      Reflect.set(el, Symbol.for('uispace'), { name: 'inbox-split', controller: this.controller, agent: {'actions':{'open':'Open a message: pass its id.','back':'Go back to the list (narrow screens).','star':'Star or unstar a message: pass its id.','archive':'Archive a message: pass its id.','reply':'Start a reply to a message: pass its id.'}} })
       this.controller.mount(el)
     })
     inject(DestroyRef).onDestroy(() => {

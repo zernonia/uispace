@@ -28,7 +28,7 @@
   $effect(() => controller.setPrimary(primary))
   $effect(() => controller.setSecondary(secondary))
   onMount(() => {
-    Reflect.set(root, Symbol.for('uispace'), { name: 'cta-banner', controller: controller })
+    Reflect.set(root, Symbol.for('uispace'), { name: 'cta-banner', controller: controller, agent: {'actions':{'act':'Follow a button: pass \'primary\' or \'secondary\'.'}} })
     controller.mount(root)
     return () => {
       unsubscribe()

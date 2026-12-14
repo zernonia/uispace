@@ -22,7 +22,7 @@
   $effect(() => controller.setSrc(src))
   $effect(() => controller.setTrack(track))
   onMount(() => {
-    Reflect.set(root, Symbol.for('uispace'), { name: 'audio-player', controller: controller })
+    Reflect.set(root, Symbol.for('uispace'), { name: 'audio-player', controller: controller, agent: {'actions':{'toggle':'Play or pause.'}} })
     controller.mount(root)
     return () => {
       unsubscribe()

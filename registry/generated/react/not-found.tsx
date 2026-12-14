@@ -29,7 +29,7 @@ export function NotFound(props: NotFoundProps) {
   useEffect(() => controller.setLinks(props.links), [controller, props.links])
   useEffect(() => controller.setPlaceholder(props.placeholder), [controller, props.placeholder])
   useEffect(() => {
-    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'not-found', controller: controller })
+    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'not-found', controller: controller, agent: {'actions':{'navigate':'Go to one of the suggested places: pass its id.'}} })
     controller.mount(root.current!)
     return () => controller.destroy()
   }, [controller])

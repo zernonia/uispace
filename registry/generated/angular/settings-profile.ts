@@ -78,7 +78,7 @@ export class SettingsProfile {
     effect(() => this.controller.setHues(this.hues()))
     afterNextRender(() => {
       const el = host.querySelector<HTMLElement>('[data-slot="settings-profile"]')!
-      Reflect.set(el, Symbol.for('uispace'), { name: 'settings-profile', controller: this.controller })
+      Reflect.set(el, Symbol.for('uispace'), { name: 'settings-profile', controller: this.controller, agent: {'actions':{'hue':'Set the avatar colour: pass a hue, 0 to 360.','reset':'Put the form back as it was.','save':'Save the profile.'}} })
       this.controller.mount(el)
     })
     inject(DestroyRef).onDestroy(() => {

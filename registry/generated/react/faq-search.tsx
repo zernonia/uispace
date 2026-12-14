@@ -21,7 +21,7 @@ export function FaqSearch(props: FaqSearchProps) {
   useEffect(() => controller.setItems(props.items), [controller, props.items])
   useEffect(() => controller.setPlaceholder(props.placeholder), [controller, props.placeholder])
   useEffect(() => {
-    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'faq-search', controller: controller })
+    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'faq-search', controller: controller, agent: {'actions':{'toggle':'Open or close an answer: pass the question id.','clear':'Clear the search.'}} })
     controller.mount(root.current!)
     return () => controller.destroy()
   }, [controller])

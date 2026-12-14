@@ -57,7 +57,7 @@ export function ShopCart(props: ShopCartProps) {
   createEffect(() => props.lines, (value) => controller.setLines(value))
   createEffect(() => props.freeOver, (value) => controller.setFreeOver(value))
   onSettled(() => {
-    Reflect.set(root, Symbol.for('uispace'), { name: 'shop-cart', controller: controller })
+    Reflect.set(root, Symbol.for('uispace'), { name: 'shop-cart', controller: controller, agent: {'actions':{'add':'Put the product in the cart: pass the colour and the size.'}} })
     controller.mount(root)
     return () => {
       unsubscribe()

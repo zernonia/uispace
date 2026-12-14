@@ -37,7 +37,7 @@
   $effect(() => controller.setThresholds(thresholds))
   $effect(() => controller.setMinimum(minimum))
   onMount(() => {
-    Reflect.set(root, Symbol.for('uispace'), { name: 'quake-watch', controller: controller })
+    Reflect.set(root, Symbol.for('uispace'), { name: 'quake-watch', controller: controller, agent: {'actions':{'filter':'Keep earthquakes of at least a magnitude: pass it in a list, like [\'5\'].'}} })
     controller.mount(root)
     return () => {
       unsubscribe()

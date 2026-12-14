@@ -19,6 +19,13 @@ export default defineComponent({
     { name: 'add', type: '{ value: string }', option: 'onAdd' },
   ],
   slots: [],
+  // What an AI agent may do with it (the agent bridge, @uispace/core/agent).
+  agent: {
+    actions: {
+      pick: 'Set the colour: pass a hex like #3b82f6.',
+      add: 'Add the current colour to the palette.',
+    },
+  },
   mount: 'root',
   template: section('color-studio', [
     head(),

@@ -66,7 +66,7 @@ export class CookieConsent {
     effect(() => this.controller.setKinds(this.kinds()))
     afterNextRender(() => {
       const el = host.querySelector<HTMLElement>('[data-slot="cookie-consent"]')!
-      Reflect.set(el, Symbol.for('uispace'), { name: 'cookie-consent', controller: this.controller })
+      Reflect.set(el, Symbol.for('uispace'), { name: 'cookie-consent', controller: this.controller, agent: {'actions':{'customize':'Open the choices per kind of cookie.','flip':'Switch one kind of cookie on or off: pass its id.','acceptAll':'Accept every cookie.','rejectAll':'Reject every optional cookie.','save':'Save the choices as they are.','reopen':'Show the notice again.'}} })
       this.controller.mount(el)
     })
     inject(DestroyRef).onDestroy(() => {

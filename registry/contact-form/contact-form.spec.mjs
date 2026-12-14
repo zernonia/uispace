@@ -13,6 +13,12 @@ export default defineComponent({
   ],
   events: [{ name: 'send', type: '{ name: string; email: string; message: string }', option: 'onSend' }],
   slots: [],
+  // What an AI agent may do with it (the agent bridge, @uispace/core/agent).
+  agent: {
+    actions: {
+      reset: 'Clear the form to send another message.',
+    },
+  },
   mount: 'root',
   template: el('section', { 'data-slot': 'contact-form', 'data-block': '', ref: 'root' }, [
     el('div', { 'data-slot': 'contact-form-layout' }, [

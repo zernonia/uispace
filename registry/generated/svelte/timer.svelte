@@ -19,7 +19,7 @@
 
   $effect(() => controller.setDuration(duration))
   onMount(() => {
-    Reflect.set(root, Symbol.for('uispace'), { name: 'timer', controller: controller })
+    Reflect.set(root, Symbol.for('uispace'), { name: 'timer', controller: controller, agent: {'actions':{'toggle':'Start the countdown, or pause it.','reset':'Put the countdown back to the start.'}} })
     controller.mount(root)
     return () => {
       unsubscribe()

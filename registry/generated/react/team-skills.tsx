@@ -29,7 +29,7 @@ export function TeamSkills(props: TeamSkillsProps) {
   useEffect(() => controller.setSkills(props.skills), [controller, props.skills])
   useEffect(() => controller.setPerson(props.person), [controller, props.person])
   useEffect(() => {
-    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'team-skills', controller: controller })
+    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'team-skills', controller: controller, agent: {'actions':{'pick':'Compare one person with the team: pass their id.'}} })
     controller.mount(root.current!)
     return () => controller.destroy()
   }, [controller])

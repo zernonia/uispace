@@ -25,7 +25,7 @@ watch(() => props.subheading, (value) => controller.setSubheading(value))
 watch(() => props.apps, (value) => controller.setApps(value))
 watch(() => props.actions, (value) => controller.setActions(value))
 onMounted(() => {
-  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'app-launcher', controller: controller })
+  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'app-launcher', controller: controller, agent: {'actions':{'open':'Open an app window: pass the app id.','close':'Close the open window.','action':'Run a quick action from the radial menu: pass its label.'}} })
   controller.mount(root.value!)
 })
 onBeforeUnmount(() => {

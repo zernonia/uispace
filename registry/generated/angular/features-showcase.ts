@@ -125,7 +125,7 @@ export class FeaturesShowcase {
     effect(() => this.controller.setInterval(this.interval()))
     afterNextRender(() => {
       const el = host.querySelector<HTMLElement>('[data-slot="features-showcase"]')!
-      Reflect.set(el, Symbol.for('uispace'), { name: 'features-showcase', controller: this.controller })
+      Reflect.set(el, Symbol.for('uispace'), { name: 'features-showcase', controller: this.controller, agent: {'actions':{'select':'Show one feature: pass its id. This stops the rotation.'}} })
       this.controller.mount(el)
     })
     inject(DestroyRef).onDestroy(() => {

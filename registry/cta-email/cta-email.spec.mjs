@@ -14,6 +14,12 @@ export default defineComponent({
   ],
   events: [{ name: 'subscribe', type: '{ email: string }', option: 'onSubscribe' }],
   slots: [],
+  // What an AI agent may do with it (the agent bridge, @uispace/core/agent).
+  agent: {
+    actions: {
+      reset: 'Clear the form to enter another address.',
+    },
+  },
   mount: 'root',
   template: el('section', { 'data-slot': 'cta-email', 'data-block': '', ref: 'root', ':data-done': "state.done ? '' : undefined" }, [
     el('div', { 'data-slot': 'cta-email-panel' }, [

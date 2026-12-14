@@ -33,7 +33,7 @@ watch(() => props.price, (value) => controller.setPrice(value))
 watch(() => props.currency, (value) => controller.setCurrency(value))
 watch(() => props.seat, (value) => controller.setSeat(value))
 onMounted(() => {
-  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'ticket-checkout', controller: controller })
+  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'ticket-checkout', controller: controller, agent: {'actions':{'pay':'Pay for the ticket with the card details in the form.'},'confirm':{'pay':'Pay for the ticket with the card details in the form.'}} })
   controller.mount(root.value!)
 })
 onBeforeUnmount(() => {

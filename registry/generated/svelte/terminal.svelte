@@ -20,7 +20,7 @@
   $effect(() => controller.setLines(lines))
   $effect(() => controller.setHeading(heading))
   onMount(() => {
-    Reflect.set(root, Symbol.for('uispace'), { name: 'terminal', controller: controller })
+    Reflect.set(root, Symbol.for('uispace'), { name: 'terminal', controller: controller, agent: {'actions':{'replay':'Play the terminal session again from the start.'}} })
     controller.mount(root)
     return () => {
       unsubscribe()

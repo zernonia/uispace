@@ -34,7 +34,7 @@
   $effect(() => controller.setPages(pages))
   $effect(() => controller.setPage(page))
   onMount(() => {
-    Reflect.set(root, Symbol.for('uispace'), { name: 'docs-navigator', controller: controller })
+    Reflect.set(root, Symbol.for('uispace'), { name: 'docs-navigator', controller: controller, agent: {'actions':{'go':'Open a docs page: pass its id.'}} })
     controller.mount(root)
     return () => {
       unsubscribe()

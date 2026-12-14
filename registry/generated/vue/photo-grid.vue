@@ -29,7 +29,7 @@ watch(() => props.coverAlt, (value) => controller.setCoverAlt(value))
 watch(() => props.photos, (value) => controller.setPhotos(value))
 watch(() => props.story, (value) => controller.setStory(value))
 onMounted(() => {
-  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'photo-grid', controller: controller })
+  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'photo-grid', controller: controller, agent: {'actions':[]} })
   controller.mount(root.value!)
 })
 onBeforeUnmount(() => {

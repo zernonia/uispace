@@ -84,7 +84,7 @@ export class SalesLeaderboard {
     effect(() => this.controller.setCurrency(this.currency()))
     afterNextRender(() => {
       const el = host.querySelector<HTMLElement>('[data-slot="sales-leaderboard"]')!
-      Reflect.set(el, Symbol.for('uispace'), { name: 'sales-leaderboard', controller: this.controller })
+      Reflect.set(el, Symbol.for('uispace'), { name: 'sales-leaderboard', controller: this.controller, agent: {'actions':{'pick':'Switch the period: pass its id.'}} })
       this.controller.mount(el)
     })
     inject(DestroyRef).onDestroy(() => {

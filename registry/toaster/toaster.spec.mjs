@@ -9,6 +9,12 @@ export default defineComponent({
   props: [{ name: 'store', type: 'ToastStore', sync: 'setStore', optional: true }],
   events: [],
   slots: [],
+  // What an AI agent may do with it (the agent bridge, @uispace/core/agent).
+  agent: {
+    actions: {
+      dismiss: 'Dismiss a toast: pass its id.',
+    },
+  },
   mount: 'root',
   template: el('section', { 'data-slot': 'toaster', ref: 'root', 'aria-label': 'Notifications', 'aria-live': 'polite', ':data-expanded': "state.expanded ? '' : undefined" }, [
     each('item', 'state.toasts', 'item.id',

@@ -29,7 +29,7 @@
   $effect(() => controller.setYLabel(yLabel))
   $effect(() => controller.setFormat(format))
   onMount(() => {
-    Reflect.set(root, Symbol.for('uispace'), { name: 'scatter-chart', controller: controller })
+    Reflect.set(root, Symbol.for('uispace'), { name: 'scatter-chart', controller: controller, agent: {'actions':{'toggle':'Hide or show one series: pass its id.'}} })
     controller.mount(root)
     return () => {
       unsubscribe()

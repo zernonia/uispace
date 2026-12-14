@@ -22,6 +22,12 @@ export default defineComponent({
     { name: 'periodChange', type: '{ id: string }', option: 'onPeriodChange' },
   ],
   slots: [],
+  // What an AI agent may do with it (the agent bridge, @uispace/core/agent).
+  agent: {
+    actions: {
+      pick: 'Switch the period: pass its id.',
+    },
+  },
   mount: 'root',
   template: section('sales-leaderboard', [
     head(),

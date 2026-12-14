@@ -42,7 +42,7 @@ export class Reasoning {
     effect(() => this.controller.setDuration(this.duration()))
     afterNextRender(() => {
       const el = host.querySelector<HTMLElement>('[data-slot="reasoning"]')!
-      Reflect.set(el, Symbol.for('uispace'), { name: 'reasoning', controller: this.controller })
+      Reflect.set(el, Symbol.for('uispace'), { name: 'reasoning', controller: this.controller, agent: {'actions':{'toggle':'Unfold the thinking, or fold it away.'}} })
       this.controller.mount(el)
     })
     inject(DestroyRef).onDestroy(() => {

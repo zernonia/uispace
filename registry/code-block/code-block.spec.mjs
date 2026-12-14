@@ -12,6 +12,13 @@ export default defineComponent({
   ],
   events: [{ name: 'copied', type: '{ code: string }', option: 'onCopy' }],
   slots: [],
+  // What an AI agent may do with it (the agent bridge, @uispace/core/agent).
+  agent: {
+    actions: {
+      toggleExpand: 'Unfold a long block, or fold it again.',
+      copy: 'Copy the code to the clipboard.',
+    },
+  },
   mount: 'root',
   template: el('figure', { 'data-slot': 'code-block', ref: 'root', ':data-clipped': "state.clipped ? '' : undefined" }, [
     el('figcaption', { 'data-slot': 'code-block-head' }, [

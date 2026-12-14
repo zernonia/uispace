@@ -30,7 +30,7 @@
   $effect(() => controller.setCreated(created))
   $effect(() => controller.setKeyPrefix(keyPrefix))
   onMount(() => {
-    Reflect.set(root, Symbol.for('uispace'), { name: 'api-key', controller: controller })
+    Reflect.set(root, Symbol.for('uispace'), { name: 'api-key', controller: controller, agent: {'actions':{'reveal':'Show or mask the key.','copy':'Copy the key to the clipboard.','rotate':'Replace the API key with a new one. The old key stops being shown.'},'confirm':{'rotate':'Replace the API key with a new one.'}} })
     controller.mount(root)
     return () => {
       unsubscribe()

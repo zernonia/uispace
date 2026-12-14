@@ -41,7 +41,7 @@ export function AiResearch(props: AiResearchProps) {
   createEffect(() => props.placeholder, (value) => controller.setPlaceholder(value))
   createEffect(() => props.models, (value) => controller.setModels(value))
   onSettled(() => {
-    Reflect.set(root, Symbol.for('uispace'), { name: 'ai-research', controller: controller })
+    Reflect.set(root, Symbol.for('uispace'), { name: 'ai-research', controller: controller, agent: {'actions':{'ask':'Ask a research question: pass the text. The reasoning streams, then the answer and its sources.'}} })
     controller.mount(root)
     return () => {
       unsubscribe()

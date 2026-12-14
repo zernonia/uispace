@@ -66,7 +66,7 @@ export class TestimonialsCarousel {
     effect(() => this.controller.setInterval(this.interval()))
     afterNextRender(() => {
       const el = host.querySelector<HTMLElement>('[data-slot="testimonials-carousel"]')!
-      Reflect.set(el, Symbol.for('uispace'), { name: 'testimonials-carousel', controller: this.controller })
+      Reflect.set(el, Symbol.for('uispace'), { name: 'testimonials-carousel', controller: this.controller, agent: {'actions':{'next':'Show the next quote.','prev':'Show the quote before.','show':'Show one quote by its index.'}} })
       this.controller.mount(el)
     })
     inject(DestroyRef).onDestroy(() => {

@@ -17,6 +17,12 @@ export default defineComponent({
   ],
   events: [{ name: 'read', type: 'Record<string, never>', option: 'onRead' }],
   slots: [],
+  // What an AI agent may do with it (the agent bridge, @uispace/core/agent).
+  agent: {
+    actions: {
+      read: 'Open the full story.',
+    },
+  },
   mount: 'root',
   template: el('section', { 'data-slot': 'case-study', 'data-block': '', ref: 'root', ':data-visible': "state.visible ? '' : undefined", '--hue': 'state.hue' }, [
     el('div', { 'data-slot': 'case-study-card' }, [

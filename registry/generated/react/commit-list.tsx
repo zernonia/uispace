@@ -22,7 +22,7 @@ export function CommitList(props: CommitListProps) {
   useEffect(() => controller.setCommits(props.commits), [controller, props.commits])
   useEffect(() => controller.setBranch(props.branch), [controller, props.branch])
   useEffect(() => {
-    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'commit-list', controller: controller })
+    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'commit-list', controller: controller, agent: {'actions':{'toggle':'Unfold or fold a commit’s body: pass its id.','copy':'Copy a commit’s hash: pass the hash.'}} })
     controller.mount(root.current!)
     return () => controller.destroy()
   }, [controller])

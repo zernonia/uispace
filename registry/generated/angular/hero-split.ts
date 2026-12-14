@@ -62,7 +62,7 @@ export class HeroSplit {
     effect(() => this.controller.setCta(this.cta()))
     afterNextRender(() => {
       const el = host.querySelector<HTMLElement>('[data-slot="hero-split"]')!
-      Reflect.set(el, Symbol.for('uispace'), { name: 'hero-split', controller: this.controller })
+      Reflect.set(el, Symbol.for('uispace'), { name: 'hero-split', controller: this.controller, agent: {'actions':{'act':'Follow the call to action.'}} })
       this.controller.mount(el)
     })
     inject(DestroyRef).onDestroy(() => {

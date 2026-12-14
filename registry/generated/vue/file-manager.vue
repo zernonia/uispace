@@ -25,7 +25,7 @@ watch(() => props.heading, (value) => controller.setHeading(value))
 watch(() => props.subheading, (value) => controller.setSubheading(value))
 watch(() => props.files, (value) => controller.setFiles(value))
 onMounted(() => {
-  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'file-manager', controller: controller })
+  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'file-manager', controller: controller, agent: {'actions':{'select':'Show a file’s details: pass its id and its path.'}} })
   controller.mount(root.value!)
 })
 onBeforeUnmount(() => {

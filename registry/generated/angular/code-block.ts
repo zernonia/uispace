@@ -53,7 +53,7 @@ export class CodeBlock {
     effect(() => this.controller.setHighlight(this.highlight()))
     afterNextRender(() => {
       const el = host.querySelector<HTMLElement>('[data-slot="code-block"]')!
-      Reflect.set(el, Symbol.for('uispace'), { name: 'code-block', controller: this.controller })
+      Reflect.set(el, Symbol.for('uispace'), { name: 'code-block', controller: this.controller, agent: {'actions':{'toggleExpand':'Unfold a long block, or fold it again.','copy':'Copy the code to the clipboard.'}} })
       this.controller.mount(el)
     })
     inject(DestroyRef).onDestroy(() => {

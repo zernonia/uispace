@@ -24,7 +24,7 @@ export function ContactForm(props: ContactFormProps) {
   useEffect(() => controller.setSubtitle(props.subtitle), [controller, props.subtitle])
   useEffect(() => controller.setDetails(props.details), [controller, props.details])
   useEffect(() => {
-    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'contact-form', controller: controller })
+    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'contact-form', controller: controller, agent: {'actions':{'reset':'Clear the form to send another message.'}} })
     controller.mount(root.current!)
     return () => controller.destroy()
   }, [controller])

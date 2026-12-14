@@ -11,6 +11,8 @@ export default defineComponent({
   ],
   events: [],
   slots: [],
+  // What an AI agent may do with it (the agent bridge, @uispace/core/agent).
+  agent: { actions: [] },
   mount: 'root',
   template: el('section', { 'data-slot': 'uptime-bars', ref: 'root', ':data-visible': "state.visible ? '' : undefined" }, [
     el('header', { 'data-slot': 'uptime-bars-head', ':data-ok': "state.ok ? '' : undefined" }, [el('span', { 'aria-hidden': 'true' }), el('b', {}, [text('state.all')])]),

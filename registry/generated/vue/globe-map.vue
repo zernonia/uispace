@@ -34,7 +34,7 @@ watch(() => props.format, (value) => controller.setFormat(value))
 watch(() => props.selected, (value) => controller.setSelected(value))
 watch(() => props.list, (value) => controller.setList(value))
 onMounted(() => {
-  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'globe-map', controller: controller })
+  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'globe-map', controller: controller, agent: {'actions':{'focus':'Turn the globe to face a place and select it: pass its id.'}} })
   controller.mount(root.value!)
 })
 onBeforeUnmount(() => {

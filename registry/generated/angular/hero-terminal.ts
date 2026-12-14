@@ -76,7 +76,7 @@ export class HeroTerminal {
     effect(() => this.controller.setPrimary(this.primary()))
     afterNextRender(() => {
       const el = host.querySelector<HTMLElement>('[data-slot="hero-terminal"]')!
-      Reflect.set(el, Symbol.for('uispace'), { name: 'hero-terminal', controller: this.controller })
+      Reflect.set(el, Symbol.for('uispace'), { name: 'hero-terminal', controller: this.controller, agent: {'actions':{'copy':'Copy the install command.','start':'Follow the Get started button.'}} })
       this.controller.mount(el)
     })
     inject(DestroyRef).onDestroy(() => {

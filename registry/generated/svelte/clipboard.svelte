@@ -19,7 +19,7 @@
 
   $effect(() => controller.setValue(value))
   onMount(() => {
-    Reflect.set(root, Symbol.for('uispace'), { name: 'clipboard', controller: controller })
+    Reflect.set(root, Symbol.for('uispace'), { name: 'clipboard', controller: controller, agent: {'actions':{'copy':'Copy the value to the clipboard.'}} })
     controller.mount(root)
     return () => {
       unsubscribe()

@@ -21,6 +21,12 @@ export default defineComponent({
     { name: 'cityChange', type: '{ id: string }', option: 'onCityChange' },
   ],
   slots: [],
+  // What an AI agent may do with it (the agent bridge, @uispace/core/agent).
+  agent: {
+    actions: {
+      city: 'Show a city’s weather: pass its id.',
+    },
+  },
   mount: 'root',
   template: section('weather-board', [
     head(),

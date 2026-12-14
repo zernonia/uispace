@@ -30,7 +30,7 @@ watch(() => props.metrics, (value) => controller.setMetrics(value))
 watch(() => props.metric, (value) => controller.setMetric(value))
 watch(() => props.top, (value) => controller.setTop(value))
 onMounted(() => {
-  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'choropleth-report', controller: controller })
+  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'choropleth-report', controller: controller, agent: {'actions':{'metric':'Switch the metric on the map: pass its id.'}} })
   controller.mount(root.value!)
 })
 onBeforeUnmount(() => {

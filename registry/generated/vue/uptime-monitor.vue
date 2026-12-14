@@ -26,7 +26,7 @@ watch(() => props.subheading, (value) => controller.setSubheading(value))
 watch(() => props.regions, (value) => controller.setRegions(value))
 watch(() => props.selected, (value) => controller.setSelected(value))
 onMounted(() => {
-  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'uptime-monitor', controller: controller })
+  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'uptime-monitor', controller: controller, agent: {'actions':{'select':'Choose a location, in the list and on the map: pass its id.'}} })
   controller.mount(root.value!)
 })
 onBeforeUnmount(() => {

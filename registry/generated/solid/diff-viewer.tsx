@@ -30,7 +30,7 @@ export function DiffViewer(props: DiffViewerProps) {
   createEffect(() => props.mode, (value) => controller.setMode(value))
   createEffect(() => props.context, (value) => controller.setContext(value))
   onSettled(() => {
-    Reflect.set(root, Symbol.for('uispace'), { name: 'diff-viewer', controller: controller })
+    Reflect.set(root, Symbol.for('uispace'), { name: 'diff-viewer', controller: controller, agent: {'actions':{'unfold':'Open a folded run of unchanged lines: pass its index.'}} })
     controller.mount(root)
     return () => {
       unsubscribe()

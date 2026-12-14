@@ -62,7 +62,7 @@ export class DevExplorer {
     effect(() => this.controller.setOpen(this.open()))
     afterNextRender(() => {
       const el = host.querySelector<HTMLElement>('[data-slot="dev-explorer"]')!
-      Reflect.set(el, Symbol.for('uispace'), { name: 'dev-explorer', controller: this.controller })
+      Reflect.set(el, Symbol.for('uispace'), { name: 'dev-explorer', controller: this.controller, agent: {'actions':{'select':'Open a file: pass its id and its path.'}} })
       this.controller.mount(el)
     })
     inject(DestroyRef).onDestroy(() => {

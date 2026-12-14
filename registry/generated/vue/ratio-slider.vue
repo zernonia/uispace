@@ -28,7 +28,7 @@ watch(() => props.step, (value) => controller.setStep(value))
 watch(() => props.disabled, (value) => controller.setDisabled(value))
 watch(() => props.sound, (value) => controller.setSound(value))
 onMounted(() => {
-  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'ratio-slider', controller: controller })
+  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'ratio-slider', controller: controller, agent: {'actions':{'to':'Set the ratio, 0 to 100.'}} })
   controller.mount(root.value!)
 })
 onBeforeUnmount(() => {

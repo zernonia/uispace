@@ -16,6 +16,12 @@ export default defineComponent({
   ],
   events: [],
   slots: [],
+  // What an AI agent may do with it (the agent bridge, @uispace/core/agent).
+  agent: {
+    actions: {
+      toggle: 'Hide or show one series: pass its id.',
+    },
+  },
   mount: 'root',
   template: el('figure', { 'data-slot': 'scatter-chart', ref: 'root' }, [
     legend('scatter-chart'),

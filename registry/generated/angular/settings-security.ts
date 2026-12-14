@@ -66,7 +66,7 @@ export class SettingsSecurity {
     effect(() => this.controller.setAccount(this.account()))
     afterNextRender(() => {
       const el = host.querySelector<HTMLElement>('[data-slot="settings-security"]')!
-      Reflect.set(el, Symbol.for('uispace'), { name: 'settings-security', controller: this.controller })
+      Reflect.set(el, Symbol.for('uispace'), { name: 'settings-security', controller: this.controller, agent: {'actions':{'save':'Save the new password. It must be strong first.'}} })
       this.controller.mount(el)
     })
     inject(DestroyRef).onDestroy(() => {

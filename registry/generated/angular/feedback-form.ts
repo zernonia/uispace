@@ -65,7 +65,7 @@ export class FeedbackForm {
     effect(() => this.controller.setTopics(this.topics()))
     afterNextRender(() => {
       const el = host.querySelector<HTMLElement>('[data-slot="feedback-form"]')!
-      Reflect.set(el, Symbol.for('uispace'), { name: 'feedback-form', controller: this.controller })
+      Reflect.set(el, Symbol.for('uispace'), { name: 'feedback-form', controller: this.controller, agent: {'actions':{'mood':'Choose how it felt by the face’s index, 0 (worst) to 4 (best).','topics':'Set the chosen topics: pass a list of their values.','send':'Send the feedback: pass the note text.','again':'Clear the form to send more feedback.'}} })
       this.controller.mount(el)
     })
     inject(DestroyRef).onDestroy(() => {

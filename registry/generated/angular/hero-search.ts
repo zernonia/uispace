@@ -60,7 +60,7 @@ export class HeroSearch {
     effect(() => this.controller.setButton(this.button()))
     afterNextRender(() => {
       const el = host.querySelector<HTMLElement>('[data-slot="hero-search"]')!
-      Reflect.set(el, Symbol.for('uispace'), { name: 'hero-search', controller: this.controller })
+      Reflect.set(el, Symbol.for('uispace'), { name: 'hero-search', controller: this.controller, agent: {'actions':{'pick':'Search for something: pass the query.'}} })
       this.controller.mount(el)
     })
     inject(DestroyRef).onDestroy(() => {

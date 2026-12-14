@@ -74,7 +74,7 @@ export class CaseStudy {
     effect(() => this.controller.setLink(this.link()))
     afterNextRender(() => {
       const el = host.querySelector<HTMLElement>('[data-slot="case-study"]')!
-      Reflect.set(el, Symbol.for('uispace'), { name: 'case-study', controller: this.controller })
+      Reflect.set(el, Symbol.for('uispace'), { name: 'case-study', controller: this.controller, agent: {'actions':{'read':'Open the full story.'}} })
       this.controller.mount(el)
     })
     inject(DestroyRef).onDestroy(() => {

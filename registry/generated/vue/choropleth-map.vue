@@ -29,7 +29,7 @@ watch(() => props.label, (value) => controller.setLabel(value))
 watch(() => props.format, (value) => controller.setFormat(value))
 watch(() => props.tint, (value) => controller.setTint(value))
 onMounted(() => {
-  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'choropleth-map', controller: controller })
+  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'choropleth-map', controller: controller, agent: {'actions':{'zoom':'Zoom in on a region by its index; -1 zooms back out.','reset':'Zoom back out to the whole map.','highlight':'Show one region’s value by its index; -1 clears it.'}} })
   controller.mount(root.value!)
 })
 onBeforeUnmount(() => {

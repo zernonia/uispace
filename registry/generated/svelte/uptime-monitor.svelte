@@ -31,7 +31,7 @@
   $effect(() => controller.setRegions(regions))
   $effect(() => controller.setSelected(selected))
   onMount(() => {
-    Reflect.set(root, Symbol.for('uispace'), { name: 'uptime-monitor', controller: controller })
+    Reflect.set(root, Symbol.for('uispace'), { name: 'uptime-monitor', controller: controller, agent: {'actions':{'select':'Choose a location, in the list and on the map: pass its id.'}} })
     controller.mount(root)
     return () => {
       unsubscribe()

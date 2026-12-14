@@ -28,7 +28,7 @@ watch(() => props.src, (value) => controller.setSrc(value))
 watch(() => props.episodes, (value) => controller.setEpisodes(value))
 watch(() => props.current, (value) => controller.setCurrent(value))
 onMounted(() => {
-  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'podcast-player', controller: controller })
+  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'podcast-player', controller: controller, agent: {'actions':{'pick':'Play another episode: pass its id.'}} })
   controller.mount(root.value!)
 })
 onBeforeUnmount(() => {

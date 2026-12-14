@@ -23,7 +23,7 @@ export function PillTabs(props: PillTabsProps) {
   createEffect(() => props.items, (value) => controller.setItems(value))
   createEffect(() => props.value, (value) => controller.setValue(value))
   onSettled(() => {
-    Reflect.set(root, Symbol.for('uispace'), { name: 'pill-tabs', controller: controller })
+    Reflect.set(root, Symbol.for('uispace'), { name: 'pill-tabs', controller: controller, agent: {'actions':{'select':'Switch to a tab: pass its id.'}} })
     controller.mount(root)
     return () => {
       unsubscribe()

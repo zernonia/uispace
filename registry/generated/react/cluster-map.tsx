@@ -34,7 +34,7 @@ export function ClusterMap(props: ClusterMapProps) {
   useEffect(() => controller.setFormat(props.format), [controller, props.format])
   useEffect(() => controller.setMapStyle(props.mapStyle), [controller, props.mapStyle])
   useEffect(() => {
-    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'cluster-map', controller: controller })
+    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'cluster-map', controller: controller, agent: {'actions':{'select':'Open one place: pass its id.','zoomIn':'Zoom in.','zoomOut':'Zoom out.','fitAll':'Fit every place in view.'}} })
     controller.mount(root.current!)
     return () => controller.destroy()
   }, [controller])

@@ -67,7 +67,7 @@ export class SupportChat {
     effect(() => this.controller.setAnswers(this.answers()))
     afterNextRender(() => {
       const el = host.querySelector<HTMLElement>('[data-slot="support-chat"]')!
-      Reflect.set(el, Symbol.for('uispace'), { name: 'support-chat', controller: this.controller })
+      Reflect.set(el, Symbol.for('uispace'), { name: 'support-chat', controller: this.controller, agent: {'actions':{'send':'Send a message to support: pass the text.'}} })
       this.controller.mount(el)
     })
     inject(DestroyRef).onDestroy(() => {

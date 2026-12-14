@@ -12,6 +12,12 @@ export default defineComponent({
   ],
   events: [{ name: 'upgrade', type: 'Record<string, never>', option: 'onUpgrade' }],
   slots: [],
+  // What an AI agent may do with it (the agent bridge, @uispace/core/agent).
+  agent: {
+    actions: {
+      upgrade: 'Follow the Upgrade button.',
+    },
+  },
   mount: 'root',
   template: el('section', { 'data-slot': 'usage-meter', ref: 'root', ':data-visible': "state.visible ? '' : undefined" }, [
     el('header', { 'data-slot': 'usage-meter-head' }, [el('div', {}, [el('h3', {}, [text('state.plan')]), when('state.resets', el('small', {}, [text('state.resets')]))]), when('state.warn', el('button', { type: 'button', 'data-slot': 'button', 'data-variant': 'solid', 'data-size': 'sm', '@click': 'controller.upgrade()' }, ['Upgrade']))]),

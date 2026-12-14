@@ -13,6 +13,13 @@ export default defineComponent({
   ],
   events: [{ name: 'open', type: '{ id: string }', option: 'onOpen' }],
   slots: [],
+  // What an AI agent may do with it (the agent bridge, @uispace/core/agent).
+  agent: {
+    actions: {
+      tab: 'Switch the kind of resource: pass the tab id.',
+      open: 'Open a resource: pass its id.',
+    },
+  },
   mount: 'root',
   template: el('section', { 'data-slot': 'resource-library', 'data-block': '', ref: 'root', ':data-visible': "state.visible ? '' : undefined" }, [
     el('header', { 'data-slot': 'block-head' }, [el('h2', {}, [text('state.heading')]), el('p', {}, [text('state.subheading')])]),

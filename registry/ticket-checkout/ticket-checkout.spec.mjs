@@ -23,6 +23,14 @@ export default defineComponent({
     { name: 'pay', type: '{ name: string; total: number }', option: 'onPay' },
   ],
   slots: [],
+  // What an AI agent may do with it (the agent bridge, @uispace/core/agent).
+  agent: {
+    actions: {
+      pay: 'Pay for the ticket with the card details in the form.',
+    },
+    // A person approves these first.
+    confirm: { pay: 'Pay for the ticket with the card details in the form.' },
+  },
   mount: 'root',
   template: section('ticket-checkout', [
     head(),

@@ -29,7 +29,7 @@ export function NotificationCenter(props: NotificationCenterProps) {
   useEffect(() => controller.setItems(props.items), [controller, props.items])
   useEffect(() => controller.setGroups(props.groups), [controller, props.groups])
   useEffect(() => {
-    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'notification-center', controller: controller })
+    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'notification-center', controller: controller, agent: {'actions':{'tab':'Switch between all and unread: pass the tab id.','open':'Open a notification, which marks it read: pass its id.','dismiss':'Remove a notification: pass its id.'}} })
     controller.mount(root.current!)
     return () => controller.destroy()
   }, [controller])

@@ -32,7 +32,7 @@ export function FeaturesList(props: FeaturesListProps) {
   createEffect(() => props.items, (value) => controller.setItems(value))
   createEffect(() => props.button, (value) => controller.setButton(value))
   onSettled(() => {
-    Reflect.set(root, Symbol.for('uispace'), { name: 'features-list', controller: controller })
+    Reflect.set(root, Symbol.for('uispace'), { name: 'features-list', controller: controller, agent: {'actions':{'open':'Open one feature’s detail: pass its id.','action':'Follow the section’s button.'}} })
     controller.mount(root)
     return () => {
       unsubscribe()

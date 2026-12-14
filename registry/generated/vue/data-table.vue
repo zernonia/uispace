@@ -19,7 +19,7 @@ const root = useTemplateRef<HTMLElement>('root')
 watch(() => props.columns, (value) => controller.setColumns(value))
 watch(() => props.rows, (value) => controller.setRows(value))
 onMounted(() => {
-  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'data-table', controller: controller })
+  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'data-table', controller: controller, agent: {'actions':{'sort':'Sort by a column: pass its key. Again reverses, a third time clears.'}} })
   controller.mount(root.value!)
 })
 onBeforeUnmount(() => {

@@ -11,6 +11,12 @@ export default defineComponent({
   ],
   events: [],
   slots: [],
+  // What an AI agent may do with it (the agent bridge, @uispace/core/agent).
+  agent: {
+    actions: {
+      expand: 'Show the folded middle of the trail.',
+    },
+  },
   mount: 'root',
   template: el('nav', { 'aria-label': 'Breadcrumb', 'data-slot': 'breadcrumb-nav', ref: 'root' }, [
     el('ol', { 'data-slot': 'breadcrumb' }, [

@@ -16,6 +16,12 @@ export default defineComponent({
   ],
   events: [{ name: 'tear', type: '{ code: string }', option: 'onTear' }],
   slots: [],
+  // What an AI agent may do with it (the agent bridge, @uispace/core/agent).
+  agent: {
+    actions: {
+      tear: 'Tear the stub off the ticket.',
+    },
+  },
   mount: 'root',
   template: el('div', { 'data-slot': 'event-ticket', ref: 'root', ':data-torn': "state.torn ? '' : undefined", '--hue': 'state.hue' }, [
     el('div', { 'data-slot': 'event-ticket-card' }, [

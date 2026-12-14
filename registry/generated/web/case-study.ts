@@ -186,7 +186,7 @@ export class CaseStudyElement extends HTMLElement {
     update()
     this.replaceChildren(n0)
     this.#unsubscribe = controller.subscribe(update)
-    Reflect.set(root, Symbol.for('uispace'), { name: 'case-study', controller: controller })
+    Reflect.set(root, Symbol.for('uispace'), { name: 'case-study', controller: controller, agent: {'actions':{'read':'Open the full story.'}} })
     controller.mount(root)
   }
 

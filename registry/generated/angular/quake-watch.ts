@@ -71,7 +71,7 @@ export class QuakeWatch {
     effect(() => this.controller.setMinimum(this.minimum()))
     afterNextRender(() => {
       const el = host.querySelector<HTMLElement>('[data-slot="quake-watch"]')!
-      Reflect.set(el, Symbol.for('uispace'), { name: 'quake-watch', controller: this.controller })
+      Reflect.set(el, Symbol.for('uispace'), { name: 'quake-watch', controller: this.controller, agent: {'actions':{'filter':'Keep earthquakes of at least a magnitude: pass it in a list, like [\'5\'].'}} })
       this.controller.mount(el)
     })
     inject(DestroyRef).onDestroy(() => {

@@ -26,7 +26,7 @@ watch(() => props.subheading, (value) => controller.setSubheading(value))
 watch(() => props.days, (value) => controller.setDays(value))
 watch(() => props.day, (value) => controller.setDay(value))
 onMounted(() => {
-  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'activity-rings', controller: controller })
+  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'activity-rings', controller: controller, agent: {'actions':{'pick':'Look at one day: pass its id from state.'}} })
   controller.mount(root.value!)
 })
 onBeforeUnmount(() => {

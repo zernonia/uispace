@@ -31,7 +31,7 @@ export function HabitTracker(props: HabitTrackerProps) {
   createEffect(() => props.habits, (value) => controller.setHabits(value))
   createEffect(() => props.days, (value) => controller.setDays(value))
   onSettled(() => {
-    Reflect.set(root, Symbol.for('uispace'), { name: 'habit-tracker', controller: controller })
+    Reflect.set(root, Symbol.for('uispace'), { name: 'habit-tracker', controller: controller, agent: {'actions':{'toggle':'Tick or untick a habit on a day: pass \'habitId:dayIndex\', like \'read:2\' (days count from 0).'}} })
     controller.mount(root)
     return () => {
       unsubscribe()

@@ -26,7 +26,7 @@ export function CtaBanner(props: CtaBannerProps) {
   useEffect(() => controller.setPrimary(props.primary), [controller, props.primary])
   useEffect(() => controller.setSecondary(props.secondary), [controller, props.secondary])
   useEffect(() => {
-    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'cta-banner', controller: controller })
+    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'cta-banner', controller: controller, agent: {'actions':{'act':'Follow a button: pass \'primary\' or \'secondary\'.'}} })
     controller.mount(root.current!)
     return () => controller.destroy()
   }, [controller])

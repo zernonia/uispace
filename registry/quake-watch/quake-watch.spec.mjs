@@ -22,6 +22,12 @@ export default defineComponent({
   ],
   events: [{ name: 'filter', type: '{ minimum: number }', option: 'onFilter' }],
   slots: [],
+  // What an AI agent may do with it (the agent bridge, @uispace/core/agent).
+  agent: {
+    actions: {
+      filter: 'Keep earthquakes of at least a magnitude: pass it in a list, like ["5"].',
+    },
+  },
   mount: 'root',
   template: section('quake-watch', [
     head(),

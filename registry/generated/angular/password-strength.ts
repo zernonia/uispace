@@ -51,7 +51,7 @@ export class PasswordStrength {
     effect(() => this.controller.setMinLength(this.minLength()))
     afterNextRender(() => {
       const el = host.querySelector<HTMLElement>('[data-slot="password-strength"]')!
-      Reflect.set(el, Symbol.for('uispace'), { name: 'password-strength', controller: this.controller })
+      Reflect.set(el, Symbol.for('uispace'), { name: 'password-strength', controller: this.controller, agent: {'actions':{'reveal':'Show or hide the password.'}} })
       this.controller.mount(el)
     })
     inject(DestroyRef).onDestroy(() => {

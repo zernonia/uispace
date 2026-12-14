@@ -26,7 +26,7 @@ export function ContactForm(props: ContactFormProps) {
   createEffect(() => props.subtitle, (value) => controller.setSubtitle(value))
   createEffect(() => props.details, (value) => controller.setDetails(value))
   onSettled(() => {
-    Reflect.set(root, Symbol.for('uispace'), { name: 'contact-form', controller: controller })
+    Reflect.set(root, Symbol.for('uispace'), { name: 'contact-form', controller: controller, agent: {'actions':{'reset':'Clear the form to send another message.'}} })
     controller.mount(root)
     return () => {
       unsubscribe()

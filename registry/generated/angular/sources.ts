@@ -52,7 +52,7 @@ export class Sources {
     effect(() => this.controller.setOpen(this.open()))
     afterNextRender(() => {
       const el = host.querySelector<HTMLElement>('[data-slot="sources"]')!
-      Reflect.set(el, Symbol.for('uispace'), { name: 'sources', controller: this.controller })
+      Reflect.set(el, Symbol.for('uispace'), { name: 'sources', controller: this.controller, agent: {'actions':{'toggle':'Unfold the list of sources, or fold it away.'}} })
       this.controller.mount(el)
     })
     inject(DestroyRef).onDestroy(() => {

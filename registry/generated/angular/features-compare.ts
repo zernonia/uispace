@@ -69,7 +69,7 @@ export class FeaturesCompare {
     effect(() => this.controller.setRows(this.rows()))
     afterNextRender(() => {
       const el = host.querySelector<HTMLElement>('[data-slot="features-compare"]')!
-      Reflect.set(el, Symbol.for('uispace'), { name: 'features-compare', controller: this.controller })
+      Reflect.set(el, Symbol.for('uispace'), { name: 'features-compare', controller: this.controller, agent: {'actions':{'toggle':'Show only the rows that differ, or every row again.'}} })
       this.controller.mount(el)
     })
     inject(DestroyRef).onDestroy(() => {

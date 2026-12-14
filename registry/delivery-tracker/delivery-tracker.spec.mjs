@@ -22,6 +22,13 @@ export default defineComponent({
   ],
   events: [{ name: 'delivered', type: '{ id: string }', option: 'onDelivered' }],
   slots: [],
+  // What an AI agent may do with it (the agent bridge, @uispace/core/agent).
+  agent: {
+    actions: {
+      arrive: 'Mark the order delivered.',
+      reset: 'Start the trip again from the beginning.',
+    },
+  },
   mount: 'root',
   template: section('delivery-tracker', [
     head(),

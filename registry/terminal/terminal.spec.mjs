@@ -11,6 +11,12 @@ export default defineComponent({
   ],
   events: [],
   slots: [],
+  // What an AI agent may do with it (the agent bridge, @uispace/core/agent).
+  agent: {
+    actions: {
+      replay: 'Play the terminal session again from the start.',
+    },
+  },
   mount: 'root',
   template: el('div', { 'data-slot': 'terminal', ref: 'root', ':data-done': "state.done ? '' : undefined" }, [
     el('div', { 'data-slot': 'terminal-bar' }, [

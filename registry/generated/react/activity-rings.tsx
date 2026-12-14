@@ -29,7 +29,7 @@ export function ActivityRings(props: ActivityRingsProps) {
   useEffect(() => controller.setDays(props.days), [controller, props.days])
   useEffect(() => controller.setDay(props.day), [controller, props.day])
   useEffect(() => {
-    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'activity-rings', controller: controller })
+    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'activity-rings', controller: controller, agent: {'actions':{'pick':'Look at one day: pass its id from state.'}} })
     controller.mount(root.current!)
     return () => controller.destroy()
   }, [controller])

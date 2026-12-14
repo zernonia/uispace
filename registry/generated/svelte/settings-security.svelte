@@ -34,7 +34,7 @@
   $effect(() => controller.setIssuer(issuer))
   $effect(() => controller.setAccount(account))
   onMount(() => {
-    Reflect.set(root, Symbol.for('uispace'), { name: 'settings-security', controller: controller })
+    Reflect.set(root, Symbol.for('uispace'), { name: 'settings-security', controller: controller, agent: {'actions':{'save':'Save the new password. It must be strong first.'}} })
     controller.mount(root)
     return () => {
       unsubscribe()

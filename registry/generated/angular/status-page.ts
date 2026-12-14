@@ -94,7 +94,7 @@ export class StatusPage {
     effect(() => this.controller.setIncidents(this.incidents()))
     afterNextRender(() => {
       const el = host.querySelector<HTMLElement>('[data-slot="status-page"]')!
-      Reflect.set(el, Symbol.for('uispace'), { name: 'status-page', controller: this.controller })
+      Reflect.set(el, Symbol.for('uispace'), { name: 'status-page', controller: this.controller, agent: {'actions':{'toggle':'Unfold or fold an incident’s earlier updates: pass its id.','follow':'Subscribe to status updates.'}} })
       this.controller.mount(el)
     })
     inject(DestroyRef).onDestroy(() => {

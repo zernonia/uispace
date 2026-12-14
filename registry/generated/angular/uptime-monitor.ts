@@ -77,7 +77,7 @@ export class UptimeMonitor {
     effect(() => this.controller.setSelected(this.selected()))
     afterNextRender(() => {
       const el = host.querySelector<HTMLElement>('[data-slot="uptime-monitor"]')!
-      Reflect.set(el, Symbol.for('uispace'), { name: 'uptime-monitor', controller: this.controller })
+      Reflect.set(el, Symbol.for('uispace'), { name: 'uptime-monitor', controller: this.controller, agent: {'actions':{'select':'Choose a location, in the list and on the map: pass its id.'}} })
       this.controller.mount(el)
     })
     inject(DestroyRef).onDestroy(() => {

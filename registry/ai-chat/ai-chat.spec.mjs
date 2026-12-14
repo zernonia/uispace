@@ -20,6 +20,12 @@ export default defineComponent({
     { name: 'send', type: '{ text: string }', option: 'onSend' },
   ],
   slots: [],
+  // What an AI agent may do with it (the agent bridge, @uispace/core/agent).
+  agent: {
+    actions: {
+      send: 'Send a message to the assistant: pass the text.',
+    },
+  },
   mount: 'root',
   template: section('ai-chat', [
     head(),

@@ -36,7 +36,7 @@ export function LoginCard(props: LoginCardProps) {
   createEffect(() => props.error, (value) => controller.setError(value))
   createEffect(() => props.loading, (value) => controller.setLoading(value))
   onSettled(() => {
-    Reflect.set(root, Symbol.for('uispace'), { name: 'login-card', controller: controller })
+    Reflect.set(root, Symbol.for('uispace'), { name: 'login-card', controller: controller, agent: {'actions':{'toggleReveal':'Show or hide the password.','link':'Follow a link: pass \'forgot\' or \'signup\'.','provider':'Sign in with another provider: pass its id.'}} })
     controller.mount(root)
     return () => {
       unsubscribe()

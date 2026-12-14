@@ -34,7 +34,7 @@ export function HeroTerminal(props: HeroTerminalProps) {
   createEffect(() => props.command, (value) => controller.setCommand(value))
   createEffect(() => props.primary, (value) => controller.setPrimary(value))
   onSettled(() => {
-    Reflect.set(root, Symbol.for('uispace'), { name: 'hero-terminal', controller: controller })
+    Reflect.set(root, Symbol.for('uispace'), { name: 'hero-terminal', controller: controller, agent: {'actions':{'copy':'Copy the install command.','start':'Follow the Get started button.'}} })
     controller.mount(root)
     return () => {
       unsubscribe()

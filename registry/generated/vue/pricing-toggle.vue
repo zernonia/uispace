@@ -26,7 +26,7 @@ watch(() => props.plans, (value) => controller.setPlans(value))
 watch(() => props.yearly, (value) => controller.setYearly(value))
 watch(() => props.currency, (value) => controller.setCurrency(value))
 onMounted(() => {
-  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'pricing-toggle', controller: controller })
+  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'pricing-toggle', controller: controller, agent: {'actions':{'toggle':'Switch between monthly and yearly: pass true for yearly, false for monthly, nothing to switch.','choose':'Choose a plan: pass its id.'}} })
   controller.mount(root.value!)
 })
 onBeforeUnmount(() => {

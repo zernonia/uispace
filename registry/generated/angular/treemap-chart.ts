@@ -61,7 +61,7 @@ export class TreemapChart {
     effect(() => this.controller.setFormat(this.format()))
     afterNextRender(() => {
       const el = host.querySelector<HTMLElement>('[data-slot="treemap-chart"]')!
-      Reflect.set(el, Symbol.for('uispace'), { name: 'treemap-chart', controller: this.controller })
+      Reflect.set(el, Symbol.for('uispace'), { name: 'treemap-chart', controller: this.controller, agent: {'actions':{'open':'Open a tile that has children by its index.','up':'Go back up to a depth; 0 is the root.','highlight':'Light one tile by its index; -1 clears it.'}} })
       this.controller.mount(el)
     })
     inject(DestroyRef).onDestroy(() => {

@@ -31,7 +31,7 @@
   $effect(() => controller.setGroups(groups))
   $effect(() => controller.setPlatform(platform))
   onMount(() => {
-    Reflect.set(root, Symbol.for('uispace'), { name: 'shortcuts-panel', controller: controller })
+    Reflect.set(root, Symbol.for('uispace'), { name: 'shortcuts-panel', controller: controller, agent: {'actions':{'platform':'Show the keys for a platform: pass [\'mac\'] or [\'windows\'].'}} })
     controller.mount(root)
     return () => {
       unsubscribe()

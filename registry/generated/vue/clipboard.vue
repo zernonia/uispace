@@ -17,7 +17,7 @@ const root = useTemplateRef<HTMLElement>('root')
 
 watch(() => props.value, (value) => controller.setValue(value))
 onMounted(() => {
-  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'clipboard', controller: controller })
+  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'clipboard', controller: controller, agent: {'actions':{'copy':'Copy the value to the clipboard.'}} })
   controller.mount(root.value!)
 })
 onBeforeUnmount(() => {

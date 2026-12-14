@@ -67,7 +67,7 @@ export class ApiExplorer {
     effect(() => this.controller.setBase(this.base()))
     afterNextRender(() => {
       const el = host.querySelector<HTMLElement>('[data-slot="api-explorer"]')!
-      Reflect.set(el, Symbol.for('uispace'), { name: 'api-explorer', controller: this.controller })
+      Reflect.set(el, Symbol.for('uispace'), { name: 'api-explorer', controller: this.controller, agent: {'actions':{'pick':'Choose an endpoint: pass its id.','send':'Send the request for the chosen endpoint and show the response.'}} })
       this.controller.mount(el)
     })
     inject(DestroyRef).onDestroy(() => {

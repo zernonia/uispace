@@ -17,6 +17,12 @@ export default defineComponent({
   ],
   events: [{ name: 'action', type: '{ live: boolean }', option: 'onAction' }],
   slots: [],
+  // What an AI agent may do with it (the agent bridge, @uispace/core/agent).
+  agent: {
+    actions: {
+      act: 'Follow the button.',
+    },
+  },
   mount: 'root',
   template: el('section', { 'data-slot': 'cta-countdown', 'data-block': '', ref: 'root', ':data-done': "state.done ? '' : undefined" }, [
     el('div', { 'data-slot': 'cta-countdown-panel' }, [

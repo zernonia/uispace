@@ -8,6 +8,13 @@ export default defineComponent({
   props: [{ name: 'items', type: 'RadialItem[]', sync: 'setItems' }],
   events: [{ name: 'select', type: '{ item: RadialItem }', option: 'onSelect' }],
   slots: [],
+  // What an AI agent may do with it (the agent bridge, @uispace/core/agent).
+  agent: {
+    actions: {
+      toggle: 'Fan the actions out, or fold them back.',
+      select: 'Choose an action: pass its id.',
+    },
+  },
   mount: 'root',
   template: el('div', { 'data-slot': 'radial-menu', ref: 'root', ':data-open': "state.open ? '' : undefined" }, [
     each('item', 'state.items', 'item.id',

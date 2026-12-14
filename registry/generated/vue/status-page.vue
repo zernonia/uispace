@@ -21,7 +21,7 @@ watch(() => props.brand, (value) => controller.setBrand(value))
 watch(() => props.components, (value) => controller.setComponents(value))
 watch(() => props.incidents, (value) => controller.setIncidents(value))
 onMounted(() => {
-  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'status-page', controller: controller })
+  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'status-page', controller: controller, agent: {'actions':{'toggle':'Unfold or fold an incident’s earlier updates: pass its id.','follow':'Subscribe to status updates.'}} })
   controller.mount(root.value!)
 })
 onBeforeUnmount(() => {

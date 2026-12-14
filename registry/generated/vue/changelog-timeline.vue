@@ -21,7 +21,7 @@ watch(() => props.subtitle, (value) => controller.setSubtitle(value))
 watch(() => props.items, (value) => controller.setItems(value))
 watch(() => props.limit, (value) => controller.setLimit(value))
 onMounted(() => {
-  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'changelog-timeline', controller: controller })
+  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'changelog-timeline', controller: controller, agent: {'actions':{'more':'Load older releases.'}} })
   controller.mount(root.value!)
 })
 onBeforeUnmount(() => {

@@ -60,7 +60,7 @@ export class DataTable {
     effect(() => this.controller.setRows(this.rows()))
     afterNextRender(() => {
       const el = host.querySelector<HTMLElement>('[data-slot="data-table"]')!
-      Reflect.set(el, Symbol.for('uispace'), { name: 'data-table', controller: this.controller })
+      Reflect.set(el, Symbol.for('uispace'), { name: 'data-table', controller: this.controller, agent: {'actions':{'sort':'Sort by a column: pass its key. Again reverses, a third time clears.'}} })
       this.controller.mount(el)
     })
     inject(DestroyRef).onDestroy(() => {

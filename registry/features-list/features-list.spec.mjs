@@ -15,6 +15,13 @@ export default defineComponent({
   ],
   events: [{ name: 'action', type: 'Record<string, never>', option: 'onAction' }],
   slots: [],
+  // What an AI agent may do with it (the agent bridge, @uispace/core/agent).
+  agent: {
+    actions: {
+      open: 'Open one feature’s detail: pass its id.',
+      action: 'Follow the section’s button.',
+    },
+  },
   mount: 'root',
   template: el('section', { 'data-slot': 'features-list', 'data-block': '', ref: 'root', ':data-visible': "state.visible ? '' : undefined" }, [
     el('div', { 'data-slot': 'features-list-copy' }, [

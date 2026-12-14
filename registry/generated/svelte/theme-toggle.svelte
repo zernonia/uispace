@@ -19,7 +19,7 @@
 
   $effect(() => controller.setDark(dark))
   onMount(() => {
-    Reflect.set(root, Symbol.for('uispace'), { name: 'theme-toggle', controller: controller })
+    Reflect.set(root, Symbol.for('uispace'), { name: 'theme-toggle', controller: controller, agent: {'actions':{'toggle':'Switch between light and dark.'}} })
     controller.mount(root)
     return () => {
       unsubscribe()

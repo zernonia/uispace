@@ -30,7 +30,7 @@ export function FeaturesCompare(props: FeaturesCompareProps) {
   createEffect(() => props.them, (value) => controller.setThem(value))
   createEffect(() => props.rows, (value) => controller.setRows(value))
   onSettled(() => {
-    Reflect.set(root, Symbol.for('uispace'), { name: 'features-compare', controller: controller })
+    Reflect.set(root, Symbol.for('uispace'), { name: 'features-compare', controller: controller, agent: {'actions':{'toggle':'Show only the rows that differ, or every row again.'}} })
     controller.mount(root)
     return () => {
       unsubscribe()

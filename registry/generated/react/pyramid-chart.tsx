@@ -21,7 +21,7 @@ export function PyramidChart(props: PyramidChartProps) {
   useEffect(() => controller.setRight(props.right), [controller, props.right])
   useEffect(() => controller.setFormat(props.format), [controller, props.format])
   useEffect(() => {
-    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'pyramid-chart', controller: controller })
+    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'pyramid-chart', controller: controller, agent: {'actions':{'toggle':'Hide or show one side: pass \'left\' or \'right\'. One always stays.'}} })
     controller.mount(root.current!)
     return () => controller.destroy()
   }, [controller])

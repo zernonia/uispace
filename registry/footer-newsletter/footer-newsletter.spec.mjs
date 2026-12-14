@@ -17,6 +17,13 @@ export default defineComponent({
     { name: 'navigate', type: '{ label: string }', option: 'onNavigate' },
   ],
   slots: [],
+  // What an AI agent may do with it (the agent bridge, @uispace/core/agent).
+  agent: {
+    actions: {
+      navigate: 'Follow a footer link: pass its label.',
+      top: 'Scroll back to the top of the page.',
+    },
+  },
   mount: 'root',
   template: el('footer', { 'data-slot': 'footer-newsletter', 'data-block': '', ref: 'root', ':data-visible': "state.visible ? '' : undefined" }, [
     el('div', { 'data-slot': 'footer-newsletter-signup' }, [

@@ -34,7 +34,7 @@
   $effect(() => controller.setSecondary(secondary))
   $effect(() => controller.setInterval(interval))
   onMount(() => {
-    Reflect.set(root, Symbol.for('uispace'), { name: 'hero-rotating', controller: controller })
+    Reflect.set(root, Symbol.for('uispace'), { name: 'hero-rotating', controller: controller, agent: {'actions':{'act':'Follow a button: pass \'primary\' or \'secondary\'.'}} })
     controller.mount(root)
     return () => {
       unsubscribe()

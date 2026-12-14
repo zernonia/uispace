@@ -8,6 +8,12 @@ export default defineComponent({
   props: [{ name: 'items', type: 'PinItem[]', sync: 'setItems' }],
   events: [{ name: 'pinChange', type: '{ item: PinItem; pinned: boolean }', option: 'onPinChange' }],
   slots: [],
+  // What an AI agent may do with it (the agent bridge, @uispace/core/agent).
+  agent: {
+    actions: {
+      toggle: 'Pin or unpin an item: pass its id.',
+    },
+  },
   mount: 'root',
   template: el('div', { 'data-slot': 'pin-list', ref: 'root' }, [
     when('state.pinned.length', el('p', { 'data-slot': 'pin-list-heading' }, ['Pinned'])),

@@ -77,7 +77,7 @@ export class CollabDoc {
     effect(() => this.controller.setBody(this.body()))
     afterNextRender(() => {
       const el = host.querySelector<HTMLElement>('[data-slot="collab-doc"]')!
-      Reflect.set(el, Symbol.for('uispace'), { name: 'collab-doc', controller: this.controller })
+      Reflect.set(el, Symbol.for('uispace'), { name: 'collab-doc', controller: this.controller, agent: {'actions':{'rename':'Rename the document: pass the new title.'}} })
       this.controller.mount(el)
     })
     inject(DestroyRef).onDestroy(() => {

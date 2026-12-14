@@ -28,7 +28,7 @@ export function KanbanBoard(props: KanbanBoardProps) {
   useEffect(() => controller.setColumns(props.columns), [controller, props.columns])
   useEffect(() => controller.setPeople(props.people), [controller, props.people])
   useEffect(() => {
-    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'kanban-board', controller: controller })
+    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'kanban-board', controller: controller, agent: {'actions':{'move':'Move a card: pass the card id, the column it is in and the column it goes to.'}} })
     controller.mount(root.current!)
     return () => controller.destroy()
   }, [controller])

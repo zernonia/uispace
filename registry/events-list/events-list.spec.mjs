@@ -13,6 +13,13 @@ export default defineComponent({
   ],
   events: [{ name: 'rsvp', type: '{ id: string; going: boolean }', option: 'onRsvp' }],
   slots: [],
+  // What an AI agent may do with it (the agent bridge, @uispace/core/agent).
+  agent: {
+    actions: {
+      filter: 'Show "all", "online" or "person" (in person) events.',
+      rsvp: 'RSVP to an event, or take it back: pass the event id.',
+    },
+  },
   mount: 'root',
   template: el('section', { 'data-slot': 'events-list', 'data-block': '', ref: 'root', ':data-visible': "state.visible ? '' : undefined" }, [
     el('header', { 'data-slot': 'block-head' }, [el('h2', {}, [text('state.heading')]), el('p', {}, [text('state.subheading')])]),

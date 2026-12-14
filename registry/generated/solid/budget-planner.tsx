@@ -37,7 +37,7 @@ export function BudgetPlanner(props: BudgetPlannerProps) {
   createEffect(() => props.needs, (value) => controller.setNeeds(value))
   createEffect(() => props.currency, (value) => controller.setCurrency(value))
   onSettled(() => {
-    Reflect.set(root, Symbol.for('uispace'), { name: 'budget-planner', controller: controller })
+    Reflect.set(root, Symbol.for('uispace'), { name: 'budget-planner', controller: controller, agent: {'actions':{'spend':'Set the share of income that is spent, 0 to 100; the rest is saved.','needs':'Set the share of spending that goes on needs, 0 to 100; the rest is wants.'}} })
     controller.mount(root)
     return () => {
       unsubscribe()

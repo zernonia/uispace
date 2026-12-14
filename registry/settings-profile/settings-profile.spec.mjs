@@ -14,6 +14,14 @@ export default defineComponent({
   ],
   events: [{ name: 'save', type: 'Profile', option: 'onSave' }],
   slots: [],
+  // What an AI agent may do with it (the agent bridge, @uispace/core/agent).
+  agent: {
+    actions: {
+      hue: 'Set the avatar colour: pass a hue, 0 to 360.',
+      reset: 'Put the form back as it was.',
+      save: 'Save the profile.',
+    },
+  },
   mount: 'root',
   template: el('section', { 'data-slot': 'settings-profile', 'data-block': '', ref: 'root', ':data-visible': "state.visible ? '' : undefined" }, [
     el('form', { 'data-slot': 'settings-profile-card', ':data-dirty': "state.dirty ? '' : undefined" }, [

@@ -13,6 +13,14 @@ export default defineComponent({
   ],
   events: [{ name: 'change', type: '{ value: Record<string, string[]>; paused: boolean }', option: 'onChange' }],
   slots: [],
+  // What an AI agent may do with it (the agent bridge, @uispace/core/agent).
+  agent: {
+    actions: {
+      flip: 'Switch one event on a channel on or off: pass the event id and the channel id.',
+      column: 'Switch a whole channel on or off: pass the channel id.',
+      pause: 'Pause every notification, or resume them. The choices are kept.',
+    },
+  },
   mount: 'root',
   template: el('section', { 'data-slot': 'settings-notifications', 'data-block': '', ref: 'root', ':data-visible': "state.visible ? '' : undefined", ':data-paused': "state.paused ? '' : undefined" }, [
     el('div', { 'data-slot': 'settings-notifications-card' }, [

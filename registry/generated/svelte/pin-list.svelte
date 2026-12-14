@@ -19,7 +19,7 @@
 
   $effect(() => controller.setItems(items))
   onMount(() => {
-    Reflect.set(root, Symbol.for('uispace'), { name: 'pin-list', controller: controller })
+    Reflect.set(root, Symbol.for('uispace'), { name: 'pin-list', controller: controller, agent: {'actions':{'toggle':'Pin or unpin an item: pass its id.'}} })
     controller.mount(root)
     return () => {
       unsubscribe()

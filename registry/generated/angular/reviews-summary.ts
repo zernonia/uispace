@@ -75,7 +75,7 @@ export class ReviewsSummary {
     effect(() => this.controller.setReviews(this.reviews()))
     afterNextRender(() => {
       const el = host.querySelector<HTMLElement>('[data-slot="reviews-summary"]')!
-      Reflect.set(el, Symbol.for('uispace'), { name: 'reviews-summary', controller: this.controller })
+      Reflect.set(el, Symbol.for('uispace'), { name: 'reviews-summary', controller: this.controller, agent: {'actions':{'filter':'Show only reviews with this many stars (1 to 5). The same number again shows every review.','helpful':'Mark a review helpful: pass its id.'}} })
       this.controller.mount(el)
     })
     inject(DestroyRef).onDestroy(() => {

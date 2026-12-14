@@ -12,6 +12,16 @@ export default defineComponent({
     { name: 'reply', type: '{ id: string }', option: 'onReply' },
   ],
   slots: [],
+  // What an AI agent may do with it (the agent bridge, @uispace/core/agent).
+  agent: {
+    actions: {
+      open: 'Open a message: pass its id.',
+      back: 'Go back to the list (narrow screens).',
+      star: 'Star or unstar a message: pass its id.',
+      archive: 'Archive a message: pass its id.',
+      reply: 'Start a reply to a message: pass its id.',
+    },
+  },
   mount: 'root',
   template: el('section', { 'data-slot': 'inbox-split', 'data-block': '', ref: 'root', ':data-visible': "state.visible ? '' : undefined" }, [
     el('div', { 'data-slot': 'inbox-split-app', ':data-shown': "state.shown ? '' : undefined" }, [

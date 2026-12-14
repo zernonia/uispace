@@ -26,6 +26,16 @@ export default defineComponent({
     { name: 'mapLoad', type: '{ map: MapInstance }', option: 'onMapLoad' },
   ],
   slots: [],
+  // What an AI agent may do with it (the agent bridge, @uispace/core/agent).
+  agent: {
+    actions: {
+      select: 'Open one feature: pass its id.',
+      toggle: 'Hide or show one kind of feature: pass the kind as in the legend.',
+      zoomIn: 'Zoom in.',
+      zoomOut: 'Zoom out.',
+      fitAll: 'Fit every feature in view.',
+    },
+  },
   mount: 'root',
   template: el('div', { 'data-slot': 'geojson-map', ref: 'root', role: 'group', ':aria-label': 'state.summary', ':data-ready': "state.ready ? '' : undefined" }, [
     el('div', { 'data-slot': 'geojson-map-canvas' }),

@@ -37,7 +37,7 @@
   $effect(() => controller.setCode(code))
   $effect(() => controller.setHue(hue))
   onMount(() => {
-    Reflect.set(root, Symbol.for('uispace'), { name: 'event-ticket', controller: controller })
+    Reflect.set(root, Symbol.for('uispace'), { name: 'event-ticket', controller: controller, agent: {'actions':{'tear':'Tear the stub off the ticket.'}} })
     controller.mount(root)
     return () => {
       unsubscribe()

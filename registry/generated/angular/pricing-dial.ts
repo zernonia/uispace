@@ -70,7 +70,7 @@ export class PricingDial {
     effect(() => this.controller.setCurrency(this.currency()))
     afterNextRender(() => {
       const el = host.querySelector<HTMLElement>('[data-slot="pricing-dial"]')!
-      Reflect.set(el, Symbol.for('uispace'), { name: 'pricing-dial', controller: this.controller })
+      Reflect.set(el, Symbol.for('uispace'), { name: 'pricing-dial', controller: this.controller, agent: {'actions':{'billing':'Switch billing: pass [\'monthly\'] or [\'yearly\'].'}} })
       this.controller.mount(el)
     })
     inject(DestroyRef).onDestroy(() => {

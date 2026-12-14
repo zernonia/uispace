@@ -21,6 +21,14 @@ export default defineComponent({
   ],
   events: [],
   slots: [],
+  // What an AI agent may do with it (the agent bridge, @uispace/core/agent).
+  agent: {
+    actions: {
+      zoom: 'Zoom in on a region by its index; -1 zooms back out.',
+      reset: 'Zoom back out to the whole map.',
+      highlight: 'Show one region’s value by its index; -1 clears it.',
+    },
+  },
   mount: 'root',
   template: el('figure', { 'data-slot': 'choropleth-map', ref: 'root', ':data-shown': "state.shown ? '' : undefined", ':data-zoomed': "state.zoomed ? '' : undefined" }, [
     el('div', { 'data-slot': 'choropleth-map-plot', tabindex: '0', role: 'img', ':aria-label': 'state.summary', '--ratio': 'state.ratio' }, [

@@ -42,7 +42,7 @@ export class SidebarRoot {
     effect(() => this.controller.setCollapsed(this.collapsed()))
     afterNextRender(() => {
       const el = host.querySelector<HTMLElement>('[data-slot="sidebar"]')!
-      Reflect.set(el, Symbol.for('uispace'), { name: 'sidebar', controller: this.controller })
+      Reflect.set(el, Symbol.for('uispace'), { name: 'sidebar', controller: this.controller, agent: {'actions':{'select':'Go to a page: pass the item id.','expand':'Open or close a sub-menu: pass its id.','toggle':'Collapse the sidebar to icons, or expand it.'}} })
       this.controller.mount(el)
     })
     inject(DestroyRef).onDestroy(() => {

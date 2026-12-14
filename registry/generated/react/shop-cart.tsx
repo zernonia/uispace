@@ -45,7 +45,7 @@ export function ShopCart(props: ShopCartProps) {
   useEffect(() => controller.setLines(props.lines), [controller, props.lines])
   useEffect(() => controller.setFreeOver(props.freeOver), [controller, props.freeOver])
   useEffect(() => {
-    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'shop-cart', controller: controller })
+    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'shop-cart', controller: controller, agent: {'actions':{'add':'Put the product in the cart: pass the colour and the size.'}} })
     controller.mount(root.current!)
     return () => controller.destroy()
   }, [controller])

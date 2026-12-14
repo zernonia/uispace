@@ -29,7 +29,7 @@ export function BlossomPicker(props: BlossomPickerProps) {
   useEffect(() => controller.setShade(props.shade), [controller, props.shade])
   useEffect(() => controller.setClosed(props.closed), [controller, props.closed])
   useEffect(() => {
-    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'blossom-picker', controller: controller })
+    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'blossom-picker', controller: controller, agent: {'actions':{'pick':'Pick a colour by its petal index (outer petals first).','shadeTo':'Set the shade from 0 (lightest) to 100 (darkest).','toggle':'Fold the petals shut or open them: pass true to open, false to close, nothing to switch.'}} })
     controller.mount(root.current!)
     return () => controller.destroy()
   }, [controller])

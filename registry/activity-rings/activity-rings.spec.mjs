@@ -20,6 +20,12 @@ export default defineComponent({
     { name: 'dayChange', type: '{ id: string }', option: 'onDayChange' },
   ],
   slots: [],
+  // What an AI agent may do with it (the agent bridge, @uispace/core/agent).
+  agent: {
+    actions: {
+      pick: 'Look at one day: pass its id from state.',
+    },
+  },
   mount: 'root',
   template: section('activity-rings', [
     head(),

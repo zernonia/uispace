@@ -11,6 +11,13 @@ export default defineComponent({
   ],
   events: [{ name: 'copy', type: '{ sha: string }', option: 'onCopy' }],
   slots: [],
+  // What an AI agent may do with it (the agent bridge, @uispace/core/agent).
+  agent: {
+    actions: {
+      toggle: 'Unfold or fold a commit’s body: pass its id.',
+      copy: 'Copy a commit’s hash: pass the hash.',
+    },
+  },
   mount: 'root',
   template: el('section', { 'data-slot': 'commit-list', ref: 'root' }, [
     el('header', { 'data-slot': 'commit-list-head' }, [el('span', { 'data-slot': 'commit-list-branch' }, [text('state.branch')]), el('small', {}, [text('state.count')])]),

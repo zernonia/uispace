@@ -24,7 +24,7 @@ export function TeamMembers(props: TeamMembersProps) {
   createEffect(() => props.subheading, (value) => controller.setSubheading(value))
   createEffect(() => props.people, (value) => controller.setPeople(value))
   onSettled(() => {
-    Reflect.set(root, Symbol.for('uispace'), { name: 'team-members', controller: controller })
+    Reflect.set(root, Symbol.for('uispace'), { name: 'team-members', controller: controller, agent: {'actions':{'flip':'Turn a person’s card over: pass their id.'}} })
     controller.mount(root)
     return () => {
       unsubscribe()

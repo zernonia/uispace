@@ -24,7 +24,7 @@ export function PricingCompare(props: PricingCompareProps) {
   createEffect(() => props.plans, (value) => controller.setPlans(value))
   createEffect(() => props.rows, (value) => controller.setRows(value))
   onSettled(() => {
-    Reflect.set(root, Symbol.for('uispace'), { name: 'pricing-compare', controller: controller })
+    Reflect.set(root, Symbol.for('uispace'), { name: 'pricing-compare', controller: controller, agent: {'actions':{'point':'Light one plan’s column by its index; -1 clears it.'}} })
     controller.mount(root)
     return () => {
       unsubscribe()

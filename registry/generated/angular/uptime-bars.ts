@@ -54,7 +54,7 @@ export class UptimeBars {
     effect(() => this.controller.setLabel(this.label()))
     afterNextRender(() => {
       const el = host.querySelector<HTMLElement>('[data-slot="uptime-bars"]')!
-      Reflect.set(el, Symbol.for('uispace'), { name: 'uptime-bars', controller: this.controller })
+      Reflect.set(el, Symbol.for('uispace'), { name: 'uptime-bars', controller: this.controller, agent: {'actions':[]} })
       this.controller.mount(el)
     })
     inject(DestroyRef).onDestroy(() => {

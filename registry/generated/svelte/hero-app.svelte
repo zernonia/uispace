@@ -31,7 +31,7 @@
   $effect(() => controller.setRating(rating))
   $effect(() => controller.setInterval(interval))
   onMount(() => {
-    Reflect.set(root, Symbol.for('uispace'), { name: 'hero-app', controller: controller })
+    Reflect.set(root, Symbol.for('uispace'), { name: 'hero-app', controller: controller, agent: {'actions':{'show':'Show one phone screen by its index.','store':'Follow a store button: pass \'apple\' or \'google\'.'}} })
     controller.mount(root)
     return () => {
       unsubscribe()

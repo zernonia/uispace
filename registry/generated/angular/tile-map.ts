@@ -83,7 +83,7 @@ export class TileMap {
     effect(() => this.controller.setMapStyle(this.mapStyle()))
     afterNextRender(() => {
       const el = host.querySelector<HTMLElement>('[data-slot="tile-map"]')!
-      Reflect.set(el, Symbol.for('uispace'), { name: 'tile-map', controller: this.controller })
+      Reflect.set(el, Symbol.for('uispace'), { name: 'tile-map', controller: this.controller, agent: {'actions':{'select':'Open one place: pass its id.','zoomIn':'Zoom in.','zoomOut':'Zoom out.','north':'Point the map north again.','fitAll':'Fit every place in view.'}} })
       this.controller.mount(el)
     })
     inject(DestroyRef).onDestroy(() => {

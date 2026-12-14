@@ -35,7 +35,7 @@ export function DevExplorer(props: DevExplorerProps) {
   createEffect(() => props.contents, (value) => controller.setContents(value))
   createEffect(() => props.open, (value) => controller.setOpen(value))
   onSettled(() => {
-    Reflect.set(root, Symbol.for('uispace'), { name: 'dev-explorer', controller: controller })
+    Reflect.set(root, Symbol.for('uispace'), { name: 'dev-explorer', controller: controller, agent: {'actions':{'select':'Open a file: pass its id and its path.'}} })
     controller.mount(root)
     return () => {
       unsubscribe()

@@ -25,7 +25,7 @@ export function FeedbackForm(props: FeedbackFormProps) {
   useEffect(() => controller.setSubheading(props.subheading), [controller, props.subheading])
   useEffect(() => controller.setTopics(props.topics), [controller, props.topics])
   useEffect(() => {
-    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'feedback-form', controller: controller })
+    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'feedback-form', controller: controller, agent: {'actions':{'mood':'Choose how it felt by the face’s index, 0 (worst) to 4 (best).','topics':'Set the chosen topics: pass a list of their values.','send':'Send the feedback: pass the note text.','again':'Clear the form to send more feedback.'}} })
     controller.mount(root.current!)
     return () => controller.destroy()
   }, [controller])

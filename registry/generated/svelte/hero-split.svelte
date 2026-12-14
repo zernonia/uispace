@@ -28,7 +28,7 @@
   $effect(() => controller.setPoints(points))
   $effect(() => controller.setCta(cta))
   onMount(() => {
-    Reflect.set(root, Symbol.for('uispace'), { name: 'hero-split', controller: controller })
+    Reflect.set(root, Symbol.for('uispace'), { name: 'hero-split', controller: controller, agent: {'actions':{'act':'Follow the call to action.'}} })
     controller.mount(root)
     return () => {
       unsubscribe()

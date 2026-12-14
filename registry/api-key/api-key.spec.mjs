@@ -17,6 +17,16 @@ export default defineComponent({
     { name: 'copy', type: '{ value: string }', option: 'onCopy' },
   ],
   slots: [],
+  // What an AI agent may do with it (the agent bridge, @uispace/core/agent).
+  agent: {
+    actions: {
+      reveal: 'Show or mask the key.',
+      copy: 'Copy the key to the clipboard.',
+      rotate: 'Replace the API key with a new one. The old key stops being shown.',
+    },
+    // A person approves these first.
+    confirm: { rotate: 'Replace the API key with a new one.' },
+  },
   mount: 'root',
   template: el('div', { 'data-slot': 'api-key', ref: 'root', ':data-rolling': "state.rolling ? '' : undefined" }, [
     el('div', { 'data-slot': 'api-key-head' }, [el('b', {}, [text('state.name')]), when('state.created', el('small', {}, [text('state.created')]))]),

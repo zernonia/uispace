@@ -19,6 +19,12 @@ export default defineComponent({
     { name: 'toggle', type: '{ id: string; day: number; done: boolean }', option: 'onToggle' },
   ],
   slots: [],
+  // What an AI agent may do with it (the agent bridge, @uispace/core/agent).
+  agent: {
+    actions: {
+      toggle: 'Tick or untick a habit on a day: pass "habitId:dayIndex", like "read:2" (days count from 0).',
+    },
+  },
   mount: 'root',
   template: section('habit-tracker', [
     head(),

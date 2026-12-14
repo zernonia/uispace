@@ -21,7 +21,7 @@ export function Toc(props: TocProps) {
 
   createEffect(() => props.items, (value) => controller.setItems(value))
   onSettled(() => {
-    Reflect.set(root, Symbol.for('uispace'), { name: 'toc', controller: controller })
+    Reflect.set(root, Symbol.for('uispace'), { name: 'toc', controller: controller, agent: {'actions':{'go':'Scroll to a section: pass its id.'}} })
     controller.mount(root)
     return () => {
       unsubscribe()

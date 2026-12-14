@@ -59,7 +59,7 @@ export function FlowCanvas(props: FlowCanvasProps) {
   createEffect(() => props.minZoom, (value) => controller.setMinZoom(value))
   createEffect(() => props.maxZoom, (value) => controller.setMaxZoom(value))
   onSettled(() => {
-    Reflect.set(root, Symbol.for('uispace'), { name: 'flow-canvas', controller: controller })
+    Reflect.set(root, Symbol.for('uispace'), { name: 'flow-canvas', controller: controller, agent: {'actions':{'zoomIn':'Zoom in.','zoomOut':'Zoom out.','fitView':'Fit every node in view.','toggleLock':'Lock the canvas against edits, or unlock it.','deleteSelected':'Delete the selected nodes and edges.','getViewport':'Read the pan and zoom.'},'confirm':{'deleteSelected':'Delete the selected nodes and edges.'}} })
     controller.mount(root)
     return () => {
       unsubscribe()

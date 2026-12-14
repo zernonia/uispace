@@ -171,7 +171,7 @@ export class LaunchCountdownElement extends HTMLElement {
     update()
     this.replaceChildren(n0)
     this.#unsubscribe = controller.subscribe(update)
-    Reflect.set(root, Symbol.for('uispace'), { name: 'launch-countdown', controller: controller })
+    Reflect.set(root, Symbol.for('uispace'), { name: 'launch-countdown', controller: controller, agent: {'actions':{'join':'Join the waitlist: pass the email address.'}} })
     controller.mount(root)
   }
 

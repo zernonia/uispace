@@ -79,7 +79,7 @@ export class HeroWaitlist {
     effect(() => this.controller.setButton(this.button()))
     afterNextRender(() => {
       const el = host.querySelector<HTMLElement>('[data-slot="hero-waitlist"]')!
-      Reflect.set(el, Symbol.for('uispace'), { name: 'hero-waitlist', controller: this.controller })
+      Reflect.set(el, Symbol.for('uispace'), { name: 'hero-waitlist', controller: this.controller, agent: {'actions':{'reset':'Clear the form to enter another address.'}} })
       this.controller.mount(el)
     })
     inject(DestroyRef).onDestroy(() => {

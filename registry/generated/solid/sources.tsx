@@ -21,7 +21,7 @@ export function Sources(props: SourcesProps) {
   createEffect(() => props.items, (value) => controller.setItems(value))
   createEffect(() => props.open, (value) => controller.setOpen(value))
   onSettled(() => {
-    Reflect.set(root, Symbol.for('uispace'), { name: 'sources', controller: controller })
+    Reflect.set(root, Symbol.for('uispace'), { name: 'sources', controller: controller, agent: {'actions':{'toggle':'Unfold the list of sources, or fold it away.'}} })
     controller.mount(root)
     return () => {
       unsubscribe()

@@ -72,7 +72,7 @@ export class CareersList {
     effect(() => this.controller.setJobs(this.jobs()))
     afterNextRender(() => {
       const el = host.querySelector<HTMLElement>('[data-slot="careers-list"]')!
-      Reflect.set(el, Symbol.for('uispace'), { name: 'careers-list', controller: this.controller })
+      Reflect.set(el, Symbol.for('uispace'), { name: 'careers-list', controller: this.controller, agent: {'actions':{'team':'Show one team’s roles: pass the team id from state.','apply':'Start an application for a role: pass the role id.'}} })
       this.controller.mount(el)
     })
     inject(DestroyRef).onDestroy(() => {

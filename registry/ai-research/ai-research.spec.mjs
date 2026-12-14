@@ -23,6 +23,12 @@ export default defineComponent({
     { name: 'ask', type: '{ text: string }', option: 'onAsk' },
   ],
   slots: [],
+  // What an AI agent may do with it (the agent bridge, @uispace/core/agent).
+  agent: {
+    actions: {
+      ask: 'Ask a research question: pass the text. The reasoning streams, then the answer and its sources.',
+    },
+  },
   mount: 'root',
   template: section('ai-research', [
     head(),

@@ -37,7 +37,7 @@ export class EditableRoot {
     effect(() => this.controller.setPlaceholder(this.placeholder()))
     afterNextRender(() => {
       const el = host.querySelector<HTMLElement>('[data-slot="editable"]')!
-      Reflect.set(el, Symbol.for('uispace'), { name: 'editable', controller: this.controller })
+      Reflect.set(el, Symbol.for('uispace'), { name: 'editable', controller: this.controller, agent: {'actions':{'edit':'Turn the text into a field.','submit':'Save what is in the field.','cancel':'Put the text back as it was.'}} })
       this.controller.mount(el)
     })
     inject(DestroyRef).onDestroy(() => {

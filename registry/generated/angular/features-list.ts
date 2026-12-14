@@ -66,7 +66,7 @@ export class FeaturesList {
     effect(() => this.controller.setButton(this.button()))
     afterNextRender(() => {
       const el = host.querySelector<HTMLElement>('[data-slot="features-list"]')!
-      Reflect.set(el, Symbol.for('uispace'), { name: 'features-list', controller: this.controller })
+      Reflect.set(el, Symbol.for('uispace'), { name: 'features-list', controller: this.controller, agent: {'actions':{'open':'Open one feature’s detail: pass its id.','action':'Follow the section’s button.'}} })
       this.controller.mount(el)
     })
     inject(DestroyRef).onDestroy(() => {

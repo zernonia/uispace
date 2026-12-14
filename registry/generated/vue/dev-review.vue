@@ -29,7 +29,7 @@ watch(() => props.changed, (value) => controller.setChanged(value))
 watch(() => props.file, (value) => controller.setFile(value))
 watch(() => props.commits, (value) => controller.setCommits(value))
 onMounted(() => {
-  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'dev-review', controller: controller })
+  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'dev-review', controller: controller, agent: {'actions':{'review':'Give a verdict on the change: pass \'approved\' or \'changes\'.'},'confirm':{'review':'Give a verdict on the change.'}} })
   controller.mount(root.value!)
 })
 onBeforeUnmount(() => {

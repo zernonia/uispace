@@ -14,6 +14,16 @@ export default defineComponent({
   ],
   events: [{ name: 'place', type: '{ total: number; delivery: string }', option: 'onPlace' }],
   slots: [],
+  // What an AI agent may do with it (the agent bridge, @uispace/core/agent).
+  agent: {
+    actions: {
+      delivery: 'Choose a delivery option: pass its id.',
+      place: 'Place the order with the chosen delivery.',
+      reset: 'Start the checkout again.',
+    },
+    // A person approves these first.
+    confirm: { place: 'Place the order with the chosen delivery.' },
+  },
   mount: 'root',
   template: el('section', { 'data-slot': 'checkout-summary', 'data-block': '', ref: 'root', ':data-visible': "state.visible ? '' : undefined" }, [
     el('div', { 'data-slot': 'checkout-summary-grid', ':data-done': "state.done ? '' : undefined" }, [

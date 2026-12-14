@@ -22,6 +22,16 @@ export default defineComponent({
     { name: 'remove', type: '{ id: string }', option: 'onRemove' },
   ],
   slots: [],
+  // What an AI agent may do with it (the agent bridge, @uispace/core/agent).
+  agent: {
+    actions: {
+      invite: 'Invite people to the team: pass a list of email addresses and a role ("admin", "member" or "viewer").',
+      remove: 'Remove a person from the team: pass their id.',
+      role: 'Change a person’s role: pass their id and "admin", "member" or "viewer".',
+    },
+    // A person approves these first.
+    confirm: { invite: 'Invite people to the team.', remove: 'Remove a person from the team.', role: 'Change a person’s role.' },
+  },
   mount: 'root',
   template: section('settings-team', [
     head(),

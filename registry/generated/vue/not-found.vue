@@ -26,7 +26,7 @@ watch(() => props.subtitle, (value) => controller.setSubtitle(value))
 watch(() => props.links, (value) => controller.setLinks(value))
 watch(() => props.placeholder, (value) => controller.setPlaceholder(value))
 onMounted(() => {
-  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'not-found', controller: controller })
+  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'not-found', controller: controller, agent: {'actions':{'navigate':'Go to one of the suggested places: pass its id.'}} })
   controller.mount(root.value!)
 })
 onBeforeUnmount(() => {

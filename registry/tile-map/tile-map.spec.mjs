@@ -24,6 +24,16 @@ export default defineComponent({
     { name: 'mapLoad', type: '{ map: MapInstance }', option: 'onMapLoad' },
   ],
   slots: [],
+  // What an AI agent may do with it (the agent bridge, @uispace/core/agent).
+  agent: {
+    actions: {
+      select: 'Open one place: pass its id.',
+      zoomIn: 'Zoom in.',
+      zoomOut: 'Zoom out.',
+      north: 'Point the map north again.',
+      fitAll: 'Fit every place in view.',
+    },
+  },
   mount: 'root',
   template: el('div', { 'data-slot': 'tile-map', ref: 'root', role: 'group', ':aria-label': 'state.summary', ':data-ready': "state.ready ? '' : undefined" }, [
     el('div', { 'data-slot': 'tile-map-canvas' }),

@@ -37,7 +37,7 @@ export function CollabDoc(props: CollabDocProps) {
   useEffect(() => controller.setComments(props.comments), [controller, props.comments])
   useEffect(() => controller.setBody(props.body), [controller, props.body])
   useEffect(() => {
-    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'collab-doc', controller: controller })
+    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'collab-doc', controller: controller, agent: {'actions':{'rename':'Rename the document: pass the new title.'}} })
     controller.mount(root.current!)
     return () => controller.destroy()
   }, [controller])

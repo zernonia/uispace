@@ -21,6 +21,13 @@ export default defineComponent({
     { name: 'change', type: '{ needs: number; wants: number; savings: number }', option: 'onChange' },
   ],
   slots: [],
+  // What an AI agent may do with it (the agent bridge, @uispace/core/agent).
+  agent: {
+    actions: {
+      spend: 'Set the share of income that is spent, 0 to 100; the rest is saved.',
+      needs: 'Set the share of spending that goes on needs, 0 to 100; the rest is wants.',
+    },
+  },
   mount: 'root',
   template: section('budget-planner', [
     head(),

@@ -37,7 +37,7 @@ export function PhotoGrid(props: PhotoGridProps) {
   createEffect(() => props.photos, (value) => controller.setPhotos(value))
   createEffect(() => props.story, (value) => controller.setStory(value))
   onSettled(() => {
-    Reflect.set(root, Symbol.for('uispace'), { name: 'photo-grid', controller: controller })
+    Reflect.set(root, Symbol.for('uispace'), { name: 'photo-grid', controller: controller, agent: {'actions':[]} })
     controller.mount(root)
     return () => {
       unsubscribe()

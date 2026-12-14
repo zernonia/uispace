@@ -28,7 +28,7 @@ watch(() => props.items, (value) => controller.setItems(value))
 watch(() => props.pageSize, (value) => controller.setPageSize(value))
 watch(() => props.delay, (value) => controller.setDelay(value))
 onMounted(() => {
-  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'activity-feed', controller: controller })
+  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'activity-feed', controller: controller, agent: {'actions':{'more':'Load the next page of activity.'}} })
   controller.mount(root.value!)
 })
 onBeforeUnmount(() => {

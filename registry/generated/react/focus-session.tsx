@@ -29,7 +29,7 @@ export function FocusSession(props: FocusSessionProps) {
   useEffect(() => controller.setTasks(props.tasks), [controller, props.tasks])
   useEffect(() => controller.setMinutes(props.minutes), [controller, props.minutes])
   useEffect(() => {
-    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'focus-session', controller: controller })
+    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'focus-session', controller: controller, agent: {'actions':{'complete':'Count one finished focus session.','toggle':'Tick or untick a task: pass its id and true or false.'}} })
     controller.mount(root.current!)
     return () => controller.destroy()
   }, [controller])

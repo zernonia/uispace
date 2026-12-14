@@ -31,7 +31,7 @@
   $effect(() => controller.setDays(days))
   $effect(() => controller.setDay(day))
   onMount(() => {
-    Reflect.set(root, Symbol.for('uispace'), { name: 'activity-rings', controller: controller })
+    Reflect.set(root, Symbol.for('uispace'), { name: 'activity-rings', controller: controller, agent: {'actions':{'pick':'Look at one day: pass its id from view.'}} })
     controller.mount(root)
     return () => {
       unsubscribe()

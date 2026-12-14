@@ -21,6 +21,14 @@ export default defineComponent({
   ],
   events: [{ name: 'valueChange', type: '{ value: string }', option: 'onValueChange' }],
   slots: [],
+  // What an AI agent may do with it (the agent bridge, @uispace/core/agent).
+  agent: {
+    actions: {
+      edit: 'Turn the text into a field.',
+      submit: 'Save what is in the field.',
+      cancel: 'Put the text back as it was.',
+    },
+  },
   mount: 'root',
   template: ROOT([when('state.editing', INPUT, PREVIEW(TEXT))]),
   parts: {

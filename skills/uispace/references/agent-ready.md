@@ -71,6 +71,16 @@ const agent = createAgent({
    agent: { actions: { filter: 'Show only reviews with this many stars (1 to 5). The same number again shows every review.' } },
    ```
 
+   `confirm` beside `actions` names the ones a person approves first; they go through `allow`
+   like an element marked `data-agent-confirm`, and are refused when there is no `allow`:
+
+   ```js
+   agent: { actions: { refund: 'Refund an order: pass the order id.' }, confirm: { refund: 'Refund an order.' } },
+   ```
+
+   The components that ship with uispace already describe their actions, and mark refunds,
+   payments, deletes, deploys, signing, key rotation and team changes for a person.
+
 ## Prove it with a test
 
 In a browser test (Playwright, Puppeteer, Vitest browser mode), with the bridge on `window`:

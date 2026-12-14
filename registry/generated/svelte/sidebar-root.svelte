@@ -30,7 +30,7 @@
   $effect(() => controller.setValue(value))
   $effect(() => controller.setCollapsed(collapsed))
   onMount(() => {
-    Reflect.set(root, Symbol.for('uispace'), { name: 'sidebar', controller: controller })
+    Reflect.set(root, Symbol.for('uispace'), { name: 'sidebar', controller: controller, agent: {'actions':{'select':'Go to a page: pass the item id.','expand':'Open or close a sub-menu: pass its id.','toggle':'Collapse the sidebar to icons, or expand it.'}} })
     controller.mount(root)
     return () => {
       unsubscribe()

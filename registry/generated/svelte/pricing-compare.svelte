@@ -23,7 +23,7 @@
   $effect(() => controller.setPlans(plans))
   $effect(() => controller.setRows(rows))
   onMount(() => {
-    Reflect.set(root, Symbol.for('uispace'), { name: 'pricing-compare', controller: controller })
+    Reflect.set(root, Symbol.for('uispace'), { name: 'pricing-compare', controller: controller, agent: {'actions':{'point':'Light one plan’s column by its index; -1 clears it.'}} })
     controller.mount(root)
     return () => {
       unsubscribe()

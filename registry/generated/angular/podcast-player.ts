@@ -80,7 +80,7 @@ export class PodcastPlayer {
     effect(() => this.controller.setCurrent(this.current()))
     afterNextRender(() => {
       const el = host.querySelector<HTMLElement>('[data-slot="podcast-player"]')!
-      Reflect.set(el, Symbol.for('uispace'), { name: 'podcast-player', controller: this.controller })
+      Reflect.set(el, Symbol.for('uispace'), { name: 'podcast-player', controller: this.controller, agent: {'actions':{'pick':'Play another episode: pass its id.'}} })
       this.controller.mount(el)
     })
     inject(DestroyRef).onDestroy(() => {

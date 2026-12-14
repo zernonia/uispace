@@ -23,7 +23,7 @@ watch(() => props.subtitle, (value) => controller.setSubtitle(value))
 watch(() => props.items, (value) => controller.setItems(value))
 watch(() => props.interval, (value) => controller.setInterval(value))
 onMounted(() => {
-  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'features-showcase', controller: controller })
+  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'features-showcase', controller: controller, agent: {'actions':{'select':'Show one feature: pass its id. This stops the rotation.'}} })
   controller.mount(root.value!)
 })
 onBeforeUnmount(() => {

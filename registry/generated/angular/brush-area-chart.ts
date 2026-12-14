@@ -114,7 +114,7 @@ export class BrushAreaChart {
     effect(() => this.controller.setFormat(this.format()))
     afterNextRender(() => {
       const el = host.querySelector<HTMLElement>('[data-slot="brush-area-chart"]')!
-      Reflect.set(el, Symbol.for('uispace'), { name: 'brush-area-chart', controller: this.controller })
+      Reflect.set(el, Symbol.for('uispace'), { name: 'brush-area-chart', controller: this.controller, agent: {'actions':{'zoom':'Show only rows from a start index to an end index.','reset':'Show the whole series again.','toggle':'Hide or show one series: pass its id.'}} })
       this.controller.mount(el)
     })
     inject(DestroyRef).onDestroy(() => {

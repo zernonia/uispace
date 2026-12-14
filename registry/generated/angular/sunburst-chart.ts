@@ -65,7 +65,7 @@ export class SunburstChart {
     effect(() => this.controller.setFormat(this.format()))
     afterNextRender(() => {
       const el = host.querySelector<HTMLElement>('[data-slot="sunburst-chart"]')!
-      Reflect.set(el, Symbol.for('uispace'), { name: 'sunburst-chart', controller: this.controller })
+      Reflect.set(el, Symbol.for('uispace'), { name: 'sunburst-chart', controller: this.controller, agent: {'actions':{'highlight':'Light a segment’s path: pass its id, or \'\' to clear.','open':'Open a segment that has children: pass its id.','back':'Go one level back out.'}} })
       this.controller.mount(el)
     })
     inject(DestroyRef).onDestroy(() => {

@@ -20,7 +20,7 @@ export function NotificationBell(props: NotificationBellProps) {
 
   createEffect(() => props.items, (value) => controller.setItems(value))
   onSettled(() => {
-    Reflect.set(root, Symbol.for('uispace'), { name: 'notification-bell', controller: controller })
+    Reflect.set(root, Symbol.for('uispace'), { name: 'notification-bell', controller: controller, agent: {'actions':{'toggle':'Open the notifications, or close them.','close':'Close the notifications.','choose':'Open a notification: pass its id.'}} })
     controller.mount(root)
     return () => {
       unsubscribe()

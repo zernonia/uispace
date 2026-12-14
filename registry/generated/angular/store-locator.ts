@@ -76,7 +76,7 @@ export class StoreLocator {
     effect(() => this.controller.setSelected(this.selected()))
     afterNextRender(() => {
       const el = host.querySelector<HTMLElement>('[data-slot="store-locator"]')!
-      Reflect.set(el, Symbol.for('uispace'), { name: 'store-locator', controller: this.controller })
+      Reflect.set(el, Symbol.for('uispace'), { name: 'store-locator', controller: this.controller, agent: {'actions':{'search':'Filter the stores: pass the search text.','select':'Choose a store, in the list and on the map: pass its id.'}} })
       this.controller.mount(el)
     })
     inject(DestroyRef).onDestroy(() => {

@@ -31,7 +31,7 @@
   $effect(() => controller.setItems(items))
   $effect(() => controller.setGroups(groups))
   onMount(() => {
-    Reflect.set(root, Symbol.for('uispace'), { name: 'notification-center', controller: controller })
+    Reflect.set(root, Symbol.for('uispace'), { name: 'notification-center', controller: controller, agent: {'actions':{'tab':'Switch between all and unread: pass the tab id.','open':'Open a notification, which marks it read: pass its id.','dismiss':'Remove a notification: pass its id.'}} })
     controller.mount(root)
     return () => {
       unsubscribe()

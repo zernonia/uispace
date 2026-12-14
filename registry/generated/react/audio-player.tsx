@@ -22,7 +22,7 @@ export function AudioPlayer(props: AudioPlayerProps) {
   useEffect(() => controller.setSrc(props.src), [controller, props.src])
   useEffect(() => controller.setTrack(props.track), [controller, props.track])
   useEffect(() => {
-    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'audio-player', controller: controller })
+    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'audio-player', controller: controller, agent: {'actions':{'toggle':'Play or pause.'}} })
     controller.mount(root.current!)
     return () => controller.destroy()
   }, [controller])

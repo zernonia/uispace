@@ -43,7 +43,7 @@ export function TicketCheckout(props: TicketCheckoutProps) {
   createEffect(() => props.currency, (value) => controller.setCurrency(value))
   createEffect(() => props.seat, (value) => controller.setSeat(value))
   onSettled(() => {
-    Reflect.set(root, Symbol.for('uispace'), { name: 'ticket-checkout', controller: controller })
+    Reflect.set(root, Symbol.for('uispace'), { name: 'ticket-checkout', controller: controller, agent: {'actions':{'pay':'Pay for the ticket with the card details in the form.'},'confirm':{'pay':'Pay for the ticket with the card details in the form.'}} })
     controller.mount(root)
     return () => {
       unsubscribe()

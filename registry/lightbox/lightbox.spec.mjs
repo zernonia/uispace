@@ -9,6 +9,13 @@ export default defineComponent({
   props: [{ name: 'items', type: 'LightboxItem[]', sync: 'setItems' }],
   events: [{ name: 'openChange', type: '{ item: LightboxItem; open: boolean }', option: 'onOpenChange' }],
   slots: [],
+  // What an AI agent may do with it (the agent bridge, @uispace/core/agent).
+  agent: {
+    actions: {
+      open: 'Open one item large: pass its id.',
+      close: 'Close the lightbox.',
+    },
+  },
   mount: 'root',
   template: el('div', { 'data-slot': 'lightbox', ref: 'root' }, [
     el('div', { 'data-slot': 'lightbox-grid' }, [

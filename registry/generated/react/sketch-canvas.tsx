@@ -26,7 +26,7 @@ export function SketchCanvas(props: SketchCanvasProps) {
   useEffect(() => controller.setSizes(props.sizes), [controller, props.sizes])
   useEffect(() => controller.setBackground(props.background), [controller, props.background])
   useEffect(() => {
-    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'sketch-canvas', controller: controller })
+    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'sketch-canvas', controller: controller, agent: {'actions':{'undo':'Take back the last stroke.','redo':'Put back a stroke that was taken back.','clear':'Clear the sketch.','toPng':'Read the sketch as a PNG data URL.','download':'Download the sketch as a PNG.'}} })
     controller.mount(root.current!)
     return () => controller.destroy()
   }, [controller])

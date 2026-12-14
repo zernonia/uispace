@@ -29,7 +29,7 @@ export function Navbar(props: NavbarProps) {
   createEffect(() => props.cta, (value) => controller.setCta(value))
   createEffect(() => props.value, (value) => controller.setValue(value))
   onSettled(() => {
-    Reflect.set(root, Symbol.for('uispace'), { name: 'navbar', controller: controller })
+    Reflect.set(root, Symbol.for('uispace'), { name: 'navbar', controller: controller, agent: {'actions':{'go':'Follow a link: pass its id.','toggleMenu':'Open or close the menu (narrow screens).'}} })
     controller.mount(root)
     return () => {
       unsubscribe()

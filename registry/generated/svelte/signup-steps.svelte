@@ -25,7 +25,7 @@
   $effect(() => controller.setRoles(roles))
   $effect(() => controller.setPlans(plans))
   onMount(() => {
-    Reflect.set(root, Symbol.for('uispace'), { name: 'signup-steps', controller: controller })
+    Reflect.set(root, Symbol.for('uispace'), { name: 'signup-steps', controller: controller, agent: {'actions':{'back':'Go back a step.'}} })
     controller.mount(root)
     return () => {
       unsubscribe()

@@ -32,7 +32,7 @@ export function UptimeMonitor(props: UptimeMonitorProps) {
   createEffect(() => props.regions, (value) => controller.setRegions(value))
   createEffect(() => props.selected, (value) => controller.setSelected(value))
   onSettled(() => {
-    Reflect.set(root, Symbol.for('uispace'), { name: 'uptime-monitor', controller: controller })
+    Reflect.set(root, Symbol.for('uispace'), { name: 'uptime-monitor', controller: controller, agent: {'actions':{'select':'Choose a location, in the list and on the map: pass its id.'}} })
     controller.mount(root)
     return () => {
       unsubscribe()

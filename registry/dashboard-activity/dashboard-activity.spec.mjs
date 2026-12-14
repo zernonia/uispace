@@ -14,6 +14,12 @@ export default defineComponent({
   ],
   events: [],
   slots: [],
+  // What an AI agent may do with it (the agent bridge, @uispace/core/agent).
+  agent: {
+    actions: {
+      toggle: 'Pause the live feed, or start it again.',
+    },
+  },
   mount: 'root',
   template: el('section', { 'data-slot': 'dashboard-activity', 'data-block': '', ref: 'root', ':data-visible': "state.visible ? '' : undefined", ':data-live': "state.live ? '' : undefined" }, [
     el('div', { 'data-slot': 'dashboard-activity-card' }, [

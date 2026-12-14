@@ -26,7 +26,7 @@ export function UsageMeter(props: UsageMeterProps) {
   createEffect(() => props.plan, (value) => controller.setPlan(value))
   createEffect(() => props.resets, (value) => controller.setResets(value))
   onSettled(() => {
-    Reflect.set(root, Symbol.for('uispace'), { name: 'usage-meter', controller: controller })
+    Reflect.set(root, Symbol.for('uispace'), { name: 'usage-meter', controller: controller, agent: {'actions':{'upgrade':'Follow the Upgrade button.'}} })
     controller.mount(root)
     return () => {
       unsubscribe()

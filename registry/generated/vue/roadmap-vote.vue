@@ -27,7 +27,7 @@ watch(() => props.items, (value) => controller.setItems(value))
 watch(() => props.stages, (value) => controller.setStages(value))
 watch(() => props.stage, (value) => controller.setStage(value))
 onMounted(() => {
-  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'roadmap-vote', controller: controller })
+  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'roadmap-vote', controller: controller, agent: {'actions':{'save':'Save the vote in its current order.'}} })
   controller.mount(root.value!)
 })
 onBeforeUnmount(() => {

@@ -16,6 +16,12 @@ export default defineComponent({
   ],
   events: [],
   slots: [],
+  // What an AI agent may do with it (the agent bridge, @uispace/core/agent).
+  agent: {
+    actions: {
+      showAll: 'Show the rows that are folded away.',
+    },
+  },
   mount: 'root',
   template: el('figure', { 'data-slot': 'bar-list', ref: 'root' }, [
     el('ol', { 'data-slot': 'bar-list-rows', ':aria-label': "'Ranked by ' + state.valueLabel" }, [

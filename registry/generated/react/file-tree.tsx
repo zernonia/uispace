@@ -20,7 +20,7 @@ export function FileTree(props: FileTreeProps) {
   })
   useEffect(() => controller.setItems(props.items), [controller, props.items])
   useEffect(() => {
-    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'file-tree', controller: controller })
+    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'file-tree', controller: controller, agent: {'actions':{'choose':'Pick a file: pass its id.'}} })
     controller.mount(root.current!)
     return () => controller.destroy()
   }, [controller])

@@ -37,7 +37,7 @@ export function SettingsTeam(props: SettingsTeamProps) {
   createEffect(() => props.seats, (value) => controller.setSeats(value))
   createEffect(() => props.domain, (value) => controller.setDomain(value))
   onSettled(() => {
-    Reflect.set(root, Symbol.for('uispace'), { name: 'settings-team', controller: controller })
+    Reflect.set(root, Symbol.for('uispace'), { name: 'settings-team', controller: controller, agent: {'actions':{'invite':'Invite people to the team: pass a list of email addresses and a role (\'admin\', \'member\' or \'viewer\').','remove':'Remove a person from the team: pass their id.','role':'Change a person’s role: pass their id and \'admin\', \'member\' or \'viewer\'.'},'confirm':{'invite':'Invite people to the team.','remove':'Remove a person from the team.','role':'Change a person’s role.'}} })
     controller.mount(root)
     return () => {
       unsubscribe()

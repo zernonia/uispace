@@ -31,7 +31,7 @@ watch(() => props.people, (value) => controller.setPeople(value))
 watch(() => props.count, (value) => controller.setCount(value))
 watch(() => props.button, (value) => controller.setButton(value))
 onMounted(() => {
-  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'launch-countdown', controller: controller })
+  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'launch-countdown', controller: controller, agent: {'actions':{'join':'Join the waitlist: pass the email address.'}} })
   controller.mount(root.value!)
 })
 onBeforeUnmount(() => {

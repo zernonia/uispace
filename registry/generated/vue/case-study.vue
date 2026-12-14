@@ -29,7 +29,7 @@ watch(() => props.metrics, (value) => controller.setMetrics(value))
 watch(() => props.hue, (value) => controller.setHue(value))
 watch(() => props.link, (value) => controller.setLink(value))
 onMounted(() => {
-  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'case-study', controller: controller })
+  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'case-study', controller: controller, agent: {'actions':{'read':'Open the full story.'}} })
   controller.mount(root.value!)
 })
 onBeforeUnmount(() => {

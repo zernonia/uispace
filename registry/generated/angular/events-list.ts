@@ -78,7 +78,7 @@ export class EventsList {
     effect(() => this.controller.setEvents(this.events()))
     afterNextRender(() => {
       const el = host.querySelector<HTMLElement>('[data-slot="events-list"]')!
-      Reflect.set(el, Symbol.for('uispace'), { name: 'events-list', controller: this.controller })
+      Reflect.set(el, Symbol.for('uispace'), { name: 'events-list', controller: this.controller, agent: {'actions':{'filter':'Show \'all\', \'online\' or \'person\' (in person) events.','rsvp':'RSVP to an event, or take it back: pass the event id.'}} })
       this.controller.mount(el)
     })
     inject(DestroyRef).onDestroy(() => {

@@ -22,7 +22,7 @@ export function PillTabs(props: PillTabsProps) {
   useEffect(() => controller.setItems(props.items), [controller, props.items])
   useEffect(() => controller.setValue(props.value), [controller, props.value])
   useEffect(() => {
-    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'pill-tabs', controller: controller })
+    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'pill-tabs', controller: controller, agent: {'actions':{'select':'Switch to a tab: pass its id.'}} })
     controller.mount(root.current!)
     return () => controller.destroy()
   }, [controller])

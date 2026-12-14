@@ -53,7 +53,7 @@ export class ContextMenu {
     effect(() => this.controller.setItems(this.items()))
     afterNextRender(() => {
       const el = host.querySelector<HTMLElement>('[data-slot="context-menu"]')!
-      Reflect.set(el, Symbol.for('uispace'), { name: 'context-menu', controller: this.controller })
+      Reflect.set(el, Symbol.for('uispace'), { name: 'context-menu', controller: this.controller, agent: {'actions':{'select':'Choose a menu item: pass its id.','close':'Close the menu.'}} })
       this.controller.mount(el)
     })
     inject(DestroyRef).onDestroy(() => {

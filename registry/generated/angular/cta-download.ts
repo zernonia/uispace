@@ -67,7 +67,7 @@ export class CtaDownload {
     effect(() => this.controller.setPlatforms(this.platforms()))
     afterNextRender(() => {
       const el = host.querySelector<HTMLElement>('[data-slot="cta-download"]')!
-      Reflect.set(el, Symbol.for('uispace'), { name: 'cta-download', controller: this.controller })
+      Reflect.set(el, Symbol.for('uispace'), { name: 'cta-download', controller: this.controller, agent: {'actions':{'choose':'Choose the platform: pass its id.','download':'Start the download for the chosen platform.'}} })
       this.controller.mount(el)
     })
     inject(DestroyRef).onDestroy(() => {

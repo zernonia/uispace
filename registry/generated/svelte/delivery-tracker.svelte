@@ -34,7 +34,7 @@
   $effect(() => controller.setStops(stops))
   $effect(() => controller.setOrder(order))
   onMount(() => {
-    Reflect.set(root, Symbol.for('uispace'), { name: 'delivery-tracker', controller: controller })
+    Reflect.set(root, Symbol.for('uispace'), { name: 'delivery-tracker', controller: controller, agent: {'actions':{'arrive':'Mark the order delivered.','reset':'Start the trip again from the beginning.'}} })
     controller.mount(root)
     return () => {
       unsubscribe()

@@ -20,7 +20,7 @@
   $effect(() => controller.setItems(items))
   $effect(() => controller.setMax(max))
   onMount(() => {
-    Reflect.set(root, Symbol.for('uispace'), { name: 'breadcrumb', controller: controller })
+    Reflect.set(root, Symbol.for('uispace'), { name: 'breadcrumb', controller: controller, agent: {'actions':{'expand':'Show the folded middle of the trail.'}} })
     controller.mount(root)
     return () => {
       unsubscribe()

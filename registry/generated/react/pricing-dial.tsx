@@ -33,7 +33,7 @@ export function PricingDial(props: PricingDialProps) {
   useEffect(() => controller.setDiscount(props.discount), [controller, props.discount])
   useEffect(() => controller.setCurrency(props.currency), [controller, props.currency])
   useEffect(() => {
-    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'pricing-dial', controller: controller })
+    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'pricing-dial', controller: controller, agent: {'actions':{'billing':'Switch billing: pass [\'monthly\'] or [\'yearly\'].'}} })
     controller.mount(root.current!)
     return () => controller.destroy()
   }, [controller])

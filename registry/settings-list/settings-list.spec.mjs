@@ -8,6 +8,13 @@ export default defineComponent({
   props: [{ name: 'groups', type: 'SettingsGroup[]', sync: 'setGroups' }],
   events: [{ name: 'change', type: '{ id: string; value: boolean | string }', option: 'onChange' }],
   slots: [],
+  // What an AI agent may do with it (the agent bridge, @uispace/core/agent).
+  agent: {
+    actions: {
+      flip: 'Switch a setting on or off: pass its id.',
+      choose: 'Set a choice: pass the setting id and the value.',
+    },
+  },
   mount: 'root',
   template: el('div', { 'data-slot': 'settings-list', ref: 'root' }, [
     each('g', 'state.groups', 'g.id', el('section', { 'data-slot': 'settings-list-group' }, [

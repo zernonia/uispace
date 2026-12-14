@@ -28,7 +28,7 @@
   $effect(() => controller.setCta(cta))
   $effect(() => controller.setValue(value))
   onMount(() => {
-    Reflect.set(root, Symbol.for('uispace'), { name: 'navbar', controller: controller })
+    Reflect.set(root, Symbol.for('uispace'), { name: 'navbar', controller: controller, agent: {'actions':{'go':'Follow a link: pass its id.','toggleMenu':'Open or close the menu (narrow screens).'}} })
     controller.mount(root)
     return () => {
       unsubscribe()

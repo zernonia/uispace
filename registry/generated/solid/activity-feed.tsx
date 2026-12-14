@@ -35,7 +35,7 @@ export function ActivityFeed(props: ActivityFeedProps) {
   createEffect(() => props.pageSize, (value) => controller.setPageSize(value))
   createEffect(() => props.delay, (value) => controller.setDelay(value))
   onSettled(() => {
-    Reflect.set(root, Symbol.for('uispace'), { name: 'activity-feed', controller: controller })
+    Reflect.set(root, Symbol.for('uispace'), { name: 'activity-feed', controller: controller, agent: {'actions':{'more':'Load the next page of activity.'}} })
     controller.mount(root)
     return () => {
       unsubscribe()

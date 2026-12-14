@@ -29,7 +29,7 @@ export function DealsPipeline(props: DealsPipelineProps) {
   useEffect(() => controller.setDeals(props.deals), [controller, props.deals])
   useEffect(() => controller.setCurrency(props.currency), [controller, props.currency])
   useEffect(() => {
-    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'deals-pipeline', controller: controller })
+    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'deals-pipeline', controller: controller, agent: {'actions':{'filter':'Show one owner’s deals: pass the owner as on the filter.'}} })
     controller.mount(root.current!)
     return () => controller.destroy()
   }, [controller])

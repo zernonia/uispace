@@ -25,7 +25,7 @@ watch(() => props.until, (value) => controller.setUntil(value))
 watch(() => props.button, (value) => controller.setButton(value))
 watch(() => props.live, (value) => controller.setLive(value))
 onMounted(() => {
-  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'cta-countdown', controller: controller })
+  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'cta-countdown', controller: controller, agent: {'actions':{'act':'Follow the button.'}} })
   controller.mount(root.value!)
 })
 onBeforeUnmount(() => {

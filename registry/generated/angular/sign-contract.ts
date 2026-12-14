@@ -70,7 +70,7 @@ export class SignContract {
     effect(() => this.controller.setSigner(this.signer()))
     afterNextRender(() => {
       const el = host.querySelector<HTMLElement>('[data-slot="sign-contract"]')!
-      Reflect.set(el, Symbol.for('uispace'), { name: 'sign-contract', controller: this.controller })
+      Reflect.set(el, Symbol.for('uispace'), { name: 'sign-contract', controller: this.controller, agent: {'actions':{'sign':'Sign the contract with the signature on the pad.'},'confirm':{'sign':'Sign the contract with the signature on the pad.'}} })
       this.controller.mount(el)
     })
     inject(DestroyRef).onDestroy(() => {

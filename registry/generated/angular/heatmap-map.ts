@@ -100,7 +100,7 @@ export class HeatmapMap {
     effect(() => this.controller.setMapStyle(this.mapStyle()))
     afterNextRender(() => {
       const el = host.querySelector<HTMLElement>('[data-slot="heatmap-map"]')!
-      Reflect.set(el, Symbol.for('uispace'), { name: 'heatmap-map', controller: this.controller })
+      Reflect.set(el, Symbol.for('uispace'), { name: 'heatmap-map', controller: this.controller, agent: {'actions':{'select':'Open one point: pass its id.','zoomIn':'Zoom in.','zoomOut':'Zoom out.','showPoints':'Zoom in to where single points show, around the densest spot.','fitAll':'Fit every point in view.'}} })
       this.controller.mount(el)
     })
     inject(DestroyRef).onDestroy(() => {

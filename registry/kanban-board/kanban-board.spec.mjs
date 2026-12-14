@@ -19,6 +19,12 @@ export default defineComponent({
     { name: 'move', type: '{ card: string; from: string; to: string }', option: 'onMove' },
   ],
   slots: [],
+  // What an AI agent may do with it (the agent bridge, @uispace/core/agent).
+  agent: {
+    actions: {
+      move: 'Move a card: pass the card id, the column it is in and the column it goes to.',
+    },
+  },
   mount: 'root',
   template: section('kanban-board', [
     head(),

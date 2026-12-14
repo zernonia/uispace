@@ -22,6 +22,12 @@ export default defineComponent({
     { name: 'join', type: '{ email: string }', option: 'onJoin' },
   ],
   slots: [],
+  // What an AI agent may do with it (the agent bridge, @uispace/core/agent).
+  agent: {
+    actions: {
+      join: 'Join the waitlist: pass the email address.',
+    },
+  },
   mount: 'root',
   template: section('launch-countdown', [
     head(),

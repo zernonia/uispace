@@ -20,7 +20,7 @@
   $effect(() => controller.setData(data))
   $effect(() => controller.setFormat(format))
   onMount(() => {
-    Reflect.set(root, Symbol.for('uispace'), { name: 'funnel-chart', controller: controller })
+    Reflect.set(root, Symbol.for('uispace'), { name: 'funnel-chart', controller: controller, agent: {'actions':{'highlight':'Light one stage by its index; -1 clears it.'}} })
     controller.mount(root)
     return () => {
       unsubscribe()

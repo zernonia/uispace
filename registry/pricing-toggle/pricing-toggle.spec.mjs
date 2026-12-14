@@ -16,6 +16,13 @@ export default defineComponent({
   ],
   events: [{ name: 'select', type: '{ plan: string; yearly: boolean }', option: 'onSelect' }],
   slots: [],
+  // What an AI agent may do with it (the agent bridge, @uispace/core/agent).
+  agent: {
+    actions: {
+      toggle: 'Switch between monthly and yearly: pass true for yearly, false for monthly, nothing to switch.',
+      choose: 'Choose a plan: pass its id.',
+    },
+  },
   mount: 'root',
   template: el('section', { 'data-slot': 'pricing-toggle', 'data-block': '', ref: 'root' }, [
     el('header', { 'data-slot': 'block-head' }, [

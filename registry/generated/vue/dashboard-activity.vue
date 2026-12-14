@@ -21,7 +21,7 @@ watch(() => props.items, (value) => controller.setItems(value))
 watch(() => props.incoming, (value) => controller.setIncoming(value))
 watch(() => props.interval, (value) => controller.setInterval(value))
 onMounted(() => {
-  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'dashboard-activity', controller: controller })
+  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'dashboard-activity', controller: controller, agent: {'actions':{'toggle':'Pause the live feed, or start it again.'}} })
   controller.mount(root.value!)
 })
 onBeforeUnmount(() => {

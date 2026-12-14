@@ -15,6 +15,12 @@ export default defineComponent({
   ],
   events: [{ name: 'change', type: '{ value: number; left: number; right: number }', option: 'onChange' }],
   slots: [],
+  // What an AI agent may do with it (the agent bridge, @uispace/core/agent).
+  agent: {
+    actions: {
+      to: 'Set the ratio, 0 to 100.',
+    },
+  },
   mount: 'root',
   template: el('div', { 'data-slot': 'ratio-slider', ref: 'root', ':data-disabled': "state.disabled ? '' : undefined", ':data-compact-left': "state.compactLeft ? '' : undefined", ':data-compact-right': "state.compactRight ? '' : undefined" }, [
     el('div', { 'data-slot': 'ratio-slider-bar' }, [

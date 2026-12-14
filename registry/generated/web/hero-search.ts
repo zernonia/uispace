@@ -148,7 +148,7 @@ export class HeroSearchElement extends HTMLElement {
     update()
     this.replaceChildren(n0)
     this.#unsubscribe = controller.subscribe(update)
-    Reflect.set(root, Symbol.for('uispace'), { name: 'hero-search', controller: controller })
+    Reflect.set(root, Symbol.for('uispace'), { name: 'hero-search', controller: controller, agent: {'actions':{'pick':'Search for something: pass the query.'}} })
     controller.mount(root)
   }
 

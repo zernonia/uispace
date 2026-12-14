@@ -42,7 +42,7 @@ export class DataList {
     effect(() => this.controller.setOrientation(this.orientation()))
     afterNextRender(() => {
       const el = host.querySelector<HTMLElement>('[data-slot="data-list"]')!
-      Reflect.set(el, Symbol.for('uispace'), { name: 'data-list', controller: this.controller })
+      Reflect.set(el, Symbol.for('uispace'), { name: 'data-list', controller: this.controller, agent: {'actions':{'copy':'Copy a value: pass the row id.'}} })
       this.controller.mount(el)
     })
     inject(DestroyRef).onDestroy(() => {

@@ -19,7 +19,7 @@ watch(() => props.heading, (value) => controller.setHeading(value))
 watch(() => props.items, (value) => controller.setItems(value))
 watch(() => props.interval, (value) => controller.setInterval(value))
 onMounted(() => {
-  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'testimonials-carousel', controller: controller })
+  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'testimonials-carousel', controller: controller, agent: {'actions':{'next':'Show the next quote.','prev':'Show the quote before.','show':'Show one quote by its index.'}} })
   controller.mount(root.value!)
 })
 onBeforeUnmount(() => {

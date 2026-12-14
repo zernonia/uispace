@@ -76,7 +76,7 @@ export class DiffViewer {
     effect(() => this.controller.setContext(this.context()))
     afterNextRender(() => {
       const el = host.querySelector<HTMLElement>('[data-slot="diff-viewer"]')!
-      Reflect.set(el, Symbol.for('uispace'), { name: 'diff-viewer', controller: this.controller })
+      Reflect.set(el, Symbol.for('uispace'), { name: 'diff-viewer', controller: this.controller, agent: {'actions':{'unfold':'Open a folded run of unchanged lines: pass its index.'}} })
       this.controller.mount(el)
     })
     inject(DestroyRef).onDestroy(() => {

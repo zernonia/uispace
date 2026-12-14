@@ -21,7 +21,7 @@ watch(() => props.title, (value) => controller.setTitle(value))
 watch(() => props.subtitle, (value) => controller.setSubtitle(value))
 watch(() => props.details, (value) => controller.setDetails(value))
 onMounted(() => {
-  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'contact-form', controller: controller })
+  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'contact-form', controller: controller, agent: {'actions':{'reset':'Clear the form to send another message.'}} })
   controller.mount(root.value!)
 })
 onBeforeUnmount(() => {

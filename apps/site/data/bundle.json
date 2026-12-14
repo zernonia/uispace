@@ -115,8 +115,8 @@
     }
   ],
   "theme": {
-    "bytes": 672615,
-    "gzip": 110501,
+    "bytes": 672831,
+    "gzip": 110542,
     "files": [
       {
         "file": "blocks-4.css",
@@ -195,8 +195,8 @@
       },
       {
         "file": "controls.css",
-        "bytes": 11548,
-        "gzip": 2528
+        "bytes": 11569,
+        "gzip": 2538
       },
       {
         "file": "flow.css",
@@ -210,8 +210,8 @@
       },
       {
         "file": "motion.css",
-        "bytes": 6133,
-        "gzip": 1483
+        "bytes": 6175,
+        "gzip": 1494
       },
       {
         "file": "tokens.css",
@@ -230,8 +230,8 @@
       },
       {
         "file": "surfaces.css",
-        "bytes": 5055,
-        "gzip": 1163
+        "bytes": 5208,
+        "gzip": 1201
       },
       {
         "file": "focus.css",

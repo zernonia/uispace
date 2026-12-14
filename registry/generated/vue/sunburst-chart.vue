@@ -19,7 +19,7 @@ watch(() => props.data, (value) => controller.setData(value))
 watch(() => props.label, (value) => controller.setLabel(value))
 watch(() => props.format, (value) => controller.setFormat(value))
 onMounted(() => {
-  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'sunburst-chart', controller: controller })
+  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'sunburst-chart', controller: controller, agent: {'actions':{'highlight':'Light a segment’s path: pass its id, or \'\' to clear.','open':'Open a segment that has children: pass its id.','back':'Go one level back out.'}} })
   controller.mount(root.value!)
 })
 onBeforeUnmount(() => {

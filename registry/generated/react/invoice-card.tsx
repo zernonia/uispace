@@ -40,7 +40,7 @@ export function InvoiceCard(props: InvoiceCardProps) {
   useEffect(() => controller.setCurrency(props.currency), [controller, props.currency])
   useEffect(() => controller.setLink(props.link), [controller, props.link])
   useEffect(() => {
-    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'invoice-card', controller: controller })
+    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'invoice-card', controller: controller, agent: {'actions':{'pay':'Mark the invoice as paid.'},'confirm':{'pay':'Mark the invoice as paid.'}} })
     controller.mount(root.current!)
     return () => controller.destroy()
   }, [controller])

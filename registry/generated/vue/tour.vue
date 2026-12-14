@@ -18,7 +18,7 @@ const root = useTemplateRef<HTMLElement>('root')
 
 watch(() => props.steps, (value) => controller.setSteps(value))
 onMounted(() => {
-  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'tour', controller: controller })
+  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'tour', controller: controller, agent: {'actions':{'start':'Start the tour.','next':'Go to the next stop.','back':'Go back a stop.','finish':'Finish the tour.','close':'Close the tour where it is.'}} })
   controller.mount(root.value!)
 })
 onBeforeUnmount(() => {

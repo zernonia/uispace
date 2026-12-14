@@ -23,7 +23,7 @@ watch(() => props.us, (value) => controller.setUs(value))
 watch(() => props.them, (value) => controller.setThem(value))
 watch(() => props.rows, (value) => controller.setRows(value))
 onMounted(() => {
-  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'features-compare', controller: controller })
+  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'features-compare', controller: controller, agent: {'actions':{'toggle':'Show only the rows that differ, or every row again.'}} })
   controller.mount(root.value!)
 })
 onBeforeUnmount(() => {

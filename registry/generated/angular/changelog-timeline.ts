@@ -63,7 +63,7 @@ export class ChangelogTimeline {
     effect(() => this.controller.setLimit(this.limit()))
     afterNextRender(() => {
       const el = host.querySelector<HTMLElement>('[data-slot="changelog-timeline"]')!
-      Reflect.set(el, Symbol.for('uispace'), { name: 'changelog-timeline', controller: this.controller })
+      Reflect.set(el, Symbol.for('uispace'), { name: 'changelog-timeline', controller: this.controller, agent: {'actions':{'more':'Load older releases.'}} })
       this.controller.mount(el)
     })
     inject(DestroyRef).onDestroy(() => {

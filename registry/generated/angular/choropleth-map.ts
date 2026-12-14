@@ -75,7 +75,7 @@ export class ChoroplethMap {
     effect(() => this.controller.setTint(this.tint()))
     afterNextRender(() => {
       const el = host.querySelector<HTMLElement>('[data-slot="choropleth-map"]')!
-      Reflect.set(el, Symbol.for('uispace'), { name: 'choropleth-map', controller: this.controller })
+      Reflect.set(el, Symbol.for('uispace'), { name: 'choropleth-map', controller: this.controller, agent: {'actions':{'zoom':'Zoom in on a region by its index; -1 zooms back out.','reset':'Zoom back out to the whole map.','highlight':'Show one region’s value by its index; -1 clears it.'}} })
       this.controller.mount(el)
     })
     inject(DestroyRef).onDestroy(() => {

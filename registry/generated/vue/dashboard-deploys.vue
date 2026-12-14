@@ -30,7 +30,7 @@ watch(() => props.commits, (value) => controller.setCommits(value))
 watch(() => props.lines, (value) => controller.setLines(value))
 watch(() => props.branch, (value) => controller.setBranch(value))
 onMounted(() => {
-  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'dashboard-deploys', controller: controller })
+  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'dashboard-deploys', controller: controller, agent: {'actions':[]} })
   controller.mount(root.value!)
 })
 onBeforeUnmount(() => {

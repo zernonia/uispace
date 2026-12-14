@@ -26,7 +26,7 @@ watch(() => props.subheading, (value) => controller.setSubheading(value))
 watch(() => props.dark, (value) => controller.setDark(value))
 watch(() => props.selected, (value) => controller.setSelected(value))
 onMounted(() => {
-  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'settings-appearance', controller: controller })
+  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'settings-appearance', controller: controller, agent: {'actions':{'mode':'Use dark (true) or light (false).','accent':'Set the accent colour: pass a hex like #3b82f6.'}} })
   controller.mount(root.value!)
 })
 onBeforeUnmount(() => {

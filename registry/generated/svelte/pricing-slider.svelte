@@ -40,7 +40,7 @@
   $effect(() => controller.setCta(cta))
   $effect(() => controller.setFeatures(features))
   onMount(() => {
-    Reflect.set(root, Symbol.for('uispace'), { name: 'pricing-slider', controller: controller })
+    Reflect.set(root, Symbol.for('uispace'), { name: 'pricing-slider', controller: controller, agent: {'actions':{'choose':'Choose the plan at the volume on the slider.'}} })
     controller.mount(root)
     return () => {
       unsubscribe()

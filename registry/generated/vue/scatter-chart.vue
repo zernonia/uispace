@@ -23,7 +23,7 @@ watch(() => props.xLabel, (value) => controller.setXLabel(value))
 watch(() => props.yLabel, (value) => controller.setYLabel(value))
 watch(() => props.format, (value) => controller.setFormat(value))
 onMounted(() => {
-  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'scatter-chart', controller: controller })
+  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'scatter-chart', controller: controller, agent: {'actions':{'toggle':'Hide or show one series: pass its id.'}} })
   controller.mount(root.value!)
 })
 onBeforeUnmount(() => {

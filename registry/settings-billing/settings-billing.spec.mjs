@@ -19,6 +19,17 @@ export default defineComponent({
     { name: 'download', type: '{ id: string }', option: 'onDownload' },
   ],
   slots: [],
+  // What an AI agent may do with it (the agent bridge, @uispace/core/agent).
+  agent: {
+    actions: {
+      change: 'Open the plan switcher.',
+      pick: 'Choose a plan in the switcher: pass its id.',
+      confirm: 'Change the subscription to the chosen plan.',
+      download: 'Download an invoice: pass its id.',
+    },
+    // A person approves these first.
+    confirm: { confirm: 'Change the subscription to the chosen plan.' },
+  },
   mount: 'root',
   template: el('section', { 'data-slot': 'settings-billing', 'data-block': '', ref: 'root', ':data-visible': "state.visible ? '' : undefined" }, [
     el('div', { 'data-slot': 'settings-billing-grid' }, [

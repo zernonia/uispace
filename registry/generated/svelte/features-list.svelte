@@ -31,7 +31,7 @@
   $effect(() => controller.setItems(items))
   $effect(() => controller.setButton(button))
   onMount(() => {
-    Reflect.set(root, Symbol.for('uispace'), { name: 'features-list', controller: controller })
+    Reflect.set(root, Symbol.for('uispace'), { name: 'features-list', controller: controller, agent: {'actions':{'open':'Open one feature’s detail: pass its id.','action':'Follow the section’s button.'}} })
     controller.mount(root)
     return () => {
       unsubscribe()

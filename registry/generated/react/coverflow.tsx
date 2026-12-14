@@ -20,7 +20,7 @@ export function Coverflow(props: CoverflowProps) {
   })
   useEffect(() => controller.setItems(props.items), [controller, props.items])
   useEffect(() => {
-    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'coverflow', controller: controller })
+    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'coverflow', controller: controller, agent: {'actions':{'go':'Bring a cover to the front by its index.'}} })
     controller.mount(root.current!)
     return () => controller.destroy()
   }, [controller])

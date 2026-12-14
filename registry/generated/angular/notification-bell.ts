@@ -48,7 +48,7 @@ export class NotificationBell {
     effect(() => this.controller.setItems(this.items()))
     afterNextRender(() => {
       const el = host.querySelector<HTMLElement>('[data-slot="notification-bell"]')!
-      Reflect.set(el, Symbol.for('uispace'), { name: 'notification-bell', controller: this.controller })
+      Reflect.set(el, Symbol.for('uispace'), { name: 'notification-bell', controller: this.controller, agent: {'actions':{'toggle':'Open the notifications, or close them.','close':'Close the notifications.','choose':'Open a notification: pass its id.'}} })
       this.controller.mount(el)
     })
     inject(DestroyRef).onDestroy(() => {

@@ -31,7 +31,7 @@
   $effect(() => controller.setDeals(deals))
   $effect(() => controller.setCurrency(currency))
   onMount(() => {
-    Reflect.set(root, Symbol.for('uispace'), { name: 'deals-pipeline', controller: controller })
+    Reflect.set(root, Symbol.for('uispace'), { name: 'deals-pipeline', controller: controller, agent: {'actions':{'filter':'Show one owner’s deals: pass the owner as on the filter.'}} })
     controller.mount(root)
     return () => {
       unsubscribe()
