@@ -3,6 +3,24 @@
   "date": "2026-12-14",
   "notes": [
    {
+    "text": "Page heroes: the component drawn in isometric line, animated on hover",
+    "kind": "improved",
+    "pro": false,
+    "commit": "4d14b2b"
+   },
+   {
+    "text": "How it works: interactive figures for slider, switch and accordion",
+    "kind": "improved",
+    "pro": false,
+    "commit": "a8285e7"
+   },
+   {
+    "text": "Refresh site data",
+    "kind": "improved",
+    "pro": false,
+    "commit": "c6c215b"
+   },
+   {
     "text": "Button: show idle or pending content, not both",
     "kind": "improved",
     "pro": false,
