@@ -428,5 +428,15 @@
  "util-dark": "eb05332bec7cbd13",
  "util-now": "4c7e035a8df2fd45",
  "util-time-ago": "4acfc9460e5b78d3",
- "util-focus-trap": "50b2bdc60e702c19"
+ "util-focus-trap": "50b2bdc60e702c19",
+ "for-react": "ff40daab111d1a5d",
+ "for-vue": "9e329205f96ee8df",
+ "for-svelte": "2f0fe25a3fe47515",
+ "for-solid": "32d059ae9cb7f422",
+ "for-angular": "354186f8dc208bde",
+ "for-web-components": "1089f9ed1d3841eb",
+ "compare": "dde567836d3b4724",
+ "compare-shadcn-ui": "cd0594af8ac79480",
+ "compare-magic-ui": "bbcb96d00e8efe90",
+ "compare-aceternity-ui": "3cdcb79cff5cffae"
 }
