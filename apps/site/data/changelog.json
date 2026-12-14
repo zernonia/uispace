@@ -3,6 +3,18 @@
   "date": "2026-12-14",
   "notes": [
    {
+    "text": "Make code easier to read on the docs",
+    "kind": "improved",
+    "pro": false,
+    "commit": "2dac29a"
+   },
+   {
+    "text": "Refresh site data",
+    "kind": "improved",
+    "pro": false,
+    "commit": "1621427"
+   },
+   {
     "text": "Reorganise the docs sidebar and add seven Handbook pages",
     "kind": "improved",
     "pro": false,
