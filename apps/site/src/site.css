@@ -8020,3 +8020,16 @@ kbd:not([data-slot]) {
     color: var(--dim);
   }
 }
+
+/* "How it works": an interactive figure (public/how) in a frame the size of its page. */
+.how-figure {
+  margin: 0 0 18px;
+
+  & iframe {
+    display: block;
+    width: 100%;
+    border: 0;
+    background: transparent;
+    color-scheme: normal;
+  }
+}

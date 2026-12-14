@@ -1,0 +1,17 @@
+{
+  "slider": {
+    "title": "Slider: how it works",
+    "lede": "The slider drawn as a fader on a detent bar: the thumb can only rest in a notch, the way the value can only land on a `step`. Hover the track, or focus the figure and use the same keys as the slider.",
+    "ratio": "600 / 400"
+  },
+  "switch": {
+    "title": "Switch: how it works",
+    "lede": "The switch drawn as a slide switch in a circuit: the thumb rests off or on, never between, and on lights the lamp. Click it, or focus it and press Space.",
+    "ratio": "600 / 410"
+  },
+  "accordion": {
+    "title": "Accordion: how it works",
+    "lede": "The accordion drawn as a card-file rack: each tray is an item, its front the header and the cards inside the panel. Only one tray is out at a time. Click a tray, or focus the figure and use the arrow keys and Enter.",
+    "ratio": "540 / 460"
+  }
+}

@@ -8,6 +8,7 @@ import { philosophy } from './docs-philosophy'
 import { styling, animation, composition, customization, typescript, datesAndTimes, serverRendering } from './docs-handbook'
 import { cli, darkMode, utilities, forms, registry, llmsTxt } from './docs-guides'
 import skillData from '../data/skill.json'
+import howData from '../data/how.json'
 import { utilPage, utilMeta, sidebarUtils } from './docs-utils'
 import { UTILS } from './utils-data'
 
@@ -433,6 +434,12 @@ function installWays(slug: string, manual: string, cli: boolean) {
   </div>`
 }
 
+/** "How it works": an interactive isometric figure (tools/anatomy, drawn with the Anatomy kit)
+    on its own page in public/how, framed in an iframe that how.ts sizes, themes and wakes. */
+type HowEntry = { title: string; lede: string; ratio: string }
+const HOW = howData as Record<string, HowEntry>
+const howFigure = (slug: string, h: HowEntry) => `<div class="how-figure"><iframe data-how="${slug}" title="${esc(h.title)}" loading="lazy" style="aspect-ratio: ${h.ratio}"></iframe></div>`
+
 /** The anatomy drawing (scripts/anatomy.mjs draws it; anatomy.ts loads it): a wireframe of the
  *  component with each part labelled beside it. Its shape is reserved from the start. */
 const anatomyMap = (slug: string, [w, h]: [number, number]) => `<div class="drafted anatomy-wrap">
@@ -510,6 +517,7 @@ export function detail(catalog: Entry[], slug: string, d?: Doc) {
         <li><b>Load the theme once</b>: <code>import '@uispace/theme'</code>${e.pro ? ' and <code>import \'@uispace/pro/styles.css\'</code>' : e.kind === 'three' || e.kind === 'webgl' ? ' and <code>import \'@uispace/scenes/styles.css\'</code>' : ''}.</li>
         ${e.kind === 'primitive' ? '<li><b>Import the parts</b> from UI SDK, as in Usage below; the theme styles them by their <code>data-slot</code>.</li>' : `<li><b>Copy the component</b> with <a href="#top" data-copy-source>Copy code</a> into <code data-fw-code-inline>${FWS.map((f) => `<span data-fw-code="${f}">${esc(fileOf(f))}</span>`).join('')}</code>.</li>`}
       </ol>`, !e.pro))
+    if (HOW[slug]) section('how', 'How it works', 'how', `<p class="section-lede">${inline(HOW[slug].lede, catalog)}</p>${howFigure(slug, HOW[slug])}`)
     section('anatomy', 'Anatomy', 'anatomy', `<p class="section-lede">Every part carries a <code>data-slot</code>, so you can style any of them with plain CSS.${d.anatomy.sdk ? ' The slot is the UI SDK part’s name in kebab case: the part you import in Usage below as <code>DialogContent</code> renders <code>data-slot="dialog-content"</code>.' : ''}</p>
       ${e.anat ? anatomyMap(slug, e.anat) : ''}
       <figure class="anatomy">${anatomyDiagram(d.anatomy.tree)}</figure>
