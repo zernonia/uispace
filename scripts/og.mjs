@@ -44,7 +44,7 @@ const bySlug = new Map(catalog.map((c) => [c.slug, c]))
 const cards = pages.map((p) => {
   const e = p.slug ? bySlug.get(p.slug) : null
   const shot = e && existsSync(join(SHOTS, `${e.slug}-light.webp`)) ? join(SHOTS, `${e.slug}-light.webp`) : null
-  const h = createHash('sha1').update(VERSION).update(JSON.stringify([p.id, p.description, p.label, p.kind, e?.kind]))
+  const h = createHash('sha1').update(VERSION).update(JSON.stringify([p.id, p.picture ?? p.description, p.label, p.kind, e?.kind]))
   if (shot) h.update(readFileSync(shot))
   return { ...p, e, shot, hash: h.digest('hex').slice(0, 16) }
 })
@@ -133,7 +133,7 @@ for (const c of todo) {
     document.body.append(el)
     await Promise.all([...el.querySelectorAll('img')].map((i) => i.decode().catch(() => {})))
     await document.fonts.ready
-  }, { label: c.label, description: c.description, e: c.e ? { kind: c.e.kind } : null }, img, c.e ? KIND[c.e.kind] ?? 'Component' : c.kind)
+  }, { label: c.label, description: c.picture ?? c.description, e: c.e ? { kind: c.e.kind } : null }, img, c.e ? KIND[c.e.kind] ?? 'Component' : c.kind)
   await writeFile(join(OUT, `${c.id}.jpg`), await page.screenshot({ type: 'jpeg', quality: 74, clip: { x: 0, y: 0, width: 1200, height: 630 } }))
   manifest[c.id] = c.hash
   if (++n % 40 === 0) process.stdout.write(`${n}/${todo.length} `)

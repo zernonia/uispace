@@ -3494,7 +3494,7 @@ kbd:not([data-slot]) {
 
   /* The block's height at a phone's width (--hm, pnpm shots) is kept free before it mounts, so
      the page below doesn't jump when it does. */
-  .detail[data-kind="block"] .stage-preview[data-stage]:not([data-viewport="tablet"]):not(:has(> .frame)) {
+  .detail[data-kind="block"] .stage-preview[data-stage]:not([data-viewport="tablet"]):not([data-drawn]) {
     min-height: var(--hm, min(52vh, 400px));
   }
 

@@ -18,6 +18,8 @@ export interface SeoPage {
   kind: string
   /** A component page's slug. */
   slug?: string
+  /** The line on the share picture, when it isn't the description (the framework marks are already drawn there). */
+  picture?: string
 }
 
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;')
@@ -31,7 +33,7 @@ export function seoPage(catalog: Entry[], route: Route, path: string, m: { title
   if (route.page === 'preview' || route.page === 'missing') return null
   if (route.page === 'detail') {
     const e = catalog.find((c) => c.slug === route.slug)
-    return e ? { ...base, id: e.slug, label: e.title, kind: kindOf(e.kind).label, slug: e.slug } : null
+    return e ? { ...base, id: e.slug, label: e.title, kind: kindOf(e.kind).label, slug: e.slug, picture: e.description.length < 110 && e.kind !== 'template' ? `${e.description} ${e.pro ? 'For' : 'Free and MIT, for'} React, Vue, Svelte, Solid, Angular and Web Components.` : e.description } : null
   }
   if (route.page === 'browse') return route.kind ? { ...base, id: `browse-${route.kind}`, label: kindOf(route.kind).label, kind: `${catalog.filter((c) => c.kind === route.kind).length} to copy` } : { ...base, id: 'home', label: 'Every component, every framework', kind: 'Open source, MIT' }
   if (route.page === 'for') return { ...base, id: `for-${route.fw}`, label: label.replace(/:.*$/, ''), kind: 'Free, MIT' }
@@ -52,7 +54,7 @@ export function seoHead(opts: { site: string; repo: string; page: SeoPage; route
     '<meta property="og:site_name" content="uispace">',
     `<meta name="twitter:title" content="${esc(page.title)}">`,
     `<meta name="twitter:description" content="${esc(page.description)}">`,
-    ...(img ? [`<meta property="og:image" content="${img}">`, '<meta property="og:image:width" content="1200">', '<meta property="og:image:height" content="630">', `<meta property="og:image:alt" content="${esc(`${page.label}: ${page.description}`)}">`, `<meta name="twitter:image" content="${img}">`] : []),
+    ...(img ? [`<meta property="og:image" content="${img}">`, '<meta property="og:image:width" content="1200">', '<meta property="og:image:height" content="630">', `<meta property="og:image:alt" content="${esc(`${page.label}: ${page.description}`)}">`, `<meta name="twitter:image" content="${img}">`, `<meta name="twitter:image:alt" content="${esc(`${page.label}: ${page.description}`)}">`] : []),
     ...(opts.markdown ? [`<link rel="alternate" type="text/markdown" href="${url}index.md" title="${esc(page.label)} as Markdown">`] : []),
     `<link rel="alternate" type="text/plain" href="${site}/llms.txt" title="uispace for language models (llms.txt)">`,
   ]

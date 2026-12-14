@@ -9,6 +9,8 @@ export function fitDesktop(box: HTMLElement, frame: HTMLElement) {
     // The scale actually applied (a phone stylesheet may switch it off).
     const k = Number.parseFloat(getComputedStyle(frame).scale) || 1
     const h = frame.offsetHeight
+    // Something is drawn: the height kept free for it on a phone (--hm, site.css) can go.
+    if (h > 80) box.dataset.drawn = ''
     frame.style.marginBottom = k < 1 ? `${-Math.floor(h * (1 - k))}px` : ''
     box.style.setProperty('--fit-h', `${Math.ceil(h * k)}px`)
   }
