@@ -5,7 +5,7 @@ import {
   Maximize2, ArrowUpRight, SlidersHorizontal, Zap, Layers, Info, Search, Menu, Lock, SquareTerminal, Palette, Blocks, Workflow, Command, Gem, BookOpen,
   ListTree, Accessibility, CircleHelp, Play, Puzzle, ChevronLeft, ChevronRight, FileText, Keyboard, Package, Database, Variable, ListOrdered, ChevronDown, LayoutTemplate, Tablet, Smartphone,
   RotateCcw, Bot, ChartColumn, LayoutDashboard, Plug, X, Plus, Map as MapIcon, History,
-  Wrench, TextCursorInput, FolderTree, SunMoon, Network, Hand, MousePointer2, Ruler, Timer, Compass, Scale, FlaskConical, Server, Calendar, Globe, Flag, Target, Cog,
+  Wrench, TextCursorInput, FolderTree, SunMoon, Network, Hand, MousePointer2, Ruler, Timer, Compass, Scale, FlaskConical, Server, Calendar, Globe, Flag, Target,
 } from 'lucide'
 
 type IconNode = [string, Record<string, string | number>][]
@@ -18,7 +18,7 @@ const LUCIDE = {
   anatomy: ListTree, a11y: Accessibility, faq: CircleHelp, play: Play, puzzle: Puzzle, prev: ChevronLeft, next: ChevronRight, markdown: FileText,
   keyboard: Keyboard, package: Package, attrs: Database, vars: Variable, steps: ListOrdered, chevron: ChevronDown, block: LayoutTemplate, tablet: Tablet, phone: Smartphone,
   reset: RotateCcw, bot: Bot, chart: ChartColumn, template: LayoutDashboard, plug: Plug, close: X, plus: Plus, map: MapIcon, history: History,
-  utils: Wrench, form: TextCursorInput, tree: FolderTree, scheme: SunMoon, registry: Network, hand: Hand, pointer: MousePointer2, ruler: Ruler, timer: Timer, compass: Compass, scale: Scale, flask: FlaskConical, server: Server, calendar: Calendar, globe: Globe, wind: Wind, flag: Flag, target: Target, how: Cog, layers: Layers, wrench: SlidersHorizontal,
+  utils: Wrench, form: TextCursorInput, tree: FolderTree, scheme: SunMoon, registry: Network, hand: Hand, pointer: MousePointer2, ruler: Ruler, timer: Timer, compass: Compass, scale: Scale, flask: FlaskConical, server: Server, calendar: Calendar, globe: Globe, wind: Wind, flag: Flag, target: Target, layers: Layers, wrench: SlidersHorizontal,
 } satisfies Record<string, IconNode>
 
 export type IconName = keyof typeof LUCIDE

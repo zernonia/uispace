@@ -8021,15 +8021,75 @@ kbd:not([data-slot]) {
   }
 }
 
-/* "How it works": an interactive figure (public/how) in a frame the size of its page. */
-.how-figure {
-  margin: 0 0 18px;
+/* The page hero: a hairline isometric drawing of the component (public/hero). Outlines only,
+   the active part bright; hovering the band plays the component's interaction. */
+.hero-band {
+  --hero-dim: color-mix(in oklab, var(--text) 30%, var(--bg));
+  --hero-faint: color-mix(in oklab, var(--text) 16%, var(--bg));
+  --hero-on: var(--text);
+  --hero-ease: cubic-bezier(0.32, 0.72, 0, 1);
+  display: grid;
+  place-items: center;
+  height: clamp(200px, 26vw, 320px);
+  margin: 0 0 28px;
+  border-bottom: 1px solid var(--line);
+  overflow: hidden;
 
-  & iframe {
+  & .hero-art {
+    width: min(100%, 640px);
+    aspect-ratio: 640 / 300;
+    max-height: 100%;
+  }
+
+  & svg {
     display: block;
     width: 100%;
-    border: 0;
-    background: transparent;
-    color-scheme: normal;
+    height: 100%;
+    overflow: visible;
+  }
+
+  & .h-fill { fill: var(--bg); }
+  & :is(.h-edge, .h-crease, .h-line) {
+    fill: none;
+    stroke: var(--hero-dim);
+    stroke-width: 1;
+    stroke-linejoin: round;
+    stroke-linecap: round;
+    vector-effect: non-scaling-stroke;
+    transition: stroke 360ms ease;
+  }
+  & .h-crease, & .h-faint { stroke: var(--hero-faint); }
+  & .h-dot { fill: var(--hero-dim); transition: fill 360ms ease; }
+
+  /* Bright parts: the rest ones until hover, the hover ones on hover. */
+  & [data-on="rest"] :is(.h-edge, .h-line), & .h-line[data-on="rest"] { stroke: var(--hero-on); }
+  & [data-on="rest"] .h-dot, & .h-dot[data-on="rest"] { fill: var(--hero-on); }
+
+  & .h-move { transform: var(--from); transition: transform 620ms var(--hero-ease); }
+  & .h-range { stroke: var(--hero-on); stroke-width: 2; stroke-dasharray: 1 1; stroke-dashoffset: var(--at); transition: stroke-dashoffset 620ms var(--hero-ease); }
+  & :is(.h-show-rest, .h-show-hover) { transition: opacity 300ms ease; }
+  & .h-show-hover { opacity: 0; }
+
+  & .h-cursor {
+    opacity: 0;
+    transition: opacity 240ms ease;
+
+    & path { fill: var(--bg); stroke: var(--hero-on); stroke-width: 1.2; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+  }
+
+  &:hover {
+    & [data-on="rest"] :is(.h-edge, .h-line), & .h-line[data-on="rest"] { stroke: var(--hero-dim); }
+    & [data-on="rest"] .h-dot, & .h-dot[data-on="rest"] { fill: var(--hero-dim); }
+    & [data-on="hover"] :is(.h-edge, .h-line), & .h-line[data-on="hover"] { stroke: var(--hero-on); }
+    & [data-on="hover"] .h-dot, & .h-dot[data-on="hover"] { fill: var(--hero-on); }
+    & .h-move { transform: var(--to); }
+    & .h-range { stroke-dashoffset: var(--to-at); }
+    & .h-show-rest { opacity: 0; }
+    & .h-show-hover { opacity: 1; }
+    & .h-cursor { opacity: 1; transition-delay: 80ms; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    & :is(.h-move, .h-range) { transition: none; }
   }
 }
