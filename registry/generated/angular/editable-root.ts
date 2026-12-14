@@ -1,0 +1,44 @@
+// Generated from registry/editable/editable.spec.mjs: edit the spec, then run `pnpm generate`.
+// The editable as parts: holds the value and reports a saved change (`valueChange`). Put a Preview and an Input inside, and buttons if you want them.
+// Content: children of <us-editable-root>
+import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
+import { NgTemplateOutlet } from '@angular/common'
+import { createEditable } from '@uispace/core/editable'
+
+@Component({
+  selector: 'us-editable-root',
+  imports: [NgTemplateOutlet],
+  host: { style: 'display: contents' },
+  template: `
+    <div data-slot="editable" [attr.data-editing]="state().editing ? '' : undefined">
+      <ng-content>
+
+      </ng-content>
+    </div>
+  `,
+})
+export class EditableRoot {
+  readonly value = input.required<string>()
+  readonly placeholder = input<string>()
+  readonly valueChange = output<{ value: string }>()
+
+  /** Shared with the parts inside. */
+  readonly controller = createEditable({
+    value: undefined as unknown as string,
+    placeholder: undefined,
+    onValueChange: (event) => this.valueChange.emit(event),
+  })
+  readonly state = signal(this.controller.getState())
+
+  constructor() {
+    const unsubscribe = this.controller.subscribe(() => this.state.set(this.controller.getState()))
+    const host: HTMLElement = inject(ElementRef).nativeElement
+    effect(() => this.controller.setValue(this.value()))
+    effect(() => this.controller.setPlaceholder(this.placeholder()))
+    afterNextRender(() => this.controller.mount(host.querySelector<HTMLElement>('[data-slot="editable"]')!))
+    inject(DestroyRef).onDestroy(() => {
+      unsubscribe()
+      this.controller.destroy()
+    })
+  }
+}

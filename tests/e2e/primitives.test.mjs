@@ -3,6 +3,9 @@
 // six frameworks through each one's "Your own layout" demo.
 import { test, beforeAll, afterAll } from 'vitest'
 import assert from 'node:assert/strict'
+import { writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
 import { startBrowser, wait } from './helpers.mjs'
 import { ctx, FRAMEWORKS } from './shared.mjs'
 
@@ -15,6 +18,11 @@ import.meta.glob([
   '../../packages/core/src/components/context-menu.ts',
   '../../registry/context-menu/context-menu.spec.mjs',
   '../../packages/theme/src/ui.css',
+  '../../packages/core/src/components/editable.ts',
+  '../../registry/editable/editable.spec.mjs',
+  '../../packages/theme/src/controls.css',
+  '../../packages/core/src/components/file-upload.ts',
+  '../../registry/file-upload/file-upload.spec.mjs',
 ])
 
 let b
@@ -129,6 +137,65 @@ for (const fw of FRAMEWORKS) {
     await p.keyboard.press('Escape')
     await wait(300)
     assert.equal(await count(`${C}-content]`), 0, 'Escape closes')
+    assert.deepEqual(b.errors, [])
+  })
+}
+
+for (const fw of FRAMEWORKS) {
+  test(`${fw}: editable as parts`, async () => {
+    b.errors.length = 0
+    await b.page.setViewport({ width: 1200, height: 900 })
+    const { p, visit, tap, count } = kit(fw)
+    await visit('editable--parts')
+    const C = '[id="editable--parts"] [data-slot=editable'
+    const before = await p.$eval(`${C}-preview]`, (e) => e.textContent.trim())
+    // Edit opens the field; Save and Cancel show only while editing.
+    assert.equal(await count(`${C}-submit]`), 0)
+    await tap(`${C}-edit]`)
+    await wait(200)
+    assert.equal(await count(`${C}-input]`), 1, 'Edit opens the field')
+    assert.equal(await count(`${C}-edit]`), 0, 'Edit hides while editing')
+    await p.keyboard.down('Control'); await p.keyboard.press('a'); await p.keyboard.up('Control')
+    await p.keyboard.type('Spring launch')
+    // Cancel puts it back, even though leaving the field would save.
+    await tap(`${C}-cancel]`)
+    await wait(250)
+    assert.equal(await p.$eval(`${C}-preview]`, (e) => e.textContent.trim()), before, 'Cancel keeps the old text')
+    // Save keeps the new text and reports it.
+    await tap(`${C}-preview]`)
+    await wait(200)
+    await p.keyboard.down('Control'); await p.keyboard.press('a'); await p.keyboard.up('Control')
+    await p.keyboard.type('Spring launch')
+    await tap(`${C}-submit]`)
+    await wait(250)
+    assert.equal(await p.$eval(`${C}-preview]`, (e) => e.textContent.trim()), 'Spring launch', 'Save keeps the new text')
+    assert.match(await p.$eval('#log', (e) => e.textContent), /Spring launch/)
+    assert.deepEqual(b.errors, [])
+  })
+}
+
+for (const fw of FRAMEWORKS) {
+  test(`${fw}: file upload as parts`, async () => {
+    b.errors.length = 0
+    await b.page.setViewport({ width: 1200, height: 900 })
+    const { p, visit, tap, count } = kit(fw)
+    await visit('file-upload--parts')
+    const C = '[id="file-upload--parts"] [data-slot=file-upload'
+    assert.equal(await p.$eval(`${C}-browse]`, (e) => e.textContent.trim()), 'Choose files', 'the Trigger takes its own label')
+    // The Trigger opens the chooser (through the root's input); the file then uploads.
+    const file = join(tmpdir(), 'uispace-notes.txt')
+    writeFileSync(file, 'hello')
+    const [chooser] = await Promise.all([p.waitForFileChooser(), tap(`${C}-browse]`)])
+    await chooser.accept([file])
+    await wait(300)
+    assert.equal(await count(`${C}-file]`), 1, 'the List shows the file')
+    assert.equal(await p.$eval(`${C}-file] b`, (e) => e.textContent), 'uispace-notes.txt')
+    await wait(2600)
+    assert.equal(await p.$eval(`${C}-file]`, (e) => e.dataset.status), 'done', 'it finishes')
+    assert.match(await p.$eval('#log', (e) => e.textContent), /Uploaded uispace-notes\.txt/)
+    await tap(`${C}-remove]`)
+    await wait(300)
+    assert.equal(await count(`${C}-file]`), 0, 'remove takes it off')
     assert.deepEqual(b.errors, [])
   })
 }

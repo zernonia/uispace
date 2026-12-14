@@ -8,7 +8,10 @@
     [data-slot="image-cropper-rotate"],
     [data-slot="image-cropper-zoom-in"],
     [data-slot="image-cropper-zoom-out"],
-    [data-slot="image-cropper-reset"]
+    [data-slot="image-cropper-reset"],
+    [data-slot="editable-edit"],
+    [data-slot="editable-submit"],
+    [data-slot="editable-cancel"]
   ) {
     display: inline-flex;
     align-items: center;
@@ -60,7 +63,10 @@
     [data-slot="image-cropper-rotate"],
     [data-slot="image-cropper-zoom-in"],
     [data-slot="image-cropper-zoom-out"],
-    [data-slot="image-cropper-reset"]
+    [data-slot="image-cropper-reset"],
+    [data-slot="editable-edit"],
+    [data-slot="editable-submit"],
+    [data-slot="editable-cancel"]
   ) {
     height: calc(var(--ui-spacing) * 9);
     border-color: var(--ui-border);
@@ -106,7 +112,7 @@
 
     /* Filled buttons share one recipe: a lit top edge and the same neutral drop as every other
        button. No coloured glow. */
-    &:is([data-variant="solid"], [data-variant="destructive"], [data-variant="danger"]) {
+    &:is([data-variant="solid"], [data-variant="destructive"], [data-variant="danger"], [data-slot="editable-submit"]) {
       --btn-fill: var(--ui-primary);
       border-color: color-mix(in oklab, var(--btn-fill) 80%, black);
       background: var(--btn-fill);
@@ -120,6 +126,10 @@
       &:active:not([data-disabled]) {
         box-shadow: inset 0 2px 4px color-mix(in oklab, var(--btn-fill) 60%, black);
       }
+    }
+
+    &[data-slot="editable-submit"] {
+      color: var(--ui-primary-foreground);
     }
 
     &:is([data-variant="destructive"], [data-variant="danger"]) {

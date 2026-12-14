@@ -1,0 +1,40 @@
+// Generated from registry/editable/editable.spec.mjs: edit the spec, then run `pnpm generate`.
+// The editable as parts: holds the value and reports a saved change (`valueChange`). Put a Preview and an Input inside, and buttons if you want them.
+import { createEffect, createSignal, onSettled } from 'solid-js'
+import type { JSX } from '@solidjs/web'
+import { createEditable } from '@uispace/core/editable'
+import { EditableContext } from './editable-context'
+
+export interface EditableRootProps {
+  value: string
+  placeholder?: string
+  onValueChange?: (event: { value: string }) => void
+  children?: JSX.Element
+}
+
+export function EditableRoot(props: EditableRootProps) {
+  const controller = createEditable({
+    value: props.value,
+    placeholder: props.placeholder,
+    onValueChange: (event) => props.onValueChange?.(event),
+  })
+  const [state, setState] = createSignal(controller.getState())
+  const unsubscribe = controller.subscribe(() => setState(controller.getState()))
+  let root!: HTMLElementTagNameMap['div']
+
+  createEffect(() => props.value, (value) => controller.setValue(value))
+  createEffect(() => props.placeholder, (value) => controller.setPlaceholder(value))
+  onSettled(() => {
+    controller.mount(root)
+    return () => {
+      unsubscribe()
+      controller.destroy()
+    }
+  })
+
+  return (
+    <EditableContext value={{ controller, state }}>
+      <div data-slot="editable" ref={root} data-editing={state().editing ? '' : undefined}>{props.children}</div>
+    </EditableContext>
+  )
+}

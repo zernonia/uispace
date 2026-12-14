@@ -1,0 +1,19 @@
+<script lang="ts">
+  // Generated from the spec demo: edit registry spec, then run `pnpm generate`.
+  import { EditablePreview, EditableInput, EditableEdit, EditableSubmit, EditableCancel, EditableRoot } from '@registry/svelte/editable-parts'
+  import { useLog } from '../../components/svelte/log'
+
+  const log = useLog()
+</script>
+
+<div class="demo-scene scene-field">
+  <small class="scene-eyebrow">Project name</small>
+  <EditableRoot value={'Untitled project'} onvaluechange={(e) => log(`Renamed to “${e.value}”`)}>
+    <EditablePreview />
+    <EditableInput />
+    <EditableEdit />
+    <EditableSubmit>Save</EditableSubmit>
+    <EditableCancel />
+  </EditableRoot>
+  <p class="scene-hint">Click to rename · Enter saves · Esc cancels</p>
+</div>

@@ -59,6 +59,66 @@
       "context-menu-parts.ts"
     ]
   },
+  "editable": {
+    "react": [
+      "editable-context.ts",
+      "editable-root.tsx",
+      "editable-preview.tsx",
+      "editable-input.tsx",
+      "editable-edit.tsx",
+      "editable-submit.tsx",
+      "editable-cancel.tsx",
+      "editable-parts.ts"
+    ],
+    "vue": [
+      "editable-context.ts",
+      "editable-root.vue",
+      "editable-preview.vue",
+      "editable-input.vue",
+      "editable-edit.vue",
+      "editable-submit.vue",
+      "editable-cancel.vue",
+      "editable-parts.ts"
+    ],
+    "svelte": [
+      "editable-context.ts",
+      "editable-root.svelte",
+      "editable-preview.svelte",
+      "editable-input.svelte",
+      "editable-edit.svelte",
+      "editable-submit.svelte",
+      "editable-cancel.svelte",
+      "editable-parts.ts"
+    ],
+    "solid": [
+      "editable-context.ts",
+      "editable-root.tsx",
+      "editable-preview.tsx",
+      "editable-input.tsx",
+      "editable-edit.tsx",
+      "editable-submit.tsx",
+      "editable-cancel.tsx",
+      "editable-parts.ts"
+    ],
+    "angular": [
+      "editable-root.ts",
+      "editable-preview.ts",
+      "editable-input.ts",
+      "editable-edit.ts",
+      "editable-submit.ts",
+      "editable-cancel.ts",
+      "editable-parts.ts"
+    ],
+    "web": [
+      "editable-root.ts",
+      "editable-preview.ts",
+      "editable-input.ts",
+      "editable-edit.ts",
+      "editable-submit.ts",
+      "editable-cancel.ts",
+      "editable-parts.ts"
+    ]
+  },
   "emoji-picker": {
     "react": [
       "emoji-picker-context.ts",
@@ -117,6 +177,54 @@
       "emoji-picker-empty.ts",
       "emoji-picker-preview.ts",
       "emoji-picker-parts.ts"
+    ]
+  },
+  "file-upload": {
+    "react": [
+      "file-upload-context.ts",
+      "file-upload-root.tsx",
+      "file-upload-dropzone.tsx",
+      "file-upload-trigger.tsx",
+      "file-upload-list.tsx",
+      "file-upload-parts.ts"
+    ],
+    "vue": [
+      "file-upload-context.ts",
+      "file-upload-root.vue",
+      "file-upload-dropzone.vue",
+      "file-upload-trigger.vue",
+      "file-upload-list.vue",
+      "file-upload-parts.ts"
+    ],
+    "svelte": [
+      "file-upload-context.ts",
+      "file-upload-root.svelte",
+      "file-upload-dropzone.svelte",
+      "file-upload-trigger.svelte",
+      "file-upload-list.svelte",
+      "file-upload-parts.ts"
+    ],
+    "solid": [
+      "file-upload-context.ts",
+      "file-upload-root.tsx",
+      "file-upload-dropzone.tsx",
+      "file-upload-trigger.tsx",
+      "file-upload-list.tsx",
+      "file-upload-parts.ts"
+    ],
+    "angular": [
+      "file-upload-root.ts",
+      "file-upload-dropzone.ts",
+      "file-upload-trigger.ts",
+      "file-upload-list.ts",
+      "file-upload-parts.ts"
+    ],
+    "web": [
+      "file-upload-root.ts",
+      "file-upload-dropzone.ts",
+      "file-upload-trigger.ts",
+      "file-upload-list.ts",
+      "file-upload-parts.ts"
     ]
   }
 }

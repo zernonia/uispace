@@ -182,6 +182,16 @@ export default {
       events: { select: '`Chose ${e.item.id}`' },
     }),
   ],
+  editable: [
+    v('parts', 'Your own layout', 'Built from parts: a custom preview, and Save and Cancel buttons beside the field while it is being edited.', {
+      parts: ['Preview', 'Input', 'Edit', { part: 'Submit', text: 'Save' }, 'Cancel'],
+    }),
+  ],
+  'file-upload': [
+    v('parts', 'Your own layout', 'Built from parts: a compact dropzone with its own button, and the list of uploads under it.', {
+      parts: [{ part: 'Dropzone', children: [{ part: 'Trigger', text: 'Choose files' }] }, 'List'],
+    }),
+  ],
   'emoji-picker': [
     v('recent', 'With recent picks', '`recent` puts emoji first; each pick joins them.', { props: { recent: "['🎉', '🚀', '👍', '❤️', '😂']" } }),
     v('wide', 'Ten per row', '`columns` of 10, with its own `placeholder`.', { props: { columns: '10', placeholder: "'Find a reaction…'" } }),

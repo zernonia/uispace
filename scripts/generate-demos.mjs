@@ -210,7 +210,7 @@ function partsDemo(fw, spec, d, from) {
     web: [],
   }[fw]
   const tree = `<${rootTag}${open.length ? ' ' + open.join(' ') : ''}>\n${indent(inner, 2)}\n</${rootTag}>`
-  const body = scened(d, tree, (x) => x, fw === 'react' ? 'className' : 'class')
+  const body = scened(d, tree, html, fw === 'react' ? 'className' : 'class')
   const header = `// ${MARK}: edit registry spec, then run \`pnpm generate\`.`
   const log = usesLog(d)
   if (fw === 'react' || fw === 'solid') return `${fw === 'react' ? '/** @jsxImportSource react */\n' : ''}${header}

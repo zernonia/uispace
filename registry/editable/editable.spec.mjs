@@ -1,4 +1,14 @@
-import { defineComponent, el, text, when } from '../spec.mjs'
+import { defineComponent, el, text, when, slot } from '../spec.mjs'
+
+// The pieces, shared by the ready-made template and the parts (EditableRoot, EditablePreview,
+// EditableInput, EditableEdit, EditableSubmit, EditableCancel).
+const ROOT = (children) => el('div', { 'data-slot': 'editable', ref: 'root', ':data-editing': "state.editing ? '' : undefined" }, children)
+const INPUT = el('input', { 'data-slot': 'editable-input', ':aria-label': 'state.placeholder' })
+const PREVIEW = (content) => el('button', { type: 'button', 'data-slot': 'editable-preview', ':data-placeholder': "state.value ? undefined : ''", '@click': 'controller.edit()' }, [
+  ...content,
+  el('span', { 'data-slot': 'editable-icon', 'aria-hidden': 'true' }),
+])
+const TEXT = [text('state.value || state.placeholder')]
 
 export default defineComponent({
   name: 'Editable',
@@ -12,13 +22,18 @@ export default defineComponent({
   events: [{ name: 'valueChange', type: '{ value: string }', option: 'onValueChange' }],
   slots: [],
   mount: 'root',
-  template: el('div', { 'data-slot': 'editable', ref: 'root', ':data-editing': "state.editing ? '' : undefined" }, [
-    when('state.editing',
-      el('input', { 'data-slot': 'editable-input', ':aria-label': 'state.placeholder' }),
-      el('button', { type: 'button', 'data-slot': 'editable-preview', ':data-placeholder': "state.value ? undefined : ''", '@click': 'controller.edit()' }, [
-        text('state.value || state.placeholder'),
-        el('span', { 'data-slot': 'editable-icon', 'aria-hidden': 'true' }),
-      ])),
-  ]),
+  template: ROOT([when('state.editing', INPUT, PREVIEW(TEXT))]),
+  parts: {
+    description: 'The editable as parts: holds the value and reports a saved change (`valueChange`). Put a Preview and an Input inside, and buttons if you want them.',
+    example: ['Preview', 'Input', 'Edit', 'Submit', 'Cancel'],
+    root: ROOT([slot('default')]),
+    list: [
+      { name: 'Preview', description: 'The text, shown until it is edited; a click edits it. Its children replace the text.', template: when('!state.editing', PREVIEW([slot('default', undefined, TEXT)])), slots: [{ name: 'default' }] },
+      { name: 'Input', description: 'The field, while editing: Enter or leaving saves, Escape cancels.', template: when('state.editing', INPUT) },
+      { name: 'Edit', description: 'A button that starts editing, shown while not editing. Its children are its label.', template: when('!state.editing', el('button', { type: 'button', 'data-slot': 'editable-edit', '@click': 'controller.edit()' }, [slot('default', undefined, ['Edit'])])), slots: [{ name: 'default' }] },
+      { name: 'Submit', description: 'A button that saves, shown while editing.', template: when('state.editing', el('button', { type: 'button', 'data-slot': 'editable-submit', '@click': 'controller.submit()' }, [slot('default', undefined, ['Save'])])), slots: [{ name: 'default' }] },
+      { name: 'Cancel', description: 'A button that puts the text back, shown while editing.', template: when('state.editing', el('button', { type: 'button', 'data-slot': 'editable-cancel', '@click': 'controller.cancel()' }, [slot('default', undefined, ['Cancel'])])), slots: [{ name: 'default' }] },
+    ],
+  },
   demo: { scene: { class: 'scene-field', before: '<small class="scene-eyebrow">Project name</small>', after: '<p class="scene-hint">Click to rename · Enter saves · Esc cancels</p>' }, props: { value: "'Untitled project'" }, events: { valueChange: '`Renamed to “${e.value}”`' } },
 })

@@ -26,7 +26,11 @@ export function createEditable(options: { value: string; placeholder?: string; o
     e.preventDefault()
   }
   const onBlur = (e: FocusEvent) => {
-    if ((e.target as Element).matches?.('[data-slot="editable-input"]')) queueMicrotask(() => commit(true))
+    if (!(e.target as Element).matches?.('[data-slot="editable-input"]')) return
+    // Moving to a Submit or Cancel button of the same editable lets that button decide.
+    const next = e.relatedTarget as Element | null
+    if (next && root?.contains(next) && next.matches('[data-slot="editable-submit"], [data-slot="editable-cancel"]')) return
+    queueMicrotask(() => commit(true))
   }
   return {
     ...s,
@@ -45,6 +49,10 @@ export function createEditable(options: { value: string; placeholder?: string; o
     setPlaceholder(next: string | undefined) {
       s.set({ placeholder: next ?? 'Click to edit' })
     },
+    /** Saves what is in the field. */
+    submit: () => commit(true),
+    /** Puts the text back as it was. */
+    cancel: () => commit(false),
     edit() {
       s.set({ editing: true })
       requestAnimationFrame(() => {

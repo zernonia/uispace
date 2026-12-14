@@ -1,0 +1,92 @@
+// Generated from registry/file-upload/file-upload.spec.mjs: edit the spec, then run `pnpm generate`.
+// The file upload as parts: holds the files and their uploads, and reports each one done (`upload`). Without a Dropzone, files can be dropped anywhere inside it.
+// <us-file-upload-root>: set `accept`, `maxMb`, `hint` as properties, listen for "upload" (the event's detail); children fill the content.
+import { createFileUpload } from '@uispace/core/file-upload'
+import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
+
+export class FileUploadRootElement extends HTMLElement {
+
+  #given?: Node[]
+  #controller = createFileUpload({
+    accept: undefined,
+    maxMb: undefined,
+    hint: undefined,
+    onUpload: (detail) => this.dispatchEvent(new CustomEvent('upload', { detail })),
+  })
+  #unsubscribe?: () => void
+
+  /** Shared with the parts inside. */
+  get controller() { return this.#controller }
+
+  #accept?: string
+  get accept(): string | undefined { return this.#accept }
+  set accept(value: string | undefined) {
+    this.#accept = value
+    this.#controller.setAccept(value)
+  }
+
+  #maxMb?: number
+  get maxMb(): number | undefined { return this.#maxMb }
+  set maxMb(value: number | undefined) {
+    this.#maxMb = value
+    this.#controller.setMaxMb(value)
+  }
+
+  #hint?: string
+  get hint(): string | undefined { return this.#hint }
+  set hint(value: string | undefined) {
+    this.#hint = value
+    this.#controller.setHint(value)
+  }
+
+  connectedCallback() {
+    if (this.#unsubscribe) return
+
+    const controller = this.#controller
+    // Children the page put inside the element fill its slots.
+    const given = (this.#given ??= [...this.childNodes])
+    let state = controller.getState()
+    let root!: HTMLElement
+    const n0 = document.createElement('div')
+    n0.setAttribute('data-slot', "file-upload")
+    root = n0
+    const n1 = document.createElement('span')
+    n1.style.display = 'contents'
+    const n1given = slotted(given, 'default')
+    const n1render = n1given.length ? () => n1given : undefined
+    const n1fallback = n1render ? undefined : (() => {
+
+      n1.append()
+      return () => {
+      }
+    })()
+    if (n1render) n1.append(...[n1render()].flat())
+    n0.append(n1)
+    const n2 = document.createElement('input')
+    n2.setAttribute('type', "file")
+    n2.setAttribute('multiple', "")
+    n2.setAttribute('hidden', "")
+    n2.setAttribute('data-slot', "file-upload-input")
+    n2.setAttribute('tabindex', "-1")
+    n0.append(n2)
+    const update = () => {
+      state = controller.getState()
+      attr(n2, 'accept', state.accept)
+    }
+    update()
+    this.replaceChildren(n0)
+    this.#unsubscribe = controller.subscribe(update)
+    // Once the parts inside have connected and drawn themselves.
+    queueMicrotask(() => controller.mount(root))
+  }
+
+  disconnectedCallback() {
+    this.#unsubscribe?.()
+    this.#unsubscribe = undefined
+    this.#controller.destroy()
+  }
+}
+
+export function defineFileUploadRoot(tag = 'us-file-upload-root') {
+  if (!customElements.get(tag)) customElements.define(tag, FileUploadRootElement)
+}

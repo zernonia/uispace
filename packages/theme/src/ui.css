@@ -2222,6 +2222,13 @@
     min-width: 12rem;
   }
 
+  /* As parts, with Edit, Submit or Cancel buttons: one row. */
+  [data-slot="editable"]:has([data-slot="editable-edit"], [data-slot="editable-submit"], [data-slot="editable-cancel"]) {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
   [data-slot="editable-preview"],
   [data-slot="editable-input"] {
     height: 2.25rem;

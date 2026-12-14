@@ -1,0 +1,36 @@
+<script lang="ts">
+  // Generated from registry/editable/editable.spec.mjs: edit the spec, then run `pnpm generate`.
+  // The editable as parts: holds the value and reports a saved change (`valueChange`). Put a Preview and an Input inside, and buttons if you want them.
+  import { onMount, untrack, type Snippet } from 'svelte'
+  import { createEditable } from '@uispace/core/editable'
+  import { setEditableContext } from './editable-context'
+
+  let { value, placeholder, onvaluechange, children }: {
+    value: string
+    placeholder?: string
+    onvaluechange?: (event: { value: string }) => void
+    children?: Snippet
+  } = $props()
+
+  const controller = createEditable({
+    value: untrack(() => value),
+    placeholder: untrack(() => placeholder),
+    onValueChange: (event) => onvaluechange?.(event),
+  })
+  let view = $state.raw(controller.getState())
+  const unsubscribe = controller.subscribe(() => (view = controller.getState()))
+  let root: HTMLElement
+  setEditableContext({ controller, get state() { return (view) } })
+
+  $effect(() => controller.setValue(value))
+  $effect(() => controller.setPlaceholder(placeholder))
+  onMount(() => {
+    controller.mount(root)
+    return () => {
+      unsubscribe()
+      controller.destroy()
+    }
+  })
+</script>
+
+<div data-slot="editable" bind:this={root} data-editing={view.editing ? '' : undefined}>{@render children?.()}</div>

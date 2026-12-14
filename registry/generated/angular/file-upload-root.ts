@@ -1,0 +1,48 @@
+// Generated from registry/file-upload/file-upload.spec.mjs: edit the spec, then run `pnpm generate`.
+// The file upload as parts: holds the files and their uploads, and reports each one done (`upload`). Without a Dropzone, files can be dropped anywhere inside it.
+// Content: children of <us-file-upload-root>
+import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
+import { NgTemplateOutlet } from '@angular/common'
+import { createFileUpload } from '@uispace/core/file-upload'
+
+@Component({
+  selector: 'us-file-upload-root',
+  imports: [NgTemplateOutlet],
+  host: { style: 'display: contents' },
+  template: `
+    <div data-slot="file-upload">
+      <ng-content>
+
+      </ng-content>
+      <input type="file" multiple hidden data-slot="file-upload-input" tabindex="-1" [attr.accept]="state().accept" />
+    </div>
+  `,
+})
+export class FileUploadRoot {
+  readonly accept = input<string>()
+  readonly maxMb = input<number>()
+  readonly hint = input<string>()
+  readonly upload = output<{ name: string }>()
+
+  /** Shared with the parts inside. */
+  readonly controller = createFileUpload({
+    accept: undefined,
+    maxMb: undefined,
+    hint: undefined,
+    onUpload: (event) => this.upload.emit(event),
+  })
+  readonly state = signal(this.controller.getState())
+
+  constructor() {
+    const unsubscribe = this.controller.subscribe(() => this.state.set(this.controller.getState()))
+    const host: HTMLElement = inject(ElementRef).nativeElement
+    effect(() => this.controller.setAccept(this.accept()))
+    effect(() => this.controller.setMaxMb(this.maxMb()))
+    effect(() => this.controller.setHint(this.hint()))
+    afterNextRender(() => this.controller.mount(host.querySelector<HTMLElement>('[data-slot="file-upload"]')!))
+    inject(DestroyRef).onDestroy(() => {
+      unsubscribe()
+      this.controller.destroy()
+    })
+  }
+}

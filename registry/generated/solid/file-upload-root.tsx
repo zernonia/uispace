@@ -1,0 +1,46 @@
+// Generated from registry/file-upload/file-upload.spec.mjs: edit the spec, then run `pnpm generate`.
+// The file upload as parts: holds the files and their uploads, and reports each one done (`upload`). Without a Dropzone, files can be dropped anywhere inside it.
+import { createEffect, createSignal, onSettled } from 'solid-js'
+import type { JSX } from '@solidjs/web'
+import { createFileUpload } from '@uispace/core/file-upload'
+import { FileUploadContext } from './file-upload-context'
+
+export interface FileUploadRootProps {
+  accept?: string
+  maxMb?: number
+  hint?: string
+  onUpload?: (event: { name: string }) => void
+  children?: JSX.Element
+}
+
+export function FileUploadRoot(props: FileUploadRootProps) {
+  const controller = createFileUpload({
+    accept: props.accept,
+    maxMb: props.maxMb,
+    hint: props.hint,
+    onUpload: (event) => props.onUpload?.(event),
+  })
+  const [state, setState] = createSignal(controller.getState())
+  const unsubscribe = controller.subscribe(() => setState(controller.getState()))
+  let root!: HTMLElementTagNameMap['div']
+
+  createEffect(() => props.accept, (value) => controller.setAccept(value))
+  createEffect(() => props.maxMb, (value) => controller.setMaxMb(value))
+  createEffect(() => props.hint, (value) => controller.setHint(value))
+  onSettled(() => {
+    controller.mount(root)
+    return () => {
+      unsubscribe()
+      controller.destroy()
+    }
+  })
+
+  return (
+    <FileUploadContext value={{ controller, state }}>
+      <div data-slot="file-upload" ref={root}>
+        {props.children}
+        <input type="file" multiple="" hidden="" data-slot="file-upload-input" tabindex="-1" accept={state().accept} />
+      </div>
+    </FileUploadContext>
+  )
+}

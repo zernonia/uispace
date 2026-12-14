@@ -63,25 +63,34 @@ export function createFileUpload(options: Options) {
     mount(el, ctx, actions) {
       if (!el) return
       input = el.querySelector<HTMLInputElement>('[data-slot=file-upload-input]')
-      const zone = el.querySelector<HTMLElement>('[data-slot=file-upload-zone]') ?? el
+      // Listeners sit on the root: a drop counts over the dropzone, or anywhere inside when there
+      // is no dropzone (parts can leave it out).
+      const inZone = (e: Event) => {
+        const zone = el.querySelector('[data-slot=file-upload-zone]')
+        return !zone || zone.contains(e.target as Node)
+      }
       let depth = 0
       const add = (files: FileList | null | undefined) => { if (files?.length) actions.add(files) }
-      const enter = (e: DragEvent) => { e.preventDefault(); depth++; ctx.update({ over: true }) }
-      const over = (e: DragEvent) => e.preventDefault()
-      const leave = () => { depth = Math.max(0, depth - 1); if (!depth) ctx.update({ over: false }) }
-      const drop = (e: DragEvent) => { e.preventDefault(); depth = 0; ctx.update({ over: false }); add(e.dataTransfer?.files) }
-      const change = () => { add(input?.files); if (input) input.value = '' }
-      zone.addEventListener('dragenter', enter)
-      zone.addEventListener('dragover', over)
-      zone.addEventListener('dragleave', leave)
-      zone.addEventListener('drop', drop)
-      input?.addEventListener('change', change)
+      const enter = (e: DragEvent) => { if (!inZone(e)) return; e.preventDefault(); depth++; ctx.update({ over: true }) }
+      const over = (e: DragEvent) => { if (inZone(e)) e.preventDefault() }
+      const leave = (e: DragEvent) => { if (!inZone(e)) return; depth = Math.max(0, depth - 1); if (!depth) ctx.update({ over: false }) }
+      const drop = (e: DragEvent) => { if (!inZone(e)) return; e.preventDefault(); depth = 0; ctx.update({ over: false }); add(e.dataTransfer?.files) }
+      const change = (e: Event) => {
+        if (e.target !== input) return
+        add(input?.files)
+        if (input) input.value = ''
+      }
+      el.addEventListener('dragenter', enter)
+      el.addEventListener('dragover', over)
+      el.addEventListener('dragleave', leave)
+      el.addEventListener('drop', drop)
+      el.addEventListener('change', change)
       return () => {
-        zone.removeEventListener('dragenter', enter)
-        zone.removeEventListener('dragover', over)
-        zone.removeEventListener('dragleave', leave)
-        zone.removeEventListener('drop', drop)
-        input?.removeEventListener('change', change)
+        el.removeEventListener('dragenter', enter)
+        el.removeEventListener('dragover', over)
+        el.removeEventListener('dragleave', leave)
+        el.removeEventListener('drop', drop)
+        el.removeEventListener('change', change)
         timers.forEach(clearInterval)
       }
     },
