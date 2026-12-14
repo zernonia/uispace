@@ -26,6 +26,7 @@
   $effect(() => controller.setLevels(levels))
   $effect(() => controller.setFormat(format))
   onMount(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'heatmap-chart', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

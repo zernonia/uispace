@@ -33,7 +33,10 @@ watch(() => props.speed, (value) => controller.setSpeed(value))
 watch(() => props.format, (value) => controller.setFormat(value))
 watch(() => props.selected, (value) => controller.setSelected(value))
 watch(() => props.list, (value) => controller.setList(value))
-onMounted(() => controller.mount(root.value!))
+onMounted(() => {
+  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'globe-map', controller: controller })
+  controller.mount(root.value!)
+})
 onBeforeUnmount(() => {
   unsubscribe()
   controller.destroy()

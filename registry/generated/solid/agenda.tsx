@@ -32,6 +32,7 @@ export function Agenda(props: AgendaProps) {
   createEffect(() => props.to, (value) => controller.setTo(value))
   createEffect(() => props.now, (value) => controller.setNow(value))
   onSettled(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'agenda', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

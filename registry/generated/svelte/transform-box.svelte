@@ -24,6 +24,7 @@
   $effect(() => controller.setItems(items))
   $effect(() => controller.setDisableSnap(disableSnap))
   onMount(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'transform-box', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

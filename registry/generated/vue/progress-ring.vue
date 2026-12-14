@@ -16,7 +16,10 @@ const root = useTemplateRef<HTMLElement>('root')
 
 watch(() => props.value, (value) => controller.setValue(value))
 watch(() => props.max, (value) => controller.setMax(value))
-onMounted(() => controller.mount(root.value!))
+onMounted(() => {
+  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'progress-ring', controller: controller })
+  controller.mount(root.value!)
+})
 onBeforeUnmount(() => {
   unsubscribe()
   controller.destroy()

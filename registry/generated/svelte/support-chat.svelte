@@ -37,6 +37,7 @@
   $effect(() => controller.setQuick(quick))
   $effect(() => controller.setAnswers(answers))
   onMount(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'support-chat', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

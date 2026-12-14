@@ -24,6 +24,7 @@ export function DashboardOrders(props: DashboardOrdersProps) {
   useEffect(() => controller.setOrders(props.orders), [controller, props.orders])
   useEffect(() => controller.setCurrency(props.currency), [controller, props.currency])
   useEffect(() => {
+    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'dashboard-orders', controller: controller })
     controller.mount(root.current!)
     return () => controller.destroy()
   }, [controller])

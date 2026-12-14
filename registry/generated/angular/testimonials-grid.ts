@@ -61,7 +61,11 @@ export class TestimonialsGrid {
     effect(() => this.controller.setSubtitle(this.subtitle()))
     effect(() => this.controller.setItems(this.items()))
     effect(() => this.controller.setLimit(this.limit()))
-    afterNextRender(() => this.controller.mount(host.querySelector<HTMLElement>('[data-slot="testimonials-grid"]')!))
+    afterNextRender(() => {
+      const el = host.querySelector<HTMLElement>('[data-slot="testimonials-grid"]')!
+      Reflect.set(el, Symbol.for('uispace'), { name: 'testimonials-grid', controller: this.controller })
+      this.controller.mount(el)
+    })
     inject(DestroyRef).onDestroy(() => {
       unsubscribe()
       this.controller.destroy()

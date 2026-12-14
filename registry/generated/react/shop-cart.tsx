@@ -45,6 +45,7 @@ export function ShopCart(props: ShopCartProps) {
   useEffect(() => controller.setLines(props.lines), [controller, props.lines])
   useEffect(() => controller.setFreeOver(props.freeOver), [controller, props.freeOver])
   useEffect(() => {
+    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'shop-cart', controller: controller })
     controller.mount(root.current!)
     return () => controller.destroy()
   }, [controller])

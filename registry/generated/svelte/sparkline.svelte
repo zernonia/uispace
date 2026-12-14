@@ -26,6 +26,7 @@
   $effect(() => controller.setTone(tone))
   $effect(() => controller.setFormat(format))
   onMount(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'sparkline', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

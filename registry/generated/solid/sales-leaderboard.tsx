@@ -38,6 +38,7 @@ export function SalesLeaderboard(props: SalesLeaderboardProps) {
   createEffect(() => props.period, (value) => controller.setPeriod(value))
   createEffect(() => props.currency, (value) => controller.setCurrency(value))
   onSettled(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'sales-leaderboard', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

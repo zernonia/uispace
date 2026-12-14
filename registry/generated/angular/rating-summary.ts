@@ -53,7 +53,11 @@ export class RatingSummary {
     const host: HTMLElement = inject(ElementRef).nativeElement
     effect(() => this.controller.setCounts(this.counts()))
     effect(() => this.controller.setLabel(this.label()))
-    afterNextRender(() => this.controller.mount(host.querySelector<HTMLElement>('[data-slot="rating-summary"]')!))
+    afterNextRender(() => {
+      const el = host.querySelector<HTMLElement>('[data-slot="rating-summary"]')!
+      Reflect.set(el, Symbol.for('uispace'), { name: 'rating-summary', controller: this.controller, agent: {'actions':{'filter':'Show only reviews with this many stars (1 to 5). The same number again shows every review.'}} })
+      this.controller.mount(el)
+    })
     inject(DestroyRef).onDestroy(() => {
       unsubscribe()
       this.controller.destroy()

@@ -31,6 +31,7 @@
   $effect(() => controller.setDays(days))
   $effect(() => controller.setLists(lists))
   onMount(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'dashboard-traffic', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

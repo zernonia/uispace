@@ -50,7 +50,11 @@ export class Sources {
     const host: HTMLElement = inject(ElementRef).nativeElement
     effect(() => this.controller.setItems(this.items()))
     effect(() => this.controller.setOpen(this.open()))
-    afterNextRender(() => this.controller.mount(host.querySelector<HTMLElement>('[data-slot="sources"]')!))
+    afterNextRender(() => {
+      const el = host.querySelector<HTMLElement>('[data-slot="sources"]')!
+      Reflect.set(el, Symbol.for('uispace'), { name: 'sources', controller: this.controller })
+      this.controller.mount(el)
+    })
     inject(DestroyRef).onDestroy(() => {
       unsubscribe()
       this.controller.destroy()

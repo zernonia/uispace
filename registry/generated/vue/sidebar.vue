@@ -22,7 +22,10 @@ const root = useTemplateRef<HTMLElement>('root')
 watch(() => props.groups, (value) => controller.setGroups(value))
 watch(() => props.value, (value) => controller.setValue(value))
 watch(() => props.collapsed, (value) => controller.setCollapsed(value))
-onMounted(() => controller.mount(root.value!))
+onMounted(() => {
+  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'sidebar', controller: controller })
+  controller.mount(root.value!)
+})
 onBeforeUnmount(() => {
   unsubscribe()
   controller.destroy()

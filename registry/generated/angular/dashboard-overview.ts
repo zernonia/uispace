@@ -68,7 +68,11 @@ export class DashboardOverview {
     effect(() => this.controller.setSubheading(this.subheading()))
     effect(() => this.controller.setRanges(this.ranges()))
     effect(() => this.controller.setRange(this.range()))
-    afterNextRender(() => this.controller.mount(host.querySelector<HTMLElement>('[data-slot="dashboard-overview"]')!))
+    afterNextRender(() => {
+      const el = host.querySelector<HTMLElement>('[data-slot="dashboard-overview"]')!
+      Reflect.set(el, Symbol.for('uispace'), { name: 'dashboard-overview', controller: this.controller })
+      this.controller.mount(el)
+    })
     inject(DestroyRef).onDestroy(() => {
       unsubscribe()
       this.controller.destroy()

@@ -24,6 +24,7 @@ export function LogosCycle(props: LogosCycleProps) {
   createEffect(() => props.logos, (value) => controller.setLogos(value))
   createEffect(() => props.visible, (value) => controller.setVisible(value))
   onSettled(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'logos-cycle', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

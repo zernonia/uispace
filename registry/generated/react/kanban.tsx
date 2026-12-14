@@ -22,6 +22,7 @@ export function Kanban(props: KanbanProps) {
   })
   useEffect(() => controller.setColumns(props.columns), [controller, props.columns])
   useEffect(() => {
+    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'kanban', controller: controller })
     controller.mount(root.current!)
     return () => controller.destroy()
   }, [controller])

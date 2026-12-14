@@ -47,7 +47,11 @@ export class ReactionBar {
     const host: HTMLElement = inject(ElementRef).nativeElement
     effect(() => this.controller.setReactions(this.reactions()))
     effect(() => this.controller.setPalette(this.palette()))
-    afterNextRender(() => this.controller.mount(host.querySelector<HTMLElement>('[data-slot="reaction-bar"]')!))
+    afterNextRender(() => {
+      const el = host.querySelector<HTMLElement>('[data-slot="reaction-bar"]')!
+      Reflect.set(el, Symbol.for('uispace'), { name: 'reaction-bar', controller: this.controller })
+      this.controller.mount(el)
+    })
     inject(DestroyRef).onDestroy(() => {
       unsubscribe()
       this.controller.destroy()

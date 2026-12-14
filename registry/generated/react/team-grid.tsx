@@ -19,6 +19,7 @@ export function TeamGrid(props: TeamGridProps) {
   useEffect(() => controller.setSubtitle(props.subtitle), [controller, props.subtitle])
   useEffect(() => controller.setMembers(props.members), [controller, props.members])
   useEffect(() => {
+    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'team-grid', controller: controller })
     controller.mount(root.current!)
     return () => controller.destroy()
   }, [controller])

@@ -26,6 +26,7 @@ export function CtaEmail(props: CtaEmailProps) {
   useEffect(() => controller.setPlaceholder(props.placeholder), [controller, props.placeholder])
   useEffect(() => controller.setButton(props.button), [controller, props.button])
   useEffect(() => {
+    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'cta-email', controller: controller })
     controller.mount(root.current!)
     return () => controller.destroy()
   }, [controller])

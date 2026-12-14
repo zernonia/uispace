@@ -24,6 +24,7 @@
   $effect(() => controller.setItems(items))
   $effect(() => controller.setHeading(heading))
   onMount(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'notification-list', controller: controller, agent: {'actions':{'open':'Open a notification by its id, which marks it read.','readAll':'Mark every notification read.','dismiss':'Dismiss a notification by its id.'}} })
     controller.mount(root)
     return () => {
       unsubscribe()

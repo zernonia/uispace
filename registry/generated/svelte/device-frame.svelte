@@ -21,6 +21,7 @@
   $effect(() => controller.setDevice(device))
   $effect(() => controller.setUrl(url))
   onMount(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'device-frame', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

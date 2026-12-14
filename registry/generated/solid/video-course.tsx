@@ -37,6 +37,7 @@ export function VideoCourse(props: VideoCourseProps) {
   createEffect(() => props.poster, (value) => controller.setPoster(value))
   createEffect(() => props.src, (value) => controller.setSrc(value))
   onSettled(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'video-course', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

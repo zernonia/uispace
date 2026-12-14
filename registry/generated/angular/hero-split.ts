@@ -60,7 +60,11 @@ export class HeroSplit {
     effect(() => this.controller.setSubtitle(this.subtitle()))
     effect(() => this.controller.setPoints(this.points()))
     effect(() => this.controller.setCta(this.cta()))
-    afterNextRender(() => this.controller.mount(host.querySelector<HTMLElement>('[data-slot="hero-split"]')!))
+    afterNextRender(() => {
+      const el = host.querySelector<HTMLElement>('[data-slot="hero-split"]')!
+      Reflect.set(el, Symbol.for('uispace'), { name: 'hero-split', controller: this.controller })
+      this.controller.mount(el)
+    })
     inject(DestroyRef).onDestroy(() => {
       unsubscribe()
       this.controller.destroy()

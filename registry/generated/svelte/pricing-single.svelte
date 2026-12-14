@@ -37,6 +37,7 @@
   $effect(() => controller.setFeatures(features))
   $effect(() => controller.setMinSeats(minSeats))
   onMount(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'pricing-single', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

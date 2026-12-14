@@ -26,6 +26,7 @@
   $effect(() => controller.setSubheading(subheading))
   $effect(() => controller.setPages(pages))
   onMount(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'site-preview', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

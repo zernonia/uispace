@@ -38,6 +38,7 @@
   $effect(() => controller.setBetter(better))
   $effect(() => controller.setPeriod(period))
   onMount(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'stat-card', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

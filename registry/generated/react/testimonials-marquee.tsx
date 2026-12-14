@@ -17,6 +17,7 @@ export function TestimonialsMarquee(props: TestimonialsMarqueeProps) {
   useEffect(() => controller.setTitle(props.title), [controller, props.title])
   useEffect(() => controller.setItems(props.items), [controller, props.items])
   useEffect(() => {
+    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'testimonials-marquee', controller: controller })
     controller.mount(root.current!)
     return () => controller.destroy()
   }, [controller])

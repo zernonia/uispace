@@ -31,6 +31,7 @@ export function ZoomPan(props: ZoomPanProps) {
   useEffect(() => controller.setControls(props.controls), [controller, props.controls])
   useEffect(() => controller.setFree(props.free), [controller, props.free])
   useEffect(() => {
+    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'zoom-pan', controller: controller })
     controller.mount(root.current!)
     return () => controller.destroy()
   }, [controller])

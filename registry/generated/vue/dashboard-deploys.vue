@@ -29,7 +29,10 @@ watch(() => props.stages, (value) => controller.setStages(value))
 watch(() => props.commits, (value) => controller.setCommits(value))
 watch(() => props.lines, (value) => controller.setLines(value))
 watch(() => props.branch, (value) => controller.setBranch(value))
-onMounted(() => controller.mount(root.value!))
+onMounted(() => {
+  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'dashboard-deploys', controller: controller })
+  controller.mount(root.value!)
+})
 onBeforeUnmount(() => {
   unsubscribe()
   controller.destroy()

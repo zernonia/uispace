@@ -25,6 +25,7 @@
   $effect(() => controller.setSubheading(subheading))
   $effect(() => controller.setEvents(events))
   onMount(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'events-list', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

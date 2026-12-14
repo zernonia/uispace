@@ -43,6 +43,7 @@
   $effect(() => controller.setSelected(selected))
   $effect(() => controller.setList(list))
   onMount(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'globe-map', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

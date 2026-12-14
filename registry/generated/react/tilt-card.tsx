@@ -16,6 +16,7 @@ export function TiltCard(props: TiltCardProps) {
 
   useEffect(() => controller.setMax(props.max), [controller, props.max])
   useEffect(() => {
+    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'tilt-card', controller: controller })
     controller.mount(root.current!)
     return () => controller.destroy()
   }, [controller])

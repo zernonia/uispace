@@ -29,7 +29,10 @@ watch(() => props.perSeat, (value) => controller.setPerSeat(value))
 watch(() => props.maxSeats, (value) => controller.setMaxSeats(value))
 watch(() => props.discount, (value) => controller.setDiscount(value))
 watch(() => props.currency, (value) => controller.setCurrency(value))
-onMounted(() => controller.mount(root.value!))
+onMounted(() => {
+  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'pricing-dial', controller: controller })
+  controller.mount(root.value!)
+})
 onBeforeUnmount(() => {
   unsubscribe()
   controller.destroy()

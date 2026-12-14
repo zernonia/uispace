@@ -21,6 +21,7 @@ export function Steps(props: StepsProps) {
   createEffect(() => props.items, (value) => controller.setItems(value))
   createEffect(() => props.current, (value) => controller.setCurrent(value))
   onSettled(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'steps', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

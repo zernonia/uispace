@@ -17,6 +17,7 @@ export function Badge(props: BadgeProps) {
 
   useEffect(() => controller.setVariant(props.variant), [controller, props.variant])
   useEffect(() => {
+    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'badge', controller: controller })
     controller.mount(root.current!)
     return () => controller.destroy()
   }, [controller])

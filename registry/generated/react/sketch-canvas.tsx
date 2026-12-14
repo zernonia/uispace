@@ -26,6 +26,7 @@ export function SketchCanvas(props: SketchCanvasProps) {
   useEffect(() => controller.setSizes(props.sizes), [controller, props.sizes])
   useEffect(() => controller.setBackground(props.background), [controller, props.background])
   useEffect(() => {
+    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'sketch-canvas', controller: controller })
     controller.mount(root.current!)
     return () => controller.destroy()
   }, [controller])

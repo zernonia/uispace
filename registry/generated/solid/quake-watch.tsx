@@ -38,6 +38,7 @@ export function QuakeWatch(props: QuakeWatchProps) {
   createEffect(() => props.thresholds, (value) => controller.setThresholds(value))
   createEffect(() => props.minimum, (value) => controller.setMinimum(value))
   onSettled(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'quake-watch', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

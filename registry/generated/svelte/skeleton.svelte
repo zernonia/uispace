@@ -24,6 +24,7 @@
   $effect(() => controller.setLines(lines))
   $effect(() => controller.setAvatar(avatar))
   onMount(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'skeleton', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

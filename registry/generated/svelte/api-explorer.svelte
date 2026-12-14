@@ -32,6 +32,7 @@
   $effect(() => controller.setEndpoints(endpoints))
   $effect(() => controller.setBase(base))
   onMount(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'api-explorer', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

@@ -157,6 +157,7 @@ export class AiResearchElement extends HTMLElement {
     update()
     this.replaceChildren(n0)
     this.#unsubscribe = controller.subscribe(update)
+    Reflect.set(root, Symbol.for('uispace'), { name: 'ai-research', controller: controller })
     controller.mount(root)
   }
 

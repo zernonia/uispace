@@ -31,6 +31,7 @@ export function DevExplorer(props: DevExplorerProps) {
   useEffect(() => controller.setContents(props.contents), [controller, props.contents])
   useEffect(() => controller.setOpen(props.open), [controller, props.open])
   useEffect(() => {
+    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'dev-explorer', controller: controller })
     controller.mount(root.current!)
     return () => controller.destroy()
   }, [controller])

@@ -26,7 +26,10 @@ watch(() => props.object, (value) => controller.setObject(value))
 watch(() => props.projection, (value) => controller.setProjection(value))
 watch(() => props.label, (value) => controller.setLabel(value))
 watch(() => props.format, (value) => controller.setFormat(value))
-onMounted(() => controller.mount(root.value!))
+onMounted(() => {
+  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'flow-map', controller: controller })
+  controller.mount(root.value!)
+})
 onBeforeUnmount(() => {
   unsubscribe()
   controller.destroy()

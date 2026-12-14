@@ -298,6 +298,7 @@ export class BentoProductElement extends HTMLElement {
     update()
     this.replaceChildren(n0)
     this.#unsubscribe = controller.subscribe(update)
+    Reflect.set(root, Symbol.for('uispace'), { name: 'bento-product', controller: controller })
     controller.mount(root)
   }
 

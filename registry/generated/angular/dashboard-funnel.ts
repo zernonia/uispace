@@ -64,7 +64,11 @@ export class DashboardFunnel {
     effect(() => this.controller.setSteps(this.steps()))
     effect(() => this.controller.setSources(this.sources()))
     effect(() => this.controller.setSourcesLabel(this.sourcesLabel()))
-    afterNextRender(() => this.controller.mount(host.querySelector<HTMLElement>('[data-slot="dashboard-funnel"]')!))
+    afterNextRender(() => {
+      const el = host.querySelector<HTMLElement>('[data-slot="dashboard-funnel"]')!
+      Reflect.set(el, Symbol.for('uispace'), { name: 'dashboard-funnel', controller: this.controller })
+      this.controller.mount(el)
+    })
     inject(DestroyRef).onDestroy(() => {
       unsubscribe()
       this.controller.destroy()

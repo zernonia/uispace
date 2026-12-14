@@ -33,6 +33,7 @@
   $effect(() => controller.setLinks(links))
   $effect(() => controller.setPlaceholder(placeholder))
   onMount(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'not-found', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

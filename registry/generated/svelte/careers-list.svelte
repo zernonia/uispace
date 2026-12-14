@@ -25,6 +25,7 @@
   $effect(() => controller.setSubheading(subheading))
   $effect(() => controller.setJobs(jobs))
   onMount(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'careers-list', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

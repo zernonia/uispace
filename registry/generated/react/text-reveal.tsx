@@ -17,6 +17,7 @@ export function TextReveal(props: TextRevealProps) {
   useEffect(() => controller.setText(props.text), [controller, props.text])
   useEffect(() => controller.setBy(props.by), [controller, props.by])
   useEffect(() => {
+    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'text-reveal', controller: controller })
     controller.mount(root.current!)
     return () => controller.destroy()
   }, [controller])

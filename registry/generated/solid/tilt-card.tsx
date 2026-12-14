@@ -20,6 +20,7 @@ export function TiltCard(props: TiltCardProps) {
 
   createEffect(() => props.max, (value) => controller.setMax(value))
   onSettled(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'tilt-card', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

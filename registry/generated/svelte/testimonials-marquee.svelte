@@ -20,6 +20,7 @@
   $effect(() => controller.setTitle(title))
   $effect(() => controller.setItems(items))
   onMount(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'testimonials-marquee', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

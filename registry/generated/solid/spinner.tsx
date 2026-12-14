@@ -21,6 +21,7 @@ export function Spinner(props: SpinnerProps) {
   createEffect(() => props.size, (value) => controller.setSize(value))
   createEffect(() => props.label, (value) => controller.setLabel(value))
   onSettled(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'spinner', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

@@ -22,6 +22,7 @@
   $effect(() => controller.setValue(value))
   $effect(() => controller.setStep(step))
   onMount(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'angle-slider', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

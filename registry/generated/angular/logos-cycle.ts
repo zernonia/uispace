@@ -38,7 +38,11 @@ export class LogosCycle {
     effect(() => this.controller.setHeading(this.heading()))
     effect(() => this.controller.setLogos(this.logos()))
     effect(() => this.controller.setVisible(this.visible()))
-    afterNextRender(() => this.controller.mount(host.querySelector<HTMLElement>('[data-slot="logos-cycle"]')!))
+    afterNextRender(() => {
+      const el = host.querySelector<HTMLElement>('[data-slot="logos-cycle"]')!
+      Reflect.set(el, Symbol.for('uispace'), { name: 'logos-cycle', controller: this.controller })
+      this.controller.mount(el)
+    })
     inject(DestroyRef).onDestroy(() => {
       unsubscribe()
       this.controller.destroy()

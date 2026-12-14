@@ -44,6 +44,7 @@
   $effect(() => controller.setFormat(format))
   $effect(() => controller.setMapStyle(mapStyle))
   onMount(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'heatmap-map', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

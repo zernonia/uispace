@@ -64,7 +64,11 @@ export class DevPlayground {
     effect(() => this.controller.setCode(this.code()))
     effect(() => this.controller.setFilename(this.filename()))
     effect(() => this.controller.setOutput(this.output()))
-    afterNextRender(() => this.controller.mount(host.querySelector<HTMLElement>('[data-slot="dev-playground"]')!))
+    afterNextRender(() => {
+      const el = host.querySelector<HTMLElement>('[data-slot="dev-playground"]')!
+      Reflect.set(el, Symbol.for('uispace'), { name: 'dev-playground', controller: this.controller })
+      this.controller.mount(el)
+    })
     inject(DestroyRef).onDestroy(() => {
       unsubscribe()
       this.controller.destroy()

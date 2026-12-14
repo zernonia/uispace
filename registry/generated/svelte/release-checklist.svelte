@@ -34,6 +34,7 @@
   $effect(() => controller.setItems(items))
   $effect(() => controller.setLast(last))
   onMount(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'release-checklist', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

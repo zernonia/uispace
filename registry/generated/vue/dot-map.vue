@@ -28,7 +28,10 @@ watch(() => props.spacing, (value) => controller.setSpacing(value))
 watch(() => props.top, (value) => controller.setTop(value))
 watch(() => props.label, (value) => controller.setLabel(value))
 watch(() => props.format, (value) => controller.setFormat(value))
-onMounted(() => controller.mount(root.value!))
+onMounted(() => {
+  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'dot-map', controller: controller })
+  controller.mount(root.value!)
+})
 onBeforeUnmount(() => {
   unsubscribe()
   controller.destroy()

@@ -102,7 +102,11 @@ export class BentoProduct {
     effect(() => this.controller.setTitle(this.title()))
     effect(() => this.controller.setSubtitle(this.subtitle()))
     effect(() => this.controller.setCards(this.cards()))
-    afterNextRender(() => this.controller.mount(host.querySelector<HTMLElement>('[data-slot="bento-product"]')!))
+    afterNextRender(() => {
+      const el = host.querySelector<HTMLElement>('[data-slot="bento-product"]')!
+      Reflect.set(el, Symbol.for('uispace'), { name: 'bento-product', controller: this.controller })
+      this.controller.mount(el)
+    })
     inject(DestroyRef).onDestroy(() => {
       unsubscribe()
       this.controller.destroy()

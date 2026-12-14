@@ -28,6 +28,7 @@ export function HabitTracker(props: HabitTrackerProps) {
   useEffect(() => controller.setHabits(props.habits), [controller, props.habits])
   useEffect(() => controller.setDays(props.days), [controller, props.days])
   useEffect(() => {
+    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'habit-tracker', controller: controller })
     controller.mount(root.current!)
     return () => controller.destroy()
   }, [controller])

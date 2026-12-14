@@ -38,6 +38,7 @@ export function RouteMap(props: RouteMapProps) {
   createEffect(() => props.mapStyle, (value) => controller.setMapStyle(value))
   createEffect(() => props.playback, (value) => controller.setPlayback(value))
   onSettled(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'route-map', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

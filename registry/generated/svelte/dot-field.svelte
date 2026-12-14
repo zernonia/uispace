@@ -18,6 +18,7 @@
 
   $effect(() => controller.setColor(color))
   onMount(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'dot-field', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

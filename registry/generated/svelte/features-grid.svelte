@@ -23,6 +23,7 @@
   $effect(() => controller.setSubtitle(subtitle))
   $effect(() => controller.setItems(items))
   onMount(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'features-grid', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

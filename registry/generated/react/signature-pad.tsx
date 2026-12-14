@@ -20,6 +20,7 @@ export function SignaturePad(props: SignaturePadProps) {
   })
 
   useEffect(() => {
+    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'signature-pad', controller: controller })
     controller.mount(root.current!)
     return () => controller.destroy()
   }, [controller])

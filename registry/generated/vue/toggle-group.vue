@@ -21,7 +21,10 @@ const root = useTemplateRef<HTMLElement>('root')
 watch(() => props.items, (value) => controller.setItems(value))
 watch(() => props.value, (value) => controller.setValue(value))
 watch(() => props.multiple, (value) => controller.setMultiple(value))
-onMounted(() => controller.mount(root.value!))
+onMounted(() => {
+  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'toggle-group', controller: controller })
+  controller.mount(root.value!)
+})
 onBeforeUnmount(() => {
   unsubscribe()
   controller.destroy()

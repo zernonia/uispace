@@ -24,7 +24,10 @@ watch(() => props.heading, (value) => controller.setHeading(value))
 watch(() => props.subheading, (value) => controller.setSubheading(value))
 watch(() => props.colors, (value) => controller.setColors(value))
 watch(() => props.max, (value) => controller.setMax(value))
-onMounted(() => controller.mount(root.value!))
+onMounted(() => {
+  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'color-studio', controller: controller })
+  controller.mount(root.value!)
+})
 onBeforeUnmount(() => {
   unsubscribe()
   controller.destroy()

@@ -27,6 +27,7 @@ export function HeatmapChart(props: HeatmapChartProps) {
   createEffect(() => props.levels, (value) => controller.setLevels(value))
   createEffect(() => props.format, (value) => controller.setFormat(value))
   onSettled(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'heatmap-chart', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

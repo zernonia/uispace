@@ -58,7 +58,11 @@ export class DataTable {
     const host: HTMLElement = inject(ElementRef).nativeElement
     effect(() => this.controller.setColumns(this.columns()))
     effect(() => this.controller.setRows(this.rows()))
-    afterNextRender(() => this.controller.mount(host.querySelector<HTMLElement>('[data-slot="data-table"]')!))
+    afterNextRender(() => {
+      const el = host.querySelector<HTMLElement>('[data-slot="data-table"]')!
+      Reflect.set(el, Symbol.for('uispace'), { name: 'data-table', controller: this.controller })
+      this.controller.mount(el)
+    })
     inject(DestroyRef).onDestroy(() => {
       unsubscribe()
       this.controller.destroy()

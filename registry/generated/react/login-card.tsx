@@ -30,6 +30,7 @@ export function LoginCard(props: LoginCardProps) {
   useEffect(() => controller.setError(props.error), [controller, props.error])
   useEffect(() => controller.setLoading(props.loading), [controller, props.loading])
   useEffect(() => {
+    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'login-card', controller: controller })
     controller.mount(root.current!)
     return () => controller.destroy()
   }, [controller])

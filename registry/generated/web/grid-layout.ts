@@ -160,6 +160,7 @@ export class GridLayoutElement extends HTMLElement {
     update()
     this.replaceChildren(n0)
     this.#unsubscribe = controller.subscribe(update)
+    Reflect.set(root, Symbol.for('uispace'), { name: 'grid-layout', controller: controller })
     controller.mount(root)
   }
 

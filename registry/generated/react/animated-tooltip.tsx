@@ -15,6 +15,7 @@ export function AnimatedTooltip(props: AnimatedTooltipProps) {
 
   useEffect(() => controller.setItems(props.items), [controller, props.items])
   useEffect(() => {
+    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'animated-tooltip', controller: controller })
     controller.mount(root.current!)
     return () => controller.destroy()
   }, [controller])

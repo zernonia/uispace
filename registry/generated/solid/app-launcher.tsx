@@ -31,6 +31,7 @@ export function AppLauncher(props: AppLauncherProps) {
   createEffect(() => props.apps, (value) => controller.setApps(value))
   createEffect(() => props.actions, (value) => controller.setActions(value))
   onSettled(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'app-launcher', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

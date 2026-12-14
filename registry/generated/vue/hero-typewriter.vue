@@ -33,7 +33,10 @@ watch(() => props.badge, (value) => controller.setBadge(value))
 watch(() => props.logos, (value) => controller.setLogos(value))
 watch(() => props.primary, (value) => controller.setPrimary(value))
 watch(() => props.secondary, (value) => controller.setSecondary(value))
-onMounted(() => controller.mount(root.value!))
+onMounted(() => {
+  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'hero-typewriter', controller: controller })
+  controller.mount(root.value!)
+})
 onBeforeUnmount(() => {
   unsubscribe()
   controller.destroy()

@@ -32,6 +32,7 @@ export function DashboardFunnel(props: DashboardFunnelProps) {
   createEffect(() => props.sources, (value) => controller.setSources(value))
   createEffect(() => props.sourcesLabel, (value) => controller.setSourcesLabel(value))
   onSettled(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'dashboard-funnel', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

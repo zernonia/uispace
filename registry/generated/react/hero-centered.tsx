@@ -28,6 +28,7 @@ export function HeroCentered(props: HeroCenteredProps) {
   useEffect(() => controller.setPrimary(props.primary), [controller, props.primary])
   useEffect(() => controller.setSecondary(props.secondary), [controller, props.secondary])
   useEffect(() => {
+    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'hero-centered', controller: controller })
     controller.mount(root.current!)
     return () => controller.destroy()
   }, [controller])

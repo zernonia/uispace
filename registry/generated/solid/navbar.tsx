@@ -29,6 +29,7 @@ export function Navbar(props: NavbarProps) {
   createEffect(() => props.cta, (value) => controller.setCta(value))
   createEffect(() => props.value, (value) => controller.setValue(value))
   onSettled(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'navbar', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

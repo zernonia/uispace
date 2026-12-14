@@ -28,6 +28,7 @@
   $effect(() => controller.setPlaceholder(placeholder))
   $effect(() => controller.setButton(button))
   onMount(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'cta-email', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

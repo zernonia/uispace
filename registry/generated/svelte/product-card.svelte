@@ -43,6 +43,7 @@
   $effect(() => controller.setReviews(reviews))
   $effect(() => controller.setBadge(badge))
   onMount(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'product-card', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

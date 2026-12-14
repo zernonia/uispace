@@ -18,6 +18,7 @@ export function Jellyfish(props: JellyfishProps) {
   useEffect(() => controller.setColors(props.colors), [controller, props.colors])
   useEffect(() => controller.setSpeed(props.speed), [controller, props.speed])
   useEffect(() => {
+    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'jellyfish', controller: controller })
     controller.mount(root.current!)
     return () => controller.destroy()
   }, [controller])

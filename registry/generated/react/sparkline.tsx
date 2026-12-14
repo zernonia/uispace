@@ -21,6 +21,7 @@ export function Sparkline(props: SparklineProps) {
   useEffect(() => controller.setTone(props.tone), [controller, props.tone])
   useEffect(() => controller.setFormat(props.format), [controller, props.format])
   useEffect(() => {
+    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'sparkline', controller: controller })
     controller.mount(root.current!)
     return () => controller.destroy()
   }, [controller])

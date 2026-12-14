@@ -29,6 +29,7 @@ export function UptimeMonitor(props: UptimeMonitorProps) {
   useEffect(() => controller.setRegions(props.regions), [controller, props.regions])
   useEffect(() => controller.setSelected(props.selected), [controller, props.selected])
   useEffect(() => {
+    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'uptime-monitor', controller: controller })
     controller.mount(root.current!)
     return () => controller.destroy()
   }, [controller])

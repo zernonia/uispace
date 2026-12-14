@@ -35,6 +35,7 @@ export function VideoPlayer(props: VideoPlayerProps) {
   createEffect(() => props.captionsLang, (value) => controller.setCaptionsLang(value))
   createEffect(() => props.duration, (value) => controller.setDuration(value))
   onSettled(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'video-player', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

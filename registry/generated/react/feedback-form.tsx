@@ -25,6 +25,7 @@ export function FeedbackForm(props: FeedbackFormProps) {
   useEffect(() => controller.setSubheading(props.subheading), [controller, props.subheading])
   useEffect(() => controller.setTopics(props.topics), [controller, props.topics])
   useEffect(() => {
+    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'feedback-form', controller: controller })
     controller.mount(root.current!)
     return () => controller.destroy()
   }, [controller])

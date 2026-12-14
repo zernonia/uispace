@@ -25,6 +25,7 @@ export function NotificationList(props: NotificationListProps) {
   createEffect(() => props.items, (value) => controller.setItems(value))
   createEffect(() => props.heading, (value) => controller.setHeading(value))
   onSettled(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'notification-list', controller: controller, agent: {'actions':{'open':'Open a notification by its id, which marks it read.','readAll':'Mark every notification read.','dismiss':'Dismiss a notification by its id.'}} })
     controller.mount(root)
     return () => {
       unsubscribe()

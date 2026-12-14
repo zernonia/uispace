@@ -89,7 +89,11 @@ export class ContactSplit {
     effect(() => this.controller.setWays(this.ways()))
     effect(() => this.controller.setTopics(this.topics()))
     effect(() => this.controller.setCity(this.city()))
-    afterNextRender(() => this.controller.mount(host.querySelector<HTMLElement>('[data-slot="contact-split"]')!))
+    afterNextRender(() => {
+      const el = host.querySelector<HTMLElement>('[data-slot="contact-split"]')!
+      Reflect.set(el, Symbol.for('uispace'), { name: 'contact-split', controller: this.controller })
+      this.controller.mount(el)
+    })
     inject(DestroyRef).onDestroy(() => {
       unsubscribe()
       this.controller.destroy()

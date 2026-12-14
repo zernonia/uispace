@@ -16,7 +16,10 @@ const unsubscribe = controller.subscribe(() => (state.value = controller.getStat
 const root = useTemplateRef<HTMLElement>('root')
 
 watch(() => props.items, (value) => controller.setItems(value))
-onMounted(() => controller.mount(root.value!, () => nextTick()))
+onMounted(() => {
+  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'sortable-list', controller: controller })
+  controller.mount(root.value!, () => nextTick())
+})
 onBeforeUnmount(() => {
   unsubscribe()
   controller.destroy()

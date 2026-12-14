@@ -32,6 +32,7 @@ export function PricingToggle(props: PricingToggleProps) {
   createEffect(() => props.yearly, (value) => controller.setYearly(value))
   createEffect(() => props.currency, (value) => controller.setCurrency(value))
   onSettled(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'pricing-toggle', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

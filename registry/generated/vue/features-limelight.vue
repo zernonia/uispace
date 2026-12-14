@@ -24,7 +24,10 @@ watch(() => props.heading, (value) => controller.setHeading(value))
 watch(() => props.subheading, (value) => controller.setSubheading(value))
 watch(() => props.features, (value) => controller.setFeatures(value))
 watch(() => props.value, (value) => controller.setValue(value))
-onMounted(() => controller.mount(root.value!))
+onMounted(() => {
+  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'features-limelight', controller: controller })
+  controller.mount(root.value!)
+})
 onBeforeUnmount(() => {
   unsubscribe()
   controller.destroy()

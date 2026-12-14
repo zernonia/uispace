@@ -153,6 +153,7 @@ export class DashboardUptimeElement extends HTMLElement {
     update()
     this.replaceChildren(n0)
     this.#unsubscribe = controller.subscribe(update)
+    Reflect.set(root, Symbol.for('uispace'), { name: 'dashboard-uptime', controller: controller })
     controller.mount(root)
   }
 

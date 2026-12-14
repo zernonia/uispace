@@ -69,7 +69,11 @@ export class PromptInput {
     effect(() => this.controller.setLoading(this.loading()))
     effect(() => this.controller.setModels(this.models()))
     effect(() => this.controller.setModel(this.model()))
-    afterNextRender(() => this.controller.mount(host.querySelector<HTMLElement>('[data-slot="prompt-input"]')!))
+    afterNextRender(() => {
+      const el = host.querySelector<HTMLElement>('[data-slot="prompt-input"]')!
+      Reflect.set(el, Symbol.for('uispace'), { name: 'prompt-input', controller: this.controller })
+      this.controller.mount(el)
+    })
     inject(DestroyRef).onDestroy(() => {
       unsubscribe()
       this.controller.destroy()

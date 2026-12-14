@@ -99,6 +99,7 @@ export class TerminalElement extends HTMLElement {
     update()
     this.replaceChildren(n0)
     this.#unsubscribe = controller.subscribe(update)
+    Reflect.set(root, Symbol.for('uispace'), { name: 'terminal', controller: controller })
     controller.mount(root)
   }
 

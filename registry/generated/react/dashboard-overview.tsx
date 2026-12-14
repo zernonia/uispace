@@ -30,6 +30,7 @@ export function DashboardOverview(props: DashboardOverviewProps) {
   useEffect(() => controller.setRanges(props.ranges), [controller, props.ranges])
   useEffect(() => controller.setRange(props.range), [controller, props.range])
   useEffect(() => {
+    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'dashboard-overview', controller: controller })
     controller.mount(root.current!)
     return () => controller.destroy()
   }, [controller])

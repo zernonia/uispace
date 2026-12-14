@@ -31,6 +31,7 @@ export function SettingsSecurity(props: SettingsSecurityProps) {
   useEffect(() => controller.setIssuer(props.issuer), [controller, props.issuer])
   useEffect(() => controller.setAccount(props.account), [controller, props.account])
   useEffect(() => {
+    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'settings-security', controller: controller })
     controller.mount(root.current!)
     return () => controller.destroy()
   }, [controller])

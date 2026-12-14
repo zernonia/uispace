@@ -32,6 +32,7 @@ export function HeroCentered(props: HeroCenteredProps) {
   createEffect(() => props.primary, (value) => controller.setPrimary(value))
   createEffect(() => props.secondary, (value) => controller.setSecondary(value))
   onSettled(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'hero-centered', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

@@ -58,6 +58,7 @@
   $effect(() => controller.setMinZoom(minZoom))
   $effect(() => controller.setMaxZoom(maxZoom))
   onMount(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'flow-canvas', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

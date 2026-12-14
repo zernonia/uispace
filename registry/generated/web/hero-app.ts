@@ -219,6 +219,7 @@ export class HeroAppElement extends HTMLElement {
     update()
     this.replaceChildren(n0)
     this.#unsubscribe = controller.subscribe(update)
+    Reflect.set(root, Symbol.for('uispace'), { name: 'hero-app', controller: controller })
     controller.mount(root)
   }
 

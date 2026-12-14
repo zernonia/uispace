@@ -72,7 +72,11 @@ export class ScatterChart {
     effect(() => this.controller.setXLabel(this.xLabel()))
     effect(() => this.controller.setYLabel(this.yLabel()))
     effect(() => this.controller.setFormat(this.format()))
-    afterNextRender(() => this.controller.mount(host.querySelector<HTMLElement>('[data-slot="scatter-chart"]')!))
+    afterNextRender(() => {
+      const el = host.querySelector<HTMLElement>('[data-slot="scatter-chart"]')!
+      Reflect.set(el, Symbol.for('uispace'), { name: 'scatter-chart', controller: this.controller })
+      this.controller.mount(el)
+    })
     inject(DestroyRef).onDestroy(() => {
       unsubscribe()
       this.controller.destroy()

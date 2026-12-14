@@ -64,7 +64,11 @@ export class SettingsSecurity {
     effect(() => this.controller.setGroups(this.groups()))
     effect(() => this.controller.setIssuer(this.issuer()))
     effect(() => this.controller.setAccount(this.account()))
-    afterNextRender(() => this.controller.mount(host.querySelector<HTMLElement>('[data-slot="settings-security"]')!))
+    afterNextRender(() => {
+      const el = host.querySelector<HTMLElement>('[data-slot="settings-security"]')!
+      Reflect.set(el, Symbol.for('uispace'), { name: 'settings-security', controller: this.controller })
+      this.controller.mount(el)
+    })
     inject(DestroyRef).onDestroy(() => {
       unsubscribe()
       this.controller.destroy()

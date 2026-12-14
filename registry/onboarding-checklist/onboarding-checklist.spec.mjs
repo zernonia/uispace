@@ -11,6 +11,8 @@ export default defineComponent({
   ],
   events: [{ name: 'complete', type: '{ id: string }', option: 'onComplete' }],
   slots: [],
+  // What an AI agent may do with it (the agent bridge, @uispace/core/agent).
+  agent: {"actions": {"choose": "Open a step by its id, to show its detail.", "complete": "Mark a step done by its id.", "reset": "Mark every step not done."}},
   mount: 'root',
   template: el('section', { 'data-slot': 'onboarding-checklist', ref: 'root', ':data-finished': "state.finished ? '' : undefined" }, [
     el('header', { 'data-slot': 'onboarding-checklist-head' }, [

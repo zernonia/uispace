@@ -28,7 +28,10 @@ watch(() => props.course, (value) => controller.setCourse(value))
 watch(() => props.lessons, (value) => controller.setLessons(value))
 watch(() => props.poster, (value) => controller.setPoster(value))
 watch(() => props.src, (value) => controller.setSrc(value))
-onMounted(() => controller.mount(root.value!))
+onMounted(() => {
+  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'video-course', controller: controller })
+  controller.mount(root.value!)
+})
 onBeforeUnmount(() => {
   unsubscribe()
   controller.destroy()

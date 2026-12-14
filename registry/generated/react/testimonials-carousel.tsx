@@ -19,6 +19,7 @@ export function TestimonialsCarousel(props: TestimonialsCarouselProps) {
   useEffect(() => controller.setItems(props.items), [controller, props.items])
   useEffect(() => controller.setInterval(props.interval), [controller, props.interval])
   useEffect(() => {
+    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'testimonials-carousel', controller: controller })
     controller.mount(root.current!)
     return () => controller.destroy()
   }, [controller])

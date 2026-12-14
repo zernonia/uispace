@@ -18,6 +18,7 @@ export function ScrambleText(props: ScrambleTextProps) {
 
   createEffect(() => props.text, (value) => controller.setText(value))
   onSettled(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'scramble-text', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

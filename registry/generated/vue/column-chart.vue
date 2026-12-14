@@ -21,7 +21,10 @@ watch(() => props.series, (value) => controller.setSeries(value))
 watch(() => props.data, (value) => controller.setData(value))
 watch(() => props.stacked, (value) => controller.setStacked(value))
 watch(() => props.format, (value) => controller.setFormat(value))
-onMounted(() => controller.mount(root.value!))
+onMounted(() => {
+  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'column-chart', controller: controller })
+  controller.mount(root.value!)
+})
 onBeforeUnmount(() => {
   unsubscribe()
   controller.destroy()

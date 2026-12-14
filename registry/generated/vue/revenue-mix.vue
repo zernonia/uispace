@@ -26,7 +26,10 @@ watch(() => props.heading, (value) => controller.setHeading(value))
 watch(() => props.subheading, (value) => controller.setSubheading(value))
 watch(() => props.views, (value) => controller.setViews(value))
 watch(() => props.current, (value) => controller.setCurrent(value))
-onMounted(() => controller.mount(root.value!))
+onMounted(() => {
+  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'revenue-mix', controller: controller })
+  controller.mount(root.value!)
+})
 onBeforeUnmount(() => {
   unsubscribe()
   controller.destroy()

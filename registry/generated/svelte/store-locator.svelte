@@ -33,6 +33,7 @@
   $effect(() => controller.setQuery(query))
   $effect(() => controller.setSelected(selected))
   onMount(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'store-locator', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

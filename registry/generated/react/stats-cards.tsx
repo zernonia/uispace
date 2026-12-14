@@ -17,6 +17,7 @@ export function StatsCards(props: StatsCardsProps) {
   useEffect(() => controller.setHeading(props.heading), [controller, props.heading])
   useEffect(() => controller.setItems(props.items), [controller, props.items])
   useEffect(() => {
+    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'stats-cards', controller: controller })
     controller.mount(root.current!)
     return () => controller.destroy()
   }, [controller])

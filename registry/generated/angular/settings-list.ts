@@ -56,7 +56,11 @@ export class SettingsList {
     const unsubscribe = this.controller.subscribe(() => this.state.set(this.controller.getState()))
     const host: HTMLElement = inject(ElementRef).nativeElement
     effect(() => this.controller.setGroups(this.groups()))
-    afterNextRender(() => this.controller.mount(host.querySelector<HTMLElement>('[data-slot="settings-list"]')!))
+    afterNextRender(() => {
+      const el = host.querySelector<HTMLElement>('[data-slot="settings-list"]')!
+      Reflect.set(el, Symbol.for('uispace'), { name: 'settings-list', controller: this.controller })
+      this.controller.mount(el)
+    })
     inject(DestroyRef).onDestroy(() => {
       unsubscribe()
       this.controller.destroy()

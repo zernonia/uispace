@@ -17,6 +17,7 @@ export function AspectRatio(props: AspectRatioProps) {
 
   useEffect(() => controller.setRatio(props.ratio), [controller, props.ratio])
   useEffect(() => {
+    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'aspect-ratio', controller: controller })
     controller.mount(root.current!)
     return () => controller.destroy()
   }, [controller])

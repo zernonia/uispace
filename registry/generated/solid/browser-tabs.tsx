@@ -20,6 +20,7 @@ export function BrowserTabs(props: BrowserTabsProps) {
 
   createEffect(() => props.tabs, (value) => controller.setTabs(value))
   onSettled(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'browser-tabs', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

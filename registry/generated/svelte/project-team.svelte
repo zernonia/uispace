@@ -31,6 +31,7 @@
   $effect(() => controller.setPeople(people))
   $effect(() => controller.setNote(note))
   onMount(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'project-team', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

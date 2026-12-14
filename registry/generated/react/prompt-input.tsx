@@ -31,6 +31,7 @@ export function PromptInput(props: PromptInputProps) {
   useEffect(() => controller.setModels(props.models), [controller, props.models])
   useEffect(() => controller.setModel(props.model), [controller, props.model])
   useEffect(() => {
+    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'prompt-input', controller: controller })
     controller.mount(root.current!)
     return () => controller.destroy()
   }, [controller])

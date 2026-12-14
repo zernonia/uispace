@@ -32,6 +32,7 @@
   $effect(() => controller.setLanguages(languages))
   $effect(() => controller.setUnit(unit))
   onMount(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'dashboard-contributions', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

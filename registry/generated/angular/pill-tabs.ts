@@ -36,7 +36,11 @@ export class PillTabs {
     const host: HTMLElement = inject(ElementRef).nativeElement
     effect(() => this.controller.setItems(this.items()))
     effect(() => this.controller.setValue(this.value()))
-    afterNextRender(() => this.controller.mount(host.querySelector<HTMLElement>('[data-slot="pill-tabs"]')!))
+    afterNextRender(() => {
+      const el = host.querySelector<HTMLElement>('[data-slot="pill-tabs"]')!
+      Reflect.set(el, Symbol.for('uispace'), { name: 'pill-tabs', controller: this.controller })
+      this.controller.mount(el)
+    })
     inject(DestroyRef).onDestroy(() => {
       unsubscribe()
       this.controller.destroy()

@@ -31,6 +31,7 @@
   $effect(() => controller.setItems(items))
   $effect(() => controller.setButton(button))
   onMount(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'features-list', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

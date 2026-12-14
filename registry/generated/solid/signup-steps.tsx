@@ -26,6 +26,7 @@ export function SignupSteps(props: SignupStepsProps) {
   createEffect(() => props.roles, (value) => controller.setRoles(value))
   createEffect(() => props.plans, (value) => controller.setPlans(value))
   onSettled(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'signup-steps', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

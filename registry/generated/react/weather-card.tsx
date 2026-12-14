@@ -27,6 +27,7 @@ export function WeatherCard(props: WeatherCardProps) {
   useEffect(() => controller.setHours(props.hours), [controller, props.hours])
   useEffect(() => controller.setUnit(props.unit), [controller, props.unit])
   useEffect(() => {
+    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'weather-card', controller: controller })
     controller.mount(root.current!)
     return () => controller.destroy()
   }, [controller])

@@ -37,6 +37,7 @@
   $effect(() => controller.setPeriod(period))
   $effect(() => controller.setCurrency(currency))
   onMount(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'sales-leaderboard', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

@@ -20,6 +20,7 @@
   $effect(() => controller.setData(data))
   $effect(() => controller.setFormat(format))
   onMount(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'line-chart', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

@@ -28,6 +28,7 @@ export function CtaDownload(props: CtaDownloadProps) {
   useEffect(() => controller.setVersion(props.version), [controller, props.version])
   useEffect(() => controller.setPlatforms(props.platforms), [controller, props.platforms])
   useEffect(() => {
+    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'cta-download', controller: controller })
     controller.mount(root.current!)
     return () => controller.destroy()
   }, [controller])

@@ -35,6 +35,7 @@ export function DeliveryTracker(props: DeliveryTrackerProps) {
   createEffect(() => props.stops, (value) => controller.setStops(value))
   createEffect(() => props.order, (value) => controller.setOrder(value))
   onSettled(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'delivery-tracker', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

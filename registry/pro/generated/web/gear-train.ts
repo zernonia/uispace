@@ -63,6 +63,7 @@ export class GearTrainElement extends HTMLElement {
     update()
     this.replaceChildren(n0)
     this.#unsubscribe = controller.subscribe(update)
+    Reflect.set(root, Symbol.for('uispace'), { name: 'gear-train', controller: controller })
     controller.mount(root)
   }
 

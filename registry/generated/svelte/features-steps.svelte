@@ -23,6 +23,7 @@
   $effect(() => controller.setSubtitle(subtitle))
   $effect(() => controller.setItems(items))
   onMount(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'features-steps', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

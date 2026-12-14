@@ -71,7 +71,11 @@ export class EventTicket {
     effect(() => this.controller.setHolder(this.holder()))
     effect(() => this.controller.setCode(this.code()))
     effect(() => this.controller.setHue(this.hue()))
-    afterNextRender(() => this.controller.mount(host.querySelector<HTMLElement>('[data-slot="event-ticket"]')!))
+    afterNextRender(() => {
+      const el = host.querySelector<HTMLElement>('[data-slot="event-ticket"]')!
+      Reflect.set(el, Symbol.for('uispace'), { name: 'event-ticket', controller: this.controller })
+      this.controller.mount(el)
+    })
     inject(DestroyRef).onDestroy(() => {
       unsubscribe()
       this.controller.destroy()

@@ -38,6 +38,7 @@ export function SupportChat(props: SupportChatProps) {
   createEffect(() => props.quick, (value) => controller.setQuick(value))
   createEffect(() => props.answers, (value) => controller.setAnswers(value))
   onSettled(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'support-chat', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

@@ -58,7 +58,11 @@ export class AiChat {
     effect(() => this.controller.setMessages(this.messages()))
     effect(() => this.controller.setReplies(this.replies()))
     effect(() => this.controller.setSources(this.sources()))
-    afterNextRender(() => this.controller.mount(host.querySelector<HTMLElement>('[data-slot="ai-chat"]')!))
+    afterNextRender(() => {
+      const el = host.querySelector<HTMLElement>('[data-slot="ai-chat"]')!
+      Reflect.set(el, Symbol.for('uispace'), { name: 'ai-chat', controller: this.controller })
+      this.controller.mount(el)
+    })
     inject(DestroyRef).onDestroy(() => {
       unsubscribe()
       this.controller.destroy()

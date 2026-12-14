@@ -23,6 +23,7 @@ export function SynthTerrain(props: SynthTerrainProps) {
   createEffect(() => props.colors, (value) => controller.setColors(value))
   createEffect(() => props.speed, (value) => controller.setSpeed(value))
   onSettled(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'synth-terrain', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

@@ -77,7 +77,11 @@ export class ActivityFeed {
     effect(() => this.controller.setItems(this.items()))
     effect(() => this.controller.setPageSize(this.pageSize()))
     effect(() => this.controller.setDelay(this.delay()))
-    afterNextRender(() => this.controller.mount(host.querySelector<HTMLElement>('[data-slot="activity-feed"]')!))
+    afterNextRender(() => {
+      const el = host.querySelector<HTMLElement>('[data-slot="activity-feed"]')!
+      Reflect.set(el, Symbol.for('uispace'), { name: 'activity-feed', controller: this.controller })
+      this.controller.mount(el)
+    })
     inject(DestroyRef).onDestroy(() => {
       unsubscribe()
       this.controller.destroy()

@@ -63,7 +63,11 @@ export class VideoPlayer {
     effect(() => this.controller.setCaptions(this.captions()))
     effect(() => this.controller.setCaptionsLang(this.captionsLang()))
     effect(() => this.controller.setDuration(this.duration()))
-    afterNextRender(() => this.controller.mount(host.querySelector<HTMLElement>('[data-slot="video-player"]')!))
+    afterNextRender(() => {
+      const el = host.querySelector<HTMLElement>('[data-slot="video-player"]')!
+      Reflect.set(el, Symbol.for('uispace'), { name: 'video-player', controller: this.controller })
+      this.controller.mount(el)
+    })
     inject(DestroyRef).onDestroy(() => {
       unsubscribe()
       this.controller.destroy()

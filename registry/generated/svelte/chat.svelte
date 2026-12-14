@@ -22,6 +22,7 @@
   $effect(() => controller.setMessages(messages))
   $effect(() => controller.setTyping(typing))
   onMount(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'chat', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

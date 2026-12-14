@@ -23,6 +23,7 @@ export function ReactionBar(props: ReactionBarProps) {
   createEffect(() => props.reactions, (value) => controller.setReactions(value))
   createEffect(() => props.palette, (value) => controller.setPalette(value))
   onSettled(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'reaction-bar', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

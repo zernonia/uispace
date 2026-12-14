@@ -22,6 +22,7 @@
   $effect(() => controller.setSrc(src))
   $effect(() => controller.setTrack(track))
   onMount(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'audio-player', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

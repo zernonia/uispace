@@ -32,6 +32,7 @@ export function GeojsonMap(props: GeojsonMapProps) {
   useEffect(() => controller.setSelected(props.selected), [controller, props.selected])
   useEffect(() => controller.setMapStyle(props.mapStyle), [controller, props.mapStyle])
   useEffect(() => {
+    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'geojson-map', controller: controller })
     controller.mount(root.current!)
     return () => controller.destroy()
   }, [controller])

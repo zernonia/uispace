@@ -8,3 +8,7 @@ tests/e2e/.artifacts
 apps/playground/.check
 .wrangler
 .release
+
+# Written by scripts/package-docs.mjs at build
+packages/*/docs
+packages/*/skills

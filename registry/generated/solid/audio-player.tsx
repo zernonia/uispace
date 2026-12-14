@@ -23,6 +23,7 @@ export function AudioPlayer(props: AudioPlayerProps) {
   createEffect(() => props.src, (value) => controller.setSrc(value))
   createEffect(() => props.track, (value) => controller.setTrack(value))
   onSettled(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'audio-player', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

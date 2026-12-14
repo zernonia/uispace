@@ -17,6 +17,7 @@
   let root: HTMLElement
 
   onMount(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'signature-pad', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

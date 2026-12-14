@@ -142,7 +142,11 @@ export class HeroProduct {
     effect(() => this.controller.setSecondary(this.secondary()))
     effect(() => this.controller.setNote(this.note()))
     effect(() => this.controller.setApp(this.app()))
-    afterNextRender(() => this.controller.mount(host.querySelector<HTMLElement>('[data-slot="hero-product"]')!))
+    afterNextRender(() => {
+      const el = host.querySelector<HTMLElement>('[data-slot="hero-product"]')!
+      Reflect.set(el, Symbol.for('uispace'), { name: 'hero-product', controller: this.controller })
+      this.controller.mount(el)
+    })
     inject(DestroyRef).onDestroy(() => {
       unsubscribe()
       this.controller.destroy()

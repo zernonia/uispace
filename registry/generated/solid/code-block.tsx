@@ -26,6 +26,7 @@ export function CodeBlock(props: CodeBlockProps) {
   createEffect(() => props.filename, (value) => controller.setFilename(value))
   createEffect(() => props.highlight, (value) => controller.setHighlight(value))
   onSettled(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'code-block', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

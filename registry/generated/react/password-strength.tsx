@@ -22,6 +22,7 @@ export function PasswordStrength(props: PasswordStrengthProps) {
   useEffect(() => controller.setLabel(props.label), [controller, props.label])
   useEffect(() => controller.setMinLength(props.minLength), [controller, props.minLength])
   useEffect(() => {
+    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'password-strength', controller: controller })
     controller.mount(root.current!)
     return () => controller.destroy()
   }, [controller])

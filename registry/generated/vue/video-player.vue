@@ -26,7 +26,10 @@ watch(() => props.caption, (value) => controller.setCaption(value))
 watch(() => props.captions, (value) => controller.setCaptions(value))
 watch(() => props.captionsLang, (value) => controller.setCaptionsLang(value))
 watch(() => props.duration, (value) => controller.setDuration(value))
-onMounted(() => controller.mount(root.value!))
+onMounted(() => {
+  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'video-player', controller: controller })
+  controller.mount(root.value!)
+})
 onBeforeUnmount(() => {
   unsubscribe()
   controller.destroy()

@@ -20,6 +20,7 @@ export function AspectRatio(props: AspectRatioProps) {
 
   createEffect(() => props.ratio, (value) => controller.setRatio(value))
   onSettled(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'aspect-ratio', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

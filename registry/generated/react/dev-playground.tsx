@@ -30,6 +30,7 @@ export function DevPlayground(props: DevPlaygroundProps) {
   useEffect(() => controller.setFilename(props.filename), [controller, props.filename])
   useEffect(() => controller.setOutput(props.output), [controller, props.output])
   useEffect(() => {
+    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'dev-playground', controller: controller })
     controller.mount(root.current!)
     return () => controller.destroy()
   }, [controller])

@@ -26,7 +26,10 @@ watch(() => props.series, (value) => controller.setSeries(value))
 watch(() => props.ranges, (value) => controller.setRanges(value))
 watch(() => props.range, (value) => controller.setRange(value))
 watch(() => props.currency, (value) => controller.setCurrency(value))
-onMounted(() => controller.mount(root.value!))
+onMounted(() => {
+  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'dashboard-revenue', controller: controller })
+  controller.mount(root.value!)
+})
 onBeforeUnmount(() => {
   unsubscribe()
   controller.destroy()

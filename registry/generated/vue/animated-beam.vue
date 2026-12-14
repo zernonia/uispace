@@ -18,7 +18,10 @@ const root = useTemplateRef<HTMLElement>('root')
 watch(() => props.from, (value) => controller.setFrom(value))
 watch(() => props.to, (value) => controller.setTo(value))
 watch(() => props.hub, (value) => controller.setHub(value))
-onMounted(() => controller.mount(root.value!))
+onMounted(() => {
+  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'animated-beam', controller: controller })
+  controller.mount(root.value!)
+})
 onBeforeUnmount(() => {
   unsubscribe()
   controller.destroy()

@@ -29,6 +29,7 @@
   $effect(() => controller.setCurve(curve))
   $effect(() => controller.setFormat(format))
   onMount(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'area-chart', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

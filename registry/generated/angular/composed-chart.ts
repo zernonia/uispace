@@ -99,7 +99,11 @@ export class ComposedChart {
     effect(() => this.controller.setData(this.data()))
     effect(() => this.controller.setCurve(this.curve()))
     effect(() => this.controller.setFormat(this.format()))
-    afterNextRender(() => this.controller.mount(host.querySelector<HTMLElement>('[data-slot="composed-chart"]')!))
+    afterNextRender(() => {
+      const el = host.querySelector<HTMLElement>('[data-slot="composed-chart"]')!
+      Reflect.set(el, Symbol.for('uispace'), { name: 'composed-chart', controller: this.controller })
+      this.controller.mount(el)
+    })
     inject(DestroyRef).onDestroy(() => {
       unsubscribe()
       this.controller.destroy()

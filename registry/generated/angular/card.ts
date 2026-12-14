@@ -55,7 +55,11 @@ export class Card {
     const unsubscribe = this.controller.subscribe(() => this.state.set(this.controller.getState()))
     const host: HTMLElement = inject(ElementRef).nativeElement
 
-    afterNextRender(() => this.controller.mount(host.querySelector<HTMLElement>('[data-slot="card"]')!))
+    afterNextRender(() => {
+      const el = host.querySelector<HTMLElement>('[data-slot="card"]')!
+      Reflect.set(el, Symbol.for('uispace'), { name: 'card', controller: this.controller })
+      this.controller.mount(el)
+    })
     inject(DestroyRef).onDestroy(() => {
       unsubscribe()
       this.controller.destroy()

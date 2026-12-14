@@ -33,6 +33,7 @@
   $effect(() => controller.setRange(range))
   $effect(() => controller.setCurrency(currency))
   onMount(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'dashboard-revenue', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

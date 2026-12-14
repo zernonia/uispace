@@ -144,6 +144,7 @@ export class AnimatedBeamElement extends HTMLElement {
     update()
     this.replaceChildren(n0)
     this.#unsubscribe = controller.subscribe(update)
+    Reflect.set(root, Symbol.for('uispace'), { name: 'animated-beam', controller: controller })
     controller.mount(root)
   }
 

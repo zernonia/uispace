@@ -23,6 +23,7 @@ export function ReviewsSummary(props: ReviewsSummaryProps) {
   createEffect(() => props.heading, (value) => controller.setHeading(value))
   createEffect(() => props.reviews, (value) => controller.setReviews(value))
   onSettled(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'reviews-summary', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

@@ -12,6 +12,8 @@ export default defineComponent({
   ],
   events: [{ name: 'filter', type: '{ stars: number | null }', option: 'onFilter' }],
   slots: [],
+  // What an AI agent may do with it (the agent bridge, @uispace/core/agent).
+  agent: {"actions": {"filter": "Show only reviews with this many stars (1 to 5). The same number again shows every review."}},
   mount: 'root',
   template: el('section', { 'data-slot': 'rating-summary', ref: 'root', ':data-visible': "state.visible ? '' : undefined" }, [
     el('div', { 'data-slot': 'rating-summary-score' }, [

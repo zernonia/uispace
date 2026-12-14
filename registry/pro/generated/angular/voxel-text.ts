@@ -38,7 +38,11 @@ export class VoxelText {
     effect(() => this.controller.setColors(this.colors()))
     effect(() => this.controller.setSpeed(this.speed()))
     effect(() => this.controller.setText(this.text()))
-    afterNextRender(() => this.controller.mount(host.querySelector<HTMLElement>('[data-slot="voxel-text"]')!))
+    afterNextRender(() => {
+      const el = host.querySelector<HTMLElement>('[data-slot="voxel-text"]')!
+      Reflect.set(el, Symbol.for('uispace'), { name: 'voxel-text', controller: this.controller })
+      this.controller.mount(el)
+    })
     inject(DestroyRef).onDestroy(() => {
       unsubscribe()
       this.controller.destroy()

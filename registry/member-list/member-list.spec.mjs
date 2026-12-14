@@ -11,6 +11,8 @@ export default defineComponent({
     { name: 'remove', type: '{ id: string }', option: 'onRemove' },
   ],
   slots: [],
+  // What an AI agent may do with it (the agent bridge, @uispace/core/agent).
+  agent: {"actions": {"setRole": "Give a member (by id) a role, by its name.", "remove": "Remove a member by id. It can be undone for a few seconds.", "undo": "Bring back the member just removed."}},
   mount: 'root',
   template: el('section', { 'data-slot': 'member-list', ref: 'root' }, [
     el('header', { 'data-slot': 'member-list-head' }, [el('h3', {}, ['Members']), el('small', {}, [text('state.count')])]),

@@ -20,6 +20,7 @@ export function RadialMenu(props: RadialMenuProps) {
 
   createEffect(() => props.items, (value) => controller.setItems(value))
   onSettled(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'radial-menu', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

@@ -23,6 +23,7 @@ export function FeaturesCompare(props: FeaturesCompareProps) {
   useEffect(() => controller.setThem(props.them), [controller, props.them])
   useEffect(() => controller.setRows(props.rows), [controller, props.rows])
   useEffect(() => {
+    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'features-compare', controller: controller })
     controller.mount(root.current!)
     return () => controller.destroy()
   }, [controller])

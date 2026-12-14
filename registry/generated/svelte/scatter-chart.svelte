@@ -29,6 +29,7 @@
   $effect(() => controller.setYLabel(yLabel))
   $effect(() => controller.setFormat(format))
   onMount(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'scatter-chart', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

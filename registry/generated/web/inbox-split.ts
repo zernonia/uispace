@@ -266,6 +266,7 @@ export class InboxSplitElement extends HTMLElement {
     update()
     this.replaceChildren(n0)
     this.#unsubscribe = controller.subscribe(update)
+    Reflect.set(root, Symbol.for('uispace'), { name: 'inbox-split', controller: controller })
     controller.mount(root)
   }
 

@@ -34,6 +34,7 @@ export function AnalyticsCard(props: AnalyticsCardProps) {
   createEffect(() => props.geo, (value) => controller.setGeo(value))
   createEffect(() => props.points, (value) => controller.setPoints(value))
   onSettled(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'analytics-card', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

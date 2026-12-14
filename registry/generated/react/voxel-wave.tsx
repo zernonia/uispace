@@ -18,6 +18,7 @@ export function VoxelWave(props: VoxelWaveProps) {
   useEffect(() => controller.setColors(props.colors), [controller, props.colors])
   useEffect(() => controller.setSpeed(props.speed), [controller, props.speed])
   useEffect(() => {
+    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'voxel-wave', controller: controller })
     controller.mount(root.current!)
     return () => controller.destroy()
   }, [controller])

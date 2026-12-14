@@ -18,6 +18,7 @@ export function FlipClock(props: FlipClockProps) {
 
   createEffect(() => props.to, (value) => controller.setTo(value))
   onSettled(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'flip-clock', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

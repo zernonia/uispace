@@ -63,7 +63,11 @@ export class BannerAnnouncement {
     effect(() => this.controller.setText(this.text()))
     effect(() => this.controller.setLink(this.link()))
     effect(() => this.controller.setPersistent(this.persistent()))
-    afterNextRender(() => this.controller.mount(host.querySelector<HTMLElement>('[data-slot="banner-announcement"]')!))
+    afterNextRender(() => {
+      const el = host.querySelector<HTMLElement>('[data-slot="banner-announcement"]')!
+      Reflect.set(el, Symbol.for('uispace'), { name: 'banner-announcement', controller: this.controller })
+      this.controller.mount(el)
+    })
     inject(DestroyRef).onDestroy(() => {
       unsubscribe()
       this.controller.destroy()

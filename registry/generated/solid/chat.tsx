@@ -23,6 +23,7 @@ export function Chat(props: ChatProps) {
   createEffect(() => props.messages, (value) => controller.setMessages(value))
   createEffect(() => props.typing, (value) => controller.setTyping(value))
   onSettled(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'chat', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

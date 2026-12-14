@@ -189,6 +189,7 @@ export class SalesLeaderboardElement extends HTMLElement {
     update()
     this.replaceChildren(n0)
     this.#unsubscribe = controller.subscribe(update)
+    Reflect.set(root, Symbol.for('uispace'), { name: 'sales-leaderboard', controller: controller })
     controller.mount(root)
   }
 

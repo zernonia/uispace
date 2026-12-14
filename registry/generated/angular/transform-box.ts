@@ -82,7 +82,11 @@ export class TransformBox {
     const host: HTMLElement = inject(ElementRef).nativeElement
     effect(() => this.controller.setItems(this.items()))
     effect(() => this.controller.setDisableSnap(this.disableSnap()))
-    afterNextRender(() => this.controller.mount(host.querySelector<HTMLElement>('[data-slot="transform-box"]')!))
+    afterNextRender(() => {
+      const el = host.querySelector<HTMLElement>('[data-slot="transform-box"]')!
+      Reflect.set(el, Symbol.for('uispace'), { name: 'transform-box', controller: this.controller })
+      this.controller.mount(el)
+    })
     inject(DestroyRef).onDestroy(() => {
       unsubscribe()
       this.controller.destroy()

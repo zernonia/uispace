@@ -32,6 +32,7 @@
   $effect(() => controller.setZones(zones))
   $effect(() => controller.setFormat(format))
   onMount(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'gauge-chart', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

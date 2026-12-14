@@ -28,7 +28,10 @@ watch(() => props.center, (value) => controller.setCenter(value))
 watch(() => props.zoom, (value) => controller.setZoom(value))
 watch(() => props.selected, (value) => controller.setSelected(value))
 watch(() => props.mapStyle, (value) => controller.setMapStyle(value))
-onMounted(() => controller.mount(root.value!))
+onMounted(() => {
+  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'geojson-map', controller: controller })
+  controller.mount(root.value!)
+})
 onBeforeUnmount(() => {
   unsubscribe()
   controller.destroy()

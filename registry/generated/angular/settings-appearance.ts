@@ -66,7 +66,11 @@ export class SettingsAppearance {
     effect(() => this.controller.setSubheading(this.subheading()))
     effect(() => this.controller.setDark(this.dark()))
     effect(() => this.controller.setSelected(this.selected()))
-    afterNextRender(() => this.controller.mount(host.querySelector<HTMLElement>('[data-slot="settings-appearance"]')!))
+    afterNextRender(() => {
+      const el = host.querySelector<HTMLElement>('[data-slot="settings-appearance"]')!
+      Reflect.set(el, Symbol.for('uispace'), { name: 'settings-appearance', controller: this.controller })
+      this.controller.mount(el)
+    })
     inject(DestroyRef).onDestroy(() => {
       unsubscribe()
       this.controller.destroy()

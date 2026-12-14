@@ -26,6 +26,7 @@ export function NativeSelect(props: NativeSelectProps) {
   createEffect(() => props.value, (value) => controller.setValue(value))
   createEffect(() => props.placeholder, (value) => controller.setPlaceholder(value))
   onSettled(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'native-select', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

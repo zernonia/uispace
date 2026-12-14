@@ -30,6 +30,7 @@ export function HeroRotating(props: HeroRotatingProps) {
   useEffect(() => controller.setSecondary(props.secondary), [controller, props.secondary])
   useEffect(() => controller.setInterval(props.interval), [controller, props.interval])
   useEffect(() => {
+    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'hero-rotating', controller: controller })
     controller.mount(root.current!)
     return () => controller.destroy()
   }, [controller])

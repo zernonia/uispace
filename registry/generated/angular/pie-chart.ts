@@ -54,7 +54,11 @@ export class PieChart {
     const host: HTMLElement = inject(ElementRef).nativeElement
     effect(() => this.controller.setData(this.data()))
     effect(() => this.controller.setFormat(this.format()))
-    afterNextRender(() => this.controller.mount(host.querySelector<HTMLElement>('[data-slot="pie-chart"]')!))
+    afterNextRender(() => {
+      const el = host.querySelector<HTMLElement>('[data-slot="pie-chart"]')!
+      Reflect.set(el, Symbol.for('uispace'), { name: 'pie-chart', controller: this.controller })
+      this.controller.mount(el)
+    })
     inject(DestroyRef).onDestroy(() => {
       unsubscribe()
       this.controller.destroy()

@@ -23,6 +23,7 @@
   $effect(() => controller.setSubheading(subheading))
   $effect(() => controller.setPeople(people))
   onMount(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'team-members', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

@@ -25,6 +25,7 @@
   $effect(() => controller.setSubheading(subheading))
   $effect(() => controller.setResources(resources))
   onMount(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'resource-library', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

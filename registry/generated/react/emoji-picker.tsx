@@ -26,6 +26,7 @@ export function EmojiPicker(props: EmojiPickerProps) {
   useEffect(() => controller.setColumns(props.columns), [controller, props.columns])
   useEffect(() => controller.setPlaceholder(props.placeholder), [controller, props.placeholder])
   useEffect(() => {
+    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'emoji-picker', controller: controller })
     controller.mount(root.current!)
     return () => controller.destroy()
   }, [controller])

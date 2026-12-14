@@ -27,7 +27,10 @@ watch(() => props.subheading, (value) => controller.setSubheading(value))
 watch(() => props.files, (value) => controller.setFiles(value))
 watch(() => props.contents, (value) => controller.setContents(value))
 watch(() => props.open, (value) => controller.setOpen(value))
-onMounted(() => controller.mount(root.value!))
+onMounted(() => {
+  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'dev-explorer', controller: controller })
+  controller.mount(root.value!)
+})
 onBeforeUnmount(() => {
   unsubscribe()
   controller.destroy()

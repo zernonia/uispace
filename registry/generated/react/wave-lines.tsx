@@ -16,6 +16,7 @@ export function WaveLines(props: WaveLinesProps) {
 
   useEffect(() => controller.setColor(props.color), [controller, props.color])
   useEffect(() => {
+    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'wave-lines', controller: controller })
     controller.mount(root.current!)
     return () => controller.destroy()
   }, [controller])

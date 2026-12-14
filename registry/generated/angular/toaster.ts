@@ -35,7 +35,11 @@ export class Toaster {
     const unsubscribe = this.controller.subscribe(() => this.state.set(this.controller.getState()))
     const host: HTMLElement = inject(ElementRef).nativeElement
     effect(() => this.controller.setStore(this.store()))
-    afterNextRender(() => this.controller.mount(host.querySelector<HTMLElement>('[data-slot="toaster"]')!))
+    afterNextRender(() => {
+      const el = host.querySelector<HTMLElement>('[data-slot="toaster"]')!
+      Reflect.set(el, Symbol.for('uispace'), { name: 'toaster', controller: this.controller })
+      this.controller.mount(el)
+    })
     inject(DestroyRef).onDestroy(() => {
       unsubscribe()
       this.controller.destroy()

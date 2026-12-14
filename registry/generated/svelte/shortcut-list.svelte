@@ -20,6 +20,7 @@
   $effect(() => controller.setGroups(groups))
   $effect(() => controller.setPlaceholder(placeholder))
   onMount(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'shortcut-list', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

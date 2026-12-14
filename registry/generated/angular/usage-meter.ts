@@ -54,7 +54,11 @@ export class UsageMeter {
     effect(() => this.controller.setItems(this.items()))
     effect(() => this.controller.setPlan(this.plan()))
     effect(() => this.controller.setResets(this.resets()))
-    afterNextRender(() => this.controller.mount(host.querySelector<HTMLElement>('[data-slot="usage-meter"]')!))
+    afterNextRender(() => {
+      const el = host.querySelector<HTMLElement>('[data-slot="usage-meter"]')!
+      Reflect.set(el, Symbol.for('uispace'), { name: 'usage-meter', controller: this.controller })
+      this.controller.mount(el)
+    })
     inject(DestroyRef).onDestroy(() => {
       unsubscribe()
       this.controller.destroy()

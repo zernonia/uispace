@@ -31,6 +31,7 @@
   $effect(() => controller.setVersion(version))
   $effect(() => controller.setPlatforms(platforms))
   onMount(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'cta-download', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

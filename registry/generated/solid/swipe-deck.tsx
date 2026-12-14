@@ -24,6 +24,7 @@ export function SwipeDeck(props: SwipeDeckProps) {
 
   createEffect(() => props.items, (value) => controller.setItems(value))
   onSettled(() => {
+    Reflect.set(stack, Symbol.for('uispace'), { name: 'swipe-deck', controller: controller })
     controller.mount(stack)
     return () => {
       unsubscribe()

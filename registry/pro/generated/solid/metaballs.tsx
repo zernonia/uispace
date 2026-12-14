@@ -20,6 +20,7 @@ export function Metaballs(props: MetaballsProps) {
 
   createEffect(() => props.colors, (value) => controller.setColors(value))
   onSettled(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'metaballs', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

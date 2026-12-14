@@ -59,7 +59,11 @@ export class KanbanBoard {
     effect(() => this.controller.setSubheading(this.subheading()))
     effect(() => this.controller.setColumns(this.columns()))
     effect(() => this.controller.setPeople(this.people()))
-    afterNextRender(() => this.controller.mount(host.querySelector<HTMLElement>('[data-slot="kanban-board"]')!))
+    afterNextRender(() => {
+      const el = host.querySelector<HTMLElement>('[data-slot="kanban-board"]')!
+      Reflect.set(el, Symbol.for('uispace'), { name: 'kanban-board', controller: this.controller })
+      this.controller.mount(el)
+    })
     inject(DestroyRef).onDestroy(() => {
       unsubscribe()
       this.controller.destroy()

@@ -26,6 +26,7 @@ export function OnboardingWelcome(props: OnboardingWelcomeProps) {
   createEffect(() => props.roles, (value) => controller.setRoles(value))
   createEffect(() => props.interests, (value) => controller.setInterests(value))
   onSettled(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'onboarding-welcome', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

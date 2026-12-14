@@ -24,7 +24,10 @@ watch(() => props.tag, (value) => controller.setTag(value))
 watch(() => props.text, (value) => controller.setText(value))
 watch(() => props.link, (value) => controller.setLink(value))
 watch(() => props.persistent, (value) => controller.setPersistent(value))
-onMounted(() => controller.mount(root.value!))
+onMounted(() => {
+  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'banner-announcement', controller: controller })
+  controller.mount(root.value!)
+})
 onBeforeUnmount(() => {
   unsubscribe()
   controller.destroy()

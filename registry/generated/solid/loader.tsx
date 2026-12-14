@@ -27,6 +27,7 @@ export function Loader(props: LoaderProps) {
   createEffect(() => props.text, (value) => controller.setText(value))
   createEffect(() => props.size, (value) => controller.setSize(value))
   onSettled(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'loader', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

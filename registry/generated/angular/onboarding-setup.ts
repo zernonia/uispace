@@ -53,7 +53,11 @@ export class OnboardingSetup {
     effect(() => this.controller.setSubheading(this.subheading()))
     effect(() => this.controller.setTasks(this.tasks()))
     effect(() => this.controller.setListHeading(this.listHeading()))
-    afterNextRender(() => this.controller.mount(host.querySelector<HTMLElement>('[data-slot="onboarding-setup"]')!))
+    afterNextRender(() => {
+      const el = host.querySelector<HTMLElement>('[data-slot="onboarding-setup"]')!
+      Reflect.set(el, Symbol.for('uispace'), { name: 'onboarding-setup', controller: this.controller })
+      this.controller.mount(el)
+    })
     inject(DestroyRef).onDestroy(() => {
       unsubscribe()
       this.controller.destroy()

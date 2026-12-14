@@ -59,7 +59,11 @@ export class OrdersTable {
     effect(() => this.controller.setSubheading(this.subheading()))
     effect(() => this.controller.setOrders(this.orders()))
     effect(() => this.controller.setCurrency(this.currency()))
-    afterNextRender(() => this.controller.mount(host.querySelector<HTMLElement>('[data-slot="orders-table"]')!))
+    afterNextRender(() => {
+      const el = host.querySelector<HTMLElement>('[data-slot="orders-table"]')!
+      Reflect.set(el, Symbol.for('uispace'), { name: 'orders-table', controller: this.controller })
+      this.controller.mount(el)
+    })
     inject(DestroyRef).onDestroy(() => {
       unsubscribe()
       this.controller.destroy()

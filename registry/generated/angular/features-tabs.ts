@@ -60,7 +60,11 @@ export class FeaturesTabs {
     effect(() => this.controller.setSubtitle(this.subtitle()))
     effect(() => this.controller.setItems(this.items()))
     effect(() => this.controller.setInterval(this.interval()))
-    afterNextRender(() => this.controller.mount(host.querySelector<HTMLElement>('[data-slot="features-tabs"]')!))
+    afterNextRender(() => {
+      const el = host.querySelector<HTMLElement>('[data-slot="features-tabs"]')!
+      Reflect.set(el, Symbol.for('uispace'), { name: 'features-tabs', controller: this.controller })
+      this.controller.mount(el)
+    })
     inject(DestroyRef).onDestroy(() => {
       unsubscribe()
       this.controller.destroy()

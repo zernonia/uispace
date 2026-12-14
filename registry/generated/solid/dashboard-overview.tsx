@@ -33,6 +33,7 @@ export function DashboardOverview(props: DashboardOverviewProps) {
   createEffect(() => props.ranges, (value) => controller.setRanges(value))
   createEffect(() => props.range, (value) => controller.setRange(value))
   onSettled(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'dashboard-overview', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

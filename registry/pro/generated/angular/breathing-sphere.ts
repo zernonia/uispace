@@ -35,7 +35,11 @@ export class BreathingSphere {
     const host: HTMLElement = inject(ElementRef).nativeElement
     effect(() => this.controller.setColors(this.colors()))
     effect(() => this.controller.setSpeed(this.speed()))
-    afterNextRender(() => this.controller.mount(host.querySelector<HTMLElement>('[data-slot="breathing-sphere"]')!))
+    afterNextRender(() => {
+      const el = host.querySelector<HTMLElement>('[data-slot="breathing-sphere"]')!
+      Reflect.set(el, Symbol.for('uispace'), { name: 'breathing-sphere', controller: this.controller })
+      this.controller.mount(el)
+    })
     inject(DestroyRef).onDestroy(() => {
       unsubscribe()
       this.controller.destroy()

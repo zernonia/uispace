@@ -90,7 +90,11 @@ export class NavbarMega {
     effect(() => this.controller.setMenus(this.menus()))
     effect(() => this.controller.setLinks(this.links()))
     effect(() => this.controller.setCta(this.cta()))
-    afterNextRender(() => this.controller.mount(host.querySelector<HTMLElement>('[data-slot="navbar-mega"]')!))
+    afterNextRender(() => {
+      const el = host.querySelector<HTMLElement>('[data-slot="navbar-mega"]')!
+      Reflect.set(el, Symbol.for('uispace'), { name: 'navbar-mega', controller: this.controller })
+      this.controller.mount(el)
+    })
     inject(DestroyRef).onDestroy(() => {
       unsubscribe()
       this.controller.destroy()

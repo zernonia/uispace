@@ -37,6 +37,7 @@
   $effect(() => controller.setFigures(figures))
   $effect(() => controller.setUnit(unit))
   onMount(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'logistics-network', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

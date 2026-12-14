@@ -74,7 +74,11 @@ export class FlowMap {
     effect(() => this.controller.setProjection(this.projection()))
     effect(() => this.controller.setLabel(this.label()))
     effect(() => this.controller.setFormat(this.format()))
-    afterNextRender(() => this.controller.mount(host.querySelector<HTMLElement>('[data-slot="flow-map"]')!))
+    afterNextRender(() => {
+      const el = host.querySelector<HTMLElement>('[data-slot="flow-map"]')!
+      Reflect.set(el, Symbol.for('uispace'), { name: 'flow-map', controller: this.controller })
+      this.controller.mount(el)
+    })
     inject(DestroyRef).onDestroy(() => {
       unsubscribe()
       this.controller.destroy()

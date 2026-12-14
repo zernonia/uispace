@@ -39,6 +39,7 @@
   $effect(() => controller.setCount(count))
   $effect(() => controller.setButton(button))
   onMount(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'launch-countdown', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

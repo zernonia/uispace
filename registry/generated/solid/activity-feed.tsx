@@ -35,6 +35,7 @@ export function ActivityFeed(props: ActivityFeedProps) {
   createEffect(() => props.pageSize, (value) => controller.setPageSize(value))
   createEffect(() => props.delay, (value) => controller.setDelay(value))
   onSettled(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'activity-feed', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

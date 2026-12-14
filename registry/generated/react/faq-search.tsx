@@ -21,6 +21,7 @@ export function FaqSearch(props: FaqSearchProps) {
   useEffect(() => controller.setItems(props.items), [controller, props.items])
   useEffect(() => controller.setPlaceholder(props.placeholder), [controller, props.placeholder])
   useEffect(() => {
+    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'faq-search', controller: controller })
     controller.mount(root.current!)
     return () => controller.destroy()
   }, [controller])

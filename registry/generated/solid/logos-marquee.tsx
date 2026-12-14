@@ -24,6 +24,7 @@ export function LogosMarquee(props: LogosMarqueeProps) {
   createEffect(() => props.logos, (value) => controller.setLogos(value))
   createEffect(() => props.duration, (value) => controller.setDuration(value))
   onSettled(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'logos-marquee', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

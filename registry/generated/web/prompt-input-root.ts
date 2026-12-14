@@ -95,6 +95,7 @@ export class PromptInputRootElement extends HTMLElement {
     this.replaceChildren(n0)
     this.#unsubscribe = controller.subscribe(update)
     // Once the parts inside have connected and drawn themselves.
+    Reflect.set(root, Symbol.for('uispace'), { name: 'prompt-input', controller: controller })
     queueMicrotask(() => controller.mount(root))
   }
 

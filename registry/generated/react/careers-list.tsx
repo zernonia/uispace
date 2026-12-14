@@ -24,6 +24,7 @@ export function CareersList(props: CareersListProps) {
   useEffect(() => controller.setSubheading(props.subheading), [controller, props.subheading])
   useEffect(() => controller.setJobs(props.jobs), [controller, props.jobs])
   useEffect(() => {
+    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'careers-list', controller: controller })
     controller.mount(root.current!)
     return () => controller.destroy()
   }, [controller])

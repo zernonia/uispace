@@ -70,7 +70,11 @@ export class RangeAreaChart {
     effect(() => this.controller.setLabel(this.label()))
     effect(() => this.controller.setCurve(this.curve()))
     effect(() => this.controller.setFormat(this.format()))
-    afterNextRender(() => this.controller.mount(host.querySelector<HTMLElement>('[data-slot="range-area-chart"]')!))
+    afterNextRender(() => {
+      const el = host.querySelector<HTMLElement>('[data-slot="range-area-chart"]')!
+      Reflect.set(el, Symbol.for('uispace'), { name: 'range-area-chart', controller: this.controller })
+      this.controller.mount(el)
+    })
     inject(DestroyRef).onDestroy(() => {
       unsubscribe()
       this.controller.destroy()

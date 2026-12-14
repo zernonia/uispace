@@ -20,6 +20,7 @@
   $effect(() => controller.setDate(date))
   $effect(() => controller.setLocale(locale))
   onMount(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'relative-time', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

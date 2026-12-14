@@ -19,7 +19,10 @@ const root = useTemplateRef<HTMLElement>('root')
 
 watch(() => props.snaps, (value) => controller.setSnaps(value))
 watch(() => props.snap, (value) => controller.setSnap(value))
-onMounted(() => controller.mount(root.value!))
+onMounted(() => {
+  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'sheet', controller: controller })
+  controller.mount(root.value!)
+})
 onBeforeUnmount(() => {
   unsubscribe()
   controller.destroy()

@@ -34,6 +34,7 @@
   $effect(() => controller.setPages(pages))
   $effect(() => controller.setPage(page))
   onMount(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'docs-navigator', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

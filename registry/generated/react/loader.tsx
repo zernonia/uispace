@@ -21,6 +21,7 @@ export function Loader(props: LoaderProps) {
   useEffect(() => controller.setText(props.text), [controller, props.text])
   useEffect(() => controller.setSize(props.size), [controller, props.size])
   useEffect(() => {
+    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'loader', controller: controller })
     controller.mount(root.current!)
     return () => controller.destroy()
   }, [controller])

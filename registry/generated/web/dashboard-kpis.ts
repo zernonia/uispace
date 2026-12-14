@@ -132,6 +132,7 @@ export class DashboardKpisElement extends HTMLElement {
     update()
     this.replaceChildren(n0)
     this.#unsubscribe = controller.subscribe(update)
+    Reflect.set(root, Symbol.for('uispace'), { name: 'dashboard-kpis', controller: controller })
     controller.mount(root)
   }
 

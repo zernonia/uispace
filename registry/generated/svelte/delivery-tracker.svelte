@@ -34,6 +34,7 @@
   $effect(() => controller.setStops(stops))
   $effect(() => controller.setOrder(order))
   onMount(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'delivery-tracker', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

@@ -20,6 +20,7 @@
   $effect(() => controller.setText(text))
   $effect(() => controller.setColor(color))
   onMount(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'particle-text', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

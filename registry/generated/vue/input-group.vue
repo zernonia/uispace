@@ -21,7 +21,10 @@ const root = useTemplateRef<HTMLElement>('root')
 watch(() => props.value, (value) => controller.setValue(value))
 watch(() => props.placeholder, (value) => controller.setPlaceholder(value))
 watch(() => props.type, (value) => controller.setType(value))
-onMounted(() => controller.mount(root.value!))
+onMounted(() => {
+  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'input-group', controller: controller })
+  controller.mount(root.value!)
+})
 onBeforeUnmount(() => {
   unsubscribe()
   controller.destroy()

@@ -17,6 +17,7 @@ export function Prose(props: ProseProps) {
   let root!: HTMLElementTagNameMap['div']
 
   onSettled(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'prose', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

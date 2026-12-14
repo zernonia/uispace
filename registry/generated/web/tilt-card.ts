@@ -55,6 +55,7 @@ export class TiltCardElement extends HTMLElement {
     update()
     this.replaceChildren(n0)
     this.#unsubscribe = controller.subscribe(update)
+    Reflect.set(root, Symbol.for('uispace'), { name: 'tilt-card', controller: controller })
     controller.mount(root)
   }
 

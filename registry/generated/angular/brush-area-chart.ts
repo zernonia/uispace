@@ -112,7 +112,11 @@ export class BrushAreaChart {
     effect(() => this.controller.setData(this.data()))
     effect(() => this.controller.setRange(this.range()))
     effect(() => this.controller.setFormat(this.format()))
-    afterNextRender(() => this.controller.mount(host.querySelector<HTMLElement>('[data-slot="brush-area-chart"]')!))
+    afterNextRender(() => {
+      const el = host.querySelector<HTMLElement>('[data-slot="brush-area-chart"]')!
+      Reflect.set(el, Symbol.for('uispace'), { name: 'brush-area-chart', controller: this.controller })
+      this.controller.mount(el)
+    })
     inject(DestroyRef).onDestroy(() => {
       unsubscribe()
       this.controller.destroy()

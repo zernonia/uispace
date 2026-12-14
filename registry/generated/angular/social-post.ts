@@ -92,7 +92,11 @@ export class SocialPost {
     effect(() => this.controller.setReactions(this.reactions()))
     effect(() => this.controller.setComments(this.comments()))
     effect(() => this.controller.setLink(this.link()))
-    afterNextRender(() => this.controller.mount(host.querySelector<HTMLElement>('[data-slot="social-post"]')!))
+    afterNextRender(() => {
+      const el = host.querySelector<HTMLElement>('[data-slot="social-post"]')!
+      Reflect.set(el, Symbol.for('uispace'), { name: 'social-post', controller: this.controller })
+      this.controller.mount(el)
+    })
     inject(DestroyRef).onDestroy(() => {
       unsubscribe()
       this.controller.destroy()

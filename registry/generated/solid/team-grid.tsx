@@ -24,6 +24,7 @@ export function TeamGrid(props: TeamGridProps) {
   createEffect(() => props.subtitle, (value) => controller.setSubtitle(value))
   createEffect(() => props.members, (value) => controller.setMembers(value))
   onSettled(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'team-grid', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

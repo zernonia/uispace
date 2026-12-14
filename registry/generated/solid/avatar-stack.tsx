@@ -21,6 +21,7 @@ export function AvatarStack(props: AvatarStackProps) {
   createEffect(() => props.items, (value) => controller.setItems(value))
   createEffect(() => props.max, (value) => controller.setMax(value))
   onSettled(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'avatar-stack', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

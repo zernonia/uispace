@@ -30,6 +30,7 @@
   $effect(() => controller.setColors(colors))
   $effect(() => controller.setMax(max))
   onMount(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'color-studio', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

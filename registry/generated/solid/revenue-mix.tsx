@@ -33,6 +33,7 @@ export function RevenueMix(props: RevenueMixProps) {
   createEffect(() => props.views, (value) => controller.setViews(value))
   createEffect(() => props.current, (value) => controller.setCurrent(value))
   onSettled(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'revenue-mix', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

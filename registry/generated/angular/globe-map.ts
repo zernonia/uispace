@@ -78,7 +78,11 @@ export class GlobeMap {
     effect(() => this.controller.setFormat(this.format()))
     effect(() => this.controller.setSelected(this.selected()))
     effect(() => this.controller.setList(this.list()))
-    afterNextRender(() => this.controller.mount(host.querySelector<HTMLElement>('[data-slot="globe-map"]')!))
+    afterNextRender(() => {
+      const el = host.querySelector<HTMLElement>('[data-slot="globe-map"]')!
+      Reflect.set(el, Symbol.for('uispace'), { name: 'globe-map', controller: this.controller })
+      this.controller.mount(el)
+    })
     inject(DestroyRef).onDestroy(() => {
       unsubscribe()
       this.controller.destroy()

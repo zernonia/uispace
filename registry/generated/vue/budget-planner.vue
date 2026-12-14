@@ -28,7 +28,10 @@ watch(() => props.income, (value) => controller.setIncome(value))
 watch(() => props.save, (value) => controller.setSave(value))
 watch(() => props.needs, (value) => controller.setNeeds(value))
 watch(() => props.currency, (value) => controller.setCurrency(value))
-onMounted(() => controller.mount(root.value!))
+onMounted(() => {
+  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'budget-planner', controller: controller })
+  controller.mount(root.value!)
+})
 onBeforeUnmount(() => {
   unsubscribe()
   controller.destroy()

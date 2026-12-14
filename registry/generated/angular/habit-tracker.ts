@@ -68,7 +68,11 @@ export class HabitTracker {
     effect(() => this.controller.setSubheading(this.subheading()))
     effect(() => this.controller.setHabits(this.habits()))
     effect(() => this.controller.setDays(this.days()))
-    afterNextRender(() => this.controller.mount(host.querySelector<HTMLElement>('[data-slot="habit-tracker"]')!))
+    afterNextRender(() => {
+      const el = host.querySelector<HTMLElement>('[data-slot="habit-tracker"]')!
+      Reflect.set(el, Symbol.for('uispace'), { name: 'habit-tracker', controller: this.controller })
+      this.controller.mount(el)
+    })
     inject(DestroyRef).onDestroy(() => {
       unsubscribe()
       this.controller.destroy()

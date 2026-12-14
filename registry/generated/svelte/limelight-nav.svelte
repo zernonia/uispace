@@ -22,6 +22,7 @@
   $effect(() => controller.setItems(items))
   $effect(() => controller.setValue(value))
   onMount(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'limelight-nav', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

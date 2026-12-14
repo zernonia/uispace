@@ -29,7 +29,11 @@ export class Kbd {
     const unsubscribe = this.controller.subscribe(() => this.state.set(this.controller.getState()))
     const host: HTMLElement = inject(ElementRef).nativeElement
     effect(() => this.controller.setKeys(this.keys()))
-    afterNextRender(() => this.controller.mount(host.querySelector<HTMLElement>('[data-slot="kbd-group"]')!))
+    afterNextRender(() => {
+      const el = host.querySelector<HTMLElement>('[data-slot="kbd-group"]')!
+      Reflect.set(el, Symbol.for('uispace'), { name: 'kbd', controller: this.controller })
+      this.controller.mount(el)
+    })
     inject(DestroyRef).onDestroy(() => {
       unsubscribe()
       this.controller.destroy()

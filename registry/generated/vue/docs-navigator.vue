@@ -27,7 +27,10 @@ watch(() => props.subheading, (value) => controller.setSubheading(value))
 watch(() => props.groups, (value) => controller.setGroups(value))
 watch(() => props.pages, (value) => controller.setPages(value))
 watch(() => props.page, (value) => controller.setPage(value))
-onMounted(() => controller.mount(root.value!))
+onMounted(() => {
+  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'docs-navigator', controller: controller })
+  controller.mount(root.value!)
+})
 onBeforeUnmount(() => {
   unsubscribe()
   controller.destroy()

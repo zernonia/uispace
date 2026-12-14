@@ -26,6 +26,7 @@ export function CareersList(props: CareersListProps) {
   createEffect(() => props.subheading, (value) => controller.setSubheading(value))
   createEffect(() => props.jobs, (value) => controller.setJobs(value))
   onSettled(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'careers-list', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

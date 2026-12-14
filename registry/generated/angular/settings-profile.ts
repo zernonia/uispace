@@ -76,7 +76,11 @@ export class SettingsProfile {
     const host: HTMLElement = inject(ElementRef).nativeElement
     effect(() => this.controller.setProfile(this.profile()))
     effect(() => this.controller.setHues(this.hues()))
-    afterNextRender(() => this.controller.mount(host.querySelector<HTMLElement>('[data-slot="settings-profile"]')!))
+    afterNextRender(() => {
+      const el = host.querySelector<HTMLElement>('[data-slot="settings-profile"]')!
+      Reflect.set(el, Symbol.for('uispace'), { name: 'settings-profile', controller: this.controller })
+      this.controller.mount(el)
+    })
     inject(DestroyRef).onDestroy(() => {
       unsubscribe()
       this.controller.destroy()

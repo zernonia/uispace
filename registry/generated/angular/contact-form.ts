@@ -72,7 +72,11 @@ export class ContactForm {
     effect(() => this.controller.setTitle(this.title()))
     effect(() => this.controller.setSubtitle(this.subtitle()))
     effect(() => this.controller.setDetails(this.details()))
-    afterNextRender(() => this.controller.mount(host.querySelector<HTMLElement>('[data-slot="contact-form"]')!))
+    afterNextRender(() => {
+      const el = host.querySelector<HTMLElement>('[data-slot="contact-form"]')!
+      Reflect.set(el, Symbol.for('uispace'), { name: 'contact-form', controller: this.controller })
+      this.controller.mount(el)
+    })
     inject(DestroyRef).onDestroy(() => {
       unsubscribe()
       this.controller.destroy()

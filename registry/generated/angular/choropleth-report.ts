@@ -70,7 +70,11 @@ export class ChoroplethReport {
     effect(() => this.controller.setMetrics(this.metrics()))
     effect(() => this.controller.setMetric(this.metric()))
     effect(() => this.controller.setTop(this.top()))
-    afterNextRender(() => this.controller.mount(host.querySelector<HTMLElement>('[data-slot="choropleth-report"]')!))
+    afterNextRender(() => {
+      const el = host.querySelector<HTMLElement>('[data-slot="choropleth-report"]')!
+      Reflect.set(el, Symbol.for('uispace'), { name: 'choropleth-report', controller: this.controller })
+      this.controller.mount(el)
+    })
     inject(DestroyRef).onDestroy(() => {
       unsubscribe()
       this.controller.destroy()

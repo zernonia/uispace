@@ -20,6 +20,7 @@
 
   $effect(() => controller.setItems(items))
   onMount(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'toc', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

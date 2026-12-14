@@ -17,6 +17,7 @@ export function RelativeTime(props: RelativeTimeProps) {
   useEffect(() => controller.setDate(props.date), [controller, props.date])
   useEffect(() => controller.setLocale(props.locale), [controller, props.locale])
   useEffect(() => {
+    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'relative-time', controller: controller })
     controller.mount(root.current!)
     return () => controller.destroy()
   }, [controller])

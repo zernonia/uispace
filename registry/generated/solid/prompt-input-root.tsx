@@ -40,6 +40,7 @@ export function PromptInputRoot(props: PromptInputRootProps) {
   createEffect(() => props.models, (value) => controller.setModels(value))
   createEffect(() => props.model, (value) => controller.setModel(value))
   onSettled(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'prompt-input', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

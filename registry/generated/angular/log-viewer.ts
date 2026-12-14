@@ -53,7 +53,11 @@ export class LogViewer {
     const host: HTMLElement = inject(ElementRef).nativeElement
     effect(() => this.controller.setLines(this.lines()))
     effect(() => this.controller.setHeading(this.heading()))
-    afterNextRender(() => this.controller.mount(host.querySelector<HTMLElement>('[data-slot="log-viewer"]')!))
+    afterNextRender(() => {
+      const el = host.querySelector<HTMLElement>('[data-slot="log-viewer"]')!
+      Reflect.set(el, Symbol.for('uispace'), { name: 'log-viewer', controller: this.controller })
+      this.controller.mount(el)
+    })
     inject(DestroyRef).onDestroy(() => {
       unsubscribe()
       this.controller.destroy()

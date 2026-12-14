@@ -16,6 +16,7 @@ export function Confetti(props: ConfettiProps) {
 
   useEffect(() => controller.setColors(props.colors), [controller, props.colors])
   useEffect(() => {
+    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'confetti', controller: controller })
     controller.mount(root.current!)
     return () => controller.destroy()
   }, [controller])

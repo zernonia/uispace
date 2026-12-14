@@ -18,6 +18,7 @@ export function Typewriter(props: TypewriterProps) {
 
   createEffect(() => props.words, (value) => controller.setWords(value))
   onSettled(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'typewriter', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

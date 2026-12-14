@@ -26,6 +26,7 @@ export function ProductGrid(props: ProductGridProps) {
   useEffect(() => controller.setItems(props.items), [controller, props.items])
   useEffect(() => controller.setCurrency(props.currency), [controller, props.currency])
   useEffect(() => {
+    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'product-grid', controller: controller })
     controller.mount(root.current!)
     return () => controller.destroy()
   }, [controller])

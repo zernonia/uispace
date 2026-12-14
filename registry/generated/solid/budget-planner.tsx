@@ -37,6 +37,7 @@ export function BudgetPlanner(props: BudgetPlannerProps) {
   createEffect(() => props.needs, (value) => controller.setNeeds(value))
   createEffect(() => props.currency, (value) => controller.setCurrency(value))
   onSettled(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'budget-planner', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

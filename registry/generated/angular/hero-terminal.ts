@@ -74,7 +74,11 @@ export class HeroTerminal {
     effect(() => this.controller.setSubtitle(this.subtitle()))
     effect(() => this.controller.setCommand(this.command()))
     effect(() => this.controller.setPrimary(this.primary()))
-    afterNextRender(() => this.controller.mount(host.querySelector<HTMLElement>('[data-slot="hero-terminal"]')!))
+    afterNextRender(() => {
+      const el = host.querySelector<HTMLElement>('[data-slot="hero-terminal"]')!
+      Reflect.set(el, Symbol.for('uispace'), { name: 'hero-terminal', controller: this.controller })
+      this.controller.mount(el)
+    })
     inject(DestroyRef).onDestroy(() => {
       unsubscribe()
       this.controller.destroy()

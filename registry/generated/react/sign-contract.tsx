@@ -31,6 +31,7 @@ export function SignContract(props: SignContractProps) {
   useEffect(() => controller.setTerms(props.terms), [controller, props.terms])
   useEffect(() => controller.setSigner(props.signer), [controller, props.signer])
   useEffect(() => {
+    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'sign-contract', controller: controller })
     controller.mount(root.current!)
     return () => controller.destroy()
   }, [controller])

@@ -27,7 +27,10 @@ watch(() => props.subheading, (value) => controller.setSubheading(value))
 watch(() => props.items, (value) => controller.setItems(value))
 watch(() => props.pageSize, (value) => controller.setPageSize(value))
 watch(() => props.delay, (value) => controller.setDelay(value))
-onMounted(() => controller.mount(root.value!))
+onMounted(() => {
+  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'activity-feed', controller: controller })
+  controller.mount(root.value!)
+})
 onBeforeUnmount(() => {
   unsubscribe()
   controller.destroy()

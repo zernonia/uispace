@@ -27,6 +27,7 @@ export function DashboardGoals(props: DashboardGoalsProps) {
   useEffect(() => controller.setScoreLabel(props.scoreLabel), [controller, props.scoreLabel])
   useEffect(() => controller.setZones(props.zones), [controller, props.zones])
   useEffect(() => {
+    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'dashboard-goals', controller: controller })
     controller.mount(root.current!)
     return () => controller.destroy()
   }, [controller])

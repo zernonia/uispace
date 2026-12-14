@@ -74,7 +74,11 @@ export class HeatmapChart {
     effect(() => this.controller.setUnit(this.unit()))
     effect(() => this.controller.setLevels(this.levels()))
     effect(() => this.controller.setFormat(this.format()))
-    afterNextRender(() => this.controller.mount(host.querySelector<HTMLElement>('[data-slot="heatmap-chart"]')!))
+    afterNextRender(() => {
+      const el = host.querySelector<HTMLElement>('[data-slot="heatmap-chart"]')!
+      Reflect.set(el, Symbol.for('uispace'), { name: 'heatmap-chart', controller: this.controller })
+      this.controller.mount(el)
+    })
     inject(DestroyRef).onDestroy(() => {
       unsubscribe()
       this.controller.destroy()

@@ -37,6 +37,7 @@
   $effect(() => controller.setModels(models))
   $effect(() => controller.setModel(model))
   onMount(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'prompt-input', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

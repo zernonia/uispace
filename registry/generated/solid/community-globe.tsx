@@ -33,6 +33,7 @@ export function CommunityGlobe(props: CommunityGlobeProps) {
   createEffect(() => props.members, (value) => controller.setMembers(value))
   createEffect(() => props.awakeOnly, (value) => controller.setAwakeOnly(value))
   onSettled(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'community-globe', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

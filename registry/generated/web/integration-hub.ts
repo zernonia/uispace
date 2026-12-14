@@ -160,6 +160,7 @@ export class IntegrationHubElement extends HTMLElement {
     update()
     this.replaceChildren(n0)
     this.#unsubscribe = controller.subscribe(update)
+    Reflect.set(root, Symbol.for('uispace'), { name: 'integration-hub', controller: controller })
     controller.mount(root)
   }
 

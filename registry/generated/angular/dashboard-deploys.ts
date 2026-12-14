@@ -58,7 +58,11 @@ export class DashboardDeploys {
     effect(() => this.controller.setCommits(this.commits()))
     effect(() => this.controller.setLines(this.lines()))
     effect(() => this.controller.setBranch(this.branch()))
-    afterNextRender(() => this.controller.mount(host.querySelector<HTMLElement>('[data-slot="dashboard-deploys"]')!))
+    afterNextRender(() => {
+      const el = host.querySelector<HTMLElement>('[data-slot="dashboard-deploys"]')!
+      Reflect.set(el, Symbol.for('uispace'), { name: 'dashboard-deploys', controller: this.controller })
+      this.controller.mount(el)
+    })
     inject(DestroyRef).onDestroy(() => {
       unsubscribe()
       this.controller.destroy()

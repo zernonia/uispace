@@ -30,6 +30,7 @@
   $effect(() => controller.setHabits(habits))
   $effect(() => controller.setDays(days))
   onMount(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'habit-tracker', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

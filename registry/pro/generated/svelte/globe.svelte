@@ -20,6 +20,7 @@
   $effect(() => controller.setColor(color))
   $effect(() => controller.setSpeed(speed))
   onMount(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'globe', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

@@ -23,6 +23,7 @@ export function DiffViewer(props: DiffViewerProps) {
   useEffect(() => controller.setMode(props.mode), [controller, props.mode])
   useEffect(() => controller.setContext(props.context), [controller, props.context])
   useEffect(() => {
+    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'diff-viewer', controller: controller })
     controller.mount(root.current!)
     return () => controller.destroy()
   }, [controller])

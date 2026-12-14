@@ -34,7 +34,11 @@ export class Marquee {
     const host: HTMLElement = inject(ElementRef).nativeElement
     effect(() => this.controller.setItems(this.items()))
     effect(() => this.controller.setSpeed(this.speed()))
-    afterNextRender(() => this.controller.mount(host.querySelector<HTMLElement>('[data-slot="marquee"]')!))
+    afterNextRender(() => {
+      const el = host.querySelector<HTMLElement>('[data-slot="marquee"]')!
+      Reflect.set(el, Symbol.for('uispace'), { name: 'marquee', controller: this.controller })
+      this.controller.mount(el)
+    })
     inject(DestroyRef).onDestroy(() => {
       unsubscribe()
       this.controller.destroy()

@@ -16,7 +16,10 @@ const root = useTemplateRef<HTMLElement>('root')
 
 watch(() => props.color, (value) => controller.setColor(value))
 watch(() => props.speed, (value) => controller.setSpeed(value))
-onMounted(() => controller.mount(root.value!))
+onMounted(() => {
+  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'globe', controller: controller })
+  controller.mount(root.value!)
+})
 onBeforeUnmount(() => {
   unsubscribe()
   controller.destroy()

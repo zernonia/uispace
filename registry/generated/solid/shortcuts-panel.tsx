@@ -32,6 +32,7 @@ export function ShortcutsPanel(props: ShortcutsPanelProps) {
   createEffect(() => props.groups, (value) => controller.setGroups(value))
   createEffect(() => props.platform, (value) => controller.setPlatform(value))
   onSettled(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'shortcuts-panel', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

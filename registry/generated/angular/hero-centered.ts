@@ -59,7 +59,11 @@ export class HeroCentered {
     effect(() => this.controller.setSubtitle(this.subtitle()))
     effect(() => this.controller.setPrimary(this.primary()))
     effect(() => this.controller.setSecondary(this.secondary()))
-    afterNextRender(() => this.controller.mount(host.querySelector<HTMLElement>('[data-slot="hero-centered"]')!))
+    afterNextRender(() => {
+      const el = host.querySelector<HTMLElement>('[data-slot="hero-centered"]')!
+      Reflect.set(el, Symbol.for('uispace'), { name: 'hero-centered', controller: this.controller })
+      this.controller.mount(el)
+    })
     inject(DestroyRef).onDestroy(() => {
       unsubscribe()
       this.controller.destroy()

@@ -42,7 +42,11 @@ export class Terminal {
     const host: HTMLElement = inject(ElementRef).nativeElement
     effect(() => this.controller.setLines(this.lines()))
     effect(() => this.controller.setHeading(this.heading()))
-    afterNextRender(() => this.controller.mount(host.querySelector<HTMLElement>('[data-slot="terminal"]')!))
+    afterNextRender(() => {
+      const el = host.querySelector<HTMLElement>('[data-slot="terminal"]')!
+      Reflect.set(el, Symbol.for('uispace'), { name: 'terminal', controller: this.controller })
+      this.controller.mount(el)
+    })
     inject(DestroyRef).onDestroy(() => {
       unsubscribe()
       this.controller.destroy()

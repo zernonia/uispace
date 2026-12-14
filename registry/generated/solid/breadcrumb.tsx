@@ -21,6 +21,7 @@ export function Breadcrumb(props: BreadcrumbProps) {
   createEffect(() => props.items, (value) => controller.setItems(value))
   createEffect(() => props.max, (value) => controller.setMax(value))
   onSettled(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'breadcrumb', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

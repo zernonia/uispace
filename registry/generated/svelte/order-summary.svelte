@@ -31,6 +31,7 @@
   $effect(() => controller.setShipping(shipping))
   $effect(() => controller.setCodes(codes))
   onMount(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'order-summary', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

@@ -20,6 +20,7 @@ export function CommentThread(props: CommentThreadProps) {
   })
   useEffect(() => controller.setComments(props.comments), [controller, props.comments])
   useEffect(() => {
+    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'comment-thread', controller: controller })
     controller.mount(root.current!)
     return () => controller.destroy()
   }, [controller])

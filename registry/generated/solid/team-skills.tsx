@@ -33,6 +33,7 @@ export function TeamSkills(props: TeamSkillsProps) {
   createEffect(() => props.skills, (value) => controller.setSkills(value))
   createEffect(() => props.person, (value) => controller.setPerson(value))
   onSettled(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'team-skills', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

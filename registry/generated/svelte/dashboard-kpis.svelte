@@ -21,6 +21,7 @@
   $effect(() => controller.setHeading(heading))
   $effect(() => controller.setItems(items))
   onMount(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'dashboard-kpis', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

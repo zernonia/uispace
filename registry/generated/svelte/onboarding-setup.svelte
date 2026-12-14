@@ -30,6 +30,7 @@
   $effect(() => controller.setTasks(tasks))
   $effect(() => controller.setListHeading(listHeading))
   onMount(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'onboarding-setup', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

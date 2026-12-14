@@ -19,7 +19,10 @@ const root = useTemplateRef<HTMLElement>('root')
 provideTourContext({ controller, state })
 
 watch(() => props.steps, (value) => controller.setSteps(value))
-onMounted(() => controller.mount(root.value!))
+onMounted(() => {
+  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'tour', controller: controller })
+  controller.mount(root.value!)
+})
 onBeforeUnmount(() => {
   unsubscribe()
   controller.destroy()

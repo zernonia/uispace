@@ -30,6 +30,7 @@ export function ApiExplorer(props: ApiExplorerProps) {
   useEffect(() => controller.setEndpoints(props.endpoints), [controller, props.endpoints])
   useEffect(() => controller.setBase(props.base), [controller, props.base])
   useEffect(() => {
+    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'api-explorer', controller: controller })
     controller.mount(root.current!)
     return () => controller.destroy()
   }, [controller])

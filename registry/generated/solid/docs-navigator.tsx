@@ -35,6 +35,7 @@ export function DocsNavigator(props: DocsNavigatorProps) {
   createEffect(() => props.pages, (value) => controller.setPages(value))
   createEffect(() => props.page, (value) => controller.setPage(value))
   onSettled(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'docs-navigator', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

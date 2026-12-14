@@ -24,6 +24,7 @@ export function TeamMembers(props: TeamMembersProps) {
   createEffect(() => props.subheading, (value) => controller.setSubheading(value))
   createEffect(() => props.people, (value) => controller.setPeople(value))
   onSettled(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'team-members', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

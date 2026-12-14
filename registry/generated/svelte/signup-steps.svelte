@@ -25,6 +25,7 @@
   $effect(() => controller.setRoles(roles))
   $effect(() => controller.setPlans(plans))
   onMount(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'signup-steps', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

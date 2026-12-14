@@ -63,6 +63,7 @@ export class RainGlassElement extends HTMLElement {
     update()
     this.replaceChildren(n0)
     this.#unsubscribe = controller.subscribe(update)
+    Reflect.set(root, Symbol.for('uispace'), { name: 'rain-glass', controller: controller })
     controller.mount(root)
   }
 

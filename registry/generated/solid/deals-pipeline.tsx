@@ -32,6 +32,7 @@ export function DealsPipeline(props: DealsPipelineProps) {
   createEffect(() => props.deals, (value) => controller.setDeals(value))
   createEffect(() => props.currency, (value) => controller.setCurrency(value))
   onSettled(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'deals-pipeline', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

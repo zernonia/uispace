@@ -22,6 +22,7 @@
   $effect(() => controller.setStages(stages))
   $effect(() => controller.setSpeed(speed))
   onMount(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'deploy-pipeline', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

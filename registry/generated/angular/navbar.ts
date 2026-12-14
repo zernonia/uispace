@@ -54,7 +54,11 @@ export class Navbar {
     effect(() => this.controller.setLinks(this.links()))
     effect(() => this.controller.setCta(this.cta()))
     effect(() => this.controller.setValue(this.value()))
-    afterNextRender(() => this.controller.mount(host.querySelector<HTMLElement>('[data-slot="navbar"]')!))
+    afterNextRender(() => {
+      const el = host.querySelector<HTMLElement>('[data-slot="navbar"]')!
+      Reflect.set(el, Symbol.for('uispace'), { name: 'navbar', controller: this.controller })
+      this.controller.mount(el)
+    })
     inject(DestroyRef).onDestroy(() => {
       unsubscribe()
       this.controller.destroy()

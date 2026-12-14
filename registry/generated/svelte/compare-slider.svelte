@@ -21,6 +21,7 @@
 
   $effect(() => controller.setPosition(position))
   onMount(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'compare-slider', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

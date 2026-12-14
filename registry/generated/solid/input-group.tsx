@@ -28,6 +28,7 @@ export function InputGroup(props: InputGroupProps) {
   createEffect(() => props.placeholder, (value) => controller.setPlaceholder(value))
   createEffect(() => props.type, (value) => controller.setType(value))
   onSettled(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'input-group', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

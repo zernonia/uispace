@@ -35,7 +35,11 @@ export class OrigamiCrane {
     const host: HTMLElement = inject(ElementRef).nativeElement
     effect(() => this.controller.setColors(this.colors()))
     effect(() => this.controller.setSpeed(this.speed()))
-    afterNextRender(() => this.controller.mount(host.querySelector<HTMLElement>('[data-slot="origami-crane"]')!))
+    afterNextRender(() => {
+      const el = host.querySelector<HTMLElement>('[data-slot="origami-crane"]')!
+      Reflect.set(el, Symbol.for('uispace'), { name: 'origami-crane', controller: this.controller })
+      this.controller.mount(el)
+    })
     inject(DestroyRef).onDestroy(() => {
       unsubscribe()
       this.controller.destroy()

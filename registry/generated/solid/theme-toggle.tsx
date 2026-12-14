@@ -20,6 +20,7 @@ export function ThemeToggle(props: ThemeToggleProps) {
 
   createEffect(() => props.dark, (value) => controller.setDark(value))
   onSettled(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'theme-toggle', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

@@ -65,7 +65,11 @@ export class CtaDownload {
     effect(() => this.controller.setApp(this.app()))
     effect(() => this.controller.setVersion(this.version()))
     effect(() => this.controller.setPlatforms(this.platforms()))
-    afterNextRender(() => this.controller.mount(host.querySelector<HTMLElement>('[data-slot="cta-download"]')!))
+    afterNextRender(() => {
+      const el = host.querySelector<HTMLElement>('[data-slot="cta-download"]')!
+      Reflect.set(el, Symbol.for('uispace'), { name: 'cta-download', controller: this.controller })
+      this.controller.mount(el)
+    })
     inject(DestroyRef).onDestroy(() => {
       unsubscribe()
       this.controller.destroy()

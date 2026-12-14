@@ -23,6 +23,7 @@ export function ArcadeButton(props: ArcadeButtonProps) {
   createEffect(() => props.colors, (value) => controller.setColors(value))
   createEffect(() => props.speed, (value) => controller.setSpeed(value))
   onSettled(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'arcade-button', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

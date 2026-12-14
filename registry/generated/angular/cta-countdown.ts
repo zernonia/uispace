@@ -62,7 +62,11 @@ export class CtaCountdown {
     effect(() => this.controller.setUntil(this.until()))
     effect(() => this.controller.setButton(this.button()))
     effect(() => this.controller.setLive(this.live()))
-    afterNextRender(() => this.controller.mount(host.querySelector<HTMLElement>('[data-slot="cta-countdown"]')!))
+    afterNextRender(() => {
+      const el = host.querySelector<HTMLElement>('[data-slot="cta-countdown"]')!
+      Reflect.set(el, Symbol.for('uispace'), { name: 'cta-countdown', controller: this.controller })
+      this.controller.mount(el)
+    })
     inject(DestroyRef).onDestroy(() => {
       unsubscribe()
       this.controller.destroy()

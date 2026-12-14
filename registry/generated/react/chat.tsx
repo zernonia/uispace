@@ -22,6 +22,7 @@ export function Chat(props: ChatProps) {
   useEffect(() => controller.setMessages(props.messages), [controller, props.messages])
   useEffect(() => controller.setTyping(props.typing), [controller, props.typing])
   useEffect(() => {
+    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'chat', controller: controller })
     controller.mount(root.current!)
     return () => controller.destroy()
   }, [controller])

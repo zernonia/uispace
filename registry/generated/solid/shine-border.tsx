@@ -17,6 +17,7 @@ export function ShineBorder(props: ShineBorderProps) {
   let root!: HTMLElementTagNameMap['div']
 
   onSettled(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'shine-border', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

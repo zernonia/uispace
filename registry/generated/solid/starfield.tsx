@@ -20,6 +20,7 @@ export function Starfield(props: StarfieldProps) {
 
   createEffect(() => props.color, (value) => controller.setColor(value))
   onSettled(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'starfield', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

@@ -67,7 +67,11 @@ export class ZoomPan {
     effect(() => this.controller.setStep(this.step()))
     effect(() => this.controller.setControls(this.controls()))
     effect(() => this.controller.setFree(this.free()))
-    afterNextRender(() => this.controller.mount(host.querySelector<HTMLElement>('[data-slot="zoom-pan"]')!))
+    afterNextRender(() => {
+      const el = host.querySelector<HTMLElement>('[data-slot="zoom-pan"]')!
+      Reflect.set(el, Symbol.for('uispace'), { name: 'zoom-pan', controller: this.controller })
+      this.controller.mount(el)
+    })
     inject(DestroyRef).onDestroy(() => {
       unsubscribe()
       this.controller.destroy()

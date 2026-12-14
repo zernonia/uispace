@@ -17,6 +17,7 @@ export function LineChart(props: LineChartProps) {
   useEffect(() => controller.setData(props.data), [controller, props.data])
   useEffect(() => controller.setFormat(props.format), [controller, props.format])
   useEffect(() => {
+    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'line-chart', controller: controller })
     controller.mount(root.current!)
     return () => controller.destroy()
   }, [controller])

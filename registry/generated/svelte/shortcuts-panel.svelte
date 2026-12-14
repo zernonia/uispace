@@ -31,6 +31,7 @@
   $effect(() => controller.setGroups(groups))
   $effect(() => controller.setPlatform(platform))
   onMount(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'shortcuts-panel', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

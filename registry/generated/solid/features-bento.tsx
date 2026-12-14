@@ -24,6 +24,7 @@ export function FeaturesBento(props: FeaturesBentoProps) {
   createEffect(() => props.subtitle, (value) => controller.setSubtitle(value))
   createEffect(() => props.items, (value) => controller.setItems(value))
   onSettled(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'features-bento', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

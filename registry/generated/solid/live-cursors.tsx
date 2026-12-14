@@ -23,6 +23,7 @@ export function LiveCursors(props: LiveCursorsProps) {
   createEffect(() => props.peers, (value) => controller.setPeers(value))
   createEffect(() => props.you, (value) => controller.setYou(value))
   onSettled(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'live-cursors', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

@@ -31,6 +31,7 @@
   $effect(() => controller.setTopics(topics))
   $effect(() => controller.setCity(city))
   onMount(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'contact-split', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

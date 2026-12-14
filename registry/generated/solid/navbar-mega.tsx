@@ -29,6 +29,7 @@ export function NavbarMega(props: NavbarMegaProps) {
   createEffect(() => props.links, (value) => controller.setLinks(value))
   createEffect(() => props.cta, (value) => controller.setCta(value))
   onSettled(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'navbar-mega', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

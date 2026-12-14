@@ -26,6 +26,7 @@ export function HeroSplit(props: HeroSplitProps) {
   useEffect(() => controller.setPoints(props.points), [controller, props.points])
   useEffect(() => controller.setCta(props.cta), [controller, props.cta])
   useEffect(() => {
+    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'hero-split', controller: controller })
     controller.mount(root.current!)
     return () => controller.destroy()
   }, [controller])

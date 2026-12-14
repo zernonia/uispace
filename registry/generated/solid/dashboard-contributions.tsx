@@ -33,6 +33,7 @@ export function DashboardContributions(props: DashboardContributionsProps) {
   createEffect(() => props.languages, (value) => controller.setLanguages(value))
   createEffect(() => props.unit, (value) => controller.setUnit(value))
   onSettled(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'dashboard-contributions', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

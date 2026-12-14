@@ -20,7 +20,10 @@ watch(() => props.title, (value) => controller.setTitle(value))
 watch(() => props.subtitle, (value) => controller.setSubtitle(value))
 watch(() => props.items, (value) => controller.setItems(value))
 watch(() => props.limit, (value) => controller.setLimit(value))
-onMounted(() => controller.mount(root.value!))
+onMounted(() => {
+  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'changelog-timeline', controller: controller })
+  controller.mount(root.value!)
+})
 onBeforeUnmount(() => {
   unsubscribe()
   controller.destroy()

@@ -17,6 +17,7 @@ export function Sources(props: SourcesProps) {
   useEffect(() => controller.setItems(props.items), [controller, props.items])
   useEffect(() => controller.setOpen(props.open), [controller, props.open])
   useEffect(() => {
+    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'sources', controller: controller })
     controller.mount(root.current!)
     return () => controller.destroy()
   }, [controller])

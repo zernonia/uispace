@@ -21,6 +21,7 @@ export function DashboardActivity(props: DashboardActivityProps) {
   useEffect(() => controller.setIncoming(props.incoming), [controller, props.incoming])
   useEffect(() => controller.setInterval(props.interval), [controller, props.interval])
   useEffect(() => {
+    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'dashboard-activity', controller: controller })
     controller.mount(root.current!)
     return () => controller.destroy()
   }, [controller])

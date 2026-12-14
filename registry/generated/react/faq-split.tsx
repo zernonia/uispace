@@ -21,6 +21,7 @@ export function FaqSplit(props: FaqSplitProps) {
   useEffect(() => controller.setItems(props.items), [controller, props.items])
   useEffect(() => controller.setOpen(props.open), [controller, props.open])
   useEffect(() => {
+    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'faq-split', controller: controller })
     controller.mount(root.current!)
     return () => controller.destroy()
   }, [controller])

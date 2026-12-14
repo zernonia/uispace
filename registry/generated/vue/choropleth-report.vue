@@ -29,7 +29,10 @@ watch(() => props.geo, (value) => controller.setGeo(value))
 watch(() => props.metrics, (value) => controller.setMetrics(value))
 watch(() => props.metric, (value) => controller.setMetric(value))
 watch(() => props.top, (value) => controller.setTop(value))
-onMounted(() => controller.mount(root.value!))
+onMounted(() => {
+  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'choropleth-report', controller: controller })
+  controller.mount(root.value!)
+})
 onBeforeUnmount(() => {
   unsubscribe()
   controller.destroy()

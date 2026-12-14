@@ -26,6 +26,7 @@ export function Skeleton(props: SkeletonProps) {
   createEffect(() => props.lines, (value) => controller.setLines(value))
   createEffect(() => props.avatar, (value) => controller.setAvatar(value))
   onSettled(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'skeleton', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

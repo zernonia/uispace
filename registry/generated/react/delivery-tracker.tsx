@@ -31,6 +31,7 @@ export function DeliveryTracker(props: DeliveryTrackerProps) {
   useEffect(() => controller.setStops(props.stops), [controller, props.stops])
   useEffect(() => controller.setOrder(props.order), [controller, props.order])
   useEffect(() => {
+    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'delivery-tracker', controller: controller })
     controller.mount(root.current!)
     return () => controller.destroy()
   }, [controller])

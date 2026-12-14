@@ -26,6 +26,7 @@
   $effect(() => controller.setItems(items))
   $effect(() => controller.setPlaceholder(placeholder))
   onMount(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'faq-search', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

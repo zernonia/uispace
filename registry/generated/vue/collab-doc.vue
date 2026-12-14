@@ -33,7 +33,10 @@ watch(() => props.editors, (value) => controller.setEditors(value))
 watch(() => props.reactions, (value) => controller.setReactions(value))
 watch(() => props.comments, (value) => controller.setComments(value))
 watch(() => props.body, (value) => controller.setBody(value))
-onMounted(() => controller.mount(root.value!))
+onMounted(() => {
+  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'collab-doc', controller: controller })
+  controller.mount(root.value!)
+})
 onBeforeUnmount(() => {
   unsubscribe()
   controller.destroy()

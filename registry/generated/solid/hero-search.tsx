@@ -32,6 +32,7 @@ export function HeroSearch(props: HeroSearchProps) {
   createEffect(() => props.popular, (value) => controller.setPopular(value))
   createEffect(() => props.button, (value) => controller.setButton(value))
   onSettled(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'hero-search', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

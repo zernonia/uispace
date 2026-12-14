@@ -75,7 +75,11 @@ export class CollabDoc {
     effect(() => this.controller.setReactions(this.reactions()))
     effect(() => this.controller.setComments(this.comments()))
     effect(() => this.controller.setBody(this.body()))
-    afterNextRender(() => this.controller.mount(host.querySelector<HTMLElement>('[data-slot="collab-doc"]')!))
+    afterNextRender(() => {
+      const el = host.querySelector<HTMLElement>('[data-slot="collab-doc"]')!
+      Reflect.set(el, Symbol.for('uispace'), { name: 'collab-doc', controller: this.controller })
+      this.controller.mount(el)
+    })
     inject(DestroyRef).onDestroy(() => {
       unsubscribe()
       this.controller.destroy()

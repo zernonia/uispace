@@ -29,6 +29,7 @@
   $effect(() => controller.setOrders(orders))
   $effect(() => controller.setCurrency(currency))
   onMount(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'orders-table', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

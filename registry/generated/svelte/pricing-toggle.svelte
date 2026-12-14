@@ -31,6 +31,7 @@
   $effect(() => controller.setYearly(yearly))
   $effect(() => controller.setCurrency(currency))
   onMount(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'pricing-toggle', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

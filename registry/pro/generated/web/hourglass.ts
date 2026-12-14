@@ -63,6 +63,7 @@ export class HourglassElement extends HTMLElement {
     update()
     this.replaceChildren(n0)
     this.#unsubscribe = controller.subscribe(update)
+    Reflect.set(root, Symbol.for('uispace'), { name: 'hourglass', controller: controller })
     controller.mount(root)
   }
 

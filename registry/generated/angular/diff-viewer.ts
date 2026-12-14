@@ -74,7 +74,11 @@ export class DiffViewer {
     effect(() => this.controller.setFile(this.file()))
     effect(() => this.controller.setMode(this.mode()))
     effect(() => this.controller.setContext(this.context()))
-    afterNextRender(() => this.controller.mount(host.querySelector<HTMLElement>('[data-slot="diff-viewer"]')!))
+    afterNextRender(() => {
+      const el = host.querySelector<HTMLElement>('[data-slot="diff-viewer"]')!
+      Reflect.set(el, Symbol.for('uispace'), { name: 'diff-viewer', controller: this.controller })
+      this.controller.mount(el)
+    })
     inject(DestroyRef).onDestroy(() => {
       unsubscribe()
       this.controller.destroy()

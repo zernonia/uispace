@@ -29,6 +29,7 @@ export function CommunityGlobe(props: CommunityGlobeProps) {
   useEffect(() => controller.setMembers(props.members), [controller, props.members])
   useEffect(() => controller.setAwakeOnly(props.awakeOnly), [controller, props.awakeOnly])
   useEffect(() => {
+    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'community-globe', controller: controller })
     controller.mount(root.current!)
     return () => controller.destroy()
   }, [controller])

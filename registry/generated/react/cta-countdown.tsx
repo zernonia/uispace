@@ -28,6 +28,7 @@ export function CtaCountdown(props: CtaCountdownProps) {
   useEffect(() => controller.setButton(props.button), [controller, props.button])
   useEffect(() => controller.setLive(props.live), [controller, props.live])
   useEffect(() => {
+    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'cta-countdown', controller: controller })
     controller.mount(root.current!)
     return () => controller.destroy()
   }, [controller])

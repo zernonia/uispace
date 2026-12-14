@@ -17,7 +17,10 @@ const root = useTemplateRef<HTMLElement>('root')
 
 watch(() => props.peers, (value) => controller.setPeers(value))
 watch(() => props.you, (value) => controller.setYou(value))
-onMounted(() => controller.mount(root.value!))
+onMounted(() => {
+  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'live-cursors', controller: controller })
+  controller.mount(root.value!)
+})
 onBeforeUnmount(() => {
   unsubscribe()
   controller.destroy()

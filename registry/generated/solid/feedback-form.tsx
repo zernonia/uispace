@@ -27,6 +27,7 @@ export function FeedbackForm(props: FeedbackFormProps) {
   createEffect(() => props.subheading, (value) => controller.setSubheading(value))
   createEffect(() => props.topics, (value) => controller.setTopics(value))
   onSettled(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'feedback-form', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

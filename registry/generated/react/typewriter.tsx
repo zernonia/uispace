@@ -15,6 +15,7 @@ export function Typewriter(props: TypewriterProps) {
 
   useEffect(() => controller.setWords(props.words), [controller, props.words])
   useEffect(() => {
+    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'typewriter', controller: controller })
     controller.mount(root.current!)
     return () => controller.destroy()
   }, [controller])

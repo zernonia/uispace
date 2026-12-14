@@ -21,6 +21,7 @@ export function BentoProduct(props: BentoProductProps) {
   useEffect(() => controller.setSubtitle(props.subtitle), [controller, props.subtitle])
   useEffect(() => controller.setCards(props.cards), [controller, props.cards])
   useEffect(() => {
+    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'bento-product', controller: controller })
     controller.mount(root.current!)
     return () => controller.destroy()
   }, [controller])

@@ -27,6 +27,7 @@
   $effect(() => controller.setValue(value))
   $effect(() => controller.setCollapsed(collapsed))
   onMount(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'sidebar', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

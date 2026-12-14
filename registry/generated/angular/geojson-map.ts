@@ -95,7 +95,11 @@ export class GeojsonMap {
     effect(() => this.controller.setZoom(this.zoom()))
     effect(() => this.controller.setSelected(this.selected()))
     effect(() => this.controller.setMapStyle(this.mapStyle()))
-    afterNextRender(() => this.controller.mount(host.querySelector<HTMLElement>('[data-slot="geojson-map"]')!))
+    afterNextRender(() => {
+      const el = host.querySelector<HTMLElement>('[data-slot="geojson-map"]')!
+      Reflect.set(el, Symbol.for('uispace'), { name: 'geojson-map', controller: this.controller })
+      this.controller.mount(el)
+    })
     inject(DestroyRef).onDestroy(() => {
       unsubscribe()
       this.controller.destroy()

@@ -20,6 +20,7 @@ export function VoxelText(props: VoxelTextProps) {
   useEffect(() => controller.setSpeed(props.speed), [controller, props.speed])
   useEffect(() => controller.setText(props.text), [controller, props.text])
   useEffect(() => {
+    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'voxel-text', controller: controller })
     controller.mount(root.current!)
     return () => controller.destroy()
   }, [controller])

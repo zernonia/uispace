@@ -63,6 +63,7 @@ export class PendulumWaveElement extends HTMLElement {
     update()
     this.replaceChildren(n0)
     this.#unsubscribe = controller.subscribe(update)
+    Reflect.set(root, Symbol.for('uispace'), { name: 'pendulum-wave', controller: controller })
     controller.mount(root)
   }
 

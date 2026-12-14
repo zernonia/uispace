@@ -35,6 +35,7 @@ export function ReleaseChecklist(props: ReleaseChecklistProps) {
   createEffect(() => props.items, (value) => controller.setItems(value))
   createEffect(() => props.last, (value) => controller.setLast(value))
   onSettled(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'release-checklist', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

@@ -33,6 +33,7 @@ export function IntegrationHub(props: IntegrationHubProps) {
   createEffect(() => props.hub, (value) => controller.setHub(value))
   createEffect(() => props.outputs, (value) => controller.setOutputs(value))
   onSettled(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'integration-hub', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

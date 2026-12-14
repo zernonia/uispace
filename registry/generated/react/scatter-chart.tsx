@@ -23,6 +23,7 @@ export function ScatterChart(props: ScatterChartProps) {
   useEffect(() => controller.setYLabel(props.yLabel), [controller, props.yLabel])
   useEffect(() => controller.setFormat(props.format), [controller, props.format])
   useEffect(() => {
+    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'scatter-chart', controller: controller })
     controller.mount(root.current!)
     return () => controller.destroy()
   }, [controller])

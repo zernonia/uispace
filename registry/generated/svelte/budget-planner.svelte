@@ -36,6 +36,7 @@
   $effect(() => controller.setNeeds(needs))
   $effect(() => controller.setCurrency(currency))
   onMount(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'budget-planner', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

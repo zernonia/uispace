@@ -37,6 +37,7 @@
   $effect(() => controller.setThresholds(thresholds))
   $effect(() => controller.setMinimum(minimum))
   onMount(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'quake-watch', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

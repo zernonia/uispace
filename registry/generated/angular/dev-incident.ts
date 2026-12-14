@@ -72,7 +72,11 @@ export class DevIncident {
     effect(() => this.controller.setLines(this.lines()))
     effect(() => this.controller.setResponders(this.responders()))
     effect(() => this.controller.setUpdates(this.updates()))
-    afterNextRender(() => this.controller.mount(host.querySelector<HTMLElement>('[data-slot="dev-incident"]')!))
+    afterNextRender(() => {
+      const el = host.querySelector<HTMLElement>('[data-slot="dev-incident"]')!
+      Reflect.set(el, Symbol.for('uispace'), { name: 'dev-incident', controller: this.controller })
+      this.controller.mount(el)
+    })
     inject(DestroyRef).onDestroy(() => {
       unsubscribe()
       this.controller.destroy()

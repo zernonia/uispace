@@ -23,6 +23,7 @@ export function Sheet(props: SheetProps) {
   useEffect(() => controller.setSnaps(props.snaps), [controller, props.snaps])
   useEffect(() => controller.setSnap(props.snap), [controller, props.snap])
   useEffect(() => {
+    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'sheet', controller: controller })
     controller.mount(root.current!)
     return () => controller.destroy()
   }, [controller])

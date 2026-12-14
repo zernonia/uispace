@@ -30,7 +30,11 @@ export class ScrambleText {
     const unsubscribe = this.controller.subscribe(() => this.state.set(this.controller.getState()))
     const host: HTMLElement = inject(ElementRef).nativeElement
     effect(() => this.controller.setText(this.text()))
-    afterNextRender(() => this.controller.mount(host.querySelector<HTMLElement>('[data-slot="scramble-text"]')!))
+    afterNextRender(() => {
+      const el = host.querySelector<HTMLElement>('[data-slot="scramble-text"]')!
+      Reflect.set(el, Symbol.for('uispace'), { name: 'scramble-text', controller: this.controller })
+      this.controller.mount(el)
+    })
     inject(DestroyRef).onDestroy(() => {
       unsubscribe()
       this.controller.destroy()

@@ -30,6 +30,7 @@ export function RoadmapVote(props: RoadmapVoteProps) {
   useEffect(() => controller.setStages(props.stages), [controller, props.stages])
   useEffect(() => controller.setStage(props.stage), [controller, props.stage])
   useEffect(() => {
+    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'roadmap-vote', controller: controller })
     controller.mount(root.current!)
     return () => controller.destroy()
   }, [controller])

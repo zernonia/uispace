@@ -18,7 +18,10 @@ const root = useTemplateRef<HTMLElement>('root')
 watch(() => props.heading, (value) => controller.setHeading(value))
 watch(() => props.logos, (value) => controller.setLogos(value))
 watch(() => props.duration, (value) => controller.setDuration(value))
-onMounted(() => controller.mount(root.value!))
+onMounted(() => {
+  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'logos-marquee', controller: controller })
+  controller.mount(root.value!)
+})
 onBeforeUnmount(() => {
   unsubscribe()
   controller.destroy()

@@ -29,6 +29,7 @@ export function ChoroplethMap(props: ChoroplethMapProps) {
   useEffect(() => controller.setFormat(props.format), [controller, props.format])
   useEffect(() => controller.setTint(props.tint), [controller, props.tint])
   useEffect(() => {
+    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'choropleth-map', controller: controller })
     controller.mount(root.current!)
     return () => controller.destroy()
   }, [controller])

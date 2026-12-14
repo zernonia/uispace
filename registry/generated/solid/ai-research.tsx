@@ -41,6 +41,7 @@ export function AiResearch(props: AiResearchProps) {
   createEffect(() => props.placeholder, (value) => controller.setPlaceholder(value))
   createEffect(() => props.models, (value) => controller.setModels(value))
   onSettled(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'ai-research', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

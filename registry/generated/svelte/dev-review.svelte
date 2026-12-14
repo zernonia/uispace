@@ -36,6 +36,7 @@
   $effect(() => controller.setFile(file))
   $effect(() => controller.setCommits(commits))
   onMount(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'dev-review', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

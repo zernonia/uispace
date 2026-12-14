@@ -34,7 +34,10 @@ watch(() => props.sizes, (value) => controller.setSizes(value))
 watch(() => props.details, (value) => controller.setDetails(value))
 watch(() => props.rating, (value) => controller.setRating(value))
 watch(() => props.reviews, (value) => controller.setReviews(value))
-onMounted(() => controller.mount(root.value!))
+onMounted(() => {
+  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'product-detail', controller: controller })
+  controller.mount(root.value!)
+})
 onBeforeUnmount(() => {
   unsubscribe()
   controller.destroy()

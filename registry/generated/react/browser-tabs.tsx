@@ -20,6 +20,7 @@ export function BrowserTabs(props: BrowserTabsProps) {
   })
   useEffect(() => controller.setTabs(props.tabs), [controller, props.tabs])
   useEffect(() => {
+    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'browser-tabs', controller: controller })
     controller.mount(root.current!)
     return () => controller.destroy()
   }, [controller])

@@ -23,6 +23,7 @@ export function DeployPipeline(props: DeployPipelineProps) {
   createEffect(() => props.stages, (value) => controller.setStages(value))
   createEffect(() => props.speed, (value) => controller.setSpeed(value))
   onSettled(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'deploy-pipeline', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

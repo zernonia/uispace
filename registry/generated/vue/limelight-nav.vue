@@ -18,7 +18,10 @@ const root = useTemplateRef<HTMLElement>('root')
 
 watch(() => props.items, (value) => controller.setItems(value))
 watch(() => props.value, (value) => controller.setValue(value))
-onMounted(() => controller.mount(root.value!))
+onMounted(() => {
+  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'limelight-nav', controller: controller })
+  controller.mount(root.value!)
+})
 onBeforeUnmount(() => {
   unsubscribe()
   controller.destroy()

@@ -20,7 +20,10 @@ const root = useTemplateRef<HTMLElement>('root')
 watch(() => props.events, (value) => controller.setEvents(value))
 watch(() => props.channels, (value) => controller.setChannels(value))
 watch(() => props.value, (value) => controller.setValue(value))
-onMounted(() => controller.mount(root.value!))
+onMounted(() => {
+  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'settings-notifications', controller: controller })
+  controller.mount(root.value!)
+})
 onBeforeUnmount(() => {
   unsubscribe()
   controller.destroy()

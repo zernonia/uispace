@@ -20,6 +20,7 @@ export function Item(props: ItemProps) {
 
   useEffect(() => controller.setVariant(props.variant), [controller, props.variant])
   useEffect(() => {
+    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'item', controller: controller })
     controller.mount(root.current!)
     return () => controller.destroy()
   }, [controller])

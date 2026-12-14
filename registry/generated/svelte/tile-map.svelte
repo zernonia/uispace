@@ -35,6 +35,7 @@
   $effect(() => controller.setSelected(selected))
   $effect(() => controller.setMapStyle(mapStyle))
   onMount(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'tile-map', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

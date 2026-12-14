@@ -28,7 +28,10 @@ watch(() => props.original, (value) => controller.setOriginal(value))
 watch(() => props.changed, (value) => controller.setChanged(value))
 watch(() => props.file, (value) => controller.setFile(value))
 watch(() => props.commits, (value) => controller.setCommits(value))
-onMounted(() => controller.mount(root.value!))
+onMounted(() => {
+  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'dev-review', controller: controller })
+  controller.mount(root.value!)
+})
 onBeforeUnmount(() => {
   unsubscribe()
   controller.destroy()

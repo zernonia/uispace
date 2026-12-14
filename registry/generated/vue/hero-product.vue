@@ -30,7 +30,10 @@ watch(() => props.primary, (value) => controller.setPrimary(value))
 watch(() => props.secondary, (value) => controller.setSecondary(value))
 watch(() => props.note, (value) => controller.setNote(value))
 watch(() => props.app, (value) => controller.setApp(value))
-onMounted(() => controller.mount(root.value!))
+onMounted(() => {
+  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'hero-product', controller: controller })
+  controller.mount(root.value!)
+})
 onBeforeUnmount(() => {
   unsubscribe()
   controller.destroy()

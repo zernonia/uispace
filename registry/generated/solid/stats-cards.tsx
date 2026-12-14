@@ -21,6 +21,7 @@ export function StatsCards(props: StatsCardsProps) {
   createEffect(() => props.heading, (value) => controller.setHeading(value))
   createEffect(() => props.items, (value) => controller.setItems(value))
   onSettled(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'stats-cards', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

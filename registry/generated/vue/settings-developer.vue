@@ -29,7 +29,10 @@ watch(() => props.apiKey, (value) => controller.setApiKey(value))
 watch(() => props.usage, (value) => controller.setUsage(value))
 watch(() => props.endpoint, (value) => controller.setEndpoint(value))
 watch(() => props.plan, (value) => controller.setPlan(value))
-onMounted(() => controller.mount(root.value!))
+onMounted(() => {
+  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'settings-developer', controller: controller })
+  controller.mount(root.value!)
+})
 onBeforeUnmount(() => {
   unsubscribe()
   controller.destroy()

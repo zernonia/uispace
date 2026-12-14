@@ -18,6 +18,7 @@ export function HoverPreview(props: HoverPreviewProps) {
 
   createEffect(() => props.items, (value) => controller.setItems(value))
   onSettled(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'hover-preview', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

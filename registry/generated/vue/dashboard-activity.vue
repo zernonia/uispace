@@ -20,7 +20,10 @@ watch(() => props.heading, (value) => controller.setHeading(value))
 watch(() => props.items, (value) => controller.setItems(value))
 watch(() => props.incoming, (value) => controller.setIncoming(value))
 watch(() => props.interval, (value) => controller.setInterval(value))
-onMounted(() => controller.mount(root.value!))
+onMounted(() => {
+  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'dashboard-activity', controller: controller })
+  controller.mount(root.value!)
+})
 onBeforeUnmount(() => {
   unsubscribe()
   controller.destroy()

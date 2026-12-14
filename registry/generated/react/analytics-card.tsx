@@ -26,6 +26,7 @@ export function AnalyticsCard(props: AnalyticsCardProps) {
   useEffect(() => controller.setGeo(props.geo), [controller, props.geo])
   useEffect(() => controller.setPoints(props.points), [controller, props.points])
   useEffect(() => {
+    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'analytics-card', controller: controller })
     controller.mount(root.current!)
     return () => controller.destroy()
   }, [controller])

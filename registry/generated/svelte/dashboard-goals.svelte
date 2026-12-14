@@ -34,6 +34,7 @@
   $effect(() => controller.setScoreLabel(scoreLabel))
   $effect(() => controller.setZones(zones))
   onMount(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'dashboard-goals', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

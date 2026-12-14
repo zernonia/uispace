@@ -22,6 +22,7 @@ export function Kanban(props: KanbanProps) {
 
   createEffect(() => props.columns, (value) => controller.setColumns(value))
   onSettled(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'kanban', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

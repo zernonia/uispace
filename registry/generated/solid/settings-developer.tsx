@@ -38,6 +38,7 @@ export function SettingsDeveloper(props: SettingsDeveloperProps) {
   createEffect(() => props.endpoint, (value) => controller.setEndpoint(value))
   createEffect(() => props.plan, (value) => controller.setPlan(value))
   onSettled(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'settings-developer', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

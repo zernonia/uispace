@@ -22,6 +22,7 @@ export function ContextMenuRoot(props: ContextMenuRootProps) {
 
   createEffect(() => props.items, (value) => controller.setItems(value))
   onSettled(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'context-menu', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

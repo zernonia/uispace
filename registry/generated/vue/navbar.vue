@@ -22,7 +22,10 @@ watch(() => props.brand, (value) => controller.setBrand(value))
 watch(() => props.links, (value) => controller.setLinks(value))
 watch(() => props.cta, (value) => controller.setCta(value))
 watch(() => props.value, (value) => controller.setValue(value))
-onMounted(() => controller.mount(root.value!))
+onMounted(() => {
+  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'navbar', controller: controller })
+  controller.mount(root.value!)
+})
 onBeforeUnmount(() => {
   unsubscribe()
   controller.destroy()

@@ -28,7 +28,10 @@ watch(() => props.initialScale, (value) => controller.setInitialScale(value))
 watch(() => props.step, (value) => controller.setStep(value))
 watch(() => props.controls, (value) => controller.setControls(value))
 watch(() => props.free, (value) => controller.setFree(value))
-onMounted(() => controller.mount(root.value!))
+onMounted(() => {
+  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'zoom-pan', controller: controller })
+  controller.mount(root.value!)
+})
 onBeforeUnmount(() => {
   unsubscribe()
   controller.destroy()

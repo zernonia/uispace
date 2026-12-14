@@ -31,6 +31,7 @@ export function RouteMap(props: RouteMapProps) {
   useEffect(() => controller.setMapStyle(props.mapStyle), [controller, props.mapStyle])
   useEffect(() => controller.setPlayback(props.playback), [controller, props.playback])
   useEffect(() => {
+    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'route-map', controller: controller })
     controller.mount(root.current!)
     return () => controller.destroy()
   }, [controller])

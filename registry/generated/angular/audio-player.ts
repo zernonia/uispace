@@ -45,7 +45,11 @@ export class AudioPlayer {
     const host: HTMLElement = inject(ElementRef).nativeElement
     effect(() => this.controller.setSrc(this.src()))
     effect(() => this.controller.setTrack(this.track()))
-    afterNextRender(() => this.controller.mount(host.querySelector<HTMLElement>('[data-slot="audio-player"]')!))
+    afterNextRender(() => {
+      const el = host.querySelector<HTMLElement>('[data-slot="audio-player"]')!
+      Reflect.set(el, Symbol.for('uispace'), { name: 'audio-player', controller: this.controller })
+      this.controller.mount(el)
+    })
     inject(DestroyRef).onDestroy(() => {
       unsubscribe()
       this.controller.destroy()

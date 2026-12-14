@@ -32,6 +32,7 @@ export function FeaturesList(props: FeaturesListProps) {
   createEffect(() => props.items, (value) => controller.setItems(value))
   createEffect(() => props.button, (value) => controller.setButton(value))
   onSettled(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'features-list', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

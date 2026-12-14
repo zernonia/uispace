@@ -42,6 +42,7 @@
   $effect(() => controller.setComments(comments))
   $effect(() => controller.setBody(body))
   onMount(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'collab-doc', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

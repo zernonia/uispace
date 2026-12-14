@@ -30,6 +30,7 @@ export function AiChat(props: AiChatProps) {
   useEffect(() => controller.setReplies(props.replies), [controller, props.replies])
   useEffect(() => controller.setSources(props.sources), [controller, props.sources])
   useEffect(() => {
+    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'ai-chat', controller: controller })
     controller.mount(root.current!)
     return () => controller.destroy()
   }, [controller])

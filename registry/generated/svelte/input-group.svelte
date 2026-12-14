@@ -27,6 +27,7 @@
   $effect(() => controller.setPlaceholder(placeholder))
   $effect(() => controller.setType(type))
   onMount(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'input-group', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

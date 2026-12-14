@@ -21,6 +21,7 @@ export function ChangelogTimeline(props: ChangelogTimelineProps) {
   useEffect(() => controller.setItems(props.items), [controller, props.items])
   useEffect(() => controller.setLimit(props.limit), [controller, props.limit])
   useEffect(() => {
+    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'changelog-timeline', controller: controller })
     controller.mount(root.current!)
     return () => controller.destroy()
   }, [controller])

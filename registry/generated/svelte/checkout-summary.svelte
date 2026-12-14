@@ -28,6 +28,7 @@
   $effect(() => controller.setCurrency(currency))
   $effect(() => controller.setTax(tax))
   onMount(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'checkout-summary', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

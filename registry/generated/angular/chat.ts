@@ -50,7 +50,11 @@ export class Chat {
     const host: HTMLElement = inject(ElementRef).nativeElement
     effect(() => this.controller.setMessages(this.messages()))
     effect(() => this.controller.setTyping(this.typing()))
-    afterNextRender(() => this.controller.mount(host.querySelector<HTMLElement>('[data-slot="chat"]')!))
+    afterNextRender(() => {
+      const el = host.querySelector<HTMLElement>('[data-slot="chat"]')!
+      Reflect.set(el, Symbol.for('uispace'), { name: 'chat', controller: this.controller })
+      this.controller.mount(el)
+    })
     inject(DestroyRef).onDestroy(() => {
       unsubscribe()
       this.controller.destroy()

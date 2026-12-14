@@ -17,7 +17,10 @@ const root = useTemplateRef<HTMLElement>('root')
 
 watch(() => props.device, (value) => controller.setDevice(value))
 watch(() => props.url, (value) => controller.setUrl(value))
-onMounted(() => controller.mount(root.value!))
+onMounted(() => {
+  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'device-frame', controller: controller })
+  controller.mount(root.value!)
+})
 onBeforeUnmount(() => {
   unsubscribe()
   controller.destroy()

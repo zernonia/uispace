@@ -131,6 +131,7 @@ export class KanbanElement extends HTMLElement {
     update()
     this.replaceChildren(n0)
     this.#unsubscribe = controller.subscribe(update)
+    Reflect.set(root, Symbol.for('uispace'), { name: 'kanban', controller: controller })
     controller.mount(root)
   }
 

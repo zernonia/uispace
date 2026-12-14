@@ -30,7 +30,10 @@ watch(() => props.index, (value) => controller.setIndex(value))
 watch(() => props.currency, (value) => controller.setCurrency(value))
 watch(() => props.cta, (value) => controller.setCta(value))
 watch(() => props.features, (value) => controller.setFeatures(value))
-onMounted(() => controller.mount(root.value!))
+onMounted(() => {
+  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'pricing-slider', controller: controller })
+  controller.mount(root.value!)
+})
 onBeforeUnmount(() => {
   unsubscribe()
   controller.destroy()

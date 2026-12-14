@@ -70,7 +70,11 @@ export class AiResearch {
     effect(() => this.controller.setSources(this.sources()))
     effect(() => this.controller.setPlaceholder(this.placeholder()))
     effect(() => this.controller.setModels(this.models()))
-    afterNextRender(() => this.controller.mount(host.querySelector<HTMLElement>('[data-slot="ai-research"]')!))
+    afterNextRender(() => {
+      const el = host.querySelector<HTMLElement>('[data-slot="ai-research"]')!
+      Reflect.set(el, Symbol.for('uispace'), { name: 'ai-research', controller: this.controller })
+      this.controller.mount(el)
+    })
     inject(DestroyRef).onDestroy(() => {
       unsubscribe()
       this.controller.destroy()

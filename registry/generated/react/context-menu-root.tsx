@@ -22,6 +22,7 @@ export function ContextMenuRoot(props: ContextMenuRootProps) {
   })
   useEffect(() => controller.setItems(props.items), [controller, props.items])
   useEffect(() => {
+    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'context-menu', controller: controller })
     controller.mount(root.current!)
     return () => controller.destroy()
   }, [controller])

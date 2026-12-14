@@ -66,7 +66,11 @@ export class SettingsNotifications {
     effect(() => this.controller.setEvents(this.events()))
     effect(() => this.controller.setChannels(this.channels()))
     effect(() => this.controller.setValue(this.value()))
-    afterNextRender(() => this.controller.mount(host.querySelector<HTMLElement>('[data-slot="settings-notifications"]')!))
+    afterNextRender(() => {
+      const el = host.querySelector<HTMLElement>('[data-slot="settings-notifications"]')!
+      Reflect.set(el, Symbol.for('uispace'), { name: 'settings-notifications', controller: this.controller })
+      this.controller.mount(el)
+    })
     inject(DestroyRef).onDestroy(() => {
       unsubscribe()
       this.controller.destroy()

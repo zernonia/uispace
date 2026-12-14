@@ -34,6 +34,7 @@ export function RoadmapVote(props: RoadmapVoteProps) {
   createEffect(() => props.stages, (value) => controller.setStages(value))
   createEffect(() => props.stage, (value) => controller.setStage(value))
   onSettled(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'roadmap-vote', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

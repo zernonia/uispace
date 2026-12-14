@@ -24,6 +24,7 @@ export function FeaturesScroll(props: FeaturesScrollProps) {
   createEffect(() => props.subheading, (value) => controller.setSubheading(value))
   createEffect(() => props.items, (value) => controller.setItems(value))
   onSettled(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'features-scroll', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

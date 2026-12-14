@@ -23,6 +23,7 @@
   $effect(() => controller.setTo(to))
   $effect(() => controller.setHub(hub))
   onMount(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'animated-beam', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

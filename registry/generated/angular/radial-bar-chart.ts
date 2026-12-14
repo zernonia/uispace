@@ -61,7 +61,11 @@ export class RadialBarChart {
     effect(() => this.controller.setMax(this.max()))
     effect(() => this.controller.setLabel(this.label()))
     effect(() => this.controller.setFormat(this.format()))
-    afterNextRender(() => this.controller.mount(host.querySelector<HTMLElement>('[data-slot="radial-bar-chart"]')!))
+    afterNextRender(() => {
+      const el = host.querySelector<HTMLElement>('[data-slot="radial-bar-chart"]')!
+      Reflect.set(el, Symbol.for('uispace'), { name: 'radial-bar-chart', controller: this.controller })
+      this.controller.mount(el)
+    })
     inject(DestroyRef).onDestroy(() => {
       unsubscribe()
       this.controller.destroy()

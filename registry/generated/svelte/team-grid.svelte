@@ -23,6 +23,7 @@
   $effect(() => controller.setSubtitle(subtitle))
   $effect(() => controller.setMembers(members))
   onMount(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'team-grid', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

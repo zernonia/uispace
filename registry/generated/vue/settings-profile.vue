@@ -18,7 +18,10 @@ const root = useTemplateRef<HTMLElement>('root')
 
 watch(() => props.profile, (value) => controller.setProfile(value))
 watch(() => props.hues, (value) => controller.setHues(value))
-onMounted(() => controller.mount(root.value!))
+onMounted(() => {
+  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'settings-profile', controller: controller })
+  controller.mount(root.value!)
+})
 onBeforeUnmount(() => {
   unsubscribe()
   controller.destroy()

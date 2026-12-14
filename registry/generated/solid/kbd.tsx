@@ -18,6 +18,7 @@ export function Kbd(props: KbdProps) {
 
   createEffect(() => props.keys, (value) => controller.setKeys(value))
   onSettled(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'kbd', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

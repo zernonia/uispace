@@ -30,6 +30,7 @@ export function SidebarRoot(props: SidebarRootProps) {
   createEffect(() => props.value, (value) => controller.setValue(value))
   createEffect(() => props.collapsed, (value) => controller.setCollapsed(value))
   onSettled(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'sidebar', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

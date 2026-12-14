@@ -19,6 +19,7 @@
 
   $effect(() => controller.setHref(href))
   onMount(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'announcement', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

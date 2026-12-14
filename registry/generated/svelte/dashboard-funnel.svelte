@@ -31,6 +31,7 @@
   $effect(() => controller.setSources(sources))
   $effect(() => controller.setSourcesLabel(sourcesLabel))
   onMount(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'dashboard-funnel', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

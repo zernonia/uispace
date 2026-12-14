@@ -28,7 +28,10 @@ watch(() => props.subheading, (value) => controller.setSubheading(value))
 watch(() => props.members, (value) => controller.setMembers(value))
 watch(() => props.seats, (value) => controller.setSeats(value))
 watch(() => props.domain, (value) => controller.setDomain(value))
-onMounted(() => controller.mount(root.value!))
+onMounted(() => {
+  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'settings-team', controller: controller })
+  controller.mount(root.value!)
+})
 onBeforeUnmount(() => {
   unsubscribe()
   controller.destroy()

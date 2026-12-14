@@ -26,6 +26,7 @@
   $effect(() => controller.setIncoming(incoming))
   $effect(() => controller.setInterval(interval))
   onMount(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'dashboard-activity', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

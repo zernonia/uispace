@@ -26,6 +26,7 @@ export function ResourceLibrary(props: ResourceLibraryProps) {
   createEffect(() => props.subheading, (value) => controller.setSubheading(value))
   createEffect(() => props.resources, (value) => controller.setResources(value))
   onSettled(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'resource-library', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

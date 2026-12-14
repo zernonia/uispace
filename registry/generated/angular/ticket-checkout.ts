@@ -98,7 +98,11 @@ export class TicketCheckout {
     effect(() => this.controller.setPrice(this.price()))
     effect(() => this.controller.setCurrency(this.currency()))
     effect(() => this.controller.setSeat(this.seat()))
-    afterNextRender(() => this.controller.mount(host.querySelector<HTMLElement>('[data-slot="ticket-checkout"]')!))
+    afterNextRender(() => {
+      const el = host.querySelector<HTMLElement>('[data-slot="ticket-checkout"]')!
+      Reflect.set(el, Symbol.for('uispace'), { name: 'ticket-checkout', controller: this.controller })
+      this.controller.mount(el)
+    })
     inject(DestroyRef).onDestroy(() => {
       unsubscribe()
       this.controller.destroy()

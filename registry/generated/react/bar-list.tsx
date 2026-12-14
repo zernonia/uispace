@@ -21,6 +21,7 @@ export function BarList(props: BarListProps) {
   useEffect(() => controller.setValueLabel(props.valueLabel), [controller, props.valueLabel])
   useEffect(() => controller.setFormat(props.format), [controller, props.format])
   useEffect(() => {
+    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'bar-list', controller: controller })
     controller.mount(root.current!)
     return () => controller.destroy()
   }, [controller])

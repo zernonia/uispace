@@ -144,6 +144,7 @@ export class SwipeDeckElement extends HTMLElement {
     update()
     this.replaceChildren(n0)
     this.#unsubscribe = controller.subscribe(update)
+    Reflect.set(stack, Symbol.for('uispace'), { name: 'swipe-deck', controller: controller })
     controller.mount(stack)
   }
 

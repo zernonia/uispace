@@ -20,6 +20,7 @@
   $effect(() => controller.setItems(items))
   $effect(() => controller.setSpeed(speed))
   onMount(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'marquee', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

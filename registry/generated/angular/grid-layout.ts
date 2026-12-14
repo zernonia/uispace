@@ -59,7 +59,11 @@ export class GridLayout {
     effect(() => this.controller.setCols(this.cols()))
     effect(() => this.controller.setRowHeight(this.rowHeight()))
     effect(() => this.controller.setGap(this.gap()))
-    afterNextRender(() => this.controller.mount(host.querySelector<HTMLElement>('[data-slot="grid-layout"]')!))
+    afterNextRender(() => {
+      const el = host.querySelector<HTMLElement>('[data-slot="grid-layout"]')!
+      Reflect.set(el, Symbol.for('uispace'), { name: 'grid-layout', controller: this.controller })
+      this.controller.mount(el)
+    })
     inject(DestroyRef).onDestroy(() => {
       unsubscribe()
       this.controller.destroy()

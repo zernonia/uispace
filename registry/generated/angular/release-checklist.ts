@@ -65,7 +65,11 @@ export class ReleaseChecklist {
     effect(() => this.controller.setVersion(this.version()))
     effect(() => this.controller.setItems(this.items()))
     effect(() => this.controller.setLast(this.last()))
-    afterNextRender(() => this.controller.mount(host.querySelector<HTMLElement>('[data-slot="release-checklist"]')!))
+    afterNextRender(() => {
+      const el = host.querySelector<HTMLElement>('[data-slot="release-checklist"]')!
+      Reflect.set(el, Symbol.for('uispace'), { name: 'release-checklist', controller: this.controller })
+      this.controller.mount(el)
+    })
     inject(DestroyRef).onDestroy(() => {
       unsubscribe()
       this.controller.destroy()

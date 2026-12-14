@@ -22,6 +22,7 @@ export function DashboardKpis(props: DashboardKpisProps) {
   createEffect(() => props.heading, (value) => controller.setHeading(value))
   createEffect(() => props.items, (value) => controller.setItems(value))
   onSettled(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'dashboard-kpis', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

@@ -29,6 +29,7 @@ export function CtaBanner(props: CtaBannerProps) {
   createEffect(() => props.primary, (value) => controller.setPrimary(value))
   createEffect(() => props.secondary, (value) => controller.setSecondary(value))
   onSettled(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'cta-banner', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

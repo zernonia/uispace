@@ -57,6 +57,7 @@ export function ShopCart(props: ShopCartProps) {
   createEffect(() => props.lines, (value) => controller.setLines(value))
   createEffect(() => props.freeOver, (value) => controller.setFreeOver(value))
   onSettled(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'shop-cart', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

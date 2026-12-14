@@ -28,7 +28,10 @@ watch(() => props.days, (value) => controller.setDays(value))
 watch(() => props.value, (value) => controller.setValue(value))
 watch(() => props.from, (value) => controller.setFrom(value))
 watch(() => props.to, (value) => controller.setTo(value))
-onMounted(() => controller.mount(root.value!))
+onMounted(() => {
+  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'calendar-planner', controller: controller })
+  controller.mount(root.value!)
+})
 onBeforeUnmount(() => {
   unsubscribe()
   controller.destroy()

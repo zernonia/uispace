@@ -50,7 +50,11 @@ export class Skeleton {
     effect(() => this.controller.setLoading(this.loading()))
     effect(() => this.controller.setLines(this.lines()))
     effect(() => this.controller.setAvatar(this.avatar()))
-    afterNextRender(() => this.controller.mount(host.querySelector<HTMLElement>('[data-slot="skeleton-block"]')!))
+    afterNextRender(() => {
+      const el = host.querySelector<HTMLElement>('[data-slot="skeleton-block"]')!
+      Reflect.set(el, Symbol.for('uispace'), { name: 'skeleton', controller: this.controller })
+      this.controller.mount(el)
+    })
     inject(DestroyRef).onDestroy(() => {
       unsubscribe()
       this.controller.destroy()

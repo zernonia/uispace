@@ -63,7 +63,11 @@ export class FeedbackForm {
     effect(() => this.controller.setHeading(this.heading()))
     effect(() => this.controller.setSubheading(this.subheading()))
     effect(() => this.controller.setTopics(this.topics()))
-    afterNextRender(() => this.controller.mount(host.querySelector<HTMLElement>('[data-slot="feedback-form"]')!))
+    afterNextRender(() => {
+      const el = host.querySelector<HTMLElement>('[data-slot="feedback-form"]')!
+      Reflect.set(el, Symbol.for('uispace'), { name: 'feedback-form', controller: this.controller })
+      this.controller.mount(el)
+    })
     inject(DestroyRef).onDestroy(() => {
       unsubscribe()
       this.controller.destroy()

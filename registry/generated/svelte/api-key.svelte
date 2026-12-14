@@ -30,6 +30,7 @@
   $effect(() => controller.setCreated(created))
   $effect(() => controller.setKeyPrefix(keyPrefix))
   onMount(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'api-key', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

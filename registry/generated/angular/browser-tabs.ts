@@ -51,7 +51,11 @@ export class BrowserTabs {
     const unsubscribe = this.controller.subscribe(() => this.state.set(this.controller.getState()))
     const host: HTMLElement = inject(ElementRef).nativeElement
     effect(() => this.controller.setTabs(this.tabs()))
-    afterNextRender(() => this.controller.mount(host.querySelector<HTMLElement>('[data-slot="browser-tabs"]')!))
+    afterNextRender(() => {
+      const el = host.querySelector<HTMLElement>('[data-slot="browser-tabs"]')!
+      Reflect.set(el, Symbol.for('uispace'), { name: 'browser-tabs', controller: this.controller })
+      this.controller.mount(el)
+    })
     inject(DestroyRef).onDestroy(() => {
       unsubscribe()
       this.controller.destroy()

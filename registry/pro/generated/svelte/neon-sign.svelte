@@ -24,6 +24,7 @@
   $effect(() => controller.setSpeed(speed))
   $effect(() => controller.setText(text))
   onMount(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'neon-sign', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

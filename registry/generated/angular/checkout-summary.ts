@@ -107,7 +107,11 @@ export class CheckoutSummary {
     effect(() => this.controller.setDeliveries(this.deliveries()))
     effect(() => this.controller.setCurrency(this.currency()))
     effect(() => this.controller.setTax(this.tax()))
-    afterNextRender(() => this.controller.mount(host.querySelector<HTMLElement>('[data-slot="checkout-summary"]')!))
+    afterNextRender(() => {
+      const el = host.querySelector<HTMLElement>('[data-slot="checkout-summary"]')!
+      Reflect.set(el, Symbol.for('uispace'), { name: 'checkout-summary', controller: this.controller })
+      this.controller.mount(el)
+    })
     inject(DestroyRef).onDestroy(() => {
       unsubscribe()
       this.controller.destroy()

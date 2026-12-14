@@ -22,6 +22,7 @@ export function OnboardingChecklist(props: OnboardingChecklistProps) {
   useEffect(() => controller.setTasks(props.tasks), [controller, props.tasks])
   useEffect(() => controller.setHeading(props.heading), [controller, props.heading])
   useEffect(() => {
+    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'onboarding-checklist', controller: controller, agent: {'actions':{'choose':'Open a step by its id, to show its detail.','complete':'Mark a step done by its id.','reset':'Mark every step not done.'}} })
     controller.mount(root.current!)
     return () => controller.destroy()
   }, [controller])

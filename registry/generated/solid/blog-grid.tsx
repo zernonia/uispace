@@ -29,6 +29,7 @@ export function BlogGrid(props: BlogGridProps) {
   createEffect(() => props.posts, (value) => controller.setPosts(value))
   createEffect(() => props.all, (value) => controller.setAll(value))
   onSettled(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'blog-grid', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

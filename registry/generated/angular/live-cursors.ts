@@ -38,7 +38,11 @@ export class LiveCursors {
     const host: HTMLElement = inject(ElementRef).nativeElement
     effect(() => this.controller.setPeers(this.peers()))
     effect(() => this.controller.setYou(this.you()))
-    afterNextRender(() => this.controller.mount(host.querySelector<HTMLElement>('[data-slot="live-cursors"]')!))
+    afterNextRender(() => {
+      const el = host.querySelector<HTMLElement>('[data-slot="live-cursors"]')!
+      Reflect.set(el, Symbol.for('uispace'), { name: 'live-cursors', controller: this.controller })
+      this.controller.mount(el)
+    })
     inject(DestroyRef).onDestroy(() => {
       unsubscribe()
       this.controller.destroy()

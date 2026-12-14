@@ -28,6 +28,7 @@
   $effect(() => controller.setLinks(links))
   $effect(() => controller.setCta(cta))
   onMount(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'navbar-mega', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

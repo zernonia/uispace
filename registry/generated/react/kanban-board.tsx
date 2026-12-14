@@ -28,6 +28,7 @@ export function KanbanBoard(props: KanbanBoardProps) {
   useEffect(() => controller.setColumns(props.columns), [controller, props.columns])
   useEffect(() => controller.setPeople(props.people), [controller, props.people])
   useEffect(() => {
+    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'kanban-board', controller: controller })
     controller.mount(root.current!)
     return () => controller.destroy()
   }, [controller])

@@ -21,6 +21,7 @@ export function Skeleton(props: SkeletonProps) {
   useEffect(() => controller.setLines(props.lines), [controller, props.lines])
   useEffect(() => controller.setAvatar(props.avatar), [controller, props.avatar])
   useEffect(() => {
+    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'skeleton', controller: controller })
     controller.mount(root.current!)
     return () => controller.destroy()
   }, [controller])

@@ -32,6 +32,7 @@ export function CtaDownload(props: CtaDownloadProps) {
   createEffect(() => props.version, (value) => controller.setVersion(value))
   createEffect(() => props.platforms, (value) => controller.setPlatforms(value))
   onSettled(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'cta-download', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

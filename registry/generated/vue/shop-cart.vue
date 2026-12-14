@@ -41,7 +41,10 @@ watch(() => props.reviews, (value) => controller.setReviews(value))
 watch(() => props.badge, (value) => controller.setBadge(value))
 watch(() => props.lines, (value) => controller.setLines(value))
 watch(() => props.freeOver, (value) => controller.setFreeOver(value))
-onMounted(() => controller.mount(root.value!))
+onMounted(() => {
+  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'shop-cart', controller: controller })
+  controller.mount(root.value!)
+})
 onBeforeUnmount(() => {
   unsubscribe()
   controller.destroy()

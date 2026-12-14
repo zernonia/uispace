@@ -21,6 +21,7 @@ export function Globe(props: GlobeProps) {
   createEffect(() => props.color, (value) => controller.setColor(value))
   createEffect(() => props.speed, (value) => controller.setSpeed(value))
   onSettled(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'globe', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

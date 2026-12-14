@@ -58,7 +58,11 @@ export class HeroSearch {
     effect(() => this.controller.setExamples(this.examples()))
     effect(() => this.controller.setPopular(this.popular()))
     effect(() => this.controller.setButton(this.button()))
-    afterNextRender(() => this.controller.mount(host.querySelector<HTMLElement>('[data-slot="hero-search"]')!))
+    afterNextRender(() => {
+      const el = host.querySelector<HTMLElement>('[data-slot="hero-search"]')!
+      Reflect.set(el, Symbol.for('uispace'), { name: 'hero-search', controller: this.controller })
+      this.controller.mount(el)
+    })
     inject(DestroyRef).onDestroy(() => {
       unsubscribe()
       this.controller.destroy()

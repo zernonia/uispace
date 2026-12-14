@@ -23,6 +23,7 @@ export function DataTable(props: DataTableProps) {
   createEffect(() => props.columns, (value) => controller.setColumns(value))
   createEffect(() => props.rows, (value) => controller.setRows(value))
   onSettled(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'data-table', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

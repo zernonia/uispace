@@ -16,6 +16,7 @@ export function Orb(props: OrbProps) {
 
   useEffect(() => controller.setColor(props.color), [controller, props.color])
   useEffect(() => {
+    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'orb', controller: controller })
     controller.mount(root.current!)
     return () => controller.destroy()
   }, [controller])

@@ -62,7 +62,11 @@ export class GaugeChart {
     effect(() => this.controller.setLabel(this.label()))
     effect(() => this.controller.setZones(this.zones()))
     effect(() => this.controller.setFormat(this.format()))
-    afterNextRender(() => this.controller.mount(host.querySelector<HTMLElement>('[data-slot="gauge-chart"]')!))
+    afterNextRender(() => {
+      const el = host.querySelector<HTMLElement>('[data-slot="gauge-chart"]')!
+      Reflect.set(el, Symbol.for('uispace'), { name: 'gauge-chart', controller: this.controller })
+      this.controller.mount(el)
+    })
     inject(DestroyRef).onDestroy(() => {
       unsubscribe()
       this.controller.destroy()

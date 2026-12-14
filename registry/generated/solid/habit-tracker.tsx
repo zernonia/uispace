@@ -31,6 +31,7 @@ export function HabitTracker(props: HabitTrackerProps) {
   createEffect(() => props.habits, (value) => controller.setHabits(value))
   createEffect(() => props.days, (value) => controller.setDays(value))
   onSettled(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'habit-tracker', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

@@ -30,6 +30,7 @@
   $effect(() => controller.setLink(link))
   $effect(() => controller.setPersistent(persistent))
   onMount(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'banner-announcement', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

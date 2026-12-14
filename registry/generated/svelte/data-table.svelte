@@ -22,6 +22,7 @@
   $effect(() => controller.setColumns(columns))
   $effect(() => controller.setRows(rows))
   onMount(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'data-table', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

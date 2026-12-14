@@ -123,7 +123,11 @@ export class FeaturesShowcase {
     effect(() => this.controller.setSubtitle(this.subtitle()))
     effect(() => this.controller.setItems(this.items()))
     effect(() => this.controller.setInterval(this.interval()))
-    afterNextRender(() => this.controller.mount(host.querySelector<HTMLElement>('[data-slot="features-showcase"]')!))
+    afterNextRender(() => {
+      const el = host.querySelector<HTMLElement>('[data-slot="features-showcase"]')!
+      Reflect.set(el, Symbol.for('uispace'), { name: 'features-showcase', controller: this.controller })
+      this.controller.mount(el)
+    })
     inject(DestroyRef).onDestroy(() => {
       unsubscribe()
       this.controller.destroy()

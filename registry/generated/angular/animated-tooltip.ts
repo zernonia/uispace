@@ -38,7 +38,11 @@ export class AnimatedTooltip {
     const unsubscribe = this.controller.subscribe(() => this.state.set(this.controller.getState()))
     const host: HTMLElement = inject(ElementRef).nativeElement
     effect(() => this.controller.setItems(this.items()))
-    afterNextRender(() => this.controller.mount(host.querySelector<HTMLElement>('[data-slot="animated-tooltip"]')!))
+    afterNextRender(() => {
+      const el = host.querySelector<HTMLElement>('[data-slot="animated-tooltip"]')!
+      Reflect.set(el, Symbol.for('uispace'), { name: 'animated-tooltip', controller: this.controller })
+      this.controller.mount(el)
+    })
     inject(DestroyRef).onDestroy(() => {
       unsubscribe()
       this.controller.destroy()

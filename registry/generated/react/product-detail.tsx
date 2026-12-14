@@ -38,6 +38,7 @@ export function ProductDetail(props: ProductDetailProps) {
   useEffect(() => controller.setRating(props.rating), [controller, props.rating])
   useEffect(() => controller.setReviews(props.reviews), [controller, props.reviews])
   useEffect(() => {
+    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'product-detail', controller: controller })
     controller.mount(root.current!)
     return () => controller.destroy()
   }, [controller])

@@ -34,6 +34,7 @@
   $effect(() => controller.setContents(contents))
   $effect(() => controller.setOpen(open))
   onMount(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'dev-explorer', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

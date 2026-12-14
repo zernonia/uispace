@@ -19,6 +19,7 @@ export function DeviceFrame(props: DeviceFrameProps) {
   useEffect(() => controller.setDevice(props.device), [controller, props.device])
   useEffect(() => controller.setUrl(props.url), [controller, props.url])
   useEffect(() => {
+    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'device-frame', controller: controller })
     controller.mount(root.current!)
     return () => controller.destroy()
   }, [controller])

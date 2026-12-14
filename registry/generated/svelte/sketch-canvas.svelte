@@ -28,6 +28,7 @@
   $effect(() => controller.setSizes(sizes))
   $effect(() => controller.setBackground(background))
   onMount(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'sketch-canvas', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

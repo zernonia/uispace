@@ -12,6 +12,8 @@ export default defineComponent({
   ],
   events: [{ name: 'invite', type: "{ emails: string[]; role: 'admin' | 'member' | 'viewer' }", option: 'onInvite' }],
   slots: [],
+  // What an AI agent may do with it (the agent bridge, @uispace/core/agent).
+  agent: {"actions": {"add": "Add an email address (or several, separated by commas) to the invitations.", "remove": "Take an email address off the list.", "setRoleTo": "The role the invited people get, by its name.", "send": "Send the invitations."}},
   mount: 'root',
   template: el('section', { 'data-slot': 'invite-form', ref: 'root' }, [
     el('h3', {}, ['Invite your team']),

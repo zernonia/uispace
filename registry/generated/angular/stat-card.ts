@@ -58,7 +58,11 @@ export class StatCard {
     effect(() => this.controller.setPoints(this.points()))
     effect(() => this.controller.setBetter(this.better()))
     effect(() => this.controller.setPeriod(this.period()))
-    afterNextRender(() => this.controller.mount(host.querySelector<HTMLElement>('[data-slot="stat-card"]')!))
+    afterNextRender(() => {
+      const el = host.querySelector<HTMLElement>('[data-slot="stat-card"]')!
+      Reflect.set(el, Symbol.for('uispace'), { name: 'stat-card', controller: this.controller })
+      this.controller.mount(el)
+    })
     inject(DestroyRef).onDestroy(() => {
       unsubscribe()
       this.controller.destroy()

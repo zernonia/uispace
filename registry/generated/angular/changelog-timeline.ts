@@ -61,7 +61,11 @@ export class ChangelogTimeline {
     effect(() => this.controller.setSubtitle(this.subtitle()))
     effect(() => this.controller.setItems(this.items()))
     effect(() => this.controller.setLimit(this.limit()))
-    afterNextRender(() => this.controller.mount(host.querySelector<HTMLElement>('[data-slot="changelog-timeline"]')!))
+    afterNextRender(() => {
+      const el = host.querySelector<HTMLElement>('[data-slot="changelog-timeline"]')!
+      Reflect.set(el, Symbol.for('uispace'), { name: 'changelog-timeline', controller: this.controller })
+      this.controller.mount(el)
+    })
     inject(DestroyRef).onDestroy(() => {
       unsubscribe()
       this.controller.destroy()

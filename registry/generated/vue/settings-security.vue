@@ -27,7 +27,10 @@ watch(() => props.subheading, (value) => controller.setSubheading(value))
 watch(() => props.groups, (value) => controller.setGroups(value))
 watch(() => props.issuer, (value) => controller.setIssuer(value))
 watch(() => props.account, (value) => controller.setAccount(value))
-onMounted(() => controller.mount(root.value!))
+onMounted(() => {
+  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'settings-security', controller: controller })
+  controller.mount(root.value!)
+})
 onBeforeUnmount(() => {
   unsubscribe()
   controller.destroy()

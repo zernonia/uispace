@@ -56,7 +56,11 @@ export class MusicDiscover {
     effect(() => this.controller.setHeading(this.heading()))
     effect(() => this.controller.setSubheading(this.subheading()))
     effect(() => this.controller.setAlbums(this.albums()))
-    afterNextRender(() => this.controller.mount(host.querySelector<HTMLElement>('[data-slot="music-discover"]')!))
+    afterNextRender(() => {
+      const el = host.querySelector<HTMLElement>('[data-slot="music-discover"]')!
+      Reflect.set(el, Symbol.for('uispace'), { name: 'music-discover', controller: this.controller })
+      this.controller.mount(el)
+    })
     inject(DestroyRef).onDestroy(() => {
       unsubscribe()
       this.controller.destroy()

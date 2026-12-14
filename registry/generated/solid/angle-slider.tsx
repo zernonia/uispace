@@ -23,6 +23,7 @@ export function AngleSlider(props: AngleSliderProps) {
   createEffect(() => props.value, (value) => controller.setValue(value))
   createEffect(() => props.step, (value) => controller.setStep(value))
   onSettled(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'angle-slider', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

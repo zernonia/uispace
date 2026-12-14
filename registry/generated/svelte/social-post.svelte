@@ -52,6 +52,7 @@
   $effect(() => controller.setComments(comments))
   $effect(() => controller.setLink(link))
   onMount(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'social-post', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

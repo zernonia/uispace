@@ -31,6 +31,7 @@ export function OnboardingSetup(props: OnboardingSetupProps) {
   createEffect(() => props.tasks, (value) => controller.setTasks(value))
   createEffect(() => props.listHeading, (value) => controller.setListHeading(value))
   onSettled(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'onboarding-setup', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

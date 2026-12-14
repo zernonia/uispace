@@ -24,7 +24,10 @@ watch(() => props.subheading, (value) => controller.setSubheading(value))
 watch(() => props.app, (value) => controller.setApp(value))
 watch(() => props.version, (value) => controller.setVersion(value))
 watch(() => props.platforms, (value) => controller.setPlatforms(value))
-onMounted(() => controller.mount(root.value!))
+onMounted(() => {
+  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'cta-download', controller: controller })
+  controller.mount(root.value!)
+})
 onBeforeUnmount(() => {
   unsubscribe()
   controller.destroy()

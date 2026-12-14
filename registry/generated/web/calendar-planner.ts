@@ -152,6 +152,7 @@ export class CalendarPlannerElement extends HTMLElement {
     update()
     this.replaceChildren(n0)
     this.#unsubscribe = controller.subscribe(update)
+    Reflect.set(root, Symbol.for('uispace'), { name: 'calendar-planner', controller: controller })
     controller.mount(root)
   }
 

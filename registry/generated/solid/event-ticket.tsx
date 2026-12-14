@@ -38,6 +38,7 @@ export function EventTicket(props: EventTicketProps) {
   createEffect(() => props.code, (value) => controller.setCode(value))
   createEffect(() => props.hue, (value) => controller.setHue(value))
   onSettled(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'event-ticket', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

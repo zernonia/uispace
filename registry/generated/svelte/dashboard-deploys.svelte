@@ -37,6 +37,7 @@
   $effect(() => controller.setLines(lines))
   $effect(() => controller.setBranch(branch))
   onMount(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'dashboard-deploys', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

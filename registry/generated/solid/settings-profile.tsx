@@ -23,6 +23,7 @@ export function SettingsProfile(props: SettingsProfileProps) {
   createEffect(() => props.profile, (value) => controller.setProfile(value))
   createEffect(() => props.hues, (value) => controller.setHues(value))
   onSettled(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'settings-profile', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

@@ -47,6 +47,7 @@
   $effect(() => controller.setCurrency(currency))
   $effect(() => controller.setLink(link))
   onMount(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'invoice-card', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

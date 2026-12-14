@@ -20,7 +20,10 @@ const root = useTemplateRef<HTMLElement>('root')
 watch(() => props.product, (value) => controller.setProduct(value))
 watch(() => props.roles, (value) => controller.setRoles(value))
 watch(() => props.interests, (value) => controller.setInterests(value))
-onMounted(() => controller.mount(root.value!))
+onMounted(() => {
+  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'onboarding-welcome', controller: controller })
+  controller.mount(root.value!)
+})
 onBeforeUnmount(() => {
   unsubscribe()
   controller.destroy()

@@ -15,6 +15,7 @@ export function Kbd(props: KbdProps) {
 
   useEffect(() => controller.setKeys(props.keys), [controller, props.keys])
   useEffect(() => {
+    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'kbd', controller: controller })
     controller.mount(root.current!)
     return () => controller.destroy()
   }, [controller])

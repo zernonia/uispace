@@ -28,7 +28,10 @@ watch(() => props.yearly, (value) => controller.setYearly(value))
 watch(() => props.currency, (value) => controller.setCurrency(value))
 watch(() => props.features, (value) => controller.setFeatures(value))
 watch(() => props.minSeats, (value) => controller.setMinSeats(value))
-onMounted(() => controller.mount(root.value!))
+onMounted(() => {
+  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'pricing-single', controller: controller })
+  controller.mount(root.value!)
+})
 onBeforeUnmount(() => {
   unsubscribe()
   controller.destroy()

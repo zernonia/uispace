@@ -27,6 +27,7 @@ export function RadialBarChart(props: RadialBarChartProps) {
   createEffect(() => props.label, (value) => controller.setLabel(value))
   createEffect(() => props.format, (value) => controller.setFormat(value))
   onSettled(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'radial-bar-chart', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

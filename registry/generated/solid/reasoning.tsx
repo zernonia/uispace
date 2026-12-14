@@ -24,6 +24,7 @@ export function Reasoning(props: ReasoningProps) {
   createEffect(() => props.streaming, (value) => controller.setStreaming(value))
   createEffect(() => props.duration, (value) => controller.setDuration(value))
   onSettled(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'reasoning', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

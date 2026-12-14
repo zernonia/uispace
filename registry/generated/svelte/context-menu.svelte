@@ -20,6 +20,7 @@
 
   $effect(() => controller.setItems(items))
   onMount(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'context-menu', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

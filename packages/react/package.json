@@ -1,7 +1,7 @@
 {
   "name": "@uispace/react",
   "version": "0.1.0",
-  "description": "uispace for React: Motion helpers and reactive utilities (useDark, useMagicKeys, useSpring…).",
+  "description": "uispace for React: Motion helpers and reactive utilities (useDark, useMagicKeys, useSpring\u2026).",
   "license": "MIT",
   "author": "zernonia",
   "homepage": "https://uispace.dev",
@@ -22,12 +22,18 @@
   "sideEffects": false,
   "files": [
     "dist",
-    "README.md"
+    "README.md",
+    "docs",
+    "skills"
   ],
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
       "import": "./dist/index.js"
+    },
+    "./agent": {
+      "types": "./dist/agent.d.ts",
+      "import": "./dist/agent.js"
     }
   },
   "scripts": {

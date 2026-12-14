@@ -32,6 +32,7 @@ export function NotificationCenter(props: NotificationCenterProps) {
   createEffect(() => props.items, (value) => controller.setItems(value))
   createEffect(() => props.groups, (value) => controller.setGroups(value))
   onSettled(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'notification-center', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

@@ -21,6 +21,7 @@ export function DataList(props: DataListProps) {
   createEffect(() => props.items, (value) => controller.setItems(value))
   createEffect(() => props.orientation, (value) => controller.setOrientation(value))
   onSettled(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'data-list', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

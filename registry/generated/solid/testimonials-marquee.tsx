@@ -21,6 +21,7 @@ export function TestimonialsMarquee(props: TestimonialsMarqueeProps) {
   createEffect(() => props.title, (value) => controller.setTitle(value))
   createEffect(() => props.items, (value) => controller.setItems(value))
   onSettled(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'testimonials-marquee', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

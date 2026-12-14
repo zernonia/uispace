@@ -27,6 +27,7 @@ export function FooterNewsletter(props: FooterNewsletterProps) {
   useEffect(() => controller.setColumns(props.columns), [controller, props.columns])
   useEffect(() => controller.setNote(props.note), [controller, props.note])
   useEffect(() => {
+    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'footer-newsletter', controller: controller })
     controller.mount(root.current!)
     return () => controller.destroy()
   }, [controller])

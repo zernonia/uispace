@@ -52,7 +52,11 @@ export class TeamGrid {
     effect(() => this.controller.setTitle(this.title()))
     effect(() => this.controller.setSubtitle(this.subtitle()))
     effect(() => this.controller.setMembers(this.members()))
-    afterNextRender(() => this.controller.mount(host.querySelector<HTMLElement>('[data-slot="team-grid"]')!))
+    afterNextRender(() => {
+      const el = host.querySelector<HTMLElement>('[data-slot="team-grid"]')!
+      Reflect.set(el, Symbol.for('uispace'), { name: 'team-grid', controller: this.controller })
+      this.controller.mount(el)
+    })
     inject(DestroyRef).onDestroy(() => {
       unsubscribe()
       this.controller.destroy()

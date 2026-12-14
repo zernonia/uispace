@@ -23,6 +23,7 @@
   $effect(() => controller.setSubheading(subheading))
   $effect(() => controller.setItems(items))
   onMount(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'features-scroll', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

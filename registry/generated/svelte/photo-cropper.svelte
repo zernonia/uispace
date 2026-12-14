@@ -34,6 +34,7 @@
   $effect(() => controller.setShape(shape))
   $effect(() => controller.setMaxZoom(maxZoom))
   onMount(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'photo-cropper', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

@@ -19,6 +19,7 @@
 
   $effect(() => controller.setDuration(duration))
   onMount(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'timer', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

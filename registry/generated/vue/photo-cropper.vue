@@ -26,7 +26,10 @@ watch(() => props.aspect, (value) => controller.setAspect(value))
 watch(() => props.aspects, (value) => controller.setAspects(value))
 watch(() => props.shape, (value) => controller.setShape(value))
 watch(() => props.maxZoom, (value) => controller.setMaxZoom(value))
-onMounted(() => controller.mount(root.value!))
+onMounted(() => {
+  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'photo-cropper', controller: controller })
+  controller.mount(root.value!)
+})
 onBeforeUnmount(() => {
   unsubscribe()
   controller.destroy()

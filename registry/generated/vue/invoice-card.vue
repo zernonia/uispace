@@ -36,7 +36,10 @@ watch(() => props.lines, (value) => controller.setLines(value))
 watch(() => props.tax, (value) => controller.setTax(value))
 watch(() => props.currency, (value) => controller.setCurrency(value))
 watch(() => props.link, (value) => controller.setLink(value))
-onMounted(() => controller.mount(root.value!))
+onMounted(() => {
+  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'invoice-card', controller: controller })
+  controller.mount(root.value!)
+})
 onBeforeUnmount(() => {
   unsubscribe()
   controller.destroy()

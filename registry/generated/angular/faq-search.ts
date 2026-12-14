@@ -80,7 +80,11 @@ export class FaqSearch {
     effect(() => this.controller.setSubtitle(this.subtitle()))
     effect(() => this.controller.setItems(this.items()))
     effect(() => this.controller.setPlaceholder(this.placeholder()))
-    afterNextRender(() => this.controller.mount(host.querySelector<HTMLElement>('[data-slot="faq-search"]')!))
+    afterNextRender(() => {
+      const el = host.querySelector<HTMLElement>('[data-slot="faq-search"]')!
+      Reflect.set(el, Symbol.for('uispace'), { name: 'faq-search', controller: this.controller })
+      this.controller.mount(el)
+    })
     inject(DestroyRef).onDestroy(() => {
       unsubscribe()
       this.controller.destroy()

@@ -50,6 +50,7 @@ export class ParticleTextElement extends HTMLElement {
     update()
     this.replaceChildren(n0)
     this.#unsubscribe = controller.subscribe(update)
+    Reflect.set(root, Symbol.for('uispace'), { name: 'particle-text', controller: controller })
     controller.mount(root)
   }
 

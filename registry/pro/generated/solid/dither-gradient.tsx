@@ -23,6 +23,7 @@ export function DitherGradient(props: DitherGradientProps) {
   createEffect(() => props.colors, (value) => controller.setColors(value))
   createEffect(() => props.speed, (value) => controller.setSpeed(value))
   onSettled(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'dither-gradient', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

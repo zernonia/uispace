@@ -17,7 +17,10 @@ const root = useTemplateRef<HTMLElement>('root')
 
 watch(() => props.colors, (value) => controller.setColors(value))
 watch(() => props.speed, (value) => controller.setSpeed(value))
-onMounted(() => controller.mount(root.value!))
+onMounted(() => {
+  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'bird-flock', controller: controller })
+  controller.mount(root.value!)
+})
 onBeforeUnmount(() => {
   unsubscribe()
   controller.destroy()

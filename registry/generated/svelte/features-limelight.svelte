@@ -30,6 +30,7 @@
   $effect(() => controller.setFeatures(features))
   $effect(() => controller.setValue(value))
   onMount(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'features-limelight', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

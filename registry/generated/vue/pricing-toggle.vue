@@ -25,7 +25,10 @@ watch(() => props.subtitle, (value) => controller.setSubtitle(value))
 watch(() => props.plans, (value) => controller.setPlans(value))
 watch(() => props.yearly, (value) => controller.setYearly(value))
 watch(() => props.currency, (value) => controller.setCurrency(value))
-onMounted(() => controller.mount(root.value!))
+onMounted(() => {
+  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'pricing-toggle', controller: controller })
+  controller.mount(root.value!)
+})
 onBeforeUnmount(() => {
   unsubscribe()
   controller.destroy()

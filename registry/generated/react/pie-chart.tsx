@@ -17,6 +17,7 @@ export function PieChart(props: PieChartProps) {
   useEffect(() => controller.setData(props.data), [controller, props.data])
   useEffect(() => controller.setFormat(props.format), [controller, props.format])
   useEffect(() => {
+    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'pie-chart', controller: controller })
     controller.mount(root.current!)
     return () => controller.destroy()
   }, [controller])

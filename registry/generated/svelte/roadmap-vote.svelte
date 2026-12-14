@@ -33,6 +33,7 @@
   $effect(() => controller.setStages(stages))
   $effect(() => controller.setStage(stage))
   onMount(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'roadmap-vote', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

@@ -25,6 +25,7 @@
   $effect(() => controller.setComponents(components))
   $effect(() => controller.setIncidents(incidents))
   onMount(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'status-page', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

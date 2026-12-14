@@ -20,7 +20,10 @@ watch(() => props.variant, (value) => controller.setVariant(value))
 watch(() => props.label, (value) => controller.setLabel(value))
 watch(() => props.text, (value) => controller.setText(value))
 watch(() => props.size, (value) => controller.setSize(value))
-onMounted(() => controller.mount(root.value!))
+onMounted(() => {
+  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'loader', controller: controller })
+  controller.mount(root.value!)
+})
 onBeforeUnmount(() => {
   unsubscribe()
   controller.destroy()

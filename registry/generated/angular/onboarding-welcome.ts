@@ -88,7 +88,11 @@ export class OnboardingWelcome {
     effect(() => this.controller.setProduct(this.product()))
     effect(() => this.controller.setRoles(this.roles()))
     effect(() => this.controller.setInterests(this.interests()))
-    afterNextRender(() => this.controller.mount(host.querySelector<HTMLElement>('[data-slot="onboarding-welcome"]')!))
+    afterNextRender(() => {
+      const el = host.querySelector<HTMLElement>('[data-slot="onboarding-welcome"]')!
+      Reflect.set(el, Symbol.for('uispace'), { name: 'onboarding-welcome', controller: this.controller })
+      this.controller.mount(el)
+    })
     inject(DestroyRef).onDestroy(() => {
       unsubscribe()
       this.controller.destroy()

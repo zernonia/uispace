@@ -35,7 +35,11 @@ export class SortableList {
     const host: HTMLElement = inject(ElementRef).nativeElement
     effect(() => this.controller.setItems(this.items()))
     const changes = inject(ChangeDetectorRef)
-    afterNextRender(() => this.controller.mount(host.querySelector<HTMLElement>('[data-slot="sortable-list"]')!, () => changes.detectChanges()))
+    afterNextRender(() => {
+      const el = host.querySelector<HTMLElement>('[data-slot="sortable-list"]')!
+      Reflect.set(el, Symbol.for('uispace'), { name: 'sortable-list', controller: this.controller })
+      this.controller.mount(el, () => changes.detectChanges())
+    })
     inject(DestroyRef).onDestroy(() => {
       unsubscribe()
       this.controller.destroy()

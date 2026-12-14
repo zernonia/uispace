@@ -67,7 +67,11 @@ export class FeaturesCompare {
     effect(() => this.controller.setUs(this.us()))
     effect(() => this.controller.setThem(this.them()))
     effect(() => this.controller.setRows(this.rows()))
-    afterNextRender(() => this.controller.mount(host.querySelector<HTMLElement>('[data-slot="features-compare"]')!))
+    afterNextRender(() => {
+      const el = host.querySelector<HTMLElement>('[data-slot="features-compare"]')!
+      Reflect.set(el, Symbol.for('uispace'), { name: 'features-compare', controller: this.controller })
+      this.controller.mount(el)
+    })
     inject(DestroyRef).onDestroy(() => {
       unsubscribe()
       this.controller.destroy()

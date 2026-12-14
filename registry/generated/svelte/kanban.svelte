@@ -21,6 +21,7 @@
 
   $effect(() => controller.setColumns(columns))
   onMount(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'kanban', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

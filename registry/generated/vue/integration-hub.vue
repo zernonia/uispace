@@ -25,7 +25,10 @@ watch(() => props.subheading, (value) => controller.setSubheading(value))
 watch(() => props.integrations, (value) => controller.setIntegrations(value))
 watch(() => props.hub, (value) => controller.setHub(value))
 watch(() => props.outputs, (value) => controller.setOutputs(value))
-onMounted(() => controller.mount(root.value!))
+onMounted(() => {
+  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'integration-hub', controller: controller })
+  controller.mount(root.value!)
+})
 onBeforeUnmount(() => {
   unsubscribe()
   controller.destroy()

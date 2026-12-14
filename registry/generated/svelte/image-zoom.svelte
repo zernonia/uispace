@@ -23,6 +23,7 @@
   $effect(() => controller.setAlt(alt))
   $effect(() => controller.setZoom(zoom))
   onMount(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'image-zoom', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

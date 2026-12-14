@@ -92,7 +92,11 @@ export class StatusPage {
     effect(() => this.controller.setBrand(this.brand()))
     effect(() => this.controller.setComponents(this.components()))
     effect(() => this.controller.setIncidents(this.incidents()))
-    afterNextRender(() => this.controller.mount(host.querySelector<HTMLElement>('[data-slot="status-page"]')!))
+    afterNextRender(() => {
+      const el = host.querySelector<HTMLElement>('[data-slot="status-page"]')!
+      Reflect.set(el, Symbol.for('uispace'), { name: 'status-page', controller: this.controller })
+      this.controller.mount(el)
+    })
     inject(DestroyRef).onDestroy(() => {
       unsubscribe()
       this.controller.destroy()

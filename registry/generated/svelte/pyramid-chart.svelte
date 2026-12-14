@@ -26,6 +26,7 @@
   $effect(() => controller.setRight(right))
   $effect(() => controller.setFormat(format))
   onMount(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'pyramid-chart', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

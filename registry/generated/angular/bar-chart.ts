@@ -42,7 +42,11 @@ export class BarChart {
     const host: HTMLElement = inject(ElementRef).nativeElement
     effect(() => this.controller.setData(this.data()))
     effect(() => this.controller.setFormat(this.format()))
-    afterNextRender(() => this.controller.mount(host.querySelector<HTMLElement>('[data-slot="bar-chart"]')!))
+    afterNextRender(() => {
+      const el = host.querySelector<HTMLElement>('[data-slot="bar-chart"]')!
+      Reflect.set(el, Symbol.for('uispace'), { name: 'bar-chart', controller: this.controller })
+      this.controller.mount(el)
+    })
     inject(DestroyRef).onDestroy(() => {
       unsubscribe()
       this.controller.destroy()

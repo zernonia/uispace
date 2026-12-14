@@ -29,6 +29,7 @@ export function LogisticsNetwork(props: LogisticsNetworkProps) {
   useEffect(() => controller.setFigures(props.figures), [controller, props.figures])
   useEffect(() => controller.setUnit(props.unit), [controller, props.unit])
   useEffect(() => {
+    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'logistics-network', controller: controller })
     controller.mount(root.current!)
     return () => controller.destroy()
   }, [controller])

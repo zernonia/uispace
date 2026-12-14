@@ -35,6 +35,7 @@ export function SignContract(props: SignContractProps) {
   createEffect(() => props.terms, (value) => controller.setTerms(value))
   createEffect(() => props.signer, (value) => controller.setSigner(value))
   onSettled(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'sign-contract', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

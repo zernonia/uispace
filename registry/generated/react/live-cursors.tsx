@@ -19,6 +19,7 @@ export function LiveCursors(props: LiveCursorsProps) {
   useEffect(() => controller.setPeers(props.peers), [controller, props.peers])
   useEffect(() => controller.setYou(props.you), [controller, props.you])
   useEffect(() => {
+    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'live-cursors', controller: controller })
     controller.mount(root.current!)
     return () => controller.destroy()
   }, [controller])

@@ -16,6 +16,7 @@ export function Magnetic(props: MagneticProps) {
 
   useEffect(() => controller.setStrength(props.strength), [controller, props.strength])
   useEffect(() => {
+    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'magnetic', controller: controller })
     controller.mount(root.current!)
     return () => controller.destroy()
   }, [controller])

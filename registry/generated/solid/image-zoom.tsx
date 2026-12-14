@@ -24,6 +24,7 @@ export function ImageZoom(props: ImageZoomProps) {
   createEffect(() => props.alt, (value) => controller.setAlt(value))
   createEffect(() => props.zoom, (value) => controller.setZoom(value))
   onSettled(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'image-zoom', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

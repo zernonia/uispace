@@ -36,6 +36,7 @@ export function DashboardUptime(props: DashboardUptimeProps) {
   createEffect(() => props.status, (value) => controller.setStatus(value))
   createEffect(() => props.label, (value) => controller.setLabel(value))
   onSettled(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'dashboard-uptime', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

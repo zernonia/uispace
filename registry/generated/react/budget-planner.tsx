@@ -32,6 +32,7 @@ export function BudgetPlanner(props: BudgetPlannerProps) {
   useEffect(() => controller.setNeeds(props.needs), [controller, props.needs])
   useEffect(() => controller.setCurrency(props.currency), [controller, props.currency])
   useEffect(() => {
+    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'budget-planner', controller: controller })
     controller.mount(root.current!)
     return () => controller.destroy()
   }, [controller])

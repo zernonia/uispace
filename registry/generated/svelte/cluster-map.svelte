@@ -41,6 +41,7 @@
   $effect(() => controller.setFormat(format))
   $effect(() => controller.setMapStyle(mapStyle))
   onMount(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'cluster-map', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

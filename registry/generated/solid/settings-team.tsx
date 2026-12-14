@@ -37,6 +37,7 @@ export function SettingsTeam(props: SettingsTeamProps) {
   createEffect(() => props.seats, (value) => controller.setSeats(value))
   createEffect(() => props.domain, (value) => controller.setDomain(value))
   onSettled(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'settings-team', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

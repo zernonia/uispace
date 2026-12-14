@@ -20,6 +20,7 @@ export function SortableList(props: SortableListProps) {
 
   createEffect(() => props.items, (value) => controller.setItems(value))
   onSettled(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'sortable-list', controller: controller })
     controller.mount(root, () => flush())
     return () => {
       unsubscribe()

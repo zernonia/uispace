@@ -33,6 +33,7 @@
   $effect(() => controller.setShade(shade))
   $effect(() => controller.setClosed(closed))
   onMount(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'blossom-picker', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

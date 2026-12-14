@@ -32,6 +32,7 @@ export function DashboardTraffic(props: DashboardTrafficProps) {
   createEffect(() => props.days, (value) => controller.setDays(value))
   createEffect(() => props.lists, (value) => controller.setLists(value))
   onSettled(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'dashboard-traffic', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

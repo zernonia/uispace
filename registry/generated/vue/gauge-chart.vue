@@ -24,7 +24,10 @@ watch(() => props.max, (value) => controller.setMax(value))
 watch(() => props.label, (value) => controller.setLabel(value))
 watch(() => props.zones, (value) => controller.setZones(value))
 watch(() => props.format, (value) => controller.setFormat(value))
-onMounted(() => controller.mount(root.value!))
+onMounted(() => {
+  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'gauge-chart', controller: controller })
+  controller.mount(root.value!)
+})
 onBeforeUnmount(() => {
   unsubscribe()
   controller.destroy()

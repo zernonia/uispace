@@ -35,6 +35,7 @@ export function DashboardGoals(props: DashboardGoalsProps) {
   createEffect(() => props.scoreLabel, (value) => controller.setScoreLabel(value))
   createEffect(() => props.zones, (value) => controller.setZones(value))
   onSettled(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'dashboard-goals', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

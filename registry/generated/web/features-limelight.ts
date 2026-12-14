@@ -132,6 +132,7 @@ export class FeaturesLimelightElement extends HTMLElement {
     update()
     this.replaceChildren(n0)
     this.#unsubscribe = controller.subscribe(update)
+    Reflect.set(root, Symbol.for('uispace'), { name: 'features-limelight', controller: controller })
     controller.mount(root)
   }
 

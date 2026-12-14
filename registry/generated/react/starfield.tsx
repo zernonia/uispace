@@ -16,6 +16,7 @@ export function Starfield(props: StarfieldProps) {
 
   useEffect(() => controller.setColor(props.color), [controller, props.color])
   useEffect(() => {
+    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'starfield', controller: controller })
     controller.mount(root.current!)
     return () => controller.destroy()
   }, [controller])

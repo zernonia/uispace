@@ -31,6 +31,7 @@ export function ApiKey(props: ApiKeyProps) {
   createEffect(() => props.created, (value) => controller.setCreated(value))
   createEffect(() => props.keyPrefix, (value) => controller.setKeyPrefix(value))
   onSettled(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'api-key', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

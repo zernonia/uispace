@@ -32,7 +32,10 @@ watch(() => props.venue, (value) => controller.setVenue(value))
 watch(() => props.price, (value) => controller.setPrice(value))
 watch(() => props.currency, (value) => controller.setCurrency(value))
 watch(() => props.seat, (value) => controller.setSeat(value))
-onMounted(() => controller.mount(root.value!))
+onMounted(() => {
+  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'ticket-checkout', controller: controller })
+  controller.mount(root.value!)
+})
 onBeforeUnmount(() => {
   unsubscribe()
   controller.destroy()

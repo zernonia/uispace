@@ -157,6 +157,7 @@ export class DashboardOverviewElement extends HTMLElement {
     update()
     this.replaceChildren(n0)
     this.#unsubscribe = controller.subscribe(update)
+    Reflect.set(root, Symbol.for('uispace'), { name: 'dashboard-overview', controller: controller })
     controller.mount(root)
   }
 

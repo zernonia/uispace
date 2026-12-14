@@ -21,6 +21,7 @@
   $effect(() => controller.setColors(colors))
   $effect(() => controller.setSpeed(speed))
   onMount(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'point-wave', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

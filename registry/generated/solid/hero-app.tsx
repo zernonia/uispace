@@ -32,6 +32,7 @@ export function HeroApp(props: HeroAppProps) {
   createEffect(() => props.rating, (value) => controller.setRating(value))
   createEffect(() => props.interval, (value) => controller.setInterval(value))
   onSettled(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'hero-app', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

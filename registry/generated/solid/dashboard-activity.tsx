@@ -27,6 +27,7 @@ export function DashboardActivity(props: DashboardActivityProps) {
   createEffect(() => props.incoming, (value) => controller.setIncoming(value))
   createEffect(() => props.interval, (value) => controller.setInterval(value))
   onSettled(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'dashboard-activity', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

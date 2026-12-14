@@ -17,6 +17,7 @@
 
   $effect(() => controller.setItems(items))
   onMount(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'animated-tooltip', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

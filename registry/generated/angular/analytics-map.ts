@@ -85,7 +85,11 @@ export class AnalyticsMap {
     effect(() => this.controller.setDevices(this.devices()))
     effect(() => this.controller.setFigures(this.figures()))
     effect(() => this.controller.setLive(this.live()))
-    afterNextRender(() => this.controller.mount(host.querySelector<HTMLElement>('[data-slot="analytics-map"]')!))
+    afterNextRender(() => {
+      const el = host.querySelector<HTMLElement>('[data-slot="analytics-map"]')!
+      Reflect.set(el, Symbol.for('uispace'), { name: 'analytics-map', controller: this.controller })
+      this.controller.mount(el)
+    })
     inject(DestroyRef).onDestroy(() => {
       unsubscribe()
       this.controller.destroy()

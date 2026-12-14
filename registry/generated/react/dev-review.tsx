@@ -32,6 +32,7 @@ export function DevReview(props: DevReviewProps) {
   useEffect(() => controller.setFile(props.file), [controller, props.file])
   useEffect(() => controller.setCommits(props.commits), [controller, props.commits])
   useEffect(() => {
+    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'dev-review', controller: controller })
     controller.mount(root.current!)
     return () => controller.destroy()
   }, [controller])

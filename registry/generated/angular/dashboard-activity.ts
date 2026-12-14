@@ -60,7 +60,11 @@ export class DashboardActivity {
     effect(() => this.controller.setItems(this.items()))
     effect(() => this.controller.setIncoming(this.incoming()))
     effect(() => this.controller.setInterval(this.interval()))
-    afterNextRender(() => this.controller.mount(host.querySelector<HTMLElement>('[data-slot="dashboard-activity"]')!))
+    afterNextRender(() => {
+      const el = host.querySelector<HTMLElement>('[data-slot="dashboard-activity"]')!
+      Reflect.set(el, Symbol.for('uispace'), { name: 'dashboard-activity', controller: this.controller })
+      this.controller.mount(el)
+    })
     inject(DestroyRef).onDestroy(() => {
       unsubscribe()
       this.controller.destroy()

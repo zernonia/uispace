@@ -29,6 +29,7 @@ export function BrushAreaChart(props: BrushAreaChartProps) {
   createEffect(() => props.range, (value) => controller.setRange(value))
   createEffect(() => props.format, (value) => controller.setFormat(value))
   onSettled(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'brush-area-chart', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

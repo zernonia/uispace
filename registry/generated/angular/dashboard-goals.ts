@@ -69,7 +69,11 @@ export class DashboardGoals {
     effect(() => this.controller.setScore(this.score()))
     effect(() => this.controller.setScoreLabel(this.scoreLabel()))
     effect(() => this.controller.setZones(this.zones()))
-    afterNextRender(() => this.controller.mount(host.querySelector<HTMLElement>('[data-slot="dashboard-goals"]')!))
+    afterNextRender(() => {
+      const el = host.querySelector<HTMLElement>('[data-slot="dashboard-goals"]')!
+      Reflect.set(el, Symbol.for('uispace'), { name: 'dashboard-goals', controller: this.controller })
+      this.controller.mount(el)
+    })
     inject(DestroyRef).onDestroy(() => {
       unsubscribe()
       this.controller.destroy()

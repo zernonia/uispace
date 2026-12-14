@@ -50,7 +50,11 @@ export class SitePreview {
     effect(() => this.controller.setHeading(this.heading()))
     effect(() => this.controller.setSubheading(this.subheading()))
     effect(() => this.controller.setPages(this.pages()))
-    afterNextRender(() => this.controller.mount(host.querySelector<HTMLElement>('[data-slot="site-preview"]')!))
+    afterNextRender(() => {
+      const el = host.querySelector<HTMLElement>('[data-slot="site-preview"]')!
+      Reflect.set(el, Symbol.for('uispace'), { name: 'site-preview', controller: this.controller })
+      this.controller.mount(el)
+    })
     inject(DestroyRef).onDestroy(() => {
       unsubscribe()
       this.controller.destroy()

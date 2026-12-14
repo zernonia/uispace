@@ -26,6 +26,7 @@ export function EventsList(props: EventsListProps) {
   createEffect(() => props.subheading, (value) => controller.setSubheading(value))
   createEffect(() => props.events, (value) => controller.setEvents(value))
   onSettled(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'events-list', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

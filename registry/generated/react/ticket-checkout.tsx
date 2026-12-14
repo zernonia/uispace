@@ -36,6 +36,7 @@ export function TicketCheckout(props: TicketCheckoutProps) {
   useEffect(() => controller.setCurrency(props.currency), [controller, props.currency])
   useEffect(() => controller.setSeat(props.seat), [controller, props.seat])
   useEffect(() => {
+    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'ticket-checkout', controller: controller })
     controller.mount(root.current!)
     return () => controller.destroy()
   }, [controller])

@@ -30,6 +30,7 @@
   $effect(() => controller.setDark(dark))
   $effect(() => controller.setSelected(selected))
   onMount(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'settings-appearance', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

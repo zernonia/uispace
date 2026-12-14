@@ -26,6 +26,7 @@ export function DashboardOrders(props: DashboardOrdersProps) {
   createEffect(() => props.orders, (value) => controller.setOrders(value))
   createEffect(() => props.currency, (value) => controller.setCurrency(value))
   onSettled(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'dashboard-orders', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

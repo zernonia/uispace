@@ -15,6 +15,7 @@ export function HoverPreview(props: HoverPreviewProps) {
 
   useEffect(() => controller.setItems(props.items), [controller, props.items])
   useEffect(() => {
+    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'hover-preview', controller: controller })
     controller.mount(root.current!)
     return () => controller.destroy()
   }, [controller])

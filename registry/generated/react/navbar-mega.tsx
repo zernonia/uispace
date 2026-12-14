@@ -26,6 +26,7 @@ export function NavbarMega(props: NavbarMegaProps) {
   useEffect(() => controller.setLinks(props.links), [controller, props.links])
   useEffect(() => controller.setCta(props.cta), [controller, props.cta])
   useEffect(() => {
+    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'navbar-mega', controller: controller })
     controller.mount(root.current!)
     return () => controller.destroy()
   }, [controller])

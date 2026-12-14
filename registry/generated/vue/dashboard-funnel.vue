@@ -24,7 +24,10 @@ watch(() => props.subheading, (value) => controller.setSubheading(value))
 watch(() => props.steps, (value) => controller.setSteps(value))
 watch(() => props.sources, (value) => controller.setSources(value))
 watch(() => props.sourcesLabel, (value) => controller.setSourcesLabel(value))
-onMounted(() => controller.mount(root.value!))
+onMounted(() => {
+  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'dashboard-funnel', controller: controller })
+  controller.mount(root.value!)
+})
 onBeforeUnmount(() => {
   unsubscribe()
   controller.destroy()

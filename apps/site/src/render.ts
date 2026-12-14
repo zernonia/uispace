@@ -5,6 +5,7 @@ import { icon, fwMark, FW_DEFS, type IconName } from './icons'
 import { PRO } from '../flags.mjs'
 import { introduction, themes, skill, accessibility, changelog } from './docs-pages'
 import { philosophy } from './docs-philosophy'
+import { agents } from './docs-agents'
 import { styling, animation, composition, customization, typescript, datesAndTimes, serverRendering } from './docs-handbook'
 import { cli, darkMode, utilities, forms, registry, llmsTxt } from './docs-guides'
 import skillData from '../data/skill.json'
@@ -33,6 +34,7 @@ export type Route =
   | { page: 'server-rendering' }
   | { page: 'themes' }
   | { page: 'skill' }
+  | { page: 'agents' }
   | { page: 'accessibility' }
   | { page: 'changelog' }
   | { page: 'cli' }
@@ -72,7 +74,7 @@ export function parse(path: string, search = ''): Route {
 }
 
 /** The Docs pages with no data of their own in the route, by their path segment. */
-export const DOC_PAGES = ['introduction', 'philosophy', 'styling', 'animation', 'composition', 'customization', 'typescript', 'dates-and-times', 'server-rendering', 'themes', 'skill', 'accessibility', 'changelog', 'cli', 'dark-mode', 'utilities', 'forms', 'registry', 'llms-txt'] as const
+export const DOC_PAGES = ['introduction', 'philosophy', 'styling', 'animation', 'composition', 'customization', 'typescript', 'dates-and-times', 'server-rendering', 'themes', 'skill', 'agents', 'accessibility', 'changelog', 'cli', 'dark-mode', 'utilities', 'forms', 'registry', 'llms-txt'] as const
 
 export const href = {
   browse: (kind?: Kind) => (kind ? `/browse/${kind}/` : '/'),
@@ -114,6 +116,8 @@ export function meta(catalog: Entry[], route: Route) {
       return { title: 'Server rendering | uispace', description: 'uispace in Next.js, Nuxt, SvelteKit, SolidStart and Angular SSR: what renders on the server and what waits for the browser.' }
     case 'themes':
       return { title: 'Themes and modes | uispace', description: 'Light and dark with no script, colour and radius tokens, spring motion tokens, and restyling any part with data-slot and cascade layers.' }
+    case 'agents':
+      return { title: 'Agents | uispace', description: 'Make an interface built with uispace operable by AI agents: one bridge for UI SDK primitives and uispace components, three tools, confirm, secret and hidden marks, and WebMCP.' }
     case 'skill':
       return { title: 'Agent skill | uispace', description: 'A SKILL.md that teaches Claude Code and other agents to find, add and restyle uispace components in your framework.' }
     case 'accessibility':
@@ -251,6 +255,7 @@ export function sidebar(catalog: Entry[], route: Route) {
       <div class="side-docs-items">
         ${doc('Registry', '/registry/', route.page === 'registry', 'registry')}
         ${doc('llms.txt', '/llms-txt/', route.page === 'llms-txt', 'markdown')}
+        ${doc('Agents', '/agents/', route.page === 'agents', 'bot')}
         ${doc('Agent skill', '/skill/', route.page === 'skill', 'browse')}
       </div>
     </div>
@@ -764,6 +769,7 @@ function pageBody(catalog: Entry[], route: Route, doc?: Doc) {
     case 'server-rendering': return serverRendering()
     case 'themes': return themes()
     case 'skill': return skill(skillData.text)
+    case 'agents': return agents()
     case 'accessibility': return accessibility(catalog)
     case 'changelog': return changelog(catalog)
     case 'cli': return cli()

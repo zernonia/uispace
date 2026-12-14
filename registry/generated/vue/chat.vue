@@ -19,7 +19,10 @@ const root = useTemplateRef<HTMLElement>('root')
 
 watch(() => props.messages, (value) => controller.setMessages(value))
 watch(() => props.typing, (value) => controller.setTyping(value))
-onMounted(() => controller.mount(root.value!))
+onMounted(() => {
+  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'chat', controller: controller })
+  controller.mount(root.value!)
+})
 onBeforeUnmount(() => {
   unsubscribe()
   controller.destroy()

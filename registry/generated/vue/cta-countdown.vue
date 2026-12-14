@@ -24,7 +24,10 @@ watch(() => props.subtitle, (value) => controller.setSubtitle(value))
 watch(() => props.until, (value) => controller.setUntil(value))
 watch(() => props.button, (value) => controller.setButton(value))
 watch(() => props.live, (value) => controller.setLive(value))
-onMounted(() => controller.mount(root.value!))
+onMounted(() => {
+  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'cta-countdown', controller: controller })
+  controller.mount(root.value!)
+})
 onBeforeUnmount(() => {
   unsubscribe()
   controller.destroy()

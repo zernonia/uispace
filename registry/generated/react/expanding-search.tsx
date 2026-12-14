@@ -20,6 +20,7 @@ export function ExpandingSearch(props: ExpandingSearchProps) {
   })
 
   useEffect(() => {
+    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'expanding-search', controller: controller })
     controller.mount(root.current!)
     return () => controller.destroy()
   }, [controller])

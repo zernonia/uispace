@@ -33,7 +33,10 @@ watch(() => props.radius, (value) => controller.setRadius(value))
 watch(() => props.label, (value) => controller.setLabel(value))
 watch(() => props.format, (value) => controller.setFormat(value))
 watch(() => props.mapStyle, (value) => controller.setMapStyle(value))
-onMounted(() => controller.mount(root.value!))
+onMounted(() => {
+  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'heatmap-map', controller: controller })
+  controller.mount(root.value!)
+})
 onBeforeUnmount(() => {
   unsubscribe()
   controller.destroy()

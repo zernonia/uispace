@@ -25,6 +25,7 @@
   $effect(() => controller.setMaxMb(maxMb))
   $effect(() => controller.setHint(hint))
   onMount(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'file-upload', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

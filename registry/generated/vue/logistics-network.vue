@@ -28,7 +28,10 @@ watch(() => props.hubs, (value) => controller.setHubs(value))
 watch(() => props.lanes, (value) => controller.setLanes(value))
 watch(() => props.figures, (value) => controller.setFigures(value))
 watch(() => props.unit, (value) => controller.setUnit(value))
-onMounted(() => controller.mount(root.value!))
+onMounted(() => {
+  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'logistics-network', controller: controller })
+  controller.mount(root.value!)
+})
 onBeforeUnmount(() => {
   unsubscribe()
   controller.destroy()

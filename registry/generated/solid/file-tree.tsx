@@ -20,6 +20,7 @@ export function FileTree(props: FileTreeProps) {
 
   createEffect(() => props.items, (value) => controller.setItems(value))
   onSettled(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'file-tree', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

@@ -23,6 +23,7 @@
   $effect(() => controller.setLevel(level))
   $effect(() => controller.setLabel(label))
   onMount(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'qr-code', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

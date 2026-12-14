@@ -25,6 +25,7 @@
   $effect(() => controller.setSubheading(subheading))
   $effect(() => controller.setPosts(posts))
   onMount(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'blog-featured', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

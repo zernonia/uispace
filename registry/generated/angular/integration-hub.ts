@@ -65,7 +65,11 @@ export class IntegrationHub {
     effect(() => this.controller.setIntegrations(this.integrations()))
     effect(() => this.controller.setHub(this.hub()))
     effect(() => this.controller.setOutputs(this.outputs()))
-    afterNextRender(() => this.controller.mount(host.querySelector<HTMLElement>('[data-slot="integration-hub"]')!))
+    afterNextRender(() => {
+      const el = host.querySelector<HTMLElement>('[data-slot="integration-hub"]')!
+      Reflect.set(el, Symbol.for('uispace'), { name: 'integration-hub', controller: this.controller })
+      this.controller.mount(el)
+    })
     inject(DestroyRef).onDestroy(() => {
       unsubscribe()
       this.controller.destroy()

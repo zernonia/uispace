@@ -49,6 +49,7 @@ export class BadgeElement extends HTMLElement {
     update()
     this.replaceChildren(n0)
     this.#unsubscribe = controller.subscribe(update)
+    Reflect.set(root, Symbol.for('uispace'), { name: 'badge', controller: controller })
     controller.mount(root)
   }
 

@@ -21,6 +21,7 @@
   $effect(() => controller.setColors(colors))
   $effect(() => controller.setSpeed(speed))
   onMount(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'ripple-rings', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

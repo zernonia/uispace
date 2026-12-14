@@ -40,7 +40,11 @@ export class DataList {
     const host: HTMLElement = inject(ElementRef).nativeElement
     effect(() => this.controller.setItems(this.items()))
     effect(() => this.controller.setOrientation(this.orientation()))
-    afterNextRender(() => this.controller.mount(host.querySelector<HTMLElement>('[data-slot="data-list"]')!))
+    afterNextRender(() => {
+      const el = host.querySelector<HTMLElement>('[data-slot="data-list"]')!
+      Reflect.set(el, Symbol.for('uispace'), { name: 'data-list', controller: this.controller })
+      this.controller.mount(el)
+    })
     inject(DestroyRef).onDestroy(() => {
       unsubscribe()
       this.controller.destroy()

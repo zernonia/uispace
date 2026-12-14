@@ -26,6 +26,7 @@
   $effect(() => controller.setMax(max))
   $effect(() => controller.setFormat(format))
   onMount(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'radar-chart', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

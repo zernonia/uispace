@@ -26,6 +26,7 @@ export function Navbar(props: NavbarProps) {
   useEffect(() => controller.setCta(props.cta), [controller, props.cta])
   useEffect(() => controller.setValue(props.value), [controller, props.value])
   useEffect(() => {
+    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'navbar', controller: controller })
     controller.mount(root.current!)
     return () => controller.destroy()
   }, [controller])

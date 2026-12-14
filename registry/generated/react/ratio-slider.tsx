@@ -30,6 +30,7 @@ export function RatioSlider(props: RatioSliderProps) {
   useEffect(() => controller.setDisabled(props.disabled), [controller, props.disabled])
   useEffect(() => controller.setSound(props.sound), [controller, props.sound])
   useEffect(() => {
+    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'ratio-slider', controller: controller })
     controller.mount(root.current!)
     return () => controller.destroy()
   }, [controller])

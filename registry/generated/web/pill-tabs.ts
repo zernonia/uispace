@@ -74,6 +74,7 @@ export class PillTabsElement extends HTMLElement {
     update()
     this.replaceChildren(n0)
     this.#unsubscribe = controller.subscribe(update)
+    Reflect.set(root, Symbol.for('uispace'), { name: 'pill-tabs', controller: controller })
     controller.mount(root)
   }
 

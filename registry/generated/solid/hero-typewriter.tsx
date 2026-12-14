@@ -44,6 +44,7 @@ export function HeroTypewriter(props: HeroTypewriterProps) {
   createEffect(() => props.primary, (value) => controller.setPrimary(value))
   createEffect(() => props.secondary, (value) => controller.setSecondary(value))
   onSettled(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'hero-typewriter', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

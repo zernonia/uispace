@@ -14,6 +14,8 @@ export default defineComponent({
     { name: 'dismiss', type: '{ id: string }', option: 'onDismiss' },
   ],
   slots: [],
+  // What an AI agent may do with it (the agent bridge, @uispace/core/agent).
+  agent: {"actions": {"open": "Open a notification by its id, which marks it read.", "readAll": "Mark every notification read.", "dismiss": "Dismiss a notification by its id."}},
   mount: 'root',
   template: el('section', { 'data-slot': 'notification-list', ref: 'root', 'aria-label': 'Notifications' }, [
     el('header', { 'data-slot': 'notification-list-head' }, [

@@ -62,7 +62,11 @@ export class DevReview {
     effect(() => this.controller.setChanged(this.changed()))
     effect(() => this.controller.setFile(this.file()))
     effect(() => this.controller.setCommits(this.commits()))
-    afterNextRender(() => this.controller.mount(host.querySelector<HTMLElement>('[data-slot="dev-review"]')!))
+    afterNextRender(() => {
+      const el = host.querySelector<HTMLElement>('[data-slot="dev-review"]')!
+      Reflect.set(el, Symbol.for('uispace'), { name: 'dev-review', controller: this.controller })
+      this.controller.mount(el)
+    })
     inject(DestroyRef).onDestroy(() => {
       unsubscribe()
       this.controller.destroy()

@@ -51,7 +51,11 @@ export class CodeBlock {
     effect(() => this.controller.setCode(this.code()))
     effect(() => this.controller.setFilename(this.filename()))
     effect(() => this.controller.setHighlight(this.highlight()))
-    afterNextRender(() => this.controller.mount(host.querySelector<HTMLElement>('[data-slot="code-block"]')!))
+    afterNextRender(() => {
+      const el = host.querySelector<HTMLElement>('[data-slot="code-block"]')!
+      Reflect.set(el, Symbol.for('uispace'), { name: 'code-block', controller: this.controller })
+      this.controller.mount(el)
+    })
     inject(DestroyRef).onDestroy(() => {
       unsubscribe()
       this.controller.destroy()

@@ -25,6 +25,7 @@
   $effect(() => controller.setFilename(filename))
   $effect(() => controller.setHighlight(highlight))
   onMount(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'code-block', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

@@ -14,6 +14,7 @@ export function Ripple(props: RippleProps) {
   const root = useRef<HTMLElementTagNameMap['span']>(null)
 
   useEffect(() => {
+    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'ripple', controller: controller })
     controller.mount(root.current!)
     return () => controller.destroy()
   }, [controller])

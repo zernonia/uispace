@@ -29,7 +29,10 @@ watch(() => props.points, (value) => controller.setPoints(value))
 watch(() => props.label, (value) => controller.setLabel(value))
 watch(() => props.thresholds, (value) => controller.setThresholds(value))
 watch(() => props.minimum, (value) => controller.setMinimum(value))
-onMounted(() => controller.mount(root.value!))
+onMounted(() => {
+  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'quake-watch', controller: controller })
+  controller.mount(root.value!)
+})
 onBeforeUnmount(() => {
   unsubscribe()
   controller.destroy()

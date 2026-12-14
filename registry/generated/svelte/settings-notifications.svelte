@@ -25,6 +25,7 @@
   $effect(() => controller.setChannels(channels))
   $effect(() => controller.setValue(value))
   onMount(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'settings-notifications', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

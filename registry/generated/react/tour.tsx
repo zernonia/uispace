@@ -21,6 +21,7 @@ export function Tour(props: TourProps) {
   })
   useEffect(() => controller.setSteps(props.steps), [controller, props.steps])
   useEffect(() => {
+    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'tour', controller: controller })
     controller.mount(root.current!)
     return () => controller.destroy()
   }, [controller])

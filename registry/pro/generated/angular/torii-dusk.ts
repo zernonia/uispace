@@ -35,7 +35,11 @@ export class ToriiDusk {
     const host: HTMLElement = inject(ElementRef).nativeElement
     effect(() => this.controller.setColors(this.colors()))
     effect(() => this.controller.setSpeed(this.speed()))
-    afterNextRender(() => this.controller.mount(host.querySelector<HTMLElement>('[data-slot="torii-dusk"]')!))
+    afterNextRender(() => {
+      const el = host.querySelector<HTMLElement>('[data-slot="torii-dusk"]')!
+      Reflect.set(el, Symbol.for('uispace'), { name: 'torii-dusk', controller: this.controller })
+      this.controller.mount(el)
+    })
     inject(DestroyRef).onDestroy(() => {
       unsubscribe()
       this.controller.destroy()

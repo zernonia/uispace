@@ -26,7 +26,10 @@ watch(() => props.subtitle, (value) => controller.setSubtitle(value))
 watch(() => props.primary, (value) => controller.setPrimary(value))
 watch(() => props.secondary, (value) => controller.setSecondary(value))
 watch(() => props.interval, (value) => controller.setInterval(value))
-onMounted(() => controller.mount(root.value!))
+onMounted(() => {
+  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'hero-rotating', controller: controller })
+  controller.mount(root.value!)
+})
 onBeforeUnmount(() => {
   unsubscribe()
   controller.destroy()

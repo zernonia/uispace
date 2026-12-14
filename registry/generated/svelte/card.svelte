@@ -19,6 +19,7 @@
   let root: HTMLElement
 
   onMount(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'card', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

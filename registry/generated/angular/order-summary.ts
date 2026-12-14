@@ -94,7 +94,11 @@ export class OrderSummary {
     effect(() => this.controller.setFreeOver(this.freeOver()))
     effect(() => this.controller.setShipping(this.shipping()))
     effect(() => this.controller.setCodes(this.codes()))
-    afterNextRender(() => this.controller.mount(host.querySelector<HTMLElement>('[data-slot="order-summary"]')!))
+    afterNextRender(() => {
+      const el = host.querySelector<HTMLElement>('[data-slot="order-summary"]')!
+      Reflect.set(el, Symbol.for('uispace'), { name: 'order-summary', controller: this.controller })
+      this.controller.mount(el)
+    })
     inject(DestroyRef).onDestroy(() => {
       unsubscribe()
       this.controller.destroy()

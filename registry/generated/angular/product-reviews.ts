@@ -68,7 +68,11 @@ export class ProductReviews {
     effect(() => this.controller.setHeading(this.heading()))
     effect(() => this.controller.setSubheading(this.subheading()))
     effect(() => this.controller.setReviews(this.reviews()))
-    afterNextRender(() => this.controller.mount(host.querySelector<HTMLElement>('[data-slot="product-reviews"]')!))
+    afterNextRender(() => {
+      const el = host.querySelector<HTMLElement>('[data-slot="product-reviews"]')!
+      Reflect.set(el, Symbol.for('uispace'), { name: 'product-reviews', controller: this.controller })
+      this.controller.mount(el)
+    })
     inject(DestroyRef).onDestroy(() => {
       unsubscribe()
       this.controller.destroy()

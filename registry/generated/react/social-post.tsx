@@ -43,6 +43,7 @@ export function SocialPost(props: SocialPostProps) {
   useEffect(() => controller.setComments(props.comments), [controller, props.comments])
   useEffect(() => controller.setLink(props.link), [controller, props.link])
   useEffect(() => {
+    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'social-post', controller: controller })
     controller.mount(root.current!)
     return () => controller.destroy()
   }, [controller])

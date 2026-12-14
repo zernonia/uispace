@@ -23,6 +23,7 @@ export function ClothFlag(props: ClothFlagProps) {
   createEffect(() => props.colors, (value) => controller.setColors(value))
   createEffect(() => props.speed, (value) => controller.setSpeed(value))
   onSettled(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'cloth-flag', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

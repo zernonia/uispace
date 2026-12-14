@@ -20,6 +20,7 @@ export function ButtonGroup(props: ButtonGroupProps) {
 
   createEffect(() => props.orientation, (value) => controller.setOrientation(value))
   onSettled(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'button-group', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

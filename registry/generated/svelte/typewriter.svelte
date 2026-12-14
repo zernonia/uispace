@@ -17,6 +17,7 @@
 
   $effect(() => controller.setWords(words))
   onMount(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'typewriter', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

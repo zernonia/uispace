@@ -28,6 +28,7 @@ export function HeroApp(props: HeroAppProps) {
   useEffect(() => controller.setRating(props.rating), [controller, props.rating])
   useEffect(() => controller.setInterval(props.interval), [controller, props.interval])
   useEffect(() => {
+    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'hero-app', controller: controller })
     controller.mount(root.current!)
     return () => controller.destroy()
   }, [controller])

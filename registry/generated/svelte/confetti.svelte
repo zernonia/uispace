@@ -18,6 +18,7 @@
 
   $effect(() => controller.setColors(colors))
   onMount(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'confetti', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

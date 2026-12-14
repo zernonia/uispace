@@ -28,6 +28,7 @@ export function SettingsAppearance(props: SettingsAppearanceProps) {
   useEffect(() => controller.setDark(props.dark), [controller, props.dark])
   useEffect(() => controller.setSelected(props.selected), [controller, props.selected])
   useEffect(() => {
+    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'settings-appearance', controller: controller })
     controller.mount(root.current!)
     return () => controller.destroy()
   }, [controller])

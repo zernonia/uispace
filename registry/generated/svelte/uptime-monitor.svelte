@@ -31,6 +31,7 @@
   $effect(() => controller.setRegions(regions))
   $effect(() => controller.setSelected(selected))
   onMount(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'uptime-monitor', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

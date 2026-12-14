@@ -36,6 +36,7 @@ export function LoginCard(props: LoginCardProps) {
   createEffect(() => props.error, (value) => controller.setError(value))
   createEffect(() => props.loading, (value) => controller.setLoading(value))
   onSettled(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'login-card', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

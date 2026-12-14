@@ -20,6 +20,7 @@ export function Orb(props: OrbProps) {
 
   createEffect(() => props.color, (value) => controller.setColor(value))
   onSettled(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'orb', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

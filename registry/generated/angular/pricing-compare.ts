@@ -65,7 +65,11 @@ export class PricingCompare {
     effect(() => this.controller.setTitle(this.title()))
     effect(() => this.controller.setPlans(this.plans()))
     effect(() => this.controller.setRows(this.rows()))
-    afterNextRender(() => this.controller.mount(host.querySelector<HTMLElement>('[data-slot="pricing-compare"]')!))
+    afterNextRender(() => {
+      const el = host.querySelector<HTMLElement>('[data-slot="pricing-compare"]')!
+      Reflect.set(el, Symbol.for('uispace'), { name: 'pricing-compare', controller: this.controller })
+      this.controller.mount(el)
+    })
     inject(DestroyRef).onDestroy(() => {
       unsubscribe()
       this.controller.destroy()

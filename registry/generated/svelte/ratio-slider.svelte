@@ -34,6 +34,7 @@
   $effect(() => controller.setDisabled(disabled))
   $effect(() => controller.setSound(sound))
   onMount(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'ratio-slider', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

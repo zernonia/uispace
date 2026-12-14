@@ -24,6 +24,7 @@ export function ToggleGroup(props: ToggleGroupProps) {
   useEffect(() => controller.setValue(props.value), [controller, props.value])
   useEffect(() => controller.setMultiple(props.multiple), [controller, props.multiple])
   useEffect(() => {
+    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'toggle-group', controller: controller })
     controller.mount(root.current!)
     return () => controller.destroy()
   }, [controller])

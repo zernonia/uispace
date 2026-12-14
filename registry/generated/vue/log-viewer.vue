@@ -16,7 +16,10 @@ const root = useTemplateRef<HTMLElement>('root')
 
 watch(() => props.lines, (value) => controller.setLines(value))
 watch(() => props.heading, (value) => controller.setHeading(value))
-onMounted(() => controller.mount(root.value!))
+onMounted(() => {
+  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'log-viewer', controller: controller })
+  controller.mount(root.value!)
+})
 onBeforeUnmount(() => {
   unsubscribe()
   controller.destroy()

@@ -21,6 +21,7 @@ export function BarChart(props: BarChartProps) {
   createEffect(() => props.data, (value) => controller.setData(value))
   createEffect(() => props.format, (value) => controller.setFormat(value))
   onSettled(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'bar-chart', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

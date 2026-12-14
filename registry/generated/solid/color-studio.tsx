@@ -31,6 +31,7 @@ export function ColorStudio(props: ColorStudioProps) {
   createEffect(() => props.colors, (value) => controller.setColors(value))
   createEffect(() => props.max, (value) => controller.setMax(value))
   onSettled(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'color-studio', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

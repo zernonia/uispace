@@ -157,6 +157,7 @@ export class RadialBarChartElement extends HTMLElement {
     update()
     this.replaceChildren(n0)
     this.#unsubscribe = controller.subscribe(update)
+    Reflect.set(root, Symbol.for('uispace'), { name: 'radial-bar-chart', controller: controller })
     controller.mount(root)
   }
 

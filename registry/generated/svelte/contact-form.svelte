@@ -25,6 +25,7 @@
   $effect(() => controller.setSubtitle(subtitle))
   $effect(() => controller.setDetails(details))
   onMount(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'contact-form', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

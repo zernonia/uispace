@@ -64,7 +64,11 @@ export class DealsPipeline {
     effect(() => this.controller.setSubheading(this.subheading()))
     effect(() => this.controller.setDeals(this.deals()))
     effect(() => this.controller.setCurrency(this.currency()))
-    afterNextRender(() => this.controller.mount(host.querySelector<HTMLElement>('[data-slot="deals-pipeline"]')!))
+    afterNextRender(() => {
+      const el = host.querySelector<HTMLElement>('[data-slot="deals-pipeline"]')!
+      Reflect.set(el, Symbol.for('uispace'), { name: 'deals-pipeline', controller: this.controller })
+      this.controller.mount(el)
+    })
     inject(DestroyRef).onDestroy(() => {
       unsubscribe()
       this.controller.destroy()

@@ -34,6 +34,7 @@ export function DashboardRevenue(props: DashboardRevenueProps) {
   createEffect(() => props.range, (value) => controller.setRange(value))
   createEffect(() => props.currency, (value) => controller.setCurrency(value))
   onSettled(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'dashboard-revenue', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

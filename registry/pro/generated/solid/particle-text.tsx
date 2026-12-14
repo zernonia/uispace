@@ -21,6 +21,7 @@ export function ParticleText(props: ParticleTextProps) {
   createEffect(() => props.text, (value) => controller.setText(value))
   createEffect(() => props.color, (value) => controller.setColor(value))
   onSettled(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'particle-text', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

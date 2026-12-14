@@ -35,6 +35,7 @@ export function AiResearch(props: AiResearchProps) {
   useEffect(() => controller.setPlaceholder(props.placeholder), [controller, props.placeholder])
   useEffect(() => controller.setModels(props.models), [controller, props.models])
   useEffect(() => {
+    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'ai-research', controller: controller })
     controller.mount(root.current!)
     return () => controller.destroy()
   }, [controller])

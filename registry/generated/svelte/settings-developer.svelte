@@ -37,6 +37,7 @@
   $effect(() => controller.setEndpoint(endpoint))
   $effect(() => controller.setPlan(plan))
   onMount(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'settings-developer', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

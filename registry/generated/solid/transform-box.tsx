@@ -25,6 +25,7 @@ export function TransformBox(props: TransformBoxProps) {
   createEffect(() => props.items, (value) => controller.setItems(value))
   createEffect(() => props.disableSnap, (value) => controller.setDisableSnap(value))
   onSettled(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'transform-box', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

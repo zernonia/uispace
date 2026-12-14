@@ -19,6 +19,7 @@ export function JsonViewer(props: JsonViewerProps) {
   useEffect(() => controller.setExpand(props.expand), [controller, props.expand])
   useEffect(() => controller.setLabel(props.label), [controller, props.label])
   useEffect(() => {
+    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'json-viewer', controller: controller })
     controller.mount(root.current!)
     return () => controller.destroy()
   }, [controller])

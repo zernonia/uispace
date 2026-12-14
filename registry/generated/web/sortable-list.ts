@@ -61,6 +61,7 @@ export class SortableListElement extends HTMLElement {
     update()
     this.replaceChildren(n0)
     this.#unsubscribe = controller.subscribe(update)
+    Reflect.set(root, Symbol.for('uispace'), { name: 'sortable-list', controller: controller })
     controller.mount(root, () => {})
   }
 

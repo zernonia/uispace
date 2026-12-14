@@ -1,0 +1,93 @@
+# Make it agent-ready
+
+An interface built with uispace can let an AI agent read its components and operate them by
+name, through one bridge, instead of clicking through pixels. It is agent-ready when an agent
+can find every control by name, do what the task needs, and the app can refuse a step.
+
+## The bridge
+
+`createAgent` lists two kinds of component in one snapshot:
+
+- **UI SDK primitives** (button, input, select, dialog, tabs…): refs like `c1`, each with its
+  state and the api methods it takes. This part is UI SDK's own bridge, unchanged.
+- **uispace components** (kanban, charts, emoji picker, rating summary, every block…): refs
+  like `u1`, each with its `state`, the `actions` its controller takes, the `buttons` and
+  `fields` inside it, and `about` (what each action does) where its spec says.
+
+Create it once, in the browser, before the page renders:
+
+| Framework      | Import                                                   |
+| -------------- | -------------------------------------------------------- |
+| React          | `import { createAgent } from "@uispace/react/agent"`     |
+| Vue            | `import { createAgent } from "@uispace/vue/agent"`       |
+| Svelte         | `import { createAgent } from "@uispace/svelte/agent"`    |
+| Solid          | `import { createAgent } from "@uispace/solid/agent"`     |
+| Web Components | `import { createAgent } from "@uispace/web/agent"`       |
+| Angular        | `import { createAgent } from "@uispace/core/agent"`      |
+
+```ts
+import { agentTools, createAgent, registerTools } from "@uispace/react/agent"
+
+const agent = createAgent({
+  allow: (step, { signal }) => (step.confirm ? askThePerson(step.confirm, { signal }) : true),
+})
+```
+
+- `agent.snapshot()` lists the components. `agent.act({ steps })` runs steps in order and stops
+  at the first that fails, saying which and why. `agent.query({ text, kind })` finds components.
+- A step is `{ ref, action, args? }`. `ref` is a ref from the snapshot, or the component's label.
+- Every uispace component also takes **`press`** (a button, link, tab or option inside it, by its
+  text) and **`fill`** (a field inside it, by its label, then the value). They go through the
+  real element, so the app's own handlers run.
+- **Your own model:** `agentTools` has the three tools' names, descriptions and JSON Schemas.
+  Route each tool call to the method of the same name and return its result.
+- **A browser agent (WebMCP):** `registerTools(agent, { allow })` registers the three tools
+  with `document.modelContext` where the browser has it, and does nothing where it doesn't.
+  `allow` is required there, since you didn't write that agent.
+- With server rendering, create the bridge in client code only.
+
+## The checklist
+
+1. **Every component has a name.** A uispace component is named by `aria-label` or
+   `aria-labelledby` on its root, else by the first heading, legend or title inside it. Two of
+   the same component on a page need different names, or a step can only reach them by ref.
+2. **Buttons and fields inside it are named too**: visible text, `aria-label`, a `<label>` or
+   a placeholder. An icon-only button needs `aria-label`.
+3. **State flows through events.** An action calls the controller, which emits the component's
+   own event (`onFilter`, `onComplete`…), so the app's state follows as it does for a person.
+   Don't keep state only in a DOM listener.
+4. **Mark what needs a person.** Three attributes, the same as UI SDK's:
+   - `data-agent-confirm="Removes the member from the team"` on anything an agent must not do
+     alone (delete, pay, send). It covers the element and everything inside it; without an
+     `allow` that says yes, the step fails with "Needs a person".
+   - `data-agent-secret` on a region whose values an agent may fill but never read. Password
+     fields are already secret.
+   - `data-agent-hidden` on a region an agent shouldn't see at all.
+5. **Say what your own component's actions do.** In a uispace spec, the `agent` key names the
+   actions an agent may call and what each does; without it, the controller's public methods
+   are offered by name (never its prop setters, which belong to the app):
+
+   ```js
+   agent: { actions: { filter: 'Show only reviews with this many stars (1 to 5). The same number again shows every review.' } },
+   ```
+
+## Prove it with a test
+
+In a browser test (Playwright, Puppeteer, Vitest browser mode), with the bridge on `window`:
+
+```ts
+const list = agent.snapshot()
+for (const entry of list) expect(entry.label, `${entry.component} ${entry.ref} has no name`).toBeTruthy()
+
+const result = await agent.act({
+  steps: [
+    { ref: "Reviews", action: "filter", args: [5] },
+    { ref: "Invite people", action: "fill", args: ["Email", "ada@example.com"] },
+    { ref: "Invite people", action: "press", args: ["Send"] },
+  ],
+})
+expect(result.ok, result.error?.message).toBe(true)
+```
+
+Add one step for every control the task names, in the words a person would use. For a
+`data-agent-confirm` control, assert the step is refused, then runs once `allow` says yes.

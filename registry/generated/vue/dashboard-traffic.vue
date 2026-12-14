@@ -24,7 +24,10 @@ watch(() => props.subtitle, (value) => controller.setSubtitle(value))
 watch(() => props.series, (value) => controller.setSeries(value))
 watch(() => props.days, (value) => controller.setDays(value))
 watch(() => props.lists, (value) => controller.setLists(value))
-onMounted(() => controller.mount(root.value!))
+onMounted(() => {
+  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'dashboard-traffic', controller: controller })
+  controller.mount(root.value!)
+})
 onBeforeUnmount(() => {
   unsubscribe()
   controller.destroy()

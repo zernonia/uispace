@@ -41,6 +41,7 @@ export function HeroProduct(props: HeroProductProps) {
   createEffect(() => props.note, (value) => controller.setNote(value))
   createEffect(() => props.app, (value) => controller.setApp(value))
   onSettled(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'hero-product', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

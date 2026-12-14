@@ -29,6 +29,7 @@ export function GridLayout(props: GridLayoutProps) {
   createEffect(() => props.rowHeight, (value) => controller.setRowHeight(value))
   createEffect(() => props.gap, (value) => controller.setGap(value))
   onSettled(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'grid-layout', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

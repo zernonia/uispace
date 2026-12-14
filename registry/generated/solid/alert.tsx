@@ -22,6 +22,7 @@ export function Alert(props: AlertProps) {
 
   createEffect(() => props.variant, (value) => controller.setVariant(value))
   onSettled(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'alert', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

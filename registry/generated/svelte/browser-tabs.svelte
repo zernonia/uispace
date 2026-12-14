@@ -19,6 +19,7 @@
 
   $effect(() => controller.setTabs(tabs))
   onMount(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'browser-tabs', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

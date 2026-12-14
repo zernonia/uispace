@@ -28,7 +28,11 @@ export class Ripple {
     const unsubscribe = this.controller.subscribe(() => this.state.set(this.controller.getState()))
     const host: HTMLElement = inject(ElementRef).nativeElement
 
-    afterNextRender(() => this.controller.mount(host.querySelector<HTMLElement>('[data-slot="ripple"]')!))
+    afterNextRender(() => {
+      const el = host.querySelector<HTMLElement>('[data-slot="ripple"]')!
+      Reflect.set(el, Symbol.for('uispace'), { name: 'ripple', controller: this.controller })
+      this.controller.mount(el)
+    })
     inject(DestroyRef).onDestroy(() => {
       unsubscribe()
       this.controller.destroy()

@@ -28,6 +28,7 @@
   $effect(() => controller.setRowHeight(rowHeight))
   $effect(() => controller.setGap(gap))
   onMount(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'grid-layout', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

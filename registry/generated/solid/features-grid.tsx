@@ -24,6 +24,7 @@ export function FeaturesGrid(props: FeaturesGridProps) {
   createEffect(() => props.subtitle, (value) => controller.setSubtitle(value))
   createEffect(() => props.items, (value) => controller.setItems(value))
   onSettled(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'features-grid', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

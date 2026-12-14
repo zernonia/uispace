@@ -24,6 +24,7 @@ export function EventsList(props: EventsListProps) {
   useEffect(() => controller.setSubheading(props.subheading), [controller, props.subheading])
   useEffect(() => controller.setEvents(props.events), [controller, props.events])
   useEffect(() => {
+    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'events-list', controller: controller })
     controller.mount(root.current!)
     return () => controller.destroy()
   }, [controller])

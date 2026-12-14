@@ -26,6 +26,7 @@
   $effect(() => controller.setColumns(columns))
   $effect(() => controller.setLegal(legal))
   onMount(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'footer-columns', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

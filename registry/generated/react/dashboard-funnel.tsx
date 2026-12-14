@@ -25,6 +25,7 @@ export function DashboardFunnel(props: DashboardFunnelProps) {
   useEffect(() => controller.setSources(props.sources), [controller, props.sources])
   useEffect(() => controller.setSourcesLabel(props.sourcesLabel), [controller, props.sourcesLabel])
   useEffect(() => {
+    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'dashboard-funnel', controller: controller })
     controller.mount(root.current!)
     return () => controller.destroy()
   }, [controller])

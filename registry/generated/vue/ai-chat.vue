@@ -26,7 +26,10 @@ watch(() => props.subheading, (value) => controller.setSubheading(value))
 watch(() => props.messages, (value) => controller.setMessages(value))
 watch(() => props.replies, (value) => controller.setReplies(value))
 watch(() => props.sources, (value) => controller.setSources(value))
-onMounted(() => controller.mount(root.value!))
+onMounted(() => {
+  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'ai-chat', controller: controller })
+  controller.mount(root.value!)
+})
 onBeforeUnmount(() => {
   unsubscribe()
   controller.destroy()

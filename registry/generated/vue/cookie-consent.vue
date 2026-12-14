@@ -20,7 +20,10 @@ const root = useTemplateRef<HTMLElement>('root')
 watch(() => props.title, (value) => controller.setTitle(value))
 watch(() => props.text, (value) => controller.setText(value))
 watch(() => props.kinds, (value) => controller.setKinds(value))
-onMounted(() => controller.mount(root.value!))
+onMounted(() => {
+  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'cookie-consent', controller: controller })
+  controller.mount(root.value!)
+})
 onBeforeUnmount(() => {
   unsubscribe()
   controller.destroy()

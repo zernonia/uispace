@@ -26,7 +26,10 @@ watch(() => props.high, (value) => controller.setHigh(value))
 watch(() => props.low, (value) => controller.setLow(value))
 watch(() => props.hours, (value) => controller.setHours(value))
 watch(() => props.unit, (value) => controller.setUnit(value))
-onMounted(() => controller.mount(root.value!))
+onMounted(() => {
+  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'weather-card', controller: controller })
+  controller.mount(root.value!)
+})
 onBeforeUnmount(() => {
   unsubscribe()
   controller.destroy()

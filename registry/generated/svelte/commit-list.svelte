@@ -22,6 +22,7 @@
   $effect(() => controller.setCommits(commits))
   $effect(() => controller.setBranch(branch))
   onMount(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'commit-list', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

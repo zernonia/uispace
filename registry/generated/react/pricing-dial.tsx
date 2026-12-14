@@ -33,6 +33,7 @@ export function PricingDial(props: PricingDialProps) {
   useEffect(() => controller.setDiscount(props.discount), [controller, props.discount])
   useEffect(() => controller.setCurrency(props.currency), [controller, props.currency])
   useEffect(() => {
+    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'pricing-dial', controller: controller })
     controller.mount(root.current!)
     return () => controller.destroy()
   }, [controller])

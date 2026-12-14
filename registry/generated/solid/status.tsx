@@ -21,6 +21,7 @@ export function Status(props: StatusProps) {
   createEffect(() => props.status, (value) => controller.setStatus(value))
   createEffect(() => props.label, (value) => controller.setLabel(value))
   onSettled(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'status', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

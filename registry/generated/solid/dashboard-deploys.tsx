@@ -38,6 +38,7 @@ export function DashboardDeploys(props: DashboardDeploysProps) {
   createEffect(() => props.lines, (value) => controller.setLines(value))
   createEffect(() => props.branch, (value) => controller.setBranch(value))
   onSettled(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'dashboard-deploys', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

@@ -26,6 +26,7 @@ export function NeonSign(props: NeonSignProps) {
   createEffect(() => props.speed, (value) => controller.setSpeed(value))
   createEffect(() => props.text, (value) => controller.setText(value))
   onSettled(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'neon-sign', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

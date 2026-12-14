@@ -20,7 +20,10 @@ const root = useTemplateRef<HTMLElement>('root')
 watch(() => props.loading, (value) => controller.setLoading(value))
 watch(() => props.lines, (value) => controller.setLines(value))
 watch(() => props.avatar, (value) => controller.setAvatar(value))
-onMounted(() => controller.mount(root.value!))
+onMounted(() => {
+  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'skeleton', controller: controller })
+  controller.mount(root.value!)
+})
 onBeforeUnmount(() => {
   unsubscribe()
   controller.destroy()

@@ -23,6 +23,7 @@ export function CommitList(props: CommitListProps) {
   createEffect(() => props.commits, (value) => controller.setCommits(value))
   createEffect(() => props.branch, (value) => controller.setBranch(value))
   onSettled(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'commit-list', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

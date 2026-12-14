@@ -26,6 +26,7 @@ export function IntegrationsGrid(props: IntegrationsGridProps) {
   createEffect(() => props.subtitle, (value) => controller.setSubtitle(value))
   createEffect(() => props.items, (value) => controller.setItems(value))
   onSettled(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'integrations-grid', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

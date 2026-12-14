@@ -17,6 +17,7 @@
 
   $effect(() => controller.setKeys(keys))
   onMount(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'kbd', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

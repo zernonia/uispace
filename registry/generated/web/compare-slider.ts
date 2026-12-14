@@ -78,6 +78,7 @@ export class CompareSliderElement extends HTMLElement {
     update()
     this.replaceChildren(n0)
     this.#unsubscribe = controller.subscribe(update)
+    Reflect.set(root, Symbol.for('uispace'), { name: 'compare-slider', controller: controller })
     controller.mount(root)
   }
 

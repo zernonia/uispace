@@ -19,6 +19,7 @@ export function DonutChart(props: DonutChartProps) {
   useEffect(() => controller.setLabel(props.label), [controller, props.label])
   useEffect(() => controller.setFormat(props.format), [controller, props.format])
   useEffect(() => {
+    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'donut-chart', controller: controller })
     controller.mount(root.current!)
     return () => controller.destroy()
   }, [controller])

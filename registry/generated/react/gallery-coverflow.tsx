@@ -25,6 +25,7 @@ export function GalleryCoverflow(props: GalleryCoverflowProps) {
   useEffect(() => controller.setSubheading(props.subheading), [controller, props.subheading])
   useEffect(() => controller.setItems(props.items), [controller, props.items])
   useEffect(() => {
+    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'gallery-coverflow', controller: controller })
     controller.mount(root.current!)
     return () => controller.destroy()
   }, [controller])

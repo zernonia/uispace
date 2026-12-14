@@ -24,7 +24,10 @@ watch(() => props.subheading, (value) => controller.setSubheading(value))
 watch(() => props.ways, (value) => controller.setWays(value))
 watch(() => props.topics, (value) => controller.setTopics(value))
 watch(() => props.city, (value) => controller.setCity(value))
-onMounted(() => controller.mount(root.value!))
+onMounted(() => {
+  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'contact-split', controller: controller })
+  controller.mount(root.value!)
+})
 onBeforeUnmount(() => {
   unsubscribe()
   controller.destroy()

@@ -44,6 +44,7 @@ export function GlobeMap(props: GlobeMapProps) {
   createEffect(() => props.selected, (value) => controller.setSelected(value))
   createEffect(() => props.list, (value) => controller.setList(value))
   onSettled(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'globe-map', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

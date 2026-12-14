@@ -31,6 +31,7 @@ export function SettingsBilling(props: SettingsBillingProps) {
   useEffect(() => controller.setRenews(props.renews), [controller, props.renews])
   useEffect(() => controller.setCurrency(props.currency), [controller, props.currency])
   useEffect(() => {
+    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'settings-billing', controller: controller })
     controller.mount(root.current!)
     return () => controller.destroy()
   }, [controller])

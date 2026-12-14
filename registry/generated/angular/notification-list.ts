@@ -55,7 +55,11 @@ export class NotificationList {
     const host: HTMLElement = inject(ElementRef).nativeElement
     effect(() => this.controller.setItems(this.items()))
     effect(() => this.controller.setHeading(this.heading()))
-    afterNextRender(() => this.controller.mount(host.querySelector<HTMLElement>('[data-slot="notification-list"]')!))
+    afterNextRender(() => {
+      const el = host.querySelector<HTMLElement>('[data-slot="notification-list"]')!
+      Reflect.set(el, Symbol.for('uispace'), { name: 'notification-list', controller: this.controller, agent: {'actions':{'open':'Open a notification by its id, which marks it read.','readAll':'Mark every notification read.','dismiss':'Dismiss a notification by its id.'}} })
+      this.controller.mount(el)
+    })
     inject(DestroyRef).onDestroy(() => {
       unsubscribe()
       this.controller.destroy()

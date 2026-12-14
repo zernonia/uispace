@@ -36,6 +36,7 @@ export function PodcastPlayer(props: PodcastPlayerProps) {
   createEffect(() => props.episodes, (value) => controller.setEpisodes(value))
   createEffect(() => props.current, (value) => controller.setCurrent(value))
   onSettled(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'podcast-player', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

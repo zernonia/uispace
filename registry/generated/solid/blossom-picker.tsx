@@ -34,6 +34,7 @@ export function BlossomPicker(props: BlossomPickerProps) {
   createEffect(() => props.shade, (value) => controller.setShade(value))
   createEffect(() => props.closed, (value) => controller.setClosed(value))
   onSettled(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'blossom-picker', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

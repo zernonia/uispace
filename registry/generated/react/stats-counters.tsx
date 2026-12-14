@@ -19,6 +19,7 @@ export function StatsCounters(props: StatsCountersProps) {
   useEffect(() => controller.setSubtitle(props.subtitle), [controller, props.subtitle])
   useEffect(() => controller.setItems(props.items), [controller, props.items])
   useEffect(() => {
+    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'stats-counters', controller: controller })
     controller.mount(root.current!)
     return () => controller.destroy()
   }, [controller])

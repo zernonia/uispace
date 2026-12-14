@@ -21,6 +21,7 @@ export function RelativeTime(props: RelativeTimeProps) {
   createEffect(() => props.date, (value) => controller.setDate(value))
   createEffect(() => props.locale, (value) => controller.setLocale(value))
   onSettled(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'relative-time', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

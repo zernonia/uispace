@@ -34,6 +34,7 @@ export function NotFound(props: NotFoundProps) {
   createEffect(() => props.links, (value) => controller.setLinks(value))
   createEffect(() => props.placeholder, (value) => controller.setPlaceholder(value))
   onSettled(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'not-found', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

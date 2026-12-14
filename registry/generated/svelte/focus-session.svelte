@@ -31,6 +31,7 @@
   $effect(() => controller.setTasks(tasks))
   $effect(() => controller.setMinutes(minutes))
   onMount(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'focus-session', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

@@ -37,6 +37,7 @@
   $effect(() => controller.setMetric(metric))
   $effect(() => controller.setTop(top))
   onMount(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'choropleth-report', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

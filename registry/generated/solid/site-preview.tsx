@@ -27,6 +27,7 @@ export function SitePreview(props: SitePreviewProps) {
   createEffect(() => props.subheading, (value) => controller.setSubheading(value))
   createEffect(() => props.pages, (value) => controller.setPages(value))
   onSettled(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'site-preview', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

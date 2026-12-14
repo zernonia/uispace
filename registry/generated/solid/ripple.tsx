@@ -17,6 +17,7 @@ export function Ripple(props: RippleProps) {
   let root!: HTMLElementTagNameMap['span']
 
   onSettled(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'ripple', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

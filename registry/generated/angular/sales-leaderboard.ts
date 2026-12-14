@@ -82,7 +82,11 @@ export class SalesLeaderboard {
     effect(() => this.controller.setPeriods(this.periods()))
     effect(() => this.controller.setPeriod(this.period()))
     effect(() => this.controller.setCurrency(this.currency()))
-    afterNextRender(() => this.controller.mount(host.querySelector<HTMLElement>('[data-slot="sales-leaderboard"]')!))
+    afterNextRender(() => {
+      const el = host.querySelector<HTMLElement>('[data-slot="sales-leaderboard"]')!
+      Reflect.set(el, Symbol.for('uispace'), { name: 'sales-leaderboard', controller: this.controller })
+      this.controller.mount(el)
+    })
     inject(DestroyRef).onDestroy(() => {
       unsubscribe()
       this.controller.destroy()

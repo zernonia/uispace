@@ -28,6 +28,7 @@ export function OrderSummary(props: OrderSummaryProps) {
   useEffect(() => controller.setShipping(props.shipping), [controller, props.shipping])
   useEffect(() => controller.setCodes(props.codes), [controller, props.codes])
   useEffect(() => {
+    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'order-summary', controller: controller })
     controller.mount(root.current!)
     return () => controller.destroy()
   }, [controller])

@@ -32,6 +32,7 @@ export function FocusSession(props: FocusSessionProps) {
   createEffect(() => props.tasks, (value) => controller.setTasks(value))
   createEffect(() => props.minutes, (value) => controller.setMinutes(value))
   onSettled(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'focus-session', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

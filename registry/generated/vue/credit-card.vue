@@ -23,7 +23,10 @@ watch(() => props.name, (value) => controller.setName(value))
 watch(() => props.expiry, (value) => controller.setExpiry(value))
 watch(() => props.cvc, (value) => controller.setCvc(value))
 watch(() => props.flipped, (value) => controller.setFlipped(value))
-onMounted(() => controller.mount(root.value!))
+onMounted(() => {
+  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'credit-card', controller: controller })
+  controller.mount(root.value!)
+})
 onBeforeUnmount(() => {
   unsubscribe()
   controller.destroy()

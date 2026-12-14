@@ -98,7 +98,11 @@ export class HeatmapMap {
     effect(() => this.controller.setLabel(this.label()))
     effect(() => this.controller.setFormat(this.format()))
     effect(() => this.controller.setMapStyle(this.mapStyle()))
-    afterNextRender(() => this.controller.mount(host.querySelector<HTMLElement>('[data-slot="heatmap-map"]')!))
+    afterNextRender(() => {
+      const el = host.querySelector<HTMLElement>('[data-slot="heatmap-map"]')!
+      Reflect.set(el, Symbol.for('uispace'), { name: 'heatmap-map', controller: this.controller })
+      this.controller.mount(el)
+    })
     inject(DestroyRef).onDestroy(() => {
       unsubscribe()
       this.controller.destroy()

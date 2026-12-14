@@ -20,6 +20,7 @@
   $effect(() => controller.setSize(size))
   $effect(() => controller.setLabel(label))
   onMount(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'spinner', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

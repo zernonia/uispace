@@ -19,6 +19,7 @@ export function ImageZoom(props: ImageZoomProps) {
   useEffect(() => controller.setAlt(props.alt), [controller, props.alt])
   useEffect(() => controller.setZoom(props.zoom), [controller, props.zoom])
   useEffect(() => {
+    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'image-zoom', controller: controller })
     controller.mount(root.current!)
     return () => controller.destroy()
   }, [controller])

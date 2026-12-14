@@ -42,7 +42,10 @@ watch(() => props.connectionType, (value) => controller.setConnectionType(value)
 watch(() => props.panOnScroll, (value) => controller.setPanOnScroll(value))
 watch(() => props.minZoom, (value) => controller.setMinZoom(value))
 watch(() => props.maxZoom, (value) => controller.setMaxZoom(value))
-onMounted(() => controller.mount(root.value!))
+onMounted(() => {
+  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'flow-canvas', controller: controller })
+  controller.mount(root.value!)
+})
 onBeforeUnmount(() => {
   unsubscribe()
   controller.destroy()

@@ -22,6 +22,7 @@ export function ReviewsSummary(props: ReviewsSummaryProps) {
   useEffect(() => controller.setHeading(props.heading), [controller, props.heading])
   useEffect(() => controller.setReviews(props.reviews), [controller, props.reviews])
   useEffect(() => {
+    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'reviews-summary', controller: controller })
     controller.mount(root.current!)
     return () => controller.destroy()
   }, [controller])

@@ -22,6 +22,7 @@ export function RatingSummary(props: RatingSummaryProps) {
   useEffect(() => controller.setCounts(props.counts), [controller, props.counts])
   useEffect(() => controller.setLabel(props.label), [controller, props.label])
   useEffect(() => {
+    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'rating-summary', controller: controller, agent: {'actions':{'filter':'Show only reviews with this many stars (1 to 5). The same number again shows every review.'}} })
     controller.mount(root.current!)
     return () => controller.destroy()
   }, [controller])

@@ -23,6 +23,7 @@ export function SwipeDeck(props: SwipeDeckProps) {
   })
   useEffect(() => controller.setItems(props.items), [controller, props.items])
   useEffect(() => {
+    Reflect.set(stack.current!, Symbol.for('uispace'), { name: 'swipe-deck', controller: controller })
     controller.mount(stack.current!)
     return () => controller.destroy()
   }, [controller])

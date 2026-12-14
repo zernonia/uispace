@@ -23,6 +23,7 @@
   $effect(() => controller.setSnaps(snaps))
   $effect(() => controller.setSnap(snap))
   onMount(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'sheet', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

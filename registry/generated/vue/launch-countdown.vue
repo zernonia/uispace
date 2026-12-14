@@ -30,7 +30,10 @@ watch(() => props.days, (value) => controller.setDays(value))
 watch(() => props.people, (value) => controller.setPeople(value))
 watch(() => props.count, (value) => controller.setCount(value))
 watch(() => props.button, (value) => controller.setButton(value))
-onMounted(() => controller.mount(root.value!))
+onMounted(() => {
+  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'launch-countdown', controller: controller })
+  controller.mount(root.value!)
+})
 onBeforeUnmount(() => {
   unsubscribe()
   controller.destroy()

@@ -44,6 +44,7 @@
   $effect(() => controller.setResponders(responders))
   $effect(() => controller.setUpdates(updates))
   onMount(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'dev-incident', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

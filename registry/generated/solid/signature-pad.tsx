@@ -19,6 +19,7 @@ export function SignaturePad(props: SignaturePadProps) {
   let root!: HTMLElementTagNameMap['div']
 
   onSettled(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'signature-pad', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

@@ -23,6 +23,7 @@
   $effect(() => controller.setSubtitle(subtitle))
   $effect(() => controller.setItems(items))
   onMount(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'stats-counters', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

@@ -177,6 +177,7 @@ export class CookieConsentElement extends HTMLElement {
     update()
     this.replaceChildren(n0)
     this.#unsubscribe = controller.subscribe(update)
+    Reflect.set(root, Symbol.for('uispace'), { name: 'cookie-consent', controller: controller })
     controller.mount(root)
   }
 

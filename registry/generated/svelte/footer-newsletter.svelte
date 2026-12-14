@@ -30,6 +30,7 @@
   $effect(() => controller.setColumns(columns))
   $effect(() => controller.setNote(note))
   onMount(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'footer-newsletter', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

@@ -59,7 +59,11 @@ export class SwipeDeck {
     const unsubscribe = this.controller.subscribe(() => this.state.set(this.controller.getState()))
     const host: HTMLElement = inject(ElementRef).nativeElement
     effect(() => this.controller.setItems(this.items()))
-    afterNextRender(() => this.controller.mount(host.querySelector<HTMLElement>('[data-slot="swipe-deck-stack"]')!))
+    afterNextRender(() => {
+      const el = host.querySelector<HTMLElement>('[data-slot="swipe-deck-stack"]')!
+      Reflect.set(el, Symbol.for('uispace'), { name: 'swipe-deck', controller: this.controller })
+      this.controller.mount(el)
+    })
     inject(DestroyRef).onDestroy(() => {
       unsubscribe()
       this.controller.destroy()

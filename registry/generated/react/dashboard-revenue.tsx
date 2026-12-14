@@ -30,6 +30,7 @@ export function DashboardRevenue(props: DashboardRevenueProps) {
   useEffect(() => controller.setRange(props.range), [controller, props.range])
   useEffect(() => controller.setCurrency(props.currency), [controller, props.currency])
   useEffect(() => {
+    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'dashboard-revenue', controller: controller })
     controller.mount(root.current!)
     return () => controller.destroy()
   }, [controller])

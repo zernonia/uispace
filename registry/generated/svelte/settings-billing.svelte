@@ -36,6 +36,7 @@
   $effect(() => controller.setRenews(renews))
   $effect(() => controller.setCurrency(currency))
   onMount(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'settings-billing', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

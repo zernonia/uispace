@@ -21,6 +21,7 @@ export function FeaturesAlternating(props: FeaturesAlternatingProps) {
   createEffect(() => props.heading, (value) => controller.setHeading(value))
   createEffect(() => props.items, (value) => controller.setItems(value))
   onSettled(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'features-alternating', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

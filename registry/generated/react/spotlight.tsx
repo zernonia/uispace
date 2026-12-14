@@ -15,6 +15,7 @@ export function Spotlight(props: SpotlightProps) {
 
   useEffect(() => controller.setItems(props.items), [controller, props.items])
   useEffect(() => {
+    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'spotlight', controller: controller })
     controller.mount(root.current!)
     return () => controller.destroy()
   }, [controller])

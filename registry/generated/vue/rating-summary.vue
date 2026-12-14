@@ -18,7 +18,10 @@ const root = useTemplateRef<HTMLElement>('root')
 
 watch(() => props.counts, (value) => controller.setCounts(value))
 watch(() => props.label, (value) => controller.setLabel(value))
-onMounted(() => controller.mount(root.value!))
+onMounted(() => {
+  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'rating-summary', controller: controller, agent: {'actions':{'filter':'Show only reviews with this many stars (1 to 5). The same number again shows every review.'}} })
+  controller.mount(root.value!)
+})
 onBeforeUnmount(() => {
   unsubscribe()
   controller.destroy()

@@ -19,6 +19,7 @@
 
   $effect(() => controller.setGroups(groups))
   onMount(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'settings-list', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

@@ -26,7 +26,10 @@ watch(() => props.subheading, (value) => controller.setSubheading(value))
 watch(() => props.items, (value) => controller.setItems(value))
 watch(() => props.stages, (value) => controller.setStages(value))
 watch(() => props.stage, (value) => controller.setStage(value))
-onMounted(() => controller.mount(root.value!))
+onMounted(() => {
+  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'roadmap-vote', controller: controller })
+  controller.mount(root.value!)
+})
 onBeforeUnmount(() => {
   unsubscribe()
   controller.destroy()

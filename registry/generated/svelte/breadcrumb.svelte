@@ -20,6 +20,7 @@
   $effect(() => controller.setItems(items))
   $effect(() => controller.setMax(max))
   onMount(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'breadcrumb', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

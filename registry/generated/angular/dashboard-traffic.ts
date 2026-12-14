@@ -64,7 +64,11 @@ export class DashboardTraffic {
     effect(() => this.controller.setSeries(this.series()))
     effect(() => this.controller.setDays(this.days()))
     effect(() => this.controller.setLists(this.lists()))
-    afterNextRender(() => this.controller.mount(host.querySelector<HTMLElement>('[data-slot="dashboard-traffic"]')!))
+    afterNextRender(() => {
+      const el = host.querySelector<HTMLElement>('[data-slot="dashboard-traffic"]')!
+      Reflect.set(el, Symbol.for('uispace'), { name: 'dashboard-traffic', controller: this.controller })
+      this.controller.mount(el)
+    })
     inject(DestroyRef).onDestroy(() => {
       unsubscribe()
       this.controller.destroy()

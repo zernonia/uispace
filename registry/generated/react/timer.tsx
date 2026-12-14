@@ -20,6 +20,7 @@ export function Timer(props: TimerProps) {
   })
   useEffect(() => controller.setDuration(props.duration), [controller, props.duration])
   useEffect(() => {
+    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'timer', controller: controller })
     controller.mount(root.current!)
     return () => controller.destroy()
   }, [controller])

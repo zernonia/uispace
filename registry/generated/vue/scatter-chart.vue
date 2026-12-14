@@ -22,7 +22,10 @@ watch(() => props.points, (value) => controller.setPoints(value))
 watch(() => props.xLabel, (value) => controller.setXLabel(value))
 watch(() => props.yLabel, (value) => controller.setYLabel(value))
 watch(() => props.format, (value) => controller.setFormat(value))
-onMounted(() => controller.mount(root.value!))
+onMounted(() => {
+  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'scatter-chart', controller: controller })
+  controller.mount(root.value!)
+})
 onBeforeUnmount(() => {
   unsubscribe()
   controller.destroy()

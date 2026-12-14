@@ -221,6 +221,7 @@ export class BlogFeaturedElement extends HTMLElement {
     update()
     this.replaceChildren(n0)
     this.#unsubscribe = controller.subscribe(update)
+    Reflect.set(root, Symbol.for('uispace'), { name: 'blog-featured', controller: controller })
     controller.mount(root)
   }
 

@@ -28,6 +28,7 @@
   $effect(() => controller.setColumns(columns))
   $effect(() => controller.setPlaceholder(placeholder))
   onMount(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'emoji-picker', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

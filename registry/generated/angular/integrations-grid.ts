@@ -68,7 +68,11 @@ export class IntegrationsGrid {
     effect(() => this.controller.setTitle(this.title()))
     effect(() => this.controller.setSubtitle(this.subtitle()))
     effect(() => this.controller.setItems(this.items()))
-    afterNextRender(() => this.controller.mount(host.querySelector<HTMLElement>('[data-slot="integrations-grid"]')!))
+    afterNextRender(() => {
+      const el = host.querySelector<HTMLElement>('[data-slot="integrations-grid"]')!
+      Reflect.set(el, Symbol.for('uispace'), { name: 'integrations-grid', controller: this.controller })
+      this.controller.mount(el)
+    })
     inject(DestroyRef).onDestroy(() => {
       unsubscribe()
       this.controller.destroy()

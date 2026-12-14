@@ -38,6 +38,7 @@ export function ChoroplethReport(props: ChoroplethReportProps) {
   createEffect(() => props.metric, (value) => controller.setMetric(value))
   createEffect(() => props.top, (value) => controller.setTop(value))
   onSettled(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'choropleth-report', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

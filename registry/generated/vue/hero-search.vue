@@ -24,7 +24,10 @@ watch(() => props.subheading, (value) => controller.setSubheading(value))
 watch(() => props.examples, (value) => controller.setExamples(value))
 watch(() => props.popular, (value) => controller.setPopular(value))
 watch(() => props.button, (value) => controller.setButton(value))
-onMounted(() => controller.mount(root.value!))
+onMounted(() => {
+  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'hero-search', controller: controller })
+  controller.mount(root.value!)
+})
 onBeforeUnmount(() => {
   unsubscribe()
   controller.destroy()

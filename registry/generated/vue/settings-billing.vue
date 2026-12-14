@@ -27,7 +27,10 @@ watch(() => props.card, (value) => controller.setCard(value))
 watch(() => props.invoices, (value) => controller.setInvoices(value))
 watch(() => props.renews, (value) => controller.setRenews(value))
 watch(() => props.currency, (value) => controller.setCurrency(value))
-onMounted(() => controller.mount(root.value!))
+onMounted(() => {
+  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'settings-billing', controller: controller })
+  controller.mount(root.value!)
+})
 onBeforeUnmount(() => {
   unsubscribe()
   controller.destroy()

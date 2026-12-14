@@ -20,6 +20,7 @@ export function Clipboard(props: ClipboardProps) {
   })
   useEffect(() => controller.setValue(props.value), [controller, props.value])
   useEffect(() => {
+    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'clipboard', controller: controller })
     controller.mount(root.current!)
     return () => controller.destroy()
   }, [controller])

@@ -36,6 +36,7 @@ export function ProductCard(props: ProductCardProps) {
   useEffect(() => controller.setReviews(props.reviews), [controller, props.reviews])
   useEffect(() => controller.setBadge(props.badge), [controller, props.badge])
   useEffect(() => {
+    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'product-card', controller: controller })
     controller.mount(root.current!)
     return () => controller.destroy()
   }, [controller])

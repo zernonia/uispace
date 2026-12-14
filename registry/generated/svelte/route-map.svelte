@@ -37,6 +37,7 @@
   $effect(() => controller.setMapStyle(mapStyle))
   $effect(() => controller.setPlayback(playback))
   onMount(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'route-map', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

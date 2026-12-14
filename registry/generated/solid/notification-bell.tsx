@@ -20,6 +20,7 @@ export function NotificationBell(props: NotificationBellProps) {
 
   createEffect(() => props.items, (value) => controller.setItems(value))
   onSettled(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'notification-bell', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

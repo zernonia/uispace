@@ -76,7 +76,11 @@ export class BudgetPlanner {
     effect(() => this.controller.setSave(this.save()))
     effect(() => this.controller.setNeeds(this.needs()))
     effect(() => this.controller.setCurrency(this.currency()))
-    afterNextRender(() => this.controller.mount(host.querySelector<HTMLElement>('[data-slot="budget-planner"]')!))
+    afterNextRender(() => {
+      const el = host.querySelector<HTMLElement>('[data-slot="budget-planner"]')!
+      Reflect.set(el, Symbol.for('uispace'), { name: 'budget-planner', controller: this.controller })
+      this.controller.mount(el)
+    })
     inject(DestroyRef).onDestroy(() => {
       unsubscribe()
       this.controller.destroy()

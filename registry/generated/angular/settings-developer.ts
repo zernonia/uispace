@@ -59,7 +59,11 @@ export class SettingsDeveloper {
     effect(() => this.controller.setUsage(this.usage()))
     effect(() => this.controller.setEndpoint(this.endpoint()))
     effect(() => this.controller.setPlan(this.plan()))
-    afterNextRender(() => this.controller.mount(host.querySelector<HTMLElement>('[data-slot="settings-developer"]')!))
+    afterNextRender(() => {
+      const el = host.querySelector<HTMLElement>('[data-slot="settings-developer"]')!
+      Reflect.set(el, Symbol.for('uispace'), { name: 'settings-developer', controller: this.controller })
+      this.controller.mount(el)
+    })
     inject(DestroyRef).onDestroy(() => {
       unsubscribe()
       this.controller.destroy()

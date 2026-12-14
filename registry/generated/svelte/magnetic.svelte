@@ -18,6 +18,7 @@
 
   $effect(() => controller.setStrength(strength))
   onMount(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'magnetic', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

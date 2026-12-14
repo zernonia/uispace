@@ -23,6 +23,7 @@ export function InviteForm(props: InviteFormProps) {
   createEffect(() => props.roles, (value) => controller.setRoles(value))
   createEffect(() => props.domain, (value) => controller.setDomain(value))
   onSettled(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'invite-form', controller: controller, agent: {'actions':{'add':'Add an email address (or several, separated by commas) to the invitations.','remove':'Take an email address off the list.','setRoleTo':'The role the invited people get, by its name.','send':'Send the invitations.'}} })
     controller.mount(root)
     return () => {
       unsubscribe()

@@ -25,7 +25,10 @@ watch(() => props.categories, (value) => controller.setCategories(value))
 watch(() => props.recent, (value) => controller.setRecent(value))
 watch(() => props.columns, (value) => controller.setColumns(value))
 watch(() => props.placeholder, (value) => controller.setPlaceholder(value))
-onMounted(() => controller.mount(root.value!))
+onMounted(() => {
+  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'emoji-picker', controller: controller })
+  controller.mount(root.value!)
+})
 onBeforeUnmount(() => {
   unsubscribe()
   controller.destroy()

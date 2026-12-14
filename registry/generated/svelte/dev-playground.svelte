@@ -33,6 +33,7 @@
   $effect(() => controller.setFilename(filename))
   $effect(() => controller.setOutput(output))
   onMount(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'dev-playground', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

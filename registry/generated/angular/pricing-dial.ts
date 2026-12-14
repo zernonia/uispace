@@ -68,7 +68,11 @@ export class PricingDial {
     effect(() => this.controller.setMaxSeats(this.maxSeats()))
     effect(() => this.controller.setDiscount(this.discount()))
     effect(() => this.controller.setCurrency(this.currency()))
-    afterNextRender(() => this.controller.mount(host.querySelector<HTMLElement>('[data-slot="pricing-dial"]')!))
+    afterNextRender(() => {
+      const el = host.querySelector<HTMLElement>('[data-slot="pricing-dial"]')!
+      Reflect.set(el, Symbol.for('uispace'), { name: 'pricing-dial', controller: this.controller })
+      this.controller.mount(el)
+    })
     inject(DestroyRef).onDestroy(() => {
       unsubscribe()
       this.controller.destroy()

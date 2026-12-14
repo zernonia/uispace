@@ -64,7 +64,11 @@ export class CookieConsent {
     effect(() => this.controller.setTitle(this.title()))
     effect(() => this.controller.setText(this.text()))
     effect(() => this.controller.setKinds(this.kinds()))
-    afterNextRender(() => this.controller.mount(host.querySelector<HTMLElement>('[data-slot="cookie-consent"]')!))
+    afterNextRender(() => {
+      const el = host.querySelector<HTMLElement>('[data-slot="cookie-consent"]')!
+      Reflect.set(el, Symbol.for('uispace'), { name: 'cookie-consent', controller: this.controller })
+      this.controller.mount(el)
+    })
     inject(DestroyRef).onDestroy(() => {
       unsubscribe()
       this.controller.destroy()

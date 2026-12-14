@@ -60,7 +60,11 @@ export class FeaturesLimelight {
     effect(() => this.controller.setSubheading(this.subheading()))
     effect(() => this.controller.setFeatures(this.features()))
     effect(() => this.controller.setValue(this.value()))
-    afterNextRender(() => this.controller.mount(host.querySelector<HTMLElement>('[data-slot="features-limelight"]')!))
+    afterNextRender(() => {
+      const el = host.querySelector<HTMLElement>('[data-slot="features-limelight"]')!
+      Reflect.set(el, Symbol.for('uispace'), { name: 'features-limelight', controller: this.controller })
+      this.controller.mount(el)
+    })
     inject(DestroyRef).onDestroy(() => {
       unsubscribe()
       this.controller.destroy()

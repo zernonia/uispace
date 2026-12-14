@@ -25,6 +25,7 @@ export function ProjectTeam(props: ProjectTeamProps) {
   useEffect(() => controller.setPeople(props.people), [controller, props.people])
   useEffect(() => controller.setNote(props.note), [controller, props.note])
   useEffect(() => {
+    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'project-team', controller: controller })
     controller.mount(root.current!)
     return () => controller.destroy()
   }, [controller])

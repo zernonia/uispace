@@ -16,7 +16,10 @@ const root = useTemplateRef<HTMLElement>('root')
 
 watch(() => props.services, (value) => controller.setServices(value))
 watch(() => props.label, (value) => controller.setLabel(value))
-onMounted(() => controller.mount(root.value!))
+onMounted(() => {
+  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'uptime-bars', controller: controller })
+  controller.mount(root.value!)
+})
 onBeforeUnmount(() => {
   unsubscribe()
   controller.destroy()

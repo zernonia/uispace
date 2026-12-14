@@ -52,7 +52,11 @@ export class Tour {
     const unsubscribe = this.controller.subscribe(() => this.state.set(this.controller.getState()))
     const host: HTMLElement = inject(ElementRef).nativeElement
     effect(() => this.controller.setSteps(this.steps()))
-    afterNextRender(() => this.controller.mount(host.querySelector<HTMLElement>('[data-slot="tour"]')!))
+    afterNextRender(() => {
+      const el = host.querySelector<HTMLElement>('[data-slot="tour"]')!
+      Reflect.set(el, Symbol.for('uispace'), { name: 'tour', controller: this.controller })
+      this.controller.mount(el)
+    })
     inject(DestroyRef).onDestroy(() => {
       unsubscribe()
       this.controller.destroy()

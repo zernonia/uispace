@@ -29,6 +29,7 @@ export function IntegrationHub(props: IntegrationHubProps) {
   useEffect(() => controller.setHub(props.hub), [controller, props.hub])
   useEffect(() => controller.setOutputs(props.outputs), [controller, props.outputs])
   useEffect(() => {
+    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'integration-hub', controller: controller })
     controller.mount(root.current!)
     return () => controller.destroy()
   }, [controller])

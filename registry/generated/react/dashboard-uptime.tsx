@@ -28,6 +28,7 @@ export function DashboardUptime(props: DashboardUptimeProps) {
   useEffect(() => controller.setStatus(props.status), [controller, props.status])
   useEffect(() => controller.setLabel(props.label), [controller, props.label])
   useEffect(() => {
+    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'dashboard-uptime', controller: controller })
     controller.mount(root.current!)
     return () => controller.destroy()
   }, [controller])

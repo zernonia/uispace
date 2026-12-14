@@ -64,7 +64,11 @@ export class TestimonialsCarousel {
     effect(() => this.controller.setHeading(this.heading()))
     effect(() => this.controller.setItems(this.items()))
     effect(() => this.controller.setInterval(this.interval()))
-    afterNextRender(() => this.controller.mount(host.querySelector<HTMLElement>('[data-slot="testimonials-carousel"]')!))
+    afterNextRender(() => {
+      const el = host.querySelector<HTMLElement>('[data-slot="testimonials-carousel"]')!
+      Reflect.set(el, Symbol.for('uispace'), { name: 'testimonials-carousel', controller: this.controller })
+      this.controller.mount(el)
+    })
     inject(DestroyRef).onDestroy(() => {
       unsubscribe()
       this.controller.destroy()

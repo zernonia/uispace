@@ -35,7 +35,11 @@ export class BirdFlock {
     const host: HTMLElement = inject(ElementRef).nativeElement
     effect(() => this.controller.setColors(this.colors()))
     effect(() => this.controller.setSpeed(this.speed()))
-    afterNextRender(() => this.controller.mount(host.querySelector<HTMLElement>('[data-slot="bird-flock"]')!))
+    afterNextRender(() => {
+      const el = host.querySelector<HTMLElement>('[data-slot="bird-flock"]')!
+      Reflect.set(el, Symbol.for('uispace'), { name: 'bird-flock', controller: this.controller })
+      this.controller.mount(el)
+    })
     inject(DestroyRef).onDestroy(() => {
       unsubscribe()
       this.controller.destroy()

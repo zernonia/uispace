@@ -72,7 +72,11 @@ export class ColumnChart {
     effect(() => this.controller.setData(this.data()))
     effect(() => this.controller.setStacked(this.stacked()))
     effect(() => this.controller.setFormat(this.format()))
-    afterNextRender(() => this.controller.mount(host.querySelector<HTMLElement>('[data-slot="column-chart"]')!))
+    afterNextRender(() => {
+      const el = host.querySelector<HTMLElement>('[data-slot="column-chart"]')!
+      Reflect.set(el, Symbol.for('uispace'), { name: 'column-chart', controller: this.controller })
+      this.controller.mount(el)
+    })
     inject(DestroyRef).onDestroy(() => {
       unsubscribe()
       this.controller.destroy()

@@ -27,7 +27,10 @@ watch(() => props.subheading, (value) => controller.setSubheading(value))
 watch(() => props.route, (value) => controller.setRoute(value))
 watch(() => props.stops, (value) => controller.setStops(value))
 watch(() => props.order, (value) => controller.setOrder(value))
-onMounted(() => controller.mount(root.value!))
+onMounted(() => {
+  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'delivery-tracker', controller: controller })
+  controller.mount(root.value!)
+})
 onBeforeUnmount(() => {
   unsubscribe()
   controller.destroy()

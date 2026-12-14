@@ -22,7 +22,10 @@ watch(() => props.lines, (value) => controller.setLines(value))
 watch(() => props.deliveries, (value) => controller.setDeliveries(value))
 watch(() => props.currency, (value) => controller.setCurrency(value))
 watch(() => props.tax, (value) => controller.setTax(value))
-onMounted(() => controller.mount(root.value!))
+onMounted(() => {
+  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'checkout-summary', controller: controller })
+  controller.mount(root.value!)
+})
 onBeforeUnmount(() => {
   unsubscribe()
   controller.destroy()

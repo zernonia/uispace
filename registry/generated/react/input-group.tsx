@@ -26,6 +26,7 @@ export function InputGroup(props: InputGroupProps) {
   useEffect(() => controller.setPlaceholder(props.placeholder), [controller, props.placeholder])
   useEffect(() => controller.setType(props.type), [controller, props.type])
   useEffect(() => {
+    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'input-group', controller: controller })
     controller.mount(root.current!)
     return () => controller.destroy()
   }, [controller])

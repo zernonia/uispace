@@ -20,6 +20,7 @@ export function Dock(props: DockProps) {
 
   createEffect(() => props.items, (value) => controller.setItems(value))
   onSettled(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'dock', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

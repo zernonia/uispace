@@ -38,6 +38,7 @@
   $effect(() => controller.setSelected(selected))
   $effect(() => controller.setMapStyle(mapStyle))
   onMount(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'geojson-map', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

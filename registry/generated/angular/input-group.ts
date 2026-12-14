@@ -46,7 +46,11 @@ export class InputGroup {
     effect(() => this.controller.setValue(this.value()))
     effect(() => this.controller.setPlaceholder(this.placeholder()))
     effect(() => this.controller.setType(this.type()))
-    afterNextRender(() => this.controller.mount(host.querySelector<HTMLElement>('[data-slot="input-group"]')!))
+    afterNextRender(() => {
+      const el = host.querySelector<HTMLElement>('[data-slot="input-group"]')!
+      Reflect.set(el, Symbol.for('uispace'), { name: 'input-group', controller: this.controller })
+      this.controller.mount(el)
+    })
     inject(DestroyRef).onDestroy(() => {
       unsubscribe()
       this.controller.destroy()

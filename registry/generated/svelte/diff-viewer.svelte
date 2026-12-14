@@ -29,6 +29,7 @@
   $effect(() => controller.setMode(mode))
   $effect(() => controller.setContext(context))
   onMount(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'diff-viewer', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

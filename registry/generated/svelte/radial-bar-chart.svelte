@@ -26,6 +26,7 @@
   $effect(() => controller.setLabel(label))
   $effect(() => controller.setFormat(format))
   onMount(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'radial-bar-chart', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

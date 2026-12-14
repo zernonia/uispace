@@ -26,6 +26,7 @@ export function StatusPage(props: StatusPageProps) {
   createEffect(() => props.components, (value) => controller.setComponents(value))
   createEffect(() => props.incidents, (value) => controller.setIncidents(value))
   onSettled(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'status-page', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

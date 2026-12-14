@@ -71,6 +71,7 @@ export class SidebarRootElement extends HTMLElement {
     this.replaceChildren(n0)
     this.#unsubscribe = controller.subscribe(update)
     // Once the parts inside have connected and drawn themselves.
+    Reflect.set(root, Symbol.for('uispace'), { name: 'sidebar', controller: controller })
     queueMicrotask(() => controller.mount(root))
   }
 

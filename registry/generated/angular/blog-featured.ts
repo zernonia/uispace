@@ -83,7 +83,11 @@ export class BlogFeatured {
     effect(() => this.controller.setHeading(this.heading()))
     effect(() => this.controller.setSubheading(this.subheading()))
     effect(() => this.controller.setPosts(this.posts()))
-    afterNextRender(() => this.controller.mount(host.querySelector<HTMLElement>('[data-slot="blog-featured"]')!))
+    afterNextRender(() => {
+      const el = host.querySelector<HTMLElement>('[data-slot="blog-featured"]')!
+      Reflect.set(el, Symbol.for('uispace'), { name: 'blog-featured', controller: this.controller })
+      this.controller.mount(el)
+    })
     inject(DestroyRef).onDestroy(() => {
       unsubscribe()
       this.controller.destroy()

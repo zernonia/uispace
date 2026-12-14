@@ -33,7 +33,11 @@ export class QrCode {
     effect(() => this.controller.setValue(this.value()))
     effect(() => this.controller.setLevel(this.level()))
     effect(() => this.controller.setLabel(this.label()))
-    afterNextRender(() => this.controller.mount(host.querySelector<HTMLElement>('[data-slot="qr-code"]')!))
+    afterNextRender(() => {
+      const el = host.querySelector<HTMLElement>('[data-slot="qr-code"]')!
+      Reflect.set(el, Symbol.for('uispace'), { name: 'qr-code', controller: this.controller })
+      this.controller.mount(el)
+    })
     inject(DestroyRef).onDestroy(() => {
       unsubscribe()
       this.controller.destroy()

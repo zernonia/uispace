@@ -16,7 +16,10 @@ const unsubscribe = controller.subscribe(() => (state.value = controller.getStat
 const root = useTemplateRef<HTMLElement>('root')
 
 watch(() => props.tabs, (value) => controller.setTabs(value))
-onMounted(() => controller.mount(root.value!))
+onMounted(() => {
+  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'browser-tabs', controller: controller })
+  controller.mount(root.value!)
+})
 onBeforeUnmount(() => {
   unsubscribe()
   controller.destroy()

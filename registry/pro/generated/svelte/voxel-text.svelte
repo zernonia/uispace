@@ -24,6 +24,7 @@
   $effect(() => controller.setSpeed(speed))
   $effect(() => controller.setText(text))
   onMount(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'voxel-text', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

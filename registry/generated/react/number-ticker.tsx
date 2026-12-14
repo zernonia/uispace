@@ -17,6 +17,7 @@ export function NumberTicker(props: NumberTickerProps) {
   useEffect(() => controller.setValue(props.value), [controller, props.value])
   useEffect(() => controller.setFormat(props.format), [controller, props.format])
   useEffect(() => {
+    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'number-ticker', controller: controller })
     controller.mount(root.current!)
     return () => controller.destroy()
   }, [controller])

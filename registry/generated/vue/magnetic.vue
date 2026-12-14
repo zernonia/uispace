@@ -15,7 +15,10 @@ const unsubscribe = controller.subscribe(() => (state.value = controller.getStat
 const root = useTemplateRef<HTMLElement>('root')
 
 watch(() => props.strength, (value) => controller.setStrength(value))
-onMounted(() => controller.mount(root.value!))
+onMounted(() => {
+  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'magnetic', controller: controller })
+  controller.mount(root.value!)
+})
 onBeforeUnmount(() => {
   unsubscribe()
   controller.destroy()

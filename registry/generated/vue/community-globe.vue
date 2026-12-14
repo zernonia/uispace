@@ -26,7 +26,10 @@ watch(() => props.subheading, (value) => controller.setSubheading(value))
 watch(() => props.geo, (value) => controller.setGeo(value))
 watch(() => props.members, (value) => controller.setMembers(value))
 watch(() => props.awakeOnly, (value) => controller.setAwakeOnly(value))
-onMounted(() => controller.mount(root.value!))
+onMounted(() => {
+  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'community-globe', controller: controller })
+  controller.mount(root.value!)
+})
 onBeforeUnmount(() => {
   unsubscribe()
   controller.destroy()

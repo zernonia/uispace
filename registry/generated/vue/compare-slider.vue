@@ -17,7 +17,10 @@ const unsubscribe = controller.subscribe(() => (state.value = controller.getStat
 const root = useTemplateRef<HTMLElement>('root')
 
 watch(() => props.position, (value) => controller.setPosition(value))
-onMounted(() => controller.mount(root.value!))
+onMounted(() => {
+  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'compare-slider', controller: controller })
+  controller.mount(root.value!)
+})
 onBeforeUnmount(() => {
   unsubscribe()
   controller.destroy()

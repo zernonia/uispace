@@ -35,6 +35,7 @@
   $effect(() => controller.setStatus(status))
   $effect(() => controller.setLabel(label))
   onMount(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'dashboard-uptime', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

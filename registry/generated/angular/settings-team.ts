@@ -62,7 +62,11 @@ export class SettingsTeam {
     effect(() => this.controller.setMembers(this.members()))
     effect(() => this.controller.setSeats(this.seats()))
     effect(() => this.controller.setDomain(this.domain()))
-    afterNextRender(() => this.controller.mount(host.querySelector<HTMLElement>('[data-slot="settings-team"]')!))
+    afterNextRender(() => {
+      const el = host.querySelector<HTMLElement>('[data-slot="settings-team"]')!
+      Reflect.set(el, Symbol.for('uispace'), { name: 'settings-team', controller: this.controller })
+      this.controller.mount(el)
+    })
     inject(DestroyRef).onDestroy(() => {
       unsubscribe()
       this.controller.destroy()

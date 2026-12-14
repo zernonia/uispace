@@ -14,7 +14,10 @@ const unsubscribe = controller.subscribe(() => (state.value = controller.getStat
 const root = useTemplateRef<HTMLElement>('root')
 
 watch(() => props.to, (value) => controller.setTo(value))
-onMounted(() => controller.mount(root.value!))
+onMounted(() => {
+  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'flip-clock', controller: controller })
+  controller.mount(root.value!)
+})
 onBeforeUnmount(() => {
   unsubscribe()
   controller.destroy()

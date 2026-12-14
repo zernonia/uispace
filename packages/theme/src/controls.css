@@ -77,7 +77,8 @@
     box-shadow: var(--us-inset), var(--us-shadow-sm);
     --btn-icon: 16px;
     --btn-pad: calc(var(--ui-spacing) * 3.5);
-    gap: calc(var(--ui-spacing) * 2.25);
+    --btn-gap: calc(var(--ui-spacing) * 2.25);
+    gap: var(--btn-gap);
     padding-inline: var(--btn-pad);
     line-height: 1;
     transition:
@@ -101,11 +102,37 @@
        for some of them. */
     padding-block: 0;
 
-    /* Content for one state only: idle content hides while the press is pending, pending
-       content (a spinner) shows only then, and a spinner turns. */
+    /* Content for one state only: idle content leaves while the press is pending and pending
+       content (a spinner) takes its place. The one that's out has no width and gives its gap
+       back, so the two trade places in one spot: the outgoing one shrinks and fades as the
+       incoming one grows, and the label doesn't jump. */
+    interpolate-size: allow-keywords;
+    & [data-show] {
+      flex: none;
+      overflow: clip;
+      white-space: nowrap;
+      transition:
+        width 260ms var(--us-spring-snappy, ease),
+        margin 260ms var(--us-spring-snappy, ease),
+        opacity 180ms ease,
+        scale 260ms var(--us-spring-snappy, ease),
+        filter 180ms ease;
+    }
     &:not([data-pending]) [data-show="pending"],
-    &[data-pending] [data-show="idle"] { display: none; }
+    &[data-pending] [data-show="idle"] {
+      width: 0;
+      margin-inline: 0 calc(var(--btn-gap) * -1);
+      opacity: 0;
+      scale: 0.4;
+      filter: blur(2px);
+      pointer-events: none;
+
+      &:last-child { margin-inline: calc(var(--btn-gap) * -1) 0; }
+    }
     & [data-slot="spinner"] { animation: us-btn-spin 0.8s linear infinite; }
+    @media (prefers-reduced-motion: reduce) {
+      & [data-show] { transition: none; }
+    }
 
     &:hover:not([data-disabled]) {
       background: var(--us-raised);
@@ -195,7 +222,7 @@
     &[data-size="sm"] {
       --btn-icon: 14px;
       --btn-pad: calc(var(--ui-spacing) * 2.75);
-      gap: calc(var(--ui-spacing) * 2);
+      --btn-gap: calc(var(--ui-spacing) * 2);
       height: calc(var(--ui-spacing) * 7.5);
       border-radius: calc(var(--ui-radius) - 2px);
       font-size: calc(var(--ui-font-size) - 1px);
@@ -204,7 +231,7 @@
     &[data-size="lg"] {
       --btn-icon: 18px;
       --btn-pad: calc(var(--ui-spacing) * 5);
-      gap: calc(var(--ui-spacing) * 2.5);
+      --btn-gap: calc(var(--ui-spacing) * 2.5);
       height: calc(var(--ui-spacing) * 11);
       border-radius: calc(var(--ui-radius) + 2px);
       font-size: calc(var(--ui-font-size) + 1px);

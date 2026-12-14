@@ -28,6 +28,7 @@
   $effect(() => controller.setRange(range))
   $effect(() => controller.setFormat(format))
   onMount(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'brush-area-chart', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

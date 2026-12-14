@@ -40,7 +40,11 @@ export class Reasoning {
     effect(() => this.controller.setText(this.text()))
     effect(() => this.controller.setStreaming(this.streaming()))
     effect(() => this.controller.setDuration(this.duration()))
-    afterNextRender(() => this.controller.mount(host.querySelector<HTMLElement>('[data-slot="reasoning"]')!))
+    afterNextRender(() => {
+      const el = host.querySelector<HTMLElement>('[data-slot="reasoning"]')!
+      Reflect.set(el, Symbol.for('uispace'), { name: 'reasoning', controller: this.controller })
+      this.controller.mount(el)
+    })
     inject(DestroyRef).onDestroy(() => {
       unsubscribe()
       this.controller.destroy()

@@ -20,7 +20,10 @@ watch(() => props.eyebrow, (value) => controller.setEyebrow(value))
 watch(() => props.title, (value) => controller.setTitle(value))
 watch(() => props.subtitle, (value) => controller.setSubtitle(value))
 watch(() => props.cards, (value) => controller.setCards(value))
-onMounted(() => controller.mount(root.value!))
+onMounted(() => {
+  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'bento-product', controller: controller })
+  controller.mount(root.value!)
+})
 onBeforeUnmount(() => {
   unsubscribe()
   controller.destroy()

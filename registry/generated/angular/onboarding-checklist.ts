@@ -62,7 +62,11 @@ export class OnboardingChecklist {
     const host: HTMLElement = inject(ElementRef).nativeElement
     effect(() => this.controller.setTasks(this.tasks()))
     effect(() => this.controller.setHeading(this.heading()))
-    afterNextRender(() => this.controller.mount(host.querySelector<HTMLElement>('[data-slot="onboarding-checklist"]')!))
+    afterNextRender(() => {
+      const el = host.querySelector<HTMLElement>('[data-slot="onboarding-checklist"]')!
+      Reflect.set(el, Symbol.for('uispace'), { name: 'onboarding-checklist', controller: this.controller, agent: {'actions':{'choose':'Open a step by its id, to show its detail.','complete':'Mark a step done by its id.','reset':'Mark every step not done.'}} })
+      this.controller.mount(el)
+    })
     inject(DestroyRef).onDestroy(() => {
       unsubscribe()
       this.controller.destroy()

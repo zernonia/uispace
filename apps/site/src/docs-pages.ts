@@ -161,6 +161,8 @@ export function skill(text: string) {
     </figure>
     <h2 class="doc-h2">${icon('install')}Install it</h2>
     <div class="dp-install">
+      <div class="ai-card"><b>${icon('terminal')}Any agent, with the skills CLI</b>${snippet('npx skills add zernonia/uispace', 'terminal', true)}</div>
+      <div class="ai-card"><b>${icon('plug')}Claude Code, as a plugin</b>${snippet('/plugin marketplace add zernonia/uispace\n/plugin install uispace@uispace', 'Claude Code', true)}</div>
       <div class="ai-card"><b>${icon('terminal')}Claude Code, for every project</b>${snippet(claudeCode, 'terminal', true)}</div>
       <div class="ai-card"><b>${icon('terminal')}Claude Code, this project only</b>${snippet(project, 'terminal', true)}</div>
       <div class="ai-card"><b>${icon('bot')}Claude apps</b><p>Download the skill and upload it as a skill in Claude's settings.</p><a data-slot="button" href="/skill/uispace.skill" download>${icon('install')}Download uispace.skill</a></div>
@@ -169,7 +171,8 @@ export function skill(text: string) {
     <p class="dp-p">The skill works on its own, and works best with the <a href="/ai/">uispace MCP server</a> connected: then the agent gets each component's files, packages and usage straight from the registry.</p>
     <h2 class="doc-h2">${icon('markdown')}What it says</h2>
     <div class="dp-skill-text">${snippet(text, 'SKILL.md', false, true)}<a data-slot="button" href="/skill/SKILL.md">${icon('arrow')}Open SKILL.md</a></div>
-    ${next([['Using with AI', '/ai/', 'sparkles', 'The MCP server, Copy for AI and llms.txt']])}
+    <p class="dp-p">It comes with two references the agent opens when it needs them: <a href="/skill/references/restyle.md">restyle.md</a> (tokens, state attributes, the house style) and <a href="/skill/references/agent-ready.md">agent-ready.md</a> (the <a href="/agents/">agent bridge</a>, its marks and a test). Every <code>@uispace/*</code> package also ships the skill and the docs for its own version, in <code>skills/</code> and <code>docs/</code>.</p>
+    ${next([['Agents', '/agents/', 'bot', 'Make the interface itself operable by an agent'], ['Using with AI', '/ai/', 'sparkles', 'The MCP server, Copy for AI and llms.txt']])}
   </div>`
 }
 

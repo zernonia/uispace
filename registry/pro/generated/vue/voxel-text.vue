@@ -19,7 +19,10 @@ const root = useTemplateRef<HTMLElement>('root')
 watch(() => props.colors, (value) => controller.setColors(value))
 watch(() => props.speed, (value) => controller.setSpeed(value))
 watch(() => props.text, (value) => controller.setText(value))
-onMounted(() => controller.mount(root.value!))
+onMounted(() => {
+  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'voxel-text', controller: controller })
+  controller.mount(root.value!)
+})
 onBeforeUnmount(() => {
   unsubscribe()
   controller.destroy()

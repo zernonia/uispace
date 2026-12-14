@@ -40,6 +40,7 @@ export function LaunchCountdown(props: LaunchCountdownProps) {
   createEffect(() => props.count, (value) => controller.setCount(value))
   createEffect(() => props.button, (value) => controller.setButton(value))
   onSettled(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'launch-countdown', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

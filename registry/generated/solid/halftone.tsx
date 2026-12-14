@@ -20,6 +20,7 @@ export function Halftone(props: HalftoneProps) {
 
   createEffect(() => props.color, (value) => controller.setColor(value))
   onSettled(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'halftone', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

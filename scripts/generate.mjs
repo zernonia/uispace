@@ -10,6 +10,13 @@ const registry = join(root, 'registry')
 const out = join(registry, 'generated')
 
 const cap = (s) => s[0].toUpperCase() + s.slice(1)
+// The root element carries its controller under Symbol.for('uispace'), which is how the agent
+// bridge (@uispace/core/agent) finds every component on a page; a spec's `agent` key (a label,
+// the actions an agent may call and what each does) rides along. No import, so nothing to shake.
+const mark = (el, spec, self = 'controller') => {
+  const base = spec.base ?? spec
+  return `Reflect.set(${el}, Symbol.for('uispace'), { name: '${base.slug}', controller: ${self}${base.agent ? `, agent: ${JSON.stringify(base.agent).replace(/'/g, "\\'").replace(/"/g, "'")}` : ''} })`
+}
 const VOID = new Set(['img', 'input', 'br', 'hr', 'source', 'meta', 'link', 'area', 'col', 'embed', 'track', 'wbr'])
 // HTML attributes React spells differently.
 // SVG elements: the Web Components output must create them in the SVG namespace.
@@ -195,6 +202,7 @@ ${spec.events.length ? `  // Latest handlers on every render, so callers can pas
   })
 ` : ''}${spec.props.map((p) => `  useEffect(() => controller.${p.sync}(props.${p.name}), [controller, props.${p.name}])`).join('\n')}
   useEffect(() => {
+    ${mark(`${spec.mount}.current!`, spec)}
     controller.mount(${spec.mount}.current!${spec.controller.flush ? ', () => flushSync(() => {})' : ''})
     return () => controller.destroy()
   }, [controller])
@@ -264,7 +272,10 @@ const unsubscribe = controller.subscribe(() => (state.value = controller.getStat
 const ${spec.mount} = useTemplateRef<HTMLElement>('${spec.mount}')
 ${spec.role === 'root' ? `provide${B}Context({ controller, state })\n` : ''}
 ${spec.props.map((p) => `watch(() => props.${p.name}, (value) => controller.${p.sync}(value))`).join('\n')}
-onMounted(() => controller.mount(${spec.mount}.value!${spec.controller.flush ? ', () => nextTick()' : ''}))
+onMounted(() => {
+  ${mark(`${spec.mount}.value!`, spec)}
+  controller.mount(${spec.mount}.value!${spec.controller.flush ? ', () => nextTick()' : ''})
+})
 onBeforeUnmount(() => {
   unsubscribe()
   controller.destroy()
@@ -341,6 +352,7 @@ ${spec.role === 'root' ? `  import { set${B}Context } from './${spec.base.slug}-
 ${spec.role === 'root' ? `  set${B}Context({ controller, get state() { return (state) } })\n` : ''}
   ${spec.props.map((p) => `$effect(() => controller.${p.sync}(${p.name}))`).join('\n  ')}
   onMount(() => {
+    ${mark(spec.mount, spec)}
     controller.mount(${spec.mount}${spec.controller.flush ? ', () => flushSync()' : ''})
     return () => {
       unsubscribe()
@@ -420,6 +432,7 @@ ${indent(body, 4)}
 
 ${spec.props.map((p) => `  createEffect(() => props.${p.name}, (value) => controller.${p.sync}(value))`).join('\n')}
   onSettled(() => {
+    ${mark(spec.mount, spec)}
     controller.mount(${spec.mount}${spec.controller.flush ? ', () => flush()' : ''})
     return () => {
       unsubscribe()
@@ -495,7 +508,11 @@ ${ctxNames(spec).map((n) => `  protected readonly ${n} = inject(${R}).${n}`).joi
     const unsubscribe = this.controller.subscribe(() => this.state.set(this.controller.getState()))
     const host: HTMLElement = inject(ElementRef).nativeElement
 ${spec.props.map((p) => `    effect(() => this.controller.${p.sync}(this.${p.name}()))`).join('\n')}
-${spec.controller.flush ? '    const changes = inject(ChangeDetectorRef)\n' : ''}    afterNextRender(() => this.controller.mount(host.querySelector<HTMLElement>('[data-slot="${findSlot(spec.template, spec.mount)}"]')!${spec.controller.flush ? ', () => changes.detectChanges()' : ''}))
+${spec.controller.flush ? '    const changes = inject(ChangeDetectorRef)\n' : ''}    afterNextRender(() => {
+      const el = host.querySelector<HTMLElement>('[data-slot="${findSlot(spec.template, spec.mount)}"]')!
+      ${mark('el', spec, 'this.controller')}
+      this.controller.mount(el${spec.controller.flush ? ', () => changes.detectChanges()' : ''})
+    })
     inject(DestroyRef).onDestroy(() => {
       unsubscribe()
       this.controller.destroy()
@@ -712,7 +729,9 @@ ${indent(u.join('\n'), 6)}
     this.replaceChildren(${rootVar})
     this.#unsubscribe = controller.subscribe(update)
 ${spec.role === 'root' ? `    // Once the parts inside have connected and drawn themselves.
-    queueMicrotask(() => controller.mount(${spec.mount}${spec.controller.flush ? ', () => {}' : ''}))` : `    controller.mount(${spec.mount}${spec.controller.flush ? ', () => {}' : ''})`}
+    ${mark(spec.mount, spec)}
+    queueMicrotask(() => controller.mount(${spec.mount}${spec.controller.flush ? ', () => {}' : ''}))` : `    ${mark(spec.mount, spec)}
+    controller.mount(${spec.mount}${spec.controller.flush ? ', () => {}' : ''})`}
   }
 
   disconnectedCallback() {

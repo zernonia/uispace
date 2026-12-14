@@ -68,7 +68,11 @@ export class DashboardContributions {
     effect(() => this.controller.setDays(this.days()))
     effect(() => this.controller.setLanguages(this.languages()))
     effect(() => this.controller.setUnit(this.unit()))
-    afterNextRender(() => this.controller.mount(host.querySelector<HTMLElement>('[data-slot="dashboard-contributions"]')!))
+    afterNextRender(() => {
+      const el = host.querySelector<HTMLElement>('[data-slot="dashboard-contributions"]')!
+      Reflect.set(el, Symbol.for('uispace'), { name: 'dashboard-contributions', controller: this.controller })
+      this.controller.mount(el)
+    })
     inject(DestroyRef).onDestroy(() => {
       unsubscribe()
       this.controller.destroy()

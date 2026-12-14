@@ -35,6 +35,7 @@ export function WeatherBoard(props: WeatherBoardProps) {
   createEffect(() => props.unit, (value) => controller.setUnit(value))
   createEffect(() => props.city, (value) => controller.setCity(value))
   onSettled(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'weather-board', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

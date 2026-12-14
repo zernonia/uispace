@@ -65,7 +65,11 @@ export class DashboardUptime {
     effect(() => this.controller.setLatency(this.latency()))
     effect(() => this.controller.setStatus(this.status()))
     effect(() => this.controller.setLabel(this.label()))
-    afterNextRender(() => this.controller.mount(host.querySelector<HTMLElement>('[data-slot="dashboard-uptime"]')!))
+    afterNextRender(() => {
+      const el = host.querySelector<HTMLElement>('[data-slot="dashboard-uptime"]')!
+      Reflect.set(el, Symbol.for('uispace'), { name: 'dashboard-uptime', controller: this.controller })
+      this.controller.mount(el)
+    })
     inject(DestroyRef).onDestroy(() => {
       unsubscribe()
       this.controller.destroy()

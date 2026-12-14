@@ -139,7 +139,11 @@ export class ProductDetail {
     effect(() => this.controller.setDetails(this.details()))
     effect(() => this.controller.setRating(this.rating()))
     effect(() => this.controller.setReviews(this.reviews()))
-    afterNextRender(() => this.controller.mount(host.querySelector<HTMLElement>('[data-slot="product-detail"]')!))
+    afterNextRender(() => {
+      const el = host.querySelector<HTMLElement>('[data-slot="product-detail"]')!
+      Reflect.set(el, Symbol.for('uispace'), { name: 'product-detail', controller: this.controller })
+      this.controller.mount(el)
+    })
     inject(DestroyRef).onDestroy(() => {
       unsubscribe()
       this.controller.destroy()

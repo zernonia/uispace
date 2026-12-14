@@ -25,6 +25,7 @@
   $effect(() => controller.setText(text))
   $effect(() => controller.setKinds(kinds))
   onMount(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'cookie-consent', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

@@ -30,6 +30,7 @@ export function PhotoCropper(props: PhotoCropperProps) {
   useEffect(() => controller.setShape(props.shape), [controller, props.shape])
   useEffect(() => controller.setMaxZoom(props.maxZoom), [controller, props.maxZoom])
   useEffect(() => {
+    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'photo-cropper', controller: controller })
     controller.mount(root.current!)
     return () => controller.destroy()
   }, [controller])

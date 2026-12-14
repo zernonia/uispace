@@ -75,7 +75,11 @@ export class HeroApp {
     effect(() => this.controller.setScreens(this.screens()))
     effect(() => this.controller.setRating(this.rating()))
     effect(() => this.controller.setInterval(this.interval()))
-    afterNextRender(() => this.controller.mount(host.querySelector<HTMLElement>('[data-slot="hero-app"]')!))
+    afterNextRender(() => {
+      const el = host.querySelector<HTMLElement>('[data-slot="hero-app"]')!
+      Reflect.set(el, Symbol.for('uispace'), { name: 'hero-app', controller: this.controller })
+      this.controller.mount(el)
+    })
     inject(DestroyRef).onDestroy(() => {
       unsubscribe()
       this.controller.destroy()

@@ -31,6 +31,7 @@
   $effect(() => controller.setItems(items))
   $effect(() => controller.setGroups(groups))
   onMount(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'notification-center', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

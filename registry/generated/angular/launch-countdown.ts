@@ -70,7 +70,11 @@ export class LaunchCountdown {
     effect(() => this.controller.setPeople(this.people()))
     effect(() => this.controller.setCount(this.count()))
     effect(() => this.controller.setButton(this.button()))
-    afterNextRender(() => this.controller.mount(host.querySelector<HTMLElement>('[data-slot="launch-countdown"]')!))
+    afterNextRender(() => {
+      const el = host.querySelector<HTMLElement>('[data-slot="launch-countdown"]')!
+      Reflect.set(el, Symbol.for('uispace'), { name: 'launch-countdown', controller: this.controller })
+      this.controller.mount(el)
+    })
     inject(DestroyRef).onDestroy(() => {
       unsubscribe()
       this.controller.destroy()

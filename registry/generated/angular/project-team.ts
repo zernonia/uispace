@@ -57,7 +57,11 @@ export class ProjectTeam {
     effect(() => this.controller.setProjects(this.projects()))
     effect(() => this.controller.setPeople(this.people()))
     effect(() => this.controller.setNote(this.note()))
-    afterNextRender(() => this.controller.mount(host.querySelector<HTMLElement>('[data-slot="project-team"]')!))
+    afterNextRender(() => {
+      const el = host.querySelector<HTMLElement>('[data-slot="project-team"]')!
+      Reflect.set(el, Symbol.for('uispace'), { name: 'project-team', controller: this.controller })
+      this.controller.mount(el)
+    })
     inject(DestroyRef).onDestroy(() => {
       unsubscribe()
       this.controller.destroy()

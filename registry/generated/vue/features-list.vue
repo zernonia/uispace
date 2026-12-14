@@ -24,7 +24,10 @@ watch(() => props.subheading, (value) => controller.setSubheading(value))
 watch(() => props.eyebrow, (value) => controller.setEyebrow(value))
 watch(() => props.items, (value) => controller.setItems(value))
 watch(() => props.button, (value) => controller.setButton(value))
-onMounted(() => controller.mount(root.value!))
+onMounted(() => {
+  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'features-list', controller: controller })
+  controller.mount(root.value!)
+})
 onBeforeUnmount(() => {
   unsubscribe()
   controller.destroy()

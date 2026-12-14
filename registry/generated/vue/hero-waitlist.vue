@@ -26,7 +26,10 @@ watch(() => props.badge, (value) => controller.setBadge(value))
 watch(() => props.count, (value) => controller.setCount(value))
 watch(() => props.avatars, (value) => controller.setAvatars(value))
 watch(() => props.button, (value) => controller.setButton(value))
-onMounted(() => controller.mount(root.value!))
+onMounted(() => {
+  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'hero-waitlist', controller: controller })
+  controller.mount(root.value!)
+})
 onBeforeUnmount(() => {
   unsubscribe()
   controller.destroy()

@@ -45,6 +45,7 @@ export function FlowCanvas(props: FlowCanvasProps) {
   useEffect(() => controller.setMinZoom(props.minZoom), [controller, props.minZoom])
   useEffect(() => controller.setMaxZoom(props.maxZoom), [controller, props.maxZoom])
   useEffect(() => {
+    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'flow-canvas', controller: controller })
     controller.mount(root.current!)
     return () => controller.destroy()
   }, [controller])

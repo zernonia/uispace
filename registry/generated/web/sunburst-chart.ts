@@ -177,6 +177,7 @@ export class SunburstChartElement extends HTMLElement {
     update()
     this.replaceChildren(n0)
     this.#unsubscribe = controller.subscribe(update)
+    Reflect.set(root, Symbol.for('uispace'), { name: 'sunburst-chart', controller: controller })
     controller.mount(root)
   }
 

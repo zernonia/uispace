@@ -42,7 +42,11 @@ export class DeviceFrame {
     const host: HTMLElement = inject(ElementRef).nativeElement
     effect(() => this.controller.setDevice(this.device()))
     effect(() => this.controller.setUrl(this.url()))
-    afterNextRender(() => this.controller.mount(host.querySelector<HTMLElement>('[data-slot="device-frame"]')!))
+    afterNextRender(() => {
+      const el = host.querySelector<HTMLElement>('[data-slot="device-frame"]')!
+      Reflect.set(el, Symbol.for('uispace'), { name: 'device-frame', controller: this.controller })
+      this.controller.mount(el)
+    })
     inject(DestroyRef).onDestroy(() => {
       unsubscribe()
       this.controller.destroy()

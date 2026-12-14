@@ -24,6 +24,7 @@ export function ResourceLibrary(props: ResourceLibraryProps) {
   useEffect(() => controller.setSubheading(props.subheading), [controller, props.subheading])
   useEffect(() => controller.setResources(props.resources), [controller, props.resources])
   useEffect(() => {
+    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'resource-library', controller: controller })
     controller.mount(root.current!)
     return () => controller.destroy()
   }, [controller])

@@ -21,6 +21,7 @@ export function RadarChart(props: RadarChartProps) {
   useEffect(() => controller.setMax(props.max), [controller, props.max])
   useEffect(() => controller.setFormat(props.format), [controller, props.format])
   useEffect(() => {
+    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'radar-chart', controller: controller })
     controller.mount(root.current!)
     return () => controller.destroy()
   }, [controller])

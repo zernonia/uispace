@@ -24,7 +24,10 @@ watch(() => props.currency, (value) => controller.setCurrency(value))
 watch(() => props.freeOver, (value) => controller.setFreeOver(value))
 watch(() => props.shipping, (value) => controller.setShipping(value))
 watch(() => props.codes, (value) => controller.setCodes(value))
-onMounted(() => controller.mount(root.value!))
+onMounted(() => {
+  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'order-summary', controller: controller })
+  controller.mount(root.value!)
+})
 onBeforeUnmount(() => {
   unsubscribe()
   controller.destroy()

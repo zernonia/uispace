@@ -31,6 +31,7 @@ export function FeaturesLimelight(props: FeaturesLimelightProps) {
   createEffect(() => props.features, (value) => controller.setFeatures(value))
   createEffect(() => props.value, (value) => controller.setValue(value))
   onSettled(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'features-limelight', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

@@ -29,7 +29,10 @@ watch(() => props.reps, (value) => controller.setReps(value))
 watch(() => props.periods, (value) => controller.setPeriods(value))
 watch(() => props.period, (value) => controller.setPeriod(value))
 watch(() => props.currency, (value) => controller.setCurrency(value))
-onMounted(() => controller.mount(root.value!))
+onMounted(() => {
+  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'sales-leaderboard', controller: controller })
+  controller.mount(root.value!)
+})
 onBeforeUnmount(() => {
   unsubscribe()
   controller.destroy()

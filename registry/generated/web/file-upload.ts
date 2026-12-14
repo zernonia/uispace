@@ -151,6 +151,7 @@ export class FileUploadElement extends HTMLElement {
     update()
     this.replaceChildren(n0)
     this.#unsubscribe = controller.subscribe(update)
+    Reflect.set(root, Symbol.for('uispace'), { name: 'file-upload', controller: controller })
     controller.mount(root)
   }
 

@@ -26,6 +26,7 @@
   $effect(() => controller.setSubheading(subheading))
   $effect(() => controller.setTopics(topics))
   onMount(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'feedback-form', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

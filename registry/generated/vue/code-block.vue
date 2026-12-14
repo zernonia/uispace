@@ -20,7 +20,10 @@ const root = useTemplateRef<HTMLElement>('root')
 watch(() => props.code, (value) => controller.setCode(value))
 watch(() => props.filename, (value) => controller.setFilename(value))
 watch(() => props.highlight, (value) => controller.setHighlight(value))
-onMounted(() => controller.mount(root.value!))
+onMounted(() => {
+  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'code-block', controller: controller })
+  controller.mount(root.value!)
+})
 onBeforeUnmount(() => {
   unsubscribe()
   controller.destroy()

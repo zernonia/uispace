@@ -17,6 +17,7 @@
 
   $effect(() => controller.setItems(items))
   onMount(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'hover-preview', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

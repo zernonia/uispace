@@ -14,6 +14,7 @@ export function ShineBorder(props: ShineBorderProps) {
   const root = useRef<HTMLElementTagNameMap['div']>(null)
 
   useEffect(() => {
+    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'shine-border', controller: controller })
     controller.mount(root.current!)
     return () => controller.destroy()
   }, [controller])

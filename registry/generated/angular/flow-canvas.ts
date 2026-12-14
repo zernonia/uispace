@@ -148,7 +148,11 @@ export class FlowCanvas {
     effect(() => this.controller.setPanOnScroll(this.panOnScroll()))
     effect(() => this.controller.setMinZoom(this.minZoom()))
     effect(() => this.controller.setMaxZoom(this.maxZoom()))
-    afterNextRender(() => this.controller.mount(host.querySelector<HTMLElement>('[data-slot="flow-canvas"]')!))
+    afterNextRender(() => {
+      const el = host.querySelector<HTMLElement>('[data-slot="flow-canvas"]')!
+      Reflect.set(el, Symbol.for('uispace'), { name: 'flow-canvas', controller: this.controller })
+      this.controller.mount(el)
+    })
     inject(DestroyRef).onDestroy(() => {
       unsubscribe()
       this.controller.destroy()

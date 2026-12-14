@@ -27,6 +27,7 @@ export function ComposedChart(props: ComposedChartProps) {
   createEffect(() => props.curve, (value) => controller.setCurve(value))
   createEffect(() => props.format, (value) => controller.setFormat(value))
   onSettled(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'composed-chart', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

@@ -38,7 +38,11 @@ export class ImageZoom {
     effect(() => this.controller.setSrc(this.src()))
     effect(() => this.controller.setAlt(this.alt()))
     effect(() => this.controller.setZoom(this.zoom()))
-    afterNextRender(() => this.controller.mount(host.querySelector<HTMLElement>('[data-slot="image-zoom"]')!))
+    afterNextRender(() => {
+      const el = host.querySelector<HTMLElement>('[data-slot="image-zoom"]')!
+      Reflect.set(el, Symbol.for('uispace'), { name: 'image-zoom', controller: this.controller })
+      this.controller.mount(el)
+    })
     inject(DestroyRef).onDestroy(() => {
       unsubscribe()
       this.controller.destroy()

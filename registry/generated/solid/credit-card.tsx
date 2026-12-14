@@ -30,6 +30,7 @@ export function CreditCard(props: CreditCardProps) {
   createEffect(() => props.cvc, (value) => controller.setCvc(value))
   createEffect(() => props.flipped, (value) => controller.setFlipped(value))
   onSettled(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'credit-card', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

@@ -21,6 +21,7 @@ export function Card(props: CardProps) {
   let root!: HTMLElementTagNameMap['div']
 
   onSettled(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'card', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

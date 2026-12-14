@@ -19,6 +19,7 @@ export function LogosCycle(props: LogosCycleProps) {
   useEffect(() => controller.setLogos(props.logos), [controller, props.logos])
   useEffect(() => controller.setVisible(props.visible), [controller, props.visible])
   useEffect(() => {
+    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'logos-cycle', controller: controller })
     controller.mount(root.current!)
     return () => controller.destroy()
   }, [controller])

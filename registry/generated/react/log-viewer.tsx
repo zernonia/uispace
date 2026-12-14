@@ -17,6 +17,7 @@ export function LogViewer(props: LogViewerProps) {
   useEffect(() => controller.setLines(props.lines), [controller, props.lines])
   useEffect(() => controller.setHeading(props.heading), [controller, props.heading])
   useEffect(() => {
+    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'log-viewer', controller: controller })
     controller.mount(root.current!)
     return () => controller.destroy()
   }, [controller])

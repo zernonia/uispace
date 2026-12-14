@@ -21,6 +21,7 @@
   $effect(() => controller.setPeers(peers))
   $effect(() => controller.setYou(you))
   onMount(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'live-cursors', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

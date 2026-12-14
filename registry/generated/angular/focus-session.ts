@@ -66,7 +66,11 @@ export class FocusSession {
     effect(() => this.controller.setSubheading(this.subheading()))
     effect(() => this.controller.setTasks(this.tasks()))
     effect(() => this.controller.setMinutes(this.minutes()))
-    afterNextRender(() => this.controller.mount(host.querySelector<HTMLElement>('[data-slot="focus-session"]')!))
+    afterNextRender(() => {
+      const el = host.querySelector<HTMLElement>('[data-slot="focus-session"]')!
+      Reflect.set(el, Symbol.for('uispace'), { name: 'focus-session', controller: this.controller })
+      this.controller.mount(el)
+    })
     inject(DestroyRef).onDestroy(() => {
       unsubscribe()
       this.controller.destroy()

@@ -20,6 +20,7 @@ export function PinList(props: PinListProps) {
 
   createEffect(() => props.items, (value) => controller.setItems(value))
   onSettled(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'pin-list', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

@@ -28,7 +28,10 @@ watch(() => props.currency, (value) => controller.setCurrency(value))
 watch(() => props.points, (value) => controller.setPoints(value))
 watch(() => props.better, (value) => controller.setBetter(value))
 watch(() => props.period, (value) => controller.setPeriod(value))
-onMounted(() => controller.mount(root.value!))
+onMounted(() => {
+  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'stat-card', controller: controller })
+  controller.mount(root.value!)
+})
 onBeforeUnmount(() => {
   unsubscribe()
   controller.destroy()

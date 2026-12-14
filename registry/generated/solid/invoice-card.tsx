@@ -48,6 +48,7 @@ export function InvoiceCard(props: InvoiceCardProps) {
   createEffect(() => props.currency, (value) => controller.setCurrency(value))
   createEffect(() => props.link, (value) => controller.setLink(value))
   onSettled(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'invoice-card', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

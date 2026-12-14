@@ -28,6 +28,7 @@
   $effect(() => controller.setPosts(posts))
   $effect(() => controller.setAll(all))
   onMount(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'blog-grid', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

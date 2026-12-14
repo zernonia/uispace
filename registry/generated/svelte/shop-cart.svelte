@@ -56,6 +56,7 @@
   $effect(() => controller.setLines(lines))
   $effect(() => controller.setFreeOver(freeOver))
   onMount(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'shop-cart', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

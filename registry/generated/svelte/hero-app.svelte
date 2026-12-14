@@ -31,6 +31,7 @@
   $effect(() => controller.setRating(rating))
   $effect(() => controller.setInterval(interval))
   onMount(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'hero-app', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

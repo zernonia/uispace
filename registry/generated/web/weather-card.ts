@@ -189,6 +189,7 @@ export class WeatherCardElement extends HTMLElement {
     update()
     this.replaceChildren(n0)
     this.#unsubscribe = controller.subscribe(update)
+    Reflect.set(root, Symbol.for('uispace'), { name: 'weather-card', controller: controller })
     controller.mount(root)
   }
 

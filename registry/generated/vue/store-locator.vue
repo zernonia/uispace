@@ -26,7 +26,10 @@ watch(() => props.subheading, (value) => controller.setSubheading(value))
 watch(() => props.stores, (value) => controller.setStores(value))
 watch(() => props.query, (value) => controller.setQuery(value))
 watch(() => props.selected, (value) => controller.setSelected(value))
-onMounted(() => controller.mount(root.value!))
+onMounted(() => {
+  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'store-locator', controller: controller })
+  controller.mount(root.value!)
+})
 onBeforeUnmount(() => {
   unsubscribe()
   controller.destroy()

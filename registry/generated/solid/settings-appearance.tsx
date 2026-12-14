@@ -31,6 +31,7 @@ export function SettingsAppearance(props: SettingsAppearanceProps) {
   createEffect(() => props.dark, (value) => controller.setDark(value))
   createEffect(() => props.selected, (value) => controller.setSelected(value))
   onSettled(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'settings-appearance', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

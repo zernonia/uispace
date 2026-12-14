@@ -28,6 +28,7 @@ export function FeaturesList(props: FeaturesListProps) {
   useEffect(() => controller.setItems(props.items), [controller, props.items])
   useEffect(() => controller.setButton(props.button), [controller, props.button])
   useEffect(() => {
+    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'features-list', controller: controller })
     controller.mount(root.current!)
     return () => controller.destroy()
   }, [controller])

@@ -29,6 +29,7 @@ export function CheckoutSummary(props: CheckoutSummaryProps) {
   createEffect(() => props.currency, (value) => controller.setCurrency(value))
   createEffect(() => props.tax, (value) => controller.setTax(value))
   onSettled(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'checkout-summary', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

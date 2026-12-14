@@ -30,6 +30,7 @@ export function AreaChart(props: AreaChartProps) {
   createEffect(() => props.curve, (value) => controller.setCurve(value))
   createEffect(() => props.format, (value) => controller.setFormat(value))
   onSettled(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'area-chart', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

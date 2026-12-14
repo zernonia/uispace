@@ -37,6 +37,7 @@ export function DevReview(props: DevReviewProps) {
   createEffect(() => props.file, (value) => controller.setFile(value))
   createEffect(() => props.commits, (value) => controller.setCommits(value))
   onSettled(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'dev-review', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

@@ -31,6 +31,7 @@ export function WeatherBoard(props: WeatherBoardProps) {
   useEffect(() => controller.setUnit(props.unit), [controller, props.unit])
   useEffect(() => controller.setCity(props.city), [controller, props.city])
   useEffect(() => {
+    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'weather-board', controller: controller })
     controller.mount(root.current!)
     return () => controller.destroy()
   }, [controller])

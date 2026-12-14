@@ -22,6 +22,7 @@ export function ReactionBar(props: ReactionBarProps) {
   useEffect(() => controller.setReactions(props.reactions), [controller, props.reactions])
   useEffect(() => controller.setPalette(props.palette), [controller, props.palette])
   useEffect(() => {
+    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'reaction-bar', controller: controller })
     controller.mount(root.current!)
     return () => controller.destroy()
   }, [controller])

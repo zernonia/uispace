@@ -19,6 +19,7 @@
 
   $effect(() => controller.setComments(comments))
   onMount(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'comment-thread', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

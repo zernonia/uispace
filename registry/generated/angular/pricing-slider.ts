@@ -71,7 +71,11 @@ export class PricingSlider {
     effect(() => this.controller.setCurrency(this.currency()))
     effect(() => this.controller.setCta(this.cta()))
     effect(() => this.controller.setFeatures(this.features()))
-    afterNextRender(() => this.controller.mount(host.querySelector<HTMLElement>('[data-slot="pricing-slider"]')!))
+    afterNextRender(() => {
+      const el = host.querySelector<HTMLElement>('[data-slot="pricing-slider"]')!
+      Reflect.set(el, Symbol.for('uispace'), { name: 'pricing-slider', controller: this.controller })
+      this.controller.mount(el)
+    })
     inject(DestroyRef).onDestroy(() => {
       unsubscribe()
       this.controller.destroy()

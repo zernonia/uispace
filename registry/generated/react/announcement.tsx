@@ -18,6 +18,7 @@ export function Announcement(props: AnnouncementProps) {
 
   useEffect(() => controller.setHref(props.href), [controller, props.href])
   useEffect(() => {
+    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'announcement', controller: controller })
     controller.mount(root.current!)
     return () => controller.destroy()
   }, [controller])

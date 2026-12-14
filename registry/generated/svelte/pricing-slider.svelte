@@ -40,6 +40,7 @@
   $effect(() => controller.setCta(cta))
   $effect(() => controller.setFeatures(features))
   onMount(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'pricing-slider', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

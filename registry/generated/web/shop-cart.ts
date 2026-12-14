@@ -169,6 +169,7 @@ export class ShopCartElement extends HTMLElement {
     update()
     this.replaceChildren(n0)
     this.#unsubscribe = controller.subscribe(update)
+    Reflect.set(root, Symbol.for('uispace'), { name: 'shop-cart', controller: controller })
     controller.mount(root)
   }
 

@@ -32,6 +32,7 @@ export function ProjectTeam(props: ProjectTeamProps) {
   createEffect(() => props.people, (value) => controller.setPeople(value))
   createEffect(() => props.note, (value) => controller.setNote(value))
   onSettled(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'project-team', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

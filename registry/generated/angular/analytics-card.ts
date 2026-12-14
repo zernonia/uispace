@@ -60,7 +60,11 @@ export class AnalyticsCard {
     effect(() => this.controller.setPeriod(this.period()))
     effect(() => this.controller.setGeo(this.geo()))
     effect(() => this.controller.setPoints(this.points()))
-    afterNextRender(() => this.controller.mount(host.querySelector<HTMLElement>('[data-slot="analytics-card"]')!))
+    afterNextRender(() => {
+      const el = host.querySelector<HTMLElement>('[data-slot="analytics-card"]')!
+      Reflect.set(el, Symbol.for('uispace'), { name: 'analytics-card', controller: this.controller })
+      this.controller.mount(el)
+    })
     inject(DestroyRef).onDestroy(() => {
       unsubscribe()
       this.controller.destroy()

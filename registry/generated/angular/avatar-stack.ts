@@ -40,7 +40,11 @@ export class AvatarStack {
     const host: HTMLElement = inject(ElementRef).nativeElement
     effect(() => this.controller.setItems(this.items()))
     effect(() => this.controller.setMax(this.max()))
-    afterNextRender(() => this.controller.mount(host.querySelector<HTMLElement>('[data-slot="avatar-stack"]')!))
+    afterNextRender(() => {
+      const el = host.querySelector<HTMLElement>('[data-slot="avatar-stack"]')!
+      Reflect.set(el, Symbol.for('uispace'), { name: 'avatar-stack', controller: this.controller })
+      this.controller.mount(el)
+    })
     inject(DestroyRef).onDestroy(() => {
       unsubscribe()
       this.controller.destroy()

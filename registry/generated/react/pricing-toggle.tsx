@@ -28,6 +28,7 @@ export function PricingToggle(props: PricingToggleProps) {
   useEffect(() => controller.setYearly(props.yearly), [controller, props.yearly])
   useEffect(() => controller.setCurrency(props.currency), [controller, props.currency])
   useEffect(() => {
+    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'pricing-toggle', controller: controller })
     controller.mount(root.current!)
     return () => controller.destroy()
   }, [controller])

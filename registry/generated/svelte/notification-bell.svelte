@@ -19,6 +19,7 @@
 
   $effect(() => controller.setItems(items))
   onMount(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'notification-bell', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

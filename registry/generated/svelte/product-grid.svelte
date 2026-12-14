@@ -28,6 +28,7 @@
   $effect(() => controller.setItems(items))
   $effect(() => controller.setCurrency(currency))
   onMount(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'product-grid', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

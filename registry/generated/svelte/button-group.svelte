@@ -18,6 +18,7 @@
 
   $effect(() => controller.setOrientation(orientation))
   onMount(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'button-group', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

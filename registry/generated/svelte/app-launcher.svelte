@@ -30,6 +30,7 @@
   $effect(() => controller.setApps(apps))
   $effect(() => controller.setActions(actions))
   onMount(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'app-launcher', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

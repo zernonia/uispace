@@ -36,6 +36,7 @@ export function TileMap(props: TileMapProps) {
   createEffect(() => props.selected, (value) => controller.setSelected(value))
   createEffect(() => props.mapStyle, (value) => controller.setMapStyle(value))
   onSettled(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'tile-map', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

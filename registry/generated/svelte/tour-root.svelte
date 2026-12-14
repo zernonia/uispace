@@ -22,6 +22,7 @@
 
   $effect(() => controller.setSteps(steps))
   onMount(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'tour', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

@@ -22,6 +22,7 @@
   $effect(() => controller.setReactions(reactions))
   $effect(() => controller.setPalette(palette))
   onMount(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'reaction-bar', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

@@ -34,6 +34,7 @@
   $effect(() => controller.setAvatars(avatars))
   $effect(() => controller.setButton(button))
   onMount(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'hero-waitlist', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

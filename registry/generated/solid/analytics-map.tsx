@@ -45,6 +45,7 @@ export function AnalyticsMap(props: AnalyticsMapProps) {
   createEffect(() => props.figures, (value) => controller.setFigures(value))
   createEffect(() => props.live, (value) => controller.setLive(value))
   onSettled(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'analytics-map', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

@@ -24,6 +24,7 @@ export function SignupSteps(props: SignupStepsProps) {
   useEffect(() => controller.setRoles(props.roles), [controller, props.roles])
   useEffect(() => controller.setPlans(props.plans), [controller, props.plans])
   useEffect(() => {
+    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'signup-steps', controller: controller })
     controller.mount(root.current!)
     return () => controller.destroy()
   }, [controller])

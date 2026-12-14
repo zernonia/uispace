@@ -34,6 +34,7 @@ export function DevPlayground(props: DevPlaygroundProps) {
   createEffect(() => props.filename, (value) => controller.setFilename(value))
   createEffect(() => props.output, (value) => controller.setOutput(value))
   onSettled(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'dev-playground', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

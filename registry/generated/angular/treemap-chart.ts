@@ -59,7 +59,11 @@ export class TreemapChart {
     effect(() => this.controller.setData(this.data()))
     effect(() => this.controller.setLabel(this.label()))
     effect(() => this.controller.setFormat(this.format()))
-    afterNextRender(() => this.controller.mount(host.querySelector<HTMLElement>('[data-slot="treemap-chart"]')!))
+    afterNextRender(() => {
+      const el = host.querySelector<HTMLElement>('[data-slot="treemap-chart"]')!
+      Reflect.set(el, Symbol.for('uispace'), { name: 'treemap-chart', controller: this.controller })
+      this.controller.mount(el)
+    })
     inject(DestroyRef).onDestroy(() => {
       unsubscribe()
       this.controller.destroy()

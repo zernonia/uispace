@@ -20,6 +20,7 @@ export function WaveLines(props: WaveLinesProps) {
 
   createEffect(() => props.color, (value) => controller.setColor(value))
   onSettled(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'wave-lines', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

@@ -64,7 +64,11 @@ export class PricingToggle {
     effect(() => this.controller.setPlans(this.plans()))
     effect(() => this.controller.setYearly(this.yearly()))
     effect(() => this.controller.setCurrency(this.currency()))
-    afterNextRender(() => this.controller.mount(host.querySelector<HTMLElement>('[data-slot="pricing-toggle"]')!))
+    afterNextRender(() => {
+      const el = host.querySelector<HTMLElement>('[data-slot="pricing-toggle"]')!
+      Reflect.set(el, Symbol.for('uispace'), { name: 'pricing-toggle', controller: this.controller })
+      this.controller.mount(el)
+    })
     inject(DestroyRef).onDestroy(() => {
       unsubscribe()
       this.controller.destroy()

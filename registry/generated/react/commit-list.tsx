@@ -22,6 +22,7 @@ export function CommitList(props: CommitListProps) {
   useEffect(() => controller.setCommits(props.commits), [controller, props.commits])
   useEffect(() => controller.setBranch(props.branch), [controller, props.branch])
   useEffect(() => {
+    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'commit-list', controller: controller })
     controller.mount(root.current!)
     return () => controller.destroy()
   }, [controller])

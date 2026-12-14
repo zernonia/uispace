@@ -17,6 +17,7 @@
 
   $effect(() => controller.setTo(to))
   onMount(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'flip-clock', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

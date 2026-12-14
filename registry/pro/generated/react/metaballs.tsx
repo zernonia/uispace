@@ -16,6 +16,7 @@ export function Metaballs(props: MetaballsProps) {
 
   useEffect(() => controller.setColors(props.colors), [controller, props.colors])
   useEffect(() => {
+    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'metaballs', controller: controller })
     controller.mount(root.current!)
     return () => controller.destroy()
   }, [controller])

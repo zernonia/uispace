@@ -31,6 +31,7 @@
   $effect(() => controller.setButton(button))
   $effect(() => controller.setLive(live))
   onMount(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'cta-countdown', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

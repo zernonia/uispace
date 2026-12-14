@@ -33,6 +33,7 @@ export function ApiExplorer(props: ApiExplorerProps) {
   createEffect(() => props.endpoints, (value) => controller.setEndpoints(value))
   createEffect(() => props.base, (value) => controller.setBase(value))
   onSettled(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'api-explorer', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

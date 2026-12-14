@@ -32,6 +32,7 @@ export function PricingSingle(props: PricingSingleProps) {
   useEffect(() => controller.setFeatures(props.features), [controller, props.features])
   useEffect(() => controller.setMinSeats(props.minSeats), [controller, props.minSeats])
   useEffect(() => {
+    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'pricing-single', controller: controller })
     controller.mount(root.current!)
     return () => controller.destroy()
   }, [controller])

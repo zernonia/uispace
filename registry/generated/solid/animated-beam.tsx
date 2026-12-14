@@ -24,6 +24,7 @@ export function AnimatedBeam(props: AnimatedBeamProps) {
   createEffect(() => props.to, (value) => controller.setTo(value))
   createEffect(() => props.hub, (value) => controller.setHub(value))
   onSettled(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'animated-beam', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

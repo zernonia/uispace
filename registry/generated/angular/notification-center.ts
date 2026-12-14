@@ -56,7 +56,11 @@ export class NotificationCenter {
     effect(() => this.controller.setSubheading(this.subheading()))
     effect(() => this.controller.setItems(this.items()))
     effect(() => this.controller.setGroups(this.groups()))
-    afterNextRender(() => this.controller.mount(host.querySelector<HTMLElement>('[data-slot="notification-center"]')!))
+    afterNextRender(() => {
+      const el = host.querySelector<HTMLElement>('[data-slot="notification-center"]')!
+      Reflect.set(el, Symbol.for('uispace'), { name: 'notification-center', controller: this.controller })
+      this.controller.mount(el)
+    })
     inject(DestroyRef).onDestroy(() => {
       unsubscribe()
       this.controller.destroy()

@@ -29,6 +29,7 @@ export function HeroSplit(props: HeroSplitProps) {
   createEffect(() => props.points, (value) => controller.setPoints(value))
   createEffect(() => props.cta, (value) => controller.setCta(value))
   onSettled(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'hero-split', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

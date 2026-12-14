@@ -97,7 +97,11 @@ export class ProductCard {
     effect(() => this.controller.setRating(this.rating()))
     effect(() => this.controller.setReviews(this.reviews()))
     effect(() => this.controller.setBadge(this.badge()))
-    afterNextRender(() => this.controller.mount(host.querySelector<HTMLElement>('[data-slot="product-card"]')!))
+    afterNextRender(() => {
+      const el = host.querySelector<HTMLElement>('[data-slot="product-card"]')!
+      Reflect.set(el, Symbol.for('uispace'), { name: 'product-card', controller: this.controller })
+      this.controller.mount(el)
+    })
     inject(DestroyRef).onDestroy(() => {
       unsubscribe()
       this.controller.destroy()

@@ -24,6 +24,7 @@ export function StatusPage(props: StatusPageProps) {
   useEffect(() => controller.setComponents(props.components), [controller, props.components])
   useEffect(() => controller.setIncidents(props.incidents), [controller, props.incidents])
   useEffect(() => {
+    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'status-page', controller: controller })
     controller.mount(root.current!)
     return () => controller.destroy()
   }, [controller])

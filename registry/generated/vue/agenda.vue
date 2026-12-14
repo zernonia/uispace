@@ -24,7 +24,10 @@ watch(() => props.day, (value) => controller.setDay(value))
 watch(() => props.from, (value) => controller.setFrom(value))
 watch(() => props.to, (value) => controller.setTo(value))
 watch(() => props.now, (value) => controller.setNow(value))
-onMounted(() => controller.mount(root.value!))
+onMounted(() => {
+  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'agenda', controller: controller })
+  controller.mount(root.value!)
+})
 onBeforeUnmount(() => {
   unsubscribe()
   controller.destroy()

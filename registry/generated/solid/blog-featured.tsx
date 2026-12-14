@@ -26,6 +26,7 @@ export function BlogFeatured(props: BlogFeaturedProps) {
   createEffect(() => props.subheading, (value) => controller.setSubheading(value))
   createEffect(() => props.posts, (value) => controller.setPosts(value))
   onSettled(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'blog-featured', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

@@ -23,6 +23,7 @@
   $effect(() => controller.setItems(items))
   $effect(() => controller.setInterval(interval))
   onMount(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'testimonials-carousel', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

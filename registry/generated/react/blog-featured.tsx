@@ -24,6 +24,7 @@ export function BlogFeatured(props: BlogFeaturedProps) {
   useEffect(() => controller.setSubheading(props.subheading), [controller, props.subheading])
   useEffect(() => controller.setPosts(props.posts), [controller, props.posts])
   useEffect(() => {
+    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'blog-featured', controller: controller })
     controller.mount(root.current!)
     return () => controller.destroy()
   }, [controller])

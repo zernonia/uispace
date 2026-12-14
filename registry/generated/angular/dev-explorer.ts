@@ -60,7 +60,11 @@ export class DevExplorer {
     effect(() => this.controller.setFiles(this.files()))
     effect(() => this.controller.setContents(this.contents()))
     effect(() => this.controller.setOpen(this.open()))
-    afterNextRender(() => this.controller.mount(host.querySelector<HTMLElement>('[data-slot="dev-explorer"]')!))
+    afterNextRender(() => {
+      const el = host.querySelector<HTMLElement>('[data-slot="dev-explorer"]')!
+      Reflect.set(el, Symbol.for('uispace'), { name: 'dev-explorer', controller: this.controller })
+      this.controller.mount(el)
+    })
     inject(DestroyRef).onDestroy(() => {
       unsubscribe()
       this.controller.destroy()

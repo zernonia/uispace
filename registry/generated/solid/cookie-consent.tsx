@@ -26,6 +26,7 @@ export function CookieConsent(props: CookieConsentProps) {
   createEffect(() => props.text, (value) => controller.setText(value))
   createEffect(() => props.kinds, (value) => controller.setKinds(value))
   onSettled(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'cookie-consent', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

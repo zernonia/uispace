@@ -28,6 +28,7 @@
   $effect(() => controller.setCta(cta))
   $effect(() => controller.setValue(value))
   onMount(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'navbar', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

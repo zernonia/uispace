@@ -1,0 +1,20 @@
+{
+  "name": "uispace",
+  "description": "Official uispace agent skill: find, add and restyle uispace components in React, Vue, Svelte, Solid, Angular or Web Components, and make the interface operable by AI agents (agent bridge, WebMCP).",
+  "version": "0.1.0",
+  "author": {
+    "name": "zernonia",
+    "url": "https://github.com/zernonia"
+  },
+  "homepage": "https://uispace.dev/skill/",
+  "repository": "https://github.com/zernonia/uispace",
+  "license": "MIT",
+  "keywords": [
+    "ui",
+    "components",
+    "uispace",
+    "ui-sdk",
+    "agents",
+    "webmcp"
+  ]
+}

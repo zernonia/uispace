@@ -32,6 +32,7 @@
   $effect(() => controller.setHub(hub))
   $effect(() => controller.setOutputs(outputs))
   onMount(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'integration-hub', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

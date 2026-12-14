@@ -17,6 +17,7 @@ export function Spinner(props: SpinnerProps) {
   useEffect(() => controller.setSize(props.size), [controller, props.size])
   useEffect(() => controller.setLabel(props.label), [controller, props.label])
   useEffect(() => {
+    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'spinner', controller: controller })
     controller.mount(root.current!)
     return () => controller.destroy()
   }, [controller])

@@ -54,7 +54,11 @@ export class DashboardKpis {
     const host: HTMLElement = inject(ElementRef).nativeElement
     effect(() => this.controller.setHeading(this.heading()))
     effect(() => this.controller.setItems(this.items()))
-    afterNextRender(() => this.controller.mount(host.querySelector<HTMLElement>('[data-slot="dashboard-kpis"]')!))
+    afterNextRender(() => {
+      const el = host.querySelector<HTMLElement>('[data-slot="dashboard-kpis"]')!
+      Reflect.set(el, Symbol.for('uispace'), { name: 'dashboard-kpis', controller: this.controller })
+      this.controller.mount(el)
+    })
     inject(DestroyRef).onDestroy(() => {
       unsubscribe()
       this.controller.destroy()

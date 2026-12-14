@@ -20,6 +20,7 @@ export function CursorTrail(props: CursorTrailProps) {
 
   createEffect(() => props.color, (value) => controller.setColor(value))
   onSettled(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'cursor-trail', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

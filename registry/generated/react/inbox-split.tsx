@@ -21,6 +21,7 @@ export function InboxSplit(props: InboxSplitProps) {
   })
   useEffect(() => controller.setMails(props.mails), [controller, props.mails])
   useEffect(() => {
+    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'inbox-split', controller: controller })
     controller.mount(root.current!)
     return () => controller.destroy()
   }, [controller])

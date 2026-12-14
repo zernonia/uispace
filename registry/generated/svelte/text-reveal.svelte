@@ -20,6 +20,7 @@
   $effect(() => controller.setText(text))
   $effect(() => controller.setBy(by))
   onMount(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'text-reveal', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

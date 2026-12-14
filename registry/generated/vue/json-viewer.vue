@@ -18,7 +18,10 @@ const root = useTemplateRef<HTMLElement>('root')
 watch(() => props.data, (value) => controller.setData(value))
 watch(() => props.expand, (value) => controller.setExpand(value))
 watch(() => props.label, (value) => controller.setLabel(value))
-onMounted(() => controller.mount(root.value!))
+onMounted(() => {
+  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'json-viewer', controller: controller })
+  controller.mount(root.value!)
+})
 onBeforeUnmount(() => {
   unsubscribe()
   controller.destroy()

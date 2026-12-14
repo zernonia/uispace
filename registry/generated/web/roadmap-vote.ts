@@ -144,6 +144,7 @@ export class RoadmapVoteElement extends HTMLElement {
     update()
     this.replaceChildren(n0)
     this.#unsubscribe = controller.subscribe(update)
+    Reflect.set(root, Symbol.for('uispace'), { name: 'roadmap-vote', controller: controller })
     controller.mount(root)
   }
 

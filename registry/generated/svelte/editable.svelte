@@ -22,6 +22,7 @@
   $effect(() => controller.setValue(value))
   $effect(() => controller.setPlaceholder(placeholder))
   onMount(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'editable', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

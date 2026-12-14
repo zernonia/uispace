@@ -42,7 +42,11 @@ export class NativeSelect {
     effect(() => this.controller.setItems(this.options()))
     effect(() => this.controller.setValue(this.value()))
     effect(() => this.controller.setPlaceholder(this.placeholder()))
-    afterNextRender(() => this.controller.mount(host.querySelector<HTMLElement>('[data-slot="native-select"]')!))
+    afterNextRender(() => {
+      const el = host.querySelector<HTMLElement>('[data-slot="native-select"]')!
+      Reflect.set(el, Symbol.for('uispace'), { name: 'native-select', controller: this.controller })
+      this.controller.mount(el)
+    })
     inject(DestroyRef).onDestroy(() => {
       unsubscribe()
       this.controller.destroy()

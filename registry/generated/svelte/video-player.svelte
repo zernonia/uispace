@@ -34,6 +34,7 @@
   $effect(() => controller.setCaptionsLang(captionsLang))
   $effect(() => controller.setDuration(duration))
   onMount(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'video-player', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

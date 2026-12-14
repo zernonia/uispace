@@ -77,7 +77,11 @@ export class LogisticsNetwork {
     effect(() => this.controller.setLanes(this.lanes()))
     effect(() => this.controller.setFigures(this.figures()))
     effect(() => this.controller.setUnit(this.unit()))
-    afterNextRender(() => this.controller.mount(host.querySelector<HTMLElement>('[data-slot="logistics-network"]')!))
+    afterNextRender(() => {
+      const el = host.querySelector<HTMLElement>('[data-slot="logistics-network"]')!
+      Reflect.set(el, Symbol.for('uispace'), { name: 'logistics-network', controller: this.controller })
+      this.controller.mount(el)
+    })
     inject(DestroyRef).onDestroy(() => {
       unsubscribe()
       this.controller.destroy()

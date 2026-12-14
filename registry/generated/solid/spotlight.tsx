@@ -18,6 +18,7 @@ export function Spotlight(props: SpotlightProps) {
 
   createEffect(() => props.items, (value) => controller.setItems(value))
   onSettled(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'spotlight', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

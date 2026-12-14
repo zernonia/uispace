@@ -129,6 +129,7 @@ export class NavbarElement extends HTMLElement {
     update()
     this.replaceChildren(n0)
     this.#unsubscribe = controller.subscribe(update)
+    Reflect.set(root, Symbol.for('uispace'), { name: 'navbar', controller: controller })
     controller.mount(root)
   }
 

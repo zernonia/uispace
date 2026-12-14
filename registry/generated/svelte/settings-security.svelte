@@ -34,6 +34,7 @@
   $effect(() => controller.setIssuer(issuer))
   $effect(() => controller.setAccount(account))
   onMount(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'settings-security', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

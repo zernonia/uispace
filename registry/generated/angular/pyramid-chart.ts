@@ -78,7 +78,11 @@ export class PyramidChart {
     effect(() => this.controller.setLeft(this.left()))
     effect(() => this.controller.setRight(this.right()))
     effect(() => this.controller.setFormat(this.format()))
-    afterNextRender(() => this.controller.mount(host.querySelector<HTMLElement>('[data-slot="pyramid-chart"]')!))
+    afterNextRender(() => {
+      const el = host.querySelector<HTMLElement>('[data-slot="pyramid-chart"]')!
+      Reflect.set(el, Symbol.for('uispace'), { name: 'pyramid-chart', controller: this.controller })
+      this.controller.mount(el)
+    })
     inject(DestroyRef).onDestroy(() => {
       unsubscribe()
       this.controller.destroy()

@@ -22,6 +22,7 @@
   $effect(() => controller.setProfile(profile))
   $effect(() => controller.setHues(hues))
   onMount(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'settings-profile', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

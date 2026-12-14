@@ -21,6 +21,7 @@ export function Marquee(props: MarqueeProps) {
   createEffect(() => props.items, (value) => controller.setItems(value))
   createEffect(() => props.speed, (value) => controller.setSpeed(value))
   onSettled(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'marquee', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

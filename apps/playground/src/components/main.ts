@@ -46,6 +46,16 @@ gallery.innerHTML = list
   .map((n) => `<section class="card" id="${n}" data-component="${n}"${ANIMATED.includes(n.split('--')[0]) ? ' data-uispace' : ''}><h2>${n.replace(/-/g, ' ')}<small>${PRO.includes(n) ? 'uispace pro · ' : ANIMATED.includes(n.split('--')[0]) ? 'uispace · ' : ''}${n}.${ext}</small></h2><div class="demo"><div class="frame" data-us-plain></div></div></section>`)
   .join('')
 
+// ?agent: the agent bridge, for tests (created before anything renders, as it must be).
+if (params.has('agent')) {
+  const { createAgent, registerTools, agentTools } = await import('@uispace/core/agent')
+  const w = window as unknown as Record<string, unknown>
+  w.__allow = true
+  w.__asked = []
+  w.__agent = createAgent({ allow: (step) => { (w.__asked as unknown[]).push(step); return !step.confirm || w.__allow === true } })
+  w.__agentTools = agentTools
+  w.__registerTools = registerTools
+}
 const mount = await mounter(fw)
 const results = await Promise.all(
   list.map(async (name) => {

@@ -77,7 +77,11 @@ export class VideoCourse {
     effect(() => this.controller.setLessons(this.lessons()))
     effect(() => this.controller.setPoster(this.poster()))
     effect(() => this.controller.setSrc(this.src()))
-    afterNextRender(() => this.controller.mount(host.querySelector<HTMLElement>('[data-slot="video-course"]')!))
+    afterNextRender(() => {
+      const el = host.querySelector<HTMLElement>('[data-slot="video-course"]')!
+      Reflect.set(el, Symbol.for('uispace'), { name: 'video-course', controller: this.controller })
+      this.controller.mount(el)
+    })
     inject(DestroyRef).onDestroy(() => {
       unsubscribe()
       this.controller.destroy()

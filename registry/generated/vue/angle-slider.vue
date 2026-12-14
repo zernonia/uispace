@@ -18,7 +18,10 @@ const root = useTemplateRef<HTMLElement>('root')
 
 watch(() => props.value, (value) => controller.setValue(value))
 watch(() => props.step, (value) => controller.setStep(value))
-onMounted(() => controller.mount(root.value!))
+onMounted(() => {
+  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'angle-slider', controller: controller })
+  controller.mount(root.value!)
+})
 onBeforeUnmount(() => {
   unsubscribe()
   controller.destroy()

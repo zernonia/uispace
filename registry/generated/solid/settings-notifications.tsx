@@ -26,6 +26,7 @@ export function SettingsNotifications(props: SettingsNotificationsProps) {
   createEffect(() => props.channels, (value) => controller.setChannels(value))
   createEffect(() => props.value, (value) => controller.setValue(value))
   onSettled(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'settings-notifications', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

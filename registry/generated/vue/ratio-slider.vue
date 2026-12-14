@@ -27,7 +27,10 @@ watch(() => props.rightLabel, (value) => controller.setRightLabel(value))
 watch(() => props.step, (value) => controller.setStep(value))
 watch(() => props.disabled, (value) => controller.setDisabled(value))
 watch(() => props.sound, (value) => controller.setSound(value))
-onMounted(() => controller.mount(root.value!))
+onMounted(() => {
+  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'ratio-slider', controller: controller })
+  controller.mount(root.value!)
+})
 onBeforeUnmount(() => {
   unsubscribe()
   controller.destroy()

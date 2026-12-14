@@ -35,6 +35,7 @@ export function DevExplorer(props: DevExplorerProps) {
   createEffect(() => props.contents, (value) => controller.setContents(value))
   createEffect(() => props.open, (value) => controller.setOpen(value))
   onSettled(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'dev-explorer', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

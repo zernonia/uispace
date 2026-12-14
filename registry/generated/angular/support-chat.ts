@@ -65,7 +65,11 @@ export class SupportChat {
     effect(() => this.controller.setAgents(this.agents()))
     effect(() => this.controller.setQuick(this.quick()))
     effect(() => this.controller.setAnswers(this.answers()))
-    afterNextRender(() => this.controller.mount(host.querySelector<HTMLElement>('[data-slot="support-chat"]')!))
+    afterNextRender(() => {
+      const el = host.querySelector<HTMLElement>('[data-slot="support-chat"]')!
+      Reflect.set(el, Symbol.for('uispace'), { name: 'support-chat', controller: this.controller })
+      this.controller.mount(el)
+    })
     inject(DestroyRef).onDestroy(() => {
       unsubscribe()
       this.controller.destroy()

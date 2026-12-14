@@ -21,6 +21,7 @@ export function Lightbox(props: LightboxProps) {
   })
   useEffect(() => controller.setItems(props.items), [controller, props.items])
   useEffect(() => {
+    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'lightbox', controller: controller })
     controller.mount(root.current!, () => flushSync(() => {}))
     return () => controller.destroy()
   }, [controller])

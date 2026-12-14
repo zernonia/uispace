@@ -29,6 +29,7 @@ export function NotificationCenter(props: NotificationCenterProps) {
   useEffect(() => controller.setItems(props.items), [controller, props.items])
   useEffect(() => controller.setGroups(props.groups), [controller, props.groups])
   useEffect(() => {
+    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'notification-center', controller: controller })
     controller.mount(root.current!)
     return () => controller.destroy()
   }, [controller])

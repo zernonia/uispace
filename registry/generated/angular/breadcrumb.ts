@@ -44,7 +44,11 @@ export class Breadcrumb {
     const host: HTMLElement = inject(ElementRef).nativeElement
     effect(() => this.controller.setItems(this.items()))
     effect(() => this.controller.setMax(this.max()))
-    afterNextRender(() => this.controller.mount(host.querySelector<HTMLElement>('[data-slot="breadcrumb-nav"]')!))
+    afterNextRender(() => {
+      const el = host.querySelector<HTMLElement>('[data-slot="breadcrumb-nav"]')!
+      Reflect.set(el, Symbol.for('uispace'), { name: 'breadcrumb', controller: this.controller })
+      this.controller.mount(el)
+    })
     inject(DestroyRef).onDestroy(() => {
       unsubscribe()
       this.controller.destroy()

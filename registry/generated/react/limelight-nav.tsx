@@ -22,6 +22,7 @@ export function LimelightNav(props: LimelightNavProps) {
   useEffect(() => controller.setItems(props.items), [controller, props.items])
   useEffect(() => controller.setValue(props.value), [controller, props.value])
   useEffect(() => {
+    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'limelight-nav', controller: controller })
     controller.mount(root.current!)
     return () => controller.destroy()
   }, [controller])

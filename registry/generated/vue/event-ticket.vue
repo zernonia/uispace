@@ -28,7 +28,10 @@ watch(() => props.seat, (value) => controller.setSeat(value))
 watch(() => props.holder, (value) => controller.setHolder(value))
 watch(() => props.code, (value) => controller.setCode(value))
 watch(() => props.hue, (value) => controller.setHue(value))
-onMounted(() => controller.mount(root.value!))
+onMounted(() => {
+  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'event-ticket', controller: controller })
+  controller.mount(root.value!)
+})
 onBeforeUnmount(() => {
   unsubscribe()
   controller.destroy()

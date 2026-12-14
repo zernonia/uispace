@@ -120,6 +120,7 @@ export class CodeBlockElement extends HTMLElement {
     update()
     this.replaceChildren(n0)
     this.#unsubscribe = controller.subscribe(update)
+    Reflect.set(root, Symbol.for('uispace'), { name: 'code-block', controller: controller })
     controller.mount(root)
   }
 

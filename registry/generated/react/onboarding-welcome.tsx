@@ -24,6 +24,7 @@ export function OnboardingWelcome(props: OnboardingWelcomeProps) {
   useEffect(() => controller.setRoles(props.roles), [controller, props.roles])
   useEffect(() => controller.setInterests(props.interests), [controller, props.interests])
   useEffect(() => {
+    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'onboarding-welcome', controller: controller })
     controller.mount(root.current!)
     return () => controller.destroy()
   }, [controller])

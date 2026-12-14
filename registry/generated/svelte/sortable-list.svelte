@@ -19,6 +19,7 @@
 
   $effect(() => controller.setItems(items))
   onMount(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'sortable-list', controller: controller })
     controller.mount(root, () => flushSync())
     return () => {
       unsubscribe()

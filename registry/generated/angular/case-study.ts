@@ -72,7 +72,11 @@ export class CaseStudy {
     effect(() => this.controller.setMetrics(this.metrics()))
     effect(() => this.controller.setHue(this.hue()))
     effect(() => this.controller.setLink(this.link()))
-    afterNextRender(() => this.controller.mount(host.querySelector<HTMLElement>('[data-slot="case-study"]')!))
+    afterNextRender(() => {
+      const el = host.querySelector<HTMLElement>('[data-slot="case-study"]')!
+      Reflect.set(el, Symbol.for('uispace'), { name: 'case-study', controller: this.controller })
+      this.controller.mount(el)
+    })
     inject(DestroyRef).onDestroy(() => {
       unsubscribe()
       this.controller.destroy()

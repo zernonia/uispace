@@ -61,7 +61,11 @@ export class PhotoGrid {
     effect(() => this.controller.setCoverAlt(this.coverAlt()))
     effect(() => this.controller.setPhotos(this.photos()))
     effect(() => this.controller.setStory(this.story()))
-    afterNextRender(() => this.controller.mount(host.querySelector<HTMLElement>('[data-slot="photo-grid"]')!))
+    afterNextRender(() => {
+      const el = host.querySelector<HTMLElement>('[data-slot="photo-grid"]')!
+      Reflect.set(el, Symbol.for('uispace'), { name: 'photo-grid', controller: this.controller })
+      this.controller.mount(el)
+    })
     inject(DestroyRef).onDestroy(() => {
       unsubscribe()
       this.controller.destroy()

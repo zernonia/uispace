@@ -23,6 +23,7 @@
   $effect(() => controller.setStreaming(streaming))
   $effect(() => controller.setDuration(duration))
   onMount(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'reasoning', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

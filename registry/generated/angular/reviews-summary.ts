@@ -73,7 +73,11 @@ export class ReviewsSummary {
     const host: HTMLElement = inject(ElementRef).nativeElement
     effect(() => this.controller.setHeading(this.heading()))
     effect(() => this.controller.setReviews(this.reviews()))
-    afterNextRender(() => this.controller.mount(host.querySelector<HTMLElement>('[data-slot="reviews-summary"]')!))
+    afterNextRender(() => {
+      const el = host.querySelector<HTMLElement>('[data-slot="reviews-summary"]')!
+      Reflect.set(el, Symbol.for('uispace'), { name: 'reviews-summary', controller: this.controller })
+      this.controller.mount(el)
+    })
     inject(DestroyRef).onDestroy(() => {
       unsubscribe()
       this.controller.destroy()

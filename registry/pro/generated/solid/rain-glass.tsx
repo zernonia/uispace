@@ -23,6 +23,7 @@ export function RainGlass(props: RainGlassProps) {
   createEffect(() => props.colors, (value) => controller.setColors(value))
   createEffect(() => props.speed, (value) => controller.setSpeed(value))
   onSettled(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'rain-glass', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

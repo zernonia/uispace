@@ -30,6 +30,7 @@ export function ScatterChart(props: ScatterChartProps) {
   createEffect(() => props.yLabel, (value) => controller.setYLabel(value))
   createEffect(() => props.format, (value) => controller.setFormat(value))
   onSettled(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'scatter-chart', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

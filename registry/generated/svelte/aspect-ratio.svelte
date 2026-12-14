@@ -18,6 +18,7 @@
 
   $effect(() => controller.setRatio(ratio))
   onMount(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'aspect-ratio', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

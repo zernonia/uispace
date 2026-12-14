@@ -52,7 +52,11 @@ export class BarList {
     effect(() => this.controller.setLimit(this.limit()))
     effect(() => this.controller.setValueLabel(this.valueLabel()))
     effect(() => this.controller.setFormat(this.format()))
-    afterNextRender(() => this.controller.mount(host.querySelector<HTMLElement>('[data-slot="bar-list"]')!))
+    afterNextRender(() => {
+      const el = host.querySelector<HTMLElement>('[data-slot="bar-list"]')!
+      Reflect.set(el, Symbol.for('uispace'), { name: 'bar-list', controller: this.controller })
+      this.controller.mount(el)
+    })
     inject(DestroyRef).onDestroy(() => {
       unsubscribe()
       this.controller.destroy()

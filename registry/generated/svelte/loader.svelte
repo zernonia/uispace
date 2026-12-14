@@ -26,6 +26,7 @@
   $effect(() => controller.setText(text))
   $effect(() => controller.setSize(size))
   onMount(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'loader', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

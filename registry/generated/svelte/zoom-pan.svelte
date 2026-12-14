@@ -35,6 +35,7 @@
   $effect(() => controller.setControls(controls))
   $effect(() => controller.setFree(free))
   onMount(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'zoom-pan', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

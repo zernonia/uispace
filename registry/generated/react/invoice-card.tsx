@@ -40,6 +40,7 @@ export function InvoiceCard(props: InvoiceCardProps) {
   useEffect(() => controller.setCurrency(props.currency), [controller, props.currency])
   useEffect(() => controller.setLink(props.link), [controller, props.link])
   useEffect(() => {
+    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'invoice-card', controller: controller })
     controller.mount(root.current!)
     return () => controller.destroy()
   }, [controller])

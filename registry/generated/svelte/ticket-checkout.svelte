@@ -42,6 +42,7 @@
   $effect(() => controller.setCurrency(currency))
   $effect(() => controller.setSeat(seat))
   onMount(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'ticket-checkout', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

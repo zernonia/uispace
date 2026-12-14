@@ -18,7 +18,10 @@ const root = useTemplateRef<HTMLElement>('root')
 
 watch(() => props.roles, (value) => controller.setRoles(value))
 watch(() => props.domain, (value) => controller.setDomain(value))
-onMounted(() => controller.mount(root.value!))
+onMounted(() => {
+  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'invite-form', controller: controller, agent: {'actions':{'add':'Add an email address (or several, separated by commas) to the invitations.','remove':'Take an email address off the list.','setRoleTo':'The role the invited people get, by its name.','send':'Send the invitations.'}} })
+  controller.mount(root.value!)
+})
 onBeforeUnmount(() => {
   unsubscribe()
   controller.destroy()

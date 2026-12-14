@@ -15,6 +15,7 @@ export function Toaster(props: ToasterProps) {
 
   useEffect(() => controller.setStore(props.store), [controller, props.store])
   useEffect(() => {
+    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'toaster', controller: controller })
     controller.mount(root.current!)
     return () => controller.destroy()
   }, [controller])

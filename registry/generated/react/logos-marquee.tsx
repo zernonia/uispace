@@ -19,6 +19,7 @@ export function LogosMarquee(props: LogosMarqueeProps) {
   useEffect(() => controller.setLogos(props.logos), [controller, props.logos])
   useEffect(() => controller.setDuration(props.duration), [controller, props.duration])
   useEffect(() => {
+    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'logos-marquee', controller: controller })
     controller.mount(root.current!)
     return () => controller.destroy()
   }, [controller])

@@ -67,6 +67,7 @@ export class TextRevealElement extends HTMLElement {
     update()
     this.replaceChildren(n0)
     this.#unsubscribe = controller.subscribe(update)
+    Reflect.set(root, Symbol.for('uispace'), { name: 'text-reveal', controller: controller })
     controller.mount(root)
   }
 

@@ -26,6 +26,7 @@
   $effect(() => controller.setSubtitle(subtitle))
   $effect(() => controller.setCards(cards))
   onMount(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'bento-product', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

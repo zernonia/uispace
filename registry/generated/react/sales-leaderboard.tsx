@@ -33,6 +33,7 @@ export function SalesLeaderboard(props: SalesLeaderboardProps) {
   useEffect(() => controller.setPeriod(props.period), [controller, props.period])
   useEffect(() => controller.setCurrency(props.currency), [controller, props.currency])
   useEffect(() => {
+    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'sales-leaderboard', controller: controller })
     controller.mount(root.current!)
     return () => controller.destroy()
   }, [controller])

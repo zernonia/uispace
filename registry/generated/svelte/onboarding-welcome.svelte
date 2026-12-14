@@ -25,6 +25,7 @@
   $effect(() => controller.setRoles(roles))
   $effect(() => controller.setInterests(interests))
   onMount(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'onboarding-welcome', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

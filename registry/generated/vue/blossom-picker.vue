@@ -26,7 +26,10 @@ watch(() => props.pastels, (value) => controller.setPastels(value))
 watch(() => props.selected, (value) => controller.setSelected(value))
 watch(() => props.shade, (value) => controller.setShade(value))
 watch(() => props.closed, (value) => controller.setClosed(value))
-onMounted(() => controller.mount(root.value!))
+onMounted(() => {
+  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'blossom-picker', controller: controller })
+  controller.mount(root.value!)
+})
 onBeforeUnmount(() => {
   unsubscribe()
   controller.destroy()

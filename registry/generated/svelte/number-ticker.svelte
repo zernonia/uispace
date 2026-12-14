@@ -20,6 +20,7 @@
   $effect(() => controller.setValue(value))
   $effect(() => controller.setFormat(format))
   onMount(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'number-ticker', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

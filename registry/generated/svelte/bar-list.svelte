@@ -26,6 +26,7 @@
   $effect(() => controller.setValueLabel(valueLabel))
   $effect(() => controller.setFormat(format))
   onMount(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'bar-list', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

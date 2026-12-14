@@ -30,6 +30,7 @@ export function StoreLocator(props: StoreLocatorProps) {
   useEffect(() => controller.setQuery(props.query), [controller, props.query])
   useEffect(() => controller.setSelected(props.selected), [controller, props.selected])
   useEffect(() => {
+    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'store-locator', controller: controller })
     controller.mount(root.current!)
     return () => controller.destroy()
   }, [controller])

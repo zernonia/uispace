@@ -39,6 +39,7 @@ export function StatCard(props: StatCardProps) {
   createEffect(() => props.better, (value) => controller.setBetter(value))
   createEffect(() => props.period, (value) => controller.setPeriod(value))
   onSettled(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'stat-card', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

@@ -39,7 +39,10 @@ watch(() => props.image, (value) => controller.setImage(value))
 watch(() => props.reactions, (value) => controller.setReactions(value))
 watch(() => props.comments, (value) => controller.setComments(value))
 watch(() => props.link, (value) => controller.setLink(value))
-onMounted(() => controller.mount(root.value!))
+onMounted(() => {
+  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'social-post', controller: controller })
+  controller.mount(root.value!)
+})
 onBeforeUnmount(() => {
   unsubscribe()
   controller.destroy()

@@ -24,6 +24,7 @@ export function NativeSelect(props: NativeSelectProps) {
   useEffect(() => controller.setValue(props.value), [controller, props.value])
   useEffect(() => controller.setPlaceholder(props.placeholder), [controller, props.placeholder])
   useEffect(() => {
+    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'native-select', controller: controller })
     controller.mount(root.current!)
     return () => controller.destroy()
   }, [controller])

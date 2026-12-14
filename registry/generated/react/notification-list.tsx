@@ -23,6 +23,7 @@ export function NotificationList(props: NotificationListProps) {
   useEffect(() => controller.setItems(props.items), [controller, props.items])
   useEffect(() => controller.setHeading(props.heading), [controller, props.heading])
   useEffect(() => {
+    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'notification-list', controller: controller, agent: {'actions':{'open':'Open a notification by its id, which marks it read.','readAll':'Mark every notification read.','dismiss':'Dismiss a notification by its id.'}} })
     controller.mount(root.current!)
     return () => controller.destroy()
   }, [controller])

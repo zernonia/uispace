@@ -86,7 +86,11 @@ export class InvoiceCard {
     effect(() => this.controller.setTax(this.tax()))
     effect(() => this.controller.setCurrency(this.currency()))
     effect(() => this.controller.setLink(this.link()))
-    afterNextRender(() => this.controller.mount(host.querySelector<HTMLElement>('[data-slot="invoice-card"]')!))
+    afterNextRender(() => {
+      const el = host.querySelector<HTMLElement>('[data-slot="invoice-card"]')!
+      Reflect.set(el, Symbol.for('uispace'), { name: 'invoice-card', controller: this.controller })
+      this.controller.mount(el)
+    })
     inject(DestroyRef).onDestroy(() => {
       unsubscribe()
       this.controller.destroy()

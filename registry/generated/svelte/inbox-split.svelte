@@ -21,6 +21,7 @@
 
   $effect(() => controller.setMails(mails))
   onMount(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'inbox-split', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

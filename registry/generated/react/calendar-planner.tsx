@@ -32,6 +32,7 @@ export function CalendarPlanner(props: CalendarPlannerProps) {
   useEffect(() => controller.setFrom(props.from), [controller, props.from])
   useEffect(() => controller.setTo(props.to), [controller, props.to])
   useEffect(() => {
+    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'calendar-planner', controller: controller })
     controller.mount(root.current!)
     return () => controller.destroy()
   }, [controller])

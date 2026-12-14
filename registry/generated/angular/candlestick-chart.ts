@@ -61,7 +61,11 @@ export class CandlestickChart {
     const host: HTMLElement = inject(ElementRef).nativeElement
     effect(() => this.controller.setData(this.data()))
     effect(() => this.controller.setFormat(this.format()))
-    afterNextRender(() => this.controller.mount(host.querySelector<HTMLElement>('[data-slot="candlestick-chart"]')!))
+    afterNextRender(() => {
+      const el = host.querySelector<HTMLElement>('[data-slot="candlestick-chart"]')!
+      Reflect.set(el, Symbol.for('uispace'), { name: 'candlestick-chart', controller: this.controller })
+      this.controller.mount(el)
+    })
     inject(DestroyRef).onDestroy(() => {
       unsubscribe()
       this.controller.destroy()

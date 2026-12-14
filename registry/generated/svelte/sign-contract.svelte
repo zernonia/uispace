@@ -34,6 +34,7 @@
   $effect(() => controller.setTerms(terms))
   $effect(() => controller.setSigner(signer))
   onMount(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'sign-contract', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

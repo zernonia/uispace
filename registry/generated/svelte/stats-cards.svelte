@@ -20,6 +20,7 @@
   $effect(() => controller.setHeading(heading))
   $effect(() => controller.setItems(items))
   onMount(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'stats-cards', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

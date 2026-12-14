@@ -20,6 +20,7 @@ export function Confetti(props: ConfettiProps) {
 
   createEffect(() => props.colors, (value) => controller.setColors(value))
   onSettled(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'confetti', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

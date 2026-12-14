@@ -21,6 +21,7 @@ export function Announcement(props: AnnouncementProps) {
 
   createEffect(() => props.href, (value) => controller.setHref(value))
   onSettled(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'announcement', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

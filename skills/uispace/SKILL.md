@@ -1,6 +1,6 @@
 ---
 name: uispace
-description: Find, add and restyle uispace components (motion-first UI, blocks, charts, maps and page templates) in a React, Vue, Svelte, Solid, Angular or Web Components project. Use when the user asks for a UI piece uispace has, names uispace, or wants motion-rich components without writing them from scratch.
+description: Find, add and restyle uispace components (motion-first UI, blocks, charts, maps and page templates) in a React, Vue, Svelte, Solid, Angular or Web Components project, and make the result operable by AI agents. Use when the user asks for a UI piece uispace has, names uispace, wants motion-rich components without writing them from scratch, or wants an interface an agent can use (agent-ready, WebMCP).
 ---
 
 # uispace
@@ -28,7 +28,9 @@ Pick the first of these that is available:
 1. **The uispace MCP server** (tools `search_components`, `get_component`, `get_setup`). If it is
    connected, use it: search by what the user wants ("pricing", "carousel", "map"), then get the
    component for the project's framework. It returns the files, packages and usage.
-2. **The index**: fetch `https://uispace.dev/llms.txt`. Every component is
+2. **The installed docs**: `node_modules/@uispace/<package>/docs/` has the docs for the
+   installed version (`llms.txt` is the index, `components.md` every component). Else
+   fetch `https://uispace.dev/llms.txt`. Every component is
    listed with a one-line description and a link to its page as Markdown
    (`/c/<slug>/index.md`), which has props, events, slots, keyboard map and usage.
 3. **The JSON registry**: `https://uispace.dev/r/index.json` lists every item;
@@ -86,9 +88,19 @@ House style, when you extend or build around uispace:
 - Flat colours, no gradients.
 - Motion through the spring tokens, which drop to zero under `prefers-reduced-motion`.
 
+More tokens, the state attributes and the house style: [references/restyle.md](references/restyle.md).
+
 Need keys, sizes, scroll, a spring, storage or dark mode around a component? Use uispace's utilities instead of writing listeners: `useMagicKeys`, `useHotkey`, `useElementSize`, `useScroll`, `useSpring`, `useLocalStorage`, `useDark` and more from `@uispace/react` / `vue` / `svelte` / `solid` (`injectX` from `@uispace/angular`, `createX` from `@uispace/core/utils`). List: https://uispace.dev/utilities/
 
-## 5. Check it
+## 5. Make it agent-ready (when asked, or when the app has an assistant)
+
+uispace components can be read and operated by an AI agent through one bridge, `createAgent`
+from `@uispace/<framework>/agent`, which also covers UI SDK's primitives and registers with
+WebMCP. Name every component and control, mark what needs a person with
+`data-agent-confirm`, and prove it with a test. The checklist, the imports and the test:
+[references/agent-ready.md](references/agent-ready.md).
+
+## 6. Check it
 
 - It renders in both light and dark.
 - It works with the keyboard as the page's keyboard map says, and keeps visible focus.

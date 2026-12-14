@@ -26,6 +26,7 @@ export function CheckoutSummary(props: CheckoutSummaryProps) {
   useEffect(() => controller.setCurrency(props.currency), [controller, props.currency])
   useEffect(() => controller.setTax(props.tax), [controller, props.tax])
   useEffect(() => {
+    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'checkout-summary', controller: controller })
     controller.mount(root.current!)
     return () => controller.destroy()
   }, [controller])

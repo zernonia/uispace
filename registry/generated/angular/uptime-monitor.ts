@@ -75,7 +75,11 @@ export class UptimeMonitor {
     effect(() => this.controller.setSubheading(this.subheading()))
     effect(() => this.controller.setRegions(this.regions()))
     effect(() => this.controller.setSelected(this.selected()))
-    afterNextRender(() => this.controller.mount(host.querySelector<HTMLElement>('[data-slot="uptime-monitor"]')!))
+    afterNextRender(() => {
+      const el = host.querySelector<HTMLElement>('[data-slot="uptime-monitor"]')!
+      Reflect.set(el, Symbol.for('uispace'), { name: 'uptime-monitor', controller: this.controller })
+      this.controller.mount(el)
+    })
     inject(DestroyRef).onDestroy(() => {
       unsubscribe()
       this.controller.destroy()

@@ -16,6 +16,7 @@ export function Globe(props: GlobeProps) {
   useEffect(() => controller.setColor(props.color), [controller, props.color])
   useEffect(() => controller.setSpeed(props.speed), [controller, props.speed])
   useEffect(() => {
+    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'globe', controller: controller })
     controller.mount(root.current!)
     return () => controller.destroy()
   }, [controller])

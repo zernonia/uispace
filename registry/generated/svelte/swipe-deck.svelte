@@ -23,6 +23,7 @@
 
   $effect(() => controller.setItems(items))
   onMount(() => {
+    Reflect.set(stack, Symbol.for('uispace'), { name: 'swipe-deck', controller: controller })
     controller.mount(stack)
     return () => {
       unsubscribe()

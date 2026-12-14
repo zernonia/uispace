@@ -21,6 +21,7 @@ export function ProgressRing(props: ProgressRingProps) {
   createEffect(() => props.value, (value) => controller.setValue(value))
   createEffect(() => props.max, (value) => controller.setMax(value))
   onSettled(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'progress-ring', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

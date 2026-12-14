@@ -20,6 +20,7 @@ export function Badge(props: BadgeProps) {
 
   createEffect(() => props.variant, (value) => controller.setVariant(value))
   onSettled(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'badge', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

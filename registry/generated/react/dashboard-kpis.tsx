@@ -18,6 +18,7 @@ export function DashboardKpis(props: DashboardKpisProps) {
   useEffect(() => controller.setHeading(props.heading), [controller, props.heading])
   useEffect(() => controller.setItems(props.items), [controller, props.items])
   useEffect(() => {
+    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'dashboard-kpis', controller: controller })
     controller.mount(root.current!)
     return () => controller.destroy()
   }, [controller])

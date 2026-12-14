@@ -34,6 +34,7 @@ export function PricingSlider(props: PricingSliderProps) {
   useEffect(() => controller.setCta(props.cta), [controller, props.cta])
   useEffect(() => controller.setFeatures(props.features), [controller, props.features])
   useEffect(() => {
+    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'pricing-slider', controller: controller })
     controller.mount(root.current!)
     return () => controller.destroy()
   }, [controller])

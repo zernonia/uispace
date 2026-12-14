@@ -17,6 +17,7 @@
 
   $effect(() => controller.setStore(store))
   onMount(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'toaster', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

@@ -17,6 +17,7 @@ export function Breadcrumb(props: BreadcrumbProps) {
   useEffect(() => controller.setItems(props.items), [controller, props.items])
   useEffect(() => controller.setMax(props.max), [controller, props.max])
   useEffect(() => {
+    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'breadcrumb', controller: controller })
     controller.mount(root.current!)
     return () => controller.destroy()
   }, [controller])

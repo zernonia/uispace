@@ -188,6 +188,7 @@ export class GlobeMapElement extends HTMLElement {
     update()
     this.replaceChildren(n0)
     this.#unsubscribe = controller.subscribe(update)
+    Reflect.set(root, Symbol.for('uispace'), { name: 'globe-map', controller: controller })
     controller.mount(root)
   }
 

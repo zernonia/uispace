@@ -58,7 +58,11 @@ export class RatioSlider {
     effect(() => this.controller.setStep(this.step()))
     effect(() => this.controller.setDisabled(this.disabled()))
     effect(() => this.controller.setSound(this.sound()))
-    afterNextRender(() => this.controller.mount(host.querySelector<HTMLElement>('[data-slot="ratio-slider"]')!))
+    afterNextRender(() => {
+      const el = host.querySelector<HTMLElement>('[data-slot="ratio-slider"]')!
+      Reflect.set(el, Symbol.for('uispace'), { name: 'ratio-slider', controller: this.controller })
+      this.controller.mount(el)
+    })
     inject(DestroyRef).onDestroy(() => {
       unsubscribe()
       this.controller.destroy()

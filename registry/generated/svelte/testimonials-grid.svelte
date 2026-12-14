@@ -26,6 +26,7 @@
   $effect(() => controller.setItems(items))
   $effect(() => controller.setLimit(limit))
   onMount(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'testimonials-grid', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

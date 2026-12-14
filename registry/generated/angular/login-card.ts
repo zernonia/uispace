@@ -77,7 +77,11 @@ export class LoginCard {
     effect(() => this.controller.setProviders(this.providers()))
     effect(() => this.controller.setError(this.error()))
     effect(() => this.controller.setLoading(this.loading()))
-    afterNextRender(() => this.controller.mount(host.querySelector<HTMLElement>('[data-slot="login-card"]')!))
+    afterNextRender(() => {
+      const el = host.querySelector<HTMLElement>('[data-slot="login-card"]')!
+      Reflect.set(el, Symbol.for('uispace'), { name: 'login-card', controller: this.controller })
+      this.controller.mount(el)
+    })
     inject(DestroyRef).onDestroy(() => {
       unsubscribe()
       this.controller.destroy()

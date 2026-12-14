@@ -74,7 +74,11 @@ export class StoreLocator {
     effect(() => this.controller.setStores(this.stores()))
     effect(() => this.controller.setQuery(this.query()))
     effect(() => this.controller.setSelected(this.selected()))
-    afterNextRender(() => this.controller.mount(host.querySelector<HTMLElement>('[data-slot="store-locator"]')!))
+    afterNextRender(() => {
+      const el = host.querySelector<HTMLElement>('[data-slot="store-locator"]')!
+      Reflect.set(el, Symbol.for('uispace'), { name: 'store-locator', controller: this.controller })
+      this.controller.mount(el)
+    })
     inject(DestroyRef).onDestroy(() => {
       unsubscribe()
       this.controller.destroy()

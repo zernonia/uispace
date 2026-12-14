@@ -24,6 +24,7 @@ export function Sheet(props: SheetProps) {
   createEffect(() => props.snaps, (value) => controller.setSnaps(value))
   createEffect(() => props.snap, (value) => controller.setSnap(value))
   onSettled(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'sheet', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

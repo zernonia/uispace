@@ -58,7 +58,11 @@ export class WeatherBoard {
     effect(() => this.controller.setCities(this.cities()))
     effect(() => this.controller.setUnit(this.unit()))
     effect(() => this.controller.setCity(this.city()))
-    afterNextRender(() => this.controller.mount(host.querySelector<HTMLElement>('[data-slot="weather-board"]')!))
+    afterNextRender(() => {
+      const el = host.querySelector<HTMLElement>('[data-slot="weather-board"]')!
+      Reflect.set(el, Symbol.for('uispace'), { name: 'weather-board', controller: this.controller })
+      this.controller.mount(el)
+    })
     inject(DestroyRef).onDestroy(() => {
       unsubscribe()
       this.controller.destroy()

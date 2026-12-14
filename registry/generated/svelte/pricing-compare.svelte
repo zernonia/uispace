@@ -23,6 +23,7 @@
   $effect(() => controller.setPlans(plans))
   $effect(() => controller.setRows(rows))
   onMount(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'pricing-compare', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

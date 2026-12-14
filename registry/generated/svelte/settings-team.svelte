@@ -36,6 +36,7 @@
   $effect(() => controller.setSeats(seats))
   $effect(() => controller.setDomain(domain))
   onMount(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'settings-team', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

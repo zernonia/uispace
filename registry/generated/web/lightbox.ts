@@ -120,6 +120,7 @@ export class LightboxElement extends HTMLElement {
     update()
     this.replaceChildren(n0)
     this.#unsubscribe = controller.subscribe(update)
+    Reflect.set(root, Symbol.for('uispace'), { name: 'lightbox', controller: controller })
     controller.mount(root, () => {})
   }
 

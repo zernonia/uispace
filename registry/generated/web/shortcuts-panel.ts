@@ -112,6 +112,7 @@ export class ShortcutsPanelElement extends HTMLElement {
     update()
     this.replaceChildren(n0)
     this.#unsubscribe = controller.subscribe(update)
+    Reflect.set(root, Symbol.for('uispace'), { name: 'shortcuts-panel', controller: controller })
     controller.mount(root)
   }
 

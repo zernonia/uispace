@@ -27,7 +27,10 @@ watch(() => props.subtitle, (value) => controller.setSubtitle(value))
 watch(() => props.providers, (value) => controller.setProviders(value))
 watch(() => props.error, (value) => controller.setError(value))
 watch(() => props.loading, (value) => controller.setLoading(value))
-onMounted(() => controller.mount(root.value!))
+onMounted(() => {
+  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'login-card', controller: controller })
+  controller.mount(root.value!)
+})
 onBeforeUnmount(() => {
   unsubscribe()
   controller.destroy()

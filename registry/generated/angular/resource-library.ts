@@ -63,7 +63,11 @@ export class ResourceLibrary {
     effect(() => this.controller.setHeading(this.heading()))
     effect(() => this.controller.setSubheading(this.subheading()))
     effect(() => this.controller.setResources(this.resources()))
-    afterNextRender(() => this.controller.mount(host.querySelector<HTMLElement>('[data-slot="resource-library"]')!))
+    afterNextRender(() => {
+      const el = host.querySelector<HTMLElement>('[data-slot="resource-library"]')!
+      Reflect.set(el, Symbol.for('uispace'), { name: 'resource-library', controller: this.controller })
+      this.controller.mount(el)
+    })
     inject(DestroyRef).onDestroy(() => {
       unsubscribe()
       this.controller.destroy()

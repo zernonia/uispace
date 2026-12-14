@@ -29,6 +29,7 @@ export function ProductGrid(props: ProductGridProps) {
   createEffect(() => props.items, (value) => controller.setItems(value))
   createEffect(() => props.currency, (value) => controller.setCurrency(value))
   onSettled(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'product-grid', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

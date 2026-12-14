@@ -49,7 +49,11 @@ export class PasswordStrength {
     const host: HTMLElement = inject(ElementRef).nativeElement
     effect(() => this.controller.setLabel(this.label()))
     effect(() => this.controller.setMinLength(this.minLength()))
-    afterNextRender(() => this.controller.mount(host.querySelector<HTMLElement>('[data-slot="password-strength"]')!))
+    afterNextRender(() => {
+      const el = host.querySelector<HTMLElement>('[data-slot="password-strength"]')!
+      Reflect.set(el, Symbol.for('uispace'), { name: 'password-strength', controller: this.controller })
+      this.controller.mount(el)
+    })
     inject(DestroyRef).onDestroy(() => {
       unsubscribe()
       this.controller.destroy()

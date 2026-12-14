@@ -20,7 +20,10 @@ watch(() => props.data, (value) => controller.setData(value))
 watch(() => props.limit, (value) => controller.setLimit(value))
 watch(() => props.valueLabel, (value) => controller.setValueLabel(value))
 watch(() => props.format, (value) => controller.setFormat(value))
-onMounted(() => controller.mount(root.value!))
+onMounted(() => {
+  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'bar-list', controller: controller })
+  controller.mount(root.value!)
+})
 onBeforeUnmount(() => {
   unsubscribe()
   controller.destroy()

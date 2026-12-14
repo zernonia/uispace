@@ -25,7 +25,10 @@ watch(() => props.subheading, (value) => controller.setSubheading(value))
 watch(() => props.days, (value) => controller.setDays(value))
 watch(() => props.languages, (value) => controller.setLanguages(value))
 watch(() => props.unit, (value) => controller.setUnit(value))
-onMounted(() => controller.mount(root.value!))
+onMounted(() => {
+  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'dashboard-contributions', controller: controller })
+  controller.mount(root.value!)
+})
 onBeforeUnmount(() => {
   unsubscribe()
   controller.destroy()

@@ -81,7 +81,11 @@ export class RouteMap {
     effect(() => this.controller.setSelected(this.selected()))
     effect(() => this.controller.setMapStyle(this.mapStyle()))
     effect(() => this.controller.setPlayback(this.playback()))
-    afterNextRender(() => this.controller.mount(host.querySelector<HTMLElement>('[data-slot="route-map"]')!))
+    afterNextRender(() => {
+      const el = host.querySelector<HTMLElement>('[data-slot="route-map"]')!
+      Reflect.set(el, Symbol.for('uispace'), { name: 'route-map', controller: this.controller })
+      this.controller.mount(el)
+    })
     inject(DestroyRef).onDestroy(() => {
       unsubscribe()
       this.controller.destroy()

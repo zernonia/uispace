@@ -20,6 +20,7 @@ export function Coverflow(props: CoverflowProps) {
 
   createEffect(() => props.items, (value) => controller.setItems(value))
   onSettled(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'coverflow', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

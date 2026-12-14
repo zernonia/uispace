@@ -35,6 +35,7 @@ export function PhotoCropper(props: PhotoCropperProps) {
   createEffect(() => props.shape, (value) => controller.setShape(value))
   createEffect(() => props.maxZoom, (value) => controller.setMaxZoom(value))
   onSettled(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'photo-cropper', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

@@ -31,6 +31,7 @@
   $effect(() => controller.setDeals(deals))
   $effect(() => controller.setCurrency(currency))
   onMount(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'deals-pipeline', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

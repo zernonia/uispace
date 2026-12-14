@@ -20,6 +20,7 @@ export function Lightbox(props: LightboxProps) {
 
   createEffect(() => props.items, (value) => controller.setItems(value))
   onSettled(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'lightbox', controller: controller })
     controller.mount(root, () => flush())
     return () => {
       unsubscribe()

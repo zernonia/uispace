@@ -31,6 +31,7 @@
   $effect(() => controller.setPopular(popular))
   $effect(() => controller.setButton(button))
   onMount(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'hero-search', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

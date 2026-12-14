@@ -20,7 +20,10 @@ const root = useTemplateRef<HTMLElement>('root')
 watch(() => props.show, (value) => controller.setShow(value))
 watch(() => props.heading, (value) => controller.setHeading(value))
 watch(() => props.episodes, (value) => controller.setEpisodes(value))
-onMounted(() => controller.mount(root.value!))
+onMounted(() => {
+  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'podcast-episodes', controller: controller })
+  controller.mount(root.value!)
+})
 onBeforeUnmount(() => {
   unsubscribe()
   controller.destroy()

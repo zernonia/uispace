@@ -17,6 +17,7 @@ export function Steps(props: StepsProps) {
   useEffect(() => controller.setItems(props.items), [controller, props.items])
   useEffect(() => controller.setCurrent(props.current), [controller, props.current])
   useEffect(() => {
+    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'steps', controller: controller })
     controller.mount(root.current!)
     return () => controller.destroy()
   }, [controller])

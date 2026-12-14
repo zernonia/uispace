@@ -23,6 +23,7 @@
   $effect(() => controller.setLogos(logos))
   $effect(() => controller.setVisible(visible))
   onMount(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'logos-cycle', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

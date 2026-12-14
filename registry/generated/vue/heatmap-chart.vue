@@ -20,7 +20,10 @@ watch(() => props.data, (value) => controller.setData(value))
 watch(() => props.unit, (value) => controller.setUnit(value))
 watch(() => props.levels, (value) => controller.setLevels(value))
 watch(() => props.format, (value) => controller.setFormat(value))
-onMounted(() => controller.mount(root.value!))
+onMounted(() => {
+  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'heatmap-chart', controller: controller })
+  controller.mount(root.value!)
+})
 onBeforeUnmount(() => {
   unsubscribe()
   controller.destroy()

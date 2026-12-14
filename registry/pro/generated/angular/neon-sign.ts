@@ -38,7 +38,11 @@ export class NeonSign {
     effect(() => this.controller.setColors(this.colors()))
     effect(() => this.controller.setSpeed(this.speed()))
     effect(() => this.controller.setText(this.text()))
-    afterNextRender(() => this.controller.mount(host.querySelector<HTMLElement>('[data-slot="neon-sign"]')!))
+    afterNextRender(() => {
+      const el = host.querySelector<HTMLElement>('[data-slot="neon-sign"]')!
+      Reflect.set(el, Symbol.for('uispace'), { name: 'neon-sign', controller: this.controller })
+      this.controller.mount(el)
+    })
     inject(DestroyRef).onDestroy(() => {
       unsubscribe()
       this.controller.destroy()

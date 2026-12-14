@@ -25,6 +25,7 @@ export function SitePreview(props: SitePreviewProps) {
   useEffect(() => controller.setSubheading(props.subheading), [controller, props.subheading])
   useEffect(() => controller.setPages(props.pages), [controller, props.pages])
   useEffect(() => {
+    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'site-preview', controller: controller })
     controller.mount(root.current!)
     return () => controller.destroy()
   }, [controller])

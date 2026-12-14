@@ -33,6 +33,7 @@ export function DashboardDeploys(props: DashboardDeploysProps) {
   useEffect(() => controller.setLines(props.lines), [controller, props.lines])
   useEffect(() => controller.setBranch(props.branch), [controller, props.branch])
   useEffect(() => {
+    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'dashboard-deploys', controller: controller })
     controller.mount(root.current!)
     return () => controller.destroy()
   }, [controller])

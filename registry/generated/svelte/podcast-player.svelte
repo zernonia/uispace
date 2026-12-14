@@ -35,6 +35,7 @@
   $effect(() => controller.setEpisodes(episodes))
   $effect(() => controller.setCurrent(current))
   onMount(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'podcast-player', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

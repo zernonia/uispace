@@ -1,6 +1,6 @@
 // Generated from registry/rating-summary/rating-summary.spec.mjs: edit the spec, then run `pnpm generate`.
 // A ratings summary: the average with partly filled stars and a bar per star that grows in; choosing a bar filters the reviews by it.
-import { createEffect, createSignal, For, onSettled } from 'solid-js'
+import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
 import type { JSX } from '@solidjs/web'
 import { createRatingSummary } from '@uispace/core/rating-summary'
 
@@ -23,6 +23,7 @@ export function RatingSummary(props: RatingSummaryProps) {
   createEffect(() => props.counts, (value) => controller.setCounts(value))
   createEffect(() => props.label, (value) => controller.setLabel(value))
   onSettled(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'rating-summary', controller: controller, agent: {'actions':{'filter':'Show only reviews with this many stars (1 to 5). The same number again shows every review.'}} })
     controller.mount(root)
     return () => {
       unsubscribe()

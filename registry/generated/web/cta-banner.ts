@@ -101,6 +101,7 @@ export class CtaBannerElement extends HTMLElement {
     update()
     this.replaceChildren(n0)
     this.#unsubscribe = controller.subscribe(update)
+    Reflect.set(root, Symbol.for('uispace'), { name: 'cta-banner', controller: controller })
     controller.mount(root)
   }
 

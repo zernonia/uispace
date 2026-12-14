@@ -43,6 +43,7 @@ export function CollabDoc(props: CollabDocProps) {
   createEffect(() => props.comments, (value) => controller.setComments(value))
   createEffect(() => props.body, (value) => controller.setBody(value))
   onSettled(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'collab-doc', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

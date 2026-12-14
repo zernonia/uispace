@@ -20,6 +20,7 @@ export function SettingsList(props: SettingsListProps) {
   })
   useEffect(() => controller.setGroups(props.groups), [controller, props.groups])
   useEffect(() => {
+    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'settings-list', controller: controller })
     controller.mount(root.current!)
     return () => controller.destroy()
   }, [controller])

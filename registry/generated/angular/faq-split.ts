@@ -48,7 +48,11 @@ export class FaqSplit {
     effect(() => this.controller.setSubtitle(this.subtitle()))
     effect(() => this.controller.setItems(this.items()))
     effect(() => this.controller.setOpen(this.open()))
-    afterNextRender(() => this.controller.mount(host.querySelector<HTMLElement>('[data-slot="faq-split"]')!))
+    afterNextRender(() => {
+      const el = host.querySelector<HTMLElement>('[data-slot="faq-split"]')!
+      Reflect.set(el, Symbol.for('uispace'), { name: 'faq-split', controller: this.controller })
+      this.controller.mount(el)
+    })
     inject(DestroyRef).onDestroy(() => {
       unsubscribe()
       this.controller.destroy()

@@ -37,6 +37,7 @@
   $effect(() => controller.setDiscount(discount))
   $effect(() => controller.setCurrency(currency))
   onMount(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'pricing-dial', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

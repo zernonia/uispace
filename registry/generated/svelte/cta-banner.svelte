@@ -28,6 +28,7 @@
   $effect(() => controller.setPrimary(primary))
   $effect(() => controller.setSecondary(secondary))
   onMount(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'cta-banner', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

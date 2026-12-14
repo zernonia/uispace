@@ -68,7 +68,11 @@ export class MemberList {
     const unsubscribe = this.controller.subscribe(() => this.state.set(this.controller.getState()))
     const host: HTMLElement = inject(ElementRef).nativeElement
     effect(() => this.controller.setMembers(this.members()))
-    afterNextRender(() => this.controller.mount(host.querySelector<HTMLElement>('[data-slot="member-list"]')!))
+    afterNextRender(() => {
+      const el = host.querySelector<HTMLElement>('[data-slot="member-list"]')!
+      Reflect.set(el, Symbol.for('uispace'), { name: 'member-list', controller: this.controller, agent: {'actions':{'setRole':'Give a member (by id) a role, by its name.','remove':'Remove a member by id. It can be undone for a few seconds.','undo':'Bring back the member just removed.'}} })
+      this.controller.mount(el)
+    })
     inject(DestroyRef).onDestroy(() => {
       unsubscribe()
       this.controller.destroy()

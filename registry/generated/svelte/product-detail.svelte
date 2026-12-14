@@ -46,6 +46,7 @@
   $effect(() => controller.setRating(rating))
   $effect(() => controller.setReviews(reviews))
   onMount(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'product-detail', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

@@ -167,6 +167,7 @@ export class CtaDownloadElement extends HTMLElement {
     update()
     this.replaceChildren(n0)
     this.#unsubscribe = controller.subscribe(update)
+    Reflect.set(root, Symbol.for('uispace'), { name: 'cta-download', controller: controller })
     controller.mount(root)
   }
 

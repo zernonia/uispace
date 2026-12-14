@@ -32,6 +32,7 @@ export function SettingsTeam(props: SettingsTeamProps) {
   useEffect(() => controller.setSeats(props.seats), [controller, props.seats])
   useEffect(() => controller.setDomain(props.domain), [controller, props.domain])
   useEffect(() => {
+    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'settings-team', controller: controller })
     controller.mount(root.current!)
     return () => controller.destroy()
   }, [controller])

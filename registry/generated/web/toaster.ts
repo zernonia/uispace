@@ -80,6 +80,7 @@ export class ToasterElement extends HTMLElement {
     update()
     this.replaceChildren(n0)
     this.#unsubscribe = controller.subscribe(update)
+    Reflect.set(root, Symbol.for('uispace'), { name: 'toaster', controller: controller })
     controller.mount(root)
   }
 

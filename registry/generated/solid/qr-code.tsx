@@ -24,6 +24,7 @@ export function QrCode(props: QrCodeProps) {
   createEffect(() => props.level, (value) => controller.setLevel(value))
   createEffect(() => props.label, (value) => controller.setLabel(value))
   onSettled(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'qr-code', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

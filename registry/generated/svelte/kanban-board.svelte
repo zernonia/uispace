@@ -30,6 +30,7 @@
   $effect(() => controller.setColumns(columns))
   $effect(() => controller.setPeople(people))
   onMount(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'kanban-board', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

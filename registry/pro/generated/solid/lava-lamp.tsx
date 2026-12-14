@@ -23,6 +23,7 @@ export function LavaLamp(props: LavaLampProps) {
   createEffect(() => props.colors, (value) => controller.setColors(value))
   createEffect(() => props.speed, (value) => controller.setSpeed(value))
   onSettled(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'lava-lamp', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

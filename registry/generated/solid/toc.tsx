@@ -21,6 +21,7 @@ export function Toc(props: TocProps) {
 
   createEffect(() => props.items, (value) => controller.setItems(value))
   onSettled(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'toc', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

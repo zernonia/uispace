@@ -22,7 +22,10 @@ watch(() => props.changed, (value) => controller.setChanged(value))
 watch(() => props.file, (value) => controller.setFile(value))
 watch(() => props.mode, (value) => controller.setMode(value))
 watch(() => props.context, (value) => controller.setContext(value))
-onMounted(() => controller.mount(root.value!))
+onMounted(() => {
+  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'diff-viewer', controller: controller })
+  controller.mount(root.value!)
+})
 onBeforeUnmount(() => {
   unsubscribe()
   controller.destroy()

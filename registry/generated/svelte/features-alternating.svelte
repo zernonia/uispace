@@ -20,6 +20,7 @@
   $effect(() => controller.setHeading(heading))
   $effect(() => controller.setItems(items))
   onMount(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'features-alternating', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

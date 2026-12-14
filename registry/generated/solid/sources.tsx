@@ -21,6 +21,7 @@ export function Sources(props: SourcesProps) {
   createEffect(() => props.items, (value) => controller.setItems(value))
   createEffect(() => props.open, (value) => controller.setOpen(value))
   onSettled(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'sources', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

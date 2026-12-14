@@ -27,6 +27,7 @@ export function BarList(props: BarListProps) {
   createEffect(() => props.valueLabel, (value) => controller.setValueLabel(value))
   createEffect(() => props.format, (value) => controller.setFormat(value))
   onSettled(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'bar-list', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

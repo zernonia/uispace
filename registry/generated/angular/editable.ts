@@ -39,7 +39,11 @@ export class Editable {
     const host: HTMLElement = inject(ElementRef).nativeElement
     effect(() => this.controller.setValue(this.value()))
     effect(() => this.controller.setPlaceholder(this.placeholder()))
-    afterNextRender(() => this.controller.mount(host.querySelector<HTMLElement>('[data-slot="editable"]')!))
+    afterNextRender(() => {
+      const el = host.querySelector<HTMLElement>('[data-slot="editable"]')!
+      Reflect.set(el, Symbol.for('uispace'), { name: 'editable', controller: this.controller })
+      this.controller.mount(el)
+    })
     inject(DestroyRef).onDestroy(() => {
       unsubscribe()
       this.controller.destroy()

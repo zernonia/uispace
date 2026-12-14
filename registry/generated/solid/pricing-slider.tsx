@@ -41,6 +41,7 @@ export function PricingSlider(props: PricingSliderProps) {
   createEffect(() => props.cta, (value) => controller.setCta(value))
   createEffect(() => props.features, (value) => controller.setFeatures(value))
   onSettled(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'pricing-slider', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

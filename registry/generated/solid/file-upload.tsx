@@ -26,6 +26,7 @@ export function FileUpload(props: FileUploadProps) {
   createEffect(() => props.maxMb, (value) => controller.setMaxMb(value))
   createEffect(() => props.hint, (value) => controller.setHint(value))
   onSettled(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'file-upload', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

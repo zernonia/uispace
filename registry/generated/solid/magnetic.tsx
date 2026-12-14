@@ -20,6 +20,7 @@ export function Magnetic(props: MagneticProps) {
 
   createEffect(() => props.strength, (value) => controller.setStrength(value))
   onSettled(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'magnetic', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

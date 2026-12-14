@@ -40,7 +40,11 @@ export class SidebarRoot {
     effect(() => this.controller.setGroups(this.groups()))
     effect(() => this.controller.setValue(this.value()))
     effect(() => this.controller.setCollapsed(this.collapsed()))
-    afterNextRender(() => this.controller.mount(host.querySelector<HTMLElement>('[data-slot="sidebar"]')!))
+    afterNextRender(() => {
+      const el = host.querySelector<HTMLElement>('[data-slot="sidebar"]')!
+      Reflect.set(el, Symbol.for('uispace'), { name: 'sidebar', controller: this.controller })
+      this.controller.mount(el)
+    })
     inject(DestroyRef).onDestroy(() => {
       unsubscribe()
       this.controller.destroy()

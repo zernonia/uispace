@@ -44,6 +44,7 @@
   $effect(() => controller.setFigures(figures))
   $effect(() => controller.setLive(live))
   onMount(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'analytics-map', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

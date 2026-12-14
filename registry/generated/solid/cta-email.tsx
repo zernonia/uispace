@@ -29,6 +29,7 @@ export function CtaEmail(props: CtaEmailProps) {
   createEffect(() => props.placeholder, (value) => controller.setPlaceholder(value))
   createEffect(() => props.button, (value) => controller.setButton(value))
   onSettled(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'cta-email', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

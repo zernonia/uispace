@@ -20,6 +20,7 @@
   $effect(() => controller.setValue(value))
   $effect(() => controller.setMax(max))
   onMount(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'progress-ring', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

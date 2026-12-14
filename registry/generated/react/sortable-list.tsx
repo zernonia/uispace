@@ -21,6 +21,7 @@ export function SortableList(props: SortableListProps) {
   })
   useEffect(() => controller.setItems(props.items), [controller, props.items])
   useEffect(() => {
+    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'sortable-list', controller: controller })
     controller.mount(root.current!, () => flushSync(() => {}))
     return () => controller.destroy()
   }, [controller])

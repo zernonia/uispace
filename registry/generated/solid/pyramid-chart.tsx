@@ -27,6 +27,7 @@ export function PyramidChart(props: PyramidChartProps) {
   createEffect(() => props.right, (value) => controller.setRight(value))
   createEffect(() => props.format, (value) => controller.setFormat(value))
   onSettled(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'pyramid-chart', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

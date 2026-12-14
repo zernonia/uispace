@@ -23,6 +23,7 @@ export function Editable(props: EditableProps) {
   createEffect(() => props.value, (value) => controller.setValue(value))
   createEffect(() => props.placeholder, (value) => controller.setPlaceholder(value))
   onSettled(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'editable', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

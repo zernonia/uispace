@@ -64,7 +64,11 @@ export class Agenda {
     effect(() => this.controller.setFrom(this.from()))
     effect(() => this.controller.setTo(this.to()))
     effect(() => this.controller.setNow(this.now()))
-    afterNextRender(() => this.controller.mount(host.querySelector<HTMLElement>('[data-slot="agenda"]')!))
+    afterNextRender(() => {
+      const el = host.querySelector<HTMLElement>('[data-slot="agenda"]')!
+      Reflect.set(el, Symbol.for('uispace'), { name: 'agenda', controller: this.controller })
+      this.controller.mount(el)
+    })
     inject(DestroyRef).onDestroy(() => {
       unsubscribe()
       this.controller.destroy()

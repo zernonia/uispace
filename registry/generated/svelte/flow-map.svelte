@@ -35,6 +35,7 @@
   $effect(() => controller.setLabel(label))
   $effect(() => controller.setFormat(format))
   onMount(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'flow-map', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

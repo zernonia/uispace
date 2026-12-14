@@ -22,7 +22,10 @@ watch(() => props.items, (value) => controller.setItems(value))
 watch(() => props.cols, (value) => controller.setCols(value))
 watch(() => props.rowHeight, (value) => controller.setRowHeight(value))
 watch(() => props.gap, (value) => controller.setGap(value))
-onMounted(() => controller.mount(root.value!))
+onMounted(() => {
+  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'grid-layout', controller: controller })
+  controller.mount(root.value!)
+})
 onBeforeUnmount(() => {
   unsubscribe()
   controller.destroy()

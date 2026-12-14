@@ -38,6 +38,7 @@ export function AnalyticsMap(props: AnalyticsMapProps) {
   useEffect(() => controller.setFigures(props.figures), [controller, props.figures])
   useEffect(() => controller.setLive(props.live), [controller, props.live])
   useEffect(() => {
+    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'analytics-map', controller: controller })
     controller.mount(root.current!)
     return () => controller.destroy()
   }, [controller])

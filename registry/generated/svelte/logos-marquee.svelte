@@ -23,6 +23,7 @@
   $effect(() => controller.setLogos(logos))
   $effect(() => controller.setDuration(duration))
   onMount(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'logos-marquee', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

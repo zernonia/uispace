@@ -18,6 +18,7 @@ export function Toaster(props: ToasterProps) {
 
   createEffect(() => props.store, (value) => controller.setStore(value))
   onSettled(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'toaster', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

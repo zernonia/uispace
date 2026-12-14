@@ -26,6 +26,7 @@
   $effect(() => controller.setCurve(curve))
   $effect(() => controller.setFormat(format))
   onMount(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'composed-chart', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

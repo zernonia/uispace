@@ -17,7 +17,10 @@ const root = useTemplateRef<HTMLElement>('root')
 
 watch(() => props.heading, (value) => controller.setHeading(value))
 watch(() => props.items, (value) => controller.setItems(value))
-onMounted(() => controller.mount(root.value!))
+onMounted(() => {
+  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'dashboard-kpis', controller: controller })
+  controller.mount(root.value!)
+})
 onBeforeUnmount(() => {
   unsubscribe()
   controller.destroy()

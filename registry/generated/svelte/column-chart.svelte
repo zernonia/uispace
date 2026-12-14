@@ -26,6 +26,7 @@
   $effect(() => controller.setStacked(stacked))
   $effect(() => controller.setFormat(format))
   onMount(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'column-chart', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

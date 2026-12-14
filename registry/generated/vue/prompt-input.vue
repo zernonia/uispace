@@ -28,7 +28,10 @@ watch(() => props.placeholder, (value) => controller.setPlaceholder(value))
 watch(() => props.loading, (value) => controller.setLoading(value))
 watch(() => props.models, (value) => controller.setModels(value))
 watch(() => props.model, (value) => controller.setModel(value))
-onMounted(() => controller.mount(root.value!))
+onMounted(() => {
+  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'prompt-input', controller: controller })
+  controller.mount(root.value!)
+})
 onBeforeUnmount(() => {
   unsubscribe()
   controller.destroy()

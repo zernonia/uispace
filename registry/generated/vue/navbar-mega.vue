@@ -22,7 +22,10 @@ watch(() => props.brand, (value) => controller.setBrand(value))
 watch(() => props.menus, (value) => controller.setMenus(value))
 watch(() => props.links, (value) => controller.setLinks(value))
 watch(() => props.cta, (value) => controller.setCta(value))
-onMounted(() => controller.mount(root.value!))
+onMounted(() => {
+  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'navbar-mega', controller: controller })
+  controller.mount(root.value!)
+})
 onBeforeUnmount(() => {
   unsubscribe()
   controller.destroy()

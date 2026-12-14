@@ -84,7 +84,11 @@ export class PhotoCropper {
     effect(() => this.controller.setAspects(this.aspects()))
     effect(() => this.controller.setShape(this.shape()))
     effect(() => this.controller.setMaxZoom(this.maxZoom()))
-    afterNextRender(() => this.controller.mount(host.querySelector<HTMLElement>('[data-slot="photo-cropper"]')!))
+    afterNextRender(() => {
+      const el = host.querySelector<HTMLElement>('[data-slot="photo-cropper"]')!
+      Reflect.set(el, Symbol.for('uispace'), { name: 'photo-cropper', controller: this.controller })
+      this.controller.mount(el)
+    })
     inject(DestroyRef).onDestroy(() => {
       unsubscribe()
       this.controller.destroy()

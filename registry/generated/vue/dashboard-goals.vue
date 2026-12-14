@@ -26,7 +26,10 @@ watch(() => props.goals, (value) => controller.setGoals(value))
 watch(() => props.score, (value) => controller.setScore(value))
 watch(() => props.scoreLabel, (value) => controller.setScoreLabel(value))
 watch(() => props.zones, (value) => controller.setZones(value))
-onMounted(() => controller.mount(root.value!))
+onMounted(() => {
+  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'dashboard-goals', controller: controller })
+  controller.mount(root.value!)
+})
 onBeforeUnmount(() => {
   unsubscribe()
   controller.destroy()

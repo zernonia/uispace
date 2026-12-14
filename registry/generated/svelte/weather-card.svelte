@@ -35,6 +35,7 @@
   $effect(() => controller.setHours(hours))
   $effect(() => controller.setUnit(unit))
   onMount(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'weather-card', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

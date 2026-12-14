@@ -17,6 +17,7 @@ export function Empty(props: EmptyProps) {
   const root = useRef<HTMLElementTagNameMap['div']>(null)
 
   useEffect(() => {
+    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'empty', controller: controller })
     controller.mount(root.current!)
     return () => controller.destroy()
   }, [controller])

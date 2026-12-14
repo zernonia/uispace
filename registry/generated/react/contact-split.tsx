@@ -28,6 +28,7 @@ export function ContactSplit(props: ContactSplitProps) {
   useEffect(() => controller.setTopics(props.topics), [controller, props.topics])
   useEffect(() => controller.setCity(props.city), [controller, props.city])
   useEffect(() => {
+    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'contact-split', controller: controller })
     controller.mount(root.current!)
     return () => controller.destroy()
   }, [controller])

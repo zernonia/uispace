@@ -21,7 +21,10 @@ provideEditableContext({ controller, state })
 
 watch(() => props.value, (value) => controller.setValue(value))
 watch(() => props.placeholder, (value) => controller.setPlaceholder(value))
-onMounted(() => controller.mount(root.value!))
+onMounted(() => {
+  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'editable', controller: controller })
+  controller.mount(root.value!)
+})
 onBeforeUnmount(() => {
   unsubscribe()
   controller.destroy()

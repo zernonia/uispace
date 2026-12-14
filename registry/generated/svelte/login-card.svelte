@@ -35,6 +35,7 @@
   $effect(() => controller.setError(error))
   $effect(() => controller.setLoading(loading))
   onMount(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'login-card', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

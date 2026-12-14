@@ -25,6 +25,7 @@ export function GaugeChart(props: GaugeChartProps) {
   useEffect(() => controller.setZones(props.zones), [controller, props.zones])
   useEffect(() => controller.setFormat(props.format), [controller, props.format])
   useEffect(() => {
+    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'gauge-chart', controller: controller })
     controller.mount(root.current!)
     return () => controller.destroy()
   }, [controller])

@@ -42,7 +42,11 @@ export class LogosMarquee {
     effect(() => this.controller.setHeading(this.heading()))
     effect(() => this.controller.setLogos(this.logos()))
     effect(() => this.controller.setDuration(this.duration()))
-    afterNextRender(() => this.controller.mount(host.querySelector<HTMLElement>('[data-slot="logos-marquee"]')!))
+    afterNextRender(() => {
+      const el = host.querySelector<HTMLElement>('[data-slot="logos-marquee"]')!
+      Reflect.set(el, Symbol.for('uispace'), { name: 'logos-marquee', controller: this.controller })
+      this.controller.mount(el)
+    })
     inject(DestroyRef).onDestroy(() => {
       unsubscribe()
       this.controller.destroy()

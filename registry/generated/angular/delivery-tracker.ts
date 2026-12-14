@@ -77,7 +77,11 @@ export class DeliveryTracker {
     effect(() => this.controller.setRoute(this.route()))
     effect(() => this.controller.setStops(this.stops()))
     effect(() => this.controller.setOrder(this.order()))
-    afterNextRender(() => this.controller.mount(host.querySelector<HTMLElement>('[data-slot="delivery-tracker"]')!))
+    afterNextRender(() => {
+      const el = host.querySelector<HTMLElement>('[data-slot="delivery-tracker"]')!
+      Reflect.set(el, Symbol.for('uispace'), { name: 'delivery-tracker', controller: this.controller })
+      this.controller.mount(el)
+    })
     inject(DestroyRef).onDestroy(() => {
       unsubscribe()
       this.controller.destroy()

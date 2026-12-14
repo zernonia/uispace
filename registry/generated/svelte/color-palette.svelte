@@ -22,6 +22,7 @@
   $effect(() => controller.setColors(colors))
   $effect(() => controller.setHeading(heading))
   onMount(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'color-palette', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

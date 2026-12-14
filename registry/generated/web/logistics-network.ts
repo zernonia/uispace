@@ -185,6 +185,7 @@ export class LogisticsNetworkElement extends HTMLElement {
     update()
     this.replaceChildren(n0)
     this.#unsubscribe = controller.subscribe(update)
+    Reflect.set(root, Symbol.for('uispace'), { name: 'logistics-network', controller: controller })
     controller.mount(root)
   }
 

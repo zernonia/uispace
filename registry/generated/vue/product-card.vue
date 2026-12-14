@@ -32,7 +32,10 @@ watch(() => props.sizes, (value) => controller.setSizes(value))
 watch(() => props.rating, (value) => controller.setRating(value))
 watch(() => props.reviews, (value) => controller.setReviews(value))
 watch(() => props.badge, (value) => controller.setBadge(value))
-onMounted(() => controller.mount(root.value!))
+onMounted(() => {
+  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'product-card', controller: controller })
+  controller.mount(root.value!)
+})
 onBeforeUnmount(() => {
   unsubscribe()
   controller.destroy()

@@ -30,6 +30,7 @@ export function OrdersTable(props: OrdersTableProps) {
   createEffect(() => props.orders, (value) => controller.setOrders(value))
   createEffect(() => props.currency, (value) => controller.setCurrency(value))
   onSettled(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'orders-table', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

@@ -18,6 +18,7 @@
   let root: HTMLElement
 
   onMount(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'empty', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

@@ -17,6 +17,7 @@ export function ButtonGroup(props: ButtonGroupProps) {
 
   useEffect(() => controller.setOrientation(props.orientation), [controller, props.orientation])
   useEffect(() => {
+    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'button-group', controller: controller })
     controller.mount(root.current!)
     return () => controller.destroy()
   }, [controller])

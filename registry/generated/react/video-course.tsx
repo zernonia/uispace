@@ -32,6 +32,7 @@ export function VideoCourse(props: VideoCourseProps) {
   useEffect(() => controller.setPoster(props.poster), [controller, props.poster])
   useEffect(() => controller.setSrc(props.src), [controller, props.src])
   useEffect(() => {
+    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'video-course', controller: controller })
     controller.mount(root.current!)
     return () => controller.destroy()
   }, [controller])

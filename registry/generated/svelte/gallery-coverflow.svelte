@@ -26,6 +26,7 @@
   $effect(() => controller.setSubheading(subheading))
   $effect(() => controller.setItems(items))
   onMount(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'gallery-coverflow', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

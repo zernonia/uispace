@@ -18,6 +18,7 @@
 
   $effect(() => controller.setColor(color))
   onMount(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'wave-lines', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

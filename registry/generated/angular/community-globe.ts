@@ -79,7 +79,11 @@ export class CommunityGlobe {
     effect(() => this.controller.setGeo(this.geo()))
     effect(() => this.controller.setMembers(this.members()))
     effect(() => this.controller.setAwakeOnly(this.awakeOnly()))
-    afterNextRender(() => this.controller.mount(host.querySelector<HTMLElement>('[data-slot="community-globe"]')!))
+    afterNextRender(() => {
+      const el = host.querySelector<HTMLElement>('[data-slot="community-globe"]')!
+      Reflect.set(el, Symbol.for('uispace'), { name: 'community-globe', controller: this.controller })
+      this.controller.mount(el)
+    })
     inject(DestroyRef).onDestroy(() => {
       unsubscribe()
       this.controller.destroy()

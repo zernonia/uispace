@@ -26,6 +26,7 @@ export function DashboardContributions(props: DashboardContributionsProps) {
   useEffect(() => controller.setLanguages(props.languages), [controller, props.languages])
   useEffect(() => controller.setUnit(props.unit), [controller, props.unit])
   useEffect(() => {
+    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'dashboard-contributions', controller: controller })
     controller.mount(root.current!)
     return () => controller.destroy()
   }, [controller])

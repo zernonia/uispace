@@ -30,7 +30,11 @@ export class ParticleText {
     const host: HTMLElement = inject(ElementRef).nativeElement
     effect(() => this.controller.setText(this.text()))
     effect(() => this.controller.setColor(this.color()))
-    afterNextRender(() => this.controller.mount(host.querySelector<HTMLElement>('[data-slot="particle-text"]')!))
+    afterNextRender(() => {
+      const el = host.querySelector<HTMLElement>('[data-slot="particle-text"]')!
+      Reflect.set(el, Symbol.for('uispace'), { name: 'particle-text', controller: this.controller })
+      this.controller.mount(el)
+    })
     inject(DestroyRef).onDestroy(() => {
       unsubscribe()
       this.controller.destroy()

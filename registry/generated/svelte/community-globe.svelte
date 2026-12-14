@@ -32,6 +32,7 @@
   $effect(() => controller.setMembers(members))
   $effect(() => controller.setAwakeOnly(awakeOnly))
   onMount(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'community-globe', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

@@ -33,6 +33,7 @@ export function QuakeWatch(props: QuakeWatchProps) {
   useEffect(() => controller.setThresholds(props.thresholds), [controller, props.thresholds])
   useEffect(() => controller.setMinimum(props.minimum), [controller, props.minimum])
   useEffect(() => {
+    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'quake-watch', controller: controller })
     controller.mount(root.current!)
     return () => controller.destroy()
   }, [controller])

@@ -32,6 +32,7 @@
   $effect(() => controller.setRanges(ranges))
   $effect(() => controller.setRange(range))
   onMount(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'dashboard-overview', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

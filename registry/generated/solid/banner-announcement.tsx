@@ -31,6 +31,7 @@ export function BannerAnnouncement(props: BannerAnnouncementProps) {
   createEffect(() => props.link, (value) => controller.setLink(value))
   createEffect(() => props.persistent, (value) => controller.setPersistent(value))
   onSettled(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'banner-announcement', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

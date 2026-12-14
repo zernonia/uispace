@@ -40,6 +40,7 @@
   $effect(() => controller.setNote(note))
   $effect(() => controller.setApp(app))
   onMount(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'hero-product', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

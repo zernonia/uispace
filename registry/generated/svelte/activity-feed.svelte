@@ -34,6 +34,7 @@
   $effect(() => controller.setPageSize(pageSize))
   $effect(() => controller.setDelay(delay))
   onMount(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'activity-feed', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

@@ -66,7 +66,11 @@ export class AppLauncher {
     effect(() => this.controller.setSubheading(this.subheading()))
     effect(() => this.controller.setApps(this.apps()))
     effect(() => this.controller.setActions(this.actions()))
-    afterNextRender(() => this.controller.mount(host.querySelector<HTMLElement>('[data-slot="app-launcher"]')!))
+    afterNextRender(() => {
+      const el = host.querySelector<HTMLElement>('[data-slot="app-launcher"]')!
+      Reflect.set(el, Symbol.for('uispace'), { name: 'app-launcher', controller: this.controller })
+      this.controller.mount(el)
+    })
     inject(DestroyRef).onDestroy(() => {
       unsubscribe()
       this.controller.destroy()

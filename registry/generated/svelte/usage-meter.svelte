@@ -25,6 +25,7 @@
   $effect(() => controller.setPlan(plan))
   $effect(() => controller.setResets(resets))
   onMount(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'usage-meter', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

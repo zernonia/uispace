@@ -70,7 +70,11 @@ export class CareersList {
     effect(() => this.controller.setHeading(this.heading()))
     effect(() => this.controller.setSubheading(this.subheading()))
     effect(() => this.controller.setJobs(this.jobs()))
-    afterNextRender(() => this.controller.mount(host.querySelector<HTMLElement>('[data-slot="careers-list"]')!))
+    afterNextRender(() => {
+      const el = host.querySelector<HTMLElement>('[data-slot="careers-list"]')!
+      Reflect.set(el, Symbol.for('uispace'), { name: 'careers-list', controller: this.controller })
+      this.controller.mount(el)
+    })
     inject(DestroyRef).onDestroy(() => {
       unsubscribe()
       this.controller.destroy()

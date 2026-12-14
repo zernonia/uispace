@@ -44,6 +44,7 @@ export function ProductCard(props: ProductCardProps) {
   createEffect(() => props.reviews, (value) => controller.setReviews(value))
   createEffect(() => props.badge, (value) => controller.setBadge(value))
   onSettled(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'product-card', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

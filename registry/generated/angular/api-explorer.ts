@@ -65,7 +65,11 @@ export class ApiExplorer {
     effect(() => this.controller.setSubheading(this.subheading()))
     effect(() => this.controller.setEndpoints(this.endpoints()))
     effect(() => this.controller.setBase(this.base()))
-    afterNextRender(() => this.controller.mount(host.querySelector<HTMLElement>('[data-slot="api-explorer"]')!))
+    afterNextRender(() => {
+      const el = host.querySelector<HTMLElement>('[data-slot="api-explorer"]')!
+      Reflect.set(el, Symbol.for('uispace'), { name: 'api-explorer', controller: this.controller })
+      this.controller.mount(el)
+    })
     inject(DestroyRef).onDestroy(() => {
       unsubscribe()
       this.controller.destroy()

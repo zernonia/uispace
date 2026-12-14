@@ -33,7 +33,11 @@ export class TextReveal {
     const host: HTMLElement = inject(ElementRef).nativeElement
     effect(() => this.controller.setText(this.text()))
     effect(() => this.controller.setBy(this.by()))
-    afterNextRender(() => this.controller.mount(host.querySelector<HTMLElement>('[data-slot="text-reveal"]')!))
+    afterNextRender(() => {
+      const el = host.querySelector<HTMLElement>('[data-slot="text-reveal"]')!
+      Reflect.set(el, Symbol.for('uispace'), { name: 'text-reveal', controller: this.controller })
+      this.controller.mount(el)
+    })
     inject(DestroyRef).onDestroy(() => {
       unsubscribe()
       this.controller.destroy()

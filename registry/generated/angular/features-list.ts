@@ -64,7 +64,11 @@ export class FeaturesList {
     effect(() => this.controller.setEyebrow(this.eyebrow()))
     effect(() => this.controller.setItems(this.items()))
     effect(() => this.controller.setButton(this.button()))
-    afterNextRender(() => this.controller.mount(host.querySelector<HTMLElement>('[data-slot="features-list"]')!))
+    afterNextRender(() => {
+      const el = host.querySelector<HTMLElement>('[data-slot="features-list"]')!
+      Reflect.set(el, Symbol.for('uispace'), { name: 'features-list', controller: this.controller })
+      this.controller.mount(el)
+    })
     inject(DestroyRef).onDestroy(() => {
       unsubscribe()
       this.controller.destroy()

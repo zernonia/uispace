@@ -28,7 +28,11 @@ export class RelativeTime {
     const host: HTMLElement = inject(ElementRef).nativeElement
     effect(() => this.controller.setDate(this.date()))
     effect(() => this.controller.setLocale(this.locale()))
-    afterNextRender(() => this.controller.mount(host.querySelector<HTMLElement>('[data-slot="relative-time"]')!))
+    afterNextRender(() => {
+      const el = host.querySelector<HTMLElement>('[data-slot="relative-time"]')!
+      Reflect.set(el, Symbol.for('uispace'), { name: 'relative-time', controller: this.controller })
+      this.controller.mount(el)
+    })
     inject(DestroyRef).onDestroy(() => {
       unsubscribe()
       this.controller.destroy()

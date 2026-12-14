@@ -23,6 +23,7 @@ export function RippleRings(props: RippleRingsProps) {
   createEffect(() => props.colors, (value) => controller.setColors(value))
   createEffect(() => props.speed, (value) => controller.setSpeed(value))
   onSettled(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'ripple-rings', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

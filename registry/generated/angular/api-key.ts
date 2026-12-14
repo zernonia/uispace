@@ -51,7 +51,11 @@ export class ApiKey {
     effect(() => this.controller.setName(this.name()))
     effect(() => this.controller.setCreated(this.created()))
     effect(() => this.controller.setKeyPrefix(this.keyPrefix()))
-    afterNextRender(() => this.controller.mount(host.querySelector<HTMLElement>('[data-slot="api-key"]')!))
+    afterNextRender(() => {
+      const el = host.querySelector<HTMLElement>('[data-slot="api-key"]')!
+      Reflect.set(el, Symbol.for('uispace'), { name: 'api-key', controller: this.controller })
+      this.controller.mount(el)
+    })
     inject(DestroyRef).onDestroy(() => {
       unsubscribe()
       this.controller.destroy()

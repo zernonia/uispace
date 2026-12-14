@@ -29,6 +29,7 @@
   $effect(() => controller.setThem(them))
   $effect(() => controller.setRows(rows))
   onMount(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'features-compare', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

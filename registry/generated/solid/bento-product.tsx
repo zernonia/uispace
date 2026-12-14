@@ -27,6 +27,7 @@ export function BentoProduct(props: BentoProductProps) {
   createEffect(() => props.subtitle, (value) => controller.setSubtitle(value))
   createEffect(() => props.cards, (value) => controller.setCards(value))
   onSettled(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'bento-product', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

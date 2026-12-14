@@ -22,6 +22,7 @@ export function MiniCalendar(props: MiniCalendarProps) {
   useEffect(() => controller.setValue(props.value), [controller, props.value])
   useEffect(() => controller.setLocale(props.locale), [controller, props.locale])
   useEffect(() => {
+    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'mini-calendar', controller: controller })
     controller.mount(root.current!)
     return () => controller.destroy()
   }, [controller])

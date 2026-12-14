@@ -23,6 +23,7 @@ export function NeonGrid(props: NeonGridProps) {
   createEffect(() => props.colors, (value) => controller.setColors(value))
   createEffect(() => props.speed, (value) => controller.setSpeed(value))
   onSettled(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'neon-grid', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

@@ -19,6 +19,7 @@
 
   $effect(() => controller.setDark(dark))
   onMount(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'theme-toggle', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

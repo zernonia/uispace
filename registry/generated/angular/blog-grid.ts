@@ -63,7 +63,11 @@ export class BlogGrid {
     effect(() => this.controller.setSubtitle(this.subtitle()))
     effect(() => this.controller.setPosts(this.posts()))
     effect(() => this.controller.setAll(this.all()))
-    afterNextRender(() => this.controller.mount(host.querySelector<HTMLElement>('[data-slot="blog-grid"]')!))
+    afterNextRender(() => {
+      const el = host.querySelector<HTMLElement>('[data-slot="blog-grid"]')!
+      Reflect.set(el, Symbol.for('uispace'), { name: 'blog-grid', controller: this.controller })
+      this.controller.mount(el)
+    })
     inject(DestroyRef).onDestroy(() => {
       unsubscribe()
       this.controller.destroy()

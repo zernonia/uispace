@@ -17,6 +17,7 @@
 
   $effect(() => controller.setItems(items))
   onMount(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'spotlight', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

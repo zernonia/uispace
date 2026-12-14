@@ -27,6 +27,7 @@ export function ProductReviews(props: ProductReviewsProps) {
   createEffect(() => props.subheading, (value) => controller.setSubheading(value))
   createEffect(() => props.reviews, (value) => controller.setReviews(value))
   onSettled(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'product-reviews', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

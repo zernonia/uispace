@@ -40,6 +40,7 @@
   $effect(() => controller.setPlaceholder(placeholder))
   $effect(() => controller.setModels(models))
   onMount(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'ai-research', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

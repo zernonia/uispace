@@ -22,7 +22,10 @@ watch(() => props.subheading, (value) => controller.setSubheading(value))
 watch(() => props.us, (value) => controller.setUs(value))
 watch(() => props.them, (value) => controller.setThem(value))
 watch(() => props.rows, (value) => controller.setRows(value))
-onMounted(() => controller.mount(root.value!))
+onMounted(() => {
+  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'features-compare', controller: controller })
+  controller.mount(root.value!)
+})
 onBeforeUnmount(() => {
   unsubscribe()
   controller.destroy()

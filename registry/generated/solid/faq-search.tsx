@@ -27,6 +27,7 @@ export function FaqSearch(props: FaqSearchProps) {
   createEffect(() => props.items, (value) => controller.setItems(value))
   createEffect(() => props.placeholder, (value) => controller.setPlaceholder(value))
   onSettled(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'faq-search', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

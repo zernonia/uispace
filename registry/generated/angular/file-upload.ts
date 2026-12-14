@@ -59,7 +59,11 @@ export class FileUpload {
     effect(() => this.controller.setAccept(this.accept()))
     effect(() => this.controller.setMaxMb(this.maxMb()))
     effect(() => this.controller.setHint(this.hint()))
-    afterNextRender(() => this.controller.mount(host.querySelector<HTMLElement>('[data-slot="file-upload"]')!))
+    afterNextRender(() => {
+      const el = host.querySelector<HTMLElement>('[data-slot="file-upload"]')!
+      Reflect.set(el, Symbol.for('uispace'), { name: 'file-upload', controller: this.controller })
+      this.controller.mount(el)
+    })
     inject(DestroyRef).onDestroy(() => {
       unsubscribe()
       this.controller.destroy()

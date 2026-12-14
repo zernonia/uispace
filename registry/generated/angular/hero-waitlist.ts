@@ -77,7 +77,11 @@ export class HeroWaitlist {
     effect(() => this.controller.setCount(this.count()))
     effect(() => this.controller.setAvatars(this.avatars()))
     effect(() => this.controller.setButton(this.button()))
-    afterNextRender(() => this.controller.mount(host.querySelector<HTMLElement>('[data-slot="hero-waitlist"]')!))
+    afterNextRender(() => {
+      const el = host.querySelector<HTMLElement>('[data-slot="hero-waitlist"]')!
+      Reflect.set(el, Symbol.for('uispace'), { name: 'hero-waitlist', controller: this.controller })
+      this.controller.mount(el)
+    })
     inject(DestroyRef).onDestroy(() => {
       unsubscribe()
       this.controller.destroy()

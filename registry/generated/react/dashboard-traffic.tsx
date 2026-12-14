@@ -25,6 +25,7 @@ export function DashboardTraffic(props: DashboardTrafficProps) {
   useEffect(() => controller.setDays(props.days), [controller, props.days])
   useEffect(() => controller.setLists(props.lists), [controller, props.lists])
   useEffect(() => {
+    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'dashboard-traffic', controller: controller })
     controller.mount(root.current!)
     return () => controller.destroy()
   }, [controller])

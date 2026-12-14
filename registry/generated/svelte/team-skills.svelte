@@ -32,6 +32,7 @@
   $effect(() => controller.setSkills(skills))
   $effect(() => controller.setPerson(person))
   onMount(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'team-skills', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

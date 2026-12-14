@@ -33,6 +33,7 @@
   $effect(() => controller.setCommand(command))
   $effect(() => controller.setPrimary(primary))
   onMount(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'hero-terminal', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

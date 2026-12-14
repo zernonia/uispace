@@ -18,6 +18,7 @@
 
   $effect(() => controller.setVariant(variant))
   onMount(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'badge', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

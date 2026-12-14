@@ -32,6 +32,7 @@ export function ContactSplit(props: ContactSplitProps) {
   createEffect(() => props.topics, (value) => controller.setTopics(value))
   createEffect(() => props.city, (value) => controller.setCity(value))
   onSettled(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'contact-split', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

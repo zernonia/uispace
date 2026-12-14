@@ -78,7 +78,11 @@ export class PodcastPlayer {
     effect(() => this.controller.setSrc(this.src()))
     effect(() => this.controller.setEpisodes(this.episodes()))
     effect(() => this.controller.setCurrent(this.current()))
-    afterNextRender(() => this.controller.mount(host.querySelector<HTMLElement>('[data-slot="podcast-player"]')!))
+    afterNextRender(() => {
+      const el = host.querySelector<HTMLElement>('[data-slot="podcast-player"]')!
+      Reflect.set(el, Symbol.for('uispace'), { name: 'podcast-player', controller: this.controller })
+      this.controller.mount(el)
+    })
     inject(DestroyRef).onDestroy(() => {
       unsubscribe()
       this.controller.destroy()

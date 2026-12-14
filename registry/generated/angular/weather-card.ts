@@ -70,7 +70,11 @@ export class WeatherCard {
     effect(() => this.controller.setLow(this.low()))
     effect(() => this.controller.setHours(this.hours()))
     effect(() => this.controller.setUnit(this.unit()))
-    afterNextRender(() => this.controller.mount(host.querySelector<HTMLElement>('[data-slot="weather-card"]')!))
+    afterNextRender(() => {
+      const el = host.querySelector<HTMLElement>('[data-slot="weather-card"]')!
+      Reflect.set(el, Symbol.for('uispace'), { name: 'weather-card', controller: this.controller })
+      this.controller.mount(el)
+    })
     inject(DestroyRef).onDestroy(() => {
       unsubscribe()
       this.controller.destroy()

@@ -35,7 +35,10 @@ watch(() => props.countries, (value) => controller.setCountries(value))
 watch(() => props.devices, (value) => controller.setDevices(value))
 watch(() => props.figures, (value) => controller.setFigures(value))
 watch(() => props.live, (value) => controller.setLive(value))
-onMounted(() => controller.mount(root.value!))
+onMounted(() => {
+  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'analytics-map', controller: controller })
+  controller.mount(root.value!)
+})
 onBeforeUnmount(() => {
   unsubscribe()
   controller.destroy()

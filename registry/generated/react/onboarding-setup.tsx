@@ -28,6 +28,7 @@ export function OnboardingSetup(props: OnboardingSetupProps) {
   useEffect(() => controller.setTasks(props.tasks), [controller, props.tasks])
   useEffect(() => controller.setListHeading(props.listHeading), [controller, props.listHeading])
   useEffect(() => {
+    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'onboarding-setup', controller: controller })
     controller.mount(root.current!)
     return () => controller.destroy()
   }, [controller])

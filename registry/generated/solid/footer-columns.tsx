@@ -27,6 +27,7 @@ export function FooterColumns(props: FooterColumnsProps) {
   createEffect(() => props.columns, (value) => controller.setColumns(value))
   createEffect(() => props.legal, (value) => controller.setLegal(value))
   onSettled(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'footer-columns', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

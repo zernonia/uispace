@@ -24,6 +24,7 @@ export function CodeBlock(props: CodeBlockProps) {
   useEffect(() => controller.setFilename(props.filename), [controller, props.filename])
   useEffect(() => controller.setHighlight(props.highlight), [controller, props.highlight])
   useEffect(() => {
+    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'code-block', controller: controller })
     controller.mount(root.current!)
     return () => controller.destroy()
   }, [controller])

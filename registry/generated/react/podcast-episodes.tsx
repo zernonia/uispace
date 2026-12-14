@@ -24,6 +24,7 @@ export function PodcastEpisodes(props: PodcastEpisodesProps) {
   useEffect(() => controller.setHeading(props.heading), [controller, props.heading])
   useEffect(() => controller.setEpisodes(props.episodes), [controller, props.episodes])
   useEffect(() => {
+    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'podcast-episodes', controller: controller })
     controller.mount(root.current!)
     return () => controller.destroy()
   }, [controller])

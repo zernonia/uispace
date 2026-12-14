@@ -21,6 +21,7 @@ export function LogViewer(props: LogViewerProps) {
   createEffect(() => props.lines, (value) => controller.setLines(value))
   createEffect(() => props.heading, (value) => controller.setHeading(value))
   onSettled(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'log-viewer', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

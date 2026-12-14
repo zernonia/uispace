@@ -83,7 +83,11 @@ export class PricingSingle {
     effect(() => this.controller.setCurrency(this.currency()))
     effect(() => this.controller.setFeatures(this.features()))
     effect(() => this.controller.setMinSeats(this.minSeats()))
-    afterNextRender(() => this.controller.mount(host.querySelector<HTMLElement>('[data-slot="pricing-single"]')!))
+    afterNextRender(() => {
+      const el = host.querySelector<HTMLElement>('[data-slot="pricing-single"]')!
+      Reflect.set(el, Symbol.for('uispace'), { name: 'pricing-single', controller: this.controller })
+      this.controller.mount(el)
+    })
     inject(DestroyRef).onDestroy(() => {
       unsubscribe()
       this.controller.destroy()

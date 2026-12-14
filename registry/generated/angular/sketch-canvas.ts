@@ -114,7 +114,11 @@ export class SketchCanvas {
     effect(() => this.controller.setColors(this.colors()))
     effect(() => this.controller.setSizes(this.sizes()))
     effect(() => this.controller.setBackground(this.background()))
-    afterNextRender(() => this.controller.mount(host.querySelector<HTMLElement>('[data-slot="sketch-canvas"]')!))
+    afterNextRender(() => {
+      const el = host.querySelector<HTMLElement>('[data-slot="sketch-canvas"]')!
+      Reflect.set(el, Symbol.for('uispace'), { name: 'sketch-canvas', controller: this.controller })
+      this.controller.mount(el)
+    })
     inject(DestroyRef).onDestroy(() => {
       unsubscribe()
       this.controller.destroy()

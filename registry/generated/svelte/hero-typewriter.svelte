@@ -43,6 +43,7 @@
   $effect(() => controller.setPrimary(primary))
   $effect(() => controller.setSecondary(secondary))
   onMount(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'hero-typewriter', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

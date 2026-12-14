@@ -31,6 +31,7 @@
   $effect(() => controller.setTo(to))
   $effect(() => controller.setNow(now))
   onMount(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'agenda', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

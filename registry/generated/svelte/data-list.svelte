@@ -20,6 +20,7 @@
   $effect(() => controller.setItems(items))
   $effect(() => controller.setOrientation(orientation))
   onMount(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'data-list', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

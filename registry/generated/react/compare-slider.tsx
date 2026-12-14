@@ -22,6 +22,7 @@ export function CompareSlider(props: CompareSliderProps) {
   })
   useEffect(() => controller.setPosition(props.position), [controller, props.position])
   useEffect(() => {
+    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'compare-slider', controller: controller })
     controller.mount(root.current!)
     return () => controller.destroy()
   }, [controller])

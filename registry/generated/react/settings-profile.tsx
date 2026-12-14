@@ -22,6 +22,7 @@ export function SettingsProfile(props: SettingsProfileProps) {
   useEffect(() => controller.setProfile(props.profile), [controller, props.profile])
   useEffect(() => controller.setHues(props.hues), [controller, props.hues])
   useEffect(() => {
+    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'settings-profile', controller: controller })
     controller.mount(root.current!)
     return () => controller.destroy()
   }, [controller])

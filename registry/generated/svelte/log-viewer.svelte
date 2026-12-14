@@ -20,6 +20,7 @@
   $effect(() => controller.setLines(lines))
   $effect(() => controller.setHeading(heading))
   onMount(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'log-viewer', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

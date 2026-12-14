@@ -55,7 +55,11 @@ export class CreditCard {
     effect(() => this.controller.setExpiry(this.expiry()))
     effect(() => this.controller.setCvc(this.cvc()))
     effect(() => this.controller.setFlipped(this.flipped()))
-    afterNextRender(() => this.controller.mount(host.querySelector<HTMLElement>('[data-slot="credit-card"]')!))
+    afterNextRender(() => {
+      const el = host.querySelector<HTMLElement>('[data-slot="credit-card"]')!
+      Reflect.set(el, Symbol.for('uispace'), { name: 'credit-card', controller: this.controller })
+      this.controller.mount(el)
+    })
     inject(DestroyRef).onDestroy(() => {
       unsubscribe()
       this.controller.destroy()

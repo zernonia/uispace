@@ -37,6 +37,7 @@
   $effect(() => controller.setHue(hue))
   $effect(() => controller.setLink(link))
   onMount(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'case-study', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

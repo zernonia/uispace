@@ -37,6 +37,7 @@ export function SettingsBilling(props: SettingsBillingProps) {
   createEffect(() => props.renews, (value) => controller.setRenews(value))
   createEffect(() => props.currency, (value) => controller.setCurrency(value))
   onSettled(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'settings-billing', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

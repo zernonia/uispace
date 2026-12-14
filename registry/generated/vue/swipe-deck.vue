@@ -18,7 +18,10 @@ const unsubscribe = controller.subscribe(() => (state.value = controller.getStat
 const stack = useTemplateRef<HTMLElement>('stack')
 
 watch(() => props.items, (value) => controller.setItems(value))
-onMounted(() => controller.mount(stack.value!))
+onMounted(() => {
+  Reflect.set(stack.value!, Symbol.for('uispace'), { name: 'swipe-deck', controller: controller })
+  controller.mount(stack.value!)
+})
 onBeforeUnmount(() => {
   unsubscribe()
   controller.destroy()

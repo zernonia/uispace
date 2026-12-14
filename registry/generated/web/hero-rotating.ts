@@ -150,6 +150,7 @@ export class HeroRotatingElement extends HTMLElement {
     update()
     this.replaceChildren(n0)
     this.#unsubscribe = controller.subscribe(update)
+    Reflect.set(root, Symbol.for('uispace'), { name: 'hero-rotating', controller: controller })
     controller.mount(root)
   }
 

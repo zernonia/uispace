@@ -30,7 +30,11 @@ export class ProgressRing {
     const host: HTMLElement = inject(ElementRef).nativeElement
     effect(() => this.controller.setValue(this.value()))
     effect(() => this.controller.setMax(this.max()))
-    afterNextRender(() => this.controller.mount(host.querySelector<HTMLElement>('[data-slot="progress-ring"]')!))
+    afterNextRender(() => {
+      const el = host.querySelector<HTMLElement>('[data-slot="progress-ring"]')!
+      Reflect.set(el, Symbol.for('uispace'), { name: 'progress-ring', controller: this.controller })
+      this.controller.mount(el)
+    })
     inject(DestroyRef).onDestroy(() => {
       unsubscribe()
       this.controller.destroy()

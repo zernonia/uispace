@@ -31,6 +31,7 @@ export function ReleaseChecklist(props: ReleaseChecklistProps) {
   useEffect(() => controller.setItems(props.items), [controller, props.items])
   useEffect(() => controller.setLast(props.last), [controller, props.last])
   useEffect(() => {
+    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'release-checklist', controller: controller })
     controller.mount(root.current!)
     return () => controller.destroy()
   }, [controller])

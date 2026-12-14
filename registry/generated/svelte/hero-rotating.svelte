@@ -34,6 +34,7 @@
   $effect(() => controller.setSecondary(secondary))
   $effect(() => controller.setInterval(interval))
   onMount(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'hero-rotating', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

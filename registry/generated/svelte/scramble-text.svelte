@@ -17,6 +17,7 @@
 
   $effect(() => controller.setText(text))
   onMount(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'scramble-text', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

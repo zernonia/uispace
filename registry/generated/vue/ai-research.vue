@@ -31,7 +31,10 @@ watch(() => props.answer, (value) => controller.setAnswer(value))
 watch(() => props.sources, (value) => controller.setSources(value))
 watch(() => props.placeholder, (value) => controller.setPlaceholder(value))
 watch(() => props.models, (value) => controller.setModels(value))
-onMounted(() => controller.mount(root.value!))
+onMounted(() => {
+  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'ai-research', controller: controller })
+  controller.mount(root.value!)
+})
 onBeforeUnmount(() => {
   unsubscribe()
   controller.destroy()

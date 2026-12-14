@@ -38,6 +38,7 @@
   $effect(() => controller.setFormat(format))
   $effect(() => controller.setTint(tint))
   onMount(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'choropleth-map', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

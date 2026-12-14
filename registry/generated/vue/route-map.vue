@@ -27,7 +27,10 @@ watch(() => props.stops, (value) => controller.setStops(value))
 watch(() => props.selected, (value) => controller.setSelected(value))
 watch(() => props.mapStyle, (value) => controller.setMapStyle(value))
 watch(() => props.playback, (value) => controller.setPlayback(value))
-onMounted(() => controller.mount(root.value!))
+onMounted(() => {
+  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'route-map', controller: controller })
+  controller.mount(root.value!)
+})
 onBeforeUnmount(() => {
   unsubscribe()
   controller.destroy()

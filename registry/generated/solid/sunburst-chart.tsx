@@ -24,6 +24,7 @@ export function SunburstChart(props: SunburstChartProps) {
   createEffect(() => props.label, (value) => controller.setLabel(value))
   createEffect(() => props.format, (value) => controller.setFormat(value))
   onSettled(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'sunburst-chart', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

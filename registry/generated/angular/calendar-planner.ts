@@ -65,7 +65,11 @@ export class CalendarPlanner {
     effect(() => this.controller.setValue(this.value()))
     effect(() => this.controller.setFrom(this.from()))
     effect(() => this.controller.setTo(this.to()))
-    afterNextRender(() => this.controller.mount(host.querySelector<HTMLElement>('[data-slot="calendar-planner"]')!))
+    afterNextRender(() => {
+      const el = host.querySelector<HTMLElement>('[data-slot="calendar-planner"]')!
+      Reflect.set(el, Symbol.for('uispace'), { name: 'calendar-planner', controller: this.controller })
+      this.controller.mount(el)
+    })
     inject(DestroyRef).onDestroy(() => {
       unsubscribe()
       this.controller.destroy()

@@ -20,6 +20,7 @@ export function Empty(props: EmptyProps) {
   let root!: HTMLElementTagNameMap['div']
 
   onSettled(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'empty', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

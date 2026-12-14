@@ -45,6 +45,7 @@ export function DevIncident(props: DevIncidentProps) {
   createEffect(() => props.responders, (value) => controller.setResponders(value))
   createEffect(() => props.updates, (value) => controller.setUpdates(value))
   onSettled(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'dev-incident', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

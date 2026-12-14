@@ -103,7 +103,11 @@ export class SignupSteps {
     effect(() => this.controller.setTitle(this.title()))
     effect(() => this.controller.setRoles(this.roles()))
     effect(() => this.controller.setPlans(this.plans()))
-    afterNextRender(() => this.controller.mount(host.querySelector<HTMLElement>('[data-slot="signup-steps"]')!))
+    afterNextRender(() => {
+      const el = host.querySelector<HTMLElement>('[data-slot="signup-steps"]')!
+      Reflect.set(el, Symbol.for('uispace'), { name: 'signup-steps', controller: this.controller })
+      this.controller.mount(el)
+    })
     inject(DestroyRef).onDestroy(() => {
       unsubscribe()
       this.controller.destroy()

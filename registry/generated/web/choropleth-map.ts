@@ -197,6 +197,7 @@ export class ChoroplethMapElement extends HTMLElement {
     update()
     this.replaceChildren(n0)
     this.#unsubscribe = controller.subscribe(update)
+    Reflect.set(root, Symbol.for('uispace'), { name: 'choropleth-map', controller: controller })
     controller.mount(root)
   }
 

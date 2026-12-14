@@ -101,6 +101,7 @@ export class FeaturesStepsElement extends HTMLElement {
     update()
     this.replaceChildren(n0)
     this.#unsubscribe = controller.subscribe(update)
+    Reflect.set(root, Symbol.for('uispace'), { name: 'features-steps', controller: controller })
     controller.mount(root)
   }
 

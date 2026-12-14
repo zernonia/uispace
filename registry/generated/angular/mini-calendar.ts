@@ -48,7 +48,11 @@ export class MiniCalendar {
     const host: HTMLElement = inject(ElementRef).nativeElement
     effect(() => this.controller.setValue(this.value()))
     effect(() => this.controller.setLocale(this.locale()))
-    afterNextRender(() => this.controller.mount(host.querySelector<HTMLElement>('[data-slot="mini-calendar"]')!))
+    afterNextRender(() => {
+      const el = host.querySelector<HTMLElement>('[data-slot="mini-calendar"]')!
+      Reflect.set(el, Symbol.for('uispace'), { name: 'mini-calendar', controller: this.controller })
+      this.controller.mount(el)
+    })
     inject(DestroyRef).onDestroy(() => {
       unsubscribe()
       this.controller.destroy()

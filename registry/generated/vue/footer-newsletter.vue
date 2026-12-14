@@ -23,7 +23,10 @@ watch(() => props.brand, (value) => controller.setBrand(value))
 watch(() => props.tagline, (value) => controller.setTagline(value))
 watch(() => props.columns, (value) => controller.setColumns(value))
 watch(() => props.note, (value) => controller.setNote(value))
-onMounted(() => controller.mount(root.value!))
+onMounted(() => {
+  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'footer-newsletter', controller: controller })
+  controller.mount(root.value!)
+})
 onBeforeUnmount(() => {
   unsubscribe()
   controller.destroy()

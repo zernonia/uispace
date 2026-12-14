@@ -38,6 +38,7 @@ export function PricingSingle(props: PricingSingleProps) {
   createEffect(() => props.features, (value) => controller.setFeatures(value))
   createEffect(() => props.minSeats, (value) => controller.setMinSeats(value))
   onSettled(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'pricing-single', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

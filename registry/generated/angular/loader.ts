@@ -41,7 +41,11 @@ export class Loader {
     effect(() => this.controller.setLabel(this.label()))
     effect(() => this.controller.setText(this.text()))
     effect(() => this.controller.setSize(this.size()))
-    afterNextRender(() => this.controller.mount(host.querySelector<HTMLElement>('[data-slot="loader"]')!))
+    afterNextRender(() => {
+      const el = host.querySelector<HTMLElement>('[data-slot="loader"]')!
+      Reflect.set(el, Symbol.for('uispace'), { name: 'loader', controller: this.controller })
+      this.controller.mount(el)
+    })
     inject(DestroyRef).onDestroy(() => {
       unsubscribe()
       this.controller.destroy()

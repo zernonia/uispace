@@ -39,6 +39,7 @@ export function GeojsonMap(props: GeojsonMapProps) {
   createEffect(() => props.selected, (value) => controller.setSelected(value))
   createEffect(() => props.mapStyle, (value) => controller.setMapStyle(value))
   onSettled(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'geojson-map', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

@@ -56,7 +56,11 @@ export class BlossomPicker {
     effect(() => this.controller.setSelected(this.selected()))
     effect(() => this.controller.setShade(this.shade()))
     effect(() => this.controller.setClosed(this.closed()))
-    afterNextRender(() => this.controller.mount(host.querySelector<HTMLElement>('[data-slot="blossom-picker"]')!))
+    afterNextRender(() => {
+      const el = host.querySelector<HTMLElement>('[data-slot="blossom-picker"]')!
+      Reflect.set(el, Symbol.for('uispace'), { name: 'blossom-picker', controller: this.controller })
+      this.controller.mount(el)
+    })
     inject(DestroyRef).onDestroy(() => {
       unsubscribe()
       this.controller.destroy()

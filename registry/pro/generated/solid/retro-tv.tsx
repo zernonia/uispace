@@ -23,6 +23,7 @@ export function RetroTv(props: RetroTvProps) {
   createEffect(() => props.colors, (value) => controller.setColors(value))
   createEffect(() => props.speed, (value) => controller.setSpeed(value))
   onSettled(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'retro-tv', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

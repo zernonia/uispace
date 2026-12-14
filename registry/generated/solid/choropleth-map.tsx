@@ -39,6 +39,7 @@ export function ChoroplethMap(props: ChoroplethMapProps) {
   createEffect(() => props.format, (value) => controller.setFormat(value))
   createEffect(() => props.tint, (value) => controller.setTint(value))
   onSettled(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'choropleth-map', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

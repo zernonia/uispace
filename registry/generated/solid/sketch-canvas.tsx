@@ -29,6 +29,7 @@ export function SketchCanvas(props: SketchCanvasProps) {
   createEffect(() => props.sizes, (value) => controller.setSizes(value))
   createEffect(() => props.background, (value) => controller.setBackground(value))
   onSettled(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'sketch-canvas', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

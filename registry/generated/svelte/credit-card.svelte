@@ -29,6 +29,7 @@
   $effect(() => controller.setCvc(cvc))
   $effect(() => controller.setFlipped(flipped))
   onMount(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'credit-card', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

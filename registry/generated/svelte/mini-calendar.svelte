@@ -22,6 +22,7 @@
   $effect(() => controller.setValue(value))
   $effect(() => controller.setLocale(locale))
   onMount(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'mini-calendar', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

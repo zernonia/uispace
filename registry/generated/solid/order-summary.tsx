@@ -32,6 +32,7 @@ export function OrderSummary(props: OrderSummaryProps) {
   createEffect(() => props.shipping, (value) => controller.setShipping(value))
   createEffect(() => props.codes, (value) => controller.setCodes(value))
   onSettled(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'order-summary', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

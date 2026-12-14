@@ -23,6 +23,7 @@ export function DeviceFrame(props: DeviceFrameProps) {
   createEffect(() => props.device, (value) => controller.setDevice(value))
   createEffect(() => props.url, (value) => controller.setUrl(value))
   onSettled(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'device-frame', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

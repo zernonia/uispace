@@ -18,7 +18,10 @@ const root = useTemplateRef<HTMLElement>('root')
 watch(() => props.value, (value) => controller.setValue(value))
 watch(() => props.level, (value) => controller.setLevel(value))
 watch(() => props.label, (value) => controller.setLabel(value))
-onMounted(() => controller.mount(root.value!))
+onMounted(() => {
+  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'qr-code', controller: controller })
+  controller.mount(root.value!)
+})
 onBeforeUnmount(() => {
   unsubscribe()
   controller.destroy()

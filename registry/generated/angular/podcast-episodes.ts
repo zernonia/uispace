@@ -78,7 +78,11 @@ export class PodcastEpisodes {
     effect(() => this.controller.setShow(this.show()))
     effect(() => this.controller.setHeading(this.heading()))
     effect(() => this.controller.setEpisodes(this.episodes()))
-    afterNextRender(() => this.controller.mount(host.querySelector<HTMLElement>('[data-slot="podcast-episodes"]')!))
+    afterNextRender(() => {
+      const el = host.querySelector<HTMLElement>('[data-slot="podcast-episodes"]')!
+      Reflect.set(el, Symbol.for('uispace'), { name: 'podcast-episodes', controller: this.controller })
+      this.controller.mount(el)
+    })
     inject(DestroyRef).onDestroy(() => {
       unsubscribe()
       this.controller.destroy()

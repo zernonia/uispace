@@ -34,7 +34,10 @@ watch(() => props.current, (value) => controller.setCurrent(value))
 watch(() => props.lines, (value) => controller.setLines(value))
 watch(() => props.responders, (value) => controller.setResponders(value))
 watch(() => props.updates, (value) => controller.setUpdates(value))
-onMounted(() => controller.mount(root.value!))
+onMounted(() => {
+  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'dev-incident', controller: controller })
+  controller.mount(root.value!)
+})
 onBeforeUnmount(() => {
   unsubscribe()
   controller.destroy()

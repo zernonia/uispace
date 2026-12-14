@@ -18,6 +18,7 @@
 
   $effect(() => controller.setMax(max))
   onMount(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'tilt-card', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

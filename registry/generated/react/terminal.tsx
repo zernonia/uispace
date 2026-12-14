@@ -17,6 +17,7 @@ export function Terminal(props: TerminalProps) {
   useEffect(() => controller.setLines(props.lines), [controller, props.lines])
   useEffect(() => controller.setHeading(props.heading), [controller, props.heading])
   useEffect(() => {
+    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'terminal', controller: controller })
     controller.mount(root.current!)
     return () => controller.destroy()
   }, [controller])

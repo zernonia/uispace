@@ -20,6 +20,7 @@ export function TodoCheck(props: TodoCheckProps) {
 
   createEffect(() => props.items, (value) => controller.setItems(value))
   onSettled(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'todo-check', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

@@ -25,6 +25,7 @@
   $effect(() => controller.setValue(value))
   $effect(() => controller.setMultiple(multiple))
   onMount(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'toggle-group', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

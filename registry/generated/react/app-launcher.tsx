@@ -28,6 +28,7 @@ export function AppLauncher(props: AppLauncherProps) {
   useEffect(() => controller.setApps(props.apps), [controller, props.apps])
   useEffect(() => controller.setActions(props.actions), [controller, props.actions])
   useEffect(() => {
+    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'app-launcher', controller: controller })
     controller.mount(root.current!)
     return () => controller.destroy()
   }, [controller])

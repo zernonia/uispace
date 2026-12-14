@@ -34,6 +34,7 @@ export function HeroTerminal(props: HeroTerminalProps) {
   createEffect(() => props.command, (value) => controller.setCommand(value))
   createEffect(() => props.primary, (value) => controller.setPrimary(value))
   onSettled(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'hero-terminal', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

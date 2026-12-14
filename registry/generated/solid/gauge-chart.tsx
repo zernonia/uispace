@@ -33,6 +33,7 @@ export function GaugeChart(props: GaugeChartProps) {
   createEffect(() => props.zones, (value) => controller.setZones(value))
   createEffect(() => props.format, (value) => controller.setFormat(value))
   onSettled(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'gauge-chart', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

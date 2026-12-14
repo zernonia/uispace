@@ -20,6 +20,7 @@ export function Clipboard(props: ClipboardProps) {
 
   createEffect(() => props.value, (value) => controller.setValue(value))
   onSettled(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'clipboard', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

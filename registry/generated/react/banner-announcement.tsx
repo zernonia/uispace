@@ -27,6 +27,7 @@ export function BannerAnnouncement(props: BannerAnnouncementProps) {
   useEffect(() => controller.setLink(props.link), [controller, props.link])
   useEffect(() => controller.setPersistent(props.persistent), [controller, props.persistent])
   useEffect(() => {
+    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'banner-announcement', controller: controller })
     controller.mount(root.current!)
     return () => controller.destroy()
   }, [controller])

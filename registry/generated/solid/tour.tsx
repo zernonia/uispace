@@ -21,6 +21,7 @@ export function Tour(props: TourProps) {
 
   createEffect(() => props.steps, (value) => controller.setSteps(value))
   onSettled(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'tour', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

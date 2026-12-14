@@ -47,6 +47,7 @@ export function ProductDetail(props: ProductDetailProps) {
   createEffect(() => props.rating, (value) => controller.setRating(value))
   createEffect(() => props.reviews, (value) => controller.setReviews(value))
   onSettled(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'product-detail', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

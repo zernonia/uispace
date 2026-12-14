@@ -30,6 +30,7 @@ export function FeaturesShowcase(props: FeaturesShowcaseProps) {
   createEffect(() => props.items, (value) => controller.setItems(value))
   createEffect(() => props.interval, (value) => controller.setInterval(value))
   onSettled(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'features-showcase', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

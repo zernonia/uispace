@@ -28,6 +28,7 @@ export function ColorStudio(props: ColorStudioProps) {
   useEffect(() => controller.setColors(props.colors), [controller, props.colors])
   useEffect(() => controller.setMax(props.max), [controller, props.max])
   useEffect(() => {
+    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'color-studio', controller: controller })
     controller.mount(root.current!)
     return () => controller.destroy()
   }, [controller])

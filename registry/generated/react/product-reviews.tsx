@@ -25,6 +25,7 @@ export function ProductReviews(props: ProductReviewsProps) {
   useEffect(() => controller.setSubheading(props.subheading), [controller, props.subheading])
   useEffect(() => controller.setReviews(props.reviews), [controller, props.reviews])
   useEffect(() => {
+    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'product-reviews', controller: controller })
     controller.mount(root.current!)
     return () => controller.destroy()
   }, [controller])

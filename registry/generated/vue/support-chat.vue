@@ -29,7 +29,10 @@ watch(() => props.messages, (value) => controller.setMessages(value))
 watch(() => props.agents, (value) => controller.setAgents(value))
 watch(() => props.quick, (value) => controller.setQuick(value))
 watch(() => props.answers, (value) => controller.setAnswers(value))
-onMounted(() => controller.mount(root.value!))
+onMounted(() => {
+  Reflect.set(root.value!, Symbol.for('uispace'), { name: 'support-chat', controller: controller })
+  controller.mount(root.value!)
+})
 onBeforeUnmount(() => {
   unsubscribe()
   controller.destroy()

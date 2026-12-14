@@ -1,7 +1,7 @@
 {
   "name": "@uispace/angular",
   "version": "0.1.0",
-  "description": "uispace for Angular: Motion helpers and reactive utilities (injectDark, injectMagicKeys, injectSpring…).",
+  "description": "uispace for Angular: Motion helpers and reactive utilities (injectDark, injectMagicKeys, injectSpring\u2026).",
   "license": "MIT",
   "author": "zernonia",
   "homepage": "https://uispace.dev",
@@ -49,7 +49,9 @@
   },
   "files": [
     "dist",
-    "README.md"
+    "README.md",
+    "docs",
+    "skills"
   ],
   "publishConfig": {
     "access": "public"

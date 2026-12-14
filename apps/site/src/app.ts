@@ -680,10 +680,11 @@ function enhance(route: Route) {
   lazyPreviews(view)
   if (route.page === 'detail') enhanceDetail($('.detail', view)!)
   if (route.page === 'browse') enhanceBrowse($('.browse', view)!)
-  if (['installation', 'ai', 'introduction', 'philosophy', 'styling', 'animation', 'composition', 'customization', 'typescript', 'dates-and-times', 'server-rendering', 'themes', 'skill', 'accessibility', 'changelog', 'cli', 'dark-mode', 'utilities', 'util', 'forms', 'registry', 'llms-txt'].includes(route.page)) {
+  if (['installation', 'ai', 'introduction', 'philosophy', 'styling', 'animation', 'composition', 'customization', 'typescript', 'dates-and-times', 'server-rendering', 'themes', 'skill', 'agents', 'accessibility', 'changelog', 'cli', 'dark-mode', 'utilities', 'util', 'forms', 'registry', 'llms-txt'].includes(route.page)) {
     enhanceSnippets(view)
     wireToc(view)
   }
+  if (route.page === 'agents') void import('./agents-demo').then((m) => m.mountAgentsDemo(view, (el) => mountInto(el, 'rating-summary', fw, stageMounts)))
   if (route.page === 'utilities' || route.page === 'util') void import('./utilities').then((m) => (stopUtilities = m.mountUtilities(view)))
   if (route.page === 'preview') {
     const root = $('.preview-page', view)!
@@ -818,6 +819,8 @@ function applyTheme(choice: 'light' | 'dark' | 'system') {
   // Pro scenes read the theme's colours when they mount: re-mount them in the new theme.
   remountPreviews()
 }
+// WebMCP: the site's own tools for a browser's agent (search, read, open, switch).
+void import('./webmcp').then((m) => m.registerSiteTools({ catalog, navigate, framework: () => fw, setFramework: (f) => changeFw(f as Framework), setTheme: applyTheme }))
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => {
   if ((document.documentElement.dataset.themeChoice ?? 'system') === 'system') applyTheme('system')
 })

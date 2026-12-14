@@ -34,6 +34,7 @@ export function ClusterMap(props: ClusterMapProps) {
   useEffect(() => controller.setFormat(props.format), [controller, props.format])
   useEffect(() => controller.setMapStyle(props.mapStyle), [controller, props.mapStyle])
   useEffect(() => {
+    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'cluster-map', controller: controller })
     controller.mount(root.current!)
     return () => controller.destroy()
   }, [controller])

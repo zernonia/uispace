@@ -70,7 +70,11 @@ export class CommitList {
     const host: HTMLElement = inject(ElementRef).nativeElement
     effect(() => this.controller.setCommits(this.commits()))
     effect(() => this.controller.setBranch(this.branch()))
-    afterNextRender(() => this.controller.mount(host.querySelector<HTMLElement>('[data-slot="commit-list"]')!))
+    afterNextRender(() => {
+      const el = host.querySelector<HTMLElement>('[data-slot="commit-list"]')!
+      Reflect.set(el, Symbol.for('uispace'), { name: 'commit-list', controller: this.controller })
+      this.controller.mount(el)
+    })
     inject(DestroyRef).onDestroy(() => {
       unsubscribe()
       this.controller.destroy()

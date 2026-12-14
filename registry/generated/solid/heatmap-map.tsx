@@ -45,6 +45,7 @@ export function HeatmapMap(props: HeatmapMapProps) {
   createEffect(() => props.format, (value) => controller.setFormat(value))
   createEffect(() => props.mapStyle, (value) => controller.setMapStyle(value))
   onSettled(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'heatmap-map', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

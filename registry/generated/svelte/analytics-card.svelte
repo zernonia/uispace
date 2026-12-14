@@ -33,6 +33,7 @@
   $effect(() => controller.setGeo(geo))
   $effect(() => controller.setPoints(points))
   onMount(() => {
+    Reflect.set(root, Symbol.for('uispace'), { name: 'analytics-card', controller: controller })
     controller.mount(root)
     return () => {
       unsubscribe()

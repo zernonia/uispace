@@ -213,6 +213,7 @@ export class CommentThreadElement extends HTMLElement {
     update()
     this.replaceChildren(n0)
     this.#unsubscribe = controller.subscribe(update)
+    Reflect.set(root, Symbol.for('uispace'), { name: 'comment-thread', controller: controller })
     controller.mount(root)
   }
 

@@ -93,7 +93,11 @@ export class DashboardOrders {
     effect(() => this.controller.setHeading(this.heading()))
     effect(() => this.controller.setOrders(this.orders()))
     effect(() => this.controller.setCurrency(this.currency()))
-    afterNextRender(() => this.controller.mount(host.querySelector<HTMLElement>('[data-slot="dashboard-orders"]')!))
+    afterNextRender(() => {
+      const el = host.querySelector<HTMLElement>('[data-slot="dashboard-orders"]')!
+      Reflect.set(el, Symbol.for('uispace'), { name: 'dashboard-orders', controller: this.controller })
+      this.controller.mount(el)
+    })
     inject(DestroyRef).onDestroy(() => {
       unsubscribe()
       this.controller.destroy()

@@ -37,56 +37,56 @@
       "label": "One utility",
       "pkg": "@uispace/core",
       "code": "import { createMagicKeys } from '@uispace/core/utils'",
-      "bytes": 1572,
-      "gzip": 814,
+      "bytes": 1686,
+      "gzip": 854,
       "whole": false
     },
     {
       "label": "Everything in the root",
       "pkg": "@uispace/core",
       "code": "import * as all from '@uispace/core'",
-      "bytes": 200908,
-      "gzip": 69659,
+      "bytes": 201829,
+      "gzip": 69962,
       "whole": true
     },
     {
       "label": "useDark",
       "pkg": "@uispace/react",
       "code": "import { useDark } from '@uispace/react'",
-      "bytes": 2420,
-      "gzip": 1127,
+      "bytes": 2535,
+      "gzip": 1165,
       "whole": false
     },
     {
       "label": "useDark",
       "pkg": "@uispace/vue",
       "code": "import { useDark } from '@uispace/vue'",
-      "bytes": 2505,
-      "gzip": 1186,
+      "bytes": 2619,
+      "gzip": 1224,
       "whole": false
     },
     {
       "label": "useDark",
       "pkg": "@uispace/svelte",
       "code": "import { useDark } from '@uispace/svelte'",
-      "bytes": 2173,
-      "gzip": 999,
+      "bytes": 2287,
+      "gzip": 1038,
       "whole": false
     },
     {
       "label": "useDark",
       "pkg": "@uispace/solid",
       "code": "import { useDark } from '@uispace/solid'",
-      "bytes": 2327,
-      "gzip": 1098,
+      "bytes": 2442,
+      "gzip": 1136,
       "whole": false
     },
     {
       "label": "Motion",
       "pkg": "@uispace/react",
       "code": "import { Motion } from '@uispace/react'",
-      "bytes": 3695,
-      "gzip": 1670,
+      "bytes": 3827,
+      "gzip": 1736,
       "whole": false
     },
     {
@@ -115,8 +115,8 @@
     }
   ],
   "theme": {
-    "bytes": 668763,
-    "gzip": 109689,
+    "bytes": 672615,
+    "gzip": 110501,
     "files": [
       {
         "file": "blocks-4.css",
@@ -125,13 +125,13 @@
       },
       {
         "file": "ui-4.css",
-        "bytes": 83473,
-        "gzip": 15488
+        "bytes": 83656,
+        "gzip": 15519
       },
       {
         "file": "ui.css",
-        "bytes": 43017,
-        "gzip": 8839
+        "bytes": 43171,
+        "gzip": 8870
       },
       {
         "file": "blocks-2.css",
@@ -190,8 +190,13 @@
       },
       {
         "file": "extras.css",
-        "bytes": 12107,
-        "gzip": 2755
+        "bytes": 12106,
+        "gzip": 2763
+      },
+      {
+        "file": "controls.css",
+        "bytes": 11548,
+        "gzip": 2528
       },
       {
         "file": "flow.css",
@@ -204,19 +209,14 @@
         "gzip": 1942
       },
       {
-        "file": "controls.css",
-        "bytes": 8098,
-        "gzip": 1830
-      },
-      {
         "file": "motion.css",
         "bytes": 6133,
         "gzip": 1483
       },
       {
         "file": "tokens.css",
-        "bytes": 3891,
-        "gzip": 1295
+        "bytes": 3957,
+        "gzip": 1313
       },
       {
         "file": "templates.css",

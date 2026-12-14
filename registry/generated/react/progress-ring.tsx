@@ -17,6 +17,7 @@ export function ProgressRing(props: ProgressRingProps) {
   useEffect(() => controller.setValue(props.value), [controller, props.value])
   useEffect(() => controller.setMax(props.max), [controller, props.max])
   useEffect(() => {
+    Reflect.set(root.current!, Symbol.for('uispace'), { name: 'progress-ring', controller: controller })
     controller.mount(root.current!)
     return () => controller.destroy()
   }, [controller])
