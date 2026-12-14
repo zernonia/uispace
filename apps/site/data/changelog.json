@@ -3,6 +3,24 @@
   "date": "2026-12-14",
   "notes": [
    {
+    "text": "Draw the logo as a ring around a square",
+    "kind": "improved",
+    "pro": false,
+    "commit": "c05ab4a"
+   },
+   {
+    "text": "Re-shoot the cards with the new buttons",
+    "kind": "improved",
+    "pro": false,
+    "commit": "911c4a3"
+   },
+   {
+    "text": "Refresh site data",
+    "kind": "improved",
+    "pro": false,
+    "commit": "ebf8b30"
+   },
+   {
     "text": "Give every utility its own page, and keep the sidebar still on load",
     "kind": "improved",
     "pro": false,
