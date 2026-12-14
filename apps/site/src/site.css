@@ -8243,3 +8243,221 @@ kbd:not([data-slot]) {
   & > code { color: var(--accent-ink); font-size: 12.5px; }
   & p { margin: 8px 0 0; color: var(--dim); font-size: 13.5px; line-height: 1.55; }
 }
+
+/* ---------------------------------------------------------------- landing pages (frameworks, comparisons) */
+
+.ld-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 0 0 26px;
+}
+
+/* The framework this page is about is the lit one; the rest stay quiet. */
+.ld-arch .dp-arch-fws li {
+  color: var(--faint);
+
+  &[data-on] {
+    background: var(--accent-soft);
+    color: var(--text);
+    font-weight: 600;
+  }
+}
+
+.ld-fws {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 22px;
+
+  & a {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 14px 8px 10px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: var(--panel);
+    color: var(--text);
+    font-size: 14px;
+    font-weight: 500;
+    text-decoration: none;
+    transition: background-color 120ms ease;
+
+    &:hover {
+      background: var(--accent-soft);
+    }
+
+    & .fw-logo, & .i {
+      width: 18px;
+      height: 18px;
+    }
+  }
+}
+
+.ld-reach {
+  display: grid;
+  gap: 10px;
+
+  & figcaption {
+    margin-top: 6px;
+    color: var(--dim);
+    font-size: 13.5px;
+    line-height: 1.6;
+  }
+}
+
+.ld-reach-row {
+  display: grid;
+  grid-template-columns: 150px minmax(0, 1fr);
+  align-items: center;
+  gap: 14px;
+  padding: 12px 16px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--panel);
+
+  & > b {
+    font-size: 15px;
+  }
+}
+
+.ld-reach-name {
+  display: grid;
+  gap: 2px;
+}
+
+.ld-reach-note {
+  color: var(--dim);
+  font-size: 13px;
+}
+
+/* A framework's mark in its own colours (the site's switcher owns data-fw-logo). */
+.fw-logo[data-lit] svg {
+  filter: none;
+}
+
+.ld-reach-fws {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.ld-reach-fw {
+  display: grid;
+  justify-items: center;
+  gap: 5px;
+  width: 60px;
+  padding: 8px 4px 6px;
+  border-radius: 10px;
+  color: var(--faint);
+
+  & .fw-logo {
+    width: 24px;
+    height: 24px;
+  }
+
+  & small {
+    font-size: 11.5px;
+  }
+
+  &[data-on] {
+    background: var(--accent-soft);
+    color: var(--text);
+  }
+}
+
+.ld-table th[scope="row"] {
+  width: 150px;
+  white-space: nowrap;
+  color: var(--text);
+  font-weight: 600;
+}
+
+.ld-table thead th:not(:first-child) {
+  width: 42%;
+  color: var(--text);
+}
+
+.ld-checked {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin: -8px 0 22px;
+  color: var(--dim);
+  font-size: 13px;
+  line-height: 1.55;
+
+  & .i {
+    flex: none;
+    width: 15px;
+    height: 15px;
+    margin-top: 2px;
+  }
+}
+
+.ld-choose {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 12px;
+  margin-bottom: 22px;
+}
+
+.ld-picks {
+  display: grid;
+  gap: 8px;
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+  color: var(--dim);
+  font-size: 13.5px;
+  line-height: 1.55;
+
+  & li {
+    display: flex;
+    gap: 8px;
+  }
+
+  & .i {
+    flex: none;
+    width: 15px;
+    height: 15px;
+    margin-top: 3px;
+    color: var(--accent-ink);
+  }
+}
+
+.ld-versus {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 12px;
+  margin-bottom: 26px;
+}
+
+.ld-vs {
+  display: block;
+  color: var(--text);
+  text-decoration: none;
+  transition: background-color 120ms ease;
+
+  &:hover {
+    background: var(--accent-soft);
+  }
+
+  & .ld-reach-fws {
+    margin-bottom: 12px;
+    gap: 6px;
+  }
+
+  & .fw-logo {
+    width: 18px;
+    height: 18px;
+  }
+}
+
+@media (max-width: 640px) {
+  .ld-reach-row {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+}

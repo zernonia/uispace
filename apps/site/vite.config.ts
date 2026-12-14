@@ -13,6 +13,7 @@ import { buildRegistry } from './registry.mjs'
 import { page, sidebar, meta, parse, SITE, REPO, DOC_PAGES } from './src/render.ts'
 import { seoHead, seoPage, type SeoPage } from './src/seo.ts'
 import { UTILS } from './src/utils-data.ts'
+import { FW_PAGES, RIVALS } from './src/docs-landing.ts'
 import { KINDS } from './src/catalog.ts'
 import { PRO } from './flags.mjs'
 
@@ -81,7 +82,7 @@ function site(): Plugin {
       // sidebar and the page are parsed and laid out with the stylesheet), so a reload never shows the list jump. The app
       // centres it the same way later (revealCurrent), which lands on the same spot.
       const REVEAL = `<script>(()=>{const n=document.querySelector('#side .side-nav'),c=n&&n.querySelector('a[aria-current="page"]');if(!c)return;const b=n.getBoundingClientRect(),r=c.getBoundingClientRect();n.scrollTop+=r.top-b.top-n.clientHeight/2+r.height/2})()</script>`
-      const routes = ['/', ...KINDS.map((k) => `/browse/${k.id}/`), ...catalog.map((c) => `/c/${c.slug}/`), ...[...catalog.map((c) => c.slug), ...variants].map((s) => `/preview/${s}/`), '/installation/', '/ai/', ...DOC_PAGES.map((p) => `/${p}/`), ...UTILS.map((u) => `/utilities/${u.slug}/`), ...(PRO ? ['/pricing/'] : [])]
+      const routes = ['/', ...KINDS.map((k) => `/browse/${k.id}/`), ...catalog.map((c) => `/c/${c.slug}/`), ...[...catalog.map((c) => c.slug), ...variants].map((s) => `/preview/${s}/`), '/installation/', '/ai/', ...FW_PAGES.map((f) => `/${f}/`), '/compare/', ...RIVALS.map((r) => `/compare/${r.slug}/`), ...DOC_PAGES.map((p) => `/${p}/`), ...UTILS.map((u) => `/utilities/${u.slug}/`), ...(PRO ? ['/pricing/'] : [])]
       // Last changed, where Git knows (pnpm site-data): the components.
       const lastmod: Record<string, string> = existsSync(here('data/lastmod.json')) ? JSON.parse(readFileSync(here('data/lastmod.json'), 'utf8')) : {}
       const shared: SeoPage[] = []
@@ -104,7 +105,7 @@ function site(): Plugin {
           .replace('<meta property="og:title" content="">', () => `<meta property="og:title" content="${esc(m.title)}">`)
           .replace('<meta property="og:description" content="">', () => `<meta property="og:description" content="${esc(m.description)}">`)
           .replace('<aside class="side" id="side"></aside>', () => `<aside class="side" id="side">${sidebar(catalog as never, route)}</aside>`)
-          .replace('<main class="main" id="view" data-route=""></main>', () => `<main class="main" id="view" data-route="${path}">${page(catalog as never, route, route.page === 'detail' ? docs[route.slug] : undefined)}</main>${REVEAL}`)
+          .replace('<main class="main" id="view" data-route=""></main>', () => `<main class="main" id="view" data-route="${path}">${page(catalog as never, route, route.page === 'detail' ? docs[route.slug] : route.page === 'for' ? docs['rating-summary'] : undefined)}</main>${REVEAL}`)
           .replace('<body>', () => `<body data-page="${route.page}">`)
         const target = join(out, file)
         mkdirSync(dirname(target), { recursive: true })

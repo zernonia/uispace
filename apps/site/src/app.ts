@@ -680,7 +680,7 @@ function enhance(route: Route) {
   lazyPreviews(view)
   if (route.page === 'detail') enhanceDetail($('.detail', view)!)
   if (route.page === 'browse') enhanceBrowse($('.browse', view)!)
-  if (['installation', 'ai', 'introduction', 'philosophy', 'styling', 'animation', 'composition', 'customization', 'typescript', 'dates-and-times', 'server-rendering', 'themes', 'skill', 'agents', 'accessibility', 'changelog', 'cli', 'dark-mode', 'utilities', 'util', 'forms', 'registry', 'llms-txt'].includes(route.page)) {
+  if (['installation', 'ai', 'introduction', 'philosophy', 'styling', 'animation', 'composition', 'customization', 'typescript', 'dates-and-times', 'server-rendering', 'themes', 'skill', 'agents', 'accessibility', 'changelog', 'cli', 'dark-mode', 'utilities', 'util', 'forms', 'registry', 'llms-txt', 'for', 'compare'].includes(route.page)) {
     enhanceSnippets(view)
     wireToc(view)
   }
@@ -695,7 +695,8 @@ function enhance(route: Route) {
 // ---------------------------------------------------------------- routing
 
 async function render(route: Route, scroll = true) {
-  const doc = route.page === 'detail' ? ((await docs[route.slug]?.())?.default ?? undefined) : undefined
+  // A framework page prints one component's usage in that framework.
+  const doc = route.page === 'detail' ? ((await docs[route.slug]?.())?.default ?? undefined) : route.page === 'for' ? ((await docs['rating-summary']?.())?.default ?? undefined) : undefined
   teardown()
   const m = meta(catalog, route)
   document.title = m.title

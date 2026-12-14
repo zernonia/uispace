@@ -1,6 +1,7 @@
 // Every page as an HTML string, from the catalogue alone: the build pre-renders each route
 // with these, and the browser re-renders with them when navigating.
 import { KINDS, FRAMEWORK_LABELS, kindOf, type Entry, type Kind, type Doc, type AnatomyNode } from './catalog'
+import { FW_PAGES, RIVALS, frameworkPage, comparePage, compareIndex, fwMeta, compareMeta, type FwPage } from './docs-landing'
 import { icon, fwMark, FW_DEFS, type IconName } from './icons'
 import { PRO } from '../flags.mjs'
 import { introduction, themes, skill, accessibility, changelog } from './docs-pages'
@@ -21,6 +22,8 @@ export type Route =
   | { page: 'browse'; kind?: Kind; q?: string }
   | { page: 'detail'; slug: string }
   | { page: 'installation' }
+  | { page: 'for'; fw: FwPage }
+  | { page: 'compare'; slug?: string }
   | { page: 'pricing' }
   | { page: 'ai' }
   | { page: 'introduction' }
@@ -66,6 +69,8 @@ export function parse(path: string, search = ''): Route {
   if (parts[0] === 'c' && parts[1]) return { page: 'detail', slug: parts[1] }
   if (parts[0] === 'preview' && parts[1]) return { page: 'preview', slug: parts[1] }
   if (parts[0] === 'installation') return { page: 'installation' }
+  if (FW_PAGES.includes(parts[0] as FwPage) && !parts[1]) return { page: 'for', fw: parts[0] as FwPage }
+  if (parts[0] === 'compare') return !parts[1] ? { page: 'compare' } : RIVALS.some((r) => r.slug === parts[1]) ? { page: 'compare', slug: parts[1] } : { page: 'missing' }
   if (parts[0] === 'pricing' && PRO) return { page: 'pricing' }
   if (parts[0] === 'ai') return { page: 'ai' }
   if (parts[0] === 'utilities' && parts[1]) return UTILS.some((u) => u.slug === parts[1]) ? { page: 'util', slug: parts[1] } : { page: 'missing' }
@@ -108,6 +113,10 @@ export function meta(catalog: Entry[], route: Route) {
         return { title: `${k.label} for React, Vue, Svelte, Solid, Angular | uispace`, description: `${n} ${k.label.toLowerCase() === 'ui components' ? 'UI components' : k.label === 'Three.js' || k.label === 'WebGL' ? `${k.label} scenes` : k.label === 'Motion' ? 'motion components' : k.label.toLowerCase()} to copy into your project. ${k.blurb}` }
       }
       break
+    case 'for':
+      return fwMeta(route.fw, count)
+    case 'compare':
+      return compareMeta(route.slug)
     case 'installation':
       return { title: 'Installation | uispace', description: 'Add uispace components to a React, Vue, Svelte, Solid, Angular or Web Components project.' }
     case 'introduction':
@@ -241,6 +250,7 @@ export function sidebar(catalog: Entry[], route: Route) {
         ${doc('CLI', '/cli/', route.page === 'cli', 'terminal')}
         ${doc('Using with AI', '/ai/', route.page === 'ai', 'sparkles')}
         ${doc('Changelog', '/changelog/', route.page === 'changelog', 'history')}
+        ${doc('Compare', '/compare/', route.page === 'compare', 'compass')}
         ${PRO ? doc('Pricing', '/pricing/', route.page === 'pricing', 'pricing') : ''}
       </div>
     </div>
@@ -738,7 +748,7 @@ export function missing() {
 
 // Docs pages get the same "On this page" outline as component pages, built from their
 // section headings (every h2). A heading without an id gets one from its text.
-const TOC_PAGES = new Set<string>(['installation', 'ai', 'util', ...DOC_PAGES])
+const TOC_PAGES = new Set<string>(['installation', 'ai', 'util', 'for', 'compare', ...DOC_PAGES])
 const slugify = (t: string) => t.toLowerCase().replace(/&[a-z#0-9]+;/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
 
 export function withToc(html: string) {
@@ -770,6 +780,8 @@ function pageBody(catalog: Entry[], route: Route, doc?: Doc) {
     case 'browse': return browse(catalog, route)
     case 'detail': return detail(catalog, route.slug, doc)
     case 'installation': return installation()
+    case 'for': return frameworkPage(catalog, route.fw, doc)
+    case 'compare': return route.slug ? comparePage(route.slug) : compareIndex()
     case 'pricing': return pricing(catalog)
     case 'ai': return ai()
     case 'introduction': return introduction(catalog)

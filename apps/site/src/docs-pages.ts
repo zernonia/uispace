@@ -33,7 +33,7 @@ export const next = (links: [string, string, IconName, string][]) =>
   `<nav class="dp-next" aria-label="Read next">${links.map(([label, to, i, note]) => `<a href="${to}">${icon(i)}<span><b>${label}</b><small>${note}</small></span>${icon('arrow', 'dp-next-arrow')}</a>`).join('')}</nav>`
 
 /** A component's card picture (pnpm shots), light and dark, for the pages that show components. */
-const thumb = (e: Entry) => {
+export const thumb = (e: Entry) => {
   const tall = e.kind === 'block' || e.kind === 'template'
   if (!tall && !e.pic) return `<span class="dp-thumb-empty">${icon('sparkles')}</span>`
   return (['light', 'dark'] as const).map((s) => `<img class="shot-${s}" src="/shots/${e.slug}-${s}.webp" alt="" loading="lazy" decoding="async">`).join('')
@@ -80,6 +80,8 @@ export function introduction(catalog: Entry[]) {
     <div class="dp-kinds">${kinds}</div>
     <h2 class="doc-h2">${icon('sparkles')}Principles</h2>
     <div class="dp-ideas">${ideas.map(([i, t, d]) => `<div class="dp-idea"><span class="dp-idea-icon">${icon(i)}</span><b>${t}</b><p>${d}</p></div>`).join('')}</div>
+    <h2 class="doc-h2">${icon('browse')}Your framework</h2>
+    <div class="ld-fws">${FW.map(([id, name, c]) => `<a href="/${id === 'web' ? 'web-components' : id}/" style="--fw:${c}"><span class="fw-logo" data-lit style="--fw:${c}">${fwMark(id)}</span>${name}</a>`).join('')}<a href="/compare/">${icon('compass')}Compare with other libraries</a></div>
     <h2 class="doc-h2">${icon('faq')}Questions</h2>
     ${faqList(PAGE_FAQ.introduction)}
     <h2 class="doc-h2">${icon('docs')}Start here</h2>
