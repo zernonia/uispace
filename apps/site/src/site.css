@@ -7913,9 +7913,34 @@ kbd {
 .ut-grid.ut-solo {
   grid-template-columns: 1fr;
 
-  & .ut-card { padding: 10px; }
+  /* A utility's own page: the demo gets the whole box, edge to edge. */
+  & .ut-card { gap: 0; padding: 0; overflow: hidden; }
   & .ut-head { display: none; }
-  & .ut-body { min-height: 220px; padding: 28px; }
+  & .ut-body {
+    place-items: center;
+    min-height: 380px;
+    padding: 0;
+    border-radius: 0;
+  }
+  /* Surfaces you point at, throw in or scroll fill it. */
+  & .ut-body > :is(.ut-pad, .ut-arena, .ut-parallax) {
+    align-self: stretch;
+    justify-self: stretch;
+    height: auto;
+    min-height: 380px;
+    border-radius: 0;
+  }
+  & .ut-body > .ut-scroll-wrap {
+    align-self: stretch;
+    justify-self: stretch;
+    align-content: center;
+    padding: 20px;
+  }
+  & :is(.ut-scroll, .ut-io) { height: 280px; }
+  & .ut-resize { width: 55%; height: 200px; max-height: 340px; }
+  & .ut-body > .ut-track { justify-self: stretch; margin-inline: 24px; }
+  /* The small ones (keys, clock, buttons, lists) are drawn larger in the bigger box. */
+  & .ut-body > :not(.ut-pad, .ut-arena, .ut-parallax, .ut-scroll-wrap, .ut-track, .ut-resize, .ut-hint) { zoom: 1.4; }
 }
 
 .ut-ssr {

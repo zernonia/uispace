@@ -1,5 +1,5 @@
 import { Component, ElementRef, inject, signal } from '@angular/core'
-import { injectMagicKeys, injectHotkey, injectElementSize, injectLocalStorage, injectSpring, injectMediaQuery, injectDark } from '@uispace/angular'
+import { injectMagicKeys, injectHotkey, injectElementSize, injectLocalStorage, injectSpring, injectMediaQuery, injectDark, injectNow } from '@uispace/angular'
 
 class Demo {
   round = Math.round
@@ -11,6 +11,7 @@ class Demo {
   spring = injectSpring(0)
   wide = injectMediaQuery('(min-width: 600px)')
   dark = injectDark({ storageKey: 'ud-scheme' })
+  now = injectNow({ interval: 200 })
   constructor() { injectHotkey('mod+k', () => this.hits.update((h) => h + 1)) }
   inc() { this.count.set((c) => c + 1) }
 }
@@ -29,5 +30,6 @@ export const UtilsDemo = Component({
       <p data-out="wide">{{ wide() ? 'yes' : 'no' }}</p>
       <button type="button" data-act="dark" (click)="dark.toggle()">Dark</button>
       <p data-out="dark">{{ '' + dark.state().dark }}</p>
+      <p data-out="now">{{ now().getTime() }}</p>
     </div>`,
 })(Demo)

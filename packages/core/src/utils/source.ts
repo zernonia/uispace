@@ -19,9 +19,13 @@ export const resolve = <E extends Element>(t: Target<E>): E | null | undefined =
 
 export const inBrowser = typeof window !== 'undefined' && typeof document !== 'undefined'
 
+// Plain objects and arrays compare by their fields; anything else (a Date, a Map) by identity,
+// since it keeps its state where Object.keys can't see it.
+const plain = (x: object) => Array.isArray(x) || Object.getPrototypeOf(x) === Object.prototype || Object.getPrototypeOf(x) === null
 const same = (a: unknown, b: unknown) => {
   if (Object.is(a, b)) return true
   if (!a || !b || typeof a !== 'object' || typeof b !== 'object' || Array.isArray(a) !== Array.isArray(b)) return false
+  if (!plain(a) || !plain(b)) return false
   const ka = Object.keys(a), kb = Object.keys(b)
   return ka.length === kb.length && ka.every((k) => Object.is((a as any)[k], (b as any)[k]))
 }

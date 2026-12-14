@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { useMagicKeys, useHotkey, useElementSize, useLocalStorage, useSpring, useMediaQuery, useDark } from '@uispace/svelte'
+  import { useMagicKeys, useHotkey, useElementSize, useLocalStorage, useSpring, useMediaQuery, useDark, useNow } from '@uispace/svelte'
 
   const keys = useMagicKeys()
   let hits = $state(0)
@@ -10,6 +10,7 @@
   const spring = useSpring(0)
   const wide = useMediaQuery('(min-width: 600px)')
   const dark = useDark({ storageKey: 'ud-scheme' })
+  const now = useNow({ interval: 200 })
 </script>
 
 <div class="ud">
@@ -22,4 +23,5 @@
   <p data-out="wide">{wide.current ? 'yes' : 'no'}</p>
   <button type="button" data-act="dark" onclick={() => dark.toggle()}>Dark</button>
   <p data-out="dark">{String(dark.state.current.dark)}</p>
+  <p data-out="now">{now.current.getTime()}</p>
 </div>

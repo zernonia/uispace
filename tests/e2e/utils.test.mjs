@@ -1,5 +1,5 @@
 // Utilities (useMagicKeys, useHotkey, useElementSize, useLocalStorage, useSpring, useMediaQuery,
-// useDark) through every framework's wrapper, with real keys and a real mouse.
+// useDark, useNow) through every framework's wrapper, with real keys and a real mouse.
 import { describe, test, beforeAll, afterAll } from 'vitest'
 import assert from 'node:assert/strict'
 import { FRAMEWORKS, startBrowser, wait } from './helpers.mjs'
@@ -33,6 +33,13 @@ for (const fw of FRAMEWORKS.map((f) => (f === 'web' ? 'wc' : f))) {
       await b.page.evaluate((f) => window.__show(f), fw)
       await wait(500)
       b.errors.length = 0
+    })
+
+    test('now ticks', async () => {
+      // A Date has no fields Object.keys sees: each tick must still count as a change.
+      assert.ok(await until(async () => Number(await out('now')) > 0), 'now starts')
+      const first = Number(await out('now'))
+      assert.ok(await until(async () => Number(await out('now')) > first, 1500), 'and moves on')
     })
 
     test('element size and media query read the page', async () => {

@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref, useTemplateRef } from 'vue'
-import { useMagicKeys, useHotkey, useElementSize, useLocalStorage, useSpring, useMediaQuery, useDark } from '@uispace/vue'
+import { useMagicKeys, useHotkey, useElementSize, useLocalStorage, useSpring, useMediaQuery, useDark, useNow } from '@uispace/vue'
 
 const keys = useMagicKeys()
 const hits = ref(0)
@@ -11,6 +11,7 @@ const count = useLocalStorage('ud-count', 0)
 const spring = useSpring(0)
 const wide = useMediaQuery('(min-width: 600px)')
 const dark = useDark({ storageKey: 'ud-scheme' })
+const now = useNow({ interval: 200 })
 </script>
 
 <template>
@@ -24,5 +25,6 @@ const dark = useDark({ storageKey: 'ud-scheme' })
     <p data-out="wide">{{ wide ? 'yes' : 'no' }}</p>
     <button type="button" data-act="dark" @click="dark.toggle()">Dark</button>
     <p data-out="dark">{{ String(dark.state.value.dark) }}</p>
+    <p data-out="now">{{ now.getTime() }}</p>
   </div>
 </template>
