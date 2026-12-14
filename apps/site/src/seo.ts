@@ -34,8 +34,8 @@ export function seoPage(catalog: Entry[], route: Route, path: string, m: { title
     return e ? { ...base, id: e.slug, label: e.title, kind: kindOf(e.kind).label, slug: e.slug } : null
   }
   if (route.page === 'browse') return route.kind ? { ...base, id: `browse-${route.kind}`, label: kindOf(route.kind).label, kind: `${catalog.filter((c) => c.kind === route.kind).length} to copy` } : { ...base, id: 'home', label: 'Every component, every framework', kind: 'Open source, MIT' }
-  if (route.page === 'for') return { ...base, id: `for-${route.fw}`, label: label.replace(/,.*$/, '').replace(/ and UI library$/, ''), kind: 'Free, MIT' }
-  if (route.page === 'compare') return { ...base, id: route.slug ? `compare-${route.slug}` : 'compare', label: label.replace(/:.*$/, '').replace(/ with shadcn.*$/, ''), kind: 'Compare' }
+  if (route.page === 'for') return { ...base, id: `for-${route.fw}`, label: label.replace(/:.*$/, ''), kind: 'Free, MIT' }
+  if (route.page === 'compare') return { ...base, id: route.slug ? `compare-${route.slug}` : 'compare', label: label.replace(/:.*$/, ''), kind: 'Compare' }
   if (route.page === 'util') return { ...base, id: `util-${route.slug}`, label: label.replace(/ ·.*$/, ''), kind: 'Utility' }
   return { ...base, id: `page-${route.page}`, label, kind: 'Docs' }
 }
@@ -111,7 +111,7 @@ export function seoHead(opts: { site: string; repo: string; page: SeoPage; route
     if (route.page === 'compare' && route.slug) crumbs.push(['Compare', '/compare/'])
     crumbs.push([page.label, page.path])
     graph.push(article())
-    const faq = PAGE_FAQ[route.page === 'for' ? `for-${route.fw}` : route.page === 'compare' ? `compare-${route.slug}` : route.page]
+    const faq = PAGE_FAQ[route.page === 'for' ? `for-${route.fw}` : route.page === 'compare' && route.slug ? `compare-${route.slug}` : route.page]
     if (faq) graph.push({ '@type': 'FAQPage', '@id': `${url}#faq`, mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: plain(a) } })) })
   }
   if (crumbs.length > 1) graph.push({ '@type': 'BreadcrumbList', '@id': `${url}#crumbs`, itemListElement: crumbs.map(([name, p], i) => ({ '@type': 'ListItem', position: i + 1, name, item: `${site}${p}` })) })

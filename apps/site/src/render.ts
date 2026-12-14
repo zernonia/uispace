@@ -250,7 +250,7 @@ export function sidebar(catalog: Entry[], route: Route) {
         ${doc('CLI', '/cli/', route.page === 'cli', 'terminal')}
         ${doc('Using with AI', '/ai/', route.page === 'ai', 'sparkles')}
         ${doc('Changelog', '/changelog/', route.page === 'changelog', 'history')}
-        ${doc('Compare', '/compare/', route.page === 'compare', 'compass')}
+        ${doc('shadcn/ui for all', '/compare/', route.page === 'compare', 'compass')}
         ${PRO ? doc('Pricing', '/pricing/', route.page === 'pricing', 'pricing') : ''}
       </div>
     </div>
@@ -696,7 +696,7 @@ export function ai() {
     <figure class="doc-figure">${flow}</figure>
     <ol class="steps">
       <li><span class="step-n">1</span><div><h2>${icon('plug')}Connect the MCP server</h2><p>It is remote: nothing to install. Add it to your agent once.</p>
-        <div class="ai-clients">${CLIENTS.map(([n, label, code]) => `<details class="ai-client"${n === 'Claude Code' ? ' open' : ''}><summary>${esc(n)}${icon('chevron', 'faq-chevron')}</summary>${codeBlock(code, label)}</details>`).join('')}</div></div></li>
+        <div class="ai-clients">${CLIENTS.map(([n, label, code]) => `<details class="ai-client" name="ai-client"${n === 'Claude Code' ? ' open' : ''}><summary>${esc(n)}${icon('chevron', 'faq-chevron')}</summary>${codeBlock(code, label)}</details>`).join('')}</div></div></li>
       <li><span class="step-n">2</span><div><h2>${icon('bot')}Ask for what you want</h2><p>The server gives the agent three tools: <code>search_components</code>, <code>get_component</code> (files, packages, usage, props and events for your framework) and <code>get_setup</code>.</p>${chat}</div></li>
       <li><span class="step-n">3</span><div><h2>${icon('copy')}Or copy a prompt</h2><p>Every page has a <b>Copy for AI</b> button. It copies a prompt with the component’s file, install command and usage in the framework you picked, ready to paste into any chat. If you changed props in Customize, the usage matches.</p></div></li>
     </ol>

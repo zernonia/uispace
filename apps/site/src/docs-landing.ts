@@ -93,10 +93,20 @@ const fwFaq = (page: FwPage): [string, string][] => {
   return [
     [`Does uispace work with ${n}?`, `Yes. Every component, block, chart and template on this site comes as ${f.file.replace(/<[^>]+>/g, '`')} for ${n}, generated from the same spec as the other five frameworks. It runs in ${f.apps}.`],
     [`How do I add a uispace component to ${an(n)} ${n} project?`, `${install} The file lands in your project and is yours to edit.`],
+    ...(page === 'react' ? [] : [[`Is there a shadcn/ui for ${n}?`, SHADCN_FOR[page]] as [string, string]]),
     [`Is it a wrapper around a React library?`, `No. The behaviour (state, keyboard, gestures, springs) is written once in a framework-free controller in \`@uispace/core\`. The ${n} file only renders that controller's state, so there is no React, and no second runtime, in your bundle.`],
     [`Do the ${n} components animate the same as the others?`, 'Yes. Every animation runs through anime.js on three springs set in the theme, so a sheet, a tab indicator or a chart moves the same in every framework, and stops under reduced motion.'],
     ['Do I need Tailwind CSS?', 'No. One stylesheet, `@uispace/theme`, styles every component with CSS variables and `data-slot` selectors in cascade layers. It also works alongside Tailwind v4.'],
   ]
+}
+
+const SHADCN_FOR: Record<FwPage, string> = {
+  react: '',
+  vue: 'shadcn/ui’s own components are written for React. For Vue the usual answer is shadcn-vue, a separate community port built on Reka UI and Tailwind CSS. uispace is another route: the same copy-and-own model, with every component generated for Vue and five other frameworks from one spec, and it installs with the shadcn-vue CLI.',
+  svelte: 'shadcn/ui’s own components are written for React. For Svelte the usual answer is shadcn-svelte, a separate community port built on Bits UI and Tailwind CSS. uispace is another route: the same copy-and-own model, with every component generated for Svelte and five other frameworks from one spec, and it installs with the shadcn-svelte CLI.',
+  solid: 'shadcn/ui’s own components are written for React. For Solid there are community ports such as SolidUI and shadcn-solid, built on Kobalte and Tailwind CSS. uispace is another route: the same copy-and-own model, with every component generated for Solid and five other frameworks from one spec.',
+  angular: 'shadcn/ui’s own components are written for React. For Angular the usual answer is spartan/ui, which pairs headless primitives from npm with shadcn-style styles you copy in. uispace is another route: the same copy-and-own model, with every component generated for Angular and five other frameworks from one spec, and no Tailwind needed.',
+  'web-components': 'shadcn/ui’s own components are written for React, and it has no custom-element version of its own. uispace components come as custom elements that work in any page or framework, generated from the same spec as the React, Vue, Svelte, Solid and Angular versions.',
 }
 
 const POPULAR = ['tabs', 'dialog', 'select', 'date-picker', 'combobox', 'data-table', 'command', 'toast', 'sheet', 'area-chart', 'pricing-toggle', 'kanban', 'file-upload', 'swipe-deck', 'number-ticker', 'sidebar']
@@ -154,6 +164,8 @@ export function frameworkPage(catalog: Entry[], page: FwPage, doc?: Doc) {
     ${usage ? `${h2('file', `What it looks like in ${esc(f.name)}`, 'usage')}${p(`A component is a file in your project, not a black box in <code>node_modules</code>. This is the rating summary in ${esc(f.name)}; every component page shows its own.`)}${snippet(usage, id === 'vue' ? 'App.vue' : id === 'svelte' ? 'App.svelte' : id === 'angular' ? 'app.component.ts' : id === 'web' ? 'main.ts' : 'App.tsx')}` : ''}
     ${h2('sparkles', `Made for ${esc(f.name)}`, 'native')}
     <div class="dp-ideas">${f.notes.map(([i, t, d]) => `<div class="dp-idea"><span class="dp-idea-icon">${icon(i)}</span><b>${t}</b><p>${d}</p></div>`).join('')}</div>
+    ${h2('scale', `shadcn/ui for ${esc(f.name)}`, 'shadcn')}
+    ${shadcnFor(page)}
     ${h2('browse', `What you get in ${esc(f.name)}`, 'inside')}
     ${p(`Everything on this site is available for ${esc(f.name)}. Open a group to browse it with ${esc(f.name)} code.`)}
     <div class="dp-kinds">${kinds}</div>
@@ -166,14 +178,27 @@ export function frameworkPage(catalog: Entry[], page: FwPage, doc?: Doc) {
     ${next([
       ['Installation', '/installation/', 'install', 'The CLI, or four steps by hand'],
       ['Introduction', '/introduction/', 'info', 'What uispace is and how it is built'],
-      ['Compare', '/compare/', 'compass', 'uispace next to shadcn/ui, Magic UI and Aceternity UI'],
+      ['shadcn/ui for every framework', '/compare/', 'compass', 'uispace next to shadcn/ui, its ports and others'],
     ])}
   </div>`
 }
 
+/** Where shadcn/ui stands in this framework, and how uispace relates: the question people arrive with. */
+function shadcnFor(page: FwPage) {
+  const f = INFO[page]
+  const r = RIVALS.find((x) => x.port === page)
+  const link = r ? `<a href="/compare/${r.slug}/">uispace vs ${esc(r.name)}</a>` : ''
+  const lead = page === 'react'
+    ? `shadcn/ui is written for React, so here you can use either, or both: uispace installs with the same <code>shadcn</code> CLI and sits beside your shadcn/ui components. What it adds is motion built in, a look that doesn’t depend on Tailwind, and the same components in five more frameworks when you need them.`
+    : r
+      ? `shadcn/ui’s own components are written for React. In ${esc(f.name)} the usual route is ${esc(r.name)}, ${r.what}. uispace is the other route: the same copy-and-own model, but each component is generated for ${esc(f.name)} from the spec it shares with five other frameworks, styled by one stylesheet instead of Tailwind classes, with spring animation built in.`
+      : `shadcn/ui’s own components are written for React, and it has no custom-element version of its own. uispace gives you the same copy-and-own model as custom elements: <code>&lt;us-…&gt;</code> tags that work in any page or framework, generated from the spec the React, Vue, Svelte, Solid and Angular versions share.`
+  return `${p(lead)}<div class="ld-fws">${link ? `<a href="/compare/${r!.slug}/">${icon('scale')}uispace vs ${esc(r!.name)}</a>` : ''}<a href="/compare/">${icon('compass')}shadcn/ui for every framework</a></div>`
+}
+
 export const fwMeta = (page: FwPage, count: number) => ({
-  title: `${INFO[page].name} components and UI library, with motion built in | uispace`,
-  description: `${count} free, MIT components, blocks, charts and page templates for ${INFO[page].name}: each one a file in your project, with keyboard, focus and spring animation built in. No Tailwind needed.`,
+  title: `${INFO[page].name} components: a shadcn-style UI library with motion built in | uispace`,
+  description: `${count} free, MIT components, blocks, charts and page templates for ${INFO[page].name}. Copy and own them like shadcn/ui, with keyboard, focus and spring animation built in. No Tailwind needed.`,
 })
 export const fwName = (page: FwPage) => INFO[page].name
 
@@ -192,6 +217,10 @@ interface Rival {
   what: string
   /** Frameworks its own components are written for (ids as in FW). */
   fws: string[]
+  /** The project it suits, as in "choose it for …". */
+  stack: string
+  /** A port of shadcn/ui to one framework: that framework's page links here. */
+  port?: FwPage
   rows: [string, string, string][] // topic, uispace, them
   pickThem: string[]
   pickUs: string[]
@@ -211,9 +240,9 @@ export const RIVALS: Rival[] = [
   {
     slug: 'shadcn-ui', name: 'shadcn/ui', url: 'https://ui.shadcn.com',
     what: 'the open-code React component collection and CLI that made copying components into your project the norm',
-    fws: ['react'],
+    fws: ['react'], stack: 'a React and Tailwind project', port: 'react',
     rows: [
-      ['Frameworks', 'React, Vue, Svelte, Solid, Angular and Web Components, generated from one spec', 'React. Vue, Svelte and others are separate community ports'],
+      ['Frameworks', 'React, Vue, Svelte, Solid, Angular and Web Components, generated from one spec', 'React. Vue, Svelte, Solid and Angular have separate community ports'],
       ['Primitives underneath', 'UI SDK, in every framework', 'Base UI by default since July 2026, with Radix and React Aria as other bases'],
       ['Styling', US.styling, 'Tailwind CSS classes in each component file'],
       ['Motion', US.motion, 'Light CSS transitions; richer motion is yours to add'],
@@ -235,7 +264,7 @@ export const RIVALS: Rival[] = [
   {
     slug: 'magic-ui', name: 'Magic UI', url: 'https://magicui.design',
     what: 'a free, open-source set of animated React components and effects, made as a companion to shadcn/ui',
-    fws: ['react'],
+    fws: ['react'], stack: 'a React and Tailwind landing page',
     rows: [
       ['Frameworks', 'React, Vue, Svelte, Solid, Angular and Web Components', 'React'],
       ['Built with', 'UI SDK primitives, anime.js, plain CSS', 'React, TypeScript, Tailwind CSS and Motion'],
@@ -257,7 +286,7 @@ export const RIVALS: Rival[] = [
   {
     slug: 'aceternity-ui', name: 'Aceternity UI', url: 'https://ui.aceternity.com',
     what: 'a React component library for landing pages, with free copy-and-paste components and paid blocks and templates',
-    fws: ['react'],
+    fws: ['react'], stack: 'a React and Next.js landing page',
     rows: [
       ['Frameworks', 'React, Vue, Svelte, Solid, Angular and Web Components', 'React and Next.js'],
       ['Built with', 'UI SDK primitives, anime.js, plain CSS', 'React, Next.js, Tailwind CSS and Motion (Framer Motion)'],
@@ -277,7 +306,69 @@ export const RIVALS: Rival[] = [
     ],
   },
 ]
+
+/** The community ports of shadcn/ui: one project per framework, each on its own primitives. */
+const port = (o: { slug: string; name: string; url: string; fw: FwPage; id: string; fwName: string; what: string; primitives: string; inside: string; install: string; licence: string; together: string; extra?: string }): Rival => ({
+  slug: o.slug, name: o.name, url: o.url, what: o.what, fws: [o.id], stack: `${/^[AEIO]/.test(o.fwName) ? 'an' : 'a'} ${o.fwName} and Tailwind project that wants shadcn/ui’s look`, port: o.fw,
+  rows: [
+    ['Frameworks', 'React, Vue, Svelte, Solid, Angular and Web Components, generated from one spec', `${o.fwName}. Other frameworks have their own, separate ports`],
+    ['Primitives underneath', 'UI SDK, the same in every framework', o.primitives],
+    ['Styling', US.styling, 'Tailwind CSS classes in each component file'],
+    ['Motion', US.motion, 'Follows shadcn/ui: light transitions; richer motion is yours to add'],
+    ['What is in it', 'Primitives, UI components, blocks, charts, maps, motion components and page templates', o.inside],
+    ['Installing', US.install, o.install],
+    ['Across frameworks', 'One library: the same component, props and motion in all six', `A different project, API and release schedule per framework`],
+    ['Licence', US.license, o.licence],
+  ],
+  pickThem: [`Your team is on ${o.fwName} and Tailwind and plans to stay there.`, 'You want shadcn/ui’s look and component list as closely as possible.', `You want a project with an established ${o.fwName} community behind it.`],
+  pickUs: [`You ship in ${o.fwName} and at least one other framework, and want one design system for both.`, 'You want springs, gestures and layout animation built in.', 'You would rather not depend on Tailwind for a component’s look, or you want charts, maps, blocks and templates from the same library.'],
+  together: o.together,
+  faq: [
+    [`Is there a shadcn/ui for ${o.fwName}?`, `shadcn/ui’s own components are written for React. For ${o.fwName} the usual answer is ${o.name}, ${o.what}.${o.extra ? ` ${o.extra}` : ''} uispace is another route: the same copy-and-own model, with every component generated for ${o.fwName} and five other frameworks from one spec.`],
+    [`Is uispace ${/^[AEIO]/i.test(o.name) ? 'an' : 'a'} ${o.name} alternative?`, `Yes, for ${o.fwName} projects that want to own their component files. It differs in three ways: it is one library across six frameworks instead of a port per framework, it is styled by one stylesheet instead of Tailwind classes, and spring animation is built in.`],
+    [`Can I use uispace with ${o.name}?`, o.together.replace(/<\/?code>/g, '`')],
+    ['Does uispace need Tailwind CSS?', 'No. One stylesheet, `@uispace/theme`, styles every component with CSS variables and `data-slot` selectors in cascade layers. It also works alongside Tailwind v4.'],
+  ],
+})
+
+RIVALS.push(
+  port({
+    slug: 'shadcn-vue', name: 'shadcn-vue', url: 'https://www.shadcn-vue.com', fw: 'vue', id: 'vue', fwName: 'Vue',
+    what: 'the unofficial, community-led Vue port of shadcn/ui, built on Reka UI and Tailwind CSS',
+    primitives: 'Reka UI (previously Radix Vue)', inside: 'shadcn/ui’s components and blocks, ported to Vue and Nuxt',
+    install: 'The <code>shadcn-vue</code> CLI; uispace publishes a registry it reads', licence: 'MIT, free',
+    together: 'They share a CLI: add the <code>@uispace</code> registry to <code>components.json</code> and <code>npx shadcn-vue@latest add @uispace/swipe-deck</code> puts a uispace component beside your shadcn-vue ones.',
+  }),
+  port({
+    slug: 'shadcn-svelte', name: 'shadcn-svelte', url: 'https://www.shadcn-svelte.com', fw: 'svelte', id: 'svelte', fwName: 'Svelte',
+    what: 'the unofficial, community-led Svelte port of shadcn/ui, built on Bits UI and Tailwind CSS',
+    primitives: 'Bits UI', inside: 'shadcn/ui’s components, ported to Svelte 5 and SvelteKit',
+    install: 'The <code>shadcn-svelte</code> CLI; it adds uispace components by URL', licence: 'Free and open source',
+    together: 'The same CLI adds both: <code>npx shadcn-svelte@latest add https://uispace.dev/r/shadcn-svelte/swipe-deck.json</code> puts a uispace component beside your shadcn-svelte ones.',
+  }),
+  port({
+    slug: 'spartan-ui', name: 'spartan/ui', url: 'https://spartan.ng', fw: 'angular', id: 'angular', fwName: 'Angular',
+    what: 'accessible, unstyled Angular primitives (brain, from npm) with shadcn-style styles you copy into your project (helm)',
+    primitives: 'Its own headless layer, <code>@spartan-ng/brain</code>, built on the Angular CDK', inside: 'More than 55 components in two halves: behaviour from npm, styles in your code',
+    install: 'Its own CLI: an Nx plugin and Angular schematics', licence: 'MIT, free',
+    together: 'They can sit in one Angular app: spartan/ui is styled with Tailwind, and uispace’s theme stays in its own cascade layers, so the two don’t fight. uispace components are copied in by hand for now.',
+  }),
+  port({
+    slug: 'solid-ui', name: 'SolidUI', url: 'https://www.solid-ui.com', fw: 'solid', id: 'solid', fwName: 'Solid',
+    what: 'an unofficial port of shadcn/ui and tremor-raw to Solid, built on Kobalte and corvu and styled with Tailwind CSS',
+    primitives: 'Kobalte and corvu', inside: 'shadcn/ui’s components plus charts from tremor-raw, ported to Solid',
+    install: 'Its CLI, or copy and paste', licence: 'MIT, free',
+    together: 'They can sit in one Solid app: SolidUI is styled with Tailwind, and uispace’s theme stays in its own cascade layers. uispace components are copied in by hand for now.',
+    extra: 'shadcn-solid is another community port.',
+  }),
+)
 for (const r of RIVALS) PAGE_FAQ[`compare-${r.slug}`] = r.faq
+PAGE_FAQ.compare = [
+  ['Is there a shadcn/ui for Vue, Svelte, Solid or Angular?', 'shadcn/ui’s own components are written for React. Each other framework has a separate community port: shadcn-vue for Vue, shadcn-svelte for Svelte, SolidUI or shadcn-solid for Solid, and spartan/ui for Angular. uispace is a single library that covers all of them, and Web Components, from one spec.'],
+  ['What is the best shadcn/ui alternative that works in every framework?', 'uispace is built for that: each component is written once, as a spec and a framework-free controller, and generated for React, Vue, Svelte, Solid, Angular and Web Components. You copy the file into your project and own it, as with shadcn/ui.'],
+  ['Why use one library instead of a port per framework?', 'A port per framework means different primitives, APIs and release schedules, so the same component drifts between teams. With one spec, a prop, a fix or an animation lands in all six frameworks at once and looks the same.'],
+  ['Does uispace use the shadcn CLI?', 'Yes, where one exists: `shadcn` for React, `shadcn-vue` for Vue and `shadcn-svelte` for Svelte all read uispace’s registry. For Solid, Angular and Web Components you copy the file from the component’s page for now.'],
+]
 
 /** Which frameworks each side reaches: the picture the table's first row is about. */
 const reach = (r: Rival) => {
@@ -285,7 +376,7 @@ const reach = (r: Rival) => {
   return `<figure class="doc-figure ld-reach" aria-label="Frameworks uispace and ${esc(r.name)} are written for">
     ${row('uispace', () => true, 'six, from one spec')}
     ${row(r.name, (id) => r.fws.includes(id), r.fws.length === 1 ? 'its own components' : `${r.fws.length} frameworks`)}
-    <figcaption>The frameworks each library’s own components are written for. Community ports of ${esc(r.name)} to other frameworks are separate projects.</figcaption>
+    <figcaption>The frameworks each library’s own components are written for. ${r.slug === 'shadcn-ui' ? 'Its ports to other frameworks (shadcn-vue, shadcn-svelte, spartan/ui, SolidUI) are separate projects.' : r.port ? 'shadcn/ui has a separate port for each framework; uispace is one library for all six.' : ''}</figcaption>
   </figure>`
 }
 
@@ -294,7 +385,7 @@ export function comparePage(slug: string) {
   if (!r) return ''
   const list = (items: string[]) => `<ul class="ld-picks">${items.map((x) => `<li>${icon('check')}<span>${x}</span></li>`).join('')}</ul>`
   return `<div class="page doc dp ld">
-    ${head(`uispace vs ${esc(r.name)}`, `${esc(r.name)} is ${r.what}. uispace is a free, MIT library of components, blocks, charts and templates that look and move the same in React, Vue, Svelte, Solid, Angular and Web Components. The short answer: choose ${esc(r.name)} for a React and Tailwind project that suits it, and uispace when you need other frameworks, built-in motion, or no Tailwind.`)}
+    ${head(`uispace vs ${esc(r.name)}`, `${esc(r.name)} is ${r.what}. uispace is a free, MIT library of components, blocks, charts and templates that look and move the same in React, Vue, Svelte, Solid, Angular and Web Components. The short answer: choose ${esc(r.name)} for ${r.stack}, and uispace when you need more than one framework, built-in motion, or no Tailwind.`)}
     ${reach(r)}
     ${h2('scale', 'Side by side', 'side-by-side')}
     <div class="dp-table-wrap"><table class="dp-table ld-table"><thead><tr><th></th><th>uispace</th><th>${esc(r.name)}</th></tr></thead><tbody>${r.rows.map(([t, a, b]) => `<tr><th scope="row">${t}</th><td>${a}</td><td>${b}</td></tr>`).join('')}</tbody></table></div>
@@ -309,27 +400,48 @@ export function comparePage(slug: string) {
     ${h2('faq', 'Questions', 'questions')}
     ${faqList(r.faq)}
     ${next([
-      ...RIVALS.filter((x) => x.slug !== r.slug).map((x) => [`uispace vs ${x.name}`, `/compare/${x.slug}/`, 'compass', 'Side by side'] as [string, string, IconName, string]),
+      ...(r.port ? [[`uispace for ${INFO[r.port].name}`, `/${r.port}/`, 'browse', 'Install, usage and what you get'] as [string, string, IconName, string]] : []),
+      ['shadcn/ui for every framework', '/compare/', 'compass', 'All the comparisons'],
       ['Introduction', '/introduction/', 'info', 'What uispace is and how it is built'],
     ])}
   </div>`
 }
 
 export function compareIndex() {
+  const portOf = (page: FwPage) => RIVALS.find((r) => r.port === page)
+  const mark = (page: FwPage) => { const c = FW.find(([y]) => y === fwId(page))!; return `<span class="fw-logo" data-lit style="--fw:${c[2]}">${fwMark(c[0])}</span>` }
+  const matrix = `<figure class="doc-figure ld-matrix" aria-label="shadcn/ui and its ports by framework, next to uispace">
+    <div class="ld-matrix-head"><span>Framework</span><span>The shadcn/ui route</span><span>uispace</span></div>
+    ${FW_PAGES.map((page) => { const r = portOf(page); return `<div class="ld-matrix-row">
+      <a class="ld-matrix-fw" href="/${page}/">${mark(page)}<b>${INFO[page].name}</b></a>
+      ${r ? `<a class="ld-matrix-them" href="/compare/${r.slug}/"><b>${esc(r.name)}</b><small>${r.slug === 'shadcn-ui' ? 'the original' : 'a separate community port'}</small></a>` : '<span class="ld-matrix-them" data-none><b>No version of its own</b><small>shadcn/ui is React</small></span>'}
+      <a class="ld-matrix-us" href="/${page}/">${icon('check')}<span><b>uispace</b><small>the same library</small></span></a>
+    </div>` }).join('')}
+    <figcaption>shadcn/ui is written for React; each other framework has its own port, with its own primitives, API and release schedule. uispace generates every component for all six from one spec, so a team on two frameworks keeps one design system.</figcaption>
+  </figure>`
+  const others = RIVALS.filter((r) => !r.port)
   return `<div class="page doc dp ld">
-    ${head('Compare uispace', 'How uispace sits next to the libraries it is most often weighed against: what each is for, where they differ, and when the other one is the better choice.')}
-    <div class="ld-versus">${RIVALS.map((r) => `<a class="dp-idea ld-vs" href="/compare/${r.slug}/">
-      <span class="ld-reach-fws">${FW.map(([id, , c]) => `<span class="fw-logo"${r.fws.includes(id) ? ' data-lit' : ''} style="--fw:${c}">${fwMark(id)}</span>`).join('')}</span>
+    ${head('shadcn/ui for every framework', 'shadcn/ui made copy-and-own components the norm, for React. Vue, Svelte, Solid and Angular each got a separate community port. uispace takes the same model and generates every component for React, Vue, Svelte, Solid, Angular and Web Components from one spec. Here is how it compares with each.')}
+    ${matrix}
+    ${h2('scale', 'Compared with shadcn/ui and its ports', 'ports')}
+    <div class="ld-versus">${RIVALS.filter((r) => r.port).map((r) => `<a class="dp-idea ld-vs" href="/compare/${r.slug}/">
+      <span class="ld-reach-fws">${mark(r.port!)}</span>
+      <b>uispace vs ${esc(r.name)}</b><p>${INFO[r.port!].name}: ${r.what}.</p></a>`).join('')}</div>
+    ${h2('animated', 'Compared with animated React libraries', 'animated')}
+    <div class="ld-versus">${others.map((r) => `<a class="dp-idea ld-vs" href="/compare/${r.slug}/">
+      <span class="ld-reach-fws">${mark('react')}</span>
       <b>uispace vs ${esc(r.name)}</b><p>${esc(r.name)} is ${r.what}.</p></a>`).join('')}</div>
     ${h2('browse', 'By framework', 'frameworks')}
     ${p('uispace for the framework you use:')}
-    <div class="ld-fws">${FW_PAGES.map((x) => { const c = FW.find(([y]) => y === fwId(x))!; return `<a href="/${x}/" style="--fw:${c[2]}"><span class="fw-logo" data-lit style="--fw:${c[2]}">${fwMark(c[0])}</span>${INFO[x].name}</a>` }).join('')}</div>
+    <div class="ld-fws">${FW_PAGES.map((x) => `<a href="/${x}/">${mark(x)}${INFO[x].name}</a>`).join('')}</div>
+    ${h2('faq', 'Questions', 'questions')}
+    ${faqList(PAGE_FAQ.compare)}
   </div>`
 }
 
 export const compareMeta = (slug?: string) => {
   const r = RIVALS.find((x) => x.slug === slug)
   return r
-    ? { title: `uispace vs ${r.name}: frameworks, styling, motion and licence | uispace`, description: `uispace and ${r.name} side by side: which frameworks each supports, how they are styled and animated, how you install them, and when to choose which.` }
-    : { title: 'Compare uispace with shadcn/ui, Magic UI and Aceternity UI | uispace', description: 'How uispace compares with shadcn/ui, Magic UI and Aceternity UI: frameworks, styling, motion, licence, and when the other library is the better choice.' }
+    ? { title: `uispace vs ${r.name}: ${r.port && r.port !== 'react' ? `shadcn/ui for ${INFO[r.port].name}, compared` : 'frameworks, styling, motion and licence'} | uispace`, description: `uispace and ${r.name} side by side: which frameworks each supports, how they are styled and animated, how you install them, and when to choose which.` }
+    : { title: 'shadcn/ui for every framework: Vue, Svelte, Solid, Angular, Web Components | uispace', description: 'shadcn/ui is React; Vue, Svelte, Solid and Angular each have a separate port. uispace is one copy-and-own library for all six. See how it compares with shadcn/ui, shadcn-vue, shadcn-svelte, spartan/ui and SolidUI.' }
 }

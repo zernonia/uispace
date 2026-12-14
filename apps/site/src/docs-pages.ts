@@ -81,7 +81,7 @@ export function introduction(catalog: Entry[]) {
     <h2 class="doc-h2">${icon('sparkles')}Principles</h2>
     <div class="dp-ideas">${ideas.map(([i, t, d]) => `<div class="dp-idea"><span class="dp-idea-icon">${icon(i)}</span><b>${t}</b><p>${d}</p></div>`).join('')}</div>
     <h2 class="doc-h2">${icon('browse')}Your framework</h2>
-    <div class="ld-fws">${FW.map(([id, name, c]) => `<a href="/${id === 'web' ? 'web-components' : id}/" style="--fw:${c}"><span class="fw-logo" data-lit style="--fw:${c}">${fwMark(id)}</span>${name}</a>`).join('')}<a href="/compare/">${icon('compass')}Compare with other libraries</a></div>
+    <div class="ld-fws">${FW.map(([id, name, c]) => `<a href="/${id === 'web' ? 'web-components' : id}/" style="--fw:${c}"><span class="fw-logo" data-lit style="--fw:${c}">${fwMark(id)}</span>${name}</a>`).join('')}<a href="/compare/">${icon('compass')}shadcn/ui for every framework</a></div>
     <h2 class="doc-h2">${icon('faq')}Questions</h2>
     ${faqList(PAGE_FAQ.introduction)}
     <h2 class="doc-h2">${icon('docs')}Start here</h2>

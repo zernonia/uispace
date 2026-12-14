@@ -8461,3 +8461,139 @@ kbd:not([data-slot]) {
     gap: 8px;
   }
 }
+
+/* ---------------------------------------------------------------- <details> open and close */
+
+/* Every native <details> on the site (the agent list on Using with AI, the page outline's
+   groups, the theme customizer's items) eases its height on the theme's snappy spring instead
+   of snapping. `interpolate-size` lets the height run to `auto`; a browser without it, or
+   without ::details-content, opens at once as before. */
+:root {
+  interpolate-size: allow-keywords;
+}
+
+details::details-content {
+  block-size: 0;
+  overflow: clip;
+  opacity: 0;
+  transition:
+    block-size var(--us-spring-snappy-duration, 420ms) var(--us-spring-snappy, ease),
+    opacity 180ms ease,
+    content-visibility var(--us-spring-snappy-duration, 420ms) allow-discrete;
+}
+
+details[open]::details-content {
+  block-size: auto;
+  opacity: 1;
+}
+
+details > summary .faq-chevron,
+details > summary .i:last-child {
+  transition: rotate var(--us-spring-snappy-duration, 420ms) var(--us-spring-snappy, ease);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  details::details-content,
+  details > summary .faq-chevron,
+  details > summary .i:last-child {
+    transition: none;
+  }
+}
+
+/* shadcn/ui and its ports, framework by framework, next to the one library. */
+.ld-matrix {
+  display: grid;
+  gap: 6px;
+
+  & figcaption {
+    margin-top: 10px;
+    color: var(--dim);
+    font-size: 13.5px;
+    line-height: 1.6;
+  }
+}
+
+.ld-matrix-head,
+.ld-matrix-row {
+  display: grid;
+  grid-template-columns: minmax(120px, 0.9fr) minmax(0, 1.3fr) minmax(0, 1fr);
+  align-items: stretch;
+  gap: 6px;
+}
+
+.ld-matrix-head span {
+  padding: 0 14px 4px;
+  color: var(--faint);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.ld-matrix-row > * {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  padding: 10px 14px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--panel);
+  color: var(--text);
+  font-size: 14px;
+  text-decoration: none;
+
+  & small {
+    display: block;
+    color: var(--dim);
+    font-size: 12.5px;
+    font-weight: 400;
+  }
+
+  & .fw-logo {
+    width: 20px;
+    height: 20px;
+  }
+}
+
+.ld-matrix-row > a {
+  transition: background-color 120ms ease;
+
+  &:hover {
+    background: var(--accent-soft);
+  }
+}
+
+.ld-matrix-row > .ld-matrix-them {
+  display: block;
+
+  &[data-none] {
+    background: transparent;
+    border-style: dashed;
+    color: var(--dim);
+  }
+}
+
+.ld-matrix-row > .ld-matrix-us {
+  background: var(--accent-soft);
+  border-color: transparent;
+
+  & .i {
+    flex: none;
+    width: 16px;
+    height: 16px;
+    color: var(--accent-ink);
+  }
+}
+
+@media (max-width: 640px) {
+  .ld-matrix-head {
+    display: none;
+  }
+
+  .ld-matrix-row {
+    grid-template-columns: 1fr 1fr;
+
+    & .ld-matrix-fw {
+      grid-column: 1 / -1;
+    }
+  }
+}
