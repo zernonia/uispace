@@ -3,6 +3,36 @@
   "date": "2026-12-14",
   "notes": [
    {
+    "text": "Tour as parts, kanban card slots, and Arrange the parts in the handbook",
+    "kind": "improved",
+    "pro": false,
+    "commit": "481fd2e"
+   },
+   {
+    "text": "Prompt input and sidebar as parts",
+    "kind": "improved",
+    "pro": false,
+    "commit": "b8b8343"
+   },
+   {
+    "text": "Editable and file upload as parts",
+    "kind": "improved",
+    "pro": false,
+    "commit": "82aad41"
+   },
+   {
+    "text": "Context menu as parts, and parts that take their own props",
+    "kind": "improved",
+    "pro": false,
+    "commit": "3702ad2"
+   },
+   {
+    "text": "Refresh site data",
+    "kind": "improved",
+    "pro": false,
+    "commit": "b308234"
+   },
+   {
     "text": "Let components come as parts, starting with the emoji picker",
     "kind": "improved",
     "pro": false,
