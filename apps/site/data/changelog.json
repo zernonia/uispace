@@ -1,7 +1,43 @@
 [
  {
+  "date": "2026-12-15",
+  "notes": [
+   {
+    "text": "Re-shoot cards, the menu's anatomy and share pictures after the submenu fix",
+    "kind": "fixed",
+    "pro": false,
+    "commit": "e23fa73"
+   }
+  ],
+  "added": []
+ },
+ {
   "date": "2026-12-14",
   "notes": [
+   {
+    "text": "SEO and answer engines: share pictures, structured data, clearer titles, llms-full.txt",
+    "kind": "improved",
+    "pro": false,
+    "commit": "9bc1ff0"
+   },
+   {
+    "text": "Fix submenu triggers in menus: an item with its chevron at the edge, not a button",
+    "kind": "fixed",
+    "pro": false,
+    "commit": "bdffa7e"
+   },
+   {
+    "text": "Describe every component's actions for agents, and ask a person for the risky ones",
+    "kind": "improved",
+    "pro": false,
+    "commit": "3d92d21"
+   },
+   {
+    "text": "Refresh site data",
+    "kind": "improved",
+    "pro": false,
+    "commit": "e45d74c"
+   },
    {
     "text": "Re-shoot cards after the button pending transition",
     "kind": "improved",
