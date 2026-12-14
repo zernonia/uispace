@@ -3,6 +3,18 @@
   "date": "2026-12-14",
   "notes": [
    {
+    "text": "Add an On this page outline to every docs page",
+    "kind": "new",
+    "pro": false,
+    "commit": "1c118bc"
+   },
+   {
+    "text": "Refresh site data",
+    "kind": "improved",
+    "pro": false,
+    "commit": "35faaf3"
+   },
+   {
     "text": "Prove every package tree-shakes, and document it",
     "kind": "improved",
     "pro": false,
