@@ -10,6 +10,7 @@ export function mount(root: HTMLElement) {
     el.locale = 'ja'
   }
   apply()
+
   el.addEventListener('valuechange', (event) => {
     const e = (event as CustomEvent).detail
     log(root, `Picked ${e.value}`)

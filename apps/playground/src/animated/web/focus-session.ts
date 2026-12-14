@@ -14,6 +14,7 @@ export function mount(root: HTMLElement) {
     el.minutes = 25
   }
   apply()
+
   el.addEventListener('session', (event) => {
     const e = (event as CustomEvent).detail
     log(root, `${e.sessions} sessions`)

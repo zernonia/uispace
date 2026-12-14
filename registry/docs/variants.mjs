@@ -220,6 +220,24 @@ export default {
       props: { groups: null, value: "'inbox'" },
     }),
   ],
+  tour: [
+    v('parts', 'Your own layout', 'Built from parts: the card is written out (title first, a step count by the buttons), and the start button has its own label.', {
+      parts: [
+        '<div class="tour-demo"><span class="tour-demo-logo">◆</span><span class="tour-demo-search">Search…</span><button class="tour-demo-new" type="button">+ New</button><span class="tour-demo-avatar">ZN</span></div>',
+        { part: 'Start', text: 'Show me around' },
+        { part: 'Popup', children: ['Title', 'Description', { part: 'Actions', children: ['Count', 'Skip', 'Back', { part: 'Next', text: 'Continue' }] }] },
+      ],
+      content: null,
+    }),
+  ],
+  kanban: [
+    v('own-cards', 'Your own cards', 'The `card` and `header` slots draw each card and column head your way: here a tag chip and an id under the title, and a count pill. Dragging works the same.', {
+      renders: {
+        card: '<span data-slot="kanban-card-title">{item.title}</span><span class="kanban-own-meta"><i>{item.tag}</i>#{item.id}</span>',
+        header: '<b class="kanban-own-head">{item.title}</b><span data-slot="kanban-count">{item.cards.length}</span>',
+      },
+    }),
+  ],
   'emoji-picker': [
     v('recent', 'With recent picks', '`recent` puts emoji first; each pick joins them.', { props: { recent: "['🎉', '🚀', '👍', '❤️', '😂']" } }),
     v('wide', 'Ten per row', '`columns` of 10, with its own `placeholder`.', { props: { columns: '10', placeholder: "'Find a reaction…'" } }),

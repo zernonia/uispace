@@ -11,6 +11,7 @@ export function mount(root: HTMLElement) {
     el.items = tabs.slice(0, 2)
   }
   apply()
+
   el.addEventListener('change', (event) => {
     const e = (event as CustomEvent).detail
     log(root, `Showing ${e.item.label}`)

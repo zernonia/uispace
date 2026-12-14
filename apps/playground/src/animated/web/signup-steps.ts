@@ -13,6 +13,7 @@ export function mount(root: HTMLElement) {
     el.plans = signupPlans
   }
   apply()
+
   el.addEventListener('complete', (event) => {
     const e = (event as CustomEvent).detail
     log(root, `Welcome ${e.name}, ${e.role}, ${e.plan}`)

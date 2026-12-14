@@ -11,6 +11,7 @@ export function mount(root: HTMLElement) {
     el.groups = settings
   }
   apply()
+
   el.addEventListener('change', (event) => {
     const e = (event as CustomEvent).detail
     log(root, `${e.id} → ${e.value}`)

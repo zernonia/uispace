@@ -13,6 +13,7 @@ export function mount(root: HTMLElement) {
     el.items = integrations
   }
   apply()
+
   el.addEventListener('connect', (event) => {
     const e = (event as CustomEvent).detail
     log(root, `${e.connected ? "Connected" : "Disconnected"} ${e.id}`)

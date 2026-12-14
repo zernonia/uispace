@@ -8121,3 +8121,67 @@ kbd {
 .side-group > ui-collapsible-trigger { display: contents; }
 .side-group > ui-collapsible-panel { display: block; }
 .side-summary > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* Composition: a component written as parts, as nested boxes. */
+.hb-parts {
+  display: grid;
+  gap: 12px;
+}
+
+.hb-parts-root {
+  display: grid;
+  gap: 8px;
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--panel);
+
+  &.inner {
+    background: var(--sunk);
+  }
+}
+
+.hb-parts-tag {
+  justify-self: start;
+  padding: 3px 9px;
+  border-radius: 7px;
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+  font: 600 12.5px/1.3 var(--mono);
+}
+
+.hb-parts-note {
+  color: var(--dim);
+  font-size: 12.5px;
+}
+
+.hb-parts-kids {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 8px;
+
+  & > .hb-parts-root {
+    flex: 1;
+    min-width: 16rem;
+  }
+}
+
+.hb-part {
+  display: inline-grid;
+  gap: 2px;
+  padding: 8px 11px;
+  border: 1px solid var(--line-2);
+  border-radius: 10px;
+  background: var(--bg);
+  font: 600 12.5px/1.3 var(--mono);
+
+  & small {
+    color: var(--dim);
+    font-weight: 500;
+  }
+
+  &.dim {
+    color: var(--dim);
+  }
+}

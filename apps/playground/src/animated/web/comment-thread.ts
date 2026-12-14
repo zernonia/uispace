@@ -11,6 +11,7 @@ export function mount(root: HTMLElement) {
     el.comments = thread
   }
   apply()
+
   el.addEventListener('like', (event) => {
     const e = (event as CustomEvent).detail
     log(root, `${e.liked ? "Liked" : "Unliked"} ${e.id}`)

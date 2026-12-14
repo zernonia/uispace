@@ -11,6 +11,7 @@ export function mount(root: HTMLElement) {
     el.items = todos
   }
   apply()
+
   el.addEventListener('toggle', (event) => {
     const e = (event as CustomEvent).detail
     log(root, `${e.item.label}: ${e.done ? 'done' : 'to do'}`)

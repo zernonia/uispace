@@ -13,6 +13,7 @@ export function mount(root: HTMLElement) {
     el.topics = feedbackTopics
   }
   apply()
+
   el.addEventListener('send', (event) => {
     const e = (event as CustomEvent).detail
     log(root, `Mood ${e.mood}, ${e.topics.length} topics`)

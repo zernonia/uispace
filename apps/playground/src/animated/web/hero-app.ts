@@ -14,6 +14,7 @@ export function mount(root: HTMLElement) {
     el.rating = '4.9 from 12,000 ratings'
   }
   apply()
+
   el.addEventListener('store', (event) => {
     const e = (event as CustomEvent).detail
     log(root, `Opened the ${e.store} store`)

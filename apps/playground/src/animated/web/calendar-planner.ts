@@ -14,6 +14,7 @@ export function mount(root: HTMLElement) {
     el.value = '2026-12-15'
   }
   apply()
+
   el.addEventListener('select', (event) => {
     const e = (event as CustomEvent).detail
     log(root, `Day: ${e.date}`)

@@ -15,6 +15,7 @@ export function mount(root: HTMLElement) {
     el.avatars = waitlistFaces
   }
   apply()
+
   el.addEventListener('join', (event) => {
     const e = (event as CustomEvent).detail
     log(root, `Joined as #${e.position}`)

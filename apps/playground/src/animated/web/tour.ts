@@ -12,6 +12,7 @@ export function mount(root: HTMLElement) {
     el.steps = tourSteps
   }
   apply()
+
   el.addEventListener('finish', (event) => {
     const e = (event as CustomEvent).detail
     log(root, e.completed ? 'Tour finished' : 'Tour skipped')

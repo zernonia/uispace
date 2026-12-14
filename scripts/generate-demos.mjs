@@ -31,6 +31,11 @@ const usesLog = (d) => Object.keys(d.events ?? {}).length > 0
 /** Put the demo in its scene: a wrapper with some static markup around it, so it is seen in use. */
 const scened = (d, body, html = (x) => x, cls = 'class') => (d.scene ? `<div ${cls}="demo-scene ${d.scene.class ?? ''}">\n${indent([html(d.scene.before ?? ''), body, html(d.scene.after ?? '')].filter(Boolean).join('\n'), 2)}\n</div>` : body)
 
+// A slot that passes a value (a kanban card): `renders: { card: '<b>{item.title}</b>' }` is
+// written in each framework's syntax, with the value named `item` and {…} as its expressions.
+const renderSegs = (html) => html.split(/(\{[^{}]+\})/).filter(Boolean)
+const renderAs = (fw, html) => renderSegs(html).map((x) => (!x.startsWith('{') ? x : fw === 'vue' || fw === 'angular' ? `{{ ${x.slice(1, -1)} }}` : fw === 'web' ? `\${${x.slice(1, -1)}}` : x)).join('')
+const renders = (d) => Object.entries(d.renders ?? {})
 function react(spec, d, from, solid = false) {
   const N = spec.name
   const v = (e) => (solid ? call(d, e) : e)
@@ -42,6 +47,7 @@ function react(spec, d, from, solid = false) {
   const jsx = (html) => (solid ? html : html.replace(/ class=/g, ' className=').replace(/ for=/g, ' htmlFor='))
   const content = d.content ? jsx(d.content) : ''
   attrs.push(...Object.entries(d.slots ?? {}).map(([k, html]) => `${k}={${jsx(html)}}`))
+  attrs.push(...renders(d).map(([k, html]) => `render${cap(k)}={(item) => (<>${jsx(renderAs('react', html))}</>)}`))
   const tag = `<${N}${attrs.length ? ' ' + attrs.join(' ') : ''}${content ? `>${content}</${N}>` : ' />'}`
   const controls = (d.controls ?? []).map((c) => `<button type="button" onClick={() => set${cap(c.set[0])}(${v(c.set[1])})}>${c.label}</button>`)
   const body = scened(d, controls.length ? `<div data-slot="stack">\n  ${tag}\n  <div data-slot="controls">${controls.join('')}</div>\n</div>` : tag, jsx, solid ? 'class' : 'className')
@@ -62,7 +68,7 @@ function vue(spec, d, from) {
     ...Object.entries(d.props ?? {}).map(([k, e]) => `:${kebab(k)}="${e.replace(/"/g, "'")}"`),
     ...Object.entries(d.events ?? {}).map(([k, e]) => `@${kebab(k)}="(e) => log(${e.replace(/"/g, "'")})"`),
   ]
-  const inner = (d.content ?? '') + Object.entries(d.slots ?? {}).map(([k, html]) => `<template #${k}>${html}</template>`).join('')
+  const inner = (d.content ?? '') + Object.entries(d.slots ?? {}).map(([k, html]) => `<template #${k}>${html}</template>`).join('') + renders(d).map(([k, html]) => `<template #${k}="{ ${spec.slots.find((x) => x.name === k).arg.name}: item }">${renderAs('vue', html)}</template>`).join('')
   const tag = `<${N}${attrs.length ? ' ' + attrs.join(' ') : ''}${inner ? `>${inner}</${N}>` : ' />'}`
   const controls = (d.controls ?? []).map((c) => `<button type="button" @click="${c.set[0]} = ${c.set[1].replace(/"/g, "'")}">${c.label}</button>`)
   const body = scened(d, controls.length ? `<div data-slot="stack">\n  ${tag}\n  <div data-slot="controls">${controls.join('')}</div>\n</div>` : tag)
@@ -85,7 +91,7 @@ function svelte(spec, d, from) {
     ...Object.entries(d.props ?? {}).map(([k, e]) => `${k}={${e}}`),
     ...Object.entries(d.events ?? {}).map(([k, e]) => `on${lower(k)}={(e) => log(${e})}`),
   ]
-  const inner = (d.content ?? '') + Object.entries(d.slots ?? {}).map(([k, html]) => `{#snippet ${k}()}${html}{/snippet}`).join('')
+  const inner = (d.content ?? '') + Object.entries(d.slots ?? {}).map(([k, html]) => `{#snippet ${k}()}${html}{/snippet}`).join('') + renders(d).map(([k, html]) => `{#snippet ${k}(item)}${renderAs('svelte', html)}{/snippet}`).join('')
   const tag = `<${N}${attrs.length ? ' ' + attrs.join(' ') : ''}${inner ? `>${inner}</${N}>` : ' />'}`
   const controls = (d.controls ?? []).map((c) => `<button type="button" onclick={() => (${c.set[0]} = ${c.set[1]})}>${c.label}</button>`)
   const body = scened(d, controls.length ? `<div data-slot="stack">\n  ${tag}\n  <div data-slot="controls">${controls.join('')}</div>\n</div>` : tag)
@@ -107,7 +113,8 @@ function angular(spec, d, from) {
     ...Object.entries(d.events ?? {}).map(([k]) => `(${k})="on${cap(k)}($event)"`),
   ]
   const named = Object.entries(d.slots ?? {}).map(([k, html]) => html.replace(/^<(\w+)/, `<$1 slot="${k}"`)).join('')
-  const tag = `<us-${spec.slug}${attrs.length ? ' ' + attrs.join(' ') : ''}>${d.content ?? ''}${named}</us-${spec.slug}>`
+  const templates = renders(d).map(([k, html]) => `<ng-template #${k} let-item>${renderAs('angular', html)}</ng-template>`).join('')
+  const tag = `<us-${spec.slug}${attrs.length ? ' ' + attrs.join(' ') : ''}>${d.content ?? ''}${named}${templates}</us-${spec.slug}>`
   const controls = (d.controls ?? []).map((c) => `<button type="button" (click)="${c.set[0]}.set(${call(d, c.set[1]).replace(/"/g, "'")})">${c.label}</button>`)
   const body = scened(d, controls.length ? `<div data-slot="stack">\n  ${tag}\n  <div data-slot="controls">${controls.join('')}</div>\n</div>` : tag)
   // Angular templates only see the component's fields, so globals they use become fields too.
@@ -152,6 +159,7 @@ ${d.content || d.slots ? `  el.innerHTML = ${JSON.stringify((d.content ?? '') + 
 ${indent(assign.join('\n') || '  // no props', 2)}
   }
   apply()
+${renders(d).map(([k, html]) => `  el.render${cap(k)} = (item: any) => {\n    const node = document.createElement('div')\n    node.style.display = 'contents'\n    node.innerHTML = \`${renderAs('web', html)}\`\n    return node\n  }`).join('\n')}
 ${Object.entries(d.events ?? {}).map(([k, e]) => `  el.addEventListener('${lower(k)}', (event) => {\n    const e = (event as CustomEvent).detail\n    log(root, ${e})\n  })`).join('\n')}
 ${controls.length ? `  const stack = document.createElement('div')
   stack.dataset.slot = 'stack'
@@ -193,7 +201,7 @@ function partsDemo(fw, spec, d, from) {
   const html = (t) => (fw === 'react' ? t.replace(/ class=/g, ' className=') : t)
   const node = (n) => {
     // A bare string is a part's name, or text when it isn't one ('Open' beside a Shortcut).
-    if (typeof n === 'string') return !isPart(n) ? n : fw === 'angular' || fw === 'web' ? `<${tagOf(n)}></${tagOf(n)}>` : `<${tagOf(n)} />`
+    if (typeof n === 'string') return !isPart(n) ? html(n) : fw === 'angular' || fw === 'web' ? `<${tagOf(n)}></${tagOf(n)}>` : `<${tagOf(n)} />`
     if (n.part && !n.children && !n.text) return fw === 'angular' || fw === 'web' ? `<${tagOf(n.part)}${partAttrs(fw, n.attrs)}></${tagOf(n.part)}>` : `<${tagOf(n.part)}${partAttrs(fw, n.attrs)} />`
     if (n.part) return `<${tagOf(n.part)}${partAttrs(fw, n.attrs)}>${n.children ? `\n${indent(n.children.map(node).join('\n'), 2)}\n` : html(n.text ?? '')}</${tagOf(n.part)}>`
     return `<${n.tag}${n.class ? ` ${cls}="${n.class}"` : ''}>\n${indent(n.children.map(node).join('\n'), 2)}\n</${n.tag}>`
@@ -291,6 +299,7 @@ function variant(base, v, id) {
     ...(v.controls !== undefined ? { controls: v.controls } : {}),
     ...(v.scene !== undefined ? { scene: v.scene } : {}),
     ...(v.parts ? { parts: v.parts } : {}),
+    ...(v.renders ? { renders: v.renders } : {}),
   }
 }
 const docs = (await import(pathToFileURL(join(root, 'registry/docs/index.mjs')).href)).default

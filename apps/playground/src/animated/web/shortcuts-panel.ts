@@ -13,6 +13,7 @@ export function mount(root: HTMLElement) {
     el.groups = shortcuts
   }
   apply()
+
   el.addEventListener('platformchange', (event) => {
     const e = (event as CustomEvent).detail
     log(root, `Platform: ${e.platform}`)

@@ -15,6 +15,7 @@ export function mount(root: HTMLElement) {
     el.count = 1280
   }
   apply()
+
   el.addEventListener('join', (event) => {
     const e = (event as CustomEvent).detail
     log(root, `Joined: ${e.email}`)

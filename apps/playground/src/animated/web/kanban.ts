@@ -11,6 +11,7 @@ export function mount(root: HTMLElement) {
     el.columns = kanbanColumns
   }
   apply()
+
   el.addEventListener('move', (event) => {
     const e = (event as CustomEvent).detail
     log(root, `${e.card.title} → ${e.to}`)

@@ -15,6 +15,7 @@ export function mount(root: HTMLElement) {
     el.renews = 'Jan 9, 2027'
   }
   apply()
+
   el.addEventListener('changeplan', (event) => {
     const e = (event as CustomEvent).detail
     log(root, `Switched to ${e.id}`)

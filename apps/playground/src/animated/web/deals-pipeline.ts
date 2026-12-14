@@ -13,6 +13,7 @@ export function mount(root: HTMLElement) {
     el.deals = deals
   }
   apply()
+
   el.addEventListener('filter', (event) => {
     const e = (event as CustomEvent).detail
     log(root, `Owner: ${e.owner}`)

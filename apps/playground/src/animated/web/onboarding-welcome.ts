@@ -13,6 +13,7 @@ export function mount(root: HTMLElement) {
     el.interests = onboardInterests
   }
   apply()
+
   el.addEventListener('finish', (event) => {
     const e = (event as CustomEvent).detail
     log(root, `${e.role}: ${e.interests.join(", ")}`)

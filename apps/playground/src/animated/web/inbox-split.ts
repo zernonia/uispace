@@ -11,6 +11,7 @@ export function mount(root: HTMLElement) {
     el.mails = mails
   }
   apply()
+
   el.addEventListener('archive', (event) => {
     const e = (event as CustomEvent).detail
     log(root, `Archived ${e.id}`)

@@ -11,6 +11,7 @@ export function mount(root: HTMLElement) {
     el.reactions = []
   }
   apply()
+
   el.addEventListener('react', (event) => {
     const e = (event as CustomEvent).detail
     log(root, `${e.on ? "Added" : "Removed"} ${e.emoji}`)

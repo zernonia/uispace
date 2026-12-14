@@ -13,6 +13,7 @@ export function mount(root: HTMLElement) {
     el.kinds = cookieKinds
   }
   apply()
+
   el.addEventListener('decide', (event) => {
     const e = (event as CustomEvent).detail
     log(root, `Accepted ${e.accepted.join(", ") || "none"}`)

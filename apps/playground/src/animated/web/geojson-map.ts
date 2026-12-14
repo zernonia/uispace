@@ -12,6 +12,7 @@ export function mount(root: HTMLElement) {
     el.kinds = zoneKinds
   }
   apply()
+
   el.addEventListener('select', (event) => {
     const e = (event as CustomEvent).detail
     log(root, `Opened ${e.id}`)

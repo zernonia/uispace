@@ -6,6 +6,7 @@ import { createKanban, type KanbanColumn, type KanbanCard } from '@uispace/core/
 
 const props = defineProps<{ columns: KanbanColumn[] }>()
 const emit = defineEmits<{ move: [event: { card: KanbanCard; from: string; to: string; index: number }] }>()
+defineSlots<{ card?(props: { card: KanbanCard }): unknown; header?(props: { column: KanbanColumn }): unknown }>()
 
 const controller = createKanban({
   columns: props.columns,
@@ -25,15 +26,19 @@ onBeforeUnmount(() => {
 
 <template>
   <div data-slot="kanban" ref="root">
-    <section v-for="column in state.columns" :key="column.id" data-slot="kanban-column" :data-id="column.id" :aria-label="column.title">
+    <section v-for="col in state.columns" :key="col.id" data-slot="kanban-column" :data-id="col.id" :aria-label="col.title">
       <header data-slot="kanban-column-head">
-        <span>{{ column.title }}</span>
-        <span data-slot="kanban-count">{{ column.cards.length }}</span>
+        <slot name="header" :column="col">
+          <span>{{ col.title }}</span>
+          <span data-slot="kanban-count">{{ col.cards.length }}</span>
+        </slot>
       </header>
       <div data-slot="kanban-cards">
-        <div v-for="card in column.cards" :key="card.id" data-slot="kanban-card" tabindex="0" role="button" :data-id="card.id" :data-dragging="state.dragging === card.id ? '' : undefined" :data-lifted="state.lifted === card.id ? '' : undefined" :aria-pressed="state.lifted === card.id ? 'true' : 'false'">
-          <span data-slot="kanban-card-title">{{ card.title }}</span>
-          <span v-if="card.tag" data-slot="kanban-card-tag">{{ card.tag ?? '' }}</span>
+        <div v-for="c in col.cards" :key="c.id" data-slot="kanban-card" tabindex="0" role="button" :data-id="c.id" :data-dragging="state.dragging === c.id ? '' : undefined" :data-lifted="state.lifted === c.id ? '' : undefined" :aria-pressed="state.lifted === c.id ? 'true' : 'false'">
+          <slot name="card" :card="c">
+            <span data-slot="kanban-card-title">{{ c.title }}</span>
+            <span v-if="c.tag" data-slot="kanban-card-tag">{{ c.tag ?? '' }}</span>
+          </slot>
         </div>
       </div>
     </section>

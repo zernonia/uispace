@@ -17,6 +17,7 @@ export function mount(root: HTMLElement) {
   }
   apply()
 
+
   const stack = document.createElement('div')
   stack.dataset.slot = 'stack'
   const row = document.createElement('div')

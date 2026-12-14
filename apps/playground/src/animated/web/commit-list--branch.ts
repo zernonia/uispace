@@ -12,6 +12,7 @@ export function mount(root: HTMLElement) {
     el.branch = 'feat/sheet-fling'
   }
   apply()
+
   el.addEventListener('copy', (event) => {
     const e = (event as CustomEvent).detail
     log(root, `Copied ${e.sha.slice(0, 7)}`)

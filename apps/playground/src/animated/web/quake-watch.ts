@@ -13,6 +13,7 @@ export function mount(root: HTMLElement) {
     el.points = quakes
   }
   apply()
+
   el.addEventListener('filter', (event) => {
     const e = (event as CustomEvent).detail
     log(root, `Magnitude ${e.minimum}+`)

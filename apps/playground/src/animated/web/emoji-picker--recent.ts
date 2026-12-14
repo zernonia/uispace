@@ -10,6 +10,7 @@ export function mount(root: HTMLElement) {
     el.recent = ['🎉', '🚀', '👍', '❤️', '😂']
   }
   apply()
+
   el.addEventListener('pick', (event) => {
     const e = (event as CustomEvent).detail
     log(root, `Picked ${e.emoji} ${e.name}`)

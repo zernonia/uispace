@@ -13,6 +13,7 @@ export function mount(root: HTMLElement) {
     el.views = mixViews
   }
   apply()
+
   el.addEventListener('viewchange', (event) => {
     const e = (event as CustomEvent).detail
     log(root, `View: ${e.view}`)

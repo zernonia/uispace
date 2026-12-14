@@ -14,6 +14,7 @@ export function mount(root: HTMLElement) {
     el.cta = 'Start building'
   }
   apply()
+
   el.addEventListener('action', (event) => {
     const e = (event as CustomEvent).detail
     log(root, 'Started')

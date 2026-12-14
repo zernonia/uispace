@@ -11,6 +11,7 @@ export function mount(root: HTMLElement) {
     el.loading = loading
   }
   apply()
+
   el.addEventListener('send', (event) => {
     const e = (event as CustomEvent).detail
     log(root, `Sent “${e.text}” to ${e.model}`)

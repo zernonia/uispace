@@ -13,6 +13,7 @@ export function mount(root: HTMLElement) {
     el.days = ringDays
   }
   apply()
+
   el.addEventListener('daychange', (event) => {
     const e = (event as CustomEvent).detail
     log(root, `Day ${e.id}`)

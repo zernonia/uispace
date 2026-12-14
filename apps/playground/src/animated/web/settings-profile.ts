@@ -11,6 +11,7 @@ export function mount(root: HTMLElement) {
     el.profile = profile
   }
   apply()
+
   el.addEventListener('save', (event) => {
     const e = (event as CustomEvent).detail
     log(root, `Saved ${e.name}`)

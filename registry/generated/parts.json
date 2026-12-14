@@ -364,5 +364,89 @@
       "sidebar-sub-item.ts",
       "sidebar-parts.ts"
     ]
+  },
+  "tour": {
+    "react": [
+      "tour-context.ts",
+      "tour-root.tsx",
+      "tour-start.tsx",
+      "tour-popup.tsx",
+      "tour-count.tsx",
+      "tour-title.tsx",
+      "tour-description.tsx",
+      "tour-actions.tsx",
+      "tour-back.tsx",
+      "tour-next.tsx",
+      "tour-skip.tsx",
+      "tour-parts.ts"
+    ],
+    "vue": [
+      "tour-context.ts",
+      "tour-root.vue",
+      "tour-start.vue",
+      "tour-popup.vue",
+      "tour-count.vue",
+      "tour-title.vue",
+      "tour-description.vue",
+      "tour-actions.vue",
+      "tour-back.vue",
+      "tour-next.vue",
+      "tour-skip.vue",
+      "tour-parts.ts"
+    ],
+    "svelte": [
+      "tour-context.ts",
+      "tour-root.svelte",
+      "tour-start.svelte",
+      "tour-popup.svelte",
+      "tour-count.svelte",
+      "tour-title.svelte",
+      "tour-description.svelte",
+      "tour-actions.svelte",
+      "tour-back.svelte",
+      "tour-next.svelte",
+      "tour-skip.svelte",
+      "tour-parts.ts"
+    ],
+    "solid": [
+      "tour-context.ts",
+      "tour-root.tsx",
+      "tour-start.tsx",
+      "tour-popup.tsx",
+      "tour-count.tsx",
+      "tour-title.tsx",
+      "tour-description.tsx",
+      "tour-actions.tsx",
+      "tour-back.tsx",
+      "tour-next.tsx",
+      "tour-skip.tsx",
+      "tour-parts.ts"
+    ],
+    "angular": [
+      "tour-root.ts",
+      "tour-start.ts",
+      "tour-popup.ts",
+      "tour-count.ts",
+      "tour-title.ts",
+      "tour-description.ts",
+      "tour-actions.ts",
+      "tour-back.ts",
+      "tour-next.ts",
+      "tour-skip.ts",
+      "tour-parts.ts"
+    ],
+    "web": [
+      "tour-root.ts",
+      "tour-start.ts",
+      "tour-popup.ts",
+      "tour-count.ts",
+      "tour-title.ts",
+      "tour-description.ts",
+      "tour-actions.ts",
+      "tour-back.ts",
+      "tour-next.ts",
+      "tour-skip.ts",
+      "tour-parts.ts"
+    ]
   }
 }

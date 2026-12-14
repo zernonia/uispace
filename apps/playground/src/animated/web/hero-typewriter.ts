@@ -14,6 +14,7 @@ export function mount(root: HTMLElement) {
     el.logos = logoNames
   }
   apply()
+
   el.addEventListener('action', (event) => {
     const e = (event as CustomEvent).detail
     log(root, `Pressed ${e.action}`)

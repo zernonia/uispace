@@ -15,6 +15,7 @@ export function mount(root: HTMLElement) {
     el.now = '10:40'
   }
   apply()
+
   el.addEventListener('select', (event) => {
     const e = (event as CustomEvent).detail
     log(root, `Selected ${e.id}`)

@@ -19,6 +19,7 @@ export function mount(root: HTMLElement) {
     el.reviews = 312
   }
   apply()
+
   el.addEventListener('add', (event) => {
     const e = (event as CustomEvent).detail
     log(root, `Added ${e.qty} × ${e.color} ${e.size}`)

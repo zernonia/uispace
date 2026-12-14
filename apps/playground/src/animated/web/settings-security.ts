@@ -13,6 +13,7 @@ export function mount(root: HTMLElement) {
     el.groups = securityGroups
   }
   apply()
+
   el.addEventListener('save', (event) => {
     const e = (event as CustomEvent).detail
     log(root, `Saved (score ${e.score})`)

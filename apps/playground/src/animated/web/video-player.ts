@@ -10,6 +10,7 @@ export function mount(root: HTMLElement) {
     el.caption = 'Springs, explained in 90 seconds'
   }
   apply()
+
   el.addEventListener('playchange', (event) => {
     const e = (event as CustomEvent).detail
     log(root, e.playing ? 'Playing' : 'Paused')

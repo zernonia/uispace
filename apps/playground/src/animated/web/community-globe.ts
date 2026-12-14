@@ -14,6 +14,7 @@ export function mount(root: HTMLElement) {
     el.members = communityMembers
   }
   apply()
+
   el.addEventListener('select', (event) => {
     const e = (event as CustomEvent).detail
     log(root, `Facing ${e.id}`)

@@ -12,6 +12,7 @@ export function mount(root: HTMLElement) {
     el.type = 'number'
   }
   apply()
+
   el.addEventListener('valuechange', (event) => {
     const e = (event as CustomEvent).detail
     log(root, `Width: ${e.value}px`)

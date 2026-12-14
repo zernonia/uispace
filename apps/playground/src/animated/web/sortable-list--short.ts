@@ -11,6 +11,7 @@ export function mount(root: HTMLElement) {
     el.items = tracksList.slice(0, 3)
   }
   apply()
+
   el.addEventListener('reorder', (event) => {
     const e = (event as CustomEvent).detail
     log(root, `Moved ${e.item.label} to ${e.to + 1}`)

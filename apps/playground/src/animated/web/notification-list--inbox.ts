@@ -12,6 +12,7 @@ export function mount(root: HTMLElement) {
     el.heading = 'Inbox'
   }
   apply()
+
   el.addEventListener('open', (event) => {
     const e = (event as CustomEvent).detail
     log(root, `Opened ${e.id}`)

@@ -13,6 +13,7 @@ export function mount(root: HTMLElement) {
     el.highlight = '6-9'
   }
   apply()
+
   el.addEventListener('copied', (event) => {
     const e = (event as CustomEvent).detail
     log(root, 'Copied the code')

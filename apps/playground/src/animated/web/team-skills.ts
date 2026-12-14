@@ -14,6 +14,7 @@ export function mount(root: HTMLElement) {
     el.skills = skillNames
   }
   apply()
+
   el.addEventListener('pick', (event) => {
     const e = (event as CustomEvent).detail
     log(root, `Picked ${e.id}`)

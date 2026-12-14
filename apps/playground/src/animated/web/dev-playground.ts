@@ -15,6 +15,7 @@ export function mount(root: HTMLElement) {
     el.output = terminalLines
   }
   apply()
+
   el.addEventListener('run', (event) => {
     const e = (event as CustomEvent).detail
     log(root, `Run ${e.runs}`)

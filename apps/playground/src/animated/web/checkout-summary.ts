@@ -12,6 +12,7 @@ export function mount(root: HTMLElement) {
     el.deliveries = deliveries
   }
   apply()
+
   el.addEventListener('place', (event) => {
     const e = (event as CustomEvent).detail
     log(root, `Placed $${e.total} (${e.delivery})`)

@@ -12,6 +12,7 @@ export function mount(root: HTMLElement) {
     el.heading = 'Set up your workspace'
   }
   apply()
+
   el.addEventListener('complete', (event) => {
     const e = (event as CustomEvent).detail
     log(root, `Completed ${e.id}`)

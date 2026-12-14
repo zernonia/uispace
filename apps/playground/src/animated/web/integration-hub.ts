@@ -15,6 +15,7 @@ export function mount(root: HTMLElement) {
     el.outputs = beamTo
   }
   apply()
+
   el.addEventListener('toggle', (event) => {
     const e = (event as CustomEvent).detail
     log(root, `${e.id}: ${e.on}`)

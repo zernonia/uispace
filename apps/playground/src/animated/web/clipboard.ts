@@ -10,6 +10,7 @@ export function mount(root: HTMLElement) {
     el.value = 'pnpm add @uispace/react'
   }
   apply()
+
   el.addEventListener('copied', (event) => {
     const e = (event as CustomEvent).detail
     log(root, `Copied “${e.value}”`)

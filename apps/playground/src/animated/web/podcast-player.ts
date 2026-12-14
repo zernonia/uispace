@@ -15,6 +15,7 @@ export function mount(root: HTMLElement) {
     el.episodes = playerEpisodes
   }
   apply()
+
   el.addEventListener('pick', (event) => {
     const e = (event as CustomEvent).detail
     log(root, `Episode ${e.id}`)

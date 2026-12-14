@@ -13,6 +13,7 @@ export function mount(root: HTMLElement) {
     el.button = 'See what’s new'
   }
   apply()
+
   el.addEventListener('action', (event) => {
     const e = (event as CustomEvent).detail
     log(root, e.live ? 'Open the launch' : 'Reminder set')

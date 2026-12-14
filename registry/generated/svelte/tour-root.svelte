@@ -1,0 +1,33 @@
+<script lang="ts">
+  // Generated from registry/tour/tour.spec.mjs: edit the spec, then run `pnpm generate`.
+  // The tour as parts: holds the steps (`steps`, each with a `target` selector inside it) and reports `finish`. Its children are your interface, with a Start and a Popup among them.
+  import { onMount, untrack, type Snippet } from 'svelte'
+  import { createTour, type TourStep } from '@uispace/core/tour'
+  import { setTourContext } from './tour-context'
+
+  let { steps, onfinish, children }: {
+    steps: TourStep[]
+    onfinish?: (event: { completed: boolean }) => void
+    children?: Snippet
+  } = $props()
+
+  const controller = createTour({
+    steps: untrack(() => steps),
+    onFinish: (event) => onfinish?.(event),
+  })
+  let view = $state.raw(controller.getState())
+  const unsubscribe = controller.subscribe(() => (view = controller.getState()))
+  let root: HTMLElement
+  setTourContext({ controller, get state() { return (view) } })
+
+  $effect(() => controller.setSteps(steps))
+  onMount(() => {
+    controller.mount(root)
+    return () => {
+      unsubscribe()
+      controller.destroy()
+    }
+  })
+</script>
+
+<div data-slot="tour" bind:this={root} data-open={view.open ? '' : undefined}><div data-slot="tour-stage">{@render children?.()}</div></div>

@@ -12,6 +12,7 @@ export function mount(root: HTMLElement) {
     el.created = 'Created 12 Mar 2026 · used 2 minutes ago'
   }
   apply()
+
   el.addEventListener('rotate', (event) => {
     const e = (event as CustomEvent).detail
     log(root, 'Rolled a new key')

@@ -12,6 +12,7 @@ export function mount(root: HTMLElement) {
     el.stops = deliveryStops
   }
   apply()
+
   el.addEventListener('select', (event) => {
     const e = (event as CustomEvent).detail
     log(root, `Route ${e.id}`)

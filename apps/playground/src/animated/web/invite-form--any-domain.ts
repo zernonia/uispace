@@ -10,6 +10,7 @@ export function mount(root: HTMLElement) {
     // no props
   }
   apply()
+
   el.addEventListener('invite', (event) => {
     const e = (event as CustomEvent).detail
     log(root, `Invited ${e.emails.length} as ${e.role}`)

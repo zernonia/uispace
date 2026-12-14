@@ -13,6 +13,7 @@ export function mount(root: HTMLElement) {
     el.typing = typing
   }
   apply()
+
   el.addEventListener('send', (event) => {
     const e = (event as CustomEvent).detail
     log(root, `You sent “${e.text}”`)

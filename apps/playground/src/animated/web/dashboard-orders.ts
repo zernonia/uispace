@@ -11,6 +11,7 @@ export function mount(root: HTMLElement) {
     el.orders = orders
   }
   apply()
+
   el.addEventListener('refund', (event) => {
     const e = (event as CustomEvent).detail
     log(root, `Refunded #${e.id}`)

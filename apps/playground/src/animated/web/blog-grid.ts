@@ -13,6 +13,7 @@ export function mount(root: HTMLElement) {
     el.posts = posts
   }
   apply()
+
   el.addEventListener('open', (event) => {
     const e = (event as CustomEvent).detail
     log(root, `Opened ${e.id}`)

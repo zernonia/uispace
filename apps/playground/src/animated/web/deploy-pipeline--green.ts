@@ -11,6 +11,7 @@ export function mount(root: HTMLElement) {
     el.stages = stagesGreen
   }
   apply()
+
   el.addEventListener('finish', (event) => {
     const e = (event as CustomEvent).detail
     log(root, e.ok ? 'Deployed' : `Failed at ${e.stage}`)

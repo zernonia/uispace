@@ -16,6 +16,7 @@ export function mount(root: HTMLElement) {
     el.hue = 285
   }
   apply()
+
   el.addEventListener('tear', (event) => {
     const e = (event as CustomEvent).detail
     log(root, `Tore ${e.code}`)

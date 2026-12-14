@@ -14,6 +14,7 @@ export function mount(root: HTMLElement) {
     el.metrics = countryMetrics
   }
   apply()
+
   el.addEventListener('metricchange', (event) => {
     const e = (event as CustomEvent).detail
     log(root, `Metric: ${e.id}`)

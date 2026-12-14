@@ -13,6 +13,7 @@ export function mount(root: HTMLElement) {
     el.albums = albums
   }
   apply()
+
   el.addEventListener('keep', (event) => {
     const e = (event as CustomEvent).detail
     log(root, `Kept ${e.id}`)

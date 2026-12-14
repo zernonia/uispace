@@ -12,6 +12,7 @@ export function mount(root: HTMLElement) {
     el.speed = 3
   }
   apply()
+
   el.addEventListener('finish', (event) => {
     const e = (event as CustomEvent).detail
     log(root, e.ok ? 'Deployed' : `Failed at ${e.stage}`)

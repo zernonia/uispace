@@ -11,6 +11,7 @@ export function mount(root: HTMLElement) {
     el.subheading = 'Pick a mode and an accent; the preview follows.'
   }
   apply()
+
   el.addEventListener('change', (event) => {
     const e = (event as CustomEvent).detail
     log(root, `${e.dark ? "Dark" : "Light"}, ${e.accent}`)

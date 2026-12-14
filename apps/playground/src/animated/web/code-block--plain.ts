@@ -12,6 +12,7 @@ export function mount(root: HTMLElement) {
     el.filename = 'trips.ts'
   }
   apply()
+
   el.addEventListener('copied', (event) => {
     const e = (event as CustomEvent).detail
     log(root, 'Copied the code')

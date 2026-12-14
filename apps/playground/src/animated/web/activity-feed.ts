@@ -13,6 +13,7 @@ export function mount(root: HTMLElement) {
     el.items = feedItems
   }
   apply()
+
   el.addEventListener('more', (event) => {
     const e = (event as CustomEvent).detail
     log(root, `Showing ${e.shown}`)

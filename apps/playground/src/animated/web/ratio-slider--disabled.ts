@@ -11,6 +11,7 @@ export function mount(root: HTMLElement) {
     el.disabled = true
   }
   apply()
+
   el.addEventListener('change', (event) => {
     const e = (event as CustomEvent).detail
     log(root, `${e.left}% / ${e.right}%`)

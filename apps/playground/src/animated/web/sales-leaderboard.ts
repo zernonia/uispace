@@ -14,6 +14,7 @@ export function mount(root: HTMLElement) {
     el.periods = salesPeriods
   }
   apply()
+
   el.addEventListener('periodchange', (event) => {
     const e = (event as CustomEvent).detail
     log(root, `Period ${e.id}`)

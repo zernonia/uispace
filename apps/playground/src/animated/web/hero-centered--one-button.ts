@@ -12,6 +12,7 @@ export function mount(root: HTMLElement) {
     el.primary = 'Browse components'
   }
   apply()
+
   el.addEventListener('action', (event) => {
     const e = (event as CustomEvent).detail
     log(root, `Clicked ${e.action}`)

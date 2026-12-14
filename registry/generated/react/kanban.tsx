@@ -1,12 +1,14 @@
 'use client'
 // Generated from registry/kanban/kanban.spec.mjs: edit the spec, then run `pnpm generate`.
 // Columns of cards you drag within and between columns; the others make room with a spring. Space and arrows work too.
-import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
+import { useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from 'react'
 import { createKanban, type KanbanColumn, type KanbanCard } from '@uispace/core/kanban'
 
 export interface KanbanProps {
   columns: KanbanColumn[]
   onMove?: (event: { card: KanbanCard; from: string; to: string; index: number }) => void
+  renderCard?: (card: KanbanCard) => ReactNode
+  renderHeader?: (column: KanbanColumn) => ReactNode
 }
 
 export function Kanban(props: KanbanProps) {
@@ -26,19 +28,27 @@ export function Kanban(props: KanbanProps) {
 
   return (
     <div data-slot="kanban" ref={root}>
-      {state.columns.map((column) => (
-        <section key={column.id} data-slot="kanban-column" data-id={column.id} aria-label={column.title}>
+      {state.columns.map((col) => (
+        <section key={col.id} data-slot="kanban-column" data-id={col.id} aria-label={col.title}>
           <header data-slot="kanban-column-head">
-            <span>{column.title}</span>
-            <span data-slot="kanban-count">{column.cards.length}</span>
+            {props.renderHeader ? props.renderHeader(col) : (
+              <>
+                <span>{col.title}</span>
+                <span data-slot="kanban-count">{col.cards.length}</span>
+              </>
+            )}
           </header>
           <div data-slot="kanban-cards">
-            {column.cards.map((card) => (
-              <div key={card.id} data-slot="kanban-card" tabIndex={0} role="button" data-id={card.id} data-dragging={state.dragging === card.id ? '' : undefined} data-lifted={state.lifted === card.id ? '' : undefined} aria-pressed={state.lifted === card.id ? 'true' : 'false'}>
-                <span data-slot="kanban-card-title">{card.title}</span>
-                {card.tag ? (
-                  <span data-slot="kanban-card-tag">{card.tag ?? ''}</span>
-                ) : null}
+            {col.cards.map((c) => (
+              <div key={c.id} data-slot="kanban-card" tabIndex={0} role="button" data-id={c.id} data-dragging={state.dragging === c.id ? '' : undefined} data-lifted={state.lifted === c.id ? '' : undefined} aria-pressed={state.lifted === c.id ? 'true' : 'false'}>
+                {props.renderCard ? props.renderCard(c) : (
+                  <>
+                    <span data-slot="kanban-card-title">{c.title}</span>
+                    {c.tag ? (
+                      <span data-slot="kanban-card-tag">{c.tag ?? ''}</span>
+                    ) : null}
+                  </>
+                )}
               </div>
             ))}
           </div>

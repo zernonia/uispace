@@ -7,6 +7,8 @@ import { createKanban, type KanbanColumn, type KanbanCard } from '@uispace/core/
 export interface KanbanProps {
   columns: KanbanColumn[]
   onMove?: (event: { card: KanbanCard; from: string; to: string; index: number }) => void
+  renderCard?: (card: KanbanCard) => JSX.Element
+  renderHeader?: (column: KanbanColumn) => JSX.Element
 }
 
 export function Kanban(props: KanbanProps) {
@@ -29,21 +31,29 @@ export function Kanban(props: KanbanProps) {
 
   return (
     <div data-slot="kanban" ref={root}>
-      <For each={state().columns} keyed={(column: any) => column.id}>
-        {(column$: () => any) => (
-          <section data-slot="kanban-column" data-id={column$().id} aria-label={column$().title}>
+      <For each={state().columns} keyed={(col: any) => col.id}>
+        {(col$: () => any) => (
+          <section data-slot="kanban-column" data-id={col$().id} aria-label={col$().title}>
             <header data-slot="kanban-column-head">
-              <span>{column$().title}</span>
-              <span data-slot="kanban-count">{column$().cards.length}</span>
+              {props.renderHeader ? props.renderHeader(col$()) : (
+                <>
+                  <span>{col$().title}</span>
+                  <span data-slot="kanban-count">{col$().cards.length}</span>
+                </>
+              )}
             </header>
             <div data-slot="kanban-cards">
-              <For each={column$().cards} keyed={(card: any) => card.id}>
-                {(card$: () => any) => (
-                  <div data-slot="kanban-card" tabindex="0" role="button" data-id={card$().id} data-dragging={state().dragging === card$().id ? '' : undefined} data-lifted={state().lifted === card$().id ? '' : undefined} aria-pressed={state().lifted === card$().id ? 'true' : 'false'}>
-                    <span data-slot="kanban-card-title">{card$().title}</span>
-                    <Show when={card$().tag}>
-                      <span data-slot="kanban-card-tag">{card$().tag ?? ''}</span>
-                    </Show>
+              <For each={col$().cards} keyed={(c: any) => c.id}>
+                {(c$: () => any) => (
+                  <div data-slot="kanban-card" tabindex="0" role="button" data-id={c$().id} data-dragging={state().dragging === c$().id ? '' : undefined} data-lifted={state().lifted === c$().id ? '' : undefined} aria-pressed={state().lifted === c$().id ? 'true' : 'false'}>
+                    {props.renderCard ? props.renderCard(c$()) : (
+                      <>
+                        <span data-slot="kanban-card-title">{c$().title}</span>
+                        <Show when={c$().tag}>
+                          <span data-slot="kanban-card-tag">{c$().tag ?? ''}</span>
+                        </Show>
+                      </>
+                    )}
                   </div>
                 )}
               </For>

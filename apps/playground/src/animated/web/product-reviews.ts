@@ -13,6 +13,7 @@ export function mount(root: HTMLElement) {
     el.reviews = reviewItems
   }
   apply()
+
   el.addEventListener('filter', (event) => {
     const e = (event as CustomEvent).detail
     log(root, e.stars ? `${e.stars} stars` : 'All reviews')

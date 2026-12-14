@@ -13,6 +13,7 @@ export function mount(root: HTMLElement) {
     el.events = upcomingEvents
   }
   apply()
+
   el.addEventListener('rsvp', (event) => {
     const e = (event as CustomEvent).detail
     log(root, `${e.going ? "Going to" : "Not going to"} ${e.id}`)

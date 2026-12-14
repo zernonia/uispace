@@ -14,6 +14,7 @@ export function mount(root: HTMLElement) {
     el.contents = fileContents
   }
   apply()
+
   el.addEventListener('select', (event) => {
     const e = (event as CustomEvent).detail
     log(root, `Opened ${e.path}`)

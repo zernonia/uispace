@@ -13,6 +13,7 @@ export function mount(root: HTMLElement) {
     el.resets = 'Resets in 2 days'
   }
   apply()
+
   el.addEventListener('upgrade', (event) => {
     const e = (event as CustomEvent).detail
     log(root, 'Upgrade clicked')

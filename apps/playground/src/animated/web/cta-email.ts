@@ -11,6 +11,7 @@ export function mount(root: HTMLElement) {
     el.subtitle = 'New components and blocks every month. No spam, unsubscribe any time.'
   }
   apply()
+
   el.addEventListener('subscribe', (event) => {
     const e = (event as CustomEvent).detail
     log(root, `Subscribed ${e.email}`)

@@ -13,6 +13,7 @@ export function mount(root: HTMLElement) {
     el.keyPrefix = 'sk_test_'
   }
   apply()
+
   el.addEventListener('rotate', (event) => {
     const e = (event as CustomEvent).detail
     log(root, 'Rolled a new key')

@@ -13,6 +13,7 @@ export function mount(root: HTMLElement) {
     el.ranges = revenueRanges
   }
   apply()
+
   el.addEventListener('rangechange', (event) => {
     const e = (event as CustomEvent).detail
     log(root, `Showing ${e.id}`)

@@ -17,6 +17,7 @@ export function mount(root: HTMLElement) {
     el.figures = visitorFigures
   }
   apply()
+
   el.addEventListener('visit', (event) => {
     const e = (event as CustomEvent).detail
     log(root, `Visitor in ${e.id}`)

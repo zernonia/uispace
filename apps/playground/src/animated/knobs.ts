@@ -139,7 +139,6 @@ export const knobs: Record<string, () => Record<string, unknown>> = {
   'invite-form': () => { return { "domain": 'tally.studio' } },
   'invoice-card': () => { return { "heading": 'Invoice', "subheading": '', "number": 'INV-1042', "client": 'Northwind Ltd', "due": 'Jan 15', "lines": invoiceLines } },
   'json-viewer': () => { return { "data": jsonSample, "expand": 2, "label": 'response' } },
-  'kanban': () => { return { "columns": kanbanColumns } },
   'kanban-board': () => { return { "heading": 'Sprint 14', "subheading": 'Drag cards between columns.', "columns": kanbanColumns, "people": boardPeople } },
   'kbd': () => { return { "keys": 'shift+k' } },
   'launch-countdown': () => { return { "heading": 'uispace 1.0 lands soon', "subheading": 'Be first to know.', "days": 3, "people": boardPeople, "count": 1280 } },

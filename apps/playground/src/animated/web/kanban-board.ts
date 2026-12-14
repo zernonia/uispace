@@ -14,6 +14,7 @@ export function mount(root: HTMLElement) {
     el.people = boardPeople
   }
   apply()
+
   el.addEventListener('move', (event) => {
     const e = (event as CustomEvent).detail
     log(root, `${e.card}: ${e.from} → ${e.to}`)

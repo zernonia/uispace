@@ -11,6 +11,7 @@ export function mount(root: HTMLElement) {
     el.reviews = productReviews
   }
   apply()
+
   el.addEventListener('helpful', (event) => {
     const e = (event as CustomEvent).detail
     log(root, `Helpful: ${e.id}`)

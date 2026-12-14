@@ -11,6 +11,7 @@ export function mount(root: HTMLElement) {
     el.items = limelightItems.slice(0, 3)
   }
   apply()
+
   el.addEventListener('valuechange', (event) => {
     const e = (event as CustomEvent).detail
     log(root, `Went to ${e.value}`)

@@ -13,6 +13,7 @@ export function mount(root: HTMLElement) {
     el.jobs = jobs
   }
   apply()
+
   el.addEventListener('apply', (event) => {
     const e = (event as CustomEvent).detail
     log(root, `Apply: ${e.id}`)

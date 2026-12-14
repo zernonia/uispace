@@ -13,6 +13,7 @@ export function mount(root: HTMLElement) {
     el.details = contactDetails
   }
   apply()
+
   el.addEventListener('send', (event) => {
     const e = (event as CustomEvent).detail
     log(root, `Sent by ${e.name}`)

@@ -11,6 +11,7 @@ export function mount(root: HTMLElement) {
     el.step = 5
   }
   apply()
+
   el.addEventListener('valuechange', (event) => {
     const e = (event as CustomEvent).detail
     log(root, `${e.value}°`)

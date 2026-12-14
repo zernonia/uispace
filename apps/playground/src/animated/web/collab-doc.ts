@@ -17,6 +17,7 @@ export function mount(root: HTMLElement) {
     el.body = docBody
   }
   apply()
+
   el.addEventListener('rename', (event) => {
     const e = (event as CustomEvent).detail
     log(root, `Renamed to ${e.title}`)

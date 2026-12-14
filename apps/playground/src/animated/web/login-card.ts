@@ -11,6 +11,7 @@ export function mount(root: HTMLElement) {
     el.providers = loginProviders
   }
   apply()
+
   el.addEventListener('login', (event) => {
     const e = (event as CustomEvent).detail
     log(root, `Signing in ${e.email}`)

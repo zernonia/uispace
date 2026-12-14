@@ -69,13 +69,17 @@ export class SwipeDeckElement extends HTMLElement {
           n10.data = text(item.subtitle)
         }
       })()
-      if (n6render) n6.append(...[n6render(item)].flat())
+      let n6last: unknown
       n3.append(n6)
       const update = (next: any) => {
         item = next
         attr(n3, 'data-id', item.id)
         n3.style.setProperty('--swipe-deck-card-color', text(item.color))
         n4show(Boolean(item.image))
+        if (n6render && n6last !== (item)) {
+          n6last = item
+          n6.replaceChildren(...[n6render(item)].flat())
+        }
         n6fallback?.()
       }
       update(item)

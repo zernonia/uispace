@@ -10,6 +10,7 @@ export function mount(root: HTMLElement) {
     // no props
   }
   apply()
+
   el.addEventListener('query', (event) => {
     const e = (event as CustomEvent).detail
     log(root, `Searching for “${e.query}”`)

@@ -598,7 +598,12 @@ ${indent(bu.join('\n'), 4)}
         lines.push(`const ${v} = document.createElement('span')`, `${v}.style.display = 'contents'`)
         lines.push(node.arg ? `const ${v}render = this.render${cap(node.name)}` : `const ${v}given = slotted(given, '${node.name}')\nconst ${v}render = ${v}given.length ? () => ${v}given : undefined`)
         lines.push(`const ${v}fallback = ${v}render ? undefined : (() => {\n${indent(fb.join('\n'), 2)}\n  ${v}.append(${vars.join(', ')})\n  return () => {\n${indent(fu.join('\n'), 4)}\n  }\n})()`)
-        lines.push(`if (${v}render) ${v}.append(...[${v}render(${node.arg ?? ''})].flat())`)
+        // A slot that passes a value is drawn again when it changes (a column's count, say).
+        if (node.arg) {
+          lines.push(`let ${v}last: unknown`)
+          u.push(`if (${v}render && ${v}last !== (${node.arg})) {\n  ${v}last = ${node.arg}\n  ${v}.replaceChildren(...[${v}render(${node.arg})].flat())\n}`)
+        }
+        else lines.push(`if (${v}render) ${v}.append(...[${v}render()].flat())`)
         if (fu.length) u.push(`${v}fallback?.()`)
         return v
       }

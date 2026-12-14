@@ -13,6 +13,7 @@ export function mount(root: HTMLElement) {
     el.features = limelightFeatures
   }
   apply()
+
   el.addEventListener('change', (event) => {
     const e = (event as CustomEvent).detail
     log(root, `Feature ${e.id}`)

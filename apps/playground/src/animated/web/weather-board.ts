@@ -13,6 +13,7 @@ export function mount(root: HTMLElement) {
     el.cities = weatherCities
   }
   apply()
+
   el.addEventListener('citychange', (event) => {
     const e = (event as CustomEvent).detail
     log(root, `City: ${e.id}`)

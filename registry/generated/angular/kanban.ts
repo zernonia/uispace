@@ -1,7 +1,8 @@
 // Generated from registry/kanban/kanban.spec.mjs: edit the spec, then run `pnpm generate`.
 // Columns of cards you drag within and between columns; the others make room with a spring. Space and arrows work too.
-
-import { afterNextRender, Component, DestroyRef, ElementRef, effect, inject, input, output, signal } from '@angular/core'
+// Slot "card": <ng-template #card let-card>…</ng-template>
+// Slot "header": <ng-template #header let-column>…</ng-template>
+import { afterNextRender, Component, contentChild, DestroyRef, ElementRef, effect, inject, input, output, signal, TemplateRef } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
 import { createKanban, type KanbanColumn, type KanbanCard } from '@uispace/core/kanban'
 
@@ -11,18 +12,26 @@ import { createKanban, type KanbanColumn, type KanbanCard } from '@uispace/core/
   host: { style: 'display: contents' },
   template: `
     <div data-slot="kanban">
-      @for (column of state().columns; track column.id) {
-        <section data-slot="kanban-column" [attr.data-id]="column.id" [attr.aria-label]="column.title">
+      @for (col of state().columns; track col.id) {
+        <section data-slot="kanban-column" [attr.data-id]="col.id" [attr.aria-label]="col.title">
           <header data-slot="kanban-column-head">
-            <span>{{ column.title }}</span>
-            <span data-slot="kanban-count">{{ column.cards.length }}</span>
+            @if (headerTemplate(); as template) {
+              <ng-container *ngTemplateOutlet="template; context: { $implicit: col }" />
+            } @else {
+              <span>{{ col.title }}</span>
+              <span data-slot="kanban-count">{{ col.cards.length }}</span>
+            }
           </header>
           <div data-slot="kanban-cards">
-            @for (card of column.cards; track card.id) {
-              <div data-slot="kanban-card" tabindex="0" role="button" [attr.data-id]="card.id" [attr.data-dragging]="state().dragging === card.id ? '' : undefined" [attr.data-lifted]="state().lifted === card.id ? '' : undefined" [attr.aria-pressed]="state().lifted === card.id ? 'true' : 'false'">
-                <span data-slot="kanban-card-title">{{ card.title }}</span>
-                @if (card.tag) {
-                  <span data-slot="kanban-card-tag">{{ card.tag ?? '' }}</span>
+            @for (c of col.cards; track c.id) {
+              <div data-slot="kanban-card" tabindex="0" role="button" [attr.data-id]="c.id" [attr.data-dragging]="state().dragging === c.id ? '' : undefined" [attr.data-lifted]="state().lifted === c.id ? '' : undefined" [attr.aria-pressed]="state().lifted === c.id ? 'true' : 'false'">
+                @if (cardTemplate(); as template) {
+                  <ng-container *ngTemplateOutlet="template; context: { $implicit: c }" />
+                } @else {
+                  <span data-slot="kanban-card-title">{{ c.title }}</span>
+                  @if (c.tag) {
+                    <span data-slot="kanban-card-tag">{{ c.tag ?? '' }}</span>
+                  }
                 }
               </div>
             }
@@ -35,6 +44,8 @@ import { createKanban, type KanbanColumn, type KanbanCard } from '@uispace/core/
 export class Kanban {
   readonly columns = input.required<KanbanColumn[]>()
   readonly move = output<{ card: KanbanCard; from: string; to: string; index: number }>()
+  readonly cardTemplate = contentChild<TemplateRef<{ $implicit: KanbanCard }>>('card')
+  readonly headerTemplate = contentChild<TemplateRef<{ $implicit: KanbanColumn }>>('header')
 
   protected readonly controller = createKanban({
     columns: [] as KanbanColumn[],

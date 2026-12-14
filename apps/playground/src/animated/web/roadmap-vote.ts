@@ -15,6 +15,7 @@ export function mount(root: HTMLElement) {
     el.stage = 1
   }
   apply()
+
   el.addEventListener('reorder', (event) => {
     const e = (event as CustomEvent).detail
     log(root, `Order: ${e.ids.join(", ")}`)

@@ -11,6 +11,7 @@ export function mount(root: HTMLElement) {
     el.label = 'New password'
   }
   apply()
+
   el.addEventListener('score', (event) => {
     const e = (event as CustomEvent).detail
     log(root, e.strong ? 'Strong password' : `Score ${e.score} of 4`)

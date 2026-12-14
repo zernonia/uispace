@@ -10,6 +10,7 @@ export function mount(root: HTMLElement) {
     el.value = 'sk_live_7Q2K91XPv3'
   }
   apply()
+
   el.addEventListener('copied', (event) => {
     const e = (event as CustomEvent).detail
     log(root, 'Key copied')

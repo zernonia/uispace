@@ -13,6 +13,7 @@ export function mount(root: HTMLElement) {
     el.links = lostLinks
   }
   apply()
+
   el.addEventListener('find', (event) => {
     const e = (event as CustomEvent).detail
     log(root, `Searched ${e.query}`)

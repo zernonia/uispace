@@ -11,6 +11,7 @@ export function mount(root: HTMLElement) {
     el.pastels = [20, 50, 80, 10]
   }
   apply()
+
   el.addEventListener('change', (event) => {
     const e = (event as CustomEvent).detail
     log(root, `${e.hex} (petal ${e.index}, shade ${e.shade})`)

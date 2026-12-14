@@ -10,6 +10,7 @@ export function mount(root: HTMLElement) {
     // no props
   }
   apply()
+
   el.addEventListener('change', (event) => {
     const e = (event as CustomEvent).detail
     log(root, `${e.hex} (petal ${e.index}, shade ${e.shade})`)

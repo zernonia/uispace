@@ -1,11 +1,12 @@
 // Generated from registry/kanban/kanban.spec.mjs: edit the spec, then run `pnpm generate`.
 // Columns of cards you drag within and between columns; the others make room with a spring. Space and arrows work too.
 // <us-kanban>: set `columns` as properties, listen for "move" (the event's detail).
-import { createKanban, type KanbanColumn } from '@uispace/core/kanban'
+import { createKanban, type KanbanColumn, type KanbanCard } from '@uispace/core/kanban'
 import { attr, keyed, slotted, text, toggle } from '@uispace/web/render'
 
 export class KanbanElement extends HTMLElement {
-
+  renderCard?: (card: KanbanCard) => Node | string
+  renderHeader?: (column: KanbanColumn) => Node | string
   #given?: Node[]
   #controller = createKanban({
     columns: [] as KanbanColumn[],
@@ -32,68 +33,94 @@ export class KanbanElement extends HTMLElement {
     n0.setAttribute('data-slot', "kanban")
     root = n0
     const n1 = document.createComment('each')
-    const n1list = keyed(n1, (column: any) => column.id, (column: any) => {
+    const n1list = keyed(n1, (col: any) => col.id, (col: any) => {
       const n2 = document.createElement('section')
       n2.setAttribute('data-slot', "kanban-column")
       const n3 = document.createElement('header')
       n3.setAttribute('data-slot', "kanban-column-head")
       const n4 = document.createElement('span')
-      const n5 = document.createTextNode('')
-      n4.append(n5)
-      n3.append(n4)
-      const n6 = document.createElement('span')
-      n6.setAttribute('data-slot', "kanban-count")
-      const n7 = document.createTextNode('')
-      n6.append(n7)
-      n3.append(n6)
-      n2.append(n3)
-      const n8 = document.createElement('div')
-      n8.setAttribute('data-slot', "kanban-cards")
-      const n9 = document.createComment('each')
-      const n9list = keyed(n9, (card: any) => card.id, (card: any) => {
-        const n10 = document.createElement('div')
-        n10.setAttribute('data-slot', "kanban-card")
-        n10.setAttribute('tabindex', "0")
-        n10.setAttribute('role', "button")
-        const n11 = document.createElement('span')
-        n11.setAttribute('data-slot', "kanban-card-title")
-        const n12 = document.createTextNode('')
-        n11.append(n12)
-        n10.append(n11)
-        const n13 = document.createComment('if')
-        const n13show = toggle(n13, () => {
-          const n14 = document.createElement('span')
-          n14.setAttribute('data-slot', "kanban-card-tag")
-          const n15 = document.createTextNode('')
-          n14.append(n15)
-          return { nodes: [n14], update: () => {
-            n15.data = text(card.tag ?? '')
-          } }
-        }, undefined)
-        n10.append(n13)
-        const update = (next: any) => {
-          card = next
-          attr(n10, 'data-id', card.id)
-          attr(n10, 'data-dragging', state.dragging === card.id ? '' : undefined)
-          attr(n10, 'data-lifted', state.lifted === card.id ? '' : undefined)
-          attr(n10, 'aria-pressed', state.lifted === card.id ? 'true' : 'false')
-          n12.data = text(card.title)
-          n13show(Boolean(card.tag))
+      n4.style.display = 'contents'
+      const n4render = this.renderHeader
+      const n4fallback = n4render ? undefined : (() => {
+        const n5 = document.createElement('span')
+        const n6 = document.createTextNode('')
+        n5.append(n6)
+        const n7 = document.createElement('span')
+        n7.setAttribute('data-slot', "kanban-count")
+        const n8 = document.createTextNode('')
+        n7.append(n8)
+        n4.append(n5, n7)
+        return () => {
+          n6.data = text(col.title)
+          n8.data = text(col.cards.length)
         }
-        update(card)
-        return { node: n10, update }
+      })()
+      let n4last: unknown
+      n3.append(n4)
+      n2.append(n3)
+      const n9 = document.createElement('div')
+      n9.setAttribute('data-slot', "kanban-cards")
+      const n10 = document.createComment('each')
+      const n10list = keyed(n10, (c: any) => c.id, (c: any) => {
+        const n11 = document.createElement('div')
+        n11.setAttribute('data-slot', "kanban-card")
+        n11.setAttribute('tabindex', "0")
+        n11.setAttribute('role', "button")
+        const n12 = document.createElement('span')
+        n12.style.display = 'contents'
+        const n12render = this.renderCard
+        const n12fallback = n12render ? undefined : (() => {
+          const n13 = document.createElement('span')
+          n13.setAttribute('data-slot', "kanban-card-title")
+          const n14 = document.createTextNode('')
+          n13.append(n14)
+          const n15 = document.createComment('if')
+          const n15show = toggle(n15, () => {
+            const n16 = document.createElement('span')
+            n16.setAttribute('data-slot', "kanban-card-tag")
+            const n17 = document.createTextNode('')
+            n16.append(n17)
+            return { nodes: [n16], update: () => {
+              n17.data = text(c.tag ?? '')
+            } }
+          }, undefined)
+          n12.append(n13, n15)
+          return () => {
+            n14.data = text(c.title)
+            n15show(Boolean(c.tag))
+          }
+        })()
+        let n12last: unknown
+        n11.append(n12)
+        const update = (next: any) => {
+          c = next
+          attr(n11, 'data-id', c.id)
+          attr(n11, 'data-dragging', state.dragging === c.id ? '' : undefined)
+          attr(n11, 'data-lifted', state.lifted === c.id ? '' : undefined)
+          attr(n11, 'aria-pressed', state.lifted === c.id ? 'true' : 'false')
+          if (n12render && n12last !== (c)) {
+            n12last = c
+            n12.replaceChildren(...[n12render(c)].flat())
+          }
+          n12fallback?.()
+        }
+        update(c)
+        return { node: n11, update }
       })
-      n8.append(n9)
-      n2.append(n8)
+      n9.append(n10)
+      n2.append(n9)
       const update = (next: any) => {
-        column = next
-        attr(n2, 'data-id', column.id)
-        attr(n2, 'aria-label', column.title)
-        n5.data = text(column.title)
-        n7.data = text(column.cards.length)
-        n9list(column.cards)
+        col = next
+        attr(n2, 'data-id', col.id)
+        attr(n2, 'aria-label', col.title)
+        if (n4render && n4last !== (col)) {
+          n4last = col
+          n4.replaceChildren(...[n4render(col)].flat())
+        }
+        n4fallback?.()
+        n10list(col.cards)
       }
-      update(column)
+      update(col)
       return { node: n2, update }
     })
     n0.append(n1)

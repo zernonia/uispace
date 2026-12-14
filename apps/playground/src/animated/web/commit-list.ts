@@ -11,6 +11,7 @@ export function mount(root: HTMLElement) {
     el.commits = commits
   }
   apply()
+
   el.addEventListener('copy', (event) => {
     const e = (event as CustomEvent).detail
     log(root, `Copied ${e.sha.slice(0, 7)}`)

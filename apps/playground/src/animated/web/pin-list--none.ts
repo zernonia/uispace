@@ -11,6 +11,7 @@ export function mount(root: HTMLElement) {
     el.items = pinItemsUnpinned
   }
   apply()
+
   el.addEventListener('pinchange', (event) => {
     const e = (event as CustomEvent).detail
     log(root, `${e.pinned ? 'Pinned' : 'Unpinned'} ${e.item.title}`)

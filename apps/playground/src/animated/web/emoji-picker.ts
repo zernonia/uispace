@@ -10,6 +10,7 @@ export function mount(root: HTMLElement) {
     // no props
   }
   apply()
+
   el.addEventListener('pick', (event) => {
     const e = (event as CustomEvent).detail
     log(root, `Picked ${e.emoji} ${e.name}`)

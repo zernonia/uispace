@@ -13,6 +13,7 @@ export function mount(root: HTMLElement) {
     el.habits = habits
   }
   apply()
+
   el.addEventListener('toggle', (event) => {
     const e = (event as CustomEvent).detail
     log(root, `${e.id} day ${e.day}: ${e.done}`)

@@ -12,6 +12,7 @@ export function mount(root: HTMLElement) {
     el.codes = { SPRING: 0.1 }
   }
   apply()
+
   el.addEventListener('checkout', (event) => {
     const e = (event as CustomEvent).detail
     log(root, `Checkout: ${e.total}`)

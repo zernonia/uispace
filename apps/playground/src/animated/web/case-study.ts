@@ -16,6 +16,7 @@ export function mount(root: HTMLElement) {
     el.hue = 160
   }
   apply()
+
   el.addEventListener('read', (event) => {
     const e = (event as CustomEvent).detail
     log(root, 'Read the story')

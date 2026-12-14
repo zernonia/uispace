@@ -13,6 +13,7 @@ export function mount(root: HTMLElement) {
     el.incidents = incidents
   }
   apply()
+
   el.addEventListener('subscribe', (event) => {
     const e = (event as CustomEvent).detail
     log(root, 'Subscribed')

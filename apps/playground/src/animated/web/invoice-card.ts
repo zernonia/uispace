@@ -16,6 +16,7 @@ export function mount(root: HTMLElement) {
     el.lines = invoiceLines
   }
   apply()
+
   el.addEventListener('paid', (event) => {
     const e = (event as CustomEvent).detail
     log(root, `Paid ${e.number}`)

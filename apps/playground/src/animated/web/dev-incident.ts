@@ -18,6 +18,7 @@ export function mount(root: HTMLElement) {
     el.updates = incidentUpdates
   }
   apply()
+
   el.addEventListener('resolve', (event) => {
     const e = (event as CustomEvent).detail
     log(root, `Resolved: ${e.title}`)

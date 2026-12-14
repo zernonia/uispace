@@ -11,6 +11,7 @@ export function mount(root: HTMLElement) {
     el.items = actions
   }
   apply()
+
   el.addEventListener('select', (event) => {
     const e = (event as CustomEvent).detail
     log(root, `${e.item.label}`)

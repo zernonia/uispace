@@ -13,6 +13,7 @@ export function mount(root: HTMLElement) {
     el.plans = plans
   }
   apply()
+
   el.addEventListener('select', (event) => {
     const e = (event as CustomEvent).detail
     log(root, `Chose ${e.plan}, ${e.yearly ? "yearly" : "monthly"}`)

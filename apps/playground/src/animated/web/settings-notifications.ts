@@ -12,6 +12,7 @@ export function mount(root: HTMLElement) {
     el.value = notifyValue
   }
   apply()
+
   el.addEventListener('change', (event) => {
     const e = (event as CustomEvent).detail
     log(root, `${Object.values(e.value).flat().length} on${e.paused ? ", paused" : ""}`)

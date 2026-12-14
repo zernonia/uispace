@@ -16,6 +16,7 @@ export function mount(root: HTMLElement) {
     el.story = 'Marrakesh, early morning: the souk before the crowds. Hover the photo to look closer.'
   }
   apply()
+
   el.addEventListener('open', (event) => {
     const e = (event as CustomEvent).detail
     log(root, `Opened ${e.id}`)

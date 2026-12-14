@@ -11,6 +11,7 @@ export function mount(root: HTMLElement) {
     el.lines = cart
   }
   apply()
+
   el.addEventListener('checkout', (event) => {
     const e = (event as CustomEvent).detail
     log(root, `Checkout: ${e.total}`)

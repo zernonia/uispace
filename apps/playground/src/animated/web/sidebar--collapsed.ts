@@ -13,6 +13,7 @@ export function mount(root: HTMLElement) {
     el.collapsed = true
   }
   apply()
+
   el.addEventListener('valuechange', (event) => {
     const e = (event as CustomEvent).detail
     log(root, `Opened ${e.value}`)

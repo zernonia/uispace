@@ -14,6 +14,7 @@ export function mount(root: HTMLElement) {
     el.cta = 'Get started'
   }
   apply()
+
   el.addEventListener('navigate', (event) => {
     const e = (event as CustomEvent).detail
     log(root, `Went to ${e.id}`)

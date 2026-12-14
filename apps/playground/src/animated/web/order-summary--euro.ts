@@ -14,6 +14,7 @@ export function mount(root: HTMLElement) {
     el.shipping = 9
   }
   apply()
+
   el.addEventListener('checkout', (event) => {
     const e = (event as CustomEvent).detail
     log(root, `Checkout: ${e.total}`)

@@ -14,6 +14,7 @@ export function mount(root: HTMLElement) {
     el.usage = usage
   }
   apply()
+
   el.addEventListener('rotate', (event) => {
     const e = (event as CustomEvent).detail
     log(root, 'Rotated the key')

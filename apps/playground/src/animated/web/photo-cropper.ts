@@ -14,6 +14,7 @@ export function mount(root: HTMLElement) {
     el.aspects = cropAspects
   }
   apply()
+
   el.addEventListener('cropchange', (event) => {
     const e = (event as CustomEvent).detail
     log(root, `Crop ${e.pixels.width} × ${e.pixels.height} at ${e.pixels.x}, ${e.pixels.y}`)

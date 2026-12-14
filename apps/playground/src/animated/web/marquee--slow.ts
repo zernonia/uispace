@@ -12,5 +12,6 @@ export function mount(root: HTMLElement) {
   }
   apply()
 
+
   root.append(el)
 }

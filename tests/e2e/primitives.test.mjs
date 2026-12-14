@@ -27,6 +27,10 @@ import.meta.glob([
   '../../registry/prompt-input/prompt-input.spec.mjs',
   '../../packages/core/src/components/sidebar.ts',
   '../../registry/sidebar/sidebar.spec.mjs',
+  '../../packages/core/src/components/tour.ts',
+  '../../registry/tour/tour.spec.mjs',
+  '../../packages/core/src/components/kanban.ts',
+  '../../registry/kanban/kanban.spec.mjs',
 ])
 
 let b
@@ -258,6 +262,67 @@ for (const fw of FRAMEWORKS) {
     // The Trigger collapses it to icons.
     await tap(`${C}-toggle]`)
     assert.equal(await attr(`${C}]`, 'data-collapsed'), '', 'collapsed')
+    assert.deepEqual(b.errors, [])
+  })
+}
+
+for (const fw of FRAMEWORKS) {
+  test(`${fw}: tour as parts`, async () => {
+    b.errors.length = 0
+    await b.page.setViewport({ width: 1200, height: 900 })
+    const { p, visit, tap, count } = kit(fw)
+    await visit('tour--parts')
+    const C = '[id="tour--parts"] [data-slot=tour'
+    assert.equal(await p.$eval(`${C}-start]`, (e) => e.textContent.trim()), 'Show me around')
+    await tap(`${C}-start]`)
+    await wait(700)
+    assert.equal(await count(`${C}-card]`), 1, 'Start opens the card')
+    assert.equal(await count(`${C}-start]`), 0, 'and hides itself')
+    const order = await p.$eval(`${C}-card]`, (c) => [...c.querySelectorAll('[data-slot]')].map((e) => e.dataset.slot).filter((x) => ['tour-title', 'tour-count'].includes(x)))
+    assert.deepEqual(order, ['tour-title', 'tour-count'], 'the written order: title first, count by the buttons')
+    assert.equal(await count(`${C}-back]`), 0, 'no Back on the first step')
+    const first = await p.$eval(`${C}-title]`, (e) => e.textContent)
+    // Continue steps on, and the spotlight moves to the next target.
+    const spot = () => p.$eval(`${C}-spotlight]`, (e) => Math.round(e.getBoundingClientRect().left))
+    const at = await spot()
+    await tap(`${C}-next]`)
+    await wait(900)
+    assert.notEqual(await p.$eval(`${C}-title]`, (e) => e.textContent), first, 'the next step')
+    assert.notEqual(await spot(), at, 'the spotlight glides to its target')
+    assert.equal(await p.$eval(`${C}-count]`, (e) => e.textContent.trim()), '2 of 3')
+    await tap(`${C}-skip]`)
+    await wait(300)
+    assert.equal(await count(`${C}-card]`), 0, 'Skip ends it')
+    assert.match(await p.$eval('#log', (e) => e.textContent), /Tour skipped/)
+    assert.deepEqual(b.errors, [])
+  })
+}
+
+for (const fw of FRAMEWORKS) {
+  test(`${fw}: kanban with its own cards`, async () => {
+    b.errors.length = 0
+    await b.page.setViewport({ width: 1200, height: 900 })
+    const { p, visit, count } = kit(fw)
+    await visit('kanban--own-cards')
+    const C = '[id="kanban--own-cards"] [data-slot=kanban'
+    assert.equal(await count('[id="kanban--own-cards"] .kanban-own-meta'), 5, 'every card is drawn by the card slot')
+    assert.equal(await count('[id="kanban--own-cards"] .kanban-own-head'), 3, 'and every head by the header slot')
+    assert.equal(await p.$eval('[id="kanban--own-cards"] .kanban-own-meta', (e) => e.textContent), 'core#k1', 'with the card it was given')
+    // Dragging still moves the data, and the moved card keeps its own look.
+    const card = await p.$eval(`${C}-card]`, (e) => { e.scrollIntoView({ block: 'center' }); const r = e.getBoundingClientRect(); return { x: r.x + r.width / 2, y: r.y + r.height / 2 } })
+    const done = await p.$$eval(`${C}-column]`, (l) => { const r = l[2].getBoundingClientRect(); return { x: r.x + r.width / 2, y: r.bottom - 30 } })
+    await p.mouse.move(card.x, card.y)
+    await p.mouse.down()
+    for (let i = 1; i <= 14; i++) {
+      await p.mouse.move(card.x + ((done.x - card.x) * i) / 14, card.y + ((done.y - card.y) * i) / 14)
+      await wait(16)
+    }
+    await p.mouse.up()
+    await wait(600)
+    assert.match(await p.$eval('#log', (e) => e.textContent), /Write the spec → done/)
+    assert.equal(await count(`${C}-column]:nth-child(3) [data-slot=kanban-card]`), 2, 'the card lands in Done')
+    assert.equal(await p.$$eval(`${C}-column]:nth-child(3) .kanban-own-head + [data-slot=kanban-count]`, (l) => l[0]?.textContent), '2', 'the header slot gets the new count')
+    assert.equal(await count(`${C}-column]:nth-child(3) .kanban-own-meta`), 2, 'drawn by the slot after the move too')
     assert.deepEqual(b.errors, [])
   })
 }

@@ -13,6 +13,7 @@ export function mount(root: HTMLElement) {
     el.stores = coffeeStores
   }
   apply()
+
   el.addEventListener('select', (event) => {
     const e = (event as CustomEvent).detail
     log(root, `Store: ${e.id}`)

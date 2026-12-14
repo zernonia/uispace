@@ -14,6 +14,7 @@ export function mount(root: HTMLElement) {
     el.note = 'Made in Kuala Lumpur'
   }
   apply()
+
   el.addEventListener('subscribe', (event) => {
     const e = (event as CustomEvent).detail
     log(root, `Subscribed ${e.email}`)

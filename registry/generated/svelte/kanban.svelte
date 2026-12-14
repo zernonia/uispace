@@ -1,12 +1,14 @@
 <script lang="ts">
   // Generated from registry/kanban/kanban.spec.mjs: edit the spec, then run `pnpm generate`.
   // Columns of cards you drag within and between columns; the others make room with a spring. Space and arrows work too.
-  import { onMount, untrack } from 'svelte'
+  import { onMount, untrack, type Snippet } from 'svelte'
   import { createKanban, type KanbanColumn, type KanbanCard } from '@uispace/core/kanban'
 
-  let { columns, onmove }: {
+  let { columns, onmove, card, header }: {
     columns: KanbanColumn[]
     onmove?: (event: { card: KanbanCard; from: string; to: string; index: number }) => void
+    card?: Snippet<[KanbanCard]>
+    header?: Snippet<[KanbanColumn]>
   } = $props()
 
   const controller = createKanban({
@@ -28,18 +30,26 @@
 </script>
 
 <div data-slot="kanban" bind:this={root}>
-  {#each view.columns as column (column.id)}
-    <section data-slot="kanban-column" data-id={column.id} aria-label={column.title}>
+  {#each view.columns as col (col.id)}
+    <section data-slot="kanban-column" data-id={col.id} aria-label={col.title}>
       <header data-slot="kanban-column-head">
-        <span>{column.title}</span>
-        <span data-slot="kanban-count">{column.cards.length}</span>
+        {#if header}
+          {@render header(col)}
+        {:else}
+          <span>{col.title}</span>
+          <span data-slot="kanban-count">{col.cards.length}</span>
+        {/if}
       </header>
       <div data-slot="kanban-cards">
-        {#each column.cards as card (card.id)}
-          <div data-slot="kanban-card" tabindex="0" role="button" data-id={card.id} data-dragging={view.dragging === card.id ? '' : undefined} data-lifted={view.lifted === card.id ? '' : undefined} aria-pressed={view.lifted === card.id ? 'true' : 'false'}>
-            <span data-slot="kanban-card-title">{card.title}</span>
-            {#if card.tag}
-              <span data-slot="kanban-card-tag">{card.tag ?? ''}</span>
+        {#each col.cards as c (c.id)}
+          <div data-slot="kanban-card" tabindex="0" role="button" data-id={c.id} data-dragging={view.dragging === c.id ? '' : undefined} data-lifted={view.lifted === c.id ? '' : undefined} aria-pressed={view.lifted === c.id ? 'true' : 'false'}>
+            {#if card}
+              {@render card(c)}
+            {:else}
+              <span data-slot="kanban-card-title">{c.title}</span>
+              {#if c.tag}
+                <span data-slot="kanban-card-tag">{c.tag ?? ''}</span>
+              {/if}
             {/if}
           </div>
         {/each}

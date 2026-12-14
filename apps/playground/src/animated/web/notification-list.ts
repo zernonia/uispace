@@ -11,6 +11,7 @@ export function mount(root: HTMLElement) {
     el.items = notices
   }
   apply()
+
   el.addEventListener('open', (event) => {
     const e = (event as CustomEvent).detail
     log(root, `Opened ${e.id}`)

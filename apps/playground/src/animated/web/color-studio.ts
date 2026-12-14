@@ -13,6 +13,7 @@ export function mount(root: HTMLElement) {
     el.colors = studioColors
   }
   apply()
+
   el.addEventListener('add', (event) => {
     const e = (event as CustomEvent).detail
     log(root, `Added ${e.value}`)

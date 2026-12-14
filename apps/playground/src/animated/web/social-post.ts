@@ -20,6 +20,7 @@ export function mount(root: HTMLElement) {
     el.comments = thread
   }
   apply()
+
   el.addEventListener('follow', (event) => {
     const e = (event as CustomEvent).detail
     log(root, e.following ? 'Following' : 'Unfollowed')

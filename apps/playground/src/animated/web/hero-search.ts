@@ -13,6 +13,7 @@ export function mount(root: HTMLElement) {
     el.popular = ['Pricing', 'Hero', 'Dashboard', 'Charts', 'Login']
   }
   apply()
+
   el.addEventListener('search', (event) => {
     const e = (event as CustomEvent).detail
     log(root, `Searched “${e.query}”`)

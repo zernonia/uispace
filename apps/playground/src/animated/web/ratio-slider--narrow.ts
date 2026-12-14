@@ -12,6 +12,7 @@ export function mount(root: HTMLElement) {
     el.rightLabel = 'Bonds'
   }
   apply()
+
   el.addEventListener('change', (event) => {
     const e = (event as CustomEvent).detail
     log(root, `${e.left}% / ${e.right}%`)

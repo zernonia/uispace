@@ -10,6 +10,7 @@ export function mount(root: HTMLElement) {
     el.counts = [120, 140, 90, 60, 80]
   }
   apply()
+
   el.addEventListener('filter', (event) => {
     const e = (event as CustomEvent).detail
     log(root, e.stars ? `Showing ${e.stars}-star reviews` : 'Showing every review')

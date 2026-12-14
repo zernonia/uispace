@@ -12,6 +12,7 @@ export function mount(root: HTMLElement) {
     el.until = Date.now() + 3 * 864e5 + 5 * 36e5 + 17 * 6e4
   }
   apply()
+
   el.addEventListener('action', (event) => {
     const e = (event as CustomEvent).detail
     log(root, e.live ? 'Open the launch' : 'Reminder set')

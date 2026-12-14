@@ -15,6 +15,7 @@ export function mount(root: HTMLElement) {
     el.button = 'Read the architecture'
   }
   apply()
+
   el.addEventListener('action', (event) => {
     const e = (event as CustomEvent).detail
     log(root, 'Architecture')

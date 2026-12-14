@@ -17,6 +17,7 @@ export function mount(root: HTMLElement) {
     el.seat = 'GA · Row 4'
   }
   apply()
+
   el.addEventListener('pay', (event) => {
     const e = (event as CustomEvent).detail
     log(root, `Paid ${e.total} as ${e.name}`)

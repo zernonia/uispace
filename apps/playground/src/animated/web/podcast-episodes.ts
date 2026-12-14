@@ -13,6 +13,7 @@ export function mount(root: HTMLElement) {
     el.episodes = episodes
   }
   apply()
+
   el.addEventListener('play', (event) => {
     const e = (event as CustomEvent).detail
     log(root, `${e.playing ? "Playing" : "Paused"} ${e.id}`)

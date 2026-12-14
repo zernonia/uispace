@@ -11,6 +11,7 @@ export function mount(root: HTMLElement) {
     el.duration = 30
   }
   apply()
+
   el.addEventListener('playchange', (event) => {
     const e = (event as CustomEvent).detail
     log(root, e.playing ? 'Playing' : 'Paused')

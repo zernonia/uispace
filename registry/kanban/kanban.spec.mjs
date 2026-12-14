@@ -1,4 +1,4 @@
-import { defineComponent, el, text, each, when } from '../spec.mjs'
+import { defineComponent, el, text, each, when, slot } from '../spec.mjs'
 
 export default defineComponent({
   name: 'Kanban',
@@ -7,20 +7,27 @@ export default defineComponent({
   controller: { create: 'createKanban', from: '@uispace/core/kanban', types: ['KanbanColumn', 'KanbanCard'] },
   props: [{ name: 'columns', type: 'KanbanColumn[]', sync: 'setColumns' }],
   events: [{ name: 'move', type: '{ card: KanbanCard; from: string; to: string; index: number }', option: 'onMove' }],
-  slots: [],
+  // Your own card and column header: each gets its card or column (the loops call them c and
+  // col, so their names don't hide the slots'). The controller still owns the
+  // columns, so dragging and the move event work the same.
+  slots: [{ name: 'card', arg: { name: 'card', type: 'KanbanCard' } }, { name: 'header', arg: { name: 'column', type: 'KanbanColumn' } }],
   mount: 'root',
   template: el('div', { 'data-slot': 'kanban', ref: 'root' }, [
-    each('column', 'state.columns', 'column.id',
-      el('section', { 'data-slot': 'kanban-column', ':data-id': 'column.id', ':aria-label': 'column.title' }, [
+    each('col', 'state.columns', 'col.id',
+      el('section', { 'data-slot': 'kanban-column', ':data-id': 'col.id', ':aria-label': 'col.title' }, [
         el('header', { 'data-slot': 'kanban-column-head' }, [
-          el('span', {}, [text('column.title')]),
-          el('span', { 'data-slot': 'kanban-count' }, [text('column.cards.length')]),
+          slot('header', 'col', [
+            el('span', {}, [text('col.title')]),
+            el('span', { 'data-slot': 'kanban-count' }, [text('col.cards.length')]),
+          ]),
         ]),
         el('div', { 'data-slot': 'kanban-cards' }, [
-          each('card', 'column.cards', 'card.id',
-            el('div', { 'data-slot': 'kanban-card', tabindex: '0', role: 'button', ':data-id': 'card.id', ':data-dragging': "state.dragging === card.id ? '' : undefined", ':data-lifted': "state.lifted === card.id ? '' : undefined", ':aria-pressed': "state.lifted === card.id ? 'true' : 'false'" }, [
-              el('span', { 'data-slot': 'kanban-card-title' }, [text('card.title')]),
-              when('card.tag', el('span', { 'data-slot': 'kanban-card-tag' }, [text("card.tag ?? ''")])),
+          each('c', 'col.cards', 'c.id',
+            el('div', { 'data-slot': 'kanban-card', tabindex: '0', role: 'button', ':data-id': 'c.id', ':data-dragging': "state.dragging === c.id ? '' : undefined", ':data-lifted': "state.lifted === c.id ? '' : undefined", ':aria-pressed': "state.lifted === c.id ? 'true' : 'false'" }, [
+              slot('card', 'c', [
+                el('span', { 'data-slot': 'kanban-card-title' }, [text('c.title')]),
+                when('c.tag', el('span', { 'data-slot': 'kanban-card-tag' }, [text("c.tag ?? ''")])),
+              ]),
             ])),
         ]),
       ])),

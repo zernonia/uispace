@@ -13,6 +13,7 @@ export function mount(root: HTMLElement) {
     el.command = 'npx uispace add pricing-toggle'
   }
   apply()
+
   el.addEventListener('copy', (event) => {
     const e = (event as CustomEvent).detail
     log(root, `Copied ${e.command}`)

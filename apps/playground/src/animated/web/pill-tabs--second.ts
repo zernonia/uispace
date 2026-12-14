@@ -12,6 +12,7 @@ export function mount(root: HTMLElement) {
     el.value = 'svelte'
   }
   apply()
+
   el.addEventListener('change', (event) => {
     const e = (event as CustomEvent).detail
     log(root, `Showing ${e.item.label}`)

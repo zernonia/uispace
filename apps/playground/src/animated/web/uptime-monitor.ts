@@ -13,6 +13,7 @@ export function mount(root: HTMLElement) {
     el.regions = edgeRegions
   }
   apply()
+
   el.addEventListener('select', (event) => {
     const e = (event as CustomEvent).detail
     log(root, `Location: ${e.id}`)

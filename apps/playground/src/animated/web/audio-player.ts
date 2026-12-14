@@ -12,6 +12,7 @@ export function mount(root: HTMLElement) {
     el.track = 'Lofi tone'
   }
   apply()
+
   el.addEventListener('playchange', (event) => {
     const e = (event as CustomEvent).detail
     log(root, e.playing ? 'Playing' : 'Paused')

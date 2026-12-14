@@ -16,6 +16,7 @@ export function mount(root: HTMLElement) {
     el.models = promptModels
   }
   apply()
+
   el.addEventListener('ask', (event) => {
     const e = (event as CustomEvent).detail
     log(root, `Asked: ${e.text}`)

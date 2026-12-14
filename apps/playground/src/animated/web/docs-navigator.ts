@@ -14,6 +14,7 @@ export function mount(root: HTMLElement) {
     el.pages = docPages
   }
   apply()
+
   el.addEventListener('navigate', (event) => {
     const e = (event as CustomEvent).detail
     log(root, `Page ${e.id}`)

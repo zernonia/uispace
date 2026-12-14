@@ -11,6 +11,7 @@ export function mount(root: HTMLElement) {
     el.tabs = browserTabs.slice(0, 1)
   }
   apply()
+
   el.addEventListener('select', (event) => {
     const e = (event as CustomEvent).detail
     log(root, `Switched to ${e.id}`)

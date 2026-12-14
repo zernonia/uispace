@@ -14,6 +14,7 @@ export function mount(root: HTMLElement) {
     el.features = ['All 240+ components', 'Every block and template', 'Private Figma kit', 'Priority support']
   }
   apply()
+
   el.addEventListener('choose', (event) => {
     const e = (event as CustomEvent).detail
     log(root, `${e.seats} seats, ${e.yearly ? "yearly" : "monthly"}: $${e.total}/mo`)

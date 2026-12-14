@@ -13,6 +13,7 @@ export function mount(root: HTMLElement) {
     el.tasks = onboarding
   }
   apply()
+
   el.addEventListener('complete', (event) => {
     const e = (event as CustomEvent).detail
     log(root, `${e.done} of ${e.total}`)

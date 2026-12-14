@@ -10,6 +10,7 @@ export function mount(root: HTMLElement) {
     el.value = 'Untitled project'
   }
   apply()
+
   el.addEventListener('valuechange', (event) => {
     const e = (event as CustomEvent).detail
     log(root, `Renamed to “${e.value}”`)

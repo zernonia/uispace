@@ -11,6 +11,7 @@ export function mount(root: HTMLElement) {
     el.placeholder = 'Find a reaction…'
   }
   apply()
+
   el.addEventListener('pick', (event) => {
     const e = (event as CustomEvent).detail
     log(root, `Picked ${e.emoji} ${e.name}`)

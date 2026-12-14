@@ -15,6 +15,7 @@ export function mount(root: HTMLElement) {
     el.order = deliveryOrder
   }
   apply()
+
   el.addEventListener('delivered', (event) => {
     const e = (event as CustomEvent).detail
     log(root, `Delivered ${e.id}`)

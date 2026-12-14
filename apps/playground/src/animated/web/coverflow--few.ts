@@ -11,6 +11,7 @@ export function mount(root: HTMLElement) {
     el.items = covers.slice(0, 3)
   }
   apply()
+
   el.addEventListener('change', (event) => {
     const e = (event as CustomEvent).detail
     log(root, `Now showing ${e.item.title}`)

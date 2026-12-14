@@ -13,6 +13,7 @@ export function mount(root: HTMLElement) {
     el.files = fileNodes
   }
   apply()
+
   el.addEventListener('upload', (event) => {
     const e = (event as CustomEvent).detail
     log(root, `Uploaded ${e.name}`)

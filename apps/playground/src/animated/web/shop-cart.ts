@@ -21,6 +21,7 @@ export function mount(root: HTMLElement) {
     el.lines = cart.slice(1)
   }
   apply()
+
   el.addEventListener('add', (event) => {
     const e = (event as CustomEvent).detail
     log(root, `Added ${e.color}, size ${e.size}`)

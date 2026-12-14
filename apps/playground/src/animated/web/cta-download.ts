@@ -15,6 +15,7 @@ export function mount(root: HTMLElement) {
     el.platforms = platforms
   }
   apply()
+
   el.addEventListener('download', (event) => {
     const e = (event as CustomEvent).detail
     log(root, `Downloading for ${e.platform}`)

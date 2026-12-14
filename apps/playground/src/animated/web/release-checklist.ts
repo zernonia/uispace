@@ -14,6 +14,7 @@ export function mount(root: HTMLElement) {
     el.items = releaseItems
   }
   apply()
+
   el.addEventListener('release', (event) => {
     const e = (event as CustomEvent).detail
     log(root, `Released ${e.version}`)

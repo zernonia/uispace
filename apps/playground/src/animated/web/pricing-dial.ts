@@ -12,6 +12,7 @@ export function mount(root: HTMLElement) {
     el.perSeat = 12
   }
   apply()
+
   el.addEventListener('change', (event) => {
     const e = (event as CustomEvent).detail
     log(root, `${e.seats} seats, ${e.total}`)

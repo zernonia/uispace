@@ -11,6 +11,7 @@ export function mount(root: HTMLElement) {
     el.members = members
   }
   apply()
+
   el.addEventListener('rolechange', (event) => {
     const e = (event as CustomEvent).detail
     log(root, `${e.id} is now ${e.role}`)

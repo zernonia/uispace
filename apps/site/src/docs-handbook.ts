@@ -367,6 +367,70 @@ toggle.addEventListener('valuechange', (e) => {
   chart.data = rows[e.detail.value[0]]
 })`,
   }
+  const partsUse: Partial<Record<Fw, string>> = {
+    react: `import {
+  ContextMenuRoot, ContextMenuTarget, ContextMenuContent, ContextMenuItem, ContextMenuSeparator,
+} from './components/uispace/context-menu-parts'
+
+<ContextMenuRoot onSelect={(e) => run(e.item.id)}>
+  <ContextMenuTarget><FileCard file={file} /></ContextMenuTarget>
+  <ContextMenuContent>
+    <ContextMenuItem value="copy">Copy</ContextMenuItem>
+    <ContextMenuItem value="rename">Rename</ContextMenuItem>
+    <ContextMenuSeparator />
+    <ContextMenuItem value="delete" danger>Delete</ContextMenuItem>
+  </ContextMenuContent>
+</ContextMenuRoot>`,
+    vue: `<ContextMenuRoot @select="(e) => run(e.item.id)">
+  <ContextMenuTarget><FileCard :file="file" /></ContextMenuTarget>
+  <ContextMenuContent>
+    <ContextMenuItem value="copy">Copy</ContextMenuItem>
+    <ContextMenuItem value="rename">Rename</ContextMenuItem>
+    <ContextMenuSeparator />
+    <ContextMenuItem value="delete" danger>Delete</ContextMenuItem>
+  </ContextMenuContent>
+</ContextMenuRoot>`,
+    svelte: `<ContextMenuRoot onselect={(e) => run(e.item.id)}>
+  <ContextMenuTarget><FileCard {file} /></ContextMenuTarget>
+  <ContextMenuContent>
+    <ContextMenuItem value="copy">Copy</ContextMenuItem>
+    <ContextMenuItem value="rename">Rename</ContextMenuItem>
+    <ContextMenuSeparator />
+    <ContextMenuItem value="delete" danger={true}>Delete</ContextMenuItem>
+  </ContextMenuContent>
+</ContextMenuRoot>`,
+    solid: `<ContextMenuRoot onSelect={(e) => run(e.item.id)}>
+  <ContextMenuTarget><FileCard file={file()} /></ContextMenuTarget>
+  <ContextMenuContent>
+    <ContextMenuItem value="copy">Copy</ContextMenuItem>
+    <ContextMenuItem value="rename">Rename</ContextMenuItem>
+    <ContextMenuSeparator />
+    <ContextMenuItem value="delete" danger>Delete</ContextMenuItem>
+  </ContextMenuContent>
+</ContextMenuRoot>`,
+    angular: `// imports: [ContextMenuParts]
+<us-context-menu-root (select)="run($event.item.id)">
+  <us-context-menu-target><app-file-card [file]="file" /></us-context-menu-target>
+  <us-context-menu-content>
+    <us-context-menu-item value="copy">Copy</us-context-menu-item>
+    <us-context-menu-item value="rename">Rename</us-context-menu-item>
+    <us-context-menu-separator />
+    <us-context-menu-item value="delete" [danger]="true">Delete</us-context-menu-item>
+  </us-context-menu-content>
+</us-context-menu-root>`,
+    web: `import { defineContextMenuParts } from './components/uispace/context-menu-parts'
+
+defineContextMenuParts()
+// <us-context-menu-root>
+//   <us-context-menu-target>…</us-context-menu-target>
+//   <us-context-menu-content>
+//     <us-context-menu-item value="copy">Copy</us-context-menu-item>
+//     <us-context-menu-item value="delete" danger>Delete</us-context-menu-item>
+//   </us-context-menu-content>
+// </us-context-menu-root>
+document.querySelector('us-context-menu-root')!
+  .addEventListener('select', (e) => run((e as CustomEvent).detail.item.id))`,
+  }
   return page('hb-composition', `
     ${head('Composition', 'Components are made to go inside each other. Slots take your content, props and events connect one component to the next, and the blocks show how far that goes.')}
     ${figure}
@@ -383,6 +447,29 @@ toggle.addEventListener('valuechange', (e) => {
       ['Angular', '<code>(valueChange)</code> output'],
       ['Web Components', '<code>valuechange</code> DOM event, payload in <code>event.detail</code>'],
     ])}
+    ${h2('puzzle', 'Arrange the parts', 'parts')}
+    ${p('Some components also come as parts, like UI SDK\'s primitives: a <code>Root</code> that holds the behaviour, and parts you place inside it in any order, wrap in your own markup or leave out. The ready-made component is built from the same parts, so you can start with it and switch when you need another layout.')}
+    <figure class="doc-figure hb-parts" aria-label="A context menu written as parts">
+      <div class="hb-parts-root">
+        <span class="hb-parts-tag">ContextMenuRoot</span>
+        <span class="hb-parts-note">holds the open state, the keys and the position</span>
+        <div class="hb-parts-kids">
+          <span class="hb-part">Target <small>your area</small></span>
+          <div class="hb-parts-root inner">
+            <span class="hb-parts-tag">Content</span>
+            <div class="hb-parts-kids">
+              <span class="hb-part">Item <small>value="copy"</small></span>
+              <span class="hb-part">Item <small>value="rename"</small></span>
+              <span class="hb-part dim">Separator</span>
+              <span class="hb-part">Item <small>danger</small></span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <figcaption>The root shares its controller with the parts inside it (context in React, Vue, Svelte and Solid; the root component in Angular; the root element in Web Components). The controller finds each part by its <code>data-slot</code>, so a part can sit anywhere inside, or appear later in a popover.</figcaption>
+    </figure>
+    ${fwSnippet(partsUse, { react: 'FileMenu.tsx', vue: 'FileMenu.vue', svelte: 'FileMenu.svelte', solid: 'FileMenu.tsx', angular: 'file-menu.ts', web: 'main.ts' })}
+    ${p('Components that come as parts: ' + [['emoji-picker', 'Emoji picker'], ['context-menu', 'Context menu'], ['editable', 'Editable'], ['file-upload', 'File upload'], ['prompt-input', 'Prompt input'], ['sidebar', 'Sidebar'], ['tour', 'Tour']].map(([s, n]) => `<a href="/c/${s}/#parts">${n}</a>`).join(', ') + '. Each page has a Parts section and a running example. The kanban takes <code>card</code> and <code>header</code> slots instead, so its cards are yours while it keeps the columns.')}
     ${h2('blocks', 'Learn from the blocks', 'blocks')}
     ${p('The composed blocks (dashboards, settings pages, checkout, file managers) are built exactly this way: uispace components placed in a layout and wired with props and events, with no private hooks between them. Open any block\'s code to see a worked example, then take it apart. Two rules they follow are worth copying: a component that is already a card (a stat card, a calendar) goes straight into the grid, while charts and lists go inside a panel and drop their own card, so you never get a card inside a card.')}
     ${callout('palette', 'Plain buttons inside your markup', 'A <code>&lt;button&gt;</code> you put into a slot is unstyled until you give it <code>data-slot="button"</code> (with <code>data-variant</code> for other looks), or mark a container <code>data-us-plain</code> so every plain button inside it looks like the theme\'s button.')}

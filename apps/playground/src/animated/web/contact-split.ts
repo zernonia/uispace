@@ -14,6 +14,7 @@ export function mount(root: HTMLElement) {
     el.city = 'Kuala Lumpur'
   }
   apply()
+
   el.addEventListener('send', (event) => {
     const e = (event as CustomEvent).detail
     log(root, `Sent (${e.topic}) from ${e.email}`)

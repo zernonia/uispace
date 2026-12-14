@@ -12,6 +12,7 @@ export function mount(root: HTMLElement) {
     el.multiple = true
   }
   apply()
+
   el.addEventListener('valuechange', (event) => {
     const e = (event as CustomEvent).detail
     log(root, `Aligned ${e.value.join(', ')}`)

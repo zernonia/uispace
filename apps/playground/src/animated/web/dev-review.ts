@@ -16,6 +16,7 @@ export function mount(root: HTMLElement) {
     el.commits = commits
   }
   apply()
+
   el.addEventListener('review', (event) => {
     const e = (event as CustomEvent).detail
     log(root, `Review: ${e.verdict}`)

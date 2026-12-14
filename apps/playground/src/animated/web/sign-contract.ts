@@ -14,6 +14,7 @@ export function mount(root: HTMLElement) {
     el.terms = contractTerms
   }
   apply()
+
   el.addEventListener('sign', (event) => {
     const e = (event as CustomEvent).detail
     log(root, `Signed by ${e.name}`)

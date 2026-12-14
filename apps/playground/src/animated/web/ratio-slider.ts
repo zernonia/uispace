@@ -10,6 +10,7 @@ export function mount(root: HTMLElement) {
     el.value = 60
   }
   apply()
+
   el.addEventListener('change', (event) => {
     const e = (event as CustomEvent).detail
     log(root, `${e.left}% / ${e.right}%`)

@@ -12,6 +12,7 @@ export function mount(root: HTMLElement) {
     el.income = 5400
   }
   apply()
+
   el.addEventListener('change', (event) => {
     const e = (event as CustomEvent).detail
     log(root, `Needs ${e.needs}, wants ${e.wants}, savings ${e.savings}`)

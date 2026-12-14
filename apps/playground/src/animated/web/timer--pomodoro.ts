@@ -10,6 +10,7 @@ export function mount(root: HTMLElement) {
     el.duration = 1500
   }
   apply()
+
   el.addEventListener('complete', (event) => {
     const e = (event as CustomEvent).detail
     log(root, `${e.duration}s are up`)
