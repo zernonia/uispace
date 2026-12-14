@@ -3,6 +3,30 @@
   "date": "2026-12-15",
   "notes": [
    {
+    "text": "Share pictures for the pages whose line changed",
+    "kind": "improved",
+    "pro": false,
+    "commit": "6aa23af"
+   },
+   {
+    "text": "Block pages no longer jump on phones; image alt text for X cards",
+    "kind": "improved",
+    "pro": false,
+    "commit": "989d297"
+   },
+   {
+    "text": "Faster first paint, a clean accessibility audit, and every framework in each description",
+    "kind": "improved",
+    "pro": false,
+    "commit": "00ac399"
+   },
+   {
+    "text": "Refresh site data",
+    "kind": "improved",
+    "pro": false,
+    "commit": "009146e"
+   },
+   {
     "text": "Share pictures for the new comparison pages",
     "kind": "improved",
     "pro": false,
