@@ -3,6 +3,24 @@
   "date": "2026-12-15",
   "notes": [
    {
+    "text": "Share pictures for the landing pages",
+    "kind": "improved",
+    "pro": false,
+    "commit": "dc3db0b"
+   },
+   {
+    "text": "Landing pages: one per framework, and comparisons with shadcn/ui, Magic UI and Aceternity UI",
+    "kind": "improved",
+    "pro": false,
+    "commit": "c34d204"
+   },
+   {
+    "text": "Refresh site data",
+    "kind": "improved",
+    "pro": false,
+    "commit": "d80a626"
+   },
+   {
     "text": "Re-shoot cards, the menu's anatomy and share pictures after the submenu fix",
     "kind": "fixed",
     "pro": false,
