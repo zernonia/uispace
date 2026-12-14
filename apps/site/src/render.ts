@@ -200,7 +200,7 @@ export function sidebar(catalog: Entry[], route: Route) {
   // The utilities, one collapsible per group, like the component kinds above them.
   const utilGroup = `<div class="side-docs-items">${doc('Overview', '/utilities/', route.page === 'utilities', 'utils')}</div>${sidebarUtils(route.page === 'util' ? route.slug : '')}`
   return `${FW_DEFS}<div class="side-top">
-    <a class="brand" href="/"><span class="brand-mark" aria-hidden="true"></span>uispace</a>
+    <a class="brand" href="/"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect x="1.5" y="1.5" width="29" height="29" rx="8.5" fill="none" stroke="currentColor" stroke-width="3"/><rect x="8" y="8" width="16" height="16" rx="4" fill="currentColor"/></svg>uispace</a>
     <a class="gh" href="${REPO}" aria-label="GitHub repository"><span class="gh-icon" aria-hidden="true"></span>GitHub</a>
   </div>
   <label class="side-search">

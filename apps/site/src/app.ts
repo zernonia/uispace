@@ -49,7 +49,7 @@ let fw: Framework = (FRAMEWORKS as readonly string[]).includes(new URLSearchPara
 // The favicon is the logo in the current accent colour.
 const paintFavicon = () => {
   const accent = getComputedStyle(document.documentElement).getPropertyValue('--accent').trim() || '#5b4bdb'
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="9" fill="${accent}"/><rect x="5" y="5" width="22" height="22" rx="6" fill="#1c1917" opacity=".28"/><circle cx="16" cy="16" r="6.5" fill="#fff" opacity=".92"/></svg>`
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect x="1.5" y="1.5" width="29" height="29" rx="8.5" fill="none" stroke="${accent}" stroke-width="3"/><rect x="8" y="8" width="16" height="16" rx="4" fill="${accent}"/></svg>`
   let link = document.querySelector<HTMLLinkElement>('link[rel=icon]')
   if (!link) {
     link = document.createElement('link')
