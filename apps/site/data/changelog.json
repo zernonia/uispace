@@ -3,6 +3,30 @@
   "date": "2026-12-14",
   "notes": [
    {
+    "text": "Button: show idle or pending content, not both",
+    "kind": "improved",
+    "pro": false,
+    "commit": "f2a463f"
+   },
+   {
+    "text": "Re-shoot cards after the badge and button changes",
+    "kind": "improved",
+    "pro": false,
+    "commit": "094c25c"
+   },
+   {
+    "text": "Build the site from uispace's own elements, and better button demos",
+    "kind": "improved",
+    "pro": false,
+    "commit": "c48a06f"
+   },
+   {
+    "text": "Refresh site data",
+    "kind": "improved",
+    "pro": false,
+    "commit": "c1ac894"
+   },
+   {
     "text": "Keep the utility pages on the site's own type",
     "kind": "improved",
     "pro": false,
