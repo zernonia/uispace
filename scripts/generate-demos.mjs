@@ -183,14 +183,19 @@ function place(root: HTMLElement, node: HTMLElement) {
 // A demo of a primitive's parts: `parts` lays them out, each item a part's name ('Search'), a
 // part with content ({ part: 'Empty', text: 'Nothing here' }) or a wrapper element
 // ({ tag: 'div', class: 'row', children: [...] }). Root props and events are the demo's.
+const partAttrs = (fw, attrs = {}) => Object.entries(attrs).map(([k, v]) => (v === true ? ({ svelte: `${k}={true}`, angular: `[${k}]="true"` }[fw] ?? k) : `${k}="${v}"`)).map((a) => ` ${a}`).join('')
 function partsDemo(fw, spec, d, from) {
   const N = spec.name
   const names = new Set()
   const tagOf = (part) => (fw === 'angular' || fw === 'web' ? `us-${spec.slug}${kebab(part)}` : (names.add(`${N}${part}`), `${N}${part}`))
   const cls = fw === 'react' ? 'className' : 'class'
+  const isPart = (n) => n === 'Root' || spec.parts.list.some((p) => p.name === n)
+  const html = (t) => (fw === 'react' ? t.replace(/ class=/g, ' className=') : t)
   const node = (n) => {
-    if (typeof n === 'string') return `<${tagOf(n)}></${tagOf(n)}>`.replace(/^<(\w+)><\/\1>$/, fw === 'angular' || fw === 'web' ? '$&' : '<$1 />')
-    if (n.part) return `<${tagOf(n.part)}>${n.children ? `\n${indent(n.children.map(node).join('\n'), 2)}\n` : n.text ?? ''}</${tagOf(n.part)}>`
+    // A bare string is a part's name, or text when it isn't one ('Open' beside a Shortcut).
+    if (typeof n === 'string') return !isPart(n) ? n : fw === 'angular' || fw === 'web' ? `<${tagOf(n)}></${tagOf(n)}>` : `<${tagOf(n)} />`
+    if (n.part && !n.children && !n.text) return fw === 'angular' || fw === 'web' ? `<${tagOf(n.part)}${partAttrs(fw, n.attrs)}></${tagOf(n.part)}>` : `<${tagOf(n.part)}${partAttrs(fw, n.attrs)} />`
+    if (n.part) return `<${tagOf(n.part)}${partAttrs(fw, n.attrs)}>${n.children ? `\n${indent(n.children.map(node).join('\n'), 2)}\n` : html(n.text ?? '')}</${tagOf(n.part)}>`
     return `<${n.tag}${n.class ? ` ${cls}="${n.class}"` : ''}>\n${indent(n.children.map(node).join('\n'), 2)}\n</${n.tag}>`
   }
   const inner = d.parts.map(node).join('\n')

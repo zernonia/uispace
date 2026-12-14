@@ -44,8 +44,9 @@ export class EmojiPickerEmptyElement extends HTMLElement {
       state = controller.getState()
       n0show(Boolean(state.none))
     }
-    update()
+    // Placed first, so a part that is only a condition (shown while open) has a parent to draw into.
     this.replaceChildren(n0)
+    update()
     this.#unsubscribe = controller.subscribe(update)
   }
 

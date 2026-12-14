@@ -5,7 +5,7 @@ import type { JSX } from '@solidjs/web'
 import { createContextMenu, type MenuEntry } from '@uispace/core/context-menu'
 
 export interface ContextMenuProps {
-  items: MenuEntry[]
+  items?: MenuEntry[]
   onSelect?: (event: { item: MenuEntry }) => void
   children?: JSX.Element
 }

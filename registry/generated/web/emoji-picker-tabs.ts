@@ -47,8 +47,9 @@ export class EmojiPickerTabsElement extends HTMLElement {
       state = controller.getState()
       n1list(state.tabs)
     }
-    update()
+    // Placed first, so a part that is only a condition (shown while open) has a parent to draw into.
     this.replaceChildren(n0)
+    update()
     this.#unsubscribe = controller.subscribe(update)
   }
 

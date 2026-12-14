@@ -12,6 +12,9 @@ import.meta.glob([
   '../../packages/core/src/components/emoji-picker.ts',
   '../../registry/emoji-picker/emoji-picker.spec.mjs',
   '../../packages/theme/src/ui-4.css',
+  '../../packages/core/src/components/context-menu.ts',
+  '../../registry/context-menu/context-menu.spec.mjs',
+  '../../packages/theme/src/ui.css',
 ])
 
 let b
@@ -85,6 +88,47 @@ for (const fw of FRAMEWORKS) {
     const empty = await p.$eval(`${E}-empty]`, (e) => ({ text: e.textContent.trim(), inGrid: !!e.closest('[data-slot=emoji-picker-grid]') }))
     assert.equal(empty.text, 'Nothing matches. Try “cat” or “heart”.')
     assert.ok(empty.inGrid, 'the Empty sits inside the grid')
+    assert.deepEqual(b.errors, [])
+  })
+}
+
+for (const fw of FRAMEWORKS) {
+  test(`${fw}: context menu as parts`, async () => {
+    b.errors.length = 0
+    await b.page.setViewport({ width: 1200, height: 900 })
+    const { p, visit, count, attr } = kit(fw)
+    await visit('context-menu--parts')
+    const C = '[id="context-menu--parts"] [data-slot=context-menu'
+    // Right-click on the target opens the written-out menu at the pointer.
+    const at = await p.$eval(`${C}-target]`, (e) => { const r = e.getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2] })
+    await p.mouse.click(...at, { button: 'right' })
+    await wait(400)
+    assert.equal(await count(`${C}-content]`), 1, 'the menu opens')
+    const menu = await p.$eval(`${C}-content]`, (e) => { const r = e.getBoundingClientRect(); return [r.x, r.y] })
+    assert.ok(Math.abs(menu[0] - at[0]) < 2 && Math.abs(menu[1] - at[1]) < 2, `at the pointer (${menu} vs ${at})`)
+    assert.equal(await count(`${C}-item]`), 4, 'the four written items')
+    assert.equal(await count(`${C}-shortcut]`), 3, 'with their shortcuts')
+    // Arrows read the items from the page and skip the disabled one.
+    await p.keyboard.press('ArrowDown')
+    await p.keyboard.press('ArrowDown')
+    await p.keyboard.press('ArrowDown')
+    await wait(150)
+    assert.equal(await p.$eval(`${C}-item][data-highlighted]`, (e) => e.dataset.value), 'delete', 'Share is disabled, so the third step is Delete')
+    await p.keyboard.press('ArrowUp')
+    await p.keyboard.press('Enter')
+    await wait(300)
+    assert.equal(await count(`${C}-content]`), 0, 'picking closes it')
+    assert.match(await p.$eval('#log', (e) => e.textContent), /Chose duplicate/, 'the root reports the value')
+    // The pointer works too, and Escape closes.
+    await p.mouse.click(...at, { button: 'right' })
+    await wait(400)
+    const del = await p.$eval(`${C}-item][data-value=delete]`, (e) => { const r = e.getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2] })
+    await p.mouse.move(...del)
+    await wait(120)
+    assert.equal(await attr(`${C}-item][data-value=delete]`, 'data-highlighted'), '', 'hover highlights')
+    await p.keyboard.press('Escape')
+    await wait(300)
+    assert.equal(await count(`${C}-content]`), 0, 'Escape closes')
     assert.deepEqual(b.errors, [])
   })
 }

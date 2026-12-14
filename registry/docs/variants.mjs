@@ -166,6 +166,22 @@ export default {
     v('closed', 'Starts folded', '`closed`: press the centre to bloom it.', { props: { closed: 'true' } }),
     v('warm', 'Warm only', 'Your own `hues` and `pastels`.', { props: { hues: '[0, 12, 24, 36, 48, 60, 72, 84, 340, 320, 300, 350]', pastels: '[20, 50, 80, 10]' } }),
   ],
+  'context-menu': [
+    v('parts', 'Your own layout', 'Built from parts: the items are written out, each with its own `value`, icon and shortcut, so the menu holds anything you like.', {
+      parts: [
+        { part: 'Target', text: '<div class="context-demo"><span class="context-demo-file">FIG</span><b>Homepage hero.fig</b><small>8.1 MB · right-click for actions</small></div>' },
+        { part: 'Content', children: [
+          { part: 'Item', attrs: { value: 'open' }, children: ['Open', { part: 'Shortcut', text: '⏎' }] },
+          { part: 'Item', attrs: { value: 'duplicate' }, children: ['Duplicate', { part: 'Shortcut', text: '⌘D' }] },
+          { part: 'Item', attrs: { value: 'share', disabled: true }, text: 'Share (offline)' },
+          'Separator',
+          { part: 'Item', attrs: { value: 'delete', danger: true }, children: ['Delete', { part: 'Shortcut', text: '⌫' }] },
+        ] },
+      ],
+      props: { items: null },
+      events: { select: '`Chose ${e.item.id}`' },
+    }),
+  ],
   'emoji-picker': [
     v('recent', 'With recent picks', '`recent` puts emoji first; each pick joins them.', { props: { recent: "['🎉', '🚀', '👍', '❤️', '😂']" } }),
     v('wide', 'Ten per row', '`columns` of 10, with its own `placeholder`.', { props: { columns: '10', placeholder: "'Find a reaction…'" } }),

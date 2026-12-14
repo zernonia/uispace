@@ -38,11 +38,11 @@ import { createContextMenu, type MenuEntry } from '@uispace/core/context-menu'
   `,
 })
 export class ContextMenu {
-  readonly items = input.required<MenuEntry[]>()
+  readonly items = input<MenuEntry[]>()
   readonly select = output<{ item: MenuEntry }>()
 
   protected readonly controller = createContextMenu({
-    items: [] as MenuEntry[],
+    items: undefined,
     onSelect: (event) => this.select.emit(event),
   })
   protected readonly state = signal(this.controller.getState())

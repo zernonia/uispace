@@ -5,7 +5,7 @@
   import { createContextMenu, type MenuEntry } from '@uispace/core/context-menu'
 
   let { items, onselect, children }: {
-    items: MenuEntry[]
+    items?: MenuEntry[]
     onselect?: (event: { item: MenuEntry }) => void
     children?: Snippet
   } = $props()

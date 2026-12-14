@@ -5,7 +5,7 @@ import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, 
 import { createContextMenu, type MenuEntry } from '@uispace/core/context-menu'
 
 export interface ContextMenuProps {
-  items: MenuEntry[]
+  items?: MenuEntry[]
   onSelect?: (event: { item: MenuEntry }) => void
   children?: ReactNode
 }

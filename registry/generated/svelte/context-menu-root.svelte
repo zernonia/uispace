@@ -1,0 +1,33 @@
+<script lang="ts">
+  // Generated from registry/context-menu/context-menu.spec.mjs: edit the spec, then run `pnpm generate`.
+  // The context menu as parts: holds the menu, and reports the item picked (`select`). Put a Target and a Content inside.
+  import { onMount, untrack, type Snippet } from 'svelte'
+  import { createContextMenu, type MenuEntry } from '@uispace/core/context-menu'
+  import { setContextMenuContext } from './context-menu-context'
+
+  let { items, onselect, children }: {
+    items?: MenuEntry[]
+    onselect?: (event: { item: MenuEntry }) => void
+    children?: Snippet
+  } = $props()
+
+  const controller = createContextMenu({
+    items: untrack(() => items),
+    onSelect: (event) => onselect?.(event),
+  })
+  let view = $state.raw(controller.getState())
+  const unsubscribe = controller.subscribe(() => (view = controller.getState()))
+  let root: HTMLElement
+  setContextMenuContext({ controller, get state() { return (view) } })
+
+  $effect(() => controller.setItems(items))
+  onMount(() => {
+    controller.mount(root)
+    return () => {
+      unsubscribe()
+      controller.destroy()
+    }
+  })
+</script>
+
+<div data-slot="context-menu" bind:this={root}>{@render children?.()}</div>

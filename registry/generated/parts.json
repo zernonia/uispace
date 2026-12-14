@@ -1,4 +1,64 @@
 {
+  "context-menu": {
+    "react": [
+      "context-menu-context.ts",
+      "context-menu-root.tsx",
+      "context-menu-target.tsx",
+      "context-menu-content.tsx",
+      "context-menu-item.tsx",
+      "context-menu-separator.tsx",
+      "context-menu-shortcut.tsx",
+      "context-menu-parts.ts"
+    ],
+    "vue": [
+      "context-menu-context.ts",
+      "context-menu-root.vue",
+      "context-menu-target.vue",
+      "context-menu-content.vue",
+      "context-menu-item.vue",
+      "context-menu-separator.vue",
+      "context-menu-shortcut.vue",
+      "context-menu-parts.ts"
+    ],
+    "svelte": [
+      "context-menu-context.ts",
+      "context-menu-root.svelte",
+      "context-menu-target.svelte",
+      "context-menu-content.svelte",
+      "context-menu-item.svelte",
+      "context-menu-separator.svelte",
+      "context-menu-shortcut.svelte",
+      "context-menu-parts.ts"
+    ],
+    "solid": [
+      "context-menu-context.ts",
+      "context-menu-root.tsx",
+      "context-menu-target.tsx",
+      "context-menu-content.tsx",
+      "context-menu-item.tsx",
+      "context-menu-separator.tsx",
+      "context-menu-shortcut.tsx",
+      "context-menu-parts.ts"
+    ],
+    "angular": [
+      "context-menu-root.ts",
+      "context-menu-target.ts",
+      "context-menu-content.ts",
+      "context-menu-item.ts",
+      "context-menu-separator.ts",
+      "context-menu-shortcut.ts",
+      "context-menu-parts.ts"
+    ],
+    "web": [
+      "context-menu-root.ts",
+      "context-menu-target.ts",
+      "context-menu-content.ts",
+      "context-menu-item.ts",
+      "context-menu-separator.ts",
+      "context-menu-shortcut.ts",
+      "context-menu-parts.ts"
+    ]
+  },
   "emoji-picker": {
     "react": [
       "emoji-picker-context.ts",

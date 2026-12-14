@@ -4,7 +4,7 @@
 import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
 import { createContextMenu, type MenuEntry } from '@uispace/core/context-menu'
 
-const props = defineProps<{ items: MenuEntry[] }>()
+const props = defineProps<{ items?: MenuEntry[] }>()
 const emit = defineEmits<{ select: [event: { item: MenuEntry }] }>()
 defineSlots<{ default?(props: {  }): unknown }>()
 

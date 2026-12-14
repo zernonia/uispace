@@ -26,8 +26,9 @@ export class EmojiPickerSearchElement extends HTMLElement {
       attr(n0, 'placeholder', state.placeholder)
       attr(n0, 'aria-label', state.placeholder)
     }
-    update()
+    // Placed first, so a part that is only a condition (shown while open) has a parent to draw into.
     this.replaceChildren(n0)
+    update()
     this.#unsubscribe = controller.subscribe(update)
   }
 

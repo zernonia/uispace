@@ -64,13 +64,15 @@ const blank = (p) => (p.optional ? 'undefined' : p.type.endsWith('[]') ? `[] as 
 //   parts: { root: el('div', { 'data-slot': 'x', ref: 'root' }, [slot('default')]),
 //            list: [{ name: 'Search', template: el(…) }, { name: 'Empty', template: …, slots: [{ name: 'default' }] }] }
 // The controller finds its parts by data-slot inside the root (delegated listeners), so parts can
-// appear later (in a popover) or not at all.
+// appear later (in a popover) or not at all. A part can take props of its own
+// ({ name: 'Item', props: [{ name: 'value', type: 'string' }] }), read in its template as
+// `props.value`.
 const reads = (node, name) => new RegExp(`\\b${name}\\b`).test(JSON.stringify(node))
 /** What a part's template reads from the shared context. */
 const ctxNames = (spec) => ['controller', 'state'].filter((n) => reads(spec.template, n))
 function partSpecs(spec) {
   const root = { ...spec, role: 'root', base: spec, description: spec.parts.description ?? `${spec.name}'s root: holds the controller its parts share.`, name: `${spec.name}Root`, slug: `${spec.slug}-root`, template: spec.parts.root, slots: [{ name: 'default' }] }
-  const list = spec.parts.list.map((p) => ({ ...spec, role: 'part', base: spec, part: p.name, description: p.description ?? `${spec.name}'s ${p.name.toLowerCase()}.`, name: `${spec.name}${p.name}`, slug: `${spec.slug}${kebab(p.name)}`, template: p.template, props: [], events: [], slots: p.slots ?? [] }))
+  const list = spec.parts.list.map((p) => ({ ...spec, role: 'part', base: spec, part: p.name, description: p.description ?? `${spec.name}'s ${p.name.toLowerCase()}.`, name: `${spec.name}${p.name}`, slug: `${spec.slug}${kebab(p.name)}`, template: p.template, props: [], partProps: p.props ?? [], events: [], slots: p.slots ?? [] }))
   return [root, ...list]
 }
 /** The shared context, per framework (Angular and Web Components find the root instead). */
@@ -172,12 +174,12 @@ ${spec.controller.flush && !part ? "import { flushSync } from 'react-dom'\n" : '
 ${spec.role ? `import { ${part ? `use${B}Context` : `${B}Context`} } from './${spec.base.slug}-context'\n` : ''}${usesOf(spec.template).map((c) => `import { ${c.name} } from './${c.slug}'`).join('\n')}
 
 export interface ${N}Props {
-${spec.props.map((p) => `  ${p.name}${opt(p)}: ${p.type}`).join('\n')}
+${[...spec.props, ...(spec.partProps ?? [])].map((p) => `  ${p.name}${opt(p)}: ${p.type}`).join('\n')}
 ${spec.events.map((e) => `  on${cap(e.name)}?: (event: ${e.type}) => void`).join('\n')}
 ${spec.slots.map((s) => `  ${jsxSlotType(s, 'ReactNode')}`).join('\n')}
 }
 
-export function ${N}(${part && !spec.slots.length ? '' : `props: ${N}Props`}) {
+export function ${N}(${part && !spec.slots.length && !spec.partProps.length ? '' : `props: ${N}Props`}) {
 ${part ? `  const { ${ctxNames(spec).join(', ')} } = use${B}Context('${spec.part}')
 
   return (
@@ -236,7 +238,7 @@ function vue(spec) {
 // ${spec.description}
 import { use${B}Context } from './${spec.base.slug}-context'
 ${usesOf(spec.template).map((c) => `import ${c.name} from './${c.slug}.vue'`).join('\n')}
-${spec.slots.length ? `defineSlots<{ ${spec.slots.map((s) => `${s.name}?(props: { ${s.arg ? `${s.arg.name}: ${s.arg.type}` : ''} }): unknown`).join('; ')} }>()\n` : ''}
+${spec.partProps.length ? (() => { const flags = spec.partProps.filter((p) => p.optional && p.type === 'boolean'); const list = `defineProps<{ ${spec.partProps.map((p) => `${p.name}${opt(p)}: ${p.type}`).join('; ')} }>()`; return `${reads(spec.template, 'props') ? 'const props = ' : ''}${flags.length ? `withDefaults(${list}, { ${flags.map((p) => `${p.name}: undefined`).join(', ')} })` : list}\n` })() : ''}${spec.slots.length ? `defineSlots<{ ${spec.slots.map((s) => `${s.name}?(props: { ${s.arg ? `${s.arg.name}: ${s.arg.type}` : ''} }): unknown`).join('; ')} }>()\n` : ''}
 const { ${ctxNames(spec).join(', ')} } = use${B}Context('${spec.part}')
 </script>
 
@@ -312,7 +314,7 @@ function svelte(spec) {
   // ${spec.description}
 ${spec.slots.length ? "  import type { Snippet } from 'svelte'\n" : ''}  import { get${B}Context } from './${spec.base.slug}-context'
 ${usesOf(spec.template).map((c) => `  import ${c.name} from './${c.slug}.svelte'`).join('\n')}
-${spec.slots.length ? `  let { ${spec.slots.map((s) => sv(s.name)).join(', ')} }: {\n    ${propsType.join('\n    ')}\n  } = $props()\n` : ''}
+${spec.slots.length || spec.partProps.length ? `  let { ${[...spec.slots.map((s) => sv(s.name)), ...(spec.partProps.length ? ['...props'] : [])].join(', ')} }: {\n    ${[...spec.partProps.map((p) => `${p.name}${opt(p)}: ${p.type}`), ...propsType].join('\n    ')}\n  } = $props()\n` : ''}
   const context = get${B}Context('${spec.part}')
 ${used.includes('controller') ? '  const controller = context.controller\n' : ''}${used.includes('state') ? '  let state = $derived(context.state)\n' : ''}</script>
 
@@ -398,12 +400,12 @@ import { ${[...(part ? [] : [spec.controller.create]), ...types.map((t) => `type
 ${spec.role ? `import { ${part ? `use${B}Context` : `${B}Context`} } from './${spec.base.slug}-context'\n` : ''}${usesOf(spec.template).map((c) => `import { ${c.name} } from './${c.slug}'`).join('\n')}
 
 export interface ${N}Props {
-${spec.props.map((p) => `  ${p.name}${opt(p)}: ${p.type}`).join('\n')}
+${[...spec.props, ...(spec.partProps ?? [])].map((p) => `  ${p.name}${opt(p)}: ${p.type}`).join('\n')}
 ${spec.events.map((e) => `  on${cap(e.name)}?: (event: ${e.type}) => void`).join('\n')}
 ${spec.slots.map((s) => `  ${jsxSlotType(s, 'JSX.Element')}`).join('\n')}
 }
 
-export function ${N}(${part && !spec.slots.length ? '' : `props: ${N}Props`}) {
+export function ${N}(${part && !spec.slots.length && !spec.partProps.length ? '' : `props: ${N}Props`}) {
 ${part ? `  const { ${ctxNames(spec).join(', ')} } = use${B}Context('${spec.part}')
 
   return (
@@ -438,7 +440,8 @@ ${indent(spec.role === 'root' ? `<${B}Context value={{ controller, state }}>\n${
 
 function angular(spec) {
   const N = spec.name
-  const x = (e) => e.replace(/\bstate\./g, 'state().')
+  // A part's own props are signal inputs.
+  const x = (e) => e.replace(/\bstate\./g, 'state().').replace(/\bprops\.(\w+)/g, '$1()')
   const f = {
     literal: (s) => esc(s).replace(/[{}@]/g, (c) => `{{ '${c}' }}`),
     text: (e) => `{{ ${x(e)} }}`,
@@ -480,7 +483,8 @@ export class ${N} {
 ${spec.props.map((p) => (p.optional ? `  readonly ${p.name} = input<${p.type}>()` : `  readonly ${p.name} = input.required<${p.type}>()`)).join('\n')}
 ${spec.events.map((e) => `  readonly ${e.name} = output<${e.type}>()`).join('\n')}
 ${spec.slots.filter((s) => s.arg).map((s) => `  readonly ${s.name}Template = contentChild<TemplateRef<${s.arg ? `{ $implicit: ${s.arg.type} }` : 'unknown'}>>('${s.name}')`).join('\n')}
-${part ? `${ctxNames(spec).map((n) => `  protected readonly ${n} = inject(${R}).${n}`).join('\n')}
+${part ? `${spec.partProps.map((p) => (p.optional ? `  readonly ${p.name} = input<${p.type}>()` : `  readonly ${p.name} = input.required<${p.type}>()`)).join('\n')}
+${ctxNames(spec).map((n) => `  protected readonly ${n} = inject(${R}).${n}`).join('\n')}
 }
 ` : `
   ${spec.role === 'root' ? '/** Shared with the parts inside. */\n  readonly' : 'protected readonly'} controller = ${spec.controller.create}({
@@ -603,9 +607,19 @@ ${indent(bu.join('\n'), 4)}
     }
   }
   const lines = [], u = []
-  const rootVar = build(spec.template, lines, u)
+  // A part's own props are the element's properties.
+  const own = (node) => JSON.parse(JSON.stringify(node).replace(/\bprops\.(\w+)/g, 'this.$1'))
+  const rootVar = build(spec.role === 'part' ? own(spec.template) : spec.template, lines, u)
   const types = spec.controller.types
   if (spec.role === 'part') {
+    const pp = spec.partProps
+    const props = pp.map((p) => `
+  #${p.name}?: ${p.type}
+  get ${p.name}(): ${p.type}${p.optional ? ' | undefined' : ''} { return this.#${p.name} ?? ${p.type === 'boolean' ? `this.hasAttribute('${kebab(p.name)}')` : p.type === 'number' ? `Number(this.getAttribute('${kebab(p.name)}') ?? 0)` : `(this.getAttribute('${kebab(p.name)}') ?? ${p.optional ? 'undefined' : "''"}) as ${p.type}`} }
+  set ${p.name}(value: ${p.type}${p.optional ? ' | undefined' : ''}) {
+    this.#${p.name} = value
+    this.#update?.()
+  }`).join('\n')
     const R = `${spec.base.name}RootElement`
     return `// ${header(spec)}
 // ${spec.description}
@@ -616,7 +630,14 @@ import type { ${R} } from './${spec.base.slug}-root'
 export class ${N}Element extends HTMLElement {
   #given?: Node[]
   #unsubscribe?: () => void
-
+${pp.length ? `  #update?: () => void
+  // Set as properties, or as attributes in HTML.
+  static observedAttributes = [${pp.map((p) => `'${kebab(p.name)}'`).join(', ')}]
+  attributeChangedCallback() {
+    this.#update?.()
+  }
+${props}
+` : ''}
   connectedCallback() {
     if (this.#unsubscribe) return
     // The controller lives on the root around this part (once the root is defined).
@@ -631,14 +652,15 @@ ${indent(lines.join('\n'), 4)}
       state = controller.getState()
 ${indent(u.join('\n'), 6)}
     }
-    update()
+    // Placed first, so a part that is only a condition (shown while open) has a parent to draw into.
     this.replaceChildren(${rootVar})
-    this.#unsubscribe = controller.subscribe(update)
+    update()
+    this.#unsubscribe = controller.subscribe(update)${pp.length ? '\n    this.#update = update' : ''}
   }
 
   disconnectedCallback() {
     this.#unsubscribe?.()
-    this.#unsubscribe = undefined
+    this.#unsubscribe = undefined${pp.length ? '\n    this.#update = undefined' : ''}
   }
 }
 
@@ -724,7 +746,7 @@ const pruneImports = (code) => code.replace(/^(\s*)import \{([^}]*)\} from '([^'
 // A component that never reads its state needs no subscription to it.
 const pruneState = (code) => {
   const line = code.match(/^[ \t]*const state = useSyncExternalStore\([^\n]*\n/m)?.[0]
-  return line && !/\bstate(\?\.|\.|\[)/.test(code.replace(line, '')) ? code.replace(line, '') : code
+  return line && !/\bstate(\?\.|\.|\[|\s*[,}])/.test(code.replace(line, '')) ? code.replace(line, '') : code
 }
 
 // Svelte 5: a variable named `state` makes `$state` read as that store's value in type

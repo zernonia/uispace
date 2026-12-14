@@ -278,20 +278,23 @@ function usage(spec, kind) {
 
 // A component that also comes as parts: each part, and how to compose them in each framework,
 // from the spec's `parts.example` layout (part names, { part, text }, { part, children }).
+const partAttrs = (fw, attrs = {}) => Object.entries(attrs).map(([k, v]) => (v === true ? ({ svelte: `${k}={true}`, angular: `[${k}]="true"` }[fw] ?? k) : `${k}="${v}"`)).map((a) => ` ${a}`).join('')
 function partsDocs(spec) {
   if (!spec?.parts) return null
   const N = spec.name, slug = spec.slug
   const ev = spec.events[0]
   const kebabPart = (p) => `${slug}-${kebab(p)}`
   const layout = spec.parts.example ?? spec.parts.list.map((p) => p.name)
-  const walk = (n) => (typeof n === 'string' ? [n] : [n.part, ...(n.children ?? []).flatMap(walk)])
+  const walk = (n) => (typeof n === 'string' ? (spec.parts.list.some((p) => p.name === n) ? [n] : []) : [n.part, ...(n.children ?? []).flatMap(walk)])
   const names = ['Root', ...new Set(layout.flatMap(walk))]
   const tagOf = (fw, p) => (fw === 'angular' || fw === 'web' ? `us-${kebabPart(p)}` : `${N}${p}`)
   const node = (fw, n) => {
     const close = fw === 'angular' || fw === 'web'
+    if (typeof n === 'string' && !spec.parts.list.some((p) => p.name === n)) return n
     if (typeof n === 'string') return close ? `<${tagOf(fw, n)}></${tagOf(fw, n)}>` : `<${tagOf(fw, n)} />`
     const t = tagOf(fw, n.part)
-    return `<${t}>${n.children ? `\n${n.children.map((c) => `  ${node(fw, c).replace(/\n/g, '\n  ')}`).join('\n')}\n` : n.text ?? ''}</${t}>`
+    if (!n.children && !n.text) return close ? `<${t}${partAttrs(fw, n.attrs)}></${t}>` : `<${t}${partAttrs(fw, n.attrs)} />`
+    return `<${t}${partAttrs(fw, n.attrs)}>${n.children ? `\n${n.children.map((c) => `  ${node(fw, c).replace(/\n/g, '\n  ')}`).join('\n')}\n` : n.text ?? ''}</${t}>`
   }
   const tree = (fw, attrs) => `<${tagOf(fw, 'Root')}${attrs ? ' ' + attrs : ''}>\n${layout.map((n) => `  ${node(fw, n).replace(/\n/g, '\n  ')}`).join('\n')}\n</${tagOf(fw, 'Root')}>`
   const path = `./components/uispace/${slug}-parts`

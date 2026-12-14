@@ -36,8 +36,9 @@ export class EmojiPickerPreviewElement extends HTMLElement {
       n2.data = text(state.preview)
       n4.data = text(state.previewName)
     }
-    update()
+    // Placed first, so a part that is only a condition (shown while open) has a parent to draw into.
     this.replaceChildren(n0)
+    update()
     this.#unsubscribe = controller.subscribe(update)
   }
 

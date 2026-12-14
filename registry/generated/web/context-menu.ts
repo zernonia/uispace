@@ -8,14 +8,14 @@ export class ContextMenuElement extends HTMLElement {
 
   #given?: Node[]
   #controller = createContextMenu({
-    items: [] as MenuEntry[],
+    items: undefined,
     onSelect: (detail) => this.dispatchEvent(new CustomEvent('select', { detail })),
   })
   #unsubscribe?: () => void
 
-  #items: MenuEntry[] = [] as MenuEntry[]
-  get items(): MenuEntry[] { return this.#items }
-  set items(value: MenuEntry[]) {
+  #items?: MenuEntry[]
+  get items(): MenuEntry[] | undefined { return this.#items }
+  set items(value: MenuEntry[] | undefined) {
     this.#items = value
     this.#controller.setItems(value)
   }

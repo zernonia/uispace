@@ -759,7 +759,7 @@
     }
 
     &[data-danger] {
-      color: var(--ui-destructive);
+      color: var(--us-ink-danger);
     }
 
     &[data-danger][data-highlighted] {
@@ -767,7 +767,7 @@
     }
 
     &:disabled {
-      opacity: 0.45;
+      color: var(--ui-muted-foreground);
     }
   }
 
