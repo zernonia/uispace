@@ -3,6 +3,30 @@
   "date": "2026-12-14",
   "notes": [
    {
+    "text": "Keep the utility pages on the site's own type",
+    "kind": "improved",
+    "pro": false,
+    "commit": "4f9802e"
+   },
+   {
+    "text": "Re-shoot the cards with centred button labels",
+    "kind": "improved",
+    "pro": false,
+    "commit": "e45428a"
+   },
+   {
+    "text": "Centre button labels without a nudge",
+    "kind": "improved",
+    "pro": false,
+    "commit": "cb59506"
+   },
+   {
+    "text": "Refresh site data",
+    "kind": "improved",
+    "pro": false,
+    "commit": "cd44b40"
+   },
+   {
     "text": "Give utility demos the whole box, and make useNow tick",
     "kind": "improved",
     "pro": false,
