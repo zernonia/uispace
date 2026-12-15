@@ -26,14 +26,15 @@
     border-radius: calc(var(--ui-radius) + 2px);
     background: var(--us-raised);
     box-shadow: var(--us-inset), var(--us-shadow-sm);
-    transition: border-color 160ms ease, box-shadow 200ms ease;
+    transition: border-color 160ms ease, box-shadow 200ms ease, background-color 160ms ease;
 
     & [data-slot="stack"] {
       gap: 2px;
     }
 
     &:has([data-checked]) {
-      border-color: color-mix(in oklab, var(--ui-primary) 55%, var(--ui-border));
+      border-color: transparent;
+      background: color-mix(in oklab, var(--ui-primary) 12%, var(--us-raised));
     }
   }
 
@@ -65,9 +66,8 @@
     }
 
     &:has([data-checked]) {
-      border-color: var(--ui-primary);
-      background: color-mix(in oklab, var(--ui-primary) 5%, var(--us-raised));
-      box-shadow: 0 0 0 3px color-mix(in oklab, var(--ui-primary) 14%, transparent), var(--us-shadow-sm);
+      border-color: transparent;
+      background: color-mix(in oklab, var(--ui-primary) 12%, var(--us-raised));
     }
 
     & [data-slot="hint"] {

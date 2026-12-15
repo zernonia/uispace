@@ -3,7 +3,18 @@
 .frame{width:min(100%,26rem);text-align:center}
 .frame>*{text-align:start;max-width:100%}
 .frame [data-slot=scroll-area]{height:14rem}
-.frame [data-slot=carousel-item]{flex-basis:100%}
+.frame [data-slot=carousel-item]:not(:has(> button)){flex-basis:100%}
+/* A strip of thumbnails under a carousel: small buttons side by side, the current one tinted. */
+.frame [data-slot=carousel-item]:has(> button){flex:none;padding-inline-end:6px}
+.frame[data-primitive] [data-slot=carousel-item]>button[aria-pressed="true"]{border-color:transparent;background:var(--us-selected-bg);color:var(--us-primary-ink);box-shadow:none}
+/* The slides stand in for photographs: each a flat tint of its own. */
+.frame [data-slot=carousel-item]:nth-child(6n+1) [data-slot=tile]{--tile:var(--us-chart-1)}
+.frame [data-slot=carousel-item]:nth-child(6n+2) [data-slot=tile]{--tile:var(--us-chart-2)}
+.frame [data-slot=carousel-item]:nth-child(6n+3) [data-slot=tile]{--tile:var(--us-chart-3)}
+.frame [data-slot=carousel-item]:nth-child(6n+4) [data-slot=tile]{--tile:var(--us-chart-4)}
+.frame [data-slot=carousel-item]:nth-child(6n+5) [data-slot=tile]{--tile:var(--us-chart-5)}
+.frame [data-slot=carousel-item]:nth-child(6n) [data-slot=tile]{--tile:var(--us-chart-6)}
+.frame [data-slot=carousel-item] [data-slot=tile]{background:color-mix(in oklab,var(--tile,var(--ui-primary)) 14%,var(--us-raised));color:color-mix(in oklab,var(--tile,var(--ui-primary)) 55%,var(--ui-foreground))}
 .card[data-error] .demo{color:var(--ui-destructive);font:12px/1.4 ui-monospace,monospace;white-space:pre-wrap;place-items:start}
 .sheet-demo{position:relative;height:20rem;width:100%;max-width:380px;margin-inline:auto;border-radius:12px;overflow:hidden;background:var(--ui-muted);box-shadow:var(--us-well);padding:16px;--sheet-position:absolute}
 .sheet-demo h3{margin:0 0 6px;font-size:15px}
@@ -74,9 +85,9 @@
 .scene-canvas{justify-items:center;min-height:13rem;background:var(--us-raised)}
 .context-demo{gap:2px;align-content:center;background:var(--us-raised);box-shadow:var(--us-shadow-sm)}.context-demo b{color:var(--ui-foreground);font-size:14px}.context-demo small{font-size:12px}.context-demo-file{display:grid;place-items:center;width:36px;height:44px;margin-bottom:6px;border-radius:6px;background: oklch(.55 .2 25);color:#fff;font-size:10px;font-weight:700}
 .scene-page{gap:8px}.scene-title{font-size:20px;letter-spacing:-.02em}
-.scene-editor{gap:12px;width:24rem}.scene-editor .scene-text{color:var(--ui-foreground);font-family:ui-serif,Georgia,serif;font-size:15px}
+.scene-editor{gap:12px;width:24rem}.scene-editor .scene-text{color:var(--ui-foreground);font-size:15px}
 .scene-answer{gap:12px;width:24rem}.scene-answer .scene-text{color:var(--ui-foreground)}
-.scene-meeting{grid-template-columns:1fr auto}.scene-meeting .scene-hint{grid-column:1/-1}
+.scene-meeting{grid-template-columns:1fr auto}.scene-meeting .scene-who small{white-space:nowrap}.scene-meeting .scene-hint{grid-column:1/-1}
 /* Chart scenes: each chart in a dashboard card with a title, a figure and its change. */
 .scene-chart{gap:14px;width:42rem;padding:20px 22px 18px;border-radius:20px}
 .scene-chart-wide{width:54rem}.scene-chart-narrow{width:32rem}.scene-chart-gauge{width:22rem}
@@ -89,7 +100,7 @@
 .scene-range{grid-row:1;grid-column:2;align-self:start;padding:4px 10px;border-radius:8px;background:var(--ui-muted);color:var(--ui-muted-foreground);font-size:12px;font-weight:500}
 .scene-kpi{grid-template-columns:1fr auto;width:20rem}.scene-big{font-size:28px;letter-spacing:-.035em;font-variant-numeric:tabular-nums}.scene-kpi [data-slot="sparkline"]{width:8rem;height:3rem}
 .scene-post{grid-template-columns:auto 1fr;align-items:start}.scene-post>:last-child{grid-column:1/-1}
-.scene-board{display:grid;gap:6px;align-content:start;min-height:13rem;padding:18px;border-radius:12px;background:var(--us-raised);box-shadow:var(--us-inset),var(--us-shadow-sm)}:where(.scene-board span:not([data-slot])){color:var(--ui-muted-foreground);font-size:12px}.scene-board i{display:block;height:10px;border-radius:5px;background:var(--ui-muted)}.scene-board i:nth-of-type(1){width:80%;margin-top:10px}.scene-board i:nth-of-type(2){width:65%}.scene-board i:nth-of-type(3){width:72%}
+.scene-plan{display:grid;gap:6px;align-content:start;min-height:13rem;padding:18px;border-radius:12px;background:var(--us-raised);box-shadow:var(--us-inset),var(--us-shadow-sm)}:where(.scene-plan span:not([data-slot])){color:var(--ui-muted-foreground);font-size:12px}.scene-plan i{display:block;height:10px;border-radius:5px;background:var(--ui-muted)}.scene-plan i:nth-of-type(1){width:80%;margin-top:10px}.scene-plan i:nth-of-type(2){width:65%}.scene-plan i:nth-of-type(3){width:72%}
 .scene-loaders{display:grid;justify-items:center;gap:18px;min-width:18rem;padding:28px 24px;text-align:center}.scene-loaders .scene-who{display:grid;gap:2px}.scene-loaders .scene-who small{color:var(--ui-muted-foreground);font-size:12px}
 /* Demos that cycle a component through its variants (the Amicro ports): the component gets a
    fixed-height stage of its own, so the button below keeps clear space and stays put while the
@@ -105,6 +116,11 @@
 .scene-comment>[data-slot="stack"]{display:contents}
 .scene-comment>[data-slot="stack"]>:first-child{align-self:center;color:var(--ui-muted-foreground)}
 .scene-comment>[data-slot="stack"]>[data-slot="controls"]{grid-row:3;grid-column:1/-1;margin-top:12px}
+/* A badge, status or spinner sitting in a row of a card: the component stays in its place in the
+   row and its demo button gets a row of its own at the foot of the card. */
+:is(.scene-badge,.scene-people,.scene-deploy)>[data-slot="stack"]{display:contents}
+:is(.scene-badge,.scene-people,.scene-deploy)>[data-slot="stack"]>:first-child{justify-self:end;align-self:center}
+:is(.scene-badge,.scene-people,.scene-deploy)>[data-slot="stack"]>[data-slot="controls"]{order:1;grid-column:1/-1;justify-content:flex-start;margin-top:10px;padding-top:12px;border-top:1px solid var(--ui-border)}
 /* Tool rows that sit above a component (aspect, view) get a little room from it. */
 [data-slot="stack"]>[data-slot="controls"]:first-child:not(:last-child){margin-bottom:6px}
 

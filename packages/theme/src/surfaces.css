@@ -60,6 +60,43 @@
     }
   }
 
+  /* A select with a search field and groups: the field is the popup's first row, and each group
+     has a small quiet heading. */
+  [data-slot="select-input"] {
+    width: 100%;
+    height: calc(var(--ui-spacing) * 8);
+    margin-bottom: 4px;
+    padding: 0 10px;
+    box-sizing: border-box;
+    border: 0;
+    border-bottom: 1px solid var(--ui-border);
+    border-radius: 0;
+    background: transparent;
+    color: var(--ui-foreground);
+    font: inherit;
+    font-size: var(--ui-font-size);
+    outline: none;
+
+    &::placeholder {
+      color: var(--ui-muted-foreground);
+    }
+  }
+
+  :is([data-slot="select-group-label"], [data-slot="combobox-group-label"], [data-slot="listbox-group-label"], [data-slot="autocomplete-group-label"]) {
+    padding: 8px 10px 4px;
+    color: var(--ui-muted-foreground);
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  [data-slot="select-empty"] {
+    padding: 10px;
+    color: var(--ui-muted-foreground);
+    font-size: 0.8125rem;
+  }
+
   /* A submenu's trigger: its chevron sits at the far edge, like a shortcut, and stays quiet. */
   [data-slot="menu-trigger"][role="menuitem"] > svg:last-child {
     margin-inline-start: auto;

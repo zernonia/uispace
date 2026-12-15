@@ -90,7 +90,9 @@
 
   /* Breadcrumb (list styles live in extras.css) */
   [data-slot="breadcrumb-ellipsis"] {
-    padding: 0 4px;
+    min-width: 26px;
+    min-height: 26px;
+    padding: 0 6px;
     border: 0;
     border-radius: 4px;
     background: none;
@@ -1454,6 +1456,9 @@
   }
 
   [data-slot="terminal-replay"] {
+    min-width: 28px;
+    min-height: 26px;
+    border-radius: 6px;
     border: 0;
     background: none;
     color: inherit;
@@ -2165,8 +2170,8 @@
     box-shadow: var(--us-inset), var(--us-shadow-sm);
 
     &[data-pinned] {
-      border-color: color-mix(in oklab, var(--ui-primary) 35%, var(--ui-border));
-      background: color-mix(in oklab, var(--ui-primary) 5%, var(--us-raised));
+      border-color: transparent;
+      background: color-mix(in oklab, var(--ui-primary) 12%, var(--us-raised));
     }
   }
 

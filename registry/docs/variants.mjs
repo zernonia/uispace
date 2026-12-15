@@ -306,7 +306,7 @@ export default {
   ],
   'waterfall-chart': [v('cash', 'Cash flow', 'A total with a `value` starts from that level.', { scene: head('Cash flow', '$133k', 'March, in thousands'), imports: ['cashBridge'], state: { data: 'cashBridge' } })],
   'candlestick-chart': [v('month', 'A short range', 'Ten sessions: the candles widen to fill the plot.', { scene: head('UVRS', '$140.37', 'First ten sessions'), state: { data: 'candles.slice(0, 10)' } })],
-  'box-plot-chart': [v('five', 'From five numbers', 'Give `min`, `q1`, `median`, `q3` and `max` when you have them already.', { scene: head('Review scores', 'Median 69', 'Spring cohort'), imports: ['scoreBoxes'], state: { data: 'scoreBoxes' }, props: { label: "'Review scores out of 100'", format: null } })],
+  'box-plot-chart': [v('five', 'From five numbers', 'Give `min`, `q1`, `median`, `q3` and `max` when you have them already.', { scene: head('Review scores', 'Median 69', 'Spring cohort'), imports: ['scoreBoxes'], state: { data: 'scoreBoxes' }, props: { label: "'Review scores out of 100'", format: null }, controls: [] })],
   'pyramid-chart': [v('survey', 'Survey answers', 'Any two sides: here, who disagreed and who agreed.', { scene: head('How do you rate us?', '277 agree', 'Survey, 388 answers'), imports: ['surveyRows'], state: { data: 'surveyRows' }, props: { left: "'Disagree'", right: "'Agree'" } })],
   'range-area-chart': [
     v('forecast', 'A forecast', 'The band widens as the forecast gets less sure.', { scene: head('Sales forecast', '$2.1k', 'Next ten weeks'), imports: ['salesForecast'], state: { data: 'salesForecast' }, props: { label: "'Forecast'", format: null } }),

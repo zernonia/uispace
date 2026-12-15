@@ -6,4 +6,4 @@
 
 </script>
 
-<LiveCursors peers={peersCrowd}><div class="scene-board"><b>Launch plan</b><span>Q3 · 4 people editing</span><i></i><i></i><i></i></div></LiveCursors>
+<LiveCursors peers={peersCrowd}><div class="scene-plan"><b>Launch plan</b><span>Q3 · 4 people editing</span><i></i><i></i><i></i></div></LiveCursors>

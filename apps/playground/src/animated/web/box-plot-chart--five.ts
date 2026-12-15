@@ -13,20 +13,7 @@ export function mount(root: HTMLElement) {
   apply()
 
 
-  const stack = document.createElement('div')
-  stack.dataset.slot = 'stack'
-  const row = document.createElement('div')
-  row.dataset.slot = 'controls'
-  const b0 = document.createElement('button')
-  b0.type = 'button'
-  b0.textContent = "New data"
-  b0.addEventListener('click', () => {
-    data = shuffleGroups(data)
-    apply()
-  })
-  row.append(b0)
-  stack.append(el, row)
-  place(root, stack)
+  place(root, el)
 }
 
 // The demo's scene: static markup around the component.

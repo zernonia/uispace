@@ -85,7 +85,11 @@ export function createBrushAreaChart(options: Options) {
     // About six labels across the view, on whole rows.
     const step = Math.max(1, Math.ceil(span / 6))
     const labels: { id: string; label: string; x: number }[] = []
-    for (let i = Math.ceil(a / step) * step; i <= b; i += step) if (data[i]) labels.push({ id: `${i}`, label: data[i].label, x: x(i) })
+    for (let i = Math.ceil(a / step) * step; i <= b; i += step) {
+      // A label too close to an edge would be cut by it: leave it out.
+      const at = x(i)
+      if (data[i] && at >= 4 && at <= 96) labels.push({ id: `${i}`, label: data[i].label, x: at })
+    }
     const row = data[active]
     return {
       uid,

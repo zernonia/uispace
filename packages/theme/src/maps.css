@@ -349,6 +349,7 @@
 
   [data-slot="globe-map"] {
     width: 40rem;
+    justify-content: center;
 
     & > [data-slot="globe-map-plot"] {
       flex: 1 1 16rem;
@@ -356,6 +357,7 @@
 
     & > [data-slot="globe-map-places"] {
       flex: 1 0 10rem;
+      max-width: 17rem;
     }
   }
 

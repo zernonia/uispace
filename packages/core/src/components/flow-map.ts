@@ -64,8 +64,12 @@ export function createFlowMap(options: Options) {
         mid: { x: (x0 + 2 * cx + x1) / 4, y: (y0 + 2 * cy + y1) / 4 },
       }
     }).filter((a): a is NonNullable<typeof a> => !!a)
+    const spots = points.map((p) => at(p))
     const places = points.map((p, i) => {
-      const [x, y] = at(p)
+      const [x, y] = spots[i]
+      // A place with a neighbour just to its right (London beside Frankfurt) is labelled on its left.
+      const crowded = spots.some(([nx, ny], j) => j !== i && nx - x > 0 && nx - x < 70 && Math.abs(ny - y) < 16)
+      const left = x > W - 120 || crowded
       const near = !lit || p.id === lit || flows.some((f) => (f.from === lit && f.to === p.id) || (f.to === lit && f.from === p.id))
       return {
         id: p.id,
@@ -75,8 +79,8 @@ export function createFlowMap(options: Options) {
         y: y.toFixed(1),
         r: (3 + (totals[i] / maxTotal) * 5).toFixed(2),
         // Labels sit right of the dot, or left of it near the right edge.
-        anchor: (x > W - 120 ? 'end' : 'start') as 'start' | 'end',
-        lx: (x > W - 120 ? x - 10 : x + 10).toFixed(1),
+        anchor: (left ? 'end' : 'start') as 'start' | 'end',
+        lx: (left ? x - 10 : x + 10).toFixed(1),
         active: i === active,
         dim: !near,
         aria: `${p.label}: ${fmt(totals[i])}`,

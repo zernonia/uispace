@@ -19,8 +19,9 @@ export function createRadialBarChart(options: Options) {
   const maxOf = (d: RadialDatum) => d.max ?? opts.max ?? Math.max(1, ...data.map((x) => x.value))
   const build = (shown: number[]) => {
     const n = data.length || 1
+    // The rings take at most 44 of the 88 units of radius, so the middle keeps room for its number.
     const gap = 4
-    const width = Math.max(4, Math.min(12, (70 - gap * (n - 1)) / n))
+    const width = Math.max(4, Math.min(12, (44 - gap * (n - 1)) / n))
     const rings = data.map((d, i) => {
       const r = 88 - i * (width + gap) - width / 2
       const c = 2 * Math.PI * r

@@ -8,8 +8,5 @@
 
 <div class="demo-scene scene-chart">
   <div class="scene-chart-head"><span><small>Review scores</small><b>Median 69</b></span><span class="scene-range">Spring cohort</span></div>
-  <div data-slot="stack">
-    <BoxPlotChart data={data} label={'Review scores out of 100'} />
-    <div data-slot="controls"><button type="button" onclick={() => (data = shuffleGroups(data))}>New data</button></div>
-  </div>
+  <BoxPlotChart data={data} label={'Review scores out of 100'} />
 </div>
