@@ -4,105 +4,105 @@
 .frame>*{text-align:start;max-width:100%}
 /* The docs examples lean on a few helper slots and plain HTML (lists, tables, definition lists) that
    ship with no styles. They are dressed here so no demo shows a bare browser default. */
-.frame[data-primitive] :is(ul,ol):not([data-slot]),.frame [data-slot=list]{display:grid;gap:6px;margin:0;padding:0;list-style:none}
-.frame [data-slot=stack]>[data-slot=stack]:has(>:is(label,[data-slot$=-label]))+[data-slot=stack]{margin-top:8px}
-.frame [data-slot=stack]>[data-slot=field]+[data-slot=field]{margin-top:8px}
-.frame [data-slot=stack]>[data-slot=field-set]+[data-slot=field-set]{margin-top:14px}
+.frame[data-primitive] :is(ul,ol):not([data-slot]),.frame[data-primitive] [data-slot=list]{display:grid;gap:6px;margin:0;padding:0;list-style:none}
+.frame[data-primitive] [data-slot=stack]>[data-slot=stack]:has(>:is(label,[data-slot$=-label]))+[data-slot=stack]{margin-top:8px}
+.frame[data-primitive] [data-slot=stack]>[data-slot=field]+[data-slot=field]{margin-top:8px}
+.frame[data-primitive] [data-slot=stack]>[data-slot=field-set]+[data-slot=field-set]{margin-top:14px}
 /* A list of rows with an action at the end (projects to delete, places to pick). */
-.frame [data-slot=list]{width:18rem;padding:6px;border:1px solid var(--ui-border);border-radius:12px;background:var(--us-raised);box-shadow:var(--us-shadow-sm);gap:2px}
-.frame [data-slot=list]>li{display:flex;flex-wrap:nowrap;align-items:center;justify-content:space-between;gap:12px;padding:6px 6px 6px 10px;border-radius:8px;font-size:13px;font-weight:500}
-.frame [data-slot=list]>li:not([data-slot=row]):has(>button:only-child){padding:0}
-.frame [data-slot=list]>li[data-slot=row]{justify-content:space-between}
+.frame[data-primitive] [data-slot=list]{width:18rem;padding:6px;border:1px solid var(--ui-border);border-radius:12px;background:var(--us-raised);box-shadow:var(--us-shadow-sm);gap:2px}
+.frame[data-primitive] [data-slot=list]>li{display:flex;flex-wrap:nowrap;align-items:center;justify-content:space-between;gap:12px;padding:6px 6px 6px 10px;border-radius:8px;font-size:13px;font-weight:500}
+.frame[data-primitive] [data-slot=list]>li:not([data-slot=row]):has(>button:only-child){padding:0}
+.frame[data-primitive] [data-slot=list]>li[data-slot=row]{justify-content:space-between}
 .frame[data-primitive] [data-slot=list]>li:not([data-slot=row])>button:only-child{display:flex;justify-content:space-between;gap:12px;width:100%;height:auto;padding:8px 10px;border:0;background:none;box-shadow:none;text-align:start}
 .frame[data-primitive] [data-slot=list]>li:not([data-slot=row])>button:only-child:hover{background:var(--ui-muted)}
-.frame [data-slot=stack]:has(>[data-slot=list]){align-items:stretch;width:18rem}
+.frame[data-primitive] [data-slot=stack]:has(>[data-slot=list]){align-items:stretch;width:18rem}
 /* A list inside a drawer or dialog takes the panel's width. */
 :is([data-slot=drawer-popup],[data-slot=drawer-content],[data-slot=dialog-popup],[data-slot=dialog-content]) [data-slot=list]{width:auto}
 /* Names too long for their row: cut with an ellipsis, so the tooltip that shows the full name has a reason to open. */
-.frame li [data-slot=tooltip-trigger]{max-width:14rem;min-width:0}
-.frame li [data-slot=tooltip-trigger]>span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis;min-width:0}
+.frame[data-primitive] li [data-slot=tooltip-trigger]{max-width:14rem;min-width:0}
+.frame[data-primitive] li [data-slot=tooltip-trigger]>span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis;min-width:0}
 /* A definition list: the term on one side, its value on the other. */
-.frame dl{display:flex;align-items:baseline;justify-content:space-between;gap:24px;min-width:16rem;margin:0;font-size:13px}
-.frame dt{color:var(--ui-muted-foreground)}
-.frame dd{margin:0;font-weight:500}
+.frame[data-primitive] dl{display:flex;align-items:baseline;justify-content:space-between;gap:24px;min-width:16rem;margin:0;font-size:13px}
+.frame[data-primitive] dt{color:var(--ui-muted-foreground)}
+.frame[data-primitive] dd{margin:0;font-weight:500}
 /* Caps Lock notice: only while the password field says Caps Lock is on. */
-.frame [data-slot=caps-lock]{display:none;margin:0;color:var(--us-ink-warn);font-size:12px}
-.frame [data-slot=field]:has([data-capslock]) [data-slot=caps-lock]{display:block}
+.frame[data-primitive] [data-slot=caps-lock]{display:none;margin:0;color:var(--us-ink-warn);font-size:12px}
+.frame[data-primitive] [data-slot=field]:has([data-capslock]) [data-slot=caps-lock]{display:block}
 /* A plain textarea or input an example hands to another primitive (the mention editor). */
-.frame :is(textarea[data-slot=field-control],[data-slot=field]>textarea:not([data-slot])){min-height:5rem;width:16rem;padding:8px 10px;border:1px solid var(--ui-input);border-radius:var(--ui-radius);background:var(--ui-background);color:var(--ui-foreground);font:inherit;font-size:var(--ui-font-size);resize:vertical}
-.frame input[data-slot=trigger-menu-input]{height:calc(var(--ui-spacing)*8);min-height:0}
+.frame[data-primitive] :is(textarea[data-slot=field-control],[data-slot=field]>textarea:not([data-slot])){min-height:5rem;width:16rem;padding:8px 10px;border:1px solid var(--ui-input);border-radius:var(--ui-radius);background:var(--ui-background);color:var(--ui-foreground);font:inherit;font-size:var(--ui-font-size);resize:vertical}
+.frame[data-primitive] input[data-slot=trigger-menu-input]{height:calc(var(--ui-spacing)*8);min-height:0}
 /* The avatar cropper: a round frame the size of a profile picture, not the whole stage. */
-.frame [data-slot=image-cropper][data-shape=circle]{width:14rem;max-width:100%;margin-inline:auto}
+.frame[data-primitive] [data-slot=image-cropper][data-shape=circle]{width:14rem;max-width:100%;margin-inline:auto}
 /* A boxed region a dialog or popover is rendered inside. */
-.frame :is([data-slot=dialog-frame],[data-slot=popover-frame]){position:relative;display:grid;place-items:center;width:24rem;max-width:100%;height:15rem;border:1px dashed var(--ui-input);border-radius:14px;overflow:hidden}
-.frame input[type=range]{accent-color:var(--ui-primary)}
-.frame [data-slot=popover-frame]{place-items:end}
-.frame [data-slot=popover-corner]{padding:14px}
+.frame[data-primitive] :is([data-slot=dialog-frame],[data-slot=popover-frame]){position:relative;display:grid;place-items:center;width:24rem;max-width:100%;height:15rem;border:1px dashed var(--ui-input);border-radius:14px;overflow:hidden}
+.frame[data-primitive] input[type=range]{accent-color:var(--ui-primary)}
+.frame[data-primitive] [data-slot=popover-frame]{place-items:end}
+.frame[data-primitive] [data-slot=popover-corner]{padding:14px}
 /* Fields side by side in a field set. */
-.frame [data-slot=field-set] [data-slot=grid]{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.frame [data-slot=field-set] [data-slot=field-group]{display:grid;gap:12px}
+.frame[data-primitive] [data-slot=field-set] [data-slot=grid]{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.frame[data-primitive] [data-slot=field-set] [data-slot=field-group]{display:grid;gap:12px}
 /* Number and date inputs wide enough for what they hold. */
-.frame [data-slot=number-input-control]{min-width:5.5rem}
-.frame [data-slot=date-picker][data-mode=range]{width:auto}
-.frame [data-slot=date-picker][data-mode=range]>[data-slot=row]{flex-wrap:nowrap}
-.frame [data-slot=date-picker][data-mode=range] [data-slot=date-picker-input]{flex:none;width:8.75rem}
-.frame [data-slot=date-picker][data-mode=range] [data-slot=date-picker-input]:has(+[data-slot=date-picker-trigger]){width:8.75rem}
+.frame[data-primitive] [data-slot=number-input-control]{min-width:5.5rem}
+.frame[data-primitive] [data-slot=date-picker][data-mode=range]{width:auto}
+.frame[data-primitive] [data-slot=date-picker][data-mode=range]>[data-slot=row]{flex-wrap:nowrap}
+.frame[data-primitive] [data-slot=date-picker][data-mode=range] [data-slot=date-picker-input]{flex:none;width:8.75rem}
+.frame[data-primitive] [data-slot=date-picker][data-mode=range] [data-slot=date-picker-input]:has(+[data-slot=date-picker-trigger]){width:8.75rem}
 /* Resizable panels: room to breathe, and plain lists. */
-.frame [data-slot=resizable-panel] :is(ul,ol){gap:2px;margin-top:8px;color:var(--ui-muted-foreground);font-size:13px}
+.frame[data-primitive] [data-slot=resizable-panel] :is(ul,ol){gap:2px;margin-top:8px;color:var(--ui-muted-foreground);font-size:13px}
 /* Carousels: the viewport takes the room between the arrows; a paged one shows three slides, and a
    vertical one is a window one slide tall. */
-.frame [data-slot=carousel]{width:22rem;margin-inline:auto}
-.frame [data-slot=carousel]>[data-slot=row]{grid-column:1/-1;flex-wrap:nowrap;justify-content:center;min-width:0;width:100%}
-.frame [data-slot=carousel] [data-slot=row]>[data-slot=carousel-viewport]{flex:1 1 0;min-width:0}
-.frame [data-slot=carousel][aria-label=Products] [data-slot=carousel-item]:not(:has(> button)){flex-basis:calc((100% - var(--ui-spacing)*8)/3)}
-.frame [data-slot=carousel-viewport][data-orientation=vertical]{grid-column:1/-1;height:13rem}
-.frame [data-slot=carousel][data-orientation=vertical] [data-slot=tile]{aspect-ratio:auto;height:13rem}
+.frame[data-primitive] [data-slot=carousel]{width:22rem;margin-inline:auto}
+.frame[data-primitive] [data-slot=carousel]>[data-slot=row]{grid-column:1/-1;flex-wrap:nowrap;justify-content:center;min-width:0;width:100%}
+.frame[data-primitive] [data-slot=carousel] [data-slot=row]>[data-slot=carousel-viewport]{flex:1 1 0;min-width:0}
+.frame[data-primitive] [data-slot=carousel][aria-label=Products] [data-slot=carousel-item]:not(:has(> button)){flex-basis:calc((100% - var(--ui-spacing)*8)/3)}
+.frame[data-primitive] [data-slot=carousel-viewport][data-orientation=vertical]{grid-column:1/-1;height:13rem}
+.frame[data-primitive] [data-slot=carousel][data-orientation=vertical] [data-slot=tile]{aspect-ratio:auto;height:13rem}
 /* Scroll area examples. The docs examples ship bare markup, so the content is dressed here: every
    area is a small card with real things in it (release notes, a tag list, a palette, a table, an
    inbox), sized so there is always something left to scroll. */
-.frame [data-slot=scroll-area]{width:21rem;height:16rem;margin-inline:auto;border:1px solid var(--ui-border);border-radius:14px;background:var(--us-raised);box-shadow:var(--us-shadow-sm);overflow:hidden;font-size:13px}
-.frame [data-slot=scroll-area] :is([data-slot=top-fade],[data-slot=bottom-fade]){display:none}
-.frame [data-slot=scroll-area] :is(ul,h3,p,table){margin:0}
-.frame [data-slot=scroll-area] ul{padding:6px;list-style:none}
-.frame [data-slot=scroll-area] li{padding:8px 10px;border-radius:8px;color:var(--ui-foreground);transition:background-color 140ms ease}
-.frame [data-slot=scroll-area] li:hover{background:var(--ui-muted)}
-.frame [data-slot=scroll-area] [data-slot=hint]{color:var(--ui-muted-foreground);font-size:12px;font-weight:400}
+.frame[data-primitive] [data-slot=scroll-area]{width:21rem;height:16rem;margin-inline:auto;border:1px solid var(--ui-border);border-radius:14px;background:var(--us-raised);box-shadow:var(--us-shadow-sm);overflow:hidden;font-size:13px}
+.frame[data-primitive] [data-slot=scroll-area] :is([data-slot=top-fade],[data-slot=bottom-fade]){display:none}
+.frame[data-primitive] [data-slot=scroll-area] :is(ul,h3,p,table){margin:0}
+.frame[data-primitive] [data-slot=scroll-area] ul{padding:6px;list-style:none}
+.frame[data-primitive] [data-slot=scroll-area] li{padding:8px 10px;border-radius:8px;color:var(--ui-foreground);transition:background-color 140ms ease}
+.frame[data-primitive] [data-slot=scroll-area] li:hover{background:var(--ui-muted)}
+.frame[data-primitive] [data-slot=scroll-area] [data-slot=hint]{color:var(--ui-muted-foreground);font-size:12px;font-weight:400}
 /* Tags: a heading that stays put while the list runs under it. */
-.frame [data-slot=scroll-area] [data-slot=scroll-area-content]>h3{position:sticky;top:0;z-index:1;padding:12px 16px 10px;border-bottom:1px solid var(--ui-border);background:var(--us-raised);font-size:13px;font-weight:600}
+.frame[data-primitive] [data-slot=scroll-area] [data-slot=scroll-area-content]>h3{position:sticky;top:0;z-index:1;padding:12px 16px 10px;border-bottom:1px solid var(--ui-border);background:var(--us-raised);font-size:13px;font-weight:600}
 /* Release notes. */
-.frame [data-slot=scroll-area] article{padding:14px 16px}
-.frame [data-slot=scroll-area] article+article{border-top:1px solid var(--ui-border)}
-.frame [data-slot=scroll-area] article h3{display:flex;align-items:baseline;justify-content:space-between;gap:12px;font-size:14px;font-weight:600}
-.frame [data-slot=scroll-area] article p{margin-top:6px;color:var(--ui-muted-foreground);line-height:1.55}
+.frame[data-primitive] [data-slot=scroll-area] article{padding:14px 16px}
+.frame[data-primitive] [data-slot=scroll-area] article+article{border-top:1px solid var(--ui-border)}
+.frame[data-primitive] [data-slot=scroll-area] article h3{display:flex;align-items:baseline;justify-content:space-between;gap:12px;font-size:14px;font-weight:600}
+.frame[data-primitive] [data-slot=scroll-area] article p{margin-top:6px;color:var(--ui-muted-foreground);line-height:1.55}
 /* Inbox: who it is from over the subject. */
-.frame [data-slot=scroll-area] li:has(>[data-slot=hint]){display:grid;gap:2px;font-weight:500}
-.frame [data-slot=scroll-area] li>[data-slot=hint]{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.frame[data-primitive] [data-slot=scroll-area] li:has(>[data-slot=hint]){display:grid;gap:2px;font-weight:500}
+.frame[data-primitive] [data-slot=scroll-area] li>[data-slot=hint]{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
 /* Palette: a row of swatches wider than the area, so it scrolls sideways. */
-.frame [data-slot=scroll-area]:has([data-slot=swatch]){width:24rem;height:auto}
-.frame [data-slot=scroll-area] ul:has([data-slot=swatch]){display:flex;gap:12px;width:max-content;padding:14px 14px 22px}
-.frame [data-slot=scroll-area] li:has(>[data-slot=swatch]){display:grid;gap:8px;flex:none;padding:0;border-radius:0;color:var(--ui-muted-foreground);font-size:12px;font-weight:500}
-.frame [data-slot=scroll-area] li:has(>[data-slot=swatch]):hover{background:none}
-.frame [data-slot=scroll-area] [data-slot=swatch]{width:6.5rem;height:6.5rem;border-radius:10px;box-shadow:var(--us-inset)}
+.frame[data-primitive] [data-slot=scroll-area]:has([data-slot=swatch]){width:24rem;height:auto}
+.frame[data-primitive] [data-slot=scroll-area] ul:has([data-slot=swatch]){display:flex;gap:12px;width:max-content;padding:14px 14px 22px}
+.frame[data-primitive] [data-slot=scroll-area] li:has(>[data-slot=swatch]){display:grid;gap:8px;flex:none;padding:0;border-radius:0;color:var(--ui-muted-foreground);font-size:12px;font-weight:500}
+.frame[data-primitive] [data-slot=scroll-area] li:has(>[data-slot=swatch]):hover{background:none}
+.frame[data-primitive] [data-slot=scroll-area] [data-slot=swatch]{width:6.5rem;height:6.5rem;border-radius:10px;box-shadow:var(--us-inset)}
 /* Releases: a table wider and taller than the area, its header row pinned. */
-.frame [data-slot=scroll-area]:has(table){width:26rem;height:15rem}
+.frame[data-primitive] [data-slot=scroll-area]:has(table){width:26rem;height:15rem}
 /* The table runs edge to edge: its pinned header and first column sit on the area's own edges. */
-.frame [data-slot=scroll-area]:has(table) [data-slot=scroll-area-content]{padding:0}
-.frame [data-slot=scroll-area] table{border-collapse:separate;border-spacing:0;width:max-content;min-width:100%;font-variant-numeric:tabular-nums}
-.frame [data-slot=scroll-area] :is(th,td){padding:10px 18px;border-bottom:1px solid var(--ui-border);text-align:start;white-space:nowrap}
-.frame [data-slot=scroll-area] thead th{position:sticky;top:0;z-index:1;background:var(--ui-muted);color:var(--ui-muted-foreground);font-size:12px;font-weight:500}
-.frame [data-slot=scroll-area] tbody th{font-family:var(--us-font-mono,ui-monospace,monospace);font-size:12px;font-weight:500}
-.frame [data-slot=scroll-area] td{color:var(--ui-muted-foreground)}
-.frame [data-slot=scroll-area] tr>th:first-child{position:sticky;left:0;z-index:1;background:var(--us-raised);border-inline-end:1px solid var(--ui-border)}
-.frame [data-slot=scroll-area] thead th:first-child{z-index:2;background:var(--ui-muted)}
-.frame [data-slot=scroll-area] tbody tr:last-child :is(th,td){border-bottom:0}
+.frame[data-primitive] [data-slot=scroll-area]:has(table) [data-slot=scroll-area-content]{padding:0}
+.frame[data-primitive] [data-slot=scroll-area] table{border-collapse:separate;border-spacing:0;width:max-content;min-width:100%;font-variant-numeric:tabular-nums}
+.frame[data-primitive] [data-slot=scroll-area] :is(th,td){padding:10px 18px;border-bottom:1px solid var(--ui-border);text-align:start;white-space:nowrap}
+.frame[data-primitive] [data-slot=scroll-area] thead th{position:sticky;top:0;z-index:1;background:var(--ui-muted);color:var(--ui-muted-foreground);font-size:12px;font-weight:500}
+.frame[data-primitive] [data-slot=scroll-area] tbody th{font-family:var(--us-font-mono,ui-monospace,monospace);font-size:12px;font-weight:500}
+.frame[data-primitive] [data-slot=scroll-area] td{color:var(--ui-muted-foreground)}
+.frame[data-primitive] [data-slot=scroll-area] tr>th:first-child{position:sticky;left:0;z-index:1;background:var(--us-raised);border-inline-end:1px solid var(--ui-border)}
+.frame[data-primitive] [data-slot=scroll-area] thead th:first-child{z-index:2;background:var(--ui-muted)}
+.frame[data-primitive] [data-slot=scroll-area] tbody tr:last-child :is(th,td){border-bottom:0}
 /* Several areas side by side (the scrollbar types, the hide delays), each under its label. */
 .frame:has([data-slot=grid] [data-slot=scroll-area]){width:min(100%,46rem)}
-.frame [data-slot=grid]:has([data-slot=scroll-area]){display:flex;justify-content:center;gap:14px;width:100%}
-.frame [data-slot=grid] [data-slot=stack]:has(>[data-slot=scroll-area]){flex:1 1 0;min-width:0;max-width:11rem;display:grid;gap:8px;align-content:start;justify-items:stretch}
-.frame [data-slot=grid] [data-slot=stack]>[data-slot=scroll-area]{width:auto;height:13rem}
-.frame [data-slot=grid] [data-slot=scroll-area] ul{padding:4px}
-.frame [data-slot=grid] [data-slot=scroll-area] li{padding-inline:8px;white-space:nowrap}
-.frame [data-slot=grid] [data-slot=stack]:has(>[data-slot=scroll-area])>:is(code,[data-slot=hint]){color:var(--ui-muted-foreground);font-size:12px}
+.frame[data-primitive] [data-slot=grid]:has([data-slot=scroll-area]){display:flex;justify-content:center;gap:14px;width:100%}
+.frame[data-primitive] [data-slot=grid] [data-slot=stack]:has(>[data-slot=scroll-area]){flex:1 1 0;min-width:0;max-width:11rem;display:grid;gap:8px;align-content:start;justify-items:stretch}
+.frame[data-primitive] [data-slot=grid] [data-slot=stack]>[data-slot=scroll-area]{width:auto;height:13rem}
+.frame[data-primitive] [data-slot=grid] [data-slot=scroll-area] ul{padding:4px}
+.frame[data-primitive] [data-slot=grid] [data-slot=scroll-area] li{padding-inline:8px;white-space:nowrap}
+.frame[data-primitive] [data-slot=grid] [data-slot=stack]:has(>[data-slot=scroll-area])>:is(code,[data-slot=hint]){color:var(--ui-muted-foreground);font-size:12px}
 .frame [data-slot=carousel-item]:not(:has(> button)){flex-basis:100%}
 /* A strip of thumbnails under a carousel: small buttons side by side, the current one tinted. */
 .frame [data-slot=carousel-item]:has(> button){flex:none;padding-inline-end:6px}
