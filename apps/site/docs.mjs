@@ -405,7 +405,7 @@ const TILE_MAPS = new Set(['tile-map', 'route-map', 'cluster-map', 'geojson-map'
 function install(kind, pro, slug = '') {
   if (kind === 'primitive') return Object.fromEntries(FWS.map((f) => [f, [`@ui-sdk/${f}`, '@uispace/theme']]))
   const scene = kind === 'three' || kind === 'webgl'
-  const base = ['@uispace/core', '@uispace/theme', 'animejs', ...(scene ? [pro ? '@uispace/pro' : '@uispace/scenes', 'three'] : []), ...(TILE_MAPS.has(slug) ? ['maplibre-gl@5'] : [])]
+  const base = ['@uispace/core', '@uispace/theme', '@ui-sdk/core', 'animejs', ...(scene ? [pro ? '@uispace/pro' : '@uispace/scenes', 'three'] : []), ...(TILE_MAPS.has(slug) ? ['maplibre-gl@5'] : [])]
   return Object.fromEntries(FWS.map((f) => [f, f === 'web' ? [...base, '@uispace/web'] : base]))
 }
 
