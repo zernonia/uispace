@@ -115,8 +115,8 @@
     }
   ],
   "theme": {
-    "bytes": 677754,
-    "gzip": 111459,
+    "bytes": 677746,
+    "gzip": 111455,
     "files": [
       {
         "file": "blocks-4.css",
@@ -155,8 +155,8 @@
       },
       {
         "file": "animated.css",
-        "bytes": 29615,
-        "gzip": 6168
+        "bytes": 29607,
+        "gzip": 6166
       },
       {
         "file": "charts-2.css",
