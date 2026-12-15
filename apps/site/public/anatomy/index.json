@@ -17,7 +17,7 @@
  "alert-dialog": {
   "w": 835,
   "h": 400,
-  "hash": "a4dd9fe698f67770"
+  "hash": "69c768f385a9241b"
  },
  "angle-slider": {
   "w": 727,
@@ -62,7 +62,7 @@
  "autocomplete": {
   "w": 790,
   "h": 449,
-  "hash": "a4dd9fe698f67770"
+  "hash": "69c768f385a9241b"
  },
  "avatar": {
   "w": 340,
@@ -141,8 +141,8 @@
  },
  "carousel": {
   "w": 813,
-  "h": 447,
-  "hash": "a4dd9fe698f67770"
+  "h": 450,
+  "hash": "69c768f385a9241b"
  },
  "chat": {
   "w": 798,
@@ -150,9 +150,9 @@
   "hash": "9ad0bf7c506d2264"
  },
  "checkbox": {
-  "w": 683,
-  "h": 410,
-  "hash": "a4dd9fe698f67770"
+  "w": 688,
+  "h": 416,
+  "hash": "69c768f385a9241b"
  },
  "choropleth-map": {
   "w": 775,
@@ -257,12 +257,12 @@
  "date-input": {
   "w": 766,
   "h": 383,
-  "hash": "a4dd9fe698f67770"
+  "hash": "69c768f385a9241b"
  },
  "date-picker": {
   "w": 921,
   "h": 452,
-  "hash": "a4dd9fe698f67770"
+  "hash": "69c768f385a9241b"
  },
  "deploy-pipeline": {
   "w": 790,
@@ -277,7 +277,7 @@
  "dialog": {
   "w": 865,
   "h": 416,
-  "hash": "a4dd9fe698f67770"
+  "hash": "69c768f385a9241b"
  },
  "diff-viewer": {
   "w": 763,
@@ -302,7 +302,7 @@
  "drawer": {
   "w": 835,
   "h": 413,
-  "hash": "a4dd9fe698f67770"
+  "hash": "69c768f385a9241b"
  },
  "editable": {
   "w": 768,
@@ -332,7 +332,7 @@
  "field": {
   "w": 820,
   "h": 417,
-  "hash": "a4dd9fe698f67770"
+  "hash": "69c768f385a9241b"
  },
  "file-input": {
   "w": 813,
@@ -412,7 +412,7 @@
  "image-cropper": {
   "w": 813,
   "h": 448,
-  "hash": "a4dd9fe698f67770"
+  "hash": "69c768f385a9241b"
  },
  "image-zoom": {
   "w": 775,
@@ -477,7 +477,7 @@
  "listbox": {
   "w": 798,
   "h": 432,
-  "hash": "a4dd9fe698f67770"
+  "hash": "69c768f385a9241b"
  },
  "live-cursors": {
   "w": 760,
@@ -517,7 +517,7 @@
  "menubar": {
   "w": 854,
   "h": 452,
-  "hash": "a4dd9fe698f67770"
+  "hash": "69c768f385a9241b"
  },
  "meter": {
   "w": 805,
@@ -550,9 +550,9 @@
   "hash": "2b345390f16f39fb"
  },
  "number-input": {
-  "w": 865,
-  "h": 396,
-  "hash": "a4dd9fe698f67770"
+  "w": 721,
+  "h": 341,
+  "hash": "69c768f385a9241b"
  },
  "number-ticker": {
   "w": 717,
@@ -582,7 +582,7 @@
  "password-input": {
   "w": 858,
   "h": 399,
-  "hash": "a4dd9fe698f67770"
+  "hash": "69c768f385a9241b"
  },
  "password-strength": {
   "w": 783,
@@ -612,7 +612,7 @@
  "popover": {
   "w": 865,
   "h": 449,
-  "hash": "a4dd9fe698f67770"
+  "hash": "69c768f385a9241b"
  },
  "product-card": {
   "w": 717,
@@ -667,7 +667,7 @@
  "radio": {
   "w": 805,
   "h": 427,
-  "hash": "a4dd9fe698f67770"
+  "hash": "69c768f385a9241b"
  },
  "range-area-chart": {
   "w": 790,
@@ -707,7 +707,7 @@
  "resizable": {
   "w": 783,
   "h": 403,
-  "hash": "a4dd9fe698f67770"
+  "hash": "69c768f385a9241b"
  },
  "ripple": {
   "w": 544,
@@ -732,7 +732,7 @@
  "scroll-area": {
   "w": 813,
   "h": 441,
-  "hash": "a4dd9fe698f67770"
+  "hash": "69c768f385a9241b"
  },
  "segmented-control": {
   "w": 895,
@@ -742,12 +742,12 @@
  "select": {
   "w": 888,
   "h": 421,
-  "hash": "a4dd9fe698f67770"
+  "hash": "69c768f385a9241b"
  },
  "separator": {
   "w": 348,
   "h": 201,
-  "hash": "a4dd9fe698f67770"
+  "hash": "69c768f385a9241b"
  },
  "settings-list": {
   "w": 783,
@@ -792,7 +792,7 @@
  "slider": {
   "w": 820,
   "h": 391,
-  "hash": "a4dd9fe698f67770"
+  "hash": "69c768f385a9241b"
  },
  "sortable-list": {
   "w": 899,
@@ -846,8 +846,8 @@
  },
  "switch": {
   "w": 828,
-  "h": 393,
-  "hash": "a4dd9fe698f67770"
+  "h": 395,
+  "hash": "69c768f385a9241b"
  },
  "tabs": {
   "w": 790,
@@ -887,12 +887,12 @@
  "time-input": {
   "w": 579,
   "h": 301,
-  "hash": "a4dd9fe698f67770"
+  "hash": "69c768f385a9241b"
  },
  "timeline": {
   "w": 806,
   "h": 452,
-  "hash": "a4dd9fe698f67770"
+  "hash": "69c768f385a9241b"
  },
  "timer": {
   "w": 747,
@@ -937,12 +937,12 @@
  "toolbar": {
   "w": 665,
   "h": 304,
-  "hash": "a4dd9fe698f67770"
+  "hash": "69c768f385a9241b"
  },
  "tooltip": {
   "w": 546,
   "h": 269,
-  "hash": "a4dd9fe698f67770"
+  "hash": "69c768f385a9241b"
  },
  "tour": {
   "w": 820,
@@ -967,7 +967,7 @@
  "trigger-menu": {
   "w": 820,
   "h": 403,
-  "hash": "a4dd9fe698f67770"
+  "hash": "69c768f385a9241b"
  },
  "typewriter": {
   "w": 483,
@@ -992,7 +992,7 @@
  "waterfall": {
   "w": 873,
   "h": 417,
-  "hash": "a4dd9fe698f67770"
+  "hash": "69c768f385a9241b"
  },
  "waterfall-chart": {
   "w": 775,
