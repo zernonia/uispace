@@ -45,8 +45,8 @@
       "label": "Everything in the root",
       "pkg": "@uispace/core",
       "code": "import * as all from '@uispace/core'",
-      "bytes": 201829,
-      "gzip": 69962,
+      "bytes": 201928,
+      "gzip": 70050,
       "whole": true
     },
     {
@@ -115,23 +115,23 @@
     }
   ],
   "theme": {
-    "bytes": 672831,
-    "gzip": 110542,
+    "bytes": 677754,
+    "gzip": 111459,
     "files": [
       {
         "file": "blocks-4.css",
-        "bytes": 102993,
-        "gzip": 17945
+        "bytes": 103020,
+        "gzip": 17954
       },
       {
         "file": "ui-4.css",
-        "bytes": 83656,
-        "gzip": 15519
+        "bytes": 83744,
+        "gzip": 15532
       },
       {
         "file": "ui.css",
-        "bytes": 43171,
-        "gzip": 8870
+        "bytes": 43205,
+        "gzip": 8875
       },
       {
         "file": "blocks-2.css",
@@ -150,8 +150,8 @@
       },
       {
         "file": "blocks.css",
-        "bytes": 27883,
-        "gzip": 6175
+        "bytes": 27901,
+        "gzip": 6177
       },
       {
         "file": "animated.css",
@@ -165,8 +165,8 @@
       },
       {
         "file": "data.css",
-        "bytes": 21674,
-        "gzip": 4659
+        "bytes": 22187,
+        "gzip": 4757
       },
       {
         "file": "charts.css",
@@ -175,13 +175,13 @@
       },
       {
         "file": "maps.css",
-        "bytes": 20806,
-        "gzip": 4358
+        "bytes": 20845,
+        "gzip": 4366
       },
       {
         "file": "blocks-3.css",
-        "bytes": 14215,
-        "gzip": 3467
+        "bytes": 14222,
+        "gzip": 3470
       },
       {
         "file": "canvas.css",
@@ -190,13 +190,13 @@
       },
       {
         "file": "extras.css",
-        "bytes": 12106,
-        "gzip": 2763
+        "bytes": 13480,
+        "gzip": 2988
       },
       {
         "file": "controls.css",
-        "bytes": 11569,
-        "gzip": 2538
+        "bytes": 12878,
+        "gzip": 2813
       },
       {
         "file": "flow.css",
@@ -209,6 +209,11 @@
         "gzip": 1942
       },
       {
+        "file": "surfaces.css",
+        "bytes": 6722,
+        "gzip": 1568
+      },
+      {
         "file": "motion.css",
         "bytes": 6175,
         "gzip": 1494
@@ -216,7 +221,7 @@
       {
         "file": "tokens.css",
         "bytes": 3957,
-        "gzip": 1313
+        "gzip": 1312
       },
       {
         "file": "templates.css",
@@ -227,11 +232,6 @@
         "file": "dashboard.css",
         "bytes": 4137,
         "gzip": 1248
-      },
-      {
-        "file": "surfaces.css",
-        "bytes": 5208,
-        "gzip": 1201
       },
       {
         "file": "focus.css",
