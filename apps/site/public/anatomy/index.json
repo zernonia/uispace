@@ -152,7 +152,7 @@
  "checkbox": {
   "w": 688,
   "h": 416,
-  "hash": "69c768f385a9241b"
+  "hash": "0c441c2016891bd6"
  },
  "choropleth-map": {
   "w": 775,
@@ -302,7 +302,7 @@
  "drawer": {
   "w": 835,
   "h": 413,
-  "hash": "69c768f385a9241b"
+  "hash": "0c441c2016891bd6"
  },
  "editable": {
   "w": 768,
@@ -422,7 +422,7 @@
  "input": {
   "w": 820,
   "h": 408,
-  "hash": "a4dd9fe698f67770"
+  "hash": "0c441c2016891bd6"
  },
  "input-group": {
   "w": 746,
@@ -552,7 +552,7 @@
  "number-input": {
   "w": 721,
   "h": 341,
-  "hash": "69c768f385a9241b"
+  "hash": "0c441c2016891bd6"
  },
  "number-ticker": {
   "w": 717,
@@ -572,7 +572,7 @@
  "otp-input": {
   "w": 768,
   "h": 396,
-  "hash": "a4dd9fe698f67770"
+  "hash": "0c441c2016891bd6"
  },
  "pagination": {
   "w": 820,
@@ -582,7 +582,7 @@
  "password-input": {
   "w": 858,
   "h": 399,
-  "hash": "69c768f385a9241b"
+  "hash": "0c441c2016891bd6"
  },
  "password-strength": {
   "w": 783,
@@ -667,7 +667,7 @@
  "radio": {
   "w": 805,
   "h": 427,
-  "hash": "69c768f385a9241b"
+  "hash": "0c441c2016891bd6"
  },
  "range-area-chart": {
   "w": 790,
@@ -847,7 +847,7 @@
  "switch": {
   "w": 828,
   "h": 395,
-  "hash": "69c768f385a9241b"
+  "hash": "0c441c2016891bd6"
  },
  "tabs": {
   "w": 790,
@@ -902,7 +902,7 @@
  "toast": {
   "w": 828,
   "h": 384,
-  "hash": "a4dd9fe698f67770"
+  "hash": "0c441c2016891bd6"
  },
  "toaster": {
   "w": 910,
@@ -942,7 +942,7 @@
  "tooltip": {
   "w": 546,
   "h": 269,
-  "hash": "69c768f385a9241b"
+  "hash": "0c441c2016891bd6"
  },
  "tour": {
   "w": 820,
@@ -967,7 +967,7 @@
  "trigger-menu": {
   "w": 820,
   "h": 403,
-  "hash": "69c768f385a9241b"
+  "hash": "0c441c2016891bd6"
  },
  "typewriter": {
   "w": 483,
