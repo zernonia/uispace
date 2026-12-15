@@ -250,7 +250,78 @@ function specComments(src) {
 
 const placeholder = (p) => (p.type.endsWith('[]') ? p.name : p.type === 'string' ? `'…'` : p.type === 'number' ? '1' : p.type === 'boolean' ? 'true' : p.name)
 
-function usage(spec, kind) {
+// Usage that compiles when pasted: a required list prop gets a short sample of the demo's own data
+// (the playground's items.ts, evaluated once), typed with the component's own type.
+let itemsValues
+async function demoItems() {
+  if (itemsValues) return itemsValues
+  const { buildSync } = await import('esbuild')
+  const out = buildSync({ entryPoints: [join(root, 'apps/playground/src/animated/items.ts')], bundle: true, format: 'esm', platform: 'node', write: false, logLevel: 'silent' })
+  itemsValues = await import(`data:text/javascript;base64,${Buffer.from(out.outputFiles[0].text).toString('base64')}`)
+  return itemsValues
+}
+const IDENT = /^[A-Za-z_$][\w$]*$/
+function literal(v, depth = 0) {
+  if (v === null || typeof v === 'number' || typeof v === 'boolean') return String(v)
+  if (typeof v === 'string' && v.length > 160) v = v.slice(0, v.lastIndexOf('\n', 160) > 40 ? v.lastIndexOf('\n', 160) : 160) + (v.includes('\n') ? '\n…' : '…')
+  if (typeof v === 'string') return `'${v.replace(/\\/g, '\\\\').replace(/'/g, "\\'").replace(/\n/g, '\\n')}'`
+  if (typeof v === 'undefined' || typeof v === 'function' || typeof v === 'symbol' || typeof v === 'bigint') return undefined
+  const pad = '  '.repeat(depth + 1), end = '  '.repeat(depth)
+  if (Array.isArray(v)) {
+    const items = v.slice(0, depth ? 8 : 4).map((x) => literal(x, depth + 1))
+    if (items.some((x) => x === undefined)) return undefined
+    const flat = `[${items.join(', ')}]`
+    return flat.length < 72 && !flat.includes('\n') ? flat : `[\n${items.map((x) => pad + x).join(',\n')},\n${end}]`
+  }
+  const entries = []
+  for (const [k, x] of Object.entries(v)) {
+    if (x === undefined) continue
+    const lit = literal(x, depth + 1)
+    if (lit === undefined) return undefined
+    entries.push(`${IDENT.test(k) ? k : literal(k)}: ${lit}`)
+  }
+  const flat = `{ ${entries.join(', ')} }`
+  return flat.length < 72 && !flat.includes('\n') ? flat : `{\n${entries.map((x) => pad + x).join(',\n')},\n${end}}`
+}
+// A demo prop is a template-safe expression over items.ts's exports: `trafficRows`, `sparkSets[0]`, `['7', '8']`.
+function evaluate(expr, items) {
+  if (!expr) return undefined
+  try {
+    const names = Object.keys(items).filter((k) => IDENT.test(k))
+    return Function(...names, `'use strict'; return (${expr})`)(...names.map((k) => items[k]))
+  } catch {
+    return undefined
+  }
+}
+const PLAIN = new Set(['string', 'number', 'boolean'])
+const ATLAS = { worldAtlas: 'countries-110m', worldLand: 'land-110m' }
+/** `{ name, type, element, list, value, imports }` for each required prop a placeholder can't stand
+ *  in for (lists, objects): a demo sample, world-atlas for map shapes, or an empty one. */
+async function samples(spec) {
+  const props = spec.props.filter((p) => !p.optional && (p.type.endsWith('[]') || !(PLAIN.has(p.type) || /^'/.test(p.type))))
+  if (!props.length) return []
+  const items = await demoItems()
+  return props.map((p) => {
+    const list = p.type.endsWith('[]')
+    let expr = spec.demo?.props?.[p.name]
+    if (expr && spec.demo?.state?.[expr]) expr = spec.demo.state[expr]
+    const d = { name: p.name, type: p.type, element: list ? p.type.slice(0, -2) : p.type, list, imports: [] }
+    if (p.type === 'GeoInput') {
+      const file = ATLAS[expr] ?? 'countries-110m'
+      const id = file.startsWith('land') ? 'land' : 'countries'
+      return { ...d, imports: [`// npm i world-atlas`, `import ${id} from 'world-atlas/${file}.json'`], value: `${id} as unknown as GeoInput` }
+    }
+    const raw = evaluate(expr, items)
+    if (list) return { ...d, value: (Array.isArray(raw) && literal(raw)) || '[]' }
+    // An object (a record, a screen, an order): the demo's whole, or its first few keys for a record.
+    const record = p.type.startsWith('Record<')
+    const value = raw && typeof raw === 'object' && !Array.isArray(raw) && literal(record ? Object.fromEntries(Object.entries(raw).slice(0, 4)) : raw)
+    return value ? { ...d, value } : null
+  }).filter(Boolean)
+}
+const withSource = (list, spec, pro) => Object.assign(list, { source: read(join(root, pro ? 'registry/pro/generated/react' : 'registry/generated/react', `${spec.slug}.tsx`)) })
+
+function usage(spec, kind, data = []) {
   const N = spec.name
   const slug = spec.slug
   const required = spec.props.filter((p) => !p.optional)
@@ -258,9 +329,20 @@ function usage(spec, kind) {
   const hasDefault = spec.slots.some((s) => s.name === 'default')
   const inner = kind === 'three' || kind === 'webgl' ? '<h2>Your content</h2>' : hasDefault ? '…' : ''
   const path = `./components/uispace/${slug}`
+  // Types named like identifiers (ChartRow), not string[] or inline object types, come from core.
+  // Each type from the module the generated component takes it from (core/<slug>, core/blocks/<slug>…).
+  const from = new Map()
+  for (const m of (data.source ?? '').matchAll(/import\s*\{([^}]*)\}\s*from\s*'([^']+)'/g)) for (const t of m[1].split(',')) from.set(t.trim().replace(/^type\s+/, ''), m[2])
+  const BUILTIN = new Set(['Record', 'Array', 'Partial', 'Readonly', 'Date', 'Map', 'Set', 'Promise'])
+  const named = [...new Set(data.flatMap((d) => d.type.match(/\b[A-Z]\w*/g) ?? []))].filter((t) => !BUILTIN.has(t))
+  const groups = new Map()
+  for (const t of named) { const mod = from.get(t) ?? `@uispace/core/${slug}`; groups.set(mod, [...(groups.get(mod) ?? []), t]) }
+  const typeImport = [...groups].map(([mod, ts]) => `\nimport type { ${ts.join(', ')} } from '${mod}'`).join('') + data.flatMap((d) => d.imports).map((l) => `\n${l}`).join('')
+  const typeOf = (d) => (!d.list || IDENT.test(d.element) ? d.type : `(${d.element})[]`)
+  const consts = (ind) => data.map((d) => `${ind}const ${d.name}: ${typeOf(d)} = ${d.value.replace(/\n/g, '\n' + ind)}\n`).join('') + (data.length ? '\n' : '')
   const jsx = (solid) => {
     const attrs = [...required.map((p) => `${p.name}={${placeholder(p).replace(/^'(.*)'$/, "'$1'")}}`), ...(ev ? [`on${cap(ev.name)}={(e) => console.log(e)}`] : [])]
-    return `import { ${N} } from '${path}'\n\n<${N}${attrs.length ? ' ' + attrs.join(' ') : ''}${inner ? `>\n  ${inner}\n</${N}>` : ' />'}`
+    return `import { ${N} } from '${path}'${typeImport}\n\n${consts('')}<${N}${attrs.length ? ' ' + attrs.join(' ') : ''}${inner ? `>\n  ${inner}\n</${N}>` : ' />'}`
   }
   const vueAttrs = [...required.map((p) => `:${kebab(p.name)}="${placeholder(p).replace(/'/g, "'")}"`), ...(ev ? [`@${kebab(ev.name)}="(e) => console.log(e)"`] : [])]
   const svelteAttrs = [...required.map((p) => `${p.name}={${placeholder(p)}}`), ...(ev ? [`on${ev.name.toLowerCase()}={(e) => console.log(e)}`] : [])]
@@ -269,10 +351,10 @@ function usage(spec, kind) {
   return {
     react: jsx(false),
     solid: jsx(true),
-    vue: `<script setup lang="ts">\nimport ${N} from '${path}.vue'\n</script>\n\n<template>\n  ${tag(N, vueAttrs).replace(/\n/g, '\n  ')}\n</template>`,
-    svelte: `<script lang="ts">\n  import ${N} from '${path}.svelte'\n</script>\n\n${tag(N, svelteAttrs)}`,
-    angular: `import { ${N} } from '${path}'\n\n@Component({\n  imports: [${N}],\n  template: \`\n    ${tag(`us-${slug}`, ngAttrs).replace(/\n/g, '\n    ')}\n  \`,\n})`,
-    web: `import { define${N} } from '${path}'\n\ndefine${N}()\nconst el = document.createElement('us-${slug}')\n${required.map((p) => `el.${p.name} = ${placeholder(p)}`).join('\n')}${required.length ? '\n' : ''}${ev ? `el.addEventListener('${ev.name.toLowerCase()}', (e) => console.log(e.detail))\n` : ''}document.body.append(el)`,
+    vue: `<script setup lang="ts">\nimport ${N} from '${path}.vue'${typeImport}\n${data.length ? '\n' + consts('').trimEnd() + '\n' : ''}</script>\n\n<template>\n  ${tag(N, vueAttrs).replace(/\n/g, '\n  ')}\n</template>`,
+    svelte: `<script lang="ts">\n  import ${N} from '${path}.svelte'${typeImport.replace(/\n/g, '\n  ')}\n${data.length ? '\n' + consts('  ').trimEnd() + '\n' : ''}</script>\n\n${tag(N, svelteAttrs)}`,
+    angular: `import { ${N} } from '${path}'${typeImport}\n\n@Component({\n  imports: [${N}],\n  template: \`\n    ${tag(`us-${slug}`, ngAttrs).replace(/\n/g, '\n    ')}\n  \`,\n})${data.length ? `\nexport class Example {\n${data.map((d) => `  ${d.name}: ${typeOf(d)} = ${d.value.replace(/\n/g, '\n  ')}`).join('\n')}\n}` : ''}`,
+    web: `import { define${N} } from '${path}'${typeImport}\n\n${consts('')}define${N}()\nconst el = document.createElement('us-${slug}')\n${required.map((p) => `el.${p.name} = ${placeholder(p)}`).join('\n')}${required.length ? '\n' : ''}${ev ? `el.addEventListener('${ev.name.toLowerCase()}', (e) => console.log(e.detail))\n` : ''}document.body.append(el)`,
   }
 }
 
@@ -416,7 +498,7 @@ export async function buildDocs(catalog) {
       tree.forEach(collect)
       parts.delete('button')
       anatomy = { tree, code: { html: anatomyCode(tree) } }
-      usageCode = usage(spec, e.kind)
+      usageCode = usage(spec, e.kind, withSource(await samples(spec), spec, e.pro))
       dataAttrs = dataAttributes(spec.template, controllerSrc)
       cssVars = cssVariables(parts, spec.template, controllerSrc).map((v) => ({ ...v, desc: doc.vars?.[v.name] ?? '' }))
     } else {
