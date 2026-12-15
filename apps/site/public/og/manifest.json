@@ -442,5 +442,6 @@
  "compare-shadcn-vue": "d5abd1e28e329adf",
  "compare-shadcn-svelte": "2151b9d463de0107",
  "compare-spartan-ui": "6e9131cab442d8b3",
- "compare-solid-ui": "a4f2d33116b99046"
+ "compare-solid-ui": "a4f2d33116b99046",
+ "page-compatibility": "e8cc1572b3466b3e"
 }
