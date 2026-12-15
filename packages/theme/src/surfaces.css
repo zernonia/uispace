@@ -163,6 +163,30 @@
   }
 
   /* Toasts: raised cards; UI SDK owns their stacking and swipe. */
+  /* A toast holds one icon per type (data-show="success", …); only its own type's shows. */
+  [data-slot="toast"] > [data-show] {
+    display: none;
+    flex: none;
+  }
+
+  [data-slot="toast"]:is([data-type="success"]) > [data-show="success"],
+  [data-slot="toast"]:is([data-type="info"]) > [data-show="info"],
+  [data-slot="toast"]:is([data-type="warning"]) > [data-show="warning"],
+  [data-slot="toast"]:is([data-type="error"]) > [data-show="error"],
+  [data-slot="toast"]:is([data-type="loading"]) > [data-show="loading"] {
+    display: block;
+  }
+
+  [data-slot="toast"][data-type="success"] > [data-show] { color: var(--us-ink-ok); }
+  [data-slot="toast"][data-type="warning"] > [data-show] { color: var(--us-ink-warn); }
+  [data-slot="toast"][data-type="error"] > [data-show] { color: var(--us-ink-danger); }
+  [data-slot="toast"][data-type="info"] > [data-show] { color: var(--us-primary-ink); }
+  [data-slot="toast"][data-type="loading"] > [data-show="loading"] { animation: us-toast-spin 0.9s linear infinite; }
+
+  @keyframes us-toast-spin {
+    to { rotate: 1turn; }
+  }
+
   [data-slot="toast"] {
     border-radius: calc(var(--ui-radius) + 4px);
     background: var(--us-raised);

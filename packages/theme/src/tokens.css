@@ -11,7 +11,8 @@
     --ui-muted: light-dark(oklch(0.962 0.006 85), oklch(0.245 0.01 275));
     --ui-muted-foreground: light-dark(oklch(0.48 0.012 60), oklch(0.74 0.01 275));
     --ui-border: light-dark(oklch(0.915 0.008 80), oklch(0.3 0.012 275));
-    --ui-input: light-dark(oklch(0.66 0.012 70), oklch(0.56 0.014 275));
+    /* Control edges (checkbox, radio, input) reach 3:1 against the page in both schemes. */
+    --ui-input: light-dark(oklch(0.62 0.012 70), oklch(0.56 0.014 275));
     --us-track: light-dark(oklch(0.86 0.008 80), oklch(0.36 0.012 275));
 
     /* Chart series: distinct hues, each at least 3:1 against the background in both schemes. */

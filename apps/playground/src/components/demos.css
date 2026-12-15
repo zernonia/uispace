@@ -16,6 +16,11 @@
 .frame[data-primitive] [data-slot=list]>li:not([data-slot=row])>button:only-child{display:flex;justify-content:space-between;gap:12px;width:100%;height:auto;padding:8px 10px;border:0;background:none;box-shadow:none;text-align:start}
 .frame[data-primitive] [data-slot=list]>li:not([data-slot=row])>button:only-child:hover{background:var(--ui-muted)}
 .frame [data-slot=stack]:has(>[data-slot=list]){align-items:stretch;width:18rem}
+/* A list inside a drawer or dialog takes the panel's width. */
+:is([data-slot=drawer-popup],[data-slot=drawer-content],[data-slot=dialog-popup],[data-slot=dialog-content]) [data-slot=list]{width:auto}
+/* Names too long for their row: cut with an ellipsis, so the tooltip that shows the full name has a reason to open. */
+.frame li [data-slot=tooltip-trigger]{max-width:14rem;min-width:0}
+.frame li [data-slot=tooltip-trigger]>span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis;min-width:0}
 /* A definition list: the term on one side, its value on the other. */
 .frame dl{display:flex;align-items:baseline;justify-content:space-between;gap:24px;min-width:16rem;margin:0;font-size:13px}
 .frame dt{color:var(--ui-muted-foreground)}
@@ -24,7 +29,7 @@
 .frame [data-slot=caps-lock]{display:none;margin:0;color:var(--us-ink-warn);font-size:12px}
 .frame [data-slot=field]:has([data-capslock]) [data-slot=caps-lock]{display:block}
 /* A plain textarea or input an example hands to another primitive (the mention editor). */
-.frame textarea[data-slot=field-control]{min-height:5rem;width:16rem;padding:8px 10px;border:1px solid var(--ui-input);border-radius:var(--ui-radius);background:var(--ui-background);color:var(--ui-foreground);font:inherit;font-size:var(--ui-font-size);resize:vertical}
+.frame :is(textarea[data-slot=field-control],[data-slot=field]>textarea:not([data-slot])){min-height:5rem;width:16rem;padding:8px 10px;border:1px solid var(--ui-input);border-radius:var(--ui-radius);background:var(--ui-background);color:var(--ui-foreground);font:inherit;font-size:var(--ui-font-size);resize:vertical}
 .frame input[data-slot=trigger-menu-input]{height:calc(var(--ui-spacing)*8);min-height:0}
 /* The avatar cropper: a round frame the size of a profile picture, not the whole stage. */
 .frame [data-slot=image-cropper][data-shape=circle]{width:14rem;max-width:100%;margin-inline:auto}
