@@ -20,8 +20,7 @@ import { setupAnatomy } from './anatomy'
 
 applyUserTheme()
 import { promptFor } from '../prompt'
-import type { Mounter } from '../../playground/src/components/mount'
-import { FRAMEWORKS, EXT, mountLib, type Framework } from './fw'
+import { FRAMEWORKS, EXT, loaderFor, mounterFor, type Framework } from './fw'
 import { parse, page, sidebar, meta, card, type Route } from './render'
 import { FRAMEWORK_LABELS, type Doc } from './catalog'
 import { icon } from './icons'
@@ -121,11 +120,7 @@ document.addEventListener('click', (e) => {
 
 // ---------------------------------------------------------------- mounting previews
 
-const mounters = new Map<Framework, Promise<Mounter>>()
-const getMounter = (f: Framework) => {
-  if (!mounters.has(f)) mounters.set(f, mountLib().then((m) => m.mounter(f)))
-  return mounters.get(f)!
-}
+const getMounter = mounterFor
 // Live mounts, kept apart so the stage can change framework without touching the cards.
 const cards: (() => void)[] = []
 
@@ -146,7 +141,7 @@ let observer: IntersectionObserver | undefined
 let onStageFw: ((f: Framework) => void) | undefined
 
 async function mountInto(el: HTMLElement, slug: string, f: Framework, bucket: (() => void)[]) {
-  const load = (await mountLib()).loader(f, slug)
+  const load = await loaderFor(f, slug)
   el.replaceChildren()
   const frame = document.createElement('div')
   frame.className = 'frame'

@@ -1,6 +1,6 @@
 // Live mounts for the Customize panel: the component itself (not its demo), rendered with
 // props that change in place as the panel's controls move. One small adapter per framework.
-import type { Framework } from '../../playground/src/components/mount'
+import type { Framework } from './fw'
 
 export interface Live {
   update(props: Record<string, unknown>): void

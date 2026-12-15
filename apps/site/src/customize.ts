@@ -2,7 +2,7 @@
 // slots (lists and objects get row editors), the preview re-rendered live as they change, a log
 // of the events it fires, and code that always matches what you see. The theme is site-wide:
 // see theme-panel.ts.
-import type { Framework } from '../../playground/src/components/mount'
+import type { Framework } from './fw'
 import { knobs } from '../../playground/src/animated/knobs'
 import type { Live } from './live'
 import { icon } from './icons'

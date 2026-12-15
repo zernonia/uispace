@@ -4,11 +4,9 @@
 import registry from '../animated/index.json'
 import names from './names.json'
 
-/** Mounts an example into `el`; returns a function that unmounts it. */
-export type Mounter = (el: HTMLElement, mod: Record<string, any>) => () => void
+import { EXT, type Framework } from './mounter'
 
-export const FRAMEWORKS = ['react', 'vue', 'svelte', 'solid', 'angular', 'web'] as const
-export type Framework = (typeof FRAMEWORKS)[number]
+export { EXT, FRAMEWORKS, mounter, type Framework, type Mounter } from './mounter'
 
 // uispace's own components (demos written by scripts/generate-demos.mjs); Pro ones are marked.
 export const PRO: string[] = registry.pro
@@ -31,64 +29,6 @@ export const modules: Record<Framework, Record<string, () => Promise<any>>> = {
   angular: import.meta.glob(['./angular/*.ts', '!./angular/log.ts']),
   web: import.meta.glob(['./web/*.ts', '!./web/log.ts']),
 }
-
-// Each example exports one component (usually `Example`); a few export helpers alongside it.
-const pick = (mod: Record<string, any>) =>
-  mod.default ?? mod.Example ?? mod.mount ?? Object.values(mod).find((v) => typeof v === 'function')
-
-export async function mounter(fw: Framework): Promise<Mounter> {
-  switch (fw) {
-    case 'react': {
-      const [{ createElement }, { flushSync }, { createRoot }] = await Promise.all([import('react'), import('react-dom'), import('react-dom/client')])
-      // flushSync: the card is rendered by the time the gallery reports ready.
-      return (el, mod) => {
-        const root = createRoot(el)
-        flushSync(() => root.render(createElement(pick(mod))))
-        return () => root.unmount()
-      }
-    }
-    case 'vue': {
-      const { createApp } = await import('vue')
-      return (el, mod) => {
-        const app = createApp(pick(mod))
-        app.mount(el)
-        return () => app.unmount()
-      }
-    }
-    case 'svelte': {
-      const { mount, unmount } = await import('svelte')
-      return (el, mod) => {
-        const app = mount(pick(mod), { target: el })
-        return () => void unmount(app)
-      }
-    }
-    case 'solid': {
-      const { render, createComponent } = await import('@solidjs/web')
-      return (el, mod) => render(() => createComponent(pick(mod), {}), el)
-    }
-    case 'angular': {
-      await import('@angular/compiler')
-      const [{ createComponent }, { createApplication }] = await Promise.all([import('@angular/core'), import('@angular/platform-browser')])
-      const app = await createApplication()
-      return (el, mod) => {
-        const ref = createComponent(pick(mod), { environmentInjector: app.injector, hostElement: el })
-        app.attachView(ref.hostView)
-        ref.changeDetectorRef.detectChanges()
-        return () => ref.destroy()
-      }
-    }
-    case 'web':
-      return (el, mod) => {
-        const done = pick(mod)(el)
-        return () => {
-          if (typeof done === 'function') done()
-          el.replaceChildren()
-        }
-      }
-  }
-}
-
-export const EXT: Record<Framework, string> = { react: 'tsx', vue: 'vue', svelte: 'svelte', solid: 'tsx', angular: 'ts', web: 'ts' }
 
 /** The loader for one example (a uispace component's demo, or a UI SDK primitive's example). */
 export function loader(fw: Framework, name: string) {
