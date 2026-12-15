@@ -85,6 +85,8 @@
 .frame [data-slot=scroll-area] [data-slot=swatch]{width:6.5rem;height:6.5rem;border-radius:10px;box-shadow:var(--us-inset)}
 /* Releases: a table wider and taller than the area, its header row pinned. */
 .frame [data-slot=scroll-area]:has(table){width:26rem;height:15rem}
+/* The table runs edge to edge: its pinned header and first column sit on the area's own edges. */
+.frame [data-slot=scroll-area]:has(table) [data-slot=scroll-area-content]{padding:0}
 .frame [data-slot=scroll-area] table{border-collapse:separate;border-spacing:0;width:max-content;min-width:100%;font-variant-numeric:tabular-nums}
 .frame [data-slot=scroll-area] :is(th,td){padding:10px 18px;border-bottom:1px solid var(--ui-border);text-align:start;white-space:nowrap}
 .frame [data-slot=scroll-area] thead th{position:sticky;top:0;z-index:1;background:var(--ui-muted);color:var(--ui-muted-foreground);font-size:12px;font-weight:500}
