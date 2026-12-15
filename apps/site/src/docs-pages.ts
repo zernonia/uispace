@@ -8,6 +8,7 @@ import { PRO } from '../flags.mjs'
 import { PAGE_FAQ } from './seo'
 import changelogData from '../data/changelog.json'
 import springs from '../data/springs.json'
+import compatData from '../data/compat.json'
 
 const SITE = 'https://uispace.dev'
 const REPO = 'https://github.com/zernonia/uispace'
@@ -235,6 +236,33 @@ const longDate = (d: string) => {
   return `${day} ${MONTHS[m - 1]} ${y}`
 }
 
+// Releases, newest first: what to know when upgrading. CHANGELOG.md at the repo root says the same.
+type Release = { version: string; date: string; summary: string; upgrade: [string, string][]; highlights: string[] }
+export const RELEASES: Release[] = [
+  {
+    version: '0.2.0',
+    date: '2026-12-16',
+    summary: 'Installs that work in every framework’s own project, components agents can operate, and generated code that passes strict checks.',
+    upgrade: [
+      ['Load the theme from your stylesheet', 'Put `@import "@uispace/theme";` at the top of your global CSS file, where Tailwind’s import is, instead of importing it from JavaScript.'],
+      ['MapLibre 5 for the tile maps', 'The tile, route, cluster, GeoJSON and heatmap maps need `maplibre-gl@5`; version 6 is not supported yet. The registry now pins it.'],
+      ['Templates added by hand move', 'A template copied from the registry JSON lands in `components/uispace/templates/<slug>/`, with its blocks beside it. Re-add it, then delete the old files.'],
+      ['Vue templates: one content file', 'The content file is now `<slug>-content.ts`, next to the blocks it fills. Re-add the template with shadcn-vue to get the new layout.'],
+      ['Charts and maps are applications', 'A focusable plot has `role="application"` with `aria-roledescription="chart"` (or `map`) instead of `role="img"`. Tests that query `getByRole("img")` for a chart should look for `application`.'],
+    ],
+    highlights: [
+      'Registry items list the uispace components they import, so the shadcn CLIs install them too (87 items used to miss one).',
+      'SvelteKit and Nuxt server rendering: the maps no longer crash on the server.',
+      'Installs with npm, pnpm, yarn and bun: items list `@ui-sdk/core`, a peer dependency that yarn 1 does not install by itself.',
+      'Generated code compiles under strict TypeScript, svelte-check and Angular with no unused imports and no warnings.',
+      'An agent bridge for every framework (`@uispace/<framework>/agent`) with WebMCP tools.',
+      'Arrow keys over a chart or map read the tooltip out to screen readers.',
+      'Usage snippets on every page bring sample data, so they compile when pasted.',
+      'A Compatibility page, written by `pnpm test:install`.',
+    ],
+  },
+]
+
 export function changelog(catalog: Entry[]) {
   const bySlug = new Map(catalog.map((c) => [c.slug, c]))
   const days = (changelogData as Day[]).map((d) => ({
@@ -245,6 +273,15 @@ export function changelog(catalog: Entry[]) {
   const LABEL = { new: 'New', improved: 'Improved', fixed: 'Fixed' }
   return `<div class="page doc dp dp-log">
     ${head('Changelog', 'What changed, day by day, written from the project’s history. Every new component is shown on the day it arrived.')}
+    <div class="dp-releases">${RELEASES.map((r) => `<section class="dp-release" id="v${r.version}">
+      <div class="dp-release-head"><h2><a href="#v${r.version}">uispace ${r.version}</a></h2><small>${longDate(r.date)}</small></div>
+      <p class="dp-p">${mark(r.summary)}</p>
+      <h3>${icon('utils')}Upgrading</h3>
+      <ol class="dp-upgrade">${r.upgrade.map(([t, d]) => `<li><b>${mark(t)}</b><span>${mark(d)}</span></li>`).join('')}</ol>
+      <h3>${icon('sparkles')}Highlights</h3>
+      <ul class="notes">${r.highlights.map((h) => `<li>${mark(h)}</li>`).join('')}</ul>
+      <p class="dp-p"><a href="/compatibility/">Where this release was installed and tested</a></p>
+    </section>`).join('')}</div>
     <ol class="dp-days">${days.map((d) => {
       const counts = (['new', 'improved', 'fixed'] as const).map((k) => [k, d.notes.filter((n) => n.kind === k).length] as const).filter(([, n]) => n)
       const shown = d.added.slice(0, 8)
@@ -257,3 +294,61 @@ export function changelog(catalog: Entry[]) {
   </div>`
 }
 
+
+// ---------------------------------------------------------------- Compatibility
+
+// Written by `pnpm test:install` (scripts/test-install.mjs): one report per package manager.
+type CompatProject = { id: string; framework: string; state: 'new' | 'existing'; stack: string; via: string; ok: boolean; versions: Record<string, string>; workarounds?: string[]; render?: { mounted: number; of: number; blocks: number } }
+type CompatReport = { checked: string; uispace: string; packages: string; registry: string; packageManager: string; items: string[]; projects: CompatProject[] }
+const PMS = ['npm', 'pnpm', 'yarn', 'bun'] as const
+
+export function compatibility() {
+  const reports = compatData as unknown as Partial<Record<(typeof PMS)[number], CompatReport>>
+  const pms = PMS.filter((m) => reports[m])
+  const lead = reports.npm ?? reports[pms[0]]
+  if (!lead) return `<div class="page doc dp">${head('Compatibility', 'No install check has been recorded yet: run <code>pnpm test:install</code>.')}</div>`
+  const fw = (id: string) => FW.find(([x]) => x === id) ?? [id, id, 'currentColor']
+  const name = (p: CompatProject) => `${fw(p.framework)[1]}${p.stack && p.framework !== 'web' ? ` + ${p.stack}` : p.framework === 'web' ? ` (${p.stack})` : ''}`
+  const via = (p: CompatProject) => (p.via === 'by hand' || p.via === 'hand' ? 'by hand, from the registry JSON' : `the ${p.via} CLI`)
+  const cell = (r: CompatReport | undefined, id: string) => {
+    const p = r?.projects.find((x) => x.id === id)
+    if (!p) return `<span class="cm-cell" data-state="none">Not run</span>`
+    return `<span class="cm-cell" data-state="${p.ok ? 'pass' : 'fail'}">${icon(p.ok ? 'check' : 'close')}${p.ok ? 'Pass' : 'Fail'}</span>`
+  }
+  const passed = pms.reduce((n, m) => n + reports[m]!.projects.filter((p) => p.ok).length, 0)
+  const runs = pms.reduce((n, m) => n + reports[m]!.projects.length, 0)
+  const list = (xs: readonly string[]) => (xs.length < 2 ? xs.join('') : `${xs.slice(0, -1).join(', ')} and ${xs.at(-1)}`)
+  const steps: [IconName, string, string][] = [
+    ['terminal', 'Create', 'A fresh app, or an existing one that already has shadcn components'],
+    ['registry', 'Add the registry', 'The @uispace namespace in components.json'],
+    ['install', `Add ${lead.items.length} items`, 'Components, a map, a data table and a whole template'],
+    ['braces', 'Type-check and build', 'Strict TypeScript and the framework’s production build'],
+    ['eye', 'Render in Chrome', 'Every item mounts, the theme loads, no console errors'],
+  ]
+  const workarounds = lead.projects.filter((p) => p.workarounds?.length)
+  return `<div class="page doc dp">
+    ${head('Compatibility', `Every release is installed into ${lead.projects.length} real projects, new and existing, through each framework’s shadcn CLI or by hand, then built and rendered in a browser. This page is that run’s report.`)}
+    <figure class="doc-figure cm-run" aria-label="What each project goes through">
+      <ol class="cm-steps">${steps.map(([i, t, d]) => `<li><span class="cm-step-icon">${icon(i)}</span><b>${t}</b><small>${d}</small></li>`).join('')}</ol>
+      <figcaption>uispace ${esc(lead.uispace)}, checked ${longDate(lead.checked)}: <b>${passed} of ${runs}</b> runs pass, ${lead.projects.length} projects with ${list(pms)}.</figcaption>
+    </figure>
+    <h2 class="doc-h2">${icon('check')}Results</h2>
+    <div class="cm-table-wrap" tabindex="0" role="region" aria-label="Results by project and package manager"><table class="cm-table">
+      <thead><tr><th scope="col">Project</th>${pms.map((m) => `<th scope="col">${m}</th>`).join('')}</tr></thead>
+      <tbody>${lead.projects.map((p) => `<tr><th scope="row"><span class="cm-project"><span class="fw-logo" data-lit style="--fw:${fw(p.framework)[2]}">${fwMark(p.framework)}</span><span><b>${esc(name(p))}</b><small>${p.state === 'existing' ? 'Existing project' : 'New project'}, ${esc(via(p))}</small></span></span></th>${pms.map((m) => `<td>${cell(reports[m], p.id)}</td>`).join('')}</tr>`).join('')}</tbody>
+    </table></div>
+    <p class="dp-p">The items: ${lead.items.map((i) => `<a href="/c/${i}/"><code>${i}</code></a>`).join(', ')}. Together they cover a plain component, a chart, a map that loads MapLibre, a data table, a gesture deck and a template that brings its own blocks.</p>
+    <h2 class="doc-h2">${icon('layers')}Versions tested</h2>
+    <div class="cm-table-wrap" tabindex="0" role="region" aria-label="Versions in each project"><table class="cm-table cm-versions">
+      <thead><tr><th scope="col">Project</th><th scope="col">Versions</th></tr></thead>
+      <tbody>${lead.projects.map((p) => `<tr><th scope="row">${esc(name(p))}</th><td><span class="cm-chips">${Object.entries(p.versions).map(([k, v]) => `<span class="cm-chip">${esc(k)} <b>${esc(v)}</b></span>`).join('')}</span></td></tr>`).join('')}</tbody>
+    </table></div>
+    ${workarounds.length ? `<h2 class="doc-h2">${icon('utils')}Known workarounds</h2>
+    <p class="dp-p">Where a framework’s own tools disagree with each other, the check does what you would and notes it here. The fixes are on <a href="/installation/#troubleshooting">Installation, Troubleshooting</a>.</p>
+    <ul class="notes">${workarounds.flatMap((p) => p.workarounds!.map((w) => `<li><b>${esc(name(p))}:</b> ${mark(w)}</li>`)).join('')}</ul>` : ''}
+    <h2 class="doc-h2">${icon('terminal')}Run it yourself</h2>
+    <p class="dp-p">The check lives in the repository as <code>scripts/test-install.mjs</code>. It writes the data this page is drawn from.</p>
+    ${snippet('pnpm test:install                 # the published packages and registry\npnpm test:install --local         # this checkout, packed and served locally\npnpm test:install --pm pnpm       # with pnpm, yarn or bun instead of npm\npnpm test:install --only svelte-kit', 'Terminal', true)}
+    ${next([['Installation', '/installation/', 'install', 'Add uispace to your project'], ['CLI', '/cli/', 'terminal', 'What the shadcn CLIs install']])}
+  </div>`
+}

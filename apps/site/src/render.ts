@@ -4,7 +4,7 @@ import { KINDS, FRAMEWORK_LABELS, kindOf, type Entry, type Kind, type Doc, type 
 import { FW_PAGES, RIVALS, frameworkPage, comparePage, compareIndex, fwMeta, compareMeta, type FwPage } from './docs-landing'
 import { icon, fwMark, FW_DEFS, type IconName } from './icons'
 import { PRO } from '../flags.mjs'
-import { introduction, themes, skill, accessibility, changelog, faqList } from './docs-pages'
+import { introduction, themes, skill, accessibility, changelog, compatibility, faqList } from './docs-pages'
 import { philosophy } from './docs-philosophy'
 import { agents } from './docs-agents'
 import { styling, animation, composition, customization, typescript, datesAndTimes, serverRendering } from './docs-handbook'
@@ -39,6 +39,7 @@ export type Route =
   | { page: 'skill' }
   | { page: 'agents' }
   | { page: 'accessibility' }
+  | { page: 'compatibility' }
   | { page: 'changelog' }
   | { page: 'cli' }
   | { page: 'dark-mode' }
@@ -79,7 +80,7 @@ export function parse(path: string, search = ''): Route {
 }
 
 /** The Docs pages with no data of their own in the route, by their path segment. */
-export const DOC_PAGES = ['introduction', 'philosophy', 'styling', 'animation', 'composition', 'customization', 'typescript', 'dates-and-times', 'server-rendering', 'themes', 'skill', 'agents', 'accessibility', 'changelog', 'cli', 'dark-mode', 'utilities', 'forms', 'registry', 'llms-txt'] as const
+export const DOC_PAGES = ['introduction', 'philosophy', 'styling', 'animation', 'composition', 'customization', 'typescript', 'dates-and-times', 'server-rendering', 'themes', 'skill', 'agents', 'accessibility', 'changelog', 'compatibility', 'cli', 'dark-mode', 'utilities', 'forms', 'registry', 'llms-txt'] as const
 
 export const href = {
   browse: (kind?: Kind) => (kind ? `/browse/${kind}/` : '/'),
@@ -143,6 +144,8 @@ export function meta(catalog: Entry[], route: Route) {
       return { title: 'Agents | uispace', description: 'Make an interface built with uispace operable by AI agents: one bridge for UI SDK primitives and uispace components, three tools, confirm, secret and hidden marks, and WebMCP.' }
     case 'skill':
       return { title: 'Agent skill | uispace', description: 'A SKILL.md that teaches Claude Code and other agents to find, add and restyle uispace components in your framework.' }
+    case 'compatibility':
+      return { title: 'Compatibility | uispace', description: 'Every release installed into new and existing React, Next.js, Vue, Nuxt, SvelteKit, Solid, Angular and Web Components projects with the shadcn CLIs, then built and rendered: the results, versions and workarounds.' }
     case 'accessibility':
       return { title: 'Accessibility | uispace', description: 'Keyboard maps, visible focus, ARIA roles, reduced motion and contrast in both schemes, for every uispace component.' }
     case 'cli':
@@ -246,6 +249,7 @@ export function sidebar(catalog: Entry[], route: Route) {
         ${doc('CLI', '/cli/', route.page === 'cli', 'terminal')}
         ${doc('Using with AI', '/ai/', route.page === 'ai', 'sparkles')}
         ${doc('Changelog', '/changelog/', route.page === 'changelog', 'history')}
+        ${doc('Compatibility', '/compatibility/', route.page === 'compatibility', 'flask')}
         ${doc('shadcn/ui for all', '/compare/', route.page === 'compare', 'compass')}
         ${PRO ? doc('Pricing', '/pricing/', route.page === 'pricing', 'pricing') : ''}
       </div>
@@ -830,6 +834,7 @@ function pageBody(catalog: Entry[], route: Route, doc?: Doc) {
     case 'skill': return skill(skillData.text)
     case 'agents': return agents()
     case 'accessibility': return accessibility(catalog)
+    case 'compatibility': return compatibility()
     case 'changelog': return changelog(catalog)
     case 'cli': return cli()
     case 'dark-mode': return darkMode()
