@@ -2,7 +2,50 @@
 /* Block parts take the frame's width; inline ones (buttons, labels) sit centred in it. */
 .frame{width:min(100%,26rem);text-align:center}
 .frame>*{text-align:start;max-width:100%}
-.frame [data-slot=scroll-area]{height:14rem}
+/* Scroll area examples. The docs examples ship bare markup, so the content is dressed here: every
+   area is a small card with real things in it (release notes, a tag list, a palette, a table, an
+   inbox), sized so there is always something left to scroll. */
+.frame [data-slot=scroll-area]{width:21rem;height:16rem;margin-inline:auto;border:1px solid var(--ui-border);border-radius:14px;background:var(--us-raised);box-shadow:var(--us-shadow-sm);overflow:hidden;font-size:13px}
+.frame [data-slot=scroll-area] :is([data-slot=top-fade],[data-slot=bottom-fade]){display:none}
+.frame [data-slot=scroll-area] :is(ul,h3,p,table){margin:0}
+.frame [data-slot=scroll-area] ul{padding:6px;list-style:none}
+.frame [data-slot=scroll-area] li{padding:8px 10px;border-radius:8px;color:var(--ui-foreground);transition:background-color 140ms ease}
+.frame [data-slot=scroll-area] li:hover{background:var(--ui-muted)}
+.frame [data-slot=scroll-area] [data-slot=hint]{color:var(--ui-muted-foreground);font-size:12px;font-weight:400}
+/* Tags: a heading that stays put while the list runs under it. */
+.frame [data-slot=scroll-area] [data-slot=scroll-area-content]>h3{position:sticky;top:0;z-index:1;padding:12px 16px 10px;border-bottom:1px solid var(--ui-border);background:var(--us-raised);font-size:13px;font-weight:600}
+/* Release notes. */
+.frame [data-slot=scroll-area] article{padding:14px 16px}
+.frame [data-slot=scroll-area] article+article{border-top:1px solid var(--ui-border)}
+.frame [data-slot=scroll-area] article h3{display:flex;align-items:baseline;justify-content:space-between;gap:12px;font-size:14px;font-weight:600}
+.frame [data-slot=scroll-area] article p{margin-top:6px;color:var(--ui-muted-foreground);line-height:1.55}
+/* Inbox: who it is from over the subject. */
+.frame [data-slot=scroll-area] li:has(>[data-slot=hint]){display:grid;gap:2px;font-weight:500}
+.frame [data-slot=scroll-area] li>[data-slot=hint]{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+/* Palette: a row of swatches wider than the area, so it scrolls sideways. */
+.frame [data-slot=scroll-area]:has([data-slot=swatch]){width:24rem;height:auto}
+.frame [data-slot=scroll-area] ul:has([data-slot=swatch]){display:flex;gap:12px;width:max-content;padding:14px 14px 22px}
+.frame [data-slot=scroll-area] li:has(>[data-slot=swatch]){display:grid;gap:8px;flex:none;padding:0;border-radius:0;color:var(--ui-muted-foreground);font-size:12px;font-weight:500}
+.frame [data-slot=scroll-area] li:has(>[data-slot=swatch]):hover{background:none}
+.frame [data-slot=scroll-area] [data-slot=swatch]{width:6.5rem;height:6.5rem;border-radius:10px;box-shadow:var(--us-inset)}
+/* Releases: a table wider and taller than the area, its header row pinned. */
+.frame [data-slot=scroll-area]:has(table){width:26rem;height:15rem}
+.frame [data-slot=scroll-area] table{border-collapse:separate;border-spacing:0;width:max-content;min-width:100%;font-variant-numeric:tabular-nums}
+.frame [data-slot=scroll-area] :is(th,td){padding:10px 18px;border-bottom:1px solid var(--ui-border);text-align:start;white-space:nowrap}
+.frame [data-slot=scroll-area] thead th{position:sticky;top:0;z-index:1;background:var(--ui-muted);color:var(--ui-muted-foreground);font-size:12px;font-weight:500}
+.frame [data-slot=scroll-area] tbody th{font-family:var(--us-font-mono,ui-monospace,monospace);font-size:12px;font-weight:500}
+.frame [data-slot=scroll-area] td{color:var(--ui-muted-foreground)}
+.frame [data-slot=scroll-area] tr>th:first-child{position:sticky;left:0;z-index:1;background:var(--us-raised);border-inline-end:1px solid var(--ui-border)}
+.frame [data-slot=scroll-area] thead th:first-child{z-index:2;background:var(--ui-muted)}
+.frame [data-slot=scroll-area] tbody tr:last-child :is(th,td){border-bottom:0}
+/* Several areas side by side (the scrollbar types, the hide delays), each under its label. */
+.frame:has([data-slot=grid] [data-slot=scroll-area]){width:min(100%,46rem)}
+.frame [data-slot=grid]:has([data-slot=scroll-area]){display:flex;justify-content:center;gap:14px;width:100%}
+.frame [data-slot=grid] [data-slot=stack]:has(>[data-slot=scroll-area]){flex:1 1 0;min-width:0;max-width:11rem;display:grid;gap:8px;align-content:start;justify-items:stretch}
+.frame [data-slot=grid] [data-slot=stack]>[data-slot=scroll-area]{width:auto;height:13rem}
+.frame [data-slot=grid] [data-slot=scroll-area] ul{padding:4px}
+.frame [data-slot=grid] [data-slot=scroll-area] li{padding-inline:8px;white-space:nowrap}
+.frame [data-slot=grid] [data-slot=stack]:has(>[data-slot=scroll-area])>:is(code,[data-slot=hint]){color:var(--ui-muted-foreground);font-size:12px}
 .frame [data-slot=carousel-item]:not(:has(> button)){flex-basis:100%}
 /* A strip of thumbnails under a carousel: small buttons side by side, the current one tinted. */
 .frame [data-slot=carousel-item]:has(> button){flex:none;padding-inline-end:6px}
