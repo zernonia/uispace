@@ -4,7 +4,7 @@
 import type { Feature, Geometry } from 'geojson'
 import { store } from '../store'
 import { formatter } from './chart-scale'
-import { whenVisible } from './chart-kit'
+import { whenVisible, speakTips } from './chart-kit'
 import { features, featureId, featureName, notAntarctica, fitWorld, type GeoInput, type MapProjection } from './map-kit'
 
 export type { GeoInput, MapProjection } from './map-kit'
@@ -134,11 +134,13 @@ export function createChoroplethMap(options: Options) {
       plot.addEventListener('pointerleave', leave)
       plot.addEventListener('click', click)
       plot.addEventListener('keydown', key)
+      const quiet = speakTips(plot)
       stops.push(() => {
         plot.removeEventListener('pointermove', move)
         plot.removeEventListener('pointerleave', leave)
         plot.removeEventListener('click', click)
         plot.removeEventListener('keydown', key)
+        quiet()
       })
       stops.push(whenVisible(el, () => requestAnimationFrame(() => {
         shown = true

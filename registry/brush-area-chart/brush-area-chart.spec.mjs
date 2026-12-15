@@ -26,7 +26,7 @@ export default defineComponent({
   mount: 'root',
   template: el('figure', { 'data-slot': 'brush-area-chart', ref: 'root', ':data-dragging': "state.dragging || undefined" }, [
     legend('brush-area-chart'),
-    el('div', { 'data-slot': 'brush-area-chart-plot', tabindex: '0', role: 'img', ':aria-label': 'state.summary' }, [
+    el('div', { 'data-slot': 'brush-area-chart-plot', tabindex: '0', role: 'application', 'aria-roledescription': 'chart', ':aria-label': 'state.summary' }, [
       each('tick', 'state.ticks', 'tick.id', el('span', { 'data-slot': 'brush-area-chart-tick', '--y': "tick.y + '%'", 'aria-hidden': 'true' }, [text('tick.label')])),
       el('svg', { 'data-slot': 'brush-area-chart-svg', viewBox: '0 0 100 100', preserveAspectRatio: 'none', 'aria-hidden': 'true' }, [
         el('defs', {}, [

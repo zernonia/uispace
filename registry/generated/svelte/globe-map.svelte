@@ -53,7 +53,8 @@
 </script>
 
 <figure data-slot="globe-map" bind:this={root} data-dragging={view.dragging ? '' : undefined}>
-  <div data-slot="globe-map-plot" tabindex="0" role="img" aria-label={view.summary}>
+  <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
+  <div data-slot="globe-map-plot" tabindex="0" role="application" aria-roledescription="map" aria-label={view.summary}>
     <canvas data-slot="globe-map-canvas" aria-hidden="true"></canvas>
     {#if view.tip}
       <div data-slot="globe-map-tip" aria-hidden="true" data-below={view.tip?.below ? '' : undefined} style:--x={view.tip?.x ?? '0%'} style:--y={view.tip?.y ?? '0%'}>

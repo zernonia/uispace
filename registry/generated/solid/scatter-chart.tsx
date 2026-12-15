@@ -53,7 +53,7 @@ export function ScatterChart(props: ScatterChartProps) {
         <Show when={state().yLabel}>
           <span data-slot="scatter-chart-y-label" aria-hidden="true">{state().yLabel}</span>
         </Show>
-        <div data-slot="scatter-chart-plot" tabindex="0" role="img" aria-label={state().summary}>
+        <div data-slot="scatter-chart-plot" tabindex="0" role="application" aria-roledescription="chart" aria-label={state().summary}>
           <For each={state().yTicks} keyed={(t: any) => t.id}>
             {(t$: () => any) => (
               <span data-slot="scatter-chart-y-tick" aria-hidden="true" style={{ '--at': t$().at + '%' }}>{t$().label}</span>

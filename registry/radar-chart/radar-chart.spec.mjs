@@ -25,7 +25,7 @@ export default defineComponent({
   mount: 'root',
   template: el('figure', { 'data-slot': 'radar-chart', ref: 'root' }, [
     legend('radar-chart'),
-    el('div', { 'data-slot': 'radar-chart-plot', tabindex: '0', role: 'img', ':aria-label': 'state.summary' }, [
+    el('div', { 'data-slot': 'radar-chart-plot', tabindex: '0', role: 'application', 'aria-roledescription': 'chart', ':aria-label': 'state.summary' }, [
       el('svg', { 'data-slot': 'radar-chart-svg', viewBox: '0 0 200 200', 'aria-hidden': 'true' }, [
         each('r', 'state.rings', 'r.id', el('polygon', { 'data-slot': 'radar-chart-ring', ':points': 'r.points' })),
         each('s', 'state.spokes', 's.id', el('line', { 'data-slot': 'radar-chart-spoke', x1: '100', y1: '100', ':x2': 's.x2', ':y2': 's.y2' })),

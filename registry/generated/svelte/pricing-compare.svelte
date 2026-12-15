@@ -34,6 +34,7 @@
 
 <section data-slot="pricing-compare" data-block="" bind:this={root}>
   <header data-slot="block-head"><h2>{view.title}</h2></header>
+  <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
   <div data-slot="pricing-compare-scroll" tabindex="0" role="region" aria-label={view.title}>
     <table data-slot="pricing-compare-table">
       <thead>

@@ -36,7 +36,7 @@ export function RadarChart(props: RadarChartProps) {
           </button>
         ))}
       </div>
-      <div data-slot="radar-chart-plot" tabIndex={0} role="img" aria-label={state.summary}>
+      <div data-slot="radar-chart-plot" tabIndex={0} role="application" aria-roledescription="chart" aria-label={state.summary}>
         <svg data-slot="radar-chart-svg" viewBox="0 0 200 200" aria-hidden="true">
           {state.rings.map((r) => (
             <polygon key={r.id} data-slot="radar-chart-ring" points={r.points}></polygon>

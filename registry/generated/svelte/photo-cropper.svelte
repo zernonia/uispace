@@ -44,6 +44,7 @@
 </script>
 
 <figure data-slot="photo-cropper" bind:this={root} data-moving={view.moving ? '' : undefined} data-round={view.round ? '' : undefined} data-ready={view.ready ? '' : undefined}>
+  <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
   <div data-slot="photo-cropper-stage" tabindex="0" role="group" aria-roledescription="image cropper" aria-label="Drag to move the image, arrow keys to nudge it, + and − to zoom, R to rotate" style:--fw={view.frame.w} style:--fh={view.frame.h}>
     <img data-slot="photo-cropper-image" decoding="async" draggable="false" src={view.image} alt={view.alt} style:--w={view.media.w} style:--h={view.media.h} style:--x={view.media.x} style:--y={view.media.y} style:--zoom={view.media.zoom} style:--scale={view.media.scale} style:--rotate={view.media.rotate} />
     <div data-slot="photo-cropper-frame" aria-hidden="true"><i></i><i></i><i></i><i></i></div>

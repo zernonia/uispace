@@ -45,8 +45,8 @@
       "label": "Everything in the root",
       "pkg": "@uispace/core",
       "code": "import * as all from '@uispace/core'",
-      "bytes": 201928,
-      "gzip": 70050,
+      "bytes": 202607,
+      "gzip": 70266,
       "whole": true
     },
     {

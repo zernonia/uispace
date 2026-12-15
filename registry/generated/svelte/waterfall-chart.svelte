@@ -35,7 +35,8 @@
     <span data-kind="down">{'Decrease'}</span>
     <span data-kind="total">{'Total'}</span>
   </div>
-  <div data-slot="waterfall-chart-plot" tabindex="0" role="img" aria-label={view.summary} data-shown={view.shown ? '' : undefined} style:--zero={view.zero}>
+  <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
+  <div data-slot="waterfall-chart-plot" tabindex="0" role="application" aria-roledescription="chart" aria-label={view.summary} data-shown={view.shown ? '' : undefined} style:--zero={view.zero}>
     {#each view.ticks as tick (tick.id)}
       <span data-slot="waterfall-chart-tick" aria-hidden="true" style:--y={tick.y + '%'}>{tick.label}</span>
     {/each}

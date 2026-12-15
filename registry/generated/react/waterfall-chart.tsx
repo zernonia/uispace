@@ -29,7 +29,7 @@ export function WaterfallChart(props: WaterfallChartProps) {
         <span data-kind="down">{'Decrease'}</span>
         <span data-kind="total">{'Total'}</span>
       </div>
-      <div data-slot="waterfall-chart-plot" tabIndex={0} role="img" aria-label={state.summary} data-shown={state.shown ? '' : undefined} style={{ '--zero': state.zero } as CSSProperties}>
+      <div data-slot="waterfall-chart-plot" tabIndex={0} role="application" aria-roledescription="chart" aria-label={state.summary} data-shown={state.shown ? '' : undefined} style={{ '--zero': state.zero } as CSSProperties}>
         {state.ticks.map((tick) => (
           <span key={tick.id} data-slot="waterfall-chart-tick" aria-hidden="true" style={{ '--y': tick.y + '%' } as CSSProperties}>{tick.label}</span>
         ))}

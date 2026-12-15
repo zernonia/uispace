@@ -35,7 +35,7 @@ export function WaterfallChart(props: WaterfallChartProps) {
         <span data-kind="down">{'Decrease'}</span>
         <span data-kind="total">{'Total'}</span>
       </div>
-      <div data-slot="waterfall-chart-plot" tabindex="0" role="img" aria-label={state().summary} data-shown={state().shown ? '' : undefined} style={{ '--zero': state().zero }}>
+      <div data-slot="waterfall-chart-plot" tabindex="0" role="application" aria-roledescription="chart" aria-label={state().summary} data-shown={state().shown ? '' : undefined} style={{ '--zero': state().zero }}>
         <For each={state().ticks} keyed={(tick: any) => tick.id}>
           {(tick$: () => any) => (
             <span data-slot="waterfall-chart-tick" aria-hidden="true" style={{ '--y': tick$().y + '%' }}>{tick$().label}</span>

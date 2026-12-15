@@ -82,7 +82,8 @@ export class ColumnChartElement extends HTMLElement {
     const n6 = document.createElement('div')
     n6.setAttribute('data-slot', "column-chart-plot")
     n6.setAttribute('tabindex', "0")
-    n6.setAttribute('role', "img")
+    n6.setAttribute('role', "application")
+    n6.setAttribute('aria-roledescription', "chart")
     const n7 = document.createComment('each')
     const n7list = keyed(n7, (tick: any) => tick.id, (tick: any) => {
       const n8 = document.createElement('span')

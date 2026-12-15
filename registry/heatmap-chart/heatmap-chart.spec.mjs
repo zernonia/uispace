@@ -22,7 +22,7 @@ export default defineComponent({
       el('div', { 'data-slot': 'heatmap-chart-months', 'aria-hidden': 'true' }, [each('m', 'state.months', 'm.id', el('span', { '--col': 'm.col' }, [text('m.label')]))]),
       el('div', { 'data-slot': 'heatmap-chart-body' }, [
         el('div', { 'data-slot': 'heatmap-chart-days', 'aria-hidden': 'true' }, [el('span', {}, ['']), el('span', {}, ['Mon']), el('span', {}, ['']), el('span', {}, ['Wed']), el('span', {}, ['']), el('span', {}, ['Fri']), el('span', {}, [''])]),
-        el('div', { 'data-slot': 'heatmap-chart-plot', tabindex: '0', role: 'img', ':aria-label': 'state.summary' }, [
+        el('div', { 'data-slot': 'heatmap-chart-plot', tabindex: '0', role: 'application', 'aria-roledescription': 'chart', ':aria-label': 'state.summary' }, [
           each('c', 'state.cells', 'c.id', el('span', { 'data-slot': 'heatmap-chart-cell', '--col': 'c.col', '--row': 'c.row', '--p': 'c.p', '--delay': 'c.delay', ':data-level': 'c.level', ':data-active': "c.active ? '' : undefined", 'aria-hidden': 'true' })),
           when('state.tip', el('div', { 'data-slot': 'heatmap-chart-tip', '--col': 'state.tip?.col ?? 1', '--row': 'state.tip?.row ?? 1', ':data-side': "state.tip?.side ?? 'right'", 'aria-hidden': 'true' }, [el('b', {}, [text("state.tip?.text ?? ''")]), el('small', {}, [text("state.tip?.date ?? ''")])])),
         ]),

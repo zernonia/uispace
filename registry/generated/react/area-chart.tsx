@@ -38,7 +38,7 @@ export function AreaChart(props: AreaChartProps) {
           </button>
         ))}
       </div>
-      <div data-slot="area-chart-plot" tabIndex={0} role="img" aria-label={state.summary}>
+      <div data-slot="area-chart-plot" tabIndex={0} role="application" aria-roledescription="chart" aria-label={state.summary}>
         {state.ticks.map((tick) => (
           <span key={tick.id} data-slot="area-chart-tick" aria-hidden="true" style={{ '--y': tick.y + '%' } as CSSProperties}>{tick.label}</span>
         ))}

@@ -9,7 +9,7 @@ import { createCandlestickChart, type Candle } from '@uispace/core/candlestick-c
   host: { style: 'display: contents' },
   template: `
     <figure data-slot="candlestick-chart">
-      <div data-slot="candlestick-chart-plot" tabindex="0" role="img" [attr.aria-label]="state().summary">
+      <div data-slot="candlestick-chart-plot" tabindex="0" role="application" aria-roledescription="chart" [attr.aria-label]="state().summary">
         @for (tick of state().ticks; track tick.id) {
           <span data-slot="candlestick-chart-tick" aria-hidden="true" [style.--y]="tick.y + '%'">{{ tick.label }}</span>
         }

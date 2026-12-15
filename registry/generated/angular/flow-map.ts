@@ -9,7 +9,7 @@ import { createFlowMap, type MapPoint, type MapFlow, type GeoInput, type MapProj
   host: { style: 'display: contents' },
   template: `
     <figure data-slot="flow-map" [attr.data-shown]="state().shown ? '' : undefined">
-      <div data-slot="flow-map-plot" tabindex="0" role="img" [attr.aria-label]="state().summary" [style.--ratio]="state().ratio">
+      <div data-slot="flow-map-plot" tabindex="0" role="application" aria-roledescription="map" [attr.aria-label]="state().summary" [style.--ratio]="state().ratio">
         <svg data-slot="flow-map-svg" aria-hidden="true" [attr.viewBox]="state().box">
           <g data-slot="flow-map-land">
             @for (l of state().land; track l.id) {

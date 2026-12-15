@@ -104,7 +104,8 @@ export class ScatterChartElement extends HTMLElement {
     const n10 = document.createElement('div')
     n10.setAttribute('data-slot', "scatter-chart-plot")
     n10.setAttribute('tabindex', "0")
-    n10.setAttribute('role', "img")
+    n10.setAttribute('role', "application")
+    n10.setAttribute('aria-roledescription', "chart")
     const n11 = document.createComment('each')
     const n11list = keyed(n11, (t: any) => t.id, (t: any) => {
       const n12 = document.createElement('span')

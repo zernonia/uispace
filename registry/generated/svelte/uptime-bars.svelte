@@ -39,6 +39,7 @@
       </p>
       <ol data-slot="uptime-bars-days" aria-label={s.name + ', ' + s.uptime}>
         {#each s.days as d (d.id)}
+          <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
           <li data-slot="uptime-bars-day" tabindex="0" data-day={d.d} aria-label={d.tip} onpointerenter={() => controller.hover(d.key)} onfocus={() => controller.hover(d.key)} onpointerleave={() => controller.leave()} onblur={() => controller.leave()} style:--i={d.i}>
             {#if d.on}
               <span data-slot="uptime-bars-tip" role="tooltip">{d.tip}</span>

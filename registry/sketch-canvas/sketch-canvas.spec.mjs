@@ -48,7 +48,7 @@ export default defineComponent({
         btn('Download PNG', icons.download(), 'controller.download()', { ':disabled': 'state.empty' }),
       ]),
     ]),
-    el('div', { 'data-slot': 'sketch-canvas-surface', tabindex: '0', role: 'img', ':aria-label': 'state.summary' }, [
+    el('div', { 'data-slot': 'sketch-canvas-surface', tabindex: '0', role: 'application', 'aria-roledescription': 'drawing canvas', ':aria-label': 'state.summary' }, [
       el('svg', { 'data-slot': 'sketch-canvas-svg', 'aria-hidden': 'true' }, [
         each('s', 'state.strokes', 's.id', el('path', { 'data-slot': 'sketch-canvas-stroke', ':d': 's.d', ':data-tool': 's.tool', ':data-fading': "s.fading ? '' : undefined", '--c': 's.color', ':stroke-width': 's.width' })),
         when('state.live', el('path', { 'data-slot': 'sketch-canvas-stroke', 'data-live': '', ':d': "state.live?.d ?? ''", ':data-tool': "state.live?.tool ?? 'pen'", '--c': "state.live?.color ?? ''", ':stroke-width': "state.live?.width ?? '2'" })),

@@ -38,7 +38,7 @@ onBeforeUnmount(() => {
         {{ l.label }}
       </button>
     </div>
-    <div data-slot="radar-chart-plot" tabindex="0" role="img" :aria-label="state.summary">
+    <div data-slot="radar-chart-plot" tabindex="0" role="application" aria-roledescription="chart" :aria-label="state.summary">
       <svg data-slot="radar-chart-svg" viewBox="0 0 200 200" aria-hidden="true">
         <polygon v-for="r in state.rings" :key="r.id" data-slot="radar-chart-ring" :points="r.points"></polygon>
         <line v-for="s in state.spokes" :key="s.id" data-slot="radar-chart-spoke" x1="100" y1="100" :x2="s.x2" :y2="s.y2"></line>

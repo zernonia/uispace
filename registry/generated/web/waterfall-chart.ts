@@ -58,7 +58,8 @@ export class WaterfallChartElement extends HTMLElement {
     const n8 = document.createElement('div')
     n8.setAttribute('data-slot', "waterfall-chart-plot")
     n8.setAttribute('tabindex', "0")
-    n8.setAttribute('role', "img")
+    n8.setAttribute('role', "application")
+    n8.setAttribute('aria-roledescription', "chart")
     const n9 = document.createComment('each')
     const n9list = keyed(n9, (tick: any) => tick.id, (tick: any) => {
       const n10 = document.createElement('span')

@@ -44,7 +44,8 @@
       </button>
     {/each}
   </div>
-  <div data-slot="radar-chart-plot" tabindex="0" role="img" aria-label={view.summary}>
+  <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
+  <div data-slot="radar-chart-plot" tabindex="0" role="application" aria-roledescription="chart" aria-label={view.summary}>
     <svg data-slot="radar-chart-svg" viewBox="0 0 200 200" aria-hidden="true">
       {#each view.rings as r (r.id)}
         <polygon data-slot="radar-chart-ring" points={r.points}></polygon>

@@ -17,7 +17,7 @@ import { createRadarChart, type ChartSeries, type ChartRow } from '@uispace/core
           </button>
         }
       </div>
-      <div data-slot="radar-chart-plot" tabindex="0" role="img" [attr.aria-label]="state().summary">
+      <div data-slot="radar-chart-plot" tabindex="0" role="application" aria-roledescription="chart" [attr.aria-label]="state().summary">
         <svg data-slot="radar-chart-svg" viewBox="0 0 200 200" aria-hidden="true">
           @for (r of state().rings; track r.id) {
             <polygon data-slot="radar-chart-ring" [attr.points]="r.points"></polygon>

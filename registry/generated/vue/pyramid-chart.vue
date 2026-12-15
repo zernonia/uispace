@@ -39,7 +39,7 @@ onBeforeUnmount(() => {
         <b>{{ s.total }}</b>
       </button>
     </div>
-    <div data-slot="pyramid-chart-plot" tabindex="0" role="img" :aria-label="state.summary">
+    <div data-slot="pyramid-chart-plot" tabindex="0" role="application" aria-roledescription="chart" :aria-label="state.summary">
       <div v-for="r in state.rows" :key="r.id" data-slot="pyramid-chart-row" :data-active="r.active ? '' : undefined" :data-dim="r.dim ? '' : undefined" :style="{ '--i': r.index }">
         <div data-slot="pyramid-chart-half" data-side="left">
           <span data-slot="pyramid-chart-bar" :style="{ '--w': r.left }"><b>{{ r.leftValue }}</b></span>

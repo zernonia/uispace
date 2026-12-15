@@ -29,7 +29,7 @@ export default defineComponent({
         el('b', {}, [text('s.total')]),
       ])),
     ]),
-    el('div', { 'data-slot': 'pyramid-chart-plot', tabindex: '0', role: 'img', ':aria-label': 'state.summary' }, [
+    el('div', { 'data-slot': 'pyramid-chart-plot', tabindex: '0', role: 'application', 'aria-roledescription': 'chart', ':aria-label': 'state.summary' }, [
       each('r', 'state.rows', 'r.id', el('div', { 'data-slot': 'pyramid-chart-row', '--i': 'r.index', ':data-active': "r.active ? '' : undefined", ':data-dim': "r.dim ? '' : undefined" }, [
         el('div', { 'data-slot': 'pyramid-chart-half', 'data-side': 'left' }, [el('span', { 'data-slot': 'pyramid-chart-bar', '--w': 'r.left' }, [el('b', {}, [text('r.leftValue')])])]),
         el('span', { 'data-slot': 'pyramid-chart-label' }, [text('r.label')]),

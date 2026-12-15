@@ -89,7 +89,8 @@ export class PyramidChartElement extends HTMLElement {
     const n9 = document.createElement('div')
     n9.setAttribute('data-slot', "pyramid-chart-plot")
     n9.setAttribute('tabindex', "0")
-    n9.setAttribute('role', "img")
+    n9.setAttribute('role', "application")
+    n9.setAttribute('aria-roledescription', "chart")
     const n10 = document.createComment('each')
     const n10list = keyed(n10, (r: any) => r.id, (r: any) => {
       const n11 = document.createElement('div')

@@ -52,7 +52,8 @@
         <span>Fri</span>
         <span></span>
       </div>
-      <div data-slot="heatmap-chart-plot" tabindex="0" role="img" aria-label={view.summary}>
+      <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
+      <div data-slot="heatmap-chart-plot" tabindex="0" role="application" aria-roledescription="chart" aria-label={view.summary}>
         {#each view.cells as c (c.id)}
           <span data-slot="heatmap-chart-cell" aria-hidden="true" data-level={c.level} data-active={c.active ? '' : undefined} style:--col={c.col} style:--row={c.row} style:--p={c.p} style:--delay={c.delay}></span>
         {/each}

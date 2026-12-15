@@ -33,7 +33,7 @@ onBeforeUnmount(() => {
       <span data-kind="down">{{ 'Decrease' }}</span>
       <span data-kind="total">{{ 'Total' }}</span>
     </div>
-    <div data-slot="waterfall-chart-plot" tabindex="0" role="img" :aria-label="state.summary" :data-shown="state.shown ? '' : undefined" :style="{ '--zero': state.zero }">
+    <div data-slot="waterfall-chart-plot" tabindex="0" role="application" aria-roledescription="chart" :aria-label="state.summary" :data-shown="state.shown ? '' : undefined" :style="{ '--zero': state.zero }">
       <span v-for="tick in state.ticks" :key="tick.id" data-slot="waterfall-chart-tick" aria-hidden="true" :style="{ '--y': tick.y + '%' }">{{ tick.label }}</span>
       <div data-slot="waterfall-chart-steps" aria-hidden="true">
         <div v-for="s in state.steps" :key="s.id" data-slot="waterfall-chart-step" :data-kind="s.kind" :data-active="s.active ? '' : undefined" :data-dim="s.dim ? '' : undefined" :style="{ '--i': s.index }">

@@ -40,7 +40,7 @@ onBeforeUnmount(() => {
 
 <template>
   <figure data-slot="dot-map" ref="root" :data-shown="state.shown ? '' : undefined">
-    <div data-slot="dot-map-plot" tabindex="0" role="img" :aria-label="state.summary" :style="{ '--ratio': state.ratio }">
+    <div data-slot="dot-map-plot" tabindex="0" role="application" aria-roledescription="map" :aria-label="state.summary" :style="{ '--ratio': state.ratio }">
       <svg data-slot="dot-map-svg" aria-hidden="true" :viewBox="state.box">
         <path data-slot="dot-map-dots" :d="state.dots"></path>
         <g v-for="p in state.places" :key="p.key" data-slot="dot-map-place" :data-index="p.index" :data-active="p.active ? '' : undefined" :data-flash="p.flash ? '' : undefined" :style="{ '--delay': p.delay }">

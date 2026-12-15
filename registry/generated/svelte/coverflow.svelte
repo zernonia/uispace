@@ -28,6 +28,7 @@
   })
 </script>
 
+<!-- svelte-ignore a11y_no_noninteractive_tabindex -->
 <div data-slot="coverflow" tabindex="0" role="group" aria-roledescription="carousel" bind:this={root}>
   <div data-slot="coverflow-stage">
     {#each view.items as item (item.id)}

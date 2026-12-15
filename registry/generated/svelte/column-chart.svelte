@@ -44,7 +44,8 @@
       </button>
     {/each}
   </div>
-  <div data-slot="column-chart-plot" tabindex="0" role="img" aria-label={view.summary}>
+  <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
+  <div data-slot="column-chart-plot" tabindex="0" role="application" aria-roledescription="chart" aria-label={view.summary}>
     {#each view.ticks as tick (tick.id)}
       <span data-slot="column-chart-tick" aria-hidden="true" style:--y={tick.y + '%'}>{tick.label}</span>
     {/each}

@@ -16,7 +16,7 @@ export default defineComponent({
   slots: [],
   mount: 'root',
   template: el('figure', { 'data-slot': 'range-area-chart', ref: 'root' }, [
-    el('div', { 'data-slot': 'range-area-chart-plot', tabindex: '0', role: 'img', ':aria-label': 'state.summary' }, [
+    el('div', { 'data-slot': 'range-area-chart-plot', tabindex: '0', role: 'application', 'aria-roledescription': 'chart', ':aria-label': 'state.summary' }, [
       each('tick', 'state.ticks', 'tick.id', el('span', { 'data-slot': 'range-area-chart-tick', '--y': "tick.y + '%'", 'aria-hidden': 'true' }, [text('tick.label')])),
       el('svg', { 'data-slot': 'range-area-chart-svg', viewBox: '0 0 100 100', preserveAspectRatio: 'none', 'aria-hidden': 'true' }, [
         el('path', { 'data-slot': 'range-area-chart-band', ':d': 'state.band' }),

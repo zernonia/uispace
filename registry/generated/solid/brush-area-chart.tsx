@@ -48,7 +48,7 @@ export function BrushAreaChart(props: BrushAreaChartProps) {
           )}
         </For>
       </div>
-      <div data-slot="brush-area-chart-plot" tabindex="0" role="img" aria-label={state().summary}>
+      <div data-slot="brush-area-chart-plot" tabindex="0" role="application" aria-roledescription="chart" aria-label={state().summary}>
         <For each={state().ticks} keyed={(tick: any) => tick.id}>
           {(tick$: () => any) => (
             <span data-slot="brush-area-chart-tick" aria-hidden="true" style={{ '--y': tick$().y + '%' }}>{tick$().label}</span>

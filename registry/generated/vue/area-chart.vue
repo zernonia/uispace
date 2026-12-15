@@ -41,7 +41,7 @@ onBeforeUnmount(() => {
         {{ l.label }}
       </button>
     </div>
-    <div data-slot="area-chart-plot" tabindex="0" role="img" :aria-label="state.summary">
+    <div data-slot="area-chart-plot" tabindex="0" role="application" aria-roledescription="chart" :aria-label="state.summary">
       <span v-for="tick in state.ticks" :key="tick.id" data-slot="area-chart-tick" aria-hidden="true" :style="{ '--y': tick.y + '%' }">{{ tick.label }}</span>
       <svg data-slot="area-chart-svg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
         <defs>

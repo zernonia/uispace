@@ -39,6 +39,7 @@
     <span data-slot="code-block-name">{view.filename}</span>
     <button type="button" data-slot="code-block-copy" aria-label={view.copied ? 'Copied' : 'Copy code'} data-copied={view.copied ? '' : undefined} onclick={() => controller.copy()}><span data-slot="clipboard-icon" aria-hidden="true"></span></button>
   </figcaption>
+  <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
   <pre data-slot="code-block-pre" tabindex="0">
     <code>
       {#each view.lines as line (line.n)}

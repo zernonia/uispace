@@ -48,7 +48,7 @@ export function DotMap(props: DotMapProps) {
 
   return (
     <figure data-slot="dot-map" ref={root} data-shown={state().shown ? '' : undefined}>
-      <div data-slot="dot-map-plot" tabindex="0" role="img" aria-label={state().summary} style={{ '--ratio': state().ratio }}>
+      <div data-slot="dot-map-plot" tabindex="0" role="application" aria-roledescription="map" aria-label={state().summary} style={{ '--ratio': state().ratio }}>
         <svg data-slot="dot-map-svg" aria-hidden="true" viewBox={state().box}>
           <path data-slot="dot-map-dots" d={state().dots}></path>
           <For each={state().places} keyed={(p: any) => p.key}>

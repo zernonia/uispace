@@ -18,7 +18,7 @@ import { createPyramidChart, type PyramidRow } from '@uispace/core/pyramid-chart
           </button>
         }
       </div>
-      <div data-slot="pyramid-chart-plot" tabindex="0" role="img" [attr.aria-label]="state().summary">
+      <div data-slot="pyramid-chart-plot" tabindex="0" role="application" aria-roledescription="chart" [attr.aria-label]="state().summary">
         @for (r of state().rows; track r.id) {
           <div data-slot="pyramid-chart-row" [attr.data-active]="r.active ? '' : undefined" [attr.data-dim]="r.dim ? '' : undefined" [style.--i]="r.index">
             <div data-slot="pyramid-chart-half" data-side="left">

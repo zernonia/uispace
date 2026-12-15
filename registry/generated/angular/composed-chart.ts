@@ -17,7 +17,7 @@ import { createComposedChart, type ComposedSeries, type ChartRow } from '@uispac
           </button>
         }
       </div>
-      <div data-slot="composed-chart-plot" tabindex="0" role="img" [attr.aria-label]="state().summary" [style.--bars]="state().barCount">
+      <div data-slot="composed-chart-plot" tabindex="0" role="application" aria-roledescription="chart" [attr.aria-label]="state().summary" [style.--bars]="state().barCount">
         @for (tick of state().ticks; track tick.id) {
           <span data-slot="composed-chart-tick" aria-hidden="true" [style.--y]="tick.y + '%'">{{ tick.label }}</span>
         }

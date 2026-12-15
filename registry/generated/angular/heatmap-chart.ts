@@ -25,7 +25,7 @@ import { createHeatmapChart, type HeatDatum } from '@uispace/core/heatmap-chart'
             <span>Fri</span>
             <span></span>
           </div>
-          <div data-slot="heatmap-chart-plot" tabindex="0" role="img" [attr.aria-label]="state().summary">
+          <div data-slot="heatmap-chart-plot" tabindex="0" role="application" aria-roledescription="chart" [attr.aria-label]="state().summary">
             @for (c of state().cells; track c.id) {
               <span data-slot="heatmap-chart-cell" aria-hidden="true" [attr.data-level]="c.level" [attr.data-active]="c.active ? '' : undefined" [style.--col]="c.col" [style.--row]="c.row" [style.--p]="c.p" [style.--delay]="c.delay"></span>
             }

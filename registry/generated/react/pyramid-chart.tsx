@@ -37,7 +37,7 @@ export function PyramidChart(props: PyramidChartProps) {
           </button>
         ))}
       </div>
-      <div data-slot="pyramid-chart-plot" tabIndex={0} role="img" aria-label={state.summary}>
+      <div data-slot="pyramid-chart-plot" tabIndex={0} role="application" aria-roledescription="chart" aria-label={state.summary}>
         {state.rows.map((r) => (
           <div key={r.id} data-slot="pyramid-chart-row" data-active={r.active ? '' : undefined} data-dim={r.dim ? '' : undefined} style={{ '--i': r.index } as CSSProperties}>
             <div data-slot="pyramid-chart-half" data-side="left">

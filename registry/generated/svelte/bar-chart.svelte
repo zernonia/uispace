@@ -37,6 +37,7 @@
   </div>
   <div data-slot="bar-chart-bars" role="list">
     {#each view.bars as bar (bar.id)}
+      <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
       <div data-slot="bar-chart-col" role="listitem" tabindex="0" aria-label={bar.aria} style:--pct={bar.pct} style:--i={bar.index}>
         <span data-slot="bar-chart-bar" aria-hidden="true"><span data-slot="bar-chart-value">{bar.value}</span></span>
         <span data-slot="bar-chart-label" aria-hidden="true">{bar.label}</span>

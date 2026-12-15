@@ -97,11 +97,13 @@ export function navigate(plot: HTMLElement | null | undefined, opts: { count: ()
   plot.addEventListener('pointerleave', leave)
   plot.addEventListener('keydown', key)
   plot.addEventListener('blur', leave)
+  const quiet = speakTips(plot)
   return () => {
     plot.removeEventListener('pointermove', move)
     plot.removeEventListener('pointerleave', leave)
     plot.removeEventListener('keydown', key)
     plot.removeEventListener('blur', leave)
+    quiet()
   }
 }
 
@@ -135,3 +137,40 @@ export function smoothPath(pts: { x: number; y: number }[], smooth = true) {
 let ids = 0
 /** A page-unique id, for SVG gradients that each chart instance defines for itself. */
 export const chartId = (prefix = 'us-chart') => `${prefix}-${(++ids).toString(36)}`
+
+/**
+ * Says what a keyboard step lands on. A plot is a chart (role="application") that arrows walk
+ * point by point; the tooltip shows the point, and this reads the same text into a polite live
+ * region (made on first use, visually hidden) after each key, so a screen reader hears it too.
+ * Only a change is spoken. Returns a cleanup.
+ */
+export function speakTips(plot: HTMLElement | null | undefined) {
+  if (!plot) return () => {}
+  let live: HTMLElement | null = null
+  let said = ''
+  let frame = 0
+  const speak = () => {
+    cancelAnimationFrame(frame)
+    // Two frames: the framework draws the new tooltip first.
+    frame = requestAnimationFrame(() => (frame = requestAnimationFrame(() => {
+      const tip = plot.querySelector<HTMLElement>('[data-slot$="-tip"]') ?? plot.parentElement?.querySelector<HTMLElement>('[data-slot$="-tip"]')
+      const text = (tip?.textContent ?? '').replace(/\s+/g, ' ').trim()
+      if (text === said) return
+      said = text
+      if (!live) {
+        live = document.createElement('span')
+        live.setAttribute('data-slot', 'sr-only')
+        live.setAttribute('aria-live', 'polite')
+        plot.append(live)
+      }
+      live.textContent = text
+    })))
+  }
+  plot.addEventListener('keydown', speak)
+  return () => {
+    plot.removeEventListener('keydown', speak)
+    cancelAnimationFrame(frame)
+    live?.remove()
+  }
+}
+

@@ -36,7 +36,7 @@ export function RangeAreaChart(props: RangeAreaChartProps) {
 
   return (
     <figure data-slot="range-area-chart" ref={root}>
-      <div data-slot="range-area-chart-plot" tabindex="0" role="img" aria-label={state().summary}>
+      <div data-slot="range-area-chart-plot" tabindex="0" role="application" aria-roledescription="chart" aria-label={state().summary}>
         <For each={state().ticks} keyed={(tick: any) => tick.id}>
           {(tick$: () => any) => (
             <span data-slot="range-area-chart-tick" aria-hidden="true" style={{ '--y': tick$().y + '%' }}>{tick$().label}</span>

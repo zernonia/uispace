@@ -55,7 +55,8 @@ export class RangeAreaChartElement extends HTMLElement {
     const n1 = document.createElement('div')
     n1.setAttribute('data-slot', "range-area-chart-plot")
     n1.setAttribute('tabindex', "0")
-    n1.setAttribute('role', "img")
+    n1.setAttribute('role', "application")
+    n1.setAttribute('aria-roledescription', "chart")
     const n2 = document.createComment('each')
     const n2list = keyed(n2, (tick: any) => tick.id, (tick: any) => {
       const n3 = document.createElement('span')

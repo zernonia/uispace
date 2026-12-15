@@ -39,6 +39,7 @@
     {/each}
     <span data-slot="treemap-chart-total">{view.total}</span>
   </nav>
+  <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
   <div data-slot="treemap-chart-plot" tabindex="0" role="group" aria-label={view.summary} data-depth={view.depth}>
     <div data-slot="treemap-chart-tiles">
       {#each view.tiles as t (t.id)}

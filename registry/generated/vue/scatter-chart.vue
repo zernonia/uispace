@@ -42,7 +42,7 @@ onBeforeUnmount(() => {
     </div>
     <div data-slot="scatter-chart-frame">
       <span v-if="state.yLabel" data-slot="scatter-chart-y-label" aria-hidden="true">{{ state.yLabel }}</span>
-      <div data-slot="scatter-chart-plot" tabindex="0" role="img" :aria-label="state.summary">
+      <div data-slot="scatter-chart-plot" tabindex="0" role="application" aria-roledescription="chart" :aria-label="state.summary">
         <span v-for="t in state.yTicks" :key="t.id" data-slot="scatter-chart-y-tick" aria-hidden="true" :style="{ '--at': t.at + '%' }">{{ t.label }}</span>
         <span v-for="t in state.xTicks" :key="t.id" data-slot="scatter-chart-x-tick" aria-hidden="true" :style="{ '--at': t.at + '%' }">{{ t.label }}</span>
         <span v-for="d in state.dots" :key="d.id" data-slot="scatter-chart-dot" aria-hidden="true" :data-on="d.on ? '' : undefined" :data-active="d.active ? '' : undefined" :style="{ '--x': d.x, '--y': d.y, '--s': d.s, '--c': d.color, '--i': d.index }"></span>

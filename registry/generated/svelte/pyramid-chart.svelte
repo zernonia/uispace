@@ -45,7 +45,8 @@
       </button>
     {/each}
   </div>
-  <div data-slot="pyramid-chart-plot" tabindex="0" role="img" aria-label={view.summary}>
+  <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
+  <div data-slot="pyramid-chart-plot" tabindex="0" role="application" aria-roledescription="chart" aria-label={view.summary}>
     {#each view.rows as r (r.id)}
       <div data-slot="pyramid-chart-row" data-active={r.active ? '' : undefined} data-dim={r.dim ? '' : undefined} style:--i={r.index}>
         <div data-slot="pyramid-chart-half" data-side="left">

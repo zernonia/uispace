@@ -9,7 +9,7 @@ import { createBoxPlotChart, type BoxGroup } from '@uispace/core/box-plot-chart'
   host: { style: 'display: contents' },
   template: `
     <figure data-slot="box-plot-chart">
-      <div data-slot="box-plot-chart-plot" tabindex="0" role="img" [attr.aria-label]="state().summary">
+      <div data-slot="box-plot-chart-plot" tabindex="0" role="application" aria-roledescription="chart" [attr.aria-label]="state().summary">
         @for (tick of state().ticks; track tick.id) {
           <span data-slot="box-plot-chart-tick" aria-hidden="true" [style.--y]="tick.y + '%'">{{ tick.label }}</span>
         }

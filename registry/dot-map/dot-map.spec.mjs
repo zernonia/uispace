@@ -28,7 +28,7 @@ export default defineComponent({
   },
   mount: 'root',
   template: el('figure', { 'data-slot': 'dot-map', ref: 'root', ':data-shown': "state.shown ? '' : undefined" }, [
-    el('div', { 'data-slot': 'dot-map-plot', tabindex: '0', role: 'img', ':aria-label': 'state.summary', '--ratio': 'state.ratio' }, [
+    el('div', { 'data-slot': 'dot-map-plot', tabindex: '0', role: 'application', 'aria-roledescription': 'map', ':aria-label': 'state.summary', '--ratio': 'state.ratio' }, [
       el('svg', { 'data-slot': 'dot-map-svg', ':viewBox': 'state.box', 'aria-hidden': 'true' }, [
         el('path', { 'data-slot': 'dot-map-dots', ':d': 'state.dots' }),
         each('p', 'state.places', 'p.key', el('g', { 'data-slot': 'dot-map-place', ':data-index': 'p.index', '--delay': 'p.delay', ':data-active': "p.active ? '' : undefined", ':data-flash': "p.flash ? '' : undefined" }, [

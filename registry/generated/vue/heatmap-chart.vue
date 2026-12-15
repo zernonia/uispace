@@ -46,7 +46,7 @@ onBeforeUnmount(() => {
           <span>Fri</span>
           <span></span>
         </div>
-        <div data-slot="heatmap-chart-plot" tabindex="0" role="img" :aria-label="state.summary">
+        <div data-slot="heatmap-chart-plot" tabindex="0" role="application" aria-roledescription="chart" :aria-label="state.summary">
           <span v-for="c in state.cells" :key="c.id" data-slot="heatmap-chart-cell" aria-hidden="true" :data-level="c.level" :data-active="c.active ? '' : undefined" :style="{ '--col': c.col, '--row': c.row, '--p': c.p, '--delay': c.delay }"></span>
           <div v-if="state.tip" data-slot="heatmap-chart-tip" aria-hidden="true" :data-side="state.tip?.side ?? 'right'" :style="{ '--col': state.tip?.col ?? 1, '--row': state.tip?.row ?? 1 }">
             <b>{{ state.tip?.text ?? '' }}</b>

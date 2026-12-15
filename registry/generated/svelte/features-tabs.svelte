@@ -49,6 +49,7 @@
     </div>
     <div data-slot="features-tabs-stage">
       {#each view.items as t (t.id)}
+        <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
         <div role="tabpanel" data-slot="features-tabs-panel" tabindex="0" data-active={t.active ? '' : undefined} aria-label={t.title}>
           <div data-slot="features-tabs-art" aria-hidden="true"><span>{t.icon}</span><i></i><i></i><i></i></div>
           <h3>{t.title}</h3>

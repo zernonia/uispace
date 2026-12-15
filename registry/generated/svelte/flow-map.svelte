@@ -45,7 +45,8 @@
 </script>
 
 <figure data-slot="flow-map" bind:this={root} data-shown={view.shown ? '' : undefined}>
-  <div data-slot="flow-map-plot" tabindex="0" role="img" aria-label={view.summary} style:--ratio={view.ratio}>
+  <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
+  <div data-slot="flow-map-plot" tabindex="0" role="application" aria-roledescription="map" aria-label={view.summary} style:--ratio={view.ratio}>
     <svg data-slot="flow-map-svg" aria-hidden="true" viewBox={view.box}>
       <g data-slot="flow-map-land">
         {#each view.land as l (l.id)}

@@ -26,7 +26,7 @@ export default defineComponent({
   },
   mount: 'root',
   template: el('figure', { 'data-slot': 'flow-map', ref: 'root', ':data-shown': "state.shown ? '' : undefined" }, [
-    el('div', { 'data-slot': 'flow-map-plot', tabindex: '0', role: 'img', ':aria-label': 'state.summary', '--ratio': 'state.ratio' }, [
+    el('div', { 'data-slot': 'flow-map-plot', tabindex: '0', role: 'application', 'aria-roledescription': 'map', ':aria-label': 'state.summary', '--ratio': 'state.ratio' }, [
       el('svg', { 'data-slot': 'flow-map-svg', ':viewBox': 'state.box', 'aria-hidden': 'true' }, [
         el('g', { 'data-slot': 'flow-map-land' }, [each('l', 'state.land', 'l.id', el('path', { ':d': 'l.d' }))]),
         each('a', 'state.arcs', 'a.id', el('g', { 'data-slot': 'flow-map-arc', ':data-index': 'a.index', '--w': 'a.width', '--speed': 'a.speed', '--delay': 'a.delay', ':data-lit': "a.lit ? '' : undefined", ':data-dim': "a.dim ? '' : undefined" }, [

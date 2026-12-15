@@ -119,10 +119,11 @@ function markup(node, f) {
       const p = parts(node.props)
       const open = [node.tag, ...f.attrs(p)].join(' ')
       const kids = node.children.map((c) => markup(c, f))
-      if (VOID.has(node.tag)) return `<${open} />`
-      if (!kids.length) return `<${open}></${node.tag}>`
+      const pre = f.before?.(node) ?? ''
+      if (VOID.has(node.tag)) return `${pre}<${open} />`
+      if (!kids.length) return `${pre}<${open}></${node.tag}>`
       const inline = kids.every((k) => !k.includes('\n')) && kids.join('').length < 60
-      return inline ? `<${open}>${kids.join('')}</${node.tag}>` : `<${open}>\n${indent(kids.join('\n'), 2)}\n</${node.tag}>`
+      return pre + (inline ? `<${open}>${kids.join('')}</${node.tag}>` : `<${open}>\n${indent(kids.join('\n'), 2)}\n</${node.tag}>`)
     }
   }
   throw new Error(`unknown node ${node.t}`)
@@ -290,9 +291,20 @@ ${indent(markup(spec.template, f), 2)}
 
 // ---------------------------------------------------------------- Svelte 5
 
+// Roles svelte-check counts as interactive (ARIA widgets). An element outside them that still takes
+// focus does so on purpose: a chart or map you walk with the arrows (role application), a canvas
+// with keyboard tools, or a region that scrolls, which keyboard users must be able to reach
+// (WCAG 2.1.1). Svelte flags every one, so the Svelte files say so where it happens.
+const WIDGET_ROLES = new Set(['button', 'checkbox', 'combobox', 'gridcell', 'link', 'listbox', 'menu', 'menubar', 'menuitem', 'menuitemcheckbox', 'menuitemradio', 'option', 'radio', 'radiogroup', 'scrollbar', 'searchbox', 'separator', 'slider', 'spinbutton', 'switch', 'tab', 'tablist', 'textbox', 'tree', 'treegrid', 'treeitem'])
+const FOCUSABLE_TAGS = new Set(['a', 'button', 'input', 'select', 'textarea', 'summary'])
+
 function svelte(spec) {
   const sv = (name) => (name === 'default' ? 'children' : name)
   const f = {
+    before: (node) =>
+      (node.props?.tabindex === '0' && !FOCUSABLE_TAGS.has(node.tag) && !WIDGET_ROLES.has(node.props.role) ? '<!-- svelte-ignore a11y_no_noninteractive_tabindex -->\n' : '') +
+      // The captions track is there when a captions file is given ({#if}), which svelte-check can't see.
+      (node.tag === 'video' ? '<!-- svelte-ignore a11y_media_has_caption -->\n' : ''),
     literal: (s) => esc(s).replace(/[{}]/g, (c) => (c === '{' ? '&#123;' : '&#125;')),
     text: (e) => `{${e}}`,
     attrs: (p) => [

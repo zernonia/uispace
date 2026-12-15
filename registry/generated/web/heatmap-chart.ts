@@ -109,7 +109,8 @@ export class HeatmapChartElement extends HTMLElement {
     const n22 = document.createElement('div')
     n22.setAttribute('data-slot', "heatmap-chart-plot")
     n22.setAttribute('tabindex', "0")
-    n22.setAttribute('role', "img")
+    n22.setAttribute('role', "application")
+    n22.setAttribute('aria-roledescription', "chart")
     const n23 = document.createComment('each')
     const n23list = keyed(n23, (c: any) => c.id, (c: any) => {
       const n24 = document.createElement('span')

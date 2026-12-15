@@ -51,7 +51,8 @@
     {#if view.yLabel}
       <span data-slot="scatter-chart-y-label" aria-hidden="true">{view.yLabel}</span>
     {/if}
-    <div data-slot="scatter-chart-plot" tabindex="0" role="img" aria-label={view.summary}>
+    <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
+    <div data-slot="scatter-chart-plot" tabindex="0" role="application" aria-roledescription="chart" aria-label={view.summary}>
       {#each view.yTicks as t (t.id)}
         <span data-slot="scatter-chart-y-tick" aria-hidden="true" style:--at={t.at + '%'}>{t.label}</span>
       {/each}

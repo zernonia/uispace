@@ -9,7 +9,7 @@ import { createGlobeMap, type MapPoint, type GlobeArc, type GeoInput } from '@ui
   host: { style: 'display: contents' },
   template: `
     <figure data-slot="globe-map" [attr.data-dragging]="state().dragging ? '' : undefined">
-      <div data-slot="globe-map-plot" tabindex="0" role="img" [attr.aria-label]="state().summary">
+      <div data-slot="globe-map-plot" tabindex="0" role="application" aria-roledescription="map" [attr.aria-label]="state().summary">
         <canvas data-slot="globe-map-canvas" aria-hidden="true"></canvas>
         @if (state().tip) {
           <div data-slot="globe-map-tip" aria-hidden="true" [attr.data-below]="state().tip?.below ? '' : undefined" [style.--x]="state().tip?.x ?? '0%'" [style.--y]="state().tip?.y ?? '0%'">

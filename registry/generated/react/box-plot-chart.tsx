@@ -26,7 +26,7 @@ export function BoxPlotChart(props: BoxPlotChartProps) {
 
   return (
     <figure data-slot="box-plot-chart" ref={root}>
-      <div data-slot="box-plot-chart-plot" tabIndex={0} role="img" aria-label={state.summary}>
+      <div data-slot="box-plot-chart-plot" tabIndex={0} role="application" aria-roledescription="chart" aria-label={state.summary}>
         {state.ticks.map((tick) => (
           <span key={tick.id} data-slot="box-plot-chart-tick" aria-hidden="true" style={{ '--y': tick.y + '%' } as CSSProperties}>{tick.label}</span>
         ))}

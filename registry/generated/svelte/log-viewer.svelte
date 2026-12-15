@@ -39,6 +39,7 @@
     </div>
     <input type="search" data-slot="log-viewer-search" placeholder="Search logs" aria-label="Search logs" />
   </header>
+  <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
   <ol data-slot="log-viewer-lines" tabindex="0" aria-live="polite">
     {#each view.lines as ln (ln.id)}
       <li data-slot="log-viewer-line" data-level={ln.level}>

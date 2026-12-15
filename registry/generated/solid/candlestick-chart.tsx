@@ -30,7 +30,7 @@ export function CandlestickChart(props: CandlestickChartProps) {
 
   return (
     <figure data-slot="candlestick-chart" ref={root}>
-      <div data-slot="candlestick-chart-plot" tabindex="0" role="img" aria-label={state().summary}>
+      <div data-slot="candlestick-chart-plot" tabindex="0" role="application" aria-roledescription="chart" aria-label={state().summary}>
         <For each={state().ticks} keyed={(tick: any) => tick.id}>
           {(tick$: () => any) => (
             <span data-slot="candlestick-chart-tick" aria-hidden="true" style={{ '--y': tick$().y + '%' }}>{tick$().label}</span>

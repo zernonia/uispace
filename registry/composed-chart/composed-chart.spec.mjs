@@ -29,7 +29,7 @@ export default defineComponent({
         text('l.label'),
       ])),
     ]),
-    el('div', { 'data-slot': 'composed-chart-plot', tabindex: '0', role: 'img', ':aria-label': 'state.summary', '--bars': 'state.barCount' }, [
+    el('div', { 'data-slot': 'composed-chart-plot', tabindex: '0', role: 'application', 'aria-roledescription': 'chart', ':aria-label': 'state.summary', '--bars': 'state.barCount' }, [
       each('tick', 'state.ticks', 'tick.id', el('span', { 'data-slot': 'composed-chart-tick', '--y': "tick.y + '%'", 'aria-hidden': 'true' }, [text('tick.label')])),
       el('div', { 'data-slot': 'composed-chart-groups', 'aria-hidden': 'true' }, [
         each('g', 'state.groups', 'g.id', el('div', { 'data-slot': 'composed-chart-group', ':data-active': "g.active ? '' : undefined" }, [

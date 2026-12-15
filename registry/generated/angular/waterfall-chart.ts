@@ -14,7 +14,7 @@ import { createWaterfallChart, type WaterfallStep } from '@uispace/core/waterfal
         <span data-kind="down">{{ 'Decrease' }}</span>
         <span data-kind="total">{{ 'Total' }}</span>
       </div>
-      <div data-slot="waterfall-chart-plot" tabindex="0" role="img" [attr.aria-label]="state().summary" [attr.data-shown]="state().shown ? '' : undefined" [style.--zero]="state().zero">
+      <div data-slot="waterfall-chart-plot" tabindex="0" role="application" aria-roledescription="chart" [attr.aria-label]="state().summary" [attr.data-shown]="state().shown ? '' : undefined" [style.--zero]="state().zero">
         @for (tick of state().ticks; track tick.id) {
           <span data-slot="waterfall-chart-tick" aria-hidden="true" [style.--y]="tick.y + '%'">{{ tick.label }}</span>
         }

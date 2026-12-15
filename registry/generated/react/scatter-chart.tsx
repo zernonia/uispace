@@ -42,7 +42,7 @@ export function ScatterChart(props: ScatterChartProps) {
         {state.yLabel ? (
           <span data-slot="scatter-chart-y-label" aria-hidden="true">{state.yLabel}</span>
         ) : null}
-        <div data-slot="scatter-chart-plot" tabIndex={0} role="img" aria-label={state.summary}>
+        <div data-slot="scatter-chart-plot" tabIndex={0} role="application" aria-roledescription="chart" aria-label={state.summary}>
           {state.yTicks.map((t) => (
             <span key={t.id} data-slot="scatter-chart-y-tick" aria-hidden="true" style={{ '--at': t.at + '%' } as CSSProperties}>{t.label}</span>
           ))}

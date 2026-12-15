@@ -9,7 +9,7 @@ import { createPieChart, type PieDatum } from '@uispace/core/pie-chart'
   host: { style: 'display: contents' },
   template: `
     <figure data-slot="pie-chart">
-      <div data-slot="pie-chart-plot" tabindex="0" role="img" [attr.aria-label]="state().summary">
+      <div data-slot="pie-chart-plot" tabindex="0" role="application" aria-roledescription="chart" [attr.aria-label]="state().summary">
         <svg data-slot="pie-chart-svg" viewBox="0 0 200 200" aria-hidden="true">
           @for (s of state().slices; track s.id) {
             <path data-slot="pie-chart-slice" [attr.d]="s.path" [attr.data-active]="s.active ? '' : undefined" [attr.data-dim]="s.dim ? '' : undefined" [style.--c]="s.color" [style.--dx]="s.dx" [style.--dy]="s.dy"></path>

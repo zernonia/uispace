@@ -45,7 +45,7 @@ export function FlowMap(props: FlowMapProps) {
 
   return (
     <figure data-slot="flow-map" ref={root} data-shown={state().shown ? '' : undefined}>
-      <div data-slot="flow-map-plot" tabindex="0" role="img" aria-label={state().summary} style={{ '--ratio': state().ratio }}>
+      <div data-slot="flow-map-plot" tabindex="0" role="application" aria-roledescription="map" aria-label={state().summary} style={{ '--ratio': state().ratio }}>
         <svg data-slot="flow-map-svg" aria-hidden="true" viewBox={state().box}>
           <g data-slot="flow-map-land">
             <For each={state().land} keyed={(l: any) => l.id}>

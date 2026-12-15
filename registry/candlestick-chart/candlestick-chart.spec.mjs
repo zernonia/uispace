@@ -14,7 +14,7 @@ export default defineComponent({
   slots: [],
   mount: 'root',
   template: el('figure', { 'data-slot': 'candlestick-chart', ref: 'root' }, [
-    el('div', { 'data-slot': 'candlestick-chart-plot', tabindex: '0', role: 'img', ':aria-label': 'state.summary' }, [
+    el('div', { 'data-slot': 'candlestick-chart-plot', tabindex: '0', role: 'application', 'aria-roledescription': 'chart', ':aria-label': 'state.summary' }, [
       each('tick', 'state.ticks', 'tick.id', el('span', { 'data-slot': 'candlestick-chart-tick', '--y': "tick.y + '%'", 'aria-hidden': 'true' }, [text('tick.label')])),
       el('div', { 'data-slot': 'candlestick-chart-candles', 'aria-hidden': 'true' }, [
         each('c', 'state.candles', 'c.id', el('div', { 'data-slot': 'candlestick-chart-candle', ':data-up': "c.up ? '' : undefined", '--i': 'c.index', ':data-active': "c.active ? '' : undefined", ':data-dim': "c.dim ? '' : undefined" }, [

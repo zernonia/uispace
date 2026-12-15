@@ -11,4 +11,5 @@
   const context = getContextMenuContext('Target')
 </script>
 
+<!-- svelte-ignore a11y_no_noninteractive_tabindex -->
 <div data-slot="context-menu-target" tabindex="0" aria-haspopup="menu">{@render children?.()}</div>

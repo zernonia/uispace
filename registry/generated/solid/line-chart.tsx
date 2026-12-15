@@ -30,7 +30,7 @@ export function LineChart(props: LineChartProps) {
 
   return (
     <figure data-slot="line-chart" ref={root}>
-      <div data-slot="line-chart-plot" tabindex="0" role="img" aria-label={state().summary}>
+      <div data-slot="line-chart-plot" tabindex="0" role="application" aria-roledescription="chart" aria-label={state().summary}>
         <For each={state().ticks} keyed={(tick: any) => tick.id}>
           {(tick$: () => any) => (
             <span data-slot="line-chart-tick" aria-hidden="true" style={{ '--y': tick$().y + '%' }}>{tick$().label}</span>

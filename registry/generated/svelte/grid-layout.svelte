@@ -43,6 +43,7 @@
       <div data-slot="grid-layout-placeholder" aria-hidden="true" style:--x={view.placeholder?.x ?? '0'} style:--y={view.placeholder?.y ?? '0'} style:--w={view.placeholder?.w ?? '1'} style:--h={view.placeholder?.h ?? '1'}></div>
     {/if}
     {#each view.tiles as t (t.id)}
+      <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
       <article data-slot="grid-layout-item" tabindex="0" aria-roledescription="movable tile" data-id={t.id} aria-label={t.aria} data-moving={t.moving ? '' : undefined} data-mode={t.mode || undefined} data-settling={t.settling ? '' : undefined} data-static={t.locked ? '' : undefined} style:--x={t.x} style:--y={t.y} style:--w={t.w} style:--h={t.h} style:--dx={t.dx} style:--dy={t.dy} style:--pw={t.pw} style:--ph={t.ph} style:--c={t.color} style:--i={t.index}>
         <header data-slot="grid-layout-handle">
           <span data-slot="grid-layout-grip" aria-hidden="true"></span>

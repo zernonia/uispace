@@ -99,7 +99,8 @@
       </button>
     </div>
   </div>
-  <div data-slot="sketch-canvas-surface" tabindex="0" role="img" aria-label={view.summary}>
+  <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
+  <div data-slot="sketch-canvas-surface" tabindex="0" role="application" aria-roledescription="drawing canvas" aria-label={view.summary}>
     <svg data-slot="sketch-canvas-svg" aria-hidden="true">
       {#each view.strokes as s (s.id)}
         <path data-slot="sketch-canvas-stroke" d={s.d} data-tool={s.tool} data-fading={s.fading ? '' : undefined} stroke-width={s.width} style:--c={s.color}></path>

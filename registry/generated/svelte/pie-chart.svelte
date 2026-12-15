@@ -30,7 +30,8 @@
 </script>
 
 <figure data-slot="pie-chart" bind:this={root}>
-  <div data-slot="pie-chart-plot" tabindex="0" role="img" aria-label={view.summary}>
+  <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
+  <div data-slot="pie-chart-plot" tabindex="0" role="application" aria-roledescription="chart" aria-label={view.summary}>
     <svg data-slot="pie-chart-svg" viewBox="0 0 200 200" aria-hidden="true">
       {#each view.slices as s (s.id)}
         <path data-slot="pie-chart-slice" d={s.path} data-active={s.active ? '' : undefined} data-dim={s.dim ? '' : undefined} style:--c={s.color} style:--dx={s.dx} style:--dy={s.dy}></path>

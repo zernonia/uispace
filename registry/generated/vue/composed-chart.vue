@@ -38,7 +38,7 @@ onBeforeUnmount(() => {
         {{ l.label }}
       </button>
     </div>
-    <div data-slot="composed-chart-plot" tabindex="0" role="img" :aria-label="state.summary" :style="{ '--bars': state.barCount }">
+    <div data-slot="composed-chart-plot" tabindex="0" role="application" aria-roledescription="chart" :aria-label="state.summary" :style="{ '--bars': state.barCount }">
       <span v-for="tick in state.ticks" :key="tick.id" data-slot="composed-chart-tick" aria-hidden="true" :style="{ '--y': tick.y + '%' }">{{ tick.label }}</span>
       <div data-slot="composed-chart-groups" aria-hidden="true">
         <div v-for="g in state.groups" :key="g.id" data-slot="composed-chart-group" :data-active="g.active ? '' : undefined">

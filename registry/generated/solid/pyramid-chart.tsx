@@ -47,7 +47,7 @@ export function PyramidChart(props: PyramidChartProps) {
           )}
         </For>
       </div>
-      <div data-slot="pyramid-chart-plot" tabindex="0" role="img" aria-label={state().summary}>
+      <div data-slot="pyramid-chart-plot" tabindex="0" role="application" aria-roledescription="chart" aria-label={state().summary}>
         <For each={state().rows} keyed={(r: any) => r.id}>
           {(r$: () => any) => (
             <div data-slot="pyramid-chart-row" data-active={r$().active ? '' : undefined} data-dim={r$().dim ? '' : undefined} style={{ '--i': r$().index }}>

@@ -38,7 +38,7 @@ onBeforeUnmount(() => {
 
 <template>
   <figure data-slot="flow-map" ref="root" :data-shown="state.shown ? '' : undefined">
-    <div data-slot="flow-map-plot" tabindex="0" role="img" :aria-label="state.summary" :style="{ '--ratio': state.ratio }">
+    <div data-slot="flow-map-plot" tabindex="0" role="application" aria-roledescription="map" :aria-label="state.summary" :style="{ '--ratio': state.ratio }">
       <svg data-slot="flow-map-svg" aria-hidden="true" :viewBox="state.box">
         <g data-slot="flow-map-land"><path v-for="l in state.land" :key="l.id" :d="l.d"></path></g>
         <g v-for="a in state.arcs" :key="a.id" data-slot="flow-map-arc" :data-index="a.index" :data-lit="a.lit ? '' : undefined" :data-dim="a.dim ? '' : undefined" :style="{ '--w': a.width, '--speed': a.speed, '--delay': a.delay }">

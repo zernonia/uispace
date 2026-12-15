@@ -17,7 +17,7 @@ import { createBrushAreaChart, type BrushSeries, type ChartRow } from '@uispace/
           </button>
         }
       </div>
-      <div data-slot="brush-area-chart-plot" tabindex="0" role="img" [attr.aria-label]="state().summary">
+      <div data-slot="brush-area-chart-plot" tabindex="0" role="application" aria-roledescription="chart" [attr.aria-label]="state().summary">
         @for (tick of state().ticks; track tick.id) {
           <span data-slot="brush-area-chart-tick" aria-hidden="true" [style.--y]="tick.y + '%'">{{ tick.label }}</span>
         }

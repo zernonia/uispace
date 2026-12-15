@@ -9,7 +9,7 @@ import { createChoroplethMap, type MapValue, type GeoInput, type MapProjection }
   host: { style: 'display: contents' },
   template: `
     <figure data-slot="choropleth-map" [attr.data-shown]="state().shown ? '' : undefined" [attr.data-zoomed]="state().zoomed ? '' : undefined">
-      <div data-slot="choropleth-map-plot" tabindex="0" role="img" [attr.aria-label]="state().summary" [style.--ratio]="state().ratio">
+      <div data-slot="choropleth-map-plot" tabindex="0" role="application" aria-roledescription="map" [attr.aria-label]="state().summary" [style.--ratio]="state().ratio">
         <svg data-slot="choropleth-map-svg" aria-hidden="true" [attr.viewBox]="state().box">
           <g data-slot="choropleth-map-view" [style.--x]="state().view.x" [style.--y]="state().view.y" [style.--k]="state().view.k">
             @for (a of state().areas; track a.id) {

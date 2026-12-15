@@ -23,7 +23,7 @@ export default defineComponent({
   mount: 'root',
   template: el('figure', { 'data-slot': 'column-chart', ref: 'root', ':data-stacked': "state.stacked ? '' : undefined" }, [
     legend('column-chart'),
-    el('div', { 'data-slot': 'column-chart-plot', tabindex: '0', role: 'img', ':aria-label': 'state.summary' }, [
+    el('div', { 'data-slot': 'column-chart-plot', tabindex: '0', role: 'application', 'aria-roledescription': 'chart', ':aria-label': 'state.summary' }, [
       each('tick', 'state.ticks', 'tick.id', el('span', { 'data-slot': 'column-chart-tick', '--y': "tick.y + '%'", 'aria-hidden': 'true' }, [text('tick.label')])),
       el('div', { 'data-slot': 'column-chart-groups', 'aria-hidden': 'true' }, [
         each('g', 'state.groups', 'g.id', el('div', { 'data-slot': 'column-chart-group', ':data-active': "g.active ? '' : undefined", ':data-dim': "g.dim ? '' : undefined", '--i': 'g.index' }, [

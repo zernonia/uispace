@@ -3,7 +3,7 @@
 // shows its value; the arrows step through the places.
 import { store } from '../store'
 import { formatter } from './chart-scale'
-import { whenVisible } from './chart-kit'
+import { whenVisible, speakTips } from './chart-kit'
 import { features, notAntarctica, fitWorld, type GeoInput, type MapProjection } from './map-kit'
 
 export type { GeoInput, MapProjection } from './map-kit'
@@ -158,11 +158,13 @@ export function createFlowMap(options: Options) {
       plot.addEventListener('pointermove', move)
       plot.addEventListener('pointerleave', leave)
       plot.addEventListener('keydown', key)
+      const quiet = speakTips(plot)
       plot.addEventListener('blur', leave)
       stops.push(() => {
         plot.removeEventListener('pointermove', move)
         plot.removeEventListener('pointerleave', leave)
         plot.removeEventListener('keydown', key)
+        quiet()
         plot.removeEventListener('blur', leave)
       })
       stops.push(whenVisible(el, () => requestAnimationFrame(() => {

@@ -103,7 +103,7 @@ export function SketchCanvas(props: SketchCanvasProps) {
           </button>
         </div>
       </div>
-      <div data-slot="sketch-canvas-surface" tabindex="0" role="img" aria-label={state().summary}>
+      <div data-slot="sketch-canvas-surface" tabindex="0" role="application" aria-roledescription="drawing canvas" aria-label={state().summary}>
         <svg data-slot="sketch-canvas-svg" aria-hidden="true">
           <For each={state().strokes} keyed={(s: any) => s.id}>
             {(s$: () => any) => (

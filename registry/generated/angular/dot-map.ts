@@ -9,7 +9,7 @@ import { createDotMap, type MapPoint, type GeoInput, type MapProjection } from '
   host: { style: 'display: contents' },
   template: `
     <figure data-slot="dot-map" [attr.data-shown]="state().shown ? '' : undefined">
-      <div data-slot="dot-map-plot" tabindex="0" role="img" [attr.aria-label]="state().summary" [style.--ratio]="state().ratio">
+      <div data-slot="dot-map-plot" tabindex="0" role="application" aria-roledescription="map" [attr.aria-label]="state().summary" [style.--ratio]="state().ratio">
         <svg data-slot="dot-map-svg" aria-hidden="true" [attr.viewBox]="state().box">
           <path data-slot="dot-map-dots" [attr.d]="state().dots"></path>
           @for (p of state().places; track p.key) {

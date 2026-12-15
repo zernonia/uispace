@@ -91,7 +91,7 @@ onBeforeUnmount(() => {
         </button>
       </div>
     </div>
-    <div data-slot="sketch-canvas-surface" tabindex="0" role="img" :aria-label="state.summary">
+    <div data-slot="sketch-canvas-surface" tabindex="0" role="application" aria-roledescription="drawing canvas" :aria-label="state.summary">
       <svg data-slot="sketch-canvas-svg" aria-hidden="true">
         <path v-for="s in state.strokes" :key="s.id" data-slot="sketch-canvas-stroke" :d="s.d" :data-tool="s.tool" :data-fading="s.fading ? '' : undefined" :stroke-width="s.width" :style="{ '--c': s.color }"></path>
         <path v-if="state.live" data-slot="sketch-canvas-stroke" data-live="" :d="state.live?.d ?? ''" :data-tool="state.live?.tool ?? 'pen'" :stroke-width="state.live?.width ?? '2'" :style="{ '--c': state.live?.color ?? '' }"></path>

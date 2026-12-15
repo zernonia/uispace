@@ -36,7 +36,7 @@ export function ColumnChart(props: ColumnChartProps) {
           </button>
         ))}
       </div>
-      <div data-slot="column-chart-plot" tabIndex={0} role="img" aria-label={state.summary}>
+      <div data-slot="column-chart-plot" tabIndex={0} role="application" aria-roledescription="chart" aria-label={state.summary}>
         {state.ticks.map((tick) => (
           <span key={tick.id} data-slot="column-chart-tick" aria-hidden="true" style={{ '--y': tick.y + '%' } as CSSProperties}>{tick.label}</span>
         ))}

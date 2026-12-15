@@ -94,7 +94,7 @@ export function SketchCanvas(props: SketchCanvasProps) {
           </button>
         </div>
       </div>
-      <div data-slot="sketch-canvas-surface" tabIndex={0} role="img" aria-label={state.summary}>
+      <div data-slot="sketch-canvas-surface" tabIndex={0} role="application" aria-roledescription="drawing canvas" aria-label={state.summary}>
         <svg data-slot="sketch-canvas-svg" aria-hidden="true">
           {state.strokes.map((s) => (
             <path key={s.id} data-slot="sketch-canvas-stroke" d={s.d} data-tool={s.tool} data-fading={s.fading ? '' : undefined} strokeWidth={s.width} style={{ '--c': s.color } as CSSProperties}></path>

@@ -36,7 +36,8 @@
 </script>
 
 <figure data-slot="range-area-chart" bind:this={root}>
-  <div data-slot="range-area-chart-plot" tabindex="0" role="img" aria-label={view.summary}>
+  <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
+  <div data-slot="range-area-chart-plot" tabindex="0" role="application" aria-roledescription="chart" aria-label={view.summary}>
     {#each view.ticks as tick (tick.id)}
       <span data-slot="range-area-chart-tick" aria-hidden="true" style:--y={tick.y + '%'}>{tick.label}</span>
     {/each}

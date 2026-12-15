@@ -44,7 +44,7 @@ export function HeatmapChart(props: HeatmapChartProps) {
             <span>Fri</span>
             <span></span>
           </div>
-          <div data-slot="heatmap-chart-plot" tabIndex={0} role="img" aria-label={state.summary}>
+          <div data-slot="heatmap-chart-plot" tabIndex={0} role="application" aria-roledescription="chart" aria-label={state.summary}>
             {state.cells.map((c) => (
               <span key={c.id} data-slot="heatmap-chart-cell" aria-hidden="true" data-level={c.level} data-active={c.active ? '' : undefined} style={{ '--col': c.col, '--row': c.row, '--p': c.p, '--delay': c.delay } as CSSProperties}></span>
             ))}

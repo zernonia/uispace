@@ -8,7 +8,7 @@ import { createVelocityTracker } from '@ui-sdk/core/gesture'
 import { animate } from 'animejs'
 import { store } from '../store'
 import { formatter } from './chart-scale'
-import { reducedMotion } from './chart-kit'
+import { reducedMotion, speakTips } from './chart-kit'
 import { features, resolveColor, watchTheme, watchSize, type GeoInput } from './map-kit'
 import type { MapPoint } from './flow-map'
 
@@ -309,11 +309,13 @@ export function createGlobeMap(options: Options) {
       plot.addEventListener('pointerleave', leave)
       plot.addEventListener('pointerdown', down)
       plot.addEventListener('keydown', key)
+      const quiet = speakTips(plot)
       stops.push(() => {
         plot.removeEventListener('pointermove', move)
         plot.removeEventListener('pointerleave', leave)
         plot.removeEventListener('pointerdown', down)
         plot.removeEventListener('keydown', key)
+        quiet()
       })
       api.setArcs = (v: GlobeArc[] | undefined) => {
         arcs = v ?? []

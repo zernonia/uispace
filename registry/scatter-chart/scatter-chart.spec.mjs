@@ -27,7 +27,7 @@ export default defineComponent({
     legend('scatter-chart'),
     el('div', { 'data-slot': 'scatter-chart-frame' }, [
       when('state.yLabel', el('span', { 'data-slot': 'scatter-chart-y-label', 'aria-hidden': 'true' }, [text('state.yLabel')])),
-      el('div', { 'data-slot': 'scatter-chart-plot', tabindex: '0', role: 'img', ':aria-label': 'state.summary' }, [
+      el('div', { 'data-slot': 'scatter-chart-plot', tabindex: '0', role: 'application', 'aria-roledescription': 'chart', ':aria-label': 'state.summary' }, [
         each('t', 'state.yTicks', 't.id', el('span', { 'data-slot': 'scatter-chart-y-tick', '--at': "t.at + '%'", 'aria-hidden': 'true' }, [text('t.label')])),
         each('t', 'state.xTicks', 't.id', el('span', { 'data-slot': 'scatter-chart-x-tick', '--at': "t.at + '%'", 'aria-hidden': 'true' }, [text('t.label')])),
         each('d', 'state.dots', 'd.id', el('span', { 'data-slot': 'scatter-chart-dot', '--x': 'd.x', '--y': 'd.y', '--s': 'd.s', '--c': 'd.color', '--i': 'd.index', ':data-on': "d.on ? '' : undefined", ':data-active': "d.active ? '' : undefined", 'aria-hidden': 'true' })),

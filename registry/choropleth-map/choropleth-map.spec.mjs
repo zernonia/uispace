@@ -31,7 +31,7 @@ export default defineComponent({
   },
   mount: 'root',
   template: el('figure', { 'data-slot': 'choropleth-map', ref: 'root', ':data-shown': "state.shown ? '' : undefined", ':data-zoomed': "state.zoomed ? '' : undefined" }, [
-    el('div', { 'data-slot': 'choropleth-map-plot', tabindex: '0', role: 'img', ':aria-label': 'state.summary', '--ratio': 'state.ratio' }, [
+    el('div', { 'data-slot': 'choropleth-map-plot', tabindex: '0', role: 'application', 'aria-roledescription': 'map', ':aria-label': 'state.summary', '--ratio': 'state.ratio' }, [
       el('svg', { 'data-slot': 'choropleth-map-svg', ':viewBox': 'state.box', 'aria-hidden': 'true' }, [
         el('g', { 'data-slot': 'choropleth-map-view', '--x': 'state.view.x', '--y': 'state.view.y', '--k': 'state.view.k' }, [
           each('a', 'state.areas', 'a.id', el('path', { 'data-slot': 'choropleth-map-area', ':d': 'a.d', ':data-index': 'a.index', '--c': 'a.color', ':data-active': "a.active ? '' : undefined", ':data-dim': "a.dim ? '' : undefined", ':data-empty': "a.has ? undefined : ''" })),

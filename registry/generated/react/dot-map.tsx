@@ -36,7 +36,7 @@ export function DotMap(props: DotMapProps) {
 
   return (
     <figure data-slot="dot-map" ref={root} data-shown={state.shown ? '' : undefined}>
-      <div data-slot="dot-map-plot" tabIndex={0} role="img" aria-label={state.summary} style={{ '--ratio': state.ratio } as CSSProperties}>
+      <div data-slot="dot-map-plot" tabIndex={0} role="application" aria-roledescription="map" aria-label={state.summary} style={{ '--ratio': state.ratio } as CSSProperties}>
         <svg data-slot="dot-map-svg" aria-hidden="true" viewBox={state.box}>
           <path data-slot="dot-map-dots" d={state.dots}></path>
           {state.places.map((p) => (

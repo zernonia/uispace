@@ -15,7 +15,7 @@ export default defineComponent({
   slots: [],
   mount: 'root',
   template: el('figure', { 'data-slot': 'box-plot-chart', ref: 'root' }, [
-    el('div', { 'data-slot': 'box-plot-chart-plot', tabindex: '0', role: 'img', ':aria-label': 'state.summary' }, [
+    el('div', { 'data-slot': 'box-plot-chart-plot', tabindex: '0', role: 'application', 'aria-roledescription': 'chart', ':aria-label': 'state.summary' }, [
       each('tick', 'state.ticks', 'tick.id', el('span', { 'data-slot': 'box-plot-chart-tick', '--y': "tick.y + '%'", 'aria-hidden': 'true' }, [text('tick.label')])),
       el('div', { 'data-slot': 'box-plot-chart-groups', 'aria-hidden': 'true' }, [
         each('b', 'state.boxes', 'b.id', el('div', { 'data-slot': 'box-plot-chart-group', '--c': 'b.color', '--i': 'b.index', '--max': 'b.max', '--q3': 'b.q3', '--median': 'b.median', '--q1': 'b.q1', '--min': 'b.min', ':data-active': "b.active ? '' : undefined", ':data-dim': "b.dim ? '' : undefined" }, [

@@ -39,7 +39,7 @@ onBeforeUnmount(() => {
         {{ l.label }}
       </button>
     </div>
-    <div data-slot="column-chart-plot" tabindex="0" role="img" :aria-label="state.summary">
+    <div data-slot="column-chart-plot" tabindex="0" role="application" aria-roledescription="chart" :aria-label="state.summary">
       <span v-for="tick in state.ticks" :key="tick.id" data-slot="column-chart-tick" aria-hidden="true" :style="{ '--y': tick.y + '%' }">{{ tick.label }}</span>
       <div data-slot="column-chart-groups" aria-hidden="true">
         <div v-for="g in state.groups" :key="g.id" data-slot="column-chart-group" :data-active="g.active ? '' : undefined" :data-dim="g.dim ? '' : undefined" :style="{ '--i': g.index }">

@@ -44,6 +44,7 @@
   })
 </script>
 
+<!-- svelte-ignore a11y_no_noninteractive_tabindex -->
 <div data-slot="zoom-pan" tabindex="0" role="group" aria-roledescription="zoomable view" aria-label="Drag to pan, wheel or pinch to zoom" bind:this={root} data-dragging={view.dragging ? '' : undefined}>
   <div data-slot="zoom-pan-content" style:--x={view.x} style:--y={view.y} style:--scale={view.scale}>{@render children?.()}</div>
   {#if view.controls}

@@ -30,7 +30,7 @@ onBeforeUnmount(() => {
 
 <template>
   <figure data-slot="box-plot-chart" ref="root">
-    <div data-slot="box-plot-chart-plot" tabindex="0" role="img" :aria-label="state.summary">
+    <div data-slot="box-plot-chart-plot" tabindex="0" role="application" aria-roledescription="chart" :aria-label="state.summary">
       <span v-for="tick in state.ticks" :key="tick.id" data-slot="box-plot-chart-tick" aria-hidden="true" :style="{ '--y': tick.y + '%' }">{{ tick.label }}</span>
       <div data-slot="box-plot-chart-groups" aria-hidden="true">
         <div v-for="b in state.boxes" :key="b.id" data-slot="box-plot-chart-group" :data-active="b.active ? '' : undefined" :data-dim="b.dim ? '' : undefined" :style="{ '--c': b.color, '--i': b.index, '--max': b.max, '--q3': b.q3, '--median': b.median, '--q1': b.q1, '--min': b.min }">

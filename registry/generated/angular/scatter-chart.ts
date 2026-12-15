@@ -21,7 +21,7 @@ import { createScatterChart, type ChartSeries, type ScatterPoint } from '@uispac
         @if (state().yLabel) {
           <span data-slot="scatter-chart-y-label" aria-hidden="true">{{ state().yLabel }}</span>
         }
-        <div data-slot="scatter-chart-plot" tabindex="0" role="img" [attr.aria-label]="state().summary">
+        <div data-slot="scatter-chart-plot" tabindex="0" role="application" aria-roledescription="chart" [attr.aria-label]="state().summary">
           @for (t of state().yTicks; track t.id) {
             <span data-slot="scatter-chart-y-tick" aria-hidden="true" [style.--at]="t.at + '%'">{{ t.label }}</span>
           }

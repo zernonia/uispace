@@ -14,7 +14,7 @@ export default defineComponent({
   slots: [],
   mount: 'root',
   template: el('figure', { 'data-slot': 'line-chart', ref: 'root' }, [
-    el('div', { 'data-slot': 'line-chart-plot', tabindex: '0', role: 'img', ':aria-label': 'state.summary' }, [
+    el('div', { 'data-slot': 'line-chart-plot', tabindex: '0', role: 'application', 'aria-roledescription': 'chart', ':aria-label': 'state.summary' }, [
       each('tick', 'state.ticks', 'tick.id', el('span', { 'data-slot': 'line-chart-tick', '--y': "tick.y + '%'", 'aria-hidden': 'true' }, [text('tick.label')])),
       el('svg', { 'data-slot': 'line-chart-svg', viewBox: '0 0 600 240', preserveAspectRatio: 'none', 'aria-hidden': 'true' }, [
         el('defs', {}, [

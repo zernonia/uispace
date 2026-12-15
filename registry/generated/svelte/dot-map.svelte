@@ -48,7 +48,8 @@
 </script>
 
 <figure data-slot="dot-map" bind:this={root} data-shown={view.shown ? '' : undefined}>
-  <div data-slot="dot-map-plot" tabindex="0" role="img" aria-label={view.summary} style:--ratio={view.ratio}>
+  <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
+  <div data-slot="dot-map-plot" tabindex="0" role="application" aria-roledescription="map" aria-label={view.summary} style:--ratio={view.ratio}>
     <svg data-slot="dot-map-svg" aria-hidden="true" viewBox={view.box}>
       <path data-slot="dot-map-dots" d={view.dots}></path>
       {#each view.places as p (p.key)}

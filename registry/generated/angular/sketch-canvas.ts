@@ -70,7 +70,7 @@ import { createSketchCanvas, type SketchStroke } from '@uispace/core/sketch-canv
           </button>
         </div>
       </div>
-      <div data-slot="sketch-canvas-surface" tabindex="0" role="img" [attr.aria-label]="state().summary">
+      <div data-slot="sketch-canvas-surface" tabindex="0" role="application" aria-roledescription="drawing canvas" [attr.aria-label]="state().summary">
         <svg data-slot="sketch-canvas-svg" aria-hidden="true">
           @for (s of state().strokes; track s.id) {
             <path data-slot="sketch-canvas-stroke" [attr.d]="s.d" [attr.data-tool]="s.tool" [attr.data-fading]="s.fading ? '' : undefined" [attr.stroke-width]="s.width" [style.--c]="s.color"></path>

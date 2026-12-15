@@ -19,7 +19,7 @@ export default defineComponent({
       el('span', { 'data-kind': 'down' }, [text("'Decrease'")]),
       el('span', { 'data-kind': 'total' }, [text("'Total'")]),
     ]),
-    el('div', { 'data-slot': 'waterfall-chart-plot', tabindex: '0', role: 'img', ':aria-label': 'state.summary', '--zero': 'state.zero', ':data-shown': "state.shown ? '' : undefined" }, [
+    el('div', { 'data-slot': 'waterfall-chart-plot', tabindex: '0', role: 'application', 'aria-roledescription': 'chart', ':aria-label': 'state.summary', '--zero': 'state.zero', ':data-shown': "state.shown ? '' : undefined" }, [
       each('tick', 'state.ticks', 'tick.id', el('span', { 'data-slot': 'waterfall-chart-tick', '--y': "tick.y + '%'", 'aria-hidden': 'true' }, [text('tick.label')])),
       el('div', { 'data-slot': 'waterfall-chart-steps', 'aria-hidden': 'true' }, [
         each('s', 'state.steps', 's.id', el('div', { 'data-slot': 'waterfall-chart-step', ':data-kind': 's.kind', '--i': 's.index', ':data-active': "s.active ? '' : undefined", ':data-dim': "s.dim ? '' : undefined" }, [

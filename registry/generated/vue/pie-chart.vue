@@ -28,7 +28,7 @@ onBeforeUnmount(() => {
 
 <template>
   <figure data-slot="pie-chart" ref="root">
-    <div data-slot="pie-chart-plot" tabindex="0" role="img" :aria-label="state.summary">
+    <div data-slot="pie-chart-plot" tabindex="0" role="application" aria-roledescription="chart" :aria-label="state.summary">
       <svg data-slot="pie-chart-svg" viewBox="0 0 200 200" aria-hidden="true">
         <path v-for="s in state.slices" :key="s.id" data-slot="pie-chart-slice" :d="s.path" :data-active="s.active ? '' : undefined" :data-dim="s.dim ? '' : undefined" :style="{ '--c': s.color, '--dx': s.dx, '--dy': s.dy }"></path>
       </svg>

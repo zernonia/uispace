@@ -24,7 +24,7 @@ export function CandlestickChart(props: CandlestickChartProps) {
 
   return (
     <figure data-slot="candlestick-chart" ref={root}>
-      <div data-slot="candlestick-chart-plot" tabIndex={0} role="img" aria-label={state.summary}>
+      <div data-slot="candlestick-chart-plot" tabIndex={0} role="application" aria-roledescription="chart" aria-label={state.summary}>
         {state.ticks.map((tick) => (
           <span key={tick.id} data-slot="candlestick-chart-tick" aria-hidden="true" style={{ '--y': tick.y + '%' } as CSSProperties}>{tick.label}</span>
         ))}

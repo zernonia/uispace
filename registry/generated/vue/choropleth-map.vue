@@ -40,7 +40,7 @@ onBeforeUnmount(() => {
 
 <template>
   <figure data-slot="choropleth-map" ref="root" :data-shown="state.shown ? '' : undefined" :data-zoomed="state.zoomed ? '' : undefined">
-    <div data-slot="choropleth-map-plot" tabindex="0" role="img" :aria-label="state.summary" :style="{ '--ratio': state.ratio }">
+    <div data-slot="choropleth-map-plot" tabindex="0" role="application" aria-roledescription="map" :aria-label="state.summary" :style="{ '--ratio': state.ratio }">
       <svg data-slot="choropleth-map-svg" aria-hidden="true" :viewBox="state.box">
         <g data-slot="choropleth-map-view" :style="{ '--x': state.view.x, '--y': state.view.y, '--k': state.view.k }">
           <path v-for="a in state.areas" :key="a.id" data-slot="choropleth-map-area" :d="a.d" :data-index="a.index" :data-active="a.active ? '' : undefined" :data-dim="a.dim ? '' : undefined" :data-empty="a.has ? undefined : ''" :style="{ '--c': a.color }"></path>

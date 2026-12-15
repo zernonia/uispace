@@ -30,6 +30,7 @@
 </script>
 
 <div data-slot="context-menu" bind:this={root}>
+  <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
   <div data-slot="context-menu-target" tabindex="0" aria-haspopup="menu">{@render children?.()}</div>
   {#if view.open}
     <div role="menu" tabindex="-1" data-slot="context-menu-content" style:--menu-x={view.x + 'px'} style:--menu-y={view.y + 'px'}>

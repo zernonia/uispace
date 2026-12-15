@@ -36,7 +36,7 @@ export function ComposedChart(props: ComposedChartProps) {
           </button>
         ))}
       </div>
-      <div data-slot="composed-chart-plot" tabIndex={0} role="img" aria-label={state.summary} style={{ '--bars': state.barCount } as CSSProperties}>
+      <div data-slot="composed-chart-plot" tabIndex={0} role="application" aria-roledescription="chart" aria-label={state.summary} style={{ '--bars': state.barCount } as CSSProperties}>
         {state.ticks.map((tick) => (
           <span key={tick.id} data-slot="composed-chart-tick" aria-hidden="true" style={{ '--y': tick.y + '%' } as CSSProperties}>{tick.label}</span>
         ))}

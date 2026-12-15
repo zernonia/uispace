@@ -46,7 +46,7 @@ export function ComposedChart(props: ComposedChartProps) {
           )}
         </For>
       </div>
-      <div data-slot="composed-chart-plot" tabindex="0" role="img" aria-label={state().summary} style={{ '--bars': state().barCount }}>
+      <div data-slot="composed-chart-plot" tabindex="0" role="application" aria-roledescription="chart" aria-label={state().summary} style={{ '--bars': state().barCount }}>
         <For each={state().ticks} keyed={(tick: any) => tick.id}>
           {(tick$: () => any) => (
             <span data-slot="composed-chart-tick" aria-hidden="true" style={{ '--y': tick$().y + '%' }}>{tick$().label}</span>

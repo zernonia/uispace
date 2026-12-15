@@ -19,7 +19,7 @@ export default defineComponent({
   },
   mount: 'root',
   template: el('figure', { 'data-slot': 'pie-chart', ref: 'root' }, [
-    el('div', { 'data-slot': 'pie-chart-plot', tabindex: '0', role: 'img', ':aria-label': 'state.summary' }, [
+    el('div', { 'data-slot': 'pie-chart-plot', tabindex: '0', role: 'application', 'aria-roledescription': 'chart', ':aria-label': 'state.summary' }, [
       el('svg', { 'data-slot': 'pie-chart-svg', viewBox: '0 0 200 200', 'aria-hidden': 'true' }, [
         each('s', 'state.slices', 's.id', el('path', { 'data-slot': 'pie-chart-slice', ':d': 's.path', '--c': 's.color', '--dx': 's.dx', '--dy': 's.dy', ':data-active': "s.active ? '' : undefined", ':data-dim': "s.dim ? '' : undefined" })),
       ]),

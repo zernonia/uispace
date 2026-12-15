@@ -32,7 +32,7 @@ onBeforeUnmount(() => {
 
 <template>
   <figure data-slot="range-area-chart" ref="root">
-    <div data-slot="range-area-chart-plot" tabindex="0" role="img" :aria-label="state.summary">
+    <div data-slot="range-area-chart-plot" tabindex="0" role="application" aria-roledescription="chart" :aria-label="state.summary">
       <span v-for="tick in state.ticks" :key="tick.id" data-slot="range-area-chart-tick" aria-hidden="true" :style="{ '--y': tick.y + '%' }">{{ tick.label }}</span>
       <svg data-slot="range-area-chart-svg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
         <path data-slot="range-area-chart-band" :d="state.band"></path>

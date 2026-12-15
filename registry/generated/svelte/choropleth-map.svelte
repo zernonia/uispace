@@ -48,7 +48,8 @@
 </script>
 
 <figure data-slot="choropleth-map" bind:this={root} data-shown={view.shown ? '' : undefined} data-zoomed={view.zoomed ? '' : undefined}>
-  <div data-slot="choropleth-map-plot" tabindex="0" role="img" aria-label={view.summary} style:--ratio={view.ratio}>
+  <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
+  <div data-slot="choropleth-map-plot" tabindex="0" role="application" aria-roledescription="map" aria-label={view.summary} style:--ratio={view.ratio}>
     <svg data-slot="choropleth-map-svg" aria-hidden="true" viewBox={view.box}>
       <g data-slot="choropleth-map-view" style:--x={view.view.x} style:--y={view.view.y} style:--k={view.view.k}>
         {#each view.areas as a (a.id)}

@@ -45,6 +45,7 @@
 
 <figure data-slot="video-player" bind:this={root} data-playing={view.playing ? '' : undefined} data-started={view.started ? '' : undefined}>
   {#if view.hasSrc}
+    <!-- svelte-ignore a11y_media_has_caption -->
     <video data-slot="video-player-video" preload="metadata" src={view.src} poster={view.poster}>
       {#if view.captions}
         <track kind="captions" label="Captions" src={view.captions} srclang={view.captionsLang} default={true} />
