@@ -1,7 +1,103 @@
 [
  {
+  "date": "2026-12-16",
+  "notes": [
+   {
+    "text": "Docs: install troubleshooting, load the theme from CSS",
+    "kind": "improved",
+    "pro": false,
+    "commit": "3bb6ff8"
+   },
+   {
+    "text": "Registry (by hand): templates land in components/uispace/templates/<slug>/, theme via CSS",
+    "kind": "improved",
+    "pro": false,
+    "commit": "229d03f"
+   },
+   {
+    "text": "Generated components build in strict projects (noUnusedLocals, no NG8113)",
+    "kind": "improved",
+    "pro": false,
+    "commit": "87e464d"
+   },
+   {
+    "text": "Bundle sizes from check:shake",
+    "kind": "improved",
+    "pro": false,
+    "commit": "503195f"
+   },
+   {
+    "text": "Pin maplibre-gl@5 in install lists and the registry",
+    "kind": "improved",
+    "pro": false,
+    "commit": "dc56c3f"
+   },
+   {
+    "text": "Tile maps: import MapLibre in a way Node can load (SvelteKit server render)",
+    "kind": "improved",
+    "pro": false,
+    "commit": "6a635b5"
+   },
+   {
+    "text": "Vue registry: files land in the components folder in Nuxt 4 too",
+    "kind": "improved",
+    "pro": false,
+    "commit": "5e48193"
+   },
+   {
+    "text": "Tilt card: the shadow leans with sin() instead of dividing by 1deg",
+    "kind": "improved",
+    "pro": false,
+    "commit": "9daec56"
+   },
+   {
+    "text": "Registry: an item brings the uispace components it imports",
+    "kind": "improved",
+    "pro": false,
+    "commit": "46ef9cf"
+   },
+   {
+    "text": "Release v0.2.0",
+    "kind": "improved",
+    "pro": false,
+    "commit": "4368d32"
+   },
+   {
+    "text": "Bundle sizes from check:shake",
+    "kind": "improved",
+    "pro": false,
+    "commit": "4dda587"
+   },
+   {
+    "text": "Site: clearer hero, what you install, search synonyms, Markdown per framework, phone fixes",
+    "kind": "fixed",
+    "pro": false,
+    "commit": "41f4d25"
+   },
+   {
+    "text": "Registry: shadcn items list the same packages as the docs (tile maps bring maplibre-gl)",
+    "kind": "improved",
+    "pro": false,
+    "commit": "4c67cf8"
+   }
+  ],
+  "added": []
+ },
+ {
   "date": "2026-12-15",
   "notes": [
+   {
+    "text": "⌘K palette: pages you slide into — framework, theme, browse",
+    "kind": "improved",
+    "pro": false,
+    "commit": "4d7f99b"
+   },
+   {
+    "text": "Refresh site data",
+    "kind": "improved",
+    "pro": false,
+    "commit": "fa2a0f8"
+   },
    {
     "text": "Re-shoot every card, anatomy and share picture",
     "kind": "improved",
