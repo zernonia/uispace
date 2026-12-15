@@ -3,6 +3,30 @@
   "date": "2026-12-15",
   "notes": [
    {
+    "text": "Re-shoot every card picture, the anatomy and the share pictures after the contrast and checkbox fixes",
+    "kind": "fixed",
+    "pro": false,
+    "commit": "6c915c3"
+   },
+   {
+    "text": "Checkbox mixed state: filled with a minus, not an empty box with a tick and minus poking out",
+    "kind": "improved",
+    "pro": false,
+    "commit": "3789bd7"
+   },
+   {
+    "text": "Scroll area 'Both axes' demo: the table runs edge to edge (no padding strip beside the pinned column)",
+    "kind": "improved",
+    "pro": false,
+    "commit": "59d76d3"
+   },
+   {
+    "text": "Refresh site data",
+    "kind": "improved",
+    "pro": false,
+    "commit": "7ec7b10"
+   },
+   {
     "text": "Re-shoot the primitive cards and anatomy after the control-edge contrast change",
     "kind": "improved",
     "pro": false,
