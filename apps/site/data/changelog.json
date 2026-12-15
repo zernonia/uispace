@@ -3,6 +3,18 @@
   "date": "2026-12-15",
   "notes": [
    {
+    "text": "Checkbox: draw the tick instead of popping the box",
+    "kind": "improved",
+    "pro": false,
+    "commit": "9431aea"
+   },
+   {
+    "text": "Refresh site data",
+    "kind": "improved",
+    "pro": false,
+    "commit": "5c29c89"
+   },
+   {
     "text": "Re-shoot every card picture, the anatomy and the share pictures after the contrast and checkbox fixes",
     "kind": "fixed",
     "pro": false,
