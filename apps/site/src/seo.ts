@@ -35,7 +35,7 @@ export function seoPage(catalog: Entry[], route: Route, path: string, m: { title
     const e = catalog.find((c) => c.slug === route.slug)
     return e ? { ...base, id: e.slug, label: e.title, kind: kindOf(e.kind).label, slug: e.slug, picture: e.description.length < 110 && e.kind !== 'template' ? `${e.description} ${e.pro ? 'For' : 'Free and MIT, for'} React, Vue, Svelte, Solid, Angular and Web Components.` : e.description } : null
   }
-  if (route.page === 'browse') return route.kind ? { ...base, id: `browse-${route.kind}`, label: kindOf(route.kind).label, kind: `${catalog.filter((c) => c.kind === route.kind).length} to copy` } : { ...base, id: 'home', label: 'Every component, every framework', kind: 'Open source, MIT' }
+  if (route.page === 'browse') return route.kind ? { ...base, id: `browse-${route.kind}`, label: kindOf(route.kind).label, kind: `${catalog.filter((c) => c.kind === route.kind).length} to copy` } : { ...base, id: 'home', label: 'Animated components, the same in every framework', kind: 'Open source, MIT' }
   if (route.page === 'for') return { ...base, id: `for-${route.fw}`, label: label.replace(/:.*$/, ''), kind: 'Free, MIT' }
   if (route.page === 'compare') return { ...base, id: route.slug ? `compare-${route.slug}` : 'compare', label: label.replace(/:.*$/, ''), kind: 'Compare' }
   if (route.page === 'util') return { ...base, id: `util-${route.slug}`, label: label.replace(/ ·.*$/, ''), kind: 'Utility' }
