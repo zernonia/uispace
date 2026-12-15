@@ -43,6 +43,7 @@ const typeOf = (c) => (c.kind === 'block' || c.kind === 'template' ? 'registry:b
  */
 export function buildShadcn(catalog, docs, out, site, read) {
   let count = 0
+  const slugs = new Set(catalog.filter((c) => !c.pro).map((c) => c.slug))
   for (const [fw, cfg] of Object.entries(SHADCN)) {
     const dir = join(out, 'r', cfg.dir)
     mkdirSync(dir, { recursive: true })
@@ -62,7 +63,7 @@ export function buildShadcn(catalog, docs, out, site, read) {
       const got = read(fw, c)
       if (!got) continue
       // The uispace components its files import (a template's blocks and scenes).
-      const uses = [...new Set(got.files.flatMap((f) => [...f.content.matchAll(/components\/uispace\/([\w-]+)/g)].map((m) => m[1])))].filter((n) => n !== c.slug)
+      const uses = usesOf(got.files.map((f) => f.content), c.slug, slugs)
       const deps = [itemUrl(site, fw, 'theme'), ...uses.map((n) => itemUrl(site, fw, n))]
       items.push({
         $schema: `${cfg.schema}/registry-item.json`,
@@ -98,6 +99,17 @@ export function buildShadcn(catalog, docs, out, site, read) {
 /** A template's page imports its blocks from beside it. Installed, the page sits in
  *  uispace/templates/<slug>/ and the blocks two folders up, so the imports are relative and work
  *  whatever the project's aliases are (SvelteKit has moved from $lib to #lib, for one). */
+/** The other uispace components an item's files import: by ./components/uispace/<name> (a page)
+ *  or by a relative ./<name> or ../../<name> (a block's own siblings, a template's blocks once
+ *  aliased), with or without an extension. Only real catalogue slugs count, so an item's own
+ *  parts (tour-context) and a template's content file stay out. */
+export function usesOf(contents, slug, slugs) {
+  const names = new Set()
+  for (const text of contents)
+    for (const m of text.matchAll(/['"](?:\.{1,2}\/)+(?:components\/uispace\/)?([\w-]+?)(?:\.(?:svelte|vue|tsx?|jsx?))?['"]/g)) names.add(m[1])
+  return [...names].filter((n) => n !== slug && slugs.has(n))
+}
+
 export function aliasBlocks(source) {
   return source.replace(/(['"])\.\/components\/uispace\//g, '$1../../')
 }

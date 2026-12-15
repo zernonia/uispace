@@ -7,7 +7,7 @@
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs'
 import { join, dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { buildShadcn, aliasBlocks, SHADCN } from './shadcn.mjs'
+import { buildShadcn, aliasBlocks, usesOf, SHADCN } from './shadcn.mjs'
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '../..')
 const FWS = ['react', 'vue', 'svelte', 'solid', 'angular', 'web']
@@ -34,6 +34,7 @@ export function buildRegistry(catalog, docs, out, site) {
   }))
   writeFileSync(join(dir, 'index.json'), JSON.stringify({ name: 'uispace', homepage: site, frameworks: FWS, items: index }, null, 2))
 
+  const slugs = new Set(catalog.map((c) => c.slug))
   for (const c of catalog) {
     const d = docs[c.slug]
     if (!d) continue
@@ -54,6 +55,9 @@ export function buildRegistry(catalog, docs, out, site) {
         const content = read(join(root, 'registry/generated', f, `${c.slug}.${EXT[f]}`))
         if (content) files = [{ path: `components/uispace/${c.slug}.${EXT[f]}`, content }, ...partFiles(c.slug, f).map((x) => ({ path: `components/uispace/${x.name}`, content: x.content }))]
       }
+      // The other uispace components its files import, which have to be added too.
+      const uses = c.kind === 'template' ? [] : usesOf(files.map((x) => x.content), c.slug, slugs)
+      if (uses.length) note = `It uses ${uses.join(', ')}: add ${uses.length === 1 ? 'it' : 'them'} to components/uispace/ too (each is its own registry item).`
       const item = {
         slug: c.slug,
         title: c.title,
@@ -67,6 +71,7 @@ export function buildRegistry(catalog, docs, out, site) {
         usage: d.usage?.[f] ?? '',
         ...(note ? { note } : {}),
         ...(c.blocks ? { blocks: c.blocks } : {}),
+        ...(uses.length ? { uses } : {}),
         props: d.props,
         events: d.events,
         docs: `${site}/c/${c.slug}/`,
