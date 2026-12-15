@@ -344,7 +344,7 @@
       scale: 0.9;
     }
 
-    &[data-checked] {
+    &:is([data-checked], [data-indeterminate]) {
       border-color: color-mix(in oklab, var(--ui-primary) 80%, black);
       background: var(--ui-primary);
     }
@@ -354,7 +354,15 @@
     border-radius: calc(var(--ui-radius) * 0.5);
   }
 
-  :is([data-slot="checkbox-indicator"], [data-slot="radio-indicator"])[data-checked] {
+  /* An indicator may hold a tick and a minus (a "select all" box): it shows the minus while mixed
+     and the tick otherwise, never both side by side. */
+  [data-slot="checkbox-indicator"]:has(> svg + svg) {
+    & > svg:last-child { display: none; }
+    &[data-indeterminate] > svg:first-child { display: none; }
+    &[data-indeterminate] > svg:last-child { display: block; }
+  }
+
+  :is([data-slot="checkbox-indicator"], [data-slot="radio-indicator"]):is([data-checked], [data-indeterminate]) {
     animation: us-pop var(--us-spring-bouncy-duration) var(--us-spring-bouncy);
   }
 
