@@ -739,31 +739,9 @@ addEventListener('popstate', () => void render(parse(location.pathname, location
 
 let themeTimer: ReturnType<typeof setTimeout> | undefined
 function wireSidebar() {
-  const search = $<HTMLInputElement>('#side-search', side)!
-  search.addEventListener('input', () => {
-    const q = search.value.trim().toLowerCase()
-    for (const g of $$<HTMLElement & { open: boolean }>('.side-group', side)) {
-      let any = false
-      for (const all of $$('.side-all', g)) all.hidden = !!q
-      for (const item of $$('.side-item:not(.side-all)', g)) {
-        const hit = !q || item.dataset.search!.includes(q)
-        item.hidden = !hit
-        any ||= hit
-      }
-      g.hidden = !any
-      if (q) g.open = any
-    }
-  })
-  search.addEventListener('keydown', (e) => {
-    if (e.key === 'Enter') {
-      const first = $$<HTMLAnchorElement>('.side-item:not(.side-all)', side).find((i) => !i.hidden)
-      if (first && search.value) navigate(first.href)
-    } else if (e.key === 'Escape') {
-      search.value = ''
-      search.dispatchEvent(new Event('input'))
-      search.blur()
-    }
-  })
+  // Search is the ⌘K palette (palette.ts), not a filter on this list.
+  for (const b of $$<HTMLElement>('[data-palette]', side)) b.addEventListener('click', () => void showPalette())
+  if (!/Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent)) for (const k of $$('[data-shortcut]', side)) k.textContent = 'Ctrl K'
   const choice = document.documentElement.dataset.themeChoice ?? 'system'
   for (const c of segs(side, 'theme-choice')) c.value = choice
   onSeg(side, 'theme-choice', (v) => applyTheme(v as 'light' | 'dark' | 'system'))
@@ -820,11 +798,19 @@ matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => {
   if ((document.documentElement.dataset.themeChoice ?? 'system') === 'system') applyTheme('system')
 })
 
+// The ⌘K palette: one search over components, docs, utilities and actions. Its module (and the
+// docs index it fetches) load the first time it opens.
+const showPalette = async (query = '') => {
+  closeMenu()
+  const { openPalette } = await import('./palette')
+  openPalette({ catalog, navigate, framework: () => fw, setFramework: (f) => changeFw(f as Framework), setTheme: applyTheme, toast }, query)
+}
 addEventListener('keydown', (e) => {
-  if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+  const typing = (e.target as Element)?.closest?.('input, textarea, select, [contenteditable="true"], .cm-editor')
+  if (((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') || (e.key === '/' && !typing && !e.metaKey && !e.ctrlKey && !e.altKey)) {
+    if (document.querySelector('dialog.cmdk[open]')) return
     e.preventDefault()
-    if (matchMedia('(max-width: 900px)').matches) setMenu(true)
-    $<HTMLInputElement>('#side-search')?.focus()
+    void showPalette()
   }
 })
 
@@ -847,10 +833,7 @@ addEventListener('keydown', (e) => {
     menu.focus()
   }
 })
-document.getElementById('mobile-search')?.addEventListener('click', () => {
-  setMenu(true)
-  $<HTMLInputElement>('#side-search')?.focus()
-})
+document.getElementById('mobile-search')?.addEventListener('click', () => void showPalette())
 
 // ---------------------------------------------------------------- start
 

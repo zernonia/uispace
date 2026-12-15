@@ -234,11 +234,7 @@ export function sidebar(catalog: Entry[], route: Route) {
     <a class="brand" href="/"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect x="1.5" y="1.5" width="29" height="29" rx="8.5" fill="none" stroke="currentColor" stroke-width="3"/><rect x="8" y="8" width="16" height="16" rx="4" fill="currentColor"/></svg>uispace</a>
     <a class="gh" data-slot="button" data-variant="outline" data-size="sm" href="${REPO}" aria-label="GitHub repository"><span class="gh-icon" aria-hidden="true"></span>GitHub</a>
   </div>
-  <label class="side-search" data-slot="input-group">
-    <span data-slot="input-group-addon" data-side="start">${icon('search', 'search-icon')}</span>
-    <input data-slot="input" id="side-search" type="search" placeholder="Search..." autocomplete="off" aria-label="Search components">
-    <span data-slot="input-group-addon" data-side="end"><kbd data-slot="kbd">⌘K</kbd></span>
-  </label>
+  <button type="button" class="side-search-btn" id="side-search" data-palette aria-haspopup="dialog" aria-keyshortcuts="Meta+K Control+K">${icon('search', 'search-icon')}<span>Search…</span><kbd data-slot="kbd" data-shortcut>⌘K</kbd></button>
   <div class="side-fw"><span>Framework</span>${fwSwitch()}</div>
   <nav class="side-nav" aria-label="Site">
     <div class="side-section">
@@ -429,13 +425,13 @@ function installBlock(d: Doc) {
 // ---------------------------------------------------------------- shadcn CLI install
 // React, Vue and Svelte install through the shadcn CLIs from uispace's registries (shadcn.mjs);
 // Solid, Angular and Web Components copy by hand until uispace's own CLI.
-const CLI_FWS = ['react', 'vue', 'svelte']
+export const CLI_FWS = ['react', 'vue', 'svelte']
 const RUNNERS: [string, string][] = [['pnpm', 'pnpm dlx'], ['npm', 'npx'], ['yarn', 'yarn dlx'], ['bun', 'bunx --bun']]
 const CLI_NAME: Record<string, string> = { react: 'shadcn', vue: 'shadcn-vue', svelte: 'shadcn-svelte' }
 /** The registry's URL template, for components.json "registries". */
 export const registryUrl = (f: string, name = '{name}') => `${SITE}/r/${f === 'react' ? '' : `shadcn-${f}/`}${name}.json`
 /** shadcn-svelte has no `@namespace` names yet, so Svelte installs by URL. */
-const cliCommand = (f: string, runner: string, slug: string) => `${runner} ${CLI_NAME[f]}@latest add ${f === 'svelte' ? registryUrl(f, slug) : `@uispace/${slug}`}`
+export const cliCommand = (f: string, runner: string, slug: string) => `${runner} ${CLI_NAME[f]}@latest add ${f === 'svelte' ? registryUrl(f, slug) : `@uispace/${slug}`}`
 export const registriesJson = (f: string) => `"registries": {\n  "@uispace": "${registryUrl(f)}"\n}`
 
 function cliBlock(slug: string) {

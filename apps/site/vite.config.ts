@@ -87,6 +87,35 @@ function site(): Plugin {
       const lastmod: Record<string, string> = existsSync(here('data/lastmod.json')) ? JSON.parse(readFileSync(here('data/lastmod.json'), 'utf8')) : {}
       const shared: SeoPage[] = []
       const modifiedOf = (path: string) => (path.startsWith('/c/') ? (lastmod[path.slice(3, -1)] as string | undefined) : undefined)
+      // The ⌘K palette's index of every page that isn't a component (components come from the
+      // catalogue the app already has): its heading, summary, sidebar group and sections (h2 with
+      // an id), each with a snippet and a little text to match on. Fetched on first open.
+      const sideHtml = sidebar(catalog as never, parse('/'))
+      const groupOf = new Map<string, string>()
+      for (let g = '', rest = sideHtml; ; ) {
+        const m = /<p class="side-heading">([^<]*)<\/p>|href="(\/[^"#]*)"/.exec(rest)
+        if (!m) break
+        if (m[1]) g = m[1]
+        else if (!groupOf.has(m[2])) groupOf.set(m[2], g)
+        rest = rest.slice(m.index + m[0].length)
+      }
+      const plain = (h: string) => h.replace(/<(script|style|pre|svg)\b[\s\S]*?<\/\1>/g, ' ').replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;|&rsquo;/g, '’').replace(/\s+/g, ' ').trim()
+      const index: { u: string; t: string; d: string; g: string; x: string; s: { id: string; t: string; d: string; x: string }[] }[] = []
+      const indexPage = (path: string, description: string, html: string) => {
+        if (path.startsWith('/preview/') || path.startsWith('/c/') || path === '/404/') return
+        const h1 = /<h1[^>]*>([\s\S]*?)<\/h1>/.exec(html)
+        // A utility's heading names it once per framework (useX, injectX, createX): the first will do.
+        const title = !h1 ? path : path.startsWith('/utilities/') && path !== '/utilities/' ? plain(h1[1]).split(' ')[0] : plain(h1[1])
+        const parts = html.split(/(?=<h2\b)/)
+        const sections = parts.slice(1).flatMap((part) => {
+          const h = /^<h2[^>]*\bid="([^"]+)"[^>]*>([\s\S]*?)<\/h2>/.exec(part)
+          if (!h) return []
+          const body = plain(part.slice(h[0].length))
+          return [{ id: h[1], t: plain(h[2]), d: body.slice(0, 160), x: body.slice(0, 900) }]
+        })
+        const group = path.startsWith('/utilities/') && path !== '/utilities/' ? 'Utilities' : path.startsWith('/compare/') ? 'Compare' : path.startsWith('/browse/') ? 'Browse' : FW_PAGES.some((f) => path === `/${f}/`) ? 'Frameworks' : path === '/' ? 'Home' : groupOf.get(path) || 'Docs'
+        index.push({ u: path, t: title, d: description, g: group, x: plain(parts[0]).slice(0, 600), s: sections })
+      }
       const write = (path: string, file: string) => {
         const route = parse(path)
         const m = meta(catalog as never, route)
@@ -97,6 +126,8 @@ function site(): Plugin {
         const head = seo
           ? seoHead({ site: SITE, repo: REPO, page: seo, route, catalog: catalog as never, doc: route.page === 'detail' ? docs[route.slug] : undefined, image, modified: modifiedOf(path), markdown: route.page === 'detail' && !!docs[route.slug] })
           : '<meta name="robots" content="noindex">'
+        const body = page(catalog as never, route, route.page === 'detail' ? docs[route.slug] : route.page === 'for' ? docs['rating-summary'] : undefined)
+        indexPage(path, m.description, body)
         const html = shell
           .replace('<meta name="twitter:card" content="summary_large_image">', () => `<meta name="twitter:card" content="summary_large_image">\n${head}`)
           .replace('<title>uispace</title>', () => `<title>${esc(m.title)}</title>`)
@@ -105,7 +136,7 @@ function site(): Plugin {
           .replace('<meta property="og:title" content="">', () => `<meta property="og:title" content="${esc(m.title)}">`)
           .replace('<meta property="og:description" content="">', () => `<meta property="og:description" content="${esc(m.description)}">`)
           .replace('<aside class="side" id="side"></aside>', () => `<aside class="side" id="side">${sidebar(catalog as never, route)}</aside>`)
-          .replace('<main class="main" id="view" data-route=""></main>', () => `<main class="main" id="view" data-route="${path}">${page(catalog as never, route, route.page === 'detail' ? docs[route.slug] : route.page === 'for' ? docs['rating-summary'] : undefined)}</main>${REVEAL}`)
+          .replace('<main class="main" id="view" data-route=""></main>', () => `<main class="main" id="view" data-route="${path}">${body}</main>${REVEAL}`)
           .replace('<body>', () => `<body data-page="${route.page}">`)
         const target = join(out, file)
         mkdirSync(dirname(target), { recursive: true })
@@ -113,6 +144,7 @@ function site(): Plugin {
       }
       for (const path of routes) write(path, path === '/' ? 'index.html' : `${path.slice(1)}index.html`)
       write('/404/', '404.html')
+      writeFileSync(join(out, 'search.json'), JSON.stringify(index))
       // Markdown for every component (Copy Markdown, and for AI tools), plus an llms.txt index.
       for (const c of catalog) if (docs[c.slug]) writeFileSync(join(out, 'c', c.slug, 'index.md'), docs[c.slug].markdown)
       writeFileSync(join(out, 'llms.txt'), `# uispace\n\n> Every component, every framework: ${PRO ? 'primitives, UI components, blocks, charts, page templates, Three.js shaders and WebGL' : 'primitives, UI components, blocks, charts and page templates'} for React, Vue, Svelte, Solid, Angular and Web Components.\n\nEvery component's page in one file: ${SITE}/llms-full.txt\n\n## Install\n\nuispace is a shadcn registry. React: add \`"registries": { "@uispace": "${SITE}/r/{name}.json" }\` to components.json, then \`npx shadcn@latest add @uispace/<slug>\`. Vue: the same with \`${SITE}/r/shadcn-vue/{name}.json\` and \`npx shadcn-vue@latest add @uispace/<slug>\`. Svelte: \`npx shadcn-svelte@latest add ${SITE}/r/shadcn-svelte/<slug>.json\`. Each item installs its packages and the theme (\`@import "@uispace/theme"\`).\n\n## Agent skill\n\nA skill that teaches coding agents to find, add and restyle uispace components: ${SITE}/skill/SKILL.md\n\n## Agents\n\nAn interface built with uispace can be read and operated by an AI agent: \`createAgent\` from \`@uispace/<framework>/agent\` lists UI SDK primitives and uispace components in one snapshot, with \`act\` and \`query\`, the marks \`data-agent-confirm\`, \`data-agent-secret\` and \`data-agent-hidden\`, and \`registerTools\` for WebMCP. Docs: ${SITE}/agents/ and ${SITE}/skill/references/agent-ready.md. Every \`@uispace/*\` package also ships these docs for its own version in \`docs/\` (\`llms.txt\`, \`components.md\`, \`agents.md\`).\n\n## Utilities\n\nReactive helpers in every framework's package (\`useX\` in React, Vue, Svelte and Solid, \`injectX\` in Angular, \`createX\` from \`@uispace/core/utils\`): MagicKeys, Hotkey, Pointer, Idle, ElementSize, Intersection, Scroll, MediaQuery, Breakpoints, Spring, ReducedMotion, Inertia, Parallax, Clipboard, LocalStorage, SessionStorage, Dark, Now, TimeAgo, FocusTrap. Docs: ${SITE}/utilities/\n\n## Components\n\n${catalog.map((c) => `- [${c.title}](${SITE}/c/${c.slug}/index.md): ${c.description}`).join('\n')}\n`)
