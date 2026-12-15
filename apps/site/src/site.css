@@ -814,6 +814,26 @@ h1.with-icon {
   }
 }
 
+/* A row that scrolls sideways fades out at an edge that has more behind it, so it reads as
+   scrollable. Driven by its own scroll position: no fade where it fits, none at an end you reached. */
+@property --fade-l { syntax: "<length>"; inherits: false; initial-value: 0px; }
+@property --fade-r { syntax: "<length>"; inherits: false; initial-value: 0px; }
+
+@supports (animation-timeline: scroll()) {
+  :is(.chips, .cmdk-scopes) {
+    mask-image: linear-gradient(to right, transparent, #000 var(--fade-l), #000 calc(100% - var(--fade-r)), transparent);
+    animation: edge-fade linear both;
+    animation-timeline: scroll(self inline);
+  }
+}
+
+@keyframes edge-fade {
+  0% { --fade-l: 0px; --fade-r: 36px; }
+  6% { --fade-l: 36px; }
+  94% { --fade-r: 36px; }
+  100% { --fade-l: 36px; --fade-r: 0px; }
+}
+
 .chip[aria-current="page"] {
   background: var(--us-selected-bg);
   color: var(--us-primary-ink);
@@ -1939,6 +1959,8 @@ h1.with-icon {
 
 .mini-steps {
   display: grid;
+  /* A long command scrolls in its own box instead of widening the page. */
+  grid-template-columns: minmax(0, 1fr);
   gap: 8px;
   margin: 18px 0 0;
   padding: 0;
@@ -2951,6 +2973,7 @@ kbd:not([data-slot]) {
 
 .ai-chat {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 8px;
   max-width: 34rem;
   margin-top: 12px;
@@ -4227,9 +4250,25 @@ kbd:not([data-slot]) {
 
 .hero-badge {
   display: inline-flex;
-  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 2px 8px;
   align-items: center;
+  max-width: 100%;
+
+  /* The counts, then the frameworks and licence: each group stays in one piece, and on a phone
+     they take a line each (with no dot left at the start of the second). */
+  & > span { white-space: nowrap; }
+  & > span + span::before { content: "·"; margin-right: 8px; }
 }
+
+@media (max-width: 560px) {
+  .hero-badge { border-radius: 14px; padding: 6px 12px; }
+  .hero-badge > span + span::before { content: none; }
+  .hero-badge::before { display: none; }
+}
+
+:where(.doc, .page) :is(p, li) code { overflow-wrap: anywhere; }
 
 .eyebrow::before {
   margin-right: 2px;
@@ -9086,4 +9125,8 @@ details > summary .i:last-child {
 }
 @media (max-width: 760px) {
   .cmdk[data-sub] .cmdk-sub-only { display: none !important; }
+}
+@media (max-width: 360px) {
+  .hero-badge { font-size: 11px; }
+  .hero-badge > span { white-space: normal; text-align: center; }
 }

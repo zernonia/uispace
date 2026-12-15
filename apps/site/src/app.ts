@@ -80,6 +80,20 @@ const syncFwButtons = () => {
   }
 }
 
+/** A component page as Markdown, in the chosen framework: the page's Markdown (written for React,
+ *  as /c/<slug>/index.md and llms-full.txt serve it) with its install line and usage swapped for
+ *  this framework's. Templates keep their React page file, which says so. */
+const MD_LANG: Record<string, string> = { react: 'tsx', vue: 'vue', svelte: 'svelte', solid: 'tsx', angular: 'ts', web: 'ts' }
+async function pageMarkdown(slug: string, f: Framework = fw) {
+  const doc = (await docs[slug]?.())?.default as Doc | null
+  if (!doc) return null
+  let md = doc.markdown
+  const react = doc.install?.react, mine = doc.install?.[f]
+  if (react && mine) md = md.replace(`\`\`\`bash\npnpm add ${react.join(' ')}\n\`\`\``, `\`\`\`bash\npnpm add ${mine.join(' ')}\n\`\`\``)
+  if (doc.usage?.react && doc.usage[f]) md = md.replace(`## Usage (React)\n\n\`\`\`tsx\n${doc.usage.react}\n\`\`\``, `## Usage (${FRAMEWORK_LABELS[f]})\n\n\`\`\`${MD_LANG[f]}\n${doc.usage[f]}\n\`\`\``)
+  return md
+}
+
 function changeFw(next: Framework) {
   if (next === fw) return
   setFw(next)
@@ -501,9 +515,9 @@ function enhanceDocs(root: HTMLElement, slug: string) {
   $('[data-copy-markdown]', root)?.addEventListener('click', async (e) => {
     // currentTarget is gone after the first await.
     const label = (e.currentTarget as HTMLElement).querySelector('span')!
-    const doc = (await docs[slug]?.())?.default as Doc | null
-    const ok = doc ? await copyText(doc.markdown) : false
-    toast(ok ? 'Copied the page as Markdown' : 'Copy failed')
+    const md = await pageMarkdown(slug)
+    const ok = md ? await copyText(md) : false
+    toast(ok ? `Copied the page as Markdown, for ${FRAMEWORK_LABELS[fw]}` : 'Copy failed')
     if (ok) {
       label.textContent = 'Copied'
       setTimeout(() => (label.textContent = 'Copy Markdown'), 1400)
@@ -803,7 +817,7 @@ matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => {
 const showPalette = async (query = '') => {
   closeMenu()
   const { openPalette } = await import('./palette')
-  openPalette({ catalog, navigate, framework: () => fw, setFramework: (f) => changeFw(f as Framework), setTheme: applyTheme, toast }, query)
+  openPalette({ catalog, navigate, framework: () => fw, setFramework: (f) => changeFw(f as Framework), setTheme: applyTheme, toast, markdown: (slug) => pageMarkdown(slug) }, query)
 }
 addEventListener('keydown', (e) => {
   const typing = (e.target as Element)?.closest?.('input, textarea, select, [contenteditable="true"], .cm-editor')

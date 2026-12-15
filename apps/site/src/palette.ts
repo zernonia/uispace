@@ -56,6 +56,8 @@ export interface PaletteHost {
   setFramework: (f: string) => void
   setTheme: (t: 'light' | 'dark' | 'system') => void
   toast: (text: string) => void
+  /** A component page's Markdown in the chosen framework. */
+  markdown: (slug: string) => Promise<string | null>
 }
 
 const SCOPES: [Scope, string][] = [['all', 'All'], ['components', 'Components'], ['blocks', 'Blocks'], ['templates', 'Templates'], ['docs', 'Docs'], ['utilities', 'Utilities'], ['actions', 'Actions']]
@@ -98,25 +100,58 @@ function matchTitle(title: string, word: string): Match | null {
   return { score: Math.round(28 / spread) - marks.length, marks }
 }
 
+// What people call a thing that the catalogue names otherwise: a word typed (left) also looks for
+// these names (right), a little below a direct match.
+const SYNONYMS: Record<string, string[]> = {
+  modal: ['dialog', 'alert dialog', 'drawer'], popup: ['popover', 'dialog', 'hover card'], lightbox: ['image zoom', 'dialog'],
+  dropdown: ['menu', 'select', 'combobox'], picker: ['select', 'combobox'], typeahead: ['autocomplete', 'combobox'], autosuggest: ['autocomplete', 'combobox'],
+  sheet: ['drawer', 'dialog'], offcanvas: ['drawer', 'sidebar'], sidenav: ['sidebar', 'navigation menu'], navbar: ['navigation menu', 'menubar', 'header'],
+  snackbar: ['toast'], notification: ['toast', 'notification list', 'notification bell'], notify: ['toast'],
+  hint: ['tooltip'], info: ['tooltip', 'alert'], callout: ['alert'], banner: ['alert', 'announcement', 'cta banner'],
+  toggle: ['switch', 'toggle group'], switcher: ['switch', 'segmented control', 'toggle group'], checkbox: ['checkbox group'],
+  range: ['slider'], spinner: ['loader', 'spinner'], loading: ['loader', 'spinner', 'skeleton', 'progress'], placeholder: ['skeleton', 'empty'],
+  chip: ['badge', 'token input'], tag: ['badge', 'token input'], pill: ['badge', 'pill tabs'], label: ['badge', 'label'],
+  stepper: ['steps', 'number input'], wizard: ['steps', 'signup steps'], breadcrumbs: ['breadcrumb'], pagination: ['pagination'],
+  slideshow: ['carousel', 'coverflow'], gallery: ['carousel', 'lightbox', 'coverflow'], table: ['data table', 'data list'], grid: ['data table', 'grid layout', 'bento'],
+  graph: ['chart'], plot: ['chart'], textbox: ['input', 'textarea'], textfield: ['input'], form: ['field', 'input', 'contact form'],
+  expander: ['accordion', 'collapsible'], disclosure: ['collapsible', 'accordion'], faq: ['accordion', 'faq'],
+  hotkey: ['kbd', 'shortcut list', 'hotkey'], shortcut: ['kbd', 'shortcut list'], palette: ['command'], cmdk: ['command'], spotlight: ['command', 'spotlight'],
+  dnd: ['sortable list', 'kanban'], drag: ['sortable list', 'kanban', 'swipe deck'], reorder: ['sortable list'], upload: ['file input', 'file upload'], dropzone: ['file input', 'file upload'],
+  otp: ['otp input'], pin: ['otp input'], code: ['otp input', 'code block'], stars: ['rating'], review: ['rating', 'rating summary'],
+  datepicker: ['date picker', 'calendar'], date: ['date picker', 'date input', 'calendar'], time: ['time input', 'relative time'], schedule: ['calendar', 'agenda'],
+  colour: ['color picker', 'color palette'], color: ['color picker', 'color palette'], theme: ['theme toggle'], darkmode: ['theme toggle', 'dark mode'],
+  profile: ['avatar'], user: ['avatar', 'member list'], card: ['card'], kpi: ['stat card', 'usage meter'], metric: ['stat card'], status: ['status', 'uptime bars'],
+  editor: ['editable', 'prompt input'], chat: ['chat', 'prompt input'], ai: ['prompt input', 'reasoning', 'sources', 'chat'], landing: ['saas landing', 'hero'],
+}
+
+/** One word of the query against one item: the best of its title, aliases, API names,
+ *  description and text. */
+function wordScore(item: Item, word: string, f: { alias: string; api: string; desc: string; body: string }): { best: number; marks: [number, number][] } {
+  const t = matchTitle(item.title, word)
+  let best = t?.score ?? 0
+  if (f.alias) best = Math.max(best, f.alias.split(/\s+/).some((x) => x.startsWith(word)) ? 44 : f.alias.includes(word) ? 26 : 0)
+  if (f.api) {
+    const names = f.api.split(' ')
+    best = Math.max(best, names.includes(word) ? 40 : names.some((n) => n.startsWith(word)) ? 28 : 0)
+  }
+  if (best < 20 && f.desc) best = Math.max(best, new RegExp(`\\b${word.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}`).test(f.desc) ? 18 : f.desc.includes(word) ? 12 : 0)
+  if (best < 10 && f.body.includes(word)) best = 8
+  return { best, marks: t?.marks ?? [] }
+}
+
 function score(item: Item, words: string[], recent: string[]): Match | null {
   let total = 0
   const marks: [number, number][] = []
-  const alias = fold(item.alias), api = fold(item.api), desc = fold(item.desc), body = fold(item.body)
+  const f = { alias: fold(item.alias), api: fold(item.api), desc: fold(item.desc), body: fold(item.body) }
   for (const word of words) {
-    const t = matchTitle(item.title, word)
-    let best = t?.score ?? 0
-    if (t) marks.push(...t.marks)
-    if (alias) {
-      const a = alias.split(/\s+/).some((x) => x.startsWith(word)) ? 44 : alias.includes(word) ? 26 : 0
-      best = Math.max(best, a)
+    let { best, marks: m } = wordScore(item, word, f)
+    // "modal" finds Dialog: a synonym matched in the title counts at a little under a direct hit.
+    for (const syn of SYNONYMS[word] ?? []) {
+      const t = matchTitle(item.title, syn)
+      if (t && t.score >= 46 && Math.round(t.score * 0.85) > best) { best = Math.round(t.score * 0.85); m = [] }
     }
-    if (api) {
-      const names = api.split(' ')
-      best = Math.max(best, names.includes(word) ? 40 : names.some((n) => n.startsWith(word)) ? 28 : 0)
-    }
-    if (best < 20 && desc) best = Math.max(best, new RegExp(`\\b${word.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}`).test(desc) ? 18 : desc.includes(word) ? 12 : 0)
-    if (best < 10 && body.includes(word)) best = 8
     if (!best) return null
+    marks.push(...m)
     total += best
   }
   const whole = fold(item.title).startsWith(words.join(' ')) ? 40 : 0
@@ -226,8 +261,9 @@ function actionItems(host: PaletteHost, catalog: Entry[]): Item[] {
       run: async () => {
         const slug = onComponent()
         if (!slug) return host.toast('Open a component page first')
-        const text = await (await fetch(`/c/${slug}/index.md`)).text()
-        await copy(text, 'Markdown')
+        const text = await host.markdown(slug)
+        if (!text) return host.toast('This page has no Markdown')
+        await copy(text, `${FW_NAME(host.framework())} Markdown`)
       } },
     { key: 'a:github', scope: 'actions', title: 'Open the GitHub repository', sub: 'Link', alias: 'github repo source code star issues', api: '', desc: REPO.replace('https://', ''), body: '', run: () => void open(REPO, '_blank', 'noopener'), ico: 'arrow' },
     { key: 'a:llms', scope: 'actions', title: 'Open llms.txt', sub: 'Link', alias: 'llms txt ai index markdown agents', api: '', desc: 'Every component in one index, for language models.', body: '', run: () => void open('/llms.txt', '_blank', 'noopener'), ico: 'bot' },

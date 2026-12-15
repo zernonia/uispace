@@ -320,12 +320,12 @@ export function browse(catalog: Entry[], route: Extract<Route, { page: 'browse' 
     ${KINDS.map((k) => `<a class="chip" data-slot="button" data-variant="ghost" data-size="sm" href="${href.browse(k.id)}"${route.kind === k.id ? ' aria-current="page"' : ''}>${kindIcon(k.id)}${k.label}</a>`).join('')}
   </nav>`
   const search = `<div class="browse-tools">
-    <label class="field-search" data-slot="input-group"><span data-slot="input-group-addon" data-side="start">${icon('search', 'search-icon')}</span><input data-slot="input" id="browse-search" type="search" placeholder="Search ${catalog.length} components" value="${esc(route.q ?? '')}" autocomplete="off"></label>
+    <label class="field-search" data-slot="input-group"><span data-slot="input-group-addon" data-side="start">${icon('search', 'search-icon')}</span><input data-slot="input" id="browse-search" type="search" placeholder="${route.kind ? `Search ${catalog.filter((c) => c.kind === route.kind).length} ${esc(kindOf(route.kind).label.toLowerCase())}` : `Search all ${catalog.length}`}" value="${esc(route.q ?? '')}" autocomplete="off"></label>
     ${seg('Sort', 'sort', [['recent', 'Recent', 'clock'], ['az', 'A–Z', 'az']])}
   </div>`
   const head = route.kind
     ? `<h1 class="with-icon"><span class="h-icon">${kindIcon(route.kind)}</span>${kindOf(route.kind).label}</h1><p class="lede">${kindOf(route.kind).blurb} ${catalog.filter((c) => c.kind === route.kind).length} ${route.kind === 'block' ? 'blocks' : route.kind === 'template' ? 'pages' : 'components'}, each in React, Vue, Svelte, Solid, Angular and Web Components.</p>`
-    : hero(catalog.length)
+    : hero(catalog)
   // Blocks: one wide grid in the order a page reads, with a filter per category.
   const READS = ['Banner', 'Navbar', 'Hero', 'Logos', 'Features', 'Stats', 'Testimonials', 'Pricing', 'Commerce', 'FAQ', 'Team', 'Careers', 'Blog', 'Resources', 'Media', 'Events', 'Changelog', 'Integrations', 'Onboarding', 'Dashboard', 'Maps', 'Application', 'Settings', 'Status', 'Contact', 'CTA', 'Login', 'Error', 'Footer']
   const byCategory = (list: Entry[]) => {
@@ -365,12 +365,18 @@ const HERO_TILES: { id: string; file: string; x: number; y: number; size: number
   { id: 'web', file: 'us-button.ts', x: 88, y: 80, size: 96, at: 0.75 },
 ]
 
+/** The hero badge's counts, from the catalogue: what is a component, a block and a page template. */
+const heroCounts = (catalog: Entry[]) => {
+  const n = (f: (e: Entry) => boolean) => catalog.filter(f).length
+  return `<span><b>${n((e) => e.kind !== 'block' && e.kind !== 'template')}</b> components · <b>${n((e) => e.kind === 'block')}</b> blocks · <b>${n((e) => e.kind === 'template')}</b> templates</span><span>6 frameworks · MIT</span>`
+}
+
 /** The home page's top: six framework tiles that draw in as blueprints and build into their
  *  logos around the headline, and double as the site's framework picker: the chosen one is lit
  *  (from <html data-fw>, set before first paint) and choosing another switches every preview.
  *  The build-in is pure CSS (site.css, "home hero"), so it runs before any script and reserves
  *  its height; under reduced motion the tiles are simply there. */
-const hero = (count: number) => `<div class="hero-wrap"><section class="hero" aria-labelledby="hero-title">
+const hero = (catalog: Entry[]) => `<div class="hero-wrap"><section class="hero" aria-labelledby="hero-title">
     <div class="hero-tiles" role="group" aria-label="Framework for previews and code">${HERO_TILES.map((t, i) => `
       <button type="button" class="ht" data-fw-pick="${t.id}" aria-pressed="false" aria-label="${t.id === 'web' ? 'Web Components' : FRAMEWORK_LABELS[t.id as keyof typeof FRAMEWORK_LABELS]}" style="--x:${t.x}%;--y:${t.y}%;--size:${t.size}px;--at:${t.at}s;--fw:${FW_COLORS[t.id]};--float:${(5.2 + i * 0.7).toFixed(1)}s">
         <span class="ht-label" aria-hidden="true">${t.file}<i>${t.size} × ${t.size} · t+${t.at.toFixed(2)}s</i></span>
@@ -378,9 +384,9 @@ const hero = (count: number) => `<div class="hero-wrap"><section class="hero" ar
       </button>`).join('')}
     </div>
     <div class="hero-copy">
-      <p class="hero-badge"><b>${count}</b> components · 6 frameworks · MIT</p>
-      <h1 id="hero-title">${PRO ? 'Every component, every framework, now with WebGL' : 'Every component, every framework'}</h1>
-      <p class="hero-lede">Primitives, UI components, blocks, charts and page templates, ready for React, Vue, Svelte, Solid, Angular and Web Components, with motion built in.</p>
+      <p class="hero-badge">${heroCounts(catalog)}</p>
+      <h1 id="hero-title">Animated components, the same in every framework</h1>
+      <p class="hero-lede">Each component’s behaviour is written once, in a framework-free core, and mounted by a thin adapter. So React, Vue, Svelte, Solid, Angular and Web Components get the same motion, keyboard support and styling, and you copy the code into your project and own it.</p>
       <p class="hero-actions"><a data-slot="button" data-variant="solid" data-size="lg" href="/installation/">${icon('install')}Get started</a><a data-slot="button" data-size="lg" href="#browse-body">${icon('browse')}Browse components</a></p>
       <p class="hero-fw">Previews and code in <b class="hero-fw-name"></b>. Pick a tile to switch.</p>
     </div>
@@ -624,7 +630,7 @@ const codeBlock = (code: string, label = '') => `<div class="snippet"${label ===
 
 export function installation() {
   const steps = [
-    ['Install the core and theme', 'Behaviour lives in @uispace/core; the look in @uispace/theme. Add the adapter runtime for your framework if it has one.', codeBlock('pnpm add @uispace/core @uispace/theme animejs', 'terminal')],
+    ['Install the core and theme', 'Behaviour lives in @uispace/core; the look in @uispace/theme. A component’s page lists anything else it needs under Installation (a primitive’s UI SDK package, @uispace/web for Web Components, three for a scene).', codeBlock('pnpm add @uispace/core @uispace/theme @ui-sdk/core animejs', 'terminal')],
     ['Load the theme once', 'One stylesheet styles every component in every framework. It sits in cascade layers, so your own CSS always wins.', codeBlock(PRO ? "import '@uispace/theme'\n// WebGL and Three.js scenes: import '@uispace/scenes/styles.css'\n// Pro: import '@uispace/pro/styles.css'" : "import '@uispace/theme'\n// WebGL and Three.js scenes: import '@uispace/scenes/styles.css'", 'main.ts')],
     ['Copy a component', 'Open any component, pick your framework and press Copy code. Each file is a thin adapter: it renders the template and wires the core controller.', codeBlock("import { SwipeDeck } from './components/uispace/swipe-deck'\n\n<SwipeDeck items={trips} onSwipe={(e) => console.log(e.direction)} />", 'App.tsx')],
     ['Restyle with slots and variables', 'Every part has a data-slot and every motion a CSS variable, so you can change the look without touching behaviour.', codeBlock('[data-slot="swipe-deck-card"] {\n  border-radius: 28px;\n}\n:root {\n  --us-spring-bouncy-duration: 900ms;\n}', 'styles.css')],
@@ -640,6 +646,19 @@ export function installation() {
         <div class="flow-node">${icon('palette')}<b>@uispace/theme</b><small>one stylesheet, cascade layers</small></div>
       </div>
     </figure>
+    <section id="packages">
+      <h2 class="doc-subhead">${icon('package')}What you install</h2>
+      <p>uispace builds on <a href="https://ui-sdk.dev" rel="noopener">UI SDK</a>: its <code>@ui-sdk/*</code> packages are the accessible primitives (dialog, menu, select…) and the gestures and physics, and uispace themes them and adds its own components on top. So an installed component can bring packages from both. The CLI adds the ones an item needs; by hand, the component’s page lists them.</p>
+      ${table(['Package', 'What it is', 'When you get it'], [
+        ['<code>@uispace/theme</code>', 'The one stylesheet that styles everything, in cascade layers', 'Always, imported once'],
+        ['<code>@ui-sdk/core</code> and <code>@ui-sdk/&lt;framework&gt;</code>', 'UI SDK: the primitives, gestures and physics', 'Primitives bring their framework’s package; everything brings the core'],
+        ['<code>@uispace/core</code> and <code>animejs</code>', 'The behaviour of uispace’s own components, and the engine that runs their motion', 'Every UI component, chart, map, block and template'],
+        ['<code>@uispace/web</code>', 'The small base the Web Components build on', 'Web Components only'],
+        ['<code>@uispace/scenes</code> and <code>three</code>', 'The WebGL and Three.js engine', 'Three.js and WebGL scenes only'],
+        ['<code>maplibre-gl</code>', 'Street maps', 'The tile maps only'],
+      ])}
+      <p class="install-note">The component files you copy are the framework code: they don’t import <code>@uispace/react</code>, <code>@uispace/vue</code> and so on. Those packages hold the <a href="/utilities/">utilities</a> (<code>useSpring</code>, <code>useMagicKeys</code>…) and the <a href="/agents/">agent bridge</a>, for when you want them.</p>
+    </section>
     <section class="doc-cli" id="cli">
       <h2 class="doc-subhead">${icon('terminal')}With the shadcn CLI <small>React, Vue and Svelte</small></h2>
       <p>uispace is a shadcn registry. One command adds a component, block or whole page template to <code>components/uispace/</code>, installs its packages and adds the theme to your CSS. Pick your framework in the sidebar.</p>

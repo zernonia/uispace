@@ -362,7 +362,7 @@ function autoA11y(e, spec) {
 
 function markdown(e, d) {
   const lines = [`# ${e.title}`, '', e.description, '', ...d.intro.flatMap((p) => [p.replace(/\[\[([\w-]+)\]\]/g, '$1'), '']), '## Installation', '', '```bash', `pnpm add ${d.install.react.join(' ')}`, '```', '']
-  if (d.usage) lines.push('## Usage', '', '```tsx', d.usage.react, '```', '')
+  if (d.usage) lines.push('## Usage (React)', '', '```tsx', d.usage.react, '```', '')
   lines.push('## Accessibility', '', ...d.a11y.map((a) => `- ${a}`), '')
   if (d.keys.length) lines.push('| Key | Action |', '| --- | --- |', ...d.keys.map(([k, a]) => `| ${k} | ${a} |`), '')
   if (d.props.length) lines.push('## Props', '', '| Prop | Type | Default | Description |', '| --- | --- | --- | --- |', ...d.props.map((p) => `| ${p.name} | \`${p.type.replace(/\|/g, '\\|')}\` | ${p.default || '—'} | ${p.desc || ''} |`), '')
