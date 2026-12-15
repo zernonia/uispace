@@ -360,12 +360,14 @@ function build(host: PaletteHost) {
     input.setAttribute('aria-activedescendant', el.id)
     // The tinted pill slides to the active row (moved, not re-drawn, so it travels on the spring).
     pill.style.opacity = '1'
-    pill.style.transform = `translateY(${el.offsetTop}px)`
-    pill.style.height = `${el.offsetHeight}px`
+    // Rows measure from the rows box; the pill sits in the list, whose padding comes first.
+    pill.style.transform = `translateY(${rows.offsetTop + el.offsetTop}px)`
+    pill.style.height = `${el.getBoundingClientRect().height}px`
     if (scroll) {
-      const top = el.offsetTop - list.scrollTop, bottom = top + el.offsetHeight
-      if (top < 36) list.scrollTop = el.offsetTop - 36
-      else if (bottom > list.clientHeight - 8) list.scrollTop = el.offsetTop + el.offsetHeight - list.clientHeight + 8
+      const y = rows.offsetTop + el.offsetTop
+      const top = y - list.scrollTop, bottom = top + el.offsetHeight
+      if (top < 36) list.scrollTop = y - 36
+      else if (bottom > list.clientHeight - 8) list.scrollTop = y + el.offsetHeight - list.clientHeight + 8
     }
     showPreview(shown[i])
   }
