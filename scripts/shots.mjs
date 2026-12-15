@@ -7,6 +7,7 @@
 //
 //   pnpm shots            only what changed since the last run (sources hashed in manifest.json)
 //   pnpm shots --all      everything
+//   pnpm shots <slug>… --rest-unchanged   only these, and mark the others as current
 //   pnpm shots hero-product pricing-cards   just these
 //
 // Needs a built site (`pnpm build:site`); run it again and rebuild after a block or template changes.
@@ -367,7 +368,9 @@ for (const e of todo.filter((x) => x.kind === 'block')) {
 await writeFile(HEIGHTS, `${JSON.stringify(Object.fromEntries(Object.entries(heights).sort()), null, 2)}\n`)
 await writeFile(PHONE, `${JSON.stringify(Object.fromEntries(Object.entries(phone).sort()), null, 2)}\n`)
 await writeFile(SIZES, `${JSON.stringify(Object.fromEntries(Object.entries(sizes).sort()))}\n`)
-if (!heightsOnly) for (const e of todo) manifest[e.slug] = hashOf(e.slug)
+// --rest-unchanged (with slugs): a shared file changed (demos.css, the theme) but only the named
+// cards look different, so mark every other card as current instead of shooting it again later.
+if (!heightsOnly) for (const e of only.length && args.includes('--rest-unchanged') ? entries : todo) manifest[e.slug] = hashOf(e.slug)
 await writeFile(`${MANIFEST}.tmp`, `${JSON.stringify(Object.fromEntries(Object.entries(manifest).sort()), null, 2)}\n`)
 await rename(`${MANIFEST}.tmp`, MANIFEST)
 await browser.close()
