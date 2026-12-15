@@ -88,6 +88,13 @@ export function buildRegistry(catalog, docs, out, site) {
       const page = read(join(root, 'registry/generated-templates', fw, `${c.slug}.${EXT[fw]}`))
       const content = read(join(root, 'registry/generated-templates/content', `${c.slug}.ts`))
       if (!page) return null
+      // shadcn-vue places files by the folder they share (it has no target here, see SHADCN): a
+      // Vue template's content sits beside the blocks so the two share only registry/uispace and
+      // the page lands in components/uispace/templates/<slug>/ like everywhere else.
+      if (fw === 'vue') return { files: [
+        { name: `templates/${c.slug}/${SHADCN[fw].page}`, content: aliasBlocks(page).replace(/from '\.\/content'/g, `from '../../${c.slug}-content'`) },
+        { name: `${c.slug}-content.ts`, content },
+      ] }
       return { files: [
         { name: `templates/${c.slug}/${SHADCN[fw].page}`, content: aliasBlocks(page) },
         { name: `templates/${c.slug}/content.ts`, content },

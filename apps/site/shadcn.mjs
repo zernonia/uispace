@@ -12,10 +12,14 @@ import { join } from 'node:path'
 
 export const SHADCN = {
   // Where a file goes, per CLI: shadcn maps `@components/` to the project's components alias;
-  // shadcn-vue resolves a plain path inside src/ when there is one; shadcn-svelte resolves it
-  // inside the components alias. `themeType`: shadcn-svelte can't install `registry:item` yet.
+  // shadcn-svelte resolves a plain path inside the components alias. shadcn-vue joins a target to
+  // the project root (only special-casing src/), which misses Nuxt 4's app/: so Vue files carry no
+  // target, and shadcn-vue puts them in the components alias under the folders after the root the
+  // files share (registry/uispace, also for a template installed with its blocks), which is
+  // components/uispace/… in Vite, Nuxt 3 and Nuxt 4 alike. `themeType`: shadcn-svelte can't
+  // install `registry:item` yet.
   react: { cli: 'shadcn', dir: '', schema: 'https://ui.shadcn.com/schema', ext: 'tsx', page: 'Page.tsx', alias: '@/components', target: 'components/uispace', base: '@components/uispace', themeType: 'registry:item' },
-  vue: { cli: 'shadcn-vue', dir: 'shadcn-vue', schema: 'https://shadcn-vue.com/schema', ext: 'vue', page: 'Page.vue', alias: '@/components', target: 'components/uispace', base: 'components/uispace', themeType: 'registry:item' },
+  vue: { cli: 'shadcn-vue', dir: 'shadcn-vue', schema: 'https://shadcn-vue.com/schema', ext: 'vue', page: 'Page.vue', alias: '@/components', target: 'components/uispace', base: null, themeType: 'registry:item' },
   svelte: { cli: 'shadcn-svelte', dir: 'shadcn-svelte', schema: 'https://shadcn-svelte.com/schema', ext: 'svelte', page: 'Page.svelte', alias: '$lib/components', target: 'lib/components/uispace', base: 'uispace', themeType: 'registry:lib' },
 }
 
@@ -77,7 +81,7 @@ export function buildShadcn(catalog, docs, out, site, read) {
           path: `registry/uispace/${f.name}`,
           content: f.content,
           type: 'registry:component',
-          target: `${cfg.base}/${f.name}`,
+          ...(cfg.base ? { target: `${cfg.base}/${f.name}` } : {}),
         })),
         categories: [c.kind, ...(c.category ? [c.category.toLowerCase()] : [])],
         meta: { docs: `${site}/c/${c.slug}/` },
