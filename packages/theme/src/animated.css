@@ -525,9 +525,12 @@
     display: block;
     border-radius: 1rem;
     transform: rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
+    /* The shadow leans with the tilt: sin() turns the angle into a number (≈ the angle in radians
+       at these sizes, so 15deg moves it about 12px). Dividing by 1deg would too, but older CSS
+       tooling and browsers reject unit division and drop the whole shadow. */
     transform-style: preserve-3d;
     box-shadow:
-      calc(var(--tilt-y, 0deg) / 1deg * -0.8px) calc(var(--tilt-x, 0deg) / 1deg * 0.8px + 16px) 32px -14px oklch(0 0 0 / 0.45);
+      calc(sin(var(--tilt-y, 0deg)) * -46px) calc(sin(var(--tilt-x, 0deg)) * 46px + 16px) 32px -14px oklch(0 0 0 / 0.45);
   }
 
   [data-slot="tilt-card-glare"] {
