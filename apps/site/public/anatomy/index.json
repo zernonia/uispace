@@ -150,9 +150,9 @@
   "hash": "9ad0bf7c506d2264"
  },
  "checkbox": {
-  "w": 688,
-  "h": 416,
-  "hash": "0c441c2016891bd6"
+  "w": 672,
+  "h": 395,
+  "hash": "681cbf8de3d1917c"
  },
  "choropleth-map": {
   "w": 775,
@@ -732,7 +732,7 @@
  "scroll-area": {
   "w": 813,
   "h": 441,
-  "hash": "69c768f385a9241b"
+  "hash": "681cbf8de3d1917c"
  },
  "segmented-control": {
   "w": 895,
