@@ -1,7 +1,8 @@
 // Tile map: a real, draggable street map (MapLibre on CARTO's basemaps, light or dark with the
 // page) with markers on it. Choosing a marker flies to it and opens its card; the buttons zoom,
 // point the map north again and fit every marker in view.
-import { Marker } from 'maplibre-gl'
+import type { Marker } from 'maplibre-gl'
+import { maplibre } from './maplibre'
 import type { Map as MapLibre } from 'maplibre-gl'
 import { store } from '../store'
 import { reducedMotion } from './chart-kit'
@@ -84,7 +85,7 @@ export function createTileMap(options: Options) {
           e.stopPropagation()
           api.select(m.id)
         })
-        pin = new Marker({ element: b, anchor: 'bottom' }).setLngLat([m.lng, m.lat]).addTo(map)
+        pin = new (maplibre().Marker)({ element: b, anchor: 'bottom' }).setLngLat([m.lng, m.lat]).addTo(map)
         pins.set(m.id, pin)
       } else pin.setLngLat([m.lng, m.lat])
       const el = pin.getElement()

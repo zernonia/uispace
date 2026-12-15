@@ -2,7 +2,8 @@
 // the others beneath it (click one, on the map or in the list, to choose it); play sends a
 // vehicle along the route, the part behind it fading, with the time and distance left counting
 // down.
-import { Marker } from 'maplibre-gl'
+import type { Marker } from 'maplibre-gl'
+import { maplibre } from './maplibre'
 import type { Map as MapLibre } from 'maplibre-gl'
 import { animate } from 'animejs'
 import { store } from '../store'
@@ -135,7 +136,7 @@ export function createRouteMap(options: Options) {
       const t = document.createElement('span')
       t.textContent = m.label
       e.append(document.createElement('i'), t)
-      pins.push(new Marker({ element: e, anchor: 'bottom' }).setLngLat([m.lng, m.lat]).addTo(view!.map))
+      pins.push(new (maplibre().Marker)({ element: e, anchor: 'bottom' }).setLngLat([m.lng, m.lat]).addTo(view!.map))
     })
   }
   const fitRoute = (animate = true) => {
@@ -169,7 +170,7 @@ export function createRouteMap(options: Options) {
       v.setAttribute('data-slot', 'route-map-vehicle')
       v.setAttribute('aria-hidden', 'true')
       v.append(document.createElement('i'))
-      vehicle = new Marker({ element: v }).setLngLat(first ?? [0, 0]).addTo(map)
+      vehicle = new (maplibre().Marker)({ element: v }).setLngLat(first ?? [0, 0]).addTo(map)
       pinStops()
       // Shown once the first tiles are in (the canvas fades in then).
       map.once('idle', () => {

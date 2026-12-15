@@ -1,7 +1,9 @@
 // Cluster map: many points on a street map, gathered into counted bubbles that split apart as you
 // zoom in. Clicking a bubble zooms to where it splits; clicking a point opens its card. Points are
 // coloured by value in three steps, with a legend.
-import { Marker, type GeoJSONSource } from 'maplibre-gl'
+import type { GeoJSONSource } from 'maplibre-gl'
+import type { Marker } from 'maplibre-gl'
+import { maplibre } from './maplibre'
 import type { Map as MapLibre } from 'maplibre-gl'
 import { store } from '../store'
 import { formatter } from './chart-scale'
@@ -102,7 +104,7 @@ export function createClusterMap(options: Options) {
         const z = await src.getClusterExpansionZoom(id)
         map.easeTo({ center: at, zoom: z + 0.2, duration: reducedMotion() ? 0 : 600 })
       })
-      bubbles.set(id, new Marker({ element: b }).setLngLat(at).addTo(map))
+      bubbles.set(id, new (maplibre().Marker)({ element: b }).setLngLat(at).addTo(map))
     }
     for (const [id, m] of bubbles) if (!seen.has(id)) {
       m.remove()

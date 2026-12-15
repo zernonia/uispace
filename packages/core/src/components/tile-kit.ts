@@ -1,7 +1,8 @@
 // Shared by the tile maps: a MapLibre map on CARTO's free vector basemaps that follows the page's
 // light/dark scheme (or any style you give it), keeps its own layers across style changes,
 // resizes with its box, and only zooms on the wheel once it has been clicked or focused.
-import { Map as MapLibre, LngLatBounds } from 'maplibre-gl'
+import type { Map as MapLibre } from 'maplibre-gl'
+import { maplibre } from './maplibre'
 import { pageScheme, watchTheme, resolveColor, type LngLat } from './map-kit'
 
 export type { LngLat } from './map-kit'
@@ -26,7 +27,7 @@ export function openMap(container: HTMLElement, o: Open) {
   let mapStyle = o.mapStyle
   const styleFor = () => mapStyle ?? BASEMAPS[pageScheme()]
   let current = styleFor()
-  const map = new MapLibre({
+  const map = new (maplibre().Map)({
     container,
     style: current as never,
     center: o.center ?? [0, 20],
@@ -71,7 +72,7 @@ export function openMap(container: HTMLElement, o: Open) {
     /** Fits the camera round these points. */
     fit(points: LngLat[], opts: { padding?: number | { top: number; right: number; bottom: number; left: number }; maxZoom?: number; animate?: boolean } = {}) {
       if (!points.length) return
-      const b = new LngLatBounds(points[0], points[0])
+      const b = new (maplibre().LngLatBounds)(points[0], points[0])
       for (const p of points) b.extend(p)
       map.fitBounds(b, { padding: opts.padding ?? 60, maxZoom: opts.maxZoom ?? 15, animate: opts.animate ?? true, duration: 800 })
     },
