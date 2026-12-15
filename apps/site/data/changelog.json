@@ -3,6 +3,18 @@
   "date": "2026-12-15",
   "notes": [
    {
+    "text": "Site: fetch the example loaders one framework at a time",
+    "kind": "improved",
+    "pro": false,
+    "commit": "9e5c395"
+   },
+   {
+    "text": "Refresh site data",
+    "kind": "improved",
+    "pro": false,
+    "commit": "0d25e3d"
+   },
+   {
     "text": "Lighter card pictures for the photo-heavy ones",
     "kind": "improved",
     "pro": false,
