@@ -154,7 +154,7 @@ export function frameworkPage(catalog: Entry[], page: FwPage, doc?: Doc) {
       ${snippet(`npx ${f.cliName}@latest add ${SITE}/r/shadcn-svelte/tabs.json`, 'Terminal', true)}`
       : `${p(`Install the packages, import the theme once, then copy a component’s file from its page (pick ${esc(f.name)} in the sidebar and press Copy code). A uispace CLI for ${esc(f.name)} is on the way.`)}
       ${snippet(`pnpm add ${packages.join(' ')}`, 'Terminal', true)}
-      ${snippet("import '@uispace/theme'", 'main.ts')}`
+      ${snippet('@import "@uispace/theme";', 'styles.css')}`
   return `<div class="page doc dp ld" style="--fw:${color}">
     ${head(`${esc(f.name)} components, with motion built in`, `uispace is a free, MIT library of ${catalog.length} components, blocks, charts and page templates for ${esc(f.name)}. Each one arrives as ${f.file} in your project, with its keyboard, focus and spring animation already done, and looks and moves the same as it does in five other frameworks.`)}
     <p class="ld-actions"><a data-slot="button" href="/browse/ui/" data-fw-pick="${id}">Browse the ${esc(f.name)} components${icon('arrow')}</a><a data-slot="button" data-variant="outline" href="/installation/" data-fw-pick="${id}">Installation</a></p>

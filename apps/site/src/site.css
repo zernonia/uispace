@@ -9130,3 +9130,6 @@ details > summary .i:last-child {
   .hero-badge { font-size: 11px; }
   .hero-badge > span { white-space: normal; text-align: center; }
 }
+
+/* Installation › Troubleshooting: the questions run the width of the page's text. */
+#troubleshooting .faq { width: 100%; max-width: none; }

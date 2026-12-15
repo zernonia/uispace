@@ -61,10 +61,13 @@ The CLI writes the file, installs the packages and adds the theme import.
 
 **By hand** (every framework, and Solid, Angular and Web Components always):
 
-1. Install `@uispace/core`, `@uispace/theme` and `animejs` (plus the adapter package the item
-   lists, if any; tile maps also need `maplibre-gl`).
-2. Import the theme once, at the app's entry: `import '@uispace/theme'`.
-3. Write the item's files from the registry into `components/uispace/`, exactly as given.
+1. Install the item's `dependencies` exactly as listed (usually `@uispace/core`, `@uispace/theme`
+   and `animejs`; a primitive's UI SDK package; `@uispace/web` for Web Components; tile maps
+   pin `maplibre-gl@5`).
+2. Load the theme once, from the global stylesheet: `@import "@uispace/theme";` (the CLIs add
+   this line; a CSS import in a `.ts` entry file fails TypeScript 6 without a declaration).
+3. Write the item's files at their `path`, exactly as given, then do the same for every slug in
+   its `uses` (and a template's `blocks`): those are the uispace components its files import.
 4. Use it with the props and events from its page.
 
 Never rewrite a component's behaviour in the adapter or copy its logic into app code: the

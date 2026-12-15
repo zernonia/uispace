@@ -253,7 +253,7 @@ export function registry() {
     files: [{ path: 'registry/uispace/pricing-slider.tsx', content: '…', type: 'registry:component', target: '@components/uispace/pricing-slider.tsx' }],
     meta: { docs: `${SITE}/c/pricing-slider/` },
   }, null, 2)
-  const own = JSON.stringify({ slug: 'pricing-slider', framework: 'vue', dependencies: ['@uispace/core', '@uispace/theme', 'animejs'], setup: ["import '@uispace/theme' once, in your app's entry file"], files: [{ path: 'pricing-slider.vue', content: '…' }] }, null, 2)
+  const own = JSON.stringify({ slug: 'pricing-slider', framework: 'vue', dependencies: ['@uispace/core', '@uispace/theme', 'animejs'], setup: ['Add @import "@uispace/theme"; to your global stylesheet, once'], files: [{ path: 'pricing-slider.vue', content: '…' }] }, null, 2)
   const routes: [string, string, string][] = [
     ['shadcn (React)', `/r/{name}.json`, 'shadcn registry items, plus <code>/r/registry.json</code>'],
     ['shadcn-vue', `/r/shadcn-vue/{name}.json`, 'The same items for the shadcn-vue CLI'],

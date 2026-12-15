@@ -4,7 +4,7 @@ import { KINDS, FRAMEWORK_LABELS, kindOf, type Entry, type Kind, type Doc, type 
 import { FW_PAGES, RIVALS, frameworkPage, comparePage, compareIndex, fwMeta, compareMeta, type FwPage } from './docs-landing'
 import { icon, fwMark, FW_DEFS, type IconName } from './icons'
 import { PRO } from '../flags.mjs'
-import { introduction, themes, skill, accessibility, changelog } from './docs-pages'
+import { introduction, themes, skill, accessibility, changelog, faqList } from './docs-pages'
 import { philosophy } from './docs-philosophy'
 import { agents } from './docs-agents'
 import { styling, animation, composition, customization, typescript, datesAndTimes, serverRendering } from './docs-handbook'
@@ -521,7 +521,7 @@ export function detail(catalog: Entry[], slug: string, d?: Doc) {
     section('installation', 'Installation', 'install', installWays(slug, `
       ${installBlock(d)}
       <ol class="mini-steps">
-        <li><b>Install the packages</b> above and load the theme once: <code>import '@uispace/theme'</code>${scenes.length ? ` and <code>import '@uispace/scenes/styles.css'</code>${scenes.some((s) => s.pro) ? ` (plus <code>'@uispace/pro/styles.css'</code>)` : ''}` : ''}.</li>
+        <li><b>Install the packages</b> above and load the theme once, from your global stylesheet: <code>@import "@uispace/theme";</code>${scenes.length ? ` and <code>@import "@uispace/scenes/styles.css";</code>${scenes.some((s) => s.pro) ? ` (plus <code>"@uispace/pro/styles.css"</code>)` : ''}` : ''}.</li>
         <li><b>Copy the ${blocks.length} blocks</b> below into <code>components/uispace/</code>; each block’s page has a Copy code button.</li>${scenes.length ? `
         <li><b>Add the ${scenes.length} scene${scenes.length > 1 ? 's' : ''}</b> behind the sections (<code>${scenes.some((s) => s.pro) ? '@uispace/pro' : '@uispace/scenes'}</code> and <code>three</code>) into <code>components/${scenes.some((s) => s.pro) ? 'uispace-pro' : 'uispace'}/</code>; each scene’s page has a Copy code button.</li>` : ''}
         <li><b>Copy the page</b> with <a href="#top" data-copy-source>Copy code</a>, and <b>the content file</b> beside it, then replace the sample copy with yours.</li>
@@ -538,7 +538,7 @@ export function detail(catalog: Entry[], slug: string, d?: Doc) {
       ${installBlock(d)}
       <ol class="mini-steps">
         <li><b>Install the packages</b> above${e.pro ? ' (Pro needs your licence; see <a href="/pricing/">pricing</a>)' : ''}.</li>
-        <li><b>Load the theme once</b>: <code>import '@uispace/theme'</code>${e.pro ? ' and <code>import \'@uispace/pro/styles.css\'</code>' : e.kind === 'three' || e.kind === 'webgl' ? ' and <code>import \'@uispace/scenes/styles.css\'</code>' : ''}.</li>
+        <li><b>Load the theme once</b>, from your global stylesheet: <code>@import "@uispace/theme";</code>${e.pro ? ' and <code>@import "@uispace/pro/styles.css";</code>' : e.kind === 'three' || e.kind === 'webgl' ? ' and <code>@import "@uispace/scenes/styles.css";</code>' : ''}.</li>
         ${e.kind === 'primitive' ? '<li><b>Import the parts</b> from UI SDK, as in Usage below; the theme styles them by their <code>data-slot</code>.</li>' : `<li><b>Copy the component</b> with <a href="#top" data-copy-source>Copy code</a> into <code data-fw-code-inline>${FWS.map((f) => `<span data-fw-code="${f}">${esc(fileOf(f))}</span>`).join('')}</code>.</li>`}
       </ol>`, !e.pro))
     section('anatomy', 'Anatomy', 'anatomy', `<p class="section-lede">Every part carries a <code>data-slot</code>, so you can style any of them with plain CSS.${d.anatomy.sdk ? ' The slot is the UI SDK part’s name in kebab case: the part you import in Usage below as <code>DialogContent</code> renders <code>data-slot="dialog-content"</code>.' : ''}</p>
@@ -628,10 +628,23 @@ export function detail(catalog: Entry[], slug: string, d?: Doc) {
 
 const codeBlock = (code: string, label = '') => `<div class="snippet"${label === 'terminal' ? ' data-plain' : ''}>${label ? `<div class="snippet-head"><span>${icon(label === 'terminal' ? 'terminal' : 'file')}${label}</span><button type="button" class="snippet-copy" data-slot="button" data-variant="ghost" data-size="sm" data-copy-text="${esc(code)}">${icon('copy')}<span>Copy</span></button></div>` : ''}<pre class="code" tabindex="0"><code>${esc(code)}</code></pre></div>`
 
+// Each one met installing uispace into new and existing projects (Next.js, Vite, Nuxt, SvelteKit,
+// Solid, Angular, plain Vite) with the CLIs and by hand.
+const TROUBLE: [string, string][] = [
+  ["TypeScript: “Cannot find module or type declarations for side-effect import of '@uispace/theme'”", 'TypeScript 6 checks side-effect imports, and a stylesheet has no types. Load the theme from your global CSS instead, as the CLIs do: `@import "@uispace/theme";`. (Or declare `*.css` modules in a `.d.ts` file if you prefer the JavaScript import.)'],
+  ['npm: “ERESOLVE could not resolve” with maplibre-gl', 'The tile maps need MapLibre 5 (`@uispace/core` lists it as an optional peer), and MapLibre 6 is out. Install `maplibre-gl@5`. The registry pins it, so a fresh `add` does this for you.'],
+  ['shadcn-svelte: “$lib/components does not use an existing path alias defined in your tsconfig.json”', 'New SvelteKit projects extend `$app/tsconfig`, which shadcn-svelte can’t read yet. Add the paths yourself under `compilerOptions`: `"paths": { "$lib": ["./src/lib"], "$lib/*": ["./src/lib/*"] }`, then run `init` again.'],
+  ['SvelteKit 3: “$lib has been removed. Use #lib instead”', 'shadcn-svelte’s own components still import `$lib`. Keep it working with `alias: { $lib: \'src/lib\' }` in the `sveltekit()` options (vite.config.ts). uispace’s files import each other relatively, so they work either way.'],
+  ['shadcn-svelte stops at “Updates to your layout.css are required”', 'It asks before adding `@import "@uispace/theme";` to your stylesheet, even with `-y`. Answer Yes; nothing else in the file changes.'],
+  ['shadcn-svelte doesn’t find @uispace/… names', 'shadcn-svelte doesn’t read registry names yet: add an item by its URL, as each component page shows (`npx shadcn-svelte@latest add https://uispace.dev/r/shadcn-svelte/<slug>.json`).'],
+  ['Angular: “bundle initial exceeded maximum budget”', 'A tile map brings MapLibre (about 1 MB, 280 kB gzipped). Load the map with `@defer` so it isn’t in the first bundle, or raise the budget in angular.json.'],
+  ["A template or block builds with “Cannot find module '../../navbar'”", 'A template uses its blocks, and some blocks use other components (a photo grid uses the lightbox). The CLIs add them with the item; by hand, add the components the item’s JSON lists under `uses` (and a template’s `blocks`), each into `components/uispace/`.'],
+]
+
 export function installation() {
   const steps = [
     ['Install the core and theme', 'Behaviour lives in @uispace/core; the look in @uispace/theme. A component’s page lists anything else it needs under Installation (a primitive’s UI SDK package, @uispace/web for Web Components, three for a scene).', codeBlock('pnpm add @uispace/core @uispace/theme @ui-sdk/core animejs', 'terminal')],
-    ['Load the theme once', 'One stylesheet styles every component in every framework. It sits in cascade layers, so your own CSS always wins.', codeBlock(PRO ? "import '@uispace/theme'\n// WebGL and Three.js scenes: import '@uispace/scenes/styles.css'\n// Pro: import '@uispace/pro/styles.css'" : "import '@uispace/theme'\n// WebGL and Three.js scenes: import '@uispace/scenes/styles.css'", 'main.ts')],
+    ['Load the theme once', 'One stylesheet styles every component in every framework. It sits in cascade layers, so your own CSS always wins. Import it from your global stylesheet, as the CLI does: TypeScript 6 rejects a CSS import in a .ts entry file unless you declare it.', codeBlock(PRO ? '@import "@uispace/theme";\n/* WebGL and Three.js scenes */\n@import "@uispace/scenes/styles.css";\n/* Pro */\n@import "@uispace/pro/styles.css";' : '@import "@uispace/theme";\n/* WebGL and Three.js scenes */\n@import "@uispace/scenes/styles.css";', 'styles.css')],
     ['Copy a component', 'Open any component, pick your framework and press Copy code. Each file is a thin adapter: it renders the template and wires the core controller.', codeBlock("import { SwipeDeck } from './components/uispace/swipe-deck'\n\n<SwipeDeck items={trips} onSwipe={(e) => console.log(e.direction)} />", 'App.tsx')],
     ['Restyle with slots and variables', 'Every part has a data-slot and every motion a CSS variable, so you can change the look without touching behaviour.', codeBlock('[data-slot="swipe-deck-card"] {\n  border-radius: 28px;\n}\n:root {\n  --us-spring-bouncy-duration: 900ms;\n}', 'styles.css')],
   ]
@@ -674,6 +687,11 @@ export function installation() {
     </section>
     <h2 class="doc-subhead">${icon('file')}By hand <small>every framework</small></h2>
     <ol class="steps">${steps.map(([t, d, c], i) => `<li><span class="step-n">${i + 1}</span><div><h2>${icon((['install', 'palette', 'copy', 'sparkles'] as IconName[])[i])}${t}</h2><p>${d}</p>${c}</div></li>`).join('')}</ol>
+    <section id="troubleshooting">
+      <h2 class="doc-subhead">${icon('wrench')}Troubleshooting</h2>
+      <p>What came up installing uispace into fresh and existing projects in each framework, and the fix.</p>
+      ${faqList(TROUBLE)}
+    </section>
     ${PRO ? `<div class="callout">${icon('gem')}<div><b>Pro components</b> need <code>@uispace/pro</code> (and <code>three</code> for the Three.js scenes). Every Pro component on a page shares one WebGL context, so you can use as many as you like. <a href="/pricing/">See pricing →</a></div></div>` : ''}
   </div>`
 }
