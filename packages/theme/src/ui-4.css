@@ -472,12 +472,13 @@
     stroke-linejoin: round;
     stroke-linecap: round;
     vector-effect: non-scaling-stroke;
-    stroke-dasharray: 1;
-    stroke-dashoffset: 1;
-    transition: stroke-dashoffset 1100ms cubic-bezier(0.3, 0.7, 0.2, 1);
+    /* Drawn in by uncovering it from the left. A dash on pathLength="1" would be measured in
+       screen pixels here (non-scaling-stroke), which leaves holes in the line. */
+    clip-path: inset(-4px 100% -4px -4px);
+    transition: clip-path 1100ms cubic-bezier(0.3, 0.7, 0.2, 1);
 
     [data-visible] & {
-      stroke-dashoffset: 0;
+      clip-path: inset(-4px -4px -4px -4px);
     }
   }
 
@@ -3214,6 +3215,11 @@
     white-space: nowrap;
     pointer-events: none;
     animation: us-rise 200ms ease;
+  }
+
+  /* Sweeping across the bars: the next tip is there at once. */
+  [data-slot="uptime-bars"][data-warm] [data-slot="uptime-bars-tip"] {
+    animation: none;
   }
 
   [data-slot="uptime-bars-foot"] {
