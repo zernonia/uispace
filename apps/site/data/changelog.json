@@ -3,6 +3,24 @@
   "date": "2026-12-15",
   "notes": [
    {
+    "text": "Re-shoot the primitive cards, anatomy and share pictures that changed",
+    "kind": "improved",
+    "pro": false,
+    "commit": "37204b2"
+   },
+   {
+    "text": "Primitive demos: dress the bare docs examples, and fix the layouts they exposed",
+    "kind": "fixed",
+    "pro": false,
+    "commit": "600663e"
+   },
+   {
+    "text": "Refresh site data",
+    "kind": "improved",
+    "pro": false,
+    "commit": "6726e17"
+   },
+   {
     "text": "Re-shoot the scroll area card, anatomy and share pictures; shots can mark the rest unchanged",
     "kind": "improved",
     "pro": false,
